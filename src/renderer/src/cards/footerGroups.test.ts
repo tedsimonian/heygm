@@ -3,7 +3,7 @@ import { deviceSetupActions } from "@shared/deviceSetup";
 import { deviceUpdateActions } from "@shared/deviceUpdateNudge";
 import { signInPlace } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
-import { choiceOrder, footerGroups, footerVariant } from "./footerGroups";
+import { choiceOrder, choicePlaces, footerGroups, footerVariant } from "./footerGroups";
 
 const labels = (actions: readonly CardAction[]) => choiceOrder(actions).map((a) => a.label);
 
@@ -167,6 +167,25 @@ describe("the button a card's footer draws for each action", () => {
     ).toEqual([
       ["Keep it", "secondary"],
       ["Discard", "danger"],
+    ]);
+  });
+
+  it("leaves the merge's key free on a finished job's card whose merge is held back", () => {
+    const discard: CardAction = {
+      id: "discard",
+      label: "Discard",
+      variant: "danger",
+      confirmDiscard: true,
+    };
+    const decline: CardAction = { id: "decline", label: "Decline", variant: "secondary" };
+    const merge: CardAction = { id: "merge", label: "Merge", variant: "primary", default: true };
+    expect([...choicePlaces([merge, discard])]).toEqual([
+      ["merge", 0],
+      ["discard", 1],
+    ]);
+    expect([...choicePlaces([decline, discard])]).toEqual([
+      ["discard", 1],
+      ["decline", 2],
     ]);
   });
 });

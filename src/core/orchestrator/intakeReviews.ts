@@ -127,6 +127,8 @@ export class IntakeReviews {
        * answered with that pass and no review starts (INF-8988).
        */
       passAnswers?: boolean;
+      /** The app's own start, on a change rated high risk (docs/delivery-rigor.md, "A high-risk change is reviewed first"). */
+      highRisk?: true;
     },
     reviewOf: string,
   ): Promise<{
@@ -219,7 +221,7 @@ export class IntakeReviews {
           brief: told,
           shape: leveled,
           route,
-          started: input.behind ? "first-mate" : "click",
+          started: input.behind ? "first-mate" : input.highRisk ? "risk" : "click",
         });
     if (pick?.mode === "wait") {
       throw new Error(

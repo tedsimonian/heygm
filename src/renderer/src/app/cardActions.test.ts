@@ -209,6 +209,21 @@ describe("card action receipts", () => {
     });
   });
 
+  it("drops a refusal once the card is rewritten, and keeps it while the offer stands", async () => {
+    const offered = { ...ready, lifecycleId: "life-1", offerId: "offer-1" };
+    const ipc = request();
+    useShellStore.setState({ cards: [offered] });
+    const sent = useShellStore.getState().actOnCard("choice", "land");
+    ipc.resolve({ refusal: "The work stopped part way." });
+    await sent;
+    useShellStore.getState().applyCards([{ ...offered, minimized: true }]);
+    expect(useShellStore.getState().cardActionErrors).toEqual({
+      choice: "The work stopped part way.",
+    });
+    useShellStore.getState().applyCards([{ ...offered, offerId: "offer-2" }]);
+    expect(useShellStore.getState().cardActionErrors).toEqual({});
+  });
+
   // INF-1007 direction A: every forge host sign-in lives in Integrations;
   // older cards still naming Projects retain the host to start on arrival.
   it("routes every forge host sign-in card into Integrations and starts that host's sign-in", async () => {

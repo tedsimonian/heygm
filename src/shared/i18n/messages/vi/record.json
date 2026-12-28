@@ -424,6 +424,8 @@
   "recordNoteCrewWhyTaskCancelled": "tác vụ đã bị hủy trước đó",
   "recordNoteCrewWhyTaskFailed": "tác vụ đã không thành công trước đó",
   "recordNoteCrewWhyTaskGone": "tác vụ không còn nữa",
+  "recordNoteHighRiskReviewStarted": "rủi ro cao nên ứng dụng đã bắt đầu rà soát {key} của phiên bản {at} trước khi nhờ bạn hợp nhất",
+  "recordNoteHighRiskReviewUndone": "rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: {reason}",
   "recordNoteHostBrowserControlReturned": "bạn đã trả lại quyền điều khiển trình duyệt của nó",
   "recordNoteHostBrowserControlTaken": "bạn đã tiếp quản trình duyệt của nó",
   "recordNoteHostBrowserDownloaded": "trình duyệt của nó đã tải {file} xuống từ {site}",

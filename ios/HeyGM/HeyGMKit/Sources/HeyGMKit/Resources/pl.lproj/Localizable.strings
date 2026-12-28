@@ -3940,7 +3940,7 @@
 "mergeButtonNotNow" = "Nie teraz";
 "mergeButtonOnceApproved" = "Scal po zatwierdzeniu";
 "mergeButtonPullRequest" = "Scal pull request";
-"mergeButtonReviewCarefully" = "Zrecenzuj starannie";
+"mergeButtonReviewCarefully" = "Najpierw zrecenzuj";
 "mergeButtonSendForReview" = "Wyślij do recenzji";
 "mergeButtonSkippingRules" = "Scal z pominięciem reguł";
 "mergeButtonWhenChecksPass" = "Scal, gdy kontrole będą zaliczone";
@@ -3984,6 +3984,7 @@
 "mergeRecheckUnsure" = "%1$@, a po ponownym odczytaniu tej wersji modelowi decyzji nie udało się ustalić, czy jakaś wytyczna obejmuje to scalenie";
 "mergeRecheckWords" = "zmieniły się twoje słowa dotyczące zadania";
 "mergeRefusedCommitted" = "Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta go pokaże.";
+"mergeRefusedCostLimit" = "Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.";
 "mergeRefusedEarlier" = "Tę kartę pokazała wcześniejsza wersja HeyGM, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta zostanie pokazana ponownie.";
 "mergeRefusedUnpushed" = "Gałąź tego zadania ma nowsze commity, których nie wypchnięto, więc nie doszło do scalenia. Pomocnik musi je wypchnąć i pokazać kartę ponownie.";
 "mergeRepairValidationEarlier" = "Wcześniejsze potwierdzenie: %1$@";
@@ -5899,6 +5900,8 @@
 "recordNoteCrewWhyTaskCancelled" = "zadanie zostało wcześniej anulowane";
 "recordNoteCrewWhyTaskFailed" = "zadanie wcześniej zakończyło się niepowodzeniem";
 "recordNoteCrewWhyTaskGone" = "zadania już nie ma";
+"recordNoteHighRiskReviewStarted" = "wysokie ryzyko, więc aplikacja rozpoczęła recenzję %2$@ wersji %1$@, zanim poprosi Cię o scalenie";
+"recordNoteHighRiskReviewUndone" = "wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: %1$@";
 "recordNoteHostBrowserControlReturned" = "sterowanie przeglądarką zadania oddane przez ciebie";
 "recordNoteHostBrowserControlTaken" = "sterowanie przeglądarką zadania przejęte przez ciebie";
 "recordNoteHostBrowserDownloaded" = "przeglądarka zadania pobrała plik %1$@ ze strony %2$@";
@@ -6275,7 +6278,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Najpierw pokaż stronę przeglądarki, nad którą masz kontrolę";
 "refuseShowABrowserWithControlAvailableFirst" = "Najpierw pokaż przeglądarkę, nad którą można przejąć kontrolę";
 "refuseShowACardBesideABrowserPageFirst" = "Najpierw pokaż kartę obok strony przeglądarki";
-"refuseShowACardWithAModelMenu" = "Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia";
+"refuseShowACardWithAModelMenu" = "Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia";
 "refuseShowAStartedTaskThatCanMove" = "Najpierw pokaż uruchomione zadanie, które można przenieść na inny komputer";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model";
 "refuseShowAStartedTasksRecordFirst" = "Najpierw pokaż dziennik uruchomionego zadania";
@@ -6468,9 +6471,9 @@
 "resetScreenKept" = "Niczego nie zresetowano.";
 "restartNotCarriedOn" = "Praca nie została podjęta po ponownym otwarciu aplikacji. %1$@";
 "riskBehavior" = "Zachowanie";
-"riskBehaviorHigh" = "zmienia to, co dzieje się domyślnie";
+"riskBehaviorHigh" = "zabiera coś lub zmienia to, o czego zmianę nikt nie prosił";
 "riskBehaviorLow" = "nic albo poprawiona usterka";
-"riskBehaviorMedium" = "dodaje coś, co trzeba samemu włączyć";
+"riskBehaviorMedium" = "dodaje lub zmienia coś zgodnie z prośbą";
 "riskBlast" = "Zasięg";
 "riskBlastHigh" = "szeroki: wspólny kod lub wiele obszarów";
 "riskBlastLow" = "wąski: jeden obszar";
@@ -6495,7 +6498,7 @@
 "riskSensitivityLow" = "brak";
 "riskSensitivityMedium" = "zapisane dane lub ustawienia";
 "riskUndo" = "Cofnięcie";
-"riskUndoHigh" = "trudne: dane nadpisane, wydane lub wysłane na zewnątrz";
+"riskUndoHigh" = "trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz";
 "riskUndoLow" = "wystarczy cofnąć zmianę";
 "riskUndoMedium" = "wymaga kroku: przeniesiono zapisane dane lub ustawienia";
 "secretsAllowAlways" = "Zawsze zezwalaj";

@@ -460,7 +460,7 @@ export type NoticeFacts =
     }
   | {
       /**
-       * What became of the review the captain's Review carefully press asks
+       * What became of the review the captain's Review first press asks
        * for, told to the builder (INF-8592 finding 7): the press starts it
        * from the click, and a builder that never heard which review it
        * started asked the first mate to start one. `review` names the one
@@ -1130,8 +1130,8 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "review-from-card": ({ review, undone }) =>
     // i18n-exempt: a notice served to a crewmate, never shown to a person
     review
-      ? `The user pressed Review carefully on your merge card, and the app started review ${review.key} of your committed version ${review.head.slice(0, 7)}${review.offered ? `, newer than ${review.offered.slice(0, 7)} on that card` : ""}${review.uncommitted ? "; edits you have not committed are not in it" : ""}. Do not ask the GM to start a review of this version: its findings and verdict reach you as any review's do.`
-      : `The user pressed Review carefully on your merge card, and the app could not start its review: ${undone?.trim() || "no reason was given."} The GM heard this with the reason and starts the review or tells the user what stops it, so do not ask it again.`,
+      ? `The user pressed Review first on your merge card, and the app started review ${review.key} of your committed version ${review.head.slice(0, 7)}${review.offered ? `, newer than ${review.offered.slice(0, 7)} on that card` : ""}${review.uncommitted ? "; edits you have not committed are not in it" : ""}. Do not ask the GM to start a review of this version: its findings and verdict reach you as any review's do. That review is all they asked for: plan and run no live validation for it unless they or a finding ask, and after the pass show the merge card again, without story when no commit changed since.`
+      : `The user pressed Review first on your merge card, and the app could not start its review: ${undone?.trim() || "no reason was given."} The GM heard this with the reason and starts the review or tells the user what stops it, so do not ask it again.`,
   "plan-critique-findings": (facts) => critiqueFindingsWords(facts),
   "task-override-changed": ({ override, withdrawn, directionChanged }) => {
     const direction = override.direction;

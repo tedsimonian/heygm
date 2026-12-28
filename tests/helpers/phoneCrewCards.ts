@@ -240,7 +240,7 @@ async function raiseTheirCard(
       body: long
         ? `${opening}<details><summary>${fold}</summary>${checks}</details>${soundings}`
         : opening,
-      // The host words Review carefully only for a task whose project names its care; this task has no project, so
+      // The host words Review first only for a task whose project names its care; this task has no project, so
       // the card carries the button as the host words it (INF-562), as the swipe fixture carries its Discard.
       actions: [
         { id: "review-carefully", label: REVIEW_CAREFULLY_WORDS, care: "reviewed" },
