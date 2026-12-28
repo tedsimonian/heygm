@@ -478,6 +478,8 @@ test("a blind test hides who wrote each text until one is picked", async () => {
     await runFromSearch(app, page, "story.open");
     await tab(m.storyToolWrite());
     await press(m.storyWriteStart());
+    // Starting puts the cursor in the page, a moment after the press.
+    await expect(screen.getByLabel(m.storyMainTitle(), { exact: true })).toBeFocused();
     await press(m.storyWriteHelp());
     const wish = "Mara says no to the king.";
     const ask = screen.locator("[data-story-ask]");
