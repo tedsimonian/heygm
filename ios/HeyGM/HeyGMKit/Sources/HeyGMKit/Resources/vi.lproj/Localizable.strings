@@ -3246,7 +3246,7 @@
 "gameReadyLooking" = "Đang tìm...";
 "gameReadyMissing" = "Tôi không thấy nó ở những nơi thường gặp. Có thể nó ở chỗ khác.";
 "gameReadyNeeds" = "%1$@ cần %2$@, nên tôi tìm %2$@.";
-"gameReadyOther" = "Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.";
+"gameReadyOther" = "Tôi chưa có hướng dẫn cho engine này, nên tôi sẽ kiểm tra kỹ hơn trong lúc làm. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.";
 "gameReadyStuck" = "Tôi bị kẹt, giúp tôi với";
 "gameReadyTeach" = "Chỉ tôi cách cài";
 "gameReadyTitle" = "%1$@ có trên máy tính của bạn không?";

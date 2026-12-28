@@ -3909,7 +3909,7 @@
     <string name="gameReadyLooking">Hledám ho...</string>
     <string name="gameReadyMissing">Na obvyklých místech není. Může být jinde.</string>
     <string name="gameReadyNeeds">%1$s potřebuje %2$s, proto hledám %2$s.</string>
-    <string name="gameReadyOther">Pro tento engine zatím nemám návod. Nejdřív si přečtu jeho příručku a udělám maličký test. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.</string>
+    <string name="gameReadyOther">Pro tento engine zatím nemám návod, takže budu průběžně víc kontrolovat. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.</string>
     <string name="gameReadyStuck">Nejde mi to, pomoz mi</string>
     <string name="gameReadyTeach">Ukázat, jak ho nainstalovat</string>
     <string name="gameReadyTitle">Je %1$s ve vašem počítači?</string>

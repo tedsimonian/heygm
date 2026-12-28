@@ -3246,7 +3246,7 @@
 "gameReadyLooking" = "正在尋找...";
 "gameReadyMissing" = "我在常見的位置沒有找到它。它可能在別的地方。";
 "gameReadyNeeds" = "%1$@ 需要 %2$@，所以我會找 %2$@。";
-"gameReadyOther" = "我還沒有這個引擎的指南。我會先讀它的手冊，再做一個很小的測試。你的劇情、美術和聲音計畫適用於任何引擎。";
+"gameReadyOther" = "我還沒有這個引擎的指南，所以過程中我會多做檢查。你的劇情、美術和聲音計畫適用於任何引擎。";
 "gameReadyStuck" = "我卡住了，幫幫我";
 "gameReadyTeach" = "教我怎麼安裝";
 "gameReadyTitle" = "你的電腦上有 %1$@ 嗎？";

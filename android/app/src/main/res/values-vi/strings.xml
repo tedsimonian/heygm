@@ -3579,7 +3579,7 @@
     <string name="gameReadyLooking">Đang tìm...</string>
     <string name="gameReadyMissing">Tôi không thấy nó ở những nơi thường gặp. Có thể nó ở chỗ khác.</string>
     <string name="gameReadyNeeds">%1$s cần %2$s, nên tôi tìm %2$s.</string>
-    <string name="gameReadyOther">Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.</string>
+    <string name="gameReadyOther">Tôi chưa có hướng dẫn cho engine này, nên tôi sẽ kiểm tra kỹ hơn trong lúc làm. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.</string>
     <string name="gameReadyStuck">Tôi bị kẹt, giúp tôi với</string>
     <string name="gameReadyTeach">Chỉ tôi cách cài</string>
     <string name="gameReadyTitle">%1$s có trên máy tính của bạn không?</string>

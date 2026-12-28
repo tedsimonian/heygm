@@ -3689,7 +3689,7 @@
     <string name="gameReadyLooking">Ich suche danach …</string>
     <string name="gameReadyMissing">An den üblichen Orten habe ich sie nicht gefunden. Vielleicht liegt sie woanders.</string>
     <string name="gameReadyNeeds">%1$s braucht %2$s, deshalb suche ich nach %2$s.</string>
-    <string name="gameReadyOther">Für diese Engine habe ich noch keine Anleitung. Ich lese zuerst ihr Handbuch und mache einen winzigen Test. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.</string>
+    <string name="gameReadyOther">Für diese Engine habe ich noch keine Anleitung, deshalb prüfe ich unterwegs mehr. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.</string>
     <string name="gameReadyStuck">Ich komme nicht weiter, hilf mir</string>
     <string name="gameReadyTeach">Zeig mir, wie ich sie installiere</string>
     <string name="gameReadyTitle">Ist %1$s auf deinem Computer?</string>

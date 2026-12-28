@@ -4129,7 +4129,7 @@
     <string name="gameReadyLooking">جارٍ البحث عنه...</string>
     <string name="gameReadyMissing">لم أجده في الأماكن المعتادة. قد يكون في مكان آخر.</string>
     <string name="gameReadyNeeds">يحتاج %1$s إلى %2$s، لذلك أبحث عن %2$s.</string>
-    <string name="gameReadyOther">ليس لدي دليل لهذا المحرك بعد. سأقرأ دليله وأجري اختبارًا صغيرًا أولًا. خطط القصة والرسوم والصوت تصلح مع أي محرك.</string>
+    <string name="gameReadyOther">ليس لدي دليل لهذا المحرك بعد، لذلك سأتحقق أكثر أثناء العمل. خطط القصة والرسوم والصوت تصلح مع أي محرك.</string>
     <string name="gameReadyStuck">لم أستطع، ساعدني</string>
     <string name="gameReadyTeach">عرض طريقة تثبيته</string>
     <string name="gameReadyTitle">هل %1$s على حاسوبك؟</string>
