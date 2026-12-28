@@ -14,7 +14,6 @@ import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
 import { useShellStore } from "../app/store";
 import { Button, GroupedPills, Switch } from "../design";
-import { thisDesktop } from "../design/core/desktop";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
 import { FontRows } from "./FontRows";
@@ -150,7 +149,6 @@ function sizeDescription(larger: string | undefined, smaller: string | undefined
 }
 
 export function AppearanceTab() {
-  const desktop = thisDesktop();
   const largerKeys = useCommandKeys("size.larger");
   const smallerKeys = useCommandKeys("size.smaller");
   const size = useShellStore((s) => s.size);
@@ -159,8 +157,6 @@ export function AppearanceTab() {
   const setDefaultCardSize = useShellStore((s) => s.setDefaultCardSize);
   const keepCardsMaximized = useShellStore((s) => s.keepCardsMaximized);
   const setKeepCardsMaximized = useShellStore((s) => s.setKeepCardsMaximized);
-  const washStrength = useShellStore((s) => s.washStrength);
-  const setWashStrength = useShellStore((s) => s.setWashStrength);
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const crewLabels = useShellStore((s) => s.crewLabels);
@@ -302,43 +298,6 @@ export function AppearanceTab() {
                 ]}
                 onChange={setCrewGrouping}
               />
-            }
-          />
-        )}
-        {/* Only a window over the system's material has a wash (docs/translucent-window.md);
-            it takes the theme's color (docs/themes.md), so it sits just above the tiles. */}
-        {desktop.material && (
-          <SettingRow
-            id="window-wash"
-            error={errorFor("washStrength")}
-            title={m.settingsAppearanceWash()}
-            description={m.settingsAppearanceWashDescription()}
-            control={
-              <label
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "var(--space-2)",
-                  color: "var(--fg-2)",
-                  fontFamily: "var(--font-ui)",
-                  fontSize: "var(--text-sm)",
-                }}
-              >
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={washStrength}
-                  aria-label={m.settingsAppearanceWash()}
-                  aria-valuetext={m.settingsAppearanceWashValue({ percent: String(washStrength) })}
-                  onChange={(event) => setWashStrength(Number(event.target.value))}
-                  style={{ accentColor: "var(--accent)" }}
-                />
-                <span style={{ minWidth: "3ch", textAlign: "end", fontFamily: "var(--font-mono)" }}>
-                  {washStrength}%
-                </span>
-              </label>
             }
           />
         )}

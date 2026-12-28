@@ -45,7 +45,6 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 ## Général {#general}
 
 - **Ouvrir à la connexion** démarre votre second quand vous ouvrez une session sur l’ordinateur où il vit.
-- **Afficher dans le Dock**, sur un Mac, masque l’icône du Dock quand il est désactivé, tandis que la fenêtre reste.
 - **M’avertir quand mon second a besoin de moi** envoie une notification discrète pour les décisions et les rapports pendant que la fenêtre est à l’arrière-plan.
   Il ne concerne que vos ordinateurs : les téléphones et les tablettes suivent leurs propres réglages de notifications.
   Les notes d’HeyGM lui-même, comme les nouveautés après une mise à jour, n’envoient de notification sur aucun appareil à leur arrivée ; une réponse à ce que vous écrivez sous l’une d’elles en envoie une.
@@ -108,8 +107,6 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Grouper l’animation de l’équipage** place l’équipage dans l’animation **Par ordinateur**, le réglage par défaut, **Par projet**, les équipiers de chaque projet ensemble quel que soit l’ordinateur qui les exécute, ou **Sans groupes**, tous les équipiers autour de votre second.
   Il ne vaut que pour cet ordinateur, et vos autres ordinateurs et téléphones gardent leur propre choix.
   Il apparaît dès que vous avez au moins deux projets ou un deuxième ordinateur qui exécute du travail, et la recherche de commandes et votre second peuvent aussi le changer.
-- **Voile de la fenêtre**, sur un Mac, règle la part de la couleur du thème qui recouvre l’arrière-plan flouté.
-  40 % est la valeur par défaut, qui garde le texte lisible sur un bureau clair.
 - **Thème** est **Sombre**, **Clair** ou l’un de treize thèmes sous le nom que leur a donné leur auteur, comme **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
   La ligne en montre quelques-uns ; appuyez sur **Afficher les 15 thèmes** pour voir les autres.
   Votre choix recolore aussitôt la fenêtre, ses cartes et ses panneaux, et les touches fléchées passent d’un choix à l’autre.

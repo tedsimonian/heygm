@@ -1,10 +1,9 @@
 import { join } from "node:path";
-import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
 import { app, BrowserWindow } from "electron";
-import { hostDesktop, hostPlatform } from "../core/platform";
+import { hostDesktop } from "../core/platform";
 import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
 import type { FrameMountRegistry } from "./frames/frameMounts";
@@ -21,7 +20,6 @@ import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
 import { showWhenReady } from "./showWhenReady";
 import { followWindowState } from "./windowControls";
-import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
 import { followWindowSize } from "./windowSize";
 import {
   appWindows,
@@ -32,7 +30,7 @@ import {
 } from "./windows";
 
 /**
- * The app's main window (docs/translucent-window.md, docs/keyboard.md): how
+ * The app's main window (docs/keyboard.md): how
  * each one is made, and what follows it once the first mate started - the app
  * menu, What's New and Check for Updates, the window in front, and the window
  * again where closing it kept Firstmate working. `startApp` (./app.ts) opens
@@ -42,6 +40,9 @@ import {
 // This desktop's conventions (design skill readme, "Linux desktop
 // conventions"): a Mac keeps its inset window buttons, menu and Dock.
 const desktop = hostDesktop();
+
+/** The window's color until its page paints. */
+const WINDOW_VOID = "#05070d";
 
 /** What every main window of one start is made with (`startApp`). */
 export type MainWindowStart = {
@@ -73,26 +74,16 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
     pageArguments,
     keyReminders,
   } = start;
-  const windowMaterial = mainWindowMaterial({
-    platform: hostPlatform(),
-    hidden: hideWindow,
-  });
-  const { additionalArguments, ...material } = windowMaterialOptions(windowMaterial);
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
     minWidth: SMALLEST_WINDOW.width,
     minHeight: SMALLEST_WINDOW.height,
-    // A shown macOS window is the system material under the renderer's tint
-    // (docs/translucent-window.md); every other window is the opaque void.
-    ...material,
+    backgroundColor: WINDOW_VOID,
     show: false,
-    // A Mac's window buttons sit inset in the top bar's left, on its line;
-    // on any other desktop the window has no system frame or menu bar, and
-    // the top bar draws its own buttons at its right (./windowControls.ts).
-    ...(desktop.windowControls === "system"
-      ? { titleBarStyle: "hiddenInset" as const, trafficLightPosition: MAC_WINDOW_BUTTONS }
-      : { frame: false }),
+    // No system frame or buttons on any desktop: the top bar draws the
+    // window's buttons at its right (./windowControls.ts).
+    frame: false,
     webPreferences: {
       preload: join(mainDir, "../preload/index.cjs"),
       // Empty share data spends activation locally, then fails validation
@@ -100,9 +91,8 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
       // Enable it only for the app's own windows, this and the card overlay,
       // never task browsers or the media probe.
       enableBlinkFeatures: "WebShare",
-      // The page learns the material from its preload's argv, before its
-      // first paint (src/shared/windowMaterial.ts), and the rest the same way.
-      additionalArguments: [...additionalArguments, ...pageArguments()],
+      // The page learns its desktop and language from its preload's argv, before its first paint.
+      additionalArguments: pageArguments(),
       ...REQUIRED_WEB_PREFERENCES,
       devTools: !isRelease,
     },
@@ -111,7 +101,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
   launchMarks.mark("windowCreated");
   followRendererRecovery(win.webContents);
   followWindowSize(win, shell.preferences);
-  if (desktop.windowControls === "app") followWindowState(win);
+  followWindowState(win);
   followPresence(win);
   followWindowMenu(win);
   const { panel: panelCommand, ...pageCommands } = shellCommands(win);
@@ -181,23 +171,22 @@ export function openMainWindow(start: MainWindowStart): {
     if (focused && isOverlayWindow(focused)) return undefined;
     return focused ?? frontWindows()[0];
   };
-  const rebuildMenu =
-    desktop.windowControls === "system"
-      ? installAppMenu(
-          shell.keymap,
-          {
-            size: shell.size,
-            shell: (command) => {
-              const target = focusedWindow();
-              if (target) shellCommands(target)[command]();
-            },
-            resetAllKeys: () => resetAllKeysAfterAsking(shell.keymap, focusedWindow()),
-            whatsNew: () => notesShown,
-            checksUpdates: () => updatesChecked,
+  const rebuildMenu = desktop.menuBar
+    ? installAppMenu(
+        shell.keymap,
+        {
+          size: shell.size,
+          shell: (command) => {
+            const target = focusedWindow();
+            if (target) shellCommands(target)[command]();
           },
-          isRelease,
-        )
-      : () => {};
+          resetAllKeys: () => resetAllKeysAfterAsking(shell.keymap, focusedWindow()),
+          whatsNew: () => notesShown,
+          checksUpdates: () => updatesChecked,
+        },
+        isRelease,
+      )
+    : () => {};
   // The Help menu's What's New is greyed out until a release note was
   // shown (docs/release-notes.md "Reading a note again"): read now, then
   // followed through the push that says a new one was shown.

@@ -288,6 +288,7 @@
   border: 0;
   border-radius: var(--radius-s);
   background: none;
+  color: inherit; /* a system paints its own otherwise */
   vertical-align: middle;
   cursor: pointer;
 }
