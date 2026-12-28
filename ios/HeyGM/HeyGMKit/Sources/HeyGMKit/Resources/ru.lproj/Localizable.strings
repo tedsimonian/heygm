@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "Создал изображение";
 "activityMadePicture" = "Создал изображение: %1$@";
 "activityPanelLinesLabel" = "Строки активности";
+"activityPanelNothing" = "Здесь пока пусто.";
 "activitySearchedWebWith" = "Искал в интернете с помощью %2$@: «%1$@»";
 "attachCancelled" = "Отменено: %1$@";
 "automationDaysEveryDay" = "Каждый день";

@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "صنع صورة";
 "activityMadePicture" = "صنع صورة: %1$@";
 "activityPanelLinesLabel" = "أسطر النشاط";
+"activityPanelNothing" = "لا شيء هنا بعد.";
 "activitySearchedWebWith" = "بحث في الويب باستخدام %2$@ عن \"%1$@\"";
 "attachCancelled" = "أُلغي %1$@";
 "automationDaysEveryDay" = "كل يوم";

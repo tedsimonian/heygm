@@ -447,6 +447,7 @@
     <string name="activityMadeAPicture">画像を作成</string>
     <string name="activityMadePicture">画像を作成：%1$s</string>
     <string name="activityPanelLinesLabel">アクティビティの行</string>
+    <string name="activityPanelNothing">まだ何もありません。</string>
     <string name="activitySearchedWebWith">%2$s でウェブを検索：「%1$s」</string>
     <string name="attachCancelled">%1$s を取り消しました</string>
     <string name="automationDaysEveryDay">毎日</string>

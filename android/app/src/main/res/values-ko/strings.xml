@@ -447,6 +447,7 @@
     <string name="activityMadeAPicture">그림을 만듦</string>
     <string name="activityMadePicture">그림을 만듦: %1$s</string>
     <string name="activityPanelLinesLabel">활동 줄</string>
+    <string name="activityPanelNothing">아직 아무것도 없습니다.</string>
     <string name="activitySearchedWebWith">%2$s(으)로 웹에서 \"%1$s\" 검색</string>
     <string name="attachCancelled">%1$s 취소됨</string>
     <string name="automationDaysEveryDay">매일</string>

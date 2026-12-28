@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "Vytvořil obrázek";
 "activityMadePicture" = "Vytvořil obrázek: %1$@";
 "activityPanelLinesLabel" = "Řádky aktivity";
+"activityPanelNothing" = "Zatím tu nic není.";
 "activitySearchedWebWith" = "Hledal na webu „%1$@“ pomocí služby %2$@";
 "attachCancelled" = "Zrušeno: %1$@";
 "automationDaysEveryDay" = "Každý den";

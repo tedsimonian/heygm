@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "Đã tạo hình ảnh";
 "activityMadePicture" = "Đã tạo hình ảnh: %1$@";
 "activityPanelLinesLabel" = "Các dòng hoạt động";
+"activityPanelNothing" = "Chưa có gì ở đây.";
 "activitySearchedWebWith" = "Đã tìm trên web bằng %2$@: \"%1$@\"";
 "attachCancelled" = "Đã hủy %1$@";
 "automationDaysEveryDay" = "Hằng ngày";

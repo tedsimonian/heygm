@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "그림을 만듦";
 "activityMadePicture" = "그림을 만듦: %1$@";
 "activityPanelLinesLabel" = "활동 줄";
+"activityPanelNothing" = "아직 아무것도 없습니다.";
 "activitySearchedWebWith" = "%2$@(으)로 웹에서 \"%1$@\" 검색";
 "attachCancelled" = "%1$@ 취소됨";
 "automationDaysEveryDay" = "매일";

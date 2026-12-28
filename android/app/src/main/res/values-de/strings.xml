@@ -455,6 +455,7 @@
     <string name="activityMadeAPicture">Bild erstellt</string>
     <string name="activityMadePicture">Bild erstellt: %1$s</string>
     <string name="activityPanelLinesLabel">Aktivitätszeilen</string>
+    <string name="activityPanelNothing">Hier ist noch nichts.</string>
     <string name="activitySearchedWebWith">Mit %2$s im Web nach „%1$s“ gesucht</string>
     <string name="attachCancelled">%1$s abgebrochen</string>
     <string name="automationDaysEveryDay">Jeden Tag</string>

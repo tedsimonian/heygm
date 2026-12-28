@@ -471,6 +471,7 @@
     <string name="activityMadeAPicture">Vytvořil obrázek</string>
     <string name="activityMadePicture">Vytvořil obrázek: %1$s</string>
     <string name="activityPanelLinesLabel">Řádky aktivity</string>
+    <string name="activityPanelNothing">Zatím tu nic není.</string>
     <string name="activitySearchedWebWith">Hledal na webu „%1$s“ pomocí služby %2$s</string>
     <string name="attachCancelled">Zrušeno: %1$s</string>
     <string name="automationDaysEveryDay">Každý den</string>

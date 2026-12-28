@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "生成了圖片";
 "activityMadePicture" = "生成了圖片：%1$@";
 "activityPanelLinesLabel" = "動態項目";
+"activityPanelNothing" = "這裡還沒有內容。";
 "activitySearchedWebWith" = "用 %2$@ 在網路上搜尋了「%1$@」";
 "attachCancelled" = "已取消 %1$@";
 "automationDaysEveryDay" = "每天";

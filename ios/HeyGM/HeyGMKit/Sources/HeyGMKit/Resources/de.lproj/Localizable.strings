@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "Bild erstellt";
 "activityMadePicture" = "Bild erstellt: %1$@";
 "activityPanelLinesLabel" = "Aktivitätszeilen";
+"activityPanelNothing" = "Hier ist noch nichts.";
 "activitySearchedWebWith" = "Mit %2$@ im Web nach „%1$@“ gesucht";
 "attachCancelled" = "%1$@ abgebrochen";
 "automationDaysEveryDay" = "Jeden Tag";

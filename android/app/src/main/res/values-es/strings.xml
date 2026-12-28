@@ -463,6 +463,7 @@
     <string name="activityMadeAPicture">Creó una imagen</string>
     <string name="activityMadePicture">Creó una imagen: %1$s</string>
     <string name="activityPanelLinesLabel">Líneas de actividad</string>
+    <string name="activityPanelNothing">Todavía no hay nada aquí.</string>
     <string name="activitySearchedWebWith">Buscó en la web con %2$s: \"%1$s\"</string>
     <string name="attachCancelled">Se canceló %1$s</string>
     <string name="automationDaysEveryDay">Todos los días</string>

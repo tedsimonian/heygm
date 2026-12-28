@@ -447,6 +447,7 @@
     <string name="activityMadeAPicture">生成了图片</string>
     <string name="activityMadePicture">生成了图片：%1$s</string>
     <string name="activityPanelLinesLabel">动态条目</string>
+    <string name="activityPanelNothing">这里还没有内容。</string>
     <string name="activitySearchedWebWith">用 %2$s 在网上搜索了“%1$s”</string>
     <string name="attachCancelled">已取消 %1$s</string>
     <string name="automationDaysEveryDay">每天</string>

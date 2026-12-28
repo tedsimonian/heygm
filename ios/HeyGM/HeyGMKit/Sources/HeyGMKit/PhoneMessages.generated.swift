@@ -433,6 +433,7 @@ public enum PhoneMessages {
     public static func `activityMadeAPicture`() -> String { PhoneWords.format("activityMadeAPicture", []) }
     public static func `activityMadePicture`(`path`: String) -> String { PhoneWords.format("activityMadePicture", [`path`]) }
     public static func `activityPanelLinesLabel`() -> String { PhoneWords.format("activityPanelLinesLabel", []) }
+    public static func `activityPanelNothing`() -> String { PhoneWords.format("activityPanelNothing", []) }
     public static func `activitySearchedWebWith`(`query`: String, `source`: String) -> String { PhoneWords.format("activitySearchedWebWith", [`query`, `source`]) }
     public static func `attachCancelled`(`name`: String) -> String { PhoneWords.format("attachCancelled", [`name`]) }
     public static func `automationDaysEveryDay`() -> String { PhoneWords.format("automationDaysEveryDay", []) }
@@ -11944,6 +11945,7 @@ extension PhoneWords {
         "activityMadeAPicture": [],
         "activityMadePicture": ["path"],
         "activityPanelLinesLabel": [],
+        "activityPanelNothing": [],
         "activitySearchedWebWith": ["query", "source"],
         "attachCancelled": ["name"],
         "automationDaysEveryDay": [],

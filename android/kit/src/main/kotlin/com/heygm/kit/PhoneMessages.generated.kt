@@ -433,6 +433,7 @@ object PhoneMessages {
     fun `activityMadeAPicture`(): String = PhoneWords.format("activityMadeAPicture", listOf())
     fun `activityMadePicture`(`path`: String): String = PhoneWords.format("activityMadePicture", listOf(`path`))
     fun `activityPanelLinesLabel`(): String = PhoneWords.format("activityPanelLinesLabel", listOf())
+    fun `activityPanelNothing`(): String = PhoneWords.format("activityPanelNothing", listOf())
     fun `activitySearchedWebWith`(`query`: String, `source`: String): String = PhoneWords.format("activitySearchedWebWith", listOf(`query`, `source`))
     fun `attachCancelled`(`name`: String): String = PhoneWords.format("attachCancelled", listOf(`name`))
     fun `automationDaysEveryDay`(): String = PhoneWords.format("automationDaysEveryDay", listOf())

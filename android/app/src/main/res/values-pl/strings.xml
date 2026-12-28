@@ -471,6 +471,7 @@
     <string name="activityMadeAPicture">Utworzono obraz</string>
     <string name="activityMadePicture">Utworzono obraz: %1$s</string>
     <string name="activityPanelLinesLabel">Wiersze aktywności</string>
+    <string name="activityPanelNothing">Jeszcze nic tu nie ma.</string>
     <string name="activitySearchedWebWith">Wyszukano w sieci przez %2$s: „%1$s”</string>
     <string name="attachCancelled">Anulowano: %1$s</string>
     <string name="automationDaysEveryDay">Codziennie</string>

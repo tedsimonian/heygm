@@ -455,6 +455,7 @@
     <string name="activityMadeAPicture">Made a picture</string>
     <string name="activityMadePicture">Made a picture: %1$s</string>
     <string name="activityPanelLinesLabel">Activity lines</string>
+    <string name="activityPanelNothing">Nothing here yet.</string>
     <string name="activitySearchedWebWith">Searched the web with %2$s for \"%1$s\"</string>
     <string name="attachCancelled">Cancelled %1$s</string>
     <string name="automationDaysEveryDay">Every day</string>

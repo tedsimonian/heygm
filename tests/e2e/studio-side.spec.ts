@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { emoteMark } from "../../src/core/orchestrator/emoteMarks";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
@@ -157,7 +158,8 @@ test("the GM says in a few words what it does, and the words open the chat", asy
   test.setTimeout(120_000);
   const { page, close } = await open({ question: false, problem: false }, () => (request) => {
     if (!request.isFirstmate) return { held: true };
-    return { text: ANSWER, afterMs: 4_000 };
+    // The mark counts as the answer, so the app does not ask the GM a second time.
+    return { text: `${ANSWER}\n${emoteMark("salute")}`, afterMs: 4_000 };
   });
   try {
     await talk(page).click();

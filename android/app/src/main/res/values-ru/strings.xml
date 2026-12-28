@@ -471,6 +471,7 @@
     <string name="activityMadeAPicture">Создал изображение</string>
     <string name="activityMadePicture">Создал изображение: %1$s</string>
     <string name="activityPanelLinesLabel">Строки активности</string>
+    <string name="activityPanelNothing">Здесь пока пусто.</string>
     <string name="activitySearchedWebWith">Искал в интернете с помощью %2$s: «%1$s»</string>
     <string name="attachCancelled">Отменено: %1$s</string>
     <string name="automationDaysEveryDay">Каждый день</string>

@@ -487,6 +487,7 @@
     <string name="activityMadeAPicture">صنع صورة</string>
     <string name="activityMadePicture">صنع صورة: %1$s</string>
     <string name="activityPanelLinesLabel">أسطر النشاط</string>
+    <string name="activityPanelNothing">لا شيء هنا بعد.</string>
     <string name="activitySearchedWebWith">بحث في الويب باستخدام %2$s عن \"%1$s\"</string>
     <string name="attachCancelled">أُلغي %1$s</string>
     <string name="automationDaysEveryDay">كل يوم</string>

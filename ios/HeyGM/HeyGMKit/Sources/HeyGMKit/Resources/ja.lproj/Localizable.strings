@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "画像を作成";
 "activityMadePicture" = "画像を作成：%1$@";
 "activityPanelLinesLabel" = "アクティビティの行";
+"activityPanelNothing" = "まだ何もありません。";
 "activitySearchedWebWith" = "%2$@ でウェブを検索：「%1$@」";
 "attachCancelled" = "%1$@ を取り消しました";
 "automationDaysEveryDay" = "毎日";

@@ -420,6 +420,7 @@
 "activityMadeAPicture" = "Creó una imagen";
 "activityMadePicture" = "Creó una imagen: %1$@";
 "activityPanelLinesLabel" = "Líneas de actividad";
+"activityPanelNothing" = "Todavía no hay nada aquí.";
 "activitySearchedWebWith" = "Buscó en la web con %2$@: \"%1$@\"";
 "attachCancelled" = "Se canceló %1$@";
 "automationDaysEveryDay" = "Todos los días";
