@@ -24,6 +24,7 @@ import {
 
 const TO_MESSAGE = "focus.main-message";
 const NEW_KEY: KeyBinding = { key: "F9" };
+const NEW_KEY_DRAWN = bindingLabel(NEW_KEY, THIS_DESKTOP.keys);
 
 /** The hint drawn over the empty message box, with its keys. */
 const drawnHint = (page: Page) => page.locator("[data-composer-hint]").first();
@@ -75,9 +76,7 @@ test("the message box draws its keys, and they follow a changed talk key and a c
       await startRecording(page, TO_MESSAGE);
       await pressWindowKey(app, NEW_KEY.key);
       await endRecording(app, page, "Enter");
-      await expect(keyboard.keys(TO_MESSAGE).locator("kbd")).toHaveText([
-        bindingLabel(NEW_KEY, THIS_DESKTOP.keys),
-      ]);
+      await expect(keyboard.keys(TO_MESSAGE).locator("kbd")).toHaveText([NEW_KEY_DRAWN]);
     });
 
     await test.step("the new key goes to the message box, whose hint draws right Shift", async () => {
@@ -101,9 +100,7 @@ test("the message box draws its keys, and they follow a changed talk key and a c
     await test.step("away from the message box, its hint draws the new shortcut", async () => {
       await pressWindowKey(app, "Escape");
       await expect(prompt).not.toBeFocused();
-      await expect
-        .poll(() => drawnKeys(drawnHint(page)))
-        .toEqual([bindingLabel(NEW_KEY, THIS_DESKTOP.keys)]);
+      await expect.poll(() => drawnKeys(drawnHint(page))).toEqual([NEW_KEY_DRAWN]);
       await pressWindowKey(app, NEW_KEY.key);
       await expect(prompt).toBeFocused();
     });
