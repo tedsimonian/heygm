@@ -94,6 +94,20 @@ describe("runbooks over existing prompt and skill doors", () => {
     writeFileSync(path, JSON.stringify({ ...manifest, id: "unplaced" }));
     expect(() => new Runbooks(extra, fixture().settings)).toThrow("built-in runbook order");
   });
+  // Intent: a game skill is taken out whole and never forgotten. Rule: every folder under Game craft's
+  // skills holds a SKILL.md, and the GM's guide names it, because the GM opens only skills it is told of.
+  it("holds no game skill that is half removed or that the GM's guide never names", () => {
+    const craft = join(root, "game-craft");
+    const guide = readFileSync(join(craft, "guide.md"), "utf8");
+    const skills = readdirSync(join(craft, "skills"));
+    // `.heygm/game-map.json` is a game's own file, so it does not count as naming the game-map skill.
+    const named = (skill: string) =>
+      new RegExp(`(?<![\\w/-])${skill}(?![\\w-]|\\.json)`).test(guide);
+    expect(skills.filter((skill) => !existsSync(join(craft, "skills", skill, "SKILL.md")))).toEqual(
+      [],
+    );
+    expect(skills.filter((skill) => !named(skill))).toEqual([]);
+  });
   it("views a fresh read-only temporary copy without changing the real bundle or switches", () => {
     const { books, settings } = fixture();
     const states = settings.getRunbookStates();
