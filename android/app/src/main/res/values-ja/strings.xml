@@ -3545,7 +3545,7 @@
     <string name="gameReadyLooking">探しています...</string>
     <string name="gameReadyMissing">いつもの場所には見つかりませんでした。別の場所にあるかもしれません。</string>
     <string name="gameReadyNeeds">%1$s には %2$s が必要なので、%2$s を探します。</string>
-    <string name="gameReadyOther">このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。</string>
+    <string name="gameReadyOther">このエンジンのガイドはまだないので、進めながらより多く確認します。物語、アート、音の計画はどのエンジンでも使えます。</string>
     <string name="gameReadyStuck">うまくいかないので助けて</string>
     <string name="gameReadyTeach">インストール方法を見る</string>
     <string name="gameReadyTitle">%1$s はコンピューターにありますか？</string>

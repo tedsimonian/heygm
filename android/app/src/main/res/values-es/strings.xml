@@ -3765,7 +3765,7 @@
     <string name="gameReadyLooking">Buscándolo...</string>
     <string name="gameReadyMissing">No lo he encontrado en los lugares habituales. Puede que esté en otro sitio.</string>
     <string name="gameReadyNeeds">%1$s necesita %2$s, así que busco %2$s.</string>
-    <string name="gameReadyOther">Aún no tengo una guía para este motor. Primero leeré su manual y haré una prueba pequeña. Tus planes de historia, arte y sonido sirven con cualquier motor.</string>
+    <string name="gameReadyOther">Aún no tengo una guía para este motor, así que comprobaré más cosas sobre la marcha. Tus planes de historia, arte y sonido sirven con cualquier motor.</string>
     <string name="gameReadyStuck">Estoy atascado, ayúdame</string>
     <string name="gameReadyTeach">Enséñame a instalarlo</string>
     <string name="gameReadyTitle">¿Está %1$s en tu ordenador?</string>

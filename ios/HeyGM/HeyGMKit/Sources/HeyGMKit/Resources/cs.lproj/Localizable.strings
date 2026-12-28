@@ -3212,7 +3212,7 @@
 "gameReadyLooking" = "Hledám ho...";
 "gameReadyMissing" = "Na obvyklých místech není. Může být jinde.";
 "gameReadyNeeds" = "%1$@ potřebuje %2$@, proto hledám %2$@.";
-"gameReadyOther" = "Pro tento engine zatím nemám návod. Nejdřív si přečtu jeho příručku a udělám maličký test. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.";
+"gameReadyOther" = "Pro tento engine zatím nemám návod, takže budu průběžně víc kontrolovat. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.";
 "gameReadyStuck" = "Nejde mi to, pomoz mi";
 "gameReadyTeach" = "Ukázat, jak ho nainstalovat";
 "gameReadyTitle" = "Je %1$@ ve vašem počítači?";

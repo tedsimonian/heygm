@@ -3212,7 +3212,7 @@
 "gameReadyLooking" = "Buscándolo...";
 "gameReadyMissing" = "No lo he encontrado en los lugares habituales. Puede que esté en otro sitio.";
 "gameReadyNeeds" = "%1$@ necesita %2$@, así que busco %2$@.";
-"gameReadyOther" = "Aún no tengo una guía para este motor. Primero leeré su manual y haré una prueba pequeña. Tus planes de historia, arte y sonido sirven con cualquier motor.";
+"gameReadyOther" = "Aún no tengo una guía para este motor, así que comprobaré más cosas sobre la marcha. Tus planes de historia, arte y sonido sirven con cualquier motor.";
 "gameReadyStuck" = "Estoy atascado, ayúdame";
 "gameReadyTeach" = "Enséñame a instalarlo";
 "gameReadyTitle" = "¿Está %1$@ en tu ordenador?";

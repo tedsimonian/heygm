@@ -3875,7 +3875,7 @@
     <string name="gameReadyLooking">Szukam go...</string>
     <string name="gameReadyMissing">Nie ma go w zwykłych miejscach. Może być gdzie indziej.</string>
     <string name="gameReadyNeeds">%1$s potrzebuje %2$s, więc szukam %2$s.</string>
-    <string name="gameReadyOther">Nie mam jeszcze poradnika do tego silnika. Najpierw przeczytam jego instrukcję i zrobię malutki test. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.</string>
+    <string name="gameReadyOther">Nie mam jeszcze poradnika do tego silnika, więc po drodze będę więcej sprawdzać. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.</string>
     <string name="gameReadyStuck">Nie idzie mi, pomóż</string>
     <string name="gameReadyTeach">Pokaż, jak go zainstalować</string>
     <string name="gameReadyTitle">Czy %1$s jest na twoim komputerze?</string>

@@ -3875,7 +3875,7 @@
     <string name="gameReadyLooking">Ищу его...</string>
     <string name="gameReadyMissing">В обычных местах его нет. Возможно, он лежит где-то ещё.</string>
     <string name="gameReadyNeeds">Для %1$s нужен %2$s, поэтому я ищу %2$s.</string>
-    <string name="gameReadyOther">Для этого движка у меня пока нет руководства. Сначала я прочитаю его документацию и сделаю крошечную пробу. Ваши планы сюжета, графики и звука подходят к любому движку.</string>
+    <string name="gameReadyOther">Для этого движка у меня пока нет руководства, поэтому по ходу дела я буду больше проверять. Ваши планы сюжета, графики и звука подходят к любому движку.</string>
     <string name="gameReadyStuck">Не получается, помоги</string>
     <string name="gameReadyTeach">Показать, как установить</string>
     <string name="gameReadyTitle">Есть ли %1$s на вашем компьютере?</string>

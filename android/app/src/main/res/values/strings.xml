@@ -3655,7 +3655,7 @@
     <string name="gameReadyLooking">Looking for it...</string>
     <string name="gameReadyMissing">I did not find it in the usual places. It may be somewhere else.</string>
     <string name="gameReadyNeeds">%1$s needs %2$s, so I look for %2$s.</string>
-    <string name="gameReadyOther">I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.</string>
+    <string name="gameReadyOther">I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.</string>
     <string name="gameReadyStuck">I am stuck, help me</string>
     <string name="gameReadyTeach">Show me how to install it</string>
     <string name="gameReadyTitle">Is %1$s on your computer?</string>

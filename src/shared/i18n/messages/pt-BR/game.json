@@ -395,7 +395,7 @@
   "gameReadyLooking": "Procurando...",
   "gameReadyMissing": "Não encontrei nos lugares de sempre. Pode estar em outro lugar.",
   "gameReadyNeeds": "{engine} precisa de {tool}, então procuro {tool}.",
-  "gameReadyOther": "Ainda não tenho um guia para este motor. Primeiro vou ler o manual dele e fazer um teste bem pequeno. Seus planos de história, arte e som funcionam com qualquer motor.",
+  "gameReadyOther": "Ainda não tenho um guia para este motor, então vou conferir mais coisas pelo caminho. Seus planos de história, arte e som funcionam com qualquer motor.",
   "gameReadyStuck": "Travei, me ajude",
   "gameReadyTeach": "Mostrar como instalar",
   "gameReadyTitle": "{engine} está no seu computador?",

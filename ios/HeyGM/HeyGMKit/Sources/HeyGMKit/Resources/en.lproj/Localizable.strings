@@ -3212,7 +3212,7 @@
 "gameReadyLooking" = "Looking for it...";
 "gameReadyMissing" = "I did not find it in the usual places. It may be somewhere else.";
 "gameReadyNeeds" = "%1$@ needs %2$@, so I look for %2$@.";
-"gameReadyOther" = "I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.";
+"gameReadyOther" = "I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.";
 "gameReadyStuck" = "I am stuck, help me";
 "gameReadyTeach" = "Show me how to install it";
 "gameReadyTitle" = "Is %1$@ on your computer?";

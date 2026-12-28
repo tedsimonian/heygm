@@ -3405,7 +3405,7 @@
   {"said":{"m":"gameReadyLooking"},"words":"Looking for it..."},
   {"said":{"m":"gameReadyMissing"},"words":"I did not find it in the usual places. It may be somewhere else."},
   {"said":{"m":"gameReadyNeeds","a":{"engine":"‹engine›","tool":"‹tool›"}},"words":"‹engine› needs ‹tool›, so I look for ‹tool›."},
-  {"said":{"m":"gameReadyOther"},"words":"I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine."},
+  {"said":{"m":"gameReadyOther"},"words":"I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine."},
   {"said":{"m":"gameReadyStuck"},"words":"I am stuck, help me"},
   {"said":{"m":"gameReadyTeach"},"words":"Show me how to install it"},
   {"said":{"m":"gameReadyTitle","a":{"engine":"‹engine›"}},"words":"Is ‹engine› on your computer?"},

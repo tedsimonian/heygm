@@ -126460,37 +126460,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameReadyOther() {
     switch (currentLanguage()) {
       case "ar":
-        return `ليس لدي دليل لهذا المحرك بعد. سأقرأ دليله وأجري اختبارًا صغيرًا أولًا. خطط القصة والرسوم والصوت تصلح مع أي محرك.`;
+        return `ليس لدي دليل لهذا المحرك بعد، لذلك سأتحقق أكثر أثناء العمل. خطط القصة والرسوم والصوت تصلح مع أي محرك.`;
       case "cs":
-        return `Pro tento engine zatím nemám návod. Nejdřív si přečtu jeho příručku a udělám maličký test. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.`;
+        return `Pro tento engine zatím nemám návod, takže budu průběžně víc kontrolovat. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.`;
       case "de":
-        return `Für diese Engine habe ich noch keine Anleitung. Ich lese zuerst ihr Handbuch und mache einen winzigen Test. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.`;
+        return `Für diese Engine habe ich noch keine Anleitung, deshalb prüfe ich unterwegs mehr. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.`;
       case "es":
-        return `Aún no tengo una guía para este motor. Primero leeré su manual y haré una prueba pequeña. Tus planes de historia, arte y sonido sirven con cualquier motor.`;
+        return `Aún no tengo una guía para este motor, así que comprobaré más cosas sobre la marcha. Tus planes de historia, arte y sonido sirven con cualquier motor.`;
       case "fr":
-        return `Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.`;
+        return `Je n’ai pas encore de guide pour ce moteur, alors je vérifierai davantage en cours de route. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.`;
       case "ja":
-        return `このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。`;
+        return `このエンジンのガイドはまだないので、進めながらより多く確認します。物語、アート、音の計画はどのエンジンでも使えます。`;
       case "ko":
-        return `이 엔진의 안내서는 아직 없어요. 먼저 설명서를 읽고 아주 작은 테스트를 해 볼게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.`;
+        return `이 엔진의 안내서는 아직 없어서, 진행하면서 더 많이 확인할게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.`;
       case "pl":
-        return `Nie mam jeszcze poradnika do tego silnika. Najpierw przeczytam jego instrukcję i zrobię malutki test. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.`;
+        return `Nie mam jeszcze poradnika do tego silnika, więc po drodze będę więcej sprawdzać. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.`;
       case "pt-BR":
-        return `Ainda não tenho um guia para este motor. Primeiro vou ler o manual dele e fazer um teste bem pequeno. Seus planos de história, arte e som funcionam com qualquer motor.`;
+        return `Ainda não tenho um guia para este motor, então vou conferir mais coisas pelo caminho. Seus planos de história, arte e som funcionam com qualquer motor.`;
       case "ru":
-        return `Для этого движка у меня пока нет руководства. Сначала я прочитаю его документацию и сделаю крошечную пробу. Ваши планы сюжета, графики и звука подходят к любому движку.`;
+        return `Для этого движка у меня пока нет руководства, поэтому по ходу дела я буду больше проверять. Ваши планы сюжета, графики и звука подходят к любому движку.`;
       case "vi":
-        return `Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.`;
+        return `Tôi chưa có hướng dẫn cho engine này, nên tôi sẽ kiểm tra kỹ hơn trong lúc làm. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.`;
       case "zh-Hans":
-        return `我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。`;
+        return `我还没有这个引擎的指南，所以过程中我会多做检查。你的剧情、美术和声音计划适用于任何引擎。`;
       case "zh-Hant":
-        return `我還沒有這個引擎的指南。我會先讀它的手冊，再做一個很小的測試。你的劇情、美術和聲音計畫適用於任何引擎。`;
+        return `我還沒有這個引擎的指南，所以過程中我會多做檢查。你的劇情、美術和聲音計畫適用於任何引擎。`;
       case "en-XA":
-        return `[Î ĥáṽé ñö ĝûîðé ƒöŕ ţĥîš éñĝîñé ýéţ. Î ŵîļļ ŕéáð îţš ɱáñûáļ áñð ţŕý á ţîñý ţéšţ ƒîŕšţ. Ýöûŕ šţöŕý, áŕţ áñð šöûñð þļáñš ŵöŕķ ŵîţĥ áñý éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Î ĥáṽé ñö ĝûîðé ƒöŕ ţĥîš éñĝîñé ýéţ, šö Î ŵîļļ çĥéçķ ɱöŕé áš Î ĝö. Ýöûŕ šţöŕý, áŕţ áñð šöûñð þļáñš ŵöŕķ ŵîţĥ áñý éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.‬`;
+        return `‮I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.‬`;
     }
-    return `I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.`;
+    return `I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.`;
   }
   function gameReadyStuck() {
     switch (currentLanguage()) {
