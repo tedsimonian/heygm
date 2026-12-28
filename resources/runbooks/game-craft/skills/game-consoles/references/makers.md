@@ -13,10 +13,12 @@ Read from public pages on 26 December 2026. Makers change their rules, so open t
   3. Join Partner Center and pass its identity checks.
   4. Apply to ID@Xbox and tell them about the game.
   5. Sign the agreements. They usually come in 20 minutes, at most 10 business days.
+- **Before spending money:** the forms ask for a legally registered business name and a business number, such as a tax ID. The page does not say if one person without a company can join, so the person asks Microsoft first.
 - **No idea check since 2 December 2026.** Xbox [dropped it](https://news.xbox.com/en-us/2026/12/02/making-easier-build-and-ship-games-xbox/), which saves up to 14 business days. Older guides still tell people to wait for it.
 - **Test console:** an ID@Xbox member can turn an [ordinary shop-bought Xbox into a test console](https://docs.xbox.com/home/setup-install/retail-console-dev-kits). It needs the private tools (GDKX), not the public ones, and can do less than a real dev kit. The page does not say how to turn it back, so do not use the family's only Xbox.
 - **Cost:** we found no sign-up fee on these pages. The console is the person's to buy.
 - **The check:** the [guide](https://docs.xbox.com/publishing/game-publishing/concepts/certification/certification-guide) says 4 business days for a new digital game and 2 for an update. There are [24 rules](https://developer.microsoft.com/games/articles/2026/12/simplifying-xbox-requirements/), fewer than the 40 before. The rules are public.
+- A game must behave the same on Series X and Series S, so test on both before sending it in.
 - **Try it with players first:** Playtest shares a private build with up to 10,000 players, without the check.
 
 ## PlayStation
