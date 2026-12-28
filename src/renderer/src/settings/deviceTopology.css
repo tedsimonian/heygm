@@ -81,10 +81,6 @@
   block-size: 100%;
   pointer-events: none;
 }
-.fm-topology-edges ellipse {
-  stroke: var(--line-1);
-  fill: none;
-}
 .fm-topology-edge {
   stroke: var(--fg-3);
   stroke-width: 1.25;

@@ -15,6 +15,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. Our own checks for pull requests are new: `docs/contributions.md`.
 - **Releases.** Our own (`docs/releases.md`): a change file in each pull request, beta versions, and installers and updates from this project's GitHub. It is off until the maintainer turns it on. The original published to its own servers.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
+- **Words and links.** The agents that work for the GM are called helpers wherever a person reads about them. Settings, Community shows our GitHub page; its Discord and X rows are kept in the code and appear once `src/shared/releaseTracking.ts` has an address for them.
 - **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft. Ten of them also hold rules from our own record of an 18-week game.
 - **Game notebook.** Added a notebook for each game, kept in the game's own folder. Helpers read the newest version, and a change is told only to those at work on that part (`docs/game-notebook.md`).
@@ -33,7 +34,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## Not changed yet
 
 - The pictures in `docs-site/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
-- The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "crew" and "you".
+- The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "helper" and "you", in every language.
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
 ## Tests that still fail

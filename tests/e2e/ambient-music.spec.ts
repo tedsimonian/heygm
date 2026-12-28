@@ -54,19 +54,25 @@ const sound = (page: Page) => page.locator("[data-ambient-control] > button");
 const appearance = (page: Page) =>
   page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true });
 
-// INF-6406: the sound button shows on the main screen while the music is
-// off, and it, ⌥⌘P (Ctrl+Alt+P elsewhere, INF-5053) and Settings' switch are
+// INF-6406: the sound button joins the main screen's bar once its music has
+// played in this window, and stays there to turn it on again. It, ⌥⌘P (Ctrl+Alt+P elsewhere, INF-5053) and Settings' switch are
 // one on/off, which survives closing and reopening the app.
-test("the sound button shows while off and turns the music on and off with Settings' switch", async () => {
+test("the sound button shows once its music has played and turns it on and off with Settings' switch", async () => {
   let launched = await launchApp({ withMockProvider: true });
   const { userDataDir, homeDir } = launched;
   try {
     const { app, page } = launched;
     await expect.poll(() => player(page)).toBe("off");
+    await expect(settings(page)).toBeVisible();
+    await expect(sound(page)).toHaveCount(0);
+    await pressWindowKey(app, "P", ["alt", "meta"]);
+    await expect.poll(() => player(page)).toBe("playing");
+    await expect(sound(page)).toHaveAccessibleName(m.shellAmbientStop());
+    await sound(page).click();
+    await expect.poll(() => player(page)).toBe("off");
     await expect(sound(page)).toHaveAccessibleName(m.shellAmbientPlay());
     await sound(page).click();
     await expect.poll(() => player(page)).toBe("playing");
-    await expect(sound(page)).toHaveAccessibleName(m.shellAmbientStop());
 
     await settings(page).click();
     await appearance(page).click();
@@ -84,6 +90,8 @@ test("the sound button shows while off and turns the music on and off with Setti
     await pressKey(appearance(page), "Escape");
     await focusOn(settings(page), { focusVisible: true });
     await pressKey(settings(page), "Shift+Tab");
+    // Find stands between Settings and the sound button.
+    await pressKey(page.locator(":focus"), "Shift+Tab");
     await expect(sound(page)).toBeFocused();
     await pressKey(sound(page), "Enter");
     await expect.poll(() => player(page)).toBe("off");
@@ -93,6 +101,11 @@ test("the sound button shows while off and turns the music on and off with Setti
 
     launched = await launchApp({ withMockProvider: true, userDataDir, homeDir });
     const reopened = launched.page;
+    await expect.poll(() => player(reopened)).toBe("off");
+    await expect(sound(reopened)).toHaveCount(0);
+    await pressWindowKey(launched.app, "P", ["alt", "meta"]);
+    await expect.poll(() => player(reopened)).toBe("playing");
+    await pressKey(sound(reopened), "Space");
     await expect.poll(() => player(reopened)).toBe("off");
     await pressKey(sound(reopened), "Space");
     await expect.poll(() => player(reopened)).toBe("playing");
@@ -115,8 +128,8 @@ test("the sound button shows while off and turns the music on and off with Setti
 test("the first mate plays ambient music the sound button turned off", async () => {
   const launched = await launchApp({ withMockProvider: true });
   try {
-    const { page, userDataDir } = launched;
-    await sound(page).click();
+    const { app, page, userDataDir } = launched;
+    await pressWindowKey(app, "P", ["alt", "meta"]);
     await expect.poll(() => player(page)).toBe("playing");
     await sound(page).click();
     await expect.poll(() => player(page)).toBe("off");
@@ -166,6 +179,8 @@ test("the toolbar volume track shares its value with Settings", async () => {
     await expect(sound(page)).toBeFocused();
     await expect(closedTrack).toHaveCount(1);
     await pressKey(sound(page), "Tab");
+    // Find stands between the sound button and Settings.
+    await pressKey(page.locator(":focus"), "Tab");
     await expect(settings(page)).toBeFocused();
 
     await sound(page).hover();

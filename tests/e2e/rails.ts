@@ -650,6 +650,14 @@ export async function openRecordMore(page: Page): Promise<void> {
   await expect(more).toHaveAttribute("open", "");
 }
 
+/** Opens the record's Details, where its model, cost, checks and number wait until asked for. */
+export async function openRecordDetails(page: Page): Promise<void> {
+  const details = recordCard(page).locator("[data-record-strip]");
+  if ((await details.getAttribute("open")) === null)
+    await details.locator("> summary").evaluate((el) => (el as HTMLElement).click());
+  await expect(details).toHaveAttribute("open", "");
+}
+
 /**
  * One shared task fact (FI3-565 piece 2) on a surface that shows a task -
  * the crew summary or the task record - by its identity, never its label.

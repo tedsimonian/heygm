@@ -228,6 +228,19 @@ export const talkChannels = {
     request: z.tuple([z.string().min(1).max(64)]),
     response: z.object({ ok: z.boolean(), text: z.string().min(1) }),
   },
+  // Leave a finished task's saved changes out of the project: the person's
+  // answer to "Not in your game yet" (docs/task-record.md, "Work that is not
+  // in the game"). The saved copy stays. A refusal is text and writes nothing.
+  "inf:task:leave-out": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: z.discriminatedUnion("ok", [
+      okSchema,
+      z.object({ ok: z.literal(false), text: z.string().min(1) }),
+    ]),
+  },
   // Pin a task to the top of Tasks, or unpin it (INF-3127): the Tasks
   // panel's row button, the task board's tile menu and the task record, on
   // the captain's click or key. A fact on the task's own record, whatever

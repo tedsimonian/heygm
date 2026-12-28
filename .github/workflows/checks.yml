@@ -54,6 +54,22 @@ jobs:
       - uses: ./.github/actions/browser-chromium
       - run: pnpm test "$PLAYED_ALONE"
 
+  # Most people run the app on Windows, whose disk reads two names that differ
+  # only by capital letters as one, so a build that passes on Linux can stop there.
+  windows:
+    name: The app builds on Windows
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - run: pnpm build
+
   tests:
     name: Tests, part ${{ matrix.part }} of 8
     runs-on: ubuntu-24.04
@@ -88,7 +104,7 @@ jobs:
       - run: >-
           xvfb-run -a -s "-screen 0 1600x1000x24"
           pnpm exec playwright test --no-deps
-          tests/e2e/every-screen.spec.ts tests/e2e/game-path.spec.ts tests/e2e/story.spec.ts
+          tests/e2e/every-screen.spec.ts tests/e2e/studio.spec.ts tests/e2e/game-path.spec.ts tests/e2e/story.spec.ts
 
   # A change of words can touch hundreds of test files, too many for one computer, so they are split.
   proof-split:
@@ -162,7 +178,7 @@ jobs:
   all:
     name: All checks
     if: always()
-    needs: [code, tests, window, proof]
+    needs: [code, windows, tests, window, proof]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

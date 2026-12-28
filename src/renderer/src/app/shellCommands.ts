@@ -73,6 +73,7 @@ import {
   stackOf,
   viewBeside,
 } from "./stack";
+import { isSettling } from "./stage/cardSettling";
 import { focusedColumn } from "./stage/columnFocus";
 import { columnBeside } from "./stage/viewColumns";
 import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
@@ -85,6 +86,7 @@ import {
   useUpdateState,
 } from "./updateState";
 import { markWindowKeys } from "./windowKeysMark";
+import { openWork } from "./work/studio";
 
 /**
  * The window commands the shell page runs (docs/keyboard.md). The main
@@ -196,8 +198,13 @@ const browserControlButton = (entryId: string) =>
 const moveComputerButton = (entryId: string) =>
   shownPart(entryId, "[data-record-move-open]:enabled");
 
+/** The shown record's Details, which hold its Model value and may be closed. */
+const recordDetails = (entryId: string) =>
+  shownPart(entryId, "[data-record-strip]") as HTMLDetailsElement | null;
+
 /** The shown record's Model value, a button where its model menu may switch the task. */
-const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
+const modelMenuButton = (entryId: string) =>
+  recordDetails(entryId)?.querySelector<HTMLElement>("[data-record-model-menu]:enabled") ?? null;
 
 /** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
 const reviewModelChevron = (entryId: string) =>
@@ -299,7 +306,7 @@ function pressCardChoice(index: number, command: ShellCommandId, via: CommandVia
   if (!entryId || !cardReadyForCommands(s, entryId)) return;
   // Decline may stand beside the field (`useFooterLift`).
   const button = shownPart(entryId, `${CARD_BUTTONS} [data-card-choice="${index}"]`);
-  if (button) pressForCommand(button, command, via);
+  if (button && !isSettling(button)) pressForCommand(button, command, via);
 }
 
 /**
@@ -514,9 +521,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     else shell.bringBackEveryCard();
   },
   "cards.done": (via) =>
-    toShownPart(answerDoneButton, (button) => pressForCommand(button, "cards.done", via)),
+    toShownPart(answerDoneButton, (button) => {
+      if (!isSettling(button)) pressForCommand(button, "cards.done", via);
+    }),
   "cards.decline": (via) =>
-    toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
+    toShownPart(declineButton, (button) => {
+      if (!isSettling(button)) pressForCommand(button, "cards.decline", via);
+    }),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
   "cards.share": () => shareShownCard(),
   "cards.link-input": () => showShownCardLinkInput(),
@@ -578,7 +589,12 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // The click itself: the picker opens with focus on its first computer.
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
   // The click itself: the menu opens with focus on the level the task runs at.
-  "task.switch-model": () => toShownPart(modelMenuButton, (button) => button.click()),
+  "task.switch-model": () =>
+    toShownPart(modelMenuButton, (button) => {
+      const details = button.closest("details");
+      if (details) details.open = true;
+      button.click();
+    }),
   // Opens the menu, never closes it: a second press leaves it open.
   "cards.review-model": () =>
     toShownPart(reviewModelChevron, (button) => {
@@ -592,6 +608,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),
   "story.open": () => useShellStore.getState().setView("story"),
+  "work.open": () => openWork(),
   "settings.open": () => useShellStore.getState().setView("settings"),
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),
@@ -775,9 +792,19 @@ function openSettingsAt(
   );
 }
 
-/** Usage's Choose models: the Models board's heading in Settings → Intelligence. */
+/** Usage's Choose models: the Models board's heading in Settings → Intelligence, or, with no account to list models from, the GM's own model. */
 export function openCrewModels(): void {
-  openSettingsAt("subscriptions", '[aria-controls="fm-subs-models-panel"]');
+  void window.heygm.accounts
+    .list()
+    .catch(() => [])
+    .then((accounts) =>
+      openSettingsAt(
+        "subscriptions",
+        accounts.length > 0
+          ? '[aria-controls="fm-subs-models-panel"]'
+          : '[data-setting="firstmate-model"] select:enabled',
+      ),
+    );
 }
 
 /** Usage's Set a cost limit: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */

@@ -15,6 +15,7 @@ import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app
 import { useShellStore } from "../app/store";
 import { Button, GroupedPills, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
 import { FontRows } from "./FontRows";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
@@ -116,7 +117,7 @@ export function LanguageRow({ computer, view }: { computer: string; view: boolea
           onBlur={() => {
             if (draft !== null) apply(draft);
           }}
-          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+          style={FIRSTMATE_SELECT_STYLE}
         >
           <option value={NO_CHOICE}>
             {FOLLOWS_COMPUTER
@@ -404,25 +405,25 @@ function SoundRows() {
               aria-label={m.settingsSoundStyle()}
               value={style}
               onChange={(event) => setAmbientStyle(event.target.value)}
-              style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+              style={FIRSTMATE_SELECT_STYLE}
             >
               {STYLE_GROUPS.map(([group, styles]) => (
-                <optgroup key={styles[0]} label={group()}>
+                <SelectGroup key={styles[0]} label={group()}>
                   {styles.map((id) => (
                     <option key={id} value={id}>
                       {STYLE_WORDS[id].name()}
                     </option>
                   ))}
-                </optgroup>
+                </SelectGroup>
               ))}
               {own.length > 0 && (
-                <optgroup label={m.settingsSoundStyleGroupYours()}>
+                <SelectGroup label={m.settingsSoundStyleGroupYours()}>
                   {own.map((saved) => (
                     <option key={saved.id} value={saved.id}>
                       {saved.name}
                     </option>
                   ))}
-                </optgroup>
+                </SelectGroup>
               )}
             </select>
           }

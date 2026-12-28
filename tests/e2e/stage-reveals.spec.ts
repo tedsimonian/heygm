@@ -552,7 +552,8 @@ test("a prepared scripted card keeps its initialized settings when put away with
 <input type="hidden" name="settings" value="">
 <script>document.querySelector('[name="settings"]').value = JSON.stringify({ depth: 4 });</script>`;
   const app = await launchWithCards([
-    seededCard("reading", READING_NOTE, "<p>Close me.</p>", 0),
+    // Both ask, since a question comes before news.
+    seededCard("reading", READING_NOTE, "<p>Close me.</p>", 0, [{ id: "ok", label: "Go on" }]),
     seededCard("berth", BERTH_CARD, preview, 1, [{ id: "keep", label: "Keep it", default: true }]),
   ]);
   try {

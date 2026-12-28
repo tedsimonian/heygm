@@ -97,7 +97,7 @@ describe("one task status", () => {
       backlogSince: 9,
       backlogStop: { by: "crewmate", why, until: "a maintainer replies" },
     });
-    expect(own).toMatchObject({ mark: "backlog", reason: `Stopped by its crewmate · ${why}` });
+    expect(own).toMatchObject({ mark: "backlog", reason: `Stopped by its helper · ${why}` });
     const review = read({
       status: "active",
       activity: "idle",

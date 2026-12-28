@@ -247,7 +247,7 @@ It runs `pnpm install --frozen-lockfile` when the lockfile, `package.json`, `pnp
 A commit whose packages do not install, whose `predev` fails or whose app ends before its main process runs moves the copy back to the commit before, installs and prepares that one again, and starts it; the app then says why it went back.
 An app that crashes after its main process ran is not moved back.
 A clean starter run names its commit in the build's identity (`readSelfSource`), still mutable, since the copy can change.
-Every other run from source, journeys among them, keeps the simulated update; `HEYGM_SIMULATE_UPDATE=1` gives a starter run the simulated one too.
+`HEYGM_SIMULATE_UPDATE=1` gives any run from source a made-up update, as journeys ask for; no other run shows one.
 
 ## Casks and update targets
 

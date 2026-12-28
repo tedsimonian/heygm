@@ -1,6 +1,6 @@
 {
   "api": 1,
-  "title": "Automation",
+  "title": "Automatic jobs",
   "placement": { "x": "right", "y": "bottom" },
   "order": 30,
   "size": "content",

@@ -1698,8 +1698,18 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     JOURNEY_MAX_BYTES: physical(
       "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",
     ),
-    PICTURE_MAX_BYTES: physical(
-      "a picture over 50 MiB is refused in words; the person adds a smaller copy",
+    SHOWN_MAX_BYTES: physical(
+      "a picture over 8 MiB is kept and named but not drawn small on the screen, since its bytes cross to the window whole",
+    ),
+  },
+  "src/core/game/gameHistory.ts": {
+    FILE_MAX_BYTES: physical(
+      "a file over 100 MiB is left out of the history the app keeps for a brought game, since GitHub refuses a larger one; it stays in the folder, and git add --force saves it",
+    ),
+  },
+  "src/core/game/gamePlay.ts": {
+    MAP_MAX_BYTES: physical(
+      "a game map over 256 KiB is not read for its start command; the crewmate keeps the map short, or the game's own page opens",
     ),
   },
   "src/shared/game/answers.ts": {
@@ -1711,6 +1721,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   "src/shared/game/path.ts": {
+    GAME_FILE_MAX_BYTES: physical(
+      "a file over 50 MiB is refused in words; the person adds a smaller copy",
+    ),
     GAME_PICTURES_MAX: physical(
       "the 41st picture is refused in words; the person removes one, or keeps the rest in the game's own folder",
     ),

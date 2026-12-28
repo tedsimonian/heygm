@@ -631,10 +631,10 @@ it("words a record's card, conversation and brief lines in the window's language
   const record = inLanguage("fr", () => servedRecord(world, "lines"));
   expect(drawn(record, CARD_LINES)).toEqual([
     ["The conversation started.", "Recorded by the app", "The conversation started."],
-    ['Card "Which fix should I keep?"', "Recorded by the crewmate", "Which fix should I keep?"],
+    ['Card "Which fix should I keep?"', "Recorded by the helper", "Which fix should I keep?"],
     [
       '"Which fix should I keep?" waiting',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       '"Which fix should I keep?" waiting',
     ],
     [
@@ -642,15 +642,15 @@ it("words a record's card, conversation and brief lines in the window's language
       "Recorded by you",
       '"Which fix should I keep?": Await the queue flush',
     ],
-    ['Card "Run the Linux check next?"', "Recorded by the crewmate", "Run the Linux check next?"],
+    ['Card "Run the Linux check next?"', "Recorded by the helper", "Run the Linux check next?"],
     [
       '"Run the Linux check next?" waiting',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       '"Run the Linux check next?" waiting',
     ],
     [
       '"Run the Linux check next?": Withdrawn by its author',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       "Withdrawn by its author",
     ],
   ]);
@@ -678,12 +678,12 @@ it("words a record's card, conversation and brief lines in the window's language
     ["La conversation a commencé.", "Enregistré par l’app", "La conversation a commencé."],
     [
       `Carte «${NBSP}Which fix should I keep?${NBSP}»`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       "Which fix should I keep?",
     ],
     [
       `«${NBSP}Which fix should I keep?${NBSP}» en attente`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       `«${NBSP}Which fix should I keep?${NBSP}» en attente`,
     ],
     [
@@ -693,17 +693,17 @@ it("words a record's card, conversation and brief lines in the window's language
     ],
     [
       `Carte «${NBSP}Run the Linux check next?${NBSP}»`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       "Run the Linux check next?",
     ],
     [
       `«${NBSP}Run the Linux check next?${NBSP}» en attente`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       `«${NBSP}Run the Linux check next?${NBSP}» en attente`,
     ],
     [
       `«${NBSP}Run the Linux check next?${NBSP}»${NBSP}: Retirée par son auteur`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       "Retirée par son auteur",
     ],
   ]);
@@ -759,7 +759,7 @@ it("words an app-written card's title and chosen label on its Activity lines", (
   expect(drawn(record, kinds)).toEqual([
     [
       'Card "Move harbour-charts into a project of its own?"',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       "Move harbour-charts into a project of its own?",
     ],
     [
@@ -778,7 +778,7 @@ it("words an app-written card's title and chosen label on its Activity lines", (
       kinds,
     ),
   ).toEqual([
-    [`Carte «${NBSP}${frTitle}${NBSP}»`, "Enregistré par l’équipier", frTitle],
+    [`Carte «${NBSP}${frTitle}${NBSP}»`, "Enregistré par l’assistant", frTitle],
     [
       `«${NBSP}${frTitle}${NBSP}»${NBSP}: ${frApply}`,
       "Enregistré par vous",
@@ -851,14 +851,14 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const record = inLanguage("fr", () => servedRecord(world, "events"));
   const english = [
     'created "Check the practice release on both computers"',
-    "crewmate 12 started on claude-opus-5-5.",
+    "A helper started on claude-opus-5-5.",
     "You replied under a card: Which one is faster?",
     "Opened pull request #612.",
     "Merged pull request #612.",
   ];
   expect(own(record)).toEqual(english);
-  // The offer keeps its buttons in the order the card drew them, the default beside Decline.
-  expect(offer(record)).toBe("Keep the retry\nAwait the queue flush (recommended)\nDecline");
+  // The offer keeps its buttons in the order the card drew them, the default beside Other choices.
+  expect(offer(record)).toBe("Keep the retry\nAwait the queue flush (recommended)\nOther choices");
   // Agents read the same entries, in English, whatever the home speaks.
   const read = inLanguage("fr", () => world.timeline.sources("events"));
   expect(
@@ -870,13 +870,13 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const french = inLanguage("fr", () => wordedActivity(record));
   expect(own(french)).toEqual([
     `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
-    "crewmate 12 a démarré avec claude-opus-5-5.",
+    "Un assistant a démarré avec claude-opus-5-5.",
     `Vous avez répondu sous une carte${NBSP}: Which one is faster?`,
     "Demande de tirage #612 ouverte.",
     "Demande de tirage #612 fusionnée.",
   ]);
-  // The author's labels stay as written; the mark and the app's Decline are worded.
-  expect(offer(french)).toBe("Keep the retry\nAwait the queue flush (recommandé)\nRefuser");
+  // The author's labels stay as written; the mark and the app's Other choices are worded.
+  expect(offer(french)).toBe("Keep the retry\nAwait the queue flush (recommandé)\nD’autres choix");
   // The Activity row's link names the pull request in the worded line.
   const opened = french.activityLog.find((row) => row.kind === "pr_opened");
   expect(

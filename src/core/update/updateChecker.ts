@@ -1274,9 +1274,9 @@ export function createInstalledUpdateChecker(
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
     saving,
     // A run from source not started by `pnpm dev`'s starter, as a journey's,
-    // is never behind a release, so the indicator shows a made-up offer
-    // there to keep it visible; a journey opts out.
-    simulateUpdate: !app.packaged && settingFrom(env, "SIMULATE_UPDATE") !== "0",
+    // is never behind a release; a journey asks for a made-up offer to see
+    // the notice, and a person who runs from source is never shown one.
+    simulateUpdate: !app.packaged && settingFrom(env, "SIMULATE_UPDATE") === "1",
   });
   return checker;
 }

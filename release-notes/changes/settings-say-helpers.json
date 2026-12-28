@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "settings-say-helpers",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "One name for your helpers",
+      "body": "The app now calls the agents that work for your GM helpers, in every language, and one helper by its work: art guy, story guy, sound guy. Your GM's cards say GM at the top. Settings, Community shows HeyGM on GitHub; Discord and X stay hidden until HeyGM has pages there.",
+      "noPicture": "Only words change, and two rows that led nowhere are gone.",
+      "noDocsSite": "The original docs site is not published; HeyGM's own site already says helpers.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "settings-honest-buttons",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Settings buttons do what they say",
+      "body": "Remove all asks before it signs you out of every site, and a game tool that needs your project's folder lets you choose it. Settings no longer offers phone apps, a privacy page or an update that do not exist yet, and every switch has a name for screen readers.",
+      "noPicture": "Small wording and button fixes; the settings pages keep their layout.",
+      "noDocsSite": "The original docs site is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

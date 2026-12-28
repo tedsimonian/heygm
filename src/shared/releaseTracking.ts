@@ -58,11 +58,15 @@ export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
 export const STAR_PROJECT = "tedsimonian/heygm";
 /** The project's page, where the person stars it themselves. */
 export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
-/** The project's account on X, which a note that lists changes closes on. */
+/**
+ * The project's account on X, which a note that lists changes closes on. Null
+ * until HeyGM has an account: every place that would link to it then leaves
+ * it out, and setting the address brings them all back.
+ */
 export const X_HANDLE = "@heygm";
-export const X_PAGE_URL = "https://heygm.invalid/news";
-/** The invite to the project's Discord server. */
-export const DISCORD_INVITE_URL = "https://heygm.invalid/community";
+export const X_PAGE_URL = null as string | null;
+/** The invite to the project's Discord server; null until there is one, as for X. */
+export const DISCORD_INVITE_URL = null as string | null;
 export const STAR_ASKS_MAX = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STAR_ASK_SPACING_MS = 30 * DAY_MS;

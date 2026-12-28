@@ -32,7 +32,7 @@ export type SceneFrameInput = {
 export type SceneFrame = { scale: number; offset: number };
 
 /** The scene never shrinks below this share of its size. */
-export const MIN_FIT = 0.3;
+export const MIN_FIT = 0.18;
 
 /**
  * The scene's scale and the first mate's place in the room. The scale is the
@@ -90,29 +90,65 @@ export const FRAME_SCENE_OFFSET_CSS = (() => {
   return `clamp(min(${lo}, ${middle}), 0px, max(${hi}, ${middle}))`;
 })();
 
-/** The stage's square round the GM, and the window height it keeps for the activity line and input. */
-export const CREW_FIT = { extentPx: 560, reservePx: 224 } as const;
+/** The stage's square round the GM. */
+export const CREW_FIT = { extentPx: 560 } as const;
 
-/** How far the scene shrinks for the window's height, never under the floor. */
-export function sceneHeightFit(scene: StageFrame["scene"], height: number): number {
-  const room = height - CREW_FIT.reservePx;
+/**
+ * The window height the scene leaves to the top bar, the facts, the row that goes
+ * on with the game and the message box, px. The smallest window sets the message box lower (design/styles.css),
+ * so it needs less; from there the need grows until the box stands where it
+ * stands in every taller window.
+ */
+const RESERVE = { least: 248, most: 308, from: 640, grows: 0.28 } as const;
+/** What the pager of a crew with more computers than one page takes from the scene, px: as much over it as under it, so the GM stays in the middle. */
+const PAGER = 60;
+export const reservedIn = (height: number, paged = false): number =>
+  (paged ? PAGER : 0) +
+  Math.min(
+    RESERVE.most,
+    Math.max(RESERVE.least, RESERVE.least + (height - RESERVE.from) * RESERVE.grows),
+  );
+/** The pager's top edge, px under the scene's middle: between the front computers' names and the facts, which stand higher in a taller window. */
+export const pagerUnder = (height: number): number =>
+  (height - reservedIn(height, true) + PAGER) / 2 - 14 - 0.3 * (reservedIn(height) - RESERVE.least);
+const RESERVED_CSS = `clamp(${RESERVE.least}px, ${RESERVE.least}px + (100vh - ${RESERVE.from}px) * ${RESERVE.grows}, ${RESERVE.most}px)`;
+
+/**
+ * What the last messages and a growing message take from the scene, for the
+ * stylesheet: the board makes room for them, from below. The facts' own share
+ * of `--prompt-rise` is in `reservedIn` already.
+ */
+export const LANE_CSS = "max(0px, var(--prompt-rise, 0px) - 14px)";
+
+/** How far the scene shrinks for the window's height less `lane` (`LANE_CSS`), never under the floor. */
+export function sceneHeightFit(
+  scene: StageFrame["scene"],
+  height: number,
+  paged = false,
+  lane = 0,
+): number {
+  const room = height - reservedIn(height, paged) - lane;
   return Math.max(MIN_FIT, Math.min(1, room / (2 * scene.halfHeight)));
 }
 
 /** `sceneHeightFit` for the stylesheet, so a still frame keeps fitting as the window changes. */
-export function sceneHeightFitCss(scene: StageFrame["scene"]): string {
+export function sceneHeightFitCss(scene: StageFrame["scene"], paged = false): string {
   const height = Math.round(2 * scene.halfHeight);
-  return `max(${MIN_FIT}, min(1, (100vh - ${CREW_FIT.reservePx}px) / ${height}px))`;
+  return `max(${MIN_FIT}, min(1, (100vh - ${RESERVED_CSS} - ${paged ? PAGER : 0}px - var(--crew-lane, 0px)) / ${height}px))`;
 }
 
 /**
  * The room and the reach as the scene's own glide has reached them
- * (./scene.css): the px each rail holding an expanded panel takes, and how
- * far the scene reaches each side. The stylesheet fits and slides the scene
+ * (./scene.css): the px each rail holding an expanded panel takes, how
+ * far the scene reaches each side, and what the last messages take. The stylesheet fits and slides the scene
  * from the same values, so the hit tests read what is drawn.
  */
-export function sceneGlide(wrap: HTMLElement | null): { rails: SceneReach; reach: SceneReach } {
-  if (!wrap) return { rails: { left: 0, right: 0 }, reach: { left: 0, right: 0 } };
+export function sceneGlide(wrap: HTMLElement | null): {
+  rails: SceneReach;
+  reach: SceneReach;
+  lane: number;
+} {
+  if (!wrap) return { rails: { left: 0, right: 0 }, reach: { left: 0, right: 0 }, lane: 0 };
   const styles = getComputedStyle(wrap);
   const read = (name: string) => {
     const value = Number.parseFloat(styles.getPropertyValue(name));
@@ -121,6 +157,7 @@ export function sceneGlide(wrap: HTMLElement | null): { rails: SceneReach; reach
   return {
     rails: { left: read("--crew-room-left"), right: read("--crew-room-right") },
     reach: { left: read("--crew-reach-left"), right: read("--crew-reach-right") },
+    lane: read("--crew-lane"),
   };
 }
 

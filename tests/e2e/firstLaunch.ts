@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { FIRST_CREWMATE_TITLE } from "@shared/firstCrewmateNote";
 import { WELCOME_TITLE } from "@shared/welcome";
 import { TASK_PROMPT_SELECTOR } from "./prompt";
@@ -58,8 +58,23 @@ export async function reloadTypingEarly(page: Page): Promise<void> {
   await page.reload();
 }
 
+/** The start of a first game, in the message box's place on Home (docs/first-launch.md, "The first game"). */
+export const firstGame = (page: Page): Locator =>
+  page.locator('[data-stage] [data-game-start-screen="home"]');
+
+/** The box of the first game's start, where a new person's first words go. */
+export const firstGameBox = (page: Page): Locator =>
+  firstGame(page).locator('[data-game-text="pitch"]');
+
+/** Sends a new person's first words to the GM as a plain message, not as a game. */
+export async function justTalkFromStart(page: Page, words: string): Promise<void> {
+  await firstGameBox(page).fill(words);
+  await firstGameBox(page).press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
+}
+
 export async function committedStageGreeting(page: Page) {
-  await expect(page.locator("[data-stage-greeting]")).toBeVisible({ timeout: 20_000 });
+  await expect(firstGame(page)).toBeVisible({ timeout: 20_000 });
   const state = await page.evaluate(async () => ({
     record: await window.heygm.app.firstRun(),
     cards: await window.heygm.cards.list(),

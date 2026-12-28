@@ -1,4 +1,10 @@
-import { NOTE_DONE_ACTION_ID, wordedNoteDone } from "@shared/cardLeave";
+import { isMergeDecision } from "@shared/cardEffects";
+import {
+  DECLINE_ACTION_ID,
+  NEW_CHOICES_LABEL,
+  NOTE_DONE_ACTION_ID,
+  wordedNoteDone,
+} from "@shared/cardLeave";
 import { queuedNotesWords } from "@shared/cardNotes";
 import { openCardGrant } from "@shared/cardReads";
 import {
@@ -67,8 +73,10 @@ import {
   type StepQuestions,
 } from "../../cards/PrototypeBody";
 import { playCardSound, stopCardSound, useCardSound } from "../../cards/playingSound";
+import { QuestionPagesFoot, QuestionPagesHead } from "../../cards/QuestionPages";
 import { QuestionStepper } from "../../cards/QuestionStepper";
 import { QUESTION_EVENT } from "../../cards/questionEvent";
+import { goToPage, pageAt, stepPage, usePage } from "../../cards/questionPaging";
 import { noteAsking, sendFromQuestion } from "../../cards/questionSend";
 import { ReviewModelSplit } from "../../cards/ReviewModelSplit";
 import { revisedLine } from "../../cards/revisedLine";
@@ -81,10 +89,12 @@ import { useChoiceAttachmentsHome } from "../../cards/useAnnotationHome";
 import { Button, ResponseCard } from "../../design";
 import { RiskChart, riskBodyInset, riskChartBox } from "../../design/cards/RiskChart";
 import { RISK_CHART_GAP } from "../../design/cards/riskRadar";
+import { VISUALLY_HIDDEN } from "../../design/core/visuallyHidden";
 import { focusWithRing } from "../../design/focus";
 import { AdminStep, terminalSource } from "../../devices/AdminStep";
 import { useConnectionNoticeCovers } from "../../devices/RemoteControl";
 import { changesOff, changesOffWords, doneThereWords, isView } from "../../devices/viewWords";
+import { PlayWork } from "../../game/PlayWork";
 import type { CardKindContribution } from "../../plugins/contributions";
 import { settingsPlaceWords } from "../../settings/placeWords";
 import type { CardMount } from "../cardActions";
@@ -117,6 +127,17 @@ function pickedCount(answers: FrameAnswers | undefined): number {
     ).length ?? 0
   );
 }
+
+/** The app's own "Other choices": it takes the card away until the GM has new ones. */
+const asksForOthers = (action: CardAction) =>
+  action.id === DECLINE_ACTION_ID && action.label === NEW_CHOICES_LABEL;
+
+/** The host's "No limit": the work may then spend without ever asking again. */
+const liftsLimit = (action: CardAction) =>
+  action.effect?.kind === "host" && action.effect.op === "lift-cost-limit";
+
+/** No question waits for an answer or stands at its default: the buttons say what is next. */
+const allPicked = (answers: FrameAnswers) => answers.of === answers.answered && !answers.defaults;
 
 function footerAnswers(answers: FrameAnswers): string {
   return answersLine({
@@ -268,6 +289,8 @@ export function StackedCard({
   const noteCount = useShellStore((s) => s.replyNotes[card.id]?.length ?? 0);
   const notesFirst = noteCount > 0;
   // Counted wherever the field is drawn, the thread beside the card included: a press takes them all.
+  // Words need the whole width to be read back, so the field gets a row of its own once it holds any.
+  const writing = useShellStore((s) => (s.replyDrafts[card.id] ?? "") !== "");
   const pictureCount = useShellStore((s) => s.replyImages[card.id]?.length ?? 0);
   const fileCount = useShellStore(
     (s) => (s.replyPastes[card.id]?.length ?? 0) + (s.replyFiles[card.id]?.length ?? 0),
@@ -377,12 +400,23 @@ export function StackedCard({
       ) ?? within?.querySelector<HTMLElement>(`${CARD_BUTTONS} button:enabled`);
     if (button) focusWithRing(button);
   }, [choicesIn]);
+  // A body that asks one question at a time (docs/card-authoring.md): the card's
+  // own buttons wait until the list of answers, and its field until it is asked for or holds words.
+  const page = usePage(card.id);
+  const pages = answers?.pages;
+  const onPages = pages !== undefined && page.at !== "all";
+  const written = useShellStore((s) => Boolean(s.replyDrafts[card.id]?.trim()));
+  const fieldAway = pages !== undefined && !page.field && (onPages || !written);
   const stepQuestions = useCallback(
     async (ask: Parameters<StepQuestions>[0]) => {
       if (!admitted.current) return;
+      if (pages) {
+        stepPage(card.id, pages.length, ask.step, ask.keyboard);
+        return;
+      }
       if ((await questionRef.current?.(ask)) === "end" && ask.keyboard) toButtons();
     },
-    [toButtons],
+    [toButtons, pages, card.id],
   );
   // The window's commands ask through the shown body (`shellCommands.ts`).
   useEffect(() => {
@@ -410,13 +444,16 @@ export function StackedCard({
   });
   // The task the card is about leads its head as the card's door to the
   // task's record (INF-358); a card about no task draws no key. A first mate
-  // card is its own (INF-2714): its head says first mate, after the projects
+  // card is its own (INF-2714): its head says GM, after the projects
   // of the tasks it acts on or names (#311). Every task key in the card's
   // words is a link on every card, its own task's included.
   const firstmate = firstmateOwnCard(card);
-  const meta = cardMetaWords(card.meta);
+  // A question of the GM's opens with "Your GM asks", so its name is not said twice.
   const found = useCardTask(card);
   const task = firstmate ? null : found;
+  // The task's name leads the head already and says whose card this is.
+  const repeats = firstmate ? chrome === "decision" : task !== null;
+  const meta = repeats ? "" : cardMetaWords(card.meta);
   const groups = footerGroups(card.actions);
   const [discardOffer, askDiscard] = useState<string | null>(null);
   const offer = JSON.stringify([card.id, card.lifecycleId, card.offerId, card.currentUpdateId]);
@@ -437,12 +474,26 @@ export function StackedCard({
   useLayoutEffect(() => {
     if (!careful && carefulOffer !== null) askCareful(null);
   }, [careful, carefulOffer]);
-  const confirming = discard ?? careful;
+  // Other choices ends the card, so its press first says what comes next.
+  const [othersOffer, askOthers] = useState<string | null>(null);
+  const others = active && othersOffer === offer ? card.actions.find(asksForOthers) : undefined;
+  useLayoutEffect(() => {
+    if (!others && othersOffer !== null) askOthers(null);
+  }, [others, othersOffer]);
+  // One click on No limit would switch the money stop off, so it asks first too.
+  const [limitOffer, askLimit] = useState<string | null>(null);
+  const unlimited = active && limitOffer === offer ? card.actions.find(liftsLimit) : undefined;
+  useLayoutEffect(() => {
+    if (!unlimited && limitOffer !== null) askLimit(null);
+  }, [unlimited, limitOffer]);
+  const confirming = discard ?? careful ?? others ?? unlimited;
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
-  const lift = useFooterLift(
+  const footPlace = useFooterLift(
     bodyElement,
     reply !== undefined && !choicesIn && !bare && !confirming,
+    writing || pictureCount > 0 || fileCount > 0,
   );
+  const lift = footPlace === "lifted";
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
@@ -482,6 +533,7 @@ export function StackedCard({
       >
         <QuestionStepper
           words={footerAnswers(answers)}
+          answered={allPicked(answers)}
           questions={steps}
           onStep={(step, unpicked) =>
             void stepQuestions({ step, unpicked, wrap: true, restart: false, keyboard: false })
@@ -493,15 +545,20 @@ export function StackedCard({
         data-card-answers=""
         data-card-footer-queue=""
         aria-live="polite"
-        style={{
-          alignSelf: "center",
-          // The note that a file goes first follows it, at the left.
-          marginInlineEnd: footLine ? undefined : "auto",
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-xs)",
-          color: "var(--fg-3)",
-          whiteSpace: "nowrap",
-        }}
+        style={
+          // Once every question has its answer the count is only heard: the buttons say what is next.
+          allPicked(answers)
+            ? VISUALLY_HIDDEN
+            : {
+                alignSelf: "center",
+                // The note that a file goes first follows it, at the left.
+                marginInlineEnd: footLine ? undefined : "auto",
+                fontFamily: "var(--font-mono)",
+                fontSize: "var(--text-xs)",
+                color: "var(--fg-3)",
+                whiteSpace: "nowrap",
+              }
+        }
       >
         {footerAnswers(answers)}
       </span>
@@ -543,6 +600,7 @@ export function StackedCard({
           const button = (half?: { words: ReactNode; style: CSSProperties }) => (
             <Button
               key={action.id}
+              data-card-press={action.id}
               data-voice-armed={lit ? "" : undefined}
               // Where Go to the card's buttons lands (docs/keyboard.md).
               data-card-action-default={action.default ? "" : undefined}
@@ -601,6 +659,14 @@ export function StackedCard({
                 }
                 if (confirmsCareful(action)) {
                   askCareful(offer);
+                  return;
+                }
+                if (asksForOthers(action)) {
+                  askOthers(offer);
+                  return;
+                }
+                if (liftsLimit(action)) {
+                  askLimit(offer);
                   return;
                 }
                 // What pressed it rides the click, read now (./pressInput).
@@ -709,94 +775,110 @@ export function StackedCard({
     </span>
   ) : undefined;
   // Neither confirmation button is a numbered choice: repeating a shortcut cannot send it.
-  const question = discard ? (
-    <>
-      <span
-        role="status"
-        style={{
-          fontSize: "var(--text-sm)",
-          color: "var(--fg-2)",
-          marginInlineEnd: "auto",
-          alignSelf: "center",
-        }}
-      >
-        {m.cardMergeDiscardConfirm()}
-      </span>
-      <div style={FOOTER_GROUP_ROW}>
-        <Button key="cancel-discard" variant="secondary" autoFocus onClick={() => askDiscard(null)}>
-          {m.recordDropCancel()}
-        </Button>
-        <Button
-          variant="danger"
-          disabled={Boolean(pending)}
-          off={offWords !== null || filesFirst}
-          note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") event.preventDefault();
-          }}
-          onClick={(event) => {
-            askDiscard(null);
-            if (pressQueuedNote()) return;
-            void onAction(
-              discard.id,
-              "chrome",
-              undefined,
-              collect,
-              card,
-              pressInputOf(event.nativeEvent, event.currentTarget),
-            );
+  const ask = (
+    action: CardAction,
+    done: () => void,
+    { words, yes, variant }: { words: string; yes: string; variant: "primary" | "danger" },
+  ) => {
+    // The choices come back with the keyboard on the one that asked.
+    const cancel = (from: HTMLElement) => {
+      const asked = from.closest("[data-response-card]");
+      done();
+      requestAnimationFrame(() =>
+        asked?.querySelector<HTMLElement>(`[data-card-press="${CSS.escape(action.id)}"]`)?.focus(),
+      );
+    };
+    return (
+      <>
+        <span
+          role="status"
+          data-card-confirm={action.id}
+          style={{
+            fontSize: "var(--text-sm)",
+            color: "var(--fg-2)",
+            marginInlineEnd: "auto",
+            alignSelf: "center",
           }}
         >
-          {m.cardMergeDiscard()}
-        </Button>
-      </div>
-    </>
-  ) : careful && card.theirs ? (
-    <>
-      <span
-        role="status"
-        data-card-careful-confirm=""
-        style={{
-          fontSize: "var(--text-sm)",
-          color: "var(--fg-2)",
-          marginInlineEnd: "auto",
-          alignSelf: "center",
-        }}
-      >
-        {m.cardCarefulConfirm({ handle: card.theirs.handle })}
-      </span>
-      <div style={FOOTER_GROUP_ROW}>
-        <Button key="cancel-careful" variant="secondary" autoFocus onClick={() => askCareful(null)}>
-          {m.recordDropCancel()}
-        </Button>
-        <Button
-          variant="primary"
-          disabled={Boolean(pending)}
-          off={offWords !== null || filesFirst}
-          note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
+          {words}
+        </span>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: Escape answers the question from either button */}
+        <div
+          style={FOOTER_GROUP_ROW}
           onKeyDown={(event) => {
-            if (event.key === "Enter") event.preventDefault();
-          }}
-          onClick={(event) => {
-            askCareful(null);
-            if (pressQueuedNote()) return;
-            void onAction(
-              careful.id,
-              "chrome",
-              undefined,
-              collect,
-              card,
-              pressInputOf(event.nativeEvent, event.currentTarget),
-            );
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            event.stopPropagation();
+            cancel(event.currentTarget);
           }}
         >
-          {m.cardCarefulConfirmYes()}
-        </Button>
-      </div>
-    </>
-  ) : undefined;
+          <Button
+            key={`cancel-${action.id}`}
+            variant="secondary"
+            autoFocus
+            onClick={(event) => cancel(event.currentTarget)}
+          >
+            {m.recordDropCancel()}
+          </Button>
+          <Button
+            variant={variant}
+            disabled={Boolean(pending)}
+            off={offWords !== null || filesFirst}
+            note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
+            onKeyDown={(event) => {
+              // Enter never says yes to a choice with a cost; Space or a click does.
+              if (event.key === "Enter" && (event.repeat || variant === "danger"))
+                event.preventDefault();
+            }}
+            onClick={(event) => {
+              done();
+              if (pressQueuedNote()) return;
+              void onAction(
+                action.id,
+                "chrome",
+                undefined,
+                collect,
+                card,
+                pressInputOf(event.nativeEvent, event.currentTarget),
+              );
+            }}
+          >
+            {yes}
+          </Button>
+        </div>
+      </>
+    );
+  };
+  const question = discard
+    ? ask(discard, () => askDiscard(null), {
+        words: m.cardMergeDiscardConfirm(),
+        yes: m.cardMergeDiscard(),
+        variant: "danger",
+      })
+    : careful && card.theirs
+      ? ask(careful, () => askCareful(null), {
+          words: m.cardCarefulConfirm({ handle: card.theirs.handle }),
+          yes: m.cardCarefulConfirmYes(),
+          variant: "primary",
+        })
+      : others
+        ? ask(others, () => askOthers(null), {
+            words: m.cardNewChoicesConfirm(),
+            yes: m.cardNewChoices(),
+            variant: "primary",
+          })
+        : unlimited
+          ? ask(unlimited, () => askLimit(null), {
+              words: m.cardNoLimitConfirm(),
+              yes: m.cardNoLimitConfirmYes(),
+              variant: "danger",
+            })
+          : undefined;
   const footer =
-    card.actions.length > 0 || chat || noteDone || notesFirst ? (
+    onPages && !page.field ? undefined : card.actions.length > 0 ||
+      chat ||
+      noteDone ||
+      notesFirst ? (
       <>
         {!confirming && foot?.words && !foot.closes && (
           <span
@@ -847,6 +929,10 @@ export function StackedCard({
             {carriedLine}
           </span>
         )}
+        {!confirming &&
+          !bare &&
+          task &&
+          (isMergeDecision(card.actions) || task.status === "done") && <PlayWork task={task} />}
         {question ??
           (groups.length > 0 ? groups : [{ key: "choices", actions: [] }])
             .filter((group) => !(lift && group.key === "quiet"))
@@ -931,8 +1017,9 @@ export function StackedCard({
           ) : undefined
         }
         actions={choicesIn ? undefined : footer}
-        comment={reply}
+        comment={fieldAway ? undefined : reply}
         commentEnd={lifted}
+        footRow={footPlace === "row"}
         aside={
           risk && !showThread
             ? { node: <RiskChart risk={risk} />, width: riskChartBox().width, ref: asideRef }
@@ -1017,72 +1104,89 @@ export function StackedCard({
         ) : showThread ? (
           <LiveMessageList card={card} messages={messages} working={threadWorking} />
         ) : (
-          <HtmlCardBody
-            cardId={cardTakesReplies(card) ? card.id : undefined}
-            linkCardId={card.id}
-            {...afterMergeParts(card)}
-            body={body}
-            reveal={bodyEntrance.reveal}
-            onDrawn={() => {
-              bodyEntrance.onDrawn();
-              onDrawn?.();
-            }}
-            onInteraction={onInteraction}
-            admit={() => admitted.current}
-            // A prepared body's page is held until the card is shown.
-            active={active}
-            {...(onHeld ? { onHeld } : {})}
-            {...(onBorn ? { onBorn } : {})}
-            theme={theme}
-            title={card.title}
-            // An effect-bearing action is the host chrome's own button and is
-            // never declared to the body's frame (`bridgeActionIds`): a card
-            // script must not be able to merge its own PR at mount.
-            declaredActionIds={bridgeActionIds(card.actions)}
-            {...openCardGrant(card)}
-            width={size}
-            maximized={maximized}
-            marks={marks}
-            revisionStart={(start) =>
-              split && start > split.at ? start - split.facts.length : start
-            }
-            {...(risk
-              ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
-              : {})}
-            onAction={(actionId, value) => onAction(actionId, "frame", value, undefined, card)}
-            onRefusedLink={noteRefusedLink}
-            onOpenedLink={clearRefusedLink}
-            onPicture={onPicture}
-            onSound={(clip) => playCardSound(card.id, clip)}
-            // A starter's words go to the main message box without sending;
-            // the welcome's folder starter opens
-            // the system's folder picker instead on the first mate's own computer.
-            onDraft={(text, starter) => {
-              const route = welcomeStarter(card.body, starter);
-              const shell = useShellStore.getState();
-              if (mainMessageRefusal(shell) !== null) return;
-              if (route === "folder" && !isView(shell.thisMac)) void addPickedFolder(card.id);
-              else shell.beginDraft(text);
-            }}
-            // The send key from a question sends Chat's reply, where Chat is drawn
-            // (docs/keyboard.md, "Moving between a card's questions"). Read when
-            // the key lands, so a prepared card sends once it is shown.
-            {...(chat && cardTakesReplies(card)
-              ? { onQuestionSend: () => sendFromQuestion(card.id, collect, bodyElement.current) }
-              : {})}
-            onAsking={(asking: boolean) => noteAsking(card.id, asking)}
-            form={{
-              fill: () => useShellStore.getState().cardAnswers[card.id]?.answers,
-              onDocumentChange: forgetStepReading,
-              onAnswers: (reading) => {
-                if (admitted.current) setCardAnswers(card.id, reading);
-                else heldAnswers.current = reading;
-              },
-            }}
-            collectRef={collectRef}
-            questionRef={questionRef}
-            onQuestionEnd={toButtons}
-          />
+          <>
+            {pages && <QuestionPagesHead cardId={card.id} pages={pages.length} />}
+            <HtmlCardBody
+              cardId={cardTakesReplies(card) ? card.id : undefined}
+              linkCardId={card.id}
+              {...afterMergeParts(card)}
+              body={body}
+              folds
+              reveal={bodyEntrance.reveal}
+              onDrawn={() => {
+                bodyEntrance.onDrawn();
+                onDrawn?.();
+              }}
+              onInteraction={onInteraction}
+              admit={() => admitted.current}
+              // A prepared body's page is held until the card is shown.
+              active={active}
+              {...(onHeld ? { onHeld } : {})}
+              {...(onBorn ? { onBorn } : {})}
+              theme={theme}
+              title={card.title}
+              // An effect-bearing action is the host chrome's own button and is
+              // never declared to the body's frame (`bridgeActionIds`): a card
+              // script must not be able to merge its own PR at mount.
+              declaredActionIds={bridgeActionIds(card.actions)}
+              {...openCardGrant(card)}
+              width={size}
+              maximized={maximized}
+              marks={marks}
+              revisionStart={(start) =>
+                split && start > split.at ? start - split.facts.length : start
+              }
+              {...(risk
+                ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
+                : {})}
+              onAction={(actionId, value) => onAction(actionId, "frame", value, undefined, card)}
+              onRefusedLink={noteRefusedLink}
+              onOpenedLink={clearRefusedLink}
+              onPicture={onPicture}
+              onSound={(clip) => playCardSound(card.id, clip)}
+              // A starter's words go to the main message box without sending;
+              // the welcome's folder starter opens
+              // the system's folder picker instead on the first mate's own computer.
+              onDraft={(text, starter) => {
+                const route = welcomeStarter(card.body, starter);
+                const shell = useShellStore.getState();
+                if (mainMessageRefusal(shell) !== null) return;
+                if (route === "folder" && !isView(shell.thisMac)) void addPickedFolder(card.id);
+                else shell.beginDraft(text);
+              }}
+              // The send key from a question sends Chat's reply, where Chat is drawn
+              // (docs/keyboard.md, "Moving between a card's questions"). Read when
+              // the key lands, so a prepared card sends once it is shown.
+              {...(chat && cardTakesReplies(card)
+                ? { onQuestionSend: () => sendFromQuestion(card.id, collect, bodyElement.current) }
+                : {})}
+              onAsking={(asking: boolean) => noteAsking(card.id, asking)}
+              form={{
+                fill: () => useShellStore.getState().cardAnswers[card.id]?.answers,
+                page: () => pageAt(card.id),
+                onDocumentChange: forgetStepReading,
+                onAnswers: (reading) => {
+                  if (admitted.current) setCardAnswers(card.id, reading);
+                  else heldAnswers.current = reading;
+                },
+              }}
+              collectRef={collectRef}
+              questionRef={questionRef}
+              onQuestionEnd={pages ? () => stepPage(card.id, pages.length, 1, true) : toButtons}
+              onPage={(at) => goToPage(card.id, at, true)}
+            />
+            {pages && (
+              <QuestionPagesFoot
+                cardId={card.id}
+                offerId={card.offerId ?? ""}
+                pages={pages}
+                collect={collect}
+                canAsk={cardTakesReplies(card)}
+                // Beside its thread the card has its reply field there already.
+                hasField={Boolean(choicesIn)}
+              />
+            )}
+          </>
         )}
       </ResponseCard>
     </>

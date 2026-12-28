@@ -38,7 +38,9 @@ describe("the layout record", () => {
     };
     expect(isPanelHidden(layout, "now")).toBe(true);
     expect(isPanelHidden(layout, "activity")).toBe(false);
-    expect(isPanelHidden(DEFAULT_LAYOUT, "now")).toBe(false);
+    // The lists wait in the studio's own screens until the person keeps one open.
+    expect(isPanelHidden(DEFAULT_LAYOUT, "now")).toBe(true);
+    expect(isPanelHidden({ ...DEFAULT_LAYOUT, hiddenPanels: { now: false } }, "now")).toBe(false);
     const preferred = { x: "left" as const, y: "bottom" as const };
     expect(effectivePlacement(layout, "activity", preferred)).toEqual({ x: "right", y: "top" });
     expect(effectivePlacement(layout, "now", preferred)).toBe(preferred);

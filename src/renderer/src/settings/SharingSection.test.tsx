@@ -1,6 +1,7 @@
 import { DIAGNOSTIC_EVENT_NAMES } from "@shared/diagnostics";
 import * as m from "@shared/i18n/messages.generated";
 import { DIAGNOSTICS_SUMMARY, type SharingPreview, type SharingView } from "@shared/sharing";
+import { isPublished, PRIVACY_POLICY_PAGE } from "@shared/sitePages";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -84,6 +85,7 @@ function render(
   preview: SharingPreview | null,
   viewerOpen = false,
   termsOpen = false,
+  countsCopies?: boolean,
 ) {
   return renderToStaticMarkup(
     <SharingSectionView
@@ -91,6 +93,7 @@ function render(
       preview={preview}
       viewerOpen={viewerOpen}
       termsOpen={termsOpen}
+      countsCopies={countsCopies}
       onSwitch={noop}
       onViewer={noop}
       onTerms={noop}
@@ -143,21 +146,23 @@ describe("SharingSectionView", () => {
   // mark leaves whatever the switches say, so the section says so beside them.
   it("says the update check marks this computer's first check of a day and month, with Diagnostics on or off", () => {
     for (const view of [OFF, ON, null]) {
-      const html = render(view, null);
+      const html = render(view, null, false, false, true);
       expect(html).toContain("data-sharing-update-check");
       expect(html).toContain(m.settingsSharingUpdateCheck().replaceAll("'", "&#x27;"));
     }
   });
 
-  // The App Store listing's piece of its approved plan: Settings links the
-  // privacy policy, whatever the switches say.
-  it("offers the privacy policy beside the switches, with Diagnostics on or off", () => {
-    for (const view of [OFF, ON, null]) {
-      const html = render(view, null);
-      expect(html).toMatch(
-        new RegExp(`data-sharing-privacy[^>]*><button[^>]*>${m.settingsSharingPrivacyPolicy()}<`),
+  it("leaves that line out while updates come from GitHub, which counts nothing", () => {
+    expect(render(ON, null)).not.toContain("data-sharing-update-check");
+  });
+
+  // HeyGM has no privacy page yet: its address ends in .invalid, so no button leads there.
+  it("offers the privacy policy only once its page is published, with Diagnostics on or off", () => {
+    expect(isPublished("https://heygm.dev/privacy/")).toBe(true);
+    for (const view of [OFF, ON, null])
+      expect(render(view, null).includes("data-sharing-privacy")).toBe(
+        isPublished(PRIVACY_POLICY_PAGE),
       );
-    }
   });
 
   it("the viewer shows the install ID, every record in full, and every event and field that can leave", () => {

@@ -11,6 +11,7 @@
   "planNeedTaskDone": "úkol {key} „{title}“ bude hotový",
   "planNeedTaskMerged": "úkol {key} „{title}“ bude sloučen",
   "planNeedTaskMergedFor": "úkol {key} „{title}“ bude sloučen (důvod: {why})",
+  "planNeedYourYes": "si to zahrajete a řeknete ano",
   "planPartAnswers": "Najde odpověď a nic nemění",
   "planPartCareful": "Vytvořit část {part} s pečlivým posouzením",
   "planPartOnlyIf": "Jen pokud zvolíte „{choice}“",

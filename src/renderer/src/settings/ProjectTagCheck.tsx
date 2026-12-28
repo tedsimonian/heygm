@@ -147,7 +147,7 @@ export function ProjectTagCheck({
                   data-tag-check-reach
                   aria-label={m.settingsProjectsTagsCheckReach()}
                   onChange={(event) => setReach(event.target.value as TagCheckReach)}
-                  style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+                  style={FIRSTMATE_SELECT_STYLE}
                 >
                   {REACHES.map((option) => (
                     <option key={option.reach} value={option.reach}>

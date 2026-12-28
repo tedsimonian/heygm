@@ -1,3 +1,4 @@
+import { COUNTS_COPIES } from "@shared/countsCopies";
 import {
   DIAGNOSTIC_EVENT_NAMES,
   DIAGNOSTIC_EVENTS,
@@ -15,7 +16,7 @@ import {
   type SharingPreview,
   type SharingView,
 } from "@shared/sharing";
-import { PRIVACY_POLICY_PAGE } from "@shared/sitePages";
+import { isPublished, PRIVACY_POLICY_PAGE } from "@shared/sitePages";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -94,6 +95,8 @@ export type SharingSectionViewProps = {
   /** A change is still being saved: the switches wait for its answer. */
   saving?: boolean;
   preview: SharingPreview | null;
+  /** Whether the update check counts this copy; this build's own answer by default. */
+  countsCopies?: boolean;
   viewerOpen: boolean;
   termsOpen: boolean;
   onSwitch: (channel: SharingChannel, enabled: boolean) => void;
@@ -107,6 +110,7 @@ export function SharingSectionView({
   refusal = null,
   saving = false,
   preview,
+  countsCopies = COUNTS_COPIES,
   viewerOpen,
   termsOpen,
   onSwitch,
@@ -138,6 +142,7 @@ export function SharingSectionView({
             description={view ? sharingRowDescription(view, "diagnostics") : DIAGNOSTICS_SUMMARY}
             control={
               <Switch
+                aria-label={m.settingsSharingDiagnostics()}
                 checked={view?.diagnostics.enabled ?? false}
                 disabled={!view || saving}
                 onChange={(checked) => onSwitch("diagnostics", checked)}
@@ -153,6 +158,7 @@ export function SharingSectionView({
             description={sharingRowDescription(view, "contribution")}
             control={
               <Switch
+                aria-label={m.settingsSharingContribution()}
                 checked={view.contribution.enabled}
                 disabled={saving}
                 onChange={(checked) => onSwitch("contribution", checked)}
@@ -161,22 +167,28 @@ export function SharingSectionView({
           />
         ) : null}
         {/* The one thing that leaves for us whatever the switches say: the update
-            check's active mark (docs/sharing.md, "The update check's active mark"). */}
-        <p
-          data-sharing-update-check
-          style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
-        >
-          {m.settingsSharingUpdateCheck()}
-        </p>
-        <div data-sharing-privacy>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})}
+            check's active mark (docs/sharing.md, "The update check's active mark"), when the server counts. */}
+        {countsCopies && (
+          <p
+            data-sharing-update-check
+            style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
           >
-            {m.settingsSharingPrivacyPolicy()}
-          </Button>
-        </div>
+            {m.settingsSharingUpdateCheck()}
+          </p>
+        )}
+        {isPublished(PRIVACY_POLICY_PAGE) && (
+          <div data-sharing-privacy>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() =>
+                void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})
+              }
+            >
+              {m.settingsSharingPrivacyPolicy()}
+            </Button>
+          </div>
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "0 -6px 0" }}>
           <Disclosure
             label={m.settingsSharingWhatWouldLeave({ place: place.this })}

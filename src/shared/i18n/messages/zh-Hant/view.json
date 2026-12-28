@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "這份副本只能在那台電腦上更新，不能遠端更新。",
   "viewHomeUpdateButton": "更新 {name}",
   "viewHomeUpdateConfirmJobs": "重新啟動時會停止的背景工作：{jobs}。",
-  "viewHomeUpdateConfirmNoTasks": "那裡現在沒有船員在執行工作。",
+  "viewHomeUpdateConfirmNoTasks": "那裡現在沒有助手在執行工作。",
   "viewHomeUpdateConfirmNoUndo": "如果新版本無法啟動，需要有人在 {name} 旁邊處理。無法在這裡復原。",
   "viewHomeUpdateConfirmTasks": "正在執行的工作會先完成，並在重新啟動後繼續：{tasks}。",
   "viewHomeUpdateConfirmTitle": "要將 {name} 更新到 {version} 嗎？",

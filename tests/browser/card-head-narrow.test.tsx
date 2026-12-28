@@ -36,10 +36,11 @@ function headChip(words: string): Element {
 function headParts(): Record<string, Element> {
   const corner = [...inShown("[data-card-corner]").querySelectorAll("button")];
   return {
-    kind: headChip(m.uiCardKindDecision()),
+    // Who asks, in words, where a chip said the card's kind.
+    asks: inShown("[data-card-asks]"),
     finding: headChip(m.cardReviewFinding()),
-    key: inShown("[data-card-key]"),
-    meta: inShown("[data-card-meta]"),
+    // The task by its name, said once: the line that repeated it is not drawn.
+    task: inShown("[data-card-key]"),
     model: inShown("[data-model-chip]"),
     ...Object.fromEntries(corner.map((button) => [button.getAttribute("aria-label"), button])),
   };
@@ -83,6 +84,8 @@ test("a narrow card keeps its head's model chip whole and clear of the key and b
     expect(off, `${name} sits on the head's one row`).toBeLessThanOrEqual(1);
   }
   expect(overlaps()).toEqual([]);
+  // One set of words says what the card is about: the work's own name.
+  expect(document.querySelectorAll("[data-card-head] [data-card-meta]")).toHaveLength(1);
 
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const edge = document.querySelector<HTMLElement>('[data-card-layer] [data-card-edge="right"]');

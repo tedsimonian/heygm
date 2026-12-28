@@ -7,7 +7,7 @@
   "draftOnlyMissing": "L’hébergeur n’a pas trouvé le brouillon.",
   "draftOnlyMoved": "La version a changé pendant la demande. Les relecteurs peuvent voir la nouvelle version. Aucune fusion n’a été approuvée.",
   "draftOnlyNotSent": "Le brouillon a changé ou sa vérification a échoué. Aucune demande n’a été envoyée.",
-  "draftOnlyOfferEnded": "Cette proposition ne correspond plus à un brouillon à envoyer. L’équipage pourra présenter une nouvelle carte après avoir vérifié la demande actuelle.",
+  "draftOnlyOfferEnded": "Cette proposition ne correspond plus à un brouillon à envoyer. Les assistants pourront présenter une nouvelle carte après avoir vérifié la demande actuelle.",
   "draftOnlyRecipientsUnknown": "L’hébergeur n’a pas indiqué qui serait sollicité.",
   "draftOnlyRefused": "L’hébergeur a refusé la demande d’envoi du brouillon en revue.",
   "draftOnlySignIn": "L’hébergeur n’a pas accepté la connexion. Le brouillon n’a pas été envoyé en revue.",

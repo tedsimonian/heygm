@@ -344,7 +344,7 @@
   "devicesPressJobRemove": "Zapomenout lze jen úlohu, jejíž odebrání nedoběhlo. Tuto raději odeberte.",
   "devicesPressNoCopies": "Váš GM teď nemůže mít kopii na jiném počítači.",
   "devicesPressNothing": "Nic se nezměnilo",
-  "devicesPressSchedulerOff": "Náročné běhy vaší posádky se tam pak spustí hned a nebudou čekat, až na ně přijde řada.",
+  "devicesPressSchedulerOff": "Náročné běhy vašich pomocníků se tam pak spustí hned a nebudou čekat, až na ně přijde řada.",
   "devicesPressSchedulerOnTitle": "Zapnout plánovač systémových prostředků na počítači {device}?",
   "devicesReachAskAgain": "Pak se zeptejte znovu.",
   "devicesReachCheck": "Zkontrolujte jeho adresu a že je zapnutý. Oba počítače musí být ve stejné síti nebo privátní síti, například Tailscale.",

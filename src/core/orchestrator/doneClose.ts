@@ -818,9 +818,20 @@ export class DoneClose {
       return { ok: merged.ok, text: `Closed ${handle} as done. ${merged.text}${factLine}` };
     }
     const close = { ...this.reasonOf(record, why, evidence, read), actor };
+    // Changes the close saves and nothing joined wait for the person's word on them.
+    const unjoined =
+      close.reason === "finished" &&
+      !read.merged &&
+      read.work != null &&
+      (read.work.dirty || read.work.unlandedCommits > 0) &&
+      this.host.deliverableOf(record) !== "answer";
     await this.closing.closeTask(
       record.id,
-      { ...close, data: { ...close.data, ...recorded } },
+      {
+        ...close,
+        data: { ...close.data, ...recorded },
+        ...(unjoined ? { delivery: { unjoined: "waiting" as const } } : {}),
+      },
       { recordBeforeStop: true },
     );
     return {

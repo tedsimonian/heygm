@@ -272,6 +272,13 @@
   }
 }
 
+/* On a phone's card the columns stand closer, so a word that cannot break keeps its column. */
+@container (max-width: 319px) {
+  .fm-batches-details-changes :is(th, td) {
+    padding-inline-end: var(--space-1);
+  }
+}
+
 .fm-batches-details-why {
   color: var(--fg-3);
 }

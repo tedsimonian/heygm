@@ -82,7 +82,7 @@ describe("FirstmateAgent", () => {
   });
 
   it("lists surfaces for catalog actions", async () => {
-    const { agent } = setup({
+    const { agent, settings } = setup({
       personal: {
         extensions: [
           {
@@ -130,6 +130,12 @@ describe("FirstmateAgent", () => {
           },
         ],
       },
+    });
+    // The person keeps both lists open; they start closed.
+    settings.setLayout({
+      collapsedPanels: {},
+      hiddenPanels: { activity: false, now: false, automation: false },
+      placements: {},
     });
     await agent.converse("switch to light");
     const context = decodeContext(agent.buildContextBlock());

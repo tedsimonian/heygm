@@ -1,7 +1,7 @@
 {
   "id": "clean-ui",
   "name": "Clean UI",
-  "description": "What keeps a screen clean, for crewmates and reviewers whose work changes what a person sees. Projects without screens are served nothing.",
+  "description": "What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.",
   "files": [
     "*.tsx",
     "*.jsx",

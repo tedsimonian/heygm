@@ -1249,7 +1249,7 @@ describe("a first mate saved on Antigravity", () => {
     expect(moved).toHaveLength(1);
     expect(moved[0]?.title).toBe("Your GM moved to gpt-5.5");
     expect(moved[0]?.body).toBe(
-      "<p>Antigravity now runs only your crew, so HeyGM moved your GM to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
+      "<p>Antigravity now runs only your helpers, so HeyGM moved your GM to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
         "<p>To choose another model for your GM, open Settings → Intelligence.</p>",
     );
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM inbox WHERE ref = 'seat-moved'").get()).toEqual({

@@ -59,6 +59,14 @@ export function inFrameTitled<T, A = null>(
 export const inCardBody = <T, A = null>(title: string, read: (argument: A) => T, argument?: A) =>
   inFrameTitled(`${title} body`, read, argument);
 
+/** Opens the rest of a long body, folded behind Read more (`cards/bodyFold.ts`), as the person does. */
+export async function openReadMore(title: string): Promise<void> {
+  await inCardBody(title, () =>
+    document.querySelector<HTMLElement>("details.inf-more > summary")?.click(),
+  );
+  await stageAtRest();
+}
+
 /** INF-1879: read the shown card's shared minus through its chrome owner. */
 export const cardLeave = (): HTMLElement => inShown("[data-card-leave]");
 
