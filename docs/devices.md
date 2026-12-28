@@ -461,7 +461,7 @@ A Linux home listens for the same with Avahi's `avahi-browse --parsable --resolv
 It hears every Mac with Remote Login on, and a Linux computer whose SSH server Avahi announces, which many do not by default (Ubuntu ships the announcement as an example, `/usr/share/doc/avahi-daemon/examples/ssh.service`); typing its address always works.
 A Linux home with no `avahi-browse` lists nothing, as before.
 A Windows home listens with Windows' own network browsing, the `DnsServiceBrowse` and `DnsServiceResolve` calls its DNS client service answers since Windows 10 (1809), which Windows' own PowerShell makes, as it announces (`runWindowsDnsSd`, `src/core/devices/windowsDnsSd.ts`); it prints what it heard as dns-sd does, so the same readers read it, and it only listens.
-While nothing answered, a Linux home's list reads "Looking for computers on this network that announce SSH…".
+While nothing answered, a Linux home's list reads "Looking for computers on this network…".
 Each Mac that announces it is asked once for its name on this network (`dns-sd -L`), four at a time, and is listed by the name it announces, drawn as text, with the address it fills in: the user HeyGM runs as here, at that name, such as `sam@Sams-Mac-mini.local`.
 This Mac answers too, and is left out by its own names on the network (`ownNetworkNames`, `src/core/devices/computerName.ts`); nothing is listed until those are read.
 A Mac already on Your devices is marked "on your list": one added at that name, or one not on this Mac that joined under the same name (`nearbyOnList`, `src/shared/nearbyMacs.ts`).
@@ -2599,7 +2599,8 @@ The tab after Usage, built to the agreed design in the design skill's `component
 - **+ A computer** opens the address form at once, with the caret in its field (captain's pick on INF-4926): "The other computer's address" over "The one you use with SSH.
   Remote Login must be on there." and "This computer then keeps it updated and reaches it by itself.", an address field with "you@mini.local" as its placeholder, Add it and Cancel.
   On a Linux home, where the other computer is as likely Linux, the line under the label reads "The one you use with SSH.
-  Its SSH server, or Remote Login on a Mac, must be on.", as does a row's own address question.
+  SSH must be on there, so I can sign in.
+  On a Mac it is called Remote Login.", as does a row's own address question.
   Under them, the micro label "On this network" over the Macs nearby (above, "Macs nearby"): each by its name with the address it fills in, in mono, and "on your list" on one already added.
   The list is one Tab stop: ↑, ↓, Home and End move in it, ↓ in the field reaches it and ↑ from its first row goes back, and Enter or a click fills the field with the user name selected.
   Under the list, a hairline and "Can't turn on Remote Login there?" lead the two other ways, each a secondary button with when to use it beside it and each reached with Tab: "Paste a link into HeyGM there", "You're at that computer, or it is a Windows PC.", which opens the link panel for a Mac (`mac`); and "Run a command there", "You can type in Terminal there.", which opens the command panel for another Mac.

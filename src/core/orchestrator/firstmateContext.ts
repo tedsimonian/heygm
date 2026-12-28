@@ -672,6 +672,7 @@ export class FirstmateContext {
     projects: ReadonlyMap<string, ProjectRecord | undefined>,
     compact: boolean,
   ) {
+    const storied = compact ? this.storiedProjects(repos) : new Set<string>();
     const rows = repos
       .filter((repo) => repo.kind !== "personal")
       .map((repo) => ({
@@ -681,10 +682,27 @@ export class FirstmateContext {
         scope: repo.scope || "not set",
         // What decides how its work merges, which its row in repos gives a new conversation.
         ...(compact
-          ? { delivery: repo.delivery, autonomy: repo.autonomy, rigor: repo.rigor ?? "" }
+          ? {
+              delivery: repo.delivery,
+              autonomy: repo.autonomy,
+              rigor: repo.rigor ?? "",
+              ...(storied.size > 0 ? { story: storied.has(repo.id) ? this.storyLine() : "" } : {}),
+            }
           : {}),
       }));
     return compact ? oneTable(rows) : rows;
+  }
+
+  /** The projects whose story has a page the person approved (docs/story.md). */
+  private storiedProjects(repos: readonly RepoView[]): ReadonlySet<string> {
+    const { story } = this.options;
+    return new Set(repos.flatMap(({ id }) => (story && story.approvedCount(id) > 0 ? [id] : [])));
+  }
+
+  /** Without it the first mate looks for the story in the game's files, which do not hold it. */
+  private storyLine(): string {
+    // i18n-exempt: a project's story line, served only to the first mate's model
+    return `has approved pages, kept in the app and not in its files: read them with ${seatTool("story")} before you answer or start anything about its people, places or events`;
   }
 
   /**
@@ -788,6 +806,7 @@ export class FirstmateContext {
     const ahead = this.ahead.take();
     const repos = this.options.repos.list();
     const projects = this.options.tasks.projects.forRepos(repos.map((repo) => repo.id));
+    const storied = this.storiedProjects(repos);
     const schedules = this.options.scheduler?.list() ?? [];
     const outcomes = this.options.supervisionLog?.(5) ?? [];
     // The stack once per build, as the author wrote each card: the lines
@@ -981,6 +1000,7 @@ export class FirstmateContext {
                   autonomy: repo.autonomy,
                   ...(repo.rigor ? { rigor: repo.rigor } : {}),
                 }),
+            ...(storied.has(repo.id) ? { story: this.storyLine() } : {}),
           },
           // project_scopes names every project but a personal one, whose row goes whole.
           ...(lines && repo.kind !== "personal" ? { line: { repo_id: repo.id } } : {}),

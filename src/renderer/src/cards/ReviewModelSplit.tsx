@@ -129,7 +129,7 @@ export function reviewModelItems(
 /**
  * A review button with its model menu (design skill Button, "A split
  * button"; docs/delivery-rigor.md, "Choosing the model that reviews"):
- * Critique on a ready plan card or Review carefully on a merge card, drawn
+ * Critique on a ready plan card or Review first on a merge card, drawn
  * as one pill whose border wraps the words and a chevron segment, parted by
  * a hairline. The words half is the card's own footer button and presses as
  * it always has; the chevron is its own Tab stop that opens the menu, which

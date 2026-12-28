@@ -83,7 +83,8 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
   // While the line is leaving, the same task's box beside its browser page holds it too.
   useShellStore.getState().openBrowserView(TASK_ID);
   const cue = () => document.querySelector<HTMLElement>("[data-browser-crew-folded] button");
-  await expect.poll(cue).not.toBeNull();
+  // It says "Helper" until its page has read the task, then the helper's own name.
+  await expect.poll(() => cue()?.textContent).toMatch(new RegExp(`^${helperName("random")}`, "i"));
   await userEvent.click(cue() as HTMLElement);
   await expect.poll(dock).not.toBeNull();
   await stageAtRest();

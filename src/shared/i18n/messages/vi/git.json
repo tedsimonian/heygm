@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "Bạn có thể làm việc khác. HeyGM sẽ mở khi xong.",
+  "gitSetupClose": "Đóng HeyGM",
+  "gitSetupFailed": "Git chưa được cài. Hãy thử lại.",
+  "gitSetupFailedDownload": "Git chưa được cài. Hãy kiểm tra internet rồi thử lại.",
+  "gitSetupInstall": "Cài Git",
+  "gitSetupNeedsPc": "HeyGM cần Git cho Windows. Hãy cài nó trên PC này rồi mở lại HeyGM.",
+  "gitSetupOpens": "HeyGM đang mở.",
+  "gitSetupReady": "Git đã sẵn sàng",
+  "gitSetupRunning": "Đang cài Git",
+  "gitSetupTitle": "HeyGM cần Git",
+  "gitSetupUnsafe": "Bản tải xuống không đúng",
+  "gitSetupUnsafeWhy": "Đó không phải là tệp do nhà phát triển Git ký, nên HeyGM không mở. Hãy thử lại.",
+  "gitSetupWhy": "Git giữ mọi phiên bản trò chơi của bạn, nên bạn luôn có thể quay lại."
+}

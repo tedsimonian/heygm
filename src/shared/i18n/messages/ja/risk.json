@@ -1,8 +1,8 @@
 {
   "riskBehavior": "動作",
-  "riskBehaviorHigh": "既定の動作が変わる",
+  "riskBehaviorHigh": "何かがなくなる、または頼まれていない変更",
   "riskBehaviorLow": "変化なし、または不具合の修正",
-  "riskBehaviorMedium": "利用者が選んで使える機能の追加",
+  "riskBehaviorMedium": "頼まれたとおりの追加や変更",
   "riskBlast": "影響範囲",
   "riskBlastHigh": "広い：共有コードまたは多くの箇所",
   "riskBlastLow": "狭い：1か所",
@@ -27,7 +27,7 @@
   "riskSensitivityLow": "なし",
   "riskSensitivityMedium": "保存データや設定",
   "riskUndo": "取り消し",
-  "riskUndoHigh": "難しい：データの書き換え、リリース、外部への送信",
+  "riskUndoHigh": "難しい：データの削除や書き換え、リリース、外部への送信",
   "riskUndoLow": "元に戻すだけ",
   "riskUndoMedium": "手順が必要：保存データや設定の移行"
 }

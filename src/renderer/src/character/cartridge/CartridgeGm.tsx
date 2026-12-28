@@ -7,6 +7,7 @@ import {
   takeCharacterNotice,
   takeStageClearedFidget,
 } from "../emoteSignal";
+import { heldFace } from "../heldFace";
 import { FirstmateMachine, type MachineSnapshot } from "../machine";
 import { figuresGiveBack, releaseCanvas, useAnimationLoop } from "../motion";
 import { onPixelRatioChange } from "../pixelRatio";
@@ -15,10 +16,10 @@ import { onCharacterRequest } from "../requests";
 import { stageClock, stageNow } from "../stageClock";
 import { picture, ready, usePictures } from "./art";
 import "./cartridge.css";
-import { drawConsole, MAX_STARS } from "./figures";
-import type { GmFace } from "./pixels";
+import type { GmFace } from "@shared/gmFace";
+import { drawConsole } from "./figures";
 import { CONSOLE } from "./places";
-import { type CartridgeTable, CONSOLE_SEEN } from "./table";
+import { CONSOLE_SEEN } from "./table";
 
 // The GM on the home stage: a handheld console whose screen is its face. The
 // machine (../machine.ts) decides what it shows. The console itself moves only when a cartridge leaves it or comes back.
@@ -28,7 +29,6 @@ const HEIGHT = Math.round(3 * CONSOLE.size * CONSOLE_SEEN.unit);
 const PRESS_MS = 260;
 
 export type CartridgeGmProps = {
-  table: CartridgeTable;
   /** Nobody is out and the stage greets: the console stands in the middle. */
   alone: boolean;
   /** A cartridge has popped out to ask the person something. */
@@ -75,7 +75,6 @@ export function faceOf(snap: Pick<MachineSnapshot, "state" | "folding">, asked: 
 }
 
 export function CartridgeGm({
-  table,
   alone,
   asked,
   listening,
@@ -134,14 +133,16 @@ export function CartridgeGm({
           return;
         }
       }
-      const face = faceOf(still ? { state: steady, folding: at.folding } : snap, at.asked);
+      const held = heldFace();
+      const face =
+        held?.face ?? faceOf(still ? { state: steady, folding: at.folding } : snap, at.asked);
       const press = still ? 1 : (now - pressedAt.current) / PRESS_MS;
       draw(canvas, face, {
-        t: now / 1000,
+        // A held mouth stands at its own dot: the pixels light seven of them a second.
+        t: held?.dots === undefined ? now / 1000 : (held.dots + 0.5) / 7,
         look: still ? 0 : look.current,
         press: press < 1 ? Math.sin(press * Math.PI) * 4 : 0,
-        stars: Math.min(MAX_STARS, table.stars),
-        still,
+        still: still && held?.dots === undefined,
         near,
       });
     },
@@ -196,7 +197,7 @@ export function CartridgeGm({
 function draw(
   canvas: HTMLCanvasElement,
   face: GmFace,
-  on: { t: number; look: number; press: number; stars: number; still: boolean; near: boolean },
+  on: { t: number; look: number; press: number; still: boolean; near: boolean },
 ): void {
   const own = window.devicePixelRatio || 1;
   // Seen closer than full size, the console is drawn finer (../crew/crewCanvas.ts).

@@ -1,5 +1,6 @@
+import type { Reasoning } from "@shared/reasoning";
 import type { TaskView } from "@shared/tasks";
-import { type WorkArea, workAreaOfTask } from "@shared/workAreas";
+import { WORK_AREAS, WORK_FAMILIES, type WorkArea, workAreaOfTask } from "@shared/workAreas";
 import type { Stand } from "./layout";
 
 // The kinds of job that have a place on the table, what says a task's kind,
@@ -38,4 +39,29 @@ export function savedSteps(task: Pick<TaskView, "delivery"> | undefined): number
 export const CONSOLE = { x: 0, y: -1.13, size: 0.74 } as const;
 
 /** Inside the console, where a cartridge starts and ends. */
-export const IN_CONSOLE: Stand = { x: CONSOLE.x, y: CONSOLE.y + 0.02, z: 1.3, k: 0.8 };
+export const IN_CONSOLE: Stand = { x: CONSOLE.x, y: CONSOLE.y + 0.02, z: 0.75, k: 0.8 };
+
+/** Which shell a kind of job has: its family's color, and the plain one for what names no job. */
+export const shellOf = (place: JobPlace | null): number =>
+  place ? WORK_FAMILIES.indexOf(WORK_AREAS[place].family) : WORK_FAMILIES.length;
+
+/** How many of a cartridge's five plus signs are lit. */
+export const PLUSES = 5;
+const LIT: Readonly<Record<Reasoning["level"], number>> = {
+  default: 0,
+  off: 0,
+  minimal: 1,
+  low: 1,
+  medium: 2,
+  high: 3,
+  xhigh: 4,
+  max: PLUSES,
+};
+/** What a task's cartridge says of its helper: its model's name, and how hard it thinks as plus signs. */
+export const runsOf = (
+  task: Pick<TaskView, "model" | "reasoning"> | undefined,
+  modelName: (model: string) => string,
+): { model: string; think: number } => ({
+  model: task?.model ? modelName(task.model) : "",
+  think: task?.model && task.reasoning ? LIT[task.reasoning.level] : 0,
+});

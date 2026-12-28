@@ -54,7 +54,7 @@ describe("plainProblem", () => {
       ["No API key found for openai", "the provider did not accept your sign-in - sign in again"],
       [
         "No signed-in model can serve this turn",
-        "the provider did not accept your sign-in - sign in again",
+        "no signed-in AI can answer - sign in to one first",
       ],
       [
         "Response incomplete: max_time_limit",

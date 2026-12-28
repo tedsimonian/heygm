@@ -4,6 +4,7 @@ import Foundation
 
 /// The catalog's messages on the phone: one function per message, in the phone's language.
 public enum PhoneMessages {
+    public static func `accountsAddAi`() -> String { PhoneWords.format("accountsAddAi", []) }
     public static func `accountsAntigravityBusy`() -> String { PhoneWords.format("accountsAntigravityBusy", []) }
     public static func `accountsAntigravityEnded`() -> String { PhoneWords.format("accountsAntigravityEnded", []) }
     public static func `accountsAntigravityInstallFirst`() -> String { PhoneWords.format("accountsAntigravityInstallFirst", []) }
@@ -392,6 +393,9 @@ public enum PhoneMessages {
     public static func `accountsInstallCodex`() -> String { PhoneWords.format("accountsInstallCodex", []) }
     public static func `accountsInstallFailed`() -> String { PhoneWords.format("accountsInstallFailed", []) }
     public static func `accountsInstalling`() -> String { PhoneWords.format("accountsInstalling", []) }
+    public static func `accountsListAnother`() -> String { PhoneWords.format("accountsListAnother", []) }
+    public static func `accountsListInstalls`(`client`: String) -> String { PhoneWords.format("accountsListInstalls", [`client`]) }
+    public static func `accountsListTitle`() -> String { PhoneWords.format("accountsListTitle", []) }
     public static func `accountsLocalNetworkOn`(`computer`: String) -> String { PhoneWords.format("accountsLocalNetworkOn", [`computer`]) }
     public static func `accountsMacPromptFailed`(`computer`: String) -> String { PhoneWords.format("accountsMacPromptFailed", [`computer`]) }
     public static func `accountsOpenScreenSharing`() -> String { PhoneWords.format("accountsOpenScreenSharing", []) }
@@ -419,15 +423,20 @@ public enum PhoneMessages {
     public static func `accountsSavedResetUsedAuto`(`account`: String, `count`: Int) -> String { PhoneWords.format("accountsSavedResetUsedAuto", [`account`, `count`]) }
     public static func `accountsSavedResetUsedAutoChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedAutoChecking", [`account`]) }
     public static func `accountsSavedResetUsedChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedChecking", [`account`]) }
-    public static func `accountsSetupDownloading`(`client`: String) -> String { PhoneWords.format("accountsSetupDownloading", [`client`]) }
+    public static func `accountsSetupDownloading`() -> String { PhoneWords.format("accountsSetupDownloading", []) }
     public static func `accountsSetupFailed`(`client`: String) -> String { PhoneWords.format("accountsSetupFailed", [`client`]) }
     public static func `accountsSetupFailedDownload`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedDownload", [`client`]) }
-    public static func `accountsSetupFailedTime`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedTime", [`client`]) }
-    public static func `accountsSetupInstalling`(`client`: String) -> String { PhoneWords.format("accountsSetupInstalling", [`client`]) }
+    public static func `accountsSetupInstalled`() -> String { PhoneWords.format("accountsSetupInstalled", []) }
+    public static func `accountsSetupInstalling`() -> String { PhoneWords.format("accountsSetupInstalling", []) }
+    public static func `accountsSetupNoticeReady`(`client`: String) -> String { PhoneWords.format("accountsSetupNoticeReady", [`client`]) }
     public static func `accountsSetupReady`(`client`: String) -> String { PhoneWords.format("accountsSetupReady", [`client`]) }
-    public static func `accountsSetupReadyClaude`(`client`: String) -> String { PhoneWords.format("accountsSetupReadyClaude", [`client`]) }
-    public static func `accountsSetupWorking`(`client`: String) -> String { PhoneWords.format("accountsSetupWorking", [`client`]) }
+    public static func `accountsSetupSignIn`() -> String { PhoneWords.format("accountsSetupSignIn", []) }
+    public static func `accountsSetupStopped`() -> String { PhoneWords.format("accountsSetupStopped", []) }
+    public static func `accountsSetupStoppedDownload`() -> String { PhoneWords.format("accountsSetupStoppedDownload", []) }
+    public static func `accountsSetupStoppedTime`() -> String { PhoneWords.format("accountsSetupStoppedTime", []) }
+    public static func `accountsSetupTitle`(`client`: String) -> String { PhoneWords.format("accountsSetupTitle", [`client`]) }
     public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
+    public static func `accountsSignInTo`(`provider`: String) -> String { PhoneWords.format("accountsSignInTo", [`provider`]) }
     public static func `accountsStopCommand`() -> String { PhoneWords.format("accountsStopCommand", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
     public static func `activityMadeAPicture`() -> String { PhoneWords.format("activityMadeAPicture", []) }
@@ -1558,6 +1567,8 @@ public enum PhoneMessages {
     public static func `commandCrewGroupingProjectWords`() -> String { PhoneWords.format("commandCrewGroupingProjectWords", []) }
     public static func `commandDevicesTryAgain`() -> String { PhoneWords.format("commandDevicesTryAgain", []) }
     public static func `commandDevicesTryAgainWords`() -> String { PhoneWords.format("commandDevicesTryAgainWords", []) }
+    public static func `commandEditorsOpen`() -> String { PhoneWords.format("commandEditorsOpen", []) }
+    public static func `commandEditorsOpenWords`() -> String { PhoneWords.format("commandEditorsOpenWords", []) }
     public static func `commandFeedbackStart`() -> String { PhoneWords.format("commandFeedbackStart", []) }
     public static func `commandFeedbackStartWords`() -> String { PhoneWords.format("commandFeedbackStartWords", []) }
     public static func `commandFirstMatesGroup`() -> String { PhoneWords.format("commandFirstMatesGroup", []) }
@@ -2094,6 +2105,7 @@ public enum PhoneMessages {
     public static func `devicesHomeUnreachableWay`() -> String { PhoneWords.format("devicesHomeUnreachableWay", []) }
     public static func `devicesHomeWaitsLogin`(`computer`: String) -> String { PhoneWords.format("devicesHomeWaitsLogin", [`computer`]) }
     public static func `devicesJoinAddressChip`() -> String { PhoneWords.format("devicesJoinAddressChip", []) }
+    public static func `devicesJoinAddressChipSub`() -> String { PhoneWords.format("devicesJoinAddressChipSub", []) }
     public static func `devicesJoinAddressSub`(`mustBeOn`: String) -> String { PhoneWords.format("devicesJoinAddressSub", [`mustBeOn`]) }
     public static func `devicesJoinCancel`() -> String { PhoneWords.format("devicesJoinCancel", []) }
     public static func `devicesJoinConfirmStays`(`address`: String) -> String { PhoneWords.format("devicesJoinConfirmStays", [`address`]) }
@@ -2404,6 +2416,169 @@ public enum PhoneMessages {
     public static func `draftOnlyUnavailable`() -> String { PhoneWords.format("draftOnlyUnavailable", []) }
     public static func `draftOnlyUnknown`() -> String { PhoneWords.format("draftOnlyUnknown", []) }
     public static func `draftOnlyUnsupported`() -> String { PhoneWords.format("draftOnlyUnsupported", []) }
+    public static func `editorAdd`() -> String { PhoneWords.format("editorAdd", []) }
+    public static func `editorAgain`() -> String { PhoneWords.format("editorAgain", []) }
+    public static func `editorAll`() -> String { PhoneWords.format("editorAll", []) }
+    public static func `editorAllOf`(`name`: String) -> String { PhoneWords.format("editorAllOf", [`name`]) }
+    public static func `editorAllTogether`(`count`: String, `total`: String) -> String { PhoneWords.format("editorAllTogether", [`count`, `total`]) }
+    public static func `editorAskFailed`() -> String { PhoneWords.format("editorAskFailed", []) }
+    public static func `editorAskGm`() -> String { PhoneWords.format("editorAskGm", []) }
+    public static func `editorAskHint`() -> String { PhoneWords.format("editorAskHint", []) }
+    public static func `editorAskLabel`() -> String { PhoneWords.format("editorAskLabel", []) }
+    public static func `editorAskSend`() -> String { PhoneWords.format("editorAskSend", []) }
+    public static func `editorAskTitle`(`editor`: String) -> String { PhoneWords.format("editorAskTitle", [`editor`]) }
+    public static func `editorAskWords`(`editor`: String, `game`: String, `words`: String) -> String { PhoneWords.format("editorAskWords", [`editor`, `game`, `words`]) }
+    public static func `editorAsked`() -> String { PhoneWords.format("editorAsked", []) }
+    public static func `editorBack`() -> String { PhoneWords.format("editorBack", []) }
+    public static func `editorBackTo`(`editor`: String) -> String { PhoneWords.format("editorBackTo", [`editor`]) }
+    public static func `editorChance`() -> String { PhoneWords.format("editorChance", []) }
+    public static func `editorChanceAlways`() -> String { PhoneWords.format("editorChanceAlways", []) }
+    public static func `editorChanceMostly`() -> String { PhoneWords.format("editorChanceMostly", []) }
+    public static func `editorChanceNever`() -> String { PhoneWords.format("editorChanceNever", []) }
+    public static func `editorChances`() -> String { PhoneWords.format("editorChances", []) }
+    public static func `editorChancesHint`() -> String { PhoneWords.format("editorChancesHint", []) }
+    public static func `editorClashMine`() -> String { PhoneWords.format("editorClashMine", []) }
+    public static func `editorClashMore`() -> String { PhoneWords.format("editorClashMore", []) }
+    public static func `editorClashNothing`() -> String { PhoneWords.format("editorClashNothing", []) }
+    public static func `editorClashTheirs`() -> String { PhoneWords.format("editorClashTheirs", []) }
+    public static func `editorCopy`() -> String { PhoneWords.format("editorCopy", []) }
+    public static func `editorCurveAdd`(`step`: String) -> String { PhoneWords.format("editorCurveAdd", [`step`]) }
+    public static func `editorCurveFirst`(`step`: String, `value`: String) -> String { PhoneWords.format("editorCurveFirst", [`step`, `value`]) }
+    public static func `editorCurveHint`() -> String { PhoneWords.format("editorCurveHint", []) }
+    public static func `editorCurveLess`(`before`: String, `change`: String, `step`: String, `value`: String) -> String { PhoneWords.format("editorCurveLess", [`before`, `change`, `step`, `value`]) }
+    public static func `editorCurveMore`(`before`: String, `change`: String, `step`: String, `value`: String) -> String { PhoneWords.format("editorCurveMore", [`before`, `change`, `step`, `value`]) }
+    public static func `editorDataUnreadable`(`path`: String) -> String { PhoneWords.format("editorDataUnreadable", [`path`]) }
+    public static func `editorDiscard`() -> String { PhoneWords.format("editorDiscard", []) }
+    public static func `editorDiscarded`() -> String { PhoneWords.format("editorDiscarded", []) }
+    public static func `editorDone`() -> String { PhoneWords.format("editorDone", []) }
+    public static func `editorDropTest`(`count`: String) -> String { PhoneWords.format("editorDropTest", [`count`]) }
+    public static func `editorDroppedCount`(`count`: String) -> String { PhoneWords.format("editorDroppedCount", [`count`]) }
+    public static func `editorEditRefused`() -> String { PhoneWords.format("editorEditRefused", []) }
+    public static func `editorFilter`() -> String { PhoneWords.format("editorFilter", []) }
+    public static func `editorFind`() -> String { PhoneWords.format("editorFind", []) }
+    public static func `editorFix`() -> String { PhoneWords.format("editorFix", []) }
+    public static func `editorFixWords`(`editor`: String, `game`: String, `problems`: String) -> String { PhoneWords.format("editorFixWords", [`editor`, `game`, `problems`]) }
+    public static func `editorGone`() -> String { PhoneWords.format("editorGone", []) }
+    public static func `editorKindChoice`() -> String { PhoneWords.format("editorKindChoice", []) }
+    public static func `editorKindNumber`() -> String { PhoneWords.format("editorKindNumber", []) }
+    public static func `editorKindText`() -> String { PhoneWords.format("editorKindText", []) }
+    public static func `editorKindYesNo`() -> String { PhoneWords.format("editorKindYesNo", []) }
+    public static func `editorLess`(`name`: String) -> String { PhoneWords.format("editorLess", [`name`]) }
+    public static func `editorLoadFailed`() -> String { PhoneWords.format("editorLoadFailed", []) }
+    public static func `editorLost`(`gone`: String, `name`: String) -> String { PhoneWords.format("editorLost", [`gone`, `name`]) }
+    public static func `editorLostMore`(`count`: String) -> String { PhoneWords.format("editorLostMore", [`count`]) }
+    public static func `editorMap`() -> String { PhoneWords.format("editorMap", []) }
+    public static func `editorMapCell`(`column`: String, `row`: String, `tile`: String) -> String { PhoneWords.format("editorMapCell", [`column`, `row`, `tile`]) }
+    public static func `editorMapColumnLeft`() -> String { PhoneWords.format("editorMapColumnLeft", []) }
+    public static func `editorMapColumnRemove`() -> String { PhoneWords.format("editorMapColumnRemove", []) }
+    public static func `editorMapColumnRight`() -> String { PhoneWords.format("editorMapColumnRight", []) }
+    public static func `editorMapHint`() -> String { PhoneWords.format("editorMapHint", []) }
+    public static func `editorMapMenu`() -> String { PhoneWords.format("editorMapMenu", []) }
+    public static func `editorMapRowAbove`() -> String { PhoneWords.format("editorMapRowAbove", []) }
+    public static func `editorMapRowBelow`() -> String { PhoneWords.format("editorMapRowBelow", []) }
+    public static func `editorMapRowRemove`() -> String { PhoneWords.format("editorMapRowRemove", []) }
+    public static func `editorMapTiles`() -> String { PhoneWords.format("editorMapTiles", []) }
+    public static func `editorMore`(`name`: String) -> String { PhoneWords.format("editorMore", [`name`]) }
+    public static func `editorMoved`() -> String { PhoneWords.format("editorMoved", []) }
+    public static func `editorMovedMine`() -> String { PhoneWords.format("editorMovedMine", []) }
+    public static func `editorMovedTheirs`() -> String { PhoneWords.format("editorMovedTheirs", []) }
+    public static func `editorMovedTitle`() -> String { PhoneWords.format("editorMovedTitle", []) }
+    public static func `editorName`() -> String { PhoneWords.format("editorName", []) }
+    public static func `editorNew`() -> String { PhoneWords.format("editorNew", []) }
+    public static func `editorNo`() -> String { PhoneWords.format("editorNo", []) }
+    public static func `editorNotInGame`(`count`: Int) -> String { PhoneWords.format("editorNotInGame", [`count`]) }
+    public static func `editorNothingFound`() -> String { PhoneWords.format("editorNothingFound", []) }
+    public static func `editorNothingYet`() -> String { PhoneWords.format("editorNothingYet", []) }
+    public static func `editorOneIn`(`count`: String) -> String { PhoneWords.format("editorOneIn", [`count`]) }
+    public static func `editorOpenLink`() -> String { PhoneWords.format("editorOpenLink", []) }
+    public static func `editorPickGone`(`name`: String) -> String { PhoneWords.format("editorPickGone", [`name`]) }
+    public static func `editorPickNone`() -> String { PhoneWords.format("editorPickNone", []) }
+    public static func `editorPickOne`() -> String { PhoneWords.format("editorPickOne", []) }
+    public static func `editorProblem`() -> String { PhoneWords.format("editorProblem", []) }
+    public static func `editorProblemWhy`() -> String { PhoneWords.format("editorProblemWhy", []) }
+    public static func `editorProperties`() -> String { PhoneWords.format("editorProperties", []) }
+    public static func `editorPropertiesEdit`() -> String { PhoneWords.format("editorPropertiesEdit", []) }
+    public static func `editorPropertiesNone`() -> String { PhoneWords.format("editorPropertiesNone", []) }
+    public static func `editorPropertyAdd`() -> String { PhoneWords.format("editorPropertyAdd", []) }
+    public static func `editorPropertyAddHint`() -> String { PhoneWords.format("editorPropertyAddHint", []) }
+    public static func `editorPropertyFor`() -> String { PhoneWords.format("editorPropertyFor", []) }
+    public static func `editorPropertyForAll`() -> String { PhoneWords.format("editorPropertyForAll", []) }
+    public static func `editorPropertyForNone`() -> String { PhoneWords.format("editorPropertyForNone", []) }
+    public static func `editorPropertyForOne`(`name`: String) -> String { PhoneWords.format("editorPropertyForOne", [`name`]) }
+    public static func `editorPropertyKind`() -> String { PhoneWords.format("editorPropertyKind", []) }
+    public static func `editorPropertyName`() -> String { PhoneWords.format("editorPropertyName", []) }
+    public static func `editorPropertyNameHint`() -> String { PhoneWords.format("editorPropertyNameHint", []) }
+    public static func `editorPropertyNameNeeded`() -> String { PhoneWords.format("editorPropertyNameNeeded", []) }
+    public static func `editorPropertyNameOf`(`name`: String) -> String { PhoneWords.format("editorPropertyNameOf", [`name`]) }
+    public static func `editorPropertyNeeded`() -> String { PhoneWords.format("editorPropertyNeeded", []) }
+    public static func `editorPropertyOff`() -> String { PhoneWords.format("editorPropertyOff", []) }
+    public static func `editorPropertyOptional`() -> String { PhoneWords.format("editorPropertyOptional", []) }
+    public static func `editorPropertyOptions`() -> String { PhoneWords.format("editorPropertyOptions", []) }
+    public static func `editorPropertyOptionsNeeded`() -> String { PhoneWords.format("editorPropertyOptionsNeeded", []) }
+    public static func `editorPropertyRemove`() -> String { PhoneWords.format("editorPropertyRemove", []) }
+    public static func `editorPropertyRemoveOne`(`name`: String) -> String { PhoneWords.format("editorPropertyRemoveOne", [`name`]) }
+    public static func `editorPropertyTurnOffFor`(`name`: String) -> String { PhoneWords.format("editorPropertyTurnOffFor", [`name`]) }
+    public static func `editorPropertyTurnOn`() -> String { PhoneWords.format("editorPropertyTurnOn", []) }
+    public static func `editorPropertyTurnOnFor`(`name`: String) -> String { PhoneWords.format("editorPropertyTurnOnFor", [`name`]) }
+    public static func `editorPropertyTwice`() -> String { PhoneWords.format("editorPropertyTwice", []) }
+    public static func `editorPropertyUnit`() -> String { PhoneWords.format("editorPropertyUnit", []) }
+    public static func `editorPropertyUsedBy`(`all`: String, `count`: String) -> String { PhoneWords.format("editorPropertyUsedBy", [`all`, `count`]) }
+    public static func `editorPropertyUses`(`name`: String) -> String { PhoneWords.format("editorPropertyUses", [`name`]) }
+    public static func `editorRedo`() -> String { PhoneWords.format("editorRedo", []) }
+    public static func `editorRemove`() -> String { PhoneWords.format("editorRemove", []) }
+    public static func `editorRemoveOne`(`name`: String) -> String { PhoneWords.format("editorRemoveOne", [`name`]) }
+    public static func `editorRowAdd`(`name`: String) -> String { PhoneWords.format("editorRowAdd", [`name`]) }
+    public static func `editorRowDown`(`name`: String) -> String { PhoneWords.format("editorRowDown", [`name`]) }
+    public static func `editorRowUp`(`name`: String) -> String { PhoneWords.format("editorRowUp", [`name`]) }
+    public static func `editorRowsNone`() -> String { PhoneWords.format("editorRowsNone", []) }
+    public static func `editorSame`() -> String { PhoneWords.format("editorSame", []) }
+    public static func `editorSave`() -> String { PhoneWords.format("editorSave", []) }
+    public static func `editorSaveCount`(`count`: Int) -> String { PhoneWords.format("editorSaveCount", [`count`]) }
+    public static func `editorSaveFailed`() -> String { PhoneWords.format("editorSaveFailed", []) }
+    public static func `editorSaved`(`count`: Int) -> String { PhoneWords.format("editorSaved", [`count`]) }
+    public static func `editorSaving`() -> String { PhoneWords.format("editorSaving", []) }
+    public static func `editorTableHint`() -> String { PhoneWords.format("editorTableHint", []) }
+    public static func `editorTagsHint`() -> String { PhoneWords.format("editorTagsHint", []) }
+    public static func `editorTheirs`() -> String { PhoneWords.format("editorTheirs", []) }
+    public static func `editorTreeClear`() -> String { PhoneWords.format("editorTreeClear", []) }
+    public static func `editorTreeDot`() -> String { PhoneWords.format("editorTreeDot", []) }
+    public static func `editorTreeEdit`() -> String { PhoneWords.format("editorTreeEdit", []) }
+    public static func `editorTreeHint`() -> String { PhoneWords.format("editorTreeHint", []) }
+    public static func `editorTreeJoin`() -> String { PhoneWords.format("editorTreeJoin", []) }
+    public static func `editorTreeJoinPick`() -> String { PhoneWords.format("editorTreeJoinPick", []) }
+    public static func `editorTreeJoinStop`() -> String { PhoneWords.format("editorTreeJoinStop", []) }
+    public static func `editorTreeJoined`() -> String { PhoneWords.format("editorTreeJoined", []) }
+    public static func `editorTreeMode`() -> String { PhoneWords.format("editorTreeMode", []) }
+    public static func `editorTreePart`() -> String { PhoneWords.format("editorTreePart", []) }
+    public static func `editorTreePartFrom`(`name`: String) -> String { PhoneWords.format("editorTreePartFrom", [`name`]) }
+    public static func `editorTreePoints`(`count`: String) -> String { PhoneWords.format("editorTreePoints", [`count`]) }
+    public static func `editorTreeStart`() -> String { PhoneWords.format("editorTreeStart", []) }
+    public static func `editorTreeTry`() -> String { PhoneWords.format("editorTreeTry", []) }
+    public static func `editorTreeTryHint`() -> String { PhoneWords.format("editorTreeTryHint", []) }
+    public static func `editorUndo`() -> String { PhoneWords.format("editorUndo", []) }
+    public static func `editorUnreadable`() -> String { PhoneWords.format("editorUnreadable", []) }
+    public static func `editorUnsaved`(`count`: Int) -> String { PhoneWords.format("editorUnsaved", [`count`]) }
+    public static func `editorView`() -> String { PhoneWords.format("editorView", []) }
+    public static func `editorViewCards`() -> String { PhoneWords.format("editorViewCards", []) }
+    public static func `editorViewTable`() -> String { PhoneWords.format("editorViewTable", []) }
+    public static func `editorWeight`() -> String { PhoneWords.format("editorWeight", []) }
+    public static func `editorWontOpen`() -> String { PhoneWords.format("editorWontOpen", []) }
+    public static func `editorWontOpenBody`() -> String { PhoneWords.format("editorWontOpenBody", []) }
+    public static func `editorWontOpenTitle`(`editor`: String) -> String { PhoneWords.format("editorWontOpenTitle", [`editor`]) }
+    public static func `editorYes`() -> String { PhoneWords.format("editorYes", []) }
+    public static func `editorsAll`() -> String { PhoneWords.format("editorsAll", []) }
+    public static func `editorsAllBody`() -> String { PhoneWords.format("editorsAllBody", []) }
+    public static func `editorsAskHint`() -> String { PhoneWords.format("editorsAskHint", []) }
+    public static func `editorsAskOne`() -> String { PhoneWords.format("editorsAskOne", []) }
+    public static func `editorsAskTitle`() -> String { PhoneWords.format("editorsAskTitle", []) }
+    public static func `editorsAskWords`(`words`: String) -> String { PhoneWords.format("editorsAskWords", [`words`]) }
+    public static func `editorsAsked`() -> String { PhoneWords.format("editorsAsked", []) }
+    public static func `editorsEmptyBody`() -> String { PhoneWords.format("editorsEmptyBody", []) }
+    public static func `editorsEmptyHow`() -> String { PhoneWords.format("editorsEmptyHow", []) }
+    public static func `editorsEmptyTitle`() -> String { PhoneWords.format("editorsEmptyTitle", []) }
+    public static func `editorsHere`() -> String { PhoneWords.format("editorsHere", []) }
+    public static func `editorsMakingTitle`() -> String { PhoneWords.format("editorsMakingTitle", []) }
+    public static func `editorsTitle`() -> String { PhoneWords.format("editorsTitle", []) }
     public static func `feedAddListingMoved`(`title`: String) -> String { PhoneWords.format("feedAddListingMoved", [`title`]) }
     public static func `feedAddListingUnread`(`title`: String) -> String { PhoneWords.format("feedAddListingUnread", [`title`]) }
     public static func `feedAddListingWithdrawn`(`title`: String) -> String { PhoneWords.format("feedAddListingWithdrawn", [`title`]) }
@@ -3217,6 +3392,19 @@ public enum PhoneMessages {
     public static func `gameWorkWhy`() -> String { PhoneWords.format("gameWorkWhy", []) }
     public static func `gameWorkYou`() -> String { PhoneWords.format("gameWorkYou", []) }
     public static func `gameYouPublish`() -> String { PhoneWords.format("gameYouPublish", []) }
+    public static func `gitSetupAside`() -> String { PhoneWords.format("gitSetupAside", []) }
+    public static func `gitSetupClose`() -> String { PhoneWords.format("gitSetupClose", []) }
+    public static func `gitSetupFailed`() -> String { PhoneWords.format("gitSetupFailed", []) }
+    public static func `gitSetupFailedDownload`() -> String { PhoneWords.format("gitSetupFailedDownload", []) }
+    public static func `gitSetupInstall`() -> String { PhoneWords.format("gitSetupInstall", []) }
+    public static func `gitSetupNeedsPc`() -> String { PhoneWords.format("gitSetupNeedsPc", []) }
+    public static func `gitSetupOpens`() -> String { PhoneWords.format("gitSetupOpens", []) }
+    public static func `gitSetupReady`() -> String { PhoneWords.format("gitSetupReady", []) }
+    public static func `gitSetupRunning`() -> String { PhoneWords.format("gitSetupRunning", []) }
+    public static func `gitSetupTitle`() -> String { PhoneWords.format("gitSetupTitle", []) }
+    public static func `gitSetupUnsafe`() -> String { PhoneWords.format("gitSetupUnsafe", []) }
+    public static func `gitSetupUnsafeWhy`() -> String { PhoneWords.format("gitSetupUnsafeWhy", []) }
+    public static func `gitSetupWhy`() -> String { PhoneWords.format("gitSetupWhy", []) }
     public static func `handoverQuit`() -> String { PhoneWords.format("handoverQuit", []) }
     public static func `handoverRunBothFolders`(`from`: String, `to`: String) -> String { PhoneWords.format("handoverRunBothFolders", [`from`, `to`]) }
     public static func `handoverRunBusy`(`to`: String) -> String { PhoneWords.format("handoverRunBusy", [`to`]) }
@@ -3933,6 +4121,7 @@ public enum PhoneMessages {
     public static func `mergeRecheckUnsure`(`changes`: String) -> String { PhoneWords.format("mergeRecheckUnsure", [`changes`]) }
     public static func `mergeRecheckWords`() -> String { PhoneWords.format("mergeRecheckWords", []) }
     public static func `mergeRefusedCommitted`() -> String { PhoneWords.format("mergeRefusedCommitted", []) }
+    public static func `mergeRefusedCostLimit`() -> String { PhoneWords.format("mergeRefusedCostLimit", []) }
     public static func `mergeRefusedEarlier`() -> String { PhoneWords.format("mergeRefusedEarlier", []) }
     public static func `mergeRefusedUnpushed`() -> String { PhoneWords.format("mergeRefusedUnpushed", []) }
     public static func `mergeRepairValidationEarlier`(`result`: String) -> String { PhoneWords.format("mergeRepairValidationEarlier", [`result`]) }
@@ -5932,6 +6121,8 @@ public enum PhoneMessages {
     public static func `recordNoteCrewWhyTaskCancelled`() -> String { PhoneWords.format("recordNoteCrewWhyTaskCancelled", []) }
     public static func `recordNoteCrewWhyTaskFailed`() -> String { PhoneWords.format("recordNoteCrewWhyTaskFailed", []) }
     public static func `recordNoteCrewWhyTaskGone`() -> String { PhoneWords.format("recordNoteCrewWhyTaskGone", []) }
+    public static func `recordNoteHighRiskReviewStarted`(`at`: String, `key`: String) -> String { PhoneWords.format("recordNoteHighRiskReviewStarted", [`at`, `key`]) }
+    public static func `recordNoteHighRiskReviewUndone`(`reason`: String) -> String { PhoneWords.format("recordNoteHighRiskReviewUndone", [`reason`]) }
     public static func `recordNoteHostBrowserControlReturned`() -> String { PhoneWords.format("recordNoteHostBrowserControlReturned", []) }
     public static func `recordNoteHostBrowserControlTaken`() -> String { PhoneWords.format("recordNoteHostBrowserControlTaken", []) }
     public static func `recordNoteHostBrowserDownloaded`(`file`: String, `site`: String) -> String { PhoneWords.format("recordNoteHostBrowserDownloaded", [`file`, `site`]) }
@@ -10317,6 +10508,8 @@ public enum PhoneMessages {
     public static func `shellFinishedClear`() -> String { PhoneWords.format("shellFinishedClear", []) }
     public static func `shellFinishedEmpty`() -> String { PhoneWords.format("shellFinishedEmpty", []) }
     public static func `shellFinishedTitle`() -> String { PhoneWords.format("shellFinishedTitle", []) }
+    public static func `shellGateAnotherAi`() -> String { PhoneWords.format("shellGateAnotherAi", []) }
+    public static func `shellGateAnotherComputer`() -> String { PhoneWords.format("shellGateAnotherComputer", []) }
     public static func `shellGateBack`() -> String { PhoneWords.format("shellGateBack", []) }
     public static func `shellGateChoiceAnother`() -> String { PhoneWords.format("shellGateChoiceAnother", []) }
     public static func `shellGateChoiceAnotherSub`() -> String { PhoneWords.format("shellGateChoiceAnotherSub", []) }
@@ -10324,6 +10517,7 @@ public enum PhoneMessages {
     public static func `shellGateChoiceHereSub`() -> String { PhoneWords.format("shellGateChoiceHereSub", []) }
     public static func `shellGateChoiceRunning`() -> String { PhoneWords.format("shellGateChoiceRunning", []) }
     public static func `shellGateChoiceRunningSub`() -> String { PhoneWords.format("shellGateChoiceRunningSub", []) }
+    public static func `shellGateChooseAi`() -> String { PhoneWords.format("shellGateChooseAi", []) }
     public static func `shellGateCommandsHead`() -> String { PhoneWords.format("shellGateCommandsHead", []) }
     public static func `shellGateCommandsInstall`() -> String { PhoneWords.format("shellGateCommandsInstall", []) }
     public static func `shellGateCommandsLink`() -> String { PhoneWords.format("shellGateCommandsLink", []) }
@@ -10331,15 +10525,19 @@ public enum PhoneMessages {
     public static func `shellGateCommandsPaste`() -> String { PhoneWords.format("shellGateCommandsPaste", []) }
     public static func `shellGateCommandsStart`() -> String { PhoneWords.format("shellGateCommandsStart", []) }
     public static func `shellGateConnecting`(`name`: String) -> String { PhoneWords.format("shellGateConnecting", [`name`]) }
+    public static func `shellGateFoundClient`(`client`: String) -> String { PhoneWords.format("shellGateFoundClient", [`client`]) }
     public static func `shellGateFreshCheckAction`() -> String { PhoneWords.format("shellGateFreshCheckAction", []) }
     public static func `shellGateFreshCheckLine`(`count`: Int, `label`: String) -> String { PhoneWords.format("shellGateFreshCheckLine", [`count`, `label`]) }
     public static func `shellGateFreshCheckPending`() -> String { PhoneWords.format("shellGateFreshCheckPending", []) }
     public static func `shellGateFreshCheckTitle`(`label`: String) -> String { PhoneWords.format("shellGateFreshCheckTitle", [`label`]) }
     public static func `shellGateHomeTitle`() -> String { PhoneWords.format("shellGateHomeTitle", []) }
+    public static func `shellGateInstallAside`() -> String { PhoneWords.format("shellGateInstallAside", []) }
     public static func `shellGateIntro`() -> String { PhoneWords.format("shellGateIntro", []) }
+    public static func `shellGateLastStep`(`provider`: String) -> String { PhoneWords.format("shellGateLastStep", [`provider`]) }
     public static func `shellGateMoveLater`() -> String { PhoneWords.format("shellGateMoveLater", []) }
     public static func `shellGateRecoveryTitle`() -> String { PhoneWords.format("shellGateRecoveryTitle", []) }
     public static func `shellGateRunLine`(`computer`: String) -> String { PhoneWords.format("shellGateRunLine", [`computer`]) }
+    public static func `shellGateSetUp`(`provider`: String) -> String { PhoneWords.format("shellGateSetUp", [`provider`]) }
     public static func `shellGateStaysOn`() -> String { PhoneWords.format("shellGateStaysOn", []) }
     public static func `shellGateStillNeeds`() -> String { PhoneWords.format("shellGateStillNeeds", []) }
     public static func `shellGateTitle`() -> String { PhoneWords.format("shellGateTitle", []) }
@@ -10414,10 +10612,24 @@ public enum PhoneMessages {
     public static func `shellTranscribeGraphicsMemory`() -> String { PhoneWords.format("shellTranscribeGraphicsMemory", []) }
     public static func `shellUpdateAlpha`() -> String { PhoneWords.format("shellUpdateAlpha", []) }
     public static func `shellUpdateAvailable`(`version`: String) -> String { PhoneWords.format("shellUpdateAvailable", [`version`]) }
+    public static func `shellUpdateBack`() -> String { PhoneWords.format("shellUpdateBack", []) }
+    public static func `shellUpdateChipNew`() -> String { PhoneWords.format("shellUpdateChipNew", []) }
+    public static func `shellUpdateChipPercent`(`percent`: String) -> String { PhoneWords.format("shellUpdateChipPercent", [`percent`]) }
+    public static func `shellUpdateChipReady`() -> String { PhoneWords.format("shellUpdateChipReady", []) }
+    public static func `shellUpdateChipRunning`() -> String { PhoneWords.format("shellUpdateChipRunning", []) }
+    public static func `shellUpdateChipStopped`() -> String { PhoneWords.format("shellUpdateChipStopped", []) }
+    public static func `shellUpdateGettingLead`() -> String { PhoneWords.format("shellUpdateGettingLead", []) }
     public static func `shellUpdateInstall`() -> String { PhoneWords.format("shellUpdateInstall", []) }
     public static func `shellUpdateInstalled`(`version`: String) -> String { PhoneWords.format("shellUpdateInstalled", [`version`]) }
+    public static func `shellUpdateLead`() -> String { PhoneWords.format("shellUpdateLead", []) }
+    public static func `shellUpdateNotNow`() -> String { PhoneWords.format("shellUpdateNotNow", []) }
     public static func `shellUpdateSource`(`branch`: String) -> String { PhoneWords.format("shellUpdateSource", [`branch`]) }
     public static func `shellUpdateStable`() -> String { PhoneWords.format("shellUpdateStable", []) }
+    public static func `shellUpdateTitleGetting`() -> String { PhoneWords.format("shellUpdateTitleGetting", []) }
+    public static func `shellUpdateTitleInstalling`() -> String { PhoneWords.format("shellUpdateTitleInstalling", []) }
+    public static func `shellUpdateTitleNew`() -> String { PhoneWords.format("shellUpdateTitleNew", []) }
+    public static func `shellUpdateTitleReady`() -> String { PhoneWords.format("shellUpdateTitleReady", []) }
+    public static func `shellUpdateTitleStopped`() -> String { PhoneWords.format("shellUpdateTitleStopped", []) }
     public static func `shellVisualBackToCursor`() -> String { PhoneWords.format("shellVisualBackToCursor", []) }
     public static func `shellVisualEnds`() -> String { PhoneWords.format("shellVisualEnds", []) }
     public static func `shellVisualLabel`() -> String { PhoneWords.format("shellVisualLabel", []) }
@@ -11587,6 +11799,7 @@ public enum PhoneMessages {
 extension PhoneWords {
     /// What each message fills, its count included, in the order its Apple format numbers them: the Mac's `MESSAGE_FILLS`.
     static let fills: [String: [String]] = [
+        "accountsAddAi": [],
         "accountsAntigravityBusy": [],
         "accountsAntigravityEnded": [],
         "accountsAntigravityInstallFirst": [],
@@ -11975,6 +12188,9 @@ extension PhoneWords {
         "accountsInstallCodex": [],
         "accountsInstallFailed": [],
         "accountsInstalling": [],
+        "accountsListAnother": [],
+        "accountsListInstalls": ["client"],
+        "accountsListTitle": [],
         "accountsLocalNetworkOn": ["computer"],
         "accountsMacPromptFailed": ["computer"],
         "accountsOpenScreenSharing": [],
@@ -12002,15 +12218,20 @@ extension PhoneWords {
         "accountsSavedResetUsedAuto": ["account", "count"],
         "accountsSavedResetUsedAutoChecking": ["account"],
         "accountsSavedResetUsedChecking": ["account"],
-        "accountsSetupDownloading": ["client"],
+        "accountsSetupDownloading": [],
         "accountsSetupFailed": ["client"],
         "accountsSetupFailedDownload": ["client"],
-        "accountsSetupFailedTime": ["client"],
-        "accountsSetupInstalling": ["client"],
+        "accountsSetupInstalled": [],
+        "accountsSetupInstalling": [],
+        "accountsSetupNoticeReady": ["client"],
         "accountsSetupReady": ["client"],
-        "accountsSetupReadyClaude": ["client"],
-        "accountsSetupWorking": ["client"],
+        "accountsSetupSignIn": [],
+        "accountsSetupStopped": [],
+        "accountsSetupStoppedDownload": [],
+        "accountsSetupStoppedTime": [],
+        "accountsSetupTitle": ["client"],
         "accountsSignInNoAnswer": ["name"],
+        "accountsSignInTo": ["provider"],
         "accountsStopCommand": [],
         "accountsUseSavedResetsSignInFirst": ["account"],
         "activityMadeAPicture": [],
@@ -13141,6 +13362,8 @@ extension PhoneWords {
         "commandCrewGroupingProjectWords": [],
         "commandDevicesTryAgain": [],
         "commandDevicesTryAgainWords": [],
+        "commandEditorsOpen": [],
+        "commandEditorsOpenWords": [],
         "commandFeedbackStart": [],
         "commandFeedbackStartWords": [],
         "commandFirstMatesGroup": [],
@@ -13677,6 +13900,7 @@ extension PhoneWords {
         "devicesHomeUnreachableWay": [],
         "devicesHomeWaitsLogin": ["computer"],
         "devicesJoinAddressChip": [],
+        "devicesJoinAddressChipSub": [],
         "devicesJoinAddressSub": ["mustBeOn"],
         "devicesJoinCancel": [],
         "devicesJoinConfirmStays": ["address"],
@@ -13987,6 +14211,169 @@ extension PhoneWords {
         "draftOnlyUnavailable": [],
         "draftOnlyUnknown": [],
         "draftOnlyUnsupported": [],
+        "editorAdd": [],
+        "editorAgain": [],
+        "editorAll": [],
+        "editorAllOf": ["name"],
+        "editorAllTogether": ["count", "total"],
+        "editorAskFailed": [],
+        "editorAskGm": [],
+        "editorAskHint": [],
+        "editorAskLabel": [],
+        "editorAskSend": [],
+        "editorAskTitle": ["editor"],
+        "editorAskWords": ["editor", "game", "words"],
+        "editorAsked": [],
+        "editorBack": [],
+        "editorBackTo": ["editor"],
+        "editorChance": [],
+        "editorChanceAlways": [],
+        "editorChanceMostly": [],
+        "editorChanceNever": [],
+        "editorChances": [],
+        "editorChancesHint": [],
+        "editorClashMine": [],
+        "editorClashMore": [],
+        "editorClashNothing": [],
+        "editorClashTheirs": [],
+        "editorCopy": [],
+        "editorCurveAdd": ["step"],
+        "editorCurveFirst": ["step", "value"],
+        "editorCurveHint": [],
+        "editorCurveLess": ["before", "change", "step", "value"],
+        "editorCurveMore": ["before", "change", "step", "value"],
+        "editorDataUnreadable": ["path"],
+        "editorDiscard": [],
+        "editorDiscarded": [],
+        "editorDone": [],
+        "editorDropTest": ["count"],
+        "editorDroppedCount": ["count"],
+        "editorEditRefused": [],
+        "editorFilter": [],
+        "editorFind": [],
+        "editorFix": [],
+        "editorFixWords": ["editor", "game", "problems"],
+        "editorGone": [],
+        "editorKindChoice": [],
+        "editorKindNumber": [],
+        "editorKindText": [],
+        "editorKindYesNo": [],
+        "editorLess": ["name"],
+        "editorLoadFailed": [],
+        "editorLost": ["gone", "name"],
+        "editorLostMore": ["count"],
+        "editorMap": [],
+        "editorMapCell": ["column", "row", "tile"],
+        "editorMapColumnLeft": [],
+        "editorMapColumnRemove": [],
+        "editorMapColumnRight": [],
+        "editorMapHint": [],
+        "editorMapMenu": [],
+        "editorMapRowAbove": [],
+        "editorMapRowBelow": [],
+        "editorMapRowRemove": [],
+        "editorMapTiles": [],
+        "editorMore": ["name"],
+        "editorMoved": [],
+        "editorMovedMine": [],
+        "editorMovedTheirs": [],
+        "editorMovedTitle": [],
+        "editorName": [],
+        "editorNew": [],
+        "editorNo": [],
+        "editorNotInGame": ["count"],
+        "editorNothingFound": [],
+        "editorNothingYet": [],
+        "editorOneIn": ["count"],
+        "editorOpenLink": [],
+        "editorPickGone": ["name"],
+        "editorPickNone": [],
+        "editorPickOne": [],
+        "editorProblem": [],
+        "editorProblemWhy": [],
+        "editorProperties": [],
+        "editorPropertiesEdit": [],
+        "editorPropertiesNone": [],
+        "editorPropertyAdd": [],
+        "editorPropertyAddHint": [],
+        "editorPropertyFor": [],
+        "editorPropertyForAll": [],
+        "editorPropertyForNone": [],
+        "editorPropertyForOne": ["name"],
+        "editorPropertyKind": [],
+        "editorPropertyName": [],
+        "editorPropertyNameHint": [],
+        "editorPropertyNameNeeded": [],
+        "editorPropertyNameOf": ["name"],
+        "editorPropertyNeeded": [],
+        "editorPropertyOff": [],
+        "editorPropertyOptional": [],
+        "editorPropertyOptions": [],
+        "editorPropertyOptionsNeeded": [],
+        "editorPropertyRemove": [],
+        "editorPropertyRemoveOne": ["name"],
+        "editorPropertyTurnOffFor": ["name"],
+        "editorPropertyTurnOn": [],
+        "editorPropertyTurnOnFor": ["name"],
+        "editorPropertyTwice": [],
+        "editorPropertyUnit": [],
+        "editorPropertyUsedBy": ["all", "count"],
+        "editorPropertyUses": ["name"],
+        "editorRedo": [],
+        "editorRemove": [],
+        "editorRemoveOne": ["name"],
+        "editorRowAdd": ["name"],
+        "editorRowDown": ["name"],
+        "editorRowUp": ["name"],
+        "editorRowsNone": [],
+        "editorSame": [],
+        "editorSave": [],
+        "editorSaveCount": ["count"],
+        "editorSaveFailed": [],
+        "editorSaved": ["count"],
+        "editorSaving": [],
+        "editorTableHint": [],
+        "editorTagsHint": [],
+        "editorTheirs": [],
+        "editorTreeClear": [],
+        "editorTreeDot": [],
+        "editorTreeEdit": [],
+        "editorTreeHint": [],
+        "editorTreeJoin": [],
+        "editorTreeJoinPick": [],
+        "editorTreeJoinStop": [],
+        "editorTreeJoined": [],
+        "editorTreeMode": [],
+        "editorTreePart": [],
+        "editorTreePartFrom": ["name"],
+        "editorTreePoints": ["count"],
+        "editorTreeStart": [],
+        "editorTreeTry": [],
+        "editorTreeTryHint": [],
+        "editorUndo": [],
+        "editorUnreadable": [],
+        "editorUnsaved": ["count"],
+        "editorView": [],
+        "editorViewCards": [],
+        "editorViewTable": [],
+        "editorWeight": [],
+        "editorWontOpen": [],
+        "editorWontOpenBody": [],
+        "editorWontOpenTitle": ["editor"],
+        "editorYes": [],
+        "editorsAll": [],
+        "editorsAllBody": [],
+        "editorsAskHint": [],
+        "editorsAskOne": [],
+        "editorsAskTitle": [],
+        "editorsAskWords": ["words"],
+        "editorsAsked": [],
+        "editorsEmptyBody": [],
+        "editorsEmptyHow": [],
+        "editorsEmptyTitle": [],
+        "editorsHere": [],
+        "editorsMakingTitle": [],
+        "editorsTitle": [],
         "feedAddListingMoved": ["title"],
         "feedAddListingUnread": ["title"],
         "feedAddListingWithdrawn": ["title"],
@@ -14800,6 +15187,19 @@ extension PhoneWords {
         "gameWorkWhy": [],
         "gameWorkYou": [],
         "gameYouPublish": [],
+        "gitSetupAside": [],
+        "gitSetupClose": [],
+        "gitSetupFailed": [],
+        "gitSetupFailedDownload": [],
+        "gitSetupInstall": [],
+        "gitSetupNeedsPc": [],
+        "gitSetupOpens": [],
+        "gitSetupReady": [],
+        "gitSetupRunning": [],
+        "gitSetupTitle": [],
+        "gitSetupUnsafe": [],
+        "gitSetupUnsafeWhy": [],
+        "gitSetupWhy": [],
         "handoverQuit": [],
         "handoverRunBothFolders": ["from", "to"],
         "handoverRunBusy": ["to"],
@@ -15516,6 +15916,7 @@ extension PhoneWords {
         "mergeRecheckUnsure": ["changes"],
         "mergeRecheckWords": [],
         "mergeRefusedCommitted": [],
+        "mergeRefusedCostLimit": [],
         "mergeRefusedEarlier": [],
         "mergeRefusedUnpushed": [],
         "mergeRepairValidationEarlier": ["result"],
@@ -17515,6 +17916,8 @@ extension PhoneWords {
         "recordNoteCrewWhyTaskCancelled": [],
         "recordNoteCrewWhyTaskFailed": [],
         "recordNoteCrewWhyTaskGone": [],
+        "recordNoteHighRiskReviewStarted": ["at", "key"],
+        "recordNoteHighRiskReviewUndone": ["reason"],
         "recordNoteHostBrowserControlReturned": [],
         "recordNoteHostBrowserControlTaken": [],
         "recordNoteHostBrowserDownloaded": ["file", "site"],
@@ -21900,6 +22303,8 @@ extension PhoneWords {
         "shellFinishedClear": [],
         "shellFinishedEmpty": [],
         "shellFinishedTitle": [],
+        "shellGateAnotherAi": [],
+        "shellGateAnotherComputer": [],
         "shellGateBack": [],
         "shellGateChoiceAnother": [],
         "shellGateChoiceAnotherSub": [],
@@ -21907,6 +22312,7 @@ extension PhoneWords {
         "shellGateChoiceHereSub": [],
         "shellGateChoiceRunning": [],
         "shellGateChoiceRunningSub": [],
+        "shellGateChooseAi": [],
         "shellGateCommandsHead": [],
         "shellGateCommandsInstall": [],
         "shellGateCommandsLink": [],
@@ -21914,15 +22320,19 @@ extension PhoneWords {
         "shellGateCommandsPaste": [],
         "shellGateCommandsStart": [],
         "shellGateConnecting": ["name"],
+        "shellGateFoundClient": ["client"],
         "shellGateFreshCheckAction": [],
         "shellGateFreshCheckLine": ["count", "label"],
         "shellGateFreshCheckPending": [],
         "shellGateFreshCheckTitle": ["label"],
         "shellGateHomeTitle": [],
+        "shellGateInstallAside": [],
         "shellGateIntro": [],
+        "shellGateLastStep": ["provider"],
         "shellGateMoveLater": [],
         "shellGateRecoveryTitle": [],
         "shellGateRunLine": ["computer"],
+        "shellGateSetUp": ["provider"],
         "shellGateStaysOn": [],
         "shellGateStillNeeds": [],
         "shellGateTitle": [],
@@ -21997,10 +22407,24 @@ extension PhoneWords {
         "shellTranscribeGraphicsMemory": [],
         "shellUpdateAlpha": [],
         "shellUpdateAvailable": ["version"],
+        "shellUpdateBack": [],
+        "shellUpdateChipNew": [],
+        "shellUpdateChipPercent": ["percent"],
+        "shellUpdateChipReady": [],
+        "shellUpdateChipRunning": [],
+        "shellUpdateChipStopped": [],
+        "shellUpdateGettingLead": [],
         "shellUpdateInstall": [],
         "shellUpdateInstalled": ["version"],
+        "shellUpdateLead": [],
+        "shellUpdateNotNow": [],
         "shellUpdateSource": ["branch"],
         "shellUpdateStable": [],
+        "shellUpdateTitleGetting": [],
+        "shellUpdateTitleInstalling": [],
+        "shellUpdateTitleNew": [],
+        "shellUpdateTitleReady": [],
+        "shellUpdateTitleStopped": [],
         "shellVisualBackToCursor": [],
         "shellVisualEnds": [],
         "shellVisualLabel": [],
@@ -23265,6 +23689,10 @@ extension PhoneWords {
         "devicesMoveStepAboutFiles": "count",
         "devicesMoveStepFiles": "count",
         "devicesMoveStepProjectCount": "count",
+        "editorNotInGame": "count",
+        "editorSaveCount": "count",
+        "editorSaved": "count",
+        "editorUnsaved": "count",
         "feedBatchAnswerSendBack": "count",
         "feedBatchFormedMany": "count",
         "feedBatchMergedMany": "count",

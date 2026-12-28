@@ -228,6 +228,8 @@ export type JoinAnotherMacProps = {
    * offered, and the question says no work runs here and the others stay.
    */
   another?: boolean;
+  /** The welcome's own page asks this: the ways in are its choice cards, under its title. */
+  cards?: boolean;
 };
 
 /**
@@ -266,6 +268,7 @@ export function JoinAnotherMac({
   address: opensAddress,
   onSetUpFrom,
   another = false,
+  cards = false,
   followStatus: { afterAdd, joins, pastes, outside },
 }: JoinAnotherMacProps) {
   const [step, setStepState] = useState<Step>(
@@ -407,6 +410,7 @@ export function JoinAnotherMac({
       unread={unread}
       setUpOffered={setUpOffered && !another}
       another={another}
+      cards={cards}
       afterAdd={afterAdd}
       joins={joins}
       pastes={pastes}
@@ -492,6 +496,8 @@ export type JoinAnotherMacViewProps = {
   onSetUpFrom?: (address: string) => void;
   /** Joins one more first mate and keeps the others (`JoinAnotherMacProps.another`). */
   another?: boolean;
+  /** The welcome's choice cards in place of the chips (`JoinAnotherMacProps.cards`). */
+  cards?: boolean;
 };
 
 /** A sentence with the address it names in mono, where the address is the thing itself. */
@@ -504,6 +510,34 @@ function withAddress(words: string, address: string | null): React.ReactNode {
       <code>{address}</code>
       {words.slice(at + address.length)}
     </>
+  );
+}
+
+/** One way to join: a chip, or on the welcome's own page a card that also says what it needs. */
+function WayIn({
+  card = false,
+  name,
+  line,
+  ...button
+}: {
+  card?: boolean | undefined;
+  name: string;
+  line?: string;
+} & React.ComponentProps<"button">) {
+  return (
+    <button type="button" className={card ? "fm-gate-choice" : "fm-connect-chip"} {...button}>
+      {card ? (
+        <>
+          <span className="fm-gate-choice-name">{name}</span>
+          {line && <span className="fm-gate-choice-line">{line}</span>}
+        </>
+      ) : (
+        <>
+          {plusIcon}
+          <span>{name}</span>
+        </>
+      )}
+    </button>
   );
 }
 
@@ -521,41 +555,39 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
     return (
       <div className="fm-join-group" data-join-another-mac="closed">
         <div className="fm-join-row" data-join-chips-alone={setUp ? "" : undefined}>
-          <MicroLabel>
-            {props.another ? m.devicesFirstMatesAdd() : m.devicesJoinElsewhere()}
-          </MicroLabel>
-          <div className="fm-connect-chips" data-connect-chips="stage">
+          {!props.cards && (
+            <MicroLabel>
+              {props.another ? m.devicesFirstMatesAdd() : m.devicesJoinElsewhere()}
+            </MicroLabel>
+          )}
+          <div
+            className={props.cards ? "fm-gate-choices" : "fm-connect-chips"}
+            data-connect-chips="stage"
+          >
             {setUp && (
-              <button
-                type="button"
-                className="fm-connect-chip"
+              <WayIn
+                card={props.cards}
+                name={m.devicesJoinSetUpChip()}
                 data-join-set-up-chip=""
                 onClick={props.onOpenSetUp}
-              >
-                {plusIcon}
-                <span>{m.devicesJoinSetUpChip()}</span>
-              </button>
+              />
             )}
-            <button
-              type="button"
-              className="fm-connect-chip"
+            <WayIn
+              card={props.cards}
+              name={m.devicesJoinPasteChip()}
+              line={m.devicesJoinPasteSub()}
               data-join-chip=""
               disabled={!pastes}
               onClick={props.onOpen}
-            >
-              {plusIcon}
-              <span>{m.devicesJoinPasteChip()}</span>
-            </button>
-            <button
-              type="button"
-              className="fm-connect-chip"
+            />
+            <WayIn
+              card={props.cards}
+              name={m.devicesJoinAddressChip()}
+              line={m.devicesJoinAddressChipSub()}
               data-join-address-chip=""
               disabled={!joins}
               onClick={props.onOpenAddress}
-            >
-              {plusIcon}
-              <span>{m.devicesJoinAddressChip()}</span>
-            </button>
+            />
           </div>
         </div>
         {props.outside === true && (
@@ -595,7 +627,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             <Button variant="primary" size="sm" type="submit" disabled={!value.trim()}>
               {m.devicesJoinContinue()}
             </Button>
-            <Button variant="ghost" size="sm" onClick={props.onCancel}>
+            <Button variant="ghost" size="sm" data-step-back="" onClick={props.onCancel}>
               {m.devicesJoinCancel()}
             </Button>
           </div>
@@ -620,7 +652,13 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             <Button variant="primary" size="sm" onClick={() => props.onKeyYes(step.line)}>
               {m.devicesJoinKeyYes()}
             </Button>
-            <Button variant="ghost" size="sm" autoFocus onClick={props.onKeyCancel}>
+            <Button
+              variant="ghost"
+              size="sm"
+              data-step-back=""
+              autoFocus
+              onClick={props.onKeyCancel}
+            >
               {m.devicesJoinCancel()}
             </Button>
           </div>
@@ -652,7 +690,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             >
               {m.devicesJoinTakeWork()}
             </Button>
-            <Button variant="ghost" size="sm" onClick={props.onCancel}>
+            <Button variant="ghost" size="sm" data-step-back="" onClick={props.onCancel}>
               {m.devicesJoinCancel()}
             </Button>
           </div>
@@ -677,7 +715,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             >
               {m.devicesJoinControl()}
             </Button>
-            <Button variant="ghost" size="sm" onClick={props.onCancel}>
+            <Button variant="ghost" size="sm" data-step-back="" onClick={props.onCancel}>
               {m.devicesJoinCancel()}
             </Button>
           </div>
@@ -711,7 +749,7 @@ export function JoinAnotherMacView(props: JoinAnotherMacViewProps) {
             >
               {step.byAddress ? m.devicesJoinTryAgain() : m.devicesJoinPasteAnother()}
             </Button>
-            <Button variant="ghost" size="sm" onClick={props.onCancel}>
+            <Button variant="ghost" size="sm" data-step-back="" onClick={props.onCancel}>
               {m.devicesJoinCancel()}
             </Button>
           </div>
@@ -835,6 +873,7 @@ function SetUpStep(props: JoinAnotherMacViewProps & { here: SetUpHere | null }) 
           variant="ghost"
           size="sm"
           type="button"
+          data-step-back=""
           autoFocus={first === null}
           onClick={props.onCancel}
         >
@@ -925,7 +964,7 @@ export function AddressForm(props: AddressFormProps) {
           {m.devicesJoinContinue()}
         </Button>
         {props.onCancel && (
-          <Button variant="ghost" size="sm" onClick={props.onCancel}>
+          <Button variant="ghost" size="sm" data-step-back="" onClick={props.onCancel}>
             {m.devicesJoinCancel()}
           </Button>
         )}

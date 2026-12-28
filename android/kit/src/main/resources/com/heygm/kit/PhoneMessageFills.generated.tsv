@@ -1,3 +1,4 @@
+accountsAddAi		
 accountsAntigravityBusy		
 accountsAntigravityEnded		
 accountsAntigravityInstallFirst		
@@ -386,6 +387,9 @@ accountsInstallClaude
 accountsInstallCodex		
 accountsInstallFailed		
 accountsInstalling		
+accountsListAnother		
+accountsListInstalls	client	
+accountsListTitle		
 accountsLocalNetworkOn	computer	
 accountsMacPromptFailed	computer	
 accountsOpenScreenSharing		
@@ -413,15 +417,20 @@ accountsSavedResetUsed	account,count	count
 accountsSavedResetUsedAuto	account,count	count
 accountsSavedResetUsedAutoChecking	account	
 accountsSavedResetUsedChecking	account	
-accountsSetupDownloading	client	
+accountsSetupDownloading		
 accountsSetupFailed	client	
 accountsSetupFailedDownload	client	
-accountsSetupFailedTime	client	
-accountsSetupInstalling	client	
+accountsSetupInstalled		
+accountsSetupInstalling		
+accountsSetupNoticeReady	client	
 accountsSetupReady	client	
-accountsSetupReadyClaude	client	
-accountsSetupWorking	client	
+accountsSetupSignIn		
+accountsSetupStopped		
+accountsSetupStoppedDownload		
+accountsSetupStoppedTime		
+accountsSetupTitle	client	
 accountsSignInNoAnswer	name	
+accountsSignInTo	provider	
 accountsStopCommand		
 accountsUseSavedResetsSignInFirst	account	
 activityMadeAPicture		
@@ -1552,6 +1561,8 @@ commandCrewGroupingProject
 commandCrewGroupingProjectWords		
 commandDevicesTryAgain		
 commandDevicesTryAgainWords		
+commandEditorsOpen		
+commandEditorsOpenWords		
 commandFeedbackStart		
 commandFeedbackStartWords		
 commandFirstMatesGroup		
@@ -2088,6 +2099,7 @@ devicesHomeUnreachable	computer,port
 devicesHomeUnreachableWay		
 devicesHomeWaitsLogin	computer	
 devicesJoinAddressChip		
+devicesJoinAddressChipSub		
 devicesJoinAddressSub	mustBeOn	
 devicesJoinCancel		
 devicesJoinConfirmStays	address	
@@ -2398,6 +2410,169 @@ draftOnlySignIn
 draftOnlyUnavailable		
 draftOnlyUnknown		
 draftOnlyUnsupported		
+editorAdd		
+editorAgain		
+editorAll		
+editorAllOf	name	
+editorAllTogether	count,total	
+editorAskFailed		
+editorAskGm		
+editorAskHint		
+editorAskLabel		
+editorAskSend		
+editorAskTitle	editor	
+editorAskWords	editor,game,words	
+editorAsked		
+editorBack		
+editorBackTo	editor	
+editorChance		
+editorChanceAlways		
+editorChanceMostly		
+editorChanceNever		
+editorChances		
+editorChancesHint		
+editorClashMine		
+editorClashMore		
+editorClashNothing		
+editorClashTheirs		
+editorCopy		
+editorCurveAdd	step	
+editorCurveFirst	step,value	
+editorCurveHint		
+editorCurveLess	before,change,step,value	
+editorCurveMore	before,change,step,value	
+editorDataUnreadable	path	
+editorDiscard		
+editorDiscarded		
+editorDone		
+editorDropTest	count	
+editorDroppedCount	count	
+editorEditRefused		
+editorFilter		
+editorFind		
+editorFix		
+editorFixWords	editor,game,problems	
+editorGone		
+editorKindChoice		
+editorKindNumber		
+editorKindText		
+editorKindYesNo		
+editorLess	name	
+editorLoadFailed		
+editorLost	gone,name	
+editorLostMore	count	
+editorMap		
+editorMapCell	column,row,tile	
+editorMapColumnLeft		
+editorMapColumnRemove		
+editorMapColumnRight		
+editorMapHint		
+editorMapMenu		
+editorMapRowAbove		
+editorMapRowBelow		
+editorMapRowRemove		
+editorMapTiles		
+editorMore	name	
+editorMoved		
+editorMovedMine		
+editorMovedTheirs		
+editorMovedTitle		
+editorName		
+editorNew		
+editorNo		
+editorNotInGame	count	count
+editorNothingFound		
+editorNothingYet		
+editorOneIn	count	
+editorOpenLink		
+editorPickGone	name	
+editorPickNone		
+editorPickOne		
+editorProblem		
+editorProblemWhy		
+editorProperties		
+editorPropertiesEdit		
+editorPropertiesNone		
+editorPropertyAdd		
+editorPropertyAddHint		
+editorPropertyFor		
+editorPropertyForAll		
+editorPropertyForNone		
+editorPropertyForOne	name	
+editorPropertyKind		
+editorPropertyName		
+editorPropertyNameHint		
+editorPropertyNameNeeded		
+editorPropertyNameOf	name	
+editorPropertyNeeded		
+editorPropertyOff		
+editorPropertyOptional		
+editorPropertyOptions		
+editorPropertyOptionsNeeded		
+editorPropertyRemove		
+editorPropertyRemoveOne	name	
+editorPropertyTurnOffFor	name	
+editorPropertyTurnOn		
+editorPropertyTurnOnFor	name	
+editorPropertyTwice		
+editorPropertyUnit		
+editorPropertyUsedBy	all,count	
+editorPropertyUses	name	
+editorRedo		
+editorRemove		
+editorRemoveOne	name	
+editorRowAdd	name	
+editorRowDown	name	
+editorRowUp	name	
+editorRowsNone		
+editorSame		
+editorSave		
+editorSaveCount	count	count
+editorSaveFailed		
+editorSaved	count	count
+editorSaving		
+editorTableHint		
+editorTagsHint		
+editorTheirs		
+editorTreeClear		
+editorTreeDot		
+editorTreeEdit		
+editorTreeHint		
+editorTreeJoin		
+editorTreeJoinPick		
+editorTreeJoinStop		
+editorTreeJoined		
+editorTreeMode		
+editorTreePart		
+editorTreePartFrom	name	
+editorTreePoints	count	
+editorTreeStart		
+editorTreeTry		
+editorTreeTryHint		
+editorUndo		
+editorUnreadable		
+editorUnsaved	count	count
+editorView		
+editorViewCards		
+editorViewTable		
+editorWeight		
+editorWontOpen		
+editorWontOpenBody		
+editorWontOpenTitle	editor	
+editorYes		
+editorsAll		
+editorsAllBody		
+editorsAskHint		
+editorsAskOne		
+editorsAskTitle		
+editorsAskWords	words	
+editorsAsked		
+editorsEmptyBody		
+editorsEmptyHow		
+editorsEmptyTitle		
+editorsHere		
+editorsMakingTitle		
+editorsTitle		
 feedAddListingMoved	title	
 feedAddListingUnread	title	
 feedAddListingWithdrawn	title	
@@ -3211,6 +3386,19 @@ gameWorkVisual
 gameWorkWhy		
 gameWorkYou		
 gameYouPublish		
+gitSetupAside		
+gitSetupClose		
+gitSetupFailed		
+gitSetupFailedDownload		
+gitSetupInstall		
+gitSetupNeedsPc		
+gitSetupOpens		
+gitSetupReady		
+gitSetupRunning		
+gitSetupTitle		
+gitSetupUnsafe		
+gitSetupUnsafeWhy		
+gitSetupWhy		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	
@@ -3927,6 +4115,7 @@ mergeRecheckUnasked	changes
 mergeRecheckUnsure	changes	
 mergeRecheckWords		
 mergeRefusedCommitted		
+mergeRefusedCostLimit		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
 mergeRepairValidationEarlier	result	
@@ -5926,6 +6115,8 @@ recordNoteCrewWhySubscriptionGone
 recordNoteCrewWhyTaskCancelled		
 recordNoteCrewWhyTaskFailed		
 recordNoteCrewWhyTaskGone		
+recordNoteHighRiskReviewStarted	at,key	
+recordNoteHighRiskReviewUndone	reason	
 recordNoteHostBrowserControlReturned		
 recordNoteHostBrowserControlTaken		
 recordNoteHostBrowserDownloaded	file,site	
@@ -10311,6 +10502,8 @@ shellFindWork
 shellFinishedClear		
 shellFinishedEmpty		
 shellFinishedTitle		
+shellGateAnotherAi		
+shellGateAnotherComputer		
 shellGateBack		
 shellGateChoiceAnother		
 shellGateChoiceAnotherSub		
@@ -10318,6 +10511,7 @@ shellGateChoiceHere
 shellGateChoiceHereSub		
 shellGateChoiceRunning		
 shellGateChoiceRunningSub		
+shellGateChooseAi		
 shellGateCommandsHead		
 shellGateCommandsInstall		
 shellGateCommandsLink		
@@ -10325,15 +10519,19 @@ shellGateCommandsMac	path
 shellGateCommandsPaste		
 shellGateCommandsStart		
 shellGateConnecting	name	
+shellGateFoundClient	client	
 shellGateFreshCheckAction		
 shellGateFreshCheckLine	count,label	count
 shellGateFreshCheckPending		
 shellGateFreshCheckTitle	label	
 shellGateHomeTitle		
+shellGateInstallAside		
 shellGateIntro		
+shellGateLastStep	provider	
 shellGateMoveLater		
 shellGateRecoveryTitle		
 shellGateRunLine	computer	
+shellGateSetUp	provider	
 shellGateStaysOn		
 shellGateStillNeeds		
 shellGateTitle		
@@ -10408,10 +10606,24 @@ shellTranscribeFailed
 shellTranscribeGraphicsMemory		
 shellUpdateAlpha		
 shellUpdateAvailable	version	
+shellUpdateBack		
+shellUpdateChipNew		
+shellUpdateChipPercent	percent	
+shellUpdateChipReady		
+shellUpdateChipRunning		
+shellUpdateChipStopped		
+shellUpdateGettingLead		
 shellUpdateInstall		
 shellUpdateInstalled	version	
+shellUpdateLead		
+shellUpdateNotNow		
 shellUpdateSource	branch	
 shellUpdateStable		
+shellUpdateTitleGetting		
+shellUpdateTitleInstalling		
+shellUpdateTitleNew		
+shellUpdateTitleReady		
+shellUpdateTitleStopped		
 shellVisualBackToCursor		
 shellVisualEnds		
 shellVisualLabel		

@@ -19,6 +19,7 @@ import {
 import { useState } from "react";
 import { Button, Input, Switch } from "../design";
 import { Field, GlyphButton, LinesField } from "./fields";
+import { landInNew } from "./landInNew";
 import { NamedText, PageButton } from "./StoryNames";
 import { ApprovePage, SaveTrouble, usePageDraft } from "./saves";
 import { startCast } from "./startCast";
@@ -432,7 +433,9 @@ function Parts({
           variant="secondary"
           data-story-add-part=""
           disabled={parts.length >= STORY_LIMITS.parts}
-          onClick={() => onParts([...parts, { id: crypto.randomUUID(), name: "", choices: [] }])}
+          onClick={() =>
+            landInNew(() => onParts([...parts, { id: crypto.randomUUID(), name: "", choices: [] }]))
+          }
         >
           {m.storyPartAdd()}
         </Button>

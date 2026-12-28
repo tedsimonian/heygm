@@ -352,7 +352,7 @@ export class Reviews {
   }
 
   /**
-   * The merge card the captain pressed Review carefully on (INF-562), as
+   * The merge card the captain pressed Review first on (INF-562), as
    * the stage showed it: the newest card on the builder whose chosen action
    * set care. Saved whole beside the builder's other source cards when the
    * work runs here; quoted in the brief when it runs on another computer.

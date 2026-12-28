@@ -36,7 +36,7 @@ function crewTargets(page: import("@playwright/test").Page) {
 }
 
 /**
- * Everyone the list of a computer, or of the trays, names: opened and walked
+ * Everyone the list of a computer, or of the tray, names: opened and walked
  * from the keyboard, as someone without a pointer does.
  */
 async function listed(page: Page, place: string): Promise<string[]> {
@@ -207,7 +207,7 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
     // number counts the others; the other computers keep theirs in their consoles.
     const counted = async () => {
       const piled = await page.locator('canvas[data-crew-layer="near"]').getAttribute("data-piled");
-      return Number(/(?:^| )case:(\d+)/.exec(piled ?? "")?.[1] ?? 0);
+      return Number(/(?:^| )tray:(\d+)/.exec(piled ?? "")?.[1] ?? 0);
     };
     await expect
       .poll(async () => (await crewTargets(page)).length + (await counted()))
@@ -241,7 +241,7 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
       .toEqual([]);
     // Everyone has a row in the list of the place they are at.
     const places = [
-      "case",
+      "tray",
       ...new Set(active.flatMap(({ executionDeviceId: id }) => (id === null ? [] : [`@${id}`]))),
     ];
     const seen: string[] = [];

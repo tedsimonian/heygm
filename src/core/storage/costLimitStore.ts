@@ -13,7 +13,7 @@ export type CostLimitScope = "task" | "project";
  */
 export type CostHold = { taskId: string; limitUsd: number; spentUsd: number; at: number };
 
-/** What a task and everything under it spent, as the usage ledger estimates it. */
+/** What a task and its family spent, as the usage ledger estimates it. */
 export type FamilySpend = {
   /** Estimated dollars, summed over every priced record. */
   usd: number;
@@ -23,6 +23,34 @@ export type FamilySpend = {
 
 /** Of the task families that spent anything since a moment, how many reached a limit. */
 export type RecentFamilies = { asked: number; tasks: number };
+
+/**
+ * The recorded basis a task counts under besides its parent, as SQL over
+ * `r` (the reference) and `a` (the task it names, by id or key): an answer
+ * the captain accepted, such as a plan. The first mate files an accepted
+ * plan's pieces beside the plan, on its basis, not under it. Merged work a
+ * task builds on is not part of its cost.
+ */
+// i18n-exempt: SQL, never shown to a person
+const COUNTS_UNDER_ANSWER = `r.kind = 'basis' AND a.closed_reason = 'answered'
+  AND (a.id = trim(r.ref) OR a.key = upper(trim(r.ref)))`;
+
+/** The tasks a bound one, its parts and the work on an accepted answer of theirs hold, as SQL. */
+// i18n-exempt: SQL, never shown to a person
+const FAMILY = `WITH RECURSIVE family(id) AS (
+         SELECT ?
+         UNION SELECT tasks.id FROM tasks JOIN family ON tasks.parent_id = family.id
+         UNION SELECT r.task_id FROM family JOIN tasks a ON a.id = family.id
+           JOIN task_references r ON upper(trim(r.ref)) IN (upper(a.id), a.key)
+             AND ${COUNTS_UNDER_ANSWER}
+       )`;
+
+/** Each task of a bound JSON list beside each task directly above it, or null, as SQL. */
+// i18n-exempt: SQL, never shown to a person
+const DIRECTLY_ABOVE = `SELECT id, parent_id AS above FROM tasks
+         WHERE id IN (SELECT value FROM json_each(?))
+       UNION SELECT r.task_id, a.id FROM task_references r JOIN tasks a ON ${COUNTS_UNDER_ANSWER}
+         WHERE r.task_id IN (SELECT value FROM json_each(?))`;
 
 /**
  * The cost limits below the app's own and the holds they place
@@ -48,18 +76,62 @@ export class CostLimitStore {
     }
   }
 
+  /**
+   * This task and every task whose family counts it, nearest first: an
+   * accepted answer it is built on and what is above that, then its parent
+   * and what is above that. Each comes after every task it counts.
+   */
+  line(taskId: string): string[] {
+    const outermostFirst: string[] = [];
+    const seen = new Set<string>();
+    const visit = (id: string) => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      for (const above of this.directlyAbove([id]).get(id) ?? []) visit(above);
+      outermostFirst.push(id);
+    };
+    visit(taskId);
+    return outermostFirst.reverse();
+  }
+
+  /** A task and everything its limit counts, itself first. */
+  family(taskId: string): string[] {
+    const rows = prepared(this.db, `${FAMILY} SELECT id FROM family`).all(taskId) as {
+      id: string;
+    }[];
+    return rows.map((row) => row.id);
+  }
+
+  /** For each recorded one of these tasks, the tasks directly above it: its parent first. */
+  private directlyAbove(ids: readonly string[]): Map<string, string[]> {
+    const list = JSON.stringify(ids);
+    const rows = prepared(this.db, DIRECTLY_ABOVE).all(list, list) as {
+      id: string;
+      above: string | null;
+    }[];
+    const above = new Map<string, string[]>();
+    for (const row of rows) {
+      const known = above.get(row.id) ?? [];
+      if (row.above !== null) known.push(row.above);
+      above.set(row.id, known);
+    }
+    return above;
+  }
+
   /** The nearest explicit answer on this task or above it, before project/app defaults. */
   taskLimit(taskId: string): { limit: CostLimit; taskId: string } | undefined {
-    const seen = new Set<string>();
-    let id: string | null = taskId;
-    while (id && !seen.has(id)) {
-      seen.add(id);
+    return this.nearestLimit(this.line(taskId));
+  }
+
+  /** The nearest explicit answer above this task: the one it follows without its own. */
+  limitAbove(taskId: string): CostLimit | undefined {
+    return this.nearestLimit(this.line(taskId).slice(1))?.limit;
+  }
+
+  private nearestLimit(line: string[]): { limit: CostLimit; taskId: string } | undefined {
+    for (const id of line) {
       const limit = this.limitOf("task", id);
       if (limit) return { limit, taskId: id };
-      const row = prepared(this.db, "SELECT parent_id FROM tasks WHERE id = ?").get(id) as
-        | { parent_id: string | null }
-        | undefined;
-      id = row?.parent_id ?? null;
     }
     return undefined;
   }
@@ -103,17 +175,14 @@ export class CostLimitStore {
   }
 
   /**
-   * What a task and every task under it spent, read from the usage ledger:
-   * the captain's choice on INF-3112's plan, so a program's parts, a plan's
-   * pieces and a review count against the task they sit under.
+   * What a task and its family spent, read from the usage ledger: the
+   * captain's choice on INF-3112's plan, so a program's parts, an accepted
+   * plan's pieces and a review count against the task they come from.
    */
   familySpend(taskId: string): FamilySpend {
     const row = prepared(
       this.db,
-      `WITH RECURSIVE family(id) AS (
-         SELECT ?
-         UNION SELECT tasks.id FROM tasks JOIN family ON tasks.parent_id = family.id
-       )
+      `${FAMILY}
        SELECT COALESCE(SUM(CASE WHEN cost > 0 THEN cost END), 0) AS usd,
               COALESCE(SUM(CASE WHEN ${PRICED_RECORD} THEN 0 ELSE 1 END), 0) AS unpriced
        FROM usage_events WHERE task_id IN (SELECT id FROM family)`,
@@ -123,7 +192,7 @@ export class CostLimitStore {
 
   /**
    * Of the task families - a task with nothing above it, and everything
-   * under it - that spent anything since `since`, how many spent `limitUsd`
+   * it counts - that spent anything since `since`, how many spent `limitUsd`
    * or more then: the tasks the limit would have asked about. Reads each
    * record since then once, by time, and walks up the tasks they name, so
    * its cost grows with the records: the app runs it in the record process
@@ -139,34 +208,28 @@ export class CostLimitStore {
         row.task_id,
         (spent.get(row.task_id) ?? 0) + (row.cost && row.cost > 0 ? row.cost : 0),
       );
-    const parentOf = new Map<string, string | null>();
-    const known = new Set<string>();
+    const above = new Map<string, string[]>();
     let unknown = [...spent.keys()];
     while (unknown.length > 0) {
-      const found = prepared(
-        this.db,
-        "SELECT id, parent_id FROM tasks WHERE id IN (SELECT value FROM json_each(?))",
-      ).all(JSON.stringify(unknown)) as { id: string; parent_id: string | null }[];
-      for (const id of unknown) parentOf.set(id, null);
-      for (const row of found) {
-        parentOf.set(row.id, row.parent_id);
-        known.add(row.id);
-      }
-      unknown = found
-        .map((row) => row.parent_id)
-        .filter((id): id is string => id !== null && !parentOf.has(id));
+      const found = this.directlyAbove(unknown);
+      for (const [id, tasks] of found) above.set(id, tasks);
+      unknown = [...new Set([...found.values()].flat())].filter((id) => !above.has(id));
     }
     const families = new Map<string, number>();
     for (const [taskId, usd] of spent) {
       // Only recorded tasks: the first mate's own conversation is not one.
-      if (!known.has(taskId)) continue;
-      let top = taskId;
-      const seen = new Set<string>();
-      for (let up = parentOf.get(top); up && !seen.has(up); up = parentOf.get(top)) {
-        seen.add(top);
-        top = up;
+      if (!above.has(taskId)) continue;
+      const line = new Set([taskId]);
+      let tops = 0;
+      for (const id of line) {
+        const over = (above.get(id) ?? []).filter((each) => above.has(each));
+        for (const each of over) line.add(each);
+        // A loop has no top: its first task stands for it.
+        if (over.length > 0) continue;
+        tops++;
+        families.set(id, (families.get(id) ?? 0) + usd);
       }
-      families.set(top, (families.get(top) ?? 0) + usd);
+      if (tops === 0) families.set(taskId, (families.get(taskId) ?? 0) + usd);
     }
     let asked = 0;
     if (limitUsd !== null) for (const usd of families.values()) if (usd >= limitUsd) asked++;

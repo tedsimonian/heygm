@@ -472,6 +472,8 @@
   "recordNoteCrewWhyTaskCancelled": "úkol byl nejdřív zrušen",
   "recordNoteCrewWhyTaskFailed": "úkol nejdřív selhal",
   "recordNoteCrewWhyTaskGone": "úkol už neexistuje",
+  "recordNoteHighRiskReviewStarted": "změna má vysoké riziko, proto aplikace spustila kontrolu {key} verze {at}, než vás požádá o sloučení",
+  "recordNoteHighRiskReviewUndone": "změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: {reason}",
   "recordNoteHostBrowserControlReturned": "ovládání jeho prohlížeče bylo vámi vráceno",
   "recordNoteHostBrowserControlTaken": "ovládání jeho prohlížeče bylo vámi převzato",
   "recordNoteHostBrowserDownloaded": "jeho prohlížeč stáhl {file} z webu {site}",

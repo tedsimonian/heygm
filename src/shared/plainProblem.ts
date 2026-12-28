@@ -130,6 +130,7 @@ export type TypedFailure = {
 
 const PROVIDER_REFUSED_LINE = "the provider refused the helper's request";
 const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
+const NO_SIGN_IN_LINE = "no signed-in AI can answer - sign in to one first";
 const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
 
 /**
@@ -382,8 +383,9 @@ const RULES: readonly Rule[] = [
   ...MERGE_HOLD_RULES,
   ...GIT_RULES,
   ...REVIEW_COPY_RULES,
+  { test: (error) => error.includes("No signed-in model"), line: NO_SIGN_IN_LINE },
   {
-    test: (error) => isAuthFailureMessage(error) || error.includes("No signed-in model"),
+    test: (error) => isAuthFailureMessage(error),
     line: SIGN_IN_LINE,
     readsClass: true,
   },
