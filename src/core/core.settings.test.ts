@@ -784,7 +784,7 @@ describe("the core, driven with no Electron in the process", () => {
       ["inf:automation:delete", [intake.id]],
     ] as const) {
       await expect(core.dispatch(channel, [...args] as never, older)).rejects.toThrow(
-        "This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.",
+        "This automatic job runs at several times a day, which this version of the app cannot show. Update the app to change it.",
       );
     }
     const kept = scheduler.rule(intake.id);
