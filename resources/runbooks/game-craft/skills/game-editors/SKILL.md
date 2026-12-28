@@ -9,11 +9,11 @@ An editor is one file, `.heygm/editors/<name>.json`, and holds no code. It is wr
 
 1. **The game must read the data from JSON files.** If the values sit in code, move them into one first, such as `data/powers.json`, and make the game load it. Never keep a second copy for the editor. Keep the game's own names and rules: point the parts at its keys, and add only what a part needs, such as `x` and `y`. A web page opened from the disk cannot read JSON: there keep the data in `data/powers.data.js` as `globalThis.powers = [ ... ];`, one global set to plain JSON and nothing else, loaded by its own script tag before the game's code. Records are a list with an `id`, or an object by id. A Godot `.tres`, a CSV or a database does not work yet.
 2. **Write the editor.** `data` names the files. A value of the game is `{"@path": "/<name>/<key>/<key>"}`. Components are a flat list; the one with the id `root` is the whole editor, and others are named by id.
-3. **Use the narrowest part that shows the system as a player thinks of it,** and only the fields the game reads. One editor for each system. Label a field with the word players use, whatever the key: `wait` is Cooldown, `reach` is Range or Distance, `area` is Area of effect. Put a unit in `unit`, not in the label.
+3. **Use the narrowest part that shows the system as a player thinks of it,** and only the fields the game reads. One editor for each system. Label a field with the word players use, whatever the key: `wait` is Cooldown, `reach` is Range or Distance, `area` is Area of effect. Put a unit in `unit`, not in the label, and give a big number a `step` a player can feel, such as 10 for a speed of 150.
 4. **Follow the game's own systems.** Read its data first: which lists there are, and what points at what. A key that holds the id of another list is a `pick`, never a text to type. A list inside a record is a `list`, and what its rows can be are the `kinds` this game's code knows, in its own words. Invent no system, kind or property the game does not have. Name every file a pick needs under `data`.
 5. **Check it:** each `@path` and key is in the data, each component is used once, the game still runs. HeyGM names what is wrong when the person opens it.
 6. **When the person adds a property on an editor,** you are told, and the game does not use it yet. Build it into the game when they ask, and treat a record without the key as one that does not use it.
-7. **Tell the person** its title and that it is under Editors.
+7. **Tell the person** its title and that it is under Editors once this job is added to the game.
 
 ```json
 {
@@ -55,7 +55,7 @@ When the numbers decide something a player feels, such as a drop, a fight or a l
 ```js
 // .heygm/editors/drops.js, for { "component": "Try", "run": "drops.js", "button": "Defeat Ash Knight", "label": "Cinder Fang, from 100 knights", "unit": "times", "max": 100 }
 import { rollLoot } from "../../src/loot.js";
-// One press: a short result, and a small line if it helps.
+// One press, with new luck each time: a short result, and a small line if it helps, never an average.
 export const once = ({ loot }) => ({ says: `${rollLoot(loot).name} dropped!`, more: "Your best weapon." });
 // The bars: one number, the average over many tries; Infinity is shown as Never.
 export const many = ({ loot }) => {

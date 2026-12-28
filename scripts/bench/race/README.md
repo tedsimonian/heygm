@@ -165,6 +165,7 @@ A frog game in one `index.html` that opens by a double-click, where a page can r
 |---|---|---|---|
 | Skill as it was | 70.2, 72.2 | 0 of 2 | no |
 | With the new sentence | 71.1, 70.4 | 2 of 2 | yes |
+| And three small wordings after the Windows test | 71.6, 70.1 | 2 of 2 | not pressed, only read by the app's own checks |
 
 **The same tokens, and the job done.** The old side built sliders into the page, kept in that browser alone. Both new editors opened in the app with nothing wrong. A speed of 200 was tried and saved, and the page opened from the disk in Chromium held it.
 
