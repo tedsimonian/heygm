@@ -1,4 +1,4 @@
-import type { TaskRecord } from "../tasks/taskService";
+import type { TaskRecord } from "../storage/taskRecords";
 import type { SettleServiceHost } from "./settleHost";
 
 /**
