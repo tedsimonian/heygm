@@ -3150,6 +3150,11 @@
     <string name="gameComfortWhy">有些玩家听不见、看不清小字，或者按不快。下面每一项都能让更多人喜欢你的游戏。</string>
     <string name="gameConsoleNote">任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。</string>
     <string name="gameContinue">继续</string>
+    <string name="gameCostChange">更改这个金额</string>
+    <string name="gameCostFirst">在我们的测试中，一个小的初版大约用了 %2$s 到 %1$s。更大的游戏会用得更多。</string>
+    <string name="gameCostLimit">花到大约 %1$s 时，我会停下来问你。</string>
+    <string name="gameCostNoLimit">花费上限已关闭，所以我不会停下来问你。</string>
+    <string name="gameCostUses">这会使用你连接的 AI 账号。</string>
     <string name="gameDecisionBecause">原因：%1$s</string>
     <string name="gameDecisionCancel">取消</string>
     <string name="gameDecisionChange">修改</string>

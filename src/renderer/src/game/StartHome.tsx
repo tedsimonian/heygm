@@ -8,6 +8,7 @@ import { Button } from "../design";
 import { useFileDrop } from "../design/core/FileControls";
 import { isView } from "../devices/viewWords";
 import { FileChips, readFiles, withFiles } from "./addedFiles";
+import { CostNote } from "./CostNote";
 import { GmPicture } from "./GmPicture";
 import {
   fetchExisting,
@@ -172,7 +173,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                 pending={busy}
                 disabled={!fits(idea.text, GAME_PITCH_MAX) || talking}
                 data-game-way="idea"
-                onClick={() => withWords(() => void startFromIdea())}
+                onClick={() => withWords(() => setSheet({ kind: "sure" }))}
               >
                 {m.gameWayIdea()}
               </Button>
@@ -217,6 +218,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   <blockquote className="fm-start-quote">{idea.text}</blockquote>
                 )}
                 {chips}
+                <CostNote first />
                 {problem}
                 <div className="fm-game-foot">
                   <Button

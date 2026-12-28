@@ -2817,6 +2817,11 @@
 "gameComfortWhy" = "音が聞こえない人、小さい文字が読めない人、速く押せない人もいます。どれも、より多くの人があなたのゲームを楽しめるようにします。";
 "gameConsoleNote" = "任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。";
 "gameContinue" = "続ける";
+"gameCostChange" = "この金額を変える";
+"gameCostFirst" = "私たちのテストでは、小さな最初のバージョンで約 %2$@～%1$@ かかりました。大きなゲームはもっとかかります。";
+"gameCostLimit" = "約 %1$@ になったら止まって、あなたに聞きます。";
+"gameCostNoLimit" = "費用の上限がオフなので、止まって聞くことはありません。";
+"gameCostUses" = "つないだ AI アカウントを使います。";
 "gameDecisionBecause" = "理由: %1$@";
 "gameDecisionCancel" = "キャンセル";
 "gameDecisionChange" = "変える";

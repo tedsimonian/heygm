@@ -3480,6 +3480,11 @@
     <string name="gameComfortWhy">Niektórzy gracze nie słyszą, nie przeczytają małych liter albo nie nacisną szybko. Każda z tych rzeczy pozwala większej liczbie osób cieszyć się twoją grą.</string>
     <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
+    <string name="gameCostChange">Zmień tę kwotę</string>
+    <string name="gameCostFirst">W naszych testach mała pierwsza wersja zużyła około %2$s do %1$s. Większa gra zużywa więcej.</string>
+    <string name="gameCostLimit">Przy około %1$s zatrzymam się i zapytam cię.</string>
+    <string name="gameCostNoLimit">Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.</string>
+    <string name="gameCostUses">To korzysta z podłączonego przez ciebie konta AI.</string>
     <string name="gameDecisionBecause">Dlaczego: %1$s</string>
     <string name="gameDecisionCancel">Anuluj</string>
     <string name="gameDecisionChange">Zmień</string>

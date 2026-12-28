@@ -810,9 +810,17 @@ export function openCrewModels(): void {
     );
 }
 
-/** Usage's Set a cost limit: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */
+/** Usage's Set a cost limit and a game's Change this amount: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt("subscriptions", '[data-setting="cost-limit"] [role="switch"]:enabled');
+  openSettingsAt(
+    "subscriptions",
+    '[data-setting="cost-limit"] [role="switch"]:enabled',
+    (found) => {
+      focusWithRing(found);
+      // The sections above it still load and grow, which would push a row at the edge out of sight.
+      found.closest("[data-setting]")?.scrollIntoView({ block: "center" });
+    },
+  );
 }
 
 /**

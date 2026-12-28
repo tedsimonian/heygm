@@ -3480,6 +3480,11 @@
     <string name="gameComfortWhy">Некоторые игроки не слышат, не видят мелкий текст или не могут быстро нажимать. Каждый из этих пунктов откроет вашу игру большему числу людей.</string>
     <string name="gameConsoleNote">Производитель консоли, например Nintendo, Sony или Microsoft, должен сначала вас принять. Сделайте сначала версию для компьютера, чтобы играть и проверять, пока ждёте.</string>
     <string name="gameContinue">Продолжить</string>
+    <string name="gameCostChange">Изменить сумму</string>
+    <string name="gameCostFirst">В наших проверках маленькая первая версия потратила примерно от %2$s до %1$s. Большая игра тратит больше.</string>
+    <string name="gameCostLimit">Примерно на %1$s я остановлюсь и спрошу вас.</string>
+    <string name="gameCostNoLimit">Предел расходов выключен, поэтому я не остановлюсь, чтобы спросить.</string>
+    <string name="gameCostUses">Для этого используется подключённый вами аккаунт ИИ.</string>
     <string name="gameDecisionBecause">Почему: %1$s</string>
     <string name="gameDecisionCancel">Отмена</string>
     <string name="gameDecisionChange">Изменить</string>
