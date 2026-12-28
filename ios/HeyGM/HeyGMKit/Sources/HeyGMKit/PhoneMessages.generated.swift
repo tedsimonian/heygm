@@ -4114,6 +4114,7 @@ public enum PhoneMessages {
     public static func `mergeRecheckUnsure`(`changes`: String) -> String { PhoneWords.format("mergeRecheckUnsure", [`changes`]) }
     public static func `mergeRecheckWords`() -> String { PhoneWords.format("mergeRecheckWords", []) }
     public static func `mergeRefusedCommitted`() -> String { PhoneWords.format("mergeRefusedCommitted", []) }
+    public static func `mergeRefusedCostLimit`() -> String { PhoneWords.format("mergeRefusedCostLimit", []) }
     public static func `mergeRefusedEarlier`() -> String { PhoneWords.format("mergeRefusedEarlier", []) }
     public static func `mergeRefusedUnpushed`() -> String { PhoneWords.format("mergeRefusedUnpushed", []) }
     public static func `mergeRepairValidationEarlier`(`result`: String) -> String { PhoneWords.format("mergeRepairValidationEarlier", [`result`]) }
@@ -6111,6 +6112,8 @@ public enum PhoneMessages {
     public static func `recordNoteCrewWhyTaskCancelled`() -> String { PhoneWords.format("recordNoteCrewWhyTaskCancelled", []) }
     public static func `recordNoteCrewWhyTaskFailed`() -> String { PhoneWords.format("recordNoteCrewWhyTaskFailed", []) }
     public static func `recordNoteCrewWhyTaskGone`() -> String { PhoneWords.format("recordNoteCrewWhyTaskGone", []) }
+    public static func `recordNoteHighRiskReviewStarted`(`at`: String, `key`: String) -> String { PhoneWords.format("recordNoteHighRiskReviewStarted", [`at`, `key`]) }
+    public static func `recordNoteHighRiskReviewUndone`(`reason`: String) -> String { PhoneWords.format("recordNoteHighRiskReviewUndone", [`reason`]) }
     public static func `recordNoteHostBrowserControlReturned`() -> String { PhoneWords.format("recordNoteHostBrowserControlReturned", []) }
     public static func `recordNoteHostBrowserControlTaken`() -> String { PhoneWords.format("recordNoteHostBrowserControlTaken", []) }
     public static func `recordNoteHostBrowserDownloaded`(`file`: String, `site`: String) -> String { PhoneWords.format("recordNoteHostBrowserDownloaded", [`file`, `site`]) }
@@ -15810,6 +15813,7 @@ extension PhoneWords {
         "mergeRecheckUnsure": ["changes"],
         "mergeRecheckWords": [],
         "mergeRefusedCommitted": [],
+        "mergeRefusedCostLimit": [],
         "mergeRefusedEarlier": [],
         "mergeRefusedUnpushed": [],
         "mergeRepairValidationEarlier": ["result"],
@@ -17807,6 +17811,8 @@ extension PhoneWords {
         "recordNoteCrewWhyTaskCancelled": [],
         "recordNoteCrewWhyTaskFailed": [],
         "recordNoteCrewWhyTaskGone": [],
+        "recordNoteHighRiskReviewStarted": ["at", "key"],
+        "recordNoteHighRiskReviewUndone": ["reason"],
         "recordNoteHostBrowserControlReturned": [],
         "recordNoteHostBrowserControlTaken": [],
         "recordNoteHostBrowserDownloaded": ["file", "site"],

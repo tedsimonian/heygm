@@ -127,9 +127,32 @@ export function sameFilesOf(delivery: TaskDelivery | null | undefined): SameFile
   return sameFilesIn(delivery?.versionTrees, (head) => readingOf(delivery, head));
 }
 
+/**
+ * Whether the task's live validation holds only what its reviews recorded, on
+ * a change the captain's Review first sent to one review and nothing more
+ * (docs/delivery-rigor.md, "A high-risk change is reviewed first"). Every
+ * review writes that record, so on such a change it asks for no proof; a
+ * planned scenario, a run or an asked permission does.
+ */
+export function reviewOnlyAsked(delivery: TaskDelivery | null | undefined): boolean {
+  const state = delivery?.liveValidation;
+  return Boolean(
+    delivery?.reviewOnly &&
+      state &&
+      !state.scenarioRevision &&
+      !state.runs.length &&
+      !state.permissions.length,
+  );
+}
+
+/** The live validation a change shows and waits for: none where one review was all the captain asked. */
+export function askedValidation(delivery: TaskDelivery | null | undefined) {
+  return reviewOnlyAsked(delivery) ? undefined : delivery?.liveValidation;
+}
+
 /** The task's live validation summary at `head`, under its same-files rule. */
 export function validationSummaryOf(delivery: TaskDelivery | null | undefined, head: string) {
-  return liveValidationSummary(delivery?.liveValidation, head, false, sameFilesOf(delivery));
+  return liveValidationSummary(askedValidation(delivery), head, false, sameFilesOf(delivery));
 }
 
 /** A story's live validation table at `head`, under the task's same-files rule. */
@@ -138,7 +161,7 @@ export function storyValidationOf(
   head: string,
   rows: ChangePresentation["validationRows"],
 ) {
-  return presentationValidation(delivery?.liveValidation, head, rows, sameFilesOf(delivery));
+  return presentationValidation(askedValidation(delivery), head, rows, sameFilesOf(delivery));
 }
 
 /** Whether the task's proof is accepted at `head`, under its same-files rule. */

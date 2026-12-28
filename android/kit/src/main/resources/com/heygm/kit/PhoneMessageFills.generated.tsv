@@ -4108,6 +4108,7 @@ mergeRecheckUnasked	changes
 mergeRecheckUnsure	changes	
 mergeRecheckWords		
 mergeRefusedCommitted		
+mergeRefusedCostLimit		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
 mergeRepairValidationEarlier	result	
@@ -6105,6 +6106,8 @@ recordNoteCrewWhySubscriptionGone
 recordNoteCrewWhyTaskCancelled		
 recordNoteCrewWhyTaskFailed		
 recordNoteCrewWhyTaskGone		
+recordNoteHighRiskReviewStarted	at,key	
+recordNoteHighRiskReviewUndone	reason	
 recordNoteHostBrowserControlReturned		
 recordNoteHostBrowserControlTaken		
 recordNoteHostBrowserDownloaded	file,site	
