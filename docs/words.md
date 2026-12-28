@@ -29,7 +29,7 @@ The markup, copying, selecting and what assistive technology reads stay as they 
 A page whose host sends none, such as a shared card's public page or a phone's, underlines nothing.
 
 - Each word is underlined once in each place: a message, a card, a Settings page, a dialog, or the rest of the window.
-- A button, a link, a field and code are left alone, because their words say what a press does.
+- A button, a link, a choice, a field and code are left alone, because their words say what a press does.
   The one exception is the GM's line above the message box, which is a button and still text to read.
 - What the person wrote is left alone, and so is the Story screen, where the story's own names have the line.
 - The card overlay's own window underlines nothing.

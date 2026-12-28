@@ -420629,7 +420629,7 @@ ${FRAME_PRIVATE_FINDER}
   document.head.appendChild(visualStyle);
 `;
   const CLASSIC_WEBRTC_GUARD = "delete this.RTCPeerConnection;delete this.webkitRTCPeerConnection;";
-  const WORDS_SKIPPED = "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.inf-mono,a,button,summary,[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=menuitem],[role=tooltip],[data-no-words]";
+  const WORDS_SKIPPED = "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.inf-mono,a,button,summary,label:has(input,select,textarea),[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[role=tooltip],[data-no-words]";
   const FRAME_WORDS_SCRIPT = `
   var words = { pattern: null, ids: [], found: new Map(), pointing: null, queued: false, timer: 0, watching: false, x: 0, y: 0 };
   var WORDS_SKIPPED = ${JSON.stringify(WORDS_SKIPPED)};
@@ -421621,7 +421621,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-YnrPH1JkFLA57eDLSZD3g7WyXdsChpM086WtgDZi6pw=";
+  const FRAME_BRIDGE_SHA256 = "sha256-Cs6U4Ia/AhRscSLA5j5r3bQu/kTr2kN465Qiwf7Tfi8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

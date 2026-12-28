@@ -7,7 +7,7 @@ import { wordName, wordText } from "../../src/shared/heygmWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody, cardBodySelector } from "./frames";
-import { askFirstmate, mateBubble } from "./lastTurn";
+import { askFirstmate, conversation, mateBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, settled } from "./layout";
 import type { Scenario } from "./mockProvider";
@@ -37,7 +37,7 @@ const handsOver: Scenario =
       ? { text: `${REPLY}\n${emoteMark("salute")}` }
       : undefined;
 
-/** One card of the GM's: a word a game has too, and a word in a button, get no line. */
+/** One card of the GM's: a word a game has too, and a word in a button or a choice, get no line. */
 function seedCard(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
@@ -48,7 +48,8 @@ function seedCard(userDataDir: string): void {
     title: CARD,
     body:
       "<p>The art guy draws in a working copy. Your player earns a skill and a token.</p>" +
-      "<p>The art guy can start now. <button>Ask the coding guy</button></p>",
+      "<p>The art guy can start now. <button>Ask the coding guy</button> " +
+      '<label><input type="checkbox" name="sound"> Ask the sound guy too</label></p>',
     status: "ready",
     createdAt: Date.now(),
     actions: [{ id: "start", label: "Start", variant: "primary", default: true }],
@@ -132,6 +133,18 @@ for (const theme of ["dark", "light"] as const) {
       await shoot(page, `${theme}-list`);
       await page.keyboard.press("Escape");
       await expect(list).toHaveCount(0);
+
+      // A press on a word in the GM's line opens the conversation, and no word's card.
+      await away();
+      const again = await lineOf(body, "coding guy");
+      await page.mouse.move(again.x, again.y);
+      await page.mouse.click(again.x, again.y);
+      await expect(conversation(page)).toBeVisible();
+      await expect.poll(() => words(conversation(page))).toContain("coding guy");
+      await expect(card).toHaveCount(0);
+      await runFromSearch(app, page, "firstmate.reply");
+      await page.keyboard.press("Escape");
+      await expect(mateBubble(page)).toBeVisible();
 
       // Settings underlines the words a game has too.
       await page.getByRole("button", { name: "Settings", exact: true }).click();
