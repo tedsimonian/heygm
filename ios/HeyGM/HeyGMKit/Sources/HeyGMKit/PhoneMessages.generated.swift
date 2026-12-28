@@ -1565,6 +1565,8 @@ public enum PhoneMessages {
     public static func `commandCrewGroupingProjectWords`() -> String { PhoneWords.format("commandCrewGroupingProjectWords", []) }
     public static func `commandDevicesTryAgain`() -> String { PhoneWords.format("commandDevicesTryAgain", []) }
     public static func `commandDevicesTryAgainWords`() -> String { PhoneWords.format("commandDevicesTryAgainWords", []) }
+    public static func `commandEditorsOpen`() -> String { PhoneWords.format("commandEditorsOpen", []) }
+    public static func `commandEditorsOpenWords`() -> String { PhoneWords.format("commandEditorsOpenWords", []) }
     public static func `commandFeedbackStart`() -> String { PhoneWords.format("commandFeedbackStart", []) }
     public static func `commandFeedbackStartWords`() -> String { PhoneWords.format("commandFeedbackStartWords", []) }
     public static func `commandFirstMatesGroup`() -> String { PhoneWords.format("commandFirstMatesGroup", []) }
@@ -2408,6 +2410,169 @@ public enum PhoneMessages {
     public static func `draftOnlyUnavailable`() -> String { PhoneWords.format("draftOnlyUnavailable", []) }
     public static func `draftOnlyUnknown`() -> String { PhoneWords.format("draftOnlyUnknown", []) }
     public static func `draftOnlyUnsupported`() -> String { PhoneWords.format("draftOnlyUnsupported", []) }
+    public static func `editorAdd`() -> String { PhoneWords.format("editorAdd", []) }
+    public static func `editorAgain`() -> String { PhoneWords.format("editorAgain", []) }
+    public static func `editorAll`() -> String { PhoneWords.format("editorAll", []) }
+    public static func `editorAllOf`(`name`: String) -> String { PhoneWords.format("editorAllOf", [`name`]) }
+    public static func `editorAllTogether`(`count`: String, `total`: String) -> String { PhoneWords.format("editorAllTogether", [`count`, `total`]) }
+    public static func `editorAskFailed`() -> String { PhoneWords.format("editorAskFailed", []) }
+    public static func `editorAskGm`() -> String { PhoneWords.format("editorAskGm", []) }
+    public static func `editorAskHint`() -> String { PhoneWords.format("editorAskHint", []) }
+    public static func `editorAskLabel`() -> String { PhoneWords.format("editorAskLabel", []) }
+    public static func `editorAskSend`() -> String { PhoneWords.format("editorAskSend", []) }
+    public static func `editorAskTitle`(`editor`: String) -> String { PhoneWords.format("editorAskTitle", [`editor`]) }
+    public static func `editorAskWords`(`editor`: String, `game`: String, `words`: String) -> String { PhoneWords.format("editorAskWords", [`editor`, `game`, `words`]) }
+    public static func `editorAsked`() -> String { PhoneWords.format("editorAsked", []) }
+    public static func `editorBack`() -> String { PhoneWords.format("editorBack", []) }
+    public static func `editorBackTo`(`editor`: String) -> String { PhoneWords.format("editorBackTo", [`editor`]) }
+    public static func `editorChance`() -> String { PhoneWords.format("editorChance", []) }
+    public static func `editorChanceAlways`() -> String { PhoneWords.format("editorChanceAlways", []) }
+    public static func `editorChanceMostly`() -> String { PhoneWords.format("editorChanceMostly", []) }
+    public static func `editorChanceNever`() -> String { PhoneWords.format("editorChanceNever", []) }
+    public static func `editorChances`() -> String { PhoneWords.format("editorChances", []) }
+    public static func `editorChancesHint`() -> String { PhoneWords.format("editorChancesHint", []) }
+    public static func `editorClashMine`() -> String { PhoneWords.format("editorClashMine", []) }
+    public static func `editorClashMore`() -> String { PhoneWords.format("editorClashMore", []) }
+    public static func `editorClashNothing`() -> String { PhoneWords.format("editorClashNothing", []) }
+    public static func `editorClashTheirs`() -> String { PhoneWords.format("editorClashTheirs", []) }
+    public static func `editorCopy`() -> String { PhoneWords.format("editorCopy", []) }
+    public static func `editorCurveAdd`(`step`: String) -> String { PhoneWords.format("editorCurveAdd", [`step`]) }
+    public static func `editorCurveFirst`(`step`: String, `value`: String) -> String { PhoneWords.format("editorCurveFirst", [`step`, `value`]) }
+    public static func `editorCurveHint`() -> String { PhoneWords.format("editorCurveHint", []) }
+    public static func `editorCurveLess`(`before`: String, `change`: String, `step`: String, `value`: String) -> String { PhoneWords.format("editorCurveLess", [`before`, `change`, `step`, `value`]) }
+    public static func `editorCurveMore`(`before`: String, `change`: String, `step`: String, `value`: String) -> String { PhoneWords.format("editorCurveMore", [`before`, `change`, `step`, `value`]) }
+    public static func `editorDataUnreadable`(`path`: String) -> String { PhoneWords.format("editorDataUnreadable", [`path`]) }
+    public static func `editorDiscard`() -> String { PhoneWords.format("editorDiscard", []) }
+    public static func `editorDiscarded`() -> String { PhoneWords.format("editorDiscarded", []) }
+    public static func `editorDone`() -> String { PhoneWords.format("editorDone", []) }
+    public static func `editorDropTest`(`count`: String) -> String { PhoneWords.format("editorDropTest", [`count`]) }
+    public static func `editorDroppedCount`(`count`: String) -> String { PhoneWords.format("editorDroppedCount", [`count`]) }
+    public static func `editorEditRefused`() -> String { PhoneWords.format("editorEditRefused", []) }
+    public static func `editorFilter`() -> String { PhoneWords.format("editorFilter", []) }
+    public static func `editorFind`() -> String { PhoneWords.format("editorFind", []) }
+    public static func `editorFix`() -> String { PhoneWords.format("editorFix", []) }
+    public static func `editorFixWords`(`editor`: String, `game`: String, `problems`: String) -> String { PhoneWords.format("editorFixWords", [`editor`, `game`, `problems`]) }
+    public static func `editorGone`() -> String { PhoneWords.format("editorGone", []) }
+    public static func `editorKindChoice`() -> String { PhoneWords.format("editorKindChoice", []) }
+    public static func `editorKindNumber`() -> String { PhoneWords.format("editorKindNumber", []) }
+    public static func `editorKindText`() -> String { PhoneWords.format("editorKindText", []) }
+    public static func `editorKindYesNo`() -> String { PhoneWords.format("editorKindYesNo", []) }
+    public static func `editorLess`(`name`: String) -> String { PhoneWords.format("editorLess", [`name`]) }
+    public static func `editorLoadFailed`() -> String { PhoneWords.format("editorLoadFailed", []) }
+    public static func `editorLost`(`gone`: String, `name`: String) -> String { PhoneWords.format("editorLost", [`gone`, `name`]) }
+    public static func `editorLostMore`(`count`: String) -> String { PhoneWords.format("editorLostMore", [`count`]) }
+    public static func `editorMap`() -> String { PhoneWords.format("editorMap", []) }
+    public static func `editorMapCell`(`column`: String, `row`: String, `tile`: String) -> String { PhoneWords.format("editorMapCell", [`column`, `row`, `tile`]) }
+    public static func `editorMapColumnLeft`() -> String { PhoneWords.format("editorMapColumnLeft", []) }
+    public static func `editorMapColumnRemove`() -> String { PhoneWords.format("editorMapColumnRemove", []) }
+    public static func `editorMapColumnRight`() -> String { PhoneWords.format("editorMapColumnRight", []) }
+    public static func `editorMapHint`() -> String { PhoneWords.format("editorMapHint", []) }
+    public static func `editorMapMenu`() -> String { PhoneWords.format("editorMapMenu", []) }
+    public static func `editorMapRowAbove`() -> String { PhoneWords.format("editorMapRowAbove", []) }
+    public static func `editorMapRowBelow`() -> String { PhoneWords.format("editorMapRowBelow", []) }
+    public static func `editorMapRowRemove`() -> String { PhoneWords.format("editorMapRowRemove", []) }
+    public static func `editorMapTiles`() -> String { PhoneWords.format("editorMapTiles", []) }
+    public static func `editorMore`(`name`: String) -> String { PhoneWords.format("editorMore", [`name`]) }
+    public static func `editorMoved`() -> String { PhoneWords.format("editorMoved", []) }
+    public static func `editorMovedMine`() -> String { PhoneWords.format("editorMovedMine", []) }
+    public static func `editorMovedTheirs`() -> String { PhoneWords.format("editorMovedTheirs", []) }
+    public static func `editorMovedTitle`() -> String { PhoneWords.format("editorMovedTitle", []) }
+    public static func `editorName`() -> String { PhoneWords.format("editorName", []) }
+    public static func `editorNew`() -> String { PhoneWords.format("editorNew", []) }
+    public static func `editorNo`() -> String { PhoneWords.format("editorNo", []) }
+    public static func `editorNotInGame`(`count`: Int) -> String { PhoneWords.format("editorNotInGame", [`count`]) }
+    public static func `editorNothingFound`() -> String { PhoneWords.format("editorNothingFound", []) }
+    public static func `editorNothingYet`() -> String { PhoneWords.format("editorNothingYet", []) }
+    public static func `editorOneIn`(`count`: String) -> String { PhoneWords.format("editorOneIn", [`count`]) }
+    public static func `editorOpenLink`() -> String { PhoneWords.format("editorOpenLink", []) }
+    public static func `editorPickGone`(`name`: String) -> String { PhoneWords.format("editorPickGone", [`name`]) }
+    public static func `editorPickNone`() -> String { PhoneWords.format("editorPickNone", []) }
+    public static func `editorPickOne`() -> String { PhoneWords.format("editorPickOne", []) }
+    public static func `editorProblem`() -> String { PhoneWords.format("editorProblem", []) }
+    public static func `editorProblemWhy`() -> String { PhoneWords.format("editorProblemWhy", []) }
+    public static func `editorProperties`() -> String { PhoneWords.format("editorProperties", []) }
+    public static func `editorPropertiesEdit`() -> String { PhoneWords.format("editorPropertiesEdit", []) }
+    public static func `editorPropertiesNone`() -> String { PhoneWords.format("editorPropertiesNone", []) }
+    public static func `editorPropertyAdd`() -> String { PhoneWords.format("editorPropertyAdd", []) }
+    public static func `editorPropertyAddHint`() -> String { PhoneWords.format("editorPropertyAddHint", []) }
+    public static func `editorPropertyFor`() -> String { PhoneWords.format("editorPropertyFor", []) }
+    public static func `editorPropertyForAll`() -> String { PhoneWords.format("editorPropertyForAll", []) }
+    public static func `editorPropertyForNone`() -> String { PhoneWords.format("editorPropertyForNone", []) }
+    public static func `editorPropertyForOne`(`name`: String) -> String { PhoneWords.format("editorPropertyForOne", [`name`]) }
+    public static func `editorPropertyKind`() -> String { PhoneWords.format("editorPropertyKind", []) }
+    public static func `editorPropertyName`() -> String { PhoneWords.format("editorPropertyName", []) }
+    public static func `editorPropertyNameHint`() -> String { PhoneWords.format("editorPropertyNameHint", []) }
+    public static func `editorPropertyNameNeeded`() -> String { PhoneWords.format("editorPropertyNameNeeded", []) }
+    public static func `editorPropertyNameOf`(`name`: String) -> String { PhoneWords.format("editorPropertyNameOf", [`name`]) }
+    public static func `editorPropertyNeeded`() -> String { PhoneWords.format("editorPropertyNeeded", []) }
+    public static func `editorPropertyOff`() -> String { PhoneWords.format("editorPropertyOff", []) }
+    public static func `editorPropertyOptional`() -> String { PhoneWords.format("editorPropertyOptional", []) }
+    public static func `editorPropertyOptions`() -> String { PhoneWords.format("editorPropertyOptions", []) }
+    public static func `editorPropertyOptionsNeeded`() -> String { PhoneWords.format("editorPropertyOptionsNeeded", []) }
+    public static func `editorPropertyRemove`() -> String { PhoneWords.format("editorPropertyRemove", []) }
+    public static func `editorPropertyRemoveOne`(`name`: String) -> String { PhoneWords.format("editorPropertyRemoveOne", [`name`]) }
+    public static func `editorPropertyTurnOffFor`(`name`: String) -> String { PhoneWords.format("editorPropertyTurnOffFor", [`name`]) }
+    public static func `editorPropertyTurnOn`() -> String { PhoneWords.format("editorPropertyTurnOn", []) }
+    public static func `editorPropertyTurnOnFor`(`name`: String) -> String { PhoneWords.format("editorPropertyTurnOnFor", [`name`]) }
+    public static func `editorPropertyTwice`() -> String { PhoneWords.format("editorPropertyTwice", []) }
+    public static func `editorPropertyUnit`() -> String { PhoneWords.format("editorPropertyUnit", []) }
+    public static func `editorPropertyUsedBy`(`all`: String, `count`: String) -> String { PhoneWords.format("editorPropertyUsedBy", [`all`, `count`]) }
+    public static func `editorPropertyUses`(`name`: String) -> String { PhoneWords.format("editorPropertyUses", [`name`]) }
+    public static func `editorRedo`() -> String { PhoneWords.format("editorRedo", []) }
+    public static func `editorRemove`() -> String { PhoneWords.format("editorRemove", []) }
+    public static func `editorRemoveOne`(`name`: String) -> String { PhoneWords.format("editorRemoveOne", [`name`]) }
+    public static func `editorRowAdd`(`name`: String) -> String { PhoneWords.format("editorRowAdd", [`name`]) }
+    public static func `editorRowDown`(`name`: String) -> String { PhoneWords.format("editorRowDown", [`name`]) }
+    public static func `editorRowUp`(`name`: String) -> String { PhoneWords.format("editorRowUp", [`name`]) }
+    public static func `editorRowsNone`() -> String { PhoneWords.format("editorRowsNone", []) }
+    public static func `editorSame`() -> String { PhoneWords.format("editorSame", []) }
+    public static func `editorSave`() -> String { PhoneWords.format("editorSave", []) }
+    public static func `editorSaveCount`(`count`: Int) -> String { PhoneWords.format("editorSaveCount", [`count`]) }
+    public static func `editorSaveFailed`() -> String { PhoneWords.format("editorSaveFailed", []) }
+    public static func `editorSaved`(`count`: Int) -> String { PhoneWords.format("editorSaved", [`count`]) }
+    public static func `editorSaving`() -> String { PhoneWords.format("editorSaving", []) }
+    public static func `editorTableHint`() -> String { PhoneWords.format("editorTableHint", []) }
+    public static func `editorTagsHint`() -> String { PhoneWords.format("editorTagsHint", []) }
+    public static func `editorTheirs`() -> String { PhoneWords.format("editorTheirs", []) }
+    public static func `editorTreeClear`() -> String { PhoneWords.format("editorTreeClear", []) }
+    public static func `editorTreeDot`() -> String { PhoneWords.format("editorTreeDot", []) }
+    public static func `editorTreeEdit`() -> String { PhoneWords.format("editorTreeEdit", []) }
+    public static func `editorTreeHint`() -> String { PhoneWords.format("editorTreeHint", []) }
+    public static func `editorTreeJoin`() -> String { PhoneWords.format("editorTreeJoin", []) }
+    public static func `editorTreeJoinPick`() -> String { PhoneWords.format("editorTreeJoinPick", []) }
+    public static func `editorTreeJoinStop`() -> String { PhoneWords.format("editorTreeJoinStop", []) }
+    public static func `editorTreeJoined`() -> String { PhoneWords.format("editorTreeJoined", []) }
+    public static func `editorTreeMode`() -> String { PhoneWords.format("editorTreeMode", []) }
+    public static func `editorTreePart`() -> String { PhoneWords.format("editorTreePart", []) }
+    public static func `editorTreePartFrom`(`name`: String) -> String { PhoneWords.format("editorTreePartFrom", [`name`]) }
+    public static func `editorTreePoints`(`count`: String) -> String { PhoneWords.format("editorTreePoints", [`count`]) }
+    public static func `editorTreeStart`() -> String { PhoneWords.format("editorTreeStart", []) }
+    public static func `editorTreeTry`() -> String { PhoneWords.format("editorTreeTry", []) }
+    public static func `editorTreeTryHint`() -> String { PhoneWords.format("editorTreeTryHint", []) }
+    public static func `editorUndo`() -> String { PhoneWords.format("editorUndo", []) }
+    public static func `editorUnreadable`() -> String { PhoneWords.format("editorUnreadable", []) }
+    public static func `editorUnsaved`(`count`: Int) -> String { PhoneWords.format("editorUnsaved", [`count`]) }
+    public static func `editorView`() -> String { PhoneWords.format("editorView", []) }
+    public static func `editorViewCards`() -> String { PhoneWords.format("editorViewCards", []) }
+    public static func `editorViewTable`() -> String { PhoneWords.format("editorViewTable", []) }
+    public static func `editorWeight`() -> String { PhoneWords.format("editorWeight", []) }
+    public static func `editorWontOpen`() -> String { PhoneWords.format("editorWontOpen", []) }
+    public static func `editorWontOpenBody`() -> String { PhoneWords.format("editorWontOpenBody", []) }
+    public static func `editorWontOpenTitle`(`editor`: String) -> String { PhoneWords.format("editorWontOpenTitle", [`editor`]) }
+    public static func `editorYes`() -> String { PhoneWords.format("editorYes", []) }
+    public static func `editorsAll`() -> String { PhoneWords.format("editorsAll", []) }
+    public static func `editorsAllBody`() -> String { PhoneWords.format("editorsAllBody", []) }
+    public static func `editorsAskHint`() -> String { PhoneWords.format("editorsAskHint", []) }
+    public static func `editorsAskOne`() -> String { PhoneWords.format("editorsAskOne", []) }
+    public static func `editorsAskTitle`() -> String { PhoneWords.format("editorsAskTitle", []) }
+    public static func `editorsAskWords`(`words`: String) -> String { PhoneWords.format("editorsAskWords", [`words`]) }
+    public static func `editorsAsked`() -> String { PhoneWords.format("editorsAsked", []) }
+    public static func `editorsEmptyBody`() -> String { PhoneWords.format("editorsEmptyBody", []) }
+    public static func `editorsEmptyHow`() -> String { PhoneWords.format("editorsEmptyHow", []) }
+    public static func `editorsEmptyTitle`() -> String { PhoneWords.format("editorsEmptyTitle", []) }
+    public static func `editorsHere`() -> String { PhoneWords.format("editorsHere", []) }
+    public static func `editorsMakingTitle`() -> String { PhoneWords.format("editorsMakingTitle", []) }
+    public static func `editorsTitle`() -> String { PhoneWords.format("editorsTitle", []) }
     public static func `feedAddListingMoved`(`title`: String) -> String { PhoneWords.format("feedAddListingMoved", [`title`]) }
     public static func `feedAddListingUnread`(`title`: String) -> String { PhoneWords.format("feedAddListingUnread", [`title`]) }
     public static func `feedAddListingWithdrawn`(`title`: String) -> String { PhoneWords.format("feedAddListingWithdrawn", [`title`]) }
@@ -12845,6 +13010,8 @@ extension PhoneWords {
         "commandCrewGroupingProjectWords": [],
         "commandDevicesTryAgain": [],
         "commandDevicesTryAgainWords": [],
+        "commandEditorsOpen": [],
+        "commandEditorsOpenWords": [],
         "commandFeedbackStart": [],
         "commandFeedbackStartWords": [],
         "commandFirstMatesGroup": [],
@@ -13688,6 +13855,169 @@ extension PhoneWords {
         "draftOnlyUnavailable": [],
         "draftOnlyUnknown": [],
         "draftOnlyUnsupported": [],
+        "editorAdd": [],
+        "editorAgain": [],
+        "editorAll": [],
+        "editorAllOf": ["name"],
+        "editorAllTogether": ["count", "total"],
+        "editorAskFailed": [],
+        "editorAskGm": [],
+        "editorAskHint": [],
+        "editorAskLabel": [],
+        "editorAskSend": [],
+        "editorAskTitle": ["editor"],
+        "editorAskWords": ["editor", "game", "words"],
+        "editorAsked": [],
+        "editorBack": [],
+        "editorBackTo": ["editor"],
+        "editorChance": [],
+        "editorChanceAlways": [],
+        "editorChanceMostly": [],
+        "editorChanceNever": [],
+        "editorChances": [],
+        "editorChancesHint": [],
+        "editorClashMine": [],
+        "editorClashMore": [],
+        "editorClashNothing": [],
+        "editorClashTheirs": [],
+        "editorCopy": [],
+        "editorCurveAdd": ["step"],
+        "editorCurveFirst": ["step", "value"],
+        "editorCurveHint": [],
+        "editorCurveLess": ["before", "change", "step", "value"],
+        "editorCurveMore": ["before", "change", "step", "value"],
+        "editorDataUnreadable": ["path"],
+        "editorDiscard": [],
+        "editorDiscarded": [],
+        "editorDone": [],
+        "editorDropTest": ["count"],
+        "editorDroppedCount": ["count"],
+        "editorEditRefused": [],
+        "editorFilter": [],
+        "editorFind": [],
+        "editorFix": [],
+        "editorFixWords": ["editor", "game", "problems"],
+        "editorGone": [],
+        "editorKindChoice": [],
+        "editorKindNumber": [],
+        "editorKindText": [],
+        "editorKindYesNo": [],
+        "editorLess": ["name"],
+        "editorLoadFailed": [],
+        "editorLost": ["gone", "name"],
+        "editorLostMore": ["count"],
+        "editorMap": [],
+        "editorMapCell": ["column", "row", "tile"],
+        "editorMapColumnLeft": [],
+        "editorMapColumnRemove": [],
+        "editorMapColumnRight": [],
+        "editorMapHint": [],
+        "editorMapMenu": [],
+        "editorMapRowAbove": [],
+        "editorMapRowBelow": [],
+        "editorMapRowRemove": [],
+        "editorMapTiles": [],
+        "editorMore": ["name"],
+        "editorMoved": [],
+        "editorMovedMine": [],
+        "editorMovedTheirs": [],
+        "editorMovedTitle": [],
+        "editorName": [],
+        "editorNew": [],
+        "editorNo": [],
+        "editorNotInGame": ["count"],
+        "editorNothingFound": [],
+        "editorNothingYet": [],
+        "editorOneIn": ["count"],
+        "editorOpenLink": [],
+        "editorPickGone": ["name"],
+        "editorPickNone": [],
+        "editorPickOne": [],
+        "editorProblem": [],
+        "editorProblemWhy": [],
+        "editorProperties": [],
+        "editorPropertiesEdit": [],
+        "editorPropertiesNone": [],
+        "editorPropertyAdd": [],
+        "editorPropertyAddHint": [],
+        "editorPropertyFor": [],
+        "editorPropertyForAll": [],
+        "editorPropertyForNone": [],
+        "editorPropertyForOne": ["name"],
+        "editorPropertyKind": [],
+        "editorPropertyName": [],
+        "editorPropertyNameHint": [],
+        "editorPropertyNameNeeded": [],
+        "editorPropertyNameOf": ["name"],
+        "editorPropertyNeeded": [],
+        "editorPropertyOff": [],
+        "editorPropertyOptional": [],
+        "editorPropertyOptions": [],
+        "editorPropertyOptionsNeeded": [],
+        "editorPropertyRemove": [],
+        "editorPropertyRemoveOne": ["name"],
+        "editorPropertyTurnOffFor": ["name"],
+        "editorPropertyTurnOn": [],
+        "editorPropertyTurnOnFor": ["name"],
+        "editorPropertyTwice": [],
+        "editorPropertyUnit": [],
+        "editorPropertyUsedBy": ["all", "count"],
+        "editorPropertyUses": ["name"],
+        "editorRedo": [],
+        "editorRemove": [],
+        "editorRemoveOne": ["name"],
+        "editorRowAdd": ["name"],
+        "editorRowDown": ["name"],
+        "editorRowUp": ["name"],
+        "editorRowsNone": [],
+        "editorSame": [],
+        "editorSave": [],
+        "editorSaveCount": ["count"],
+        "editorSaveFailed": [],
+        "editorSaved": ["count"],
+        "editorSaving": [],
+        "editorTableHint": [],
+        "editorTagsHint": [],
+        "editorTheirs": [],
+        "editorTreeClear": [],
+        "editorTreeDot": [],
+        "editorTreeEdit": [],
+        "editorTreeHint": [],
+        "editorTreeJoin": [],
+        "editorTreeJoinPick": [],
+        "editorTreeJoinStop": [],
+        "editorTreeJoined": [],
+        "editorTreeMode": [],
+        "editorTreePart": [],
+        "editorTreePartFrom": ["name"],
+        "editorTreePoints": ["count"],
+        "editorTreeStart": [],
+        "editorTreeTry": [],
+        "editorTreeTryHint": [],
+        "editorUndo": [],
+        "editorUnreadable": [],
+        "editorUnsaved": ["count"],
+        "editorView": [],
+        "editorViewCards": [],
+        "editorViewTable": [],
+        "editorWeight": [],
+        "editorWontOpen": [],
+        "editorWontOpenBody": [],
+        "editorWontOpenTitle": ["editor"],
+        "editorYes": [],
+        "editorsAll": [],
+        "editorsAllBody": [],
+        "editorsAskHint": [],
+        "editorsAskOne": [],
+        "editorsAskTitle": [],
+        "editorsAskWords": ["words"],
+        "editorsAsked": [],
+        "editorsEmptyBody": [],
+        "editorsEmptyHow": [],
+        "editorsEmptyTitle": [],
+        "editorsHere": [],
+        "editorsMakingTitle": [],
+        "editorsTitle": [],
         "feedAddListingMoved": ["title"],
         "feedAddListingUnread": ["title"],
         "feedAddListingWithdrawn": ["title"],
@@ -22659,6 +22989,10 @@ extension PhoneWords {
         "devicesMoveStepAboutFiles": "count",
         "devicesMoveStepFiles": "count",
         "devicesMoveStepProjectCount": "count",
+        "editorNotInGame": "count",
+        "editorSaveCount": "count",
+        "editorSaved": "count",
+        "editorUnsaved": "count",
         "feedBatchAnswerSendBack": "count",
         "feedBatchFormedMany": "count",
         "feedBatchMergedMany": "count",

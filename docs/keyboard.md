@@ -118,7 +118,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.point-at`, Point at a part of the card | window, run by the shell page | ⇧⌘A (Ctrl+Shift+A on Linux) |
 | `cards.cursor`, Move a cursor in the card | window, run by the shell page | none: chosen by name (cursor, normal, vim, caret, move and copy find it too); tmux's prefix then `[`, and default at rest under Vim and tmux ("Selecting words by keys") |
 | `cards.select-words`, Select words in the card | window, run by the shell page | none: chosen by name (visual, vim, select, highlight and copy find it too); v while not typing in Vim and tmux ("Selecting words by keys") |
-| `viewer.save-picture`, Save what the viewer shows | window, run by the shell page | ⌘S (Ctrl+S on Linux and Windows), while the picture viewer or the file viewer is open |
+| `viewer.save-picture`, Save what is open | window, run by the shell page | ⌘S (Ctrl+S on Linux and Windows), while the picture viewer, the file viewer or an editor of the game is open |
 | `cards.thread`, Show or hide the card's thread | window, run by the shell page | ⌘\ (collapse, expand, chat, replies and messages find it too) |
 | `cards.thread-new`, Go to the thread's new messages | window, run by the shell page | none: chosen by name; the shown card's jump down, while the captain reads above the thread's foot (`docs/card-threads.md`, "Keeping your place") |
 | `cards.sound`, Play or pause the card's sound | window, run by the shell page | none: chosen by name (sound, audio, listen and narration find it too); the shown card's sound strip ("Sound clips" in `docs/card-authoring.md`) |
@@ -138,6 +138,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `updates.home`, Update the first mate's computer | window, run by the shell page | none: chosen by name (update, computer, remote, restart and version find it too) |
 | `whats-new.show`, Show what's new | window, run by the shell page | none: chosen by name (release, notes, changes and version find it too), or What’s New in the Help menu |
 | `story.open`, Open the story | window, run by the shell page | none: chosen by name (characters, places, chapters, script and plot find it too), or Story in the top bar |
+| `editors.open`, Open the editors | window, run by the shell page | none: chosen by name (powers, skill tree, items, levels and balance find it too), or Editors in the top bar |
 | `work.open`, All work | window, run by the shell page | none: chosen by name (tasks, activity, work, list and helpers find it too), or See all work in Finished and Working |
 | `feedback.start`, Send feedback | window, run by the shell page | none: chosen by name (feedback, report, problem, bug, idea, suggestion and issue find it too), or Send Feedback… in the Help menu |
 | `firstmate.reply`, Open the conversation | window, run by the shell page | none: chosen by name (conversation, chat, history, reply, message and cards find it too), or a press on a round above the message box, or Enter or Space on its reply line or a card round's name |
@@ -407,7 +408,14 @@ The main process's own commands, the size keys, are never refused by the page.
   Words are selected by keys too, with Select words in the card ("Selecting words by keys"); in Vim and tmux ⇧V points at the part holding that selection's moving end, and v from a lit part starts on its first word.
   With the picture viewer open it turns Point at on for the shown picture instead, where the arrows show and move a box, Shift with the arrows sizes it and Enter opens the popover (`docs/card-threads.md`, "Pointing at a place").
   On a task's Browser tab it holds the page's picture still, where the arrows step through what the page's outline names, Shift with an arrow makes and sizes a box, Enter opens the popover and Escape ends it (`docs/task-browser.md`, "Pointing at a page"); with no page to point at it refuses in words.
-- `viewer.save-picture`, Save what the viewer shows, is the picture viewer's Save to Downloads on the picture or recording it shows, with ⌘S (Ctrl+S on Linux and Windows) or from command search (the design skill's `PictureViewer.prompt.md`, "The picture's menu"), and the file viewer's Save to Downloads on the card file it shows (`FileViewer.prompt.md`).
+- `viewer.save-picture`,
+  Save what is open,
+  is the picture viewer's Save to Downloads on the picture or recording it shows,
+  with ⌘S (Ctrl+S on Linux and Windows) or from command search (the design skill's `PictureViewer.prompt.md`,
+  "The picture's menu"),
+  and the file viewer's Save to Downloads on the card file it shows (`FileViewer.prompt.md`),
+  and the Save of an open editor (`docs/game-editors.md`,
+  "Saving").
   It is one of the two window commands the open picture viewer takes, with Point at, and refuses in words while no viewer is open.
 - The file viewer, opened from View on a card file's row, keeps its keys inside itself, the frame the file draws in included: on a PDF the arrows, Page Up and Page Down page, Home and End go to the first and last page, + and - zoom and 0 fits; on a recording or a sound Space plays or pauses and the left and right arrows seek five seconds, ten with Shift; Escape closes it and focus returns to the row's View (the design skill's `FileViewer.prompt.md`, "Keys").
   The viewer's Copy picture is the system's own Copy key, ⌘C, which copies the picture whenever no words in the viewer are selected.
