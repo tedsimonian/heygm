@@ -131,12 +131,14 @@ Until then the change is a draft on this computer (`src/renderer/src/editors/dra
 `src/core/game/gameEditors.ts` is the one writer.
 It takes all edits of a save or none.
 What a helper changed meanwhile in another place joins the draft by itself.
+Each edit names the list record it is inside (`namedEdits` in `data.ts`), so a record a helper put in front never makes it land in a neighbor.
 When both changed the same place,
 nothing is written,
 and a question shows both values by name (`clashesOf` in `changes.ts`):
 **Keep my changes**,
 **Use the game's version**,
 or **Back** with everything still waiting.
+The same holds for what a helper changes while a save is still finishing: the next save asks.
 It refuses an edit that leaves a value of a kind its field cannot be.
 
 ## The game's files
