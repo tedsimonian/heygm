@@ -6,13 +6,15 @@ import {
   type Json,
   type JsonObject,
   keyFor,
+  namedEdits,
   placeOf,
+  withEdits,
   withEditsOver,
   withEntry,
   withoutEntry,
   withValue,
 } from "./data";
-import { dataProblems, type Editor, readEditor, sourceOf } from "./editor";
+import { dataProblems, type Editor, mayEdit, readEditor, sourceOf } from "./editor";
 import { rewriteJson } from "./jsonText";
 import { lostLinks, nameAt, namesIn } from "./links";
 import { type Field, fieldSchema, PART_NAMES, partsPage } from "./parts";
@@ -201,6 +203,17 @@ describe("a draft", () => {
         { id: "a", hit: 9, wait: 5 },
         { id: "b", hit: 3 },
       ],
+    });
+  });
+
+  it("never lands in a neighbor when a helper put a record in front", () => {
+    const front: JsonObject = { p: [{ id: "new", hit: 1 }, ...(saved.p as JsonObject[])] };
+    const edits = namedEdits(saved, draft);
+    expect(withEdits(saved, edits)).toEqual(draft);
+    expect(withEdits(front, edits)).toBeNull();
+    expect(edits.every(mayEdit)).toBe(true);
+    expect(withEditsOver(saved, front, edits)).toEqual({
+      p: [{ id: "new", hit: 1 }, ...(draft.p as JsonObject[])],
     });
   });
 
