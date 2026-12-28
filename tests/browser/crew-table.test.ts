@@ -51,7 +51,7 @@ test("each crewmate's cartridge stands at its kind of job, and goes home when it
   await expect
     .poll(() => nearCrew().dataset.cartridges)
     .toBe(
-      "check:tests:checking hero:art:working jump:case:resting map:levels:asking tune:sound:working",
+      "check:tests:checking hero:art:working jump:tray:resting map:levels:asking tune:sound:working",
     );
 
   if (import.meta.env.VITE_SHOT) await page.screenshot({ path: "/tmp/table-dark.png" });

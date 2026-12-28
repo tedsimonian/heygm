@@ -15,10 +15,10 @@ import { onCharacterRequest } from "../requests";
 import { stageClock, stageNow } from "../stageClock";
 import { picture, ready, usePictures } from "./art";
 import "./cartridge.css";
-import { drawConsole, MAX_STARS } from "./figures";
+import { drawConsole } from "./figures";
 import type { GmFace } from "./pixels";
 import { CONSOLE } from "./places";
-import { type CartridgeTable, CONSOLE_SEEN } from "./table";
+import { CONSOLE_SEEN } from "./table";
 
 // The GM on the home stage: a handheld console whose screen is its face. The
 // machine (../machine.ts) decides what it shows. The console itself moves only when a cartridge leaves it or comes back.
@@ -28,7 +28,6 @@ const HEIGHT = Math.round(3 * CONSOLE.size * CONSOLE_SEEN.unit);
 const PRESS_MS = 260;
 
 export type CartridgeGmProps = {
-  table: CartridgeTable;
   /** Nobody is out and the stage greets: the console stands in the middle. */
   alone: boolean;
   /** A cartridge has popped out to ask the person something. */
@@ -75,7 +74,6 @@ export function faceOf(snap: Pick<MachineSnapshot, "state" | "folding">, asked: 
 }
 
 export function CartridgeGm({
-  table,
   alone,
   asked,
   listening,
@@ -140,7 +138,6 @@ export function CartridgeGm({
         t: now / 1000,
         look: still ? 0 : look.current,
         press: press < 1 ? Math.sin(press * Math.PI) * 4 : 0,
-        stars: Math.min(MAX_STARS, table.stars),
         still,
         near,
       });
@@ -196,7 +193,7 @@ export function CartridgeGm({
 function draw(
   canvas: HTMLCanvasElement,
   face: GmFace,
-  on: { t: number; look: number; press: number; stars: number; still: boolean; near: boolean },
+  on: { t: number; look: number; press: number; still: boolean; near: boolean },
 ): void {
   const own = window.devicePixelRatio || 1;
   // Seen closer than full size, the console is drawn finer (../crew/crewCanvas.ts).
