@@ -54,7 +54,7 @@ if (storage) {
   }
   collect(directory);
   const result = await publishSnapshot(storage, files, previous, async (key: string, expected: Buffer) => {
-    const read = await publicDigest(new URL(key, configuration.downloadBase));
+    const read = await publicDigest(new URL(`/${key}`, configuration.downloadBase));
     if (read.sha256 !== createHash("sha256").update(expected).digest("hex"))
       throw new Error(`Unsigned snapshot verification failed: ${key}`);
   });

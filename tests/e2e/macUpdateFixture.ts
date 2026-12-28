@@ -16,6 +16,7 @@ export async function arrangeMacUpdates(
   version: string,
   targets?: Partial<Record<"stable" | "alpha", string | null>>,
   receipt = DIRECT_MAC_INSTALLATION,
+  unsigned = false,
 ) {
   const health = await launched.page.evaluate(() => window.heygm.app.healthcheck());
   const output = scratchDir("inf-mac-update-fixture-");
@@ -43,6 +44,7 @@ export async function arrangeMacUpdates(
         args.dataRoot,
         args.version,
         args.receipt,
+        args.unsigned,
       );
       Object.assign(globalThis.__macUpdateFixture.targets, args.targets);
       ipcMain.removeHandler("inf:app:healthcheck");
@@ -54,6 +56,7 @@ export async function arrangeMacUpdates(
       version,
       targets,
       receipt,
+      unsigned,
       health,
     },
   );

@@ -1,4 +1,5 @@
 {
+  "bump": "patch",
   "entries": [
     {
       "id": "board-without-groups",

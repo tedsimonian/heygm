@@ -1254,7 +1254,7 @@ process.exit(spawnSync(process.execPath, args, { stdio: "inherit" }).status ?? 1
   });
 
   const exclusion = (id: string, reason: string) =>
-    JSON.stringify({ entries: [], exclusions: [{ id, reason }] });
+    JSON.stringify({ bump: "patch", entries: [], exclusions: [{ id, reason }] });
   const FIX_NOTE = "release-notes/changes/batch-2744-test-repairs.json";
   // The fix's exclusion as it passed its branch check at 518899ce2b9, and as
   // 484cd3ab4d1 shortened it once the batch's run had refused it.

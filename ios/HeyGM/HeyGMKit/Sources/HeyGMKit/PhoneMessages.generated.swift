@@ -11406,6 +11406,7 @@ public enum PhoneMessages {
     public static func `updateAppImageMissing`() -> String { PhoneWords.format("updateAppImageMissing", []) }
     public static func `updateAppImageNotReplaced`(`target`: String) -> String { PhoneWords.format("updateAppImageNotReplaced", [`target`]) }
     public static func `updateAvailable`(`version`: String) -> String { PhoneWords.format("updateAvailable", [`version`]) }
+    public static func `updateByHandMac`() -> String { PhoneWords.format("updateByHandMac", []) }
     public static func `updateCaskFailed`(`command`: String) -> String { PhoneWords.format("updateCaskFailed", [`command`]) }
     public static func `updateChannelAlpha`() -> String { PhoneWords.format("updateChannelAlpha", []) }
     public static func `updateChannelFailed`() -> String { PhoneWords.format("updateChannelFailed", []) }
@@ -11427,6 +11428,7 @@ public enum PhoneMessages {
     public static func `updateDownloading`(`version`: String) -> String { PhoneWords.format("updateDownloading", [`version`]) }
     public static func `updateDownloadingButton`() -> String { PhoneWords.format("updateDownloadingButton", []) }
     public static func `updateFromTerminal`() -> String { PhoneWords.format("updateFromTerminal", []) }
+    public static func `updateGetNewVersion`() -> String { PhoneWords.format("updateGetNewVersion", []) }
     public static func `updateInstallAsksPassword`() -> String { PhoneWords.format("updateInstallAsksPassword", []) }
     public static func `updateInstallReplaces`() -> String { PhoneWords.format("updateInstallReplaces", []) }
     public static func `updateInstallerNoStart`() -> String { PhoneWords.format("updateInstallerNoStart", []) }
@@ -23125,6 +23127,7 @@ extension PhoneWords {
         "updateAppImageMissing": [],
         "updateAppImageNotReplaced": ["target"],
         "updateAvailable": ["version"],
+        "updateByHandMac": [],
         "updateCaskFailed": ["command"],
         "updateChannelAlpha": [],
         "updateChannelFailed": [],
@@ -23146,6 +23149,7 @@ extension PhoneWords {
         "updateDownloading": ["version"],
         "updateDownloadingButton": [],
         "updateFromTerminal": [],
+        "updateGetNewVersion": [],
         "updateInstallAsksPassword": [],
         "updateInstallReplaces": [],
         "updateInstallerNoStart": [],

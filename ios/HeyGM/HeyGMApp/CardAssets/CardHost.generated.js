@@ -67658,37 +67658,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandUpdatesShowWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحديث, إعادة تشغيل, مستقر, ألفا`;
+        return `تحديث, إعادة تشغيل, مستقر, بيتا`;
       case "cs":
-        return `aktualizace, restart, stabilní, alfa`;
+        return `aktualizace, restart, stabilní, beta`;
       case "de":
-        return `Update, Aktualisierung, neu starten, stabil, Alpha`;
+        return `Update, Aktualisierung, neu starten, stabil, Beta`;
       case "es":
-        return `actualizar, reiniciar, estable, alfa`;
+        return `actualizar, reiniciar, estable, beta`;
       case "fr":
-        return `mise à jour, redémarrer, stable, alpha`;
+        return `mise à jour, redémarrer, stable, bêta`;
       case "ja":
-        return `アップデート, 再起動, 安定版, アルファ版`;
+        return `アップデート, 再起動, 安定版, ベータ版`;
       case "ko":
-        return `업데이트, 다시 시작, 안정, 알파`;
+        return `업데이트, 다시 시작, 안정, 베타`;
       case "pl":
-        return `aktualizacja, uruchom ponownie, stabilna, alfa`;
+        return `aktualizacja, uruchom ponownie, stabilna, beta`;
       case "pt-BR":
-        return `atualização, atualizar, reiniciar, estável, alfa`;
+        return `atualização, atualizar, reiniciar, estável, beta`;
       case "ru":
-        return `обновление, перезапуск, стабильная, альфа`;
+        return `обновление, перезапуск, стабильная, бета`;
       case "vi":
-        return `cập nhật, khởi động lại, ổn định, alpha`;
+        return `cập nhật, khởi động lại, ổn định, beta`;
       case "zh-Hans":
         return `更新, 重启, 稳定版, 测试版`;
       case "zh-Hant":
         return `更新, 重新啟動, 穩定版, 測試版`;
       case "en-XA":
-        return `[ûþðáţé, ŕéšţáŕţ, šţáƀļé, áļþĥá ~~~~~~~~~~]`;
+        return `[ûþðáţé, ŕéšţáŕţ, šţáƀļé, ƀéţá ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮update, restart, stable, alpha‬`;
+        return `‮update, restart, stable, beta‬`;
     }
-    return `update, restart, stable, alpha`;
+    return `update, restart, stable, beta`;
   }
   function commandUsageUnit() {
     switch (currentLanguage()) {
@@ -322052,37 +322052,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUpdateChannelAbout() {
     switch (currentLanguage()) {
       case "ar":
-        return `تتبع القناة «المستقرة» الإصدارات المنشورة. وتشمل «ألفا» الإصدارات المبكرة أيضًا. ولا يثبّت تغيير القناة نسخة أقدم أبدًا.`;
+        return `تتبع القناة «المستقرة» الإصدارات المنشورة. وتشمل «بيتا» الإصدارات المبكرة أيضًا. ولا يثبّت تغيير القناة نسخة أقدم أبدًا.`;
       case "cs":
-        return `„Stabilní“ sleduje zveřejněná vydání. „Alfa“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.`;
+        return `„Stabilní“ sleduje zveřejněná vydání. „Beta“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.`;
       case "de":
-        return `„Stabil“ folgt veröffentlichten Versionen. „Alpha“ bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.`;
+        return `„Stabil“ folgt veröffentlichten Versionen. „Beta“ bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.`;
       case "es":
-        return `«Estable» sigue las versiones publicadas. «Alfa» incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.`;
+        return `«Estable» sigue las versiones publicadas. «Beta» incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.`;
       case "fr":
-        return `Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.`;
+        return `Stable suit les versions publiées. Bêta inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.`;
       case "ja":
-        return `「安定版」は公開済みのリリースに従います。「アルファ版」には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。`;
+        return `「安定版」は公開済みのリリースに従います。「ベータ版」には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。`;
       case "ko":
-        return `“안정”은 공개된 버전을 따라가요. “알파”에는 초기 버전도 포함돼요. 채널을 바꿔도 이전 버전이 설치되지는 않아요.`;
+        return `“안정”은 공개된 버전을 따라가요. “베타”에는 초기 버전도 포함돼요. 채널을 바꿔도 이전 버전이 설치되지는 않아요.`;
       case "pl":
-        return `„Stabilny” podąża za opublikowanymi wydaniami. „Alfa” obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.`;
+        return `„Stabilny” podąża za opublikowanymi wydaniami. „Beta” obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.`;
       case "pt-BR":
-        return `“Estável” acompanha as versões publicadas. “Alfa” inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.`;
+        return `“Estável” acompanha as versões publicadas. “Beta” inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.`;
       case "ru":
-        return `Stable следует опубликованным версиям. Alpha включает и ранние версии. Смена канала никогда не устанавливает более старую версию.`;
+        return `Stable следует опубликованным версиям. Beta включает и ранние версии. Смена канала никогда не устанавливает более старую версию.`;
       case "vi":
-        return `“Ổn định” theo các bản phát hành chính thức. “Alpha” có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.`;
+        return `“Ổn định” theo các bản phát hành chính thức. “Beta” có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.`;
       case "zh-Hans":
-        return `“稳定版”跟随已发布的版本。“Alpha 版”还包括早期版本。切换渠道绝不会安装更旧的版本。`;
+        return `“稳定版”跟随已发布的版本。“测试版”还包括早期版本。切换渠道绝不会安装更旧的版本。`;
       case "zh-Hant":
-        return `「穩定版」跟隨已發布的版本。「Alpha 版」還包括早期版本。切換管道絕不會安裝更舊的版本。`;
+        return `「穩定版」跟隨已發布的版本。「測試版」還包括早期版本。切換管道絕不會安裝更舊的版本。`;
       case "en-XA":
-        return `[Šţáƀļé ƒöļļöŵš þûƀļîšĥéð ŕéļéášéš. Åļþĥá îñçļûðéš éáŕļý ŕéļéášéš. Çĥáñĝîñĝ çĥáññéļš ñéṽéŕ îñšţáļļš áñ öļðéŕ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţáƀļé ƒöļļöŵš þûƀļîšĥéð ŕéļéášéš. Ɓéţá îñçļûðéš éáŕļý ŕéļéášéš. Çĥáñĝîñĝ çĥáññéļš ñéṽéŕ îñšţáļļš áñ öļðéŕ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.‬`;
+        return `‮Stable follows published releases. Beta includes early releases. Changing channels never installs an older version.‬`;
     }
-    return `Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.`;
+    return `Stable follows published releases. Beta includes early releases. Changing channels never installs an older version.`;
   }
   function settingsUpdateChannelCask(input2) {
     const cask = input2.cask;
@@ -353751,37 +353751,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellUpdateAlpha() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحديثات ألفا`;
+        return `تحديثات بيتا`;
       case "cs":
-        return `Alfa aktualizace`;
+        return `Beta aktualizace`;
       case "de":
-        return `Alpha-Updates`;
+        return `Beta-Updates`;
       case "es":
-        return `Actualizaciones alfa`;
+        return `Actualizaciones beta`;
       case "fr":
-        return `Mises à jour alpha`;
+        return `Mises à jour bêta`;
       case "ja":
-        return `アルファ版のアップデート`;
+        return `ベータ版のアップデート`;
       case "ko":
-        return `알파 버전 업데이트`;
+        return `베타 버전 업데이트`;
       case "pl":
-        return `Aktualizacje alfa`;
+        return `Aktualizacje beta`;
       case "pt-BR":
-        return `Atualizações alfa`;
+        return `Atualizações beta`;
       case "ru":
-        return `Альфа-обновления`;
+        return `Бета-обновления`;
       case "vi":
         return `Cập nhật bản thử nghiệm`;
       case "zh-Hans":
-        return `Alpha 版更新`;
+        return `测试版更新`;
       case "zh-Hant":
-        return `Alpha 版更新`;
+        return `測試版更新`;
       case "en-XA":
-        return `[Åļþĥá ûþðáţéš ~~~~~]`;
+        return `[Ɓéţá ûþðáţéš ~~~~]`;
       case "ar-XB":
-        return `‮Alpha updates‬`;
+        return `‮Beta updates‬`;
     }
-    return `Alpha updates`;
+    return `Beta updates`;
   }
   function shellUpdateAvailable(input2) {
     const version2 = input2.version;
@@ -388406,6 +388406,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Version ${version2} is available.`;
   }
+  function updateByHandMac() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع HeyGM تحديث نفسه على Mac بعد. عند صدور نسخة جديدة، نزّلها وثبّتها فوق هذه النسخة. تبقى ألعابك وإعداداتك كما هي.`;
+      case "cs":
+        return `HeyGM se na Macu zatím neumí aktualizovat sám. Až vyjde nová verze, stáhněte ji a nainstalujte přes tuto. Vaše hry a nastavení zůstanou.`;
+      case "de":
+        return `HeyGM kann sich auf dem Mac noch nicht selbst aktualisieren. Wenn eine neue Version da ist, lade sie herunter und installiere sie über diese. Deine Spiele und Einstellungen bleiben erhalten.`;
+      case "es":
+        return `HeyGM aún no puede actualizarse solo en un Mac. Cuando haya una versión nueva, descárgala e instálala sobre esta. Tus juegos y ajustes se conservan.`;
+      case "fr":
+        return `HeyGM ne peut pas encore se mettre à jour tout seul sur un Mac. Quand une nouvelle version sort, téléchargez-la et installez-la par-dessus celle-ci. Vos jeux et réglages sont conservés.`;
+      case "ja":
+        return `Mac の HeyGM は、まだ自動で更新できません。新しいバージョンが出たら、ダウンロードしてこのバージョンに上書きインストールしてください。ゲームと設定はそのまま残ります。`;
+      case "ko":
+        return `Mac에서는 아직 HeyGM이 스스로 업데이트할 수 없어요. 새 버전이 나오면 내려받아 이 버전 위에 설치하세요. 게임과 설정은 그대로 남아요.`;
+      case "pl":
+        return `HeyGM nie potrafi jeszcze sam się aktualizować na Macu. Gdy pojawi się nowa wersja, pobierz ją i zainstaluj na miejscu tej. Twoje gry i ustawienia zostaną.`;
+      case "pt-BR":
+        return `O HeyGM ainda não consegue se atualizar sozinho no Mac. Quando sair uma nova versão, baixe-a e instale-a por cima desta. Seus jogos e ajustes continuam aqui.`;
+      case "ru":
+        return `HeyGM пока не умеет обновляться сам на Mac. Когда выйдет новая версия, скачайте её и установите поверх этой. Ваши игры и настройки сохранятся.`;
+      case "vi":
+        return `HeyGM chưa thể tự cập nhật trên máy Mac. Khi có phiên bản mới, hãy tải về và cài đè lên bản này. Trò chơi và cài đặt của bạn vẫn còn nguyên.`;
+      case "zh-Hans":
+        return `Mac 上的 HeyGM 还不能自动更新。有新版本时，请下载并覆盖安装这个版本。你的游戏和设置都会保留。`;
+      case "zh-Hant":
+        return `Mac 上的 HeyGM 還不能自動更新。有新版本時，請下載並覆蓋安裝這個版本。你的遊戲和設定都會保留。`;
+      case "en-XA":
+        return `[ĤéýĜṀ çáñ’ţ ûþðáţé îţšéļƒ öñ á Ṁáç ýéţ. Ŵĥéñ á ñéŵ ṽéŕšîöñ îš öûţ, ðöŵñļöáð îţ áñð îñšţáļļ îţ öṽéŕ ţĥîš öñé. Ýöûŕ ĝáɱéš áñð šéţţîñĝš šţáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM can’t update itself on a Mac yet. When a new version is out, download it and install it over this one. Your games and settings stay.‬`;
+    }
+    return `HeyGM can’t update itself on a Mac yet. When a new version is out, download it and install it over this one. Your games and settings stay.`;
+  }
   function updateCaskFailed(input2) {
     const command2 = input2.command;
     switch (currentLanguage()) {
@@ -388445,37 +388480,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function updateChannelAlpha() {
     switch (currentLanguage()) {
       case "ar":
-        return `ألفا`;
+        return `بيتا`;
       case "cs":
-        return `Alfa`;
+        return `Beta`;
       case "de":
-        return `Alpha`;
+        return `Beta`;
       case "es":
-        return `Alfa`;
+        return `Beta`;
       case "fr":
-        return `Alpha`;
+        return `Bêta`;
       case "ja":
-        return `アルファ版`;
+        return `ベータ版`;
       case "ko":
-        return `알파`;
+        return `베타`;
       case "pl":
-        return `Alfa`;
+        return `Beta`;
       case "pt-BR":
-        return `Alfa`;
+        return `Beta`;
       case "ru":
-        return `Alpha`;
+        return `Beta`;
       case "vi":
-        return `Alpha`;
+        return `Beta`;
       case "zh-Hans":
-        return `Alpha 版`;
+        return `测试版`;
       case "zh-Hant":
-        return `Alpha 版`;
+        return `測試版`;
       case "en-XA":
-        return `[Åļþĥá ~~]`;
+        return `[Ɓéţá ~~]`;
       case "ar-XB":
-        return `‮Alpha‬`;
+        return `‮Beta‬`;
     }
-    return `Alpha`;
+    return `Beta`;
   }
   function updateChannelFailed() {
     switch (currentLanguage()) {
@@ -389145,6 +389180,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This installation updates from the terminal.‬`;
     }
     return `This installation updates from the terminal.`;
+  }
+  function updateGetNewVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احصل على النسخة الجديدة`;
+      case "cs":
+        return `Získat novou verzi`;
+      case "de":
+        return `Neue Version holen`;
+      case "es":
+        return `Obtener la nueva versión`;
+      case "fr":
+        return `Obtenir la nouvelle version`;
+      case "ja":
+        return `新しいバージョンを入手`;
+      case "ko":
+        return `새 버전 받기`;
+      case "pl":
+        return `Pobierz nową wersję`;
+      case "pt-BR":
+        return `Baixar a nova versão`;
+      case "ru":
+        return `Скачать новую версию`;
+      case "vi":
+        return `Tải phiên bản mới`;
+      case "zh-Hans":
+        return `获取新版本`;
+      case "zh-Hant":
+        return `取得新版本`;
+      case "en-XA":
+        return `[Ĝéţ ţĥé ñéŵ ṽéŕšîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Get the new version‬`;
+    }
+    return `Get the new version`;
   }
   function updateInstallAsksPassword() {
     switch (currentLanguage()) {
@@ -409803,6 +409873,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateAppImageMissing,
     updateAppImageNotReplaced,
     updateAvailable,
+    updateByHandMac,
     updateCaskFailed,
     updateChannelAlpha,
     updateChannelFailed,
@@ -409824,6 +409895,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateDownloading,
     updateDownloadingButton,
     updateFromTerminal,
+    updateGetNewVersion,
     updateInstallAsksPassword,
     updateInstallReplaces,
     updateInstallerNoStart,
@@ -420107,6 +420179,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateAppImageMissing": [],
     "updateAppImageNotReplaced": ["target"],
     "updateAvailable": ["version"],
+    "updateByHandMac": [],
     "updateCaskFailed": ["command"],
     "updateChannelAlpha": [],
     "updateChannelFailed": [],
@@ -420128,6 +420201,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateDownloading": ["version"],
     "updateDownloadingButton": [],
     "updateFromTerminal": [],
+    "updateGetNewVersion": [],
     "updateInstallAsksPassword": [],
     "updateInstallReplaces": [],
     "updateInstallerNoStart": [],
@@ -437689,6 +437763,12 @@ ${startersHtml()}`;
      * the computer, with no screen too. Absent for every other copy.
      */
     passwordFree: object({ on: boolean(), line: string() }).optional(),
+    /**
+     * This copy cannot replace itself, so a person installs each new version
+     * over it by hand: a Mac copy with no Apple signature
+     * (`mac-by-hand-updates.md`). Absent for every other copy.
+     */
+    byHand: literal(true).optional(),
     /** The local app owns a persistent choice, independently of the installed version. */
     channelChoice: boolean().optional(),
     phase: _enum(["idle", "checking", "downloading", "installing", "ready", "error"]).optional(),

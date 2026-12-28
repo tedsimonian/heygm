@@ -811,7 +811,7 @@ const releaseWorkflow = () =>
 function olderSourceWorkspace(
   dir: string,
   job: "upload" | "publish",
-  downloadBase = releaseSource.downloadBase,
+  downloadBase = `${DOWNLOADS}releases/`,
 ): string {
   const workspace = join(dir, `${job}-workspace`);
   const tooling = join(workspace, ".release-tooling");
@@ -855,6 +855,10 @@ function cloudflareUpload(): string {
   if (!command) throw new Error("release.yml's upload step has no Cloudflare upload");
   return command;
 }
+
+// The storage server the original published to, which these steps still speak.
+const DOWNLOADS = "https://downloads.heygm.invalid/";
+const published = { ...PUBLIC_RELEASE_NAMES, downloadBase: `${DOWNLOADS}releases/` };
 
 // INF-640: replacement feeds publish without Homebrew; exact artifacts precede one atomic commit.
 describe("the Homebrew-free feed publication", () => {
@@ -1048,12 +1052,8 @@ describe("the Homebrew-free feed publication", () => {
     const zipName = "HeyGM-0.5.0-alpha.9-windows-x64.zip";
     const key = `releases/v0.5.0-alpha.9/${name}`;
     const zipKey = `releases/v0.5.0-alpha.9/${zipName}`;
-    expect(rehearsed.channels.alpha.systems.windows.x64.exe.url).toBe(
-      `${releaseSource.downloadBase}${key}`,
-    );
-    expect(rehearsed.channels.alpha.systems.windows.x64.zip.url).toBe(
-      `${releaseSource.downloadBase}${zipKey}`,
-    );
+    expect(rehearsed.channels.alpha.systems.windows.x64.exe.url).toBe(`${DOWNLOADS}${key}`);
+    expect(rehearsed.channels.alpha.systems.windows.x64.zip.url).toBe(`${DOWNLOADS}${zipKey}`);
     const live = f.publish("0.5.0-alpha.9", "live", false, true);
     expect(live.status, live.stderr).toBe(0);
     const exe = f.read(PUBLIC_RELEASE_NAMES.buildsFile).channels.alpha.systems.windows.x64.exe;
@@ -1067,9 +1067,7 @@ describe("the Homebrew-free feed publication", () => {
     expect(Buffer.from(f.object(`${zipKey}.sha256`).bytes, "base64").toString()).toBe(
       `${zip.sha256}  ${zipName}\n`,
     );
-    expect(
-      parseBuilds(f.read(PUBLIC_RELEASE_NAMES.buildsFile), PUBLIC_RELEASE_NAMES),
-    ).not.toBeNull();
+    expect(parseBuilds(f.read(PUBLIC_RELEASE_NAMES.buildsFile), published)).not.toBeNull();
   });
 
   // INF-6684's piece 1: a stable publishes its Windows installer too, and a
@@ -1084,12 +1082,12 @@ describe("the Homebrew-free feed publication", () => {
     const key = `releases/v0.5.0/${name}`;
     const builds = f.read(PUBLIC_RELEASE_NAMES.buildsFile);
     expect(builds.channels.stable.systems.windows.x64.exe).toEqual({
-      url: `${releaseSource.downloadBase}${key}`,
+      url: `${DOWNLOADS}${key}`,
       sha256: sha256Of(Buffer.from(f.object(key).bytes, "base64")),
     });
     expect(builds.channels.alpha.version).toBe("0.5.0");
     expect(builds.channels.alpha.systems.windows).toEqual(builds.channels.stable.systems.windows);
-    expect(parseBuilds(builds, PUBLIC_RELEASE_NAMES)).not.toBeNull();
+    expect(parseBuilds(builds, published)).not.toBeNull();
   });
 
   // INF-640: an updater and the publication it reads use one destination.
@@ -1097,14 +1095,14 @@ describe("the Homebrew-free feed publication", () => {
   // origin, the one its upload wrote to and its fetch-back read, even when
   // the workflow's revision selects another (INF-5230's review).
   it("names the release source's download origin in the feeds the workflow's own writer rehearses", () => {
-    const origin = "https://future-downloads.example/";
+    const origin = "https://future-downloads.example/releases/";
     const f = fixture(origin);
     const rehearsal = f.publish("0.5.0-alpha.9", "rehearsal", false, true);
     expect(rehearsal.status, rehearsal.stderr).toBe(0);
     const builds = JSON.parse(
       readFileSync(join(rehearsal.work, "feeds", PUBLIC_RELEASE_NAMES.buildsFile), "utf8"),
     );
-    const prefix = `${origin}releases/v0.5.0-alpha.9/`;
+    const prefix = `${origin}v0.5.0-alpha.9/`;
     expect(builds.channels.alpha.systems.windows.x64.exe.url).toBe(
       `${prefix}HeyGM-0.5.0-alpha.9-windows-x64-setup.exe`,
     );
