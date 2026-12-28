@@ -1023,10 +1023,10 @@
   "cardThreadSettingChanged": "изменено",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "настройки · {count} значение",
-    "few": "настройки · {count} значения",
-    "many": "настройки · {count} значений",
-    "other": "настройки · {count} значения"
+    "one": "ваш выбор на данный момент · {count}",
+    "few": "ваш выбор на данный момент · {count}",
+    "many": "ваш выбор на данный момент · {count}",
+    "other": "ваш выбор на данный момент · {count}"
   },
   "cardThreadSettingsNote": "Отправлено автору как контекст. Ответ никогда не одобряет начало работы.",
   "cardThreadSettingsSent": "Настройки, отправленные с вашим ответом в {time}",

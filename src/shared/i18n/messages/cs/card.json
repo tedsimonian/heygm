@@ -1023,10 +1023,10 @@
   "cardThreadSettingChanged": "změněno",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "nastavení · {count} hodnota",
-    "few": "nastavení · {count} hodnoty",
-    "many": "nastavení · {count} hodnoty",
-    "other": "nastavení · {count} hodnot"
+    "one": "tvé dosavadní volby · {count}",
+    "few": "tvé dosavadní volby · {count}",
+    "many": "tvé dosavadní volby · {count}",
+    "other": "tvé dosavadní volby · {count}"
   },
   "cardThreadSettingsNote": "Odesláno autorovi jako kontext. Odpověď nikdy neschvaluje realizaci.",
   "cardThreadSettingsSent": "Nastavení odesláno s vaší odpovědí v {time}",

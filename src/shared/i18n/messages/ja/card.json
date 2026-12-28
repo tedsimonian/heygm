@@ -876,7 +876,7 @@
   "cardThreadSettingChanged": "変更",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "設定 · {count}項目"
+    "other": "ここまでの選択 · {count}"
   },
   "cardThreadSettingsNote": "参考として作成者に送られます。返信で作成が承認されることはありません。",
   "cardThreadSettingsSent": "{time} に返信と一緒に設定を送信",

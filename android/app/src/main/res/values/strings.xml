@@ -806,8 +806,8 @@
     <string name="cardAnswerDoneRest">Done · closes %1$s as answered; the answer stays on its record</string>
     <string name="cardAnswersChanged">%2$s · %1$s changed</string>
     <plurals name="cardAnswersDefaults">
-        <item quantity="one">%2$s · %1$s default</item>
-        <item quantity="other">%2$s · %1$s defaults</item>
+        <item quantity="one">%2$s · %1$s suggested</item>
+        <item quantity="other">%2$s · %1$s suggested</item>
     </plurals>
     <string name="cardAnswersPicked">%1$s of %2$s picked</string>
     <plurals name="cardAnswersToAnswer">
@@ -1662,8 +1662,8 @@
     <string name="cardThreadSettingAsProposed">as proposed</string>
     <string name="cardThreadSettingChanged">changed</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">settings · %1$s value</item>
-        <item quantity="other">settings · %1$s values</item>
+        <item quantity="one">your picks so far · %1$s</item>
+        <item quantity="other">your picks so far · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Sent to the author as context. A reply never approves building.</string>
     <string name="cardThreadSettingsSent">Settings sent with your reply at %1$s</string>

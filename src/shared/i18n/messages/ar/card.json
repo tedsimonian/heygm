@@ -1121,12 +1121,12 @@
   "cardThreadSettingChanged": "تغيّر",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "zero": "الإعدادات · {count} قيمة",
-    "one": "الإعدادات · {count} قيمة",
-    "two": "الإعدادات · {count} قيمتان",
-    "few": "الإعدادات · {count} قيم",
-    "many": "الإعدادات · {count} قيمةً",
-    "other": "الإعدادات · {count} قيمة"
+    "zero": "اختياراتك حتى الآن · {count}",
+    "one": "اختياراتك حتى الآن · {count}",
+    "two": "اختياراتك حتى الآن · {count}",
+    "few": "اختياراتك حتى الآن · {count}",
+    "many": "اختياراتك حتى الآن · {count}",
+    "other": "اختياراتك حتى الآن · {count}"
   },
   "cardThreadSettingsNote": "أُرسلت إلى الكاتب كسياق. الرد لا يوافق على البناء أبدًا.",
   "cardThreadSettingsSent": "أُرسلت الإعدادات مع ردك في {time}",

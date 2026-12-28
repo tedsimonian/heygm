@@ -1826,10 +1826,10 @@
     <string name="cardThreadSettingAsProposed">как предложено</string>
     <string name="cardThreadSettingChanged">изменено</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">настройки · %1$s значение</item>
-        <item quantity="few">настройки · %1$s значения</item>
-        <item quantity="many">настройки · %1$s значений</item>
-        <item quantity="other">настройки · %1$s значения</item>
+        <item quantity="one">ваш выбор на данный момент · %1$s</item>
+        <item quantity="few">ваш выбор на данный момент · %1$s</item>
+        <item quantity="many">ваш выбор на данный момент · %1$s</item>
+        <item quantity="other">ваш выбор на данный момент · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Отправлено автору как контекст. Ответ никогда не одобряет начало работы.</string>
     <string name="cardThreadSettingsSent">Настройки, отправленные с вашим ответом в %1$s</string>

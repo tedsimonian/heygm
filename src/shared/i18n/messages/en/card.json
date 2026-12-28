@@ -21,8 +21,8 @@
   "cardAnswersChanged": "{counted} · {changed} changed",
   "cardAnswersDefaults": {
     "plural": "count",
-    "one": "{counted} · {count} default",
-    "other": "{counted} · {count} defaults"
+    "one": "{counted} · {count} suggested",
+    "other": "{counted} · {count} suggested"
   },
   "cardAnswersPicked": "{answered} of {total} picked",
   "cardAnswersToAnswer": {
@@ -925,8 +925,8 @@
   "cardThreadSettingChanged": "changed",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "settings · {count} value",
-    "other": "settings · {count} values"
+    "one": "your picks so far · {count}",
+    "other": "your picks so far · {count}"
   },
   "cardThreadSettingsNote": "Sent to the author as context. A reply never approves building.",
   "cardThreadSettingsSent": "Settings sent with your reply at {time}",

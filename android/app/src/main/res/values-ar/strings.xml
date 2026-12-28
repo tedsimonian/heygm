@@ -1990,12 +1990,12 @@
     <string name="cardThreadSettingAsProposed">كما اقتُرح</string>
     <string name="cardThreadSettingChanged">تغيّر</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="zero">الإعدادات · %1$s قيمة</item>
-        <item quantity="one">الإعدادات · %1$s قيمة</item>
-        <item quantity="two">الإعدادات · %1$s قيمتان</item>
-        <item quantity="few">الإعدادات · %1$s قيم</item>
-        <item quantity="many">الإعدادات · %1$s قيمةً</item>
-        <item quantity="other">الإعدادات · %1$s قيمة</item>
+        <item quantity="zero">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="one">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="two">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="few">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="many">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="other">اختياراتك حتى الآن · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">أُرسلت إلى الكاتب كسياق. الرد لا يوافق على البناء أبدًا.</string>
     <string name="cardThreadSettingsSent">أُرسلت الإعدادات مع ردك في %1$s</string>

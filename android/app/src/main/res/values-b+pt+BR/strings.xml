@@ -1744,9 +1744,9 @@
     <string name="cardThreadSettingAsProposed">como proposto</string>
     <string name="cardThreadSettingChanged">alterado</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">ajustes · %1$s valor</item>
-        <item quantity="many">ajustes · %1$s valores</item>
-        <item quantity="other">ajustes · %1$s valores</item>
+        <item quantity="one">suas escolhas até agora · %1$s</item>
+        <item quantity="many">suas escolhas até agora · %1$s</item>
+        <item quantity="other">suas escolhas até agora · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Enviado ao autor como contexto. Uma resposta nunca aprova a construção.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados com sua resposta às %1$s</string>

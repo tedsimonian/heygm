@@ -925,8 +925,8 @@
   "cardThreadSettingChanged": "geändert",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "Einstellungen · {count} Wert",
-    "other": "Einstellungen · {count} Werte"
+    "one": "deine Auswahl bisher · {count}",
+    "other": "deine Auswahl bisher · {count}"
   },
   "cardThreadSettingsNote": "Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.",
   "cardThreadSettingsSent": "Einstellungen um {time} mit deiner Antwort gesendet",

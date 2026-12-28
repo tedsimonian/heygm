@@ -1662,8 +1662,8 @@
     <string name="cardThreadSettingAsProposed">wie vorgeschlagen</string>
     <string name="cardThreadSettingChanged">geändert</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">Einstellungen · %1$s Wert</item>
-        <item quantity="other">Einstellungen · %1$s Werte</item>
+        <item quantity="one">deine Auswahl bisher · %1$s</item>
+        <item quantity="other">deine Auswahl bisher · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.</string>
     <string name="cardThreadSettingsSent">Einstellungen um %1$s mit deiner Antwort gesendet</string>

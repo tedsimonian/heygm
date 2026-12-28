@@ -26514,23 +26514,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[${counted} · ${count} ðéƒáûļţ ~~~~]`;
+            return `[${counted} · ${count} šûĝĝéšţéð ~~~~~]`;
           default:
-            return `[${counted} · ${count} ðéƒáûļţš ~~~~]`;
+            return `[${counted} · ${count} šûĝĝéšţéð ~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `${counted}‮ · ‬${count}‮ default‬`;
+            return `${counted}‮ · ‬${count}‮ suggested‬`;
           default:
-            return `${counted}‮ · ‬${count}‮ defaults‬`;
+            return `${counted}‮ · ‬${count}‮ suggested‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `${counted} · ${count} default`;
+        return `${counted} · ${count} suggested`;
       default:
-        return `${counted} · ${count} defaults`;
+        return `${counted} · ${count} suggested`;
     }
   }
   function cardAnswersPicked(input2) {
@@ -56298,130 +56298,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `الإعدادات · ${count} قيمة`;
+            return `اختياراتك حتى الآن · ${count}`;
           case "one":
-            return `الإعدادات · ${count} قيمة`;
+            return `اختياراتك حتى الآن · ${count}`;
           case "two":
-            return `الإعدادات · ${count} قيمتان`;
+            return `اختياراتك حتى الآن · ${count}`;
           case "few":
-            return `الإعدادات · ${count} قيم`;
+            return `اختياراتك حتى الآن · ${count}`;
           case "many":
-            return `الإعدادات · ${count} قيمةً`;
+            return `اختياراتك حتى الآن · ${count}`;
           default:
-            return `الإعدادات · ${count} قيمة`;
+            return `اختياراتك حتى الآن · ${count}`;
         }
       case "cs":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `nastavení · ${count} hodnota`;
+            return `tvé dosavadní volby · ${count}`;
           case "few":
-            return `nastavení · ${count} hodnoty`;
+            return `tvé dosavadní volby · ${count}`;
           case "many":
-            return `nastavení · ${count} hodnoty`;
+            return `tvé dosavadní volby · ${count}`;
           default:
-            return `nastavení · ${count} hodnot`;
+            return `tvé dosavadní volby · ${count}`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Einstellungen · ${count} Wert`;
+            return `deine Auswahl bisher · ${count}`;
           default:
-            return `Einstellungen · ${count} Werte`;
+            return `deine Auswahl bisher · ${count}`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `ajustes · ${count} valor`;
+            return `lo que elegiste hasta ahora · ${count}`;
           case "many":
-            return `ajustes · ${count} de valores`;
+            return `lo que elegiste hasta ahora · ${count}`;
           default:
-            return `ajustes · ${count} valores`;
+            return `lo que elegiste hasta ahora · ${count}`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `réglages · ${count} valeur`;
+            return `vos choix jusqu’ici · ${count}`;
           case "many":
-            return `réglages · ${count} valeurs`;
+            return `vos choix jusqu’ici · ${count}`;
           default:
-            return `réglages · ${count} valeurs`;
+            return `vos choix jusqu’ici · ${count}`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `設定 · ${count}項目`;
+            return `ここまでの選択 · ${count}`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `설정 · 값 ${count}개`;
+            return `지금까지 고른 것 · ${count}`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `ustawienia · ${count} wartość`;
+            return `twoje dotychczasowe wybory · ${count}`;
           case "few":
-            return `ustawienia · ${count} wartości`;
+            return `twoje dotychczasowe wybory · ${count}`;
           case "many":
-            return `ustawienia · ${count} wartości`;
+            return `twoje dotychczasowe wybory · ${count}`;
           default:
-            return `ustawienia · ${count} wartości`;
+            return `twoje dotychczasowe wybory · ${count}`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `ajustes · ${count} valor`;
+            return `suas escolhas até agora · ${count}`;
           case "many":
-            return `ajustes · ${count} valores`;
+            return `suas escolhas até agora · ${count}`;
           default:
-            return `ajustes · ${count} valores`;
+            return `suas escolhas até agora · ${count}`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `настройки · ${count} значение`;
+            return `ваш выбор на данный момент · ${count}`;
           case "few":
-            return `настройки · ${count} значения`;
+            return `ваш выбор на данный момент · ${count}`;
           case "many":
-            return `настройки · ${count} значений`;
+            return `ваш выбор на данный момент · ${count}`;
           default:
-            return `настройки · ${count} значения`;
+            return `ваш выбор на данный момент · ${count}`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `cài đặt · ${count} giá trị`;
+            return `lựa chọn của bạn đến giờ · ${count}`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `设置 · ${count} 个值`;
+            return `你目前的选择 · ${count}`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `設定 · ${count} 個值`;
+            return `你目前的選擇 · ${count}`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[šéţţîñĝš · ${count} ṽáļûé ~~~~~~]`;
+            return `[ýöûŕ þîçķš šö ƒáŕ · ${count} ~~~~~~~]`;
           default:
-            return `[šéţţîñĝš · ${count} ṽáļûéš ~~~~~~]`;
+            return `[ýöûŕ þîçķš šö ƒáŕ · ${count} ~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮settings · ‬${count}‮ value‬`;
+            return `‮your picks so far · ‬${count}`;
           default:
-            return `‮settings · ‬${count}‮ values‬`;
+            return `‮your picks so far · ‬${count}`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `settings · ${count} value`;
+        return `your picks so far · ${count}`;
       default:
-        return `settings · ${count} values`;
+        return `your picks so far · ${count}`;
     }
   }
   function cardThreadSettingsNote() {
@@ -405969,7 +405969,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FRAME_COMPARE_MAX_HEIGHT = 480;
   const PICTURE_STRIP_SHOWN = 6;
   const AS_BUILT_WORDS = "As built";
-  const DEFAULT_WORDS = "Default";
+  const DEFAULT_WORDS = "Suggested";
   const correlationId = number().int().positive().max(Number.MAX_SAFE_INTEGER);
   const fmMarker = literal(FRAME_BRIDGE_VERSION);
   const FRAME_STORE_OPS = ["get", "set", "delete", "list"];
@@ -411247,7 +411247,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-v0ypL9ha2bwEmtaf9PiWpcsUYosBRgcg8dLpbGcDzek=";
+  const FRAME_BRIDGE_SHA256 = "sha256-NePSctO7fnNaRdnhKqQosDI/E5ai8KAwJwc4cgxfAH8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

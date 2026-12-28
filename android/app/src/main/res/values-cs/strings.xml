@@ -1826,10 +1826,10 @@
     <string name="cardThreadSettingAsProposed">jak bylo navrženo</string>
     <string name="cardThreadSettingChanged">změněno</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">nastavení · %1$s hodnota</item>
-        <item quantity="few">nastavení · %1$s hodnoty</item>
-        <item quantity="many">nastavení · %1$s hodnoty</item>
-        <item quantity="other">nastavení · %1$s hodnot</item>
+        <item quantity="one">tvé dosavadní volby · %1$s</item>
+        <item quantity="few">tvé dosavadní volby · %1$s</item>
+        <item quantity="many">tvé dosavadní volby · %1$s</item>
+        <item quantity="other">tvé dosavadní volby · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Odesláno autorovi jako kontext. Odpověď nikdy neschvaluje realizaci.</string>
     <string name="cardThreadSettingsSent">Nastavení odesláno s vaší odpovědí v %1$s</string>

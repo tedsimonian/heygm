@@ -1580,7 +1580,7 @@
     <string name="cardThreadSettingAsProposed">như đề xuất</string>
     <string name="cardThreadSettingChanged">đã thay đổi</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">cài đặt · %1$s giá trị</item>
+        <item quantity="other">lựa chọn của bạn đến giờ · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Được gửi cho tác giả làm ngữ cảnh. Một phản hồi không bao giờ tự động duyệt việc xây dựng.</string>
     <string name="cardThreadSettingsSent">Cài đặt đã gửi kèm phản hồi của bạn lúc %1$s</string>

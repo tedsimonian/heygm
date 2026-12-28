@@ -1580,7 +1580,7 @@
     <string name="cardThreadSettingAsProposed">提案どおり</string>
     <string name="cardThreadSettingChanged">変更</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">設定 · %1$s項目</item>
+        <item quantity="other">ここまでの選択 · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">参考として作成者に送られます。返信で作成が承認されることはありません。</string>
     <string name="cardThreadSettingsSent">%1$s に返信と一緒に設定を送信</string>

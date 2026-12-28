@@ -876,7 +876,7 @@
   "cardThreadSettingChanged": "đã thay đổi",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "cài đặt · {count} giá trị"
+    "other": "lựa chọn của bạn đến giờ · {count}"
   },
   "cardThreadSettingsNote": "Được gửi cho tác giả làm ngữ cảnh. Một phản hồi không bao giờ tự động duyệt việc xây dựng.",
   "cardThreadSettingsSent": "Cài đặt đã gửi kèm phản hồi của bạn lúc {time}",

@@ -1023,10 +1023,10 @@
   "cardThreadSettingChanged": "zmieniono",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "ustawienia · {count} wartość",
-    "few": "ustawienia · {count} wartości",
-    "many": "ustawienia · {count} wartości",
-    "other": "ustawienia · {count} wartości"
+    "one": "twoje dotychczasowe wybory · {count}",
+    "few": "twoje dotychczasowe wybory · {count}",
+    "many": "twoje dotychczasowe wybory · {count}",
+    "other": "twoje dotychczasowe wybory · {count}"
   },
   "cardThreadSettingsNote": "Wysłane autorowi jako kontekst. Odpowiedź nigdy nie zatwierdza budowania.",
   "cardThreadSettingsSent": "Ustawienia wysłane z twoją odpowiedzią o {time}",

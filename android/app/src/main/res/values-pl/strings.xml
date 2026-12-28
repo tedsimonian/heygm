@@ -1826,10 +1826,10 @@
     <string name="cardThreadSettingAsProposed">zgodnie z propozycją</string>
     <string name="cardThreadSettingChanged">zmieniono</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">ustawienia · %1$s wartość</item>
-        <item quantity="few">ustawienia · %1$s wartości</item>
-        <item quantity="many">ustawienia · %1$s wartości</item>
-        <item quantity="other">ustawienia · %1$s wartości</item>
+        <item quantity="one">twoje dotychczasowe wybory · %1$s</item>
+        <item quantity="few">twoje dotychczasowe wybory · %1$s</item>
+        <item quantity="many">twoje dotychczasowe wybory · %1$s</item>
+        <item quantity="other">twoje dotychczasowe wybory · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Wysłane autorowi jako kontekst. Odpowiedź nigdy nie zatwierdza budowania.</string>
     <string name="cardThreadSettingsSent">Ustawienia wysłane z twoją odpowiedzią o %1$s</string>

@@ -136,6 +136,10 @@ export const CARD_MEASURE_STYLE = `
   /* A group's caption is its own line under the strip (flex-basis 100%): a
      narrower box would let it rise beside the thumbnails, so the line keeps
      the group's width and its text keeps the measure. */
+  /* The one picture finished work opens with (bodyFold.ts, "pictureFirst"). */
+  .inf-first-look { margin-bottom: var(--space-3); text-align: center; }
+  .inf-first-look img { margin-inline: auto; border-radius: var(--radius-m); }
+  .inf-first-look > p { max-width: none; margin: var(--space-2) 0 0; color: var(--fg-2); }
   .inf-pictures > figcaption { max-width: none; padding-inline-end: max(0px, calc(100% - 66ch)); }
 `;
 

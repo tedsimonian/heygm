@@ -974,9 +974,9 @@
   "cardThreadSettingChanged": "modifié",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "réglages · {count} valeur",
-    "many": "réglages · {count} valeurs",
-    "other": "réglages · {count} valeurs"
+    "one": "vos choix jusqu’ici · {count}",
+    "many": "vos choix jusqu’ici · {count}",
+    "other": "vos choix jusqu’ici · {count}"
   },
   "cardThreadSettingsNote": "Envoyés à l’auteur comme contexte. Une réponse n’autorise jamais à construire.",
   "cardThreadSettingsSent": "Réglages envoyés avec votre réponse à {time}",

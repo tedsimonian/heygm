@@ -974,9 +974,9 @@
   "cardThreadSettingChanged": "cambiado",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "ajustes · {count} valor",
-    "many": "ajustes · {count} de valores",
-    "other": "ajustes · {count} valores"
+    "one": "lo que elegiste hasta ahora · {count}",
+    "many": "lo que elegiste hasta ahora · {count}",
+    "other": "lo que elegiste hasta ahora · {count}"
   },
   "cardThreadSettingsNote": "Se enviaron al autor como contexto. Una respuesta nunca aprueba construir.",
   "cardThreadSettingsSent": "Ajustes enviados con tu respuesta a las {time}",

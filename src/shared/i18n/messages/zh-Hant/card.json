@@ -876,7 +876,7 @@
   "cardThreadSettingChanged": "已變更",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "設定 · {count} 個值"
+    "other": "你目前的選擇 · {count}"
   },
   "cardThreadSettingsNote": "已作為背景資訊送給作者。回覆絕不代表核准建置。",
   "cardThreadSettingsSent": "設定已在 {time} 隨你的回覆送出",

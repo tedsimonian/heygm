@@ -1580,7 +1580,7 @@
     <string name="cardThreadSettingAsProposed">照提議</string>
     <string name="cardThreadSettingChanged">已變更</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">設定 · %1$s 個值</item>
+        <item quantity="other">你目前的選擇 · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">已作為背景資訊送給作者。回覆絕不代表核准建置。</string>
     <string name="cardThreadSettingsSent">設定已在 %1$s 隨你的回覆送出</string>
