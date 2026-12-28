@@ -681,14 +681,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "android-play-pictures.yml:build",
     "android-play-pictures.yml:capture",
     "android-play-pictures.yml:listing",
-    // The App Store step, its watch and its preflight hold the Apple key and the release settings, as the readiness job does.
-    "app-store.yml:prepare",
-    "app-store.yml:apple",
-    "app-store-watch.yml:watch",
-    // The read-only watch cannot wait on a fleet runner before reaching its hosted job.
-    "app-store-watch.yml:submitted-version",
-    "app-store-preflight.yml:tool",
-    "app-store-preflight.yml:contact",
     // It writes the computer's own Chrome policy as root, so it runs only on a
     // throwaway machine GitHub hosts (docs/testing.md, "The installed browser policy check on request").
     "installed-browser-policy.yml:policy",
@@ -776,9 +768,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "contributors.yml:paths",
     "contributor-stop.yml:watch",
     "contributor-stop.yml:stop",
-    // The contributor agreement check, which holds a write token for an
-    // outside pull request (docs/public-ci.md, "Outside contributors").
-    "contributor-agreement.yml:check",
     // The check-file flag, which holds a write token for an outside pull
     // request (docs/public-ci.md, "Outside contributors").
     "check-file-flag.yml:flag",
@@ -802,17 +791,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // write token (docs/testing/daily-phone-run.md).
     "phone-daily.yml:result",
     "phone-daily-result.yml:read",
-    // The end of a merged change's waiting requests, which holds an Actions
-    // write token (docs/testing/ended-requests.md).
-    "ended-requests.yml:end",
-    // The Mac placement probe's Linux jobs, which keep the disposable probe
-    // on GitHub's own machines and off the project's (docs/testing.md, "A
-    // probe of a job GitHub never placed").
-    "mac-placement-probe.yml:read",
-    "mac-placement-probe.yml:unless-cancelled",
-    "mac-placement-probe.yml:when-cancelled",
-    "mac-placement-probe.yml:on-failure",
-    "mac-placement-probe.yml:verdict",
     // Outside intake on GitHub, whose agent jobs hold the intake plan's token
     // and read strangers' words, so none reaches the project's own machines
     // (docs/public-ci.md, "Intake").
