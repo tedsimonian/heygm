@@ -75,7 +75,7 @@ import {
 } from "./forge/projectAccountChoice";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
-import { smallChangeTask } from "./game/smallChange";
+import { playerNoteTask, smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -574,6 +574,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       });
       return { taskId };
     },
+    "inf:game:fix-note": (repoId, noteId) =>
+      services.gamePaths.fixNote(repoId, noteId, async (note) => {
+        const { taskId } = await services.supervisor.intake.commission({
+          ...playerNoteTask(note),
+          repoId,
+        });
+        return { taskId };
+      }),
     "inf:game:play": async (repoId, { step, taskId }) => {
       const repo = gameRepo(services, repoId);
       if (!repo) throw new Error(m.gameProjectGone());

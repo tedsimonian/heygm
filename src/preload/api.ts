@@ -273,6 +273,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:small-change", () =>
           invoke("inf:game:small-change", repoId, words),
         ),
+      fixNote: (repoId, noteId) =>
+        readableRequest("inf:game:fix-note", () => invoke("inf:game:fix-note", repoId, noteId)),
       play: (repoId, of) =>
         readableRequest("inf:game:play", () => invoke("inf:game:play", repoId, of)),
       playable: (repoId, taskId) => invoke("inf:game:playable", repoId, taskId),

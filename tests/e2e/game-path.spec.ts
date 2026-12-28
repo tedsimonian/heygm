@@ -634,6 +634,59 @@ test("an existing game opens at the step it is in, with its engine known", async
   }
 });
 
+test("the engine question warns before a pick, and never takes a choice away", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page, app } = launched;
+    const never = { design: "never", code: "never", art: "never", release: "never" } as const;
+    await givenGame(page, "Moth Post", {
+      set: { genre: "action3d", look: "realistic3d", platforms: ["windows"], levels: never },
+    });
+    await page.locator("[data-game-pick-engine]").click();
+    await at(page, "prototype/engine");
+    await expect(page.getByText(m.gameEngineStartSmall())).toBeVisible();
+    // The advice takes no engine away: the two that suit the vision are still first.
+    for (const id of ["unreal", "unity"])
+      await expect(page.locator(`[data-game-suggested="${id}"]`)).toBeVisible();
+    await picture(page, "60-start-small");
+    const before = await resizeWindow(app, page, SMALLEST_WINDOW);
+    await expect(page.getByText(m.gameEngineStartSmall())).toBeInViewport({ ratio: 1 });
+    await picture(page, "61-start-small-smallest");
+    await resizeWindow(app, page, before);
+    await page
+      .locator("[data-game-path]")
+      .getByRole("button", { name: m.gameBack(), exact: true })
+      .click();
+    await at(page, "prototype");
+    await page.keyboard.press("Escape");
+    await givenGame(page, "Fog Bell", {
+      set: { genre: "rpg2d", look: "2d", platforms: ["windows"], levels: never },
+    });
+    await page.locator("[data-game-mine]").click();
+    await page.locator("[data-game-open]").filter({ hasText: "Fog Bell" }).click();
+    await expect(page.locator("[data-game-which]")).toContainText("Fog Bell");
+    await page.locator("[data-game-pick-engine]").click();
+    await at(page, "prototype/engine");
+    await expect(page.getByText(m.gameEngineStartSmall())).toHaveCount(0);
+    const system = await page.evaluate(async () => (await window.heygm.playtest.get())?.system);
+    await page.locator('[data-game-engine-way="list"]').click();
+    const maker = page.locator('[data-game-engine="rpgmaker"]');
+    // RPG Maker's editor has no Linux version.
+    await expect(maker.getByText(m.gameNoteNoEditor())).toHaveCount(system === "linux" ? 1 : 0);
+    await picture(page, "62-no-editor");
+    await resizeWindow(app, page, SMALLEST_WINDOW);
+    await maker.scrollIntoViewIfNeeded();
+    await picture(page, "63-no-editor-smallest");
+    await maker.click();
+    await at(page, "prototype/engineReady");
+    await expect(page.locator("[data-game-error]")).toHaveCount(0);
+    await picture(page, "64-rpgmaker-picked");
+  } finally {
+    await launched.close();
+  }
+});
+
 test("the first version starts from its button, with nothing to send", async () => {
   test.setTimeout(120_000);
   const launched = await launchApp({ withMockProvider: true });
@@ -771,6 +824,104 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
         timeout: 30_000,
       })
       .toContain("jump.txt");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("what players said becomes work, one press for each note", async () => {
+  test.setTimeout(180_000);
+  const launched = await launchApp({ withMockProvider: true, scenarios: [smallChange] });
+  try {
+    const { page, app } = launched;
+    const dir = await givenGame(page, "Moth Post", {
+      set: { engine: { kind: "none" } },
+      step: { id: "demo", to: "active" },
+    });
+    await at(page, "demo");
+    const notes = (is: string) => page.locator(`[data-game-note="${is}"]`);
+    const press = (is: string, what: string) =>
+      notes(is).first().locator(`[data-game-note-do="${what}"]`).click();
+    await expect(page.locator("[data-game-notes]")).toHaveCount(0);
+    const long = `The lamp room is far too dark ${"and I kept bumping into the walls ".repeat(8)}`;
+    const box = page.locator('[data-game-text="demo"]');
+    await box.fill(
+      `- ${SMALL_CHANGE_WORDS}\n- Got lost after the pier\n\n- I loved the music\n- ${long}\n- Too few letters\n- The end came too soon\n- Wants a map`,
+    );
+    await picture(page, "30-demo-notes");
+    await page.locator("[data-game-save-demo]").click();
+    // Five stand in the open and the rest behind one press, with the next step still in sight.
+    await expect(notes("open")).toHaveCount(7);
+    await expect(notes("open").filter({ visible: true })).toHaveCount(5);
+    await picture(page, "31-notes");
+    await choiceInSight(app, page);
+    const before = await resizeWindow(app, page, SMALLEST_WINDOW);
+    await notes("open").nth(3).scrollIntoViewIfNeeded();
+    // A long note never pushes its own buttons out of the window.
+    await expect(notes("open").nth(3).locator('[data-game-note-do="left"]')).toBeInViewport({
+      ratio: 1,
+    });
+    await picture(page, "31b-notes-small");
+    await resizeWindow(app, page, before);
+    await page.locator("[data-game-notes-rest] > summary").click();
+    await expect(notes("open").filter({ visible: true })).toHaveCount(7);
+    // The same words again are no second note.
+    await page.locator("[data-game-notes-more] > summary").click();
+    await page.locator('[data-game-text="players"]').fill("got lost after the pier\nToo loud");
+    await page.locator("[data-game-notes-add]").click();
+    await expect(notes("open")).toHaveCount(8);
+    await expect(page.locator('[data-game-text="players"]')).toHaveValue("");
+
+    await press("open", "fix");
+    await expect(notes("work")).toHaveCount(1);
+    await expect(notes("work")).toContainText(SMALL_CHANGE_WORDS);
+    // Its note shows the work, so no second row does.
+    await expect(page.locator("[data-game-work]")).toHaveCount(0);
+    await press("open", "later");
+    await expect(notes("later")).toHaveCount(1);
+    await press("open", "left");
+    await expect(notes("left")).toHaveCount(1);
+    await page.locator("[data-game-notes-settled] > summary").click();
+    await press("left", "open");
+    await expect(notes("left")).toHaveCount(0);
+
+    // Not said to be in the game before the person's yes put it there.
+    await expect(notes("work")).toContainText(m.gameWorkYou(), { timeout: 60_000 });
+    await expect(notes("fixed")).toHaveCount(0);
+    await picture(page, "32-notes-at-work");
+    await press("work", "work");
+    const card = shownCard(page, SMALL_CHANGE_WORDS);
+    await expect(card).toBeVisible();
+    await stageAtRest(page);
+    await picture(page, "33-note-card");
+    expect(smallChangeTurns.gm).toBe(0);
+    await card.getByRole("button", { name: "Add it to the game" }).click();
+    await expect
+      .poll(() => execFileSync("git", ["-C", dir, "ls-tree", "--name-only", "main"]).toString(), {
+        timeout: 30_000,
+      })
+      .toContain("jump.txt");
+    await page.locator("[data-open-game-path]").click();
+    await expect(notes("fixed")).toHaveCount(1);
+    await page.locator("[data-game-notes-settled] > summary").click();
+    await expect(notes("fixed")).toContainText(m.gameNoteFixed());
+    await picture(page, "34-note-in-the-game");
+
+    // The next round asks again about what was put off.
+    await page.locator('[data-game-next-part="part"]').click();
+    await at(page, "build");
+    await page.evaluate(async () => {
+      const [game] = await window.heygm.game.list();
+      if (game) await window.heygm.game.change(game.repoId, { step: { id: "live", to: "active" } });
+    });
+    await page.keyboard.press("Escape");
+    await page.locator("[data-open-game-path]").click();
+    await at(page, "live");
+    await expect(notes("later")).toHaveCount(0);
+    await expect(page.locator('[data-game-text="players"]')).toBeVisible();
+    await expect(page.locator('[data-game-ask="listen"]')).toBeVisible();
+    await picture(page, "35-new-game-plus");
+    await choiceInSight(app, page);
   } finally {
     await launched.close();
   }

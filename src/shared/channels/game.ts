@@ -97,6 +97,13 @@ export const gameChannels = {
     request: z.tuple([repoId, z.string().trim().min(1).max(4_000)]),
     response: z.strictObject({ taskId: z.string() }),
   },
+  "inf:game:fix-note": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.string().min(1).max(40)]),
+    response: gameViewSchema,
+  },
   // The game opens on the first mate's own computer, so only its own window asks.
   // A game is named by its folder's id, or by the project id a task carries.
   "inf:game:play": {

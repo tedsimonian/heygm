@@ -4,12 +4,15 @@ import {
   engineNamed,
   engineNotes,
   engineStrengths,
+  type EngineQuestion as Suggested,
+  startsSmall,
   suggestEngines,
 } from "@shared/game/engineRules";
 import type { GameView } from "@shared/game/path";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useRef, useState } from "react";
+import { usePlaytest } from "../app/usePlaytest";
 import { Button } from "../design";
 import { CheckMark } from "./CheckMark";
 import type { HeadingRef } from "./GamePath";
@@ -26,6 +29,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
   const { answers } = game.journey;
   const games = useGamePath((s) => s.games);
   const busy = useGamePath((s) => s.busy);
+  const [view] = usePlaytest();
   const [own, setOwn] = useState<"list" | "other" | null>(null);
   // What a press opens is below the fold of a small window.
   const opened = useRef<HTMLDivElement>(null);
@@ -35,7 +39,8 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
   const past = (games ?? []).flatMap((other) =>
     other.repoId !== game.repoId && other.engine && isEngineId(other.engine) ? [other.engine] : [],
   );
-  const { noEngine, top, second, also, close } = suggestEngines({ answers, past });
+  const question: Suggested = { answers, past, system: view?.system };
+  const { noEngine, top, second, also, close } = suggestEngines(question);
   const chosen = answers.engine;
   const use = (id: EngineId) => void chooseEngine({ kind: "listed", id });
   const cards = [top, second].filter((id) => id !== null);
@@ -58,6 +63,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
       <QuestionHead title={m.gameEngineTitle()} why={m.gameEngineWhy()} heading={heading} />
       <Facts answers={answers} />
       {close && !noEngine && <p className="fm-game-small">{m.gameEngineClose()}</p>}
+      {startsSmall(answers) && <p className="fm-game-note">{m.gameEngineStartSmall()}</p>}
       {cards.length === 0 && <p className="fm-game-note">{m.gameEngineNoFit()}</p>}
       {noEngine && (
         <>
@@ -72,8 +78,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
           <EngineCard
             key={id}
             id={id}
-            answers={answers}
-            past={past}
+            question={question}
             first={id === top && !noEngine}
             chosen={chosen?.kind === "listed" && chosen.id === id}
             busy={busy}
@@ -123,7 +128,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
       {own === "list" && (
         <div ref={opened} className="fm-game-options" data-columns="4" data-game-engine-list="">
           {ENGINE_IDS.map((id) => {
-            const [worst] = engineNotes(id, { answers, past });
+            const [worst] = engineNotes(id, question);
             return (
               <button
                 key={id}
@@ -186,23 +191,21 @@ function Facts({ answers }: { answers: PathAnswers }) {
 
 function EngineCard({
   id,
-  answers,
-  past,
+  question,
   first,
   chosen,
   busy,
   onUse,
 }: {
   id: EngineId;
-  answers: PathAnswers;
-  past: readonly EngineId[];
+  question: Suggested;
   first: boolean;
   chosen: boolean;
   busy: boolean;
   onUse: () => void;
 }) {
-  const good = engineStrengths(id, answers);
-  const notes = engineNotes(id, { answers, past }).map(noteWords);
+  const good = engineStrengths(id, question.answers);
+  const notes = engineNotes(id, question).map(noteWords);
   const reasons = [
     good.genre && m.gameReasonGenre({ thing: GENRE_WORDS[good.genre]() }),
     ...good.features.map((feature) => m.gameReasonGenre({ thing: FEATURE_WORDS[feature]() })),
