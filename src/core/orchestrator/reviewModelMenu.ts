@@ -17,7 +17,7 @@ import { withBasisVerdict } from "./workShape";
 /** How long one card's standing-direction answer serves its menu again, so reopening it asks no model. */
 const DIRECTION_KEPT_MS = 120_000;
 
-/** What a review button's run is about: the planner Critique reads, or the builder Review carefully reads. */
+/** What a review button's run is about: the planner Critique reads, or the builder Review first reads. */
 type Subject = {
   task: TaskRecord;
   started: ReviewStart;

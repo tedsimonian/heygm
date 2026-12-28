@@ -1,0 +1,21 @@
+/* A long job's row of blocks (./Blocks.tsx). */
+.fm-blocks {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.fm-blocks i {
+  flex: 1;
+  height: 14px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-3);
+}
+
+.fm-blocks i[data-on] {
+  background: var(--ok);
+}
+
+[data-theme="light"] .fm-blocks i:not([data-on]) {
+  background: var(--line-1);
+}

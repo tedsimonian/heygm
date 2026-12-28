@@ -1,7 +1,7 @@
+import { CONSOLE_SHAPE, type GmFace } from "@shared/gmFace";
 import { useEffect, useRef } from "react";
 import { picture, ready, usePictures } from "../character/cartridge/art";
-import { CONSOLE_SHAPE, drawConsole } from "../character/cartridge/figures";
-import type { GmFace } from "../character/cartridge/pixels";
+import { drawConsole } from "../character/cartridge/figures";
 
 /** The GM's console with one face, standing still. */
 export function GmPicture({ face, small = false }: { face: GmFace; small?: boolean }) {
@@ -20,7 +20,7 @@ export function GmPicture({ face, small = false }: { face: GmFace; small?: boole
       el.width = Math.round(width * scale);
       el.height = Math.round((width / CONSOLE_SHAPE) * scale);
       context.setTransform(scale, 0, 0, scale, 0, 0);
-      drawConsole(context, image, width, { face, t: 0, look: 0, stars: 0, still: true });
+      drawConsole(context, image, width, { face, t: 0, look: 0, still: true });
     };
     draw();
     const sizes = new ResizeObserver(draw);

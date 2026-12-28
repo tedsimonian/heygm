@@ -1,3 +1,5 @@
+import { drawFace } from "@shared/gmFace";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
@@ -5,37 +7,46 @@ import { picture, ready } from "./art";
 import { drawArriving, drawTable } from "./board";
 import { clamp01, see } from "./camera";
 import { dimmed } from "./dimmed";
-import { drawShell, SHELLS } from "./figures";
-import { dotsOn, drawFace, FILM_STILL } from "./pixels";
+import { BODY_TALL, type CartridgeFace, drawShell, NAME_FACE, SHELL_ROOM, SHELLS } from "./figures";
+import { CASE_SIZE, caseStand } from "./layout";
+import { dotsOn, FILM_STILL } from "./pixels";
 import type { JobPlace } from "./places";
-import type {
-  ArrowFrame,
-  BoardFrame,
-  CartridgeFrame,
-  CartridgeLook,
-  CartridgeTable,
-  TableFrame,
+import {
+  type ArrowFrame,
+  type BoardFrame,
+  CASE_DEEP,
+  type CartridgeFrame,
+  type CartridgeLook,
+  type CartridgeTable,
+  type TableFrame,
 } from "./table";
 import { awayOf, drawBeads, drawCable, drawCircuitLight } from "./wires";
 
 // One frame of the table (./table.ts) on the crew's two canvases: the mats
 // and the other computers behind the GM's console, the cartridges in front.
 
-/** The one light color for what a cartridge is doing, on the always-dark mat in every theme. */
+/** The light for what a cartridge is doing, on the always-dark mat in every theme. */
 const LIGHT: Readonly<Record<CartridgeLook, string>> = {
-  working: "#a3c2ff",
-  waiting: "#a3c2ff",
-  checking: "#5fd6b0",
-  asking: "#ffb0a3",
+  working: "#ffe9c4",
+  waiting: "#ffe9c4",
+  checking: "#ffe9c4",
+  asking: "#ffc83d",
   resting: "#c0b8c8",
-  finished: "#5fd6b0",
+  finished: "#ffffff",
+};
+/** How strong that light is: one that needs the person stands out. */
+const GLOW: Readonly<Record<CartridgeLook, number>> = {
+  working: 0.26,
+  waiting: 0.14,
+  checking: 0.26,
+  asking: 0.5,
+  resting: 0,
+  finished: 0.26,
 };
 const MAT_SHADE = "#241f29";
 const LAMP = "#ffd766";
-/** A cartridge's picture, in world units. */
-const SHELL_PICTURE = { width: 1.5, height: 1.8 } as const;
-/** From a cartridge's middle up to where an arrow meets it, in world units. */
-const ARROW_EDGE = 0.5;
+/** From a cartridge's middle up to where an arrow meets it, in widths of its body. */
+const ARROW_EDGE = 0.75;
 /** How big another computer's console stands on its mat. */
 const PEER_SIZE = 0.95;
 const PEER_CONSOLE = { width: 4.8, height: 3, screen: { x: 0.36, y: 0.3392, w: 0.28, h: 0.3113 } };
@@ -55,7 +66,7 @@ export function jobPlaceName(place: JobPlace): string {
   }[place]();
 }
 
-/** The heading over a family's areas; art and sound share their one area's word. */
+/** A family of work, as All work names it; art and sound share their one area's word. */
 export function familyName(family: WorkFamily): string {
   return {
     design: m.crewFamilyDesign,
@@ -87,25 +98,42 @@ function glow(
 
 /** The cartridges of a computer that is off stand still, so each kind is drawn once and kept. */
 const offShells = new Map<string, HTMLCanvasElement>();
+const OFF_KEPT = 60;
 
-function offShell(shells: HTMLImageElement, { shell, place }: CartridgeFrame) {
-  const key = `${shell}:${place}`;
+function offShell(shells: HTMLImageElement, { place, model, think }: CartridgeFace) {
+  const key = JSON.stringify([place, model, think]);
   const known = offShells.get(key);
   if (known) return dimmed(known, 1);
   const made = document.createElement("canvas");
   made.width = shells.naturalWidth / SHELLS;
   made.height = shells.naturalHeight;
   const ctx = made.getContext("2d");
-  const { width, height } = made;
   if (ctx)
     drawShell(
       ctx,
       shells,
-      { x: width / 2, y: height / 2, width, height },
-      { shell, look: "resting", place, t: FILM_STILL },
+      { x: made.width / 2, y: made.height / 2, width: made.width / SHELL_ROOM },
+      { place, model, think, look: "resting", t: FILM_STILL },
     );
+  if (offShells.size >= OFF_KEPT) offShells.clear();
   offShells.set(key, made);
   return dimmed(made, 1);
+}
+
+/** Draws only what of it stands over `mouth`. */
+function over(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  mouth: number,
+  w: number,
+  draw: () => void,
+) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - w, mouth - w * 6, w * 2, w * 6);
+  ctx.clip();
+  draw();
+  ctx.restore();
 }
 
 function drawCartridge(
@@ -116,10 +144,7 @@ function drawCartridge(
 ) {
   const look = cart.dark ? "resting" : cart.look;
   const resting = look === "resting";
-  const t = still || cart.dark ? 0 : now / 1000;
-  const width = SHELL_PICTURE.width * cart.unit;
-  const height = SHELL_PICTURE.height * cart.unit;
-  const color = LIGHT[look];
+  const width = cart.unit;
   // It gives a little as it clicks into its place.
   const press =
     !cart.flying && cart.settledFor < 0.22 ? Math.sin((cart.settledFor / 0.22) * Math.PI) * 5 : 0;
@@ -130,39 +155,47 @@ function drawCartridge(
     ctx.globalAlpha = 0.3 * cart.alpha;
     ctx.fillStyle = "#000";
     ctx.beginPath();
-    ctx.ellipse(under.x, under.y, cart.unit * 0.36, cart.unit * 0.25, 0, 0, Math.PI * 2);
+    ctx.ellipse(under.x, under.y, width * 0.5, width * 0.3, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
-  } else if (!resting)
-    glow(ctx, x, y + cart.unit * 0.25, cart.unit * 0.95, color, 0.38 * cart.alpha);
+  }
+  if (!resting) glow(ctx, x, y, width * 1.15, LIGHT[look], GLOW[look] * cart.alpha);
   const shells = picture("shells").image;
-  ctx.globalAlpha = cart.alpha * (resting ? 0.82 : 1);
-  if (cart.dark && ready(shells))
-    ctx.drawImage(offShell(shells, cart), x - width / 2, y - height / 2, width, height);
-  else
-    drawShell(
-      ctx,
-      ready(shells) ? shells : null,
-      { x, y, width, height },
-      {
-        shell: cart.shell,
-        look,
-        place: cart.place,
-        t: still || cart.dark ? FILM_STILL : t + cart.seed * 7,
-      },
-    );
-  ctx.globalAlpha = 1;
-  if (cart.flying) return;
-  if (!resting && !cart.small && cart.look !== "finished") {
-    const row = cart.y + cart.unit * 0.78;
-    for (let i = 0; i < 4; i++) {
-      const lampX = cart.x + (i - 1.5) * 9.5;
-      const on = i < cart.lamps;
+  const paint = () => {
+    ctx.globalAlpha = cart.alpha;
+    if (cart.dark && ready(shells)) {
+      const off = offShell(shells, cart);
+      const w = width * SHELL_ROOM;
+      const h = (w * shells.naturalHeight * SHELLS) / shells.naturalWidth;
+      ctx.drawImage(off, x - w / 2, y - h / 2, w, h);
+    } else
+      drawShell(
+        ctx,
+        ready(shells) ? shells : null,
+        { x, y, width },
+        {
+          place: cart.place,
+          model: cart.model,
+          think: cart.think,
+          look,
+          t: still || cart.dark ? FILM_STILL : now / 1000 + cart.seed * 7,
+        },
+      );
+    ctx.globalAlpha = 1;
+  };
+  if (cart.mouth === null) paint();
+  else over(ctx, x, cart.mouth, width, paint);
+  if (cart.flying || cart.mouth === null) return;
+  // The lamps on its slot's front: a step behind it each.
+  if (!resting && look !== "finished") {
+    for (let i = 0; i < cart.lamps; i++) {
+      const lampX = cart.x + (i - (cart.lamps - 1) / 2) * 10;
       const fresh = !still && i === cart.lamps - 1 ? 1 - clamp01(cart.lampFor / 0.5) : 0;
-      if (on) glow(ctx, lampX, row, 11 + 16 * fresh, LAMP, 0.8 * cart.alpha);
-      ctx.fillStyle = on ? LAMP : "#1d1820";
+      const row = cart.mouth + 9;
+      glow(ctx, lampX, row, 9 + 16 * fresh, LAMP, 0.7 * cart.alpha);
+      ctx.fillStyle = LAMP;
       ctx.globalAlpha = cart.alpha;
-      ctx.fillRect(lampX - 3.2, row - 3, 6.4, 6);
+      ctx.fillRect(lampX - 2.6, row - 2.4, 5.2, 4.8);
       ctx.globalAlpha = 1;
     }
   }
@@ -172,11 +205,70 @@ function drawCartridge(
     ctx.strokeStyle = "#ffe9b0";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    const r = cart.unit * (0.35 + u * 0.7);
-    ctx.ellipse(cart.x, cart.y + cart.unit * 0.3, r, r * 0.7, 0, 0, Math.PI * 2);
+    const r = width * (0.4 + u * 0.8);
+    ctx.ellipse(cart.x, cart.mouth, r, r * 0.5, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
+}
+
+/** The case's picture: how many steps of its lid it holds, its size in world units and how high its middle stands. */
+const CASE_PICTURE = { steps: 6, width: 4.2, height: 4, middle: 0.5 } as const;
+/** The tick on its shut lid, in dots. */
+const TICK = [0, 1, 2, 3, 2, 1, 0, -1, -2] as const;
+
+/** The case for finished work: shut with its count on the lid, or open with the last ones in it. */
+function drawCase(ctx: CanvasRenderingContext2D, table: TableFrame) {
+  const [x = 0, y = 0] = table.plan.get("case") ?? [];
+  const middle = see(x, y, CASE_PICTURE.middle);
+  const art = picture("case").image;
+  const { lid, count, held } = table.case;
+  const step = Math.round(lid * (CASE_PICTURE.steps - 1));
+  const width = CASE_PICTURE.width * CASE_SIZE * middle.unit;
+  const height = (width * CASE_PICTURE.height) / CASE_PICTURE.width;
+  if (ready(art)) {
+    const cut = art.naturalWidth / CASE_PICTURE.steps;
+    ctx.drawImage(
+      art,
+      step * cut,
+      0,
+      cut,
+      art.naturalHeight,
+      middle.x - width / 2,
+      middle.y - height / 2,
+      width,
+      height,
+    );
+  }
+  const shells = picture("shells").image;
+  if (step >= CASE_PICTURE.steps - 2)
+    for (const { face, seat } of [...held].sort((a, b) => a.seat - b.seat)) {
+      const stand = caseStand(table.plan, seat);
+      const foam = see(stand.x, stand.y, stand.z);
+      const wide = foam.unit * stand.k;
+      over(ctx, foam.x, foam.y, wide, () =>
+        drawShell(
+          ctx,
+          ready(shells) ? shells : null,
+          { x: foam.x, y: foam.y - (BODY_TALL / 2 - CASE_DEEP) * wide, width: wide },
+          { ...face, look: "resting", t: FILM_STILL },
+        ),
+      );
+    }
+  if (step > 0 || count === 0) return;
+  const said = formatNumber(count);
+  const size = 0.13 * width;
+  const dot = 0.0115 * width;
+  ctx.fillStyle = "#fff1d6";
+  ctx.font = NAME_FACE.replace("100px", `${size}px`);
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  const wide = ctx.measureText(said).width;
+  const left = middle.x - (wide + 13 * dot) / 2;
+  const top = middle.y - 0.02 * width;
+  for (const [i, down] of TICK.entries())
+    ctx.fillRect(left + i * dot, top + (down - 1.6) * dot, dot * 1.4, dot * 2.4);
+  ctx.fillText(said, left + 13 * dot, top + 0.006 * width);
 }
 
 /** Another computer's console on its mat, its face showing what goes on there. */
@@ -287,7 +379,15 @@ export function paintTable(
     if (board.side !== "front") drawCable(far.ctx, table.plan, board);
   }
   const front = near.ctx;
-  for (const cart of table.cartridges) drawCartridge(front, cart, now, still);
+  // The case stands in its row: what is behind it is drawn first, what is nearer over it.
+  const caseY = table.plan.get("case")?.[1] ?? 0;
+  const behind = table.cartridges.filter(({ order }) => order > caseY);
+  for (const cart of behind) drawCartridge(front, cart, now, still);
+  front.save();
+  front.translate(0, -table.lift);
+  drawCase(front, table);
+  front.restore();
+  for (const cart of table.cartridges.slice(behind.length)) drawCartridge(front, cart, now, still);
   for (const arrow of table.arrows) drawArrow(front, arrow);
   front.translate(0, -table.lift);
   drawBeads(front, table.plan, table.boards, table.beads);
@@ -301,11 +401,15 @@ export function publishTable(canvas: HTMLCanvasElement, table: CartridgeTable): 
     : table
         .shown()
         .cartridges.map(
-          (cart) => `${cart.id}:${cart.look === "resting" ? "case" : cart.place}:${cart.look}`,
+          (cart) => `${cart.id}:${cart.look === "resting" ? "tray" : cart.place}:${cart.look}`,
         )
         .sort()
         .join(" ");
   if (canvas.dataset.cartridges !== said) canvas.dataset.cartridges = said;
+  // How many pieces the case holds, and whether its lid is up.
+  const { lid, count } = table.shown().case;
+  const stored = table.alone ? "" : `${count}:${lid > 0.5 ? "open" : "shut"}`;
+  if (canvas.dataset.case !== stored) canvas.dataset.case = stored;
   // Where each one that has landed stands, px from the scene's middle.
   const at = table
     .shown()

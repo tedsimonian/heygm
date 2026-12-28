@@ -100,6 +100,8 @@ export type WindowFacts = {
   viewerPointAt?: boolean;
   /** The picture viewer is open over a card, with its picture or recording to save. */
   viewerOpen?: boolean;
+  /** Whether an editor of the game's data is open, which Save saves too. */
+  editorOpen?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -125,7 +127,7 @@ export type WindowFacts = {
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
-  /** The shown card's Critique or Review carefully draws its model menu's chevron. */
+  /** The shown card's Critique or Review first draws its model menu's chevron. */
   cardsReviewModel?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;
@@ -163,9 +165,11 @@ export type WindowFacts = {
 const awayWords = (s: RefusalState): string =>
   s.view === "story"
     ? m.storyHere()
-    : s.view === "work"
-      ? m.shellWorkHere()
-      : m.refuseSettingsIsOpen();
+    : s.view === "editors"
+      ? m.editorsHere()
+      : s.view === "work"
+        ? m.shellWorkHere()
+        : m.refuseSettingsIsOpen();
 
 function cardRefusal(s: RefusalState): string | null {
   if (s.view !== "home") return awayWords(s);
@@ -522,7 +526,8 @@ const REFUSALS: Readonly<
       ? m.refuseThisCardTakesNoReply()
       : null;
   },
-  "viewer.save-picture": (_s, facts) => (facts.viewerOpen ? null : m.refuseNoPictureIsOpen()),
+  "viewer.save-picture": (_s, facts) =>
+    facts.viewerOpen || facts.editorOpen ? null : m.refuseNoPictureIsOpen(),
   "cards.thread": (s, facts) => {
     const refused = cardRefusal(s);
     if (refused) return refused;
@@ -545,6 +550,7 @@ const REFUSALS: Readonly<
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
   "words.open": () => null,
+  "editors.open": (s) => (s.view === "editors" ? m.editorsHere() : null),
   "work.open": (s) => (s.view === "work" ? m.shellWorkHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.

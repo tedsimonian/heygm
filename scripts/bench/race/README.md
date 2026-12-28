@@ -103,6 +103,45 @@ The older way, where the GM hands out a rough game in plain shapes, lost both it
 
 What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.
 
+### 2026-12-27, a screen to change the game's own powers and talents (`jobs/editor/`)
+
+Claude Sonnet, thousands of tokens above an empty helper's. The marks were written before any run.
+
+| Side | Runs | Lines added for it |
+|---|---|---|
+| Plain AI, building its own editor | 28, 27 | 616, 593 |
+| With the `game-editors` skill, first version | 24, 22 | 101, 100 |
+| With one-way lines | 33, 28 | 84, 82 |
+| On Google's A2UI library, as shipped | 31, 30 | 72, 83 |
+
+After the owner tried it, the guide changed: the words players use, properties the person adds, one Save, and the name Editors. All four sides below ran again on the same day, so they are not compared with the table above.
+
+| Side, second round | Runs | Lines added for it |
+|---|---|---|
+| Plain AI, building its own editor | 38, 35 | 784, 700 |
+| With the `game-editors` skill | 21, 20 | 68, 82 |
+
+**About 44% fewer tokens (20 against 36.5), for a tenth of the lines.** In the first round it was 11% more (30.5 against 27.5), so the size of the gap is uncertain: two runs a side, and plain AI built more this time. There were no blind votes. Both runs wrote Cooldown for a key called `wait` without being told by the person, and both files open with nothing wrong.
+In the first round one of the six named its parts with a dash, which Google's library refuses; the app now takes a dash.
+Plain AI's editors were good. What they lack: each is a program of its own that needs Python and an open terminal window, and a helper at work hears nothing of a change.
+The first version had no one-way lines, so both its runs changed the game's rule to fit the tree. That is why `oneWay` exists; all later runs kept the rule.
+
+What this does not show: two runs a side, one small game, one kind of AI, no blind judges, and not the cost of the GM's turn, which is the same on both sides.
+
+### 2026-12-27, editors for a game whose lists hang together (`jobs/linked/`)
+
+A noodle shop of ingredients, dishes, guests and things that happen. No example in the guide is like it, and the marks were written before any run. Claude Sonnet, thousands of tokens above an empty helper's.
+
+| Side | Runs | Lines added |
+|---|---|---|
+| Plain AI, building its own editor | 30, 29 | 434, 454 |
+| With the `game-editors` skill, links and rows | 20, 19 | 450, 289 |
+
+**About a third fewer tokens.** Both runs made one editor for each list, picked from the game's own lists, and named the three things this game can do when it rains; no link or value was wrong when read by the app. Opened in the app, a new dish, a guest who orders it, one press from guest to dish, and a third effect for the rain all reached the game's files, and the changed game played on without an error.
+Plain AI's editors do much the same, by its own report; they were not opened or marked here, and each needs Python and a terminal window or a file to double-click.
+
+What this does not show: two runs a side, one small game, one kind of AI, no blind judges. The editors were pressed by a script, not a person.
+
 ### 2026-12-27, questions that show pictures
 
 Typed is the page above: eight questions in words. Both sides asked first, so plain AI was not run again. Six new people were written by Claude Opus, which had not seen the pages; Claude Sonnet asked, answered and built; two Claude Opus judges a pair saw them in opposite orders. Points are out of 20, one number a judge.
@@ -210,3 +249,17 @@ The guides: will this game work (pillars and what to leave out), "this is not fu
 The "not fun" guide came closest: it had more points in both rounds, because it kept helpers from changing more than the cause. In round one the judges still preferred plain AI's bolder sledging game over the guide's.
 
 What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
+
+### 2026-12-28, an engine the app does not list, with and without one line
+
+The line, in `game/engine.md`: "read the official manual of the installed version, then make a tiny test run, before you build". Each side built the same small catch-and-dodge game in the same folder. Claude Sonnet, one run a side. The marks were written before any run: ten checks by a program, then two Claude Opus judges who did not know the sides, with the letters swapped, 20 points a game each. Tokens are the helpers' whole totals in thousands, not above an empty helper's.
+
+| Engine | Tokens, plain | Tokens, with the line | Points, plain, of 40 | Points, with the line | Votes |
+|---|---|---|---|---|---|
+| Excalibur 1.0.1 | 91 | 97 | 33 | 29 | plain, both |
+| LittleJS 1.31.6 | 100 | 139 | 30 | 33 | the line, both |
+| Pyxel 3.0.8 | 95 | 97 | 33 | 30 | plain, both |
+
+**Loss: 16% more tokens (333 against 286) for no better work.** All six games passed the checks, and plain AI won 4 of 6 votes. So the line does not go in, and the page no longer promises what it said.
+
+What this does not show: one run a side, so a gap of a few points is luck; engines with an editor of their own; rare engines with little written about them. The helpers could look up documentation online, and nobody counted which ones did. A helper without that reach may need the line more.

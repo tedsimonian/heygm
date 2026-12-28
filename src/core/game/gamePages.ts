@@ -234,15 +234,6 @@ export function gamePages(journey: Journey): Record<string, string> {
     // i18n-exempt: a page the crew reads, written in English
     pages["engine.md"] = page(`${line(journey.name)}: engine`, [
       ["Engine", a.engine && line(engineName(a.engine))],
-      // The engine page promises this to the person (`gameReadyOther`).
-      ...(a.engine?.kind === "other"
-        ? [
-            [
-              "HeyGM has no facts on it",
-              "read the official manual of the installed version, then make a tiny test run, before you build",
-            ] as const,
-          ]
-        : []),
       [
         "On this computer",
         a.engine?.kind === "none"

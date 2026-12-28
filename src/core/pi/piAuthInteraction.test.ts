@@ -37,6 +37,19 @@ function bridge(): AuthInteractionBridge & {
 }
 
 describe("buildAuthInteraction", () => {
+  it("refuses a blank key, so the sign-in fails and no account is saved for it", async () => {
+    const capture = bridge();
+    const interaction = buildAuthInteraction("openrouter", "acct_1", capture);
+    const ask = { type: "secret" as const, message: "Enter OpenRouter API key" };
+    capture.prompt = async () => "  ";
+    await expect(interaction.prompt(ask)).rejects.toThrow("No key was entered.");
+    capture.prompt = async () => "sk-or-1";
+    expect(await interaction.prompt(ask)).toBe("sk-or-1");
+    // A text question may be left blank: Copilot's Enterprise host is.
+    capture.prompt = async () => "";
+    expect(await interaction.prompt({ type: "text", message: "Host (optional)" })).toBe("");
+  });
+
   it("forwards Codex's login-method select so Connect is not waiting unseen", async () => {
     const capture = bridge();
     const interaction = buildAuthInteraction("openai-codex", "acct_1", capture);

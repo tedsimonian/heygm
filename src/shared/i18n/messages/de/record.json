@@ -440,6 +440,8 @@
   "recordNoteCrewWhyTaskCancelled": "die Aufgabe wurde vorher abgebrochen",
   "recordNoteCrewWhyTaskFailed": "die Aufgabe ist vorher fehlgeschlagen",
   "recordNoteCrewWhyTaskGone": "die Aufgabe gibt es nicht mehr",
+  "recordNoteHighRiskReviewStarted": "hohes Risiko, daher hat die App Review {key} von Version {at} gestartet, bevor sie Sie um das Zusammenführen bittet",
+  "recordNoteHighRiskReviewUndone": "hohes Risiko, aber die App konnte das Review nicht starten: {reason}",
   "recordNoteHostBrowserControlReturned": "du hast die Kontrolle über ihren Browser zurückgegeben",
   "recordNoteHostBrowserControlTaken": "du hast die Kontrolle über ihren Browser übernommen",
   "recordNoteHostBrowserDownloaded": "ihr Browser hat {file} von {site} heruntergeladen",

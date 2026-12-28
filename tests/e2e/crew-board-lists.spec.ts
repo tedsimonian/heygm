@@ -51,7 +51,7 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
     if (!computer) throw new Error("The board shows no other computer");
 
     await test.step("a list takes the keyboard, stands above the facts and gives focus back", async () => {
-      for (const key of ["case", computer]) {
+      for (const key of ["tray", computer]) {
         await pressKey(place(page, key), "Enter");
         await expect(list(page).getByRole("heading")).toBeFocused();
         expect(await edge(page, "[data-crew-closer]", "bottom")).toBeLessThanOrEqual(
@@ -70,11 +70,11 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
     });
 
     await test.step("a task opened from a list leads back to its place", async () => {
-      await pressKey(place(page, "case"), "Enter");
+      await pressKey(place(page, "tray"), "Enter");
       await pressKey(list(page).locator("[data-crew-closer-mate]").first(), "Enter");
       await expect(page.locator("[data-task-record]")).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(place(page, "case")).toBeFocused();
+      await expect(place(page, "tray")).toBeFocused();
     });
 
     await test.step("an area whose helpers all rest says so", async () => {
@@ -83,9 +83,9 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
       await page.keyboard.press("Escape");
     });
 
-    await test.step("the number on the trays opens everyone in them", async () => {
-      await page.locator('[data-crew-pile="case"] button').click();
-      await expect(list(page)).toHaveAttribute("data-crew-closer", "case");
+    await test.step("the number on the tray opens everyone in it", async () => {
+      await page.locator('[data-crew-pile="tray"] button').click();
+      await expect(list(page)).toHaveAttribute("data-crew-closer", "tray");
       await expect(list(page).getByText("Design guy").first()).toBeVisible();
       await page.keyboard.press("Escape");
     });

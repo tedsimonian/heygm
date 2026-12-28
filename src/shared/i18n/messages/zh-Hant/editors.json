@@ -1,0 +1,15 @@
+{
+  "editorsAll": "全部編輯器",
+  "editorsAllBody": "點一個來修改你的遊戲。",
+  "editorsAskHint": "商店和價格",
+  "editorsAskOne": "請 GM 做一個編輯器",
+  "editorsAskTitle": "你想親手修改什麼？",
+  "editorsAskWords": "為這個做一個編輯器：{words}",
+  "editorsAsked": "GM 收到了。新編輯器做好後會出現在這裡。",
+  "editorsEmptyBody": "編輯器是為遊戲某一部分製作的畫面，例如法術、天賦樹或地圖。你點擊和拖曳，儲存後遊戲就會改變。",
+  "editorsEmptyHow": "當遊戲裡有值得親手修改的東西時，GM 會做一個。你也可以主動要一個。",
+  "editorsEmptyTitle": "還沒有編輯器",
+  "editorsHere": "編輯器已開啟",
+  "editorsMakingTitle": "你的編輯器正在製作中",
+  "editorsTitle": "編輯器"
+}

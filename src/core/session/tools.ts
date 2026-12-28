@@ -1001,6 +1001,7 @@ export const FIRSTMATE_TOOLS: readonly { name: string; module: string }[] = [
   { name: "flag_duplicate", module: "src/core/pi/supervisionTools.ts" },
   { name: "knowledge", module: "src/core/knowledge/knowledgeTools.ts" },
   { name: "record_knowledge", module: "src/core/knowledge/knowledgeTools.ts" },
+  { name: "story", module: "src/core/story/storyTool.ts" },
   { name: "integrations", module: "src/core/pi/integrationTools.ts" },
   { name: "use_integration", module: "src/core/pi/integrationTools.ts" },
   { name: "ask_secret", module: "src/core/pi/secretTools.ts" },

@@ -62,7 +62,7 @@ export function startFirstLaunch(options: {
     "list" | "customUnchecked" | "availableModelsByAccount" | "mayHoldAccounts"
   >;
   auth: Pick<PiAuthService, "customProviderModels">;
-  firstmate: Pick<FirstmateAgent, "preflightModel">;
+  firstmate: Pick<FirstmateAgent, "preflightModel" | "readsGate">;
   tasks: Pick<
     TaskService,
     "list" | "capture" | "hasKind" | "hasFinishedTask" | "finishedCrewmates"
@@ -149,6 +149,7 @@ export function startFirstLaunch(options: {
     onGateClosed: () => options.deviceSetup.firstmateAnswers(),
   });
   options.deviceSetup.readsGate(() => firstRun.gateUpAsRead());
+  options.firstmate.readsGate(() => firstRun.gateUpAsRead());
   // Release notes (docs/release-notes.md "The startup note"): a packaged
   // build reads the catalog it carries; a dev or e2e run reads one only from
   // HEYGM_RELEASE_NOTES_DIR, like the update overrides, and otherwise

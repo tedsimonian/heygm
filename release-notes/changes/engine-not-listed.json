@@ -4,9 +4,9 @@
       "id": "engine-not-listed",
       "kind": "fix",
       "area": "other",
-      "title": "Helpers read the manual of an engine HeyGM does not list",
-      "body": "When you use an engine that is not on the list, helpers are now told to read its manual and make a tiny test before they build your game. The page already said so, but the helpers did not hear it.",
-      "noPicture": "No screen changes.",
+      "title": "Clearer words for an engine HeyGM does not list",
+      "body": "When you use an engine that is not on the list, HeyGM says that it has no guide for it yet and will check more as it goes. Before, it promised to read the manual and make a tiny test first, which nothing made sure of.",
+      "noPicture": "One line of text on a page that looks the same.",
       "noDocsSite": "The website does not describe the engine question in this detail.",
       "provenance": {
         "origin": "change"

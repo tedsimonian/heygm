@@ -1112,6 +1112,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "programs",
       "game-balance",
       "game-code",
+      "game-editors",
       "game-languages",
       "game-map",
       "game-multiplayer",
