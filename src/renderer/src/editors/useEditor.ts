@@ -2,6 +2,7 @@ import {
   editsBetween,
   isObject,
   type Json,
+  namedEdits,
   sameValue,
   withEdits,
   withEditsOver,
@@ -74,7 +75,7 @@ export function useEditor(repoId: string, id: string) {
     // Left before its files were read, it says nothing about what was unsaved.
     if (!read.current) return;
     const { saved, data, count } = live.current;
-    keepDraft(key, { edits: editsBetween(saved, data), count });
+    keepDraft(key, { edits: namedEdits(saved, data), count });
   }, [key]);
   /** Takes the next state in, draws it, and keeps the draft once the hand rests. */
   const now = useCallback(
@@ -149,23 +150,29 @@ export function useEditor(repoId: string, id: string) {
   /** Whether it is in the game now. */
   const save = useCallback(async (): Promise<boolean> => {
     const { saved, data: sent, saving } = live.current;
-    const edits = editsBetween(saved, sent);
+    const edits = namedEdits(saved, sent);
     if (saving || edits.length === 0) return false;
     now({ saving: true, last: null });
     try {
       const answer = await window.heygm.game.saveEditor({ repoId, id, edits });
       if (answer.saved) {
         // What was changed while it saved stays, unsaved, on top of this save.
-        const since = editsBetween(sent, live.current.data);
+        const since = namedEdits(sent, live.current.data);
         const after = editedOf(answer.view);
         const steps = live.current;
+        // Null when a helper changed the same place while it saved: then this save stays what
+        // the person last saw, and their next one asks instead of writing over the helper's.
+        const fits = withEdits(after, since);
         // A step back from here is one change away from the game again, two steps are two.
         const away = (list: Step[]) =>
           list.map(({ data }, n) => ({ data, count: list.length - n }));
-        const kept = sameValue(after, sent)
-          ? { undo: away(steps.undo), redo: away(steps.redo) }
-          : {};
-        adopt(answer.view, withEditsOver(sent, after, since) as EditorData);
+        const kept =
+          !fits || sameValue(after, sent) ? { undo: away(steps.undo), redo: away(steps.redo) } : {};
+        if (fits) adopt(answer.view, withEditsOver(sent, after, since) as EditorData);
+        else {
+          setView(answer.view);
+          now({ saved: sent, newer: null });
+        }
         now({ ...kept, count: since.length > 0 ? 1 : 0 });
         setTrouble(null);
         return true;

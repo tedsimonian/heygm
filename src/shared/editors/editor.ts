@@ -6,6 +6,7 @@ import {
   isObject,
   type Json,
   placeOf,
+  sameValue,
   valueAt,
 } from "./data";
 import {
@@ -156,9 +157,14 @@ export const editedOf = ({ file, data }: { file: Json; data: EditorData }): Edit
   ...data,
   [EDITOR_FILE]: file,
 });
-/** Whether an edit stays within what the person may change: the game's data, and a part's fields. */
-export const mayEdit = ({ at }: EditorEdit): boolean =>
-  at[0] !== EDITOR_FILE || (at[1] === "components" && at[3] === "fields" && at.length > 3);
+/**
+ * Whether an edit stays within what the person may change: the game's data, and a part's fields.
+ * An edit that changes nothing only names what the person saw (`namedEdits`).
+ */
+export const mayEdit = ({ at, was, now }: EditorEdit): boolean =>
+  sameValue(was, now) ||
+  at[0] !== EDITOR_FILE ||
+  (at[1] === "components" && at[3] === "fields" && at.length > 3);
 
 const FITS: Record<Field["kind"], (value: Json) => boolean> = {
   text: (value) => typeof value === "string" || typeof value === "number",
