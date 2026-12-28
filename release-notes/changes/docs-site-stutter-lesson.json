@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-site-stutter-lesson",
+      "reason": "Repo rule: adds a lesson about freezing and slow games for people to the public docs website; nothing in the app changes."
+    }
+  ]
+}
