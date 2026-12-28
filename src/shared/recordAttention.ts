@@ -320,9 +320,10 @@ export function recordClosedLineOf(task: TaskDetail): RecordClosedLine | null {
     const label = facts?.changeLabel ?? (facts?.prNumber ? `#${facts.prNumber}` : undefined);
     const noun = facts?.prNumber || label?.startsWith("#") ? "pull request" : "branch";
     return {
-      lead: "Merged ",
+      lead: `${m.jobAdded()} `,
       at,
-      change: label ? { noun, label, url: facts?.prUrl ?? null } : null,
+      // A branch's name says nothing to a person: only a page they can open is named.
+      change: label && facts?.prUrl ? { noun, label, url: facts.prUrl } : null,
       tail: `.${facts?.ci === "green" ? " The checks passed." : ""}`,
     };
   }

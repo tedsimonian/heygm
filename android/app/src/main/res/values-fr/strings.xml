@@ -4269,12 +4269,14 @@
     <string name="integrationsXSetupTitle">Connecter X par votre propre app</string>
     <string name="integrationsXSetupTraining">X interdit d\'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d\'IA s\'entraîne dépend de ses propres conditions.</string>
     <string name="integrationsXSetupWhichApp">App X</string>
+    <string name="jobAdded">Ajouté au jeu</string>
     <string name="jobSeePage">Voir la page web</string>
     <string name="jobStepEmpty">Rien ici pour l’instant.</string>
     <string name="jobStepLook">Tu regardes</string>
     <string name="jobStepNow">maintenant</string>
     <string name="jobStepStart">On démarre</string>
     <string name="jobStepWork">On le fait</string>
+    <string name="jobStepWorking">C’est en cours. Les nouvelles s’affichent ici.</string>
     <string name="jobTell">Dire quelque chose à l’assistant</string>
     <string name="jobTellNamed">Dire quelque chose : %1$s</string>
     <string name="keptChecks">Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son assistant vous redemande, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon la fusion s’exécute quand ses vérifications réussissent.</string>

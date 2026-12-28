@@ -4041,12 +4041,14 @@
     <string name="integrationsXSetupTitle">Kết nối X qua ứng dụng của riêng bạn</string>
     <string name="integrationsXSetupTraining">X cấm huấn luyện mô hình nền tảng trên các bài đăng của X. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.</string>
     <string name="integrationsXSetupWhichApp">Ứng dụng X</string>
+    <string name="jobAdded">Đã thêm vào trò chơi</string>
     <string name="jobSeePage">Xem trang web</string>
     <string name="jobStepEmpty">Chưa có gì ở đây.</string>
     <string name="jobStepLook">Bạn xem</string>
     <string name="jobStepNow">bây giờ</string>
     <string name="jobStepStart">Bắt đầu</string>
     <string name="jobStepWork">Làm</string>
+    <string name="jobStepWorking">Đang làm. Tin mới sẽ hiện ở đây.</string>
     <string name="jobTell">Nói với trợ thủ</string>
     <string name="jobTellNamed">Nói với %1$s</string>
     <string name="keptChecks">Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, trợ thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.</string>

@@ -3809,12 +3809,14 @@ integrationsXSetupStepPage
 integrationsXSetupTitle		
 integrationsXSetupTraining		
 integrationsXSetupWhichApp		
+jobAdded		
 jobSeePage		
 jobStepEmpty		
 jobStepLook		
 jobStepNow		
 jobStepStart		
 jobStepWork		
+jobStepWorking		
 jobTell		
 jobTellNamed	helper	
 keptChecks		

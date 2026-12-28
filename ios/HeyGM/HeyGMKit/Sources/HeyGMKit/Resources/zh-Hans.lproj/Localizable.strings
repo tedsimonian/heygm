@@ -3696,12 +3696,14 @@
 "integrationsXSetupTitle" = "通过你自己的应用连接 X";
 "integrationsXSetupTraining" = "X 禁止用其帖子训练基础模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。";
 "integrationsXSetupWhichApp" = "X 应用";
+"jobAdded" = "已加入游戏";
 "jobSeePage" = "查看网页";
 "jobStepEmpty" = "这里还没有内容。";
 "jobStepLook" = "你来看看";
 "jobStepNow" = "现在";
 "jobStepStart" = "开始";
 "jobStepWork" = "制作";
+"jobStepWorking" = "正在制作。新消息会显示在这里。";
 "jobTell" = "告诉助手一些事";
 "jobTellNamed" = "告诉%1$@一些事";
 "keptChecks" = "你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的助手会再问你一次；如果没有改变，检查通过后就会合并。";

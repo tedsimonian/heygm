@@ -3696,12 +3696,14 @@
 "integrationsXSetupTitle" = "Connect X through an app of your own";
 "integrationsXSetupTraining" = "X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider's own terms.";
 "integrationsXSetupWhichApp" = "X app";
+"jobAdded" = "Added to the game";
 "jobSeePage" = "See the web page";
 "jobStepEmpty" = "Nothing here yet.";
 "jobStepLook" = "You look at it";
 "jobStepNow" = "now";
 "jobStepStart" = "Get started";
 "jobStepWork" = "Make it";
+"jobStepWorking" = "Working on it. News shows up here.";
 "jobTell" = "Tell the helper something";
 "jobTellNamed" = "Tell the %1$@ something";
 "keptChecks" = "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its helper asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.";

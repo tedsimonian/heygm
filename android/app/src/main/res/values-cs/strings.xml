@@ -4383,12 +4383,14 @@
     <string name="integrationsXSetupTitle">Připojit X přes vlastní aplikaci</string>
     <string name="integrationsXSetupTraining">X zakazuje trénovat na svých příspěvcích základní model. Na čem trénuje váš poskytovatel AI, určují jeho vlastní podmínky.</string>
     <string name="integrationsXSetupWhichApp">Aplikace X</string>
+    <string name="jobAdded">Přidáno do hry</string>
     <string name="jobSeePage">Ukázat webovou stránku</string>
     <string name="jobStepEmpty">Zatím tu nic není.</string>
     <string name="jobStepLook">Podíváš se</string>
     <string name="jobStepNow">teď</string>
     <string name="jobStepStart">Začátek</string>
     <string name="jobStepWork">Práce</string>
+    <string name="jobStepWorking">Pracuje se na tom. Novinky uvidíte tady.</string>
     <string name="jobTell">Řekni něco pomocníkovi</string>
     <string name="jobTellNamed">Řekni něco: %1$s</string>
     <string name="keptChecks">Vaše sloučení čeká: ne všechny kontroly prošly. Vaše schválení platí dál. Pokud oprava změní práci, pomocník se vás zeptá znovu, ledaže se úkol slučuje sám nebo se na to vztahuje některá z vašich trvalých zásad; jinak sloučení proběhne, jakmile kontroly projdou.</string>
