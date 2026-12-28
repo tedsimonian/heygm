@@ -108,6 +108,31 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
       await expect(chat).toHaveCount(0);
     });
 
+    // A low window shows the newest round alone, so no empty box stands above it on the board.
+    await test.step("the kept-open studio shows one round over the board", async () => {
+      const keepOpen = async () => {
+        await page.getByRole("button", { name: "Settings", exact: true }).click();
+        await page.getByRole("tab", { name: "Appearance" }).click();
+        await page.getByRole("switch", { name: m.settingsAppearanceStudioOpen() }).click();
+        await page.getByRole("button", { name: "Back", exact: true }).click();
+      };
+      await keepOpen();
+      const box = page.getByLabel("Task prompt");
+      await box.fill("Hello again");
+      await box.press("Enter");
+      const newest = page.locator("[data-last-turn-pair]:visible");
+      await expect(newest).toHaveCount(1);
+      await expect(newest).toContainText("Hello again");
+      await expect
+        .poll(
+          async () =>
+            (await edge(page, "[data-last-turn-pair]:not([data-older])", "top")) -
+            (await edge(page, "[data-last-turn]", "top")),
+        )
+        .toBe(0);
+      await keepOpen();
+    });
+
     await test.step("Tab brings what it reaches into a zoomed view, and moves nothing else", async () => {
       await page.mouse.move(540, 210);
       for (let turn = 0; turn < 4; turn++) await page.mouse.wheel(0, -100);
