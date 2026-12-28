@@ -1141,12 +1141,15 @@ export function CrewStage({
           aria-label={m.crewLabels()}
           data-crew-labels-mono={labelsInMono ? "" : undefined}
         >
+          {/* The console alone shows no cartridge, so none can be reached. */}
           {Object.entries(
-            computers
-              ? Object.fromEntries(
-                  model.present().map((id) => [id, names?.[id] ?? facts?.[id]?.task.title ?? id]),
-                )
-              : (names ?? {}),
+            table.alone
+              ? {}
+              : computers
+                ? Object.fromEntries(
+                    model.present().map((id) => [id, names?.[id] ?? facts?.[id]?.task.title ?? id]),
+                  )
+                : (names ?? {}),
           ).map(([id, name]) => (
             <div className="fm-crew-model-anchor" data-crew-model-anchor={id} key={id}>
               <button

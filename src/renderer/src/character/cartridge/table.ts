@@ -283,7 +283,7 @@ type BoardSeen = {
 };
 
 export class CartridgeTable {
-  /** With nobody out and the greeting up, the console stands alone in the middle. */
+  /** With the greeting up and nobody out, or while the page asks for an AI, the console stands alone in the middle. */
   alone = false;
   /** Changes with the facts a still frame has to be drawn again for. */
   key = "";

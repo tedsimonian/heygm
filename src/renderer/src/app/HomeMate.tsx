@@ -237,11 +237,13 @@ export const HomeMate = memo(function HomeMate() {
   );
   // The crew as cartridges, each at the place its task's own record names
   // (../character/cartridge/places.ts). Before anyone has worked, the stage
-  // greets and the console stands on its own.
+  // greets and the console stands on its own. It also does while the page asks
+  // for an AI (FirstRunGate.tsx), whose words take the room of the board's
+  // lower half.
   const firstRun = useShellStore((s) => s.firstRun);
+  const gateOpen = firstRun?.gateOpen === true;
   const alone =
-    roster.present().length === 0 &&
-    (firstRun?.gateOpen === true || showsStageGreeting(firstRun, showCards));
+    gateOpen || (roster.present().length === 0 && showsStageGreeting(firstRun, showCards));
   const asked = Object.values(facts).some((fact) => nowGroupOf(fact.task) === "waiting");
   const finished = useCase();
   const [table] = useState(
@@ -300,7 +302,8 @@ export const HomeMate = memo(function HomeMate() {
         inert={showCards}
         style={{
           position: "absolute",
-          left: "50%",
+          // The board finds its own middle beside the side place; the console alone stands with the words under it.
+          left: alone ? "calc(50% + var(--stage-shift, 0px))" : "50%",
           // A growing message lifts it, but never the board out under the top bar.
           top: `var(--crew-camera-top, max(${STAGE_TOP} - ${GO_ON_ROW / 2}px, var(--crew-top-least, 0px)))`,
           transform: "translate(-50%,-50%)",
@@ -321,7 +324,7 @@ export const HomeMate = memo(function HomeMate() {
           onNear={setNear}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
-          interactive={!showCards}
+          interactive={!showCards && !gateOpen}
           theme={theme}
           teach={teach}
           focus={crewFocus}
