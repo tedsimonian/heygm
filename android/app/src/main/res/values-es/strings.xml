@@ -4204,7 +4204,7 @@
     <string name="mergeButtonNotNow">Ahora no</string>
     <string name="mergeButtonOnceApproved">Fusionar cuando se apruebe</string>
     <string name="mergeButtonPullRequest">Fusionar la solicitud de incorporación de cambios</string>
-    <string name="mergeButtonReviewCarefully">Revisar con cuidado</string>
+    <string name="mergeButtonReviewCarefully">Revisar primero</string>
     <string name="mergeButtonSendForReview">Enviar a revisión</string>
     <string name="mergeButtonSkippingRules">Fusionar omitiendo las reglas</string>
     <string name="mergeButtonWhenChecksPass">Fusionar cuando se superen las comprobaciones</string>
@@ -6568,6 +6568,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">la tarea se canceló antes</string>
     <string name="recordNoteCrewWhyTaskFailed">la tarea falló antes</string>
     <string name="recordNoteCrewWhyTaskGone">la tarea ya no existe</string>
+    <string name="recordNoteHighRiskReviewStarted">riesgo alto, así que la app inició la revisión %2$s de la versión %1$s antes de pedirte que fusiones</string>
+    <string name="recordNoteHighRiskReviewUndone">riesgo alto, pero la app no pudo iniciar su revisión: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">devolviste el control de su navegador</string>
     <string name="recordNoteHostBrowserControlTaken">tomaste el control de su navegador</string>
     <string name="recordNoteHostBrowserDownloaded">su navegador descargó %1$s de %2$s</string>
@@ -7041,7 +7043,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Primero muestra una página del navegador que controles</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Primero muestra un navegador con el control disponible</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Primero muestra una tarjeta junto a una página del navegador</string>
-    <string name="refuseShowACardWithAModelMenu">Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión</string>
+    <string name="refuseShowACardWithAModelMenu">Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión</string>
     <string name="refuseShowAStartedTaskThatCanMove">Primero muestra una tarea iniciada que pueda pasar a otra computadora</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Primero muestra el registro de una tarea iniciada</string>

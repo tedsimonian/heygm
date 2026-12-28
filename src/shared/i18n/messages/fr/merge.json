@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Pas maintenant",
   "mergeButtonOnceApproved": "Fusionner une fois approuvée",
   "mergeButtonPullRequest": "Fusionner la demande de tirage",
-  "mergeButtonReviewCarefully": "Revoir minutieusement",
+  "mergeButtonReviewCarefully": "Revoir d’abord",
   "mergeButtonSendForReview": "Envoyer en revue",
   "mergeButtonSkippingRules": "Fusionner en ignorant les règles",
   "mergeButtonWhenChecksPass": "Fusionner une fois les vérifications réussies",

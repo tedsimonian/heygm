@@ -4078,7 +4078,7 @@
     <string name="mergeButtonNotNow">Not now</string>
     <string name="mergeButtonOnceApproved">Merge once approved</string>
     <string name="mergeButtonPullRequest">Merge the pull request</string>
-    <string name="mergeButtonReviewCarefully">Review carefully</string>
+    <string name="mergeButtonReviewCarefully">Review first</string>
     <string name="mergeButtonSendForReview">Send for review</string>
     <string name="mergeButtonSkippingRules">Merge, skipping the rules</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
@@ -6360,6 +6360,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">the task cancelled first</string>
     <string name="recordNoteCrewWhyTaskFailed">the task failed first</string>
     <string name="recordNoteCrewWhyTaskGone">the task is gone</string>
+    <string name="recordNoteHighRiskReviewStarted">rated high risk, so the app started review %2$s of version %1$s before asking you to merge</string>
+    <string name="recordNoteHighRiskReviewUndone">rated high risk, but the app could not start its review: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">you returned control of its browser</string>
     <string name="recordNoteHostBrowserControlTaken">you took control of its browser</string>
     <string name="recordNoteHostBrowserDownloaded">its browser downloaded %1$s from %2$s</string>
@@ -6813,7 +6815,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Show a browser page you have control of first</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Show a browser with control available first</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Show a card beside a browser page first</string>
-    <string name="refuseShowACardWithAModelMenu">Show a plan card\'s Critique or a merge card\'s Review carefully first</string>
+    <string name="refuseShowACardWithAModelMenu">Show a plan card\'s Critique or a merge card\'s Review first button first</string>
     <string name="refuseShowAStartedTaskThatCanMove">Show a started task that can move to another computer first</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Show the Info of a started task that can switch its model first</string>
     <string name="refuseShowAStartedTasksRecordFirst">Show a started task\'s record first</string>

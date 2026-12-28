@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "Agora não";
 "mergeButtonOnceApproved" = "Mesclar quando for aprovada";
 "mergeButtonPullRequest" = "Mesclar a solicitação de pull";
-"mergeButtonReviewCarefully" = "Revisar com cuidado";
+"mergeButtonReviewCarefully" = "Revisar primeiro";
 "mergeButtonSendForReview" = "Enviar para revisão";
 "mergeButtonSkippingRules" = "Mesclar ignorando as regras";
 "mergeButtonWhenChecksPass" = "Mesclar quando as verificações passarem";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "a tarefa foi cancelada antes";
 "recordNoteCrewWhyTaskFailed" = "a tarefa falhou antes";
 "recordNoteCrewWhyTaskGone" = "a tarefa não existe mais";
+"recordNoteHighRiskReviewStarted" = "risco alto, então o app iniciou a revisão %2$@ da versão %1$@ antes de pedir que você faça o merge";
+"recordNoteHighRiskReviewUndone" = "risco alto, mas o app não conseguiu iniciar a revisão: %1$@";
 "recordNoteHostBrowserControlReturned" = "você devolveu o controle do navegador dela";
 "recordNoteHostBrowserControlTaken" = "você assumiu o controle do navegador dela";
 "recordNoteHostBrowserDownloaded" = "o navegador dela baixou %1$@ de %2$@";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Mostre primeiro uma página do navegador que você controla";
 "refuseShowABrowserWithControlAvailableFirst" = "Mostre primeiro um navegador com controle disponível";
 "refuseShowACardBesideABrowserPageFirst" = "Mostre primeiro um cartão ao lado de uma página do navegador";
-"refuseShowACardWithAModelMenu" = "Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge";
+"refuseShowACardWithAModelMenu" = "Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge";
 "refuseShowAStartedTaskThatCanMove" = "Mostre primeiro uma tarefa iniciada que possa ir para outro computador";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo";
 "refuseShowAStartedTasksRecordFirst" = "Mostre primeiro o registro de uma tarefa iniciada";

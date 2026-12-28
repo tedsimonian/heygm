@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "Nie teraz";
 "mergeButtonOnceApproved" = "Scal po zatwierdzeniu";
 "mergeButtonPullRequest" = "Scal pull request";
-"mergeButtonReviewCarefully" = "Zrecenzuj starannie";
+"mergeButtonReviewCarefully" = "Najpierw zrecenzuj";
 "mergeButtonSendForReview" = "Wyślij do recenzji";
 "mergeButtonSkippingRules" = "Scal z pominięciem reguł";
 "mergeButtonWhenChecksPass" = "Scal, gdy kontrole będą zaliczone";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "zadanie zostało wcześniej anulowane";
 "recordNoteCrewWhyTaskFailed" = "zadanie wcześniej zakończyło się niepowodzeniem";
 "recordNoteCrewWhyTaskGone" = "zadania już nie ma";
+"recordNoteHighRiskReviewStarted" = "wysokie ryzyko, więc aplikacja rozpoczęła recenzję %2$@ wersji %1$@, zanim poprosi Cię o scalenie";
+"recordNoteHighRiskReviewUndone" = "wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: %1$@";
 "recordNoteHostBrowserControlReturned" = "sterowanie przeglądarką zadania oddane przez ciebie";
 "recordNoteHostBrowserControlTaken" = "sterowanie przeglądarką zadania przejęte przez ciebie";
 "recordNoteHostBrowserDownloaded" = "przeglądarka zadania pobrała plik %1$@ ze strony %2$@";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Najpierw pokaż stronę przeglądarki, nad którą masz kontrolę";
 "refuseShowABrowserWithControlAvailableFirst" = "Najpierw pokaż przeglądarkę, nad którą można przejąć kontrolę";
 "refuseShowACardBesideABrowserPageFirst" = "Najpierw pokaż kartę obok strony przeglądarki";
-"refuseShowACardWithAModelMenu" = "Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia";
+"refuseShowACardWithAModelMenu" = "Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia";
 "refuseShowAStartedTaskThatCanMove" = "Najpierw pokaż uruchomione zadanie, które można przenieść na inny komputer";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model";
 "refuseShowAStartedTasksRecordFirst" = "Najpierw pokaż dziennik uruchomionego zadania";

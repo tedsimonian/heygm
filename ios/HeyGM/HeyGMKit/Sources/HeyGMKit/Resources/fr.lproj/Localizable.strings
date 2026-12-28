@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "Pas maintenant";
 "mergeButtonOnceApproved" = "Fusionner une fois approuvée";
 "mergeButtonPullRequest" = "Fusionner la demande de tirage";
-"mergeButtonReviewCarefully" = "Revoir minutieusement";
+"mergeButtonReviewCarefully" = "Revoir d’abord";
 "mergeButtonSendForReview" = "Envoyer en revue";
 "mergeButtonSkippingRules" = "Fusionner en ignorant les règles";
 "mergeButtonWhenChecksPass" = "Fusionner une fois les vérifications réussies";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "la tâche a été annulée entre-temps";
 "recordNoteCrewWhyTaskFailed" = "la tâche a échoué entre-temps";
 "recordNoteCrewWhyTaskGone" = "la tâche n’existe plus";
+"recordNoteHighRiskReviewStarted" = "risque élevé : l’application a lancé la revue %2$@ de la version %1$@ avant de vous demander de fusionner";
+"recordNoteHighRiskReviewUndone" = "risque élevé, mais l’application n’a pas pu lancer sa revue : %1$@";
 "recordNoteHostBrowserControlReturned" = "vous avez rendu le contrôle de son navigateur";
 "recordNoteHostBrowserControlTaken" = "vous avez pris le contrôle de son navigateur";
 "recordNoteHostBrowserDownloaded" = "son navigateur a téléchargé %1$@ depuis %2$@";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Affichez d’abord une page de navigateur dont vous avez le contrôle";
 "refuseShowABrowserWithControlAvailableFirst" = "Affichez d’abord un navigateur dont le contrôle est disponible";
 "refuseShowACardBesideABrowserPageFirst" = "Affichez d’abord une carte à côté d’une page de navigateur";
-"refuseShowACardWithAModelMenu" = "Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion";
+"refuseShowACardWithAModelMenu" = "Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion";
 "refuseShowAStartedTaskThatCanMove" = "Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle";
 "refuseShowAStartedTasksRecordFirst" = "Affichez d’abord la fiche d’une tâche démarrée";

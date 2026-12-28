@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Not now",
   "mergeButtonOnceApproved": "Merge once approved",
   "mergeButtonPullRequest": "Merge the pull request",
-  "mergeButtonReviewCarefully": "Review carefully",
+  "mergeButtonReviewCarefully": "Review first",
   "mergeButtonSendForReview": "Send for review",
   "mergeButtonSkippingRules": "Merge, skipping the rules",
   "mergeButtonWhenChecksPass": "Merge when checks pass",

@@ -420,6 +420,8 @@
   "recordNoteCrewWhyTaskCancelled": "任务先被取消了",
   "recordNoteCrewWhyTaskFailed": "任务先失败了",
   "recordNoteCrewWhyTaskGone": "任务已不存在",
+  "recordNoteHighRiskReviewStarted": "风险较高，因此应用在请你合并前先启动了对版本 {at} 的审查 {key}",
+  "recordNoteHighRiskReviewUndone": "风险较高，但应用无法启动审查：{reason}",
   "recordNoteHostBrowserControlReturned": "你交还了它浏览器的控制",
   "recordNoteHostBrowserControlTaken": "你接管了它浏览器的控制",
   "recordNoteHostBrowserDownloaded": "它的浏览器从 {site} 下载了 {file}",

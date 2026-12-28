@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "暫時不要",
   "mergeButtonOnceApproved": "核准後合併",
   "mergeButtonPullRequest": "合併 pull request",
-  "mergeButtonReviewCarefully": "仔細審查",
+  "mergeButtonReviewCarefully": "先審查",
   "mergeButtonSendForReview": "送交審查",
   "mergeButtonSkippingRules": "略過規則合併",
   "mergeButtonWhenChecksPass": "檢查通過後合併",

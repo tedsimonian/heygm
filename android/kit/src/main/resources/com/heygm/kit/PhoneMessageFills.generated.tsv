@@ -5732,6 +5732,8 @@ recordNoteCrewWhySubscriptionGone
 recordNoteCrewWhyTaskCancelled		
 recordNoteCrewWhyTaskFailed		
 recordNoteCrewWhyTaskGone		
+recordNoteHighRiskReviewStarted	at,key	
+recordNoteHighRiskReviewUndone	reason	
 recordNoteHostBrowserControlReturned		
 recordNoteHostBrowserControlTaken		
 recordNoteHostBrowserDownloaded	file,site	

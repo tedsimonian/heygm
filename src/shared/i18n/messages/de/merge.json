@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Nicht jetzt",
   "mergeButtonOnceApproved": "Zusammenführen, sobald genehmigt",
   "mergeButtonPullRequest": "Pull Request zusammenführen",
-  "mergeButtonReviewCarefully": "Sorgfältig prüfen",
+  "mergeButtonReviewCarefully": "Zuerst prüfen",
   "mergeButtonSendForReview": "Zum Review senden",
   "mergeButtonSkippingRules": "Zusammenführen, Regeln überspringen",
   "mergeButtonWhenChecksPass": "Zusammenführen, sobald die Überprüfungen erfolgreich sind",

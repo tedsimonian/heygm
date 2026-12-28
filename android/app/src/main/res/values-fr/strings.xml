@@ -4204,7 +4204,7 @@
     <string name="mergeButtonNotNow">Pas maintenant</string>
     <string name="mergeButtonOnceApproved">Fusionner une fois approuvée</string>
     <string name="mergeButtonPullRequest">Fusionner la demande de tirage</string>
-    <string name="mergeButtonReviewCarefully">Revoir minutieusement</string>
+    <string name="mergeButtonReviewCarefully">Revoir d’abord</string>
     <string name="mergeButtonSendForReview">Envoyer en revue</string>
     <string name="mergeButtonSkippingRules">Fusionner en ignorant les règles</string>
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
@@ -6568,6 +6568,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">la tâche a été annulée entre-temps</string>
     <string name="recordNoteCrewWhyTaskFailed">la tâche a échoué entre-temps</string>
     <string name="recordNoteCrewWhyTaskGone">la tâche n’existe plus</string>
+    <string name="recordNoteHighRiskReviewStarted">risque élevé : l’application a lancé la revue %2$s de la version %1$s avant de vous demander de fusionner</string>
+    <string name="recordNoteHighRiskReviewUndone">risque élevé, mais l’application n’a pas pu lancer sa revue : %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">vous avez rendu le contrôle de son navigateur</string>
     <string name="recordNoteHostBrowserControlTaken">vous avez pris le contrôle de son navigateur</string>
     <string name="recordNoteHostBrowserDownloaded">son navigateur a téléchargé %1$s depuis %2$s</string>
@@ -7041,7 +7043,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Affichez d’abord une page de navigateur dont vous avez le contrôle</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Affichez d’abord un navigateur dont le contrôle est disponible</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Affichez d’abord une carte à côté d’une page de navigateur</string>
-    <string name="refuseShowACardWithAModelMenu">Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion</string>
+    <string name="refuseShowACardWithAModelMenu">Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion</string>
     <string name="refuseShowAStartedTaskThatCanMove">Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle</string>
     <string name="refuseShowAStartedTasksRecordFirst">Affichez d’abord la fiche d’une tâche démarrée</string>

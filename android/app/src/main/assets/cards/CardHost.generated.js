@@ -131516,37 +131516,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeButtonReviewCarefully() {
     switch (currentLanguage()) {
       case "ar":
-        return `مراجعة متأنية`;
+        return `المراجعة أولًا`;
       case "cs":
-        return `Pečlivě posoudit`;
+        return `Nejdřív zkontrolovat`;
       case "de":
-        return `Sorgfältig prüfen`;
+        return `Zuerst prüfen`;
       case "es":
-        return `Revisar con cuidado`;
+        return `Revisar primero`;
       case "fr":
-        return `Revoir minutieusement`;
+        return `Revoir d’abord`;
       case "ja":
-        return `慎重にレビュー`;
+        return `先にレビュー`;
       case "ko":
-        return `신중하게 검토`;
+        return `먼저 검토`;
       case "pl":
-        return `Zrecenzuj starannie`;
+        return `Najpierw zrecenzuj`;
       case "pt-BR":
-        return `Revisar com cuidado`;
+        return `Revisar primeiro`;
       case "ru":
-        return `Провести тщательное ревью`;
+        return `Сначала ревью`;
       case "vi":
-        return `Rà soát kỹ`;
+        return `Rà soát trước`;
       case "zh-Hans":
-        return `仔细审查`;
+        return `先审查`;
       case "zh-Hant":
-        return `仔細審查`;
+        return `先審查`;
       case "en-XA":
-        return `[Ŕéṽîéŵ çáŕéƒûļļý ~~~~~~]`;
+        return `[Ŕéṽîéŵ ƒîŕšţ ~~~~]`;
       case "ar-XB":
-        return `‮Review carefully‬`;
+        return `‮Review first‬`;
     }
-    return `Review carefully`;
+    return `Review first`;
   }
   function mergeButtonSendForReview() {
     switch (currentLanguage()) {
@@ -172272,6 +172272,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the task is gone`;
   }
+  function recordNoteHighRiskReviewStarted(input2) {
+    const at = input2.at;
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة ${key} للإصدار ${at} قبل أن يطلب منك الدمج`;
+      case "cs":
+        return `změna má vysoké riziko, proto aplikace spustila kontrolu ${key} verze ${at}, než vás požádá o sloučení`;
+      case "de":
+        return `hohes Risiko, daher hat die App Review ${key} von Version ${at} gestartet, bevor sie Sie um das Zusammenführen bittet`;
+      case "es":
+        return `riesgo alto, así que la app inició la revisión ${key} de la versión ${at} antes de pedirte que fusiones`;
+      case "fr":
+        return `risque élevé : l’application a lancé la revue ${key} de la version ${at} avant de vous demander de fusionner`;
+      case "ja":
+        return `リスクが高いため、マージをお願いする前にアプリがバージョン ${at} のレビュー ${key} を開始しました`;
+      case "ko":
+        return `위험도가 높아 병합을 요청하기 전에 앱이 버전 ${at}의 검토 ${key}을(를) 시작했습니다`;
+      case "pl":
+        return `wysokie ryzyko, więc aplikacja rozpoczęła recenzję ${key} wersji ${at}, zanim poprosi Cię o scalenie`;
+      case "pt-BR":
+        return `risco alto, então o app iniciou a revisão ${key} da versão ${at} antes de pedir que você faça o merge`;
+      case "ru":
+        return `высокий риск, поэтому приложение начало ревью ${key} версии ${at}, прежде чем просить вас о слиянии`;
+      case "vi":
+        return `rủi ro cao nên ứng dụng đã bắt đầu rà soát ${key} của phiên bản ${at} trước khi nhờ bạn hợp nhất`;
+      case "zh-Hans":
+        return `风险较高，因此应用在请你合并前先启动了对版本 ${at} 的审查 ${key}`;
+      case "zh-Hant":
+        return `風險較高，因此應用程式在請你合併前先啟動了對版本 ${at} 的審查 ${key}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, šö ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key} öƒ ṽéŕšîöñ ${at} ƀéƒöŕé ášķîñĝ ýöû ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, so the app started review ‬${key}‮ of version ‬${at}‮ before asking you to merge‬`;
+    }
+    return `rated high risk, so the app started review ${key} of version ${at} before asking you to merge`;
+  }
+  function recordNoteHighRiskReviewUndone(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: ${reason}`;
+      case "cs":
+        return `změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: ${reason}`;
+      case "de":
+        return `hohes Risiko, aber die App konnte das Review nicht starten: ${reason}`;
+      case "es":
+        return `riesgo alto, pero la app no pudo iniciar su revisión: ${reason}`;
+      case "fr":
+        return `risque élevé, mais l’application n’a pas pu lancer sa revue : ${reason}`;
+      case "ja":
+        return `リスクが高い変更ですが、アプリはレビューを開始できませんでした: ${reason}`;
+      case "ko":
+        return `위험도가 높지만 앱이 검토를 시작하지 못했습니다: ${reason}`;
+      case "pl":
+        return `wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: ${reason}`;
+      case "pt-BR":
+        return `risco alto, mas o app não conseguiu iniciar a revisão: ${reason}`;
+      case "ru":
+        return `высокий риск, но приложение не смогло начать ревью: ${reason}`;
+      case "vi":
+        return `rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: ${reason}`;
+      case "zh-Hans":
+        return `风险较高，但应用无法启动审查：${reason}`;
+      case "zh-Hant":
+        return `風險較高，但應用程式無法啟動審查：${reason}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, ƀûţ ţĥé áþþ çöûļð ñöţ šţáŕţ îţš ŕéṽîéŵ: ${reason} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, but the app could not start its review: ‬${reason}`;
+    }
+    return `rated high risk, but the app could not start its review: ${reason}`;
+  }
   function recordNoteHostBrowserControlReturned() {
     switch (currentLanguage()) {
       case "ar":
@@ -188319,37 +188392,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function refuseShowACardWithAModelMenu() {
     switch (currentLanguage()) {
       case "ar":
-        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج`;
+        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج`;
       case "cs":
-        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení`;
+        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení`;
       case "de":
-        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte`;
+        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Zuerst prüfen auf einer Merge-Karte`;
       case "es":
-        return `Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión`;
+        return `Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión`;
       case "fr":
-        return `Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion`;
+        return `Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion`;
       case "ja":
-        return `先に計画カードの批評か、マージカードの慎重にレビューを表示してください`;
+        return `先に計画カードの批評か、マージカードの先にレビューを表示してください`;
       case "ko":
-        return `먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요`;
+        return `먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요`;
       case "pl":
-        return `Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia`;
+        return `Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia`;
       case "pt-BR":
-        return `Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge`;
+        return `Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge`;
       case "ru":
-        return `Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния`;
+        return `Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния`;
       case "vi":
-        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
+        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước`;
       case "zh-Hans":
-        return `请先显示计划卡片的评审或合并卡片的仔细审查`;
+        return `请先显示计划卡片的评审或合并卡片的先审查`;
       case "zh-Hant":
-        return `請先顯示計畫卡片的評審或合併卡片的仔細審查`;
+        return `請先顯示計畫卡片的評審或合併卡片的先審查`;
       case "en-XA":
-        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ ƒîŕšţ ƀûţţöñ ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show a plan card's Critique or a merge card's Review carefully first‬`;
+        return `‮Show a plan card's Critique or a merge card's Review first button first‬`;
     }
-    return `Show a plan card's Critique or a merge card's Review carefully first`;
+    return `Show a plan card's Critique or a merge card's Review first button first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -376234,6 +376307,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteCrewWhyTaskCancelled,
     recordNoteCrewWhyTaskFailed,
     recordNoteCrewWhyTaskGone,
+    recordNoteHighRiskReviewStarted,
+    recordNoteHighRiskReviewUndone,
     recordNoteHostBrowserControlReturned,
     recordNoteHostBrowserControlTaken,
     recordNoteHostBrowserDownloaded,
@@ -385772,6 +385847,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteCrewWhyTaskCancelled": [],
     "recordNoteCrewWhyTaskFailed": [],
     "recordNoteCrewWhyTaskGone": [],
+    "recordNoteHighRiskReviewStarted": ["at", "key"],
+    "recordNoteHighRiskReviewUndone": ["reason"],
     "recordNoteHostBrowserControlReturned": [],
     "recordNoteHostBrowserControlTaken": [],
     "recordNoteHostBrowserDownloaded": ["file", "site"],
@@ -392633,7 +392710,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * on and whether the host calls it a merge request (GitLab), which the
      * chrome draws as one quiet chip after the Quick mark's place. `careful`
      * says the author's HeyGM Careful record covers the version on offer,
-     * so the chrome asks the captain to confirm a press of Review carefully
+     * so the chrome asks the captain to confirm a press of Review first
      * before it runs (the button's `care`). Host-computed
      * on the stage's snapshot from the task's merge review and the app's
      * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.

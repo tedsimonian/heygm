@@ -125,7 +125,7 @@ export type WindowFacts = {
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
-  /** The shown card's Critique or Review carefully draws its model menu's chevron. */
+  /** The shown card's Critique or Review first draws its model menu's chevron. */
   cardsReviewModel?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;

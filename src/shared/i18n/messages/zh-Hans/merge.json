@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "暂不",
   "mergeButtonOnceApproved": "批准后合并",
   "mergeButtonPullRequest": "合并拉取请求",
-  "mergeButtonReviewCarefully": "仔细审查",
+  "mergeButtonReviewCarefully": "先审查",
   "mergeButtonSendForReview": "送去审查",
   "mergeButtonSkippingRules": "跳过规则合并",
   "mergeButtonWhenChecksPass": "检查通过后合并",

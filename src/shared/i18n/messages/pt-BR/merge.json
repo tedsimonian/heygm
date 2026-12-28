@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Agora não",
   "mergeButtonOnceApproved": "Mesclar quando for aprovada",
   "mergeButtonPullRequest": "Mesclar a solicitação de pull",
-  "mergeButtonReviewCarefully": "Revisar com cuidado",
+  "mergeButtonReviewCarefully": "Revisar primeiro",
   "mergeButtonSendForReview": "Enviar para revisão",
   "mergeButtonSkippingRules": "Mesclar ignorando as regras",
   "mergeButtonWhenChecksPass": "Mesclar quando as verificações passarem",

@@ -4330,7 +4330,7 @@
     <string name="mergeButtonNotNow">Nie teraz</string>
     <string name="mergeButtonOnceApproved">Scal po zatwierdzeniu</string>
     <string name="mergeButtonPullRequest">Scal pull request</string>
-    <string name="mergeButtonReviewCarefully">Zrecenzuj starannie</string>
+    <string name="mergeButtonReviewCarefully">Najpierw zrecenzuj</string>
     <string name="mergeButtonSendForReview">Wyślij do recenzji</string>
     <string name="mergeButtonSkippingRules">Scal z pominięciem reguł</string>
     <string name="mergeButtonWhenChecksPass">Scal, gdy kontrole będą zaliczone</string>
@@ -6776,6 +6776,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">zadanie zostało wcześniej anulowane</string>
     <string name="recordNoteCrewWhyTaskFailed">zadanie wcześniej zakończyło się niepowodzeniem</string>
     <string name="recordNoteCrewWhyTaskGone">zadania już nie ma</string>
+    <string name="recordNoteHighRiskReviewStarted">wysokie ryzyko, więc aplikacja rozpoczęła recenzję %2$s wersji %1$s, zanim poprosi Cię o scalenie</string>
+    <string name="recordNoteHighRiskReviewUndone">wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">sterowanie przeglądarką zadania oddane przez ciebie</string>
     <string name="recordNoteHostBrowserControlTaken">sterowanie przeglądarką zadania przejęte przez ciebie</string>
     <string name="recordNoteHostBrowserDownloaded">przeglądarka zadania pobrała plik %1$s ze strony %2$s</string>
@@ -7269,7 +7271,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Najpierw pokaż stronę przeglądarki, nad którą masz kontrolę</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Najpierw pokaż przeglądarkę, nad którą można przejąć kontrolę</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Najpierw pokaż kartę obok strony przeglądarki</string>
-    <string name="refuseShowACardWithAModelMenu">Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia</string>
+    <string name="refuseShowACardWithAModelMenu">Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia</string>
     <string name="refuseShowAStartedTaskThatCanMove">Najpierw pokaż uruchomione zadanie, które można przenieść na inny komputer</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model</string>
     <string name="refuseShowAStartedTasksRecordFirst">Najpierw pokaż dziennik uruchomionego zadania</string>

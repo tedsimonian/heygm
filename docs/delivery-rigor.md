@@ -164,8 +164,33 @@ The order is fixed and short (captain rulings, 2026-09-19); the first rule that 
 3. **Standard.**
    Every repository's default, whatever its posture.
 
-No agent picks a care on its own: the crewmate's reading only decides when a direction's words apply, and with no direction naming a reading, a reading moves nothing.
+No agent picks a care on its own: a high reading starts a review by the app's own rule ("A high-risk change is reviewed first"), and any other reading only decides when a direction's words apply.
 Nothing else moves the rigor: not the intelligence tier - the tier routes models, never ceremony - and not an escalation, because rejecting a result is a signal to try a stronger model, not to add review rounds.
+
+### A high-risk change is reviewed first
+
+A change whose crewmate rates any dimension of the risk radar high is read by an independent reviewer before the person is asked to merge it,
+on a pull request and on a local project alike,
+and also where the task merges on its own (the owner's choice,
+2026-12-28:
+high always,
+medium by button).
+The merge card is refused,
+the app sets the task's care to Careful as the host,
+and it starts the review of the committed version (`MergeCardActions.reviewFirst`,
+`reviewFirstRisks` in `src/core/orchestrator/riskReview.ts`).
+The crewmate reads which dimensions it rated high, the review's key, and to report without pushing; the task's timeline says why the card waits.
+From there it is ordinary Careful work, so the card goes up after the pass.
+Two calls at once start one review, and a call while a review is open names that review.
+A review that cannot start leaves the care Careful and shows no card: the crewmate reports with `needs_firstmate`, and the first mate starts it.
+
+Two things let a high-risk card up without a review:
+a pass already recorded on the change,
+whose later versions follow Careful,
+and a care below Careful set on the task while it runs, which is the person's answer to that review.
+A project's care and the care a task was filed with do not, since nobody knew the risk then.
+A medium reading starts nothing; the card offers Review first ("Raising care from a merge card").
+The reviewer reads the builder's own rating, so a change rated too low is not caught by this rule.
 
 ### Directions that read the risk radar
 
@@ -178,7 +203,7 @@ What such a direction can ask, and who carries it out:
   A lowering direction never lowers a care the captain asked for on that task in their own words or another direction set (the captain's answer on INF-14691's review: "Never lower care you or another direction set for that task").
   The care edit follows "Changing policy on open work" like any other.
 - **The person first.**
-  The crewmate declares `asks_first` on its merge effect, citing the direction, and the card waits for the captain's click with Review carefully on it ("Raising care from a merge card").
+  The crewmate declares `asks_first` on its merge effect, citing the direction, and the card waits for the captain's click with Review first on it ("Raising care from a merge card").
 - **Merge without asking, or ask first.**
   The app's own merge decision reads the declared reading at the merge offer, beside the card's words and the other facts it reads ("Changing policy on open work"), so a direction naming a reading can let a matching change merge on a project that asks first, or make it ask on one that merges by itself.
   There is no second path, and the merge still waits for every hold, check and review.
@@ -303,9 +328,10 @@ Each recorded or changed direction runs every such approval at once (`KeptMerge.
 
 ### Raising care from a merge card
 
-Every merge card on a Quick or Default pull request the captain merges personally carries a Review carefully button between Discard and Merge, keyed ⌘2 (INF-562; Merge keeps ⌘1 and Discard moves to ⌘3).
+Every merge card on a Quick or Default pull request the captain merges personally carries a Review first button between Discard and Merge, keyed ⌘2 (INF-562; Merge keeps ⌘1 and Discard moves to ⌘3).
+A change that merges on this computer carries it when any dimension of its risk is rated above low.
 That includes a card whose merge effect declares `asks_first` on a task whose autonomy is on, since a standing direction left that merge to the captain's click (INF-11293; `reviewCarefullyOffered`, `src/core/orchestrator/crewmateCards.ts`).
-Local merges, work that merges on its own, Careful tasks and the first mate's own cards get no button.
+Low-risk local merges, plain jobs, work that merges on its own, Careful tasks and the first mate's own cards get no button.
 A request to merge someone else's pull request carries it like the captain's own, since the crew's review of that pull request runs only on this press ("Someone else's pull request").
 The host adds it in `CrewmateCards.withCompletionActions` as an action with `care: reviewed` and no effect; the card lint does not count it among the author's two or three choices.
 The captain's click closes the card and mints no merge approval.
@@ -320,7 +346,7 @@ When the review does not start, the builder's `review-from-card` notice says why
 The care notice carries the Careful section, which has the crewmate commit, report without pushing and wait for that review.
 The reviewer's brief adds the merge card the captain read, saved whole beside the builder's source cards (quoted in the brief when the work runs on another computer), with its risk chart as lines.
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the crewmate pushes once to the same pull request after the pass.
-The new card reads Care Careful and the review's verdict, with no Review carefully button.
+The new card reads Care Careful and the review's verdict, with no Review first button.
 Review and repair stopping decisions belong to agent guidance, and asking the first mate in words still works.
 A model picked on the button's menu reviews ("Choosing the model that reviews"),
 and the builder's timeline names it in a line of its own after the review's start (`cardReviewModelStarted`);
@@ -377,7 +403,7 @@ or one with the same files (`reviewCoversHead`,
 the crew's own carry and change reading never stretch it.
 The record is display only: it never sets the task's care, passes a hold, writes an attestation, meets a direction's Careful clause or feeds the merge decision.
 When the author's record covers the version on offer,
-Review carefully first asks in the card's footer whether to review it again anyway,
+Review first first asks in the card's footer whether to review it again anyway,
 with Cancel focused and Review again beside it,
 the way Discard asks;
 Review again does what the button always does.
@@ -391,7 +417,7 @@ The button shows while no critique runs on the version shown and none finished a
 A plan card's version is a digest of what its planner wrote on it (`planCardVersion`), recorded on the planner as `delivery.planCritique.shown` when the card goes up, so the host's own redraws are the same version and a planner's revision is a new one.
 
 The press closes, approves and files nothing: `CardActions.act` starts the critique and returns, the planner hears no choice (`taskResultResponse` is false for it), and Decide automatically and a phone's swipe never press it, while it never stops them deciding the card's own choices.
-The press takes the card off the stack at once on every window and phone, as a Review carefully press does on a merge card, and the next card comes up (`CardService.sendAwayForCritique`).
+The press takes the card off the stack at once on every window and phone, as a Review first press does on a merge card, and the next card comes up (`CardService.sendAwayForCritique`).
 The card waits in its close-out wait, held for its critique (`StageHold.forCritique`), so a phone that knows nothing of critiques drops it too; its place reads waiting, so the planner's task leaves Waiting on you, a captain wait naming the card included, and the planner's row says the critique runs, with the model (`WorkPosture.critique`).
 The press writes one app line in the card's thread and one on the feed: Critique started, with any words sent with it.
 The card comes back once, unread, as an arrival with the phones' notice, never one Decide automatically takes: at the planner's close-out after a clear or findings verdict, the turn that answers the critique; at once when the critique did not run, with the Critique button back; at once when the findings cannot reach the planner; and at the background-job bound (`JOB_BOUND_MS`, two hours) after the press at the latest (`critiqueHolds` in `critiqueHold.ts`).
@@ -432,7 +458,7 @@ The critic's words and its answer shape are scored by the evaluation kept in `te
 
 ### Choosing the model that reviews
 
-Critique on a ready plan card and Review carefully on a merge card are split buttons:
+Critique on a ready plan card and Review first on a merge card are split buttons:
 one pill whose border wraps the words and a chevron segment,
 parted by a hairline (design skill Button,
 "A split button";
@@ -455,7 +481,7 @@ the planner's model is tagged Planned this and the builder's Built this,
 and a model that cannot take the run is dim with the record menu's reason.
 The answer a direction gives is kept two minutes per card, so reopening the menu asks no model again.
 
-A pick starts nothing: the button reads "Critique with" or "Review carefully with" and the model's name in the accent color, or "at" a level for a level's Auto, and the menu checks it.
+A pick starts nothing: the button reads "Critique with" or "Review first with" and the model's name in the accent color, or "at" a level for a level's Auto, and the menu checks it.
 Choosing Auto, or Delete or Backspace on the chevron, clears it.
 The pick is part of the card's unsent draft,
 so it shows in every window that shows the card a moment later,
@@ -468,7 +494,7 @@ The press sends it as `reviewModel` on the action's value (`review-model-menu` c
 A named model runs as named, with no reviewer question; a level routes at that level, where a standing direction may still prefer a model.
 A picked model the menu no longer lists as able to take the run starts nothing:
 the Critique line says it did not run on that model and why,
-and Review carefully undoes the press as any start it cannot carry out.
+and Review first undoes the press as any start it cannot carry out.
 A phone, and a window controlling a first mate's computer on an older version, draw no chevron and press as Auto.
 
 ## The evidence contract
@@ -516,7 +542,9 @@ The host never infers a stop from a wait on the captain and keeps no round count
    A Careful repair of a held batch is an exception to the proof handoff's "report without pushing": the Batched pull requests runbook's Careful section has it push and confirm its story once the code review passes, since the batch's run with its fix is its delivery check (`docs/forge.md`, "A held batch").
    Its report reaches the first mate through the whose-turn sort like any builder's; only a review task's own events skip the sort (`routeCrewEvent`).
    The host starts no Careful review by itself, so a Careful builder's report wakes the first mate whenever its branch holds commits of its own that no passed review covers and no review is open, even without `needs_firstmate`, unless the report names a check-back or is a turn's closing words while its work still moves: the builder's next report without one wakes it instead (`docs/report-sort.md`, row 0e).
-2. **A review is started** - by the first mate's `spawn_crewmate` with `review_of` naming the builder and the user's original words (no new tool, the count stays 24), or by the app itself when the captain presses Review carefully on a merge card ("Raising care from a merge card").
+2. **A review is started** - by the first mate's `spawn_crewmate` with `review_of` naming the builder and the user's original words (no new tool,
+   the count stays 24),
+   or by the app itself when the captain presses Review first on a merge card ("Raising care from a merge card").
    A review is an operation on a change at a version (INF-1875): any crewmate work with commits on its branch can be reviewed on request, at any care, before or after its pull request; the care names are metadata the record carries, and what each asks for is runbook guidance.
    The host refuses it as text only when the builder is not crewmate work or is closed, has no commits on its branch (`WorkspaceService.branchHead`), or already has a review open; a builder that has not reported yet is reviewed against its branch, and its brief says the report is still to come.
    A builder with a pull request already on record is still reviewed at its committed version, not that pull request's recorded head.
@@ -540,7 +568,11 @@ The host never infers a stop from a wait on the captain and keeps no round count
    "A resting task's files").
    Edits or unexpected commits refuse the refresh without losing work, and the review's Activity line names which one and says the first mate is told.
    A reviewer whose first turn ended with no report, such as after a provider failure, keeps its first commit only while that is still the builder's newest; its next turn takes a newer one like any re-review turn (INF-3141).
-   The answer to a review ask names the commit assigned, and says when the builder holds edits not yet committed, which the review does not see; Review carefully's timeline line names the commit too, and the merge card's version when the two differ.
+   The answer to a review ask names the commit assigned,
+   and says when the builder holds edits not yet committed,
+   which the review does not see;
+   Review first's timeline line names the commit too,
+   and the merge card's version when the two differ.
    Guidance during a review waits for the next turn, and the verdict records the commit assigned to that turn, not a later builder head.
    The wait shows: the review's Activity line for the message reads as waiting to be delivered until a turn takes it, a quiet review's wakes and crew status name it as queued, and a Crewmate tab line the review closed before taking reads never delivered.
    A builder's review line names the version a findings or blocked verdict read when its newer version has no verdict, such as repairs whose review was cancelled.
@@ -561,7 +593,14 @@ The host never infers a stop from a wait on the captain and keeps no round count
    It also judges whether the documents are current: a document the change makes stale and leaves unchanged is a finding, and its pass stands as the change's documentation check, which no-mistakes' attestation counts (`docs/forge.md`, "No-mistakes' attestation").
    It is read-only by instruction - change nothing, commit nothing, push nothing, run no tests: the builder's Verified section and the builder's evidence folder (named in the brief) are the test record; evidence is never committed.
    Missing evidence in that record is a finding, except a check the project requires before a push, such as its gate or the repeated rounds of edited tests, which holds the push and never the code (INF-11899's plan, part c): the builder runs it beside the review, a code round clears the code without its result and names it once in a report line opening "Owed before the push:" (`PUSH_CONDITION_OWED`), and the round whose pass hands the change to its delivery confirms it passed at that exact head, a missing, running, failed or earlier-version result being an error finding to fix (`PUSH_CONDITION_CONFIRM`).
-   That round is the one the host ends the review on: a round with no scenario recorded, as after Review carefully on work already built, or one whose verdict accepts the recorded run for its head; a round that leaves proof to run again, as when the difference since a run reaches a scenario, names the check owed, and the proof read after it confirms (`pushConditionLine`).
+   That round is the one the host ends the review on:
+   a round with no scenario recorded,
+   as after Review first on work already built,
+   or one whose verdict accepts the recorded run for its head;
+   a round that leaves proof to run again,
+   as when the difference since a run reaches a scenario,
+   names the check owed,
+   and the proof read after it confirms (`pushConditionLine`).
    Its shape is `kind: review`, established by the host (`kind_source: host:review`, never the classifier) and routed like research (high); its title is `Review: <builder title>`, its parent the BUILDER itself - the one stored review-to-builder join since the `review_of` fold (captain-approved 2026-09-19; `review_of` survives only as the spawn ask) - and no `blocks` edge onto the builder (INF-1876): the host holds nothing on a review, and whether a merge waits for the verdict is the care runbook's guidance.
    The `host:*` kind_source makes the review delivery machinery: it never counts in the children-open close gate, its parent is fixed, and every builder close in any direction retires a live review with it (superseded, silent) as the builder's record closes, beside the builder's own folder cleanup, so a reviewer never outlives its builder.
 4. **The verdict is the typed review record** (INF-1875).
@@ -1305,7 +1344,19 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   At Default its section has it rebase, read its diff against the user's words, update stale docs, validate the change itself evidence-first (the ported no-mistakes evidence instructions: demonstrate the intent end-to-end as an end user would experience it; evidence for each concrete thing an end user would do, as many product-level artifacts as it takes, and unit tests, pass/fail output or reading the code are not evidence on their own; the smallest set of existing tests that would catch a break in what an end user experiences, end-to-end tests over the changed surfaces included and re-run after an overlapping rebase, a relevant test that cannot run named rather than dropped, a test written or improved under the default rule on tests when none produces evidence, and recorded manual checks when automated testing cannot), and report and write its PR body under five headings in order - Intent, What changed, Verified, Risk, Not done; the crewmate records evidence-backed check judgments, with stopping decisions in its delivery guidance rather than a host counter.
   `tests/e2e/rigor-standard.spec.ts` is the binding test for Default.
 - Careful (delivery rigor phase 2; `docs/delivery-rigor.md` "The review"): the HOST derives the rigor at the single brief mint (`rigorFor` in `src/shared/rigor.ts`, revised by the captain 2026-09-19 - the captain's `rigor_ask`, then the repository's own `repos.rigor` column, then STANDARD, full stop; neither the intelligence tier nor an escalation moves it - rejecting a result routes a stronger model, never more ceremony; a task with no gate to land through - one whose deliverable is an ANSWER, a review task, or one on the personal workspace - takes NO tier at all (`RigorInput.gated`), and reviewed on a local-only posture stays reviewed, its review coming before the local merge), stamps it on `WorkShape.rigor` (quiet, like the kind) and appends `renderRigorSection` after the classifier ran; a pre-phase-2 row and a recorded replay spawn read as `quick`.
-  `spawn_crewmate review_of` (tool count stays 24) commissions the reviewer: host-briefed (`renderReviewBrief`, read-only by instruction), shape `kind: review` / `kind_source: host:review` (never classifiable, routed like research), titled `Review: <builder>`, its PARENT the builder itself - the one stored review-to-builder join since the `review_of` shape-field fold (captain-approved 2026-09-19; `review_of` survives only as the spawn ask) - and a `blocks` edge reviewer -> builder holds the builder's close while the review is live - refused as text on a branch with no commits, closed or non-crewmate work, or a review already open; since INF-1875 a review is an operation on a change at a version, at any care and reported or not, and Review carefully on a merge card has the app start one itself.
+  `spawn_crewmate review_of` (tool count stays 24) commissions the reviewer:
+  host-briefed (`renderReviewBrief`,
+  read-only by instruction),
+  shape `kind: review` / `kind_source: host:review` (never classifiable,
+  routed like research),
+  titled `Review: <builder>`,
+  its PARENT the builder itself - the one stored review-to-builder join since the `review_of` shape-field fold (captain-approved 2026-09-19;
+  `review_of` survives only as the spawn ask) - and a `blocks` edge reviewer -> builder holds the builder's close while the review is live - refused as text on a branch with no commits,
+  closed or non-crewmate work,
+  or a review already open;
+  since INF-1875 a review is an operation on a change at a version,
+  at any care and reported or not,
+  and Review first on a merge card has the app start one itself.
   A `host:*` kind_source makes the row DELIVERY MACHINERY (`TaskService.isDeliveryChild`): it never counts in the children-open close gate (so `proceed_with_open` never speaks for it and an open review refuses no settle), its parent is fixed (`setParent` refuses), and EVERY builder close - discard, drop, supersede, merge, failed turn - retires its live review with it (`TaskClosing.retireDeliveryChildren`: closed dropped/superseded, silent, runtime aborted, worktree gone), so a reviewer never outlives its builder.
   Careful's guidance orders the review BEFORE the pull request (the no-mistakes ordering, captain-approved 2026-09-19): the reviewer reads the commit the builder's working copy has checked out (worktrees share refs; `checkedOutHead`), fix rounds land as local commits, and the push, PR and CI come after the pass on the first mate's word - a builder with a pull request already on record is still reviewed at that commit, not that pull request's recorded head.
   A review task's events bypass the whose-turn sort and go straight to the first mate; a Careful builder's go through the same sort, with three typed witnesses for its review (`docs/report-sort.md`): its findings or blocked verdict wakes the first mate above a card on the captain's screen (row 0c), committed work with no review open and no pass covering it wakes the first mate to start one (row 0e), and the open review keeps the idle ladder from nudging the builder while the reviewer reads.

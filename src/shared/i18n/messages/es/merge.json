@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Ahora no",
   "mergeButtonOnceApproved": "Fusionar cuando se apruebe",
   "mergeButtonPullRequest": "Fusionar la solicitud de incorporación de cambios",
-  "mergeButtonReviewCarefully": "Revisar con cuidado",
+  "mergeButtonReviewCarefully": "Revisar primero",
   "mergeButtonSendForReview": "Enviar a revisión",
   "mergeButtonSkippingRules": "Fusionar omitiendo las reglas",
   "mergeButtonWhenChecksPass": "Fusionar cuando se superen las comprobaciones",

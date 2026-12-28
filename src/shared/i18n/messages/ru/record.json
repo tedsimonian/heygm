@@ -468,6 +468,8 @@
   "recordNoteCrewWhyTaskCancelled": "задача была отменена раньше",
   "recordNoteCrewWhyTaskFailed": "задача раньше завершилась сбоем",
   "recordNoteCrewWhyTaskGone": "задачи больше нет",
+  "recordNoteHighRiskReviewStarted": "высокий риск, поэтому приложение начало ревью {key} версии {at}, прежде чем просить вас о слиянии",
+  "recordNoteHighRiskReviewUndone": "высокий риск, но приложение не смогло начать ревью: {reason}",
   "recordNoteHostBrowserControlReturned": "вы вернули управление его браузером",
   "recordNoteHostBrowserControlTaken": "вы взяли на себя управление его браузером",
   "recordNoteHostBrowserDownloaded": "его браузер скачал {file} с сайта {site}",

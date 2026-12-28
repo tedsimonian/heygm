@@ -1120,14 +1120,14 @@ test("a crewmate reads a fork and the captain's keyboard merge merges its review
 
 // INF-16705's approved plan, part 1, from the captain: "I want to be able to
 // very easily tell this is someone else's PR, not mine, and then everything
-// else should render as if it's my PR", and on Review carefully: "if the PR
+// else should render as if it's my PR", and on Review first: "if the PR
 // had already been carefully reviewed by the author, then this should display
 // a confirmation". A contributor's pull request whose description carries
 // their HeyGM Careful record for the version on offer reads with their
 // handle in the card's head, Review passed and Careful care, and Review
 // carefully asks before it acts. The sign-in names GitHub's number for the
 // captain's account, which is not the author's.
-test("someone else's pull request reads like the captain's own, and Review carefully asks before reviewing it again", async () => {
+test("someone else's pull request reads like the captain's own, and Review first asks before reviewing it again", async () => {
   const userDataDir = scratchDir("heygm-their-pull-");
   const repo = seedRepo(userDataDir, "theirfixture");
   execFileSync("git", ["-C", repo.repoDir, "branch", "contribution", repo.headSha]);
@@ -1206,7 +1206,7 @@ test("someone else's pull request reads like the captain's own, and Review caref
       dir: test.info().outputPath("hero"),
     });
 
-    // Review carefully asks first; Cancel takes focus and leaves the card as it was.
+    // Review first asks first; Cancel takes focus and leaves the card as it was.
     const reviewCarefully = card.getByRole("button", { name: REVIEW_CAREFULLY_WORDS, exact: true });
     await reviewCarefully.click();
     const question = card.locator("[data-card-careful-confirm]");
@@ -1218,7 +1218,7 @@ test("someone else's pull request reads like the captain's own, and Review caref
     await expect(question).toHaveCount(0);
     await expect(reviewCarefully).toBeVisible();
 
-    // Review again does what Review carefully always did: the task turns Careful.
+    // Review again does what Review first always did: the task turns Careful.
     await reviewCarefully.click();
     await card.getByRole("button", { name: m.cardCarefulConfirmYes(), exact: true }).click();
     await expectNoCard(page, CONTRIBUTOR_REVIEW_TITLE);

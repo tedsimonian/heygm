@@ -4204,7 +4204,7 @@
     <string name="mergeButtonNotNow">Agora não</string>
     <string name="mergeButtonOnceApproved">Mesclar quando for aprovada</string>
     <string name="mergeButtonPullRequest">Mesclar a solicitação de pull</string>
-    <string name="mergeButtonReviewCarefully">Revisar com cuidado</string>
+    <string name="mergeButtonReviewCarefully">Revisar primeiro</string>
     <string name="mergeButtonSendForReview">Enviar para revisão</string>
     <string name="mergeButtonSkippingRules">Mesclar ignorando as regras</string>
     <string name="mergeButtonWhenChecksPass">Mesclar quando as verificações passarem</string>
@@ -6568,6 +6568,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">a tarefa foi cancelada antes</string>
     <string name="recordNoteCrewWhyTaskFailed">a tarefa falhou antes</string>
     <string name="recordNoteCrewWhyTaskGone">a tarefa não existe mais</string>
+    <string name="recordNoteHighRiskReviewStarted">risco alto, então o app iniciou a revisão %2$s da versão %1$s antes de pedir que você faça o merge</string>
+    <string name="recordNoteHighRiskReviewUndone">risco alto, mas o app não conseguiu iniciar a revisão: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">você devolveu o controle do navegador dela</string>
     <string name="recordNoteHostBrowserControlTaken">você assumiu o controle do navegador dela</string>
     <string name="recordNoteHostBrowserDownloaded">o navegador dela baixou %1$s de %2$s</string>
@@ -7041,7 +7043,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Mostre primeiro uma página do navegador que você controla</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Mostre primeiro um navegador com controle disponível</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Mostre primeiro um cartão ao lado de uma página do navegador</string>
-    <string name="refuseShowACardWithAModelMenu">Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge</string>
+    <string name="refuseShowACardWithAModelMenu">Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge</string>
     <string name="refuseShowAStartedTaskThatCanMove">Mostre primeiro uma tarefa iniciada que possa ir para outro computador</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Mostre primeiro o registro de uma tarefa iniciada</string>

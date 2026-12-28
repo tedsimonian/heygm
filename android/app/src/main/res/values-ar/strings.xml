@@ -4582,7 +4582,7 @@
     <string name="mergeButtonNotNow">ليس الآن</string>
     <string name="mergeButtonOnceApproved">الدمج بعد الموافقة</string>
     <string name="mergeButtonPullRequest">دمج طلب السحب</string>
-    <string name="mergeButtonReviewCarefully">مراجعة متأنية</string>
+    <string name="mergeButtonReviewCarefully">المراجعة أولًا</string>
     <string name="mergeButtonSendForReview">الإرسال للمراجعة</string>
     <string name="mergeButtonSkippingRules">دمج مع تخطي القواعد</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
@@ -7192,6 +7192,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">أُلغيت المهمة أولًا</string>
     <string name="recordNoteCrewWhyTaskFailed">فشلت المهمة أولًا</string>
     <string name="recordNoteCrewWhyTaskGone">لم تعد المهمة موجودة</string>
+    <string name="recordNoteHighRiskReviewStarted">صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة %2$s للإصدار %1$s قبل أن يطلب منك الدمج</string>
+    <string name="recordNoteHighRiskReviewUndone">صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">أعدتَ التحكم في متصفحها</string>
     <string name="recordNoteHostBrowserControlTaken">تولّيتَ التحكم في متصفحها</string>
     <string name="recordNoteHostBrowserDownloaded">نزّل متصفحها %1$s من %2$s</string>
@@ -7725,7 +7727,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">اعرض أولًا صفحة متصفح تتحكم فيها</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">اعرض أولًا متصفحًا يمكن تولّي التحكم فيه</string>
     <string name="refuseShowACardBesideABrowserPageFirst">اعرض أولًا بطاقة بجانب صفحة متصفح</string>
-    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج</string>
+    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج</string>
     <string name="refuseShowAStartedTaskThatCanMove">اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها</string>
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>

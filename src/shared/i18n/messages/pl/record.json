@@ -468,6 +468,8 @@
   "recordNoteCrewWhyTaskCancelled": "zadanie zostało wcześniej anulowane",
   "recordNoteCrewWhyTaskFailed": "zadanie wcześniej zakończyło się niepowodzeniem",
   "recordNoteCrewWhyTaskGone": "zadania już nie ma",
+  "recordNoteHighRiskReviewStarted": "wysokie ryzyko, więc aplikacja rozpoczęła recenzję {key} wersji {at}, zanim poprosi Cię o scalenie",
+  "recordNoteHighRiskReviewUndone": "wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: {reason}",
   "recordNoteHostBrowserControlReturned": "sterowanie przeglądarką zadania oddane przez ciebie",
   "recordNoteHostBrowserControlTaken": "sterowanie przeglądarką zadania przejęte przez ciebie",
   "recordNoteHostBrowserDownloaded": "przeglądarka zadania pobrała plik {file} ze strony {site}",

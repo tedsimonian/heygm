@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "ليس الآن";
 "mergeButtonOnceApproved" = "الدمج بعد الموافقة";
 "mergeButtonPullRequest" = "دمج طلب السحب";
-"mergeButtonReviewCarefully" = "مراجعة متأنية";
+"mergeButtonReviewCarefully" = "المراجعة أولًا";
 "mergeButtonSendForReview" = "الإرسال للمراجعة";
 "mergeButtonSkippingRules" = "دمج مع تخطي القواعد";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "أُلغيت المهمة أولًا";
 "recordNoteCrewWhyTaskFailed" = "فشلت المهمة أولًا";
 "recordNoteCrewWhyTaskGone" = "لم تعد المهمة موجودة";
+"recordNoteHighRiskReviewStarted" = "صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة %2$@ للإصدار %1$@ قبل أن يطلب منك الدمج";
+"recordNoteHighRiskReviewUndone" = "صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: %1$@";
 "recordNoteHostBrowserControlReturned" = "أعدتَ التحكم في متصفحها";
 "recordNoteHostBrowserControlTaken" = "تولّيتَ التحكم في متصفحها";
 "recordNoteHostBrowserDownloaded" = "نزّل متصفحها %1$@ من %2$@";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "اعرض أولًا صفحة متصفح تتحكم فيها";
 "refuseShowABrowserWithControlAvailableFirst" = "اعرض أولًا متصفحًا يمكن تولّي التحكم فيه";
 "refuseShowACardBesideABrowserPageFirst" = "اعرض أولًا بطاقة بجانب صفحة متصفح";
-"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج";
+"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج";
 "refuseShowAStartedTaskThatCanMove" = "اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر";
 "refuseShowAStartedTaskThatCanSwitchModel" = "اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها";
 "refuseShowAStartedTasksRecordFirst" = "اعرض أولًا سجل مهمة بدأت";

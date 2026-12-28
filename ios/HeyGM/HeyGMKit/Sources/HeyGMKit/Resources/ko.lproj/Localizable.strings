@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "나중에";
 "mergeButtonOnceApproved" = "승인되면 병합";
 "mergeButtonPullRequest" = "끌어오기 요청 병합";
-"mergeButtonReviewCarefully" = "신중하게 검토";
+"mergeButtonReviewCarefully" = "먼저 검토";
 "mergeButtonSendForReview" = "검토 요청 보내기";
 "mergeButtonSkippingRules" = "규칙을 건너뛰고 병합";
 "mergeButtonWhenChecksPass" = "검사를 통과하면 병합";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "작업이 먼저 취소됨";
 "recordNoteCrewWhyTaskFailed" = "작업이 먼저 실패함";
 "recordNoteCrewWhyTaskGone" = "작업이 없어짐";
+"recordNoteHighRiskReviewStarted" = "위험도가 높아 병합을 요청하기 전에 앱이 버전 %1$@의 검토 %2$@을(를) 시작했습니다";
+"recordNoteHighRiskReviewUndone" = "위험도가 높지만 앱이 검토를 시작하지 못했습니다: %1$@";
 "recordNoteHostBrowserControlReturned" = "사용자님이 브라우저 제어를 돌려줬어요";
 "recordNoteHostBrowserControlTaken" = "사용자님이 브라우저 제어를 넘겨받았어요";
 "recordNoteHostBrowserDownloaded" = "브라우저가 %2$@에서 %1$@을(를) 내려받았어요";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "먼저 제어 중인 브라우저 페이지를 표시하세요";
 "refuseShowABrowserWithControlAvailableFirst" = "제어할 수 있는 브라우저를 먼저 표시하세요";
 "refuseShowACardBesideABrowserPageFirst" = "먼저 브라우저 페이지 옆에 카드를 표시하세요";
-"refuseShowACardWithAModelMenu" = "먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요";
+"refuseShowACardWithAModelMenu" = "먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요";
 "refuseShowAStartedTaskThatCanMove" = "다른 컴퓨터로 옮길 수 있는 시작된 작업을 먼저 표시하세요";
 "refuseShowAStartedTaskThatCanSwitchModel" = "모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요";
 "refuseShowAStartedTasksRecordFirst" = "시작된 작업의 기록을 먼저 표시하세요";

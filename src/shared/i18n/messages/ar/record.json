@@ -500,6 +500,8 @@
   "recordNoteCrewWhyTaskCancelled": "أُلغيت المهمة أولًا",
   "recordNoteCrewWhyTaskFailed": "فشلت المهمة أولًا",
   "recordNoteCrewWhyTaskGone": "لم تعد المهمة موجودة",
+  "recordNoteHighRiskReviewStarted": "صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة {key} للإصدار {at} قبل أن يطلب منك الدمج",
+  "recordNoteHighRiskReviewUndone": "صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: {reason}",
   "recordNoteHostBrowserControlReturned": "أعدتَ التحكم في متصفحها",
   "recordNoteHostBrowserControlTaken": "تولّيتَ التحكم في متصفحها",
   "recordNoteHostBrowserDownloaded": "نزّل متصفحها {file} من {site}",

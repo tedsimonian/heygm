@@ -17,6 +17,7 @@ import { storyAtOrigin } from "@shared/presentationDestination";
 import { offersReviewDraft } from "@shared/pullReview";
 import { opensPullRequest } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
+import type { RiskDimension } from "@shared/risk";
 import { MERGE_WORDS, mergeWordsFor, REVIEW_CAREFULLY_WORDS } from "@shared/vocabulary";
 import { currentChange } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -26,6 +27,7 @@ import type { LocalConflict } from "../workspace/localLand";
 import { branchCheckTarget, currentChecksPassed } from "./branchCheckException";
 import type { CardActionUndone } from "./captainWakes";
 import { FIRSTMATE_CARD_PREFIX } from "./cardIds";
+import { refusedReviewStart } from "./carefulReview";
 import { namedFailedChecks } from "./checkVerdicts";
 import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER } from "./crewRuntime";
@@ -36,6 +38,7 @@ import { publicationRepo } from "./publicationRepo";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { readerWroteCard } from "./readerData";
 import type { PickTarget } from "./reviewModelMenu";
+import { reviewFirstWords } from "./riskReview";
 import type { MergeBehind } from "./settleCardFacts";
 import type { MergeActor } from "./settleRefusals";
 import { mergesInOwnBatch } from "./workShape";
@@ -50,15 +53,27 @@ function exceptionAction(target: CheckExceptionTarget): string {
   return `${MERGE_ANYWAY_ACTION}-${createHash("sha256").update(JSON.stringify(target.branchChecks)).digest("base64url")}`;
 }
 
+/** What the app asks of a review it starts: the builder's own words, or its goal when it holds none. */
+function reviewAsk(builder: TaskRecord) {
+  return {
+    title: `Review: ${builder.title}`,
+    intent: builder.intent ?? { goal: builder.goal?.trim() || builder.title, userWords: "" },
+    ...(builder.repoId ? { repoId: builder.repoId } : {}),
+  };
+}
+
 /**
  * The merge card's part of the captain's card actions (`CardActions`, which
  * composes it): which version a merge click approves and what the card says
  * its merge does, both read the same way by the click and by the card's
- * drawing, and the buttons beside the merge - Review carefully and Merge
+ * drawing, and the buttons beside the merge - Review first and Merge
  * anyway - that change the task before the merge runs.
  */
 export class MergeCardActions {
   constructor(private readonly core: CrewCore) {}
+
+  /** High-risk reviews on their way up, so two merge card calls start one (`reviewFirst`). */
+  private readonly startingReviews = new Map<string, Promise<string>>();
 
   /**
    * A merge effect in the task's own words: the PR on a direct-pr repo, the
@@ -447,7 +462,7 @@ export class MergeCardActions {
   }
 
   /**
-   * The review the captain's Review carefully asks for (INF-1875): the app
+   * The review the captain's Review first asks for (INF-1875): the app
    * starts it on the builder's committed version - the one its merge card
    * offered - as soon as the care is on the record. The click is a typed
    * fact starting an operation, never a judgment; the reviewer's brief
@@ -474,9 +489,7 @@ export class MergeCardActions {
         );
       const { taskId: reviewId, review: assigned } = await this.core.intake.commissionReview(
         {
-          title: `Review: ${builder.title}`,
-          intent: builder.intent ?? { goal: builder.goal?.trim() || builder.title, userWords: "" },
-          ...(builder.repoId ? { repoId: builder.repoId } : {}),
+          ...reviewAsk(builder),
           ...(target && "named" in target ? { named: target.named } : {}),
           ...(target && "level" in target ? { level: target.level } : {}),
         },
@@ -541,7 +554,65 @@ export class MergeCardActions {
   }
 
   /**
-   * The builder hears what its card's Review carefully press started, on its
+   * A change its crewmate rated high risk is reviewed before the captain is
+   * asked to merge it (docs/delivery-rigor.md, "A high-risk change is
+   * reviewed first"): the app sets Careful and starts the review of the
+   * committed version, as the captain's Review first does, and answers what
+   * the crewmate reads in place of its card.
+   */
+  reviewFirst(taskId: string, risks: readonly RiskDimension[]): Promise<string> {
+    const starting = this.startingReviews.get(taskId);
+    if (starting) return starting;
+    const review = this.startHighRiskReview(taskId)
+      .then((outcome) => reviewFirstWords(risks, outcome))
+      .finally(() => this.startingReviews.delete(taskId));
+    this.startingReviews.set(taskId, review);
+    return review;
+  }
+
+  private async startHighRiskReview(
+    taskId: string,
+  ): Promise<{ review: string } | { undone: string }> {
+    const { tasks } = this.core.options;
+    const builder = tasks.get(taskId);
+    if (!builder) throw new Error("The task no longer exists.");
+    const before = tasks.policiesOf(builder);
+    if (before?.rigor.value !== "reviewed") {
+      tasks.updateFields(
+        taskId,
+        // i18n-exempt: the direction named in the first mate's own record of the edit, in the English of every policy line
+        { policies: { rigor: "reviewed" }, direction: "its high risk" },
+        "host",
+      );
+      this.core.policiesChanged(taskId, { rigor: "reviewed" }, before);
+    }
+    const open = this.core.openReviewOf(taskId);
+    if (open) {
+      const undone = refusedReviewStart(open);
+      return undone ? { undone } : { review: open.key || open.id };
+    }
+    try {
+      const { taskId: reviewId, review } = await this.core.intake.commissionReview(
+        { ...reviewAsk(builder), highRisk: true },
+        taskId,
+      );
+      const key = tasks.get(reviewId)?.key || reviewId;
+      tasks.note(
+        taskId,
+        said("recordNoteHighRiskReviewStarted", { key, at: review.head.slice(0, 7) }),
+        { news: true, data: { reviewTaskId: reviewId } },
+      );
+      return { review: key };
+    } catch (caught) {
+      const reason = caught instanceof Error ? caught.message : String(caught);
+      if (tasks.get(taskId))
+        tasks.note(taskId, said("recordNoteHighRiskReviewUndone", { reason }), { news: true });
+      return { undone: reason };
+    }
+  }
+
+  /**
+   * The builder hears what its card's Review first press started, on its
    * durable lane: guidance its next or running turn reads, never a turn of
    * its own (`isStandingNotice`).
    */

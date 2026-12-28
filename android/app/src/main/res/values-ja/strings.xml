@@ -3952,7 +3952,7 @@
     <string name="mergeButtonNotNow">今はしない</string>
     <string name="mergeButtonOnceApproved">承認されたらマージ</string>
     <string name="mergeButtonPullRequest">プルリクエストをマージ</string>
-    <string name="mergeButtonReviewCarefully">慎重にレビュー</string>
+    <string name="mergeButtonReviewCarefully">先にレビュー</string>
     <string name="mergeButtonSendForReview">レビューに送る</string>
     <string name="mergeButtonSkippingRules">ルールをスキップしてマージ</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
@@ -6152,6 +6152,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">先にタスクがキャンセルされたため</string>
     <string name="recordNoteCrewWhyTaskFailed">先にタスクが失敗したため</string>
     <string name="recordNoteCrewWhyTaskGone">タスクがなくなったため</string>
+    <string name="recordNoteHighRiskReviewStarted">リスクが高いため、マージをお願いする前にアプリがバージョン %1$s のレビュー %2$s を開始しました</string>
+    <string name="recordNoteHighRiskReviewUndone">リスクが高い変更ですが、アプリはレビューを開始できませんでした: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">あなたがタスクのブラウザーの操作を返しました</string>
     <string name="recordNoteHostBrowserControlTaken">あなたがタスクのブラウザーの操作を引き継ぎました</string>
     <string name="recordNoteHostBrowserDownloaded">タスクのブラウザーが %2$s から %1$s をダウンロードしました</string>
@@ -6585,7 +6587,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">先に操作中のブラウザのページを表示してください</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">先に操作できるブラウザを表示してください</string>
     <string name="refuseShowACardBesideABrowserPageFirst">先にブラウザのページの横にカードを表示してください</string>
-    <string name="refuseShowACardWithAModelMenu">先に計画カードの批評か、マージカードの慎重にレビューを表示してください</string>
+    <string name="refuseShowACardWithAModelMenu">先に計画カードの批評か、マージカードの先にレビューを表示してください</string>
     <string name="refuseShowAStartedTaskThatCanMove">先に、別のコンピューターへ移せる開始済みのタスクを表示してください</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">先に、モデルを切り替えられる開始済みタスクの情報を表示してください</string>
     <string name="refuseShowAStartedTasksRecordFirst">先に開始済みのタスクの記録を表示してください</string>

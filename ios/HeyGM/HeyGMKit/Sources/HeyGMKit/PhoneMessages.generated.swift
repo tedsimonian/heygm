@@ -5738,6 +5738,8 @@ public enum PhoneMessages {
     public static func `recordNoteCrewWhyTaskCancelled`() -> String { PhoneWords.format("recordNoteCrewWhyTaskCancelled", []) }
     public static func `recordNoteCrewWhyTaskFailed`() -> String { PhoneWords.format("recordNoteCrewWhyTaskFailed", []) }
     public static func `recordNoteCrewWhyTaskGone`() -> String { PhoneWords.format("recordNoteCrewWhyTaskGone", []) }
+    public static func `recordNoteHighRiskReviewStarted`(`at`: String, `key`: String) -> String { PhoneWords.format("recordNoteHighRiskReviewStarted", [`at`, `key`]) }
+    public static func `recordNoteHighRiskReviewUndone`(`reason`: String) -> String { PhoneWords.format("recordNoteHighRiskReviewUndone", [`reason`]) }
     public static func `recordNoteHostBrowserControlReturned`() -> String { PhoneWords.format("recordNoteHostBrowserControlReturned", []) }
     public static func `recordNoteHostBrowserControlTaken`() -> String { PhoneWords.format("recordNoteHostBrowserControlTaken", []) }
     public static func `recordNoteHostBrowserDownloaded`(`file`: String, `site`: String) -> String { PhoneWords.format("recordNoteHostBrowserDownloaded", [`file`, `site`]) }
@@ -16691,6 +16693,8 @@ extension PhoneWords {
         "recordNoteCrewWhyTaskCancelled": [],
         "recordNoteCrewWhyTaskFailed": [],
         "recordNoteCrewWhyTaskGone": [],
+        "recordNoteHighRiskReviewStarted": ["at", "key"],
+        "recordNoteHighRiskReviewUndone": ["reason"],
         "recordNoteHostBrowserControlReturned": [],
         "recordNoteHostBrowserControlTaken": [],
         "recordNoteHostBrowserDownloaded": ["file", "site"],

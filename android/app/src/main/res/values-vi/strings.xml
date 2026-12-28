@@ -3952,7 +3952,7 @@
     <string name="mergeButtonNotNow">Để sau</string>
     <string name="mergeButtonOnceApproved">Gộp ngay khi được phê duyệt</string>
     <string name="mergeButtonPullRequest">Gộp pull request</string>
-    <string name="mergeButtonReviewCarefully">Rà soát kỹ</string>
+    <string name="mergeButtonReviewCarefully">Rà soát trước</string>
     <string name="mergeButtonSendForReview">Gửi đi rà soát</string>
     <string name="mergeButtonSkippingRules">Gộp, bỏ qua quy tắc</string>
     <string name="mergeButtonWhenChecksPass">Gộp khi các kiểm tra đạt</string>
@@ -6152,6 +6152,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">tác vụ đã bị hủy trước đó</string>
     <string name="recordNoteCrewWhyTaskFailed">tác vụ đã không thành công trước đó</string>
     <string name="recordNoteCrewWhyTaskGone">tác vụ không còn nữa</string>
+    <string name="recordNoteHighRiskReviewStarted">rủi ro cao nên ứng dụng đã bắt đầu rà soát %2$s của phiên bản %1$s trước khi nhờ bạn hợp nhất</string>
+    <string name="recordNoteHighRiskReviewUndone">rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">bạn đã trả lại quyền điều khiển trình duyệt của nó</string>
     <string name="recordNoteHostBrowserControlTaken">bạn đã tiếp quản trình duyệt của nó</string>
     <string name="recordNoteHostBrowserDownloaded">trình duyệt của nó đã tải %1$s xuống từ %2$s</string>
@@ -6585,7 +6587,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Hãy mở một trang trình duyệt mà bạn đang điều khiển trước</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Hãy mở một trình duyệt có thể tiếp quản điều khiển trước</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Hãy mở một thẻ bên cạnh trang trình duyệt trước</string>
-    <string name="refuseShowACardWithAModelMenu">Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước</string>
+    <string name="refuseShowACardWithAModelMenu">Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước</string>
     <string name="refuseShowAStartedTaskThatCanMove">Hãy mở một tác vụ đã khởi chạy có thể di chuyển sang máy tính khác trước</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước</string>
     <string name="refuseShowAStartedTasksRecordFirst">Hãy mở hồ sơ của một tác vụ đã khởi chạy trước</string>

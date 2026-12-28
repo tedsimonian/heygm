@@ -420,6 +420,8 @@
   "recordNoteCrewWhyTaskCancelled": "先にタスクがキャンセルされたため",
   "recordNoteCrewWhyTaskFailed": "先にタスクが失敗したため",
   "recordNoteCrewWhyTaskGone": "タスクがなくなったため",
+  "recordNoteHighRiskReviewStarted": "リスクが高いため、マージをお願いする前にアプリがバージョン {at} のレビュー {key} を開始しました",
+  "recordNoteHighRiskReviewUndone": "リスクが高い変更ですが、アプリはレビューを開始できませんでした: {reason}",
   "recordNoteHostBrowserControlReturned": "あなたがタスクのブラウザーの操作を返しました",
   "recordNoteHostBrowserControlTaken": "あなたがタスクのブラウザーの操作を引き継ぎました",
   "recordNoteHostBrowserDownloaded": "タスクのブラウザーが {site} から {file} をダウンロードしました",

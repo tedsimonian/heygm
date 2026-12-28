@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "ليس الآن",
   "mergeButtonOnceApproved": "الدمج بعد الموافقة",
   "mergeButtonPullRequest": "دمج طلب السحب",
-  "mergeButtonReviewCarefully": "مراجعة متأنية",
+  "mergeButtonReviewCarefully": "المراجعة أولًا",
   "mergeButtonSendForReview": "الإرسال للمراجعة",
   "mergeButtonSkippingRules": "دمج مع تخطي القواعد",
   "mergeButtonWhenChecksPass": "الدمج عند نجاح الفحوصات",

@@ -4078,7 +4078,7 @@
     <string name="mergeButtonNotNow">Nicht jetzt</string>
     <string name="mergeButtonOnceApproved">Zusammenführen, sobald genehmigt</string>
     <string name="mergeButtonPullRequest">Pull Request zusammenführen</string>
-    <string name="mergeButtonReviewCarefully">Sorgfältig prüfen</string>
+    <string name="mergeButtonReviewCarefully">Zuerst prüfen</string>
     <string name="mergeButtonSendForReview">Zum Review senden</string>
     <string name="mergeButtonSkippingRules">Zusammenführen, Regeln überspringen</string>
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
@@ -6360,6 +6360,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">die Aufgabe wurde vorher abgebrochen</string>
     <string name="recordNoteCrewWhyTaskFailed">die Aufgabe ist vorher fehlgeschlagen</string>
     <string name="recordNoteCrewWhyTaskGone">die Aufgabe gibt es nicht mehr</string>
+    <string name="recordNoteHighRiskReviewStarted">hohes Risiko, daher hat die App Review %2$s von Version %1$s gestartet, bevor sie Sie um das Zusammenführen bittet</string>
+    <string name="recordNoteHighRiskReviewUndone">hohes Risiko, aber die App konnte das Review nicht starten: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">du hast die Kontrolle über ihren Browser zurückgegeben</string>
     <string name="recordNoteHostBrowserControlTaken">du hast die Kontrolle über ihren Browser übernommen</string>
     <string name="recordNoteHostBrowserDownloaded">ihr Browser hat %1$s von %2$s heruntergeladen</string>
@@ -6813,7 +6815,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Zeig zuerst eine Browserseite, die du steuerst</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Zeig zuerst einen Browser, den du übernehmen kannst</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Zeig zuerst eine Karte neben einer Browserseite</string>
-    <string name="refuseShowACardWithAModelMenu">Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte</string>
+    <string name="refuseShowACardWithAModelMenu">Zeigen Sie zuerst Kritik auf einer Plankarte oder Zuerst prüfen auf einer Merge-Karte</string>
     <string name="refuseShowAStartedTaskThatCanMove">Zeig zuerst eine gestartete Aufgabe, die auf einen anderen Computer wechseln kann</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann</string>
     <string name="refuseShowAStartedTasksRecordFirst">Zeig zuerst das Protokoll einer gestarteten Aufgabe</string>

@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "나중에",
   "mergeButtonOnceApproved": "승인되면 병합",
   "mergeButtonPullRequest": "끌어오기 요청 병합",
-  "mergeButtonReviewCarefully": "신중하게 검토",
+  "mergeButtonReviewCarefully": "먼저 검토",
   "mergeButtonSendForReview": "검토 요청 보내기",
   "mergeButtonSkippingRules": "규칙을 건너뛰고 병합",
   "mergeButtonWhenChecksPass": "검사를 통과하면 병합",

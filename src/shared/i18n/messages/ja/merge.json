@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "今はしない",
   "mergeButtonOnceApproved": "承認されたらマージ",
   "mergeButtonPullRequest": "プルリクエストをマージ",
-  "mergeButtonReviewCarefully": "慎重にレビュー",
+  "mergeButtonReviewCarefully": "先にレビュー",
   "mergeButtonSendForReview": "レビューに送る",
   "mergeButtonSkippingRules": "ルールをスキップしてマージ",
   "mergeButtonWhenChecksPass": "チェックに合格したらマージ",

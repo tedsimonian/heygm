@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Не сейчас",
   "mergeButtonOnceApproved": "Слить после одобрения",
   "mergeButtonPullRequest": "Слить пул-реквест",
-  "mergeButtonReviewCarefully": "Провести тщательное ревью",
+  "mergeButtonReviewCarefully": "Сначала ревью",
   "mergeButtonSendForReview": "Отправить на ревью",
   "mergeButtonSkippingRules": "Слить в обход правил",
   "mergeButtonWhenChecksPass": "Слить, когда проверки пройдут",

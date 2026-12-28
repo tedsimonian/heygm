@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "high-risk-review",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A second AI checks high-risk changes before you add them",
+      "body": "When a finished change is rated high on any risk, another AI now reads it first, and you are asked to merge only after it passes. This also covers games kept only on your computer. To skip it, set that task's rigor to Default or Quick.",
+      "noPicture": "The merge card looks the same; it arrives after the review.",
+      "docsSite": [
+        "tasks-and-crewmates"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "review-first-button-local",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Review first, also for games on your computer",
+      "body": "The Review carefully button is now called Review first. It also shows on changes that merge on your computer when a risk is rated medium or higher.",
+      "noPicture": "The same button with a new name.",
+      "docsSite": [
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

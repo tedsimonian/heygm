@@ -7,7 +7,7 @@
   "mergeButtonNotNow": "Nie teraz",
   "mergeButtonOnceApproved": "Scal po zatwierdzeniu",
   "mergeButtonPullRequest": "Scal pull request",
-  "mergeButtonReviewCarefully": "Zrecenzuj starannie",
+  "mergeButtonReviewCarefully": "Najpierw zrecenzuj",
   "mergeButtonSendForReview": "Wyślij do recenzji",
   "mergeButtonSkippingRules": "Scal z pominięciem reguł",
   "mergeButtonWhenChecksPass": "Scal, gdy kontrole będą zaliczone",

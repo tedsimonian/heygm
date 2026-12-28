@@ -4330,7 +4330,7 @@
     <string name="mergeButtonNotNow">Не сейчас</string>
     <string name="mergeButtonOnceApproved">Слить после одобрения</string>
     <string name="mergeButtonPullRequest">Слить пул-реквест</string>
-    <string name="mergeButtonReviewCarefully">Провести тщательное ревью</string>
+    <string name="mergeButtonReviewCarefully">Сначала ревью</string>
     <string name="mergeButtonSendForReview">Отправить на ревью</string>
     <string name="mergeButtonSkippingRules">Слить в обход правил</string>
     <string name="mergeButtonWhenChecksPass">Слить, когда проверки пройдут</string>
@@ -6776,6 +6776,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">задача была отменена раньше</string>
     <string name="recordNoteCrewWhyTaskFailed">задача раньше завершилась сбоем</string>
     <string name="recordNoteCrewWhyTaskGone">задачи больше нет</string>
+    <string name="recordNoteHighRiskReviewStarted">высокий риск, поэтому приложение начало ревью %2$s версии %1$s, прежде чем просить вас о слиянии</string>
+    <string name="recordNoteHighRiskReviewUndone">высокий риск, но приложение не смогло начать ревью: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">вы вернули управление его браузером</string>
     <string name="recordNoteHostBrowserControlTaken">вы взяли на себя управление его браузером</string>
     <string name="recordNoteHostBrowserDownloaded">его браузер скачал %1$s с сайта %2$s</string>
@@ -7269,7 +7271,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Сначала покажите страницу браузера, которой вы управляете</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Сначала покажите браузер, которым можно управлять</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Сначала покажите карточку рядом со страницей браузера</string>
-    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния</string>
+    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния</string>
     <string name="refuseShowAStartedTaskThatCanMove">Сначала покажите запущенную задачу, которую можно перенести на другой компьютер</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Сначала покажите сведения запущенной задачи, которая может сменить модель</string>
     <string name="refuseShowAStartedTasksRecordFirst">Сначала покажите журнал запущенной задачи</string>

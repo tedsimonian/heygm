@@ -5738,6 +5738,8 @@ object PhoneMessages {
     fun `recordNoteCrewWhyTaskCancelled`(): String = PhoneWords.format("recordNoteCrewWhyTaskCancelled", listOf())
     fun `recordNoteCrewWhyTaskFailed`(): String = PhoneWords.format("recordNoteCrewWhyTaskFailed", listOf())
     fun `recordNoteCrewWhyTaskGone`(): String = PhoneWords.format("recordNoteCrewWhyTaskGone", listOf())
+    fun `recordNoteHighRiskReviewStarted`(`at`: String, `key`: String): String = PhoneWords.format("recordNoteHighRiskReviewStarted", listOf(`at`, `key`))
+    fun `recordNoteHighRiskReviewUndone`(`reason`: String): String = PhoneWords.format("recordNoteHighRiskReviewUndone", listOf(`reason`))
     fun `recordNoteHostBrowserControlReturned`(): String = PhoneWords.format("recordNoteHostBrowserControlReturned", listOf())
     fun `recordNoteHostBrowserControlTaken`(): String = PhoneWords.format("recordNoteHostBrowserControlTaken", listOf())
     fun `recordNoteHostBrowserDownloaded`(`file`: String, `site`: String): String = PhoneWords.format("recordNoteHostBrowserDownloaded", listOf(`file`, `site`))

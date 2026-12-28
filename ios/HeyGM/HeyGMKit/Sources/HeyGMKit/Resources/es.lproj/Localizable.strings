@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "Ahora no";
 "mergeButtonOnceApproved" = "Fusionar cuando se apruebe";
 "mergeButtonPullRequest" = "Fusionar la solicitud de incorporación de cambios";
-"mergeButtonReviewCarefully" = "Revisar con cuidado";
+"mergeButtonReviewCarefully" = "Revisar primero";
 "mergeButtonSendForReview" = "Enviar a revisión";
 "mergeButtonSkippingRules" = "Fusionar omitiendo las reglas";
 "mergeButtonWhenChecksPass" = "Fusionar cuando se superen las comprobaciones";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "la tarea se canceló antes";
 "recordNoteCrewWhyTaskFailed" = "la tarea falló antes";
 "recordNoteCrewWhyTaskGone" = "la tarea ya no existe";
+"recordNoteHighRiskReviewStarted" = "riesgo alto, así que la app inició la revisión %2$@ de la versión %1$@ antes de pedirte que fusiones";
+"recordNoteHighRiskReviewUndone" = "riesgo alto, pero la app no pudo iniciar su revisión: %1$@";
 "recordNoteHostBrowserControlReturned" = "devolviste el control de su navegador";
 "recordNoteHostBrowserControlTaken" = "tomaste el control de su navegador";
 "recordNoteHostBrowserDownloaded" = "su navegador descargó %1$@ de %2$@";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Primero muestra una página del navegador que controles";
 "refuseShowABrowserWithControlAvailableFirst" = "Primero muestra un navegador con el control disponible";
 "refuseShowACardBesideABrowserPageFirst" = "Primero muestra una tarjeta junto a una página del navegador";
-"refuseShowACardWithAModelMenu" = "Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión";
+"refuseShowACardWithAModelMenu" = "Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión";
 "refuseShowAStartedTaskThatCanMove" = "Primero muestra una tarea iniciada que pueda pasar a otra computadora";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo";
 "refuseShowAStartedTasksRecordFirst" = "Primero muestra el registro de una tarea iniciada";

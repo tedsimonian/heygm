@@ -102,7 +102,13 @@ Completed captain-requested work gets an outcome card before the final report.
 Without a change of the task's own to put in, it is a factual note naming what happened and how it was verified, with no settle action; the first mate can then close or continue the task.
 Answer tasks already deliver their card, and internal reviews and hand-off steps deliver their report; a personal-workspace build ends with the factual note like any other work with nothing to merge (INF-1677).
 Every merge of a pull request or branch is asked on one card, the merge card (INF-2744): the crewmate declares one action carrying the `merge` effect, with `after: close` or `after: continue`, and a `review` for any pull request but its current change.
-The host writes that card's buttons (captain lock 3, `CrewmateCards.withCompletionActions`): the merge labelled for the task's posture; the discard (`danger`, `settle discard`) beside it only when the merge closes the task and drops its own working copy; Not now beside any other merge; and Review carefully below Careful.
+The host writes that card's buttons (captain lock 3,
+`CrewmateCards.withCompletionActions`):
+the merge labelled for the task's posture;
+the discard (`danger`,
+`settle discard`) beside it only when the merge closes the task and drops its own working copy;
+Not now beside any other merge;
+and Review first below Careful.
 With autonomy on, the app authorizes the merge from the card as it goes up and the card shows the merging line instead of buttons, unless the crewmate declared `asksFirst`, a standing direction's reason for the captain to decide (`docs/forge.md`, "A requested merge").
 Every merge card's strip ends with the host's line on whether its click closes the task: "Merging closes this task" for `after: close`, "The task continues after this merge" for `after: continue` (`withMergeClosesLine`, INF-2490).
 The stage says the first, the usual end, when the merge button is rested on, and draws the second before the card's buttons ("The host's settle facts" below).
@@ -439,7 +445,12 @@ A refused card is never shown, and the refusal text names the fix:
 
 - a typed fact: a body that arrived entity-escaped (`&lt;p&gt;` where `<p>` was meant, with no real element in it) is refused as exactly that, asking for raw tags - the Sep 15 Claude crewmates sent such bodies and were told about sentence counts four times running;
 - a product fact (D-9): a card with actions is a decision: it gives 2 or 3 actions (`CARD_MECHANICS`) and has exactly one `default`.
-  The count reads the card the captain gets, so a crewmate's merge card counts the host's merge and discard pair (never the host's Review carefully beside them, `docs/delivery-rigor.md`), and the host's signed-in site on a request card is added after the lint (`docs/task-browser.md`, "Signed-in sites"), because the crewmate never learns that a site is listed.
+  The count reads the card the captain gets,
+  so a crewmate's merge card counts the host's merge and discard pair (never the host's Review first beside them,
+  `docs/delivery-rigor.md`),
+  and the host's signed-in site on a request card is added after the lint (`docs/task-browser.md`,
+  "Signed-in sites"),
+  because the crewmate never learns that a site is listed.
   The refusal names the rule, the actions it counted and the fix: one action needs the other choice beside it, or a note with no actions when nothing is asked; four or more keep the two or three that matter.
 - consent: a decision, a preview included, asks a `required` radio, checkbox or select question unpicked (contract 4.56): one that arrives `checked` or `selected` is refused, with the question's name and the fix - leave it unpicked and mark the recommendation `data-inf-recommended` ("Questions in the body" below);
 - consent: a decision, a preview included, marks an option on every radio or select question the captain may skip (INF-4425): one that is not `required`, arrives unanswered and marks no option `data-inf-recommended` is refused, with the question's name and both fixes - mark the option a skip should send, or add `required` ("Questions in the body" below);
@@ -1158,7 +1169,7 @@ The form carries the two closed facts the host needs, and the bridge reads them 
   A plan card that builds work without declaring parts still writes that list itself, as an optional checkbox question, even for a lone piece.
   A plan of one part or one piece offers careful review as a plan of more does (the captain on INF-9056: "one part still needs to offer that option, cuz otherwise how would i ask for a careful build?").
   The ticks are optional, so an untouched list reads `as proposed`; the first mate files each ticked part at Careful and each unticked one at the project's default (the handoff text in `src/core/prompts/cardContract.ts`).
-  Review carefully stays on merge cards.
+  Review first stays on merge cards.
 - **`required` marks a question the captain must answer.**
   An answer is there when the control is non-empty, or when the question is not `required`.
 - **A question the captain may skip sends its marked option** (INF-4425, INF-4422 direction A).
@@ -1709,7 +1720,14 @@ The marks above compare revisions of one card lifecycle; this compares merge car
 - **What the app keeps.**
   When the window reports a version seen and that version is a merge offer of the task's own change (`TaskDelivery.completionOffers`), the task keeps `TaskDelivery.seenMerge`: the card, the offer, when it was seen, the version and story revision it offered, and the lines the strip showed (`changeLines`, only while read at that version).
   Both sighting reports keep it, today's report of the drawn update (`CardService.seenUpdate`) and the older report of the offer (`CardService.seen`), through one writer (`CardService.keepSeenMerge`), so neither report can leave it out.
-  The captain's own click on that card keeps it too, even with no sighting before it, and replaces a sighting of the same version: the merge as `approved`, any other button, such as Not now or Review carefully, as `chose` with its label, and the click's time (`SeenMerge.act`).
+  The captain's own click on that card keeps it too,
+  even with no sighting before it,
+  and replaces a sighting of the same version:
+  the merge as `approved`,
+  any other button,
+  such as Not now or Review first,
+  as `chose` with its label,
+  and the click's time (`SeenMerge.act`).
   It is its own record because the completion offers keep only the newest few.
 - **What the crewmate is told.**
   A merge card of the task's own change at another version or story revision than the one seen hands its crewmate the facts in the `emit_card` answer: what the captain last did on the earlier card and when, its version, story revision and lines, and this card's (`sinceSeenNotice`, `src/core/orchestrator/sinceSeen.ts`).

@@ -452,6 +452,8 @@
   "recordNoteCrewWhyTaskCancelled": "la tâche a été annulée entre-temps",
   "recordNoteCrewWhyTaskFailed": "la tâche a échoué entre-temps",
   "recordNoteCrewWhyTaskGone": "la tâche n’existe plus",
+  "recordNoteHighRiskReviewStarted": "risque élevé : l’application a lancé la revue {key} de la version {at} avant de vous demander de fusionner",
+  "recordNoteHighRiskReviewUndone": "risque élevé, mais l’application n’a pas pu lancer sa revue : {reason}",
   "recordNoteHostBrowserControlReturned": "vous avez rendu le contrôle de son navigateur",
   "recordNoteHostBrowserControlTaken": "vous avez pris le contrôle de son navigateur",
   "recordNoteHostBrowserDownloaded": "son navigateur a téléchargé {file} depuis {site}",

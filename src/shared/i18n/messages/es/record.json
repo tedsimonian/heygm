@@ -452,6 +452,8 @@
   "recordNoteCrewWhyTaskCancelled": "la tarea se canceló antes",
   "recordNoteCrewWhyTaskFailed": "la tarea falló antes",
   "recordNoteCrewWhyTaskGone": "la tarea ya no existe",
+  "recordNoteHighRiskReviewStarted": "riesgo alto, así que la app inició la revisión {key} de la versión {at} antes de pedirte que fusiones",
+  "recordNoteHighRiskReviewUndone": "riesgo alto, pero la app no pudo iniciar su revisión: {reason}",
   "recordNoteHostBrowserControlReturned": "devolviste el control de su navegador",
   "recordNoteHostBrowserControlTaken": "tomaste el control de su navegador",
   "recordNoteHostBrowserDownloaded": "su navegador descargó {file} de {site}",

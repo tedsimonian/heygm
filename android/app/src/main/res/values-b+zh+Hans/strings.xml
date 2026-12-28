@@ -3952,7 +3952,7 @@
     <string name="mergeButtonNotNow">暂不</string>
     <string name="mergeButtonOnceApproved">批准后合并</string>
     <string name="mergeButtonPullRequest">合并拉取请求</string>
-    <string name="mergeButtonReviewCarefully">仔细审查</string>
+    <string name="mergeButtonReviewCarefully">先审查</string>
     <string name="mergeButtonSendForReview">送去审查</string>
     <string name="mergeButtonSkippingRules">跳过规则合并</string>
     <string name="mergeButtonWhenChecksPass">检查通过后合并</string>
@@ -6152,6 +6152,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">任务先被取消了</string>
     <string name="recordNoteCrewWhyTaskFailed">任务先失败了</string>
     <string name="recordNoteCrewWhyTaskGone">任务已不存在</string>
+    <string name="recordNoteHighRiskReviewStarted">风险较高，因此应用在请你合并前先启动了对版本 %1$s 的审查 %2$s</string>
+    <string name="recordNoteHighRiskReviewUndone">风险较高，但应用无法启动审查：%1$s</string>
     <string name="recordNoteHostBrowserControlReturned">你交还了它浏览器的控制</string>
     <string name="recordNoteHostBrowserControlTaken">你接管了它浏览器的控制</string>
     <string name="recordNoteHostBrowserDownloaded">它的浏览器从 %2$s 下载了 %1$s</string>
@@ -6585,7 +6587,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">请先显示你正在控制的浏览器页面</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">请先显示一个可以接管控制的浏览器</string>
     <string name="refuseShowACardBesideABrowserPageFirst">请先在浏览器页面旁显示一张卡片</string>
-    <string name="refuseShowACardWithAModelMenu">请先显示计划卡片的评审或合并卡片的仔细审查</string>
+    <string name="refuseShowACardWithAModelMenu">请先显示计划卡片的评审或合并卡片的先审查</string>
     <string name="refuseShowAStartedTaskThatCanMove">请先显示一个已开始且可以移到另一台电脑的任务</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">请先显示一个已开始且可以切换模型的任务的信息</string>
     <string name="refuseShowAStartedTasksRecordFirst">请先显示一个已开始任务的记录</string>

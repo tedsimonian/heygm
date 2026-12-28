@@ -3571,7 +3571,7 @@
 "mergeButtonNotNow" = "Teď ne";
 "mergeButtonOnceApproved" = "Sloučit po schválení";
 "mergeButtonPullRequest" = "Sloučit pull request";
-"mergeButtonReviewCarefully" = "Pečlivě posoudit";
+"mergeButtonReviewCarefully" = "Nejdřív zkontrolovat";
 "mergeButtonSendForReview" = "Odeslat k posouzení";
 "mergeButtonSkippingRules" = "Sloučit s obejitím pravidel";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
@@ -5525,6 +5525,8 @@
 "recordNoteCrewWhyTaskCancelled" = "úkol byl nejdřív zrušen";
 "recordNoteCrewWhyTaskFailed" = "úkol nejdřív selhal";
 "recordNoteCrewWhyTaskGone" = "úkol už neexistuje";
+"recordNoteHighRiskReviewStarted" = "změna má vysoké riziko, proto aplikace spustila kontrolu %2$@ verze %1$@, než vás požádá o sloučení";
+"recordNoteHighRiskReviewUndone" = "změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: %1$@";
 "recordNoteHostBrowserControlReturned" = "ovládání jeho prohlížeče bylo vámi vráceno";
 "recordNoteHostBrowserControlTaken" = "ovládání jeho prohlížeče bylo vámi převzato";
 "recordNoteHostBrowserDownloaded" = "jeho prohlížeč stáhl %1$@ z webu %2$@";
@@ -5898,7 +5900,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Nejdřív zobrazte stránku prohlížeče, kterou ovládáte";
 "refuseShowABrowserWithControlAvailableFirst" = "Nejdřív zobrazte prohlížeč, jehož ovládání lze převzít";
 "refuseShowACardBesideABrowserPageFirst" = "Nejdřív zobrazte kartu vedle stránky prohlížeče";
-"refuseShowACardWithAModelMenu" = "Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení";
+"refuseShowACardWithAModelMenu" = "Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení";
 "refuseShowAStartedTaskThatCanMove" = "Nejdřív zobrazte spuštěný úkol, který se může přesunout na jiný počítač";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Nejdřív zobrazte záložku Info spuštěného úkolu, který může přepnout model";
 "refuseShowAStartedTasksRecordFirst" = "Nejdřív zobrazte záznam spuštěného úkolu";

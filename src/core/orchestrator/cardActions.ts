@@ -147,7 +147,7 @@ export { forgeHostOfSignIn } from "./cardForgeSignIns";
 
 export class CardActions {
   readonly merges: MergeCardActions;
-  /** The model menu on Critique and Review carefully (docs/delivery-rigor.md, "Choosing the model that reviews"). */
+  /** The model menu on Critique and Review first (docs/delivery-rigor.md, "Choosing the model that reviews"). */
   readonly reviewModels: ReviewModelMenu;
   private readonly decisions: CardDecisionActions;
   private readonly browsers: CardBrowserClicks;
@@ -957,7 +957,7 @@ export class CardActions {
         this.carriedOut(card, carried, decisionTaskId);
       } else if (kept || written) this.carriedOut(card, choice, decisionTaskId);
     };
-    // Review carefully (INF-562): the captain's care lands on the record
+    // Review first (INF-562): the captain's care lands on the record
     // first, so its notice waits on the crewmate's lane ahead of the choice
     // that starts it below, the way any choice on its card does.
     if (
