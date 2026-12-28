@@ -277,7 +277,7 @@ describe("a task that runs on a computer that runs work", () => {
     model([{ text: "Ready to prepare." }]);
     await at.start("t-story", "Prepare the inspected change story.", repo.id);
     await expect.poll(() => home.tasks.get("t-story")?.activity).toBe("idle");
-    const source = readFileSync("release-notes/pictures/action-reply-line-dark.webp");
+    const source = readFileSync("tests/fixtures/pictures/action-reply-line-dark.webp");
     const evidence = at.folders("t-story").evidence;
     mkdirSync(evidence, { recursive: true });
     const picture = join(evidence, "reply.webp");

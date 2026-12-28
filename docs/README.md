@@ -187,7 +187,6 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `mac-installation.md`: installing and updating HeyGM on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.
-- `windows-feasibility.md`: observations from the Windows feasibility work.
 - `linux-packages.md`: Linux packages, their recipes and clean-system checks, and the disposable WSL 2 computer a check can request, on GitHub or on a PC of your own.
 - `docs-site.md`: the public docs site, how it is built, checked and published.
 - `google-verification.md`: how Google's data moves through the app, and what it does against a message written to mislead an agent.
