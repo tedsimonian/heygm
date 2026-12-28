@@ -2,6 +2,16 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.2 (2026-12-28)
+
+### New
+
+- **Try a change before you save it**: An editor can now show what a change does before it goes into your game. Press one button, such as “Defeat Ash Knight”, and see what drops. Bars beside it compare your game now with your change: how often the best weapon drops, how many cards a fight takes, how long a lap is. It uses your game’s own rule, made for your game by your GM, and changes nothing until you press Save. Editors now also work for a small web game you open by double-clicking.
+
+### Better
+
+- **HeyGM looks the same on Mac, Windows and Linux**: The Mac window now has the same bar, buttons, background and settings as Windows and Linux. Arrows and key pictures are drawn in the same shape on every computer. The Mac settings Window wash and Show in dock are gone.
+
 ## 0.2.0-beta.1 (2026-12-28)
 
 ### New
