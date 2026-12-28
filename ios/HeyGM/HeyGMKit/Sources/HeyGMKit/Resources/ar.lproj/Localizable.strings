@@ -10277,9 +10277,9 @@
 "storyKeepWhyExample" = "تحتفظ بعبارة «مات الملك.» ثم يكتب مساعد لاحقًا «يرحب بك الملك عند البوابة.»";
 "storyKeepWhyThen" = "يعرض لك «البحث عن تناقضات» العبارتين، وأنت تختار. ويقرأ المساعدون هذه العبارات أيضًا قبل أن يبدؤوا.";
 "storyKeepWords" = "شيء يجب أن يبقى صحيحًا";
-"storyKeyHasPage" = "خط: له صفحة";
+"storyKeyHasPage" = "نقاط: له صفحة";
 "storyKeyNoPage" = "شرطات: لا صفحة له بعد";
-"storyKeyTypo" = "نقاط: ربما خطأ إملائي";
+"storyKeyTypo" = "خطان: ربما خطأ إملائي";
 "storyKindCast" = "أشخاص تبتكرهم اللعبة";
 "storyKindCharacter" = "شخصية";
 "storyKindGroup" = "جماعة";

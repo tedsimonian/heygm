@@ -10277,9 +10277,9 @@
 "storyKeepWhyExample" = "你保留了「國王已經死了。」後來幫手寫道：「國王在門口迎接你。」";
 "storyKeepWhyThen" = "「找出矛盾」會把兩邊都給你看，由你選擇。幫手開始之前也會讀這些內容。";
 "storyKeepWords" = "必須保持不變的內容";
-"storyKeyHasPage" = "實線：有頁面";
+"storyKeyHasPage" = "點線：有頁面";
 "storyKeyNoPage" = "虛線：還沒有頁面";
-"storyKeyTypo" = "點線：可能是錯字";
+"storyKeyTypo" = "雙線：可能是錯字";
 "storyKindCast" = "隨機人物";
 "storyKindCharacter" = "角色";
 "storyKindGroup" = "團體";

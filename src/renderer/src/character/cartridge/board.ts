@@ -1,4 +1,3 @@
-import { WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { Layer } from "../crew/crewCanvas";
 import { type PictureName, picture, ready } from "./art";
 import { lean, see, UNIT } from "./camera";
@@ -13,6 +12,8 @@ import { awayOf, drawCircuit } from "./wires";
 
 /** Scene px of a part's picture, all rendered at 2.5 px for each (./art/README.md). */
 const PART_PX = 2.5;
+/** The table's own slot boxes are this many times as wide as their picture, another computer's are not. */
+const BOX_WIDE = 1.3;
 const CORNER = 0.45;
 /** How thick the board is, px under its front edge. */
 const RIM = 13;
@@ -29,14 +30,6 @@ const PEER: Readonly<Record<Lamps, Colors>> = {
 };
 const COPPER = { rest: "#8d6b45", work: "#f0bd8b" } as const;
 const PRINT = { rest: "#77707a", work: "#c7ada4" } as const;
-
-/** The families' colors, printed soft so the lamps and the cartridges stay the bright things. */
-export const FAMILY: Readonly<Record<WorkFamily, string>> = {
-  design: "#f0a860",
-  sound: "#86a9ec",
-  art: "#ee9aa8",
-  build: "#6fcfa8",
-};
 
 /** A board with round corners, from its four sides in world units. */
 function outline(left: number, right: number, back: number, front: number, round: number): Path2D {
@@ -114,7 +107,7 @@ function lay(
   name: PictureName,
   x: number,
   y: number,
-  { flip = false, dark = 0 } = {},
+  { wide = 1, dark = 0 } = {},
 ) {
   const { image } = picture(name);
   if (!ready(image)) return;
@@ -123,7 +116,7 @@ function lay(
   const width = image.naturalWidth / PART_PX;
   const height = image.naturalHeight / PART_PX;
   ctx.save();
-  ctx.transform(flip ? -size : size, 0, lean(x, y) * size, size, seen.x, seen.y);
+  ctx.transform(size * wide, 0, lean(x, y) * size, size, seen.x, seen.y);
   ctx.drawImage(dimmed(image, dark), -width / 2, -height / 2, width, height);
   ctx.restore();
 }
@@ -152,21 +145,6 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
       ctx.fill();
       ctx.stroke();
     }
-  ctx.globalAlpha = 1;
-
-  // A family's areas share a faint tint and a printed line round them.
-  for (const family of WORK_FAMILIES) {
-    const color = FAMILY[family];
-    const [left = 0, right = 0, far = 0, near = 0] = plan.get(`family:${family}`) ?? [];
-    const field = outline(left + 0.06, right - 0.06, far, near, 0.22);
-    ctx.fillStyle = color;
-    ctx.globalAlpha = lamps === "work" ? 0.1 : 0.06;
-    ctx.fill(field);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.globalAlpha = lamps === "work" ? 0.75 : 0.5;
-    ctx.stroke(field);
-  }
   ctx.globalAlpha = 1;
 
   const boxes = partsOf(plan, "slots:").filter(([part]) => !part.startsWith("slots:@"));
@@ -229,9 +207,10 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   ctx.fillRect(-1, -1, 2, 2);
   ctx.restore();
 
-  for (const [part, [x = 0, y = 0]] of [...partsOf(plan, "tray:"), ...boxes]) {
+  for (const [part, [x = 0, y = 0]] of [...partsOf(plan, "tray"), ...boxes]) {
     ctx.globalAlpha = fade.get(part) ?? 1;
-    lay(ctx, `${part.startsWith("tray:") ? "tray" : "slots"}-${lamps}`, x, y);
+    if (part === "tray") lay(ctx, `tray-${lamps}`, x, y);
+    else lay(ctx, `slots-${lamps}`, x, y, { wide: BOX_WIDE });
   }
   ctx.globalAlpha = 1;
 }

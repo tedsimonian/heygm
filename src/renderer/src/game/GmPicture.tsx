@@ -20,7 +20,7 @@ export function GmPicture({ face, small = false }: { face: GmFace; small?: boole
       el.width = Math.round(width * scale);
       el.height = Math.round((width / CONSOLE_SHAPE) * scale);
       context.setTransform(scale, 0, 0, scale, 0, 0);
-      drawConsole(context, image, width, { face, t: 0, look: 0, stars: 0, still: true });
+      drawConsole(context, image, width, { face, t: 0, look: 0, still: true });
     };
     draw();
     const sizes = new ResizeObserver(draw);

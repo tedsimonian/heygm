@@ -843,11 +843,10 @@ export class TaskEventStore {
   }
 
   latestOfKind(taskId: string, kind: TaskEventKind): TaskEvent | undefined {
-    const row = this.db
-      .prepare(
-        "SELECT * FROM task_events WHERE task_id = ? AND kind = ? ORDER BY at DESC, id DESC LIMIT 1",
-      )
-      .get(taskId, kind) as Row | undefined;
+    const row = prepared(
+      this.db,
+      "SELECT * FROM task_events WHERE task_id = ? AND kind = ? ORDER BY at DESC, id DESC LIMIT 1",
+    ).get(taskId, kind) as Row | undefined;
     return row ? fromRow(row) : undefined;
   }
 

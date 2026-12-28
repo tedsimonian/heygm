@@ -3,14 +3,16 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { emoteMark } from "../../src/core/orchestrator/emoteMarks";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import type { CardAnswer } from "../../src/shared/cards";
 import { wordName, wordText } from "../../src/shared/heygmWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody, cardBodySelector } from "./frames";
-import { askFirstmate, mateBubble } from "./lastTurn";
+import { askFirstmate, conversation, mateBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, settled } from "./layout";
 import type { Scenario } from "./mockProvider";
+import { readSavedData } from "./savedData";
 import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
@@ -38,8 +40,14 @@ const handsOver: Scenario =
       ? { text: `${REPLY}\n${emoteMark("salute")}` }
       : undefined;
 
-/** One card of the GM's: a word a game has too, and a word in a button, get no line. */
-function seedCard(userDataDir: string): void {
+/** A word a game has too, and a word in a button or a choice, get no line. */
+const HERO_BODY =
+  "<p>The art guy draws in a working copy. Your player earns a skill and a token.</p>" +
+  "<p>The art guy can start now. <button>Ask the coding guy</button> " +
+  '<label><input type="checkbox" name="sound"> Ask the sound guy too</label></p>';
+
+/** One card of the GM's. */
+function seedCard(userDataDir: string, body = HERO_BODY): void {
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "card-fm-hero",
@@ -47,9 +55,7 @@ function seedCard(userDataDir: string): void {
     meta: "firstmate",
     priority: 20,
     title: CARD,
-    body:
-      "<p>The art guy draws in a working copy. Your player earns a skill and a token.</p>" +
-      "<p>The art guy can start now. <button>Ask the coding guy</button></p>",
+    body,
     status: "ready",
     createdAt: Date.now(),
     actions: [{ id: "start", label: "Start", variant: "primary", default: true }],
@@ -134,6 +140,18 @@ for (const theme of ["dark", "light"] as const) {
       await page.keyboard.press("Escape");
       await expect(list).toHaveCount(0);
 
+      // A press on a word in the GM's line opens the conversation, and no word's card.
+      await away();
+      const again = await lineOf(body, "coding guy");
+      await page.mouse.move(again.x, again.y);
+      await page.mouse.click(again.x, again.y);
+      await expect(conversation(page)).toBeVisible();
+      await expect.poll(() => words(conversation(page))).toContain("coding guy");
+      await expect(card).toHaveCount(0);
+      await runFromSearch(app, page, "firstmate.reply");
+      await page.keyboard.press("Escape");
+      await expect(mateBubble(page)).toBeVisible();
+
       // Settings underlines the words a game has too.
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await openSettingsPlace(page, "guides");
@@ -176,3 +194,64 @@ for (const theme of ["dark", "light"] as const) {
     }
   });
 }
+
+/**
+ * The lines share one page script with a card's questions, so a card that has
+ * both still takes every kind of answer (docs/words.md).
+ *
+ * - Promised result: a pick, a ticked box and a dropdown's choice reach the
+ *   window under their own words, from a card whose text has lines.
+ * - Data: one card of the GM's with three questions.
+ * - Completion signal: the answers saved with the card.
+ * - Platform prerequisites: none beyond the hermetic launcher.
+ * - Shared resources: none; its own userData and HOME.
+ */
+test("a card with explained words still sends every answer", async () => {
+  const userDataDir = scratchDir("heygm-words-answers-");
+  seedCard(
+    userDataDir,
+    "<p>The art guy draws in a working copy.</p>" +
+      "<fieldset data-inf-options-only><legend>Look</legend>" +
+      '<label><input type="radio" name="look" value="pixel"> Pixel art</label>' +
+      '<label><input type="radio" name="look" value="ink"> Ink lines</label></fieldset>' +
+      '<label><input type="checkbox" name="sound" value="yes"> Ask the sound guy too</label>' +
+      '<label>Size <select name="size"><option value="">Pick one</option>' +
+      '<option value="small">Small hero</option><option value="big">Big hero</option></select></label>',
+  );
+  const { page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    lists: "new-profile",
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  try {
+    const frame = cardBody(page, CARD);
+    await expect.poll(() => words(frame.locator("body"))).toEqual(["art guy", "working copy"]);
+    for (const choice of ['[name="look"][value="ink"]', '[name="sound"]'])
+      await frame.locator(choice).evaluate((control: HTMLInputElement) => control.click());
+    await frame.locator('select[name="size"]').evaluate((list: HTMLSelectElement) => {
+      list.value = "big";
+      list.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    const answers = () =>
+      readSavedData(
+        userDataDir,
+        (db) =>
+          db.prepare("SELECT answers_json FROM cards WHERE id = 'card-fm-hero'").pluck().get() as
+            | string
+            | null,
+      );
+    await expect.poll(answers).not.toBeNull();
+    const sent = JSON.parse(answers() ?? "[]") as CardAnswer[];
+    expect(sent.map(({ name, labels }) => [name, labels])).toEqual([
+      ["look", ["Ink lines"]],
+      ["sound", ["Ask the sound guy too"]],
+      ["size", ["Big hero"]],
+    ]);
+    expect(errors).toEqual([]);
+  } finally {
+    await close();
+  }
+});

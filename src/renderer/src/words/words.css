@@ -1,6 +1,6 @@
 /* HeyGM's own words and what they mean (docs/words.md). Story's names draw the same line (story.css). */
 ::highlight(inf-word) {
-  text-decoration: underline 1.5px var(--accent);
+  text-decoration: underline dotted 2px var(--accent);
   text-underline-offset: 3px;
 }
 .word-says {
