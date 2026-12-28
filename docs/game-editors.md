@@ -81,7 +81,7 @@ Its choices are read from the game's data each time it is drawn, so a new record
 **Open** beside it goes to that record: here when this editor shows its list, else in the first editor of the game that does.
 Two editors mean the same list when they name the same place in the same file (`sourceOf` in `editor.ts`), so nobody declares which editors belong together.
 **Back to** returns to the record the person came from, and what they changed waits as a draft in each editor.
-A record may be removed while others still point at it: the save goes through, the field says the record is no longer in the game, and the editor names each such link (`linkProblems`).
+A record may be removed while others still point at it: the save goes through, the field says the record is no longer in the game, and the editor names each such link at once, before a save too, with a way to open it (`lostLinks` in `links.ts`).
 
 A `list` holds rows inside a record: effects, loot, waves, a deck, a recipe.
 With `kinds` each row is one of the game's own kinds, with fields of its own; a rule of when, if and then is three such lists.
@@ -118,6 +118,7 @@ A key the part itself draws with, such as a tree's `x`, cannot be removed.
 ## Saving
 
 Nothing reaches the game until the person presses **Save** or Ctrl+S, on any editor.
+Ctrl+S is the app's own command for saving what is open (`viewer.save-picture`), which an open editor hears as an event.
 So one evening of tuning is one write, one entry in the history and one message to a helper, not one for each number.
 Until then the change is a draft on this computer (`src/renderer/src/editors/drafts.ts`): it outlives closing the window, and the list says beside its editor how many changes wait.
 **Discard** goes back to what the game holds, as a step that Undo brings back.
@@ -137,8 +138,9 @@ It refuses an edit that leaves a value of a kind its field cannot be.
 
 Only the changed values are rewritten; the rest of the file keeps its lines and spaces (`src/shared/editors/jsonText.ts`).
 A path stays inside the game: no link, no hidden folder and no `..` is followed.
-A save commits its files alone in a project the app made.
-In a folder the person brought, the files are written and their history is left to them.
+A save commits its files alone, with nothing else that waits, so the next helper starts with them and they never stand in the way of adding a helper's work to the game.
+In a folder the person brought, the commit carries the person's own Git name, and their hooks run.
+While the game is on no branch, as in a rebase, the files are only written.
 
 ## Who hears of a change
 

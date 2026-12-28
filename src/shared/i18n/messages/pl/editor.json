@@ -48,6 +48,8 @@
   "editorKindYesNo": "Tak lub nie",
   "editorLess": "Mniej: {name}",
   "editorLoadFailed": "Nie udało się wczytać edytorów. Spróbuj ponownie.",
+  "editorLost": "{name} nadal używa {gone}, a tego nie ma już w twojej grze.",
+  "editorLostMore": "I jeszcze takich: {count}.",
   "editorMap": "Mapa",
   "editorMapCell": "Wiersz {row}, kolumna {column}: {tile}",
   "editorMapColumnLeft": "Dodaj kolumnę po lewej",

@@ -562,11 +562,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
         (button) => button.click(),
       );
   },
-  "viewer.save-picture": () => {
-    document
-      .querySelector("[data-picture-viewer], [data-file-viewer]")
-      ?.dispatchEvent(new Event(SAVE_PICTURE_EVENT));
-  },
+  // An open editor hears it on the window, once no viewer stands over it.
+  "viewer.save-picture": () =>
+    (document.querySelector("[data-picture-viewer], [data-file-viewer]") ?? window).dispatchEvent(
+      new Event(SAVE_PICTURE_EVENT),
+    ),
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
@@ -907,6 +907,7 @@ function windowFacts(s: ShellState): WindowFacts {
     onCall: anyCallOn(),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
+    editorOpen: document.querySelector("[data-editors-save]") !== null,
     browserPointAt: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserPointAt(id) !== null;

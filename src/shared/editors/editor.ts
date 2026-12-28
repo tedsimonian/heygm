@@ -17,7 +17,7 @@ import {
   insideOf,
   readComponent,
 } from "./parts";
-import { holdsRow, rowKindOf, withPicks } from "./rows";
+import { holdsRow, rowKindOf } from "./rows";
 
 /**
  * An editor (docs/game-editors.md): a screen a helper makes for one system of a
@@ -88,8 +88,6 @@ const WRONG = {
   noRows: (key: string) => `the list ${key} needs fields or kinds`,
   noKind: (field: Field, id: string) =>
     `${field.key} of ${id} has a row of a kind it does not name`,
-  gone: (field: Field, id: string, to: Json) =>
-    `${field.label} of ${id} is ${String(to)}, which is not in ${field.from?.["@path"]}`,
   kind: (field: Field, id: string) => `${field.key} of ${id} is not of the kind ${field.kind}`,
   noJoin: (id: string, to: unknown) => `${id} is joined to ${String(to)}, which is not here`,
   noAxis: (id: string, axis: string) => `${id} has no ${axis}`,
@@ -201,26 +199,11 @@ function valueProblem(field: Field, record: Json, id: string): string | undefine
   return undefined;
 }
 
-/** The links of one record that lead to a record that is gone. */
-function lostLinks(field: Field, record: Json, id: string): string[] {
-  const held = valueAt(record, placeOf(field.key));
-  if (field.kind === "pick")
-    return held === undefined ||
-      held === null ||
-      held === "" ||
-      field.options?.some(({ value }) => String(value) === String(held))
-      ? []
-      : [WRONG.gone(field, id, held)];
-  if (field.kind !== "list" || !Array.isArray(held)) return [];
-  return held.flatMap((row) =>
-    [...(field.fields ?? []), ...(rowKindOf(field, row)?.fields ?? [])].flatMap((inside) =>
-      lostLinks(inside, row, id),
-    ),
-  );
-}
-
 /** The records a part shows with fields: a list's, or the one thing of a Record. */
-const recordsOf = (part: EditorComponent, data: EditorData): { id: string; value: Json }[] => {
+export const recordsOf = (
+  part: EditorComponent,
+  data: EditorData,
+): { id: string; value: Json }[] => {
   if (part.component === "Record") {
     const value = valueAt(data, placeOf(part.value["@path"]));
     return value === undefined ? [] : [{ id: part.id, value }];
@@ -237,21 +220,6 @@ export const listOf = (part: EditorComponent): Bound | undefined =>
 export function sourceOf(editor: Editor, path: string): string {
   const [name = "", ...rest] = placeOf(path);
   return [editor.data[name] ?? "", ...rest].join("#");
-}
-
-/**
- * Links that lead nowhere, such as an item whose set was removed. The person may
- * leave one so, and mend it later: it is said, and never stops a save.
- */
-export function linkProblems(editor: Editor, data: EditorData): string[] {
-  const lost = editor.components.flatMap((part) => {
-    if (!("fields" in part)) return [];
-    const fields = withPicks(part.fields, data);
-    return recordsOf(part, data).flatMap(({ id, value }) =>
-      fields.flatMap((field) => lostLinks(field, value, id)),
-    );
-  });
-  return [...new Set(lost)].slice(0, 40);
 }
 
 /** Whether a part that edits one value can edit this one and leave it the kind it is. */

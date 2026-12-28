@@ -2072,8 +2072,8 @@
     <string name="commandUsageUnitWords">consumo, costo, dólares, estimación</string>
     <string name="commandUsageWrapped">Abrir Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, compartir, imagen, resumen del año, publicar</string>
-    <string name="commandViewerSavePicture">Guardar lo que muestra el visor</string>
-    <string name="commandViewerSavePictureWords">descargar, imagen, foto, archivo, pdf, video, visor</string>
+    <string name="commandViewerSavePicture">Guardar lo que está abierto</string>
+    <string name="commandViewerSavePictureWords">descargar, imagen, foto, archivo, pdf, video, visor, editor</string>
     <string name="commandViewsLeft">Mostrar la vista de la izquierda</string>
     <string name="commandViewsLeftWords">lista, pila, conversación, vista, izquierda</string>
     <string name="commandViewsRight">Mostrar la vista de la derecha</string>
@@ -2807,6 +2807,8 @@
     <string name="editorKindYesNo">Sí o no</string>
     <string name="editorLess">Menos: %1$s</string>
     <string name="editorLoadFailed">No se pudieron cargar los editores. Inténtalo de nuevo.</string>
+    <string name="editorLost">%2$s todavía usa %1$s, que ya no está en tu juego.</string>
+    <string name="editorLostMore">Y %1$s más como este.</string>
     <string name="editorMap">Mapa</string>
     <string name="editorMapCell">Fila %2$s, columna %1$s: %3$s</string>
     <string name="editorMapColumnLeft">Añadir una columna a la izquierda</string>
@@ -2933,6 +2935,7 @@
     <string name="editorsEmptyHow">Tu GM crea uno cuando tu juego tiene algo que vale la pena cambiar a mano. También puedes pedirlo tú.</string>
     <string name="editorsEmptyTitle">Todavía no hay editores</string>
     <string name="editorsHere">Los editores están abiertos</string>
+    <string name="editorsMakingTitle">Tu editor está en camino</string>
     <string name="editorsTitle">Editores</string>
     <string name="feedAddListingMoved">No se pudo agregar «%1$s»: la versión que mostraba su tarjeta ya no aparece en Comunidad.</string>
     <string name="feedAddListingUnread">No se pudo agregar «%1$s»: no se pudo leer la lista de Comunidad. Vuelve a pedirlo.</string>
@@ -7362,7 +7365,7 @@
     <string name="refuseNoMessageToRevert">No hay mensaje que revertir: tiene más de un minuto o ya se revirtió</string>
     <string name="refuseNoOtherCardIsNew">No hay otra tarjeta nueva</string>
     <string name="refuseNoPageToPointAt">No se muestra ninguna página que señalar</string>
-    <string name="refuseNoPictureIsOpen">Abre primero una imagen o un archivo de una tarjeta</string>
+    <string name="refuseNoPictureIsOpen">Abre primero una imagen, un archivo o un editor</string>
     <string name="refuseNoReleaseNotesYet">Aún no hay notas de la versión</string>
     <string name="refuseNoUpdateIsAvailable">No hay ninguna actualización disponible</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Ninguna actualización está guardando trabajo ahora</string>

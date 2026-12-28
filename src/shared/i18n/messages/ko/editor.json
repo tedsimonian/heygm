@@ -48,6 +48,8 @@
   "editorKindYesNo": "예 또는 아니요",
   "editorLess": "줄이기: {name}",
   "editorLoadFailed": "에디터를 불러오지 못했어요. 다시 시도해 주세요.",
+  "editorLost": "{name}에서 아직 {gone}을(를) 쓰는데, 이제 게임에 없어요.",
+  "editorLostMore": "이런 것이 {count}개 더 있어요.",
   "editorMap": "지도",
   "editorMapCell": "{row}행 {column}열: {tile}",
   "editorMapColumnLeft": "왼쪽에 열 추가",

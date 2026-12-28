@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "tokeny, náklady, dolary, odhad";
 "commandUsageWrapped" = "Otevřít Wrapped";
 "commandUsageWrappedWords" = "wrapped, sdílet, obrázek, ohlédnutí za rokem, příspěvek";
-"commandViewerSavePicture" = "Uložit, co zobrazuje prohlížeč";
-"commandViewerSavePictureWords" = "stáhnout, obrázek, fotka, soubor, pdf, video, prohlížeč";
+"commandViewerSavePicture" = "Uložit, co je otevřené";
+"commandViewerSavePictureWords" = "stáhnout, obrázek, fotka, soubor, pdf, video, prohlížeč, editor";
 "commandViewsLeft" = "Přepnout na zobrazení vlevo";
 "commandViewsLeftWords" = "seznam, stoh, konverzace, zobrazení, vlevo";
 "commandViewsRight" = "Přepnout na zobrazení vpravo";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "Ano nebo ne";
 "editorLess" = "Méně: %1$@";
 "editorLoadFailed" = "Editory se nepodařilo načíst. Zkuste to znovu.";
+"editorLost" = "%2$@ stále používá %1$@, což už ve vaší hře není.";
+"editorLostMore" = "A další takové: %1$@.";
 "editorMap" = "Mapa";
 "editorMapCell" = "Řádek %2$@, sloupec %1$@: %3$@";
 "editorMapColumnLeft" = "Přidat sloupec vlevo";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "GM editor vytvoří, když je ve hře něco, co se vyplatí měnit ručně. Můžete o něj také požádat.";
 "editorsEmptyTitle" = "Zatím žádné editory";
 "editorsHere" = "Editory jsou otevřené";
+"editorsMakingTitle" = "Váš editor je na cestě";
 "editorsTitle" = "Editory";
 "feedAddListingMoved" = "„%1$@“ se nepodařilo přidat: verze zobrazená na kartě už v Komunitě není uvedena.";
 "feedAddListingUnread" = "„%1$@“ se nepodařilo přidat: seznam v Komunitě se nepodařilo načíst. Požádejte o přidání znovu.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "Není co vzít zpět: zpráva je starší než minuta, nebo už byla vzata zpět";
 "refuseNoOtherCardIsNew" = "Žádná jiná karta není nová";
 "refuseNoPageToPointAt" = "Není zobrazena žádná stránka, na kterou by šlo ukázat";
-"refuseNoPictureIsOpen" = "Nejdřív otevřete obrázek nebo soubor v kartě";
+"refuseNoPictureIsOpen" = "Nejdřív otevřete obrázek, soubor nebo editor";
 "refuseNoReleaseNotesYet" = "Zatím žádné poznámky k vydání";
 "refuseNoUpdateIsAvailable" = "Není k dispozici žádná aktualizace";
 "refuseNoUpdateIsSavingWorkNow" = "Žádná aktualizace teď neukládá práci";

@@ -1989,8 +1989,8 @@
     <string name="commandUsageUnitWords">Token, Kosten, Dollar, Schätzung</string>
     <string name="commandUsageWrapped">Wrapped öffnen</string>
     <string name="commandUsageWrappedWords">wrapped, teilen, Bild, Jahresrückblick, posten</string>
-    <string name="commandViewerSavePicture">Sichern, was der Betrachter zeigt</string>
-    <string name="commandViewerSavePictureWords">Download, Bild, Foto, Datei, PDF, Video, Betrachter</string>
+    <string name="commandViewerSavePicture">Sichern, was geöffnet ist</string>
+    <string name="commandViewerSavePictureWords">Download, Bild, Foto, Datei, PDF, Video, Betrachter, Editor</string>
     <string name="commandViewsLeft">Die Ansicht links zeigen</string>
     <string name="commandViewsLeftWords">Liste, Stapel, Unterhaltung, Ansicht, links</string>
     <string name="commandViewsRight">Die Ansicht rechts zeigen</string>
@@ -2713,6 +2713,8 @@
     <string name="editorKindYesNo">Ja oder Nein</string>
     <string name="editorLess">Weniger: %1$s</string>
     <string name="editorLoadFailed">Die Editoren konnten nicht geladen werden. Versuch es noch einmal.</string>
+    <string name="editorLost">%2$s benutzt noch %1$s, das nicht mehr in deinem Spiel ist.</string>
+    <string name="editorLostMore">Und noch %1$s davon.</string>
     <string name="editorMap">Karte</string>
     <string name="editorMapCell">Zeile %2$s, Spalte %1$s: %3$s</string>
     <string name="editorMapColumnLeft">Spalte links hinzufügen</string>
@@ -2835,6 +2837,7 @@
     <string name="editorsEmptyHow">Dein GM baut einen, wenn es in deinem Spiel etwas gibt, das sich von Hand zu ändern lohnt. Du kannst auch um einen bitten.</string>
     <string name="editorsEmptyTitle">Noch keine Editoren</string>
     <string name="editorsHere">Die Editoren sind geöffnet</string>
+    <string name="editorsMakingTitle">Dein Editor ist unterwegs</string>
     <string name="editorsTitle">Editoren</string>
     <string name="feedAddListingMoved">„%1$s“ konnte nicht hinzugefügt werden: Die auf der Karte gezeigte Version ist nicht mehr in Community gelistet.</string>
     <string name="feedAddListingUnread">„%1$s“ konnte nicht hinzugefügt werden: Die Liste in Community konnte nicht gelesen werden. Bitte noch einmal darum.</string>
@@ -7130,7 +7133,7 @@
     <string name="refuseNoMessageToRevert">Keine Nachricht zum Zurücknehmen: Sie ist älter als eine Minute oder schon zurückgenommen</string>
     <string name="refuseNoOtherCardIsNew">Keine andere Karte ist neu</string>
     <string name="refuseNoPageToPointAt">Es wird keine Seite angezeigt, auf die du zeigen kannst</string>
-    <string name="refuseNoPictureIsOpen">Öffne zuerst ein Bild oder eine Datei in einer Karte</string>
+    <string name="refuseNoPictureIsOpen">Öffne zuerst ein Bild, eine Datei oder einen Editor</string>
     <string name="refuseNoReleaseNotesYet">Noch keine Versionshinweise</string>
     <string name="refuseNoUpdateIsAvailable">Kein Update verfügbar</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Gerade sichert kein Update Arbeit</string>

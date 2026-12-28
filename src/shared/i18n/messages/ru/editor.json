@@ -48,6 +48,8 @@
   "editorKindYesNo": "Да или нет",
   "editorLess": "Меньше: {name}",
   "editorLoadFailed": "Не удалось загрузить редакторы. Попробуйте ещё раз.",
+  "editorLost": "{name} всё ещё использует {gone}, а этого в игре больше нет.",
+  "editorLostMore": "И ещё таких: {count}.",
   "editorMap": "Карта",
   "editorMapCell": "Строка {row}, столбец {column}: {tile}",
   "editorMapColumnLeft": "Добавить столбец слева",

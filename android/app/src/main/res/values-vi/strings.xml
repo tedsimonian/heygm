@@ -1906,8 +1906,8 @@
     <string name="commandUsageUnitWords">token, chi phí, đô la, ước tính</string>
     <string name="commandUsageWrapped">Mở Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, chia sẻ, ảnh, tổng kết năm, bài đăng</string>
-    <string name="commandViewerSavePicture">Lưu nội dung trình xem đang hiển thị</string>
-    <string name="commandViewerSavePictureWords">tải xuống, ảnh, hình ảnh, tệp, pdf, video, trình xem</string>
+    <string name="commandViewerSavePicture">Lưu nội dung đang mở</string>
+    <string name="commandViewerSavePictureWords">tải xuống, ảnh, hình ảnh, tệp, pdf, video, trình xem, trình chỉnh sửa</string>
     <string name="commandViewsLeft">Hiện chế độ xem bên trái</string>
     <string name="commandViewsLeftWords">danh sách, xếp chồng, cuộc trò chuyện, chế độ xem, trái</string>
     <string name="commandViewsRight">Hiện chế độ xem bên phải</string>
@@ -2619,6 +2619,8 @@
     <string name="editorKindYesNo">Có hoặc không</string>
     <string name="editorLess">Bớt: %1$s</string>
     <string name="editorLoadFailed">Không tải được các trình chỉnh sửa. Hãy thử lại.</string>
+    <string name="editorLost">%2$s vẫn dùng %1$s, thứ không còn trong trò chơi.</string>
+    <string name="editorLostMore">Và %1$s chỗ nữa như vậy.</string>
     <string name="editorMap">Bản đồ</string>
     <string name="editorMapCell">Hàng %2$s, cột %1$s: %3$s</string>
     <string name="editorMapColumnLeft">Thêm cột bên trái</string>
@@ -2737,6 +2739,7 @@
     <string name="editorsEmptyHow">GM làm một cái khi trò chơi có thứ đáng để tự tay thay đổi. Bạn cũng có thể yêu cầu.</string>
     <string name="editorsEmptyTitle">Chưa có trình chỉnh sửa nào</string>
     <string name="editorsHere">Các trình chỉnh sửa đang mở</string>
+    <string name="editorsMakingTitle">Trình chỉnh sửa của bạn sắp có</string>
     <string name="editorsTitle">Trình chỉnh sửa</string>
     <string name="feedAddListingMoved">Không thể thêm \"%1$s\": phiên bản hiển thị trên thẻ không còn trong danh sách của Cộng đồng.</string>
     <string name="feedAddListingUnread">Không thể thêm \"%1$s\": không đọc được danh sách của Cộng đồng. Hãy yêu cầu lại.</string>
@@ -6898,7 +6901,7 @@
     <string name="refuseNoMessageToRevert">Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi</string>
     <string name="refuseNoOtherCardIsNew">Không có thẻ mới nào khác</string>
     <string name="refuseNoPageToPointAt">Không có trang nào đang hiển thị để chỉ vào</string>
-    <string name="refuseNoPictureIsOpen">Hãy mở một ảnh hoặc tệp trong thẻ trước</string>
+    <string name="refuseNoPictureIsOpen">Hãy mở một ảnh, tệp hoặc trình chỉnh sửa trước</string>
     <string name="refuseNoReleaseNotesYet">Chưa có ghi chú phát hành</string>
     <string name="refuseNoUpdateIsAvailable">Không có bản cập nhật nào</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Hiện không có bản cập nhật nào đang lưu công việc</string>

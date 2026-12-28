@@ -16,7 +16,6 @@ import {
   type EditorView,
   editedOf,
   editorIdSchema,
-  linkProblems,
   listOf,
   mayEdit,
   readEditor,
@@ -25,6 +24,7 @@ import {
 import { rewriteJson } from "@shared/editors/jsonText";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
+import { missingNameArgs } from "../workspace/commitName";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import type { EditorChangedFacts } from "./editorWakes";
 import { readPlainFile, replaceFile } from "./gameFiles";
@@ -235,8 +235,7 @@ export class GameEditors {
       if (value === undefined) problems.push(m.editorDataUnreadable({ path }));
       else data[name] = value;
     }
-    if (problems.length === 0)
-      problems.push(...dataProblems(read.editor, data), ...linkProblems(read.editor, data));
+    if (problems.length === 0) problems.push(...dataProblems(read.editor, data));
     return { file, editor: read.editor, data, problems };
   }
 
@@ -245,25 +244,21 @@ export class GameEditors {
   }
 
   /**
-   * Keeps the changed files in the history of a project the app made, so a
-   * crewmate's next working copy has them. In a folder the person brought,
-   * their history is theirs, and the files are only written.
+   * Keeps the changed files, and nothing else, in the game's history: a
+   * helper's next working copy starts with them, and a changed file never
+   * stands in the way of a merge. In a folder the person brought, Git's own
+   * name for them signs it. A game in the middle of a rebase or on no branch
+   * is only written to.
    */
   private async keep(repo: RepoView, title: string, files: string[]): Promise<string | null> {
-    if (repo.setupKind !== "init" || files.length === 0) return null;
+    if (files.length === 0) return null;
     try {
+      await git(repo.path, ["symbolic-ref", "--quiet", "HEAD"]);
+      const named = repo.setupKind === "init" ? APP_GIT_IDENTITY : await missingNameArgs(repo.path);
       await git(repo.path, ["add", "--", ...files]);
       // i18n-exempt: a commit's subject, in English like the project's others
       const subject = `feat(game): change ${title.replace(/\s+/g, " ")} on its editor`;
-      await git(repo.path, [
-        ...APP_GIT_IDENTITY,
-        "commit",
-        "--only",
-        "-m",
-        subject,
-        "--",
-        ...files,
-      ]);
+      await git(repo.path, [...named, "commit", "--only", "-m", subject, "--", ...files]);
       return (await git(repo.path, ["rev-parse", "--short", "HEAD"])).trim();
     } catch (error) {
       console.warn(`[editors] could not commit in ${repo.path}`, error);

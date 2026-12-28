@@ -1906,8 +1906,8 @@
     <string name="commandUsageUnitWords">令牌, 费用, 美元, 估算</string>
     <string name="commandUsageWrapped">打开 Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, 分享, 图片, 年度回顾, 发布</string>
-    <string name="commandViewerSavePicture">保存查看器显示的内容</string>
-    <string name="commandViewerSavePictureWords">下载, 图片, 图像, 文件, pdf, 视频, 查看器</string>
+    <string name="commandViewerSavePicture">保存打开的内容</string>
+    <string name="commandViewerSavePictureWords">下载, 图片, 图像, 文件, pdf, 视频, 查看器, 编辑器</string>
     <string name="commandViewsLeft">显示左侧的视图</string>
     <string name="commandViewsLeftWords">列表, 卡片堆, 对话, 视图, 左</string>
     <string name="commandViewsRight">显示右侧的视图</string>
@@ -2619,6 +2619,8 @@
     <string name="editorKindYesNo">是或否</string>
     <string name="editorLess">减少：%1$s</string>
     <string name="editorLoadFailed">无法加载编辑器。请重试。</string>
+    <string name="editorLost">%2$s 还在使用 %1$s，但它已不在你的游戏中。</string>
+    <string name="editorLostMore">还有 %1$s 处类似情况。</string>
     <string name="editorMap">地图</string>
     <string name="editorMapCell">第 %2$s 行，第 %1$s 列：%3$s</string>
     <string name="editorMapColumnLeft">在左侧添加一列</string>
@@ -2737,6 +2739,7 @@
     <string name="editorsEmptyHow">当游戏里有值得亲手修改的东西时，GM 会做一个。你也可以主动要一个。</string>
     <string name="editorsEmptyTitle">还没有编辑器</string>
     <string name="editorsHere">编辑器已打开</string>
+    <string name="editorsMakingTitle">你的编辑器正在制作中</string>
     <string name="editorsTitle">编辑器</string>
     <string name="feedAddListingMoved">无法添加“%1$s”：卡片上显示的版本已不在社区的列表中。</string>
     <string name="feedAddListingUnread">无法添加“%1$s”：无法读取社区的列表。请再要求添加一次。</string>
@@ -6898,7 +6901,7 @@
     <string name="refuseNoMessageToRevert">没有可撤回的消息：已超过一分钟或已经撤回</string>
     <string name="refuseNoOtherCardIsNew">没有其他新卡片</string>
     <string name="refuseNoPageToPointAt">没有可指向的页面</string>
-    <string name="refuseNoPictureIsOpen">请先打开卡片中的图片或文件</string>
+    <string name="refuseNoPictureIsOpen">请先打开图片、文件或编辑器</string>
     <string name="refuseNoReleaseNotesYet">还没有发布说明</string>
     <string name="refuseNoUpdateIsAvailable">没有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前没有更新在保存工作</string>

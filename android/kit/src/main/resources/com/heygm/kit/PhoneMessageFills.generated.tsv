@@ -2427,6 +2427,8 @@ editorKindText
 editorKindYesNo		
 editorLess	name	
 editorLoadFailed		
+editorLost	gone,name	
+editorLostMore	count	
 editorMap		
 editorMapCell	column,row,tile	
 editorMapColumnLeft		
@@ -2537,6 +2539,7 @@ editorsEmptyBody
 editorsEmptyHow		
 editorsEmptyTitle		
 editorsHere		
+editorsMakingTitle		
 editorsTitle		
 feedAddListingMoved	title	
 feedAddListingUnread	title	

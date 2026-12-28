@@ -2155,8 +2155,8 @@
     <string name="commandUsageUnitWords">токены, стоимость, доллары, оценка</string>
     <string name="commandUsageWrapped">Открыть Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, поделиться, изображение, итоги года, пост</string>
-    <string name="commandViewerSavePicture">Сохранить то, что показывает просмотр</string>
-    <string name="commandViewerSavePictureWords">скачать, картинка, изображение, файл, pdf, видео, просмотр</string>
+    <string name="commandViewerSavePicture">Сохранить то, что открыто</string>
+    <string name="commandViewerSavePictureWords">скачать, картинка, изображение, файл, pdf, видео, просмотр, редактор</string>
     <string name="commandViewsLeft">Показать вид слева</string>
     <string name="commandViewsLeftWords">список, стопка, разговор, вид, слева</string>
     <string name="commandViewsRight">Показать вид справа</string>
@@ -2901,6 +2901,8 @@
     <string name="editorKindYesNo">Да или нет</string>
     <string name="editorLess">Меньше: %1$s</string>
     <string name="editorLoadFailed">Не удалось загрузить редакторы. Попробуйте ещё раз.</string>
+    <string name="editorLost">%2$s всё ещё использует %1$s, а этого в игре больше нет.</string>
+    <string name="editorLostMore">И ещё таких: %1$s.</string>
     <string name="editorMap">Карта</string>
     <string name="editorMapCell">Строка %2$s, столбец %1$s: %3$s</string>
     <string name="editorMapColumnLeft">Добавить столбец слева</string>
@@ -3031,6 +3033,7 @@
     <string name="editorsEmptyHow">GM создаёт редактор, когда в игре есть что менять вручную. Вы можете и сами попросить.</string>
     <string name="editorsEmptyTitle">Редакторов пока нет</string>
     <string name="editorsHere">Редакторы открыты</string>
+    <string name="editorsMakingTitle">Ваш редактор готовится</string>
     <string name="editorsTitle">Редакторы</string>
     <string name="feedAddListingMoved">Не удалось добавить «%1$s»: версии, показанной на карточке, больше нет в разделе «Сообщество».</string>
     <string name="feedAddListingUnread">Не удалось добавить «%1$s»: не получилось прочитать список в разделе «Сообщество». Попросите ещё раз.</string>
@@ -7594,7 +7597,7 @@
     <string name="refuseNoMessageToRevert">Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали</string>
     <string name="refuseNoOtherCardIsNew">Других новых карточек нет</string>
     <string name="refuseNoPageToPointAt">Не показана страница, на которую можно указать</string>
-    <string name="refuseNoPictureIsOpen">Сначала откройте изображение или файл в карточке</string>
+    <string name="refuseNoPictureIsOpen">Сначала откройте изображение, файл или редактор</string>
     <string name="refuseNoReleaseNotesYet">Примечаний к выпуску пока нет</string>
     <string name="refuseNoUpdateIsAvailable">Обновлений нет</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Сейчас никакое обновление не сохраняет работу</string>

@@ -100,6 +100,8 @@ export type WindowFacts = {
   viewerPointAt?: boolean;
   /** The picture viewer is open over a card, with its picture or recording to save. */
   viewerOpen?: boolean;
+  /** Whether an editor of the game's data is open, which Save saves too. */
+  editorOpen?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -524,7 +526,8 @@ const REFUSALS: Readonly<
       ? m.refuseThisCardTakesNoReply()
       : null;
   },
-  "viewer.save-picture": (_s, facts) => (facts.viewerOpen ? null : m.refuseNoPictureIsOpen()),
+  "viewer.save-picture": (_s, facts) =>
+    facts.viewerOpen || facts.editorOpen ? null : m.refuseNoPictureIsOpen(),
   "cards.thread": (s, facts) => {
     const refused = cardRefusal(s);
     if (refused) return refused;

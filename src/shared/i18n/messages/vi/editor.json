@@ -48,6 +48,8 @@
   "editorKindYesNo": "Có hoặc không",
   "editorLess": "Bớt: {name}",
   "editorLoadFailed": "Không tải được các trình chỉnh sửa. Hãy thử lại.",
+  "editorLost": "{name} vẫn dùng {gone}, thứ không còn trong trò chơi.",
+  "editorLostMore": "Và {count} chỗ nữa như vậy.",
   "editorMap": "Bản đồ",
   "editorMapCell": "Hàng {row}, cột {column}: {tile}",
   "editorMapColumnLeft": "Thêm cột bên trái",

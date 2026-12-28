@@ -67519,72 +67519,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandViewerSavePicture() {
     switch (currentLanguage()) {
       case "ar":
-        return `حفظ ما يعرضه العارض`;
+        return `حفظ ما هو مفتوح`;
       case "cs":
-        return `Uložit, co zobrazuje prohlížeč`;
+        return `Uložit, co je otevřené`;
       case "de":
-        return `Sichern, was der Betrachter zeigt`;
+        return `Sichern, was geöffnet ist`;
       case "es":
-        return `Guardar lo que muestra el visor`;
+        return `Guardar lo que está abierto`;
       case "fr":
-        return `Enregistrer ce que montre la visionneuse`;
+        return `Enregistrer ce qui est ouvert`;
       case "ja":
-        return `ビューアの表示内容を保存`;
+        return `開いているものを保存`;
       case "ko":
-        return `보기에 보이는 것 저장`;
+        return `열려 있는 것 저장`;
       case "pl":
-        return `Zapisz to, co pokazuje przeglądarka plików`;
+        return `Zapisz to, co jest otwarte`;
       case "pt-BR":
-        return `Salvar o que o visualizador mostra`;
+        return `Salvar o que está aberto`;
       case "ru":
-        return `Сохранить то, что показывает просмотр`;
+        return `Сохранить то, что открыто`;
       case "vi":
-        return `Lưu nội dung trình xem đang hiển thị`;
+        return `Lưu nội dung đang mở`;
       case "zh-Hans":
-        return `保存查看器显示的内容`;
+        return `保存打开的内容`;
       case "zh-Hant":
-        return `儲存檢視器顯示的內容`;
+        return `儲存開啟的內容`;
       case "en-XA":
-        return `[Šáṽé ŵĥáţ ţĥé ṽîéŵéŕ šĥöŵš ~~~~~~~~~]`;
+        return `[Šáṽé ŵĥáţ îš öþéñ ~~~~~~]`;
       case "ar-XB":
-        return `‮Save what the viewer shows‬`;
+        return `‮Save what is open‬`;
     }
-    return `Save what the viewer shows`;
+    return `Save what is open`;
   }
   function commandViewerSavePictureWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `تنزيل, صورة, ملف, pdf, فيديو, عارض`;
+        return `تنزيل, صورة, ملف, pdf, فيديو, عارض, محرّر`;
       case "cs":
-        return `stáhnout, obrázek, fotka, soubor, pdf, video, prohlížeč`;
+        return `stáhnout, obrázek, fotka, soubor, pdf, video, prohlížeč, editor`;
       case "de":
-        return `Download, Bild, Foto, Datei, PDF, Video, Betrachter`;
+        return `Download, Bild, Foto, Datei, PDF, Video, Betrachter, Editor`;
       case "es":
-        return `descargar, imagen, foto, archivo, pdf, video, visor`;
+        return `descargar, imagen, foto, archivo, pdf, video, visor, editor`;
       case "fr":
-        return `télécharger, image, photo, fichier, pdf, vidéo, visionneuse`;
+        return `télécharger, image, photo, fichier, pdf, vidéo, visionneuse, éditeur`;
       case "ja":
-        return `ダウンロード, 画像, ピクチャ, ファイル, PDF, ビデオ, ビューア`;
+        return `ダウンロード, 画像, ピクチャ, ファイル, PDF, ビデオ, ビューア, エディター`;
       case "ko":
-        return `다운로드, 사진, 이미지, 파일, pdf, 비디오, 보기`;
+        return `다운로드, 사진, 이미지, 파일, pdf, 비디오, 보기, 에디터`;
       case "pl":
-        return `pobierz, obraz, zdjęcie, plik, pdf, wideo, podgląd`;
+        return `pobierz, obraz, zdjęcie, plik, pdf, wideo, podgląd, edytor`;
       case "pt-BR":
-        return `baixar, imagem, foto, arquivo, pdf, vídeo, visualizador`;
+        return `baixar, imagem, foto, arquivo, pdf, vídeo, visualizador, editor`;
       case "ru":
-        return `скачать, картинка, изображение, файл, pdf, видео, просмотр`;
+        return `скачать, картинка, изображение, файл, pdf, видео, просмотр, редактор`;
       case "vi":
-        return `tải xuống, ảnh, hình ảnh, tệp, pdf, video, trình xem`;
+        return `tải xuống, ảnh, hình ảnh, tệp, pdf, video, trình xem, trình chỉnh sửa`;
       case "zh-Hans":
-        return `下载, 图片, 图像, 文件, pdf, 视频, 查看器`;
+        return `下载, 图片, 图像, 文件, pdf, 视频, 查看器, 编辑器`;
       case "zh-Hant":
-        return `下載, 圖片, 影像, 檔案, pdf, 影片, 檢視器`;
+        return `下載, 圖片, 影像, 檔案, pdf, 影片, 檢視器, 編輯器`;
       case "en-XA":
-        return `[ðöŵñļöáð, þîçţûŕé, îɱáĝé, ƒîļé, þðƒ, ṽîðéö, ṽîéŵéŕ ~~~~~~~~~~~~~~~~~]`;
+        return `[ðöŵñļöáð, þîçţûŕé, îɱáĝé, ƒîļé, þðƒ, ṽîðéö, ṽîéŵéŕ, éðîţöŕ ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮download, picture, image, file, pdf, video, viewer‬`;
+        return `‮download, picture, image, file, pdf, video, viewer, editor‬`;
     }
-    return `download, picture, image, file, pdf, video, viewer`;
+    return `download, picture, image, file, pdf, video, viewer, editor`;
   }
   function commandViewsLeft() {
     switch (currentLanguage()) {
@@ -93174,6 +93174,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The editors could not be loaded. Try again.`;
   }
+  function editorLost(input2) {
+    const gone = input2.gone;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} ما زال يستخدم ${gone}، الذي لم يعد في لعبتك.`;
+      case "cs":
+        return `${name} stále používá ${gone}, což už ve vaší hře není.`;
+      case "de":
+        return `${name} benutzt noch ${gone}, das nicht mehr in deinem Spiel ist.`;
+      case "es":
+        return `${name} todavía usa ${gone}, que ya no está en tu juego.`;
+      case "fr":
+        return `${name} utilise encore ${gone}, qui n’est plus dans votre jeu.`;
+      case "ja":
+        return `${name} はまだ ${gone} を使っていますが、それはもうゲームにありません。`;
+      case "ko":
+        return `${name}에서 아직 ${gone}을(를) 쓰는데, 이제 게임에 없어요.`;
+      case "pl":
+        return `${name} nadal używa ${gone}, a tego nie ma już w twojej grze.`;
+      case "pt-BR":
+        return `${name} ainda usa ${gone}, que não está mais no seu jogo.`;
+      case "ru":
+        return `${name} всё ещё использует ${gone}, а этого в игре больше нет.`;
+      case "vi":
+        return `${name} vẫn dùng ${gone}, thứ không còn trong trò chơi.`;
+      case "zh-Hans":
+        return `${name} 还在使用 ${gone}，但它已不在你的游戏中。`;
+      case "zh-Hant":
+        return `${name} 還在使用 ${gone}，但它已不在你的遊戲中。`;
+      case "en-XA":
+        return `[${name} šţîļļ ûšéš ${gone}, ŵĥîçĥ îš ñö ļöñĝéŕ îñ ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ still uses ‬${gone}‮, which is no longer in your game.‬`;
+    }
+    return `${name} still uses ${gone}, which is no longer in your game.`;
+  }
+  function editorLostMore(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `و${count} أخرى مثل هذا.`;
+      case "cs":
+        return `A další takové: ${count}.`;
+      case "de":
+        return `Und noch ${count} davon.`;
+      case "es":
+        return `Y ${count} más como este.`;
+      case "fr":
+        return `Et ${count} de plus.`;
+      case "ja":
+        return `ほかに ${count} 件あります。`;
+      case "ko":
+        return `이런 것이 ${count}개 더 있어요.`;
+      case "pl":
+        return `I jeszcze takich: ${count}.`;
+      case "pt-BR":
+        return `E mais ${count} como este.`;
+      case "ru":
+        return `И ещё таких: ${count}.`;
+      case "vi":
+        return `Và ${count} chỗ nữa như vậy.`;
+      case "zh-Hans":
+        return `还有 ${count} 处类似情况。`;
+      case "zh-Hant":
+        return `還有 ${count} 處類似情況。`;
+      case "en-XA":
+        return `[Åñð ${count} ɱöŕé ļîķé ţĥîš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮And ‬${count}‮ more like this.‬`;
+    }
+    return `And ${count} more like this.`;
+  }
   function editorMap() {
     switch (currentLanguage()) {
       case "ar":
@@ -97433,6 +97506,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The editors are open‬`;
     }
     return `The editors are open`;
+  }
+  function editorsMakingTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محرّرك في الطريق`;
+      case "cs":
+        return `Váš editor je na cestě`;
+      case "de":
+        return `Dein Editor ist unterwegs`;
+      case "es":
+        return `Tu editor está en camino`;
+      case "fr":
+        return `Votre éditeur arrive`;
+      case "ja":
+        return `エディターを準備しています`;
+      case "ko":
+        return `에디터가 준비되고 있어요`;
+      case "pl":
+        return `Twój edytor jest w drodze`;
+      case "pt-BR":
+        return `Seu editor está a caminho`;
+      case "ru":
+        return `Ваш редактор готовится`;
+      case "vi":
+        return `Trình chỉnh sửa của bạn sắp có`;
+      case "zh-Hans":
+        return `你的编辑器正在制作中`;
+      case "zh-Hant":
+        return `你的編輯器正在製作中`;
+      case "en-XA":
+        return `[Ýöûŕ éðîţöŕ îš öñ îţš ŵáý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your editor is on its way‬`;
+    }
+    return `Your editor is on its way`;
   }
   function editorsTitle() {
     switch (currentLanguage()) {
@@ -199446,37 +199554,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function refuseNoPictureIsOpen() {
     switch (currentLanguage()) {
       case "ar":
-        return `افتح صورة أو ملفًا في بطاقة أولًا`;
+        return `افتح صورة أو ملفًا أو محرّرًا أولًا`;
       case "cs":
-        return `Nejdřív otevřete obrázek nebo soubor v kartě`;
+        return `Nejdřív otevřete obrázek, soubor nebo editor`;
       case "de":
-        return `Öffne zuerst ein Bild oder eine Datei in einer Karte`;
+        return `Öffne zuerst ein Bild, eine Datei oder einen Editor`;
       case "es":
-        return `Abre primero una imagen o un archivo de una tarjeta`;
+        return `Abre primero una imagen, un archivo o un editor`;
       case "fr":
-        return `Ouvre d’abord une image ou un fichier d’une carte`;
+        return `Ouvre d’abord une image, un fichier ou un éditeur`;
       case "ja":
-        return `まずカードの画像かファイルを開いてください`;
+        return `まず画像、ファイル、またはエディターを開いてください`;
       case "ko":
-        return `먼저 카드의 사진이나 파일을 여세요`;
+        return `먼저 사진, 파일 또는 에디터를 여세요`;
       case "pl":
-        return `Najpierw otwórz obraz lub plik na karcie`;
+        return `Najpierw otwórz obraz, plik lub edytor`;
       case "pt-BR":
-        return `Abra primeiro uma imagem ou um arquivo de um cartão`;
+        return `Abra primeiro uma imagem, um arquivo ou um editor`;
       case "ru":
-        return `Сначала откройте изображение или файл в карточке`;
+        return `Сначала откройте изображение, файл или редактор`;
       case "vi":
-        return `Hãy mở một ảnh hoặc tệp trong thẻ trước`;
+        return `Hãy mở một ảnh, tệp hoặc trình chỉnh sửa trước`;
       case "zh-Hans":
-        return `请先打开卡片中的图片或文件`;
+        return `请先打开图片、文件或编辑器`;
       case "zh-Hant":
-        return `請先開啟卡片中的圖片或檔案`;
+        return `請先開啟圖片、檔案或編輯器`;
       case "en-XA":
-        return `[Öþéñ á þîçţûŕé öŕ á ƒîļé îñ á çáŕð ƒîŕšţ ~~~~~~~~~~~~~~]`;
+        return `[Öþéñ á þîçţûŕé, á ƒîļé öŕ áñ éðîţöŕ ƒîŕšţ ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open a picture or a file in a card first‬`;
+        return `‮Open a picture, a file or an editor first‬`;
     }
-    return `Open a picture or a file in a card first`;
+    return `Open a picture, a file or an editor first`;
   }
   function refuseNoReleaseNotesYet() {
     switch (currentLanguage()) {
@@ -389798,6 +389906,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorKindYesNo,
     editorLess,
     editorLoadFailed,
+    editorLost,
+    editorLostMore,
     editorMap,
     editorMapCell,
     editorMapColumnLeft,
@@ -389908,6 +390018,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorsEmptyHow,
     editorsEmptyTitle,
     editorsHere,
+    editorsMakingTitle,
     editorsTitle,
     feedAddListingMoved,
     feedAddListingUnread,
@@ -399764,6 +399875,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorKindYesNo": [],
     "editorLess": ["name"],
     "editorLoadFailed": [],
+    "editorLost": ["gone", "name"],
+    "editorLostMore": ["count"],
     "editorMap": [],
     "editorMapCell": ["column", "row", "tile"],
     "editorMapColumnLeft": [],
@@ -399874,6 +399987,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorsEmptyHow": [],
     "editorsEmptyTitle": [],
     "editorsHere": [],
+    "editorsMakingTitle": [],
     "editorsTitle": [],
     "feedAddListingMoved": ["title"],
     "feedAddListingUnread": ["title"],

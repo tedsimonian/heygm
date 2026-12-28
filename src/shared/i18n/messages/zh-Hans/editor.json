@@ -48,6 +48,8 @@
   "editorKindYesNo": "是或否",
   "editorLess": "减少：{name}",
   "editorLoadFailed": "无法加载编辑器。请重试。",
+  "editorLost": "{name} 还在使用 {gone}，但它已不在你的游戏中。",
+  "editorLostMore": "还有 {count} 处类似情况。",
   "editorMap": "地图",
   "editorMapCell": "第 {row} 行，第 {column} 列：{tile}",
   "editorMapColumnLeft": "在左侧添加一列",

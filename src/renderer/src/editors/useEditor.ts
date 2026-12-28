@@ -18,6 +18,8 @@ const DRAFT_REST_MS = 300;
 /** How often an open editor looks for what a helper changed in the game. */
 const LOOK_MS = 10_000;
 const STEPS_MAX = 200;
+/** The steps of the editors the person left, while the window runs. */
+const left = new Map<string, Live>();
 
 export type EditorTrouble =
   /** A helper changed the same thing in the game meanwhile; the person picks whose stands. */
@@ -120,6 +122,9 @@ export function useEditor(repoId: string, id: string) {
       if (fits) {
         setTrouble(null);
         adopt(next, fits as EditorData);
+        const was = left.get(key);
+        if (was && sameValue(was.saved, from) && sameValue(was.data, fits))
+          now({ undo: was.undo, redo: was.redo });
         return;
       }
       // What they saw is each edit's own `was`, so the draft stands as if on those files.
@@ -250,8 +255,9 @@ export function useEditor(repoId: string, id: string) {
       window.removeEventListener("pagehide", keep);
       clearInterval(every);
       keep();
+      if (read.current) left.set(key, live.current);
     };
-  }, [start, look, keep]);
+  }, [start, look, keep, key]);
 
   const { saved, data, count, newer, undo, redo, saving } = live.current;
   const files = useMemo(() => {

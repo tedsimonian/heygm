@@ -48,6 +48,8 @@
   "editorKindYesNo": "Ano nebo ne",
   "editorLess": "Méně: {name}",
   "editorLoadFailed": "Editory se nepodařilo načíst. Zkuste to znovu.",
+  "editorLost": "{name} stále používá {gone}, což už ve vaší hře není.",
+  "editorLostMore": "A další takové: {count}.",
   "editorMap": "Mapa",
   "editorMapCell": "Řádek {row}, sloupec {column}: {tile}",
   "editorMapColumnLeft": "Přidat sloupec vlevo",

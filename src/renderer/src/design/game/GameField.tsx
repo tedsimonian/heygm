@@ -57,8 +57,12 @@ export function GameField({
   const name = bare ? { "aria-label": label } : { id };
   const look = bare && !boxed ? cellLook : undefined;
   const linked = useContext(OpenLink);
+  // One that is gone has no page to open.
   const open =
-    kind === "pick" && !(bare && !boxed) && field.from && textOf(value) !== ""
+    kind === "pick" &&
+    !(bare && !boxed) &&
+    field.from &&
+    options.some((one) => String(one.value) === textOf(value))
       ? linked(field.from["@path"], textOf(value))
       : null;
   if (kind === "list") {

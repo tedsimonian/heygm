@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "jetons, coût, dollars, estimation";
 "commandUsageWrapped" = "Ouvrir Wrapped";
 "commandUsageWrappedWords" = "wrapped, partager, image, bilan de l’année, publier";
-"commandViewerSavePicture" = "Enregistrer ce que montre la visionneuse";
-"commandViewerSavePictureWords" = "télécharger, image, photo, fichier, pdf, vidéo, visionneuse";
+"commandViewerSavePicture" = "Enregistrer ce qui est ouvert";
+"commandViewerSavePictureWords" = "télécharger, image, photo, fichier, pdf, vidéo, visionneuse, éditeur";
 "commandViewsLeft" = "Afficher la vue de gauche";
 "commandViewsLeftWords" = "liste, pile, conversation, vue, gauche";
 "commandViewsRight" = "Afficher la vue de droite";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "Oui ou non";
 "editorLess" = "Moins : %1$@";
 "editorLoadFailed" = "Les éditeurs n’ont pas pu être chargés. Réessayez.";
+"editorLost" = "%2$@ utilise encore %1$@, qui n’est plus dans votre jeu.";
+"editorLostMore" = "Et %1$@ de plus.";
 "editorMap" = "Carte";
 "editorMapCell" = "Ligne %2$@, colonne %1$@ : %3$@";
 "editorMapColumnLeft" = "Ajouter une colonne à gauche";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "Votre GM en crée un quand votre jeu a quelque chose qui vaut la peine d’être modifié à la main. Vous pouvez aussi en demander un.";
 "editorsEmptyTitle" = "Pas encore d’éditeur";
 "editorsHere" = "Les éditeurs sont ouverts";
+"editorsMakingTitle" = "Votre éditeur arrive";
 "editorsTitle" = "Éditeurs";
 "feedAddListingMoved" = "Impossible d’ajouter « %1$@ » : la version affichée sur sa carte n’est plus répertoriée dans Communauté.";
 "feedAddListingUnread" = "Impossible d’ajouter « %1$@ » : la liste de Communauté n’a pas pu être lue. Redemandez l’ajout.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé";
 "refuseNoOtherCardIsNew" = "Aucune autre carte n’est nouvelle";
 "refuseNoPageToPointAt" = "Aucune page n’est affichée à désigner";
-"refuseNoPictureIsOpen" = "Ouvre d’abord une image ou un fichier d’une carte";
+"refuseNoPictureIsOpen" = "Ouvre d’abord une image, un fichier ou un éditeur";
 "refuseNoReleaseNotesYet" = "Pas encore de notes de version";
 "refuseNoUpdateIsAvailable" = "Aucune mise à jour n’est disponible";
 "refuseNoUpdateIsSavingWorkNow" = "Aucune mise à jour n’enregistre de travail en ce moment";

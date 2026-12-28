@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "令牌, 费用, 美元, 估算";
 "commandUsageWrapped" = "打开 Wrapped";
 "commandUsageWrappedWords" = "wrapped, 分享, 图片, 年度回顾, 发布";
-"commandViewerSavePicture" = "保存查看器显示的内容";
-"commandViewerSavePictureWords" = "下载, 图片, 图像, 文件, pdf, 视频, 查看器";
+"commandViewerSavePicture" = "保存打开的内容";
+"commandViewerSavePictureWords" = "下载, 图片, 图像, 文件, pdf, 视频, 查看器, 编辑器";
 "commandViewsLeft" = "显示左侧的视图";
 "commandViewsLeftWords" = "列表, 卡片堆, 对话, 视图, 左";
 "commandViewsRight" = "显示右侧的视图";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "是或否";
 "editorLess" = "减少：%1$@";
 "editorLoadFailed" = "无法加载编辑器。请重试。";
+"editorLost" = "%2$@ 还在使用 %1$@，但它已不在你的游戏中。";
+"editorLostMore" = "还有 %1$@ 处类似情况。";
 "editorMap" = "地图";
 "editorMapCell" = "第 %2$@ 行，第 %1$@ 列：%3$@";
 "editorMapColumnLeft" = "在左侧添加一列";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "当游戏里有值得亲手修改的东西时，GM 会做一个。你也可以主动要一个。";
 "editorsEmptyTitle" = "还没有编辑器";
 "editorsHere" = "编辑器已打开";
+"editorsMakingTitle" = "你的编辑器正在制作中";
 "editorsTitle" = "编辑器";
 "feedAddListingMoved" = "无法添加“%1$@”：卡片上显示的版本已不在社区的列表中。";
 "feedAddListingUnread" = "无法添加“%1$@”：无法读取社区的列表。请再要求添加一次。";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "没有可撤回的消息：已超过一分钟或已经撤回";
 "refuseNoOtherCardIsNew" = "没有其他新卡片";
 "refuseNoPageToPointAt" = "没有可指向的页面";
-"refuseNoPictureIsOpen" = "请先打开卡片中的图片或文件";
+"refuseNoPictureIsOpen" = "请先打开图片、文件或编辑器";
 "refuseNoReleaseNotesYet" = "还没有发布说明";
 "refuseNoUpdateIsAvailable" = "没有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前没有更新在保存工作";

@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "用量, 費用, 美元, 估計";
 "commandUsageWrapped" = "開啟 Wrapped";
 "commandUsageWrappedWords" = "wrapped, 分享, 圖片, 年度回顧, 發布";
-"commandViewerSavePicture" = "儲存檢視器顯示的內容";
-"commandViewerSavePictureWords" = "下載, 圖片, 影像, 檔案, pdf, 影片, 檢視器";
+"commandViewerSavePicture" = "儲存開啟的內容";
+"commandViewerSavePictureWords" = "下載, 圖片, 影像, 檔案, pdf, 影片, 檢視器, 編輯器";
 "commandViewsLeft" = "顯示左側的檢視";
 "commandViewsLeftWords" = "清單, 卡片堆, 對話, 檢視, 左";
 "commandViewsRight" = "顯示右側的檢視";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "是或否";
 "editorLess" = "減少：%1$@";
 "editorLoadFailed" = "無法載入編輯器。請再試一次。";
+"editorLost" = "%2$@ 還在使用 %1$@，但它已不在你的遊戲中。";
+"editorLostMore" = "還有 %1$@ 處類似情況。";
 "editorMap" = "地圖";
 "editorMapCell" = "第 %2$@ 列，第 %1$@ 欄：%3$@";
 "editorMapColumnLeft" = "在左側新增一欄";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "當遊戲裡有值得親手修改的東西時，GM 會做一個。你也可以主動要一個。";
 "editorsEmptyTitle" = "還沒有編輯器";
 "editorsHere" = "編輯器已開啟";
+"editorsMakingTitle" = "你的編輯器正在製作中";
 "editorsTitle" = "編輯器";
 "feedAddListingMoved" = "無法新增「%1$@」：卡片上顯示的版本已不在社群的清單中。";
 "feedAddListingUnread" = "無法新增「%1$@」：無法讀取社群的清單。請再要求新增一次。";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "沒有可撤回的訊息：已超過一分鐘或已經撤回";
 "refuseNoOtherCardIsNew" = "沒有其他新卡片";
 "refuseNoPageToPointAt" = "沒有可指向的頁面";
-"refuseNoPictureIsOpen" = "請先開啟卡片中的圖片或檔案";
+"refuseNoPictureIsOpen" = "請先開啟圖片、檔案或編輯器";
 "refuseNoReleaseNotesYet" = "還沒有版本說明";
 "refuseNoUpdateIsAvailable" = "沒有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前沒有更新正在儲存工作";

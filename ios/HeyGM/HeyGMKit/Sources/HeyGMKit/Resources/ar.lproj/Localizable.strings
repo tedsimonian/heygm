@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "رموز, تكلفة, دولارات, تقدير";
 "commandUsageWrapped" = "فتح Wrapped";
 "commandUsageWrappedWords" = "wrapped, مشاركة, صورة, حصاد العام, نشر";
-"commandViewerSavePicture" = "حفظ ما يعرضه العارض";
-"commandViewerSavePictureWords" = "تنزيل, صورة, ملف, pdf, فيديو, عارض";
+"commandViewerSavePicture" = "حفظ ما هو مفتوح";
+"commandViewerSavePictureWords" = "تنزيل, صورة, ملف, pdf, فيديو, عارض, محرّر";
 "commandViewsLeft" = "إظهار العرض على اليسار";
 "commandViewsLeftWords" = "قائمة, كومة, محادثة, عرض, يسار";
 "commandViewsRight" = "إظهار العرض على اليمين";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "نعم أو لا";
 "editorLess" = "أقل: %1$@";
 "editorLoadFailed" = "تعذّر تحميل المحرّرات. حاول مرة أخرى.";
+"editorLost" = "%2$@ ما زال يستخدم %1$@، الذي لم يعد في لعبتك.";
+"editorLostMore" = "و%1$@ أخرى مثل هذا.";
 "editorMap" = "الخريطة";
 "editorMapCell" = "الصف %2$@، العمود %1$@: %3$@";
 "editorMapColumnLeft" = "إضافة عمود إلى اليسار";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "يبني GM محرّرًا عندما يكون في لعبتك شيء يستحق التغيير باليد. ويمكنك أيضًا أن تطلب واحدًا.";
 "editorsEmptyTitle" = "لا توجد محرّرات بعد";
 "editorsHere" = "المحرّرات مفتوحة";
+"editorsMakingTitle" = "محرّرك في الطريق";
 "editorsTitle" = "المحرّرات";
 "feedAddListingMoved" = "تعذّرت إضافة \"%1$@\": النسخة المعروضة في البطاقة لم تعد مُدرجة في المجتمع.";
 "feedAddListingUnread" = "تعذّرت إضافة \"%1$@\": لم يمكن قراءة قائمة المجتمع. اطلب الإضافة مرة أخرى.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها";
 "refuseNoOtherCardIsNew" = "لا توجد بطاقة جديدة أخرى";
 "refuseNoPageToPointAt" = "لا توجد صفحة معروضة للإشارة إليها";
-"refuseNoPictureIsOpen" = "افتح صورة أو ملفًا في بطاقة أولًا";
+"refuseNoPictureIsOpen" = "افتح صورة أو ملفًا أو محرّرًا أولًا";
 "refuseNoReleaseNotesYet" = "لا توجد ملاحظات إصدار بعد";
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";

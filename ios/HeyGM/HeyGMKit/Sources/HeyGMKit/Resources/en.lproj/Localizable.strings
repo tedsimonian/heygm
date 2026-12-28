@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "tokens, cost, dollars, estimate";
 "commandUsageWrapped" = "Open Wrapped";
 "commandUsageWrappedWords" = "wrapped, share, picture, year in review, post";
-"commandViewerSavePicture" = "Save what the viewer shows";
-"commandViewerSavePictureWords" = "download, picture, image, file, pdf, video, viewer";
+"commandViewerSavePicture" = "Save what is open";
+"commandViewerSavePictureWords" = "download, picture, image, file, pdf, video, viewer, editor";
 "commandViewsLeft" = "Show the view on the left";
 "commandViewsLeftWords" = "list, stack, conversation, view, left";
 "commandViewsRight" = "Show the view on the right";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "Yes or no";
 "editorLess" = "Less: %1$@";
 "editorLoadFailed" = "The editors could not be loaded. Try again.";
+"editorLost" = "%2$@ still uses %1$@, which is no longer in your game.";
+"editorLostMore" = "And %1$@ more like this.";
 "editorMap" = "Map";
 "editorMapCell" = "Row %2$@, column %1$@: %3$@";
 "editorMapColumnLeft" = "Add a column on the left";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "Your GM builds one when your game has something worth changing by hand. You can also ask for one.";
 "editorsEmptyTitle" = "No editors yet";
 "editorsHere" = "The editors are open";
+"editorsMakingTitle" = "Your editor is on its way";
 "editorsTitle" = "Editors";
 "feedAddListingMoved" = "Could not add \"%1$@\": the version its card showed is no longer listed in Community.";
 "feedAddListingUnread" = "Could not add \"%1$@\": the list in Community could not be read. Ask for it again.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "No message to revert: it is past a minute old or already reverted";
 "refuseNoOtherCardIsNew" = "No other card is new";
 "refuseNoPageToPointAt" = "No page is shown to point at";
-"refuseNoPictureIsOpen" = "Open a picture or a file in a card first";
+"refuseNoPictureIsOpen" = "Open a picture, a file or an editor first";
 "refuseNoReleaseNotesYet" = "No release notes yet";
 "refuseNoUpdateIsAvailable" = "No update is available";
 "refuseNoUpdateIsSavingWorkNow" = "No update is saving work now";

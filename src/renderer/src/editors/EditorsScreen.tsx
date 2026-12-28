@@ -5,9 +5,12 @@ import {
   readEditor,
   sourceOf,
 } from "@shared/editors/editor";
+import { type LostLink, lostLinks, nameAt, namesIn } from "@shared/editors/links";
 import * as m from "@shared/i18n/messages.generated";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCommandKeys } from "../app/keyHints";
 import { Button } from "../design";
+import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { Disclosure } from "../design/panel/Disclosure";
 import { PanelBoundary } from "../personal/panelBoundary";
 import { useDrafts } from "./drafts";
@@ -28,6 +31,12 @@ let lastOpen: string | null = null;
 const SAID_MS = 5_000;
 
 type Back = { key: string; title: string; opened: LinkTo | null };
+/** What the games' records are called, so one that was removed can still be named. */
+const known = new Map<string, string>();
+/** How many editors there were when the GM was asked for one, until it is here. */
+let askedAt: number | null = null;
+const LOOK_MS = 10_000;
+const LOST_SHOWN = 5;
 
 /** A light and its words: a light alone would say nothing. */
 const Waiting = ({ count }: { count: number }) => (
@@ -76,14 +85,17 @@ export function EditorsScreen() {
     void read();
     const again = () => void read();
     window.addEventListener("focus", again);
+    const every = setInterval(again, LOOK_MS);
     return () => {
       window.removeEventListener("focus", again);
+      clearInterval(every);
       clearTimeout(timer.current);
     };
   }, [read]);
 
   if (!editors) return <div data-editors-screen="" />;
   const open = editors.find((editor) => keyOf(editor) === openKey);
+  if (askedAt !== null && editors.length > askedAt) askedAt = null;
   const games = [...new Map(editors.map(({ repoId, game }) => [repoId, game]))];
   const show = (key: string | null) => {
     lastOpen = key;
@@ -92,17 +104,16 @@ export function EditorsScreen() {
     setBack(null);
   };
   /** Opens a record where it is shown: here when this editor shows its list, else in the first that does. */
-  const openLink = (from: EditorListing, at: LinkTo, opened: LinkTo | null) => {
+  const openLink = (from: EditorListing, at: LinkTo, opened: LinkTo | null, name?: string) => {
     const shows = (editor: EditorListing) => editor.shows.includes(at.source);
     const to = shows(from)
       ? from
       : editors.find((editor) => editor.repoId === from.repoId && shows(editor));
     if (!to) return null;
     return () => {
-      if (to !== from) {
-        show(keyOf(to));
-        setBack({ key: keyOf(from), title: from.title, opened });
-      }
+      if (to !== from) show(keyOf(to));
+      if (to !== from || (opened && (opened.source !== at.source || opened.id !== at.id)))
+        setBack({ key: keyOf(from), title: (to === from && name) || from.title, opened });
       setGoTo({ ...at });
     };
   };
@@ -111,9 +122,13 @@ export function EditorsScreen() {
       {editors.length === 0 ? (
         <main data-editors-main="">
           <div data-editors-empty="">
-            <h2>{m.editorsEmptyTitle()}</h2>
-            <p>{m.editorsEmptyBody()}</p>
-            <p>{m.editorsEmptyHow()}</p>
+            <h2>{askedAt === null ? m.editorsEmptyTitle() : m.editorsMakingTitle()}</h2>
+            {askedAt === null ? (
+              <p>{m.editorsEmptyBody()}</p>
+            ) : (
+              <p role="status">{m.editorsAsked()}</p>
+            )}
+            {askedAt === null && <p>{m.editorsEmptyHow()}</p>}
             {failed && <p role="alert">{failed}</p>}
             <Button size="lg" onClick={() => setAsking(true)}>
               {m.editorsAskOne()}
@@ -164,7 +179,8 @@ export function EditorsScreen() {
                 back && {
                   title: back.title,
                   go: () => {
-                    show(back.key);
+                    if (back.key !== keyOf(open)) show(back.key);
+                    else setBack(null);
                     if (back.opened) setGoTo({ ...back.opened });
                   },
                 }
@@ -182,6 +198,7 @@ export function EditorsScreen() {
                 </Button>
               </header>
               {failed && <p role="alert">{failed}</p>}
+              {askedAt !== null && <p role="status">{m.editorsAsked()}</p>}
               {games.map(([repoId, game]) => (
                 <section key={repoId} data-editors-game="">
                   {games.length > 1 && <h3>{game}</h3>}
@@ -211,7 +228,7 @@ export function EditorsScreen() {
           onBack={() => setAsking(false)}
           onSent={() => {
             setAsking(false);
-            say(m.editorsAsked());
+            askedAt = editors.length;
           }}
         />
       )}
@@ -282,11 +299,16 @@ function OpenEditor({
   listing: EditorListing;
   say: (words: string) => void;
   goTo: LinkTo | undefined;
-  openLink: (from: EditorListing, at: LinkTo, opened: LinkTo | null) => (() => void) | null;
+  openLink: (
+    from: EditorListing,
+    at: LinkTo,
+    opened: LinkTo | null,
+    name?: string,
+  ) => (() => void) | null;
   back: { title: string; go: () => void } | null;
 }) {
-  const [opened, setOpened] = useState<LinkTo | null>(null);
   const { repoId, id } = listing;
+  const [opened, setOpened] = useState<LinkTo | null>(null);
   const held = useEditor(repoId, id);
   const { view, data, trouble, clash, unsaved, saving, edit, undo, redo } = held;
   const [asking, setAsking] = useState(false);
@@ -312,6 +334,7 @@ function OpenEditor({
     },
     [unsaved, say],
   );
+  const saveKeys = useCommandKeys("viewer.save-picture");
   const save = useCallback(() => void done(held.save()), [done, held.save]);
   const discard = () => {
     held.discard();
@@ -323,18 +346,29 @@ function OpenEditor({
     const down = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const key = event.key.toLowerCase();
-      if (key === "s") save();
       // A field keeps its own undo.
-      else if (typesInto(event.target)) return;
+      if (typesInto(event.target)) return;
       else if (key === "z") (event.shiftKey ? redo : undo)();
       else if (key === "y") redo();
       else return;
       event.preventDefault();
     };
     window.addEventListener("keydown", down);
-    return () => window.removeEventListener("keydown", down);
+    window.addEventListener(SAVE_PICTURE_EVENT, save);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener(SAVE_PICTURE_EVENT, save);
+    };
   }, [undo, redo, save, clash, asking]);
+  // The app's own key for Save comes as its event; the page never hears that key.
 
+  const lost = useMemo(() => {
+    if (!editor || Object.keys(data).length === 0) return [];
+    for (const { at, name } of namesIn(editor, data)) known.set(`${repoId}${at}`, name);
+    return lostLinks(editor, data);
+  }, [editor, data, repoId]);
+  const lostWords = ({ name, source, to }: LostLink) =>
+    m.editorLost({ name, gone: known.get(`${repoId}${nameAt(source, to)}`) ?? to });
   const problems = [
     ...(view?.problems ?? []),
     ...(refused?.file === file ? [refused.why] : []),
@@ -345,7 +379,7 @@ function OpenEditor({
     const words = m.editorFixWords({
       editor: listing.title,
       game: listing.game,
-      problems: problems.slice(0, 5).join("; "),
+      problems: [...problems, ...lost.map(lostWords)].slice(0, 5).join("; "),
     });
     if (await tellGm(words)) say(m.editorAsked());
     else {
@@ -419,7 +453,7 @@ function OpenEditor({
         <Button
           data-editors-save=""
           disabled={!unsaved || saving}
-          aria-keyshortcuts="Control+S Meta+S"
+          aria-keyshortcuts={saveKeys["aria-keyshortcuts"]}
           onClick={save}
         >
           {unsaved ? m.editorSaveCount({ count: unsaved }) : m.editorSave()}
@@ -438,6 +472,33 @@ function OpenEditor({
           {askToFix(false)}
         </div>
       )}
+      {lost.length > 0 && (
+        <div role="status" data-editors-trouble="" data-editors-lost="">
+          {lost.slice(0, LOST_SHOWN).map((link) => {
+            const go =
+              link.path &&
+              openLink(listing, { source: sourceOf(editor, link.path), id: link.id }, null);
+            return (
+              <p key={JSON.stringify(link)}>
+                {lostWords(link)}{" "}
+                {go && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    aria-label={`${m.editorOpenLink()}: ${link.name}`}
+                    onClick={go}
+                  >
+                    {m.editorOpenLink()}
+                  </Button>
+                )}
+              </p>
+            );
+          })}
+          {lost.length > LOST_SHOWN && (
+            <p>{m.editorLostMore({ count: String(lost.length - LOST_SHOWN) })}</p>
+          )}
+        </div>
+      )}
       <PanelBoundary
         key={`${file === refused?.file}`}
         card
@@ -452,9 +513,15 @@ function OpenEditor({
             data={data}
             onEdit={edit}
             readPicture={readPicture}
+            place={keyOf(listing)}
             goTo={goTo}
             openLink={(path, record) =>
-              openLink(listing, { source: sourceOf(editor, path), id: record }, opened)
+              openLink(
+                listing,
+                { source: sourceOf(editor, path), id: record },
+                opened,
+                opened ? known.get(`${repoId}${nameAt(opened.source, opened.id)}`) : undefined,
+              )
             }
             onOpen={setOpened}
           />

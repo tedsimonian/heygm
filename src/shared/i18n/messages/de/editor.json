@@ -48,6 +48,8 @@
   "editorKindYesNo": "Ja oder Nein",
   "editorLess": "Weniger: {name}",
   "editorLoadFailed": "Die Editoren konnten nicht geladen werden. Versuch es noch einmal.",
+  "editorLost": "{name} benutzt noch {gone}, das nicht mehr in deinem Spiel ist.",
+  "editorLostMore": "Und noch {count} davon.",
   "editorMap": "Karte",
   "editorMapCell": "Zeile {row}, Spalte {column}: {tile}",
   "editorMapColumnLeft": "Spalte links hinzufügen",

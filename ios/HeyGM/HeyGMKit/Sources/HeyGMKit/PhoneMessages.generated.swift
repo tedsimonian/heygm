@@ -2433,6 +2433,8 @@ public enum PhoneMessages {
     public static func `editorKindYesNo`() -> String { PhoneWords.format("editorKindYesNo", []) }
     public static func `editorLess`(`name`: String) -> String { PhoneWords.format("editorLess", [`name`]) }
     public static func `editorLoadFailed`() -> String { PhoneWords.format("editorLoadFailed", []) }
+    public static func `editorLost`(`gone`: String, `name`: String) -> String { PhoneWords.format("editorLost", [`gone`, `name`]) }
+    public static func `editorLostMore`(`count`: String) -> String { PhoneWords.format("editorLostMore", [`count`]) }
     public static func `editorMap`() -> String { PhoneWords.format("editorMap", []) }
     public static func `editorMapCell`(`column`: String, `row`: String, `tile`: String) -> String { PhoneWords.format("editorMapCell", [`column`, `row`, `tile`]) }
     public static func `editorMapColumnLeft`() -> String { PhoneWords.format("editorMapColumnLeft", []) }
@@ -2543,6 +2545,7 @@ public enum PhoneMessages {
     public static func `editorsEmptyHow`() -> String { PhoneWords.format("editorsEmptyHow", []) }
     public static func `editorsEmptyTitle`() -> String { PhoneWords.format("editorsEmptyTitle", []) }
     public static func `editorsHere`() -> String { PhoneWords.format("editorsHere", []) }
+    public static func `editorsMakingTitle`() -> String { PhoneWords.format("editorsMakingTitle", []) }
     public static func `editorsTitle`() -> String { PhoneWords.format("editorsTitle", []) }
     public static func `feedAddListingMoved`(`title`: String) -> String { PhoneWords.format("feedAddListingMoved", [`title`]) }
     public static func `feedAddListingUnread`(`title`: String) -> String { PhoneWords.format("feedAddListingUnread", [`title`]) }
@@ -13814,6 +13817,8 @@ extension PhoneWords {
         "editorKindYesNo": [],
         "editorLess": ["name"],
         "editorLoadFailed": [],
+        "editorLost": ["gone", "name"],
+        "editorLostMore": ["count"],
         "editorMap": [],
         "editorMapCell": ["column", "row", "tile"],
         "editorMapColumnLeft": [],
@@ -13924,6 +13929,7 @@ extension PhoneWords {
         "editorsEmptyHow": [],
         "editorsEmptyTitle": [],
         "editorsHere": [],
+        "editorsMakingTitle": [],
         "editorsTitle": [],
         "feedAddListingMoved": ["title"],
         "feedAddListingUnread": ["title"],

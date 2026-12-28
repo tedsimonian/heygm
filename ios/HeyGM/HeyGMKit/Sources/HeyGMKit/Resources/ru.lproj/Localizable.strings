@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "токены, стоимость, доллары, оценка";
 "commandUsageWrapped" = "Открыть Wrapped";
 "commandUsageWrappedWords" = "wrapped, поделиться, изображение, итоги года, пост";
-"commandViewerSavePicture" = "Сохранить то, что показывает просмотр";
-"commandViewerSavePictureWords" = "скачать, картинка, изображение, файл, pdf, видео, просмотр";
+"commandViewerSavePicture" = "Сохранить то, что открыто";
+"commandViewerSavePictureWords" = "скачать, картинка, изображение, файл, pdf, видео, просмотр, редактор";
 "commandViewsLeft" = "Показать вид слева";
 "commandViewsLeftWords" = "список, стопка, разговор, вид, слева";
 "commandViewsRight" = "Показать вид справа";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "Да или нет";
 "editorLess" = "Меньше: %1$@";
 "editorLoadFailed" = "Не удалось загрузить редакторы. Попробуйте ещё раз.";
+"editorLost" = "%2$@ всё ещё использует %1$@, а этого в игре больше нет.";
+"editorLostMore" = "И ещё таких: %1$@.";
 "editorMap" = "Карта";
 "editorMapCell" = "Строка %2$@, столбец %1$@: %3$@";
 "editorMapColumnLeft" = "Добавить столбец слева";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "GM создаёт редактор, когда в игре есть что менять вручную. Вы можете и сами попросить.";
 "editorsEmptyTitle" = "Редакторов пока нет";
 "editorsHere" = "Редакторы открыты";
+"editorsMakingTitle" = "Ваш редактор готовится";
 "editorsTitle" = "Редакторы";
 "feedAddListingMoved" = "Не удалось добавить «%1$@»: версии, показанной на карточке, больше нет в разделе «Сообщество».";
 "feedAddListingUnread" = "Не удалось добавить «%1$@»: не получилось прочитать список в разделе «Сообщество». Попросите ещё раз.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали";
 "refuseNoOtherCardIsNew" = "Других новых карточек нет";
 "refuseNoPageToPointAt" = "Не показана страница, на которую можно указать";
-"refuseNoPictureIsOpen" = "Сначала откройте изображение или файл в карточке";
+"refuseNoPictureIsOpen" = "Сначала откройте изображение, файл или редактор";
 "refuseNoReleaseNotesYet" = "Примечаний к выпуску пока нет";
 "refuseNoUpdateIsAvailable" = "Обновлений нет";
 "refuseNoUpdateIsSavingWorkNow" = "Сейчас никакое обновление не сохраняет работу";

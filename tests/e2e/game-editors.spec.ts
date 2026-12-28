@@ -5,7 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { gameEditors } from "./scenarios/gameEditors";
-import { focusOn, pressKey } from "./windowKeys";
+import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * A game's own systems on their editors (docs/game-editors.md): the person opens
@@ -225,7 +225,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
         .getByRole("switch", { name: m.editorPropertyUses({ name: "Area of effect" }) })
         .click();
       await picture(page, "2c-property-off");
-      await pressKey(page.locator("body"), "Control+s");
+      await pressWindowKey(launched.app, "s", ["meta"]);
       await expect(page.getByText(m.editorSame())).toBeVisible();
       await expect.poll(() => read("data/powers.json")[0].areaOfEffect).toBe(5);
       expect(read("data/powers.json")[1]).not.toHaveProperty("areaOfEffect");

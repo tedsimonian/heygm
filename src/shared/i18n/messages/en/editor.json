@@ -48,6 +48,8 @@
   "editorKindYesNo": "Yes or no",
   "editorLess": "Less: {name}",
   "editorLoadFailed": "The editors could not be loaded. Try again.",
+  "editorLost": "{name} still uses {gone}, which is no longer in your game.",
+  "editorLostMore": "And {count} more like this.",
   "editorMap": "Map",
   "editorMapCell": "Row {row}, column {column}: {tile}",
   "editorMapColumnLeft": "Add a column on the left",

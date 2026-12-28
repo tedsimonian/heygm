@@ -48,6 +48,8 @@
   "editorKindYesNo": "نعم أو لا",
   "editorLess": "أقل: {name}",
   "editorLoadFailed": "تعذّر تحميل المحرّرات. حاول مرة أخرى.",
+  "editorLost": "{name} ما زال يستخدم {gone}، الذي لم يعد في لعبتك.",
+  "editorLostMore": "و{count} أخرى مثل هذا.",
   "editorMap": "الخريطة",
   "editorMapCell": "الصف {row}، العمود {column}: {tile}",
   "editorMapColumnLeft": "إضافة عمود إلى اليسار",

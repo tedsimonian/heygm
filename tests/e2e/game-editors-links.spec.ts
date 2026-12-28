@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
-import { focusOn, pressKey } from "./windowKeys";
+import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * Editors that work together (docs/game-editors.md, "Links and rows"), in three
@@ -283,20 +283,28 @@ test("editors follow each game's own lists, links and kinds", async () => {
     await shot(page, "set");
     // A set that goes leaves its items a link to mend, and the save goes through.
     await btn(m.editorRemoveOne({ name: "Ashwalker" })).click();
-    await save();
+    // The app hears its own keys before the page does, as a person's keyboard sends them.
+    await pressWindowKey(launched.app, "s", ["meta"]);
+    await expect(main.getByRole("status").first()).toHaveText(m.editorSame());
+    expect(read("loot", "data/sets.json")).not.toHaveProperty("ash");
     await btn(m.editorBackTo({ editor: "Items" })).click();
     await expect(main.getByRole("textbox", { name: "Name" })).toHaveValue("Cinder Fang");
     const set = main.getByRole("combobox", { name: "Set" });
     await expect(set).toContainText(m.editorPickGone({ name: "ash" }));
     await expect(set).toHaveAttribute("aria-invalid", "true");
-    await btn(m.editorProblemWhy()).click();
-    await expect(main.getByText(/Set of fang is ash/)).toBeVisible();
+    // Said by its name, though the game no longer holds it, and with no page to open.
+    const lost = (name: string) =>
+      main.getByText(m.editorLost({ name, gone: "Ashwalker" }), { exact: false });
+    await expect(lost("Cinder Fang")).toBeVisible();
+    await expect(link(m.editorPickGone({ name: "ash" }))).toHaveCount(0);
     await shot(page, "gone");
     await set.selectOption("Tidecaller");
-    await main.getByRole("button", { name: /Ash Helm/ }).click();
+    await expect(lost("Cinder Fang")).toHaveCount(0);
+    await link("Ash Helm").click();
+    await expect(main.getByRole("textbox", { name: "Name" })).toHaveValue("Ash Helm");
     await main.getByRole("switch", { name: m.editorPropertyUses({ name: "Set" }) }).click();
     await save();
-    await expect(main.getByText(m.editorProblem())).toHaveCount(0);
+    await expect(main.locator("[data-editors-lost]")).toHaveCount(0);
     expect(read("loot", "data/items.json")[0].set).toBe("tide");
     expect(read("loot", "data/items.json")[1]).not.toHaveProperty("set");
     // The table shows the same rows in a few words, and opens them over the page.
@@ -326,6 +334,18 @@ test("editors follow each game's own lists, links and kinds", async () => {
     await link("Meteor").click();
     await expect(main.getByRole("tab", { name: "Cards" })).toHaveAttribute("aria-selected", "true");
     await expect(main.getByRole("spinbutton", { name: "Energy" })).toHaveValue("3");
+    // Away and back: the same tab, and the steps to undo.
+    await go("foes");
+    await go("decks");
+    await expect(main.getByRole("tab", { name: "Cards" })).toHaveAttribute("aria-selected", "true");
+    await btn(m.editorUndo()).click();
+    await btn(m.editorRedo()).click();
+    // A link inside one editor has a way back too.
+    await main.getByRole("tab", { name: "Decks" }).click();
+    await main.getByRole("button", { name: /First deck/ }).click();
+    await link("Meteor").click();
+    await btn(m.editorBackTo({ editor: "First deck" })).click();
+    await expect(main.getByRole("tab", { name: "Decks" })).toHaveAttribute("aria-selected", "true");
     await save();
     expect(read("cards", "cards.json").decks[0].cards).toEqual([1, 1, 2, 3]);
 

@@ -57,6 +57,8 @@ export type EditorSurfaceProps = {
   goTo?: LinkTo | undefined;
   /** Opens a record of a list, in whichever editor shows it; null where none does. */
   openLink?: ((path: string, id: string) => (() => void) | null) | undefined;
+  /** Names the editor, so its tabs stand as the person left them when they come back. */
+  place?: string | undefined;
   /** Hears which record of which list is open. */
   onOpen?: ((at: LinkTo | null) => void) | undefined;
 };
@@ -313,13 +315,27 @@ function pressTabs(within: HTMLElement, tabs: ReturnType<typeof tabsTo>, looks =
   requestAnimationFrame(() => pressTabs(within, bar ? rest : tabs, looks - 1));
 }
 
+/** The tabs left open in each editor while the window runs. */
+const tabsLeft = new Map<string, ReturnType<typeof tabsTo>>();
+const openTabs = (within: HTMLElement): ReturnType<typeof tabsTo> =>
+  [...within.querySelectorAll("[role=tablist]")].map((bar) => {
+    const tabs = [...bar.querySelectorAll("[role=tab]")];
+    return {
+      titles: tabs.map((tab) => tab.textContent?.trim() ?? ""),
+      n: Math.max(
+        0,
+        tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true"),
+      ),
+    };
+  });
+
 /**
  * An editor drawn by Google's A2UI library (docs/game-editors.md, "Google's
  * library"). The game's data stays with the editor's owner: the library's own
  * copy follows it, and what one of Google's parts writes there becomes an edit.
  */
 export function EditorSurface(props: EditorSurfaceProps) {
-  const { editor, data, onEdit, goTo, openLink } = props;
+  const { editor, data, onEdit, goTo, openLink, place } = props;
   const whole = useRef<HTMLDivElement>(null);
   // A changed property leaves the editor's shape as it was, so an open tab and an open card stay open.
   const shape = JSON.stringify(editor.components.map((part) => ({ ...part, fields: undefined })));
@@ -349,6 +365,13 @@ export function EditorSurface(props: EditorSurfaceProps) {
     });
     if (part && whole.current) pressTabs(whole.current, tabsTo(editor, part.id));
   }, [goTo]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: where the person was, read as they come and kept as they go
+  useEffect(() => {
+    const here = whole.current;
+    if (!here || !place) return;
+    if (!goTo) pressTabs(here, tabsLeft.get(place) ?? []);
+    return () => void tabsLeft.set(place, openTabs(here));
+  }, [place]);
   return (
     <Shown.Provider value={props}>
       <OpenLink.Provider value={openLink ?? noLink}>

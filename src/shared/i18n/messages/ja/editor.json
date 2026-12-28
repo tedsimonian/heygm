@@ -48,6 +48,8 @@
   "editorKindYesNo": "はい・いいえ",
   "editorLess": "減らす：{name}",
   "editorLoadFailed": "エディターを読み込めませんでした。もう一度お試しください。",
+  "editorLost": "{name} はまだ {gone} を使っていますが、それはもうゲームにありません。",
+  "editorLostMore": "ほかに {count} 件あります。",
   "editorMap": "マップ",
   "editorMapCell": "{row} 行 {column} 列：{tile}",
   "editorMapColumnLeft": "左に列を追加",

@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "tokeny, koszt, dolary, szacunek";
 "commandUsageWrapped" = "Otwórz Wrapped";
 "commandUsageWrappedWords" = "wrapped, udostępnij, obraz, podsumowanie roku, post";
-"commandViewerSavePicture" = "Zapisz to, co pokazuje przeglądarka plików";
-"commandViewerSavePictureWords" = "pobierz, obraz, zdjęcie, plik, pdf, wideo, podgląd";
+"commandViewerSavePicture" = "Zapisz to, co jest otwarte";
+"commandViewerSavePictureWords" = "pobierz, obraz, zdjęcie, plik, pdf, wideo, podgląd, edytor";
 "commandViewsLeft" = "Pokaż widok po lewej";
 "commandViewsLeftWords" = "lista, stos, rozmowa, widok, w lewo";
 "commandViewsRight" = "Pokaż widok po prawej";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "Tak lub nie";
 "editorLess" = "Mniej: %1$@";
 "editorLoadFailed" = "Nie udało się wczytać edytorów. Spróbuj ponownie.";
+"editorLost" = "%2$@ nadal używa %1$@, a tego nie ma już w twojej grze.";
+"editorLostMore" = "I jeszcze takich: %1$@.";
 "editorMap" = "Mapa";
 "editorMapCell" = "Wiersz %2$@, kolumna %1$@: %3$@";
 "editorMapColumnLeft" = "Dodaj kolumnę po lewej";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "GM tworzy edytor, gdy w grze jest coś, co warto zmieniać ręcznie. Możesz też o niego poprosić.";
 "editorsEmptyTitle" = "Nie ma jeszcze edytorów";
 "editorsHere" = "Edytory są otwarte";
+"editorsMakingTitle" = "Twój edytor jest w drodze";
 "editorsTitle" = "Edytory";
 "feedAddListingMoved" = "Nie udało się dodać „%1$@”: wersji pokazanej na karcie nie ma już w sekcji Społeczność.";
 "feedAddListingUnread" = "Nie udało się dodać „%1$@”: nie można odczytać listy w sekcji Społeczność. Poproś o to jeszcze raz.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "Nie ma wiadomości do cofnięcia: ma ponad minutę albo już ją cofnięto";
 "refuseNoOtherCardIsNew" = "Żadna inna karta nie jest nowa";
 "refuseNoPageToPointAt" = "Nie jest pokazana żadna strona, na której można coś wskazać";
-"refuseNoPictureIsOpen" = "Najpierw otwórz obraz lub plik na karcie";
+"refuseNoPictureIsOpen" = "Najpierw otwórz obraz, plik lub edytor";
 "refuseNoReleaseNotesYet" = "Nie ma jeszcze informacji o wydaniu";
 "refuseNoUpdateIsAvailable" = "Nie ma dostępnej aktualizacji";
 "refuseNoUpdateIsSavingWorkNow" = "Żadna aktualizacja nie zapisuje teraz pracy";

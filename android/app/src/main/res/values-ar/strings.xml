@@ -2321,8 +2321,8 @@
     <string name="commandUsageUnitWords">رموز, تكلفة, دولارات, تقدير</string>
     <string name="commandUsageWrapped">فتح Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, مشاركة, صورة, حصاد العام, نشر</string>
-    <string name="commandViewerSavePicture">حفظ ما يعرضه العارض</string>
-    <string name="commandViewerSavePictureWords">تنزيل, صورة, ملف, pdf, فيديو, عارض</string>
+    <string name="commandViewerSavePicture">حفظ ما هو مفتوح</string>
+    <string name="commandViewerSavePictureWords">تنزيل, صورة, ملف, pdf, فيديو, عارض, محرّر</string>
     <string name="commandViewsLeft">إظهار العرض على اليسار</string>
     <string name="commandViewsLeftWords">قائمة, كومة, محادثة, عرض, يسار</string>
     <string name="commandViewsRight">إظهار العرض على اليمين</string>
@@ -3089,6 +3089,8 @@
     <string name="editorKindYesNo">نعم أو لا</string>
     <string name="editorLess">أقل: %1$s</string>
     <string name="editorLoadFailed">تعذّر تحميل المحرّرات. حاول مرة أخرى.</string>
+    <string name="editorLost">%2$s ما زال يستخدم %1$s، الذي لم يعد في لعبتك.</string>
+    <string name="editorLostMore">و%1$s أخرى مثل هذا.</string>
     <string name="editorMap">الخريطة</string>
     <string name="editorMapCell">الصف %2$s، العمود %1$s: %3$s</string>
     <string name="editorMapColumnLeft">إضافة عمود إلى اليسار</string>
@@ -3227,6 +3229,7 @@
     <string name="editorsEmptyHow">يبني GM محرّرًا عندما يكون في لعبتك شيء يستحق التغيير باليد. ويمكنك أيضًا أن تطلب واحدًا.</string>
     <string name="editorsEmptyTitle">لا توجد محرّرات بعد</string>
     <string name="editorsHere">المحرّرات مفتوحة</string>
+    <string name="editorsMakingTitle">محرّرك في الطريق</string>
     <string name="editorsTitle">المحرّرات</string>
     <string name="feedAddListingMoved">تعذّرت إضافة \"%1$s\": النسخة المعروضة في البطاقة لم تعد مُدرجة في المجتمع.</string>
     <string name="feedAddListingUnread">تعذّرت إضافة \"%1$s\": لم يمكن قراءة قائمة المجتمع. اطلب الإضافة مرة أخرى.</string>
@@ -8058,7 +8061,7 @@
     <string name="refuseNoMessageToRevert">لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها</string>
     <string name="refuseNoOtherCardIsNew">لا توجد بطاقة جديدة أخرى</string>
     <string name="refuseNoPageToPointAt">لا توجد صفحة معروضة للإشارة إليها</string>
-    <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا في بطاقة أولًا</string>
+    <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا أو محرّرًا أولًا</string>
     <string name="refuseNoReleaseNotesYet">لا توجد ملاحظات إصدار بعد</string>
     <string name="refuseNoUpdateIsAvailable">لا يوجد تحديث متاح</string>
     <string name="refuseNoUpdateIsSavingWorkNow">لا يوجد تحديث يحفظ العمل الآن</string>

@@ -1989,8 +1989,8 @@
     <string name="commandUsageUnitWords">tokens, cost, dollars, estimate</string>
     <string name="commandUsageWrapped">Open Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, share, picture, year in review, post</string>
-    <string name="commandViewerSavePicture">Save what the viewer shows</string>
-    <string name="commandViewerSavePictureWords">download, picture, image, file, pdf, video, viewer</string>
+    <string name="commandViewerSavePicture">Save what is open</string>
+    <string name="commandViewerSavePictureWords">download, picture, image, file, pdf, video, viewer, editor</string>
     <string name="commandViewsLeft">Show the view on the left</string>
     <string name="commandViewsLeftWords">list, stack, conversation, view, left</string>
     <string name="commandViewsRight">Show the view on the right</string>
@@ -2713,6 +2713,8 @@
     <string name="editorKindYesNo">Yes or no</string>
     <string name="editorLess">Less: %1$s</string>
     <string name="editorLoadFailed">The editors could not be loaded. Try again.</string>
+    <string name="editorLost">%2$s still uses %1$s, which is no longer in your game.</string>
+    <string name="editorLostMore">And %1$s more like this.</string>
     <string name="editorMap">Map</string>
     <string name="editorMapCell">Row %2$s, column %1$s: %3$s</string>
     <string name="editorMapColumnLeft">Add a column on the left</string>
@@ -2835,6 +2837,7 @@
     <string name="editorsEmptyHow">Your GM builds one when your game has something worth changing by hand. You can also ask for one.</string>
     <string name="editorsEmptyTitle">No editors yet</string>
     <string name="editorsHere">The editors are open</string>
+    <string name="editorsMakingTitle">Your editor is on its way</string>
     <string name="editorsTitle">Editors</string>
     <string name="feedAddListingMoved">Could not add \"%1$s\": the version its card showed is no longer listed in Community.</string>
     <string name="feedAddListingUnread">Could not add \"%1$s\": the list in Community could not be read. Ask for it again.</string>
@@ -7130,7 +7133,7 @@
     <string name="refuseNoMessageToRevert">No message to revert: it is past a minute old or already reverted</string>
     <string name="refuseNoOtherCardIsNew">No other card is new</string>
     <string name="refuseNoPageToPointAt">No page is shown to point at</string>
-    <string name="refuseNoPictureIsOpen">Open a picture or a file in a card first</string>
+    <string name="refuseNoPictureIsOpen">Open a picture, a file or an editor first</string>
     <string name="refuseNoReleaseNotesYet">No release notes yet</string>
     <string name="refuseNoUpdateIsAvailable">No update is available</string>
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>

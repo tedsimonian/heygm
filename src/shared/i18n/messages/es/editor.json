@@ -48,6 +48,8 @@
   "editorKindYesNo": "Sí o no",
   "editorLess": "Menos: {name}",
   "editorLoadFailed": "No se pudieron cargar los editores. Inténtalo de nuevo.",
+  "editorLost": "{name} todavía usa {gone}, que ya no está en tu juego.",
+  "editorLostMore": "Y {count} más como este.",
   "editorMap": "Mapa",
   "editorMapCell": "Fila {row}, columna {column}: {tile}",
   "editorMapColumnLeft": "Añadir una columna a la izquierda",

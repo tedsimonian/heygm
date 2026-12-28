@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "토큰, 비용, 달러, 추정";
 "commandUsageWrapped" = "Wrapped 열기";
 "commandUsageWrappedWords" = "wrapped, 공유, 이미지, 연말 결산, 게시";
-"commandViewerSavePicture" = "보기에 보이는 것 저장";
-"commandViewerSavePictureWords" = "다운로드, 사진, 이미지, 파일, pdf, 비디오, 보기";
+"commandViewerSavePicture" = "열려 있는 것 저장";
+"commandViewerSavePictureWords" = "다운로드, 사진, 이미지, 파일, pdf, 비디오, 보기, 에디터";
 "commandViewsLeft" = "왼쪽 보기 표시";
 "commandViewsLeftWords" = "목록, 스택, 대화, 보기, 왼쪽";
 "commandViewsRight" = "오른쪽 보기 표시";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "예 또는 아니요";
 "editorLess" = "줄이기: %1$@";
 "editorLoadFailed" = "에디터를 불러오지 못했어요. 다시 시도해 주세요.";
+"editorLost" = "%2$@에서 아직 %1$@을(를) 쓰는데, 이제 게임에 없어요.";
+"editorLostMore" = "이런 것이 %1$@개 더 있어요.";
 "editorMap" = "지도";
 "editorMapCell" = "%2$@행 %1$@열: %3$@";
 "editorMapColumnLeft" = "왼쪽에 열 추가";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "게임에 직접 바꿀 만한 것이 생기면 GM이 만들어요. 직접 부탁할 수도 있어요.";
 "editorsEmptyTitle" = "아직 에디터가 없어요";
 "editorsHere" = "에디터가 열려 있어요";
+"editorsMakingTitle" = "에디터가 준비되고 있어요";
 "editorsTitle" = "에디터";
 "feedAddListingMoved" = "\"%1$@\"을(를) 추가하지 못했어요: 카드에 표시된 버전이 더 이상 커뮤니티에 등록되어 있지 않아요.";
 "feedAddListingUnread" = "\"%1$@\"을(를) 추가하지 못했어요: 커뮤니티 목록을 읽지 못했어요. 다시 요청해 주세요.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "되돌릴 메시지가 없어요. 1분이 지났거나 이미 되돌렸어요";
 "refuseNoOtherCardIsNew" = "다른 새 카드가 없어요";
 "refuseNoPageToPointAt" = "가리킬 페이지가 표시되어 있지 않아요";
-"refuseNoPictureIsOpen" = "먼저 카드의 사진이나 파일을 여세요";
+"refuseNoPictureIsOpen" = "먼저 사진, 파일 또는 에디터를 여세요";
 "refuseNoReleaseNotesYet" = "아직 릴리스 노트가 없어요";
 "refuseNoUpdateIsAvailable" = "사용 가능한 업데이트가 없어요";
 "refuseNoUpdateIsSavingWorkNow" = "지금 작업을 저장 중인 업데이트가 없어요";

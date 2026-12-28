@@ -2155,8 +2155,8 @@
     <string name="commandUsageUnitWords">tokeny, koszt, dolary, szacunek</string>
     <string name="commandUsageWrapped">Otwórz Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, udostępnij, obraz, podsumowanie roku, post</string>
-    <string name="commandViewerSavePicture">Zapisz to, co pokazuje przeglądarka plików</string>
-    <string name="commandViewerSavePictureWords">pobierz, obraz, zdjęcie, plik, pdf, wideo, podgląd</string>
+    <string name="commandViewerSavePicture">Zapisz to, co jest otwarte</string>
+    <string name="commandViewerSavePictureWords">pobierz, obraz, zdjęcie, plik, pdf, wideo, podgląd, edytor</string>
     <string name="commandViewsLeft">Pokaż widok po lewej</string>
     <string name="commandViewsLeftWords">lista, stos, rozmowa, widok, w lewo</string>
     <string name="commandViewsRight">Pokaż widok po prawej</string>
@@ -2901,6 +2901,8 @@
     <string name="editorKindYesNo">Tak lub nie</string>
     <string name="editorLess">Mniej: %1$s</string>
     <string name="editorLoadFailed">Nie udało się wczytać edytorów. Spróbuj ponownie.</string>
+    <string name="editorLost">%2$s nadal używa %1$s, a tego nie ma już w twojej grze.</string>
+    <string name="editorLostMore">I jeszcze takich: %1$s.</string>
     <string name="editorMap">Mapa</string>
     <string name="editorMapCell">Wiersz %2$s, kolumna %1$s: %3$s</string>
     <string name="editorMapColumnLeft">Dodaj kolumnę po lewej</string>
@@ -3031,6 +3033,7 @@
     <string name="editorsEmptyHow">GM tworzy edytor, gdy w grze jest coś, co warto zmieniać ręcznie. Możesz też o niego poprosić.</string>
     <string name="editorsEmptyTitle">Nie ma jeszcze edytorów</string>
     <string name="editorsHere">Edytory są otwarte</string>
+    <string name="editorsMakingTitle">Twój edytor jest w drodze</string>
     <string name="editorsTitle">Edytory</string>
     <string name="feedAddListingMoved">Nie udało się dodać „%1$s”: wersji pokazanej na karcie nie ma już w sekcji Społeczność.</string>
     <string name="feedAddListingUnread">Nie udało się dodać „%1$s”: nie można odczytać listy w sekcji Społeczność. Poproś o to jeszcze raz.</string>
@@ -7594,7 +7597,7 @@
     <string name="refuseNoMessageToRevert">Nie ma wiadomości do cofnięcia: ma ponad minutę albo już ją cofnięto</string>
     <string name="refuseNoOtherCardIsNew">Żadna inna karta nie jest nowa</string>
     <string name="refuseNoPageToPointAt">Nie jest pokazana żadna strona, na której można coś wskazać</string>
-    <string name="refuseNoPictureIsOpen">Najpierw otwórz obraz lub plik na karcie</string>
+    <string name="refuseNoPictureIsOpen">Najpierw otwórz obraz, plik lub edytor</string>
     <string name="refuseNoReleaseNotesYet">Nie ma jeszcze informacji o wydaniu</string>
     <string name="refuseNoUpdateIsAvailable">Nie ma dostępnej aktualizacji</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Żadna aktualizacja nie zapisuje teraz pracy</string>

@@ -2072,8 +2072,8 @@
     <string name="commandUsageUnitWords">jetons, coût, dollars, estimation</string>
     <string name="commandUsageWrapped">Ouvrir Wrapped</string>
     <string name="commandUsageWrappedWords">wrapped, partager, image, bilan de l’année, publier</string>
-    <string name="commandViewerSavePicture">Enregistrer ce que montre la visionneuse</string>
-    <string name="commandViewerSavePictureWords">télécharger, image, photo, fichier, pdf, vidéo, visionneuse</string>
+    <string name="commandViewerSavePicture">Enregistrer ce qui est ouvert</string>
+    <string name="commandViewerSavePictureWords">télécharger, image, photo, fichier, pdf, vidéo, visionneuse, éditeur</string>
     <string name="commandViewsLeft">Afficher la vue de gauche</string>
     <string name="commandViewsLeftWords">liste, pile, conversation, vue, gauche</string>
     <string name="commandViewsRight">Afficher la vue de droite</string>
@@ -2807,6 +2807,8 @@
     <string name="editorKindYesNo">Oui ou non</string>
     <string name="editorLess">Moins : %1$s</string>
     <string name="editorLoadFailed">Les éditeurs n’ont pas pu être chargés. Réessayez.</string>
+    <string name="editorLost">%2$s utilise encore %1$s, qui n’est plus dans votre jeu.</string>
+    <string name="editorLostMore">Et %1$s de plus.</string>
     <string name="editorMap">Carte</string>
     <string name="editorMapCell">Ligne %2$s, colonne %1$s : %3$s</string>
     <string name="editorMapColumnLeft">Ajouter une colonne à gauche</string>
@@ -2933,6 +2935,7 @@
     <string name="editorsEmptyHow">Votre GM en crée un quand votre jeu a quelque chose qui vaut la peine d’être modifié à la main. Vous pouvez aussi en demander un.</string>
     <string name="editorsEmptyTitle">Pas encore d’éditeur</string>
     <string name="editorsHere">Les éditeurs sont ouverts</string>
+    <string name="editorsMakingTitle">Votre éditeur arrive</string>
     <string name="editorsTitle">Éditeurs</string>
     <string name="feedAddListingMoved">Impossible d’ajouter « %1$s » : la version affichée sur sa carte n’est plus répertoriée dans Communauté.</string>
     <string name="feedAddListingUnread">Impossible d’ajouter « %1$s » : la liste de Communauté n’a pas pu être lue. Redemandez l’ajout.</string>
@@ -7362,7 +7365,7 @@
     <string name="refuseNoMessageToRevert">Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé</string>
     <string name="refuseNoOtherCardIsNew">Aucune autre carte n’est nouvelle</string>
     <string name="refuseNoPageToPointAt">Aucune page n’est affichée à désigner</string>
-    <string name="refuseNoPictureIsOpen">Ouvre d’abord une image ou un fichier d’une carte</string>
+    <string name="refuseNoPictureIsOpen">Ouvre d’abord une image, un fichier ou un éditeur</string>
     <string name="refuseNoReleaseNotesYet">Pas encore de notes de version</string>
     <string name="refuseNoUpdateIsAvailable">Aucune mise à jour n’est disponible</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Aucune mise à jour n’enregistre de travail en ce moment</string>

@@ -1654,8 +1654,8 @@
 "commandUsageUnitWords" = "Token, Kosten, Dollar, Schätzung";
 "commandUsageWrapped" = "Wrapped öffnen";
 "commandUsageWrappedWords" = "wrapped, teilen, Bild, Jahresrückblick, posten";
-"commandViewerSavePicture" = "Sichern, was der Betrachter zeigt";
-"commandViewerSavePictureWords" = "Download, Bild, Foto, Datei, PDF, Video, Betrachter";
+"commandViewerSavePicture" = "Sichern, was geöffnet ist";
+"commandViewerSavePictureWords" = "Download, Bild, Foto, Datei, PDF, Video, Betrachter, Editor";
 "commandViewsLeft" = "Die Ansicht links zeigen";
 "commandViewsLeftWords" = "Liste, Stapel, Unterhaltung, Ansicht, links";
 "commandViewsRight" = "Die Ansicht rechts zeigen";
@@ -2334,6 +2334,8 @@
 "editorKindYesNo" = "Ja oder Nein";
 "editorLess" = "Weniger: %1$@";
 "editorLoadFailed" = "Die Editoren konnten nicht geladen werden. Versuch es noch einmal.";
+"editorLost" = "%2$@ benutzt noch %1$@, das nicht mehr in deinem Spiel ist.";
+"editorLostMore" = "Und noch %1$@ davon.";
 "editorMap" = "Karte";
 "editorMapCell" = "Zeile %2$@, Spalte %1$@: %3$@";
 "editorMapColumnLeft" = "Spalte links hinzufügen";
@@ -2440,6 +2442,7 @@
 "editorsEmptyHow" = "Dein GM baut einen, wenn es in deinem Spiel etwas gibt, das sich von Hand zu ändern lohnt. Du kannst auch um einen bitten.";
 "editorsEmptyTitle" = "Noch keine Editoren";
 "editorsHere" = "Die Editoren sind geöffnet";
+"editorsMakingTitle" = "Dein Editor ist unterwegs";
 "editorsTitle" = "Editoren";
 "feedAddListingMoved" = "„%1$@“ konnte nicht hinzugefügt werden: Die auf der Karte gezeigte Version ist nicht mehr in Community gelistet.";
 "feedAddListingUnread" = "„%1$@“ konnte nicht hinzugefügt werden: Die Liste in Community konnte nicht gelesen werden. Bitte noch einmal darum.";
@@ -6199,7 +6202,7 @@
 "refuseNoMessageToRevert" = "Keine Nachricht zum Zurücknehmen: Sie ist älter als eine Minute oder schon zurückgenommen";
 "refuseNoOtherCardIsNew" = "Keine andere Karte ist neu";
 "refuseNoPageToPointAt" = "Es wird keine Seite angezeigt, auf die du zeigen kannst";
-"refuseNoPictureIsOpen" = "Öffne zuerst ein Bild oder eine Datei in einer Karte";
+"refuseNoPictureIsOpen" = "Öffne zuerst ein Bild, eine Datei oder einen Editor";
 "refuseNoReleaseNotesYet" = "Noch keine Versionshinweise";
 "refuseNoUpdateIsAvailable" = "Kein Update verfügbar";
 "refuseNoUpdateIsSavingWorkNow" = "Gerade sichert kein Update Arbeit";

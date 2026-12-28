@@ -12,8 +12,9 @@ import {
   withoutEntry,
   withValue,
 } from "./data";
-import { dataProblems, type Editor, linkProblems, readEditor, sourceOf } from "./editor";
+import { dataProblems, type Editor, readEditor, sourceOf } from "./editor";
 import { rewriteJson } from "./jsonText";
+import { lostLinks, nameAt, namesIn } from "./links";
 import { type Field, fieldSchema, PART_NAMES, partsPage } from "./parts";
 import { newRow, ofKind, shownAs, withPicks } from "./rows";
 
@@ -399,12 +400,16 @@ describe("links and rows", () => {
   });
 
   it("fits a game that links its lists, and names a link that leads nowhere without stopping a save", () => {
-    expect([...dataProblems(editor, game), ...linkProblems(editor, game)]).toEqual([]);
+    expect([...dataProblems(editor, game), ...lostLinks(editor, game)]).toEqual([]);
     const lost = { ...withRule([{ do: "give", item: "gone" }]), sets: {} };
     expect(dataProblems(editor, lost)).toEqual([]);
-    expect(linkProblems(editor, lost).join("\n")).toMatch(
-      /Set of fang is ash[\s\S]*Item of fang is gone/,
-    );
+    expect(lostLinks(editor, lost).map(({ id, name, to }) => [id, name, to])).toEqual([
+      ["fang", "Cinder Fang", "ash"],
+      ["fang", "Cinder Fang", "gone"],
+    ]);
+    const [{ source = "", to = "" } = {}] = lostLinks(editor, lost);
+    const before = new Map(namesIn(editor, game).map(({ at, name }) => [at, name]));
+    expect(before.get(nameAt(source, to))).toBe("Ashwalker");
   });
 
   it("names a row of a kind the editor does not know, or a wrong value inside one", () => {

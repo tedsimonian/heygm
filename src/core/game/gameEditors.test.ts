@@ -7,6 +7,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { requireFolderTakesMerge } from "../workspace/localLand";
 import type { EditorChangedFacts } from "./editorWakes";
 import { GameEditors } from "./gameEditors";
 
@@ -192,8 +193,23 @@ describe("GameEditors", () => {
     expect(read(".heygm/editors/powers.json")).toBe(file);
   });
 
-  it("leaves the history of a folder the person brought to them", async () => {
-    const { damage, told, path } = setUp({ setupKind: "path" });
+  it("keeps a save in a folder the person brought, in their name, so a merge still goes in", async () => {
+    const { damage, told, path, put } = setUp({ setupKind: "adopt" });
+    git(path, "config", "user.name", "Robin");
+    git(path, "config", "user.email", "robin@example.com");
+    git(path, "checkout", "-qb", "helper");
+    put("helper.txt", "work");
+    git(path, "add", ".");
+    git(path, "commit", "-qm", "work");
+    git(path, "checkout", "-q", "main");
+    await damage(10, 14);
+    expect(git(path, "log", "-1", "--format=%an %h")).toBe(`Robin ${told[0]?.facts.commit}`);
+    await expect(requireFolderTakesMerge(path, "main", "helper")).resolves.toBeUndefined();
+  });
+
+  it("only writes the files while the game is on no branch, as in a rebase", async () => {
+    const { damage, told, path } = setUp({ setupKind: "adopt" });
+    git(path, "checkout", "-q", "--detach");
     await damage(10, 14);
     expect(told[0]?.facts.commit).toBeNull();
     expect(git(path, "status", "--porcelain")).toBe("M data/powers.json");

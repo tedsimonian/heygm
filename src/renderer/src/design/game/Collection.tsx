@@ -119,7 +119,10 @@ export function Collection({
   const fresh = useRef(false);
   useEffect(() => {
     if (openId === null) return;
-    beside.current?.scrollIntoView({ block: "nearest" });
+    const top = beside.current?.getBoundingClientRect().top ?? 0;
+    // Beside the cards it is in view already, and the page stays where it is.
+    if (top < 0 || top > window.innerHeight - 160)
+      beside.current?.scrollIntoView({ block: "nearest" });
     if (fresh.current) beside.current?.querySelector("input")?.select();
     fresh.current = false;
   }, [openId]);
