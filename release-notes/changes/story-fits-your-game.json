@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "id": "story-fits-your-game",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A story screen that fits your game",
+      "body": "Tick how your game tells its story, and Story shows only those tools: scenes, things to find, lines people say, and people the game makes up. Change tools whenever you like; one you put away keeps its words. Lines and made-up people use no AI and cost nothing.",
+      "picture": {
+        "dark": "story-fits-your-game-dark.webp",
+        "light": "story-fits-your-game-light.webp",
+        "alt": "The tab Lines with two people, what each says and when, and Try it showing the line that fits best"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "story-write",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Write your whole story in one place",
+      "body": "Write is one page for everything. Names with a page get a line, a likely typo gets dots, and a name with no page gets dashes and one press to make it. Find them in my words asks your writing model once for what must stay true, and nothing is kept until you press Keep.",
+      "picture": {
+        "dark": "story-write-dark.webp",
+        "light": "story-write-light.webp",
+        "alt": "The tab Write with a story, its names underlined, and beside it a statement that waits for Keep or Not this"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "story-short-text-names",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Names are found in more places",
+      "body": "Story names are underlined in every story field, in any case, and in names of two words. Connections fill themselves in when two names share a sentence, and show you that sentence.",
+      "noPicture": "The Write entry shows the underlines.",
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

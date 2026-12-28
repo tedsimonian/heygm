@@ -5,6 +5,7 @@ import { openingWords, type StoryCards } from "@shared/story/card";
 import { STORY_PAGE_KINDS, type StoryBook } from "@shared/story/types";
 import { useState } from "react";
 import { Button } from "../design";
+import { NamedText } from "./StoryNames";
 import { chapterStrips } from "./sceneMoves";
 import { PageState, pageLamp } from "./storyParts";
 import { kindWord } from "./storyWords";
@@ -63,7 +64,9 @@ export function StoryWorld({
                   {on ? (
                     <div data-story-dig="">
                       <PageState page={page} asked={asked.has(page.id)} />
-                      <p>{openingWords(page.draft.body) || m.storyCardEmpty()}</p>
+                      <p>
+                        <NamedText text={openingWords(page.draft.body) || m.storyCardEmpty()} />
+                      </p>
                       {kind === "note" ? null : (
                         <div data-story-scenes="">
                           <span data-story-hint="">

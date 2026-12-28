@@ -6643,6 +6643,46 @@
       <string>Žádný rozpor nenalezen. Přečteno %1$ld schválených stránek.</string>
     </dict>
   </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tato vyhrála, protože sedí %1$ld věc. Vyhraje replika, která jich má nejvíc.</string>
+      <key>few</key>
+      <string>Tato vyhrála, protože sedí %1$ld věci. Vyhraje replika, která jich má nejvíc.</string>
+      <key>many</key>
+      <string>Tato vyhrála, protože sedí %1$ld věci. Vyhraje replika, která jich má nejvíc.</string>
+      <key>other</key>
+      <string>Tato vyhrála, protože sedí %1$ld věcí. Vyhraje replika, která jich má nejvíc.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jen %1$ld střípek. Snadno se přehlédne.</string>
+      <key>few</key>
+      <string>%1$ld střípky ve hře</string>
+      <key>many</key>
+      <string>%1$ld střípku ve hře</string>
+      <key>other</key>
+      <string>%1$ld střípků ve hře</string>
+    </dict>
+  </dict>
   <key>storyWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

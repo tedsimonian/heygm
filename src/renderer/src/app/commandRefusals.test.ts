@@ -408,6 +408,7 @@ describe("why a window command cannot run now", () => {
       "whats-new.show",
       "story.open",
       "work.open",
+      "words.open",
       "size.larger",
     ] as const)
       expect(commandRefusal(id, HOME, CLEAR)).toBeNull();

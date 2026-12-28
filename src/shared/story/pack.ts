@@ -3,6 +3,7 @@ import { walkStory } from "./path";
 import {
   pageText,
   type StoryBook,
+  type StoryCast,
   type StoryContent,
   type StoryOutline,
   type StoryPageKind,
@@ -73,12 +74,24 @@ function clip(text: string, limit: number): string {
 }
 
 /** The secret's warning, or nothing for any other page. i18n-exempt: served to a model */
-function secrecy(story: ApprovedStory, content: StoryContent, sceneId?: string): string {
+function secrecy(
+  story: ApprovedStory,
+  { id: secretId, content }: ApprovedPage,
+  sceneId?: string,
+): string {
   if (content.kind !== "secret") return "";
   if (secretIsOut(story.outline, content, sceneId))
     // i18n-exempt: served to a model
     return "SECRET, already revealed at this point.";
   const scene = story.pages.find((page) => page.id === content.revealedIn);
+  const pieces = story.pages.flatMap((page) =>
+    page.content.clues
+      .filter(({ tells }) => tells === secretId)
+      .map(({ text }) => `"${text}" on ${page.content.title}`),
+  );
+  if (!scene && pieces.length)
+    // i18n-exempt: served to a model
+    return `SECRET. The game never says it. The player works it out from these pieces alone, so show no more than they do: ${pieces.join("; ")}.`;
   return scene
     ? // i18n-exempt: served to a model
       `SECRET. The player learns it in scene "${scene.content.title}". Do not show, say or hint it before then.`
@@ -95,6 +108,64 @@ function facts(content: StoryContent): string[] {
           `- People believe (it is NOT true): ${fact.text}`
         : `- ${fact.text}`,
     );
+}
+
+/** Each thing to find, with the secret it is a piece of, for a model. */
+function finds(story: ApprovedStory, content: StoryContent, sceneId?: string): string[] {
+  return content.clues.map(({ text, tells, wrong }) => {
+    const secret = story.pages.find(({ id }) => id === tells)?.content;
+    if (!secret) return `- ${text}`;
+    if (wrong)
+      // i18n-exempt: served to a model
+      return `- ${text} (whoever says this is wrong or lies about the secret "${secret.title}")`;
+    // i18n-exempt: served to a model
+    const early = secretIsOut(story.outline, secret, sceneId) ? "" : "; do not say more than this";
+    // i18n-exempt: served to a model
+    return `- ${text} (hints at the secret "${secret.title}"${early})`;
+  });
+}
+
+/** The parts and rules of made-up people, for the model that builds the game's own generator. */
+function castLines({ say, names, parts, rules, kept }: StoryCast): string[] {
+  const word = new Map(
+    parts.flatMap(({ choices }) => choices.map(({ id, text }) => [id, text] as const)),
+  );
+  return [
+    // i18n-exempt: served to a model
+    "Made-up people: the game picks one choice from each part by its weight, with no AI, and picks again until every rule holds. People with a page of their own are never made this way.",
+    ...parts.map(
+      ({ name, choices }) =>
+        `- ${name}: ${choices.map(({ text, often }) => `${text} (${often})`).join(", ")}`,
+    ),
+    ...rules.flatMap(({ kind, a, b, on }) => {
+      const [first, second] = [word.get(a), word.get(b)];
+      if (!on || first === undefined || (kind !== "once" && second === undefined)) return [];
+      // i18n-exempt: served to a model
+      if (kind === "once") return [`- Rule: only one person in each group has "${first}".`];
+      return [
+        kind === "with"
+          ? // i18n-exempt: served to a model
+            `- Rule: "${first}" comes only together with "${second}".`
+          : // i18n-exempt: served to a model
+            `- Rule: "${first}" never comes together with "${second}".`,
+      ];
+    }),
+    // i18n-exempt: served to a model
+    say ? `How one is told: ${say}` : "",
+    // i18n-exempt: served to a model
+    names.length ? `Names to pick from: ${names.join(", ")}` : "",
+    kept.length
+      ? // i18n-exempt: served to a model
+        `Already met, with pages of their own; they count for the rules: ${kept
+          .map(
+            ({ name, picks }) =>
+              `${name} (${Object.values(picks)
+                .flatMap((id) => word.get(id) ?? [])
+                .join(", ")})`,
+          )
+          .join("; ")}`
+      : "",
+  ];
 }
 
 function fullPage(
@@ -116,13 +187,25 @@ function fullPage(
     `## ${content.kind}: ${content.title} (id ${page.id}, version ${page.version})`,
     // i18n-exempt: served to a model
     content.aliases.length ? `Also called: ${content.aliases.join(", ")}` : "",
-    secrecy(story, content, sceneId),
+    secrecy(story, page, sceneId),
     // i18n-exempt: served to a model
     ...(facts(content).length ? ["Facts:", ...facts(content)] : []),
     ...(content.clues.length
       ? // i18n-exempt: served to a model
-        ["What a player can find there:", ...content.clues.map((clue) => `- ${clue}`)]
+        ["What a player can find on it:", ...finds(story, content, sceneId)]
       : []),
+    ...(content.lines.length
+      ? [
+          // i18n-exempt: served to a model
+          "What they say in the game, outside the scenes. Of the lines whose conditions all hold, the one with the most conditions is said; among equals, any:",
+          ...content.lines.map(
+            ({ text, when }) =>
+              // i18n-exempt: served to a model
+              `- "${text}" ${when.length ? `(when ${when.join(" and ")})` : "(any time)"}`,
+          ),
+        ]
+      : []),
+    ...(content.cast ? castLines(content.cast) : []),
     // i18n-exempt: served to a model
     ...(links.length ? ["Connections:", ...links] : []),
   ];
@@ -161,7 +244,7 @@ function shortPage(story: ApprovedStory, page: ApprovedPage, sceneId?: string): 
   const said = facts(page.content);
   const lines = [
     `- ${page.content.kind}: ${page.content.title}`,
-    secrecy(story, page.content, sceneId),
+    secrecy(story, page, sceneId),
     ...said.slice(0, NEIGHBOR_FACTS),
     // i18n-exempt: served to a model
     said.length > NEIGHBOR_FACTS
@@ -178,10 +261,15 @@ export function neighbors(pages: readonly ApprovedPage[], ids: ReadonlySet<strin
   for (const page of pages) {
     if (ids.has(page.id)) {
       for (const link of page.content.links) near.add(link.to);
+      for (const { tells } of page.content.clues) if (tells) near.add(tells);
       for (const mention of findMentions(pageText(page.content), index, page.id))
         if (mention.sure) for (const id of mention.pageIds) near.add(id);
       for (const choice of page.content.scene?.choices ?? []) near.add(choice.to);
-    } else if (page.content.links.some((link) => ids.has(link.to))) near.add(page.id);
+    } else if (
+      page.content.links.some((link) => ids.has(link.to)) ||
+      page.content.clues.some(({ tells }) => ids.has(tells))
+    )
+      near.add(page.id);
   }
   return [...near].filter((id) => !ids.has(id) && pages.some((page) => page.id === id));
 }
@@ -222,6 +310,7 @@ const KIND_ORDER: StoryPageKind[] = [
   "term",
   "lore",
   "secret",
+  "cast",
 ];
 
 /** Every approved page's name, so a model knows what it can ask for. */

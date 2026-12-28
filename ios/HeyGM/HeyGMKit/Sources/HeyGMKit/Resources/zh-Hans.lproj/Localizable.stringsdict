@@ -4651,6 +4651,34 @@
       <string>没有发现矛盾。已读 %1$ld 个批准的页面。</string>
     </dict>
   </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>这句胜出，因为有 %1$ld 项符合。符合最多的台词胜出。</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>游戏里有 %1$ld 块碎片</string>
+    </dict>
+  </dict>
   <key>storyWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
