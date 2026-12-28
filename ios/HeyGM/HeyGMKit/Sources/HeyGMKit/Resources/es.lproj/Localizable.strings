@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Ayúdame a pulir mi juego %2$@: juega el juego entero, haz una lista de lo que falla y arregla primero lo peor. Lee primero las páginas de %1$@ y enséñame la lista antes de cambiar nada.";
 "gameDraftRelease" = "Guíame para lanzar mi juego %2$@, una tienda cada vez: qué preparar, qué botones pulso y cómo comprobar que ha funcionado. Lo publico yo. Lee primero las páginas de %1$@.";
 "gameDraftSafe" = "Prepara mi juego %2$@ para los jugadores: un informe de fallos que pregunte al jugador antes de enviar nada, un sitio claro para opinar y un número de versión visible, guardando los archivos de cada versión. Lee primero las páginas de %1$@ y enséñame el plan antes de construir.";
+"gameDraftTalk" = "Por ahora solo quiero hablar de esto. No empieces un juego ni me hagas tus preguntas para un juego nuevo. %1$@";
 "gameDraftUpdate" = "Ayúdame a hacer una actualización de mi juego %2$@: comprueba que las partidas antiguas se abren, guarda la versión anterior para poder volver y escribe las notas del parche. Lee primero las páginas de %1$@ y enséñame el plan. Lo publico yo.";
 "gameEngineAlso" = "También encaja muy bien:";
 "gameEngineChoose" = "Elegir";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "Eres un fantasma que solo puede mover cosas cuando nadie mira.";
 "gameIdea9" = "Cruzas un desierto en una casa gigante que camina, y cada pieza que arreglas frena otra.";
 "gameIdeaChange" = "Puedes cambiar cada palabra.";
+"gameIdeaKept" = "Primero conecta tu IA. Tu idea está guardada.";
 "gameIdeaName1" = "Correo de polillas";
 "gameIdeaName2" = "Sobre la inundación";
 "gameIdeaName3" = "Una sola vela";

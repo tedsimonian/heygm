@@ -3118,6 +3118,7 @@
     <string name="gameDraftPolish">Hilf mir beim Feinschliff meines Spiels %2$s: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in %1$s und zeig mir dann die Liste, bevor du etwas änderst.</string>
     <string name="gameDraftRelease">Führ mich durch die Veröffentlichung meines Spiels %2$s, einen Store nach dem anderen: was ich vorbereite, welche Knöpfe ich drücke und wie ich prüfe, dass es geklappt hat. Ich veröffentliche selbst. Lies zuerst die Seiten in %1$s.</string>
     <string name="gameDraftSafe">Mach mein Spiel %2$s bereit für Spieler: ein Absturzbericht, der den Spieler fragt, bevor er etwas sendet, ein klarer Ort für Rückmeldungen und eine sichtbare Versionsnummer, wobei die Dateien jeder Version aufbewahrt werden. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
+    <string name="gameDraftTalk">Ich möchte jetzt nur darüber reden. Starte kein Spiel und stelle mir nicht deine Fragen für ein neues Spiel. %1$s</string>
     <string name="gameDraftUpdate">Hilf mir, ein Update für mein Spiel %2$s zu machen: Prüfe, dass alte Spielstände noch aufgehen, behalte die alte Version als Rückweg und schreib die Patch Notes. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan. Ich veröffentliche selbst.</string>
     <string name="gameEngineAlso">Passt auch sehr gut:</string>
     <string name="gameEngineChoose">Auswählen</string>
@@ -3227,6 +3228,7 @@
     <string name="gameIdea8">Du bist ein Geist und kannst Dinge nur bewegen, wenn niemand hinsieht.</string>
     <string name="gameIdea9">Du durchquerst eine Wüste in einem riesigen laufenden Haus, und jedes Teil, das du reparierst, bremst ein anderes.</string>
     <string name="gameIdeaChange">Du kannst jedes Wort ändern.</string>
+    <string name="gameIdeaKept">Verbinde zuerst deine KI. Deine Idee ist gespeichert.</string>
     <string name="gameIdeaName1">Mottenpost</string>
     <string name="gameIdeaName2">Über der Flut</string>
     <string name="gameIdeaName3">Eine Kerze</string>

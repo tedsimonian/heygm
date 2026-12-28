@@ -3224,6 +3224,7 @@
     <string name="gameDraftPolish">Ayúdame a pulir mi juego %2$s: juega el juego entero, haz una lista de lo que falla y arregla primero lo peor. Lee primero las páginas de %1$s y enséñame la lista antes de cambiar nada.</string>
     <string name="gameDraftRelease">Guíame para lanzar mi juego %2$s, una tienda cada vez: qué preparar, qué botones pulso y cómo comprobar que ha funcionado. Lo publico yo. Lee primero las páginas de %1$s.</string>
     <string name="gameDraftSafe">Prepara mi juego %2$s para los jugadores: un informe de fallos que pregunte al jugador antes de enviar nada, un sitio claro para opinar y un número de versión visible, guardando los archivos de cada versión. Lee primero las páginas de %1$s y enséñame el plan antes de construir.</string>
+    <string name="gameDraftTalk">Por ahora solo quiero hablar de esto. No empieces un juego ni me hagas tus preguntas para un juego nuevo. %1$s</string>
     <string name="gameDraftUpdate">Ayúdame a hacer una actualización de mi juego %2$s: comprueba que las partidas antiguas se abren, guarda la versión anterior para poder volver y escribe las notas del parche. Lee primero las páginas de %1$s y enséñame el plan. Lo publico yo.</string>
     <string name="gameEngineAlso">También encaja muy bien:</string>
     <string name="gameEngineChoose">Elegir</string>
@@ -3333,6 +3334,7 @@
     <string name="gameIdea8">Eres un fantasma que solo puede mover cosas cuando nadie mira.</string>
     <string name="gameIdea9">Cruzas un desierto en una casa gigante que camina, y cada pieza que arreglas frena otra.</string>
     <string name="gameIdeaChange">Puedes cambiar cada palabra.</string>
+    <string name="gameIdeaKept">Primero conecta tu IA. Tu idea está guardada.</string>
     <string name="gameIdeaName1">Correo de polillas</string>
     <string name="gameIdeaName2">Sobre la inundación</string>
     <string name="gameIdeaName3">Una sola vela</string>
