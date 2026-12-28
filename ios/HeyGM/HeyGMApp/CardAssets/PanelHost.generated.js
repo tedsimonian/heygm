@@ -353910,37 +353910,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyKeyHasPage() {
     switch (currentLanguage()) {
       case "ar":
-        return `خط: له صفحة`;
+        return `نقاط: له صفحة`;
       case "cs":
-        return `Čára: má stránku`;
+        return `Tečky: má stránku`;
       case "de":
-        return `Linie: hat eine Seite`;
+        return `Punkte: hat eine Seite`;
       case "es":
-        return `Línea: tiene página`;
+        return `Puntos: tiene página`;
       case "fr":
-        return `Ligne : a une page`;
+        return `Points : a une page`;
       case "ja":
-        return `線: ページあり`;
+        return `点線: ページあり`;
       case "ko":
-        return `실선: 페이지 있음`;
+        return `점: 페이지 있음`;
       case "pl":
-        return `Linia: ma stronę`;
+        return `Kropki: ma stronę`;
       case "pt-BR":
-        return `Linha: tem página`;
+        return `Pontos: tem página`;
       case "ru":
-        return `Линия: есть страница`;
+        return `Точки: есть страница`;
       case "vi":
-        return `Nét liền: đã có trang`;
+        return `Chấm: đã có trang`;
       case "zh-Hans":
-        return `实线：有页面`;
+        return `点线：有页面`;
       case "zh-Hant":
-        return `實線：有頁面`;
+        return `點線：有頁面`;
       case "en-XA":
-        return `[Ļîñé: ĥáš á þáĝé ~~~~~~]`;
+        return `[Ðöţš: ĥáš á þáĝé ~~~~~~]`;
       case "ar-XB":
-        return `‮Line: has a page‬`;
+        return `‮Dots: has a page‬`;
     }
-    return `Line: has a page`;
+    return `Dots: has a page`;
   }
   function storyKeyNoPage() {
     switch (currentLanguage()) {
@@ -353980,37 +353980,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyKeyTypo() {
     switch (currentLanguage()) {
       case "ar":
-        return `نقاط: ربما خطأ إملائي`;
+        return `خطان: ربما خطأ إملائي`;
       case "cs":
-        return `Tečky: možná překlep`;
+        return `Dvě čáry: možná překlep`;
       case "de":
-        return `Punkte: vielleicht ein Tippfehler`;
+        return `Doppelte Linie: vielleicht ein Tippfehler`;
       case "es":
-        return `Puntos: quizá una errata`;
+        return `Línea doble: quizá una errata`;
       case "fr":
-        return `Points : peut-être une faute`;
+        return `Double ligne : peut-être une faute`;
       case "ja":
-        return `点線: 打ち間違いかも`;
+        return `二重線: 打ち間違いかも`;
       case "ko":
-        return `점: 오타일 수 있음`;
+        return `두 줄: 오타일 수 있음`;
       case "pl":
-        return `Kropki: może literówka`;
+        return `Dwie linie: może literówka`;
       case "pt-BR":
-        return `Pontos: talvez um erro de digitação`;
+        return `Linha dupla: talvez um erro de digitação`;
       case "ru":
-        return `Точки: возможно, опечатка`;
+        return `Две линии: возможно, опечатка`;
       case "vi":
-        return `Chấm: có thể viết sai`;
+        return `Hai nét: có thể viết sai`;
       case "zh-Hans":
-        return `点线：可能是错字`;
+        return `双线：可能是错字`;
       case "zh-Hant":
-        return `點線：可能是錯字`;
+        return `雙線：可能是錯字`;
       case "en-XA":
-        return `[Ðöţš: ɱáýƀé á ţýþö ~~~~~~]`;
+        return `[Ţŵö ļîñéš: ɱáýƀé á ţýþö ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Dots: maybe a typo‬`;
+        return `‮Two lines: maybe a typo‬`;
     }
-    return `Dots: maybe a typo`;
+    return `Two lines: maybe a typo`;
   }
   function storyKindCast() {
     switch (currentLanguage()) {

@@ -11517,9 +11517,9 @@
     <string name="storyKeepWhyExample">Du behältst „Der König ist tot.“ Später schreibt ein Helfer: „Der König begrüßt dich am Tor.“</string>
     <string name="storyKeepWhyThen">„Nach Widersprüchen suchen“ zeigt dir beides, und du entscheidest. Helfer lesen diese Sätze auch, bevor sie anfangen.</string>
     <string name="storyKeepWords">Etwas, das wahr bleiben muss</string>
-    <string name="storyKeyHasPage">Linie: hat eine Seite</string>
+    <string name="storyKeyHasPage">Punkte: hat eine Seite</string>
     <string name="storyKeyNoPage">Striche: noch keine Seite</string>
-    <string name="storyKeyTypo">Punkte: vielleicht ein Tippfehler</string>
+    <string name="storyKeyTypo">Doppelte Linie: vielleicht ein Tippfehler</string>
     <string name="storyKindCast">Erfundene Leute</string>
     <string name="storyKindCharacter">Figur</string>
     <string name="storyKindGroup">Gruppe</string>

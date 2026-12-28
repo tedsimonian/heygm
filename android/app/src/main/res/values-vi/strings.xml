@@ -11185,9 +11185,9 @@
     <string name="storyKeepWhyExample">Bạn giữ “Nhà vua đã chết.” Sau đó một trợ thủ viết “Nhà vua chào bạn ở cổng.”</string>
     <string name="storyKeepWhyThen">“Tìm mâu thuẫn” cho bạn thấy cả hai, và bạn chọn. Trợ thủ cũng đọc những dòng này trước khi bắt đầu.</string>
     <string name="storyKeepWords">Điều phải luôn đúng</string>
-    <string name="storyKeyHasPage">Nét liền: đã có trang</string>
+    <string name="storyKeyHasPage">Chấm: đã có trang</string>
     <string name="storyKeyNoPage">Nét đứt: chưa có trang</string>
-    <string name="storyKeyTypo">Chấm: có thể viết sai</string>
+    <string name="storyKeyTypo">Hai nét: có thể viết sai</string>
     <string name="storyKindCast">Người do trò chơi tạo</string>
     <string name="storyKindCharacter">Nhân vật</string>
     <string name="storyKindGroup">Nhóm</string>
