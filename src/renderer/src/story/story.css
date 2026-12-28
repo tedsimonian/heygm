@@ -179,6 +179,12 @@ button[data-story-shot]:focus-visible {
   padding: var(--space-3) 0;
   background: var(--bg-0);
 }
+/* A low window, or big letters, has no room for it over the words. */
+@media (max-height: 640px) {
+  [data-story-fields] ~ [data-story-acts] {
+    position: static;
+  }
+}
 [data-story-panel] {
   display: grid;
   gap: var(--space-3);
@@ -198,6 +204,207 @@ button[data-story-shot]:focus-visible {
 }
 [data-story-outline] {
   max-width: 760px;
+}
+
+/* Two halves: what is written, and what stands beside it. */
+[data-story-halves] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+[data-story-halves="start"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+}
+[data-story-halves] > :only-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 860px) {
+  [data-story-halves],
+  [data-story-halves="start"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+[data-story-side] {
+  display: grid;
+  gap: var(--space-6);
+}
+[data-story-stack] {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+[data-story-heading] {
+  flex: 1 1 260px;
+}
+[data-story-stack="tight"] {
+  gap: var(--space-2);
+}
+[data-story-stack] h3 {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: var(--text-md);
+}
+[data-story-grid] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+[data-story-box],
+[data-story-truth] {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--line-1);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+  overflow-wrap: anywhere;
+}
+[data-story-truth] {
+  gap: var(--space-2);
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+[data-story-truth] b,
+[data-story-box] > b {
+  font-weight: 550;
+}
+[data-story-truth]:hover {
+  border-color: var(--line-2);
+}
+[data-story-truth][aria-pressed="true"] {
+  border-color: var(--accent);
+}
+:is([data-story-truth], [data-story-tag]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+[data-story-piece],
+[data-story-beside] {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+[data-story-piece] > [data-story-named] {
+  justify-self: stretch;
+}
+[data-story-piece] + [data-story-piece],
+[data-story-said] + [data-story-said] {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-1);
+}
+[data-story-kept] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+[data-story-tick] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+label[data-story-tick] {
+  cursor: pointer;
+}
+
+/* Who says what, and when. */
+[data-story-said] {
+  display: grid;
+  gap: var(--space-2);
+}
+[data-story-said] > [data-story-row] > [data-story-named] {
+  flex: 1;
+  min-width: 0;
+}
+[data-story-won] {
+  border-inline-start: 3px solid var(--ok);
+  padding-inline-start: var(--space-3);
+}
+[data-story-line] {
+  field-sizing: content;
+  resize: none !important;
+}
+[data-story-try] {
+  position: sticky;
+  top: var(--space-5);
+}
+[data-story-when] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-story-tag] {
+  padding: 2px var(--space-2);
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-s);
+  background: var(--bg-0);
+  color: var(--fg-1);
+  font: inherit;
+  cursor: pointer;
+}
+[data-story-speech] {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-l);
+  background: var(--fg-1);
+  color: var(--bg-0);
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+[data-story-speech] b {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+/* People the game makes up. */
+[data-story-odds] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(60px, 110px) 72px auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+[data-story-odds] output {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  text-align: end;
+}
+
+/* How a game tells its story. */
+[data-story-way-list] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-3);
+}
+[data-story-way] {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--line-1);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+  cursor: pointer;
+}
+[data-story-way]:has(:checked) {
+  border-color: var(--accent);
+}
+[data-story-way] :is(b, small) {
+  display: block;
+}
+[data-story-way] b {
+  font-weight: 550;
+}
+[data-story-way] small {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
 }
 [data-story-row] {
   display: flex;
@@ -323,6 +530,10 @@ button[data-story-shot]:focus-visible {
 }
 /* Story words: a clear copy of a field's words over it, with only the underlines showing. */
 [data-story-named] {
+  display: grid;
+  gap: var(--space-2);
+}
+[data-story-over] {
   position: relative;
 }
 [data-story-layer] {
@@ -344,8 +555,36 @@ button[data-story-shot]:focus-visible {
   text-decoration: underline 1.5px var(--accent);
   text-underline-offset: 3px;
 }
-[data-story-layer] mark[data-story-sure="false"] {
+[data-story-layer] mark[data-story-sure="no"],
+[data-story-key] [data-story-sure="no"],
+[data-story-typo] {
   text-decoration: underline dotted 2px var(--warn);
+}
+[data-story-layer] mark[data-story-sure="new"],
+[data-story-key] [data-story-sure="new"],
+[data-story-go][data-story-sure="new"],
+[data-story-glance][data-story-sure="new"] {
+  text-decoration: underline dashed 1.5px var(--hot);
+  text-underline-offset: 3px;
+}
+[data-story-key] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-4);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-story-key] span,
+[data-story-glance] {
+  text-decoration: underline 1.5px var(--accent);
+  text-underline-offset: 3px;
+}
+/* A name inside a sentence reads as the sentence does; only its line says there is more. */
+[data-story-go][data-story-sure] {
+  color: inherit;
+}
+[data-story-go][data-story-sure="yes"] {
+  text-decoration: underline 1.5px var(--accent);
 }
 [data-story-card] {
   position: fixed;

@@ -286,6 +286,12 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:add-picture", () =>
           invoke("inf:game:add-picture", repoId, from, mine),
         ),
+      editors: () => readableRequest("inf:game:editors", () => invoke("inf:game:editors")),
+      editor: (repoId, id) =>
+        readableRequest("inf:game:editor", () => invoke("inf:game:editor", repoId, id)),
+      saveEditor: (change) =>
+        readableRequest("inf:game:editor-save", () => invoke("inf:game:editor-save", change)),
+      editorPicture: (repoId, path) => invoke("inf:game:editor-picture", repoId, path),
     },
     repos: {
       setup: (spec, accounts) =>
@@ -955,6 +961,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       answerSuggestion: (answer) => invoke("inf:story:suggestion:answer", answer),
       write: (ask, untitled) => invoke("inf:story:write", ask, untitled),
       check: (pageId) => invoke("inf:story:check", pageId),
+      sort: (pageId) => invoke("inf:story:sort", pageId),
       sayOnPurpose: (said) => invoke("inf:story:on-purpose", said),
       writer: () => invoke("inf:story:writer:get"),
       setWriter: (model) => invoke("inf:story:writer:set", model),

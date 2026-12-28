@@ -45,12 +45,9 @@ export function PageWords({
         </p>
       ) : null}
       {lines(
-        m.storyFacts(),
-        draft.facts.map(({ text, truth }) =>
-          truth === "believed" ? `${text} (${m.storyBelieved()})` : text,
-        ),
+        m.storyLinesSaid(),
+        draft.lines.map(({ text }) => text).filter((text) => text !== ""),
       )}
-      {lines(m.storyClues(), draft.clues)}
       {scene ? <WaysOn book={book} page={page} onOpen={onOpen} /> : null}
     </div>
   );

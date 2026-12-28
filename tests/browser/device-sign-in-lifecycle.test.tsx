@@ -10,7 +10,7 @@ import { useShellStore } from "../../src/renderer/src/app/store";
 import { DeviceForgeRows } from "../../src/renderer/src/settings/DeviceForgeRows";
 import { ComputerAccountGroups } from "../../src/renderer/src/settings/DeviceSignIns";
 import { fakeBridge } from "./bridge";
-import { afterNextFrame, button, gone, shown } from "./devicesTab";
+import { afterNextFrame, button, gone, showEveryAi, shown } from "./devicesTab";
 
 // Remote Settings must recover current prompts, codes and Cancel after a
 // remount, and an older home must keep management rows without starting sign-ins.
@@ -96,6 +96,7 @@ test("remote Settings send a prompt answer once, draw a forge code and cancel th
   render(0);
   try {
     let group = await shown('[data-device-sign-ins="work"]');
+    await showEveryAi();
     await userEvent.click(
       group.querySelector('[data-connect-provider="openrouter"]') as HTMLElement,
     );
@@ -324,6 +325,9 @@ test("an older home keeps accounts, allowance, custom connections and forge mana
     expect(button(expiredRow, "Sign in").getAttribute("aria-disabled")).toBe("true");
     button(expiredRow, "Sign in").focus();
     await userEvent.keyboard("{Enter}");
+    // An account is there already, so the list waits behind Add an AI.
+    await userEvent.click(await shown("[data-add-ai]"));
+    await showEveryAi();
     const chip = group.querySelector('[data-connect-provider="openrouter"]') as HTMLElement;
     expect(chip.getAttribute("aria-disabled")).toBe("true");
     chip.focus();

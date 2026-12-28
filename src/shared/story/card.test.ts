@@ -75,4 +75,24 @@ describe("the card behind a story word", () => {
     expect(openingWords(long).endsWith("light.")).toBe(true);
     expect(openingWords("x".repeat(400))).toHaveLength(181);
   });
+
+  it("says which sentence puts two pages beside each other, unless a person joined them", () => {
+    expect(cards.card("tobin")?.beside).toEqual([]);
+    const told = storyCards({
+      outline: { title: "", chapters: [], variables: [] },
+      pages: [
+        scene("pier", "The pier", "It is late. Mara waits for Tobin. The sea is calm."),
+        page("mara", emptyContent("character", "Mara")),
+        page("tobin", emptyContent("character", "Tobin")),
+      ],
+    });
+    const words = "Mara waits for Tobin.";
+    expect(told.card("mara")?.beside).toEqual([
+      { id: "tobin", title: "Tobin", words, in: "The pier" },
+    ]);
+    expect(told.card("tobin")?.beside).toEqual([
+      { id: "mara", title: "Mara", words, in: "The pier" },
+    ]);
+    expect(cards.card("mara")?.beside.map(({ id }) => id)).not.toContain("harbor");
+  });
 });

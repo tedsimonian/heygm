@@ -20,6 +20,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { startPlacedHome } from "../helpers/placedHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { ANTIGRAVITY_ON, agyHome, standInAgy } from "./agyStandIn";
+import { showEveryAi } from "./connectList";
 import { showComputerAccounts } from "./deviceFixtures";
 import { startHelper } from "./helperRun";
 import { launchApp } from "./launch";
@@ -113,6 +114,7 @@ test("a paired computer receives Google's code from home for its Antigravity fol
       await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
       const group = await showComputerAccounts(page, joined.grant.deviceId);
       const chip = group.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
+      await showEveryAi(group);
       await expect(chip).toBeVisible({ timeout: 25_000 });
       await pressKey(chip, "Enter");
       const warning = group.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);

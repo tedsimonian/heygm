@@ -6,8 +6,9 @@ import {
   type StoryChecked,
   type StoryPage,
   type StoryWriterView,
+  smallSuggestion,
 } from "@shared/story/types";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, TextArea } from "../design";
 import { settingsPlaceState } from "../plugins/point/settingsPlace";
@@ -24,7 +25,7 @@ type Asking = {
 };
 
 /** One question to the writing model at a time, with why it failed. */
-function useAsk(saveFirst: Asking["saveFirst"]) {
+export function useAsk(saveFirst: Asking["saveFirst"]) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const run = async <T extends object>(
@@ -54,7 +55,7 @@ export const focusPageActs = (): void =>
 /** What AI wrote for this page, waiting for the person's answer. */
 export function PageSuggestions({ book, page, saveFirst }: Omit<Asking, "writer">) {
   return book.suggestions
-    .filter(({ pageId }) => pageId === page.id)
+    .filter((held) => held.pageId === page.id && smallSuggestion(held) === null)
     .map((suggestion) => (
       <SuggestionCard
         key={suggestion.id}
@@ -88,9 +89,14 @@ export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
       [...document.querySelectorAll<HTMLElement>("[data-story-suggestion]")].at(-1)?.focus(),
     );
   };
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   return (
-    <section data-story-panel="" aria-label={m.storyWriteHelp()}>
+    <section ref={panel} data-story-panel="" aria-label={m.storyWriteHelp()}>
       <TextArea
+        autoFocus
         aria-label={m.storyWhatChange()}
         data-story-ask=""
         rows={3}
@@ -135,7 +141,7 @@ export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
   );
 }
 
-const Failed = ({ words }: { words: string | null }) => (
+export const Failed = ({ words }: { words: string | null }) => (
   <div role="status">{words ? <p data-story-failed="">{words}</p> : null}</div>
 );
 
@@ -149,7 +155,7 @@ export function PageMore({
   onRemove,
 }: Asking & { namedIn: readonly string[]; onRemove: () => void }) {
   const titles = new Map(book.pages.map((held) => [held.id, held.draft.title]));
-  const { scene, links, kind } = page.draft;
+  const { scene, kind } = page.draft;
   const remembered = scene
     ? [...(scene.condition ? [`${m.storyWhen()}: ${scene.condition}`] : []), ...scene.effects]
     : [];
@@ -173,15 +179,6 @@ export function PageMore({
       {made.length ? (
         <Part title={m.storyMadeWith()}>
           <p>{made.map(({ taskTitle }) => taskTitle).join(", ")}</p>
-        </Part>
-      ) : null}
-      {links.length ? (
-        <Part title={m.storyConnections()}>
-          <div data-story-row="wrap">
-            {links.map(({ to }) =>
-              titles.has(to) ? <PageButton key={to} id={to} title={titles.get(to) ?? ""} /> : null,
-            )}
-          </div>
         </Part>
       ) : null}
       {namedIn.length ? (
@@ -218,6 +215,8 @@ function Clashes({
 }: Asking & { titles: ReadonlyMap<string, string> }) {
   const { story } = window.heygm;
   const { busy, failed, run } = useAsk(saveFirst);
+  // "No clash found" would be untrue right after the person kept one on purpose.
+  const [settled, setSettled] = useState(false);
   const [checked, setChecked] = useState<Extract<StoryChecked, { clashes: unknown }> | null>(null);
   return (
     <div data-story-field="">
@@ -228,7 +227,9 @@ function Clashes({
           disabled={busy || !writer?.using}
           onClick={() =>
             void run(() => story.check(page.id)).then((answer) => {
-              if (answer && "clashes" in answer) setChecked(answer);
+              if (!answer || !("clashes" in answer)) return;
+              setSettled(false);
+              setChecked(answer);
             })
           }
         >
@@ -237,7 +238,7 @@ function Clashes({
       </div>
       <div data-story-hint="">{m.storyCheckAbout()}</div>
       <div role="status">
-        {checked && checked.clashes.length === 0 ? (
+        {checked && checked.clashes.length === 0 && !settled ? (
           <p>
             {checked.compared === 0
               ? m.storyCheckNothing()
@@ -263,6 +264,7 @@ function Clashes({
                   projectId: book.projectId,
                   said: { pageId: page.id, key: clash.key },
                 });
+                setSettled(true);
                 setChecked({
                   ...checked,
                   clashes: checked.clashes.filter(({ key }) => key !== clash.key),

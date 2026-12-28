@@ -1923,6 +1923,86 @@
       <string>%1$ld projektu</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld zmiana jeszcze nie w grze</string>
+      <key>few</key>
+      <string>%1$ld zmiany jeszcze nie w grze</string>
+      <key>many</key>
+      <string>%1$ld zmian jeszcze nie w grze</string>
+      <key>other</key>
+      <string>%1$ld zmiany jeszcze nie w grze</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zapisz %1$ld zmianę</string>
+      <key>few</key>
+      <string>Zapisz %1$ld zmiany</string>
+      <key>many</key>
+      <string>Zapisz %1$ld zmian</string>
+      <key>other</key>
+      <string>Zapisz %1$ld zmiany</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zapisano w grze %1$ld zmianę. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+      <key>few</key>
+      <string>Zapisano w grze %1$ld zmiany. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+      <key>many</key>
+      <string>Zapisano w grze %1$ld zmian. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+      <key>other</key>
+      <string>Zapisano w grze %1$ld zmiany. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld niezapisana zmiana</string>
+      <key>few</key>
+      <string>%1$ld niezapisane zmiany</string>
+      <key>many</key>
+      <string>%1$ld niezapisanych zmian</string>
+      <key>other</key>
+      <string>%1$ld niezapisanej zmiany</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6641,6 +6721,46 @@
       <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonych stron.</string>
       <key>other</key>
       <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonej strony.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ta wygrała, bo pasuje %1$ld rzecz. Wygrywa kwestia, która ma ich najwięcej.</string>
+      <key>few</key>
+      <string>Ta wygrała, bo pasują %1$ld rzeczy. Wygrywa kwestia, która ma ich najwięcej.</string>
+      <key>many</key>
+      <string>Ta wygrała, bo pasuje %1$ld rzeczy. Wygrywa kwestia, która ma ich najwięcej.</string>
+      <key>other</key>
+      <string>Ta wygrała, bo pasuje %1$ld rzeczy. Wygrywa kwestia, która ma ich najwięcej.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tylko %1$ld element. Łatwo przeoczyć.</string>
+      <key>few</key>
+      <string>%1$ld elementy w grze</string>
+      <key>many</key>
+      <string>%1$ld elementów w grze</string>
+      <key>other</key>
+      <string>%1$ld elementu w grze</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

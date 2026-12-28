@@ -44,13 +44,19 @@ export function storyProblems(
   const problems: StoryProblem[] = [...nameProblems(pages)];
   const { variables } = outline;
   const read = new Set<string>();
+  /** What only lines wait for, such as rain: the game itself changes it, never a scene. */
+  const awaited = new Set<string>();
+  const told = new Set(pages.flatMap(({ content }) => content.clues.map(({ tells }) => tells)));
   const written = new Set<string>();
 
   for (const { id, content } of pages) {
     if (content.links.some((link) => !contents.has(link.to)))
       problems.push({ pageId: id, code: "link-gone" });
-    if (content.kind === "secret" && !contents.get(content.revealedIn)?.scene)
+    // A secret the player pieces together needs no scene that says it.
+    if (content.kind === "secret" && !told.has(id) && !contents.get(content.revealedIn)?.scene)
       problems.push({ pageId: id, code: "secret-open" });
+    for (const condition of new Set(content.lines.flatMap(({ when }) => when)))
+      problems.push(...conditionProblems(id, condition, variables, awaited));
     const { scene } = content;
     if (!scene) continue;
     for (const condition of [scene.condition, ...scene.choices.map((c) => c.condition)])
@@ -71,8 +77,9 @@ export function storyProblems(
     }
   }
   for (const { id: name } of variables) {
-    if (!read.has(name)) problems.push({ code: "never-used", name });
-    else if (!written.has(name)) problems.push({ code: "never-changes", name });
+    if (!read.has(name) && !awaited.has(name)) problems.push({ code: "never-used", name });
+    else if (read.has(name) && !written.has(name) && !awaited.has(name))
+      problems.push({ code: "never-changes", name });
   }
   return problems;
 }

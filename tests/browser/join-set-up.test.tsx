@@ -35,7 +35,7 @@ test("a Mac leads with set up from the first mate's computer, its private addres
     const group = await shown('[data-join-another-mac="closed"]');
     // The chip comes once this computer has read itself.
     await shown("[data-join-set-up-chip]");
-    const chips = [...group.querySelectorAll<HTMLButtonElement>(".fm-connect-chip")];
+    const chips = [...group.querySelectorAll<HTMLElement>(".fm-gate-choice-name")];
     expect(chips.map((chip) => chip.textContent)).toEqual([
       m.devicesJoinSetUpChip(),
       m.devicesJoinPasteChip(),

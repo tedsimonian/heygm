@@ -380,6 +380,18 @@ button.fm-subs-stop:hover {
   flex-wrap: wrap;
 }
 
+.fm-subs-add-list {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.fm-subs-add-title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--fg-1);
+}
+
 /* A cramped column: dot · identity · kebab, the meter flow underneath, and
    the provider name joins the label ("Codex · Personal"). */
 @container (max-width: 640px) {

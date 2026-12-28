@@ -70,6 +70,7 @@ test("Another computer sets the first mate up there over SSH, step by step, from
   await openWindow(bridge);
 
   // Section: the address form, with the commands one press away.
+  await userEvent.click(await shown("[data-gate-where-open]"));
   (await shown('[data-gate-choice="another"]')).focus();
   await userEvent.keyboard("{Enter}");
   const field = (await shown("#home-address")) as HTMLInputElement;
