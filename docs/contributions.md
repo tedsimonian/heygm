@@ -9,7 +9,7 @@ This page holds what enforces them, the settings only the owner can turn on, and
 | --- | --- |
 | `.github/CODEOWNERS` | Names the owner as the reviewer of every file. |
 | `.github/workflows/contribution-rules.yml` | Runs main's copy of `scripts/contribution/rules.mjs`. It reads a pull request as data and never runs its code. |
-| `.github/workflows/checks.yml` | Runs the change's code: types, `pnpm check`, build on Linux and on Windows, unit and integration tests, every main screen and two journeys in the real window, the change file (`docs/releases.md`), and `scripts/contribution/prove-tests.mjs`. A change with more than 80 test files is proven in parts: every part must pass, and at least one must fail without the change. |
+| `.github/workflows/checks.yml` | Runs the change's code: types, `pnpm check`, build on Linux and on Windows, unit and integration tests, the slower tests a change touches (`scripts/affected-probes.ts`), every main screen and two journeys in the real window, the change file (`docs/releases.md`), and `scripts/contribution/prove-tests.mjs`. A change with more than 80 test files is proven in parts: every part must pass, and at least one must fail without the change. |
 | `.github/rulesets/main.json` | The rule for the main branch, ready to import. It does nothing until the owner imports it. |
 
 ## Keeping a stranger's code harmless
