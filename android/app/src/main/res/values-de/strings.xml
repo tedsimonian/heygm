@@ -7021,9 +7021,9 @@
     <string name="resetScreenKept">Es wurde nichts zurückgesetzt.</string>
     <string name="restartNotCarriedOn">Hat nach dem erneuten Öffnen der App nicht weitergemacht. %1$s</string>
     <string name="riskBehavior">Verhalten</string>
-    <string name="riskBehaviorHigh">ändert, was standardmäßig geschieht</string>
+    <string name="riskBehaviorHigh">nimmt etwas weg oder ändert, was niemand ändern wollte</string>
     <string name="riskBehaviorLow">nichts, oder ein Fehler behoben</string>
-    <string name="riskBehaviorMedium">fügt etwas hinzu, das man selbst wählt</string>
+    <string name="riskBehaviorMedium">fügt etwas hinzu oder ändert es, wie gewünscht</string>
     <string name="riskBlast">Reichweite</string>
     <string name="riskBlastHigh">breit: gemeinsamer Code oder viele Bereiche</string>
     <string name="riskBlastLow">schmal: ein Bereich</string>

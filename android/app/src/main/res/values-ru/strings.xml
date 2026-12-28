@@ -7483,9 +7483,9 @@
     <string name="resetScreenKept">Ничего не сброшено.</string>
     <string name="restartNotCarriedOn">Работа не продолжилась после повторного открытия приложения. %1$s</string>
     <string name="riskBehavior">Поведение</string>
-    <string name="riskBehaviorHigh">меняет то, что происходит по умолчанию</string>
+    <string name="riskBehaviorHigh">убирает что-то или меняет то, что никто не просил менять</string>
     <string name="riskBehaviorLow">ничего, или исправлен дефект</string>
-    <string name="riskBehaviorMedium">добавляет то, что человек включает сам</string>
+    <string name="riskBehaviorMedium">добавляет или меняет что-то, как просили</string>
     <string name="riskBlast">Охват</string>
     <string name="riskBlastHigh">широкий: общий код или много областей</string>
     <string name="riskBlastLow">узкий: одна область</string>

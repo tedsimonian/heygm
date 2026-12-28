@@ -1,8 +1,8 @@
 {
   "riskBehavior": "Chování",
-  "riskBehaviorHigh": "mění výchozí chování",
+  "riskBehaviorHigh": "něco odebírá nebo mění to, co nikdo měnit nechtěl",
   "riskBehaviorLow": "nic, nebo oprava chyby",
-  "riskBehaviorMedium": "přidává něco, co si člověk sám zapne",
+  "riskBehaviorMedium": "přidává nebo mění něco podle zadání",
   "riskBlast": "Dosah",
   "riskBlastHigh": "široký: sdílený kód nebo mnoho oblastí",
   "riskBlastLow": "úzký: jedna oblast",

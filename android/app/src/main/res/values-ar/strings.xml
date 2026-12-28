@@ -7945,9 +7945,9 @@
     <string name="resetScreenKept">لم يُعَد تعيين أي شيء.</string>
     <string name="restartNotCarriedOn">لم يتابع بعد إعادة فتح التطبيق. %1$s</string>
     <string name="riskBehavior">السلوك</string>
-    <string name="riskBehaviorHigh">يغيّر ما يحدث افتراضيًا</string>
+    <string name="riskBehaviorHigh">يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره</string>
     <string name="riskBehaviorLow">لا شيء، أو إصلاح خلل</string>
-    <string name="riskBehaviorMedium">يضيف شيئًا يختار الشخص تفعيله</string>
+    <string name="riskBehaviorMedium">يضيف شيئًا أو يغيّره كما طُلب</string>
     <string name="riskBlast">نطاق الأثر</string>
     <string name="riskBlastHigh">واسع: شيفرة مشتركة أو مناطق كثيرة</string>
     <string name="riskBlastLow">ضيق: منطقة واحدة</string>

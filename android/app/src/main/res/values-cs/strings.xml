@@ -7483,9 +7483,9 @@
     <string name="resetScreenKept">Nic se neresetovalo.</string>
     <string name="restartNotCarriedOn">Po opětovném otevření aplikace práce nepokračuje. %1$s</string>
     <string name="riskBehavior">Chování</string>
-    <string name="riskBehaviorHigh">mění výchozí chování</string>
+    <string name="riskBehaviorHigh">něco odebírá nebo mění to, co nikdo měnit nechtěl</string>
     <string name="riskBehaviorLow">nic, nebo oprava chyby</string>
-    <string name="riskBehaviorMedium">přidává něco, co si člověk sám zapne</string>
+    <string name="riskBehaviorMedium">přidává nebo mění něco podle zadání</string>
     <string name="riskBlast">Dosah</string>
     <string name="riskBlastHigh">široký: sdílený kód nebo mnoho oblastí</string>
     <string name="riskBlastLow">úzký: jedna oblast</string>

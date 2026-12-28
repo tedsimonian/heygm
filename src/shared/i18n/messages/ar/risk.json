@@ -1,8 +1,8 @@
 {
   "riskBehavior": "السلوك",
-  "riskBehaviorHigh": "يغيّر ما يحدث افتراضيًا",
+  "riskBehaviorHigh": "يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره",
   "riskBehaviorLow": "لا شيء، أو إصلاح خلل",
-  "riskBehaviorMedium": "يضيف شيئًا يختار الشخص تفعيله",
+  "riskBehaviorMedium": "يضيف شيئًا أو يغيّره كما طُلب",
   "riskBlast": "نطاق الأثر",
   "riskBlastHigh": "واسع: شيفرة مشتركة أو مناطق كثيرة",
   "riskBlastLow": "ضيق: منطقة واحدة",

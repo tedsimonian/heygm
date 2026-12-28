@@ -1,8 +1,8 @@
 {
   "riskBehavior": "동작",
-  "riskBehaviorHigh": "기본으로 일어나는 일이 바뀜",
+  "riskBehaviorHigh": "무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈",
   "riskBehaviorLow": "없음, 또는 결함 수정",
-  "riskBehaviorMedium": "사용자가 선택해서 쓰는 기능 추가",
+  "riskBehaviorMedium": "요청한 대로 무언가를 추가하거나 바꿈",
   "riskBlast": "영향 범위",
   "riskBlastHigh": "넓음: 공용 코드 또는 많은 영역",
   "riskBlastLow": "좁음: 한 영역",

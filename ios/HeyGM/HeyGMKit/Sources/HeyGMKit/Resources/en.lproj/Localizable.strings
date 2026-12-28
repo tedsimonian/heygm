@@ -6094,9 +6094,9 @@
 "resetScreenKept" = "Nothing was reset.";
 "restartNotCarriedOn" = "Has not carried on after the app reopened. %1$@";
 "riskBehavior" = "Behavior";
-"riskBehaviorHigh" = "changes what happens by default";
+"riskBehaviorHigh" = "takes something away, or changes what nobody asked to change";
 "riskBehaviorLow" = "nothing, or a defect corrected";
-"riskBehaviorMedium" = "adds something a person opts into";
+"riskBehaviorMedium" = "adds or changes something, as asked";
 "riskBlast" = "Blast radius";
 "riskBlastHigh" = "wide: shared code or many areas";
 "riskBlastLow" = "narrow: one area";

@@ -11,6 +11,9 @@ It is a judgment on the ask, made by an agent other than the builder.
 
 The rule comes first in the field: a real Firstmate, reading it after "only when the user said", left such a job at Default.
 The risk scale's high Undo names deleted data too, since a builder that deleted old saves rated Undo medium.
+Behavior is high only when something is taken away or changed without being asked.
+Its old words, "changes what happens by default", fit nearly every new thing in a game: a real builder rated a red bat enemy high, so an ordinary feature got a full review and never the Review first button.
+Lost saves stay high through Undo.
 
 Home of that rule: `rigor_ask` in the spawn tool, about 35 tokens.
 Home of the rest: the Rigor levels guide for the Firstmate, `radar.md` for the crewmate.

@@ -7483,9 +7483,9 @@
     <string name="resetScreenKept">Niczego nie zresetowano.</string>
     <string name="restartNotCarriedOn">Praca nie została podjęta po ponownym otwarciu aplikacji. %1$s</string>
     <string name="riskBehavior">Zachowanie</string>
-    <string name="riskBehaviorHigh">zmienia to, co dzieje się domyślnie</string>
+    <string name="riskBehaviorHigh">zabiera coś lub zmienia to, o czego zmianę nikt nie prosił</string>
     <string name="riskBehaviorLow">nic albo poprawiona usterka</string>
-    <string name="riskBehaviorMedium">dodaje coś, co trzeba samemu włączyć</string>
+    <string name="riskBehaviorMedium">dodaje lub zmienia coś zgodnie z prośbą</string>
     <string name="riskBlast">Zasięg</string>
     <string name="riskBlastHigh">szeroki: wspólny kod lub wiele obszarów</string>
     <string name="riskBlastLow">wąski: jeden obszar</string>

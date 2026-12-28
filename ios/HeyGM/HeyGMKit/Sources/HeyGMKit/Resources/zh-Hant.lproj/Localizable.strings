@@ -6094,9 +6094,9 @@
 "resetScreenKept" = "沒有重設任何內容。";
 "restartNotCarriedOn" = "應用程式重新開啟後未繼續。%1$@";
 "riskBehavior" = "行為";
-"riskBehaviorHigh" = "改變預設會發生的事";
+"riskBehaviorHigh" = "移除了某些內容，或改變了沒人要求改變的內容";
 "riskBehaviorLow" = "沒有變化，或修正了瑕疵";
-"riskBehaviorMedium" = "新增使用者可自行選擇的功能";
+"riskBehaviorMedium" = "依要求新增或改變了內容";
 "riskBlast" = "影響範圍";
 "riskBlastHigh" = "大：共用程式碼或多處";
 "riskBlastLow" = "小：僅一處";

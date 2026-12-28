@@ -6790,9 +6790,9 @@
     <string name="resetScreenKept">何もリセットしていません。</string>
     <string name="restartNotCarriedOn">アプリを再び開いた後、続行していません。%1$s</string>
     <string name="riskBehavior">動作</string>
-    <string name="riskBehaviorHigh">既定の動作が変わる</string>
+    <string name="riskBehaviorHigh">何かがなくなる、または頼まれていない変更</string>
     <string name="riskBehaviorLow">変化なし、または不具合の修正</string>
-    <string name="riskBehaviorMedium">利用者が選んで使える機能の追加</string>
+    <string name="riskBehaviorMedium">頼まれたとおりの追加や変更</string>
     <string name="riskBlast">影響範囲</string>
     <string name="riskBlastHigh">広い：共有コードまたは多くの箇所</string>
     <string name="riskBlastLow">狭い：1か所</string>

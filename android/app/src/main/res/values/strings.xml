@@ -7021,9 +7021,9 @@
     <string name="resetScreenKept">Nothing was reset.</string>
     <string name="restartNotCarriedOn">Has not carried on after the app reopened. %1$s</string>
     <string name="riskBehavior">Behavior</string>
-    <string name="riskBehaviorHigh">changes what happens by default</string>
+    <string name="riskBehaviorHigh">takes something away, or changes what nobody asked to change</string>
     <string name="riskBehaviorLow">nothing, or a defect corrected</string>
-    <string name="riskBehaviorMedium">adds something a person opts into</string>
+    <string name="riskBehaviorMedium">adds or changes something, as asked</string>
     <string name="riskBlast">Blast radius</string>
     <string name="riskBlastHigh">wide: shared code or many areas</string>
     <string name="riskBlastLow">narrow: one area</string>

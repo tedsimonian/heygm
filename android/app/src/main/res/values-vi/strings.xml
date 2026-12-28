@@ -6790,9 +6790,9 @@
     <string name="resetScreenKept">Chưa có gì bị đặt lại.</string>
     <string name="restartNotCarriedOn">Chưa tiếp tục sau khi ứng dụng mở lại. %1$s</string>
     <string name="riskBehavior">Hành vi</string>
-    <string name="riskBehaviorHigh">thay đổi hành vi mặc định</string>
+    <string name="riskBehaviorHigh">bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu</string>
     <string name="riskBehaviorLow">không thay đổi, hoặc sửa một khiếm khuyết</string>
-    <string name="riskBehaviorMedium">thêm một tùy chọn người dùng chủ động bật</string>
+    <string name="riskBehaviorMedium">thêm hoặc thay đổi điều gì đó, đúng như yêu cầu</string>
     <string name="riskBlast">Phạm vi ảnh hưởng</string>
     <string name="riskBlastHigh">rộng: mã dùng chung hoặc nhiều khu vực</string>
     <string name="riskBlastLow">hẹp: một khu vực</string>

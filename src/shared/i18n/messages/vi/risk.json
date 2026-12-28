@@ -1,8 +1,8 @@
 {
   "riskBehavior": "Hành vi",
-  "riskBehaviorHigh": "thay đổi hành vi mặc định",
+  "riskBehaviorHigh": "bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu",
   "riskBehaviorLow": "không thay đổi, hoặc sửa một khiếm khuyết",
-  "riskBehaviorMedium": "thêm một tùy chọn người dùng chủ động bật",
+  "riskBehaviorMedium": "thêm hoặc thay đổi điều gì đó, đúng như yêu cầu",
   "riskBlast": "Phạm vi ảnh hưởng",
   "riskBlastHigh": "rộng: mã dùng chung hoặc nhiều khu vực",
   "riskBlastLow": "hẹp: một khu vực",

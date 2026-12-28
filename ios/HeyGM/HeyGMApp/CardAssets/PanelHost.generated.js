@@ -195982,37 +195982,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `يغيّر ما يحدث افتراضيًا`;
+        return `يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره`;
       case "cs":
-        return `mění výchozí chování`;
+        return `něco odebírá nebo mění to, co nikdo měnit nechtěl`;
       case "de":
-        return `ändert, was standardmäßig geschieht`;
+        return `nimmt etwas weg oder ändert, was niemand ändern wollte`;
       case "es":
-        return `cambia lo que ocurre de forma predeterminada`;
+        return `quita algo o cambia lo que nadie pidió cambiar`;
       case "fr":
-        return `change ce qui se passe par défaut`;
+        return `retire quelque chose, ou modifie ce que personne n’a demandé de modifier`;
       case "ja":
-        return `既定の動作が変わる`;
+        return `何かがなくなる、または頼まれていない変更`;
       case "ko":
-        return `기본으로 일어나는 일이 바뀜`;
+        return `무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈`;
       case "pl":
-        return `zmienia to, co dzieje się domyślnie`;
+        return `zabiera coś lub zmienia to, o czego zmianę nikt nie prosił`;
       case "pt-BR":
-        return `muda o que acontece por padrão`;
+        return `tira algo ou muda o que ninguém pediu para mudar`;
       case "ru":
-        return `меняет то, что происходит по умолчанию`;
+        return `убирает что-то или меняет то, что никто не просил менять`;
       case "vi":
-        return `thay đổi hành vi mặc định`;
+        return `bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu`;
       case "zh-Hans":
-        return `改变了默认情况下发生的事`;
+        return `去掉了某些内容，或改变了没人要求改变的内容`;
       case "zh-Hant":
-        return `改變預設會發生的事`;
+        return `移除了某些內容，或改變了沒人要求改變的內容`;
       case "en-XA":
-        return `[çĥáñĝéš ŵĥáţ ĥáþþéñš ƀý ðéƒáûļţ ~~~~~~~~~~~]`;
+        return `[ţáķéš šöɱéţĥîñĝ áŵáý, öŕ çĥáñĝéš ŵĥáţ ñöƀöðý ášķéð ţö çĥáñĝé ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮changes what happens by default‬`;
+        return `‮takes something away, or changes what nobody asked to change‬`;
     }
-    return `changes what happens by default`;
+    return `takes something away, or changes what nobody asked to change`;
   }
   function riskBehaviorLow() {
     switch (currentLanguage()) {
@@ -196052,37 +196052,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorMedium() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضيف شيئًا يختار الشخص تفعيله`;
+        return `يضيف شيئًا أو يغيّره كما طُلب`;
       case "cs":
-        return `přidává něco, co si člověk sám zapne`;
+        return `přidává nebo mění něco podle zadání`;
       case "de":
-        return `fügt etwas hinzu, das man selbst wählt`;
+        return `fügt etwas hinzu oder ändert es, wie gewünscht`;
       case "es":
-        return `agrega algo que una persona decide usar`;
+        return `agrega o cambia algo, como se pidió`;
       case "fr":
-        return `ajoute quelque chose qu’on choisit d’activer`;
+        return `ajoute ou modifie quelque chose, comme demandé`;
       case "ja":
-        return `利用者が選んで使える機能の追加`;
+        return `頼まれたとおりの追加や変更`;
       case "ko":
-        return `사용자가 선택해서 쓰는 기능 추가`;
+        return `요청한 대로 무언가를 추가하거나 바꿈`;
       case "pl":
-        return `dodaje coś, co trzeba samemu włączyć`;
+        return `dodaje lub zmienia coś zgodnie z prośbą`;
       case "pt-BR":
-        return `acrescenta algo que a pessoa escolhe usar`;
+        return `acrescenta ou muda algo, como pedido`;
       case "ru":
-        return `добавляет то, что человек включает сам`;
+        return `добавляет или меняет что-то, как просили`;
       case "vi":
-        return `thêm một tùy chọn người dùng chủ động bật`;
+        return `thêm hoặc thay đổi điều gì đó, đúng như yêu cầu`;
       case "zh-Hans":
-        return `新增了人们可自行选择启用的内容`;
+        return `按要求新增或改变了内容`;
       case "zh-Hant":
-        return `新增使用者可自行選擇的功能`;
+        return `依要求新增或改變了內容`;
       case "en-XA":
-        return `[áððš šöɱéţĥîñĝ á þéŕšöñ öþţš îñţö ~~~~~~~~~~~]`;
+        return `[áððš öŕ çĥáñĝéš šöɱéţĥîñĝ, áš ášķéð ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮adds something a person opts into‬`;
+        return `‮adds or changes something, as asked‬`;
     }
-    return `adds something a person opts into`;
+    return `adds or changes something, as asked`;
   }
   function riskBlast() {
     switch (currentLanguage()) {

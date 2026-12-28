@@ -7252,9 +7252,9 @@
     <string name="resetScreenKept">Rien n’a été réinitialisé.</string>
     <string name="restartNotCarriedOn">N’a pas repris après la réouverture de l’app. %1$s</string>
     <string name="riskBehavior">Comportement</string>
-    <string name="riskBehaviorHigh">change ce qui se passe par défaut</string>
+    <string name="riskBehaviorHigh">retire quelque chose, ou modifie ce que personne n’a demandé de modifier</string>
     <string name="riskBehaviorLow">aucun, ou un défaut corrigé</string>
-    <string name="riskBehaviorMedium">ajoute quelque chose qu’on choisit d’activer</string>
+    <string name="riskBehaviorMedium">ajoute ou modifie quelque chose, comme demandé</string>
     <string name="riskBlast">Étendue des effets</string>
     <string name="riskBlastHigh">large : code partagé ou nombreuses zones</string>
     <string name="riskBlastLow">restreinte : une seule zone</string>

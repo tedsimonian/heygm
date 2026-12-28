@@ -6094,9 +6094,9 @@
 "resetScreenKept" = "Es wurde nichts zurückgesetzt.";
 "restartNotCarriedOn" = "Hat nach dem erneuten Öffnen der App nicht weitergemacht. %1$@";
 "riskBehavior" = "Verhalten";
-"riskBehaviorHigh" = "ändert, was standardmäßig geschieht";
+"riskBehaviorHigh" = "nimmt etwas weg oder ändert, was niemand ändern wollte";
 "riskBehaviorLow" = "nichts, oder ein Fehler behoben";
-"riskBehaviorMedium" = "fügt etwas hinzu, das man selbst wählt";
+"riskBehaviorMedium" = "fügt etwas hinzu oder ändert es, wie gewünscht";
 "riskBlast" = "Reichweite";
 "riskBlastHigh" = "breit: gemeinsamer Code oder viele Bereiche";
 "riskBlastLow" = "schmal: ein Bereich";

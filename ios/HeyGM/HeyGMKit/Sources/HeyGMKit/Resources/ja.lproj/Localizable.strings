@@ -6094,9 +6094,9 @@
 "resetScreenKept" = "何もリセットしていません。";
 "restartNotCarriedOn" = "アプリを再び開いた後、続行していません。%1$@";
 "riskBehavior" = "動作";
-"riskBehaviorHigh" = "既定の動作が変わる";
+"riskBehaviorHigh" = "何かがなくなる、または頼まれていない変更";
 "riskBehaviorLow" = "変化なし、または不具合の修正";
-"riskBehaviorMedium" = "利用者が選んで使える機能の追加";
+"riskBehaviorMedium" = "頼まれたとおりの追加や変更";
 "riskBlast" = "影響範囲";
 "riskBlastHigh" = "広い：共有コードまたは多くの箇所";
 "riskBlastLow" = "狭い：1か所";

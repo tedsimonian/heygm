@@ -6790,9 +6790,9 @@
     <string name="resetScreenKept">沒有重設任何內容。</string>
     <string name="restartNotCarriedOn">應用程式重新開啟後未繼續。%1$s</string>
     <string name="riskBehavior">行為</string>
-    <string name="riskBehaviorHigh">改變預設會發生的事</string>
+    <string name="riskBehaviorHigh">移除了某些內容，或改變了沒人要求改變的內容</string>
     <string name="riskBehaviorLow">沒有變化，或修正了瑕疵</string>
-    <string name="riskBehaviorMedium">新增使用者可自行選擇的功能</string>
+    <string name="riskBehaviorMedium">依要求新增或改變了內容</string>
     <string name="riskBlast">影響範圍</string>
     <string name="riskBlastHigh">大：共用程式碼或多處</string>
     <string name="riskBlastLow">小：僅一處</string>

@@ -1,8 +1,8 @@
 {
   "riskBehavior": "Comportement",
-  "riskBehaviorHigh": "change ce qui se passe par défaut",
+  "riskBehaviorHigh": "retire quelque chose, ou modifie ce que personne n’a demandé de modifier",
   "riskBehaviorLow": "aucun, ou un défaut corrigé",
-  "riskBehaviorMedium": "ajoute quelque chose qu’on choisit d’activer",
+  "riskBehaviorMedium": "ajoute ou modifie quelque chose, comme demandé",
   "riskBlast": "Étendue des effets",
   "riskBlastHigh": "large : code partagé ou nombreuses zones",
   "riskBlastLow": "restreinte : une seule zone",
