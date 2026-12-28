@@ -1,25 +1,11 @@
-import {
-  ASKS_INKS,
-  dotsOn,
-  drawFace,
-  drawLabel,
-  filmInks,
-  type GmFace,
-  LABEL,
-  SCREEN,
-  TICK_INKS,
-} from "./pixels";
+import { CONSOLE_SHAPE, drawFace, GLASS, type GmFace, glassColor, SCREEN } from "@shared/gmFace";
+import { ASKS_INKS, dotsOn, drawLabel, filmInks, LABEL, TICK_INKS } from "./pixels";
 import { type JobPlace, PLUSES, shellOf } from "./places";
 import type { CartridgeLook } from "./table";
 
 // The two figures of the table, the GM's console and a cartridge, drawn from
 // a picture the caller holds, so the home stage (./CartridgeGm.tsx, ./paint.ts)
 // and the first-run cards (../stage/cardStage.ts) show the same ones.
-
-/** The console's picture is this many times as wide as it is high. */
-export const CONSOLE_SHAPE = 4.8 / 3;
-/** The screen's place in the console's picture. */
-const GLASS = { x: 0.2733, y: 0.2397, width: 0.4534, height: 0.5039 } as const;
 
 /** The console with its face, its top left corner at 0, 0. `t` is in seconds. */
 export function drawConsole(
@@ -34,7 +20,7 @@ export function drawConsole(
   const y = GLASS.y * height;
   const dotWidth = (GLASS.width * width) / SCREEN.columns;
   const dotHeight = (GLASS.height * height) / SCREEN.rows;
-  ctx.fillStyle = on.face === "work" ? "#3a1420" : "#241019";
+  ctx.fillStyle = glassColor(on.face);
   ctx.fillRect(x, y, GLASS.width * width, GLASS.height * height);
   const dots = dotsOn(ctx, x, y, dotWidth, dotHeight);
   drawFace(dots, on.face, on.t, on.look, on.still);

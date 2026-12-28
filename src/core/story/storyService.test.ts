@@ -228,7 +228,10 @@ describe("the writing model", () => {
     });
     expect(asked).toHaveLength(1);
   });
-  it("never reads a private note or a page nobody approved", async () => {
+  // Intent: on Windows with a real AI, a story written but not approved yet was unknown to the
+  // person's own writing model, which made up a town where the story has a river. It now reads
+  // drafts, marked so; a private note stays out, and so does a draft from what helpers read.
+  it("reads a page nobody approved as a draft, and never a private note", async () => {
     const id = add({ ...mara(), body: "Mara knows The Tide and The Vault." });
     add({ ...emptyContent("lore", "The Tide"), body: "UNAPPROVED" }, false);
     add({ ...emptyContent("note", "The Vault"), body: "PRIVATE" });
@@ -237,7 +240,32 @@ describe("the writing model", () => {
       failed: "unreadable",
     });
     expect(asked[0]?.text).toContain("Mara knows");
-    expect(asked[0]?.text).not.toMatch(/UNAPPROVED|PRIVATE/);
+    expect(asked[0]?.text).toMatch(/## lore: The Tide \(id \S+, draft, not final\)\nUNAPPROVED/);
+    expect(asked[0]?.text).not.toContain("PRIVATE");
+    expect(read({ action: "read", pages: ["Mara", "The Tide"] })).not.toContain("UNAPPROVED");
+  });
+  it("reads the pages whose words name the page, the ask's, and the one the story is told on", async () => {
+    const vell = add(emptyContent("place", "Vell"), false);
+    const main = add({ ...emptyContent("lore", "Your story"), body: "MAIN" });
+    const { outline, revision } = story.book(PROJECT);
+    story.saveOutline(PROJECT, { ...outline, main }, revision);
+    add({ ...emptyContent("lore", "Water"), body: "The river Vell floods in spring." });
+    add({ ...emptyContent("item", "Bell"), body: "BRASS" });
+    add({ ...emptyContent("item", "Boat"), body: "UNNAMED" });
+    answer = () => says("{}");
+    await story.write({ projectId: PROJECT, pageId: vell, ask: "Hang the Bell there" }, "x");
+    for (const words of ["MAIN", "The river Vell floods", "BRASS"])
+      expect(asked[0]?.text).toContain(words);
+    expect(asked[0]?.text).not.toContain("UNNAMED");
+  });
+  it("gives the part of a long page that names the page asked about", async () => {
+    const vell = add(emptyContent("place", "Vell"));
+    const filler = "Rain fell on the hills.\n".repeat(600);
+    add({ ...emptyContent("lore", "Water"), body: `${filler}The river Vell floods.\n${filler}` });
+    answer = () => says("{}");
+    await story.write({ projectId: PROJECT, pageId: vell, ask: "More" }, "x");
+    expect(asked[0]?.text).toContain("The river Vell floods.");
+    expect(asked[0]?.text.length).toBeLessThan(12_000);
   });
   it("keeps a clash only when both quotes are really there, and never one said to be on purpose", async () => {
     const other = add(mara());

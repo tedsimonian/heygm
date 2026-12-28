@@ -221,11 +221,24 @@ export async function addDevice(kind: "mac" | "phone" | "user"): Promise<void> {
   await userEvent.click(await shown(`[data-device-add="${kind}"]`));
 }
 
+/** Opens an AI list's Show more, when it holds any back, for a row that is not one of the first four. */
+export async function showEveryAi(): Promise<void> {
+  await shown("[data-connect-provider]");
+  const more = document.querySelector<HTMLElement>("[data-connect-more]");
+  if (more) await userEvent.click(more);
+}
+
 /**
- * Presses one of the first launch's three choices of where the first mate
- * lives (docs/first-launch.md): One already running opens the chips that
- * join a first mate on another computer, This computer the subscriptions.
+ * Goes where a person goes from the first launch's start
+ * (docs/first-launch.md): `here` opens the AIs this computer can use, and the
+ * other two are under Use another computer, where `running` opens the rows
+ * that join a first mate on another computer.
  */
 export async function chooseAtWelcome(choice: "here" | "another" | "running"): Promise<void> {
+  if (choice === "here") {
+    await userEvent.click(await shown("[data-gate-another-ai]"));
+    return;
+  }
+  await userEvent.click(await shown("[data-gate-where-open]"));
   await userEvent.click(await shown(`[data-gate-choice="${choice}"]`));
 }

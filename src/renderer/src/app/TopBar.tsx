@@ -174,6 +174,7 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
   const settingsKeys = useCommandKeys("settings.open");
   const findKeys = useCommandKeys("commands.search");
   const storyKeys = useCommandKeys("story.open");
+  const editorsKeys = useCommandKeys("editors.open");
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
@@ -238,6 +239,9 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
         </Word>
         <Word {...storyKeys} here={view === "story"} onClick={() => onView("story")}>
           {m.storyTitle()}
+        </Word>
+        <Word {...editorsKeys} here={view === "editors"} onClick={() => onView("editors")}>
+          {m.editorsTitle()}
         </Word>
       </nav>
       <div ref={endRef} data-topbar-actions="">

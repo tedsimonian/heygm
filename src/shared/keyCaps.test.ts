@@ -74,6 +74,11 @@ describe("a sentence's keys", () => {
       const hint = inLanguage(language, () => m.settingsKeyboardPrefixKeys());
       const keys = keyWords(hint).flatMap((part) => ("key" in part ? [part.key] : []));
       expect(keys, language).toEqual(["Enter", "Esc"]);
+      const join = keyWords(inLanguage(language, () => m.editorTreeJoinPick()));
+      expect(
+        join.filter((part) => "key" in part),
+        language,
+      ).toEqual([{ key: "Enter" }]);
     }
   });
 });

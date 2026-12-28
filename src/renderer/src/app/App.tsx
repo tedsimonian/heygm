@@ -7,6 +7,7 @@ import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
+import { EditorsScreen } from "../editors/EditorsScreen";
 import { GamePath } from "../game/GamePath";
 import { useFirstStart } from "../game/GoOn";
 import { readGames } from "../game/gamePathStore";
@@ -352,6 +353,7 @@ export function App() {
           {view === "settings" && <SettingsScreen />}
           {view === "game" && !controlOff && <GamePath />}
           {view === "story" && !controlOff && <StoryScreen />}
+          {view === "editors" && !controlOff && <EditorsScreen />}
           {view === "work" && !controlOff && <WorkScreen />}
         </div>
         {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}

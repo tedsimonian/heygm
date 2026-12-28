@@ -7,6 +7,7 @@ import {
   takeCharacterNotice,
   takeStageClearedFidget,
 } from "../emoteSignal";
+import { heldFace } from "../heldFace";
 import { FirstmateMachine, type MachineSnapshot } from "../machine";
 import { figuresGiveBack, releaseCanvas, useAnimationLoop } from "../motion";
 import { onPixelRatioChange } from "../pixelRatio";
@@ -15,8 +16,8 @@ import { onCharacterRequest } from "../requests";
 import { stageClock, stageNow } from "../stageClock";
 import { picture, ready, usePictures } from "./art";
 import "./cartridge.css";
+import type { GmFace } from "@shared/gmFace";
 import { drawConsole } from "./figures";
-import type { GmFace } from "./pixels";
 import { CONSOLE } from "./places";
 import { CONSOLE_SEEN } from "./table";
 
@@ -132,13 +133,16 @@ export function CartridgeGm({
           return;
         }
       }
-      const face = faceOf(still ? { state: steady, folding: at.folding } : snap, at.asked);
+      const held = heldFace();
+      const face =
+        held?.face ?? faceOf(still ? { state: steady, folding: at.folding } : snap, at.asked);
       const press = still ? 1 : (now - pressedAt.current) / PRESS_MS;
       draw(canvas, face, {
-        t: now / 1000,
+        // A held mouth stands at its own dot: the pixels light seven of them a second.
+        t: held?.dots === undefined ? now / 1000 : (held.dots + 0.5) / 7,
         look: still ? 0 : look.current,
         press: press < 1 ? Math.sin(press * Math.PI) * 4 : 0,
-        still,
+        still: still && held?.dots === undefined,
         near,
       });
     },

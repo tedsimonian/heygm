@@ -107,6 +107,7 @@ export function withoutKeyMarks(words: string): string {
 const WRITTEN: Readonly<Record<string, string>> = {
   Enter: "Enter",
   Entrée: "Enter",
+  Intro: "Enter",
   Escape: "Esc",
   Esc: "Esc",
   Échap: "Esc",
