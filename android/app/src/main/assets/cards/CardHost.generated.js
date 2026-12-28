@@ -186017,40 +186017,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function recordNoteHighRiskReviewStarted(input2) {
     const at = input2.at;
-    const key = input2.key;
+    const key2 = input2.key;
     switch (currentLanguage()) {
       case "ar":
-        return `صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة ${key} للإصدار ${at} قبل أن يطلب منك الدمج`;
+        return `صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة ${key2} للإصدار ${at} قبل أن يطلب منك الدمج`;
       case "cs":
-        return `změna má vysoké riziko, proto aplikace spustila kontrolu ${key} verze ${at}, než vás požádá o sloučení`;
+        return `změna má vysoké riziko, proto aplikace spustila kontrolu ${key2} verze ${at}, než vás požádá o sloučení`;
       case "de":
-        return `hohes Risiko, daher hat die App Review ${key} von Version ${at} gestartet, bevor sie Sie um das Zusammenführen bittet`;
+        return `hohes Risiko, daher hat die App Review ${key2} von Version ${at} gestartet, bevor sie Sie um das Zusammenführen bittet`;
       case "es":
-        return `riesgo alto, así que la app inició la revisión ${key} de la versión ${at} antes de pedirte que fusiones`;
+        return `riesgo alto, así que la app inició la revisión ${key2} de la versión ${at} antes de pedirte que fusiones`;
       case "fr":
-        return `risque élevé : l’application a lancé la revue ${key} de la version ${at} avant de vous demander de fusionner`;
+        return `risque élevé : l’application a lancé la revue ${key2} de la version ${at} avant de vous demander de fusionner`;
       case "ja":
-        return `リスクが高いため、マージをお願いする前にアプリがバージョン ${at} のレビュー ${key} を開始しました`;
+        return `リスクが高いため、マージをお願いする前にアプリがバージョン ${at} のレビュー ${key2} を開始しました`;
       case "ko":
-        return `위험도가 높아 병합을 요청하기 전에 앱이 버전 ${at}의 검토 ${key}을(를) 시작했습니다`;
+        return `위험도가 높아 병합을 요청하기 전에 앱이 버전 ${at}의 검토 ${key2}을(를) 시작했습니다`;
       case "pl":
-        return `wysokie ryzyko, więc aplikacja rozpoczęła recenzję ${key} wersji ${at}, zanim poprosi Cię o scalenie`;
+        return `wysokie ryzyko, więc aplikacja rozpoczęła recenzję ${key2} wersji ${at}, zanim poprosi Cię o scalenie`;
       case "pt-BR":
-        return `risco alto, então o app iniciou a revisão ${key} da versão ${at} antes de pedir que você faça o merge`;
+        return `risco alto, então o app iniciou a revisão ${key2} da versão ${at} antes de pedir que você faça o merge`;
       case "ru":
-        return `высокий риск, поэтому приложение начало ревью ${key} версии ${at}, прежде чем просить вас о слиянии`;
+        return `высокий риск, поэтому приложение начало ревью ${key2} версии ${at}, прежде чем просить вас о слиянии`;
       case "vi":
-        return `rủi ro cao nên ứng dụng đã bắt đầu rà soát ${key} của phiên bản ${at} trước khi nhờ bạn hợp nhất`;
+        return `rủi ro cao nên ứng dụng đã bắt đầu rà soát ${key2} của phiên bản ${at} trước khi nhờ bạn hợp nhất`;
       case "zh-Hans":
-        return `风险较高，因此应用在请你合并前先启动了对版本 ${at} 的审查 ${key}`;
+        return `风险较高，因此应用在请你合并前先启动了对版本 ${at} 的审查 ${key2}`;
       case "zh-Hant":
-        return `風險較高，因此應用程式在請你合併前先啟動了對版本 ${at} 的審查 ${key}`;
+        return `風險較高，因此應用程式在請你合併前先啟動了對版本 ${at} 的審查 ${key2}`;
       case "en-XA":
-        return `[ŕáţéð ĥîĝĥ ŕîšķ, šö ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key} öƒ ṽéŕšîöñ ${at} ƀéƒöŕé ášķîñĝ ýöû ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, šö ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key2} öƒ ṽéŕšîöñ ${at} ƀéƒöŕé ášķîñĝ ýöû ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮rated high risk, so the app started review ‬${key}‮ of version ‬${at}‮ before asking you to merge‬`;
+        return `‮rated high risk, so the app started review ‬${key2}‮ of version ‬${at}‮ before asking you to merge‬`;
     }
-    return `rated high risk, so the app started review ${key} of version ${at} before asking you to merge`;
+    return `rated high risk, so the app started review ${key2} of version ${at} before asking you to merge`;
   }
   function recordNoteHighRiskReviewUndone(input2) {
     const reason = input2.reason;
