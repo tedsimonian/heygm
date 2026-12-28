@@ -3448,6 +3448,15 @@
     <string name="gameDemoSaved">Guardado</string>
     <string name="gameDemoTitle">¿Disfruta la gente nueva de tu demo?</string>
     <string name="gameDemoWhy">Enseña lo que has construido a gente que nunca lo ha visto y mira cómo juega.</string>
+    <string name="gameDiaryBack">Volver al estudio</string>
+    <string name="gameDiaryBuilding">Creando tu juego</string>
+    <string name="gameDiaryMinute">Minuto %1$s</string>
+    <string name="gameDiaryMore">Llegarán más imágenes a medida que tu juego mejore.</string>
+    <string name="gameDiaryNow">Jugar ahora</string>
+    <string name="gameDiaryOlder">Es una imagen anterior. Jugarás a la versión más nueva.</string>
+    <string name="gameDiaryPlayNote">Se abre en tu navegador. Puede haber cosas sin terminar.</string>
+    <string name="gameDiaryRuns">Tu juego funciona</string>
+    <string name="gameDiaryWait">La primera imagen llega en cuanto tu juego funcione. Puedes seguir hablando con tu GM.</string>
     <string name="gameDoneMissing">Todavía no</string>
     <string name="gameDraftBuild">Construye la siguiente parte pequeña de mi juego %2$s, hasta que se vea y se sienta terminada. Lee primero las páginas de %1$s y dime qué parte construirías y por qué.</string>
     <string name="gameDraftCrash">Mi juego %2$s se cierra a algunos jugadores. Ayúdame a encontrar la causa, enséñame la prueba y arregla primero el peor problema. Lee primero las páginas de %1$s y pídeme los informes.</string>

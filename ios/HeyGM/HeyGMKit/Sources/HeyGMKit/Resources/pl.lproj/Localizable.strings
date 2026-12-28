@@ -2895,6 +2895,15 @@
 "gameDemoSaved" = "Zapisane";
 "gameDemoTitle" = "Czy nowym osobom podoba się twoje demo?";
 "gameDemoWhy" = "Pokaż to, co powstało, ludziom, którzy nigdy tego nie widzieli, i patrz, jak grają.";
+"gameDiaryBack" = "Wróć do studia";
+"gameDiaryBuilding" = "Twoja gra powstaje";
+"gameDiaryMinute" = "Minuta %1$@";
+"gameDiaryMore" = "Kolejne obrazy pojawiają się, gdy gra staje się lepsza.";
+"gameDiaryNow" = "Zagraj teraz";
+"gameDiaryOlder" = "To starszy obraz. Zagrasz w najnowszą wersję.";
+"gameDiaryPlayNote" = "Otworzy się w przeglądarce. Coś może być jeszcze niedokończone.";
+"gameDiaryRuns" = "Twoja gra działa";
+"gameDiaryWait" = "Pierwszy obraz pojawi się, gdy tylko gra zadziała. Możesz dalej rozmawiać z GM.";
 "gameDoneMissing" = "Jeszcze nie";
 "gameDraftBuild" = "Zbuduj następną małą część mojej gry %2$@, aż będzie wyglądać i działać jak gotowa. Najpierw przeczytaj strony w %1$@, a potem powiedz mi, którą część chcesz zbudować i dlaczego.";
 "gameDraftCrash" = "Moja gra %2$@ psuje się u niektórych graczy. Pomóż mi znaleźć przyczynę, pokaż mi dowód i najpierw napraw najgorszy problem. Najpierw przeczytaj strony w %1$@, a potem poproś mnie o raporty.";

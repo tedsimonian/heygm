@@ -3228,6 +3228,15 @@
     <string name="gameDemoSaved">保存しました</string>
     <string name="gameDemoTitle">初めての人はデモを楽しんでいますか？</string>
     <string name="gameDemoWhy">作ったものを、まだ見たことのない人に見せて、遊ぶ様子を観察しましょう。</string>
+    <string name="gameDiaryBack">スタジオに戻る</string>
+    <string name="gameDiaryBuilding">ゲームを作っています</string>
+    <string name="gameDiaryMinute">%1$s 分</string>
+    <string name="gameDiaryMore">ゲームが良くなるたびに画像が増えます。</string>
+    <string name="gameDiaryNow">今すぐ遊ぶ</string>
+    <string name="gameDiaryOlder">これは前の画像です。遊べるのは最新のバージョンです。</string>
+    <string name="gameDiaryPlayNote">ブラウザで開きます。未完成のところがあるかもしれません。</string>
+    <string name="gameDiaryRuns">ゲームが動きました</string>
+    <string name="gameDiaryWait">ゲームが動くとすぐに最初の画像が届きます。そのまま GM と話を続けられます。</string>
     <string name="gameDoneMissing">まだです</string>
     <string name="gameDraftBuild">私のゲーム「%2$s」の次の小さな部分を、見た目も遊び心地も完成するまで作ってください。まず %1$s のページを読み、どの部分をなぜ作るのか教えてください。</string>
     <string name="gameDraftCrash">私のゲーム「%2$s」が一部のプレイヤーで止まります。原因を探すのを手伝い、証拠を見せて、いちばんひどい問題から直してください。まず %1$s のページを読み、それから報告を求めてください。</string>

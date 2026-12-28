@@ -3228,6 +3228,15 @@
     <string name="gameDemoSaved">Đã lưu</string>
     <string name="gameDemoTitle">Người chơi mới có thích bản demo không?</string>
     <string name="gameDemoWhy">Cho những người chưa từng thấy trò chơi xem phần bạn đã làm, và quan sát họ chơi.</string>
+    <string name="gameDiaryBack">Quay lại studio</string>
+    <string name="gameDiaryBuilding">Đang làm trò chơi của bạn</string>
+    <string name="gameDiaryMinute">Phút %1$s</string>
+    <string name="gameDiaryMore">Sẽ có thêm ảnh khi trò chơi tốt hơn.</string>
+    <string name="gameDiaryNow">Chơi ngay</string>
+    <string name="gameDiaryOlder">Đây là ảnh cũ hơn. Bạn sẽ chơi phiên bản mới nhất.</string>
+    <string name="gameDiaryPlayNote">Trò chơi mở trong trình duyệt. Có thể còn vài thứ chưa xong.</string>
+    <string name="gameDiaryRuns">Trò chơi của bạn đã chạy</string>
+    <string name="gameDiaryWait">Ảnh đầu tiên sẽ có ngay khi trò chơi chạy được. Bạn vẫn có thể nói chuyện với GM.</string>
     <string name="gameDoneMissing">Chưa có</string>
     <string name="gameDraftBuild">Hãy làm phần nhỏ tiếp theo của trò chơi %2$s của tôi, đến khi nó trông và chơi như đã hoàn thiện. Đọc các trang trong %1$s trước, rồi cho tôi biết bạn sẽ làm phần nào và vì sao.</string>
     <string name="gameDraftCrash">Trò chơi %2$s của tôi bị hỏng ở một số người chơi. Giúp tôi tìm nguyên nhân, cho tôi xem bằng chứng và sửa lỗi nặng nhất trước. Đọc các trang trong %1$s trước, rồi hỏi tôi các báo cáo.</string>

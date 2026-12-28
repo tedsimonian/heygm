@@ -3004,6 +3004,15 @@ gameDemoSave
 gameDemoSaved		
 gameDemoTitle		
 gameDemoWhy		
+gameDiaryBack		
+gameDiaryBuilding		
+gameDiaryMinute	count	
+gameDiaryMore		
+gameDiaryNow		
+gameDiaryOlder		
+gameDiaryPlayNote		
+gameDiaryRuns		
+gameDiaryWait		
 gameDoneMissing		
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
