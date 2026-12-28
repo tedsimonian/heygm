@@ -1,0 +1,21 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "board-without-groups",
+      "kind": "improvement",
+      "title": "A calmer board without group boxes",
+      "body": "The boxes named Design, Sound, Art and Build are gone from the studio board. Each area keeps its own name, and a cartridge's color still says the kind of job.",
+      "area": "other",
+      "picture": {
+        "dark": "board-without-groups-dark.webp",
+        "light": "board-without-groups-light.webp",
+        "alt": "The studio board with ten named work areas and no boxes round them, the red console in the middle, a tray at its left and a case at its right."
+      },
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about this board."
+    }
+  ]
+}

@@ -92784,6 +92784,10 @@
               "line"
             ]
           },
+          "byHand": {
+            "type": "boolean",
+            "const": true
+          },
           "channelChoice": {
             "type": "boolean"
           },
@@ -92997,6 +93001,10 @@
               "on",
               "line"
             ]
+          },
+          "byHand": {
+            "type": "boolean",
+            "const": true
           },
           "channelChoice": {
             "type": "boolean"
@@ -93221,6 +93229,10 @@
               "on",
               "line"
             ]
+          },
+          "byHand": {
+            "type": "boolean",
+            "const": true
           },
           "channelChoice": {
             "type": "boolean"
@@ -93518,6 +93530,10 @@
               "line"
             ]
           },
+          "byHand": {
+            "type": "boolean",
+            "const": true
+          },
           "channelChoice": {
             "type": "boolean"
           },
@@ -93731,6 +93747,10 @@
               "on",
               "line"
             ]
+          },
+          "byHand": {
+            "type": "boolean",
+            "const": true
           },
           "channelChoice": {
             "type": "boolean"
@@ -104005,6 +104025,134 @@
         ]
       }
     },
+    "inf:story:taste": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "moment": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "models": {
+                "minItems": 2,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "projectId",
+              "moment",
+              "models"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "texts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "model",
+                "text"
+              ]
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "failed": {
+                  "type": "string",
+                  "enum": [
+                    "no-model",
+                    "model-gone",
+                    "timeout",
+                    "provider",
+                    "unreadable"
+                  ]
+                },
+                "model": {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "provider",
+                    "id"
+                  ]
+                }
+              },
+              "required": [
+                "failed",
+                "model"
+              ]
+            }
+          }
+        },
+        "required": [
+          "texts",
+          "missing"
+        ]
+      }
+    },
     "inf:story:on-purpose": {
       "effect": "change",
       "reach": "views",
@@ -105562,6 +105710,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {
@@ -108234,6 +108414,38 @@
               }
             ]
           },
+          "reasoning": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "default"
+                ]
+              },
+              "lower": {
+                "type": "string",
+                "enum": [
+                  "quick",
+                  "capped"
+                ]
+              },
+              "persistent": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
           "repo": {
             "anyOf": [
               {
@@ -110808,6 +111020,38 @@
                     }
                   ]
                 },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
+                  ]
+                },
                 "repo": {
                   "anyOf": [
                     {
@@ -113356,6 +113600,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {
@@ -117122,38 +117398,6 @@
               "decidedBy",
               "floorPercent",
               "candidates"
-            ]
-          },
-          "reasoning": {
-            "type": "object",
-            "properties": {
-              "level": {
-                "type": "string",
-                "enum": [
-                  "off",
-                  "minimal",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh",
-                  "max",
-                  "default"
-                ]
-              },
-              "lower": {
-                "type": "string",
-                "enum": [
-                  "quick",
-                  "capped"
-                ]
-              },
-              "persistent": {
-                "type": "boolean",
-                "const": true
-              }
-            },
-            "required": [
-              "level"
             ]
           },
           "cards": {
@@ -121840,6 +122084,38 @@
                 }
               ]
             },
+            "reasoning": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "lower": {
+                  "type": "string",
+                  "enum": [
+                    "quick",
+                    "capped"
+                  ]
+                },
+                "persistent": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "level"
+              ]
+            },
             "repo": {
               "anyOf": [
                 {
@@ -124410,6 +124686,38 @@
                 {
                   "type": "null"
                 }
+              ]
+            },
+            "reasoning": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "lower": {
+                  "type": "string",
+                  "enum": [
+                    "quick",
+                    "capped"
+                  ]
+                },
+                "persistent": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "level"
               ]
             },
             "repo": {
@@ -127011,6 +127319,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {
@@ -176618,6 +176958,10 @@
                           "line"
                         ]
                       },
+                      "byHand": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "channelChoice": {
                         "type": "boolean"
                       },
@@ -212687,6 +213031,38 @@
                     }
                   ]
                 },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
+                  ]
+                },
                 "repo": {
                   "anyOf": [
                     {
@@ -215306,6 +215682,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {

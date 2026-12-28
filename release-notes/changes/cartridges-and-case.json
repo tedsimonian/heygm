@@ -1,0 +1,37 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "cartridges-at-a-glance",
+      "kind": "improvement",
+      "title": "Every cartridge shows its job, its model and how hard it thinks",
+      "body": "The color of a cartridge now says the kind of job: orange for design, blue for sound, pink for art, green for building. Its label names the AI model, and one to five plus signs say how hard the model thinks.",
+      "area": "other",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about this board.",
+      "picture": {
+        "dark": "cartridges-at-a-glance-dark.webp",
+        "light": "cartridges-at-a-glance-light.webp",
+        "alt": "The Home board from close by: cartridges in pink and green slots, each with a picture of its job, the name of its AI model and one to five plus signs."
+      }
+    },
+    {
+      "id": "finished-work-case",
+      "kind": "improvement",
+      "title": "Finished work is put away in a case",
+      "body": "When a job is done, its cartridge shows a check, comes out of its slot and goes into a case beside your GM. The case counts what is finished. Press it to open the lid and see the list.",
+      "area": "other",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about this board.",
+      "picture": {
+        "dark": "finished-work-case-dark.webp",
+        "light": "finished-work-case-light.webp",
+        "alt": "The case on the Home board stands open with five cartridges in it, beside the list of the same five finished jobs."
+      }
+    }
+  ]
+}

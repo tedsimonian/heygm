@@ -33,7 +33,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-alpha\.(0|[1-9]\d*))?$/;
+const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(?:alpha|beta)\.(0|[1-9]\d*))?$/;
 
 type Channel = "stable" | "alpha";
 export type LinuxChip = "x64" | "arm64";
@@ -48,7 +48,7 @@ function chipOfDeb(debName: string): LinuxChip {
 }
 
 export type RecipeInput = {
-  /** The logical version: X.Y.Z or X.Y.Z-alpha.N. */
+  /** The logical version: X.Y.Z or X.Y.Z-beta.N. */
   version: string;
   /**
    * The channel whose package this is: the version's own by default. A
@@ -67,14 +67,14 @@ export type RecipeInput = {
 export function tapUrl(version: string, debName: string): string {
   // The approved pre-storage unblock must not emit recipes pointing at absent downloads.
   if (process.env.RECIPE_HOST === "tap") {
-    const prefix = version.includes("-alpha.") ? "heygm-alpha-v" : "heygm-v";
+    const prefix = version.includes("-") ? "heygm-alpha-v" : "heygm-v";
     return `https://github.com/tedsimonian/homebrew-tap/releases/download/${prefix}${version}/${debName}`;
   }
   const { downloadBase } = JSON.parse(readFileSync(join(root, "packaging/release-source.json"), "utf8"));
   const base = new URL(downloadBase);
-  if (base.protocol !== "https:" || base.username || base.password || base.pathname !== "/" || base.search || base.hash)
+  if (base.protocol !== "https:" || base.username || base.password || !base.pathname.endsWith("/") || base.search || base.hash)
     throw new Error("Invalid public release destination");
-  return new URL(`releases/v${version}/${debName}`, base).href;
+  return new URL(`v${version}/${debName}`, base).href;
 }
 
 function fill(template: string, fields: Record<string, string>): string {
@@ -88,7 +88,7 @@ function fill(template: string, fields: Record<string, string>): string {
 
 export const PACKAGE_NAMES: Record<Channel, { arch: string; nix: string }> = {
   stable: { arch: "heygm-bin", nix: "heygm" },
-  alpha: { arch: "heygm-alpha-bin", nix: "heygm-alpha" },
+  alpha: { arch: "heygm-beta-bin", nix: "heygm-beta" },
 };
 
 /** Each channel's Arch package as Firstmate 3000 named it, which that channel's recipe replaces. */
@@ -98,7 +98,7 @@ const FIRSTMATE_ARCH_NAMES: Record<Channel, string> = {
 };
 
 function channelOf(version: string): Channel {
-  return version.includes("-alpha.") ? "alpha" : "stable";
+  return version.includes("-") ? "alpha" : "stable";
 }
 
 /**
@@ -110,7 +110,7 @@ function channelOf(version: string): Channel {
  * update notice reads (docs/alpha.md "Updates on Linux").
  */
 export function renderRecipes(input: RecipeInput): { pkgbuild: string; nix: string } {
-  if (!VERSION.test(input.version)) throw new Error(`${input.version} is not X.Y.Z or X.Y.Z-alpha.N`);
+  if (!VERSION.test(input.version)) throw new Error(`${input.version} is not X.Y.Z or X.Y.Z-beta.N`);
   if (!/^[0-9a-f]{64}$/.test(input.sha256)) throw new Error("the checksum is not a SHA-256");
   if (!/^https:\/\/\S+$/.test(input.url) || !input.url.endsWith(`/${input.debName}`)) {
     throw new Error(`${input.url} is not an https address of ${input.debName}`);
@@ -196,7 +196,7 @@ export function writeRelease(input: {
   out: string;
 }): string[] {
   const { version } = input;
-  if (!VERSION.test(version)) throw new Error(`${version} is not X.Y.Z or X.Y.Z-alpha.N`);
+  if (!VERSION.test(version)) throw new Error(`${version} is not X.Y.Z or X.Y.Z-beta.N`);
   const dirs = Array.isArray(input.packages) ? input.packages : [input.packages];
   mkdirSync(input.out, { recursive: true });
   const assets: string[] = [];

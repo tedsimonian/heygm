@@ -50,6 +50,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
 - `vocabulary.md`: the code side of the plain-language words; the rule and table are the design skill's `copy/Vocabulary.prompt.md`.
 - `i18n.md`: the language fact, the message catalog, the shipped languages and translating every new word in the same change.
+- `releases.md`: how a merge becomes a version, notes and installers for Windows, Mac and Linux, the switch that holds the installers, and feature branches.
 - `contract.md`: the published contract `contract.json`, its version rule and the scripted client.
 - `heygm-rename.md`: the names the rename from Firstmate 3000 writes and still reads, and the old-name ledger.
 - `saved-data-compatibility.md`: where state lives for each build, and how saved data stays readable across versions.
@@ -121,6 +122,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `themes.md`: color themes, how six colors become every token with readability floors, and how a theme reaches the window and its frames.
 - `ambient-music.md`: the ambient music, its composer and player.
 - `private-details.md`: the emails, network addresses and keys the window hides on screen, the one list of private details, and the switch.
+- `words.md`: the line under HeyGM's own words, what each means, and the list of all of them.
 - `ui-plugins.md`: the UI plugin system and the app's own panels.
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.
 - `subscriptions-tab.md`: the Subscriptions tab and the honesty rules its rows keep.

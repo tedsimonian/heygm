@@ -33,6 +33,10 @@ describe("a merge card's risk", () => {
     for (const dimension of RISK_DIMENSIONS) {
       for (const level of RISK_LEVELS) expect(RISK_WORDS[dimension].levels[level]).toBeTruthy();
     }
+    expect(RISK_WORDS.undo.levels.high).toContain("deleted");
+    // What a person asked for is no high risk by itself, or every new feature would be reviewed.
+    expect(RISK_WORDS.behavior.levels.medium).toContain("as asked");
+    expect(RISK_WORDS.behavior.levels.high).toContain("nobody asked");
     expect(riskAssessmentSchema.keyof().options).toEqual(["declared"]);
   });
 

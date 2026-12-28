@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import type { CrewGroup, CrewMember, RosterFrame } from "../crew/roster";
-import { jobPlaceOf, savedSteps } from "./places";
-import { CartridgeTable } from "./table";
+import { twoLines } from "./figures";
+import { jobPlaceOf, runsOf, savedSteps, shellOf } from "./places";
+import { CartridgeTable, type Finished } from "./table";
 
 const mate = (id: string, over: Partial<CrewMember> = {}): CrewMember => ({
   id,
@@ -14,6 +15,7 @@ const mate = (id: string, over: Partial<CrewMember> = {}): CrewMember => ({
   seed: 0.3,
   ...over,
 });
+const finished = (id: string): Finished => ({ id, place: "code", model: "Opus 5.6", think: 3 });
 const crewed = (...crew: CrewMember[]): RosterFrame => ({ crew, links: [], working: 0, idle: 0 });
 const table = (ports?: Map<string, number>) =>
   new CartridgeTable(
@@ -21,6 +23,7 @@ const table = (ports?: Map<string, number>) =>
       placeOf: (id) => (id === "hero" ? "art" : "code"),
       stepsOf: () => 0,
       checks: () => false,
+      runsOn: () => ({ model: "Opus 5.6", think: 3 }),
     },
     ports,
   );
@@ -58,7 +61,7 @@ describe("the cartridge table", () => {
     expect(where(stage, "hero")).toEqual(where(seated, "hero"));
   });
 
-  test("it pops half out of its slot to ask, and rests in a tray", () => {
+  test("it pops half out of its slot to ask, and rests in the tray", () => {
     const stage = table();
     run(stage, crewed(mate("hero")), 0, 0);
     const working = where(stage, "hero");
@@ -68,12 +71,13 @@ describe("the cartridge table", () => {
     expect(where(stage, "hero").y).toBeLessThan(working.y - 15);
     run(stage, crewed(mate("hero", { status: "idle" })), 820, 4800);
     expect(stage.shown().cartridges[0]?.look).toBe("resting");
-    // The trays stand in the middle row, behind the areas in front.
+    // The tray stands in the middle row, behind the areas in front.
     expect(where(stage, "hero").y).toBeLessThan(working.y - 80);
   });
 
-  test("finished work goes home for a star; dropped work is put away without one", () => {
+  test("finished work comes out of its slot and into the case; dropped work fades where it stands", () => {
     const stage = table();
+    stage.finished = [finished("older")];
     run(stage, crewed(mate("hero"), mate("engine")), 0, 0);
     const leaving = crewed(
       mate("hero", { phase: "leaving", leaveMode: "home" }),
@@ -86,17 +90,65 @@ describe("the cartridge table", () => {
         .cartridges.map((cart) => cart.id)
         .sort(),
     ).toEqual(["engine", "hero"]);
-    run(stage, crewed(), 320, 5000);
+    // Told of as finished at once, and still on its way: the case counts only what lies in it.
+    stage.finished = [finished("hero"), finished("older")];
+    const slot = where(stage, "hero");
+    run(stage, leaving, 320, 1600);
+    expect(where(stage, "hero").x).toBe(slot.x);
+    expect(where(stage, "hero").y).toBeLessThan(slot.y - 25);
+    expect(stage.shown().cartridges).toMatchObject([{ id: "hero", look: "finished" }]);
+    run(stage, crewed(), 1620, 2400);
+    expect(stage.shown().cartridges[0]?.flying).not.toBeNull();
+    expect(stage.shown().case).toMatchObject({ lid: 1, count: 1 });
+    run(stage, crewed(), 2420, 5000);
     expect(stage.shown().cartridges).toEqual([]);
-    expect(stage.stars).toBe(1);
+    expect(stage.shown().case).toMatchObject({ lid: 0, count: 2 });
+    expect(stage.shown().case.held.map(({ seat }) => seat)).toEqual([1, 0]);
   });
 
-  test("one the crew no longer tells of, on another page of computers, goes without a star", () => {
+  test("a task that comes back on its way to the case returns to its slot", () => {
+    const stage = table();
+    run(stage, crewed(mate("hero")), 0, 0);
+    const slot = where(stage, "hero");
+    run(stage, crewed(mate("hero", { phase: "leaving", leaveMode: "home" })), 20, 2600);
+    expect(where(stage, "hero").x).not.toBe(slot.x);
+    run(stage, crewed(mate("hero")), 2620, 8000);
+    expect(where(stage, "hero")).toEqual(slot);
+    expect(stage.shown().cartridges[0]?.look).toBe("working");
+    expect(stage.shown().case).toMatchObject({ lid: 0, count: 0 });
+  });
+
+  test("the case opens while the person looks in, and holds the last eight", () => {
+    const stage = table();
+    stage.finished = Array.from({ length: 11 }, (_, i) => finished(`f${i}`));
+    run(stage, crewed(mate("hero")), 0, 0);
+    stage.looksIn = true;
+    run(stage, crewed(mate("hero")), 20, 1000);
+    const { lid, count, held } = stage.shown().case;
+    expect({ lid, count, seats: new Set(held.map(({ seat }) => seat)).size }).toEqual({
+      lid: 1,
+      count: 11,
+      seats: 8,
+    });
+    stage.looksIn = false;
+    stage.arrange(crewed(mate("hero")), [], 1020, true);
+    expect(stage.shown().case.lid).toBe(0);
+  });
+
+  test("a cartridge keeps its model and its plus signs when the board no longer names its task", () => {
+    const stage = table();
+    run(stage, crewed(mate("hero")), 0, 0);
+    stage.facts = { ...stage.facts, runsOn: () => null };
+    run(stage, crewed(mate("hero", { phase: "leaving", leaveMode: "home" })), 20, 400);
+    expect(stage.shown().cartridges[0]).toMatchObject({ model: "Opus 5.6", think: 3 });
+  });
+
+  test("one the crew no longer tells of, on another page of computers, goes at once and into no case", () => {
     const stage = table();
     run(stage, crewed(mate("hero")), 0, 0);
     run(stage, crewed(), 20, 5000);
     expect(stage.shown().cartridges).toEqual([]);
-    expect(stage.stars).toBe(0);
+    expect(stage.shown().case).toMatchObject({ lid: 0, count: 0 });
   });
 
   test("a failed turn shakes the cartridge where it stands, and a still table holds it", () => {
@@ -116,11 +168,13 @@ describe("the cartridge table", () => {
     expect(where(stage, "hero").x).toBe(steady);
   });
 
-  test("a job left running still counts as work; a wait for checks does not", () => {
+  test("a job left running still counts as work; a wait for checks looks like the check it is", () => {
     const stage = table();
     run(stage, crewed(mate("hero", { wait: "job" })), 0, 0);
     expect(stage.shown().cartridges[0]?.look).toBe("working");
     run(stage, crewed(mate("hero", { wait: "checks" })), 20, 20);
+    expect(stage.shown().cartridges[0]?.look).toBe("checking");
+    run(stage, crewed(mate("hero", { wait: "batch" })), 40, 40);
     expect(stage.shown().cartridges[0]?.look).toBe("waiting");
   });
 
@@ -157,10 +211,10 @@ describe("the cartridge table", () => {
     const many = Array.from({ length: 48 }, (_, i) => mate(`m${i}`, { status: "idle" }));
     run(stage, crewed(...many), 0, 0);
     const { cartridges, piles } = stage.shown();
-    expect(new Set(cartridges.map(({ x, y }) => `${x},${y}`)).size).toBe(16);
-    expect(piles.get("case")).toBe(32);
+    expect(new Set(cartridges.map(({ x, y }) => `${x},${y}`)).size).toBe(8);
+    expect(piles.get("tray")).toBe(40);
     expect(stage.said()).toEqual([
-      { key: "case", mates: many.map(({ id }) => ({ id, asks: false })) },
+      { key: "tray", mates: many.map(({ id }) => ({ id, asks: false })) },
     ]);
     // Every one of them is still somewhere to point at.
     for (const { id } of many)
@@ -301,6 +355,7 @@ describe("the other computers on the table", () => {
       const of = (kind: string) => spots.filter((spot) => spot.kind === kind);
       expect(of("area")).toHaveLength(10);
       expect(of("tray")).toHaveLength(1);
+      expect(of("case")).toHaveLength(1);
       expect(of("computer")).toHaveLength(count);
       expect(new Set(spots.map(({ key }) => key)).size).toBe(spots.length);
       for (const [index, one] of of("computer").entries())
@@ -344,6 +399,30 @@ describe("what a task's own record says", () => {
     expect(jobPlaceOf({ area: "art", tags: [tag("Levels")] })).toBe("levels");
     expect(jobPlaceOf({ area: "art", reviewOf: "other" })).toBe("tests");
     expect(jobPlaceOf({ area: "an area of a later build" })).toBe("code");
+  });
+  test("its family of work picks the shell, and what names no job has the plain one", () => {
+    expect([shellOf("story"), shellOf("ui")]).toEqual([0, 0]);
+    expect([shellOf("sound"), shellOf("art"), shellOf("code"), shellOf(null)]).toEqual([
+      1, 2, 3, 4,
+    ]);
+  });
+  test("the plus signs say how hard it thinks, and none stand without a model or a level", () => {
+    const signs = (level: string, model: string | null = "claude/opus") =>
+      runsOf({ model, reasoning: { level } } as Parameters<typeof runsOf>[0], () => "Opus 5.6");
+    expect(
+      ["off", "default", "minimal", "low", "medium", "high", "xhigh", "max"].map(
+        (level) => signs(level).think,
+      ),
+    ).toEqual([0, 0, 1, 1, 2, 3, 4, 5]);
+    expect(signs("high", null)).toEqual({ model: "", think: 0 });
+    expect(runsOf(undefined, String)).toEqual({ model: "", think: 0 });
+  });
+  test("a model's name breaks into two lines at a space, or at a hyphen when it has none", () => {
+    expect(twoLines("Opus 5.6")).toEqual(["Opus", "5.6"]);
+    expect(twoLines("Gemini 4 Neon")).toEqual(["Gemini", "4 Neon"]);
+    expect(twoLines("qwen4-coder-480b")).toEqual(["qwen4-", "coder-480b"]);
+    expect(twoLines("Luna")).toEqual(["Luna"]);
+    expect(twoLines(" ")).toEqual([]);
   });
   test("a lamp is lit for each step the record holds", () => {
     const delivery = (facts: object) => ({ delivery: facts }) as Parameters<typeof savedSteps>[0];

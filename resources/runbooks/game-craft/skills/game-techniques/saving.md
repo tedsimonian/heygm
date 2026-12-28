@@ -1,6 +1,6 @@
 # Saving
 
-`gamedev-craft-recovery` holds checkpoints, pausing and how to survive a damaged save. This page picks the kind.
+This page picks the kind of saving.
 
 ## Where the player comes back
 | | Player gets | Sketch | Fits |

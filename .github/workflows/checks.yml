@@ -42,6 +42,13 @@ jobs:
         run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm check
+      # Every pull request says what it changes for people and how big that is
+      # (docs/releases.md). GitHub checks the change out joined to the newest main,
+      # its first parent; the event's own base can be older, and would count files
+      # other changes put on main since as this one's.
+      - name: The change file is here
+        if: github.event_name == 'pull_request'
+        run: node scripts/release-notes.ts change --base HEAD^1
       - run: pnpm build
       # These play real games and measure their speed, so nothing else may run beside them.
       - uses: ./.github/actions/browser-chromium

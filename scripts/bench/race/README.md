@@ -278,3 +278,73 @@ The guides: will this game work (pillars and what to leave out), "this is not fu
 The "not fun" guide came closest: it had more points in both rounds, because it kept helpers from changing more than the cause. In round one the judges still preferred plain AI's bolder sledging game over the guide's.
 
 What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
+
+### 2026-12-28, the console guide (`game-consoles`), with and without
+
+An AI that had not seen the guide wrote three jobs from beginners, with ten hidden marks each: a Godot game for Switch and PS5, a Unity game for Xbox and then PS5, and a finished Unreal game that must pass its first console check. The guide was frozen first. Claude Sonnet answered each job three times a side, both sides free to search the web. Two Claude Opus judges a job did not know the sides and had the letters swapped.
+
+| Job, three runs a side, two judges | Plain AI, of 60 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Can Godot get there | 56 | 58 | 2 to 4 | 64 | 53 |
+| Getting into Xbox and PS5 | 56 | 54 | 5 to 1 | 98 | 73 |
+| Preparing for the check | 47 | 50 | 2 to 4 | 95 | 69 |
+| Together, of 180 | 159 | 162 | 9 to 9 | 256 | 195 |
+
+**Equal answers for 24% fewer tokens, so it passes.** The saving is in looking things up: 143 tool calls against 260. It does not make the answers better. The guide lost the Unity job: its answers gave the console too late a place in the plan and said "I found no fee" where plain AI said joining is free.
+After the race two facts were added to its Xbox page, that the forms ask for a registered business and that both Series models count. They are not raced.
+
+What this does not show: answers in words, not a game put on a console; one kind of AI; the guide handed over, not opened by HeyGM; and the one line in the GM's guide and the skill's entry in each helper's list, which every job pays for whether or not it is about consoles. Money could not be read, only tokens. The saving shrinks as the facts age: they were read on 26 December 2026 and need reading again. Tokens are thousands above an empty helper's, for three runs.
+
+### 2026-12-28, nineteen copied game skills, with and without
+
+The skills were copied from gamedev-craft (MIT, by Nemanja Dragun), and ten of them held rules HeyGM had added. An AI that had not read a skill wrote the jobs for its topic: small browser games to build or repair, with ten hidden marks each. Claude Sonnet did every job twice, once plain and once told to open the skill first, which is kinder than the app, where the GM may not name it. Claude Opus judged without knowing the sides. The pass marks were written before any run. A skill went to round two with more points than plain AI, if it did not lose both votes. To stay it then needed three votes of four and 10% more points for at most 10% more tokens, or 20% more points at a higher cost.
+
+| Round one, two jobs each, one judge | Plain AI, of 40 | With the skill | Tokens, plain | Tokens, skill | Result |
+|---|---|---|---|---|---|
+| Audio | 37 | 35 | 58 | 73 | out |
+| Audit | 34 | 36 | 61 | 73 | goes on |
+| Character animation | 31 | 33 | 71 | 83 | goes on |
+| Concept | 38 | 35 | 36 | 44 | out |
+| Controls | 39 | 40 | 75 | 64 | goes on |
+| Co-op | 35 | 36 | 51 | 64 | goes on |
+| Encounters | 32 | 33 | 71 | 77 | goes on |
+| Feedback | 37 | 36 | 69 | 67 | out |
+| Frame pacing | 40 | 40 | 63 | 80 | out |
+| Level design | 39 | 37 | 83 | 82 | out |
+| Loading | 30 | 32 | 55 | 56 | goes on |
+| Loot | 38 | 39 | 50 | 56 | goes on |
+| Movement | 37 | 36 | 66 | 66 | out |
+| Onboarding | 34 | 33 | 59 | 66 | out |
+| Playtesting | 37 | 40 | 61 | 77 | goes on |
+| Recovery | 36 | 35 | 44 | 60 | out |
+| Shipping | 40 | 40 | 62 | 61 | out |
+| Vertical slice | 32 | 37 | 77 | 98 | goes on |
+| Visual readability | 37 | 38 | 54 | 61 | goes on |
+
+| Round two, two new and harder jobs, two judges with the letters swapped | Plain AI | With the skill | Votes, plain to skill | Tokens, plain | Tokens, skill |
+|---|---|---|---|---|---|
+| Audit | 78 of 80 | 77 of 80 | 1 to 3 | 60 | 75 |
+| Character animation | 51 of 80 | 59 of 80 | 2 to 2 | 67 | 82 |
+| Controls | 35 of 40 | 35 of 40 | 1 to 0 | 63 | 72 |
+| Co-op | 75 of 80 | 74 of 80 | 2 to 2 | 67 | 89 |
+| Encounters | 60 of 80 | 62 of 80 | 2 to 2 | 96 | 83 |
+| Loading | 69 of 80 | 67 of 80 | 2 to 2 | 56 | 75 |
+| Loot | 70 of 80 | 72 of 80 | 0 to 4 | 51 | 68 |
+| Playtesting | 68 of 80 | 64 of 80 | 3 to 1 | 67 | 89 |
+| Vertical slice | 71 of 80 | 75 of 80 | 2 to 2 | 83 | 90 |
+| Visual readability | 37 of 40 | 34 of 40 | 2 to 0 | 73 | 82 |
+
+**None of the nineteen passed, so they are out.** Over round one plain AI had 683 points of 760 and the skills 691, for 12% more tokens; in round two the skills cost 18% more. Loot won all four votes, but for 3% more points and 32% more tokens. Character animation came closest with 16% more points: the gain was all in one of its two jobs, a cafe game where its helper really stopped the feet from sliding, and it lost the other. Encounters used 14% fewer tokens for about the same points, and split its votes. Controls and visual readability could no longer reach three votes after the first judge, so they had no second one.
+
+What this does not show: two jobs a round and one run a side, so a small gap is luck. Many jobs were easy for plain AI, which hides small gains. All games were small browser games. A helper that has worked for hours on a big game may need a reminder that a fresh one does not. Tokens are thousands above an empty helper's.
+
+### 2026-12-28, a guide for games that stutter, freeze or run out of memory, with and without
+
+Same method as the five guides above. Two small browser games: one kept a picture of every place ever walked past until the phone closed it, one started another drawing loop each round. One run a side for each game.
+
+| Round one, two jobs | Plain AI, of 80 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Stutter and memory | 80 | 80 | 0 to 2, 2 ties | 44 | 55 |
+
+**It did not pass, so it does not go in.** Plain AI found both causes by measuring. By the marks written first, round two was not run. Tokens are thousands above two empty helpers'.
+What this does not show: Unity, Godot, Unreal, a graphics card, a real phone, other models, or bigger games. Full marks on both sides mean these two games were too easy to tell a difference. The guide became a lesson for people (`website/src/content/docs/learn/stutter.mdx`).

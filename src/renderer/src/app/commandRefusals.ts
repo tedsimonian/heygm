@@ -127,7 +127,7 @@ export type WindowFacts = {
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
-  /** The shown card's Critique or Review carefully draws its model menu's chevron. */
+  /** The shown card's Critique or Review first draws its model menu's chevron. */
   cardsReviewModel?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;
@@ -549,6 +549,7 @@ const REFUSALS: Readonly<
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
+  "words.open": () => null,
   "editors.open": (s) => (s.view === "editors" ? m.editorsHere() : null),
   "work.open": (s) => (s.view === "work" ? m.shellWorkHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),

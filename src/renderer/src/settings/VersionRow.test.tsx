@@ -30,7 +30,7 @@ const SHOWN: ReleaseNotesView = {
     STABLE,
     {
       version: "0.1.28-alpha.2",
-      name: "alpha 0.1.28-alpha.2",
+      name: "0.1.28-alpha.2",
       cardId: "b",
       listed: true,
       shownAt: 2,
@@ -47,7 +47,11 @@ describe("the Version row", () => {
     const running = text(
       renderToStaticMarkup(<VersionRowView releaseNotes={null} running="0.8.2-alpha.628" />),
     );
-    expect(running).toBe("Version Alpha 0.8.2-alpha.628.");
+    // An early version already says which kind it is, so no word comes before it.
+    expect(running).toBe("Version 0.8.2-alpha.628.");
+    expect(
+      text(renderToStaticMarkup(<VersionRowView releaseNotes={null} running="0.2.0-beta.3" />)),
+    ).toBe("Version 0.2.0-beta.3.");
     expect(
       text(renderToStaticMarkup(<VersionRowView releaseNotes={SHOWN} running="0.1.28" />)),
     ).toContain("Version Stable 0.1.28. Each release note");
@@ -66,7 +70,8 @@ describe("the Version row", () => {
       ["0.1.28-alpha.2", "-1"],
     ]);
     expect(text(html)).toContain("Stable 0.1.28 · no new changes");
-    expect(text(html)).toContain("Alpha 0.1.28-alpha.2");
+    expect(text(html)).toContain("0.1.28-alpha.2");
+    expect(text(html)).not.toContain("Alpha");
   });
 
   it("initially shows only the newest three notes and offers the rest without changing the input", () => {

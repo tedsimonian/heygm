@@ -49,7 +49,7 @@ export function stateWord(state: StepState): string {
     case "active":
       return m.gameStateOpen();
     case "not-started":
-      return m.gameStateLater();
+      return m.gameStateNotYet();
   }
 }
 export const PART_WORDS: Words<PathPartId> = {

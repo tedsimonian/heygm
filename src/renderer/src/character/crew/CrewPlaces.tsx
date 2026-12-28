@@ -1,11 +1,10 @@
 import { awayWord } from "@shared/devices";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
+import { WORK_AREA_IDS } from "@shared/workAreas";
 import type React from "react";
 import { StatusDot } from "../../design/core/StatusDot";
-import { FAMILY } from "../cartridge/board";
-import { familyName, jobPlaceName } from "../cartridge/paint";
+import { jobPlaceName } from "../cartridge/paint";
 import { sideways } from "../cartridge/peers";
 import type { SpotFrame } from "../cartridge/spots";
 import type { BoardFrame, PlaceSaid } from "../cartridge/table";
@@ -13,8 +12,9 @@ import { type CrewGroup, HOME_COMPUTER } from "./roster";
 import "./places.css";
 
 // The words on the table, and what of it can be pressed (../cartridge/spots.ts
-// says where): each area, each other computer and the trays are one button
-// each, which opens its list (./CrewCloser.tsx). They are laid over the
+// says where): each area, each other computer and the tray are one button
+// each, which opens its list (./CrewCloser.tsx), and so is the case, whose
+// list is the window's own Finished. They are laid over the
 // drawing as page text, so letters keep their size in any window.
 
 /** What the table says of itself, past where its parts lie. */
@@ -22,9 +22,10 @@ export type TableSaid = {
   places: PlaceSaid[];
   boards: (Pick<BoardFrame, "id" | "side" | "closed" | "working" | "asks"> & { dark: boolean })[];
   piles: [string, number][];
-  trays: number;
+  /** How many pieces of finished work the case holds. */
+  finished: number;
 };
-export const NOTHING_SAID: TableSaid = { places: [], boards: [], piles: [], trays: 0 };
+export const NOTHING_SAID: TableSaid = { places: [], boards: [], piles: [], finished: 0 };
 
 /** The one color that says a helper needs the person, on the always-dark mat in every theme. */
 const NEEDS = { background: "#ffc83d" };
@@ -34,6 +35,7 @@ export function CrewPlaces({
   clusters,
   homeNamed,
   open,
+  caseOpen,
   interactive,
   onPress,
   hold,
@@ -44,6 +46,8 @@ export function CrewPlaces({
   homeNamed: boolean;
   /** The place whose list is open. */
   open: string | null;
+  /** The person looks into the case. */
+  caseOpen: boolean;
   interactive: boolean;
   onPress: (key: string) => void;
   /** Hands over each part's element, for the stage to put where the table has it. */
@@ -64,17 +68,6 @@ export function CrewPlaces({
   return (
     <>
       <div className="fm-crew-places">
-        {WORK_FAMILIES.map((family) => (
-          <span
-            key={family}
-            ref={(node) => hold(`family:${family}`, node)}
-            className="fm-crew-tag"
-            data-crew-family={family}
-            style={{ "--crew-family": FAMILY[family] } as React.CSSProperties}
-          >
-            <span>{familyName(family)}</span>
-          </span>
-        ))}
         {WORK_AREA_IDS.map((area) => {
           const mates = matesOf(area);
           const asks = mates.some((mate) => mate.asks);
@@ -95,26 +88,34 @@ export function CrewPlaces({
             </button>
           );
         })}
-        {["case", "case:1"].slice(0, said.trays).map((tray) => (
+        {matesOf("tray").length > 0 && (
           <button
-            key={tray}
-            {...press("case", tray)}
+            {...press("tray")}
             className="fm-crew-place"
             aria-label={m.crewAreaHelpers({
               place: m.crewResting(),
-              count: matesOf("case").length,
+              count: matesOf("tray").length,
             })}
-            // Both trays open the one list.
-            tabIndex={interactive && tray === "case" ? 0 : -1}
-            aria-hidden={tray === "case" ? undefined : true}
           >
-            {tray === "case" && (
-              <span className="fm-crew-place-name" data-quiet="">
-                <span>{m.crewResting()}</span>
-              </span>
-            )}
+            <span className="fm-crew-place-name" data-quiet="">
+              <span>{m.crewResting()}</span>
+            </span>
           </button>
-        ))}
+        )}
+        <button
+          {...press("case")}
+          className="fm-crew-place"
+          aria-expanded={caseOpen}
+          aria-description={
+            said.finished > 0
+              ? m.shellFactFinished({ count: formatNumber(said.finished) })
+              : undefined
+          }
+        >
+          <span className="fm-crew-place-name" data-quiet="">
+            <span>{m.shellFinishedTitle()}</span>
+          </span>
+        </button>
         {clusters.map((cluster) => {
           const board = said.boards.find(({ id }) => id === cluster.id);
           if (cluster.id === HOME_COMPUTER || !board) return null;
@@ -224,7 +225,7 @@ export function placeSpots(
       "--crew-place-high": px(spot.height),
       opacity: String(Math.round(spot.alpha * 100) / 100),
     });
-    if (spot.kind === "family" || spot.kind === "pile") continue;
+    if (spot.kind === "home" || spot.kind === "pile") continue;
     write(element, {
       "--crew-name-x": px(spot.name.x - spot.x),
       "--crew-name-y": px(spot.name.y - spot.y),

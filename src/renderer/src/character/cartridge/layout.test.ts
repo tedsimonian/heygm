@@ -4,6 +4,8 @@ import {
   AIR,
   type Area,
   boardsOpenIn,
+  CASE,
+  caseStand,
   type Plan,
   planTable,
   type Room,
@@ -12,7 +14,7 @@ import {
   SLOTS,
   shownIn,
   slotStand,
-  TRAYS,
+  TRAY,
   trayStand,
 } from "./layout";
 import { type Peer, PORTS, portOf } from "./peers";
@@ -38,7 +40,7 @@ const boxes = (table: Plan, start = "slots:") =>
   [...table].filter(([part]) => part.startsWith(start));
 
 /** Each part's own room, half across and half away. */
-const ROOM = { slots: [1.25, 0.575], tray: [1.55, 0.85] } as const;
+const ROOM = { slots: [1.6, 0.575], tray: [1.55, 0.85], case: [1.45, 0.9] } as const;
 const parts = (table: Plan) =>
   [...table].flatMap(([part, [x = 0, y = 0]]) => {
     const room = ROOM[part.split(":")[0] as keyof typeof ROOM];
@@ -67,14 +69,14 @@ function expectRoom(table: Plan): void {
 
 describe("the table's layout", () => {
   test("the board is as wide to the left of the console as to the right, back edge and front edge", () => {
-    for (const table of [plan(SIX), plan(FAMILIES), plan(SIX, { c: 20, case: 40 })]) {
+    for (const table of [plan(SIX), plan(FAMILIES), plan(SIX, { c: 20, tray: 40 })]) {
       const { half, back, front } = mat(table);
       const { left, right } = reachOf(table);
       expect(left).toBe(right);
       for (const y of [back, front]) expect(see(-half, y).x).toBeCloseTo(-see(half, y).x);
-      const across = parts(table).filter(({ part }) => part.startsWith("tray:"));
-      expect(across.length % 2).toBe(0);
-      expect(across.reduce((sum, { x }) => sum + x, 0)).toBeCloseTo(0);
+      // The tray stands as far to its left as the case to its right.
+      const [tray, held] = ["tray", "case"].map((part) => table.get(part)?.[0]);
+      if (tray !== undefined) expect(tray).toBeCloseTo(-(held ?? 0));
     }
     const names = SIX.slice(0, 3).map(({ id }) => plan(SIX).get(`name:${id}`)?.[0] ?? 0);
     expect(names[1]).toBeCloseTo(0);
@@ -85,10 +87,10 @@ describe("the table's layout", () => {
     for (const count of [1, 2, 3, 5, 6, 7, 8, 10, 13, 18]) {
       const areas = Array.from({ length: count }, (_, n) => ({ id: `area${n}` }));
       expectRoom(plan(areas));
-      expectRoom(plan(areas, { area0: 25, area1: 4, case: 50 }));
+      expectRoom(plan(areas, { area0: 25, area1: 4, tray: 50 }));
     }
     expectRoom(plan(FAMILIES));
-    expectRoom(plan(FAMILIES, { code: 40, story: 7, sound: 9, case: 17 }));
+    expectRoom(plan(FAMILIES, { code: 40, story: 7, sound: 9, tray: 17 }));
   });
 
   test("one more box for every three more, and the board grows to hold it", () => {
@@ -108,45 +110,33 @@ describe("the table's layout", () => {
     }
   });
 
-  test("a tray stands on the board only while someone rests, the second once the first is full", () => {
-    for (const [resting, trays] of [
-      [0, 0],
-      [1, 1],
-      [TRAYS / 2, 1],
-      [TRAYS / 2 + 1, 2],
-      [TRAYS, 2],
-    ] as const)
-      expect(boxes(plan(SIX, { case: resting }), "tray:")).toHaveLength(trays);
+  test("the tray stands on the board only while someone rests; the case always does", () => {
+    for (const resting of [0, 1, TRAY, TRAY + 1]) {
+      const table = plan(SIX, resting ? { tray: resting } : {});
+      expect(table.has("tray")).toBe(resting > 0);
+      expect(table.has("case")).toBe(true);
+    }
   });
 
   test("every seat is a place of its own", () => {
-    const table = plan(SIX, { e: 31, case: TRAYS });
+    const table = plan(SIX, { e: 31, tray: TRAY });
     const seats = [
       ...Array.from({ length: 31 }, (_, seat) => slotStand(table, "e", seat)),
-      ...Array.from({ length: TRAYS }, (_, seat) => trayStand(table, seat)),
+      ...Array.from({ length: TRAY }, (_, seat) => trayStand(table, seat)),
+      ...Array.from({ length: CASE }, (_, seat) => caseStand(table, seat)),
     ];
     const spots = new Set(seats.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`));
-    expect(spots.size).toBe(31 + TRAYS);
+    expect(spots.size).toBe(31 + TRAY + CASE);
     // All the same size: a crowd makes the table larger, never its cartridges smaller.
     expect(new Set(seats.slice(0, 31).map(({ k }) => k)).size).toBe(1);
   });
 
-  test("a family stays together in one row, under one heading", () => {
+  test("a family stays together in one row", () => {
     const rows = rowsOf(FAMILIES).map((row) => [...new Set(row.map(({ family }) => family))]);
     expect(rows).toEqual([
       ["design", "sound"],
       ["art", "build"],
     ]);
-    const table = plan(FAMILIES, { story: 8 });
-    for (const { id, family } of FAMILIES) {
-      const [left = 0, right = 0, back = 0, front = 0] = table.get(`family:${family}`) ?? [];
-      for (const [part, [x = 0, y = 0]] of boxes(table, `slots:${id}:`)) {
-        expect(x - 1.25, part).toBeGreaterThanOrEqual(left);
-        expect(x + 1.25, part).toBeLessThanOrEqual(right);
-        expect(y, part).toBeLessThan(back);
-        expect(y, part).toBeGreaterThan(front);
-      }
-    }
   });
 
   test("in every room the whole scene fits, and each name has a line and a width of its own", () => {
@@ -166,7 +156,7 @@ describe("the table's layout", () => {
         const counts = Object.fromEntries(
           Object.entries(full).map(([id, many]) => [id, Math.min(many, low)]),
         );
-        const table = plan(FAMILIES, { ...counts, case: TRAYS }, peers, { width, height });
+        const table = plan(FAMILIES, { ...counts, tray: TRAY }, peers, { width, height });
         const [scale = 1] = table.get("fit") ?? [];
         const { left, right, up, down } = reachOf(table, peers);
         const at = `${count} computers in ${width} by ${height}`;
@@ -177,10 +167,10 @@ describe("the table's layout", () => {
           const [before = Number.NEGATIVE_INFINITY] = row[n - 1] ?? [];
           expect((x - before) * see(0, y).unit * scale, at).toBeGreaterThan(80);
         }
-        // An area's name lies a whole line behind its family's.
-        const [, y = 0] = table.get("name:story") ?? [];
-        const [, , , front = 0] = table.get("family:design") ?? [];
-        expect((see(0, front).y - see(0, y).y) * scale, at).toBeGreaterThan(18);
+        // The near edge, with the GM's own computer's name on it, is a whole line before an area's name.
+        const [, y = 0] = table.get("name:code") ?? [];
+        const { front } = mat(table);
+        expect((see(0, front + 0.2).y - see(0, y).y) * scale, at).toBeGreaterThan(18);
       }
     expect(shownIn({ width: 960, height: 392 })).toBeLessThan(
       shownIn({ width: 1440, height: 676 }),

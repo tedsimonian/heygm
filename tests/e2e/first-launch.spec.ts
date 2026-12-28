@@ -381,7 +381,7 @@ test("the start works by keys: an idea to begin from, a game that exists already
   });
 });
 
-test("words sent on the Path before an AI is connected lead to the first sign-in, and are answered after it", async () => {
+test("words sent on the Path before an AI is connected lead to the first sign-in, wait there, and are answered after it", async () => {
   const { page } = launched;
   const gate = page.locator("[data-first-run-gate]");
   await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
@@ -391,15 +391,19 @@ test("words sent on the Path before an AI is connected lead to the first sign-in
   await page.locator('[data-game-sure="talk"]').click();
 
   // Section: the page that connects an AI takes the stage, with no card over it and no untrue word.
-  await expect(page.locator("[data-last-turn-words]").last()).toHaveText(
-    plainProblem("No signed-in model"),
-  );
+  await expect(gate.locator("[data-idea-kept]")).toHaveText(m.gameIdeaKept());
+  await expect(page.locator("[data-last-turn-words]")).toHaveCount(0);
   await expect(gate.locator("[data-gate-main]")).toBeVisible();
   expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("path-before-sign-in.png") });
 
-  // Section: the sign-in answers what was typed before it.
+  // Section: the sign-in brings back what was typed before it, and the same words are answered.
   await connectThroughGate(page);
+  await expect(firstGameBox(page)).toHaveValue(`${ANSWER_PROMPT_MARKER} a cat?`, {
+    timeout: 20_000,
+  });
+  await firstGameBox(page).press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
   await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
 });
 
@@ -433,6 +437,35 @@ test("a fresh profile keeps words typed before it has read the gate, sends none,
   await committedStageGreeting(page);
   expect(mockProvider.requestBodies()).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("early-typing-greeting.png") });
+});
+
+test("an idea typed before an AI is connected waits, and just talking says no game is wanted", async () => {
+  const { page, mockProvider } = launched;
+  if (!mockProvider) throw new Error("no mock provider");
+  const gate = page.locator("[data-first-run-gate]");
+  await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
+  const idea = "A cat that delivers letters";
+  const pitch = page.locator('[data-game-text="pitch"]');
+  for (const way of ["talk", "yes"]) {
+    await page.locator("[data-open-game-path]").click();
+    await pitch.fill(idea);
+    await pitch.press("Enter");
+    await page.locator(`[data-game-sure="${way}"]`).click();
+    await expect(gate).toHaveAttribute("data-first-run-gate", "open");
+    await expect(gate.locator("[data-idea-kept]")).toHaveText(m.gameIdeaKept());
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  }
+  await page.screenshot({ path: test.info().outputPath("idea-kept-gate.png") });
+  expect(await gameProjects(page)).toEqual([]);
+
+  await connectThroughGate(page);
+  await expect(firstGameBox(page)).toHaveValue(idea, { timeout: 20_000 });
+  await firstGameBox(page).press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
+  await expect
+    .poll(() => JSON.stringify(mockProvider.requestBodies()))
+    .toContain(m.gameDraftTalk({ words: idea }));
+  expect(await gameProjects(page)).toEqual([]);
 });
 
 test("a Mac with only Claude: connecting it on the stage closes the gate, and the Firstmate answers on Claude", async () => {

@@ -22,6 +22,7 @@ import type {
   UpdateInfo,
 } from "electron-updater";
 import type { ProviderRuntimeOptions } from "electron-updater/out/providers/Provider";
+import releaseIdentity from "../../../packaging/release-identity.json" with { type: "json" };
 import { readMacInstallation } from "./macInstallation";
 
 /**
@@ -112,6 +113,7 @@ export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacU
   }
   return {
     installation: readMacInstallation(),
+    ...(releaseIdentity.signed ? {} : { unsigned: true as const }),
     check: (channel, mark) =>
       serial(async () => {
         const current = await engine();

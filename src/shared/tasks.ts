@@ -663,6 +663,13 @@ const taskViewShape = {
    * as the crewmate's solid.
    */
   tier: slotSchema.nullable(),
+  /**
+   * The reasoning the crewmate's session opened at on that model, as its
+   * newest dispatch recorded it (FI3-439); absent when the record cannot say
+   * or the crewmate has since moved to another model.
+   * The crew stage paints it as the plus signs on the cartridge.
+   */
+  reasoning: reasoningSchema.optional(),
   repo: z
     .object({
       name: z.string(),
@@ -1166,12 +1173,6 @@ const taskDetailObject = taskViewSchema.extend({
    * crewmate runs on another model than the decision chose.
    */
   modelChoice: modelChoiceSchema.optional(),
-  /**
-   * The reasoning the crewmate's session opened at on that model, as its
-   * newest dispatch recorded it (FI3-439); absent when the record cannot say
-   * or the crewmate has since moved to another model.
-   */
-  reasoning: reasoningSchema.optional(),
   /** Every card the task showed, open and past, newest first. */
   cards: z.array(taskCardRowSchema),
   /** The whole timeline, as recorded. */

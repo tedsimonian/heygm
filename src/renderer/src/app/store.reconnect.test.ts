@@ -35,7 +35,7 @@ function view(contact: "in-reach" | "lost", caughtUp = 0): Extract<ThisMac, { ro
 
 const NOTES: ReleaseNotesView = {
   version: "0.8.2-alpha.628",
-  name: "alpha 0.8.2-alpha.628",
+  name: "0.8.2-alpha.628",
   notes: [],
 };
 

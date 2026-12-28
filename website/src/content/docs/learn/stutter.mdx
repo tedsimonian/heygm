@@ -1,0 +1,43 @@
+---
+title: Smooth or stuttering
+description: When the game freezes tells you why it freezes.
+---
+import Drawing from '../../../components/LessonDrawing.astro';
+
+A game is a flip book. To look smooth, it often draws 60 pictures every second. That leaves about 17 thousandths of a second for each one. When one picture takes too long, the player sees a freeze.
+
+<Drawing name="stutter" labels={['One slow picture', 'Time for one picture']} alt="A row of short bars under a dotted line. One tall bar in the middle goes far over the line." />
+
+**Don't start by making everything simpler.** First ask *when* it happens.
+
+## Match the moment to a cause
+
+| When it happens | What it often is | Try first |
+| --- | --- | --- |
+| The first time you see an explosion or a spell | The game is still getting that effect ready | Get it ready on the loading screen |
+| When you walk into a new area | It loads the whole area at once | Start loading before you arrive |
+| When a big wave of enemies appears | Too many things made in one moment | Make a few at a time |
+| Short freezes, again and again | The game stops to clean up things it threw away | Throw away less, use things again |
+| Slower and slower the longer you play | Something piles up and never goes away | Find what keeps growing |
+| The phone closes the game | It uses too much memory | Let go of what is far away |
+
+These are good guesses, not proof. One freeze can have two causes.
+
+- **Getting effects ready:** Epic, who make the Unreal engine, say one effect can take ["tens of milliseconds or more"](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) the first time. That is longer than one whole picture may take.
+- **A few at a time:** Epic's own example makes [5 enemies in each picture instead of all 30 at once](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Cleaning up:** Unity explains that this can [stop the whole game for a moment](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection), and that it can be spread over many pictures.
+- **Phones:** Android [closes games that hold too much memory](https://developer.android.com/games/optimize/memory-overview), often while you are in another app.
+
+## The thing you blame may be innocent
+
+We made a small shooting game that got slower with every round. The sparks looked guilty. The real cause: each new round started the drawing again without stopping the old one. After 15 rounds, the game drew everything 16 times. The fix kept every spark.
+
+## Measure, change one thing, measure again
+
+An engineer at Riot, who make League of Legends, describes [three steps](https://www.riotgames.com/en/news/random-acts-optimization): find the slowest part, understand why it is slow, then change it and measure again. To test, they filled a match with nine computer players and started a huge fight.
+
+So test your worst moment, not a quiet one. And use the weakest computer or phone you want your game to run on.
+
+:::tip[Try it]
+Play the same part of your game ten times without closing it. Is the tenth time slower than the first? Then something is piling up. Tell your GM what you did, when it froze, and on which computer or phone.
+:::

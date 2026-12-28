@@ -182,12 +182,16 @@ Tiene tres niveles:
 
 Cada proyecto tiene su propio Cuidado, en Configuración → Proyectos.
 Para una tarea, di con cuánto cuidado hacerla cuando la pidas, como «ten cuidado con esta».
-En una tarjeta de fusión, **Revisar con cuidado** sube esa tarea a Cuidadoso.
+En una tarjeta de fusión, **Revisar primero** sube esa tarea a Cuidadoso.
+
+Cuando el tripulante califica como alta cualquier parte de su cambio en el dibujo del riesgo, la aplicación sube la tarea a Cuidadoso por su cuenta.
+Una revisión independiente lee el cambio, y la tarjeta de fusión te llega cuando la supera.
+Para omitir esa revisión, pon el Cuidado de esa tarea en Predeterminado o Rápido.
 
 Una [directriz permanente](/es/knowledge/) puede fijar el Cuidado a partir del dibujo del riesgo de una tarjeta de fusión, como «un cambio calificado alto en Sensibilidad recibe una revisión cuidadosa» o «un cambio calificado bajo en todo puede ir en Predeterminado».
 El tripulante compara sus propias calificaciones con tus directrices antes de publicar, y tu primer oficial cambia el Cuidado de esa tarea, indicando la directriz.
 Una directriz que baja el Cuidado nunca lo baja en una tarea donde tú pediste ese Cuidado o donde lo fijó otra directriz.
-Una calificación que el tripulante omitió nunca cuenta como baja, y sin una directriz así el dibujo no cambia nada.
+Una calificación que el tripulante omitió nunca cuenta como baja, y sin una directriz así solo una calificación alta cambia algo: inicia la revisión descrita arriba.
 
 ### Cuándo se hace una revisión nueva {#when-a-new-review-runs}
 
