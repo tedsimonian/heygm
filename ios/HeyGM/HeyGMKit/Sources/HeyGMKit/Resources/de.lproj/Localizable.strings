@@ -9446,6 +9446,7 @@
 "settingsUsageWeek" = "Die letzten 7 Tage";
 "settingsUsageWeekAbout" = "in den letzten 7 Tagen, ungefähr.";
 "settingsUsageWeekBefore" = "in den letzten 7 Tagen, ungefähr. Die 7 Tage davor: %1$@.";
+"settingsUsageWeekNone" = "Nichts in den letzten 7 Tagen. Was dein GM und deine Helfer verbrauchen, steht dann hier.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Deine Unterhaltung";
 "settingsUsageWhereHeading" = "Wofür es verwendet wurde";

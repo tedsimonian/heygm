@@ -9446,6 +9446,7 @@
 "settingsUsageWeek" = "Последние 7 дней";
 "settingsUsageWeekAbout" = "за последние 7 дней, примерно.";
 "settingsUsageWeekBefore" = "за последние 7 дней, примерно. 7 дней до этого: %1$@.";
+"settingsUsageWeekNone" = "За последние 7 дней ничего. Здесь появится то, что израсходуют GM и помощники.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Ваш разговор";
 "settingsUsageWhereHeading" = "Куда ушло";

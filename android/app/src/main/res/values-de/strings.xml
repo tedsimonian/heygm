@@ -10693,6 +10693,7 @@
     <string name="settingsUsageWeek">Die letzten 7 Tage</string>
     <string name="settingsUsageWeekAbout">in den letzten 7 Tagen, ungefähr.</string>
     <string name="settingsUsageWeekBefore">in den letzten 7 Tagen, ungefähr. Die 7 Tage davor: %1$s.</string>
+    <string name="settingsUsageWeekNone">Nichts in den letzten 7 Tagen. Was dein GM und deine Helfer verbrauchen, steht dann hier.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Deine Unterhaltung</string>
     <string name="settingsUsageWhereHeading">Wofür es verwendet wurde</string>

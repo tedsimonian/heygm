@@ -9762,6 +9762,7 @@ object PhoneMessages {
     fun `settingsUsageWeek`(): String = PhoneWords.format("settingsUsageWeek", listOf())
     fun `settingsUsageWeekAbout`(): String = PhoneWords.format("settingsUsageWeekAbout", listOf())
     fun `settingsUsageWeekBefore`(`before`: String): String = PhoneWords.format("settingsUsageWeekBefore", listOf(`before`))
+    fun `settingsUsageWeekNone`(): String = PhoneWords.format("settingsUsageWeekNone", listOf())
     fun `settingsUsageWhereFirstmate`(): String = PhoneWords.format("settingsUsageWhereFirstmate", listOf())
     fun `settingsUsageWhereFirstmateNote`(): String = PhoneWords.format("settingsUsageWhereFirstmateNote", listOf())
     fun `settingsUsageWhereHeading`(): String = PhoneWords.format("settingsUsageWhereHeading", listOf())

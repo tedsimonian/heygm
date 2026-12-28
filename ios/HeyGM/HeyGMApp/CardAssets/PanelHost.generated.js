@@ -325043,6 +325043,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `in the last 7 days, about. The 7 days before: ${before}.`;
   }
+  function settingsUsageWeekNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء في آخر 7 أيام. ما يستهلكه GM والمساعدون يظهر هنا.`;
+      case "cs":
+        return `Za posledních 7 dní nic. Co spotřebuje GM a pomocníci, uvidíte tady.`;
+      case "de":
+        return `Nichts in den letzten 7 Tagen. Was dein GM und deine Helfer verbrauchen, steht dann hier.`;
+      case "es":
+        return `Nada en los últimos 7 días. Lo que usen tu GM y tus ayudantes aparecerá aquí.`;
+      case "fr":
+        return `Rien ces 7 derniers jours. Ce qu’utilisent le GM et les assistants s’affichera ici.`;
+      case "ja":
+        return `過去7日間は何もありません。GMとヘルパーが使った量がここに表示されます。`;
+      case "ko":
+        return `지난 7일 동안 쓴 양이 없어요. GM과 도우미가 쓴 양이 여기에 나타나요.`;
+      case "pl":
+        return `Nic w ostatnich 7 dniach. Tu pojawi się to, co zużyją GM i pomocnicy.`;
+      case "pt-BR":
+        return `Nada nos últimos 7 dias. O que o GM e os ajudantes usarem aparece aqui.`;
+      case "ru":
+        return `За последние 7 дней ничего. Здесь появится то, что израсходуют GM и помощники.`;
+      case "vi":
+        return `Không có gì trong 7 ngày qua. Những gì GM và trợ thủ dùng sẽ hiện ở đây.`;
+      case "zh-Hans":
+        return `最近 7 天没有用量。GM 和助手用了多少会显示在这里。`;
+      case "zh-Hant":
+        return `最近 7 天沒有用量。GM 和助手用了多少會顯示在這裡。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ îñ ţĥé ļášţ 7 ðáýš. Ŵĥáţ ýöûŕ ĜṀ áñð ĥéļþéŕš ûšé šĥöŵš ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing in the last 7 days. What your GM and helpers use shows up here.‬`;
+    }
+    return `Nothing in the last 7 days. What your GM and helpers use shows up here.`;
+  }
   function settingsUsageWhereFirstmate() {
     switch (currentLanguage()) {
       case "ar":
@@ -391248,6 +391283,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageWeek,
     settingsUsageWeekAbout,
     settingsUsageWeekBefore,
+    settingsUsageWeekNone,
     settingsUsageWhereFirstmate,
     settingsUsageWhereFirstmateNote,
     settingsUsageWhereHeading,
@@ -401086,6 +401122,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageWeek": [],
     "settingsUsageWeekAbout": [],
     "settingsUsageWeekBefore": ["before"],
+    "settingsUsageWeekNone": [],
     "settingsUsageWhereFirstmate": [],
     "settingsUsageWhereFirstmateNote": [],
     "settingsUsageWhereHeading": [],

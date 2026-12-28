@@ -9446,6 +9446,7 @@
 "settingsUsageWeek" = "過去7日間";
 "settingsUsageWeekAbout" = "過去7日間のおよその量です。";
 "settingsUsageWeekBefore" = "過去7日間のおよその量です。その前の7日間は%1$@でした。";
+"settingsUsageWeekNone" = "過去7日間は何もありません。GMとヘルパーが使った量がここに表示されます。";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "あなたとの会話";
 "settingsUsageWhereHeading" = "使われた先";

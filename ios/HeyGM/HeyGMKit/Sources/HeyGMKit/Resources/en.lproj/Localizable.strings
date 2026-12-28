@@ -9446,6 +9446,7 @@
 "settingsUsageWeek" = "The last 7 days";
 "settingsUsageWeekAbout" = "in the last 7 days, about.";
 "settingsUsageWeekBefore" = "in the last 7 days, about. The 7 days before: %1$@.";
+"settingsUsageWeekNone" = "Nothing in the last 7 days. What your GM and helpers use shows up here.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Your conversation";
 "settingsUsageWhereHeading" = "Where it went";
