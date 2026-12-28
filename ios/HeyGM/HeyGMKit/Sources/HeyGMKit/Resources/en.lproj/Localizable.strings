@@ -2910,6 +2910,15 @@
 "gameDemoSaved" = "Saved";
 "gameDemoTitle" = "Do new people enjoy your demo?";
 "gameDemoWhy" = "Show what you built to people who have never seen it, and watch them play.";
+"gameDiaryBack" = "Back to the studio";
+"gameDiaryBuilding" = "Building your game";
+"gameDiaryMinute" = "Minute %1$@";
+"gameDiaryMore" = "More pictures come as your game gets better.";
+"gameDiaryNow" = "Play it now";
+"gameDiaryOlder" = "This is an older picture. You play the newest version.";
+"gameDiaryPlayNote" = "It opens in your browser. Some things may be unfinished.";
+"gameDiaryRuns" = "Your game runs";
+"gameDiaryWait" = "The first picture comes as soon as your game runs. You can keep talking to your GM.";
 "gameDoneMissing" = "Not yet";
 "gameDraftArtFolder" = "I already have art for my game %2$@. It is in this folder on my computer: %3$@ HeyGM read the folder for you. These are the files in it: %1$@ A few of the pictures come with this message. Please answer from these, without a helper. Tell me in a few short lines what fits my game, what is missing, and whether the list shows a license. Showing the art inside the game is a separate job: ask me first and tell me what it may cost. The folder's address is private and is only for this message.";
 "gameDraftBuild" = "Build the next small part of my game %2$@, until it looks and feels finished. Read the pages in %1$@ first, then show me which part you would build and why.";

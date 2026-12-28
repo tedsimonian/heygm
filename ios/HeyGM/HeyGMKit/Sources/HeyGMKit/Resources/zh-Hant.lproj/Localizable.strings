@@ -2910,6 +2910,15 @@
 "gameDemoSaved" = "已儲存";
 "gameDemoTitle" = "新玩家喜歡你的試玩版嗎？";
 "gameDemoWhy" = "把做好的部分給從沒見過的人看，並觀察他們怎麼玩。";
+"gameDiaryBack" = "回到工作室";
+"gameDiaryBuilding" = "正在製作你的遊戲";
+"gameDiaryMinute" = "第 %1$@ 分鐘";
+"gameDiaryMore" = "遊戲變得更好時，會有更多圖片。";
+"gameDiaryNow" = "現在就玩";
+"gameDiaryOlder" = "這是較早的圖片。你玩到的是最新版本。";
+"gameDiaryPlayNote" = "它會在瀏覽器中開啟。有些地方可能還沒做完。";
+"gameDiaryRuns" = "你的遊戲能執行了";
+"gameDiaryWait" = "遊戲一能執行，就會出現第一張圖片。你可以繼續和 GM 聊。";
 "gameDoneMissing" = "還沒有";
 "gameDraftArtFolder" = "我已經有遊戲「%2$@」的美術了。它在我電腦的這個資料夾裡：%3$@ HeyGM 已經替你讀過這個資料夾。裡面有這些檔案：%1$@ 其中幾張圖片附在這則訊息裡。請根據這些回答，不要派幫手。用幾行短句告訴我哪些適合我的遊戲、還缺什麼，以及清單裡有沒有授權。把美術放進遊戲裡展示是另一項工作：先問我，並告訴我大概要花多少。資料夾的位址是私人的，只用於這則訊息。";
 "gameDraftBuild" = "請做我的遊戲「%2$@」的下一小部分，直到它看起來和玩起來都像成品。先讀 %1$@ 裡的頁面，再告訴我你會做哪一部分，以及為什麼。";

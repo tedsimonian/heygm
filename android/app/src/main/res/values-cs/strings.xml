@@ -3573,6 +3573,15 @@
     <string name="gameDemoSaved">Uloženo</string>
     <string name="gameDemoTitle">Baví vaše demo nové lidi?</string>
     <string name="gameDemoWhy">Ukažte, co jste postavili, lidem, kteří to nikdy neviděli, a sledujte, jak hrají.</string>
+    <string name="gameDiaryBack">Zpět do studia</string>
+    <string name="gameDiaryBuilding">Vaše hra se staví</string>
+    <string name="gameDiaryMinute">%1$s. minuta</string>
+    <string name="gameDiaryMore">Jak se hra zlepšuje, přibývají další obrázky.</string>
+    <string name="gameDiaryNow">Zahrát hned</string>
+    <string name="gameDiaryOlder">Tohle je starší obrázek. Zahrajete si nejnovější verzi.</string>
+    <string name="gameDiaryPlayNote">Otevře se v prohlížeči. Něco může být nedodělané.</string>
+    <string name="gameDiaryRuns">Vaše hra běží</string>
+    <string name="gameDiaryWait">První obrázek se objeví, jakmile hra poběží. S GM můžete dál mluvit.</string>
     <string name="gameDoneMissing">Ještě ne</string>
     <string name="gameDraftArtFolder">Pro svou hru %2$s už mám grafiku. Je v této složce na mém počítači: %3$s HeyGM složku přečetl za tebe. Jsou v ní tyto soubory: %1$s Několik obrázků je u této zprávy. Odpověz prosím podle toho, bez pomocníka. Řekni mi v pár krátkých řádcích, co se k mé hře hodí, co chybí a jestli je v seznamu vidět licence. Ukázat grafiku ve hře je samostatná práce: nejdřív se mě zeptej a řekni, kolik může stát. Adresa složky je soukromá a je jen pro tuto zprávu.</string>
     <string name="gameDraftBuild">Postav další malou část mé hry %2$s, dokud nebude vypadat a hrát se jako hotová. Nejdřív si přečti stránky ve složce %1$s a pak mi řekni, kterou část bys postavil a proč.</string>

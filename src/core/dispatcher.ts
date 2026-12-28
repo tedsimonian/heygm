@@ -562,6 +562,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
         repoId,
       });
+      // A game made with an engine has no page to take a picture of.
+      if ((journey.answers.engine ?? { kind: "none" }).kind === "none")
+        services.gameDiaries.expect(taskId, repoId);
       return { taskId };
     },
     "inf:game:small-change": async (repoId, words) => {
@@ -599,6 +602,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:look": (path) => lookAtGame(path),
     "inf:game:look-art": (path) => lookAtArt(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
+    "inf:game:diaries": () => services.gameDiaries.view(),
+    "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
     "inf:game:add-picture": (repoId, from, mine) =>
       services.gamePaths.addPicture(repoId, from, mine),
     // The editors of a game's own systems (docs/game-editors.md).

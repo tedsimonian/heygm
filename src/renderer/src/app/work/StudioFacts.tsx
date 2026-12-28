@@ -1,8 +1,10 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { useMemo, useRef } from "react";
+import { type ReactNode, useMemo, useRef } from "react";
 import { useShellStore } from "../store";
 import { useFinishedSeen } from "./finishedSeen";
+import { DiaryFact, GameDiaryTray } from "./GameDiary";
+import { useShownDiary } from "./gameDiaries";
 import { StudioTray } from "./StudioTray";
 import {
   openTray,
@@ -29,26 +31,30 @@ export function useStudioFacts() {
     () => finishedFacts(news, board ?? [], seen),
     [news, board, seen],
   );
-  const any = asks.length + problems.length + finished.length + working.length + resting.length > 0;
-  return { asks, problems, finished, earlier, underway, working, resting, any };
+  const diary = useShownDiary(tasks);
+  const any =
+    diary !== null ||
+    asks.length + problems.length + finished.length + working.length + resting.length > 0;
+  return { asks, problems, finished, earlier, underway, working, resting, diary, any };
 }
 
 /**
  * The three facts above the message box (docs/renderer.md, "The three
  * facts"): what needs the person, what went wrong, what is finished and what
  * is being worked on. Each is there only while it is true, and opens what it
- * counts: the card itself when there is one, else the list.
+ * counts: the card itself when there is one, else the list. A game being built
+ * stands after them with its newest picture.
  */
 export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
   const opener = useRef<HTMLButtonElement>(null);
   const focusCard = useShellStore((s) => s.focusCard);
-  const { asks, problems, finished, working, resting } = facts;
+  const { asks, problems, finished, working, resting, diary } = facts;
   const chip = (
-    tone: "need" | "bad" | "done" | "work" | "rest",
-    words: string,
+    tone: "need" | "bad" | "done" | "work" | "rest" | "game",
+    words: ReactNode,
     press: () => void,
-    opens?: TrayKind,
+    opens?: TrayKind | "game",
   ) => (
     <button
       type="button"
@@ -59,11 +65,11 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
       ref={opens && tray === opens ? opener : undefined}
       onClick={press}
     >
-      <i className="fm-lamp" data-tone={tone} aria-hidden="true" />
+      {tone !== "game" && <i className="fm-lamp" data-tone={tone} aria-hidden="true" />}
       {words}
     </button>
   );
-  const toggle = (which: TrayKind) => () =>
+  const toggle = (which: TrayKind | "game") => () =>
     openTray(useStudio.getState().tray === which ? null : which);
   // One card opens itself; several open the list of them, so each can be found and picked.
   const cardsChip = (tone: "need" | "bad", words: string, cards: readonly { id: string }[]) => {
@@ -97,6 +103,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
           toggle("working"),
           "working",
         )}
+      {diary && chip("game", <DiaryFact diary={diary} />, toggle("game"), "game")}
     </div>
   );
 }
@@ -104,5 +111,6 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
 /** The list a fact opened, over the studio and under the message box. */
 export function StudioTrays({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
+  if (tray === "game") return facts.diary && <GameDiaryTray diary={facts.diary} />;
   return tray ? <StudioTray tray={tray} {...facts} /> : null;
 }

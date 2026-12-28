@@ -3793,6 +3793,15 @@
     <string name="gameDemoSaved">تم الحفظ</string>
     <string name="gameDemoTitle">هل يستمتع اللاعبون الجدد بالعرض التجريبي؟</string>
     <string name="gameDemoWhy">اعرض ما بنيته على أشخاص لم يروه من قبل، وراقبهم وهم يلعبون.</string>
+    <string name="gameDiaryBack">العودة إلى الاستوديو</string>
+    <string name="gameDiaryBuilding">يجري بناء لعبتك</string>
+    <string name="gameDiaryMinute">الدقيقة %1$s</string>
+    <string name="gameDiaryMore">تأتي صور أخرى كلما تحسنت لعبتك.</string>
+    <string name="gameDiaryNow">العبها الآن</string>
+    <string name="gameDiaryOlder">هذه صورة أقدم. ستلعب أحدث نسخة.</string>
+    <string name="gameDiaryPlayNote">تفتح في متصفحك. قد تكون بعض الأشياء غير مكتملة.</string>
+    <string name="gameDiaryRuns">لعبتك تعمل</string>
+    <string name="gameDiaryWait">تظهر الصورة الأولى حالما تعمل لعبتك. يمكنك متابعة الحديث مع الـ GM.</string>
     <string name="gameDoneMissing">ليس بعد</string>
     <string name="gameDraftArtFolder">لديّ رسوم جاهزة للعبتي %2$s. إنها في هذا المجلد على حاسوبي: %3$s قرأ HeyGM المجلد نيابة عنك. هذه هي الملفات التي فيه: %1$s بعض الصور مرفقة بهذه الرسالة. أجب اعتمادًا عليها من دون مساعد. أخبرني في بضعة أسطر قصيرة بما يناسب لعبتي وبما ينقص وهل تظهر رخصة في القائمة. عرض الرسوم داخل اللعبة عمل منفصل: اسألني أولًا وأخبرني كم قد يكلّف. عنوان المجلد خاص وهو لهذه الرسالة فقط.</string>
     <string name="gameDraftBuild">ابنِ الجزء الصغير التالي من لعبتي %2$s حتى يبدو مكتملًا في شكله وفي لعبه. اقرأ أولًا الصفحات في %1$s، ثم أخبرني أي جزء ستبني ولماذا.</string>

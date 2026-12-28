@@ -2910,6 +2910,15 @@
 "gameDemoSaved" = "Enregistré";
 "gameDemoTitle" = "Les nouveaux joueurs aiment-ils votre démo ?";
 "gameDemoWhy" = "Montrez ce que vous avez construit à des gens qui ne l’ont jamais vu, et regardez-les jouer.";
+"gameDiaryBack" = "Retour au studio";
+"gameDiaryBuilding" = "Votre jeu se construit";
+"gameDiaryMinute" = "Minute %1$@";
+"gameDiaryMore" = "D’autres images arrivent à mesure que votre jeu s’améliore.";
+"gameDiaryNow" = "Y jouer maintenant";
+"gameDiaryOlder" = "C’est une image plus ancienne. Vous jouerez à la version la plus récente.";
+"gameDiaryPlayNote" = "Il s’ouvre dans votre navigateur. Certaines choses peuvent être inachevées.";
+"gameDiaryRuns" = "Votre jeu tourne";
+"gameDiaryWait" = "La première image arrive dès que votre jeu tourne. Vous pouvez continuer à parler à votre GM.";
 "gameDoneMissing" = "Pas encore";
 "gameDraftArtFolder" = "J’ai déjà des images pour mon jeu %2$@. Elles sont dans ce dossier de mon ordinateur : %3$@ HeyGM a lu le dossier pour toi. Voici les fichiers qu’il contient : %1$@ Quelques images accompagnent ce message. Réponds avec cela, sans assistant. Dis-moi en quelques lignes courtes ce qui va avec mon jeu, ce qui manque, et si la liste montre une licence. Montrer les images dans le jeu est un travail à part : demande-moi avant et dis-moi ce que cela peut coûter. L’adresse du dossier est privée et sert seulement à ce message.";
 "gameDraftBuild" = "Construis la prochaine petite partie de mon jeu %2$@, jusqu’à ce qu’elle ait l’air finie et se joue comme telle. Lis d’abord les pages dans %1$@, puis dis-moi quelle partie tu construirais et pourquoi.";

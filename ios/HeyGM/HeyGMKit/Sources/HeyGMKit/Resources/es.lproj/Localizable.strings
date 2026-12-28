@@ -2910,6 +2910,15 @@
 "gameDemoSaved" = "Guardado";
 "gameDemoTitle" = "¿Disfruta la gente nueva de tu demo?";
 "gameDemoWhy" = "Enseña lo que has construido a gente que nunca lo ha visto y mira cómo juega.";
+"gameDiaryBack" = "Volver al estudio";
+"gameDiaryBuilding" = "Creando tu juego";
+"gameDiaryMinute" = "Minuto %1$@";
+"gameDiaryMore" = "Llegarán más imágenes a medida que tu juego mejore.";
+"gameDiaryNow" = "Jugar ahora";
+"gameDiaryOlder" = "Es una imagen anterior. Jugarás a la versión más nueva.";
+"gameDiaryPlayNote" = "Se abre en tu navegador. Puede haber cosas sin terminar.";
+"gameDiaryRuns" = "Tu juego funciona";
+"gameDiaryWait" = "La primera imagen llega en cuanto tu juego funcione. Puedes seguir hablando con tu GM.";
 "gameDoneMissing" = "Todavía no";
 "gameDraftArtFolder" = "Ya tengo arte para mi juego %2$@. Está en esta carpeta de mi ordenador: %3$@ HeyGM leyó la carpeta por ti. Estos son los archivos que tiene: %1$@ Algunas de las imágenes van con este mensaje. Responde con esto, sin ayudante. Dime en unas pocas líneas cortas qué encaja con mi juego, qué falta y si la lista muestra una licencia. Mostrar el arte dentro del juego es otro trabajo: pregúntame antes y dime cuánto puede costar. La dirección de la carpeta es privada y es solo para este mensaje.";
 "gameDraftBuild" = "Construye la siguiente parte pequeña de mi juego %2$@, hasta que se vea y se sienta terminada. Lee primero las páginas de %1$@ y dime qué parte construirías y por qué.";

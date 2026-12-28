@@ -3463,6 +3463,15 @@
     <string name="gameDemoSaved">Salvo</string>
     <string name="gameDemoTitle">Pessoas novas gostam da sua demo?</string>
     <string name="gameDemoWhy">Mostre o que você construiu a pessoas que nunca viram o jogo e observe como elas jogam.</string>
+    <string name="gameDiaryBack">Voltar ao estúdio</string>
+    <string name="gameDiaryBuilding">Criando seu jogo</string>
+    <string name="gameDiaryMinute">Minuto %1$s</string>
+    <string name="gameDiaryMore">Mais imagens chegam conforme seu jogo melhora.</string>
+    <string name="gameDiaryNow">Jogar agora</string>
+    <string name="gameDiaryOlder">Esta é uma imagem mais antiga. Você joga a versão mais nova.</string>
+    <string name="gameDiaryPlayNote">Abre no seu navegador. Algumas coisas podem estar inacabadas.</string>
+    <string name="gameDiaryRuns">Seu jogo funciona</string>
+    <string name="gameDiaryWait">A primeira imagem chega assim que seu jogo funcionar. Você pode continuar falando com o GM.</string>
     <string name="gameDoneMissing">Ainda não</string>
     <string name="gameDraftArtFolder">Já tenho arte para meu jogo %2$s. Ela está nesta pasta do meu computador: %3$s O HeyGM leu a pasta para você. Estes são os arquivos dela: %1$s Algumas das imagens vão com esta mensagem. Responda com isso, sem ajudante. Diga em poucas linhas curtas o que combina com meu jogo, o que falta e se a lista mostra uma licença. Mostrar a arte dentro do jogo é outro trabalho: pergunte antes e diga quanto pode custar. O endereço da pasta é privado e é só para esta mensagem.</string>
     <string name="gameDraftBuild">Construa a próxima parte pequena do meu jogo %2$s, até que ela pareça pronta. Leia primeiro as páginas em %1$s e me diga qual parte você construiria e por quê.</string>

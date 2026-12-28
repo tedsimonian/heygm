@@ -2910,6 +2910,15 @@
 "gameDemoSaved" = "Uloženo";
 "gameDemoTitle" = "Baví vaše demo nové lidi?";
 "gameDemoWhy" = "Ukažte, co jste postavili, lidem, kteří to nikdy neviděli, a sledujte, jak hrají.";
+"gameDiaryBack" = "Zpět do studia";
+"gameDiaryBuilding" = "Vaše hra se staví";
+"gameDiaryMinute" = "%1$@. minuta";
+"gameDiaryMore" = "Jak se hra zlepšuje, přibývají další obrázky.";
+"gameDiaryNow" = "Zahrát hned";
+"gameDiaryOlder" = "Tohle je starší obrázek. Zahrajete si nejnovější verzi.";
+"gameDiaryPlayNote" = "Otevře se v prohlížeči. Něco může být nedodělané.";
+"gameDiaryRuns" = "Vaše hra běží";
+"gameDiaryWait" = "První obrázek se objeví, jakmile hra poběží. S GM můžete dál mluvit.";
 "gameDoneMissing" = "Ještě ne";
 "gameDraftArtFolder" = "Pro svou hru %2$@ už mám grafiku. Je v této složce na mém počítači: %3$@ HeyGM složku přečetl za tebe. Jsou v ní tyto soubory: %1$@ Několik obrázků je u této zprávy. Odpověz prosím podle toho, bez pomocníka. Řekni mi v pár krátkých řádcích, co se k mé hře hodí, co chybí a jestli je v seznamu vidět licence. Ukázat grafiku ve hře je samostatná práce: nejdřív se mě zeptej a řekni, kolik může stát. Adresa složky je soukromá a je jen pro tuto zprávu.";
 "gameDraftBuild" = "Postav další malou část mé hry %2$@, dokud nebude vypadat a hrát se jako hotová. Nejdřív si přečti stránky ve složce %1$@ a pak mi řekni, kterou část bys postavil a proč.";
