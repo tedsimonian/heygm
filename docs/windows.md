@@ -4,7 +4,6 @@ HeyGM on Windows is one unsigned installer for x64 PCs, built and checked by `.g
 Every alpha and every stable publishes it, unsigned: an alpha as an early build for testers, a stable as an experimental download ("Published on every release" below); nothing signs it yet.
 The installed app updates itself in one click from the installer its channel's release carries, checked against the published SHA-256 (`docs/alpha.md`, "Updates on Windows"); a channel whose release carries no Windows installer offers no update.
 Windows on Arm and signing are later pieces of the Windows plan.
-The earlier hosted investigation and what it observed are `docs/windows-feasibility.md`.
 
 ## What is built
 

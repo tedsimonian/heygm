@@ -163,7 +163,7 @@ test("the studio shows one question, then the facts, and each opens what it says
     });
 
     await test.step("the words in the top bar open their screens", async () => {
-      await button(page, "Path").click();
+      await button(page, "Roadmap").click();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await page.keyboard.press("Escape");
       await button(page, "Story").click();

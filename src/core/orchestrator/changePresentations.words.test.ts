@@ -174,7 +174,7 @@ describe("the title of a republished story", () => {
     await at.publish();
     // A fresh After picture: the republished story has a file to send.
     copyFileSync(
-      resolve("release-notes/pictures/risk-note-title-row-dark.webp"),
+      resolve("tests/fixtures/pictures/risk-note-title-row-dark.webp"),
       join(at.worktree, "fresh.webp"),
     );
     const [view] = at.draft.views;

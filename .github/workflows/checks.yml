@@ -82,6 +82,24 @@ jobs:
         env:
           PART: ${{ matrix.part }}
 
+  # Tests that lean on SSH, dns-sd, release rehearsals or a real Chrome are not in the 8 parts
+  # (docs/test-cohorts.md, "Probes"). A change runs the ones it touches.
+  probes:
+    name: The slower tests this change touches
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - uses: ./.github/actions/browser-chromium
+      - uses: ./.github/actions/linux-test-tools
+      - run: node scripts/affected-probes.ts --run --base "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+
   window:
     name: The app in its real window
     runs-on: ubuntu-24.04
@@ -97,7 +115,8 @@ jobs:
       - run: >-
           xvfb-run -a -s "-screen 0 1600x1000x24"
           pnpm exec playwright test --no-deps
-          tests/e2e/every-screen.spec.ts tests/e2e/studio.spec.ts tests/e2e/game-path.spec.ts tests/e2e/story.spec.ts
+          tests/e2e/every-screen.spec.ts tests/e2e/studio.spec.ts tests/e2e/game-path.spec.ts
+          tests/e2e/story.spec.ts tests/e2e/story-tools.spec.ts
 
   # A change of words can touch hundreds of test files, too many for one computer, so they are split.
   proof-split:
@@ -171,7 +190,7 @@ jobs:
   all:
     name: All checks
     if: always()
-    needs: [code, windows, tests, window, proof]
+    needs: [code, windows, tests, probes, window, proof]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -716,7 +716,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
     mkdirSync(join(worktree, "shots"), { recursive: true });
     for (const theme of ["dark", "light"])
       copyFileSync(
-        resolve(`release-notes/pictures/action-reply-line-${theme}.webp`),
+        resolve(`tests/fixtures/pictures/action-reply-line-${theme}.webp`),
         join(worktree, `${theme}.webp`),
       );
     if (!DEMO_POSTER.bytes) throw new Error("The recording fixture needs its poster");

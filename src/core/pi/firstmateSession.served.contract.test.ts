@@ -141,7 +141,7 @@ describe("served state (R2 provenance)", () => {
     writeFileSync(join(store, "models.json"), mockModelsJson(provider.port));
     // A real iPhone screenshot, 1320 by 2868 pixels.
     const screenshot = readFileSync(
-      join(import.meta.dirname, "../../../packaging/app-store/pictures/iphone-hero.png"),
+      join(import.meta.dirname, "../../../tests/fixtures/pictures/iphone-hero.png"),
     ).toString("base64");
     try {
       const runtime = await ModelRuntime.create({

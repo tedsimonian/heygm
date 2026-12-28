@@ -1569,7 +1569,7 @@ describe("shared story delivery boundaries", () => {
         prNumber: reason === "unrecorded legacy" ? undefined : 23,
       });
       const taskId = reason === "missing task" ? "missing-task" : "ab12cd34";
-      const path = "release-notes/pictures/action-reply-line-dark.webp";
+      const path = "tests/fixtures/pictures/action-reply-line-dark.webp";
       const staged = await stageChangePresentation(
         {
           title: story.title,

@@ -418,13 +418,16 @@ export class CrewFacts {
    * `SERVABLE_BOUND_MS` is not one: the sweep serves a due row within a
    * tick, so one left that long is a leftover nothing is serving, and
    * counting it would hide idle work for as long as it stays (INF-7116).
+   * A started task in the backlog keeps its rows until a Start, so there
+   * only a row a send let through (`admit`) counts.
    */
   servesTurn(taskId: string, now: number): boolean {
-    const fresh = this.core.options.inbox.deliverable(
-      taskId,
-      INBOX_ATTEMPT_MAX,
-      now - SERVABLE_BOUND_MS,
-    );
+    const through = this.inBacklog(taskId)
+      ? (this.sendBounds.get(taskId) ?? -1)
+      : Number.POSITIVE_INFINITY;
+    const fresh = this.core.options.inbox
+      .deliverable(taskId, INBOX_ATTEMPT_MAX, now - SERVABLE_BOUND_MS)
+      .filter((row) => row.id <= through);
     return this.served(taskId, fresh).length > 0;
   }
 

@@ -236,7 +236,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   >
                     {m.gameSureTalk()}
                   </Button>
-                  <Button variant="ghost" size="lg" disabled={busy} onClick={close}>
+                  <Button variant="secondary" size="lg" disabled={busy} onClick={close}>
                     {m.gameBack()}
                   </Button>
                 </div>
@@ -274,7 +274,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   >
                     {m.gameWhereWeb()}
                   </Button>
-                  <Button variant="ghost" size="lg" onClick={close}>
+                  <Button variant="secondary" size="lg" onClick={close}>
                     {m.gameBack()}
                   </Button>
                 </div>
@@ -367,7 +367,7 @@ function Ideas({
         })}
       </div>
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={onBack}>
+        <Button variant="secondary" size="lg" onClick={onBack}>
           {m.gameBack()}
         </Button>
         <span className="fm-game-grow" />
@@ -442,7 +442,7 @@ function OnTheWeb({
         >
           {m.gameWebGet()}
         </Button>
-        <Button variant="ghost" size="lg" disabled={busy} onClick={onBack}>
+        <Button variant="secondary" size="lg" disabled={busy} onClick={onBack}>
           {m.gameBack()}
         </Button>
       </div>
@@ -500,7 +500,7 @@ function Found({
         >
           {m.gameFoundOpen()}
         </Button>
-        <Button variant="ghost" size="lg" disabled={busy} onClick={onOther}>
+        <Button variant="secondary" size="lg" disabled={busy} onClick={onOther}>
           {m.gameFoundOther()}
         </Button>
       </div>

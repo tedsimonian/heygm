@@ -1,5 +1,9 @@
 # Public CI and release access
 
+This page describes the original project's setup, whose jobs in `.github/upstream-workflows/` do not run here.
+HeyGM has no contributor agreement, and its check is removed; where this page still names it, nothing runs.
+HeyGM's own rules are in `docs/contributions.md`.
+
 `heygm` is the new home for development, pull requests, batches and releases after cutover.
 The existing private repository keeps running until that switch.
 
@@ -242,26 +246,6 @@ The labels are `needs triage`,
 and the registry's `registry listing` and `listing report`,
 beside GitHub's defaults and the project's own.
 Like the agreement check, the triage mark and the timer check out only their own scripts from the default branch, never a pull request's code, read words only as data, use no secret beyond their token, hold only issue and pull request writes and run on GitHub's hosted Ubuntu; neither uses `pull_request_target` (`tests/outside-intake.test.ts`).
-
-### The contributor agreement check
-
-An outside pull request merges only once its author accepted the Contributor License Agreement (`CLA.md`, `CONTRIBUTING.md`).
-`contributor-agreement.yml` sets the commit status "Contributor License Agreement" on each pull request's newest commit, which a branch rule on `main` requires once the project is public (`scripts/contributor-agreement.mjs`):
-
-- a pull request from one of the project's own branches, a task's or a batch's, passes at once;
-- an outside one passes when its author's numeric GitHub id accepted the version named on `CLA.md`'s "Version" line;
-- otherwise the author's reply with the agreement's sentence writes one entry to the record and passes, while anyone else's reply changes nothing;
-- until then it fails and leaves one comment saying how to accept.
-
-The record is a locked issue of the project titled "Contributor License Agreement record", opened by a maintainer; each entry is a comment the Actions token writes there, naming the login, numeric id, pull request, the box or reply, the version and the time, and the check reads back only those comments.
-A maintainer is an account with write or admin permission on the project, which the check reads through GitHub's collaborator permission API.
-It never reads the issue's author association, because GitHub tells the Actions token that an organization member whose membership is private is only a contributor.
-The Actions token comments on a locked issue with its issue write access, and no one outside the project's collaborators can.
-Without the issue the check fails on every outside pull request and names what is missing.
-
-It writes on an outside pull request, as the check-file flag does, so it runs from the default branch on `pull_request_target` and `issue_comment` rather than from the pull request's own files, and needs no run approval.
-It checks out only its script, `scripts/intake-labels.mjs` and `CLA.md` from the default branch, never the pull request's code, reads the contributor's words as data, uses no secret beyond its own token, holds only issue, pull request and status writes (GitHub refuses its comment on a pull request without pull request writes), and runs on GitHub's hosted Ubuntu.
-`tests/contributor-agreement.test.ts` holds each of these.
 
 ### The Careful review check
 
