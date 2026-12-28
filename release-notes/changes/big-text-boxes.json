@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "big-text-boxes",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Big text boxes use their whole width",
+      "body": "In the big text boxes of the game steps, your words now start at the left edge. The paperclip and the microphone stand in a row under them.",
+      "noPicture": "The look of these screens is still being chosen, so a picture now would soon show something else.",
+      "noDocsSite": "The public help pages for making a game are not written yet, and no page describes this screen.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

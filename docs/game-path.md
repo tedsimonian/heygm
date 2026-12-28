@@ -127,6 +127,7 @@ Every text box of the path is one component, `TextBox` in `src/renderer/src/game
 
 - Nothing is ever cut off.
   Text over a box's limit stays in the box, one line says that it is too long and by how much, and the button waits until it fits.
+- In a big box, three lines or more, the words have the whole width and the buttons stand in a row under them.
 - The microphone button, and the dictation key, write into the box that has the focus (`docs/composer.md`, "Where the words go").
   The button is hidden when dictation is off, when this computer cannot do it, and during a call.
 - Every box takes files, by button, by dropping them on it or by pasting them, a screenshot included, and shows a small picture of each picture.
