@@ -116,8 +116,12 @@ export async function tryCode(
   }
   // i18n-exempt: code, not words
   const code = `(() => {\nconst ENTRY = ${JSON.stringify(entry)};\nconst DATA = ${JSON.stringify(names)};\nconst FILES = {\n${files.join(",\n")}\n};\n${RUNNER}})();`;
-  // The page it stands in would end at these, wherever they are in the code.
-  return { code: code.replace(/<(\/script|!--)/gi, "\\x3c$1"), copy: files.length === 1 };
+  // The page reads every line end as one kind, so its check of the code must too; and it would end
+  // at these, wherever they are in the code.
+  return {
+    code: code.replace(/\r\n?/g, "\n").replace(/<(\/script|!--)/gi, "\\x3c$1"),
+    copy: files.length === 1,
+  };
 }
 
 /** One file as a script the frame can load: no types, no import or export left. */

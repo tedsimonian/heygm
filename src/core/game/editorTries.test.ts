@@ -86,10 +86,10 @@ describe("a test of an editor", () => {
 
   it("knows a copied rule, and keeps words that would end the page it stands in", async () => {
     const { ask, copy, code } = await runner({
-      ".heygm/editors/drops.js": `export const once = () => "</script><!-- hi";`,
+      ".heygm/editors/drops.js": `export const once = () => "</script><!-- hi";\r\n`,
     });
     expect(copy).toBe(true);
-    expect(code).not.toMatch(/<\/script|<!--/i);
+    expect(code).not.toMatch(/<\/script|<!--|\r/i);
     expect(ask(false, [{}])[0]?.value).toBe("</script><!-- hi");
   });
 
