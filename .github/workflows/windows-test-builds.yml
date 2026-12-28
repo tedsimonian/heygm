@@ -24,7 +24,7 @@ jobs:
       matrix:
         version:
           - { name: "69", ref: a4c8f28c42f7bb029258408cd806f9056f19dba5 }
-          - { name: "70", ref: e24c94e3c7deb5bf7bd946e4c5e8d7394d814af7 }
+          - { name: "70", ref: 04ed7eab6eb68cdb61b28f9c2bf7a5092887e9a7 }
     defaults:
       run:
         shell: bash
