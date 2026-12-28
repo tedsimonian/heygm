@@ -835,11 +835,6 @@
           "en-XA home/card-action-feedback-accounts"
         ],
         "issues": [
-          "b text: Claude",
-          "b text: Codex",
-          "b text: Copilot",
-          "b text: Grok",
-          "b text: OpenRouter",
           "span text: Personal"
         ]
       },
@@ -1485,10 +1480,6 @@
           "en-XA settings/accounts"
         ],
         "issues": [
-          "b text: Claude",
-          "b text: Codex",
-          "b text: Copilot",
-          "b text: Grok",
           "fm-custom-mono text: https://llm.example.test/v1",
           "fm-custom-mono text: qwen3-coder-480b",
           "fm-tab-strip vertical overflow",
