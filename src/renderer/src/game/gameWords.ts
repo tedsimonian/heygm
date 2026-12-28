@@ -384,6 +384,8 @@ export function noteWords(note: EngineNote): string {
       return m.gameNoteExperimental({ place: targetWord(note.target) });
     case "wrapper":
       return m.gameNoteWrapper({ place: targetWord(note.target) });
+    case "no-editor":
+      return m.gameNoteNoEditor();
     case "heavy":
       return m.gameNoteHeavy();
     case "gdscript-web":

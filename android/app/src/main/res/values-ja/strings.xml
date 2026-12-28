@@ -3208,6 +3208,7 @@
     <string name="gameEnginePick">エンジンを選ぶ</string>
     <string name="gameEnginePickSub">知っている %1$s 個をすべて見る</string>
     <string name="gameEngineRow">何で作るか</string>
+    <string name="gameEngineStartSmall">リアルな3Dは手間がかかります。まず小さなレベルを1つ作り、そこから広げましょう。</string>
     <string name="gameEngineTitle">どのエンジンでゲームを動かしますか？</string>
     <string name="gameEngineUse">%1$s を使う</string>
     <string name="gameEngineWhy">エンジンは、ゲームを組み立てて動かすプログラムです。価格ではなく、ゲームに必要なものをもとに提案します。</string>
@@ -3373,6 +3374,7 @@
     <string name="gameNoteGodotWeb">ウェブ向けには C# ではなく、独自の言語 GDScript を使ってください。</string>
     <string name="gameNoteHeavy">高性能なコンピューターが必要です。</string>
     <string name="gameNoteLook">この見た目には向いていません。</string>
+    <string name="gameNoteNoEditor">エディターはこのコンピューターでは動きません。</string>
     <string name="gameNoteNoTarget">この版は作れません：%1$s</string>
     <string name="gameNoteUsed">別のゲームで使いました。</string>
     <string name="gameNoteWrapper">この版には追加のツールが必要です：%1$s</string>

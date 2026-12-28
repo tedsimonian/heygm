@@ -2990,6 +2990,7 @@ public enum PhoneMessages {
     public static func `gameEnginePick`() -> String { PhoneWords.format("gameEnginePick", []) }
     public static func `gameEnginePickSub`(`count`: String) -> String { PhoneWords.format("gameEnginePickSub", [`count`]) }
     public static func `gameEngineRow`() -> String { PhoneWords.format("gameEngineRow", []) }
+    public static func `gameEngineStartSmall`() -> String { PhoneWords.format("gameEngineStartSmall", []) }
     public static func `gameEngineTitle`() -> String { PhoneWords.format("gameEngineTitle", []) }
     public static func `gameEngineUse`(`engine`: String) -> String { PhoneWords.format("gameEngineUse", [`engine`]) }
     public static func `gameEngineWhy`() -> String { PhoneWords.format("gameEngineWhy", []) }
@@ -3155,6 +3156,7 @@ public enum PhoneMessages {
     public static func `gameNoteGodotWeb`() -> String { PhoneWords.format("gameNoteGodotWeb", []) }
     public static func `gameNoteHeavy`() -> String { PhoneWords.format("gameNoteHeavy", []) }
     public static func `gameNoteLook`() -> String { PhoneWords.format("gameNoteLook", []) }
+    public static func `gameNoteNoEditor`() -> String { PhoneWords.format("gameNoteNoEditor", []) }
     public static func `gameNoteNoTarget`(`place`: String) -> String { PhoneWords.format("gameNoteNoTarget", [`place`]) }
     public static func `gameNoteUsed`() -> String { PhoneWords.format("gameNoteUsed", []) }
     public static func `gameNoteWrapper`(`place`: String) -> String { PhoneWords.format("gameNoteWrapper", [`place`]) }
@@ -14716,6 +14718,7 @@ extension PhoneWords {
         "gameEnginePick": [],
         "gameEnginePickSub": ["count"],
         "gameEngineRow": [],
+        "gameEngineStartSmall": [],
         "gameEngineTitle": [],
         "gameEngineUse": ["engine"],
         "gameEngineWhy": [],
@@ -14881,6 +14884,7 @@ extension PhoneWords {
         "gameNoteGodotWeb": [],
         "gameNoteHeavy": [],
         "gameNoteLook": [],
+        "gameNoteNoEditor": [],
         "gameNoteNoTarget": ["place"],
         "gameNoteUsed": [],
         "gameNoteWrapper": ["place"],

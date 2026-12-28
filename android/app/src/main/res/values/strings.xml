@@ -3318,6 +3318,7 @@
     <string name="gameEnginePick">Pick an engine</string>
     <string name="gameEnginePickSub">See all %1$s that I know</string>
     <string name="gameEngineRow">What to build it with</string>
+    <string name="gameEngineStartSmall">Realistic 3D takes a lot of work. Start with one small level, then grow it.</string>
     <string name="gameEngineTitle">Which engine should run your game?</string>
     <string name="gameEngineUse">Use %1$s</string>
     <string name="gameEngineWhy">An engine is the program that builds and runs your game. I suggest by what your game needs, never by price.</string>
@@ -3483,6 +3484,7 @@
     <string name="gameNoteGodotWeb">For the web, use its own language GDScript, not C#.</string>
     <string name="gameNoteHeavy">It needs a strong computer.</string>
     <string name="gameNoteLook">It is not made for this look.</string>
+    <string name="gameNoteNoEditor">Its editor does not run on this computer.</string>
     <string name="gameNoteNoTarget">It cannot make this version: %1$s</string>
     <string name="gameNoteUsed">You used it in another game.</string>
     <string name="gameNoteWrapper">This version needs an extra tool: %1$s</string>

@@ -3428,6 +3428,7 @@
     <string name="gameEnginePick">Choisir un moteur</string>
     <string name="gameEnginePickSub">Voir les %1$s que je connais</string>
     <string name="gameEngineRow">Avec quoi le construire</string>
+    <string name="gameEngineStartSmall">La 3D réaliste demande beaucoup de travail. Commencez par un petit niveau, puis agrandissez-le.</string>
     <string name="gameEngineTitle">Quel moteur doit faire tourner votre jeu ?</string>
     <string name="gameEngineUse">Utiliser %1$s</string>
     <string name="gameEngineWhy">Un moteur est le programme qui construit et fait tourner votre jeu. Je suggère selon les besoins de votre jeu, jamais selon le prix.</string>
@@ -3593,6 +3594,7 @@
     <string name="gameNoteGodotWeb">Pour le web, utilisez son propre langage GDScript, pas C#.</string>
     <string name="gameNoteHeavy">Il demande un ordinateur puissant.</string>
     <string name="gameNoteLook">Il n’est pas conçu pour ce rendu.</string>
+    <string name="gameNoteNoEditor">Son éditeur ne fonctionne pas sur cet ordinateur.</string>
     <string name="gameNoteNoTarget">Il ne peut pas créer cette version : %1$s</string>
     <string name="gameNoteUsed">Vous l’avez utilisé dans un autre jeu.</string>
     <string name="gameNoteWrapper">Cette version demande un outil de plus : %1$s</string>
