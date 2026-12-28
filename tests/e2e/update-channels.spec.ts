@@ -172,7 +172,7 @@ async function expectOffer(
   await expect(panel.locator("[data-update-line]")).toContainText(offer.version);
   await expect(panel.locator("[data-update-installed]")).toContainText(offer.installed);
   await expect(panel.getByText(upgradeCommandFor(offer.channel), { exact: true })).toBeVisible();
-  // The top bar's right end, with the indicator and the open panel.
+  // The open tray, with the studio behind it.
   const box = await panel.boundingBox();
   const pageWidth = await page.evaluate(() => window.innerWidth);
   if (box) {
@@ -184,6 +184,7 @@ async function expectOffer(
     });
   }
   // INF-3405, the captain's direction B: the offered version is the link to its release page.
+  await panel.locator("summary").click();
   await panel.getByRole("button", { name: offer.version, exact: true }).click();
   await expect
     .poll(() => app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []))

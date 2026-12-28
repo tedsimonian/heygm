@@ -48,7 +48,9 @@ Card pictures and project fonts it has shown are kept in memory for the run, up 
 
 ## Joining
 
-The first-launch stage carries a second group under the provider chips, `YOUR FIRST MATE IS ON ANOTHER COMPUTER` with "+ Paste its link" and "+ Join by its address" (`src/renderer/src/devices/JoinAnotherMac.tsx`).
+The first launch's Use another computer,
+then I already run somewhere,
+opens `YOUR FIRST MATE IS ON ANOTHER COMPUTER` with "+ Paste its link" and "+ Join by its address" (`src/renderer/src/devices/JoinAnotherMac.tsx`).
 On a Mac or an x64 or ARM64 Linux computer, which its first mate's computer can add by its address, "+ Set up from your first mate's computer" leads them, and the three chips sit on their own line; a Windows PC keeps the two (below, "Set up from your first mate's computer").
 A link joins only by being pasted there and confirmed: nothing on either Mac answers the link's scheme.
 
@@ -84,7 +86,7 @@ The Mac where the first mate lives takes a second app on its own Mac for a view,
 4. The window asks step 2's question above, naming the computer the typed address names (`kun@studio` asks of `studio`), and `inf:devices:join-held` joins with the held link as step 3 above does, dialing first the host SSH reached; Cancel forgets it.
 
 A Windows PC signs in with Windows' own SSH, `ssh.exe` in `System32\OpenSSH`, which reads the remembered key's file by a path written with forward slashes; it signs in with the person's key alone, so a computer that refuses that key answers that it did, with no password step.
-Each stop is one warning line with the address kept: HeyGM not open there, which starts nothing there, and on the welcome screen's One already running reads "HeyGM is not open on {address}.
+Each stop is one warning line with the address kept: HeyGM not open there, which starts nothing there, and on the welcome screen's I already run somewhere reads "HeyGM is not open on {address}.
 Open it there and ask again, or set it up from here." with **Set it up from here**, which opens Another computer's setup with that address (`docs/first-launch.md`, "Setting it up from here"); too old; controlling another computer; this computer itself; no curl on Linux; or Remote Login's own refusals, where one that could not reach the computer names the step and port it stopped at (`docs/devices.md`, "When it could not reach the computer").
 Nothing reaches the feed or the record until the join itself.
 
@@ -623,7 +625,12 @@ Under the line, "Computers that follow Mac mini" lists each computer that follow
 Phones are never listed, since their versions are their own.
 This computer is tagged This computer and offers Restart once it has the version and Try again after its tries failed (both are its own install, which gets the home's exact version, `installHomeVersion`), and says why when it cannot catch up by itself; another computer that needs a person, or that cannot catch up by itself, offers Open Devices, and so does one on the same version whose work runs from a system package while an update is offered (the follower's `byHand`).
 The first mate's own window lists the same rows under its Version row while any computer follows it, reads them again as the Devices list or its own update moves, and its Update channel row adds that every computer follows this computer's version; with nothing paired it looks as it did.
-On a computer that controls another, the top-right update notice shows the first mate's computer's update with the same line and buttons, its Update opening the row, which asks first; it shows this computer's own step only while it needs the person (`HomeUpdateIndicator`, `src/renderer/src/app/HomeUpdateNotice.tsx`).
+On a computer that controls another,
+the top-right update notice shows the first mate's computer's update with the same line and buttons in the same tray,
+its Update opening the row,
+which asks first;
+it shows this computer's own step only while it needs the person (`HomeUpdateIndicator`,
+`src/renderer/src/app/HomeUpdateNotice.tsx`).
 It reads the update again every hour and whenever the first mate's computer's Devices list says one of the following computers moved on.
 The app menu's Check for Updates… and the `updates.check` command check that computer and focus its row's Check for updates; out of reach, the command says that computer is out of reach.
 Update reads that computer's release source again first, then asks, naming the version it installs, how many running tasks finish what they are running before the restart, for up to the save's limit, how many background jobs stop, the computers that follow by themselves after, never one that waits for a person, and that nobody can undo it from here if the new version does not start.

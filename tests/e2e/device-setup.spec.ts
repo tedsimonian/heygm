@@ -19,6 +19,7 @@ import { forgeSignInTitle } from "../../src/shared/forges";
 import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
 import { signInPlace } from "../../src/shared/signIns";
 import { scratchDir } from "../helpers/scratchDirs";
+import { showEveryAi } from "./connectList";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_USER_CODE, startGitHubStub } from "./githubStub";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
@@ -199,6 +200,7 @@ test("a computer that joins gets its setup card, whose buttons open each step, r
       "true",
     );
     const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+    await showEveryAi(group);
     await group.locator('[data-connect-provider="openrouter"]').click();
     await group.getByRole("button", { name: "API key", exact: true }).click();
     const aside = group.locator('[data-sign-in-step="openrouter"]');

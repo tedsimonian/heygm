@@ -6777,6 +6777,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (items.length <= 1) return items.join("");
     return `${items.slice(0, -1).join(", ")} ${join} ${items.at(-1)}`;
   }
+  function accountsAddAi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ذكاء اصطناعي`;
+      case "cs":
+        return `Přidat AI`;
+      case "de":
+        return `KI hinzufügen`;
+      case "es":
+        return `Añadir una IA`;
+      case "fr":
+        return `Ajouter une IA`;
+      case "ja":
+        return `AI を追加`;
+      case "ko":
+        return `AI 추가`;
+      case "pl":
+        return `Dodaj AI`;
+      case "pt-BR":
+        return `Adicionar uma IA`;
+      case "ru":
+        return `Добавить ИИ`;
+      case "vi":
+        return `Thêm AI`;
+      case "zh-Hans":
+        return `添加 AI`;
+      case "zh-Hant":
+        return `新增 AI`;
+      case "en-XA":
+        return `[Åðð áñ ÅÎ ~~~]`;
+      case "ar-XB":
+        return `‮Add an AI‬`;
+    }
+    return `Add an AI`;
+  }
   function accountsAntigravityBusy() {
     switch (currentLanguage()) {
       case "ar":
@@ -8583,37 +8618,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsClaudeInWsl() {
     switch (currentLanguage()) {
       case "ar":
-        return `هل Claude Code لديك داخل WSL؟ يعمل HeyGM على Windows، لذلك يحتاج إلى نسخة هنا أيضًا. تبقى نسختك في WSL كما هي.`;
+        return `هل Claude Code لديك داخل WSL؟ يحتاج HeyGM إلى نسخة على Windows أيضًا. وتبقى النسخة في WSL كما هي.`;
       case "cs":
-        return `Máte Claude Code ve WSL? HeyGM běží ve Windows, takže potřebuje kopii i tady. Vaše kopie ve WSL zůstane beze změny.`;
+        return `Máte Claude Code ve WSL? HeyGM potřebuje kopii i ve Windows. Ta ve WSL zůstane, jak je.`;
       case "de":
-        return `Ist dein Claude Code in WSL? HeyGM läuft unter Windows und braucht deshalb auch hier eine Kopie. Deine Kopie in WSL bleibt, wie sie ist.`;
+        return `Ist dein Claude Code in WSL? HeyGM braucht auch eine Kopie unter Windows. Die in WSL bleibt, wie sie ist.`;
       case "es":
-        return `¿Tienes Claude Code dentro de WSL? HeyGM funciona en Windows, así que también necesita una copia aquí. Tu copia de WSL se queda como está.`;
+        return `¿Tu Claude Code está en WSL? HeyGM también necesita una copia en Windows. La de WSL se queda como está.`;
       case "fr":
-        return `Votre Claude Code est dans WSL ? HeyGM fonctionne sous Windows et a donc aussi besoin d’une copie ici. Votre copie dans WSL reste telle quelle.`;
+        return `Votre Claude Code est-il dans WSL ? HeyGM a aussi besoin d’une copie sous Windows. Celle de WSL reste comme elle est.`;
       case "ja":
-        return `Claude Code は WSL の中にありますか？HeyGM は Windows で動くため、こちらにも必要です。WSL 側はそのまま残ります。`;
+        return `Claude Code は WSL の中にありますか？HeyGM には Windows 側にも必要です。WSL のものはそのまま残ります。`;
       case "ko":
-        return `Claude Code가 WSL 안에 있나요? HeyGM은 Windows에서 실행되므로 여기에도 필요합니다. WSL에 있는 것은 그대로 유지됩니다.`;
+        return `Claude Code가 WSL 안에 있나요? HeyGM에는 Windows에도 하나가 필요해요. WSL에 있는 것은 그대로 있어요.`;
       case "pl":
-        return `Masz Claude Code w WSL? HeyGM działa w systemie Windows, więc potrzebuje kopii także tutaj. Twoja kopia w WSL pozostanie bez zmian.`;
+        return `Masz Claude Code w WSL? HeyGM potrzebuje też kopii w Windows. Ta w WSL zostaje bez zmian.`;
       case "pt-BR":
-        return `Seu Claude Code está dentro do WSL? O HeyGM roda no Windows, então também precisa de uma cópia aqui. Sua cópia no WSL continua como está.`;
+        return `Seu Claude Code está no WSL? O HeyGM também precisa de uma cópia no Windows. A do WSL fica como está.`;
       case "ru":
-        return `Ваш Claude Code установлен в WSL? HeyGM работает в Windows, поэтому копия нужна и здесь. Копия в WSL останется без изменений.`;
+        return `Ваш Claude Code в WSL? HeyGM нужна копия и в Windows. Копия в WSL останется как есть.`;
       case "vi":
-        return `Claude Code của bạn nằm trong WSL? HeyGM chạy trên Windows nên cũng cần một bản ở đây. Bản trong WSL vẫn giữ nguyên.`;
+        return `Claude Code của bạn ở trong WSL? HeyGM cũng cần một bản trên Windows. Bản trong WSL vẫn giữ nguyên.`;
       case "zh-Hans":
-        return `你的 Claude Code 装在 WSL 里吗？HeyGM 在 Windows 上运行，所以这里也需要安装一份。WSL 里的那份保持不变。`;
+        return `你的 Claude Code 在 WSL 里吗？HeyGM 在 Windows 上也需要一份。WSL 里的那份保持不变。`;
       case "zh-Hant":
-        return `你的 Claude Code 裝在 WSL 裡嗎？HeyGM 在 Windows 上執行，所以這裡也需要安裝一份。WSL 裡的那份維持不變。`;
+        return `你的 Claude Code 在 WSL 裡嗎？HeyGM 在 Windows 上也需要一份。WSL 裡的那份保持不變。`;
       case "en-XA":
-        return `[Îš ýöûŕ Çļáûðé Çöðé îñšîðé ŴŠĻ? ĤéýĜṀ ŕûñš öñ Ŵîñðöŵš, šö îţ ñééðš á çöþý ĥéŕé ţöö. Ýöûŕ ŴŠĻ çöþý šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îš ýöûŕ Çļáûðé Çöðé îñšîðé ŴŠĻ? ĤéýĜṀ ñééðš á çöþý öñ Ŵîñðöŵš ţöö. Ţĥé öñé îñ ŴŠĻ šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Is your Claude Code inside WSL? HeyGM runs on Windows, so it needs a copy here too. Your WSL copy stays as it is.‬`;
+        return `‮Is your Claude Code inside WSL? HeyGM needs a copy on Windows too. The one in WSL stays as it is.‬`;
     }
-    return `Is your Claude Code inside WSL? HeyGM runs on Windows, so it needs a copy here too. Your WSL copy stays as it is.`;
+    return `Is your Claude Code inside WSL? HeyGM needs a copy on Windows too. The one in WSL stays as it is.`;
   }
   function accountsClaudeInstallFirst() {
     switch (currentLanguage()) {
@@ -21073,6 +21108,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Installing…`;
   }
+  function accountsListAnother() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة حساب آخر`;
+      case "cs":
+        return `Přidat další účet`;
+      case "de":
+        return `Weiteres Konto hinzufügen`;
+      case "es":
+        return `Añadir otra cuenta`;
+      case "fr":
+        return `Ajouter un autre compte`;
+      case "ja":
+        return `別のアカウントを追加`;
+      case "ko":
+        return `다른 계정 추가`;
+      case "pl":
+        return `Dodaj kolejne konto`;
+      case "pt-BR":
+        return `Adicionar outra conta`;
+      case "ru":
+        return `Добавить ещё один аккаунт`;
+      case "vi":
+        return `Thêm tài khoản khác`;
+      case "zh-Hans":
+        return `添加另一个账户`;
+      case "zh-Hant":
+        return `新增另一個帳號`;
+      case "en-XA":
+        return `[Åðð áñöţĥéŕ áççöûñţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add another account‬`;
+    }
+    return `Add another account`;
+  }
+  function accountsListInstalls(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يثبّت ${client} أولًا`;
+      case "cs":
+        return `Nejdřív nainstaluje ${client}`;
+      case "de":
+        return `Installiert zuerst ${client}`;
+      case "es":
+        return `Primero instala ${client}`;
+      case "fr":
+        return `Installe d’abord ${client}`;
+      case "ja":
+        return `先に ${client} をインストールします`;
+      case "ko":
+        return `먼저 ${client} 설치`;
+      case "pl":
+        return `Najpierw instaluje ${client}`;
+      case "pt-BR":
+        return `Primeiro instala o ${client}`;
+      case "ru":
+        return `Сначала установит ${client}`;
+      case "vi":
+        return `Cài ${client} trước`;
+      case "zh-Hans":
+        return `先安装 ${client}`;
+      case "zh-Hant":
+        return `先安裝 ${client}`;
+      case "en-XA":
+        return `[Îñšţáļļš ${client} ƒîŕšţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Installs ‬${client}‮ first‬`;
+    }
+    return `Installs ${client} first`;
+  }
+  function accountsListTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي ذكاء اصطناعي تستخدم؟`;
+      case "cs":
+        return `Jakou AI používáte?`;
+      case "de":
+        return `Welche KI nutzt du?`;
+      case "es":
+        return `¿Qué IA usas?`;
+      case "fr":
+        return `Quelle IA utilisez-vous ?`;
+      case "ja":
+        return `どの AI を使っていますか？`;
+      case "ko":
+        return `어떤 AI를 쓰나요?`;
+      case "pl":
+        return `Jakiego AI używasz?`;
+      case "pt-BR":
+        return `Qual IA você usa?`;
+      case "ru":
+        return `Каким ИИ вы пользуетесь?`;
+      case "vi":
+        return `Bạn dùng AI nào?`;
+      case "zh-Hans":
+        return `你用哪个 AI？`;
+      case "zh-Hant":
+        return `你用哪個 AI？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ ÅÎ ðö ýöû ûšé? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which AI do you use?‬`;
+    }
+    return `Which AI do you use?`;
+  }
   function accountsLocalNetworkOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -22234,293 +22375,430 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Used a saved reset on ${account}. HeyGM is checking its allowance again.`;
   }
-  function accountsSetupDownloading(input2) {
-    const client = input2.client;
+  function accountsSetupDownloading() {
     switch (currentLanguage()) {
       case "ar":
-        return `الخطوة 1 من 2: جارٍ تنزيل مثبّت ${client}.`;
+        return `الخطوة 1 من 2: جارٍ التنزيل`;
       case "cs":
-        return `Krok 1 ze 2: stahuje se instalátor ${client}.`;
+        return `Krok 1 ze 2: stahování`;
       case "de":
-        return `Schritt 1 von 2: Installationsprogramm für ${client} wird heruntergeladen.`;
+        return `Schritt 1 von 2: wird heruntergeladen`;
       case "es":
-        return `Paso 1 de 2: descargando el instalador de ${client}.`;
+        return `Paso 1 de 2: descargando`;
       case "fr":
-        return `Étape 1 sur 2 : téléchargement du programme d’installation de ${client}.`;
+        return `Étape 1 sur 2 : téléchargement`;
       case "ja":
-        return `ステップ 1/2：${client} のインストーラーをダウンロードしています。`;
+        return `ステップ 1/2: ダウンロード中`;
       case "ko":
-        return `1/2단계: ${client} 설치 프로그램을 다운로드하는 중입니다.`;
+        return `2단계 중 1단계: 다운로드 중`;
       case "pl":
-        return `Krok 1 z 2: pobieranie instalatora ${client}.`;
+        return `Krok 1 z 2: pobieranie`;
       case "pt-BR":
-        return `Etapa 1 de 2: baixando o instalador do ${client}.`;
+        return `Etapa 1 de 2: baixando`;
       case "ru":
-        return `Шаг 1 из 2: скачивается установщик ${client}.`;
+        return `Шаг 1 из 2: загрузка`;
       case "vi":
-        return `Bước 1/2: đang tải trình cài đặt ${client}.`;
+        return `Bước 1/2: đang tải xuống`;
       case "zh-Hans":
-        return `第 1 步（共 2 步）：正在下载 ${client} 安装程序。`;
+        return `第 1 步，共 2 步：正在下载`;
       case "zh-Hant":
-        return `第 1 步（共 2 步）：正在下載 ${client} 安裝程式。`;
+        return `第 1 步，共 2 步：正在下載`;
       case "en-XA":
-        return `[Šţéþ 1 öƒ 2: ðöŵñļöáðîñĝ ţĥé ${client} îñšţáļļéŕ. ~~~~~~~~~~~~~~]`;
+        return `[Šţéþ 1 öƒ 2: ðöŵñļöáðîñĝ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Step 1 of 2: downloading the ‬${client}‮ installer.‬`;
+        return `‮Step 1 of 2: downloading‬`;
     }
-    return `Step 1 of 2: downloading the ${client} installer.`;
+    return `Step 1 of 2: downloading`;
   }
   function accountsSetupFailed(input2) {
     const client = input2.client;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يُثبَّت ${client}. حاول مرة أخرى.`;
+        return `${client} غير مثبّت. حاول مرة أخرى.`;
       case "cs":
-        return `Instalace ${client} se nezdařila. Zkuste to znovu.`;
+        return `${client} není nainstalován. Zkuste to znovu.`;
       case "de":
-        return `${client} wurde nicht installiert. Versuche es noch einmal.`;
+        return `${client} ist nicht installiert. Versuche es noch einmal.`;
       case "es":
-        return `${client} no se instaló. Inténtalo de nuevo.`;
+        return `${client} no está instalado. Inténtalo de nuevo.`;
       case "fr":
-        return `${client} n’a pas été installé. Réessayez.`;
+        return `${client} n’est pas installé. Réessayez.`;
       case "ja":
-        return `${client} をインストールできませんでした。もう一度お試しください。`;
+        return `${client} はインストールされていません。もう一度お試しください。`;
       case "ko":
-        return `${client} 설치에 실패했습니다. 다시 시도하세요.`;
+        return `${client}: 설치되지 않았어요. 다시 시도하세요.`;
       case "pl":
-        return `Nie udało się zainstalować ${client}. Spróbuj ponownie.`;
+        return `${client}: nie zainstalowano. Spróbuj ponownie.`;
       case "pt-BR":
-        return `${client} não foi instalado. Tente de novo.`;
+        return `O ${client} não está instalado. Tente de novo.`;
       case "ru":
-        return `${client} не установлен. Попробуйте ещё раз.`;
+        return `${client}: не установлено. Попробуйте снова.`;
       case "vi":
-        return `Chưa cài được ${client}. Hãy thử lại.`;
+        return `${client} chưa được cài. Hãy thử lại.`;
       case "zh-Hans":
-        return `${client} 未能安装。请重试。`;
+        return `${client} 没有安装。请重试。`;
       case "zh-Hant":
-        return `${client} 未能安裝。請再試一次。`;
+        return `${client} 沒有安裝。請再試一次。`;
       case "en-XA":
-        return `[${client} ðîð ñöţ îñšţáļļ. Ţŕý áĝáîñ. ~~~~~~~~~~]`;
+        return `[${client} îš ñöţ îñšţáļļéð. Ţŕý áĝáîñ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `${client}‮ did not install. Try again.‬`;
+        return `${client}‮ is not installed. Try again.‬`;
     }
-    return `${client} did not install. Try again.`;
+    return `${client} is not installed. Try again.`;
   }
   function accountsSetupFailedDownload(input2) {
     const client = input2.client;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر تنزيل مثبّت ${client}. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.`;
+        return `${client} غير مثبّت. تحقّق من الإنترنت ثم حاول مرة أخرى.`;
       case "cs":
-        return `Instalátor ${client} se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.`;
+        return `${client} není nainstalován. Zkontrolujte internet a zkuste to znovu.`;
       case "de":
-        return `Das Installationsprogramm für ${client} wurde nicht heruntergeladen. Prüfe deine Internetverbindung und versuche es noch einmal.`;
+        return `${client} ist nicht installiert. Prüfe dein Internet und versuche es noch einmal.`;
       case "es":
-        return `No se pudo descargar el instalador de ${client}. Comprueba tu conexión a internet e inténtalo de nuevo.`;
+        return `${client} no está instalado. Comprueba tu conexión a internet e inténtalo de nuevo.`;
       case "fr":
-        return `Le programme d’installation de ${client} n’a pas pu être téléchargé. Vérifiez votre connexion internet, puis réessayez.`;
+        return `${client} n’est pas installé. Vérifiez votre connexion Internet, puis réessayez.`;
       case "ja":
-        return `${client} のインストーラーをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。`;
+        return `${client} はインストールされていません。インターネット接続を確認して、もう一度お試しください。`;
       case "ko":
-        return `${client} 설치 프로그램을 다운로드하지 못했습니다. 인터넷 연결을 확인한 다음 다시 시도하세요.`;
+        return `${client}: 설치되지 않았어요. 인터넷을 확인한 후 다시 시도하세요.`;
       case "pl":
-        return `Nie udało się pobrać instalatora ${client}. Sprawdź połączenie z internetem i spróbuj ponownie.`;
+        return `${client}: nie zainstalowano. Sprawdź internet i spróbuj ponownie.`;
       case "pt-BR":
-        return `O instalador do ${client} não foi baixado. Verifique sua conexão com a internet e tente de novo.`;
+        return `O ${client} não está instalado. Verifique sua internet e tente de novo.`;
       case "ru":
-        return `Не удалось скачать установщик ${client}. Проверьте подключение к интернету и попробуйте ещё раз.`;
+        return `${client}: не установлено. Проверьте интернет и попробуйте снова.`;
       case "vi":
-        return `Không tải được trình cài đặt ${client}. Hãy kiểm tra kết nối internet rồi thử lại.`;
+        return `${client} chưa được cài. Hãy kiểm tra internet rồi thử lại.`;
       case "zh-Hans":
-        return `${client} 安装程序未能下载。请检查网络连接，然后重试。`;
+        return `${client} 没有安装。请检查网络，然后重试。`;
       case "zh-Hant":
-        return `${client} 安裝程式未能下載。請檢查網路連線，然後再試一次。`;
+        return `${client} 沒有安裝。請檢查網路，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥé ${client} îñšţáļļéŕ ðîð ñöţ ðöŵñļöáð. Çĥéçķ ýöûŕ îñţéŕñéţ çöññéçţîöñ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${client} îš ñöţ îñšţáļļéð. Çĥéçķ ýöûŕ îñţéŕñéţ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The ‬${client}‮ installer did not download. Check your internet connection, then try again.‬`;
+        return `${client}‮ is not installed. Check your internet, then try again.‬`;
     }
-    return `The ${client} installer did not download. Check your internet connection, then try again.`;
+    return `${client} is not installed. Check your internet, then try again.`;
   }
-  function accountsSetupFailedTime(input2) {
+  function accountsSetupInstalled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مثبّت`;
+      case "cs":
+        return `Nainstalováno`;
+      case "de":
+        return `Installiert`;
+      case "es":
+        return `Instalado`;
+      case "fr":
+        return `Installé`;
+      case "ja":
+        return `インストール済み`;
+      case "ko":
+        return `설치됨`;
+      case "pl":
+        return `Zainstalowano`;
+      case "pt-BR":
+        return `Instalado`;
+      case "ru":
+        return `Установлено`;
+      case "vi":
+        return `Đã cài`;
+      case "zh-Hans":
+        return `已安装`;
+      case "zh-Hant":
+        return `已安裝`;
+      case "en-XA":
+        return `[Îñšţáļļéð ~~~]`;
+      case "ar-XB":
+        return `‮Installed‬`;
+    }
+    return `Installed`;
+  }
+  function accountsSetupInstalling() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 2 من 2: جارٍ التثبيت`;
+      case "cs":
+        return `Krok 2 ze 2: instalace`;
+      case "de":
+        return `Schritt 2 von 2: wird installiert`;
+      case "es":
+        return `Paso 2 de 2: instalando`;
+      case "fr":
+        return `Étape 2 sur 2 : installation`;
+      case "ja":
+        return `ステップ 2/2: インストール中`;
+      case "ko":
+        return `2단계 중 2단계: 설치 중`;
+      case "pl":
+        return `Krok 2 z 2: instalowanie`;
+      case "pt-BR":
+        return `Etapa 2 de 2: instalando`;
+      case "ru":
+        return `Шаг 2 из 2: установка`;
+      case "vi":
+        return `Bước 2/2: đang cài`;
+      case "zh-Hans":
+        return `第 2 步，共 2 步：正在安装`;
+      case "zh-Hant":
+        return `第 2 步，共 2 步：正在安裝`;
+      case "en-XA":
+        return `[Šţéþ 2 öƒ 2: îñšţáļļîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 2 of 2: installing‬`;
+    }
+    return `Step 2 of 2: installing`;
+  }
+  function accountsSetupNoticeReady(input2) {
     const client = input2.client;
     switch (currentLanguage()) {
       case "ar":
-        return `استغرق تثبيت ${client} وقتًا طويلًا، فأوقفه HeyGM. حاول مرة أخرى.`;
+        return `${client} جاهز. سجّل الدخول لاستخدامه.`;
       case "cs":
-        return `Instalace ${client} trvala příliš dlouho, proto ji HeyGM zastavil. Zkuste to znovu.`;
+        return `${client} je připraven. Přihlaste se a můžete ho používat.`;
       case "de":
-        return `Die Installation von ${client} hat zu lange gedauert, deshalb hat HeyGM sie beendet. Versuche es noch einmal.`;
+        return `${client} ist bereit. Melde dich an, um es zu nutzen.`;
       case "es":
-        return `La instalación de ${client} tardó demasiado y HeyGM la detuvo. Inténtalo de nuevo.`;
+        return `${client} está listo. Inicia sesión para usarlo.`;
       case "fr":
-        return `L’installation de ${client} a pris trop de temps, HeyGM l’a donc arrêtée. Réessayez.`;
+        return `${client} est prêt. Connectez-vous pour l’utiliser.`;
       case "ja":
-        return `${client} のインストールに時間がかかりすぎたため、HeyGM が停止しました。もう一度お試しください。`;
+        return `${client} の準備ができました。サインインすると使えます。`;
       case "ko":
-        return `${client} 설치가 너무 오래 걸려 HeyGM이 중지했습니다. 다시 시도하세요.`;
+        return `${client} 준비 완료. 로그인하면 쓸 수 있어요.`;
       case "pl":
-        return `Instalowanie ${client} trwało zbyt długo, więc HeyGM je zatrzymał. Spróbuj ponownie.`;
+        return `${client}: gotowe. Zaloguj się, aby używać.`;
       case "pt-BR":
-        return `A instalação do ${client} demorou demais, então o HeyGM a interrompeu. Tente de novo.`;
+        return `O ${client} está pronto. Faça login para usar.`;
       case "ru":
-        return `Установка ${client} заняла слишком много времени, и HeyGM остановил её. Попробуйте ещё раз.`;
+        return `${client}: всё готово. Войдите, чтобы начать.`;
       case "vi":
-        return `Cài ${client} mất quá nhiều thời gian nên HeyGM đã dừng lại. Hãy thử lại.`;
+        return `${client} đã sẵn sàng. Đăng nhập để dùng.`;
       case "zh-Hans":
-        return `安装 ${client} 用时过长，HeyGM 已停止安装。请重试。`;
+        return `${client} 已就绪。登录后即可使用。`;
       case "zh-Hant":
-        return `安裝 ${client} 花費太久，HeyGM 已停止安裝。請再試一次。`;
+        return `${client} 已就緒。登入後即可使用。`;
       case "en-XA":
-        return `[Îñšţáļļîñĝ ${client} ţööķ ţöö ļöñĝ, šö ĤéýĜṀ šţöþþéð îţ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${client} îš ŕéáðý. Šîĝñ îñ ţö ûšé îţ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Installing ‬${client}‮ took too long, so HeyGM stopped it. Try again.‬`;
+        return `${client}‮ is ready. Sign in to use it.‬`;
     }
-    return `Installing ${client} took too long, so HeyGM stopped it. Try again.`;
-  }
-  function accountsSetupInstalling(input2) {
-    const client = input2.client;
-    switch (currentLanguage()) {
-      case "ar":
-        return `الخطوة 2 من 2: جارٍ تثبيت ${client}. قد يستغرق ذلك بضع دقائق، ولن تُفتح نافذة أخرى.`;
-      case "cs":
-        return `Krok 2 ze 2: instaluje se ${client}. Může to trvat několik minut a žádné další okno se neotevře.`;
-      case "de":
-        return `Schritt 2 von 2: ${client} wird installiert. Das kann ein paar Minuten dauern, und es öffnet sich kein weiteres Fenster.`;
-      case "es":
-        return `Paso 2 de 2: instalando ${client}. Puede tardar unos minutos y no se abre ninguna otra ventana.`;
-      case "fr":
-        return `Étape 2 sur 2 : installation de ${client}. Cela peut prendre quelques minutes, et aucune autre fenêtre ne s’ouvre.`;
-      case "ja":
-        return `ステップ 2/2：${client} をインストールしています。数分かかることがあり、別のウィンドウは開きません。`;
-      case "ko":
-        return `2/2단계: ${client} 설치 중입니다. 몇 분 걸릴 수 있으며 다른 창은 열리지 않습니다.`;
-      case "pl":
-        return `Krok 2 z 2: instalowanie ${client}. Może to potrwać kilka minut i nie otworzy się żadne inne okno.`;
-      case "pt-BR":
-        return `Etapa 2 de 2: instalando ${client}. Isso pode levar alguns minutos, e nenhuma outra janela se abre.`;
-      case "ru":
-        return `Шаг 2 из 2: устанавливается ${client}. Это может занять несколько минут, другое окно не откроется.`;
-      case "vi":
-        return `Bước 2/2: đang cài ${client}. Việc này có thể mất vài phút và không có cửa sổ nào khác mở ra.`;
-      case "zh-Hans":
-        return `第 2 步（共 2 步）：正在安装 ${client}。这可能需要几分钟，不会打开其他窗口。`;
-      case "zh-Hant":
-        return `第 2 步（共 2 步）：正在安裝 ${client}。這可能需要幾分鐘，不會開啟其他視窗。`;
-      case "en-XA":
-        return `[Šţéþ 2 öƒ 2: îñšţáļļîñĝ ${client}. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš, áñð ñö öţĥéŕ ŵîñðöŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Step 2 of 2: installing ‬${client}‮. This can take a few minutes, and no other window opens.‬`;
-    }
-    return `Step 2 of 2: installing ${client}. This can take a few minutes, and no other window opens.`;
+    return `${client} is ready. Sign in to use it.`;
   }
   function accountsSetupReady(input2) {
     const client = input2.client;
     switch (currentLanguage()) {
       case "ar":
-        return `تم تثبيت ${client}.`;
+        return `${client} جاهز`;
       case "cs":
-        return `Nainstalováno: ${client}.`;
+        return `${client} je připraven`;
       case "de":
-        return `${client} ist installiert.`;
+        return `${client} ist bereit`;
       case "es":
-        return `${client} está instalado.`;
+        return `${client} está listo`;
       case "fr":
-        return `${client} est installé.`;
+        return `${client} est prêt`;
       case "ja":
-        return `${client} をインストールしました。`;
+        return `${client} の準備ができました`;
       case "ko":
-        return `${client} 설치가 완료되었습니다.`;
+        return `${client} 준비 완료`;
       case "pl":
-        return `Zainstalowano ${client}.`;
+        return `${client}: gotowe`;
       case "pt-BR":
-        return `${client} está instalado.`;
+        return `O ${client} está pronto`;
       case "ru":
-        return `${client} установлен.`;
+        return `${client}: всё готово`;
       case "vi":
-        return `Đã cài ${client}.`;
+        return `${client} đã sẵn sàng`;
       case "zh-Hans":
-        return `${client} 已安装。`;
+        return `${client} 已就绪`;
       case "zh-Hant":
-        return `${client} 已安裝。`;
+        return `${client} 已就緒`;
       case "en-XA":
-        return `[${client} îš îñšţáļļéð. ~~~~~]`;
+        return `[${client} îš ŕéáðý ~~~]`;
       case "ar-XB":
-        return `${client}‮ is installed.‬`;
+        return `${client}‮ is ready‬`;
     }
-    return `${client} is installed.`;
+    return `${client} is ready`;
   }
-  function accountsSetupReadyClaude(input2) {
+  function accountsSetupSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاهز. سجّل الدخول لاستخدامه.`;
+      case "cs":
+        return `Připraveno. Přihlaste se a můžete ho používat.`;
+      case "de":
+        return `Bereit. Melde dich an, um es zu nutzen.`;
+      case "es":
+        return `Listo. Inicia sesión para usarlo.`;
+      case "fr":
+        return `Prêt. Connectez-vous pour l’utiliser.`;
+      case "ja":
+        return `準備ができました。サインインすると使えます。`;
+      case "ko":
+        return `준비됐어요. 로그인하면 쓸 수 있어요.`;
+      case "pl":
+        return `Gotowe. Zaloguj się, aby używać.`;
+      case "pt-BR":
+        return `Pronto. Faça login para usar.`;
+      case "ru":
+        return `Готово. Войдите, чтобы начать.`;
+      case "vi":
+        return `Đã sẵn sàng. Đăng nhập để dùng.`;
+      case "zh-Hans":
+        return `已就绪。登录后即可使用。`;
+      case "zh-Hant":
+        return `已就緒。登入後即可使用。`;
+      case "en-XA":
+        return `[Ŕéáðý. Šîĝñ îñ ţö ûšé îţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ready. Sign in to use it.‬`;
+    }
+    return `Ready. Sign in to use it.`;
+  }
+  function accountsSetupStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقّف التثبيت`;
+      case "cs":
+        return `Instalace se zastavila`;
+      case "de":
+        return `Die Installation wurde gestoppt`;
+      case "es":
+        return `La instalación se detuvo`;
+      case "fr":
+        return `L’installation s’est arrêtée`;
+      case "ja":
+        return `インストールが止まりました`;
+      case "ko":
+        return `설치가 멈췄어요`;
+      case "pl":
+        return `Instalacja się zatrzymała`;
+      case "pt-BR":
+        return `A instalação parou`;
+      case "ru":
+        return `Установка остановилась`;
+      case "vi":
+        return `Quá trình cài đã dừng`;
+      case "zh-Hans":
+        return `安装已停止`;
+      case "zh-Hant":
+        return `安裝已停止`;
+      case "en-XA":
+        return `[Ţĥé îñšţáļļ šţöþþéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮The install stopped‬`;
+    }
+    return `The install stopped`;
+  }
+  function accountsSetupStoppedDownload() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقّف التنزيل`;
+      case "cs":
+        return `Stahování se zastavilo`;
+      case "de":
+        return `Der Download wurde gestoppt`;
+      case "es":
+        return `La descarga se detuvo`;
+      case "fr":
+        return `Le téléchargement s’est arrêté`;
+      case "ja":
+        return `ダウンロードが止まりました`;
+      case "ko":
+        return `다운로드가 멈췄어요`;
+      case "pl":
+        return `Pobieranie się zatrzymało`;
+      case "pt-BR":
+        return `O download parou`;
+      case "ru":
+        return `Загрузка остановилась`;
+      case "vi":
+        return `Quá trình tải xuống đã dừng`;
+      case "zh-Hans":
+        return `下载已停止`;
+      case "zh-Hant":
+        return `下載已停止`;
+      case "en-XA":
+        return `[Ţĥé ðöŵñļöáð šţöþþéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮The download stopped‬`;
+    }
+    return `The download stopped`;
+  }
+  function accountsSetupStoppedTime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استغرق التثبيت وقتًا طويلًا`;
+      case "cs":
+        return `Instalace trvala příliš dlouho`;
+      case "de":
+        return `Die Installation hat zu lange gedauert`;
+      case "es":
+        return `La instalación tardó demasiado`;
+      case "fr":
+        return `L’installation a pris trop de temps`;
+      case "ja":
+        return `インストールに時間がかかりすぎました`;
+      case "ko":
+        return `설치가 너무 오래 걸렸어요`;
+      case "pl":
+        return `Instalacja trwała zbyt długo`;
+      case "pt-BR":
+        return `A instalação demorou demais`;
+      case "ru":
+        return `Установка заняла слишком много времени`;
+      case "vi":
+        return `Quá trình cài mất quá nhiều thời gian`;
+      case "zh-Hans":
+        return `安装用时太长`;
+      case "zh-Hant":
+        return `安裝花了太久`;
+      case "en-XA":
+        return `[Ţĥé îñšţáļļ ţööķ ţöö ļöñĝ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The install took too long‬`;
+    }
+    return `The install took too long`;
+  }
+  function accountsSetupTitle(input2) {
     const client = input2.client;
     switch (currentLanguage()) {
       case "ar":
-        return `تم تثبيت ${client}. اضغط على Claude لتسجيل الدخول.`;
+        return `جارٍ تثبيت ${client}`;
       case "cs":
-        return `Nainstalováno: ${client}. Přihlaste se stisknutím Claude.`;
+        return `Instaluje se ${client}`;
       case "de":
-        return `${client} ist installiert. Klicke auf Claude, um dich anzumelden.`;
+        return `${client} wird installiert`;
       case "es":
-        return `${client} está instalado. Pulsa Claude para iniciar sesión.`;
+        return `Instalando ${client}`;
       case "fr":
-        return `${client} est installé. Appuyez sur Claude pour vous connecter.`;
+        return `Installation de ${client}`;
       case "ja":
-        return `${client} をインストールしました。Claude を押してサインインしてください。`;
+        return `${client} をインストール中`;
       case "ko":
-        return `${client} 설치가 완료되었습니다. Claude를 눌러 로그인하세요.`;
+        return `${client} 설치 중`;
       case "pl":
-        return `Zainstalowano ${client}. Naciśnij Claude, aby się zalogować.`;
+        return `Instalowanie: ${client}`;
       case "pt-BR":
-        return `${client} está instalado. Clique em Claude para entrar.`;
+        return `Instalando o ${client}`;
       case "ru":
-        return `${client} установлен. Нажмите Claude, чтобы войти.`;
+        return `Установка ${client}`;
       case "vi":
-        return `Đã cài ${client}. Nhấn Claude để đăng nhập.`;
+        return `Đang cài ${client}`;
       case "zh-Hans":
-        return `${client} 已安装。按 Claude 登录。`;
+        return `正在安装 ${client}`;
       case "zh-Hant":
-        return `${client} 已安裝。按 Claude 登入。`;
+        return `正在安裝 ${client}`;
       case "en-XA":
-        return `[${client} îš îñšţáļļéð. Þŕéšš Çļáûðé ţö šîĝñ îñ. ~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļîñĝ ${client} ~~~~]`;
       case "ar-XB":
-        return `${client}‮ is installed. Press Claude to sign in.‬`;
+        return `‮Installing ‬${client}`;
     }
-    return `${client} is installed. Press Claude to sign in.`;
-  }
-  function accountsSetupWorking(input2) {
-    const client = input2.client;
-    switch (currentLanguage()) {
-      case "ar":
-        return `جارٍ تثبيت ${client}. قد يستغرق ذلك بضع دقائق.`;
-      case "cs":
-        return `Instaluje se ${client}. Může to trvat několik minut.`;
-      case "de":
-        return `${client} wird installiert. Das kann ein paar Minuten dauern.`;
-      case "es":
-        return `Instalando ${client}. Puede tardar unos minutos.`;
-      case "fr":
-        return `Installation de ${client}. Cela peut prendre quelques minutes.`;
-      case "ja":
-        return `${client} をインストールしています。数分かかることがあります。`;
-      case "ko":
-        return `${client} 설치 중입니다. 몇 분 걸릴 수 있습니다.`;
-      case "pl":
-        return `Instalowanie ${client}. Może to potrwać kilka minut.`;
-      case "pt-BR":
-        return `Instalando ${client}. Isso pode levar alguns minutos.`;
-      case "ru":
-        return `Устанавливается ${client}. Это может занять несколько минут.`;
-      case "vi":
-        return `Đang cài ${client}. Việc này có thể mất vài phút.`;
-      case "zh-Hans":
-        return `正在安装 ${client}。这可能需要几分钟。`;
-      case "zh-Hant":
-        return `正在安裝 ${client}。這可能需要幾分鐘。`;
-      case "en-XA":
-        return `[Îñšţáļļîñĝ ${client}. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš. ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Installing ‬${client}‮. This can take a few minutes.‬`;
-    }
-    return `Installing ${client}. This can take a few minutes.`;
+    return `Installing ${client}`;
   }
   function accountsSignInNoAnswer(input2) {
     const name = input2.name;
@@ -22557,6 +22835,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ didn't answer within a minute, so its sign-in never started. Try again.‬`;
     }
     return `${name} didn't answer within a minute, so its sign-in never started. Try again.`;
+  }
+  function accountsSignInTo(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيل الدخول إلى ${provider}`;
+      case "cs":
+        return `Přihlásit se k ${provider}`;
+      case "de":
+        return `Bei ${provider} anmelden`;
+      case "es":
+        return `Iniciar sesión en ${provider}`;
+      case "fr":
+        return `Se connecter à ${provider}`;
+      case "ja":
+        return `${provider} にサインイン`;
+      case "ko":
+        return `${provider}에 로그인`;
+      case "pl":
+        return `Zaloguj się do ${provider}`;
+      case "pt-BR":
+        return `Fazer login no ${provider}`;
+      case "ru":
+        return `Войти в ${provider}`;
+      case "vi":
+        return `Đăng nhập vào ${provider}`;
+      case "zh-Hans":
+        return `登录 ${provider}`;
+      case "zh-Hant":
+        return `登入 ${provider}`;
+      case "en-XA":
+        return `[Šîĝñ îñ ţö ${provider} ~~~~]`;
+      case "ar-XB":
+        return `‮Sign in to ‬${provider}`;
+    }
+    return `Sign in to ${provider}`;
   }
   function accountsStopCommand() {
     switch (currentLanguage()) {
@@ -81058,41 +81372,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Join by its address`;
   }
+  function devicesJoinAddressChipSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لحاسوب تسجّل الدخول إليه بالفعل عبر SSH.`;
+      case "cs":
+        return `Pro počítač, ke kterému se už přihlašujete přes SSH.`;
+      case "de":
+        return `Für einen Computer, bei dem du dich schon per SSH anmeldest.`;
+      case "es":
+        return `Para una computadora en la que ya inicias sesión con SSH.`;
+      case "fr":
+        return `Pour un ordinateur auquel vous vous connectez déjà en SSH.`;
+      case "ja":
+        return `すでに SSH でサインインしているコンピューター向けです。`;
+      case "ko":
+        return `이미 SSH로 로그인하는 컴퓨터에 알맞아요.`;
+      case "pl":
+        return `Dla komputera, do którego już logujesz się przez SSH.`;
+      case "pt-BR":
+        return `Para um computador em que você já faz login com SSH.`;
+      case "ru":
+        return `Для компьютера, на который вы уже входите по SSH.`;
+      case "vi":
+        return `Dành cho máy tính bạn đã đăng nhập bằng SSH.`;
+      case "zh-Hans":
+        return `适合你已经用 SSH 登录的电脑。`;
+      case "zh-Hant":
+        return `適合你已經用 SSH 登入的電腦。`;
+      case "en-XA":
+        return `[Ƒöŕ á çöɱþûţéŕ ýöû áļŕéáðý šîĝñ îñ ţö ŵîţĥ ŠŠĤ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮For a computer you already sign in to with SSH.‬`;
+    }
+    return `For a computer you already sign in to with SSH.`;
+  }
   function devicesJoinAddressSub(input2) {
     const mustBeOn = input2.mustBeOn;
     switch (currentLanguage()) {
       case "ar":
-        return `الحساب والحاسوب، كما تسجّل الدخول إليه عبر SSH. ${mustBeOn}`;
+        return `اكتب اسم المستخدم هناك، ثم @، ثم اسم الحاسوب. لست متأكدًا من المنفذ؟ اتركه فارغًا. ${mustBeOn}`;
       case "cs":
-        return `Účet a počítač tak, jak se k němu přihlašujete přes SSH. ${mustBeOn}`;
+        return `Napište své uživatelské jméno na tom počítači, pak @ a název počítače. Nejste si jistí portem? Nechte ho prázdný. ${mustBeOn}`;
       case "de":
-        return `Das Konto und der Computer, so wie du dich per SSH dort anmeldest. ${mustBeOn}`;
+        return `Gib deinen Benutzernamen dort ein, dann @, dann den Namen des Computers. Unsicher beim Port? Lass ihn leer. ${mustBeOn}`;
       case "es":
-        return `La cuenta y la computadora, tal como inicias sesión en ella con SSH. ${mustBeOn}`;
+        return `Escribe tu nombre de usuario allí, luego @ y el nombre de la computadora. ¿No sabes el puerto? Déjalo vacío. ${mustBeOn}`;
       case "fr":
-        return `Le compte et l’ordinateur, tels que vous vous y connectez en SSH. ${mustBeOn}`;
+        return `Saisissez votre nom d’utilisateur là-bas, puis @, puis le nom de l’ordinateur. Un doute sur le port ? Laissez-le vide. ${mustBeOn}`;
       case "ja":
-        return `SSH でサインインするときと同じ形式のアカウントとコンピューター。${mustBeOn}`;
+        return `そのコンピューターでのユーザー名、@、コンピューター名の順に入力します。ポートがわからなければ空のままにしてください。${mustBeOn}`;
       case "ko":
-        return `SSH로 로그인할 때 쓰는 계정과 컴퓨터예요. ${mustBeOn}`;
+        return `그 컴퓨터의 사용자 이름, @, 컴퓨터 이름을 차례로 입력하세요. 포트를 잘 모르면 비워 두세요. ${mustBeOn}`;
       case "pl":
-        return `Konto i komputer, tak jak przy logowaniu przez SSH. ${mustBeOn}`;
+        return `Wpisz swoją nazwę użytkownika na tym komputerze, potem @ i nazwę komputera. Nie znasz portu? Zostaw puste pole. ${mustBeOn}`;
       case "pt-BR":
-        return `A conta e o computador, do jeito que você faz login nele com SSH. ${mustBeOn}`;
+        return `Digite seu nome de usuário lá, depois @ e o nome do computador. Não sabe a porta? Deixe em branco. ${mustBeOn}`;
       case "ru":
-        return `Аккаунт и компьютер — как при входе по SSH. ${mustBeOn}`;
+        return `Введите имя пользователя на том компьютере, затем @ и имя компьютера. Не знаете порт? Оставьте поле пустым. ${mustBeOn}`;
       case "vi":
-        return `Tài khoản và máy tính, đúng như cách bạn đăng nhập vào đó bằng SSH. ${mustBeOn}`;
+        return `Nhập tên người dùng của bạn trên máy đó, rồi @, rồi tên máy tính. Không chắc về cổng? Hãy để trống. ${mustBeOn}`;
       case "zh-Hans":
-        return `账户和电脑，按你用 SSH 登录它时的写法填写。${mustBeOn}`;
+        return `输入你在那台电脑上的用户名，然后是 @，再输入电脑名称。不确定端口？留空即可。${mustBeOn}`;
       case "zh-Hant":
-        return `帳號和電腦，照你用 SSH 登入它時的寫法輸入。${mustBeOn}`;
+        return `輸入你在那台電腦上的使用者名稱，接著是 @，再輸入電腦名稱。不確定連接埠？留空即可。${mustBeOn}`;
       case "en-XA":
-        return `[Ţĥé áççöûñţ áñð çöɱþûţéŕ, áš ýöû šîĝñ îñ ţö îţ ŵîţĥ ŠŠĤ. ${mustBeOn} ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţýþé ýöûŕ ûšéŕ ñáɱé ţĥéŕé, ţĥéñ @, ţĥéñ ţĥé çöɱþûţéŕ'š ñáɱé. Ñöţ šûŕé áƀöûţ ţĥé þöŕţ? Ļéáṽé îţ éɱþţý. ${mustBeOn} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The account and computer, as you sign in to it with SSH. ‬${mustBeOn}`;
+        return `‮Type your user name there, then @, then the computer's name. Not sure about the port? Leave it empty. ‬${mustBeOn}`;
     }
-    return `The account and computer, as you sign in to it with SSH. ${mustBeOn}`;
+    return `Type your user name there, then @, then the computer's name. Not sure about the port? Leave it empty. ${mustBeOn}`;
   }
   function devicesJoinCancel() {
     switch (currentLanguage()) {
@@ -86533,37 +86882,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesNearbySshOn() {
     switch (currentLanguage()) {
       case "ar":
-        return `يجب أن يكون خادم SSH فيه مفعّلًا، أو «تسجيل الدخول عن بُعد» على Mac.`;
+        return `يجب أن يكون SSH مفعّلًا هناك كي أتمكن من تسجيل الدخول. اسمه على Mac «تسجيل الدخول عن بُعد».`;
       case "cs":
-        return `Musí na něm být zapnutý server SSH, na Macu „Vzdálené přihlášení“.`;
+        return `Musí tam být zapnuté SSH, abych se mohl přihlásit. Na Macu se jmenuje „Vzdálené přihlášení“.`;
       case "de":
-        return `Sein SSH-Server muss aktiviert sein, auf einem Mac die „Entfernte Anmeldung“.`;
+        return `Dort muss SSH aktiviert sein, damit ich mich anmelden kann. Auf einem Mac heißt es „Entfernte Anmeldung“.`;
       case "es":
-        return `Debe estar activado su servidor SSH, o la Sesión remota en una Mac.`;
+        return `Allí debe estar activado SSH para que pueda iniciar sesión. En una Mac se llama Sesión remota.`;
       case "fr":
-        return `Son serveur SSH, ou la Session à distance sur un Mac, doit être activé.`;
+        return `SSH doit y être activé pour que je puisse me connecter. Sur un Mac, cela s’appelle Session à distance.`;
       case "ja":
-        return `SSH サーバー（Mac では「リモートログイン」）がオンになっている必要があります。`;
+        return `サインインできるように、そちらで SSH をオンにしておく必要があります。Mac では「リモートログイン」という名前です。`;
       case "ko":
-        return `그 컴퓨터의 SSH 서버가 켜져 있어야 해요. Mac에서는 원격 로그인을 켜면 돼요.`;
+        return `제가 로그인할 수 있도록 그 컴퓨터에서 SSH가 켜져 있어야 해요. Mac에서는 원격 로그인이라고 해요.`;
       case "pl":
-        return `Jego serwer SSH, a na Macu „Zdalne logowanie”, musi być włączony.`;
+        return `SSH musi być tam włączone, żeby dało się zalogować. Na Macu nazywa się to „Zdalne logowanie”.`;
       case "pt-BR":
-        return `O servidor SSH dele, ou o Login Remoto em um Mac, precisa estar ativado.`;
+        return `O SSH precisa estar ativado lá para eu fazer login. Em um Mac, ele se chama Login Remoto.`;
       case "ru":
-        return `На нём должен быть включён SSH-сервер (на Mac — «Удаленный вход»).`;
+        return `Чтобы я мог войти, там должен быть включён SSH. На Mac он называется «Удаленный вход».`;
       case "vi":
-        return `Máy chủ SSH của máy, hoặc Đăng nhập từ xa trên máy Mac, phải được bật.`;
+        return `SSH phải được bật ở đó để tôi có thể đăng nhập. Trên máy Mac, mục này tên là Đăng nhập từ xa.`;
       case "zh-Hans":
-        return `它的 SSH 服务器（在 Mac 上为“远程登录”）必须打开。`;
+        return `那台电脑必须打开 SSH，我才能登录。在 Mac 上，它叫“远程登录”。`;
       case "zh-Hant":
-        return `它的 SSH 伺服器（在 Mac 上是「遠端登入」）必須開啟。`;
+        return `那台電腦必須開啟 SSH，我才能登入。在 Mac 上，它叫「遠端登入」。`;
       case "en-XA":
-        return `[Îţš ŠŠĤ šéŕṽéŕ, öŕ Ŕéɱöţé Ļöĝîñ öñ á Ṁáç, ɱûšţ ƀé öñ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[ŠŠĤ ɱûšţ ƀé öñ ţĥéŕé, šö Î çáñ šîĝñ îñ. Öñ á Ṁáç îţ îš çáļļéð Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its SSH server, or Remote Login on a Mac, must be on.‬`;
+        return `‮SSH must be on there, so I can sign in. On a Mac it is called Remote Login.‬`;
     }
-    return `Its SSH server, or Remote Login on a Mac, must be on.`;
+    return `SSH must be on there, so I can sign in. On a Mac it is called Remote Login.`;
   }
   function devicesPackageAdminLine(input2) {
     const line2 = input2.line;
@@ -121907,6 +122256,461 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You press the publish button. I never do.‬`;
     }
     return `You press the publish button. I never do.`;
+  }
+  function gitSetupAside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك فعل شيء آخر. سيُفتح HeyGM عند الانتهاء.`;
+      case "cs":
+        return `Můžete dělat něco jiného. HeyGM se otevře, až bude hotovo.`;
+      case "de":
+        return `Du kannst etwas anderes tun. HeyGM öffnet sich, wenn es fertig ist.`;
+      case "es":
+        return `Puedes hacer otra cosa. HeyGM se abre cuando termine.`;
+      case "fr":
+        return `Vous pouvez faire autre chose. HeyGM s’ouvre quand c’est terminé.`;
+      case "ja":
+        return `ほかのことをしていて大丈夫です。終わったら HeyGM が開きます。`;
+      case "ko":
+        return `다른 일을 해도 돼요. 끝나면 HeyGM이 열려요.`;
+      case "pl":
+        return `Możesz zająć się czymś innym. HeyGM otworzy się, gdy skończy.`;
+      case "pt-BR":
+        return `Você pode fazer outra coisa. O HeyGM abre quando terminar.`;
+      case "ru":
+        return `Можете заняться другим делом. HeyGM откроется, когда всё будет готово.`;
+      case "vi":
+        return `Bạn có thể làm việc khác. HeyGM sẽ mở khi xong.`;
+      case "zh-Hans":
+        return `你可以先做别的事。完成后 HeyGM 会打开。`;
+      case "zh-Hant":
+        return `你可以先做別的事。完成後 HeyGM 會開啟。`;
+      case "en-XA":
+        return `[Ýöû çáñ ðö šöɱéţĥîñĝ éļšé. ĤéýĜṀ öþéñš ŵĥéñ îţ'š ðöñé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can do something else. HeyGM opens when it's done.‬`;
+    }
+    return `You can do something else. HeyGM opens when it's done.`;
+  }
+  function gitSetupClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق HeyGM`;
+      case "cs":
+        return `Zavřít HeyGM`;
+      case "de":
+        return `HeyGM schließen`;
+      case "es":
+        return `Cerrar HeyGM`;
+      case "fr":
+        return `Fermer HeyGM`;
+      case "ja":
+        return `HeyGM を閉じる`;
+      case "ko":
+        return `HeyGM 닫기`;
+      case "pl":
+        return `Zamknij HeyGM`;
+      case "pt-BR":
+        return `Fechar o HeyGM`;
+      case "ru":
+        return `Закрыть HeyGM`;
+      case "vi":
+        return `Đóng HeyGM`;
+      case "zh-Hans":
+        return `关闭 HeyGM`;
+      case "zh-Hant":
+        return `關閉 HeyGM`;
+      case "en-XA":
+        return `[Çļöšé ĤéýĜṀ ~~~~]`;
+      case "ar-XB":
+        return `‮Close HeyGM‬`;
+    }
+    return `Close HeyGM`;
+  }
+  function gitSetupFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Git غير مثبّت. حاول مرة أخرى.`;
+      case "cs":
+        return `Git není nainstalován. Zkuste to znovu.`;
+      case "de":
+        return `Git ist nicht installiert. Versuche es noch einmal.`;
+      case "es":
+        return `Git no está instalado. Inténtalo de nuevo.`;
+      case "fr":
+        return `Git n’est pas installé. Réessayez.`;
+      case "ja":
+        return `Git はインストールされていません。もう一度お試しください。`;
+      case "ko":
+        return `Git이 설치되지 않았어요. 다시 시도하세요.`;
+      case "pl":
+        return `Git nie jest zainstalowany. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Git não está instalado. Tente de novo.`;
+      case "ru":
+        return `Git не установлен. Попробуйте снова.`;
+      case "vi":
+        return `Git chưa được cài. Hãy thử lại.`;
+      case "zh-Hans":
+        return `Git 没有安装。请重试。`;
+      case "zh-Hant":
+        return `Git 沒有安裝。請再試一次。`;
+      case "en-XA":
+        return `[Ĝîţ îš ñöţ îñšţáļļéð. Ţŕý áĝáîñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Git is not installed. Try again.‬`;
+    }
+    return `Git is not installed. Try again.`;
+  }
+  function gitSetupFailedDownload() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Git غير مثبّت. تحقّق من الإنترنت ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Git není nainstalován. Zkontrolujte internet a zkuste to znovu.`;
+      case "de":
+        return `Git ist nicht installiert. Prüfe dein Internet und versuche es noch einmal.`;
+      case "es":
+        return `Git no está instalado. Comprueba tu conexión a internet e inténtalo de nuevo.`;
+      case "fr":
+        return `Git n’est pas installé. Vérifiez votre connexion Internet, puis réessayez.`;
+      case "ja":
+        return `Git はインストールされていません。インターネット接続を確認して、もう一度お試しください。`;
+      case "ko":
+        return `Git이 설치되지 않았어요. 인터넷을 확인한 후 다시 시도하세요.`;
+      case "pl":
+        return `Git nie jest zainstalowany. Sprawdź internet i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Git não está instalado. Verifique sua internet e tente de novo.`;
+      case "ru":
+        return `Git не установлен. Проверьте интернет и попробуйте снова.`;
+      case "vi":
+        return `Git chưa được cài. Hãy kiểm tra internet rồi thử lại.`;
+      case "zh-Hans":
+        return `Git 没有安装。请检查网络，然后重试。`;
+      case "zh-Hant":
+        return `Git 沒有安裝。請檢查網路，然後再試一次。`;
+      case "en-XA":
+        return `[Ĝîţ îš ñöţ îñšţáļļéð. Çĥéçķ ýöûŕ îñţéŕñéţ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Git is not installed. Check your internet, then try again.‬`;
+    }
+    return `Git is not installed. Check your internet, then try again.`;
+  }
+  function gitSetupInstall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تثبيت Git`;
+      case "cs":
+        return `Nainstalovat Git`;
+      case "de":
+        return `Git installieren`;
+      case "es":
+        return `Instalar Git`;
+      case "fr":
+        return `Installer Git`;
+      case "ja":
+        return `Git をインストール`;
+      case "ko":
+        return `Git 설치`;
+      case "pl":
+        return `Zainstaluj Git`;
+      case "pt-BR":
+        return `Instalar o Git`;
+      case "ru":
+        return `Установить Git`;
+      case "vi":
+        return `Cài Git`;
+      case "zh-Hans":
+        return `安装 Git`;
+      case "zh-Hant":
+        return `安裝 Git`;
+      case "en-XA":
+        return `[Îñšţáļļ Ĝîţ ~~~~]`;
+      case "ar-XB":
+        return `‮Install Git‬`;
+    }
+    return `Install Git`;
+  }
+  function gitSetupNeedsPc() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج HeyGM إلى Git لنظام Windows. ثبّته على هذا الكمبيوتر، ثم شغّل HeyGM من جديد.`;
+      case "cs":
+        return `HeyGM potřebuje Git pro Windows. Nainstalujte ho na tento počítač a pak HeyGM spusťte znovu.`;
+      case "de":
+        return `HeyGM braucht Git für Windows. Installiere es auf diesem PC und starte HeyGM dann neu.`;
+      case "es":
+        return `HeyGM necesita Git para Windows. Instálalo en este PC y vuelve a abrir HeyGM.`;
+      case "fr":
+        return `HeyGM a besoin de Git pour Windows. Installez-le sur ce PC, puis relancez HeyGM.`;
+      case "ja":
+        return `HeyGM には Git for Windows が必要です。この PC にインストールしてから、HeyGM をもう一度起動してください。`;
+      case "ko":
+        return `HeyGM에는 Git for Windows가 필요해요. 이 PC에 설치한 후 HeyGM을 다시 시작하세요.`;
+      case "pl":
+        return `HeyGM potrzebuje Git dla Windows. Zainstaluj go na tym komputerze i uruchom HeyGM ponownie.`;
+      case "pt-BR":
+        return `O HeyGM precisa do Git para Windows. Instale-o neste PC e abra o HeyGM de novo.`;
+      case "ru":
+        return `HeyGM нужен Git для Windows. Установите его на этот компьютер и снова запустите HeyGM.`;
+      case "vi":
+        return `HeyGM cần Git cho Windows. Hãy cài nó trên PC này rồi mở lại HeyGM.`;
+      case "zh-Hans":
+        return `HeyGM 需要 Git for Windows。请在这台电脑上安装它，然后重新启动 HeyGM。`;
+      case "zh-Hant":
+        return `HeyGM 需要 Git for Windows。請在這台電腦上安裝它，然後重新啟動 HeyGM。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ñééðš Ĝîţ ƒöŕ Ŵîñðöŵš. Îñšţáļļ îţ öñ ţĥîš ÞÇ, ţĥéñ šţáŕţ ĤéýĜṀ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM needs Git for Windows. Install it on this PC, then start HeyGM again.‬`;
+    }
+    return `HeyGM needs Git for Windows. Install it on this PC, then start HeyGM again.`;
+  }
+  function gitSetupOpens() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُفتح HeyGM الآن.`;
+      case "cs":
+        return `HeyGM se teď otevírá.`;
+      case "de":
+        return `HeyGM öffnet sich jetzt.`;
+      case "es":
+        return `HeyGM se abre ahora.`;
+      case "fr":
+        return `HeyGM s’ouvre maintenant.`;
+      case "ja":
+        return `HeyGM を開きます。`;
+      case "ko":
+        return `이제 HeyGM이 열려요.`;
+      case "pl":
+        return `HeyGM już się otwiera.`;
+      case "pt-BR":
+        return `O HeyGM abre agora.`;
+      case "ru":
+        return `HeyGM открывается.`;
+      case "vi":
+        return `HeyGM đang mở.`;
+      case "zh-Hans":
+        return `HeyGM 现在打开。`;
+      case "zh-Hant":
+        return `HeyGM 現在開啟。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öþéñš ñöŵ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM opens now.‬`;
+    }
+    return `HeyGM opens now.`;
+  }
+  function gitSetupReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Git جاهز`;
+      case "cs":
+        return `Git je připraven`;
+      case "de":
+        return `Git ist bereit`;
+      case "es":
+        return `Git está listo`;
+      case "fr":
+        return `Git est prêt`;
+      case "ja":
+        return `Git の準備ができました`;
+      case "ko":
+        return `Git 준비 완료`;
+      case "pl":
+        return `Git jest gotowy`;
+      case "pt-BR":
+        return `O Git está pronto`;
+      case "ru":
+        return `Git готов`;
+      case "vi":
+        return `Git đã sẵn sàng`;
+      case "zh-Hans":
+        return `Git 已就绪`;
+      case "zh-Hant":
+        return `Git 已就緒`;
+      case "en-XA":
+        return `[Ĝîţ îš ŕéáðý ~~~~]`;
+      case "ar-XB":
+        return `‮Git is ready‬`;
+    }
+    return `Git is ready`;
+  }
+  function gitSetupRunning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تثبيت Git`;
+      case "cs":
+        return `Instaluje se Git`;
+      case "de":
+        return `Git wird installiert`;
+      case "es":
+        return `Instalando Git`;
+      case "fr":
+        return `Installation de Git`;
+      case "ja":
+        return `Git をインストール中`;
+      case "ko":
+        return `Git 설치 중`;
+      case "pl":
+        return `Instalowanie Git`;
+      case "pt-BR":
+        return `Instalando o Git`;
+      case "ru":
+        return `Установка Git`;
+      case "vi":
+        return `Đang cài Git`;
+      case "zh-Hans":
+        return `正在安装 Git`;
+      case "zh-Hant":
+        return `正在安裝 Git`;
+      case "en-XA":
+        return `[Îñšţáļļîñĝ Ĝîţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Installing Git‬`;
+    }
+    return `Installing Git`;
+  }
+  function gitSetupTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج HeyGM إلى Git`;
+      case "cs":
+        return `HeyGM potřebuje Git`;
+      case "de":
+        return `HeyGM braucht Git`;
+      case "es":
+        return `HeyGM necesita Git`;
+      case "fr":
+        return `HeyGM a besoin de Git`;
+      case "ja":
+        return `HeyGM には Git が必要です`;
+      case "ko":
+        return `HeyGM에는 Git이 필요해요`;
+      case "pl":
+        return `HeyGM potrzebuje Git`;
+      case "pt-BR":
+        return `O HeyGM precisa do Git`;
+      case "ru":
+        return `HeyGM нужен Git`;
+      case "vi":
+        return `HeyGM cần Git`;
+      case "zh-Hans":
+        return `HeyGM 需要 Git`;
+      case "zh-Hant":
+        return `HeyGM 需要 Git`;
+      case "en-XA":
+        return `[ĤéýĜṀ ñééðš Ĝîţ ~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM needs Git‬`;
+    }
+    return `HeyGM needs Git`;
+  }
+  function gitSetupUnsafe() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملف الذي نُزّل غير صحيح`;
+      case "cs":
+        return `Stažený soubor nebyl správný`;
+      case "de":
+        return `Der Download war nicht richtig`;
+      case "es":
+        return `La descarga no era correcta`;
+      case "fr":
+        return `Le téléchargement n’était pas le bon`;
+      case "ja":
+        return `正しいファイルではありませんでした`;
+      case "ko":
+        return `올바른 파일이 아니었어요`;
+      case "pl":
+        return `Pobrany plik był niewłaściwy`;
+      case "pt-BR":
+        return `O download não estava certo`;
+      case "ru":
+        return `Загрузился не тот файл`;
+      case "vi":
+        return `Bản tải xuống không đúng`;
+      case "zh-Hans":
+        return `下载的文件不对`;
+      case "zh-Hant":
+        return `下載的檔案不對`;
+      case "en-XA":
+        return `[Ţĥé ðöŵñļöáð ŵáš ñöţ ŕîĝĥţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The download was not right‬`;
+    }
+    return `The download was not right`;
+  }
+  function gitSetupUnsafeWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يكن الملف الذي وقّعه صانعو Git، لذا لم يفتحه HeyGM. حاول مرة أخرى.`;
+      case "cs":
+        return `Nebyl to soubor podepsaný tvůrci Gitu, takže ho HeyGM neotevřel. Zkuste to znovu.`;
+      case "de":
+        return `Es war nicht die Datei, die die Macher von Git signiert haben. HeyGM hat sie deshalb nicht geöffnet. Versuche es noch einmal.`;
+      case "es":
+        return `No era el archivo que firmaron los creadores de Git, así que HeyGM no lo abrió. Inténtalo de nuevo.`;
+      case "fr":
+        return `Ce n’était pas le fichier signé par les créateurs de Git, donc HeyGM ne l’a pas ouvert. Réessayez.`;
+      case "ja":
+        return `Git の開発元が署名したファイルではなかったため、HeyGM は開きませんでした。もう一度お試しください。`;
+      case "ko":
+        return `Git을 만든 곳에서 서명한 파일이 아니어서 HeyGM이 열지 않았어요. 다시 시도하세요.`;
+      case "pl":
+        return `To nie był plik podpisany przez twórców Git, więc HeyGM go nie otworzył. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não era o arquivo que os criadores do Git assinaram, então o HeyGM não o abriu. Tente de novo.`;
+      case "ru":
+        return `Это не тот файл, который подписали создатели Git, поэтому HeyGM его не открыл. Попробуйте снова.`;
+      case "vi":
+        return `Đó không phải là tệp do nhà phát triển Git ký, nên HeyGM không mở. Hãy thử lại.`;
+      case "zh-Hans":
+        return `这不是 Git 制作者签名的文件，所以 HeyGM 没有打开它。请重试。`;
+      case "zh-Hant":
+        return `這不是 Git 製作者簽署的檔案，所以 HeyGM 沒有開啟它。請再試一次。`;
+      case "en-XA":
+        return `[Îţ ŵáš ñöţ ţĥé ƒîļé Ĝîţ'š ɱáķéŕš šîĝñéð, šö ĤéýĜṀ ðîð ñöţ öþéñ îţ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It was not the file Git's makers signed, so HeyGM did not open it. Try again.‬`;
+    }
+    return `It was not the file Git's makers signed, so HeyGM did not open it. Try again.`;
+  }
+  function gitSetupWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ Git بكل نسخة من لعبتك، لذا يمكنك الرجوع دائمًا.`;
+      case "cs":
+        return `Git uchovává každou verzi vaší hry, takže se můžete vždy vrátit.`;
+      case "de":
+        return `Git behält jede Version deines Spiels. So kannst du immer zurück.`;
+      case "es":
+        return `Git guarda cada versión de tu juego, así que siempre puedes volver atrás.`;
+      case "fr":
+        return `Git garde chaque version de votre jeu : vous pouvez toujours revenir en arrière.`;
+      case "ja":
+        return `Git はゲームのすべてのバージョンを残すので、いつでも戻せます。`;
+      case "ko":
+        return `Git은 게임의 모든 버전을 보관하므로 언제든 되돌아갈 수 있어요.`;
+      case "pl":
+        return `Git przechowuje każdą wersję twojej gry, więc zawsze możesz wrócić.`;
+      case "pt-BR":
+        return `O Git guarda cada versão do seu jogo, então você sempre pode voltar atrás.`;
+      case "ru":
+        return `Git хранит каждую версию вашей игры, поэтому всегда можно вернуться назад.`;
+      case "vi":
+        return `Git giữ mọi phiên bản trò chơi của bạn, nên bạn luôn có thể quay lại.`;
+      case "zh-Hans":
+        return `Git 会保留游戏的每个版本，所以你随时可以退回去。`;
+      case "zh-Hant":
+        return `Git 會保留遊戲的每個版本，所以你隨時可以退回去。`;
+      case "en-XA":
+        return `[Ĝîţ ķééþš éṽéŕý ṽéŕšîöñ öƒ ýöûŕ ĝáɱé, šö ýöû çáñ áļŵáýš ĝö ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Git keeps every version of your game, so you can always go back.‬`;
+    }
+    return `Git keeps every version of your game, so you can always go back.`;
   }
   function handoverQuit() {
     switch (currentLanguage()) {
@@ -342657,40 +343461,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Finished`;
   }
+  function shellGateAnotherAi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام ذكاء اصطناعي آخر`;
+      case "cs":
+        return `Použít jinou AI`;
+      case "de":
+        return `Andere KI nutzen`;
+      case "es":
+        return `Usar otra IA`;
+      case "fr":
+        return `Utiliser une autre IA`;
+      case "ja":
+        return `別の AI を使う`;
+      case "ko":
+        return `다른 AI 사용`;
+      case "pl":
+        return `Użyj innego AI`;
+      case "pt-BR":
+        return `Usar outra IA`;
+      case "ru":
+        return `Использовать другой ИИ`;
+      case "vi":
+        return `Dùng AI khác`;
+      case "zh-Hans":
+        return `使用其他 AI`;
+      case "zh-Hant":
+        return `使用其他 AI`;
+      case "en-XA":
+        return `[Ûšé áñöţĥéŕ ÅÎ ~~~~~]`;
+      case "ar-XB":
+        return `‮Use another AI‬`;
+    }
+    return `Use another AI`;
+  }
+  function shellGateAnotherComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام كمبيوتر آخر`;
+      case "cs":
+        return `Použít jiný počítač`;
+      case "de":
+        return `Anderen Computer nutzen`;
+      case "es":
+        return `Usar otro ordenador`;
+      case "fr":
+        return `Utiliser un autre ordinateur`;
+      case "ja":
+        return `別のコンピュータを使う`;
+      case "ko":
+        return `다른 컴퓨터 사용`;
+      case "pl":
+        return `Użyj innego komputera`;
+      case "pt-BR":
+        return `Usar outro computador`;
+      case "ru":
+        return `Использовать другой компьютер`;
+      case "vi":
+        return `Dùng máy tính khác`;
+      case "zh-Hans":
+        return `使用另一台电脑`;
+      case "zh-Hant":
+        return `使用另一台電腦`;
+      case "en-XA":
+        return `[Ûšé áñöţĥéŕ çöɱþûţéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use another computer‬`;
+    }
+    return `Use another computer`;
+  }
   function shellGateBack() {
     switch (currentLanguage()) {
       case "ar":
-        return `أين أسكن`;
+        return `رجوع`;
       case "cs":
-        return `Kde budu žít`;
+        return `Zpět`;
       case "de":
-        return `Wo ich wohne`;
+        return `Zurück`;
       case "es":
-        return `Dónde vivo`;
+        return `Atrás`;
       case "fr":
-        return `Où je vis`;
+        return `Retour`;
       case "ja":
-        return `私の住む場所`;
+        return `戻る`;
       case "ko":
-        return `제가 사는 곳`;
+        return `뒤로`;
       case "pl":
-        return `Gdzie mieszkam`;
+        return `Wstecz`;
       case "pt-BR":
-        return `Onde eu moro`;
+        return `Voltar`;
       case "ru":
-        return `Где я живу`;
+        return `Назад`;
       case "vi":
-        return `Nơi tôi hoạt động`;
+        return `Quay lại`;
       case "zh-Hans":
-        return `我住在哪里`;
+        return `返回`;
       case "zh-Hant":
-        return `我住在哪裡`;
+        return `返回`;
       case "en-XA":
-        return `[Ŵĥéŕé Î ļîṽé ~~~~]`;
+        return `[Ɓáçķ ~~]`;
       case "ar-XB":
-        return `‮Where I live‬`;
+        return `‮Back‬`;
     }
-    return `Where I live`;
+    return `Back`;
   }
   function shellGateChoiceAnother() {
     switch (currentLanguage()) {
@@ -342730,37 +343604,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellGateChoiceAnotherSub() {
     switch (currentLanguage()) {
       case "ar":
-        return `دعني أعمل على حاسوب آخر. وتتحكم بي من هنا.`;
+        return `تُعدّني هناك وتتحدث معي من هنا.`;
       case "cs":
-        return `Nechte mě běžet na jiném počítači. Ovládat mě budete odsud.`;
+        return `Nastavíte mě tam a mluvíte se mnou odsud.`;
       case "de":
-        return `Lass mich auf einem anderen Computer laufen. Du steuerst mich von hier aus.`;
+        return `Du richtest mich dort ein und sprichst von hier aus mit mir.`;
       case "es":
-        return `Déjame funcionar en otra computadora. Me controlas desde aquí.`;
+        return `Me instalas allí y hablas conmigo desde aquí.`;
       case "fr":
-        return `Laissez-moi tourner sur un autre ordinateur. Vous me contrôlez d’ici.`;
+        return `Vous m’installez là-bas et vous me parlez d’ici.`;
       case "ja":
-        return `別のコンピューターで私を動かしてください。操作はここから行います。`;
+        return `そちらに私をセットアップして、ここから話しかけます。`;
       case "ko":
-        return `다른 컴퓨터에서 저를 실행해 주세요. 조작은 여기서 합니다.`;
+        return `저를 그 컴퓨터에 설정하고 여기서 저와 이야기해요.`;
       case "pl":
-        return `Pozwól mi działać na innym komputerze. Sterujesz mną stąd.`;
+        return `Konfigurujesz mnie tam i rozmawiasz ze mną stąd.`;
       case "pt-BR":
-        return `Deixe-me rodar em outro computador. Você me controla daqui.`;
+        return `Você me configura lá e fala comigo daqui.`;
       case "ru":
-        return `Я буду работать на другом компьютере, а вы будете управлять мной отсюда.`;
+        return `Вы настраиваете меня там, а говорите со мной отсюда.`;
       case "vi":
-        return `Để tôi chạy trên máy tính khác. Bạn điều khiển tôi từ đây.`;
+        return `Bạn thiết lập tôi ở đó và nói chuyện với tôi từ đây.`;
       case "zh-Hans":
-        return `让我在另一台电脑上运行。你在这里控制我。`;
+        return `你在那台电脑上设置我，在这里和我说话。`;
       case "zh-Hant":
-        return `讓我在另一台電腦上執行。你在這裡控制我。`;
+        return `你在那台電腦上設定我，在這裡和我說話。`;
       case "en-XA":
-        return `[Ļéţ ɱé ŕûñ öñ áñöţĥéŕ çöɱþûţéŕ. Ýöû çöñţŕöļ ɱé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû šéţ ɱé ûþ ţĥéŕé, áñð ţáļķ ţö ɱé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Let me run on another computer. You control me from here.‬`;
+        return `‮You set me up there, and talk to me from here.‬`;
     }
-    return `Let me run on another computer. You control me from here.`;
+    return `You set me up there, and talk to me from here.`;
   }
   function shellGateChoiceHere() {
     switch (currentLanguage()) {
@@ -342800,107 +343674,142 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellGateChoiceHereSub() {
     switch (currentLanguage()) {
       case "ar":
-        return `سجّل الدخول إلى اشتراك هنا. أسكن وأعمل على هذا الحاسوب.`;
+        return `أعمل هنا مباشرة.`;
       case "cs":
-        return `Přihlaste se tady k předplatnému. Budu žít a pracovat na tomto počítači.`;
+        return `Pracuji přímo tady.`;
       case "de":
-        return `Melde dich hier bei einem Abo an. Ich wohne und arbeite auf diesem Computer.`;
+        return `Ich arbeite direkt hier.`;
       case "es":
-        return `Inicia sesión aquí en una suscripción. Vivo y trabajo en esta computadora.`;
+        return `Trabajo aquí mismo.`;
       case "fr":
-        return `Connectez-vous ici à un abonnement. Je vis et travaille sur cet ordinateur.`;
+        return `Je travaille ici même.`;
       case "ja":
-        return `ここでサブスクリプションにサインインします。私はこのコンピューターに住んで働きます。`;
+        return `私はここで働きます。`;
       case "ko":
-        return `여기서 구독에 로그인하세요. 저는 이 컴퓨터에서 지내며 일해요.`;
+        return `저는 바로 여기서 일해요.`;
       case "pl":
-        return `Zaloguj się tutaj do subskrypcji. Mieszkam i pracuję na tym komputerze.`;
+        return `Pracuję właśnie tutaj.`;
       case "pt-BR":
-        return `Entre em uma assinatura aqui. Eu moro e trabalho neste computador.`;
+        return `Eu trabalho aqui mesmo.`;
       case "ru":
-        return `Войдите в подписку здесь. Я буду жить и работать на этом компьютере.`;
+        return `Я работаю прямо здесь.`;
       case "vi":
-        return `Đăng nhập gói đăng ký tại đây. Tôi hoạt động và làm việc trên máy tính này.`;
+        return `Tôi làm việc ngay tại đây.`;
       case "zh-Hans":
-        return `在这里登录一个订阅。我在这台电脑上生活和工作。`;
+        return `我就在这里工作。`;
       case "zh-Hant":
-        return `在這裡登入一個訂閱。我在這台電腦上生活和工作。`;
+        return `我就在這裡工作。`;
       case "en-XA":
-        return `[Šîĝñ îñ ţö á šûƀšçŕîþţîöñ ĥéŕé. Î ļîṽé áñð ŵöŕķ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Î ŵöŕķ ŕîĝĥţ ĥéŕé. ~~~~~~]`;
       case "ar-XB":
-        return `‮Sign in to a subscription here. I live and work on this computer.‬`;
+        return `‮I work right here.‬`;
     }
-    return `Sign in to a subscription here. I live and work on this computer.`;
+    return `I work right here.`;
   }
   function shellGateChoiceRunning() {
     switch (currentLanguage()) {
       case "ar":
-        return `حاسوب يعمل عليه HeyGM بالفعل`;
+        return `أعمل بالفعل في مكان ما`;
       case "cs":
         return `Už někde běžím`;
       case "de":
-        return `Einer, der schon läuft`;
+        return `Ich laufe schon irgendwo`;
       case "es":
-        return `Una que ya funciona`;
+        return `Ya funciono en algún sitio`;
       case "fr":
-        return `Un qui tourne déjà`;
+        return `Je tourne déjà quelque part`;
       case "ja":
-        return `すでに動いているもの`;
+        return `もうどこかで動いている`;
       case "ko":
-        return `이미 실행 중인 컴퓨터`;
+        return `이미 어딘가에서 실행 중이에요`;
       case "pl":
-        return `Już działający`;
+        return `Już gdzieś działam`;
       case "pt-BR":
-        return `Um que já está rodando`;
+        return `Já estou rodando em algum lugar`;
       case "ru":
-        return `Уже запущенный`;
+        return `Я уже где-то работаю`;
       case "vi":
-        return `Máy đang chạy sẵn`;
+        return `Tôi đang chạy ở nơi khác`;
       case "zh-Hans":
-        return `一台已在运行的电脑`;
+        return `我已经在别处运行`;
       case "zh-Hant":
-        return `一台已在執行的電腦`;
+        return `我已經在別處執行`;
       case "en-XA":
-        return `[Öñé áļŕéáðý ŕûññîñĝ ~~~~~~~]`;
+        return `[Î áļŕéáðý ŕûñ šöɱéŵĥéŕé ~~~~~~~~]`;
       case "ar-XB":
-        return `‮One already running‬`;
+        return `‮I already run somewhere‬`;
     }
-    return `One already running`;
+    return `I already run somewhere`;
   }
   function shellGateChoiceRunningSub() {
     switch (currentLanguage()) {
       case "ar":
-        return `اتصل بي حيث أعمل بالفعل على حاسوب آخر، وتحكّم بي من هنا.`;
+        return `الصق رابطي للاتصال.`;
       case "cs":
-        return `Připojte se ke mně tam, kde už běžím na jiném počítači, a ovládejte mě odsud.`;
+        return `Vložte můj odkaz a připojte se.`;
       case "de":
-        return `Verbinde dich mit mir, wo ich schon auf einem anderen Computer laufe, und steuere mich von hier aus.`;
+        return `Füge meinen Link ein, um dich zu verbinden.`;
       case "es":
-        return `Conéctate conmigo donde ya funciono en otra computadora y contrólame desde aquí.`;
+        return `Pega mi enlace para conectarte.`;
       case "fr":
-        return `Connectez-vous à moi là où je tourne déjà sur un autre ordinateur, et pilotez-moi d’ici.`;
+        return `Collez mon lien pour vous connecter.`;
       case "ja":
-        return `すでに別のコンピューターで動いている私につなぎ、ここから操作します。`;
+        return `私のリンクを貼り付けて接続します。`;
       case "ko":
-        return `이미 다른 컴퓨터에서 실행 중인 저에게 연결하고, 여기서 저를 제어해요.`;
+        return `제 링크를 붙여넣어 연결하세요.`;
       case "pl":
-        return `Połącz się ze mną tam, gdzie już działam na innym komputerze, i steruj mną stąd.`;
+        return `Wklej mój link, aby się połączyć.`;
       case "pt-BR":
-        return `Conecte-se a mim onde eu já rodo em outro computador e me controle daqui.`;
+        return `Cole meu link para conectar.`;
       case "ru":
-        return `Подключитесь ко мне там, где я уже работаю на другом компьютере, и управляйте мной отсюда.`;
+        return `Вставьте мою ссылку, чтобы подключиться.`;
       case "vi":
-        return `Kết nối với tôi trên máy tính khác nơi tôi đang chạy, và điều khiển tôi từ đây.`;
+        return `Dán liên kết của tôi để kết nối.`;
       case "zh-Hans":
-        return `连接到已经在另一台电脑上运行的我，并在这里控制我。`;
+        return `粘贴我的链接来连接。`;
       case "zh-Hant":
-        return `連接到已經在另一台電腦上執行的我，並在這裡控制我。`;
+        return `貼上我的連結來連線。`;
       case "en-XA":
-        return `[Çöññéçţ ţö ɱé ŵĥéŕé Î áļŕéáðý ŕûñ öñ áñöţĥéŕ çöɱþûţéŕ, áñð çöñţŕöļ ɱé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þášţé ɱý ļîñķ ţö çöññéçţ. ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Connect to me where I already run on another computer, and control me from here.‬`;
+        return `‮Paste my link to connect.‬`;
     }
-    return `Connect to me where I already run on another computer, and control me from here.`;
+    return `Paste my link to connect.`;
+  }
+  function shellGateChooseAi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر الذكاء الاصطناعي`;
+      case "cs":
+        return `Vyberte svou AI`;
+      case "de":
+        return `Wähl deine KI`;
+      case "es":
+        return `Elige tu IA`;
+      case "fr":
+        return `Choisissez votre IA`;
+      case "ja":
+        return `AI を選ぶ`;
+      case "ko":
+        return `AI 선택`;
+      case "pl":
+        return `Wybierz swoje AI`;
+      case "pt-BR":
+        return `Escolha sua IA`;
+      case "ru":
+        return `Выберите свой ИИ`;
+      case "vi":
+        return `Chọn AI của bạn`;
+      case "zh-Hans":
+        return `选择你的 AI`;
+      case "zh-Hant":
+        return `選擇你的 AI`;
+      case "en-XA":
+        return `[Çĥööšé ýöûŕ ÅÎ ~~~~~]`;
+      case "ar-XB":
+        return `‮Choose your AI‬`;
+    }
+    return `Choose your AI`;
   }
   function shellGateCommandsHead() {
     switch (currentLanguage()) {
@@ -343149,6 +344058,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connecting ${name}`;
   }
+  function shellGateFoundClient(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وجدت ${client} على هذا الكمبيوتر. سجّل الدخول ويمكننا البدء.`;
+      case "cs":
+        return `Na tomto počítači je ${client}. Přihlaste se a můžeme začít.`;
+      case "de":
+        return `Ich habe ${client} auf diesem Computer gefunden. Melde dich an, dann können wir loslegen.`;
+      case "es":
+        return `Encontré ${client} en este ordenador. Inicia sesión y empezamos.`;
+      case "fr":
+        return `J’ai trouvé ${client} sur cet ordinateur. Connectez-vous et on peut commencer.`;
+      case "ja":
+        return `このコンピュータに ${client} が見つかりました。サインインすれば始められます。`;
+      case "ko":
+        return `이 컴퓨터에서 ${client} 앱을 찾았어요. 로그인하면 바로 시작할 수 있어요.`;
+      case "pl":
+        return `Na tym komputerze jest ${client}. Zaloguj się i możemy zaczynać.`;
+      case "pt-BR":
+        return `Encontrei o ${client} neste computador. Faça login e já podemos começar.`;
+      case "ru":
+        return `На этом компьютере есть ${client}. Войдите, и можно начинать.`;
+      case "vi":
+        return `Tôi tìm thấy ${client} trên máy tính này. Đăng nhập là chúng ta có thể bắt đầu.`;
+      case "zh-Hans":
+        return `我在这台电脑上找到了 ${client}。登录后就可以开始。`;
+      case "zh-Hant":
+        return `我在這台電腦上找到了 ${client}。登入後就可以開始。`;
+      case "en-XA":
+        return `[Î ƒöûñð ${client} öñ ţĥîš çöɱþûţéŕ. Šîĝñ îñ, áñð ŵé çáñ šţáŕţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I found ‬${client}‮ on this computer. Sign in, and we can start.‬`;
+    }
+    return `I found ${client} on this computer. Sign in, and we can start.`;
+  }
   function shellGateFreshCheckAction() {
     switch (currentLanguage()) {
       case "ar":
@@ -343391,107 +344336,178 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellGateHomeTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `مرحبًا بك في HeyGM`;
+        return `لنربط الذكاء الاصطناعي لديك`;
       case "cs":
-        return `Vítejte v HeyGM`;
+        return `Připojme vaši AI`;
       case "de":
-        return `Willkommen bei HeyGM`;
+        return `Verbinden wir deine KI`;
       case "es":
-        return `Te damos la bienvenida a HeyGM`;
+        return `Conectemos tu IA`;
       case "fr":
-        return `Bienvenue dans HeyGM`;
+        return `Connectons votre IA`;
       case "ja":
-        return `HeyGM へようこそ`;
+        return `AI を接続しましょう`;
       case "ko":
-        return `HeyGM에 온 걸 환영해요`;
+        return `AI를 연결해요`;
       case "pl":
-        return `Witaj w HeyGM`;
+        return `Połączmy twoje AI`;
       case "pt-BR":
-        return `Boas-vindas ao HeyGM`;
+        return `Vamos conectar sua IA`;
       case "ru":
-        return `Добро пожаловать в HeyGM`;
+        return `Подключим ваш ИИ`;
       case "vi":
-        return `Chào mừng đến với HeyGM`;
+        return `Hãy kết nối AI của bạn`;
       case "zh-Hans":
-        return `欢迎使用 HeyGM`;
+        return `来连接你的 AI 吧`;
       case "zh-Hant":
-        return `歡迎使用 HeyGM`;
+        return `來連接你的 AI 吧`;
       case "en-XA":
-        return `[Ŵéļçöɱé ţö ĤéýĜṀ ~~~~~~]`;
+        return `[Ļéţ'š çöññéçţ ýöûŕ ÅÎ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Welcome to HeyGM‬`;
+        return `‮Let's connect your AI‬`;
     }
-    return `Welcome to HeyGM`;
+    return `Let's connect your AI`;
+  }
+  function shellGateInstallAside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك فعل شيء آخر. سأخبرك عند الانتهاء.`;
+      case "cs":
+        return `Můžete dělat něco jiného. Dám vám vědět, až bude hotovo.`;
+      case "de":
+        return `Du kannst etwas anderes tun. Ich sage dir, wenn es fertig ist.`;
+      case "es":
+        return `Puedes hacer otra cosa. Te aviso cuando termine.`;
+      case "fr":
+        return `Vous pouvez faire autre chose. Je vous préviens quand c’est terminé.`;
+      case "ja":
+        return `ほかのことをしていて大丈夫です。終わったらお知らせします。`;
+      case "ko":
+        return `다른 일을 해도 돼요. 끝나면 알려 드릴게요.`;
+      case "pl":
+        return `Możesz zająć się czymś innym. Dam ci znać, gdy skończę.`;
+      case "pt-BR":
+        return `Você pode fazer outra coisa. Eu aviso quando terminar.`;
+      case "ru":
+        return `Можете заняться другим делом. Я сообщу, когда всё будет готово.`;
+      case "vi":
+        return `Bạn có thể làm việc khác. Tôi sẽ báo khi xong.`;
+      case "zh-Hans":
+        return `你可以先做别的事。完成后我会告诉你。`;
+      case "zh-Hant":
+        return `你可以先做別的事。完成後我會告訴你。`;
+      case "en-XA":
+        return `[Ýöû çáñ ðö šöɱéţĥîñĝ éļšé. Î ţéļļ ýöû ŵĥéñ îţ'š ðöñé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can do something else. I tell you when it's done.‬`;
+    }
+    return `You can do something else. I tell you when it's done.`;
   }
   function shellGateIntro() {
     switch (currentLanguage()) {
       case "ar":
-        return `أنا GM. سأساعدك في إدارة مساعديك.`;
+        return `يعمل HeyGM مع خطة الذكاء الاصطناعي التي تدفع ثمنها بالفعل.`;
       case "cs":
-        return `Jsem váš GM. Pomůžu vám řídit své pomocníky.`;
+        return `HeyGM funguje s plánem AI, který už platíte.`;
       case "de":
-        return `Ich bin dein GM. Ich helfe dir, deine Helfer zu führen.`;
+        return `HeyGM nutzt das KI-Abo, das du schon bezahlst.`;
       case "es":
-        return `Soy tu GM. Te ayudaré a dirigir al resto de los ayudantes.`;
+        return `HeyGM funciona con el plan de IA que ya pagas.`;
       case "fr":
-        return `Je suis votre GM. Je vous aide à diriger le reste des assistants.`;
+        return `HeyGM utilise l’abonnement IA que vous payez déjà.`;
       case "ja":
-        return `私はあなたのGMです。ほかのヘルパーのまとめ役をお手伝いします。`;
+        return `HeyGM は、すでにお支払い中の AI プランで動きます。`;
       case "ko":
-        return `저는 GM이에요. 나머지 도우미들을 관리하는 일을 도와드릴게요.`;
+        return `HeyGM은 이미 결제 중인 AI 요금제로 작동해요.`;
       case "pl":
-        return `Jestem twoim GM. Pomogę ci kierować pomocnikami.`;
+        return `HeyGM działa z planem AI, za który już płacisz.`;
       case "pt-BR":
-        return `Sou seu GM. Vou ajudar você a comandar o resto dos ajudantes.`;
+        return `O HeyGM funciona com o plano de IA que você já paga.`;
       case "ru":
-        return `Я ваш GM. Я помогу вам управлять помощниками.`;
+        return `HeyGM работает с планом ИИ, за который вы уже платите.`;
       case "vi":
-        return `Tôi là GM của bạn. Tôi sẽ giúp bạn điều phối các trợ thủ.`;
+        return `HeyGM dùng gói AI mà bạn đang trả tiền.`;
       case "zh-Hans":
-        return `我是你的 GM。我会帮你管理其余的助手。`;
+        return `HeyGM 使用你已经付费的 AI 套餐。`;
       case "zh-Hant":
-        return `我是你的 GM。我會幫你管理其他助手。`;
+        return `HeyGM 使用你已經付費的 AI 方案。`;
       case "en-XA":
-        return `[Î'ɱ ýöûŕ ĜṀ. Î'ļļ ĥéļþ ýöû ɱáñáĝé ýöûŕ ĥéļþéŕš. ~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ŵöŕķš ŵîţĥ ţĥé ÅÎ þļáñ ýöû áļŕéáðý þáý ƒöŕ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮I'm your GM. I'll help you manage your helpers.‬`;
+        return `‮HeyGM works with the AI plan you already pay for.‬`;
     }
-    return `I'm your GM. I'll help you manage your helpers.`;
+    return `HeyGM works with the AI plan you already pay for.`;
+  }
+  function shellGateLastStep(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطوة أخيرة: سجّل الدخول بحسابك على ${provider}.`;
+      case "cs":
+        return `Poslední krok: přihlaste se svým účtem ${provider}.`;
+      case "de":
+        return `Ein letzter Schritt: Melde dich mit deinem ${provider}-Konto an.`;
+      case "es":
+        return `Un último paso: inicia sesión con tu cuenta de ${provider}.`;
+      case "fr":
+        return `Une dernière étape : connectez-vous avec votre compte ${provider}.`;
+      case "ja":
+        return `最後のステップです。${provider} アカウントでサインインしてください。`;
+      case "ko":
+        return `마지막 단계예요. ${provider} 계정으로 로그인하세요.`;
+      case "pl":
+        return `Ostatni krok: zaloguj się na swoje konto ${provider}.`;
+      case "pt-BR":
+        return `Uma última etapa: faça login com sua conta do ${provider}.`;
+      case "ru":
+        return `Последний шаг: войдите в свой аккаунт ${provider}.`;
+      case "vi":
+        return `Bước cuối: đăng nhập bằng tài khoản ${provider} của bạn.`;
+      case "zh-Hans":
+        return `最后一步：用你的 ${provider} 账户登录。`;
+      case "zh-Hant":
+        return `最後一步：用你的 ${provider} 帳號登入。`;
+      case "en-XA":
+        return `[Öñé ļášţ šţéþ: šîĝñ îñ ŵîţĥ ýöûŕ ${provider} áççöûñţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One last step: sign in with your ‬${provider}‮ account.‬`;
+    }
+    return `One last step: sign in with your ${provider} account.`;
   }
   function shellGateMoveLater() {
     switch (currentLanguage()) {
       case "ar":
-        return `يمكنك نقلي إلى حاسوب آخر لاحقًا من الإعدادات ← الأجهزة.`;
+        return `اختر كمبيوتر يبقى قيد التشغيل. يمكنك نقلي لاحقًا.`;
       case "cs":
-        return `Později mě můžete přesunout na jiný počítač v Nastavení → Zařízení.`;
+        return `Vyberte počítač, který zůstává zapnutý. Později mě můžete přesunout.`;
       case "de":
-        return `Du kannst mich später unter Einstellungen → Geräte auf einen anderen Computer umziehen.`;
+        return `Wähl einen Computer, der eingeschaltet bleibt. Du kannst mich später umziehen.`;
       case "es":
-        return `Puedes mudarme a otra computadora más tarde, en Configuración → Dispositivos.`;
+        return `Elige un ordenador que siga encendido. Puedes moverme más tarde.`;
       case "fr":
-        return `Vous pourrez me déplacer sur un autre ordinateur plus tard, dans Réglages → Appareils.`;
+        return `Choisissez un ordinateur qui reste allumé. Vous pourrez me déplacer plus tard.`;
       case "ja":
-        return `あとで「設定 → デバイス」から別のコンピューターへ私を移せます。`;
+        return `電源を入れたままにするコンピュータを選んでください。あとで移せます。`;
       case "ko":
-        return `나중에 설정 → 기기에서 저를 다른 컴퓨터로 옮길 수 있어요.`;
+        return `계속 켜 두는 컴퓨터를 고르세요. 나중에 저를 옮길 수 있어요.`;
       case "pl":
-        return `Możesz później przenieść mnie na inny komputer w sekcji Ustawienia → Urządzenia.`;
+        return `Wybierz komputer, który pozostaje włączony. Możesz mnie później przenieść.`;
       case "pt-BR":
-        return `Você pode me mudar para outro computador depois, em Ajustes → Dispositivos.`;
+        return `Escolha um computador que fique ligado. Você pode me mudar depois.`;
       case "ru":
-        return `Позже вы сможете перенести меня на другой компьютер в разделе Настройки → Устройства.`;
+        return `Выберите компьютер, который остаётся включённым. Позже меня можно перенести.`;
       case "vi":
-        return `Bạn có thể chuyển tôi sang máy tính khác sau trong Cài đặt → Thiết bị.`;
+        return `Chọn một máy tính luôn bật. Bạn có thể chuyển tôi sau.`;
       case "zh-Hans":
-        return `以后可以在“设置 → 设备”中把我搬到另一台电脑。`;
+        return `选一台一直开着的电脑。以后可以把我搬走。`;
       case "zh-Hant":
-        return `之後可以在「設定 → 裝置」中把我搬到另一台電腦。`;
+        return `選一台一直開著的電腦。以後可以把我搬走。`;
       case "en-XA":
-        return `[Ýöû çáñ ɱöṽé ɱé ţö áñöţĥéŕ çöɱþûţéŕ ļáţéŕ, îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þîçķ á çöɱþûţéŕ ţĥáţ šţáýš öñ. Ýöû çáñ ɱöṽé ɱé ļáţéŕ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You can move me to another computer later, in Settings → Devices.‬`;
+        return `‮Pick a computer that stays on. You can move me later.‬`;
     }
-    return `You can move me to another computer later, in Settings → Devices.`;
+    return `Pick a computer that stays on. You can move me later.`;
   }
   function shellGateRecoveryTitle() {
     switch (currentLanguage()) {
@@ -343564,6 +344580,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connect one for your GM on ${computer}. It signs in from here.`;
   }
+  function shellGateSetUp(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعداد ${provider}`;
+      case "cs":
+        return `Nastavit ${provider}`;
+      case "de":
+        return `${provider} einrichten`;
+      case "es":
+        return `Configurar ${provider}`;
+      case "fr":
+        return `Configurer ${provider}`;
+      case "ja":
+        return `${provider} をセットアップ`;
+      case "ko":
+        return `${provider} 설정`;
+      case "pl":
+        return `Skonfiguruj ${provider}`;
+      case "pt-BR":
+        return `Configurar ${provider}`;
+      case "ru":
+        return `Настроить ${provider}`;
+      case "vi":
+        return `Thiết lập ${provider}`;
+      case "zh-Hans":
+        return `设置 ${provider}`;
+      case "zh-Hant":
+        return `設定 ${provider}`;
+      case "en-XA":
+        return `[Šéţ ûþ ${provider} ~~~]`;
+      case "ar-XB":
+        return `‮Set up ‬${provider}`;
+    }
+    return `Set up ${provider}`;
+  }
   function shellGateStaysOn() {
     switch (currentLanguage()) {
       case "ar":
@@ -343602,37 +344654,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellGateStillNeeds() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يزال GM يحتاج إلى حساب يستجيب: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenRouter بمفتاح API أو Amazon Bedrock بتسجيل دخول AWS.`;
+        return `ما زال GM لديك يحتاج إلى حساب ذكاء اصطناعي يمكنه الإجابة.`;
       case "cs":
-        return `Váš GM ještě potřebuje účet, který odpovídá: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter s klíčem API nebo Amazon Bedrock s vaším přihlášením do AWS.`;
+        return `Váš GM stále potřebuje účet AI, který umí odpovídat.`;
       case "de":
-        return `Dein GM braucht noch ein Konto, das antwortet: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter mit einem API-Schlüssel oder Amazon Bedrock mit deiner AWS-Anmeldung.`;
+        return `Dein GM braucht noch ein KI-Konto, das antworten kann.`;
       case "es":
-        return `Tu GM todavía necesita una cuenta que responda: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter con una clave de API o Amazon Bedrock con tu inicio de sesión de AWS.`;
+        return `Tu GM aún necesita una cuenta de IA que pueda responder.`;
       case "fr":
-        return `Votre GM a encore besoin d’un compte qui répond : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter avec une clé API, ou Amazon Bedrock avec votre connexion AWS.`;
+        return `Votre GM a encore besoin d’un compte IA qui peut répondre.`;
       case "ja":
-        return `GMには、応答するアカウントがまだ必要です。Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、API キーを使う OpenRouter、または AWS でサインインする Amazon Bedrock を接続してください。`;
+        return `GM には、答えられる AI アカウントがまだ必要です。`;
       case "ko":
-        return `GM에게 아직 응답하는 계정이 필요해요. Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, API 키를 사용하는 OpenRouter 또는 AWS로 로그인하는 Amazon Bedrock을 연결하세요.`;
+        return `GM에게는 답할 수 있는 AI 계정이 아직 필요해요.`;
       case "pl":
-        return `Twój GM nadal potrzebuje konta, które odpowiada: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter z kluczem API lub Amazon Bedrock z twoim logowaniem AWS.`;
+        return `Twój GM wciąż potrzebuje konta AI, które może odpowiadać.`;
       case "pt-BR":
-        return `Seu GM ainda precisa de uma conta que responda: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter com uma chave de API ou Amazon Bedrock com seu login da AWS.`;
+        return `Seu GM ainda precisa de uma conta de IA que possa responder.`;
       case "ru":
-        return `Вашему GM всё ещё нужен аккаунт, который отвечает: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter с ключом API или Amazon Bedrock с вашим входом в AWS.`;
+        return `Вашему GM всё ещё нужен аккаунт ИИ, который может отвечать.`;
       case "vi":
-        return `GM của bạn vẫn cần một tài khoản có thể trả lời: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter kèm khóa API, hoặc Amazon Bedrock với đăng nhập AWS của bạn.`;
+        return `GM của bạn vẫn cần một tài khoản AI có thể trả lời.`;
       case "zh-Hans":
-        return `你的 GM 还需要一个能应答的账号：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 密钥的 OpenRouter，或使用 AWS 登录的 Amazon Bedrock。`;
+        return `你的 GM 还需要一个能回答的 AI 账户。`;
       case "zh-Hant":
-        return `你的 GM 還需要一個能回應的帳號：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 金鑰的 OpenRouter，或使用 AWS 登入的 Amazon Bedrock。`;
+        return `你的 GM 還需要一個能回答的 AI 帳號。`;
       case "en-XA":
-        return `[Ýöûŕ ĜṀ šţîļļ ñééðš áñ áççöûñţ ţĥáţ áñšŵéŕš: Çöðéẋ, Ĝŕöķ, Çļáûðé, Ķîɱî Çöðé, Çöþîļöţ, ÖþéñÇöðé Ĝö, ÖþéñŔöûţéŕ ŵîţĥ áñ ÅÞÎ ķéý, öŕ Åɱážöñ Ɓéðŕöçķ ŵîţĥ ýöûŕ ÅŴŠ šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ šţîļļ ñééðš áñ ÅÎ áççöûñţ ţĥáţ çáñ áñšŵéŕ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your GM still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.‬`;
+        return `‮Your GM still needs an AI account that can answer.‬`;
     }
-    return `Your GM still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.`;
+    return `Your GM still needs an AI account that can answer.`;
   }
   function shellGateTitle() {
     switch (currentLanguage()) {
@@ -343672,37 +344724,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellGateWhere() {
     switch (currentLanguage()) {
       case "ar":
-        return `أين أسكن؟ اختر حاسوبًا يبقى قيد التشغيل قدر الإمكان.`;
+        return `أين يجب أن أعيش؟`;
       case "cs":
-        return `Kde mám žít? Vyberte počítač, který je co nejvíc zapnutý.`;
+        return `Kde mám bydlet?`;
       case "de":
-        return `Wo soll ich wohnen? Wähl einen Computer, der möglichst immer eingeschaltet bleibt.`;
+        return `Wo soll ich wohnen?`;
       case "es":
-        return `¿Dónde debo vivir? Elige una computadora que esté encendida el mayor tiempo posible.`;
+        return `¿Dónde debo vivir?`;
       case "fr":
-        return `Où dois-je vivre ? Choisissez un ordinateur qui reste allumé le plus possible.`;
+        return `Où dois-je habiter ?`;
       case "ja":
-        return `私はどこに住めばよいですか？できるだけ電源が入ったままのコンピューターを選んでください。`;
+        return `私はどこに住みますか？`;
       case "ko":
-        return `제가 어디에 살면 될까요? 되도록 계속 켜져 있는 컴퓨터를 고르세요.`;
+        return `저는 어디에서 살까요?`;
       case "pl":
-        return `Gdzie mam mieszkać? Wybierz komputer, który jest włączony możliwie jak najdłużej.`;
+        return `Gdzie mam mieszkać?`;
       case "pt-BR":
-        return `Onde devo morar? Escolha um computador que fique ligado o máximo possível.`;
+        return `Onde devo morar?`;
       case "ru":
-        return `Где мне жить? Выберите компьютер, который включён как можно дольше.`;
+        return `Где мне жить?`;
       case "vi":
-        return `Tôi nên hoạt động ở đâu? Hãy chọn máy tính luôn bật càng nhiều càng tốt.`;
+        return `Tôi nên sống ở đâu?`;
       case "zh-Hans":
-        return `我应该住在哪里？请选一台尽量保持开机的电脑。`;
+        return `我该住在哪里？`;
       case "zh-Hant":
-        return `我應該住在哪裡？請選一台盡量保持開機的電腦。`;
+        return `我該住在哪裡？`;
       case "en-XA":
-        return `[Ŵĥéŕé šĥöûļð Î ļîṽé? Þîçķ á çöɱþûţéŕ ţĥáţ šţáýš öñ áš ɱûçĥ áš þöššîƀļé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéŕé šĥöûļð Î ļîṽé? ~~~~~~~]`;
       case "ar-XB":
-        return `‮Where should I live? Pick a computer that stays on as much as possible.‬`;
+        return `‮Where should I live?‬`;
     }
-    return `Where should I live? Pick a computer that stays on as much as possible.`;
+    return `Where should I live?`;
   }
   function shellKeyReminderHint() {
     switch (currentLanguage()) {
@@ -346364,6 +347416,252 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update available: ${version2}`;
   }
+  function shellUpdateBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى الاستوديو`;
+      case "cs":
+        return `Zpět do mého studia`;
+      case "de":
+        return `Zurück zu meinem Studio`;
+      case "es":
+        return `Volver a mi estudio`;
+      case "fr":
+        return `Retour à mon studio`;
+      case "ja":
+        return `スタジオに戻る`;
+      case "ko":
+        return `내 스튜디오로 돌아가기`;
+      case "pl":
+        return `Wróć do mojego studia`;
+      case "pt-BR":
+        return `Voltar ao meu estúdio`;
+      case "ru":
+        return `Назад в мою студию`;
+      case "vi":
+        return `Quay lại studio của tôi`;
+      case "zh-Hans":
+        return `回到我的工作室`;
+      case "zh-Hant":
+        return `回到我的工作室`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ɱý šţûðîö ~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to my studio‬`;
+    }
+    return `Back to my studio`;
+  }
+  function shellUpdateChipNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصدار جديد`;
+      case "cs":
+        return `Nová verze`;
+      case "de":
+        return `Neue Version`;
+      case "es":
+        return `Nueva versión`;
+      case "fr":
+        return `Nouvelle version`;
+      case "ja":
+        return `新しいバージョン`;
+      case "ko":
+        return `새 버전`;
+      case "pl":
+        return `Nowa wersja`;
+      case "pt-BR":
+        return `Nova versão`;
+      case "ru":
+        return `Новая версия`;
+      case "vi":
+        return `Phiên bản mới`;
+      case "zh-Hans":
+        return `新版本`;
+      case "zh-Hant":
+        return `新版本`;
+      case "en-XA":
+        return `[Ñéŵ ṽéŕšîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮New version‬`;
+    }
+    return `New version`;
+  }
+  function shellUpdateChipPercent(input2) {
+    const percent = input2.percent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ التحديث، ${percent}%`;
+      case "cs":
+        return `Aktualizace, ${percent} %`;
+      case "de":
+        return `Update läuft, ${percent} %`;
+      case "es":
+        return `Actualizando, ${percent} %`;
+      case "fr":
+        return `Mise à jour, ${percent} %`;
+      case "ja":
+        return `アップデート中、${percent}%`;
+      case "ko":
+        return `업데이트 중, ${percent}%`;
+      case "pl":
+        return `Aktualizowanie, ${percent}%`;
+      case "pt-BR":
+        return `Atualizando, ${percent}%`;
+      case "ru":
+        return `Обновление, ${percent}%`;
+      case "vi":
+        return `Đang cập nhật, ${percent}%`;
+      case "zh-Hans":
+        return `正在更新，${percent}%`;
+      case "zh-Hant":
+        return `正在更新，${percent}%`;
+      case "en-XA":
+        return `[Ûþðáţîñĝ, ${percent}% ~~~~]`;
+      case "ar-XB":
+        return `‮Updating, ‬${percent}‮%‬`;
+    }
+    return `Updating, ${percent}%`;
+  }
+  function shellUpdateChipReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعد التشغيل للتحديث`;
+      case "cs":
+        return `Restartovat a aktualizovat`;
+      case "de":
+        return `Für Update neu starten`;
+      case "es":
+        return `Reiniciar para actualizar`;
+      case "fr":
+        return `Redémarrer pour mettre à jour`;
+      case "ja":
+        return `再起動してアップデート`;
+      case "ko":
+        return `다시 시작해 업데이트`;
+      case "pl":
+        return `Uruchom ponownie, aby zaktualizować`;
+      case "pt-BR":
+        return `Reiniciar para atualizar`;
+      case "ru":
+        return `Перезапустить для обновления`;
+      case "vi":
+        return `Khởi động lại để cập nhật`;
+      case "zh-Hans":
+        return `重启以更新`;
+      case "zh-Hant":
+        return `重新啟動以更新`;
+      case "en-XA":
+        return `[Ŕéšţáŕţ ţö ûþðáţé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart to update‬`;
+    }
+    return `Restart to update`;
+  }
+  function shellUpdateChipRunning() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ التحديث`;
+      case "cs":
+        return `Aktualizuje se`;
+      case "de":
+        return `Update läuft`;
+      case "es":
+        return `Actualizando`;
+      case "fr":
+        return `Mise à jour en cours`;
+      case "ja":
+        return `アップデート中`;
+      case "ko":
+        return `업데이트 중`;
+      case "pl":
+        return `Aktualizowanie`;
+      case "pt-BR":
+        return `Atualizando`;
+      case "ru":
+        return `Обновление`;
+      case "vi":
+        return `Đang cập nhật`;
+      case "zh-Hans":
+        return `正在更新`;
+      case "zh-Hant":
+        return `正在更新`;
+      case "en-XA":
+        return `[Ûþðáţîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Updating‬`;
+    }
+    return `Updating`;
+  }
+  function shellUpdateChipStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقّف التحديث`;
+      case "cs":
+        return `Aktualizace zastavena`;
+      case "de":
+        return `Update gestoppt`;
+      case "es":
+        return `Actualización detenida`;
+      case "fr":
+        return `Mise à jour arrêtée`;
+      case "ja":
+        return `アップデート停止`;
+      case "ko":
+        return `업데이트 멈춤`;
+      case "pl":
+        return `Aktualizacja zatrzymana`;
+      case "pt-BR":
+        return `Atualização parada`;
+      case "ru":
+        return `Обновление остановлено`;
+      case "vi":
+        return `Cập nhật đã dừng`;
+      case "zh-Hans":
+        return `更新已停止`;
+      case "zh-Hant":
+        return `更新已停止`;
+      case "en-XA":
+        return `[Ûþðáţé šţöþþéð ~~~~~]`;
+      case "ar-XB":
+        return `‮Update stopped‬`;
+    }
+    return `Update stopped`;
+  }
+  function shellUpdateGettingLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `واصل العمل. يحفظ HeyGM العمل قبل أن يُغلق.`;
+      case "cs":
+        return `Pracujte dál. HeyGM práci uloží, než se zavře.`;
+      case "de":
+        return `Arbeite weiter. HeyGM speichert die Arbeit, bevor es sich schließt.`;
+      case "es":
+        return `Sigue trabajando. HeyGM guarda el trabajo antes de cerrarse.`;
+      case "fr":
+        return `Continuez à travailler. HeyGM enregistre le travail avant de se fermer.`;
+      case "ja":
+        return `そのまま作業を続けられます。HeyGM は閉じる前に作業を保存します。`;
+      case "ko":
+        return `계속 일하세요. HeyGM은 닫히기 전에 작업을 저장해요.`;
+      case "pl":
+        return `Pracuj dalej. HeyGM zapisze pracę, zanim się zamknie.`;
+      case "pt-BR":
+        return `Continue trabalhando. O HeyGM salva o trabalho antes de fechar.`;
+      case "ru":
+        return `Продолжайте работать. HeyGM сохранит работу перед закрытием.`;
+      case "vi":
+        return `Cứ làm việc tiếp. HeyGM lưu công việc trước khi đóng.`;
+      case "zh-Hans":
+        return `继续工作吧。HeyGM 关闭前会保存工作。`;
+      case "zh-Hant":
+        return `繼續工作吧。HeyGM 關閉前會儲存工作。`;
+      case "en-XA":
+        return `[Ķééþ ŵöŕķîñĝ. ĤéýĜṀ šáṽéš ţĥé ŵöŕķ ƀéƒöŕé îţ çļöšéš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep working. HeyGM saves the work before it closes.‬`;
+    }
+    return `Keep working. HeyGM saves the work before it closes.`;
+  }
   function shellUpdateInstall() {
     switch (currentLanguage()) {
       case "ar":
@@ -346435,6 +347733,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You have ${version2}`;
   }
+  function shellUpdateLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك مواصلة العمل أثناء التنزيل. ثم يحفظ HeyGM العمل ويُغلق ويُفتح من جديد تلقائيًا.`;
+      case "cs":
+        return `Během stahování můžete pracovat dál. Pak HeyGM uloží práci, zavře se a sám se znovu otevře.`;
+      case "de":
+        return `Du kannst weiterarbeiten, während es lädt. Dann speichert HeyGM die Arbeit, schließt sich und öffnet sich von selbst wieder.`;
+      case "es":
+        return `Puedes seguir trabajando mientras se descarga. Después, HeyGM guarda el trabajo, se cierra y se vuelve a abrir solo.`;
+      case "fr":
+        return `Vous pouvez continuer à travailler pendant le téléchargement. Ensuite, HeyGM enregistre le travail, se ferme et se rouvre tout seul.`;
+      case "ja":
+        return `ダウンロード中も作業を続けられます。そのあと HeyGM は作業を保存して閉じ、自動でまた開きます。`;
+      case "ko":
+        return `다운로드하는 동안 계속 일할 수 있어요. 그다음 HeyGM이 작업을 저장하고 닫힌 뒤 스스로 다시 열려요.`;
+      case "pl":
+        return `Możesz pracować podczas pobierania. Potem HeyGM zapisze pracę, zamknie się i sam otworzy się ponownie.`;
+      case "pt-BR":
+        return `Você pode continuar trabalhando enquanto baixa. Depois, o HeyGM salva o trabalho, fecha e abre de novo sozinho.`;
+      case "ru":
+        return `Во время загрузки можно работать. Затем HeyGM сохранит работу, закроется и сам откроется снова.`;
+      case "vi":
+        return `Bạn có thể làm việc tiếp trong khi tải xuống. Sau đó HeyGM lưu công việc, đóng rồi tự mở lại.`;
+      case "zh-Hans":
+        return `下载时你可以继续工作。然后 HeyGM 会保存工作、关闭，并自动重新打开。`;
+      case "zh-Hant":
+        return `下載時你可以繼續工作。然後 HeyGM 會儲存工作、關閉，並自動重新開啟。`;
+      case "en-XA":
+        return `[Ýöû çáñ ķééþ ŵöŕķîñĝ ŵĥîļé îţ ðöŵñļöáðš. Ţĥéñ ĤéýĜṀ šáṽéš ţĥé ŵöŕķ, çļöšéš, áñð öþéñš áĝáîñ ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can keep working while it downloads. Then HeyGM saves the work, closes, and opens again by itself.‬`;
+    }
+    return `You can keep working while it downloads. Then HeyGM saves the work, closes, and opens again by itself.`;
+  }
+  function shellUpdateNotNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاحقًا`;
+      case "cs":
+        return `Později`;
+      case "de":
+        return `Später`;
+      case "es":
+        return `Más tarde`;
+      case "fr":
+        return `Plus tard`;
+      case "ja":
+        return `あとで`;
+      case "ko":
+        return `나중에`;
+      case "pl":
+        return `Później`;
+      case "pt-BR":
+        return `Depois`;
+      case "ru":
+        return `Позже`;
+      case "vi":
+        return `Để sau`;
+      case "zh-Hans":
+        return `稍后`;
+      case "zh-Hant":
+        return `稍後`;
+      case "en-XA":
+        return `[Ļáţéŕ ~~]`;
+      case "ar-XB":
+        return `‮Later‬`;
+    }
+    return `Later`;
+  }
   function shellUpdateSource(input2) {
     const branch = input2.branch;
     switch (currentLanguage()) {
@@ -346505,6 +347873,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Stable updates‬`;
     }
     return `Stable updates`;
+  }
+  function shellUpdateTitleGetting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تنزيل HeyGM الجديد`;
+      case "cs":
+        return `Stahuje se nové HeyGM`;
+      case "de":
+        return `Das neue HeyGM wird geladen`;
+      case "es":
+        return `Descargando el nuevo HeyGM`;
+      case "fr":
+        return `Téléchargement du nouveau HeyGM`;
+      case "ja":
+        return `新しい HeyGM をダウンロード中`;
+      case "ko":
+        return `새 HeyGM 다운로드 중`;
+      case "pl":
+        return `Pobieranie nowego HeyGM`;
+      case "pt-BR":
+        return `Baixando o novo HeyGM`;
+      case "ru":
+        return `Загружается новый HeyGM`;
+      case "vi":
+        return `Đang tải HeyGM mới`;
+      case "zh-Hans":
+        return `正在下载新的 HeyGM`;
+      case "zh-Hant":
+        return `正在下載新的 HeyGM`;
+      case "en-XA":
+        return `[Ĝéţţîñĝ ţĥé ñéŵ ĤéýĜṀ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Getting the new HeyGM‬`;
+    }
+    return `Getting the new HeyGM`;
+  }
+  function shellUpdateTitleInstalling() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تثبيت HeyGM الجديد`;
+      case "cs":
+        return `Instaluje se nové HeyGM`;
+      case "de":
+        return `Das neue HeyGM wird installiert`;
+      case "es":
+        return `Instalando el nuevo HeyGM`;
+      case "fr":
+        return `Installation du nouveau HeyGM`;
+      case "ja":
+        return `新しい HeyGM をインストール中`;
+      case "ko":
+        return `새 HeyGM 설치 중`;
+      case "pl":
+        return `Instalowanie nowego HeyGM`;
+      case "pt-BR":
+        return `Instalando o novo HeyGM`;
+      case "ru":
+        return `Устанавливается новый HeyGM`;
+      case "vi":
+        return `Đang cài HeyGM mới`;
+      case "zh-Hans":
+        return `正在安装新的 HeyGM`;
+      case "zh-Hant":
+        return `正在安裝新的 HeyGM`;
+      case "en-XA":
+        return `[Îñšţáļļîñĝ ţĥé ñéŵ ĤéýĜṀ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Installing the new HeyGM‬`;
+    }
+    return `Installing the new HeyGM`;
+  }
+  function shellUpdateTitleNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصل HeyGM الجديد`;
+      case "cs":
+        return `Je tu nové HeyGM`;
+      case "de":
+        return `Ein neues HeyGM ist da`;
+      case "es":
+        return `Hay un nuevo HeyGM`;
+      case "fr":
+        return `Un nouveau HeyGM est là`;
+      case "ja":
+        return `新しい HeyGM が届きました`;
+      case "ko":
+        return `새 HeyGM이 나왔어요`;
+      case "pl":
+        return `Jest nowy HeyGM`;
+      case "pt-BR":
+        return `Um novo HeyGM chegou`;
+      case "ru":
+        return `Вышел новый HeyGM`;
+      case "vi":
+        return `Đã có HeyGM mới`;
+      case "zh-Hans":
+        return `新的 HeyGM 来了`;
+      case "zh-Hant":
+        return `新的 HeyGM 來了`;
+      case "en-XA":
+        return `[Å ñéŵ ĤéýĜṀ îš ĥéŕé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A new HeyGM is here‬`;
+    }
+    return `A new HeyGM is here`;
+  }
+  function shellUpdateTitleReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاهز لإعادة التشغيل`;
+      case "cs":
+        return `Připraveno k restartu`;
+      case "de":
+        return `Bereit zum Neustart`;
+      case "es":
+        return `Listo para reiniciar`;
+      case "fr":
+        return `Prêt à redémarrer`;
+      case "ja":
+        return `再起動の準備ができました`;
+      case "ko":
+        return `다시 시작할 준비 완료`;
+      case "pl":
+        return `Gotowe do ponownego uruchomienia`;
+      case "pt-BR":
+        return `Pronto para reiniciar`;
+      case "ru":
+        return `Можно перезапускать`;
+      case "vi":
+        return `Sẵn sàng khởi động lại`;
+      case "zh-Hans":
+        return `可以重启了`;
+      case "zh-Hant":
+        return `可以重新啟動了`;
+      case "en-XA":
+        return `[Ŕéáðý ţö ŕéšţáŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Ready to restart‬`;
+    }
+    return `Ready to restart`;
+  }
+  function shellUpdateTitleStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقّف التحديث`;
+      case "cs":
+        return `Aktualizace se zastavila`;
+      case "de":
+        return `Das Update wurde gestoppt`;
+      case "es":
+        return `La actualización se detuvo`;
+      case "fr":
+        return `La mise à jour s’est arrêtée`;
+      case "ja":
+        return `アップデートが止まりました`;
+      case "ko":
+        return `업데이트가 멈췄어요`;
+      case "pl":
+        return `Aktualizacja się zatrzymała`;
+      case "pt-BR":
+        return `A atualização parou`;
+      case "ru":
+        return `Обновление остановилось`;
+      case "vi":
+        return `Quá trình cập nhật đã dừng`;
+      case "zh-Hans":
+        return `更新已停止`;
+      case "zh-Hant":
+        return `更新已停止`;
+      case "en-XA":
+        return `[Ţĥé ûþðáţé šţöþþéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮The update stopped‬`;
+    }
+    return `The update stopped`;
   }
   function shellVisualBackToCursor() {
     switch (currentLanguage()) {
@@ -382575,6 +384118,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `My ${year}`;
   }
   const MESSAGES = {
+    accountsAddAi,
     accountsAntigravityBusy,
     accountsAntigravityEnded,
     accountsAntigravityInstallFirst,
@@ -382963,6 +384507,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsInstallCodex,
     accountsInstallFailed,
     accountsInstalling,
+    accountsListAnother,
+    accountsListInstalls,
+    accountsListTitle,
     accountsLocalNetworkOn,
     accountsMacPromptFailed,
     accountsOpenScreenSharing,
@@ -382993,12 +384540,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSetupDownloading,
     accountsSetupFailed,
     accountsSetupFailedDownload,
-    accountsSetupFailedTime,
+    accountsSetupInstalled,
     accountsSetupInstalling,
+    accountsSetupNoticeReady,
     accountsSetupReady,
-    accountsSetupReadyClaude,
-    accountsSetupWorking,
+    accountsSetupSignIn,
+    accountsSetupStopped,
+    accountsSetupStoppedDownload,
+    accountsSetupStoppedTime,
+    accountsSetupTitle,
     accountsSignInNoAnswer,
+    accountsSignInTo,
     accountsStopCommand,
     accountsUseSavedResetsSignInFirst,
     activityMadeAPicture,
@@ -384479,6 +386031,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesHomeUnreachableWay,
     devicesHomeWaitsLogin,
     devicesJoinAddressChip,
+    devicesJoinAddressChipSub,
     devicesJoinAddressSub,
     devicesJoinCancel,
     devicesJoinConfirmStays,
@@ -385592,6 +387145,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameWorkWhy,
     gameWorkYou,
     gameYouPublish,
+    gitSetupAside,
+    gitSetupClose,
+    gitSetupFailed,
+    gitSetupFailedDownload,
+    gitSetupInstall,
+    gitSetupNeedsPc,
+    gitSetupOpens,
+    gitSetupReady,
+    gitSetupRunning,
+    gitSetupTitle,
+    gitSetupUnsafe,
+    gitSetupUnsafeWhy,
+    gitSetupWhy,
     handoverQuit,
     handoverRunBothFolders,
     handoverRunBusy,
@@ -391373,6 +392939,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellFinishedClear,
     shellFinishedEmpty,
     shellFinishedTitle,
+    shellGateAnotherAi,
+    shellGateAnotherComputer,
     shellGateBack,
     shellGateChoiceAnother,
     shellGateChoiceAnotherSub,
@@ -391380,6 +392948,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellGateChoiceHereSub,
     shellGateChoiceRunning,
     shellGateChoiceRunningSub,
+    shellGateChooseAi,
     shellGateCommandsHead,
     shellGateCommandsInstall,
     shellGateCommandsLink,
@@ -391387,15 +392956,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellGateCommandsPaste,
     shellGateCommandsStart,
     shellGateConnecting,
+    shellGateFoundClient,
     shellGateFreshCheckAction,
     shellGateFreshCheckLine,
     shellGateFreshCheckPending,
     shellGateFreshCheckTitle,
     shellGateHomeTitle,
+    shellGateInstallAside,
     shellGateIntro,
+    shellGateLastStep,
     shellGateMoveLater,
     shellGateRecoveryTitle,
     shellGateRunLine,
+    shellGateSetUp,
     shellGateStaysOn,
     shellGateStillNeeds,
     shellGateTitle,
@@ -391470,10 +393043,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellTranscribeGraphicsMemory,
     shellUpdateAlpha,
     shellUpdateAvailable,
+    shellUpdateBack,
+    shellUpdateChipNew,
+    shellUpdateChipPercent,
+    shellUpdateChipReady,
+    shellUpdateChipRunning,
+    shellUpdateChipStopped,
+    shellUpdateGettingLead,
     shellUpdateInstall,
     shellUpdateInstalled,
+    shellUpdateLead,
+    shellUpdateNotNow,
     shellUpdateSource,
     shellUpdateStable,
+    shellUpdateTitleGetting,
+    shellUpdateTitleInstalling,
+    shellUpdateTitleNew,
+    shellUpdateTitleReady,
+    shellUpdateTitleStopped,
     shellVisualBackToCursor,
     shellVisualEnds,
     shellVisualLabel,
@@ -392398,6 +393985,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     wrappedTitleYear
   };
   const MESSAGE_FILLS = {
+    "accountsAddAi": [],
     "accountsAntigravityBusy": [],
     "accountsAntigravityEnded": [],
     "accountsAntigravityInstallFirst": [],
@@ -392786,6 +394374,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsInstallCodex": [],
     "accountsInstallFailed": [],
     "accountsInstalling": [],
+    "accountsListAnother": [],
+    "accountsListInstalls": ["client"],
+    "accountsListTitle": [],
     "accountsLocalNetworkOn": ["computer"],
     "accountsMacPromptFailed": ["computer"],
     "accountsOpenScreenSharing": [],
@@ -392813,15 +394404,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
-    "accountsSetupDownloading": ["client"],
+    "accountsSetupDownloading": [],
     "accountsSetupFailed": ["client"],
     "accountsSetupFailedDownload": ["client"],
-    "accountsSetupFailedTime": ["client"],
-    "accountsSetupInstalling": ["client"],
+    "accountsSetupInstalled": [],
+    "accountsSetupInstalling": [],
+    "accountsSetupNoticeReady": ["client"],
     "accountsSetupReady": ["client"],
-    "accountsSetupReadyClaude": ["client"],
-    "accountsSetupWorking": ["client"],
+    "accountsSetupSignIn": [],
+    "accountsSetupStopped": [],
+    "accountsSetupStoppedDownload": [],
+    "accountsSetupStoppedTime": [],
+    "accountsSetupTitle": ["client"],
     "accountsSignInNoAnswer": ["name"],
+    "accountsSignInTo": ["provider"],
     "accountsStopCommand": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
     "activityMadeAPicture": [],
@@ -394302,6 +395898,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesHomeUnreachableWay": [],
     "devicesHomeWaitsLogin": ["computer"],
     "devicesJoinAddressChip": [],
+    "devicesJoinAddressChipSub": [],
     "devicesJoinAddressSub": ["mustBeOn"],
     "devicesJoinCancel": [],
     "devicesJoinConfirmStays": ["address"],
@@ -395415,6 +397012,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameWorkWhy": [],
     "gameWorkYou": [],
     "gameYouPublish": [],
+    "gitSetupAside": [],
+    "gitSetupClose": [],
+    "gitSetupFailed": [],
+    "gitSetupFailedDownload": [],
+    "gitSetupInstall": [],
+    "gitSetupNeedsPc": [],
+    "gitSetupOpens": [],
+    "gitSetupReady": [],
+    "gitSetupRunning": [],
+    "gitSetupTitle": [],
+    "gitSetupUnsafe": [],
+    "gitSetupUnsafeWhy": [],
+    "gitSetupWhy": [],
     "handoverQuit": [],
     "handoverRunBothFolders": ["from", "to"],
     "handoverRunBusy": ["to"],
@@ -401196,6 +402806,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellFinishedClear": [],
     "shellFinishedEmpty": [],
     "shellFinishedTitle": [],
+    "shellGateAnotherAi": [],
+    "shellGateAnotherComputer": [],
     "shellGateBack": [],
     "shellGateChoiceAnother": [],
     "shellGateChoiceAnotherSub": [],
@@ -401203,6 +402815,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellGateChoiceHereSub": [],
     "shellGateChoiceRunning": [],
     "shellGateChoiceRunningSub": [],
+    "shellGateChooseAi": [],
     "shellGateCommandsHead": [],
     "shellGateCommandsInstall": [],
     "shellGateCommandsLink": [],
@@ -401210,15 +402823,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellGateCommandsPaste": [],
     "shellGateCommandsStart": [],
     "shellGateConnecting": ["name"],
+    "shellGateFoundClient": ["client"],
     "shellGateFreshCheckAction": [],
     "shellGateFreshCheckLine": ["count", "label"],
     "shellGateFreshCheckPending": [],
     "shellGateFreshCheckTitle": ["label"],
     "shellGateHomeTitle": [],
+    "shellGateInstallAside": [],
     "shellGateIntro": [],
+    "shellGateLastStep": ["provider"],
     "shellGateMoveLater": [],
     "shellGateRecoveryTitle": [],
     "shellGateRunLine": ["computer"],
+    "shellGateSetUp": ["provider"],
     "shellGateStaysOn": [],
     "shellGateStillNeeds": [],
     "shellGateTitle": [],
@@ -401293,10 +402910,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellTranscribeGraphicsMemory": [],
     "shellUpdateAlpha": [],
     "shellUpdateAvailable": ["version"],
+    "shellUpdateBack": [],
+    "shellUpdateChipNew": [],
+    "shellUpdateChipPercent": ["percent"],
+    "shellUpdateChipReady": [],
+    "shellUpdateChipRunning": [],
+    "shellUpdateChipStopped": [],
+    "shellUpdateGettingLead": [],
     "shellUpdateInstall": [],
     "shellUpdateInstalled": ["version"],
+    "shellUpdateLead": [],
+    "shellUpdateNotNow": [],
     "shellUpdateSource": ["branch"],
     "shellUpdateStable": [],
+    "shellUpdateTitleGetting": [],
+    "shellUpdateTitleInstalling": [],
+    "shellUpdateTitleNew": [],
+    "shellUpdateTitleReady": [],
+    "shellUpdateTitleStopped": [],
     "shellVisualBackToCursor": [],
     "shellVisualEnds": [],
     "shellVisualLabel": [],
@@ -420363,6 +421994,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     return /\bWebSocket closed 1009\b/i.test(error2);
   }
   const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
+  const NO_SIGN_IN_LINE = "no signed-in AI can answer - sign in to one first";
   const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
   const GIT_RULES = [
     {
@@ -420547,8 +422179,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     ...MERGE_HOLD_RULES,
     ...GIT_RULES,
     ...REVIEW_COPY_RULES,
+    { test: (error2) => error2.includes("No signed-in model"), line: NO_SIGN_IN_LINE },
     {
-      test: (error2) => isAuthFailureMessage(error2) || error2.includes("No signed-in model"),
+      test: (error2) => isAuthFailureMessage(error2),
       line: SIGN_IN_LINE,
       readsClass: true
     },

@@ -31,10 +31,11 @@ test("A page opened during an install shows it, without WSL's note on a computer
   });
   await openSize();
   await openWindow(bridge);
-  await chooseAtWelcome("here");
   expect((await shown('[data-client-setup="installing"]')).textContent).toContain(
-    m.accountsSetupInstalling({ client: "Claude Code" }),
+    m.accountsSetupInstalling(),
   );
+  // The other AIs stay one press away, and Claude's row there starts no second install.
+  await chooseAtWelcome("here");
   await shown('[data-install-client="claude"]:disabled');
   await expect.poll(() => bridge.requests("inf:auth:has-wsl").length).toBe(1);
   expect(document.querySelector("[data-connect-wsl]")).toBeNull();

@@ -51,6 +51,7 @@ import {
   textDirection,
 } from "@shared/i18n/languages";
 import { speakLanguage } from "@shared/i18n/load";
+import * as m from "@shared/i18n/messages.generated";
 import {
   chosenLanguage,
   defaultLanguage,
@@ -89,6 +90,7 @@ import { frameLibPins } from "./frames/frameLibFiles";
 import { FrameMountRegistry } from "./frames/frameMounts";
 import { handleFrameProtocol } from "./frames/frameProtocol";
 import { armFreezeRecorder } from "./freezeArming";
+import { NO_GIT_SETUP_SCREEN, openGitSetupWindow } from "./gitSetupWindow";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
 import {
@@ -173,7 +175,7 @@ import {
   mainWindowOpen,
   startWindowsOver,
 } from "./windows";
-import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
+import { ensureWindowsGit, windowsGitDeps } from "./windowsGitSetup";
 import { windowsAppUserModelId } from "./windowsStartup";
 import { workContext, workEntryStart, workKeepsOwnCopy } from "./workContext";
 
@@ -824,23 +826,10 @@ export async function startApp(
       // from source keeps Pi's own lookup.
       if (hostPlatform() === "win32") {
         const setup = await ensureWindowsGit(
-          windowsGitDeps(process.env, app.getPath("temp"), async (words) => {
-            if (windowless || !app.isPackaged) {
-              process.stderr.write(`${words.message}\n${words.detail}\n`);
-              return words.buttons.length - 1;
-            }
-            const { response } = await dialog.showMessageBox({
-              type: "question",
-              title: "HeyGM",
-              message: words.message,
-              detail: words.detail,
-              buttons: [...words.buttons],
-              defaultId: 0,
-              cancelId: words.buttons.length - 1,
-              noLink: true,
-              ...(words.signal ? { signal: words.signal } : {}),
-            });
-            return response;
+          windowsGitDeps(process.env, app.getPath("temp"), () => {
+            if (!windowless && app.isPackaged) return openGitSetupWindow();
+            process.stderr.write(`${m.gitSetupNeedsPc()}\n`);
+            return NO_GIT_SETUP_SCREEN;
           }),
         );
         if ("git" in setup) configureWindowsGit(setup.git);
@@ -850,7 +839,7 @@ export async function startApp(
             life.end = {
               reason: "start-failed",
               exitCode: 1,
-              lines: [GIT_SETUP_WORDS.ask.message],
+              lines: [m.gitSetupNeedsPc()],
             };
           }
           resets.personQuit();

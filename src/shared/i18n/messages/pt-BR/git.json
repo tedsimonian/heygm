@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "Você pode fazer outra coisa. O HeyGM abre quando terminar.",
+  "gitSetupClose": "Fechar o HeyGM",
+  "gitSetupFailed": "O Git não está instalado. Tente de novo.",
+  "gitSetupFailedDownload": "O Git não está instalado. Verifique sua internet e tente de novo.",
+  "gitSetupInstall": "Instalar o Git",
+  "gitSetupNeedsPc": "O HeyGM precisa do Git para Windows. Instale-o neste PC e abra o HeyGM de novo.",
+  "gitSetupOpens": "O HeyGM abre agora.",
+  "gitSetupReady": "O Git está pronto",
+  "gitSetupRunning": "Instalando o Git",
+  "gitSetupTitle": "O HeyGM precisa do Git",
+  "gitSetupUnsafe": "O download não estava certo",
+  "gitSetupUnsafeWhy": "Não era o arquivo que os criadores do Git assinaram, então o HeyGM não o abriu. Tente de novo.",
+  "gitSetupWhy": "O Git guarda cada versão do seu jogo, então você sempre pode voltar atrás."
+}

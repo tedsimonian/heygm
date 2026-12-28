@@ -4,6 +4,7 @@ import Foundation
 
 /// The catalog's messages on the phone: one function per message, in the phone's language.
 public enum PhoneMessages {
+    public static func `accountsAddAi`() -> String { PhoneWords.format("accountsAddAi", []) }
     public static func `accountsAntigravityBusy`() -> String { PhoneWords.format("accountsAntigravityBusy", []) }
     public static func `accountsAntigravityEnded`() -> String { PhoneWords.format("accountsAntigravityEnded", []) }
     public static func `accountsAntigravityInstallFirst`() -> String { PhoneWords.format("accountsAntigravityInstallFirst", []) }
@@ -392,6 +393,9 @@ public enum PhoneMessages {
     public static func `accountsInstallCodex`() -> String { PhoneWords.format("accountsInstallCodex", []) }
     public static func `accountsInstallFailed`() -> String { PhoneWords.format("accountsInstallFailed", []) }
     public static func `accountsInstalling`() -> String { PhoneWords.format("accountsInstalling", []) }
+    public static func `accountsListAnother`() -> String { PhoneWords.format("accountsListAnother", []) }
+    public static func `accountsListInstalls`(`client`: String) -> String { PhoneWords.format("accountsListInstalls", [`client`]) }
+    public static func `accountsListTitle`() -> String { PhoneWords.format("accountsListTitle", []) }
     public static func `accountsLocalNetworkOn`(`computer`: String) -> String { PhoneWords.format("accountsLocalNetworkOn", [`computer`]) }
     public static func `accountsMacPromptFailed`(`computer`: String) -> String { PhoneWords.format("accountsMacPromptFailed", [`computer`]) }
     public static func `accountsOpenScreenSharing`() -> String { PhoneWords.format("accountsOpenScreenSharing", []) }
@@ -419,15 +423,20 @@ public enum PhoneMessages {
     public static func `accountsSavedResetUsedAuto`(`account`: String, `count`: Int) -> String { PhoneWords.format("accountsSavedResetUsedAuto", [`account`, `count`]) }
     public static func `accountsSavedResetUsedAutoChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedAutoChecking", [`account`]) }
     public static func `accountsSavedResetUsedChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedChecking", [`account`]) }
-    public static func `accountsSetupDownloading`(`client`: String) -> String { PhoneWords.format("accountsSetupDownloading", [`client`]) }
+    public static func `accountsSetupDownloading`() -> String { PhoneWords.format("accountsSetupDownloading", []) }
     public static func `accountsSetupFailed`(`client`: String) -> String { PhoneWords.format("accountsSetupFailed", [`client`]) }
     public static func `accountsSetupFailedDownload`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedDownload", [`client`]) }
-    public static func `accountsSetupFailedTime`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedTime", [`client`]) }
-    public static func `accountsSetupInstalling`(`client`: String) -> String { PhoneWords.format("accountsSetupInstalling", [`client`]) }
+    public static func `accountsSetupInstalled`() -> String { PhoneWords.format("accountsSetupInstalled", []) }
+    public static func `accountsSetupInstalling`() -> String { PhoneWords.format("accountsSetupInstalling", []) }
+    public static func `accountsSetupNoticeReady`(`client`: String) -> String { PhoneWords.format("accountsSetupNoticeReady", [`client`]) }
     public static func `accountsSetupReady`(`client`: String) -> String { PhoneWords.format("accountsSetupReady", [`client`]) }
-    public static func `accountsSetupReadyClaude`(`client`: String) -> String { PhoneWords.format("accountsSetupReadyClaude", [`client`]) }
-    public static func `accountsSetupWorking`(`client`: String) -> String { PhoneWords.format("accountsSetupWorking", [`client`]) }
+    public static func `accountsSetupSignIn`() -> String { PhoneWords.format("accountsSetupSignIn", []) }
+    public static func `accountsSetupStopped`() -> String { PhoneWords.format("accountsSetupStopped", []) }
+    public static func `accountsSetupStoppedDownload`() -> String { PhoneWords.format("accountsSetupStoppedDownload", []) }
+    public static func `accountsSetupStoppedTime`() -> String { PhoneWords.format("accountsSetupStoppedTime", []) }
+    public static func `accountsSetupTitle`(`client`: String) -> String { PhoneWords.format("accountsSetupTitle", [`client`]) }
     public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
+    public static func `accountsSignInTo`(`provider`: String) -> String { PhoneWords.format("accountsSignInTo", [`provider`]) }
     public static func `accountsStopCommand`() -> String { PhoneWords.format("accountsStopCommand", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
     public static func `activityMadeAPicture`() -> String { PhoneWords.format("activityMadeAPicture", []) }
@@ -2088,6 +2097,7 @@ public enum PhoneMessages {
     public static func `devicesHomeUnreachableWay`() -> String { PhoneWords.format("devicesHomeUnreachableWay", []) }
     public static func `devicesHomeWaitsLogin`(`computer`: String) -> String { PhoneWords.format("devicesHomeWaitsLogin", [`computer`]) }
     public static func `devicesJoinAddressChip`() -> String { PhoneWords.format("devicesJoinAddressChip", []) }
+    public static func `devicesJoinAddressChipSub`() -> String { PhoneWords.format("devicesJoinAddressChipSub", []) }
     public static func `devicesJoinAddressSub`(`mustBeOn`: String) -> String { PhoneWords.format("devicesJoinAddressSub", [`mustBeOn`]) }
     public static func `devicesJoinCancel`() -> String { PhoneWords.format("devicesJoinCancel", []) }
     public static func `devicesJoinConfirmStays`(`address`: String) -> String { PhoneWords.format("devicesJoinConfirmStays", [`address`]) }
@@ -3201,6 +3211,19 @@ public enum PhoneMessages {
     public static func `gameWorkWhy`() -> String { PhoneWords.format("gameWorkWhy", []) }
     public static func `gameWorkYou`() -> String { PhoneWords.format("gameWorkYou", []) }
     public static func `gameYouPublish`() -> String { PhoneWords.format("gameYouPublish", []) }
+    public static func `gitSetupAside`() -> String { PhoneWords.format("gitSetupAside", []) }
+    public static func `gitSetupClose`() -> String { PhoneWords.format("gitSetupClose", []) }
+    public static func `gitSetupFailed`() -> String { PhoneWords.format("gitSetupFailed", []) }
+    public static func `gitSetupFailedDownload`() -> String { PhoneWords.format("gitSetupFailedDownload", []) }
+    public static func `gitSetupInstall`() -> String { PhoneWords.format("gitSetupInstall", []) }
+    public static func `gitSetupNeedsPc`() -> String { PhoneWords.format("gitSetupNeedsPc", []) }
+    public static func `gitSetupOpens`() -> String { PhoneWords.format("gitSetupOpens", []) }
+    public static func `gitSetupReady`() -> String { PhoneWords.format("gitSetupReady", []) }
+    public static func `gitSetupRunning`() -> String { PhoneWords.format("gitSetupRunning", []) }
+    public static func `gitSetupTitle`() -> String { PhoneWords.format("gitSetupTitle", []) }
+    public static func `gitSetupUnsafe`() -> String { PhoneWords.format("gitSetupUnsafe", []) }
+    public static func `gitSetupUnsafeWhy`() -> String { PhoneWords.format("gitSetupUnsafeWhy", []) }
+    public static func `gitSetupWhy`() -> String { PhoneWords.format("gitSetupWhy", []) }
     public static func `handoverQuit`() -> String { PhoneWords.format("handoverQuit", []) }
     public static func `handoverRunBothFolders`(`from`: String, `to`: String) -> String { PhoneWords.format("handoverRunBothFolders", [`from`, `to`]) }
     public static func `handoverRunBusy`(`to`: String) -> String { PhoneWords.format("handoverRunBusy", [`to`]) }
@@ -10214,6 +10237,8 @@ public enum PhoneMessages {
     public static func `shellFinishedClear`() -> String { PhoneWords.format("shellFinishedClear", []) }
     public static func `shellFinishedEmpty`() -> String { PhoneWords.format("shellFinishedEmpty", []) }
     public static func `shellFinishedTitle`() -> String { PhoneWords.format("shellFinishedTitle", []) }
+    public static func `shellGateAnotherAi`() -> String { PhoneWords.format("shellGateAnotherAi", []) }
+    public static func `shellGateAnotherComputer`() -> String { PhoneWords.format("shellGateAnotherComputer", []) }
     public static func `shellGateBack`() -> String { PhoneWords.format("shellGateBack", []) }
     public static func `shellGateChoiceAnother`() -> String { PhoneWords.format("shellGateChoiceAnother", []) }
     public static func `shellGateChoiceAnotherSub`() -> String { PhoneWords.format("shellGateChoiceAnotherSub", []) }
@@ -10221,6 +10246,7 @@ public enum PhoneMessages {
     public static func `shellGateChoiceHereSub`() -> String { PhoneWords.format("shellGateChoiceHereSub", []) }
     public static func `shellGateChoiceRunning`() -> String { PhoneWords.format("shellGateChoiceRunning", []) }
     public static func `shellGateChoiceRunningSub`() -> String { PhoneWords.format("shellGateChoiceRunningSub", []) }
+    public static func `shellGateChooseAi`() -> String { PhoneWords.format("shellGateChooseAi", []) }
     public static func `shellGateCommandsHead`() -> String { PhoneWords.format("shellGateCommandsHead", []) }
     public static func `shellGateCommandsInstall`() -> String { PhoneWords.format("shellGateCommandsInstall", []) }
     public static func `shellGateCommandsLink`() -> String { PhoneWords.format("shellGateCommandsLink", []) }
@@ -10228,15 +10254,19 @@ public enum PhoneMessages {
     public static func `shellGateCommandsPaste`() -> String { PhoneWords.format("shellGateCommandsPaste", []) }
     public static func `shellGateCommandsStart`() -> String { PhoneWords.format("shellGateCommandsStart", []) }
     public static func `shellGateConnecting`(`name`: String) -> String { PhoneWords.format("shellGateConnecting", [`name`]) }
+    public static func `shellGateFoundClient`(`client`: String) -> String { PhoneWords.format("shellGateFoundClient", [`client`]) }
     public static func `shellGateFreshCheckAction`() -> String { PhoneWords.format("shellGateFreshCheckAction", []) }
     public static func `shellGateFreshCheckLine`(`count`: Int, `label`: String) -> String { PhoneWords.format("shellGateFreshCheckLine", [`count`, `label`]) }
     public static func `shellGateFreshCheckPending`() -> String { PhoneWords.format("shellGateFreshCheckPending", []) }
     public static func `shellGateFreshCheckTitle`(`label`: String) -> String { PhoneWords.format("shellGateFreshCheckTitle", [`label`]) }
     public static func `shellGateHomeTitle`() -> String { PhoneWords.format("shellGateHomeTitle", []) }
+    public static func `shellGateInstallAside`() -> String { PhoneWords.format("shellGateInstallAside", []) }
     public static func `shellGateIntro`() -> String { PhoneWords.format("shellGateIntro", []) }
+    public static func `shellGateLastStep`(`provider`: String) -> String { PhoneWords.format("shellGateLastStep", [`provider`]) }
     public static func `shellGateMoveLater`() -> String { PhoneWords.format("shellGateMoveLater", []) }
     public static func `shellGateRecoveryTitle`() -> String { PhoneWords.format("shellGateRecoveryTitle", []) }
     public static func `shellGateRunLine`(`computer`: String) -> String { PhoneWords.format("shellGateRunLine", [`computer`]) }
+    public static func `shellGateSetUp`(`provider`: String) -> String { PhoneWords.format("shellGateSetUp", [`provider`]) }
     public static func `shellGateStaysOn`() -> String { PhoneWords.format("shellGateStaysOn", []) }
     public static func `shellGateStillNeeds`() -> String { PhoneWords.format("shellGateStillNeeds", []) }
     public static func `shellGateTitle`() -> String { PhoneWords.format("shellGateTitle", []) }
@@ -10311,10 +10341,24 @@ public enum PhoneMessages {
     public static func `shellTranscribeGraphicsMemory`() -> String { PhoneWords.format("shellTranscribeGraphicsMemory", []) }
     public static func `shellUpdateAlpha`() -> String { PhoneWords.format("shellUpdateAlpha", []) }
     public static func `shellUpdateAvailable`(`version`: String) -> String { PhoneWords.format("shellUpdateAvailable", [`version`]) }
+    public static func `shellUpdateBack`() -> String { PhoneWords.format("shellUpdateBack", []) }
+    public static func `shellUpdateChipNew`() -> String { PhoneWords.format("shellUpdateChipNew", []) }
+    public static func `shellUpdateChipPercent`(`percent`: String) -> String { PhoneWords.format("shellUpdateChipPercent", [`percent`]) }
+    public static func `shellUpdateChipReady`() -> String { PhoneWords.format("shellUpdateChipReady", []) }
+    public static func `shellUpdateChipRunning`() -> String { PhoneWords.format("shellUpdateChipRunning", []) }
+    public static func `shellUpdateChipStopped`() -> String { PhoneWords.format("shellUpdateChipStopped", []) }
+    public static func `shellUpdateGettingLead`() -> String { PhoneWords.format("shellUpdateGettingLead", []) }
     public static func `shellUpdateInstall`() -> String { PhoneWords.format("shellUpdateInstall", []) }
     public static func `shellUpdateInstalled`(`version`: String) -> String { PhoneWords.format("shellUpdateInstalled", [`version`]) }
+    public static func `shellUpdateLead`() -> String { PhoneWords.format("shellUpdateLead", []) }
+    public static func `shellUpdateNotNow`() -> String { PhoneWords.format("shellUpdateNotNow", []) }
     public static func `shellUpdateSource`(`branch`: String) -> String { PhoneWords.format("shellUpdateSource", [`branch`]) }
     public static func `shellUpdateStable`() -> String { PhoneWords.format("shellUpdateStable", []) }
+    public static func `shellUpdateTitleGetting`() -> String { PhoneWords.format("shellUpdateTitleGetting", []) }
+    public static func `shellUpdateTitleInstalling`() -> String { PhoneWords.format("shellUpdateTitleInstalling", []) }
+    public static func `shellUpdateTitleNew`() -> String { PhoneWords.format("shellUpdateTitleNew", []) }
+    public static func `shellUpdateTitleReady`() -> String { PhoneWords.format("shellUpdateTitleReady", []) }
+    public static func `shellUpdateTitleStopped`() -> String { PhoneWords.format("shellUpdateTitleStopped", []) }
     public static func `shellVisualBackToCursor`() -> String { PhoneWords.format("shellVisualBackToCursor", []) }
     public static func `shellVisualEnds`() -> String { PhoneWords.format("shellVisualEnds", []) }
     public static func `shellVisualLabel`() -> String { PhoneWords.format("shellVisualLabel", []) }
@@ -11242,6 +11286,7 @@ public enum PhoneMessages {
 extension PhoneWords {
     /// What each message fills, its count included, in the order its Apple format numbers them: the Mac's `MESSAGE_FILLS`.
     static let fills: [String: [String]] = [
+        "accountsAddAi": [],
         "accountsAntigravityBusy": [],
         "accountsAntigravityEnded": [],
         "accountsAntigravityInstallFirst": [],
@@ -11630,6 +11675,9 @@ extension PhoneWords {
         "accountsInstallCodex": [],
         "accountsInstallFailed": [],
         "accountsInstalling": [],
+        "accountsListAnother": [],
+        "accountsListInstalls": ["client"],
+        "accountsListTitle": [],
         "accountsLocalNetworkOn": ["computer"],
         "accountsMacPromptFailed": ["computer"],
         "accountsOpenScreenSharing": [],
@@ -11657,15 +11705,20 @@ extension PhoneWords {
         "accountsSavedResetUsedAuto": ["account", "count"],
         "accountsSavedResetUsedAutoChecking": ["account"],
         "accountsSavedResetUsedChecking": ["account"],
-        "accountsSetupDownloading": ["client"],
+        "accountsSetupDownloading": [],
         "accountsSetupFailed": ["client"],
         "accountsSetupFailedDownload": ["client"],
-        "accountsSetupFailedTime": ["client"],
-        "accountsSetupInstalling": ["client"],
+        "accountsSetupInstalled": [],
+        "accountsSetupInstalling": [],
+        "accountsSetupNoticeReady": ["client"],
         "accountsSetupReady": ["client"],
-        "accountsSetupReadyClaude": ["client"],
-        "accountsSetupWorking": ["client"],
+        "accountsSetupSignIn": [],
+        "accountsSetupStopped": [],
+        "accountsSetupStoppedDownload": [],
+        "accountsSetupStoppedTime": [],
+        "accountsSetupTitle": ["client"],
         "accountsSignInNoAnswer": ["name"],
+        "accountsSignInTo": ["provider"],
         "accountsStopCommand": [],
         "accountsUseSavedResetsSignInFirst": ["account"],
         "activityMadeAPicture": [],
@@ -13326,6 +13379,7 @@ extension PhoneWords {
         "devicesHomeUnreachableWay": [],
         "devicesHomeWaitsLogin": ["computer"],
         "devicesJoinAddressChip": [],
+        "devicesJoinAddressChipSub": [],
         "devicesJoinAddressSub": ["mustBeOn"],
         "devicesJoinCancel": [],
         "devicesJoinConfirmStays": ["address"],
@@ -14439,6 +14493,19 @@ extension PhoneWords {
         "gameWorkWhy": [],
         "gameWorkYou": [],
         "gameYouPublish": [],
+        "gitSetupAside": [],
+        "gitSetupClose": [],
+        "gitSetupFailed": [],
+        "gitSetupFailedDownload": [],
+        "gitSetupInstall": [],
+        "gitSetupNeedsPc": [],
+        "gitSetupOpens": [],
+        "gitSetupReady": [],
+        "gitSetupRunning": [],
+        "gitSetupTitle": [],
+        "gitSetupUnsafe": [],
+        "gitSetupUnsafeWhy": [],
+        "gitSetupWhy": [],
         "handoverQuit": [],
         "handoverRunBothFolders": ["from", "to"],
         "handoverRunBusy": ["to"],
@@ -21452,6 +21519,8 @@ extension PhoneWords {
         "shellFinishedClear": [],
         "shellFinishedEmpty": [],
         "shellFinishedTitle": [],
+        "shellGateAnotherAi": [],
+        "shellGateAnotherComputer": [],
         "shellGateBack": [],
         "shellGateChoiceAnother": [],
         "shellGateChoiceAnotherSub": [],
@@ -21459,6 +21528,7 @@ extension PhoneWords {
         "shellGateChoiceHereSub": [],
         "shellGateChoiceRunning": [],
         "shellGateChoiceRunningSub": [],
+        "shellGateChooseAi": [],
         "shellGateCommandsHead": [],
         "shellGateCommandsInstall": [],
         "shellGateCommandsLink": [],
@@ -21466,15 +21536,19 @@ extension PhoneWords {
         "shellGateCommandsPaste": [],
         "shellGateCommandsStart": [],
         "shellGateConnecting": ["name"],
+        "shellGateFoundClient": ["client"],
         "shellGateFreshCheckAction": [],
         "shellGateFreshCheckLine": ["count", "label"],
         "shellGateFreshCheckPending": [],
         "shellGateFreshCheckTitle": ["label"],
         "shellGateHomeTitle": [],
+        "shellGateInstallAside": [],
         "shellGateIntro": [],
+        "shellGateLastStep": ["provider"],
         "shellGateMoveLater": [],
         "shellGateRecoveryTitle": [],
         "shellGateRunLine": ["computer"],
+        "shellGateSetUp": ["provider"],
         "shellGateStaysOn": [],
         "shellGateStillNeeds": [],
         "shellGateTitle": [],
@@ -21549,10 +21623,24 @@ extension PhoneWords {
         "shellTranscribeGraphicsMemory": [],
         "shellUpdateAlpha": [],
         "shellUpdateAvailable": ["version"],
+        "shellUpdateBack": [],
+        "shellUpdateChipNew": [],
+        "shellUpdateChipPercent": ["percent"],
+        "shellUpdateChipReady": [],
+        "shellUpdateChipRunning": [],
+        "shellUpdateChipStopped": [],
+        "shellUpdateGettingLead": [],
         "shellUpdateInstall": [],
         "shellUpdateInstalled": ["version"],
+        "shellUpdateLead": [],
+        "shellUpdateNotNow": [],
         "shellUpdateSource": ["branch"],
         "shellUpdateStable": [],
+        "shellUpdateTitleGetting": [],
+        "shellUpdateTitleInstalling": [],
+        "shellUpdateTitleNew": [],
+        "shellUpdateTitleReady": [],
+        "shellUpdateTitleStopped": [],
         "shellVisualBackToCursor": [],
         "shellVisualEnds": [],
         "shellVisualLabel": [],
