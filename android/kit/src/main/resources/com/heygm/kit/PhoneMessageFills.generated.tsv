@@ -2987,6 +2987,11 @@ gameComfortWhy
 gameConnectFirst		
 gameConsoleNote		
 gameContinue		
+gameCostChange		
+gameCostFirst	high,low	
+gameCostLimit	limit	
+gameCostNoLimit		
+gameCostUses		
 gameCutEpic		
 gameCutGooglePlay		
 gameCutItch		
@@ -3876,12 +3881,14 @@ integrationsXSetupStepPage
 integrationsXSetupTitle		
 integrationsXSetupTraining		
 integrationsXSetupWhichApp		
+jobAdded		
 jobSeePage		
 jobStepEmpty		
 jobStepLook		
 jobStepNow		
 jobStepStart		
 jobStepWork		
+jobStepWorking		
 jobTell		
 jobTellNamed	helper	
 keptChecks		

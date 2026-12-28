@@ -3541,6 +3541,11 @@
     <string name="gameConnectFirst">Vaši hru hrají lidé společně. Nejdřív nechte připojit dva hráče, než postavíte víc. Přidávat to později často znamená stavět znovu.</string>
     <string name="gameConsoleNote">Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.</string>
     <string name="gameContinue">Pokračovat</string>
+    <string name="gameCostChange">Změnit tuto částku</string>
+    <string name="gameCostFirst">V našich testech malá první verze spotřebovala asi %2$s až %1$s. Větší hra spotřebuje víc.</string>
+    <string name="gameCostLimit">Asi při %1$s se zastavím a zeptám se tě.</string>
+    <string name="gameCostNoLimit">Limit nákladů je vypnutý, takže se nezastavím, abych se zeptal.</string>
+    <string name="gameCostUses">Použije se účet AI, který máš připojený.</string>
     <string name="gameCutEpic">Nic z prvního milionu dolarů za rok, potom 12 %%.</string>
     <string name="gameCutGooglePlay">V mnoha zemích 10 %% z prvního milionu dolarů za rok, potom víc, a o 5 %% víc, když se platí přes Google. Ověřte si země svých hráčů.</string>
     <string name="gameCutItch">Kolik, určíte vy. Když nic nezměníte, je to 10 %%. K tomu poplatky za kartu.</string>
@@ -4450,12 +4455,14 @@
     <string name="integrationsXSetupTitle">Připojit X přes vlastní aplikaci</string>
     <string name="integrationsXSetupTraining">X zakazuje trénovat na svých příspěvcích základní model. Na čem trénuje váš poskytovatel AI, určují jeho vlastní podmínky.</string>
     <string name="integrationsXSetupWhichApp">Aplikace X</string>
+    <string name="jobAdded">Přidáno do hry</string>
     <string name="jobSeePage">Ukázat webovou stránku</string>
     <string name="jobStepEmpty">Zatím tu nic není.</string>
     <string name="jobStepLook">Podíváš se</string>
     <string name="jobStepNow">teď</string>
     <string name="jobStepStart">Začátek</string>
     <string name="jobStepWork">Práce</string>
+    <string name="jobStepWorking">Pracuje se na tom. Novinky uvidíte tady.</string>
     <string name="jobTell">Řekni něco pomocníkovi</string>
     <string name="jobTellNamed">Řekni něco: %1$s</string>
     <string name="keptChecks">Vaše sloučení čeká: ne všechny kontroly prošly. Vaše schválení platí dál. Pokud oprava změní práci, pomocník se vás zeptá znovu, ledaže se úkol slučuje sám nebo se na to vztahuje některá z vašich trvalých zásad; jinak sloučení proběhne, jakmile kontroly projdou.</string>

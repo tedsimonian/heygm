@@ -1,5 +1,8 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
+import { verifyCardImages } from "../../src/core/pi/cardImages";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -9,6 +12,7 @@ import { REVIEW_CAREFULLY_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
+import { encodePng } from "./pictureFixtures";
 import { shownCard, shownCardFrame } from "./stack";
 
 /**
@@ -25,6 +29,7 @@ const choice = (name: string, legend: string, options: string[]) =>
         `<label><input type="radio" name="${name}" value="${option}"${index === 0 ? " data-inf-recommended" : ""}> ${option}</label>`,
     )
     .join("")}</fieldset>`;
+const GLOWS = "The ball glows";
 const LOST = "lose every saved game";
 const RISK = {
   declared: Object.fromEntries(
@@ -57,7 +62,7 @@ function seed(userDataDir: string) {
       priority: 90,
       createdAt: Date.now() - 1000,
       title: "This changes saved games",
-      body: `<p>Hearts now stay when you close the game.</p><h3>What changed</h3><p>${LONG.repeat(4)}</p>`,
+      body: `<p>Hearts now stay when you close the game.</p><h3>What changed</h3><p>${LONG.repeat(4)}</p><div class="inf-row"><b>Old saves</b><span>An old save starts with three hearts, and nothing else in it changes at all.</span></div>`,
       risk: RISK,
       actions: [
         {
@@ -89,6 +94,44 @@ function seed(userDataDir: string) {
   }
 }
 
+/** A finished job whose card shows its ball before, white, and after, yellow. */
+async function seedPair(userDataDir: string) {
+  const worktree = scratchDir("heygm-short-cards-pair-");
+  mkdirSync(join(worktree, "shots"));
+  const paint = { before: [255, 255, 255], after: [255, 220, 60] } as const;
+  for (const [name, color] of Object.entries(paint))
+    writeFileSync(
+      join(worktree, "shots", `${name}.png`),
+      encodePng(320, 180, () => [...color]),
+    );
+  const cell = (name: string) => `<td><img src="shots/${name}.png" alt="${name}"></td>`;
+  const verified = await verifyCardImages(
+    `<p>The ball glows now.</p><table data-inf-compare><tbody><tr>${cell("before")}${cell("after")}</tr></tbody></table>`,
+    { worktree, dir: join(userDataDir, "crewmates", "glow", "cards"), taskId: "glow" },
+  );
+  const db = openDatabase(userDataDir);
+  try {
+    const tasks = new TaskService({ db, strict: true });
+    seedTask(tasks, { id: "glow", title: "Make the ball glow", status: "idle" });
+    tasks.noteProgress("glow", `${GLOWS.replace("ball", "**ball**")} at last`, "crewmate");
+    tasks.close("glow", { status: "done", reason: "merged", actor: "host" });
+    new CardStore(db).upsert({
+      ...verified,
+      id: "glow-card",
+      taskId: "glow",
+      meta: "",
+      status: "ready",
+      author: "firstmate",
+      priority: 10,
+      createdAt: Date.now(),
+      title: GLOWS,
+      actions: [{ id: "ok", label: "Nice", variant: "primary", default: true }],
+    });
+  } finally {
+    db.close();
+  }
+}
+
 test("a card keeps a few words, warns of a risk, and holds the rest one press away", async () => {
   const userDataDir = scratchDir("heygm-short-cards-");
   seed(userDataDir);
@@ -105,6 +148,12 @@ test("a card keeps a few words, warns of a risk, and holds the rest one press aw
       await front.locator("[data-advanced-button]").click();
       const panel = page.locator("[data-advanced-panel]");
       await expect(bodyIn(panel).getByText("The save file has a new line").first()).toBeVisible();
+      // Beside a card the panel is narrow: a row's name stands above its text, never squeezed next to it.
+      const name = await bodyIn(panel).getByText("Old saves").boundingBox();
+      const words = await bodyIn(panel)
+        .getByText("An old save starts with three hearts")
+        .boundingBox();
+      expect(words?.y).toBeGreaterThanOrEqual((name?.y ?? 0) + (name?.height ?? 0) - 1);
       for (const id of ["asked", "risk", "ai", "did"]) {
         const tab = panel.locator(`[data-advanced-tab="${id}"]`);
         if (id === "asked" && (await tab.count()) === 0) continue;
@@ -137,6 +186,21 @@ test("a card keeps a few words, warns of a risk, and holds the rest one press aw
       await long.locator('[data-card-part="more"]').click();
       await expect(inside.getByText("For the coder")).toBeVisible();
     });
+  } finally {
+    await app.close();
+  }
+});
+
+test("a job's page shows how the work looks now, in plain words", async () => {
+  const userDataDir = scratchDir("heygm-short-cards-");
+  await seedPair(userDataDir);
+  const { app, page } = await launchApp({ userDataDir, lists: "new-profile" });
+  try {
+    await shownCard(page, GLOWS).getByText("Make the ball glow").click();
+    const quest = page.locator("[data-job-quest]");
+    await expect(quest.getByRole("button", { name: "after" })).toBeVisible();
+    await expect(quest.locator('[data-task-fact="now"]')).toContainText(GLOWS);
+    await expect(page.locator("[data-record-context]")).toContainText(m.jobAdded());
   } finally {
     await app.close();
   }

@@ -20,6 +20,7 @@ import { isView } from "../devices/viewWords";
 import { openTask } from "../plugins/point/openTask";
 import { openStory } from "../story/openStory";
 import { FileChips, gamePicture, readFiles, useFilePicker } from "./addedFiles";
+import { CostNote } from "./CostNote";
 import type { HeadingRef } from "./GamePath";
 import { GmPicture } from "./GmPicture";
 import {
@@ -526,6 +527,7 @@ function IdeaPage({ game }: PageProps) {
         {journey.answers.pitch && (
           <blockquote className="fm-start-quote">{journey.answers.pitch}</blockquote>
         )}
+        {waits && told && <CostNote repoId={game.repoId} first />}
       </Now>
       <GameName key={journey.name} name={journey.name} />
       <GameFiles game={game} />
@@ -684,7 +686,9 @@ function PrototypePage({ game, work }: PageProps) {
               {play.elsewhere}
             </>
           }
-        />
+        >
+          <CostNote repoId={game.repoId} first />
+        </Now>
       )}
       <StoryNote game={game} />
       <ul className="fm-game-list">
@@ -962,7 +966,9 @@ function BuildPage({ game, work }: PageProps) {
               {play.elsewhere}
             </>
           }
-        />
+        >
+          {round && <CostNote repoId={game.repoId} />}
+        </Now>
       )}
       <ul className="fm-game-list">
         <WorkRows

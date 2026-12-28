@@ -3431,6 +3431,11 @@
     <string name="gameConnectFirst">As pessoas jogam seu jogo juntas. Faça dois jogadores se conectarem primeiro, antes de construir mais. Colocar isso depois costuma exigir construir de novo.</string>
     <string name="gameConsoleNote">Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.</string>
     <string name="gameContinue">Continuar</string>
+    <string name="gameCostChange">Mudar este valor</string>
+    <string name="gameCostFirst">Nos nossos testes, uma primeira versão pequena usou cerca de %2$s a %1$s. Um jogo maior usa mais.</string>
+    <string name="gameCostLimit">Eu paro e pergunto a você em cerca de %1$s.</string>
+    <string name="gameCostNoLimit">O limite de custo está desligado, então eu não paro para perguntar.</string>
+    <string name="gameCostUses">Isto usa a conta de IA que você conectou.</string>
     <string name="gameCutEpic">Nada do primeiro US$ 1 milhão de cada ano; depois, 12%%.</string>
     <string name="gameCutGooglePlay">Em muitos países, 10%% do primeiro US$ 1 milhão de cada ano, mais que isso depois, e mais 5%% quando o pagamento passa pelo Google. Veja como é nos países dos seus jogadores.</string>
     <string name="gameCutItch">Você escolhe quanto. São 10%% se você não mudar nada. As taxas do cartão são à parte.</string>
@@ -4336,12 +4341,14 @@
     <string name="integrationsXSetupTitle">Conectar o X por um app seu</string>
     <string name="integrationsXSetupTraining">O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.</string>
     <string name="integrationsXSetupWhichApp">App do X</string>
+    <string name="jobAdded">Adicionado ao jogo</string>
     <string name="jobSeePage">Ver a página</string>
     <string name="jobStepEmpty">Nada aqui ainda.</string>
     <string name="jobStepLook">Você dá uma olhada</string>
     <string name="jobStepNow">agora</string>
     <string name="jobStepStart">Começar</string>
     <string name="jobStepWork">Fazer</string>
+    <string name="jobStepWorking">Trabalhando nisso. As novidades aparecem aqui.</string>
     <string name="jobTell">Diga algo ao ajudante</string>
     <string name="jobTellNamed">Dizer algo: %1$s</string>
     <string name="keptChecks">Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o ajudante pergunta de novo, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, a mesclagem acontece quando as verificações passarem.</string>

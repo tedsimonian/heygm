@@ -2878,6 +2878,11 @@
 "gameConnectFirst" = "W twoją grę gra się razem. Najpierw połącz dwóch graczy, zanim zbudujesz więcej. Dodanie tego później często oznacza budowanie od nowa.";
 "gameConsoleNote" = "Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.";
 "gameContinue" = "Dalej";
+"gameCostChange" = "Zmień tę kwotę";
+"gameCostFirst" = "W naszych testach mała pierwsza wersja zużyła około %2$@ do %1$@. Większa gra zużywa więcej.";
+"gameCostLimit" = "Przy około %1$@ zatrzymam się i zapytam cię.";
+"gameCostNoLimit" = "Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.";
+"gameCostUses" = "To korzysta z podłączonego przez ciebie konta AI.";
 "gameCutEpic" = "Nic z pierwszego miliona dolarów w roku, potem 12%%.";
 "gameCutGooglePlay" = "W wielu krajach 10%% pierwszego miliona dolarów w roku, potem więcej, i 5%% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.";
 "gameCutItch" = "Ty wybierasz ile. Bez zmian jest to 10%%. Do tego dochodzą opłaty za kartę.";
@@ -3763,12 +3768,14 @@
 "integrationsXSetupTitle" = "Połącz X przez własną aplikację";
 "integrationsXSetupTraining" = "X zabrania trenowania modelu bazowego na swoich postach. Na czym trenuje Twój dostawca AI, decydują jego własne warunki.";
 "integrationsXSetupWhichApp" = "Aplikacja X";
+"jobAdded" = "Dodano do gry";
 "jobSeePage" = "Zobacz stronę";
 "jobStepEmpty" = "Jeszcze nic tu nie ma.";
 "jobStepLook" = "Ty to oglądasz";
 "jobStepNow" = "teraz";
 "jobStepStart" = "Start";
 "jobStepWork" = "Praca";
+"jobStepWorking" = "Praca trwa. Nowości pojawią się tutaj.";
 "jobTell" = "Powiedz coś pomocnikowi";
 "jobTellNamed" = "Powiedz coś: %1$@";
 "keptChecks" = "Twoje scalenie czeka: nie wszystkie kontrole są zaliczone. Twoje zatwierdzenie jest zachowane. Jeśli poprawka zmieni pracę, pomocnik zapyta cię ponownie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie scalenie zostanie wykonane, gdy kontrole będą zaliczone.";

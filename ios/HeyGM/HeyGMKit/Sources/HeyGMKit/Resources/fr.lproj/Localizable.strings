@@ -2878,6 +2878,11 @@
 "gameConnectFirst" = "On joue ensemble à votre jeu. Faites d’abord se connecter deux joueurs, avant de construire davantage. L’ajouter plus tard oblige souvent à reconstruire.";
 "gameConsoleNote" = "Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.";
 "gameContinue" = "Continuer";
+"gameCostChange" = "Changer ce montant";
+"gameCostFirst" = "Dans nos tests, une petite première version a coûté environ %2$@ à %1$@. Un jeu plus grand coûte plus.";
+"gameCostLimit" = "Je m’arrête et je te demande à environ %1$@.";
+"gameCostNoLimit" = "La limite de coût est désactivée : je ne m’arrête pas pour demander.";
+"gameCostUses" = "Cela utilise le compte d’IA que tu as connecté.";
 "gameCutEpic" = "Rien sur le premier million de dollars de chaque année, puis 12 %%.";
 "gameCutGooglePlay" = "Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, plus au-delà, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.";
 "gameCutItch" = "C’est vous qui choisissez. 10 %% si vous ne changez rien. Les frais de carte s’ajoutent.";
@@ -3763,12 +3768,14 @@
 "integrationsXSetupTitle" = "Connecter X par votre propre app";
 "integrationsXSetupTraining" = "X interdit d'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d'IA s'entraîne dépend de ses propres conditions.";
 "integrationsXSetupWhichApp" = "App X";
+"jobAdded" = "Ajouté au jeu";
 "jobSeePage" = "Voir la page web";
 "jobStepEmpty" = "Rien ici pour l’instant.";
 "jobStepLook" = "Tu regardes";
 "jobStepNow" = "maintenant";
 "jobStepStart" = "On démarre";
 "jobStepWork" = "On le fait";
+"jobStepWorking" = "C’est en cours. Les nouvelles s’affichent ici.";
 "jobTell" = "Dire quelque chose à l’assistant";
 "jobTellNamed" = "Dire quelque chose : %1$@";
 "keptChecks" = "Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son assistant vous redemande, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon la fusion s’exécute quand ses vérifications réussissent.";

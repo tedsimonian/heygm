@@ -2878,6 +2878,11 @@
 "gameConnectFirst" = "Mọi người chơi trò chơi của bạn cùng nhau. Hãy cho hai người chơi kết nối trước khi làm thêm. Thêm sau thường phải làm lại.";
 "gameConsoleNote" = "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.";
 "gameContinue" = "Tiếp tục";
+"gameCostChange" = "Đổi số tiền này";
+"gameCostFirst" = "Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng %2$@ đến %1$@. Trò chơi lớn hơn dùng nhiều hơn.";
+"gameCostLimit" = "Đến khoảng %1$@, tôi dừng lại và hỏi bạn.";
+"gameCostNoLimit" = "Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.";
+"gameCostUses" = "Việc này dùng tài khoản AI bạn đã kết nối.";
 "gameCutEpic" = "Không lấy gì từ 1 triệu đô la đầu tiên mỗi năm, sau đó lấy 12%%.";
 "gameCutGooglePlay" = "Ở nhiều nước là 10%% của 1 triệu đô la đầu tiên mỗi năm, sau đó cao hơn, thêm 5%% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.";
 "gameCutItch" = "Bạn chọn bao nhiêu. Nếu không đổi gì thì là 10%%. Phí thẻ tính thêm.";
@@ -3763,12 +3768,14 @@
 "integrationsXSetupTitle" = "Kết nối X qua ứng dụng của riêng bạn";
 "integrationsXSetupTraining" = "X cấm huấn luyện mô hình nền tảng trên các bài đăng của X. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.";
 "integrationsXSetupWhichApp" = "Ứng dụng X";
+"jobAdded" = "Đã thêm vào trò chơi";
 "jobSeePage" = "Xem trang web";
 "jobStepEmpty" = "Chưa có gì ở đây.";
 "jobStepLook" = "Bạn xem";
 "jobStepNow" = "bây giờ";
 "jobStepStart" = "Bắt đầu";
 "jobStepWork" = "Làm";
+"jobStepWorking" = "Đang làm. Tin mới sẽ hiện ở đây.";
 "jobTell" = "Nói với trợ thủ";
 "jobTellNamed" = "Nói với %1$@";
 "keptChecks" = "Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, trợ thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.";

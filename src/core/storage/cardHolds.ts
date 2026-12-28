@@ -24,6 +24,8 @@ type BodyMedia = {
   pictureSrc: Map<string, string>;
   /** Each demo figure's caption and sound mark, by its recording's served address. */
   demos: Map<string, { caption: string; sound: boolean }>;
+  /** The minted ids of the pictures that stand first in a pair showing a change. */
+  before: Set<string>;
   sounds: TaskCardSound[];
 };
 
@@ -37,7 +39,12 @@ const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
  * cannot name anything its card was not verified with.
  */
 function bodyMedia(body: string): BodyMedia {
-  const found: BodyMedia = { pictureSrc: new Map(), demos: new Map(), sounds: [] };
+  const found: BodyMedia = {
+    pictureSrc: new Map(),
+    demos: new Map(),
+    before: new Set(),
+    sounds: [],
+  };
   /** Open figures, innermost last, with the caption text gathered so far. */
   const figures: {
     demo?: string;
@@ -46,9 +53,22 @@ function bodyMedia(body: string): BodyMedia {
     caption: string;
   }[] = [];
   let inCaption = 0;
+  /**
+   * The figures, tables and table rows the parser is in, innermost last, with
+   * the pictures each holds: exactly two in a marked one are a pair, as the
+   * card's frame reads them (`src/shared/plugins/frameCompareScript.ts`).
+   */
+  const holders: { tag: string; compares: boolean; pictures: string[] }[] = [];
   const parser = new Parser(
     {
       onopentag(name, attribs) {
+        if (name === "figure" || name === "table" || name === "tr") {
+          const compares =
+            name === "tr"
+              ? holders.findLast(({ tag }) => tag === "table")?.compares === true
+              : hookValue(attribs, "compare") !== undefined;
+          holders.push({ tag: name, compares, pictures: [] });
+        }
         if (name === "figure") {
           const demo = hookValue(attribs, "demo")?.trim();
           const sound = hookValue(attribs, "sound")?.trim();
@@ -68,7 +88,10 @@ function bodyMedia(body: string): BodyMedia {
           const named = src.startsWith(PICTURE_PREFIX)
             ? parseCardPictureFileName(src.slice(PICTURE_PREFIX.length))
             : undefined;
-          if (named) found.pictureSrc.set(named.fileName.replace(/\.[a-z]+$/, ""), src);
+          const id = named?.fileName.replace(/\.[a-z]+$/, "");
+          if (id) found.pictureSrc.set(id, src);
+          if (id && inCaption === 0)
+            holders.findLast(({ compares }) => compares)?.pictures.push(id);
         }
       },
       ontext(text) {
@@ -77,6 +100,11 @@ function bodyMedia(body: string): BodyMedia {
       },
       onclosetag(name) {
         if (name === "figcaption") inCaption = Math.max(0, inCaption - 1);
+        if (holders.at(-1)?.tag === name) {
+          const holder = holders.pop();
+          const [first, second, ...more] = holder?.compares ? holder.pictures : [];
+          if (name !== "table" && first && second && more.length === 0) found.before.add(first);
+        }
         if (name !== "figure") return;
         const figure = figures.pop();
         if (!figure) return;
@@ -117,6 +145,7 @@ export function cardHolds(card: Card): CardHolds {
       width: picture.width,
       height: picture.height,
       ...(picture.sha256 ? { sha256: picture.sha256 } : {}),
+      ...(media?.before.has(picture.id) ? { before: true as const } : {}),
       ...(picture.demo && demoSrc
         ? {
             demo: {

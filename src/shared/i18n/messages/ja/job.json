@@ -1,10 +1,12 @@
 {
+  "jobAdded": "ゲームに追加しました",
   "jobSeePage": "Webページを見る",
   "jobStepEmpty": "まだ何もありません。",
   "jobStepLook": "あなたが見る",
   "jobStepNow": "いま",
   "jobStepStart": "はじめる",
   "jobStepWork": "つくる",
+  "jobStepWorking": "作業中です。進み具合はここに出ます。",
   "jobTell": "ヘルパーに伝える",
   "jobTellNamed": "{helper}に伝える"
 }

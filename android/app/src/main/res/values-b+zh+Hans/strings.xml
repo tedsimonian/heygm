@@ -3211,6 +3211,11 @@
     <string name="gameConnectFirst">大家会一起玩你的游戏。先让两个玩家连上，再做别的。以后再加，往往要重做。</string>
     <string name="gameConsoleNote">任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。</string>
     <string name="gameContinue">继续</string>
+    <string name="gameCostChange">更改这个金额</string>
+    <string name="gameCostFirst">在我们的测试中，一个小的初版大约用了 %2$s 到 %1$s。更大的游戏会用得更多。</string>
+    <string name="gameCostLimit">花到大约 %1$s 时，我会停下来问你。</string>
+    <string name="gameCostNoLimit">花费上限已关闭，所以我不会停下来问你。</string>
+    <string name="gameCostUses">这会使用你连接的 AI 账号。</string>
     <string name="gameCutEpic">每年前 100 万美元不收，之后收 12%%。</string>
     <string name="gameCutGooglePlay">在许多国家，每年前 100 万美元收 10%%，超出部分更高，玩家通过 Google 付款时再加 5%%。请查一查你的玩家所在的国家。</string>
     <string name="gameCutItch">由你决定。不改就是 10%%。银行卡手续费另算。</string>
@@ -4108,12 +4113,14 @@
     <string name="integrationsXSetupTitle">通过你自己的应用连接 X</string>
     <string name="integrationsXSetupTraining">X 禁止用其帖子训练基础模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。</string>
     <string name="integrationsXSetupWhichApp">X 应用</string>
+    <string name="jobAdded">已加入游戏</string>
     <string name="jobSeePage">查看网页</string>
     <string name="jobStepEmpty">这里还没有内容。</string>
     <string name="jobStepLook">你来看看</string>
     <string name="jobStepNow">现在</string>
     <string name="jobStepStart">开始</string>
     <string name="jobStepWork">制作</string>
+    <string name="jobStepWorking">正在制作。新消息会显示在这里。</string>
     <string name="jobTell">告诉助手一些事</string>
     <string name="jobTellNamed">告诉%1$s一些事</string>
     <string name="keptChecks">你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的助手会再问你一次；如果没有改变，检查通过后就会合并。</string>
