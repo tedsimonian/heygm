@@ -19,7 +19,7 @@ async function readReleases(): Promise<Release[]> {
 	const api = process.env.GITHUB_API_URL ?? 'https://api.github.com';
 	const token = process.env.GITHUB_TOKEN;
 	try {
-		const answer = await fetch(`${api}/repos/${new URL(repoUrl).pathname.slice(1)}/releases?per_page=30`, {
+		const answer = await fetch(`${api}/repos/${new URL(repoUrl).pathname.slice(1)}/releases?per_page=100`, {
 			headers: token ? { Authorization: `Bearer ${token}` } : {},
 		});
 		if (!answer.ok) throw new Error(`GitHub answered ${answer.status}`);
@@ -32,12 +32,13 @@ async function readReleases(): Promise<Release[]> {
 	}
 }
 
+// Real versions have a name such as v0.2.0. Test builds have other names and must never reach visitors.
 // Beta releases count too. GitHub's own "latest" address leaves them out.
 const releases = (await readReleases())
-	.filter((release) => !release.draft)
+	.filter((release) => !release.draft && /^v\d/.test(release.tag_name))
 	.sort((a, b) => b.published_at.localeCompare(a.published_at));
 
-/** The newest installer of each system. A system without an installer is left out. */
+/** The newest installer of each system. A release with only notes, and a system without an installer, are left out. */
 export const downloads = (Object.keys(endings) as System[]).flatMap((system) => {
 	for (const release of releases) {
 		// The plain installer runs on most computers, so one for ARM chips only never takes its place.
