@@ -3,7 +3,7 @@ import { hostname } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { COMMAND_IDS, catalogKeys } from "../../src/shared/keyboard";
-import { observeElement } from "./frames";
+import { drawnFrameIn } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { setThemeViaSettings } from "./theme";
@@ -199,9 +199,9 @@ for (const theme of ["dark", "light"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await read("All work");
       await page.keyboard.press("Escape");
-      await topBar("Path").click();
+      await topBar("Roadmap").click();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await read("Path");
+      await read("Roadmap");
       await page.keyboard.press("Escape");
       await topBar("Story").click();
       await expect(page.locator("[data-story-screen]").getByRole("heading")).toBeVisible();
@@ -230,8 +230,7 @@ for (const theme of ["dark", "light"] as const) {
         if (name === "Devices")
           await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
         // This tab is a page of its own in a frame, which shows once it has drawn.
-        if (name === "Observe")
-          await expect(observeElement(page)).toBeVisible();
+        if (name === "Observe") await expect(drawnFrameIn(page)).toBeVisible();
         await read(`Settings ${name}`);
       }
       // Every key picture and sign, those of the other systems' keys too, in each typeface.
