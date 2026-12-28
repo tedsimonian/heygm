@@ -1,6 +1,7 @@
 import { type GameView, PATH_STEPS, type PathStepId, stateOf } from "@shared/game/path";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { shellOnPage } from "../character/cartridge/figures";
 import { GmPicture } from "./GmPicture";
 import { openGameStep, useGamePath } from "./gamePathStore";
 import { STEP_WORDS, stateWord } from "./gameWords";
@@ -52,16 +53,16 @@ const REACH = (() => {
 })();
 const reachOf = (id: PathStepId) => REACH[TURNS.indexOf(SPOTS[id])] ?? 0;
 
-/** The four colors of the shells in the picture, dealt so that no two neighbors match. */
+/** The colored shells of the picture (`shellOnPage`), dealt so that no two neighbors match. */
 const SHELL: Readonly<Record<PathStepId, number>> = {
-  idea: 3,
+  idea: 0,
   prototype: 1,
-  plan: 0,
+  plan: 3,
   build: 2,
   demo: 1,
-  polish: 3,
+  polish: 0,
   release: 2,
-  live: 0,
+  live: 3,
 };
 
 const place = (id: PathStepId) =>
@@ -168,13 +169,15 @@ function Step({
 }
 
 function Cartridge({ id }: { id: PathStepId }) {
+  const { shell, screen } = shellOnPage(SHELL[id]);
   return (
     <span
       className="fm-map-cartridge"
-      style={{ "--map-shell": SHELL[id] } as React.CSSProperties}
+      style={shell}
       aria-hidden="true"
     >
       <svg
+        style={screen}
         viewBox={`-1 -1 ${DOTS.columns + 2} ${DOTS.rows + 2}`}
         shapeRendering="crispEdges"
         aria-hidden="true"

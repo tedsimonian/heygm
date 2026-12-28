@@ -235,20 +235,12 @@
 .fm-map-cartridge {
   position: relative;
   display: block;
-  width: var(--map-size);
-  height: calc(var(--map-size) * 1.2);
+  width: calc(var(--map-size) * 0.8);
   margin: calc(var(--map-size) * -0.06) 0 calc(var(--map-size) * -0.08);
-  background:
-    url("../character/cartridge/art/shells.webp") calc(var(--map-shell) * var(--map-size) * -1) 0 /
-    calc(var(--map-size) * 4) auto no-repeat;
+  background: url("../character/cartridge/art/shells.webp") no-repeat;
 }
 .fm-map-cartridge svg {
   position: absolute;
-  /* physical: the label's place on the drawn shell, which is never mirrored */
-  left: 24.4%;
-  top: 41.2%;
-  width: 50.6%;
-  height: 30.6%;
   background: var(--map-label);
 }
 .fm-map-cartridge path {

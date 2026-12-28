@@ -35,6 +35,23 @@ export const BODY_TALL = 1.5;
 /** Its picture, with room for its shine and its pins, in widths of the body. */
 const PICTURE = { width: 1.7 / 1.5, height: 2.55 / 1.5 } as const;
 export const SHELL_ROOM = PICTURE.width;
+/** Its little screen, from the middle of its body, in widths of the body. */
+const LITTLE_SCREEN = { x: -0.59 / 1.5, y: -0.87 / 1.5, width: 1.18 / 1.5, height: 0.64 / 1.5 } as const;
+const percent = (part: number) => `${part * 100}%`;
+/** Where one shell and its little screen lie in the picture, for a page that shows them without a canvas. */
+export const shellOnPage = (shell: number) => ({
+  shell: {
+    aspectRatio: PICTURE.width / PICTURE.height,
+    backgroundSize: `${percent(SHELLS)} 100%`,
+    backgroundPosition: `${percent(shell / (SHELLS - 1))} 0`,
+  },
+  screen: {
+    left: percent(0.5 + LITTLE_SCREEN.x / PICTURE.width),
+    top: percent(0.5 + LITTLE_SCREEN.y / PICTURE.height),
+    width: percent(LITTLE_SCREEN.width / PICTURE.width),
+    height: percent(LITTLE_SCREEN.height / PICTURE.height),
+  },
+});
 
 const DARK = "#241019";
 const CREAM = "#fff1d6";
@@ -118,8 +135,8 @@ export function drawShell(
   }
   const look = on.place || on.look !== "resting" ? on.look : "finished";
   const tint = TINT[shell] ?? CREAM;
-  const [screenX, screenY] = [x - 0.59 * p, y - 0.87 * p];
-  const [screenW, screenH] = [1.18 * p, 0.64 * p];
+  const [screenX, screenY] = [x + LITTLE_SCREEN.x * width, y + LITTLE_SCREEN.y * width];
+  const [screenW, screenH] = [LITTLE_SCREEN.width * width, LITTLE_SCREEN.height * width];
   ctx.fillStyle = look === "finished" ? CREAM : DARK;
   ctx.beginPath();
   ctx.roundRect(screenX, screenY, screenW, screenH, 0.03 * p);
