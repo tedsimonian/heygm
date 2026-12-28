@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "studio-home",
+      "kind": "feature",
+      "area": "other",
+      "title": "A calmer studio that shows what matters now",
+      "body": "Home shows your studio and one line: what needs you, what has a problem, what is finished and what is being worked on. Finished news waits in Finished until you look, All work lists every task by what it needs, and the top bar uses words: Studio, Path, Story, Find and Settings. Tasks and Activity stay closed until you open them.",
+      "picture": {
+        "dark": "studio-home-dark.webp",
+        "light": "studio-home-light.webp",
+        "alt": "The studio board with the console in the middle of ten work areas, and under it one line: 1 needs you, 1 problem, 2 finished, 2 working"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

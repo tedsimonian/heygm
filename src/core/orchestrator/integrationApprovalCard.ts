@@ -53,7 +53,7 @@ export function integrationApprovalCard(
         : "It changes something outside your project.";
   const panel = !task && ask.by === "panel" ? ask.panel : undefined;
   const asker = task
-    ? `The crewmate on “${text(task.title)}”`
+    ? `The helper on “${text(task.title)}”`
     : panel
       ? `Your panel “${text(panel.title)}”`
       : "Your GM";
@@ -68,7 +68,7 @@ export function integrationApprovalCard(
       (choice !== "always" || (ask.always !== "none" && !ask.once)) &&
       (choice !== "task" || (scope && !ask.once)),
   );
-  const words = task ? "the crewmate's words" : panel ? "the panel's manifest" : "your GM's words";
+  const words = task ? "the helper's words" : panel ? "the panel's manifest" : "your GM's words";
   const place = placeOf(scope);
   // A kept github_write that offered words to make standing (docs/forge.md,
   // "A write that asks"): the same send, and the words the first mate keeps.
@@ -316,7 +316,7 @@ export function withMono(sentence: (fill: string) => string, value: string): str
 /**
  * One card for a crewmate's asks to one connection (INF-2993 piece 2): each
  * ask that arrived while the card waited joined it as a row. A row leads
- * with its action and the exact input it runs, then the crewmate's reason;
+ * with its action and the exact input it runs, then the helper's reason;
  * its Allow box comes ticked, an unticked row is struck through, and the tally
  * under the rows counts both as the captain ticks (`.inf-asks` in the frame
  * stylesheet). A legend says what each button does to the rows.
@@ -386,10 +386,10 @@ function integrationApprovalsCard(
     meta: task.title,
     answeredBy: "crewmate",
     body: [
-      `<p>The crewmate on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
+      `<p>The helper on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
       accountLine(first),
       paidLine(listed),
-      `<p>Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
+      `<p>Each row is one call: the input it runs, then the helper's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
       `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
       moreWaitingFold(options.more),
       '<dl class="inf-asks-buttons">',

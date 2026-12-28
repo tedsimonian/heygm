@@ -174,7 +174,8 @@ export function Rail({
   const resting = useAtRest(PANEL_LET_GO_MS);
   return (
     <div data-rail={side} ref={root} inert={away}>
-      {side === "left" && <CreatePanelSlot />}
+      {/* Beside the lists the person keeps open, never alone beside the studio. */}
+      {side === "left" && panels.length > 0 && <CreatePanelSlot />}
       {panels.map((panel) => (
         <PanelMount
           key={panel.id}

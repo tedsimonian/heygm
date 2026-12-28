@@ -911,7 +911,7 @@ export function AddressForm(props: AddressFormProps) {
             id={`${id}-address`}
             mono
             // i18n-exempt: a sample account and computer address
-            placeholder="kun@studio"
+            placeholder="you@studio"
             value={address}
             onChange={(event) => props.onAddress(event.target.value)}
             onKeyDown={toNearby}
@@ -940,7 +940,7 @@ export function AddressForm(props: AddressFormProps) {
             id={`${id}-account`}
             mono
             // i18n-exempt: a sample account name
-            placeholder="kun"
+            placeholder="you"
             value={account}
             onChange={(event) => props.onAccount(event.target.value)}
             onKeyDown={toNearby}

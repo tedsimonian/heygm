@@ -84,7 +84,7 @@ export const threadSettle: Scenario =
                 actions: [
                   {
                     id: "merge",
-                    label: "Merge the branch",
+                    label: "Add it to the game",
                     default: true,
                     effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
                   },

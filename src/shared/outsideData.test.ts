@@ -26,9 +26,9 @@ describe("withoutFences", () => {
       'filed while working on "Read issue 12" (MTR-4): Issue 12 says so.',
     );
     // Above and below other lines, each keeps its own.
-    const between = `Goal: ${fenced("Fix the export.", fence("fedcba9876543210"))}\n\nWhy, in the crewmate's words:\n${fencedAnswer("Issue 12 says so.", fence("0123456789abcdef"))}\nRead the origin first.\n${fencedListReminder("reader-data")}`;
+    const between = `Goal: ${fenced("Fix the export.", fence("fedcba9876543210"))}\n\nWhy, in the helper's words:\n${fencedAnswer("Issue 12 says so.", fence("0123456789abcdef"))}\nRead the origin first.\n${fencedListReminder("reader-data")}`;
     expect(withoutFences(between, "reader-data")).toBe(
-      "Goal: Fix the export.\n\nWhy, in the crewmate's words:\nIssue 12 says so.\nRead the origin first.",
+      "Goal: Fix the export.\n\nWhy, in the helper's words:\nIssue 12 says so.\nRead the origin first.",
     );
   });
 

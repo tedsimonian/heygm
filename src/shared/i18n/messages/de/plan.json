@@ -11,6 +11,7 @@
   "planNeedTaskDone": "{key} „{title}“ fertig ist",
   "planNeedTaskMerged": "{key} „{title}“ zusammengeführt ist",
   "planNeedTaskMergedFor": "{key} „{title}“ zusammengeführt ist (für {why})",
+  "planNeedYourYes": "du es gespielt und Ja gesagt hast",
   "planPartAnswers": "Findet die Antwort und ändert nichts",
   "planPartCareful": "Teil {part} mit sorgfältigem Review bauen",
   "planPartOnlyIf": "Nur wenn du „{choice}“ wählst",

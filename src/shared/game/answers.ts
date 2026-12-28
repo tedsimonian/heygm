@@ -194,6 +194,8 @@ export const pathAnswersSchema = z
     gamePart: z.enum(READY),
     /** Whether new people enjoyed this round's demo. */
     demoGame: z.enum(PLAYED),
+    /** What people did when they played a demo, in the person's words. */
+    demoNotes: words(GAME_PITCH_MAX),
     comfort: z.array(z.enum(COMFORTS)).max(COMFORTS.length),
     /** Whether the whole game plays well, by someone who played all of it. */
     wholeGame: z.enum(PLAYED),

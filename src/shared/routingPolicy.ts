@@ -27,6 +27,7 @@ import {
 import { repoDeliverySchema } from "./repos";
 import { rigorSchema } from "./rigor";
 import { startDirectionSchema, taskPolicyStateSchema } from "./taskPolicies";
+import { savedWorkAreaSchema } from "./workAreas";
 
 /**
  * The work shape and the tier policy over it (captain-approved design
@@ -165,6 +166,8 @@ export const workShapeSchema = z.object({
   kind: workKindSchema,
   /** Work persists across turns until explicitly finished. */
   ongoing: z.boolean().optional(),
+  /** The area of a game's work it belongs to, as the first mate named it (`./workAreas.ts`). */
+  area: savedWorkAreaSchema.optional(),
   /** The first mate's requested intelligence; premium still needs the captain's ask. */
   intelligence: intelligenceBucketSchema.optional(),
   /** The task whose report is the spec or the reproduction, when one exists. */
@@ -579,6 +582,7 @@ export function isPullRepair(facts: InPlaceWork | undefined): facts is InPlacePu
 export const CAPTAIN_OWNED_SHAPE_FIELDS = [
   "policies",
   "ongoing",
+  "area",
   "intelligence",
   "basis",
   "premium_ask",
@@ -682,6 +686,7 @@ export function planSkippedText(reason: string): string {
 export const workShapeAskSchema = workShapeSchema
   .pick({
     ongoing: true,
+    area: true,
     intelligence: true,
     basis: true,
     premium_ask: true,

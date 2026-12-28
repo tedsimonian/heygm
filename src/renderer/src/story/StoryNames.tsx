@@ -336,50 +336,38 @@ export function PageButton({ id, title }: { id: string; title: string }) {
   );
 }
 
-/** Every page the open page's words name, as buttons that open the cards: the way there by keyboard. */
-export function NamesHere({ text }: { text: string }) {
-  const { cards, pageId } = useNames();
-  const ids = useMemo(
-    () => [
-      ...new Set(
-        findMentions(text, cards.index, pageId)
-          .filter(({ sure }) => sure)
-          .flatMap(({ pageIds }) => pageIds),
-      ),
-    ],
-    [text, cards, pageId],
-  );
-  if (ids.length === 0) return null;
-  return (
-    <section>
-      <h3>{m.storyCardHere()}</h3>
-      <div data-story-hint="">{m.storyCardHereHint()}</div>
-      <div data-story-row="wrap">
-        {ids.map((id) => (
-          <NameHere key={id} id={id} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function NameHere({ id }: { id: string }) {
-  const { cards, show } = useNames();
-  return (
-    <Button
-      size="sm"
-      variant="secondary"
-      aria-haspopup="dialog"
-      data-story-name={id}
-      {...useCardOnPoint(id)}
-      onClick={(event) => {
-        const opener = event.currentTarget;
-        show({ pageIds: [id], box: opener.getBoundingClientRect(), opener });
-      }}
-    >
-      {cards.card(id)?.page.draft.title}
-    </Button>
-  );
+/** Words to read, each story name in them a button that opens its card. */
+export function NamedText({ text }: { text: string }) {
+  const { cards, pageId, show, point, leave } = useNames();
+  const parts: ReactNode[] = [];
+  let at = 0;
+  for (const { from, to, sure, pageIds } of findMentions(text, cards.index, pageId)) {
+    // A name spelled wrong is listed under "Things to fix", and Edit the words puts it right.
+    if (!sure) continue;
+    parts.push(
+      text.slice(at, from),
+      <button
+        key={from}
+        type="button"
+        data-story-go=""
+        data-story-name={pageIds[0]}
+        aria-haspopup="dialog"
+        onMouseEnter={(event) =>
+          point({ pageIds, box: event.currentTarget.getBoundingClientRect() })
+        }
+        onMouseLeave={leave}
+        onClick={(event) => {
+          const opener = event.currentTarget;
+          show({ pageIds, box: opener.getBoundingClientRect(), opener });
+        }}
+      >
+        {text.slice(from, to)}
+      </button>,
+    );
+    at = to;
+  }
+  parts.push(text.slice(at));
+  return <>{parts}</>;
 }
 
 /** The styles that decide where each letter of a field stands. */

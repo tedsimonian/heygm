@@ -62,7 +62,13 @@ Such a card is a decision because it has actions: the same chrome, exactly the d
 What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`: the body carries a `<canvas>` or a `<script>` outside every `<figure>`): the change bars and the revision's question comparison leave it alone, the first mate's on-screen and open-card lines quote no excerpt from it, and an internal step's run card draws it on its own card, never as a row.
 A body without one of those is prose, and is held to the prose rules however it is laid out, its own `<style>` sheet included (INF-16969, the captain's pick on INF-16680's review); the first mate's excerpts leave its sheet and scripts out, and a run card's row draws it without its sheet, which would restyle every row.
 A style sheet alone changes only the card's layout (`isPreviewBody`: a sheet, or a playable preview): the card asks to be wide and, maximized, keeps the layout its author wrote ("Card width" below).
-A named control is a question on every card, whatever its shape (INF-8777's approved plan): on a preview it arrives unpicked, a skippable one marks the option a skip sends and is tagged Default, it ends with a Something else row, it is a step for the keys and the footer, and the footer counts it in a decision's words.
+A named control is a question on every card,
+whatever its shape (INF-8777's approved plan):
+on a preview it arrives unpicked,
+a skippable one marks the option a skip sends and is tagged Suggested,
+it ends with a Something else row,
+it is a step for the keys and the footer,
+and the footer counts it in a decision's words.
 A preview's own settings are unnamed controls that stage their values with `inf.stage`, or a hidden field: those are no questions, take no tag and are never stepped, and a staged setting counts as picked.
 Whether a preview's drawings open from a press follows the same test (`isPlayableBody`; "Pictures" below).
 A script inside a figure only moves that figure (FI3-796, the captain's yes), and a canvas inside a figure only draws it, so its card keeps the shape lint, the change bars, the excerpt and the width rule; it still runs on the mount path, as every scripted body does.
@@ -88,7 +94,7 @@ The effects an agent may declare:
 
 | effect | what the host does |
 |---|---|
-| `{ kind: "settle", mode: "merge" }` | Settles the card's task by the repository's delivery posture: on a direct-pr repository it re-checks every check on the proposed change's head, puts the change in where the project lives - merges the pull request on GitHub, fast-forwards the default branch onto the sent-up working copy on a plain Git host, never forced (`docs/forge.md`) - and only then removes the task worktree; on a local-only repository it merges the task branch into the current checkout and removes the worktree. The agent never learns which - one effect, one button, labelled "Merge the pull request" or "Merge the branch" by the posture the brief named ("Merge in the next batch" on batched pull requests, whose click puts the change in line for its next batch), and, where a click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), "Merge when checks pass" while checks are pending or unreadable, and "Merge after fixing errors" when checks fail, unless the captain's override passes the checks at the card's version. |
+| `{ kind: "settle", mode: "merge" }` | Settles the card's task by the repository's delivery posture: on a direct-pr repository it re-checks every check on the proposed change's head, puts the change in where the project lives - merges the pull request on GitHub, fast-forwards the default branch onto the sent-up working copy on a plain Git host, never forced (`docs/forge.md`) - and only then removes the task worktree; on a local-only repository it merges the task branch into the current checkout and removes the worktree. The agent never learns which - one effect, one button, labelled "Merge the pull request" or "Add it to the game" by the posture the brief named ("Merge in the next batch" on batched pull requests, whose click puts the change in line for its next batch), and, where a click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), "Merge when checks pass" while checks are pending or unreadable, and "Merge after fixing errors" when checks fail, unless the captain's override passes the checks at the card's version. |
 | `{ kind: "settle", mode: "discard" }` | Discard drops the task without merging. On a merge card, the app asks for confirmation first. The app saves unmerged work on the task's kept ref (`refs/heygm/kept/<task-id>`) before removing the working copy. |
 | `{ kind: "open", target: "settings" \| "subscriptions" \| "projects", sign_in?, section?, item? }` | The shell opens Settings on that section. `sign_in` names the host whose sign-in Settings -> Projects starts on arrival (github.com's lands on Settings -> Integrations, which owns it, `docs/integrations.md`), exactly as a "Not signed in to <host>" refusal's way names it (contract v4.9), so the code is already on screen. `section` and `item`, with target `settings`, name one row from the shared list of places (`src/shared/settingsPlaces.ts`), such as `integrations` and `inbox` for the HeyGM command switch: the button's label on rest and focus names it ("Settings › Integrations › HeyGM command"), and its press opens that section with the row in view, its control focused with the ring and the row marked until focus or a press leaves it. The host refuses a section or row the list lacks and names the ones it holds; a listed row this window does not draw, such as Show in dock away from a Mac, opens its section with one line saying this computer has no such setting. |
 
@@ -760,7 +766,10 @@ Every reader - the window, a view of another computer and the phone - draws the 
 Two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
 Each option shows once, on the chart: when every row's option has a label, the chart stands where the first option's row stood (the label itself, or the element around it such as a `div.inf-row`, so a flex row never narrows the chart), each mark in its label's own words, and the labels and their controls leave view (`data-inf-tradeoff-charted`) while staying in the form.
 A write-in or any option without a row keeps its own row, after the chart.
-The As built pill sits on the option marked `data-inf-current` and the Recommended pill, or Default on a question the captain may skip, on the one marked `data-inf-recommended`, whose shape takes the accent.
+The As built pill sits on the option marked `data-inf-current` and the Recommended pill,
+or Suggested on a question the captain may skip,
+on the one marked `data-inf-recommended`,
+whose shape takes the accent.
 Each mark's ring takes its control's shape: round for a radio, and a box with 3px corners for a checkbox (`data-inf-tradeoff-ring="box"`), which fills with the accent and a check when picked, so a question that lets the captain pick several still reads that way on the chart.
 A press on an option's mark picks the question's own option, and the mark shows it picked (`FRAME_TAG_SCRIPT`); the option's own control stays the keyboard's way to reach and pick it, its mark drawing the focus, so the chart adds no stop to the Tab order and is hidden from screen readers, which read the controls and the table.
 Under Vim or tmux keys, the card cursor treats a mark's words as its option: `{`, `}` and 1 to 9 land on them, and Space and Enter pick the option (`docs/keyboard.md`, "Selecting words by keys").
@@ -999,6 +1008,23 @@ The design skill states the whole rule (`.claude/skills/heygm-design/components/
 There is no helper to call.
 Every mark is ordinary SVG that any body - scripted or not - can carry.
 
+### Read more
+
+A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
+Its first words, its first picture, any question and what the person must do after a yes stay in sight, and a rest of 60 words or more waits behind one line, Read more.
+A first section under 30 words brings the next one with it, so a merge card with a short Why still shows What changed.
+Only whole parts at the top of the body move, so nothing is lost or said twice, and they keep the order they were written in, but for one:
+the app's own story of finished work puts its first picture on top, so a person sees what was made before they read about it.
+A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
+On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
+
+A picture shows whole beside the words and the choices:
+the window's height sets how tall it may stand (`pictureRoom`,
+`prototypeSrcdoc.ts`),
+from 160 to 560 px,
+and a resize sends the new height over the bridge,
+so the body is not built again.
+
 ### Card width
 
 Cards default to wide (800 px), per the accepted FI3-479 plan.
@@ -1162,7 +1188,7 @@ The form carries the two closed facts the host needs, and the bridge reads them 
 - **`required` marks a question the captain must answer.**
   An answer is there when the control is non-empty, or when the question is not `required`.
 - **A question the captain may skip sends its marked option** (INF-4425, INF-4422 direction A).
-  On a decision, a question that is not `required` and marks an option may be skipped, so the app tags its marked option Default rather than Recommended: the option a skip sends.
+  On a decision, a question that is not `required` and marks an option may be skipped, so the app tags its marked option Suggested rather than Recommended: the option a skip sends.
   While nothing in that question is picked, written in or changed, its Default radio or checkbox is drawn as a hollow `--accent` ring (a rounded square for a checkbox), and any pick in the question removes the ring.
   The captain's first tick in such a checkbox question ticks its Default rows beside it, so the tick adds to what a skip would send instead of replacing it, and the captain unticks any Default row they do not want (`keepDefaults`, `src/shared/plugins/frameTagScript.ts`; INF-7513's finding 3).
   An author leaves a question optional only when it would act on the marked option without asking; a skippable radio or select question that marks none is refused.
@@ -1233,6 +1259,29 @@ The control stands in the drawing's top corner at the start of the line, so noth
 Drawings that show the same things share `<symbol>` elements in one empty `<svg>` at the body's start.
 A field in the same fieldset takes a line of its own: a pick says little, so the first version's questions pair each with a box for the person's own words (`src/core/game/firstVersion.ts`).
 
+### One question at a time
+
+A card with two or more picture questions asks them one at a time on a computer, because eight at once is a form and one is a talk.
+The author writes the body as always;
+the bridge makes the pages (`src/shared/plugins/framePagesScript.ts`):
+each `inf-picture-options` fieldset is one,
+and so is each other question with what stands around it.
+A phone's app asks for no pages and shows the whole body.
+
+- The window draws what stands around a page (`QuestionPages.tsx`): "Question 3 of 8" with a row of blocks above, and under it a box for the person's own words and the buttons.
+  Words before the questions stand with the first one alone, and words after them wait for the list of answers.
+  The box fills the page's own `<textarea>`, which is out of sight, so a question needs one for its own words; its label is the box's hint.
+- The yellow button takes the choice and goes on.
+  With nothing picked it takes the option marked `data-inf-recommended`, and with only words typed it takes the words.
+- **Help me choose** asks the card's author about that question, and **None of these.
+  Show me new ones** asks for other options for it.
+  One press sends the ask, with the words typed for that question so far, and the answer comes in the card.
+  An author who gets such an ask answers it or revises the card: the person's other answers and their place stay.
+- **Pick the rest for me** goes to the last page, the list of answers, where a press on one opens its question.
+  The card's own buttons are only there, so nothing is built from a half-read card; its reply field opens with **Add something**.
+- Enter on an option goes to the next page, the numbers pick, and the question commands go page by page (`docs/keyboard.md`, "Moving between a card's questions").
+- A file added to a question goes with the card's button, and its name stands in the words of the question it was added to.
+
 ### Something else
 
 FI3-1002 (the captain: "when we author cards and give a choice for the user, we should always give a way for the user to write something that's none of the provided options").
@@ -1256,7 +1305,7 @@ Its exemption for a preview's controls ended for named controls with INF-8777's 
   Picking another option hides it and keeps its words, which are sent only with the row.
 - **The answer.**
   The row is never an option value: `values` holds only the author's options, and the trimmed words ride the answer as `written`, which makes it `changed`.
-  An empty field is no answer, so a required question with only an empty Something else keeps the default waiting, and the default's click focuses the field.
+  An empty field is no answer, so a question with only an empty Something else, even one the captain may skip, keeps the default waiting, and the default's click focuses the field.
   The footer counts a written answer as picked and changed, and the close confirmation counts it as a pick.
   `cardAnswerLines` words it after any picks: `- key_app: written in: "Try once after a minute, then tell me", changed`.
   The same line reaches every reader of answers (the card-choice wake, the first mate's choice, the resolutions line, a basis brief and a reply's settings), and `cards.answers_json` and `card_resolved` keep `written`.

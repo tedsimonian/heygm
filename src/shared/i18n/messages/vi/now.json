@@ -9,7 +9,7 @@
   },
   "nowPanelBoardAskQueue": "Khởi chạy tự động? {key} có thể bắt đầu ngay và sẽ dùng hạn mức gói của bạn.",
   "nowPanelBoardAskStart": "Khởi chạy {key} ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.",
-  "nowPanelBoardAskStartAgain": "Khởi chạy lại {key}? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.",
+  "nowPanelBoardAskStartAgain": "Khởi chạy lại {key}? Trợ thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.",
   "nowPanelBoardAskedAt": "Bạn đã yêu cầu · {when}",
   "nowPanelBoardAsksHint": "Phím mũi tên di chuyển · {enter} mở",
   "nowPanelBoardAsksLabel": {
@@ -22,7 +22,7 @@
   "nowPanelBoardCannotPin": "Bảng này không thể ghim tác vụ tại đây.",
   "nowPanelBoardCardGone": "Thẻ gộp của tác vụ không còn mở nữa.",
   "nowPanelBoardDoneCardShown": "Đã hiện thẻ của {key}.",
-  "nowPanelBoardDoneContinued": "Đã báo thủy thủ của {key} tiếp tục.",
+  "nowPanelBoardDoneContinued": "Đã báo trợ thủ của {key} tiếp tục.",
   "nowPanelBoardDoneDropped": "Đã bỏ qua {key}. Hồ sơ của tác vụ vẫn được giữ lại.",
   "nowPanelBoardDonePinned": "Đã ghim {key} lên đầu mục Tác vụ.",
   "nowPanelBoardDoneQueued": "{key} đã vào hàng chờ. Tác vụ có thể bắt đầu ngay.",

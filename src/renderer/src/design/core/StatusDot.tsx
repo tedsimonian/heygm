@@ -36,7 +36,7 @@ const fills: Record<Exclude<StatusDotTone, "ring">, string> = {
 };
 
 /**
- * One 6px dot per list row in place of a status Badge (design skill
+ * One 8px square lamp per list row in place of a status Badge (design skill
  * StatusDot): the calm way to say "signed in" eleven times on one screen.
  */
 export function StatusDot({
@@ -50,21 +50,21 @@ export function StatusDot({
   const rest = useRestLabel(focusable && nativeTitle ? label : undefined, { fact: true });
   return (
     <span
-      role="img"
-      aria-label={label}
+      // With no words of its own, the row beside it says the same.
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       title={nativeTitle && !focusable ? label : undefined}
       tabIndex={focusable && nativeTitle ? 0 : undefined}
       {...(focusable ? rest : {})}
       data-tone={tone}
       style={{
         display: "inline-block",
-        width: 6,
-        height: 6,
-        borderRadius: "50%",
+        width: 8,
+        height: 8,
+        borderRadius: 2,
         flexShrink: 0,
         boxSizing: "border-box",
         background: ring ? "transparent" : fills[tone],
-        border: ring ? "1px solid var(--fg-2)" : "none",
+        border: ring ? "2px solid var(--fg-3)" : "none",
         ...style,
       }}
     />

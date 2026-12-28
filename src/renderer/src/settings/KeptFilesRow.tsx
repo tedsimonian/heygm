@@ -210,14 +210,6 @@ export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?:
             disabled={!view || save.saving || asking !== null}
             value={asking?.kind === "shorter" ? asking.length : (view?.length ?? "week")}
             onChange={(event) => choose(event.target.value as KeptFilesLength)}
-            style={{
-              fontSize: "var(--text-sm)",
-              color: "var(--fg-1)",
-              background: "var(--bg-2)",
-              border: "1px solid var(--line-1)",
-              borderRadius: "var(--radius-m)",
-              padding: "var(--space-2) var(--space-3)",
-            }}
           >
             {KEPT_FILES_LENGTHS.map((length) => (
               <option key={length} value={length}>

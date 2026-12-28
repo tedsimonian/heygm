@@ -158,6 +158,12 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     baseline: { version: EARLIER, source: sha(1), recordedAt: Date.now() - 86_400_000 },
     previous: { version: "0.0.0", source: null, recordedAt: Date.now() - 2 * 86_400_000 },
   });
+  // This person let news take a place among the cards, so the note comes first.
+  settings.setLayout({
+    ...settings.getLayout(),
+    hiddenPanels: { activity: false, now: false, automation: false },
+    newsAsCards: true,
+  });
   new CardStore(db).upsert({
     id: "card-fm-open-decision",
     title: projectQuestion,

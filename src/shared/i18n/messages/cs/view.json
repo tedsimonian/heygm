@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "Tato kopie se aktualizuje přímo u počítače, ne na dálku.",
   "viewHomeUpdateButton": "Aktualizovat počítač {name}",
   "viewHomeUpdateConfirmJobs": "Úlohy na pozadí, které se při restartu zastaví: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "Žádný člen posádky tam teď nepracuje.",
+  "viewHomeUpdateConfirmNoTasks": "Žádný pomocník tam teď nepracuje.",
   "viewHomeUpdateConfirmNoUndo": "Pokud se nová verze nespustí, musí být někdo u počítače {name}. Odsud to nejde vrátit zpět.",
   "viewHomeUpdateConfirmTasks": "Rozpracovaná práce se nejdřív dokončí a po restartu bude pokračovat: {tasks}.",
   "viewHomeUpdateConfirmTitle": "Aktualizovat počítač {name} na verzi {version}?",

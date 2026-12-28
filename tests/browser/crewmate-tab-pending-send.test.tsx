@@ -94,7 +94,7 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
   await userEvent.click(docked);
   await userEvent.keyboard("{Enter}");
 
-  const why = "This task's crewmate has not started yet.";
+  const why = "This task's helper has not started yet.";
   release({ ok: false, text: why });
   await expect.element(page.getByRole("alert")).toHaveTextContent(why);
   await expect.element(docked).toHaveValue("Match this picture");

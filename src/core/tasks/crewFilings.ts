@@ -153,13 +153,17 @@ export class CrewFilings {
       const lead = actor === "captain" ? undefined : this.tasks.capture.automationLead(origin.id);
       const run = lead ? undefined : this.tasks.capture.automationRun(origin.id);
       const marked = lead !== undefined && input.shape?.internal_step === undefined;
-      const shape = marked
-        ? {
-            // The shape a follow-up filed without one is sorted from when it starts.
-            ...(input.shape ?? { kind: "unclear" as const, kind_source: "none" as const }),
-            internal_step: true,
-          }
-        : input.shape;
+      // It stands with the work it was found in, unless its filing names another area.
+      const area = input.shape?.area ?? origin.shape?.area;
+      const shape =
+        marked || area
+          ? {
+              // The shape a follow-up filed without one is sorted from when it starts.
+              ...(input.shape ?? { kind: "unclear" as const, kind_source: "none" as const }),
+              ...(marked ? { internal_step: true } : {}),
+              ...(area ? { area } : {}),
+            }
+          : input.shape;
       const record = this.tasks.create({
         id: input.id,
         kind: "work",

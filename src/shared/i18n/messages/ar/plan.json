@@ -11,6 +11,7 @@
   "planNeedTaskDone": "اكتمال {key} «{title}»",
   "planNeedTaskMerged": "دمج {key} «{title}»",
   "planNeedTaskMergedFor": "دمج {key} «{title}» (من أجل {why})",
+  "planNeedYourYes": "أن تجرّبه وتوافق",
   "planPartAnswers": "يجد الإجابة ولا يغيّر شيئًا",
   "planPartCareful": "بناء الجزء {part} مع مراجعة متأنية",
   "planPartOnlyIf": "فقط إذا اخترت «{choice}»",

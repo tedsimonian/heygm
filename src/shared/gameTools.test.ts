@@ -7,6 +7,7 @@ import {
   needsFolder,
   paidJobOf,
   toolStartsOff,
+  withFolder,
 } from "./gameTools";
 import { paidJobEstimate } from "./paidJobs";
 
@@ -58,6 +59,13 @@ describe("the game tools", () => {
   it("wait for the person's own folder, and take only a key a program line cannot misread", () => {
     expect(needsFolder('unity mcp --project-path "<project folder>"')).toBe(true);
     expect(needsFolder('unity mcp --project-path "/home/me/My Game"')).toBe(false);
+    const unity = 'unity mcp --project-path "<project folder>"';
+    expect(withFolder(unity, "/home/me/My Game")).toBe(
+      'unity mcp --project-path "/home/me/My Game"',
+    );
+    expect(withFolder(unity, "C:\\Users\\me\\My Game")).toBe(
+      'unity mcp --project-path "C:/Users/me/My Game"',
+    );
     expect(isPlainKey("sk_0aB-9.~+/=")).toBe(true);
     for (const key of ["", "two words", 'a"b', "$(x)", "a;b"]) expect(isPlainKey(key)).toBe(false);
   });

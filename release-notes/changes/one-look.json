@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "one-look",
+      "kind": "improvement",
+      "area": "other",
+      "title": "One look for every button, list and box",
+      "body": "Dropdowns, checkboxes, sliders, switches, buttons and text fields share one look made for HeyGM, in Dark, Light and every theme. The small text is larger, groups in a dropdown stand in a box under their own name, and Escape closes an open list without leaving the page.",
+      "picture": {
+        "dark": "one-look-dark.webp",
+        "light": "one-look-light.webp",
+        "alt": "The Style dropdown open in Settings, its choices in boxes under the names Space, Pirate and Nautical, above switches, buttons and a slider in the same look"
+      },
+      "noDocsSite": "No page describes how a control looks, and what each one does is unchanged.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -27,7 +27,7 @@
   "localYesNoRunOn": "{computer} 上没有运行 HeyGM，所以那里无法向那里的人请求许可。请在那里启动 HeyGM，然后再次更新。",
   "localYesNotNow": "暂不",
   "localYesRefusedOn": "{computer} 前的人选择了“暂不”。",
-  "localYesSession": "在这里打开船员对话并给它们发消息",
+  "localYesSession": "在这里打开助手对话并给它们发消息",
   "localYesTitle": "{device} 请求使用这台电脑",
   "localYesUpdate": "把这里的 HeyGM 从 {from} 更新到 {to}",
   "localYesUpdateThere": "在那台电脑前的人允许这次更新之前，那里的 HeyGM 保持不变。",

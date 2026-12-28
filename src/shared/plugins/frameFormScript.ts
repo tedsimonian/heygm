@@ -33,6 +33,7 @@
  * body script, runs it, so the host's gap checklist (docs/delivery-rigor.md)
  * carries no script of its own.
  */
+import { FRAME_PAGES_SCRIPT } from "./framePagesScript";
 import { FRAME_QUESTION_SCRIPT } from "./frameQuestionScript";
 import { FRAME_TAG_SCRIPT } from "./frameTagScript";
 
@@ -127,12 +128,18 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
   function overLimit(group) {
     return typedOf(pickedWriteIn(group)).length > WRITTEN_MAX;
   }
+  // A picked Something else with no words says nothing yet, and too many
+  // words cannot be sent, so the question waits on the field either way.
+  function waitsOnField(group) {
+    var row = pickedWriteIn(group);
+    return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
+  }
   // A skip's Default is what the card proposed, never the captain's answer.
   function hasAnswer(answer) {
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
   function focusUnpicked() {
-    var group = questions().find(function (group) { return overLimit(group) || (group.required && !hasAnswer(answerOf(group))); });
+    var group = questions().find(function (group) { return waitsOnField(group) || (group.required && !hasAnswer(answerOf(group))); });
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
@@ -140,6 +147,7 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
     if (control) { control.focus(); control.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 ${FRAME_QUESTION_SCRIPT}
+${FRAME_PAGES_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
   // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
@@ -295,7 +303,7 @@ ${FRAME_QUESTION_SCRIPT}
           definition.writeIn = true;
           return;
         }
-        definition.options.push({ value: control.value, label: label(labelOf(control)), authoredDefault: recommended(control, control.defaultChecked), disabled: control.disabled, hidden: boxless(control) });
+        definition.options.push({ value: control.value, label: label(labelOf(control)), authoredDefault: recommended(control, control.defaultChecked), disabled: control.disabled, hidden: form.page === undefined ? boxless(control) : control.hidden });
       });
       if (definition.options.some(function (option) { return option.authoredDefault; })) definition.defaultBasis = "authored";
     } else if (kind === "select") {
@@ -354,7 +362,7 @@ ${FRAME_QUESTION_SCRIPT}
       if (answer.skipped) defaults += 1;
       // A Something else past its limit holds the default even on a
       // question the captain may skip, so no button sends a cut answer.
-      if ((!group.required || hasAnswer(answer)) && !overLimit(group)) answered += 1;
+      if ((!group.required || hasAnswer(answer)) && !waitsOnField(group)) answered += 1;
       if (answer.changed) changed += 1;
       // The captain's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
@@ -364,6 +372,8 @@ ${FRAME_QUESTION_SCRIPT}
     });
     form.steps = steps === undefined ? askable(groups).length : steps;
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
+    var pages = readPages();
+    if (pages.length) message.pages = pages;
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -659,6 +669,7 @@ ${FRAME_TAG_SCRIPT}
     tagRecommendations();
     offerWriteIns();
     showCheckAll();
+    dressPages();
   }
   function startForm() {
     dressForm();

@@ -140,6 +140,7 @@
     "src/renderer/src/plugins/frames/frameSubscriptions.ts",
     "src/renderer/src/plugins/frames/namedCardFile.ts",
     "src/renderer/src/plugins/frames/storeSeen.ts",
+    "src/renderer/src/plugins/frames/widthMessage.ts",
     "src/panels/knowledge/graph.ts",
     // The stack the views draw, which the card places' bounded check compares
     // each place against (tests/card-places.bounded.test.ts).

@@ -31,7 +31,7 @@ import {
 export const GIT_SETUP_WORDS = {
   ask: {
     message: "HeyGM needs Git for Windows.",
-    detail: `HeyGM keeps each task's work apart with Git, and the crew runs its commands in Git Bash. This PC has neither. HeyGM can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it for you alone. It needs no administrator rights.`,
+    detail: `HeyGM keeps each task's work apart with Git, and your helpers run their commands in Git Bash. This PC has neither. HeyGM can download Git for Windows ${GIT_FOR_WINDOWS.version} from its makers, check it, and install it for you alone. It needs no administrator rights.`,
     buttons: ["Install Git for Windows", "Quit"],
   },
   downloading: {

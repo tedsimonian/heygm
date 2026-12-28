@@ -565,7 +565,7 @@ describe("the connection serves the core to paired devices", () => {
     ]);
     const shown = await opened;
     const automation = shown.panels.find((panel) => panel.id === "automation");
-    expect(automation).toMatchObject({ title: "Automation", ownPresence: true });
+    expect(automation).toMatchObject({ title: "Automatic jobs", ownPresence: true });
     expect(await phone.invoke("inf:plugins:app-panels", [])).toEqual(shown);
 
     // Its files, by the version listed, each with the pin the build gave it.

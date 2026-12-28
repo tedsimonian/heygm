@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { boundCamera, type CameraFrame, keepCameraPoint, zoomCamera } from "./sceneCamera";
+import { atRest, boundCamera, type CameraFrame, keepCameraPoint, zoomCamera } from "./sceneCamera";
 
 const scene: CameraFrame = {
   room: { left: 300, right: 660, top: 78, bottom: 494 },
   scene: { left: -210, right: 510, top: -280, bottom: 280 },
   rest: { x: 405, y: 286, scale: 0.5 },
+  closest: 1,
 };
 
 describe("crew camera (approved pan-and-zoom plan)", () => {
@@ -20,6 +21,20 @@ describe("crew camera (approved pan-and-zoom plan)", () => {
     const resized = { ...scene, room: { ...scene.room, left: 350, right: 710 } };
     expect(keepCameraPoint(resized, zoom, scene.room)).toEqual({ x: 395, y: 286, scale: 1 });
     expect(zoomCamera(scene, zoom, 0, { x: 465, y: 286 })).toEqual(scene.rest);
+  });
+
+  it("comes as near as its caller lets it, and never leaves a scene that already stands nearer", () => {
+    const near = zoomCamera({ ...scene, closest: 2 }, scene.rest, 9, { x: 465, y: 286 });
+    expect(near.scale).toBe(2);
+    expect((465 - near.x) / near.scale).toBeCloseTo((465 - scene.rest.x) / scene.rest.scale);
+    const large = { ...scene, rest: { ...scene.rest, scale: 1.5 } };
+    expect(zoomCamera(large, large.rest, 9, { x: 465, y: 286 }).scale).toBe(1.5);
+  });
+
+  it("knows the untouched view from a chosen one", () => {
+    expect(atRest(scene, scene.rest)).toBe(true);
+    expect(atRest(scene, { ...scene.rest, scale: 0.6 })).toBe(false);
+    expect(atRest(scene, { ...scene.rest, x: 400 })).toBe(false);
   });
 
   it("samples resized rooms and roster reaches without crossing a scene edge or a zoom limit", () => {
@@ -49,6 +64,7 @@ describe("crew camera (approved pan-and-zoom plan)", () => {
         room,
         scene: reach,
         rest: { x: (room.right + left) / 2, y: (room.bottom + room.top) / 2, scale: fit },
+        closest: 1,
       };
       const camera = zoomCamera(frame, frame.rest, read() * 2, {
         x: left + read() * (room.right - left),

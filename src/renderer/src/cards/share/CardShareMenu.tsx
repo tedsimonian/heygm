@@ -9,6 +9,9 @@ import { useSharePanel } from "./sharePanelStore";
 /** The shown card's menu, which names the card it shares (`cards.share`). */
 export const SHOWN_CARD_SHARE = '[data-stage-entry="shown"] [data-card-share]';
 
+/** The Share command opened the menu to say why this card offers no Share. */
+let saysWhy = false;
+
 /**
  * The `cards.share` command's run: opens the Share panel for the card the shown card's menu names once the first mate's
  * computer says the card offers Share now, and otherwise opens that menu, whose disabled row says why - the service is
@@ -20,7 +23,9 @@ export function shareShownCard(): void {
   if (!menu || !cardId) return;
   const why = () => {
     const trigger = menu.querySelector<HTMLElement>('[aria-haspopup="menu"]');
-    if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+    if (!trigger || trigger.getAttribute("aria-expanded") === "true") return;
+    saysWhy = true;
+    trigger.click();
   };
   void window.heygm.cardLinks.card(cardId).then((state) => {
     if (state.shareable) useSharePanel.getState().open(cardId);
@@ -31,15 +36,18 @@ export function shareShownCard(): void {
 /**
  * The ⋯ menu of a card that can be shared (docs/card-links.md, "The Share panel"): `before`, Find in this card where
  * the stage lends it, then Share. It reads whether the card offers Share only as it opens, so a card shown and never
- * shared asks the share service nothing. While the service is closed the menu holds one disabled row saying so in
- * place of Share, and a card with an open link offers Copy link beside Share.
+ * shared asks the share service nothing. While the card offers no Share the menu leaves it out, and says why in one
+ * disabled row where the Share command asked or the menu would hold nothing else; a card with an open link offers Copy link beside Share.
  */
 export function CardShareMenu({ cardId, before }: { cardId: string; before: RowMenuItem[] }) {
   const [state, setState] = useState<CardShareState | "reading" | "failed">("reading");
+  const [why, setWhy] = useState(false);
   const open = useSharePanel((s) => s.open);
   const shareKeys = useCommandKeys("cards.share");
   const read = (opened: boolean) => {
     if (!opened) return;
+    setWhy(saysWhy || before.length === 0);
+    saysWhy = false;
     setState("reading");
     window.heygm.cardLinks.card(cardId).then(setState, () => setState("failed"));
   };
@@ -47,9 +55,13 @@ export function CardShareMenu({ cardId, before }: { cardId: string; before: RowM
     state === "reading"
       ? [{ id: "reading", label: m.cardShareReading(), disabled: true }]
       : state === "failed" || (!state.shareable && !state.closed)
-        ? [{ id: "none", label: m.cardShareNotOffered(), disabled: true }]
+        ? why
+          ? [{ id: "none", label: m.cardShareNotOffered(), disabled: true }]
+          : []
         : state.closed
-          ? [{ id: "closed", label: m.cardShareClosed(), disabled: true }]
+          ? why
+            ? [{ id: "closed", label: m.cardShareClosed(), disabled: true }]
+            : []
           : [
               {
                 id: "share",

@@ -1,6 +1,6 @@
 {
   "composerContinueWriting": "Psát dál",
-  "composerFileOver1gb": "Soubor je větší než 1 GB, což je nejvíc, co člen posádky dokáže zkopírovat.",
+  "composerFileOver1gb": "Soubor je větší než 1 GB, což je nejvíc, co pomocník dokáže zkopírovat.",
   "composerFilesBudget": "Zpráva pojme soubory celkem do {max} MB.",
   "composerFolderNotProject": "Tuto složku se nepodařilo přidat jako projekt.",
   "composerFolderProject": "Tato složka už je jedním z vašich projektů.",

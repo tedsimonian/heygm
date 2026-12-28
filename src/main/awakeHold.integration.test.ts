@@ -95,7 +95,7 @@ describe("the Linux hold", () => {
     expect(readFileSync(said, "utf8").split("\n")).toEqual([
       "--what=idle",
       "--who=HeyGM",
-      "--why=Your crew is working on this computer",
+      "--why=Your helpers are working on this computer",
       "--mode=block",
       "cat",
       "",

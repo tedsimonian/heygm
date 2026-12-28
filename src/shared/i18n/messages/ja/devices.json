@@ -326,7 +326,7 @@
   "devicesPressJobRemove": "忘れることができるのは、削除が終わらなかったジョブだけです。代わりに削除してください。",
   "devicesPressNoCopies": "今はGMのコピーをほかのコンピューターに置けません。",
   "devicesPressNothing": "何も変更されていません",
-  "devicesPressSchedulerOff": "そこでの乗組員の重い実行は、順番を待たずにすぐ始まるようになります。",
+  "devicesPressSchedulerOff": "そこでのヘルパーの重い実行は、順番を待たずにすぐ始まるようになります。",
   "devicesPressSchedulerOnTitle": "{device} のシステムリソーススケジューラーをオンにしますか？",
   "devicesReachAskAgain": "その後、もう一度頼んでください。",
   "devicesReachCheck": "アドレスと、電源が入っていることを確認してください。両方のコンピューターが同じネットワーク、または Tailscale などの同じプライベートネットワークにある必要があります。",

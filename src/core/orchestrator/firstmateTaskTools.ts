@@ -181,6 +181,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
     checkInto: intoChecker({ repos: host.options.repos, tasks }),
     plan: ({ captainStop, waitsFor, ...input }) => {
       let record: TaskRecord;
+      const unnamed = supervisor.unnamedArea(input);
+      // i18n-exempt: served to the first mate's tool, never shown to a person
+      if (unnamed) return { taskId: "", key: "", text: `Nothing was filed. ${unnamed}` };
       // A side-effect task's outside event is watched as a plan part's is: filed waiting with
       // no time, then the rule that lifts it (`HoldRules.watchStart`).
       const unwatched = waitsFor ? supervisor.holdRules.eventRefusal(waitsFor) : undefined;
@@ -726,7 +729,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 ? `its card shows when ${shows.join(" and ")}`
                 : "its card shows when your turn ends"
               : all.length
-                ? `waits for ${all.join(", ")}`
+                ? `waits for ${all.join(", ")}${!closed && kind === "part" && task.startPolicy === "on-request" ? ", then for the captain's yes: they play each round of a game before the next one. Start it only on their word" : ""}`
                 : "starts now");
           return `${task.key} (${id}): ${task.title} - ${when}${careful.has(id) ? ", Careful" : ""}`;
         });

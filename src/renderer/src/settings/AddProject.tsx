@@ -602,7 +602,7 @@ export function AddProject({
                           value={listed}
                           disabled={!!busy}
                           onChange={(event) => setAccountKey(event.target.value)}
-                          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+                          style={FIRSTMATE_SELECT_STYLE}
                         >
                           {hostAccounts.map((entry) => (
                             <option key={entry.key ?? entry.host} value={entry.key ?? entry.host}>
