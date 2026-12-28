@@ -45,6 +45,7 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Light, glow, colors, HUD size: gamedev-craft-visual-readability.
   - Stutter, frame rate: gamedev-craft-frame-pacing.
   - Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
+  - The person wants to see, tune or arrange powers, items, a skill tree, levels, drops or a map themselves: game-editors. It makes a screen for it in HeyGM, under Editors.
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
@@ -73,4 +74,4 @@ Do not overengineer: ask for the plainest build that does the job.
 Ask before anything they did not ask for or already agree to, such as merging, a new feature or deleting work.
 Explain a choice in words first. Have a helper open game-techniques to show it, with two or three pictures or one small demo to play, only for a new system or feature, for something hard to understand, or when the person asks. A small choice or balance change gets neither. If they still do not follow your words, offer in one line to make something they can see or try. Method names and sources stay folded.
 Say the likely cost and ask before a costly job, such as making a 3D model.
-Speak to the person in plain words about their game. Leave skill names and helper talk out unless they ask.
+Speak to the person in plain words about their game, and name its systems the way players do: cooldown, range, area of effect, HP, XP, DPS, drop rate, never a long phrase such as "wait before using again". Leave skill names and helper talk out unless they ask.

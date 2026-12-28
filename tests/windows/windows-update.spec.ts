@@ -33,7 +33,6 @@ import {
   windowsHandOverScript,
 } from "../../src/core/update/windowsInstall";
 import { GIT_FOR_WINDOWS } from "../../src/core/windowsGit";
-import { GIT_SETUP_WORDS } from "../../src/main/windowsGitSetup";
 import {
   type MockProviderServer,
   SPAWN_PROMPT_MARKER,
@@ -157,7 +156,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       const [opened] = topAppProcesses();
       if (!opened) throw new Error("the app is not running");
       await expect
-        .poll(() => pressDialogButton(opened.pid, GIT_SETUP_WORDS.ask.buttons[0]), {
+        .poll(() => pressDialogButton(opened.pid, m.gitSetupInstall()), {
           timeout: 60_000,
           intervals: [500],
         })

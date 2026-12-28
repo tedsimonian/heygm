@@ -5,7 +5,7 @@ import { NEARBY_OFF } from "@shared/nearbyMacs";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { button, gone, shown, unansweredOf } from "./devicesTab";
+import { button, chooseAtWelcome, gone, shown, unansweredOf } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -59,7 +59,7 @@ test("leaving or cancelling the setup stops it there, and a stop after a change 
   await openWindow(bridge);
 
   // Section: the welcome's back, pressed while a step runs, cancels the setup there.
-  await userEvent.click(await shown('[data-gate-choice="another"]'));
+  await chooseAtWelcome("another");
   await userEvent.type(await shown("#home-address"), "sam@studio{Enter}");
   await shown("[data-home-steps]");
   await userEvent.click(await shown('[data-gate-back="another"]'));

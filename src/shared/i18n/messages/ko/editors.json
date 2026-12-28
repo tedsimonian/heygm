@@ -1,0 +1,15 @@
+{
+  "editorsAll": "모든 에디터",
+  "editorsAllBody": "하나를 눌러 게임을 바꿔 보세요.",
+  "editorsAskHint": "상점과 가격",
+  "editorsAskOne": "GM에게 에디터 부탁하기",
+  "editorsAskTitle": "무엇을 직접 바꾸고 싶나요?",
+  "editorsAskWords": "이것을 위한 에디터를 만들어 주세요: {words}",
+  "editorsAsked": "GM이 받았어요. 새 에디터가 준비되면 여기에 나타나요.",
+  "editorsEmptyBody": "에디터는 주문, 특성 트리, 지도처럼 게임의 한 부분을 위해 만든 화면이에요. 누르고 끌다가 저장하면 게임이 바뀌어요.",
+  "editorsEmptyHow": "게임에 직접 바꿀 만한 것이 생기면 GM이 만들어요. 직접 부탁할 수도 있어요.",
+  "editorsEmptyTitle": "아직 에디터가 없어요",
+  "editorsHere": "에디터가 열려 있어요",
+  "editorsMakingTitle": "에디터가 준비되고 있어요",
+  "editorsTitle": "에디터"
+}

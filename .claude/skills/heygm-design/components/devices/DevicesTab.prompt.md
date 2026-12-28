@@ -277,7 +277,8 @@ Under the computers on this network, after a `--line-1` hairline, the question l
   Each closes the form and opens its panel as it always did.
   The port stays empty for SSH's usual one; another port joins the address as SSH writes it, `ssh://you@mini.local:2222`, and that is the address the row names and later updates reach.
   On a Linux home, where the other computer is as likely Linux, the line under the label reads "The one you use with SSH.
-  Its SSH server, or Remote Login on a Mac, must be on.", and the same in place of "Remote Login must be on there." on a row's own address question.
+  SSH must be on there, so I can sign in.
+  On a Mac it is called Remote Login.", and the same in place of "Remote Login must be on there." on a row's own address question.
   Under the fields, the computers on this network with Remote Login on, under the micro label `ON THIS NETWORK`, each filling in the field when picked (`AddAMac.prompt.md`, "Nearby").
   While it works, its row stands at the end of the list: the address as its name until the computer says its own, the mono line "a computer · sam@mini.local", an `idle` dot, and the summary "Checking sam@mini.local…" while its key is read, "Reaching sam@mini.local with your SSH key…", then "Preparing HeyGM for Mac mini…", "Sending HeyGM to Mac mini… 42.3 MB sent" with the count moving, and "Starting HeyGM on Mac mini…" (`AddAMac.prompt.md`, "By its address").
   After the password typed once (`AddAMac.prompt.md`, "The password, once"), the summary reads "Letting HeyGM's own key in on sam@mini.local…" until "Preparing HeyGM for Mac mini…".

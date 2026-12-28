@@ -75,9 +75,7 @@ test("a copy run from source updates from the keyboard, handing the update to it
     );
     await expect(panel.locator("[data-update-line]")).toContainText(UPDATE_STEP_WORDS.restarts);
     await expect(panel).toContainText(m.shellUpdateSource({ branch: "main" }));
-    // Check for updates comes first, then the next step.
-    await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeFocused();
-    await page.keyboard.press("Tab");
+    // The next step comes first; another check waits under Details.
     await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toBeFocused();
     await regionShot(panel, test.info().outputPath("source-update-offer-dark.png"));
     expect(existsSync(join(starter, "update.json"))).toBe(false);
@@ -154,8 +152,6 @@ test("a copy run from source saves a crewmate's running work before it asks its 
 
     await runFromSearch(app, page, "updates.show");
     const panel = page.locator("[data-update-channel]");
-    await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeFocused();
-    await page.keyboard.press("Tab");
     await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toBeFocused();
     const child = app.process();
     const exited = once(child, "exit");

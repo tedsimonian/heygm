@@ -477,6 +477,17 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   };
 }
 
+/**
+ * Whether the card shows another offer than it did: its words, picks or
+ * buttons were rewritten, so what a press on the earlier one was refused for
+ * no longer speaks of this one.
+ */
+function offerChanged(before: readonly Card[], after: readonly Card[], cardId: string): boolean {
+  const old = before.find((card) => card.id === cardId);
+  const now = after.find((card) => card.id === cardId);
+  return old?.lifecycleId !== now?.lifecycleId || old?.offerId !== now?.offerId;
+}
+
 /** A fresh id for a panel's card that names none: the first `card-<n>` none of its open ones has. */
 function freshPanelCardId(open: readonly { panelCard: PanelCardEntry }[]): string {
   const taken = new Set(open.map((held) => held.panelCard.id));
@@ -971,7 +982,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
             Object.entries(s.pendingCardActions).filter(([id]) => present.has(id)),
           ),
           cardActionErrors: Object.fromEntries(
-            Object.entries(s.cardActionErrors).filter(([id]) => present.has(id)),
+            Object.entries(s.cardActionErrors).filter(
+              ([id]) => present.has(id) && !offerChanged(s.cards, cards, id),
+            ),
           ),
           cardAnswers: Object.fromEntries(
             Object.entries(s.cardAnswers).filter(([id]) => present.has(id)),

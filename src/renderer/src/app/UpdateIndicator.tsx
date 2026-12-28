@@ -1,37 +1,54 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { UpdateStatus } from "@shared/update";
-import type React from "react";
-import { useEffect, useRef } from "react";
-import { IconButton, MicroLabel } from "../design";
+import { updateWorded } from "@shared/updateWords";
+import { useEffect } from "react";
+import { Button, MicroLabel } from "../design";
 import { useMinute } from "../design/core/useMinute";
-import { focusWithRing } from "../design/focus";
-import { usePopoverPresence } from "../design/motion";
 import { HomeUpdateIndicator } from "./HomeUpdateNotice";
 import { homeLeads } from "./homeUpdateState";
-import { useCommandKeys } from "./keyHints";
 import { useShellStore } from "./store";
-import { UpdateStepButtons, UpdateStepText } from "./UpdateStepView";
+import { runUpdateStep, StepButton, UpdateCommand, UpdateStepText } from "./UpdateStepView";
+import { UpdateChip, type UpdateMood, UpdateTrayBody } from "./UpdateTray";
 import {
   followAskedUpdate,
   refreshUpdateStatus,
   setUpdateNoticeOpen as setOpen,
   useUpdateState,
 } from "./updateState";
-import { type UpdateStepAction, type UpdateStepPresses, updateStep } from "./updateStep";
+import {
+  type UpdateStep,
+  type UpdateStepAction,
+  type UpdateStepPresses,
+  updateStep,
+} from "./updateStep";
 
 const CHANNEL_LABEL: Record<UpdateStatus["channel"], () => string> = {
   stable: () => m.shellUpdateStable(),
   alpha: () => m.shellUpdateAlpha(),
 };
 
+const MOOD: Record<UpdateStep["state"], UpdateMood> = {
+  current: "new",
+  checking: "new",
+  "check-failed": "new",
+  available: "new",
+  command: "new",
+  downloading: "getting",
+  saving: "installing",
+  updating: "installing",
+  resuming: "installing",
+  ready: "ready",
+  retry: "stopped",
+  blocked: "stopped",
+  unknown: "stopped",
+};
+
 /**
- * The quiet update indicator (docs/architecture.md section 10): polls the
+ * The quiet update word (docs/architecture.md section 10): polls the
  * installed channel's update target through main (at most every 4h there),
- * shows nothing when current, and opens a small panel drawing the same
- * update part as the Version row in Settings when behind (docs/alpha.md
- * "Update channels"): Update and restart on a direct Mac copy, Install
- * where the app installs its own updates on Linux, and the selectable
- * upgrade command with Copy command where a package manager does. Nothing
+ * shows nothing when current, and otherwise says how the update stands in
+ * the top bar until the person presses it. Its tray draws the same ladder as
+ * the Version row in Settings (docs/alpha.md "Update channels"). Nothing
  * installs on its own, ever.
  */
 export function UpdateIndicator() {
@@ -44,12 +61,6 @@ export function UpdateIndicator() {
 function OwnUpdateIndicator() {
   const { status, checking, busy, problem, later, noticeOpen: open } = useUpdateState();
   const now = useMinute();
-  const updateKeys = useCommandKeys("updates.show");
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  // The panel grows from the button and fades out as it closes.
-  const drawn = usePopoverPresence(open, panelRef, buttonRef);
 
   useEffect(() => {
     void refreshUpdateStatus();
@@ -68,77 +79,16 @@ function OwnUpdateIndicator() {
   }, []);
 
   useEffect(() => {
-    if (open && drawn) {
-      // The step's first button; the version's link in the line comes after them by Shift+Tab.
-      const first = panelRef.current?.querySelector<HTMLButtonElement>(
-        "[data-update-buttons] button:not([disabled])",
-      );
-      if (first) focusWithRing(first);
-    }
-  }, [open, drawn]);
-
-  useEffect(() => {
     if (!status?.updateAvailable && open) setOpen(false);
   }, [status?.updateAvailable, open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-    window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  if (!status?.updateAvailable) return null;
-
-  const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
-
+  const presses = { checking, busy, problem, later };
+  const step = updateStep(status, { ...presses, now });
+  if (!status?.updateAvailable || !step) return null;
   return (
-    <div ref={rootRef} style={{ position: "relative", ...noDrag }}>
-      <IconButton
-        ref={buttonRef}
-        label={m.shellUpdateAvailable({ version: status.latestVersion ?? "" })}
-        tone="accent"
-        {...updateKeys}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 8v8m-4-4 4 4 4-4" />
-        </svg>
-      </IconButton>
-      {drawn && (
-        <UpdatePanel
-          ref={panelRef}
-          status={status}
-          presses={{ checking, busy, problem, later }}
-          now={now}
-        />
-      )}
-    </div>
+    <UpdateChip mood={MOOD[step.state]} percent={step.percent} version={status.latestVersion ?? ""}>
+      <UpdatePanel status={status} presses={presses} now={now} />
+    </UpdateChip>
   );
 }
 
@@ -149,63 +99,94 @@ const NOTHING_PRESSED: Omit<UpdateStepPresses, "now"> = {
   later: null,
 };
 
+/** The short line of an offer the app installs itself; every other step's own line is short. */
+function offerLead(status: UpdateStatus, later: string | null): string | null {
+  if (!status.install) return status.upgradeCommand ? m.updateRunCommand() : null;
+  if (later !== null) return updateWorded(later);
+  if (status.install.restarts) return m.shellUpdateLead();
+  return status.install.asksPassword ? m.updateInstallAsksPassword() : m.updateInstallReplaces();
+}
+
 /**
- * The open panel: the channel, then the same update part as the Version row
- * in Settings (UpdateStepView.tsx) - the line that says where the update stands,
- * the version this copy has beneath it, and the step's buttons, the next
- * step always the primary. While the update saves the crew's work it says
- * whose running work it waits for and offers Update later (docs/alpha.md,
- * "Saving work before an update").
+ * The open tray's inside: where the update stands, one line, and the step's
+ * main button beside Later. The channel, both versions, the release page and
+ * Check for updates wait under Details. While the update saves the crew's
+ * work it says whose running work it waits for and offers Update later
+ * (docs/alpha.md, "Saving work before an update").
  */
 export function UpdatePanel({
   status,
   presses = NOTHING_PRESSED,
   now = Date.now(),
-  onAction,
-  ref,
+  onAction = (action) => void runUpdateStep(action),
 }: {
   status: UpdateStatus;
   presses?: Omit<UpdateStepPresses, "now">;
   now?: number;
   onAction?: (action: UpdateStepAction) => void;
-  ref?: React.Ref<HTMLDivElement>;
 }) {
   const step = updateStep(status, { ...presses, now });
+  if (!step) return null;
+  const mood = MOOD[step.state];
+  const lead =
+    step.state === "available" || step.state === "command"
+      ? offerLead(status, presses.later)
+      : step.state === "downloading"
+        ? m.shellUpdateGettingLead()
+        : null;
+  const moving = mood === "getting" || mood === "installing";
+  // An offer held back has no step of its own but another check, which waits under Details.
+  const main = moving || step.primary.action === "check" ? null : step.primary;
+  const check = [step.primary, step.secondary].find((button) => button?.action === "check");
+  const said = <UpdateStepText step={step} strong bare onAction={onAction} />;
   return (
-    <div
-      ref={ref}
+    <UpdateTrayBody
+      mood={mood}
+      percent={step.percent}
       data-update-channel={status.channel}
-      style={{
-        position: "absolute",
-        top: "calc(100% + 8px)",
-        right: 0,
-        width: 340,
-        background: "var(--bg-2)",
-        border: "1px solid var(--line-1)",
-        borderRadius: "var(--radius-m)",
-        boxShadow: "var(--shadow-2)",
-        padding: "14px 16px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 10,
-        zIndex: 20,
-      }}
+      buttons={
+        <>
+          {main && (
+            <StepButton
+              button={main}
+              variant="primary"
+              command={step.command}
+              onAction={onAction}
+            />
+          )}
+          {step.secondary?.action === "later" ? (
+            <StepButton button={step.secondary} variant="secondary" onAction={onAction} />
+          ) : (
+            <Button
+              variant={main ? "ghost" : "secondary"}
+              data-update-close=""
+              onClick={() => setOpen(false)}
+            >
+              {moving ? m.shellUpdateBack() : m.shellUpdateNotNow()}
+            </Button>
+          )}
+        </>
+      }
+      details={
+        <>
+          <MicroLabel>
+            {status.source
+              ? m.shellUpdateSource({ branch: status.source.branch })
+              : CHANNEL_LABEL[status.channel]()}
+          </MicroLabel>
+          {lead && said}
+          <div data-update-installed="" style={{ fontSize: "var(--text-sm)" }}>
+            {m.shellUpdateInstalled({ version: status.currentVersion })}
+          </div>
+          {check && <StepButton button={check} variant="secondary" onAction={onAction} />}
+        </>
+      }
     >
-      <MicroLabel>
-        {status.source
-          ? m.shellUpdateSource({ branch: status.source.branch })
-          : CHANNEL_LABEL[status.channel]()}
-      </MicroLabel>
-      {step && <UpdateStepText step={step} strong {...(onAction ? { onAction } : {})} />}
+      {lead ? <p>{lead}</p> : said}
+      {step.command && <UpdateCommand command={step.command} />}
       {status.askedFrom && (
-        <div data-update-asked-from style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-          {m.viewHomeUpdateAskedFrom({ name: status.askedFrom })}
-        </div>
+        <p data-update-asked-from="">{m.viewHomeUpdateAskedFrom({ name: status.askedFrom })}</p>
       )}
-      <div data-update-installed style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
-        {m.shellUpdateInstalled({ version: status.currentVersion })}
-      </div>
-      {step && <UpdateStepButtons step={step} {...(onAction ? { onAction } : {})} />}
-    </div>
+    </UpdateTrayBody>
   );
 }

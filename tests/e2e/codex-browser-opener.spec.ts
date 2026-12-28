@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
+import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 
 /**
@@ -37,7 +38,7 @@ test("Codex browser sign-in keeps copyable address and shows alert when opener f
 
     const gate = page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-    await page.locator('[data-gate-choice="here"]').click();
+    await chooseWhereFirstMateLives(page, "here");
     await gate.locator('[data-connect-provider="openai-codex"]').click();
 
     const step = gate.locator('[data-sign-in-step="openai-codex"]');
@@ -82,7 +83,7 @@ test("Linux app detects failing xdg-open through real host.openExternal wiring",
     const { page } = launched;
     const gate = page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-    await page.locator('[data-gate-choice="here"]').click();
+    await chooseWhereFirstMateLives(page, "here");
     await gate.locator('[data-connect-provider="openai-codex"]').click();
 
     const step = gate.locator('[data-sign-in-step="openai-codex"]');

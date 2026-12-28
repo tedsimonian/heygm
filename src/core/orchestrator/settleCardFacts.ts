@@ -1049,7 +1049,7 @@ export class SettleFacts {
   /**
    * Someone else's pull request a card is about, or undefined for the
    * captain's own (`theirChangeOf`): the one owner of the mark in the card's
-   * head, the strip's Review and care slots and Review carefully's
+   * head, the strip's Review and care slots and Review first's
    * confirmation, so all of them agree.
    */
   theirChange(

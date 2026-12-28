@@ -1,7 +1,7 @@
+import { CONSOLE_SHAPE, type GmFace } from "@shared/gmFace";
 import consoleGm from "../cartridge/art/console-gm.webp";
 import shells from "../cartridge/art/shells.webp";
-import { CONSOLE_SHAPE, drawConsole, drawShell } from "../cartridge/figures";
-import type { GmFace } from "../cartridge/pixels";
+import { drawConsole, drawShell } from "../cartridge/figures";
 import { prefersReducedMotion } from "../reducedMotion";
 
 // The stage part (INF-5609's approved plan; docs/card-authoring.md, "The
@@ -43,10 +43,9 @@ export const CARD_STAGE = {
   sendoffDelayMs: 500,
   travelMs: 1100,
 } as const;
-/** A cartridge's picture is this many times as high as it is wide. */
-const SHELL_SHAPE = 1.8 / 1.5;
-/** The blue shell. */
-const SHELL = 0;
+/** The body's width in the room a cartridge has, and how high its canvas is. */
+const BODY = 0.62;
+const CARTRIDGE_ROOM = 1.2;
 
 function load(source: string, arrived: () => void): HTMLImageElement {
   const image = new Image();
@@ -103,7 +102,6 @@ function consoleAt(
     face: on.face,
     t: on.now / 1000,
     look: on.look,
-    stars: 0,
     still: on.still,
   });
   ctx.restore();
@@ -119,8 +117,8 @@ function cartridgeAt(
   drawShell(
     ctx,
     art.shells,
-    { ...at, height: at.width * SHELL_SHAPE },
-    { shell: SHELL, look: "working", place: "art", t: now / 1000 },
+    { ...at, width: at.width * BODY },
+    { look: "working", place: "art", model: "", think: 3, t: now / 1000 },
   );
 }
 
@@ -145,7 +143,7 @@ function crewmateMark(host: HTMLElement, art: Art): Mark {
     draw(now, still) {
       const width = host.clientWidth;
       // Room for the picture's height, which is more than its width.
-      const ctx = canvas(width, Math.ceil(width * SHELL_SHAPE));
+      const ctx = canvas(width, Math.ceil(width * CARTRIDGE_ROOM));
       if (ctx)
         cartridgeAt(ctx, art, { x: 0, y: 0, width: width * CARD_STAGE.crewmate }, still ? 0 : now);
     },

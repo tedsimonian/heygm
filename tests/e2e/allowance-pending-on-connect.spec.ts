@@ -5,6 +5,7 @@ import {
 } from "../../src/renderer/src/settings/subscriptionsWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRoot } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { type LaunchedApp, launchApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { seedQuotaFixture } from "./quotaFixtures";
@@ -107,6 +108,7 @@ test("OpenRouter still uses the no-reader sentence (unsensed lock)", async () =>
     await openIntelligence(app);
     // The live voice list's OpenRouter step shares this name; this journey presses the
     // add-account chip itself.
+    await showEveryAi(app.page.locator("[data-subscriptions-list]"));
     await app.page
       .getByRole("button", { name: "Connect OpenRouter" })
       .and(app.page.locator("[data-connect-provider]"))

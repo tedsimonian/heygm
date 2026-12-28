@@ -3,7 +3,7 @@ import {
   WORD_IDS,
   type WordGroup,
   type WordId,
-  wordForms,
+  wordAnswers,
   wordName,
   wordsIn,
   wordText,
@@ -86,10 +86,6 @@ function PointedWordCard() {
   );
 }
 
-function matches(id: WordId, search: string): boolean {
-  return [...wordForms(id), wordText(id)].some((words) => words.toLowerCase().includes(search));
-}
-
 /** Every word and what it means, to search and read by keyboard. */
 function WordList({ at }: { at: WordId | null }) {
   const close = useWords((s) => s.closeList);
@@ -99,12 +95,11 @@ function WordList({ at }: { at: WordId | null }) {
   const rows = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const [typed, setTyped] = useState("");
-  const search = typed.trim().toLowerCase();
   useModalKeys(root, close);
   useLayoutEffect(() => {
     if (at) rows.current?.querySelector(`[data-word="${at}"]`)?.scrollIntoView({ block: "center" });
   }, [at]);
-  const none = !WORD_IDS.some((id) => matches(id, search));
+  const none = !WORD_IDS.some((id) => wordAnswers(id, typed));
   return createPortal(
     <div
       className="word-list-over"
@@ -132,7 +127,7 @@ function WordList({ at }: { at: WordId | null }) {
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the arrows scroll the words */}
         <div ref={rows} className="word-list-rows" tabIndex={0}>
           {WORD_GROUPS.map((group) => {
-            const ids = wordsIn(group).filter((id) => matches(id, search));
+            const ids = wordsIn(group).filter((id) => wordAnswers(id, typed));
             return ids.length === 0 ? null : (
               <section key={group}>
                 <h3>{GROUP_WORDS[group]()}</h3>
