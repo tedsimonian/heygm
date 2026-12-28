@@ -61,7 +61,7 @@ test("a thread past its height scrolls to show working once the first mate takes
     const field = inShown("[data-card-reply] textarea");
     await userEvent.click(field);
     await userEvent.fill(field, text);
-    await userEvent.click(page.getByRole("button", { name: "Send", exact: true }));
+    await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
   };
   const list = () => inShown("[data-card-thread] [data-thread-messages]");
   const answered = () => list().querySelectorAll('[data-thread-message="firstmate"]').length;
