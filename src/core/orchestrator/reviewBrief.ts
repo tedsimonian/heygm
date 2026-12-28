@@ -121,7 +121,7 @@ export type ReviewBriefFacts = {
    */
   passedHead?: string;
   /**
-   * The merge card the captain was reading when he pressed Review carefully
+   * The merge card the captain was reading when he pressed Review first
    * (INF-562): its title, the file it is saved whole in (or its body, when
    * no file could be written there), the pictures in it and its risk chart.
    */
@@ -158,7 +158,7 @@ export type CaptainCardFacts = {
 /** The reviewer's section on the merge card the captain read (INF-562). */
 function captainCardLines(card: CaptainCardFacts): string[] {
   return [
-    `The captain asked for this review from the merge card they were reading, "${card.title}": they pressed Review carefully because the work looked risky to them. Read that card - its story and its risk chart - and weigh what it says against the diff; it is the builder's account of the change, not proof of it.`,
+    `The captain asked for this review from the merge card they were reading, "${card.title}": they pressed Review first because the work looked risky to them. Read that card - its story and its risk chart - and weigh what it says against the diff; it is the builder's account of the change, not proof of it.`,
     ...(card.file
       ? [
           "It is saved whole - any script and style included - in this file on this machine; open it to read the card:",

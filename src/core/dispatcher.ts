@@ -28,13 +28,7 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import {
-  asAView,
-  askedFromAView,
-  askingView,
-  askingViewActor,
-  askingViewLists,
-} from "./askedFromAView";
+import { asAView, askedFromAView, askingViewLists } from "./askedFromAView";
 import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
@@ -602,6 +596,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
     "inf:game:add-picture": (repoId, from, mine) =>
       services.gamePaths.addPicture(repoId, from, mine),
+    // The editors of a game's own systems (docs/game-editors.md).
+    "inf:game:editors": () => services.gameEditors.list(),
+    "inf:game:editor": (repoId, id) => services.gameEditors.open(repoId, id),
+    "inf:game:editor-save": (change) => services.gameEditors.save(change),
+    "inf:game:editor-picture": (repoId, path) => services.gameEditors.picture(repoId, path),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {

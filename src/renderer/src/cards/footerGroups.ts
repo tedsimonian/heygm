@@ -93,3 +93,18 @@ export function choiceOrder<A extends Pick<CardAction, "variant" | "default">>(
     ? [recommended, ...leftward.filter((action) => action !== recommended)]
     : leftward;
 }
+
+/**
+ * Which choice key presses each action, by its place in `choiceOrder`. A
+ * footer that offers Discard with no default leaves the first key free: a
+ * finished job's card whose merge is held back would otherwise put its
+ * Discard, or the button beside it, on the key that merged a moment ago.
+ */
+export function choicePlaces<
+  A extends Pick<CardAction, "id" | "variant" | "default" | "confirmDiscard">,
+>(actions: readonly A[]): Map<string, number> {
+  const order = choiceOrder(actions);
+  const mergeHeldBack =
+    order.some((action) => action.confirmDiscard) && !order.some((action) => action.default);
+  return new Map(order.map((action, at) => [action.id, mergeHeldBack ? at + 1 : at]));
+}

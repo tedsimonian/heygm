@@ -1,15 +1,24 @@
+import type { Field } from "@shared/editors/parts";
 import {
   Badge,
   BucketBadge,
   Button,
+  Collection,
   Disclosure,
+  DropChances,
   Empty,
   FeedLine,
+  GameField,
+  GameRecord,
+  GameSlider,
+  GameTable,
   GroupedChecks,
   GroupedPills,
   IconButton,
   Input,
   KeyCap,
+  LevelCurve,
+  MapGrid,
   MenuPanel,
   MicroLabel,
   PanelExpandChevron,
@@ -20,6 +29,7 @@ import {
   Row,
   RowMenu,
   SecretField,
+  SkillTree,
   SlotBadge,
   StatusDot,
   Switch,
@@ -71,6 +81,7 @@ export const STAGE_ONLY_EXPORTS: readonly string[] = [
  * The keys that walk a menu and a popover's open-and-close motion draw nothing either.
  */
 export const HELPER_EXPORTS: readonly string[] = [
+  "OpenLink",
   "AUTOMATION_STATE_TONES",
   "AUTOMATION_STATE_WORDS",
   "automationCount",
@@ -150,6 +161,25 @@ const check = (
 function Item({ name, children }: { name: string; children: React.ReactNode }) {
   return <div data-ui-kit-item={name}>{children}</div>;
 }
+
+/** A small game's own data, for its parts. */
+const POWERS = [
+  { id: "spark", name: "Spark", damage: 4, weight: 60, x: 0, y: 0, links: ["flame"] },
+  { id: "flame", name: "Flame", damage: 9, weight: 40, x: 100, y: 0, links: [] },
+];
+const DAMAGE = [{ key: "damage", label: "Damage", kind: "number" }] as const;
+const LOOT = [
+  ...DAMAGE,
+  {
+    key: "loot",
+    label: "Loot",
+    kind: "list",
+    fields: [
+      { key: "item", label: "Item", kind: "pick", options: [{ value: "s", label: "Spark" }] },
+    ],
+  },
+] as const;
+const NO_EDIT = () => {};
 
 export function UiKitGallery() {
   return (
@@ -304,6 +334,45 @@ export function UiKitGallery() {
       </Item>
       <Item name="PanelExpandChevron">
         <PanelExpandChevron collapsed={false} />
+      </Item>
+      <Item name="Collection">
+        <Collection value={POWERS} name="name" fields={DAMAGE} onEdit={NO_EDIT} />
+      </Item>
+      <Item name="GameTable">
+        <GameTable value={POWERS} name="name" fields={DAMAGE} onEdit={NO_EDIT} />
+      </Item>
+      <Item name="SkillTree">
+        <SkillTree value={POWERS} name="name" fields={DAMAGE} onEdit={NO_EDIT} />
+      </Item>
+      <Item name="LevelCurve">
+        <LevelCurve value={[10, 25, 60]} label="Experience" step="Level" onEdit={NO_EDIT} />
+      </Item>
+      <Item name="DropChances">
+        <DropChances value={POWERS} name="name" onEdit={NO_EDIT} />
+      </Item>
+      <Item name="MapGrid">
+        <MapGrid
+          value={["..#", "#.."]}
+          tiles={[
+            { value: ".", label: "Floor" },
+            { value: "#", label: "Wall" },
+          ]}
+          onEdit={NO_EDIT}
+        />
+      </Item>
+      <Item name="GameField">
+        <GameField field={{ label: "Name" }} value="Spark" onChange={NO_EDIT} />
+      </Item>
+      <Item name="GameRecord">
+        <GameRecord
+          name="Spark"
+          fields={LOOT as unknown as Field[]}
+          value={{ damage: 4, loot: [{ item: "s" }] }}
+          onEdit={NO_EDIT}
+        />
+      </Item>
+      <Item name="GameSlider">
+        <GameSlider label="Speed" value={4} min={0} max={10} onChange={NO_EDIT} />
       </Item>
     </div>
   );

@@ -1731,6 +1731,78 @@
       <string>%1$ld projets</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modification pas encore dans votre jeu</string>
+      <key>many</key>
+      <string>%1$ld de modifications pas encore dans votre jeu</string>
+      <key>other</key>
+      <string>%1$ld modifications pas encore dans votre jeu</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Enregistrer %1$ld modification</string>
+      <key>many</key>
+      <string>Enregistrer %1$ld de modifications</string>
+      <key>other</key>
+      <string>Enregistrer %1$ld modifications</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modification enregistrée dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.</string>
+      <key>many</key>
+      <string>%1$ld de modifications enregistrées dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.</string>
+      <key>other</key>
+      <string>%1$ld modifications enregistrées dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modification non enregistrée</string>
+      <key>many</key>
+      <string>%1$ld de modifications non enregistrées</string>
+      <key>other</key>
+      <string>%1$ld modifications non enregistrées</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

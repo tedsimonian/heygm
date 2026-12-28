@@ -20,7 +20,7 @@ Epic takes nothing from the [first $1 million a game earns each year](https://st
 5. **Get an age rating** if you need one. [Some countries ask for it](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/before-you-begin), such as Australia, Brazil and Germany.
 6. **Open a "Coming Soon" page** if you want one.
 7. **Upload your game** and test it from the store.
-8. **Set the price and date.** Then send it for the [last check, 3 to 5 business days](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/submit-for-final-review).
+8. **Set the price and date.** Then send it for the [last check, which can take 2 days or more](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/submit-for-final-review).
 9. **[Release it](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/release-your-product)**, now or on a date you pick.
 
 We found no Epic rule about AI art. That does not prove there isn't one, so read the agreement before you sign.

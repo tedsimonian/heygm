@@ -1,4 +1,12 @@
 import { z } from "zod";
+import {
+  editorIdSchema,
+  editorListingSchema,
+  editorSavedSchema,
+  editorSaveSchema,
+  editorViewSchema,
+} from "../editors/editor";
+import { GAME_WAYS } from "../game/answers";
 import { gameDiarySchema } from "../game/diary";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
 import { freshAskSchema, freshChoiceSchema } from "../game/ownAnswers";
@@ -161,5 +169,34 @@ export const gameChannels = {
       z.boolean(),
     ]),
     response: gameViewSchema,
+  },
+  // The editors helpers make for a game's own systems (docs/game-editors.md).
+  "inf:game:editors": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(editorListingSchema),
+  },
+  "inf:game:editor": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, editorIdSchema]),
+    response: editorViewSchema,
+  },
+  "inf:game:editor-save": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([editorSaveSchema]),
+    response: editorSavedSchema,
+  },
+  "inf:game:editor-picture": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.string().min(1).max(300)]),
+    response: z.string().nullable(),
   },
 } as const satisfies Record<string, ChannelDeclaration>;

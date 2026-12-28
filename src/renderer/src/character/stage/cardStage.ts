@@ -1,7 +1,7 @@
+import { CONSOLE_SHAPE, type GmFace } from "@shared/gmFace";
 import consoleGm from "../cartridge/art/console-gm.webp";
 import shells from "../cartridge/art/shells.webp";
-import { CONSOLE_SHAPE, drawConsole, drawShell } from "../cartridge/figures";
-import type { GmFace } from "../cartridge/pixels";
+import { drawConsole, drawShell } from "../cartridge/figures";
 import { prefersReducedMotion } from "../reducedMotion";
 
 // The stage part (INF-5609's approved plan; docs/card-authoring.md, "The

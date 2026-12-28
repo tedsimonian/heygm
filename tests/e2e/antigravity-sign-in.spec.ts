@@ -6,6 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { ANTIGRAVITY_ON, agyHome, standInAgy } from "./agyStandIn";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
+import { showEveryAi } from "./connectList";
 import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { regionShot } from "./pictures";
@@ -127,6 +128,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);
 
     await test.step("the chip shows Google's terms, and Not now starts nothing", async () => {
+      await showEveryAi(list);
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await expect(chip).not.toHaveAttribute("aria-disabled", "true");
       await pressKey(chip, "Enter");
@@ -150,6 +152,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
     });
 
     await test.step("Sign in with Google runs the program's own sign-in and adds the one account", async () => {
+      await showEveryAi(list);
       await pressKey(chip, "Enter");
       const go = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.go });
       await focusOn(go);
@@ -176,6 +179,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       await expect(row).toBeVisible();
       await expect(list.locator('[data-settings-error="sign-in"]')).toHaveCount(0);
       // Each Antigravity account keeps its own folder: Add account offers Antigravity again.
+      await showEveryAi(list);
       await expect(chip).not.toHaveAttribute("aria-disabled", "true");
       await expect(chip).toHaveAttribute(
         "aria-label",
@@ -290,6 +294,7 @@ test("a folder Antigravity account checks offers with no Google page, and its ro
     let accountId: string | undefined;
 
     await test.step("Sign in with Google signs into the account's folder and checks offers with no second Google page", async () => {
+      await showEveryAi(list);
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await pressKey(chip, "Enter");
       const go = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.go });

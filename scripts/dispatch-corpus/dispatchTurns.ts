@@ -71,7 +71,8 @@ const OPERATE_TOOLS = [
  * anything. `integrations` lists what the captain connected and
  * `use_integration` reads through one: a change there waits for the
  * captain's click on a card the host raises, not on the first mate's move
- * (docs/integrations.md). `open_work` reads open messages and cards back,
+ * (docs/integrations.md). `story` is the same: it reads the approved pages,
+ * and a page it suggests waits for the person's yes. `open_work` reads open messages and cards back,
  * and `read_more` the next page of a long answer another tool gave.
  * `say_on_call` speaks an answer on a live call and changes nothing, so a
  * turn that only said its answer answered. */
@@ -84,6 +85,7 @@ const READ_TOOLS = [
   "knowledge",
   "integrations",
   "use_integration",
+  "story",
   "open_work",
   "read_more",
   "say_on_call",
