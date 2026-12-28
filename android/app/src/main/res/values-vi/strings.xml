@@ -456,6 +456,7 @@
     <string name="activityMadeAPicture">Đã tạo hình ảnh</string>
     <string name="activityMadePicture">Đã tạo hình ảnh: %1$s</string>
     <string name="activityPanelLinesLabel">Các dòng hoạt động</string>
+    <string name="activityPanelNothing">Chưa có gì ở đây.</string>
     <string name="activitySearchedWebWith">Đã tìm trên web bằng %2$s: \"%1$s\"</string>
     <string name="attachCancelled">Đã hủy %1$s</string>
     <string name="automationDaysEveryDay">Hằng ngày</string>
@@ -3286,7 +3287,6 @@
     <string name="gameGenreTitle">Đây là loại trò chơi nào?</string>
     <string name="gameGenreWhy">Chọn loại gần nhất là được.</string>
     <string name="gameGoOn">Sang bước: %1$s</string>
-    <string name="gameGoOnWith">Tiếp tục %1$s: %2$s</string>
     <string name="gameHelpersBusy">Các trợ thủ của bạn đang làm việc</string>
     <string name="gameHelpersBusyWhy">Bạn có thể rời đi. Tôi sẽ gọi khi đến lượt bạn.</string>
     <string name="gameHoursFew">1 đến 3 giờ</string>
@@ -3355,6 +3355,7 @@
     <string name="gameMemorySuggest">Gợi ý những gì bạn từng chọn</string>
     <string name="gameMemoryTitle">Những gì tôi nhớ cho các trò chơi sau của bạn</string>
     <string name="gameMemoryUnreadable">Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.</string>
+    <string name="gameMenu">%1$s: thêm</string>
     <string name="gameMine">Trò chơi của tôi</string>
     <string name="gameMultiplayerNote">Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.</string>
     <string name="gameMyPick">Gợi ý của tôi</string>
@@ -3500,6 +3501,7 @@
     <string name="gameReleasedSay">Trò chơi của tôi đã ra mắt</string>
     <string name="gameReleasedTitle">Trò chơi của bạn đã ra mắt chưa?</string>
     <string name="gameReleasedWhy">Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.</string>
+    <string name="gameResume">Tiếp tục %1$s</string>
     <string name="gameRetryHint">Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.</string>
     <string name="gameRetryTitle">Chuyện gì xảy ra khi người chơi thất bại?</string>
     <string name="gameRetryWhy">Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.</string>
@@ -3542,6 +3544,7 @@
     <string name="gameSpeaksPick">Chọn một</string>
     <string name="gameSpeaksTitle">Trò chơi của bạn nên có những ngôn ngữ nào?</string>
     <string name="gameSpeaksWhy">Bạn có thể bắt đầu với một. Tôi giữ mọi câu chữ ở cùng một chỗ nên sau này dễ thêm ngôn ngữ khác.</string>
+    <string name="gameStartAnother">Bắt đầu trò chơi khác</string>
     <string name="gameStartEmpty">Gõ ý tưởng vào đây, hoặc bấm micrô.</string>
     <string name="gameStartFailed">Tôi không bắt đầu được trò chơi này. Vui lòng thử lại.</string>
     <string name="gameStartHint">Một con bướm đêm đưa thư trong bóng tối…</string>
@@ -7548,6 +7551,8 @@
     <string name="settingsAppearanceSizeDescription">Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. %1$s cũng chỉnh cùng kích thước này.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. %1$s và %2$s cũng chỉnh cùng kích thước này.</string>
+    <string name="settingsAppearanceStudioOpen">Giữ mọi thứ mở trong studio</string>
+    <string name="settingsAppearanceStudioOpenDescription">Ô tin nhắn và các tin nhắn gần nhất luôn nằm dưới bảng chơi, còn các bảng nằm hai bên. Khi tắt, chúng mở ở bên phải khi bạn cần.</string>
     <string name="settingsAppearanceTheme">Chủ đề</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="other">Hiện cả %1$s chủ đề</item>
@@ -9284,6 +9289,7 @@
     <string name="settingsPanelsCollapsed">Thu gọn</string>
     <string name="settingsPanelsHidden">Đang ẩn</string>
     <string name="settingsPanelsIntro">Vị trí theo thứ tự của từng bảng trên các thanh bên của bạn.</string>
+    <string name="settingsPanelsIntroSide">Các bảng này mở ở bên phải studio của bạn. Tắt những bảng bạn không muốn.</string>
     <string name="settingsPanelsKeysMove">di chuyển ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">mở hoặc thu gọn ·</string>
     <string name="settingsPanelsKeysOtherRail">thanh bên kia ·</string>
@@ -11181,6 +11187,27 @@
     <string name="shellSettingSearchGroup">Cài đặt</string>
     <string name="shellSettingSearchHint">Phím mũi tên chọn · Enter mở · Escape quay lại</string>
     <string name="shellSettingSearchLabel">Tìm trong Cài đặt</string>
+    <string name="shellSideChat">Trò chuyện</string>
+    <string name="shellSideClose">Đóng bảng</string>
+    <string name="shellSideEmpty">Chưa có gì trong %1$s.</string>
+    <string name="shellSideGmAnswered">Đã trả lời bạn</string>
+    <string name="shellSideGmReading">Đang đọc tin nhắn của bạn</string>
+    <string name="shellSideGmWorking">Đang làm việc</string>
+    <string name="shellSideGmWriting">Đang trả lời</string>
+    <string name="shellSideMore">Thêm</string>
+    <string name="shellSideMoreLabel">Thêm bảng</string>
+    <string name="shellSidePanels">Bảng</string>
+    <string name="shellSideShowOne">Hiện một bảng</string>
+    <string name="shellSideShowTwo">Hiện hai bảng</string>
+    <string name="shellSideStartAsk">Đặt câu hỏi</string>
+    <string name="shellSideStartAskDraft">Làm sao để tôi</string>
+    <string name="shellSideStartBroken">Có gì đó bị hỏng</string>
+    <string name="shellSideStartBrokenDraft">Phần này bị hỏng:</string>
+    <string name="shellSideStartChange">Thay đổi gì đó</string>
+    <string name="shellSideStartChangeDraft">Hãy thay đổi</string>
+    <string name="shellSideStartIdea">Tôi có ý tưởng mới</string>
+    <string name="shellSideStartIdeaDraft">Ý tưởng của tôi:</string>
+    <string name="shellSideTalk">Nói chuyện với GM</string>
     <string name="shellTopBarBack">Quay lại</string>
     <string name="shellTopBarCloseWindow">Đóng cửa sổ</string>
     <string name="shellTopBarMaximize">Phóng to</string>

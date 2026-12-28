@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Made a picture";
 "activityMadePicture" = "Made a picture: %1$@";
 "activityPanelLinesLabel" = "Activity lines";
+"activityPanelNothing" = "Nothing here yet.";
 "activitySearchedWebWith" = "Searched the web with %2$@ for \"%1$@\"";
 "attachCancelled" = "Cancelled %1$@";
 "automationDaysEveryDay" = "Every day";
@@ -2953,7 +2954,6 @@
 "gameGenreTitle" = "What kind of game is it?";
 "gameGenreWhy" = "The closest one is fine.";
 "gameGoOn" = "Go on to: %1$@";
-"gameGoOnWith" = "Go on with %1$@: %2$@";
 "gameHelpersBusy" = "Your helpers are working";
 "gameHelpersBusyWhy" = "You can leave. I call you when it is your turn.";
 "gameHoursFew" = "1 to 3 hours";
@@ -3022,6 +3022,7 @@
 "gameMemorySuggest" = "Suggest what you picked before";
 "gameMemoryTitle" = "What I remember for your next games";
 "gameMemoryUnreadable" = "I could not read what I remember about your games, so I changed nothing.";
+"gameMenu" = "%1$@: more";
 "gameMine" = "My games";
 "gameMultiplayerNote" = "Playing with others online is much harder to build. For a first game, start alone or on one screen.";
 "gameMyPick" = "My pick";
@@ -3029,7 +3030,7 @@
 "gameNameDefault" = "My game";
 "gameNameLabel" = "Name of your game";
 "gameNameSave" = "Save the name";
-"gameNew" = "New game";
+"gameNew" = "New Game";
 "gameNewTitle" = "What game shall we make?";
 "gameNextPart" = "Build the next part";
 "gameNotFunAsk" = "Ask my GM what to fix";
@@ -3167,6 +3168,7 @@
 "gameReleasedSay" = "My game is out";
 "gameReleasedTitle" = "Is your game out?";
 "gameReleasedWhy" = "Do the last steps in the store yourself. The GM guides you, and never publishes for you.";
+"gameResume" = "Resume %1$@";
 "gameRetryHint" = "The letter blows away, but the garden now has one light fewer.";
 "gameRetryTitle" = "What happens when the player fails?";
 "gameRetryWhy" = "And why would they want to try again? Skip this if nobody can fail in your game.";
@@ -3209,6 +3211,7 @@
 "gameSpeaksPick" = "Pick one";
 "gameSpeaksTitle" = "Which languages should your game speak?";
 "gameSpeaksWhy" = "You can start with one. I keep all words in one place, so more languages are easy to add later.";
+"gameStartAnother" = "Start another game";
 "gameStartEmpty" = "Type your idea here, or press the microphone.";
 "gameStartFailed" = "I could not start this game. Please try again.";
 "gameStartHint" = "A moth who carries letters at night…";
@@ -6792,6 +6795,8 @@
 "settingsAppearanceSizeDescription" = "Make text and everything around it larger or smaller.";
 "settingsAppearanceSizeDescriptionKey" = "Make text and everything around it larger or smaller. %1$@ changes the same size.";
 "settingsAppearanceSizeDescriptionKeys" = "Make text and everything around it larger or smaller. %1$@ and %2$@ change the same size.";
+"settingsAppearanceStudioOpen" = "Keep everything open on the studio";
+"settingsAppearanceStudioOpenDescription" = "The message box and your last messages always stand under the board, and panels stand on both sides. Off, they open on the right when you ask for them.";
 "settingsAppearanceTheme" = "Theme";
 "settingsAppearanceThemeDark" = "Dark";
 "settingsAppearanceThemeFewer" = "Show fewer themes";
@@ -8420,6 +8425,7 @@
 "settingsPanelsCollapsed" = "Collapsed";
 "settingsPanelsHidden" = "Hidden";
 "settingsPanelsIntro" = "Where each panel sits on your rails, in order.";
+"settingsPanelsIntroSide" = "These panels open on the right of your studio. Switch off the ones you do not want there.";
 "settingsPanelsKeysMove" = "move ·";
 "settingsPanelsKeysOpenOrCollapse" = "open or collapse ·";
 "settingsPanelsKeysOtherRail" = "other rail ·";
@@ -10173,6 +10179,27 @@
 "shellSettingSearchGroup" = "Settings";
 "shellSettingSearchHint" = "Arrow keys choose · Enter opens · Escape goes back";
 "shellSettingSearchLabel" = "Search settings";
+"shellSideChat" = "Chat";
+"shellSideClose" = "Close panels";
+"shellSideEmpty" = "Nothing in %1$@ yet.";
+"shellSideGmAnswered" = "Answered you";
+"shellSideGmReading" = "Reading your message";
+"shellSideGmWorking" = "Working";
+"shellSideGmWriting" = "Writing back";
+"shellSideMore" = "More";
+"shellSideMoreLabel" = "More panels";
+"shellSidePanels" = "Panels";
+"shellSideShowOne" = "Show one";
+"shellSideShowTwo" = "Show two";
+"shellSideStartAsk" = "Ask a question";
+"shellSideStartAskDraft" = "How do I";
+"shellSideStartBroken" = "Something is broken";
+"shellSideStartBrokenDraft" = "This is broken:";
+"shellSideStartChange" = "Change something";
+"shellSideStartChangeDraft" = "Please change";
+"shellSideStartIdea" = "I have a new idea";
+"shellSideStartIdeaDraft" = "My idea:";
+"shellSideTalk" = "Talk to your GM";
 "shellTopBarBack" = "Back";
 "shellTopBarCloseWindow" = "Close window";
 "shellTopBarMaximize" = "Maximize";

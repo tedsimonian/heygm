@@ -6,7 +6,7 @@ import {
   type RailSide,
   unservableGrants,
 } from "@shared/plugins/manifest";
-import { DEFAULT_LAYOUT, isPanelHidden, type Layout } from "@shared/preferences";
+import { DEFAULT_LAYOUT, isPanelHidden, isPanelOff, type Layout } from "@shared/preferences";
 import { READ_NAMES, type ReadGrant } from "@shared/reads";
 import { SQL_VIEWS } from "@shared/sql";
 import { BUILTIN_SURFACES } from "@shared/surfaces";
@@ -252,6 +252,23 @@ export function placeSidePanels(
     }
   }
   return placed;
+}
+
+/**
+ * Every panel the studio's side place offers, in the captain's order: all but
+ * those switched off by name. The ones that only stand on a rail when kept
+ * open (`QUIET_PANELS`) are among them, since nothing there shows until asked.
+ */
+export function everyPanel(
+  panels: readonly SidePanelContribution[],
+  layout: Layout,
+): SidePanelContribution[] {
+  const byId = new Map(panels.map((panel) => [panel.id, panel]));
+  const arrangement = arrangePanels(layout, panels.map(arrangedPanelOf));
+  return RAIL_SLOTS.flatMap((slot) => arrangement[slot.x][slot.y]).flatMap((id) => {
+    const panel = byId.get(id);
+    return panel && !isPanelOff(layout, id) ? [panel] : [];
+  });
 }
 
 export function orderSettingsSections(

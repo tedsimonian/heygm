@@ -8,6 +8,7 @@ import { bringForwardHeld } from "../app/bringForwardHeld";
 import { cardSearchRefusal } from "../app/cardSearchRows";
 import { cardReadyForCommands, scrollShownCard } from "../app/cardStage";
 import { runWindowCommand, windowCommandRefusal } from "../app/shellCommands";
+import { quietStudio } from "../app/side/sideStore";
 import { type CenterView, centerView, shownEntry } from "../app/stack";
 import { cardsPutAside } from "../app/stackActions";
 import { type ShellState, useShellStore } from "../app/store";
@@ -71,7 +72,8 @@ export async function runVoiceMove(
     const after = useShellStore.getState();
     return {
       ran: true,
-      view: centerView(after),
+      // The quiet studio's conversation stands in its side place, beside the view the stage keeps.
+      view: value === "conversation" && quietStudio() ? value : centerView(after),
       ...(after.columnFocus.seq !== before.columnFocus.seq
         ? { column: after.columnFocus.view }
         : {}),

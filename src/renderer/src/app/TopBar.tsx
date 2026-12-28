@@ -7,12 +7,16 @@ import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
+import { GameMenu } from "../game/GameMenu";
+import { useFirstStart } from "../game/GoOn";
 import { openGamePath } from "../game/gamePathStore";
 import { CoveredCall } from "./CoveredCall";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
 import { openCommandSearch } from "./shellCommands";
+import { useChatShown, useTucked } from "./side/SidePlace";
+import { closeSide, openSide, useQuietStudio, useSide } from "./side/sideStore";
 import { type ShellView, useShellStore } from "./store";
 import { UpdateIndicator } from "./UpdateIndicator";
 import { WorkSetupLine } from "./WorkSetupNotice";
@@ -167,6 +171,11 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
+  const quiet = useQuietStudio();
+  const tucked = useTucked();
+  const sideOpen = useSide((side) => side.tab !== null) && !tucked;
+  const chatShown = useChatShown();
+  const start = useFirstStart();
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -214,6 +223,7 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
         )}
         {/* Which game the window is about (docs/project-focus.md). */}
         {home && <ProjectFocusControl room={room} />}
+        {home && quiet && start === "no" && <GameMenu />}
         {/* Which GM the window shows, and the switcher while several are kept (docs/view.md). */}
         {home && <FirstMateLine />}
         {/* The work notice put away with Not now, which reopens it (WorkSetupNotice). */}
@@ -239,8 +249,17 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
         <UpdateIndicator />
         {home && <ReducedMotionIndicator />}
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
-        <CoveredCall style={noDrag} covered={!home} />
+        <CoveredCall style={noDrag} covered={!home || (quiet && !chatShown)} />
         {(home || view === "game") && heard && <AmbientSoundControl />}
+        {home && quiet && start === "no" && (
+          <Word
+            data-open-side=""
+            aria-expanded={sideOpen}
+            onClick={() => (sideOpen ? closeSide() : openSide())}
+          >
+            {m.shellSidePanels()}
+          </Word>
+        )}
         <Word {...findKeys} onClick={() => openCommandSearch()} aria-haspopup="dialog">
           {m.shellNavFind()}
         </Word>
