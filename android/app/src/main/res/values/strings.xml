@@ -9167,7 +9167,7 @@
     <string name="settingsKeyboardPresetStandard">Standard</string>
     <string name="settingsKeyboardPress">Press the keys you want.</string>
     <string name="settingsKeyboardRecord">Change key</string>
-    <string name="settingsKeyboardRecordLabel">Change the key for %1$s</string>
+    <string name="settingsKeyboardRecordLabel">Change key for %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter saves · %1$s adds it beside the other keys · Esc cancels</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter saves · %1$s adds it beside the other keys · Esc cancels · Another key now makes it two keys</string>
     <string name="settingsKeyboardRecordingLabel">Recording a key for %1$s</string>

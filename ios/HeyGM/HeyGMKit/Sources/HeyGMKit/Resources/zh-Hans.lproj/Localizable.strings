@@ -8032,7 +8032,7 @@
 "settingsKeyboardPresetStandard" = "标准";
 "settingsKeyboardPress" = "按下你想要的按键。";
 "settingsKeyboardRecord" = "更改按键";
-"settingsKeyboardRecordLabel" = "更改 %1$@ 的按键";
+"settingsKeyboardRecordLabel" = "更改按键：%1$@";
 "settingsKeyboardRecorderKeys" = "Enter 保存 · %1$@ 添加到其他按键旁 · Esc 取消";
 "settingsKeyboardRecorderKeysSecond" = "Enter 保存 · %1$@ 添加到其他按键旁 · Esc 取消 · 现在再按一个键会组成连续两个按键";
 "settingsKeyboardRecordingLabel" = "正在为 %1$@ 录制按键";

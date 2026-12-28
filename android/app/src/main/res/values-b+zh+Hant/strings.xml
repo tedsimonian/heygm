@@ -8884,7 +8884,7 @@
     <string name="settingsKeyboardPresetStandard">標準</string>
     <string name="settingsKeyboardPress">按下你想要的按鍵。</string>
     <string name="settingsKeyboardRecord">更改按鍵</string>
-    <string name="settingsKeyboardRecordLabel">更改 %1$s 的按鍵</string>
+    <string name="settingsKeyboardRecordLabel">更改按鍵：%1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter 儲存 · %1$s 加在其他按鍵旁 · Esc 取消</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter 儲存 · %1$s 加在其他按鍵旁 · Esc 取消 · 現在再按一個鍵，就會變成連續兩個按鍵</string>
     <string name="settingsKeyboardRecordingLabel">正在為 %1$s 錄製按鍵</string>

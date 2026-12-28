@@ -9450,7 +9450,7 @@
     <string name="settingsKeyboardPresetStandard">Estándar</string>
     <string name="settingsKeyboardPress">Presiona las teclas que quieras.</string>
     <string name="settingsKeyboardRecord">Cambiar tecla</string>
-    <string name="settingsKeyboardRecordLabel">Cambiar la tecla de %1$s</string>
+    <string name="settingsKeyboardRecordLabel">Cambiar tecla de %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter guarda · %1$s la agrega junto a las demás teclas · Esc cancela</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter guarda · %1$s la agrega junto a las demás teclas · Esc cancela · Otra tecla ahora forma una secuencia de dos teclas</string>
     <string name="settingsKeyboardRecordingLabel">Grabando una tecla para %1$s</string>

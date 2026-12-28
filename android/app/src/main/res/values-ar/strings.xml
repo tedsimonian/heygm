@@ -10299,7 +10299,7 @@
     <string name="settingsKeyboardPresetStandard">قياسي</string>
     <string name="settingsKeyboardPress">اضغط المفاتيح التي تريدها.</string>
     <string name="settingsKeyboardRecord">تغيير المفتاح</string>
-    <string name="settingsKeyboardRecordLabel">تغيير مفتاح %1$s</string>
+    <string name="settingsKeyboardRecordLabel">تغيير المفتاح: %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter للحفظ · %1$s لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter للحفظ · %1$s لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء · مفتاح آخر الآن يجعله مفتاحين متتاليين</string>
     <string name="settingsKeyboardRecordingLabel">جارٍ تسجيل مفتاح لـ %1$s</string>

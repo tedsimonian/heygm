@@ -8032,7 +8032,7 @@
 "settingsKeyboardPresetStandard" = "Standard";
 "settingsKeyboardPress" = "Press the keys you want.";
 "settingsKeyboardRecord" = "Change key";
-"settingsKeyboardRecordLabel" = "Change the key for %1$@";
+"settingsKeyboardRecordLabel" = "Change key for %1$@";
 "settingsKeyboardRecorderKeys" = "Enter saves · %1$@ adds it beside the other keys · Esc cancels";
 "settingsKeyboardRecorderKeysSecond" = "Enter saves · %1$@ adds it beside the other keys · Esc cancels · Another key now makes it two keys";
 "settingsKeyboardRecordingLabel" = "Recording a key for %1$@";

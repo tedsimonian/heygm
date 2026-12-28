@@ -475,6 +475,10 @@ export function DictationRow() {
     return () => window.removeEventListener("keydown", pick, true);
   }, [picking, dictation, write]);
 
+  // What the button shows, which its spoken name says too.
+  const shown = picking
+    ? m.settingsGeneralDictationPickingKey()
+    : `${m.settingsGeneralDictationRight()} ${dictationKeyCap(key, desktop.keys)}`;
   const holdNote =
     desktop.windows && key === "ShiftRight" ? ` ${m.settingsGeneralDictationShiftWindows()}` : "";
   const about = picking
@@ -502,12 +506,12 @@ export function DictationRow() {
           <Button
             variant="secondary"
             size="sm"
-            aria-label={m.settingsGeneralDictationKey()}
+            aria-label={`${m.settingsGeneralDictationKey()}: ${shown}`}
             disabled={!dictation?.enabled || save.saving}
             onClick={() => useShellStore.setState({ pickingDictationKey: true })}
           >
             {picking ? (
-              m.settingsGeneralDictationPickingKey()
+              shown
             ) : (
               <>
                 {m.settingsGeneralDictationRight()}{" "}

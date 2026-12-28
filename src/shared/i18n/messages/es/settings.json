@@ -1741,7 +1741,7 @@
   "settingsKeyboardPresetStandard": "Estándar",
   "settingsKeyboardPress": "Presiona las teclas que quieras.",
   "settingsKeyboardRecord": "Cambiar tecla",
-  "settingsKeyboardRecordLabel": "Cambiar la tecla de {command}",
+  "settingsKeyboardRecordLabel": "Cambiar tecla de {command}",
   "settingsKeyboardRecorderKeys": "Enter guarda · {addKey} la agrega junto a las demás teclas · Esc cancela",
   "settingsKeyboardRecorderKeysSecond": "Enter guarda · {addKey} la agrega junto a las demás teclas · Esc cancela · Otra tecla ahora forma una secuencia de dos teclas",
   "settingsKeyboardRecordingLabel": "Grabando una tecla para {command}",

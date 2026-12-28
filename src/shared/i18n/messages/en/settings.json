@@ -1703,7 +1703,7 @@
   "settingsKeyboardPresetStandard": "Standard",
   "settingsKeyboardPress": "Press the keys you want.",
   "settingsKeyboardRecord": "Change key",
-  "settingsKeyboardRecordLabel": "Change the key for {command}",
+  "settingsKeyboardRecordLabel": "Change key for {command}",
   "settingsKeyboardRecorderKeys": "Enter saves · {addKey} adds it beside the other keys · Esc cancels",
   "settingsKeyboardRecorderKeysSecond": "Enter saves · {addKey} adds it beside the other keys · Esc cancels · Another key now makes it two keys",
   "settingsKeyboardRecordingLabel": "Recording a key for {command}",

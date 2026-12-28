@@ -8032,7 +8032,7 @@
 "settingsKeyboardPresetStandard" = "Standard";
 "settingsKeyboardPress" = "Appuyez sur les touches voulues.";
 "settingsKeyboardRecord" = "Changer de raccourci";
-"settingsKeyboardRecordLabel" = "Changer la touche de %1$@";
+"settingsKeyboardRecordLabel" = "Changer de raccourci pour %1$@";
 "settingsKeyboardRecorderKeys" = "Enter enregistre · %1$@ l’ajoute à côté des autres raccourcis · Esc annule";
 "settingsKeyboardRecorderKeysSecond" = "Enter enregistre · %1$@ l’ajoute à côté des autres raccourcis · Esc annule · Une autre touche maintenant en fait un raccourci à deux touches";
 "settingsKeyboardRecordingLabel" = "Capture d’une touche pour %1$@";

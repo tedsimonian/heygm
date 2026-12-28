@@ -9450,7 +9450,7 @@
     <string name="settingsKeyboardPresetStandard">Standard</string>
     <string name="settingsKeyboardPress">Appuyez sur les touches voulues.</string>
     <string name="settingsKeyboardRecord">Changer de raccourci</string>
-    <string name="settingsKeyboardRecordLabel">Changer la touche de %1$s</string>
+    <string name="settingsKeyboardRecordLabel">Changer de raccourci pour %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter enregistre · %1$s l’ajoute à côté des autres raccourcis · Esc annule</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter enregistre · %1$s l’ajoute à côté des autres raccourcis · Esc annule · Une autre touche maintenant en fait un raccourci à deux touches</string>
     <string name="settingsKeyboardRecordingLabel">Capture d’une touche pour %1$s</string>

@@ -9167,7 +9167,7 @@
     <string name="settingsKeyboardPresetStandard">Standard</string>
     <string name="settingsKeyboardPress">Drück die gewünschten Tasten.</string>
     <string name="settingsKeyboardRecord">Taste ändern</string>
-    <string name="settingsKeyboardRecordLabel">Taste für %1$s ändern</string>
+    <string name="settingsKeyboardRecordLabel">Taste ändern für %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter speichert · %1$s fügt sie neben den anderen Tasten hinzu · Esc bricht ab</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter speichert · %1$s fügt sie neben den anderen Tasten hinzu · Esc bricht ab · Eine weitere Taste jetzt macht daraus eine Folge aus zwei Tasten</string>
     <string name="settingsKeyboardRecordingLabel">Eine Taste für %1$s wird aufgenommen</string>

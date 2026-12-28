@@ -1741,7 +1741,7 @@
   "settingsKeyboardPresetStandard": "Standard",
   "settingsKeyboardPress": "Appuyez sur les touches voulues.",
   "settingsKeyboardRecord": "Changer de raccourci",
-  "settingsKeyboardRecordLabel": "Changer la touche de {command}",
+  "settingsKeyboardRecordLabel": "Changer de raccourci pour {command}",
   "settingsKeyboardRecorderKeys": "Enter enregistre · {addKey} l’ajoute à côté des autres raccourcis · Esc annule",
   "settingsKeyboardRecorderKeysSecond": "Enter enregistre · {addKey} l’ajoute à côté des autres raccourcis · Esc annule · Une autre touche maintenant en fait un raccourci à deux touches",
   "settingsKeyboardRecordingLabel": "Capture d’une touche pour {command}",

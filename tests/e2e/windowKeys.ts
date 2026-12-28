@@ -274,7 +274,7 @@ export function keyboardSettings(page: Page): {
     search: section.locator("[data-keyboard-search] input"),
     row,
     keys: (command) => row(command).locator("[data-keyboard-keys]").first(),
-    record: (command) => row(command).getByRole("button", { name: /^Change the key for / }),
+    record: (command) => row(command).getByRole("button", { name: /^Change key for / }),
     verdict: (command) => row(command).locator("[data-keyboard-verdict]"),
     resetAll: section.locator("[data-keyboard-reset-all]"),
     presets: page.locator('[data-setting="keyboard-preset"]').getByRole("radio"),

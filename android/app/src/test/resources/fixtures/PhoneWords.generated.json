@@ -7509,7 +7509,7 @@
   {"said":{"m":"settingsKeyboardPresetStandard"},"words":"Standard"},
   {"said":{"m":"settingsKeyboardPress"},"words":"Press the keys you want."},
   {"said":{"m":"settingsKeyboardRecord"},"words":"Change key"},
-  {"said":{"m":"settingsKeyboardRecordLabel","a":{"command":"‹command›"}},"words":"Change the key for ‹command›"},
+  {"said":{"m":"settingsKeyboardRecordLabel","a":{"command":"‹command›"}},"words":"Change key for ‹command›"},
   {"said":{"m":"settingsKeyboardRecorderKeys","a":{"addKey":"‹addKey›"}},"words":"Enter saves · ‹addKey› adds it beside the other keys · Esc cancels"},
   {"said":{"m":"settingsKeyboardRecorderKeysSecond","a":{"addKey":"‹addKey›"}},"words":"Enter saves · ‹addKey› adds it beside the other keys · Esc cancels · Another key now makes it two keys"},
   {"said":{"m":"settingsKeyboardRecordingLabel","a":{"command":"‹command›"}},"words":"Recording a key for ‹command›"},

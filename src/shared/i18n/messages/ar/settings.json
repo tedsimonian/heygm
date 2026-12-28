@@ -1855,7 +1855,7 @@
   "settingsKeyboardPresetStandard": "قياسي",
   "settingsKeyboardPress": "اضغط المفاتيح التي تريدها.",
   "settingsKeyboardRecord": "تغيير المفتاح",
-  "settingsKeyboardRecordLabel": "تغيير مفتاح {command}",
+  "settingsKeyboardRecordLabel": "تغيير المفتاح: {command}",
   "settingsKeyboardRecorderKeys": "Enter للحفظ · {addKey} لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء",
   "settingsKeyboardRecorderKeysSecond": "Enter للحفظ · {addKey} لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء · مفتاح آخر الآن يجعله مفتاحين متتاليين",
   "settingsKeyboardRecordingLabel": "جارٍ تسجيل مفتاح لـ {command}",

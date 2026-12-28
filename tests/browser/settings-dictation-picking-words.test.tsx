@@ -27,7 +27,7 @@ test("Settings' dictation key, while it waits for a key, speaks German", async (
   const de = <T,>(words: () => T): T => inLanguage("de", words);
   await userEvent.click(page.getByRole("button", { name: de(m.shellTopBarSettings), exact: true }));
   await openSettingsPlace("keyboard-voice");
-  const button = page.getByRole("button", { name: de(m.settingsGeneralDictationKey), exact: true });
+  const button = page.getByRole("button", { name: de(m.settingsGeneralDictationKey) });
   await expect.element(button).toBeEnabled();
   await userEvent.click(button);
 

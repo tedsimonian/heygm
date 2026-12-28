@@ -1703,7 +1703,7 @@
   "settingsKeyboardPresetStandard": "Standard",
   "settingsKeyboardPress": "Drück die gewünschten Tasten.",
   "settingsKeyboardRecord": "Taste ändern",
-  "settingsKeyboardRecordLabel": "Taste für {command} ändern",
+  "settingsKeyboardRecordLabel": "Taste ändern für {command}",
   "settingsKeyboardRecorderKeys": "Enter speichert · {addKey} fügt sie neben den anderen Tasten hinzu · Esc bricht ab",
   "settingsKeyboardRecorderKeysSecond": "Enter speichert · {addKey} fügt sie neben den anderen Tasten hinzu · Esc bricht ab · Eine weitere Taste jetzt macht daraus eine Folge aus zwei Tasten",
   "settingsKeyboardRecordingLabel": "Eine Taste für {command} wird aufgenommen",

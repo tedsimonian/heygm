@@ -24,7 +24,7 @@ Under each, one `--bg-1` panel with a `--line-1` hairline and `--radius-m`, its 
 A row reads left to right: the command's words at `--text-base` / `--fg-1` / 500, a neutral `Badge` "Changed" beside them when a person changed its keys, and where it works at `--text-sm` / `--fg-3` only when that is not the whole window ("In the main message and a card's reply", "In the main message").
 Then its keys, one `KeyCap` each, a two-key shortcut's two caps side by side with `--space-1` between, or "No key" at `--text-sm` / `--fg-3`.
 Then a secondary `Button` sm "Change key" and a `RowMenu` with the row's rarer controls: where its key works (below), Remove while it has a key and Reset while it is changed; the menu is absent when it would be empty.
-Both name their command for assistive technology ("Change the key for Show the next card", "More for Show the next card").
+Both name their command for assistive technology ("Change key for Show the next card", "More for Show the next card").
 A command with no key and no change waits behind one ghost `Button` under the list, "Show 87 commands with no key", which opens them in place below it and then reads "Hide commands with no key".
 A search looks through every command, and a row a person is working on keeps its place while they stay on the tab.
 A panel's own commands follow the app's in the same list, each saying its panel's title ("Reading list · anywhere in the window"); the search finds them by the panel's title too.

@@ -8032,7 +8032,7 @@
 "settingsKeyboardPresetStandard" = "Estándar";
 "settingsKeyboardPress" = "Presiona las teclas que quieras.";
 "settingsKeyboardRecord" = "Cambiar tecla";
-"settingsKeyboardRecordLabel" = "Cambiar la tecla de %1$@";
+"settingsKeyboardRecordLabel" = "Cambiar tecla de %1$@";
 "settingsKeyboardRecorderKeys" = "Enter guarda · %1$@ la agrega junto a las demás teclas · Esc cancela";
 "settingsKeyboardRecorderKeysSecond" = "Enter guarda · %1$@ la agrega junto a las demás teclas · Esc cancela · Otra tecla ahora forma una secuencia de dos teclas";
 "settingsKeyboardRecordingLabel" = "Grabando una tecla para %1$@";
