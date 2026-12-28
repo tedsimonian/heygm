@@ -21,7 +21,7 @@ import { watchFirstCrewmateDismissal } from "./noteDismissalWitness";
 import { windowShot } from "./pictures";
 import { openAddProject, projectSettings, taskWorktrees } from "./projects";
 import { promptInput } from "./prompt";
-import { putInLine, startedLine, taskKey } from "./rails";
+import { openAdvancedTab, putInLine, startedLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
   DESTINATION_STORY_MARKER,
@@ -178,6 +178,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       await expect(card).toBeVisible({ timeout: 60_000 });
       const frame = cardBody(page, DESTINATION_STORY_TITLE);
       await expect(frame.locator("body")).toContainText(why);
+      await openAdvancedTab(page, "ai");
       await expect(factsStrip(frame).project).toHaveText(PROJECT);
       await expect(merge).toBeVisible();
       // A shown card grants nothing: the project's main has only its first commit.

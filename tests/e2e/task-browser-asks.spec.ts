@@ -2,14 +2,8 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
-import {
-  ALLOW_ONCE_LABEL,
-  askWords,
-  NOT_NOW_LABEL,
-  RETURN_CONTROL_LABEL,
-  TAKE_CONTROL_LABEL,
-  toldWords,
-} from "../../src/shared/taskBrowser";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { ALLOW_ONCE_LABEL, askWords, NOT_NOW_LABEL, toldWords } from "../../src/shared/taskBrowser";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -102,7 +96,7 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
       await taskFact(recordCard(page), "browser").locator("[data-browser-open]").click();
       await view(page, opened.id)
         .locator("[data-browser-chrome]")
-        .getByRole("button", { name: TAKE_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageTake() })
         .click();
       await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "captain", {
         timeout: 30_000,
@@ -150,7 +144,7 @@ test("a site's asks reach the captain as Allow once or Not now, and a passkey en
     await test.step("Return control takes the permission back", async () => {
       await shown
         .locator("[data-browser-chrome]")
-        .getByRole("button", { name: RETURN_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageGive() })
         .click();
       await expect(shown).not.toHaveAttribute("data-browser-state", "captain");
       await expect.poll(() => onPage(app, url, "Notification.permission")).toBe("denied");

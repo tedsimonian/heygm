@@ -91,7 +91,7 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
         ),
       )
       .toEqual(["https://example.com/"]);
-    await note.getByRole("link", { name: task.key, exact: true }).first().click();
+    await note.locator("[data-card-task]").first().click();
     await expectRecordBody(page);
     await expect(taskTabs(page).strip).toBeVisible();
     await expect(taskTabs(page).strip.locator('[data-task-tab="browser"]')).toHaveCount(0);

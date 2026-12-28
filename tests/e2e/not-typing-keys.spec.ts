@@ -1,12 +1,12 @@
 import { createServer } from "node:http";
 import { expect, type Locator, test } from "@playwright/test";
+import * as m from "../../src/shared/i18n/messages.generated";
 import {
   composerContinueWriting,
   settingsKeyboardTypingMark,
 } from "../../src/shared/i18n/messages.generated";
 import { bindingWarning } from "../../src/shared/keymap";
 import { FRAME_BRIDGE_VERSION } from "../../src/shared/plugins/bridge";
-import { TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
 import { claimedPort } from "../helpers/claimedPort";
 import { crewComposer, crewmateView } from "./crewmateTab";
 import { keyWords } from "./desktop";
@@ -301,7 +301,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
       // The control button at the address's start, whose name also says who holds the page.
       await browser
         .locator("[data-browser-control-button]")
-        .getByRole("button", { name: TAKE_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageTake() })
         .click();
       await expect(browser).toHaveAttribute("data-browser-state", "captain");
       await clickOnPage(app, page, task.id, url, "note");

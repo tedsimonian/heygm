@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { choosableLanguages } from "@shared/i18n/start";
 import { expect, onTestFinished, test } from "vitest";
 import { commands, userEvent } from "vitest/browser";
+import { chooseAdvancedTab, setAdvancedOpen } from "../../src/renderer/src/app/advancedOpen";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge, NoAnswer } from "./bridge";
 import { afterNextFrame, shown } from "./devicesTab";
@@ -30,17 +31,14 @@ import { openSize, openWindow } from "./window";
  * Shared resources: none beyond the page this file draws its one window in.
  */
 
+// The job's own page, then what it was asked, in Advanced information beside it.
 const RECORD_LABELS = [
   m.cardRecordPartOf,
   m.cardRecordWaitsOn,
   m.cardRecordHoldsUp,
   m.cardRecordParts,
-  m.cardRecordGoal,
-  m.uiTaskFactsProject,
-  m.recordFactTags,
-  m.uiTaskFactsNow,
-  m.uiTaskFactsProgress,
 ];
+const ASKED_LABELS = [m.cardRecordGoal, m.uiTaskFactsProject, m.recordFactTags];
 const SUMMARY_LABELS = [
   m.crewSummaryParts,
   m.crewSummaryRunning,
@@ -105,6 +103,9 @@ test("every row label shows whole beside its value, in the record and the summar
   await openSize();
   await openWindow(bridge);
   await shown("[data-stage]");
+  setAdvancedOpen("job", true);
+  chooseAdvancedTab("asked");
+  onTestFinished(() => setAdvancedOpen("job", false));
   const faults: string[] = [];
   const read = (where: string, root: Element | null) => {
     if (!root) throw new Error(`No ${where}`);
@@ -114,25 +115,31 @@ test("every row label shows whole beside its value, in the record and the summar
   for (const tag of choosableLanguages()) {
     speak(tag);
     useShellStore.getState().openRecord("chart", undefined, "info");
-    const goal = await shown(`${SHOWN_ENTRY} [data-task-record="chart"] [data-record-goal]`);
-    await shown(`${SHOWN_ENTRY} [data-task-record="chart"] [data-record-fact="parent"]`);
+    const parent = await shown(
+      `${SHOWN_ENTRY} [data-task-record="chart"] [data-record-fact="parent"]`,
+    );
+    const goal = await shown(`${SHOWN_ENTRY} [data-advanced-shown="asked"] [data-record-goal]`);
     await stageAtRest();
-    const facts = goal.closest("[data-task-facts]");
+    const facts = parent.closest(".fm-task-facts");
     expect(facts && labelsOf(facts)).toEqual(RECORD_LABELS.map((label) => label()));
     read(`${tag} record`, facts);
+    const asked = goal.closest("[data-task-facts]");
+    expect(asked && labelsOf(asked)).toEqual(ASKED_LABELS.map((label) => label()));
+    read(`${tag} what was asked`, asked);
 
     // The finished part's record has the two rows the program's has no use for.
     useShellStore.getState().openRecord("north", undefined, "info");
     const pulls = await shown(
-      `${SHOWN_ENTRY} [data-task-record="north"] [data-task-fact="pull-requests"]`,
+      `${SHOWN_ENTRY} [data-advanced-shown="asked"] [data-task-fact="pull-requests"]`,
     );
     const key = await shown(
       `${SHOWN_ENTRY} [data-task-record="north"] [data-record-fact="parent"] [data-task-key-part="number"]`,
     );
     await stageAtRest();
-    const finished = pulls.closest("[data-task-facts]");
+    const finished = key.closest(".fm-task-facts");
     expect(finished?.querySelector('[data-record-row="delivered"]')).not.toBeNull();
     read(`${tag} finished record`, finished);
+    read(`${tag} what the finished part was asked`, pulls.closest("[data-task-facts]"));
 
     // The part's record names its program, and resting on that key opens the program's summary.
     await userEvent.hover(key);

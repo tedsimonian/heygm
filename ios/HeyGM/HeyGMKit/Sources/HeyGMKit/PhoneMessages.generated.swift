@@ -706,6 +706,22 @@ public enum PhoneMessages {
     public static func `cardAccountSwitchNoneActiveBody`(`provider`: String) -> String { PhoneWords.format("cardAccountSwitchNoneActiveBody", [`provider`]) }
     public static func `cardAccountSwitchPausedBody`(`from`: String) -> String { PhoneWords.format("cardAccountSwitchPausedBody", [`from`]) }
     public static func `cardAccountSwitchRemovedBody`(`provider`: String) -> String { PhoneWords.format("cardAccountSwitchRemovedBody", [`provider`]) }
+    public static func `cardAdvanced`() -> String { PhoneWords.format("cardAdvanced", []) }
+    public static func `cardAdvancedAi`() -> String { PhoneWords.format("cardAdvancedAi", []) }
+    public static func `cardAdvancedAsked`() -> String { PhoneWords.format("cardAdvancedAsked", []) }
+    public static func `cardAdvancedClose`() -> String { PhoneWords.format("cardAdvancedClose", []) }
+    public static func `cardAdvancedCopy`() -> String { PhoneWords.format("cardAdvancedCopy", []) }
+    public static func `cardAdvancedCopyGame`() -> String { PhoneWords.format("cardAdvancedCopyGame", []) }
+    public static func `cardAdvancedCopyName`() -> String { PhoneWords.format("cardAdvancedCopyName", []) }
+    public static func `cardAdvancedCopyOf`(`helper`: String) -> String { PhoneWords.format("cardAdvancedCopyOf", [`helper`]) }
+    public static func `cardAdvancedCopySafe`() -> String { PhoneWords.format("cardAdvancedCopySafe", []) }
+    public static func `cardAdvancedDid`() -> String { PhoneWords.format("cardAdvancedDid", []) }
+    public static func `cardAdvancedMore`() -> String { PhoneWords.format("cardAdvancedMore", []) }
+    public static func `cardAdvancedReading`() -> String { PhoneWords.format("cardAdvancedReading", []) }
+    public static func `cardAdvancedRisk`() -> String { PhoneWords.format("cardAdvancedRisk", []) }
+    public static func `cardAdvancedThinking`() -> String { PhoneWords.format("cardAdvancedThinking", []) }
+    public static func `cardAdvancedThinkingOf`(`helper`: String) -> String { PhoneWords.format("cardAdvancedThinkingOf", [`helper`]) }
+    public static func `cardAdvancedUnread`() -> String { PhoneWords.format("cardAdvancedUnread", []) }
     public static func `cardAfterMergeDoerCrewmate`() -> String { PhoneWords.format("cardAfterMergeDoerCrewmate", []) }
     public static func `cardAfterMergeDoerFirstmate`() -> String { PhoneWords.format("cardAfterMergeDoerFirstmate", []) }
     public static func `cardAfterMergeLead`() -> String { PhoneWords.format("cardAfterMergeLead", []) }
@@ -780,7 +796,6 @@ public enum PhoneMessages {
     public static func `cardBrowserBlockedPrivate`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedPrivate", [`site`]) }
     public static func `cardBrowserControlName`(`action`: String, `holder`: String) -> String { PhoneWords.format("cardBrowserControlName", [`action`, `holder`]) }
     public static func `cardBrowserCopyAddress`() -> String { PhoneWords.format("cardBrowserCopyAddress", []) }
-    public static func `cardBrowserCrewmateCannotSee`() -> String { PhoneWords.format("cardBrowserCrewmateCannotSee", []) }
     public static func `cardBrowserDialogAnswer`() -> String { PhoneWords.format("cardBrowserDialogAnswer", []) }
     public static func `cardBrowserDialogCancel`() -> String { PhoneWords.format("cardBrowserDialogCancel", []) }
     public static func `cardBrowserDialogFailed`() -> String { PhoneWords.format("cardBrowserDialogFailed", []) }
@@ -800,7 +815,6 @@ public enum PhoneMessages {
     public static func `cardBrowserGoogleRefused`() -> String { PhoneWords.format("cardBrowserGoogleRefused", []) }
     public static func `cardBrowserGoogleRefusedHeld`() -> String { PhoneWords.format("cardBrowserGoogleRefusedHeld", []) }
     public static func `cardBrowserHandFailed`(`place`: String) -> String { PhoneWords.format("cardBrowserHandFailed", [`place`]) }
-    public static func `cardBrowserHidePage`() -> String { PhoneWords.format("cardBrowserHidePage", []) }
     public static func `cardBrowserHttpUpdate`() -> String { PhoneWords.format("cardBrowserHttpUpdate", []) }
     public static func `cardBrowserManage`() -> String { PhoneWords.format("cardBrowserManage", []) }
     public static func `cardBrowserMore`() -> String { PhoneWords.format("cardBrowserMore", []) }
@@ -1109,6 +1123,24 @@ public enum PhoneMessages {
     public static func `cardOverlayNothing`() -> String { PhoneWords.format("cardOverlayNothing", []) }
     public static func `cardOverlayOpensWindow`() -> String { PhoneWords.format("cardOverlayOpensWindow", []) }
     public static func `cardOwnAnswer`() -> String { PhoneWords.format("cardOwnAnswer", []) }
+    public static func `cardPageCannotSee`(`helper`: String) -> String { PhoneWords.format("cardPageCannotSee", [`helper`]) }
+    public static func `cardPageClose`() -> String { PhoneWords.format("cardPageClose", []) }
+    public static func `cardPageGive`() -> String { PhoneWords.format("cardPageGive", []) }
+    public static func `cardPageGiveNotice`(`helper`: String) -> String { PhoneWords.format("cardPageGiveNotice", [`helper`]) }
+    public static func `cardPageHide`(`helper`: String) -> String { PhoneWords.format("cardPageHide", [`helper`]) }
+    public static func `cardPageStoppedGone`() -> String { PhoneWords.format("cardPageStoppedGone", []) }
+    public static func `cardPageStoppedHelper`(`helper`: String) -> String { PhoneWords.format("cardPageStoppedHelper", [`helper`]) }
+    public static func `cardPageStoppedIdle`() -> String { PhoneWords.format("cardPageStoppedIdle", []) }
+    public static func `cardPageStoppedKept`() -> String { PhoneWords.format("cardPageStoppedKept", []) }
+    public static func `cardPageStoppedRecord`() -> String { PhoneWords.format("cardPageStoppedRecord", []) }
+    public static func `cardPageStoppedTask`() -> String { PhoneWords.format("cardPageStoppedTask", []) }
+    public static func `cardPageStoppedYou`() -> String { PhoneWords.format("cardPageStoppedYou", []) }
+    public static func `cardPageTake`() -> String { PhoneWords.format("cardPageTake", []) }
+    public static func `cardPageWhoHelper`(`helper`: String) -> String { PhoneWords.format("cardPageWhoHelper", [`helper`]) }
+    public static func `cardPageWhoNobody`() -> String { PhoneWords.format("cardPageWhoNobody", []) }
+    public static func `cardPageWhoTaking`(`helper`: String) -> String { PhoneWords.format("cardPageWhoTaking", [`helper`]) }
+    public static func `cardPageWhoWaiting`(`helper`: String) -> String { PhoneWords.format("cardPageWhoWaiting", [`helper`]) }
+    public static func `cardPageWhoYou`() -> String { PhoneWords.format("cardPageWhoYou", []) }
     public static func `cardPagesAbout`(`question`: String) -> String { PhoneWords.format("cardPagesAbout", [`question`]) }
     public static func `cardPagesAdd`() -> String { PhoneWords.format("cardPagesAdd", []) }
     public static func `cardPagesAll`() -> String { PhoneWords.format("cardPagesAll", []) }
@@ -1123,6 +1155,11 @@ public enum PhoneMessages {
     public static func `cardPagesUseBoth`() -> String { PhoneWords.format("cardPagesUseBoth", []) }
     public static func `cardPagesUseMine`() -> String { PhoneWords.format("cardPagesUseMine", []) }
     public static func `cardPagesUseThis`() -> String { PhoneWords.format("cardPagesUseThis", []) }
+    public static func `cardPartAsk`() -> String { PhoneWords.format("cardPartAsk", []) }
+    public static func `cardPartAskLeft`(`count`: String) -> String { PhoneWords.format("cardPartAskLeft", [`count`]) }
+    public static func `cardPartToAsk`() -> String { PhoneWords.format("cardPartToAsk", []) }
+    public static func `cardPartTry`() -> String { PhoneWords.format("cardPartTry", []) }
+    public static func `cardPartsLabel`() -> String { PhoneWords.format("cardPartsLabel", []) }
     public static func `cardPastMark`() -> String { PhoneWords.format("cardPastMark", []) }
     public static func `cardPastMeta`() -> String { PhoneWords.format("cardPastMeta", []) }
     public static func `cardPastPictures`(`count`: Int, `names`: String) -> String { PhoneWords.format("cardPastPictures", [`count`, `names`]) }
@@ -1280,6 +1317,12 @@ public enum PhoneMessages {
     public static func `cardRevisionLinksUnavailable`() -> String { PhoneWords.format("cardRevisionLinksUnavailable", []) }
     public static func `cardRevisionMore`(`count`: String) -> String { PhoneWords.format("cardRevisionMore", [`count`]) }
     public static func `cardRevisionShowFewer`() -> String { PhoneWords.format("cardRevisionShowFewer", []) }
+    public static func `cardRiskConfirm`() -> String { PhoneWords.format("cardRiskConfirm", []) }
+    public static func `cardRiskConfirmYes`() -> String { PhoneWords.format("cardRiskConfirmYes", []) }
+    public static func `cardRiskHigh`() -> String { PhoneWords.format("cardRiskHigh", []) }
+    public static func `cardRiskIfWrong`() -> String { PhoneWords.format("cardRiskIfWrong", []) }
+    public static func `cardRiskMedium`() -> String { PhoneWords.format("cardRiskMedium", []) }
+    public static func `cardRiskSecondLook`() -> String { PhoneWords.format("cardRiskSecondLook", []) }
     public static func `cardRunDecline`() -> String { PhoneWords.format("cardRunDecline", []) }
     public static func `cardRunDeclineWords`() -> String { PhoneWords.format("cardRunDeclineWords", []) }
     public static func `cardRunFinished`(`count`: Int) -> String { PhoneWords.format("cardRunFinished", [`count`]) }
@@ -1407,6 +1450,7 @@ public enum PhoneMessages {
     public static func `cardStandingStripNote`() -> String { PhoneWords.format("cardStandingStripNote", []) }
     public static func `cardStandingYes`() -> String { PhoneWords.format("cardStandingYes", []) }
     public static func `cardTabStripLabel`() -> String { PhoneWords.format("cardTabStripLabel", []) }
+    public static func `cardTellerGm`() -> String { PhoneWords.format("cardTellerGm", []) }
     public static func `cardTheirMergeRequest`(`handle`: String) -> String { PhoneWords.format("cardTheirMergeRequest", [`handle`]) }
     public static func `cardTheirPullRequest`(`handle`: String) -> String { PhoneWords.format("cardTheirPullRequest", [`handle`]) }
     public static func `cardTheirRest`(`handle`: String, `host`: String) -> String { PhoneWords.format("cardTheirRest", [`handle`, `host`]) }
@@ -1482,6 +1526,7 @@ public enum PhoneMessages {
     public static func `commandCallToggleWords`() -> String { PhoneWords.format("commandCallToggleWords", []) }
     public static func `commandCancel`() -> String { PhoneWords.format("commandCancel", []) }
     public static func `commandCancelWords`() -> String { PhoneWords.format("commandCancelWords", []) }
+    public static func `commandCardsAdvancedWords`() -> String { PhoneWords.format("commandCardsAdvancedWords", []) }
     public static func `commandCardsChoice1`() -> String { PhoneWords.format("commandCardsChoice1", []) }
     public static func `commandCardsChoice1Words`() -> String { PhoneWords.format("commandCardsChoice1Words", []) }
     public static func `commandCardsChoice2`() -> String { PhoneWords.format("commandCardsChoice2", []) }
@@ -3449,6 +3494,7 @@ public enum PhoneMessages {
     public static func `helperNameCode`() -> String { PhoneWords.format("helperNameCode", []) }
     public static func `helperNameDesign`() -> String { PhoneWords.format("helperNameDesign", []) }
     public static func `helperNameLevels`() -> String { PhoneWords.format("helperNameLevels", []) }
+    public static func `helperNamePlain`() -> String { PhoneWords.format("helperNamePlain", []) }
     public static func `helperNameRelease`() -> String { PhoneWords.format("helperNameRelease", []) }
     public static func `helperNameSound`() -> String { PhoneWords.format("helperNameSound", []) }
     public static func `helperNameStory`() -> String { PhoneWords.format("helperNameStory", []) }
@@ -3755,6 +3801,14 @@ public enum PhoneMessages {
     public static func `integrationsXSetupTitle`() -> String { PhoneWords.format("integrationsXSetupTitle", []) }
     public static func `integrationsXSetupTraining`() -> String { PhoneWords.format("integrationsXSetupTraining", []) }
     public static func `integrationsXSetupWhichApp`() -> String { PhoneWords.format("integrationsXSetupWhichApp", []) }
+    public static func `jobSeePage`() -> String { PhoneWords.format("jobSeePage", []) }
+    public static func `jobStepEmpty`() -> String { PhoneWords.format("jobStepEmpty", []) }
+    public static func `jobStepLook`() -> String { PhoneWords.format("jobStepLook", []) }
+    public static func `jobStepNow`() -> String { PhoneWords.format("jobStepNow", []) }
+    public static func `jobStepStart`() -> String { PhoneWords.format("jobStepStart", []) }
+    public static func `jobStepWork`() -> String { PhoneWords.format("jobStepWork", []) }
+    public static func `jobTell`() -> String { PhoneWords.format("jobTell", []) }
+    public static func `jobTellNamed`(`helper`: String) -> String { PhoneWords.format("jobTellNamed", [`helper`]) }
     public static func `keptChecks`() -> String { PhoneWords.format("keptChecks", []) }
     public static func `keptChecksFailed`() -> String { PhoneWords.format("keptChecksFailed", []) }
     public static func `keptConflict`() -> String { PhoneWords.format("keptConflict", []) }
@@ -6504,6 +6558,7 @@ public enum PhoneMessages {
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseHeyGMCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseHeyGMCouldNotConfirmHowThisCopy", []) }
+    public static func `refuseNoAdvancedInformation`() -> String { PhoneWords.format("refuseNoAdvancedInformation", []) }
     public static func `refuseNoCallIsOn`() -> String { PhoneWords.format("refuseNoCallIsOn", []) }
     public static func `refuseNoCardInThisProjectIsPutAside`(`count`: Int) -> String { PhoneWords.format("refuseNoCardInThisProjectIsPutAside", [`count`]) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
@@ -12450,6 +12505,22 @@ extension PhoneWords {
         "cardAccountSwitchNoneActiveBody": ["provider"],
         "cardAccountSwitchPausedBody": ["from"],
         "cardAccountSwitchRemovedBody": ["provider"],
+        "cardAdvanced": [],
+        "cardAdvancedAi": [],
+        "cardAdvancedAsked": [],
+        "cardAdvancedClose": [],
+        "cardAdvancedCopy": [],
+        "cardAdvancedCopyGame": [],
+        "cardAdvancedCopyName": [],
+        "cardAdvancedCopyOf": ["helper"],
+        "cardAdvancedCopySafe": [],
+        "cardAdvancedDid": [],
+        "cardAdvancedMore": [],
+        "cardAdvancedReading": [],
+        "cardAdvancedRisk": [],
+        "cardAdvancedThinking": [],
+        "cardAdvancedThinkingOf": ["helper"],
+        "cardAdvancedUnread": [],
         "cardAfterMergeDoerCrewmate": [],
         "cardAfterMergeDoerFirstmate": [],
         "cardAfterMergeLead": [],
@@ -12524,7 +12595,6 @@ extension PhoneWords {
         "cardBrowserBlockedPrivate": ["site"],
         "cardBrowserControlName": ["action", "holder"],
         "cardBrowserCopyAddress": [],
-        "cardBrowserCrewmateCannotSee": [],
         "cardBrowserDialogAnswer": [],
         "cardBrowserDialogCancel": [],
         "cardBrowserDialogFailed": [],
@@ -12544,7 +12614,6 @@ extension PhoneWords {
         "cardBrowserGoogleRefused": [],
         "cardBrowserGoogleRefusedHeld": [],
         "cardBrowserHandFailed": ["place"],
-        "cardBrowserHidePage": [],
         "cardBrowserHttpUpdate": [],
         "cardBrowserManage": [],
         "cardBrowserMore": [],
@@ -12853,6 +12922,24 @@ extension PhoneWords {
         "cardOverlayNothing": [],
         "cardOverlayOpensWindow": [],
         "cardOwnAnswer": [],
+        "cardPageCannotSee": ["helper"],
+        "cardPageClose": [],
+        "cardPageGive": [],
+        "cardPageGiveNotice": ["helper"],
+        "cardPageHide": ["helper"],
+        "cardPageStoppedGone": [],
+        "cardPageStoppedHelper": ["helper"],
+        "cardPageStoppedIdle": [],
+        "cardPageStoppedKept": [],
+        "cardPageStoppedRecord": [],
+        "cardPageStoppedTask": [],
+        "cardPageStoppedYou": [],
+        "cardPageTake": [],
+        "cardPageWhoHelper": ["helper"],
+        "cardPageWhoNobody": [],
+        "cardPageWhoTaking": ["helper"],
+        "cardPageWhoWaiting": ["helper"],
+        "cardPageWhoYou": [],
         "cardPagesAbout": ["question"],
         "cardPagesAdd": [],
         "cardPagesAll": [],
@@ -12867,6 +12954,11 @@ extension PhoneWords {
         "cardPagesUseBoth": [],
         "cardPagesUseMine": [],
         "cardPagesUseThis": [],
+        "cardPartAsk": [],
+        "cardPartAskLeft": ["count"],
+        "cardPartToAsk": [],
+        "cardPartTry": [],
+        "cardPartsLabel": [],
         "cardPastMark": [],
         "cardPastMeta": [],
         "cardPastPictures": ["count", "names"],
@@ -13024,6 +13116,12 @@ extension PhoneWords {
         "cardRevisionLinksUnavailable": [],
         "cardRevisionMore": ["count"],
         "cardRevisionShowFewer": [],
+        "cardRiskConfirm": [],
+        "cardRiskConfirmYes": [],
+        "cardRiskHigh": [],
+        "cardRiskIfWrong": [],
+        "cardRiskMedium": [],
+        "cardRiskSecondLook": [],
         "cardRunDecline": [],
         "cardRunDeclineWords": [],
         "cardRunFinished": ["count"],
@@ -13151,6 +13249,7 @@ extension PhoneWords {
         "cardStandingStripNote": [],
         "cardStandingYes": [],
         "cardTabStripLabel": [],
+        "cardTellerGm": [],
         "cardTheirMergeRequest": ["handle"],
         "cardTheirPullRequest": ["handle"],
         "cardTheirRest": ["handle", "host"],
@@ -13226,6 +13325,7 @@ extension PhoneWords {
         "commandCallToggleWords": [],
         "commandCancel": [],
         "commandCancelWords": [],
+        "commandCardsAdvancedWords": [],
         "commandCardsChoice1": [],
         "commandCardsChoice1Words": [],
         "commandCardsChoice2": [],
@@ -15193,6 +15293,7 @@ extension PhoneWords {
         "helperNameCode": [],
         "helperNameDesign": [],
         "helperNameLevels": [],
+        "helperNamePlain": [],
         "helperNameRelease": [],
         "helperNameSound": [],
         "helperNameStory": [],
@@ -15499,6 +15600,14 @@ extension PhoneWords {
         "integrationsXSetupTitle": [],
         "integrationsXSetupTraining": [],
         "integrationsXSetupWhichApp": [],
+        "jobSeePage": [],
+        "jobStepEmpty": [],
+        "jobStepLook": [],
+        "jobStepNow": [],
+        "jobStepStart": [],
+        "jobStepWork": [],
+        "jobTell": [],
+        "jobTellNamed": ["helper"],
         "keptChecks": [],
         "keptChecksFailed": [],
         "keptConflict": [],
@@ -18248,6 +18357,7 @@ extension PhoneWords {
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
         "refuseHeyGMCouldNotConfirmHowThisCopy": [],
+        "refuseNoAdvancedInformation": [],
         "refuseNoCallIsOn": [],
         "refuseNoCardInThisProjectIsPutAside": ["count"],
         "refuseNoCardIsShown": [],

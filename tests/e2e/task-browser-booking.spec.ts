@@ -11,12 +11,8 @@ import {
 } from "../../src/core/orchestrator/captainWakes";
 import { CREWMATE_BROWSER_LINE } from "../../src/core/pi/piResources";
 import { CardRefusedError, labeledActions } from "../../src/core/session/tools";
-import { DECLINE_LABEL } from "../../src/shared/cardLeave";
-import {
-  DRIVER_WORDS,
-  RETURN_CONTROL_LABEL,
-  TAKE_CONTROL_LABEL,
-} from "../../src/shared/taskBrowser";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { viewDriverWords } from "../../src/shared/taskBrowser";
 import { browserShellMessages } from "./browserScript";
 import { launchClaudeCrew } from "./claudeCrew";
 import {
@@ -242,7 +238,7 @@ function photographer(runtime: Runtime): (target: Locator, name: string) => Prom
 async function takeControl(page: Page, taskId: string): Promise<void> {
   await view(page, taskId)
     .locator("[data-browser-chrome]")
-    .getByRole("button", { name: TAKE_CONTROL_LABEL })
+    .getByRole("button", { name: m.cardPageTake() })
     .click();
   await expect(view(page, taskId)).toHaveAttribute("data-browser-state", "captain", {
     timeout: 30_000,
@@ -254,7 +250,7 @@ async function takeControl(page: Page, taskId: string): Promise<void> {
 async function returnControl(page: Page, taskId: string): Promise<void> {
   await view(page, taskId)
     .locator("[data-browser-chrome]")
-    .getByRole("button", { name: RETURN_CONTROL_LABEL })
+    .getByRole("button", { name: m.cardPageGive() })
     .click();
 }
 
@@ -290,7 +286,7 @@ async function openFromRecord(page: Page, task: TaskDetail): Promise<Locator> {
   await pressRow(page, task.key);
   // INF-1879: a waiting consent's row restores its live card; its task key opens the record.
   if (!(await recordCard(page).isVisible()))
-    await page.locator(SHOWN_ENTRY).locator("[data-task-key]").first().click();
+    await page.locator(SHOWN_ENTRY).locator("[data-card-task]").first().click();
   await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
   const line = taskFact(recordCard(page), "browser");
   await expect(line).toBeVisible();
@@ -423,7 +419,7 @@ for (const runtime of RUNTIMES) {
           expect(told.browser).toMatchObject({ control: "waiting" });
           const line = await openFromRecord(page, told);
           await expect(line).toHaveAttribute("data-browser-driver", "waiting");
-          await expect(line).toContainText(DRIVER_WORDS.waiting);
+          await expect(line).toContainText(viewDriverWords("waiting", m.helperNamePlain()));
           await line.locator("[data-browser-open]").click();
           await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "waiting");
           await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
@@ -450,7 +446,7 @@ for (const runtime of RUNTIMES) {
           await view(page, task.id).getByRole("button", { name: "Hide" }).click();
           expect((await detail()).browser).toMatchObject({ control: "captain" });
           const line = await openFromRecord(page, await detail());
-          await expect(line).toContainText(DRIVER_WORDS.captain);
+          await expect(line).toContainText(viewDriverWords("captain", m.helperNamePlain()));
           await line.locator("[data-browser-open]").click();
           await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
           expect(crewmateCalls(launched, title)).toHaveLength(calls);
@@ -485,7 +481,7 @@ for (const runtime of RUNTIMES) {
             expect(card?.actions.map((action) => action.label)).toEqual([
               MOCK_REVIEW_STOP_ACTION,
               MOCK_REVIEW_PAY_ACTION,
-              DECLINE_LABEL, // The app's Decline beside the crewmate's choices (INF-3108).
+              m.cardNewChoices(), // The app's own way to ask for others beside the crewmate's choices.
             ]);
             expect(card?.attachment).toMatchObject({ kind: "browser", handoff: true });
             await showCard(page, reviewTitle);
@@ -749,7 +745,7 @@ for (const runtime of RUNTIMES) {
           expect(card?.actions.map((action) => action.label)).toEqual([
             MOCK_LOST_NOT_BOOKED_ACTION,
             MOCK_LOST_CHECK_ACTION,
-            DECLINE_LABEL, // The app's Decline beside the crewmate's choices (INF-3108).
+            m.cardNewChoices(), // The app's own way to ask for others beside the crewmate's choices.
           ]);
           await showCard(app.page, unknownCardTitle(airline.site));
           await shoot(app.page.locator(SHOWN_ENTRY), "card-unknown-dark.png");

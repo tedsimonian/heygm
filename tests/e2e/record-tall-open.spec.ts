@@ -1,13 +1,11 @@
 import { appendFileSync } from "node:fs";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { openDatabase } from "../../src/core/storage/db";
-import { seedTask } from "../../src/core/tasks/seedTask";
-import { TaskService } from "../../src/core/tasks/taskService";
-import { scratchDir } from "../helpers/scratchDirs";
+import type { PlanItem } from "../../src/shared/taskPlan";
+import { crewRoster } from "./crewRoster";
 import { frameElement, frameSelectorIn } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { expandDock, openGroup, pressRow, RECORD_FRAME_SELECTOR, recordCard } from "./rails";
+import { expandDock, pressRow, RECORD_FRAME_SELECTOR, recordCard } from "./rails";
 import { shownEntry, stageAtRest } from "./stack";
 
 /**
@@ -16,15 +14,16 @@ import { shownEntry, stageAtRest } from "./stack";
  * frame below the card's scroller (INF-8653). Chromium gives a frame out of
  * sight no drawing frames once it has learned where the frame is, so a
  * record that waited for that frame appeared only when the hold ended. A
- * goal of about 1,500 characters does that at 1280 x 800, the size the
- * measurement found it at.
+ * quest list of 24 steps does that at 800 pixels tall, wide enough
+ * that Tasks and Advanced information both stand beside the record.
  */
-const SIZE = { width: 1280, height: 800 };
-const goal = (what: string) =>
-  Array.from(
-    { length: 24 },
-    (_, i) => `Step ${i + 1}: read the ${what} soundings against the last survey.`,
-  ).join(" ");
+const SIZE = { width: 1760, height: 800 };
+const stepsOf = (what: string): PlanItem[] =>
+  Array.from({ length: 24 }, (_, i) => ({
+    label: `Read the ${what} soundings, part ${i + 1}`,
+    short: `Part ${i + 1}`,
+    state: i === 0 ? "current" : "next",
+  }));
 
 /** The shown record's body frame and the scroller it sits in. */
 const bodyFrame = (page: Page): Locator => frameElement(page, RECORD_FRAME_SELECTOR);
@@ -128,30 +127,23 @@ async function opensReady(page: Page, taskId: string, open: () => Promise<void>)
 
 test("a tall task record shows once its facts are drawn, with its body out of sight", async () => {
   test.setTimeout(120_000);
-  const userDataDir = scratchDir("heygm-record-tall-");
-  const db = openDatabase(userDataDir);
-  const tasks = new TaskService({ db, strict: true });
-  const a = seedTask(tasks, {
-    id: "tall-a",
-    title: "Survey the harbour",
-    status: "queued",
-    startPolicy: "on-request",
-    goal: goal("harbour"),
+  const fixture = await crewRoster(2, {
+    idPrefix: "tall",
+    title: (index) => (index === 0 ? "Survey the harbour" : "Survey the river"),
+    note: () => "The survey is under way.",
+    plan: (index) => stepsOf(index === 0 ? "harbour" : "river"),
   });
-  const b = seedTask(tasks, {
-    id: "tall-b",
-    title: "Survey the river",
-    status: "queued",
-    startPolicy: "on-request",
-    goal: goal("river"),
-  });
-  db.close();
-  const app = await launchApp({ userDataDir, withMockProvider: true });
+  const app = await launchApp({ ...fixture, withMockProvider: true });
   try {
     const { page } = app;
     await resizeWindow(app.app, page, SIZE);
     await expandDock(page, "now");
-    await openGroup(page, "backlog");
+    const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
+    const [a, b] = ["tall-0", "tall-1"].map((id) => {
+      const task = tasks.find((each) => each.id === id);
+      if (!task) throw new Error(`The seeded task ${id} is missing`);
+      return task;
+    }) as [(typeof tasks)[number], (typeof tasks)[number]];
     await holdDrawingReports(page);
 
     await test.step("a cold open on an empty stage", () =>
@@ -179,11 +171,11 @@ test("a tall task record shows once its facts are drawn, with its body out of si
       const place = () =>
         recordCard(page).evaluate((card) => {
           const body = card.querySelector<HTMLElement>("[data-card-body]");
-          const goalLine = card.querySelector("[data-record-goal]");
+          const quest = card.querySelector("[data-job-quest]");
           return {
             scrollTop: body?.scrollTop ?? -1,
             cardHeight: Math.round(card.getBoundingClientRect().height),
-            goalTop: Math.round(goalLine?.getBoundingClientRect().top ?? 0),
+            questTop: Math.round(quest?.getBoundingClientRect().top ?? 0),
           };
         });
       const before = await place();

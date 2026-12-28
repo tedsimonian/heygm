@@ -1,12 +1,19 @@
 import { AFTER_MERGE_DOER_WORDS, AFTER_MERGE_LEAD } from "@shared/afterMerge";
+import * as m from "@shared/i18n/messages.generated";
 import type { RiskAssessment } from "@shared/risk";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
-import { intersects } from "./layout";
-import { bodyDrawn, inCardBody, SHOWN_ENTRY, stageAtRest } from "./stack";
+import {
+  bodyDrawn,
+  inCardBody,
+  inFrameTitled,
+  openAdvanced,
+  SHOWN_ENTRY,
+  stageAtRest,
+} from "./stack";
 import { openWindow } from "./window";
 
 /**
@@ -88,8 +95,10 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
   );
   if (!strip) throw new Error("The body drew no after-merge strip");
   expect(strip.last, "the strip is the body's last part").toBe(true);
-  // The seed writes the paragraph three times in each of the body's four sections.
-  expect(strip.accountCount).toBe(12);
+  // The seed writes the paragraph three times in each of the body's four
+  // sections: the card keeps its first words, and Advanced information the rest.
+  expect(strip.accountCount).toBeGreaterThan(0);
+  expect(strip.accountCount).toBeLessThan(12);
   expect(strip.accountEnd, "the change's own account ends above the strip").toBeLessThanOrEqual(
     strip.box.y,
   );
@@ -105,10 +114,6 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
   expect(strip.crewWarn).toBe(false);
 
   const at = frame.getBoundingClientRect();
-  const chart = document.querySelector(`${SHOWN_ENTRY} [data-risk-chart]`)?.getBoundingClientRect();
-  if (!chart) throw new Error("The card drew no risk chart");
-  const onScreen = { ...strip.box, x: strip.box.x + at.x, y: strip.box.y + at.y };
-  expect(intersects(onScreen, chart)).toBe(false);
 
   // Merge is in view, and reading to the end brings the whole strip into the
   // body's view, just above the field and Merge.
@@ -123,5 +128,17 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
   expect(top).toBeGreaterThanOrEqual(view.top);
   expect(top + strip.box.height).toBeLessThanOrEqual(view.bottom);
   await expect.element(merge).toBeInViewport();
+  await openAdvanced(bridge, "more");
+  await expect
+    .poll(() =>
+      inFrameTitled(
+        `${m.cardAdvancedMore()} body`,
+        (paragraph) =>
+          [...document.querySelectorAll("p")].filter((part) => part.textContent === paragraph)
+            .length,
+        PARAGRAPH,
+      ),
+    )
+    .toBe(12 - strip.accountCount);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

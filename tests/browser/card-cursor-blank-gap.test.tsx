@@ -67,6 +67,6 @@ test("k from a heading under a table of pictures lands on the words above, never
 
   // A second k climbs on to the heading above the table.
   await userEvent.keyboard("k");
-  await expect.poll(async () => (await cursorAt())?.text).toBe("Before and after");
+  await expect.poll(async () => (await cursorAt())?.text).toBe("How it looks");
   expect((await cursorAt())?.height).toBeGreaterThan(0);
 });

@@ -50,8 +50,7 @@ test("every pull request a task's card names opens it, from the strip, Now and A
     await expectRecordBody(page);
 
     await test.step("the row of facts' pull request opens it on a click", async () => {
-      await openRecordDetails(page);
-      const strip = recordCard(page).locator("[data-record-strip]");
+      const strip = await openRecordDetails(page);
       await expect(taskFact(strip, "checks")).toHaveAttribute("data-dot", "failed");
       await taskFact(strip, "change").getByRole("link", { name: "#965" }).click();
       await expect.poll(opened).toEqual([pr]);

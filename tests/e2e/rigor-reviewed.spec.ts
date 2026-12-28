@@ -25,7 +25,15 @@ import { regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { latestServedTurn, providerMessages } from "./providerRequest";
-import { putInLine, reportLine, startedLine, statusLine, taskLine } from "./rails";
+import {
+  expectCardHeadings,
+  openAdvancedTab,
+  putInLine,
+  reportLine,
+  startedLine,
+  statusLine,
+  taskLine,
+} from "./rails";
 import { readSavedData } from "./savedData";
 import { captainWords } from "./scenarios/agentsReach";
 import {
@@ -272,6 +280,7 @@ test("a reviewed task's review passes before its completion card, which merges w
   await expect(findingCard.locator("[data-card-meta]")).not.toHaveText(
     cardMetaWords(FIRSTMATE_CARD_META),
   );
+  await openAdvancedTab(page, "ai");
   const findingFacts = factsStrip(cardBody(page, MOCK_REVIEW_ASK_CARD_TITLE));
   await expect(findingFacts.project).toContainText(REPO_NAME);
   // It names the change it asks about and none of its states: the checks
@@ -374,7 +383,8 @@ test("a reviewed task's review passes before its completion card, which merges w
   await expect(pager(page, 2)).toBeVisible({ timeout: 30_000 });
   await showCard(page, MOCK_REVIEWED_CARD_TITLE);
   const frame = cardBody(page, MOCK_REVIEWED_CARD_TITLE);
-  await expect(frame.locator("h3")).toHaveText([...COMPLETION_CARD_HEADINGS]);
+  await expectCardHeadings(page, frame, COMPLETION_CARD_HEADINGS);
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(frame);
   await expect(facts.project).toHaveText(REPO_NAME);
   await expect(facts.care).toHaveText("Careful rigor");

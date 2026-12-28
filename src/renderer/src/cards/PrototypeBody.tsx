@@ -74,6 +74,7 @@ import {
   useKnowledgeLinks,
 } from "./knowledgeLinks";
 import {
+  type BodyPart,
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,
   cardBodyHtml,
@@ -130,6 +131,8 @@ type BodyProps = {
   cardId?: string;
   /** A long body shows its first look and folds the rest behind Read more (./bodyFold). */
   folds?: boolean;
+  /** Only this half of a long body: what the card says, or the rest for Advanced information (`cutBody`). */
+  part?: BodyPart | undefined;
   /** How tall a picture may stand now (`pictureRoom`), for a body on the stage. */
   picture?: number;
   /** The card whose links' counts the body draws, whether or not it takes replies (docs/card-links.md). */
@@ -1084,9 +1087,11 @@ function SrcdocCardBody(props: SrcdocProps) {
         props.marks,
         `${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
         shared,
-        props.folds ? { readMore: m.cardReadMore(), pictureRoom: room } : undefined,
+        props.folds
+          ? { readMore: m.cardReadMore(), pictureRoom: room, part: props.part }
+          : undefined,
       ),
-    [body, theme, marksKey, fontsDrawn, shared, props.folds, room],
+    [body, theme, marksKey, fontsDrawn, shared, props.folds, props.part, room],
   );
 
   // A new frame keeps its first document until that document has loaded. A
