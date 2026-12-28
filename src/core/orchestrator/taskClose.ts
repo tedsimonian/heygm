@@ -22,6 +22,7 @@ import type { AnswerTaskClosedPayload } from "./captainWakes";
 import { escapeCardText } from "./cardText";
 import type { PrOutcome } from "./changeMerge";
 import { PULL_REPAIR_TITLE } from "./intentBrief";
+import { joinWaitingWork } from "./joinedLater";
 import type { KeptApproval } from "./keptApproval";
 import { endedAuthorization, standingAuthorization } from "./mergeAuthorization";
 import { refreshPlanCard } from "./planCritiques";
@@ -584,6 +585,10 @@ export class TaskClosing {
     } finally {
       await children;
     }
+    if (closed?.repoId && (close.reason === "landed" || close.reason === "merged"))
+      await joinWaitingWork(this.host, closed).catch((caught: unknown) =>
+        console.warn(`[tasks] could not read what the merge of ${taskId} brought in:`, caught),
+      );
     // Any close may release a row waiting on this task, or leave one
     // waiting forever (the ready query and the dead-blocker card, P2). The
     // board update this close set off is often due by now, and in one turn

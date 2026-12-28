@@ -448,6 +448,8 @@
   "cardMoveBackTitle": "GM을 {provider}(으)로 되돌릴까요?",
   "cardNewChoices": "다른 선택지",
   "cardNewChoicesConfirm": "이 카드는 닫혀요. GM이 다른 선택지를 생각해서 다시 물어봐요.",
+  "cardNoLimitConfirm": "이후에는 멈춰서 묻지 않고 비용을 계속 씁니다.",
+  "cardNoLimitConfirmYes": "한도 해제",
   "cardNoteAnnotate": "주석 달기",
   "cardNoteCancel": "취소",
   "cardNoteCommentLabel": "이 부분에 댓글 달기",

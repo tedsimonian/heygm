@@ -1176,6 +1176,8 @@
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
     <string name="cardNewChoices">其他選擇</string>
     <string name="cardNewChoicesConfirm">這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。</string>
+    <string name="cardNoLimitConfirm">之後它會繼續花費，不再停下來詢問你。</string>
+    <string name="cardNoLimitConfirmYes">取消上限</string>
     <string name="cardNoteAnnotate">加註</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">對這個部分留言</string>
@@ -6146,6 +6148,7 @@
     <string name="recordHelperLocalCare">本機合併使用預設謹慎度；pull request 仍要求謹慎。</string>
     <string name="recordHitProblem">遇到問題：%1$s</string>
     <string name="recordInterruptRequested">已要求中斷</string>
+    <string name="recordJoinedBy">這些改動現在已在遊戲中，由「%1$s」加入。</string>
     <string name="recordKnowledgeUsedNote">這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。</string>
     <string name="recordLabelKnowledgeUsed">用到的知識</string>
     <string name="recordLabelLiveValidation">實際驗證</string>

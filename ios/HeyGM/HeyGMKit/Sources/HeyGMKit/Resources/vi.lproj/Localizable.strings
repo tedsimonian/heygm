@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "Chuyển GM của bạn trở lại %1$@?";
 "cardNewChoices" = "Lựa chọn khác";
 "cardNewChoicesConfirm" = "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.";
+"cardNoLimitConfirm" = "Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.";
+"cardNoLimitConfirmYes" = "Bỏ giới hạn";
 "cardNoteAnnotate" = "Ghi chú";
 "cardNoteCancel" = "Hủy";
 "cardNoteCommentLabel" = "Nhận xét về phần này";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.";
 "recordHitProblem" = "gặp sự cố: %1$@";
 "recordInterruptRequested" = "đã yêu cầu ngắt";
+"recordJoinedBy" = "Các thay đổi này giờ đã có trong game. “%1$@” đã thêm chúng.";
 "recordKnowledgeUsedNote" = "Những gì công việc này khai báo là đã dựa vào, theo đúng phiên bản đã dùng. Mở xem một mục không ghi nhận là đã sử dụng.";
 "recordLabelKnowledgeUsed" = "Kiến thức đã dùng";
 "recordLabelLiveValidation" = "Kiểm chứng trực tiếp";

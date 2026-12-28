@@ -1294,6 +1294,8 @@
     <string name="cardMoveBackTitle">Trazer seu GM de volta para %1$s?</string>
     <string name="cardNewChoices">Outras opções</string>
     <string name="cardNewChoicesConfirm">Este cartão se fecha. Seu GM pensa em outras opções e pergunta de novo.</string>
+    <string name="cardNoLimitConfirm">Ela passará a gastar sem parar para perguntar a você.</string>
+    <string name="cardNoLimitConfirmYes">Remover o limite</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -6550,6 +6552,7 @@
     <string name="recordHelperLocalCare">A mesclagem local usa o cuidado Padrão; para solicitações de pull, o pedido continua sendo Cuidadoso.</string>
     <string name="recordHitProblem">encontrou um problema: %1$s</string>
     <string name="recordInterruptRequested">interrupção solicitada</string>
+    <string name="recordJoinedBy">Estas mudanças já estão no jogo. “%1$s” as adicionou.</string>
     <string name="recordKnowledgeUsedNote">Aquilo em que este trabalho declarou se apoiar, pela versão que usou. Abrir um não registra uso.</string>
     <string name="recordLabelKnowledgeUsed">Conhecimento usado</string>
     <string name="recordLabelLiveValidation">Validação ao vivo</string>

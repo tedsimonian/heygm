@@ -474,6 +474,8 @@
   "cardMoveBackTitle": "Deinen GM zurück zu {provider} verschieben?",
   "cardNewChoices": "Andere Vorschläge",
   "cardNewChoicesConfirm": "Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.",
+  "cardNoLimitConfirm": "Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.",
+  "cardNoLimitConfirmYes": "Limit entfernen",
   "cardNoteAnnotate": "Anmerken",
   "cardNoteCancel": "Abbrechen",
   "cardNoteCommentLabel": "Diesen Teil kommentieren",

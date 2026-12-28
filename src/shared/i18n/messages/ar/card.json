@@ -578,6 +578,8 @@
   "cardMoveBackTitle": "هل تعيد GM إلى {provider}؟",
   "cardNewChoices": "خيارات أخرى",
   "cardNewChoicesConfirm": "تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.",
+  "cardNoLimitConfirm": "ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.",
+  "cardNoLimitConfirmYes": "إزالة الحد",
   "cardNoteAnnotate": "إضافة ملاحظة",
   "cardNoteCancel": "إلغاء",
   "cardNoteCommentLabel": "تعليق على هذا الجزء",

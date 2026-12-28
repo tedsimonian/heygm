@@ -1054,6 +1054,8 @@ cardMoveBackStayHere
 cardMoveBackTitle	provider	
 cardNewChoices		
 cardNewChoicesConfirm		
+cardNoLimitConfirm		
+cardNoLimitConfirmYes		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -5738,6 +5740,7 @@ recordHelperClosed
 recordHelperLocalCare		
 recordHitProblem	error	
 recordInterruptRequested		
+recordJoinedBy	title	
 recordKnowledgeUsedNote		
 recordLabelKnowledgeUsed		
 recordLabelLiveValidation		

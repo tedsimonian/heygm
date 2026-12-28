@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "Вернуть вашего GM к провайдеру %1$@?";
 "cardNewChoices" = "Другие варианты";
 "cardNewChoicesConfirm" = "Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.";
+"cardNoLimitConfirm" = "Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.";
+"cardNoLimitConfirmYes" = "Снять лимит";
 "cardNoteAnnotate" = "Пометить";
 "cardNoteCancel" = "Отменить";
 "cardNoteCommentLabel" = "Комментарий к этой части";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».";
 "recordHitProblem" = "возникла проблема: %1$@";
 "recordInterruptRequested" = "запрошено прерывание";
+"recordJoinedBy" = "Эти изменения уже в игре. Их добавила работа «%1$@».";
 "recordKnowledgeUsedNote" = "Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.";
 "recordLabelKnowledgeUsed" = "Использованные знания";
 "recordLabelLiveValidation" = "Проверка вживую";

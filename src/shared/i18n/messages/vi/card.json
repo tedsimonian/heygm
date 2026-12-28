@@ -448,6 +448,8 @@
   "cardMoveBackTitle": "Chuyển GM của bạn trở lại {provider}?",
   "cardNewChoices": "Lựa chọn khác",
   "cardNewChoicesConfirm": "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.",
+  "cardNoLimitConfirm": "Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.",
+  "cardNoLimitConfirmYes": "Bỏ giới hạn",
   "cardNoteAnnotate": "Ghi chú",
   "cardNoteCancel": "Hủy",
   "cardNoteCommentLabel": "Nhận xét về phần này",

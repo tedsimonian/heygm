@@ -1176,6 +1176,8 @@
     <string name="cardMoveBackTitle">GMを %1$s に戻しますか？</string>
     <string name="cardNewChoices">別の選択肢</string>
     <string name="cardNewChoicesConfirm">このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。</string>
+    <string name="cardNoLimitConfirm">以後は確認のために止まらず、費用を使い続けます。</string>
+    <string name="cardNoLimitConfirmYes">上限を外す</string>
     <string name="cardNoteAnnotate">注釈を付ける</string>
     <string name="cardNoteCancel">キャンセル</string>
     <string name="cardNoteCommentLabel">この部分へのコメント</string>
@@ -6146,6 +6148,7 @@
     <string name="recordHelperLocalCare">ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。</string>
     <string name="recordHitProblem">問題が発生しました：%1$s</string>
     <string name="recordInterruptRequested">中断を要求</string>
+    <string name="recordJoinedBy">この変更はもうゲームに入っています。「%1$s」が追加しました。</string>
     <string name="recordKnowledgeUsedNote">この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。</string>
     <string name="recordLabelKnowledgeUsed">使用したナレッジ</string>
     <string name="recordLabelLiveValidation">実地検証</string>

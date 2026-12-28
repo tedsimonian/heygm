@@ -1471,6 +1471,8 @@
     <string name="cardMoveBackTitle">هل تعيد GM إلى %1$s؟</string>
     <string name="cardNewChoices">خيارات أخرى</string>
     <string name="cardNewChoicesConfirm">تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.</string>
+    <string name="cardNoLimitConfirm">ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.</string>
+    <string name="cardNoLimitConfirmYes">إزالة الحد</string>
     <string name="cardNoteAnnotate">إضافة ملاحظة</string>
     <string name="cardNoteCancel">إلغاء</string>
     <string name="cardNoteCommentLabel">تعليق على هذا الجزء</string>
@@ -7156,6 +7158,7 @@
     <string name="recordHelperLocalCare">يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.</string>
     <string name="recordHitProblem">واجهت مشكلة: %1$s</string>
     <string name="recordInterruptRequested">طُلبت المقاطعة</string>
+    <string name="recordJoinedBy">هذه التغييرات أصبحت في اللعبة الآن. أضافتها «%1$s».</string>
     <string name="recordKnowledgeUsedNote">ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.</string>
     <string name="recordLabelKnowledgeUsed">المعرفة المستخدمة</string>
     <string name="recordLabelLiveValidation">التحقق المباشر</string>

@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "Přesunout vašeho GM zpět k poskytovateli %1$@?";
 "cardNewChoices" = "Jiné možnosti";
 "cardNewChoicesConfirm" = "Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.";
+"cardNoLimitConfirm" = "Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.";
+"cardNoLimitConfirmYes" = "Zrušit limit";
 "cardNoteAnnotate" = "Připomínkovat";
 "cardNoteCancel" = "Zrušit";
 "cardNoteCommentLabel" = "Komentovat tuto část";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.";
 "recordHitProblem" = "nastal problém: %1$@";
 "recordInterruptRequested" = "požádáno o přerušení";
+"recordJoinedBy" = "Tyto změny jsou teď ve hře. Přidala je práce „%1$@“.";
 "recordKnowledgeUsedNote" = "Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.";
 "recordLabelKnowledgeUsed" = "Použité znalosti";
 "recordLabelLiveValidation" = "Ověření naživo";

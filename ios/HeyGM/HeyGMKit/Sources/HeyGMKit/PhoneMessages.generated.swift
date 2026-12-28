@@ -1060,6 +1060,8 @@ public enum PhoneMessages {
     public static func `cardMoveBackTitle`(`provider`: String) -> String { PhoneWords.format("cardMoveBackTitle", [`provider`]) }
     public static func `cardNewChoices`() -> String { PhoneWords.format("cardNewChoices", []) }
     public static func `cardNewChoicesConfirm`() -> String { PhoneWords.format("cardNewChoicesConfirm", []) }
+    public static func `cardNoLimitConfirm`() -> String { PhoneWords.format("cardNoLimitConfirm", []) }
+    public static func `cardNoLimitConfirmYes`() -> String { PhoneWords.format("cardNoLimitConfirmYes", []) }
     public static func `cardNoteAnnotate`() -> String { PhoneWords.format("cardNoteAnnotate", []) }
     public static func `cardNoteCancel`() -> String { PhoneWords.format("cardNoteCancel", []) }
     public static func `cardNoteCommentLabel`() -> String { PhoneWords.format("cardNoteCommentLabel", []) }
@@ -5744,6 +5746,7 @@ public enum PhoneMessages {
     public static func `recordHelperLocalCare`() -> String { PhoneWords.format("recordHelperLocalCare", []) }
     public static func `recordHitProblem`(`error`: String) -> String { PhoneWords.format("recordHitProblem", [`error`]) }
     public static func `recordInterruptRequested`() -> String { PhoneWords.format("recordInterruptRequested", []) }
+    public static func `recordJoinedBy`(`title`: String) -> String { PhoneWords.format("recordJoinedBy", [`title`]) }
     public static func `recordKnowledgeUsedNote`() -> String { PhoneWords.format("recordKnowledgeUsedNote", []) }
     public static func `recordLabelKnowledgeUsed`() -> String { PhoneWords.format("recordLabelKnowledgeUsed", []) }
     public static func `recordLabelLiveValidation`() -> String { PhoneWords.format("recordLabelLiveValidation", []) }
@@ -12271,6 +12274,8 @@ extension PhoneWords {
         "cardMoveBackTitle": ["provider"],
         "cardNewChoices": [],
         "cardNewChoicesConfirm": [],
+        "cardNoLimitConfirm": [],
+        "cardNoLimitConfirmYes": [],
         "cardNoteAnnotate": [],
         "cardNoteCancel": [],
         "cardNoteCommentLabel": [],
@@ -16955,6 +16960,7 @@ extension PhoneWords {
         "recordHelperLocalCare": [],
         "recordHitProblem": ["error"],
         "recordInterruptRequested": [],
+        "recordJoinedBy": ["title"],
         "recordKnowledgeUsedNote": [],
         "recordLabelKnowledgeUsed": [],
         "recordLabelLiveValidation": [],

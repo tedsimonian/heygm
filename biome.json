@@ -832,6 +832,7 @@
         "!src/core/game/gamePaths.test.ts",
         "!src/core/computers/copies.bounded.test.ts",
         "!src/core/orchestrator/reviewCopy.bounded.test.ts",
+        "!src/core/orchestrator/joinedLater.git.test.ts",
         "!src/core/orchestrator/reviewCopy.close.git.test.ts",
         "!src/core/orchestrator/runbookFilesReach.git.test.ts",
         "!src/core/workspace/projectFileNames.git.test.ts",

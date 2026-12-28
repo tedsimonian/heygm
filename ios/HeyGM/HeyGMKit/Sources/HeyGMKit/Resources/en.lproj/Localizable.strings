@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "Move your GM back to %1$@?";
 "cardNewChoices" = "Other choices";
 "cardNewChoicesConfirm" = "This card closes. Your GM thinks of other choices and asks you again.";
+"cardNoLimitConfirm" = "It then spends without stopping to ask you.";
+"cardNoLimitConfirmYes" = "Take the limit off";
 "cardNoteAnnotate" = "Annotate";
 "cardNoteCancel" = "Cancel";
 "cardNoteCommentLabel" = "Comment on this part";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "Local merge uses Default rigor; Careful remains requested for pull requests.";
 "recordHitProblem" = "hit a problem: %1$@";
 "recordInterruptRequested" = "interrupt requested";
+"recordJoinedBy" = "These changes are in the game now. “%1$@” added them.";
 "recordKnowledgeUsedNote" = "What this work declared it relied on, by the revision it used. Opening one records no use.";
 "recordLabelKnowledgeUsed" = "Knowledge used";
 "recordLabelLiveValidation" = "Live validation";

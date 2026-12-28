@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "Deinen GM zurück zu %1$@ verschieben?";
 "cardNewChoices" = "Andere Vorschläge";
 "cardNewChoicesConfirm" = "Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.";
+"cardNoLimitConfirm" = "Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.";
+"cardNoLimitConfirmYes" = "Limit entfernen";
 "cardNoteAnnotate" = "Anmerken";
 "cardNoteCancel" = "Abbrechen";
 "cardNoteCommentLabel" = "Diesen Teil kommentieren";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.";
 "recordHitProblem" = "auf ein Problem gestoßen: %1$@";
 "recordInterruptRequested" = "Unterbrechung angefordert";
+"recordJoinedBy" = "Diese Änderungen sind jetzt im Spiel. „%1$@“ hat sie hinzugefügt.";
 "recordKnowledgeUsedNote" = "Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.";
 "recordLabelKnowledgeUsed" = "Genutztes Wissen";
 "recordLabelLiveValidation" = "Live-Prüfung";

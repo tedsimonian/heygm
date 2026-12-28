@@ -1353,6 +1353,8 @@
     <string name="cardMoveBackTitle">Przenieść twojego GM z powrotem do dostawcy %1$s?</string>
     <string name="cardNewChoices">Inne propozycje</string>
     <string name="cardNewChoicesConfirm">Ta karta się zamknie. Twój GM wymyśli inne propozycje i zapyta cię jeszcze raz.</string>
+    <string name="cardNoLimitConfirm">Zadanie będzie wtedy wydawać pieniądze bez zatrzymywania się i pytania.</string>
+    <string name="cardNoLimitConfirmYes">Usuń limit</string>
     <string name="cardNoteAnnotate">Dodaj uwagi</string>
     <string name="cardNoteCancel">Anuluj</string>
     <string name="cardNoteCommentLabel">Skomentuj tę część</string>
@@ -6752,6 +6754,7 @@
     <string name="recordHelperLocalCare">Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.</string>
     <string name="recordHitProblem">napotkano problem: %1$s</string>
     <string name="recordInterruptRequested">poproszono o przerwanie</string>
+    <string name="recordJoinedBy">Te zmiany są już w grze. Dodała je praca „%1$s”.</string>
     <string name="recordKnowledgeUsedNote">Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.</string>
     <string name="recordLabelKnowledgeUsed">Użyta wiedza</string>
     <string name="recordLabelLiveValidation">Sprawdzenie na żywo</string>

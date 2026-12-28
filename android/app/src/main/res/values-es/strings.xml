@@ -1294,6 +1294,8 @@
     <string name="cardMoveBackTitle">¿Devolver a tu GM a %1$s?</string>
     <string name="cardNewChoices">Otras opciones</string>
     <string name="cardNewChoicesConfirm">Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.</string>
+    <string name="cardNoLimitConfirm">Entonces gastará sin detenerse a preguntarte.</string>
+    <string name="cardNoLimitConfirmYes">Quitar el límite</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -6550,6 +6552,7 @@
     <string name="recordHelperLocalCare">La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.</string>
     <string name="recordHitProblem">encontró un problema: %1$s</string>
     <string name="recordInterruptRequested">interrupción solicitada</string>
+    <string name="recordJoinedBy">Estos cambios ya están en el juego. Los añadió «%1$s».</string>
     <string name="recordKnowledgeUsedNote">En qué declaró apoyarse este trabajo, según la versión que usó. Abrir uno no registra ningún uso.</string>
     <string name="recordLabelKnowledgeUsed">Conocimiento usado</string>
     <string name="recordLabelLiveValidation">Validación en vivo</string>

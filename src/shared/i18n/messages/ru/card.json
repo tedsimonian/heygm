@@ -526,6 +526,8 @@
   "cardMoveBackTitle": "Вернуть вашего GM к провайдеру {provider}?",
   "cardNewChoices": "Другие варианты",
   "cardNewChoicesConfirm": "Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.",
+  "cardNoLimitConfirm": "Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.",
+  "cardNoLimitConfirmYes": "Снять лимит",
   "cardNoteAnnotate": "Пометить",
   "cardNoteCancel": "Отменить",
   "cardNoteCommentLabel": "Комментарий к этой части",

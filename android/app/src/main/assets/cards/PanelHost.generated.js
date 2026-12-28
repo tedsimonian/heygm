@@ -41414,6 +41414,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This card closes. Your GM thinks of other choices and asks you again.`;
   }
+  function cardNoLimitConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.`;
+      case "cs":
+        return `Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.`;
+      case "de":
+        return `Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.`;
+      case "es":
+        return `Entonces gastará sin detenerse a preguntarte.`;
+      case "fr":
+        return `La tâche dépensera alors sans s’arrêter pour vous demander.`;
+      case "ja":
+        return `以後は確認のために止まらず、費用を使い続けます。`;
+      case "ko":
+        return `이후에는 멈춰서 묻지 않고 비용을 계속 씁니다.`;
+      case "pl":
+        return `Zadanie będzie wtedy wydawać pieniądze bez zatrzymywania się i pytania.`;
+      case "pt-BR":
+        return `Ela passará a gastar sem parar para perguntar a você.`;
+      case "ru":
+        return `Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.`;
+      case "vi":
+        return `Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.`;
+      case "zh-Hans":
+        return `之后它会继续花费，不再停下来询问你。`;
+      case "zh-Hant":
+        return `之後它會繼續花費，不再停下來詢問你。`;
+      case "en-XA":
+        return `[Îţ ţĥéñ šþéñðš ŵîţĥöûţ šţöþþîñĝ ţö ášķ ýöû. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It then spends without stopping to ask you.‬`;
+    }
+    return `It then spends without stopping to ask you.`;
+  }
+  function cardNoLimitConfirmYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة الحد`;
+      case "cs":
+        return `Zrušit limit`;
+      case "de":
+        return `Limit entfernen`;
+      case "es":
+        return `Quitar el límite`;
+      case "fr":
+        return `Retirer la limite`;
+      case "ja":
+        return `上限を外す`;
+      case "ko":
+        return `한도 해제`;
+      case "pl":
+        return `Usuń limit`;
+      case "pt-BR":
+        return `Remover o limite`;
+      case "ru":
+        return `Снять лимит`;
+      case "vi":
+        return `Bỏ giới hạn`;
+      case "zh-Hans":
+        return `取消上限`;
+      case "zh-Hant":
+        return `取消上限`;
+      case "en-XA":
+        return `[Ţáķé ţĥé ļîɱîţ öƒƒ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Take the limit off‬`;
+    }
+    return `Take the limit off`;
+  }
   function cardNoteAnnotate() {
     switch (currentLanguage()) {
       case "ar":
@@ -172059,6 +172129,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮interrupt requested‬`;
     }
     return `interrupt requested`;
+  }
+  function recordJoinedBy(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه التغييرات أصبحت في اللعبة الآن. أضافتها «${title}».`;
+      case "cs":
+        return `Tyto změny jsou teď ve hře. Přidala je práce „${title}“.`;
+      case "de":
+        return `Diese Änderungen sind jetzt im Spiel. „${title}“ hat sie hinzugefügt.`;
+      case "es":
+        return `Estos cambios ya están en el juego. Los añadió «${title}».`;
+      case "fr":
+        return `Ces changements sont maintenant dans le jeu. « ${title} » les a ajoutés.`;
+      case "ja":
+        return `この変更はもうゲームに入っています。「${title}」が追加しました。`;
+      case "ko":
+        return `이 변경은 이제 게임에 들어 있습니다. “${title}” 작업이 넣었습니다.`;
+      case "pl":
+        return `Te zmiany są już w grze. Dodała je praca „${title}”.`;
+      case "pt-BR":
+        return `Estas mudanças já estão no jogo. “${title}” as adicionou.`;
+      case "ru":
+        return `Эти изменения уже в игре. Их добавила работа «${title}».`;
+      case "vi":
+        return `Các thay đổi này giờ đã có trong game. “${title}” đã thêm chúng.`;
+      case "zh-Hans":
+        return `这些改动现在已在游戏中，由“${title}”加入。`;
+      case "zh-Hant":
+        return `這些改動現在已在遊戲中，由「${title}」加入。`;
+      case "en-XA":
+        return `[Ţĥéšé çĥáñĝéš áŕé îñ ţĥé ĝáɱé ñöŵ. “${title}” áððéð ţĥéɱ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These changes are in the game now. “‬${title}‮” added them.‬`;
+    }
+    return `These changes are in the game now. “${title}” added them.`;
   }
   function recordKnowledgeUsedNote() {
     switch (currentLanguage()) {
@@ -382305,6 +382411,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardMoveBackTitle,
     cardNewChoices,
     cardNewChoicesConfirm,
+    cardNoLimitConfirm,
+    cardNoLimitConfirmYes,
     cardNoteAnnotate,
     cardNoteCancel,
     cardNoteCommentLabel,
@@ -385757,6 +385865,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordHelperLocalCare,
     recordHitProblem,
     recordInterruptRequested,
+    recordJoinedBy,
     recordKnowledgeUsedNote,
     recordLabelKnowledgeUsed,
     recordLabelLiveValidation,
@@ -392101,6 +392210,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardMoveBackTitle": ["provider"],
     "cardNewChoices": [],
     "cardNewChoicesConfirm": [],
+    "cardNoLimitConfirm": [],
+    "cardNoLimitConfirmYes": [],
     "cardNoteAnnotate": [],
     "cardNoteCancel": [],
     "cardNoteCommentLabel": [],
@@ -395553,6 +395664,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordHelperLocalCare": [],
     "recordHitProblem": ["error"],
     "recordInterruptRequested": [],
+    "recordJoinedBy": ["title"],
     "recordKnowledgeUsedNote": [],
     "recordLabelKnowledgeUsed": [],
     "recordLabelLiveValidation": [],

@@ -1353,6 +1353,8 @@
     <string name="cardMoveBackTitle">Вернуть вашего GM к провайдеру %1$s?</string>
     <string name="cardNewChoices">Другие варианты</string>
     <string name="cardNewChoicesConfirm">Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.</string>
+    <string name="cardNoLimitConfirm">Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.</string>
+    <string name="cardNoLimitConfirmYes">Снять лимит</string>
     <string name="cardNoteAnnotate">Пометить</string>
     <string name="cardNoteCancel">Отменить</string>
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
@@ -6752,6 +6754,7 @@
     <string name="recordHelperLocalCare">Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».</string>
     <string name="recordHitProblem">возникла проблема: %1$s</string>
     <string name="recordInterruptRequested">запрошено прерывание</string>
+    <string name="recordJoinedBy">Эти изменения уже в игре. Их добавила работа «%1$s».</string>
     <string name="recordKnowledgeUsedNote">Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.</string>
     <string name="recordLabelKnowledgeUsed">Использованные знания</string>
     <string name="recordLabelLiveValidation">Проверка вживую</string>

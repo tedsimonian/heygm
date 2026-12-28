@@ -1235,6 +1235,8 @@
     <string name="cardMoveBackTitle">Deinen GM zurück zu %1$s verschieben?</string>
     <string name="cardNewChoices">Andere Vorschläge</string>
     <string name="cardNewChoicesConfirm">Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.</string>
+    <string name="cardNoLimitConfirm">Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.</string>
+    <string name="cardNoLimitConfirmYes">Limit entfernen</string>
     <string name="cardNoteAnnotate">Anmerken</string>
     <string name="cardNoteCancel">Abbrechen</string>
     <string name="cardNoteCommentLabel">Diesen Teil kommentieren</string>
@@ -6348,6 +6350,7 @@
     <string name="recordHelperLocalCare">Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.</string>
     <string name="recordHitProblem">auf ein Problem gestoßen: %1$s</string>
     <string name="recordInterruptRequested">Unterbrechung angefordert</string>
+    <string name="recordJoinedBy">Diese Änderungen sind jetzt im Spiel. „%1$s“ hat sie hinzugefügt.</string>
     <string name="recordKnowledgeUsedNote">Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.</string>
     <string name="recordLabelKnowledgeUsed">Genutztes Wissen</string>
     <string name="recordLabelLiveValidation">Live-Prüfung</string>

@@ -448,6 +448,8 @@
   "cardMoveBackTitle": "GMを {provider} に戻しますか？",
   "cardNewChoices": "別の選択肢",
   "cardNewChoicesConfirm": "このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。",
+  "cardNoLimitConfirm": "以後は確認のために止まらず、費用を使い続けます。",
+  "cardNoLimitConfirmYes": "上限を外す",
   "cardNoteAnnotate": "注釈を付ける",
   "cardNoteCancel": "キャンセル",
   "cardNoteCommentLabel": "この部分へのコメント",

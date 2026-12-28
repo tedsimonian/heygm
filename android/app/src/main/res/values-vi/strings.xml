@@ -1176,6 +1176,8 @@
     <string name="cardMoveBackTitle">Chuyển GM của bạn trở lại %1$s?</string>
     <string name="cardNewChoices">Lựa chọn khác</string>
     <string name="cardNewChoicesConfirm">Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.</string>
+    <string name="cardNoLimitConfirm">Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.</string>
+    <string name="cardNoLimitConfirmYes">Bỏ giới hạn</string>
     <string name="cardNoteAnnotate">Ghi chú</string>
     <string name="cardNoteCancel">Hủy</string>
     <string name="cardNoteCommentLabel">Nhận xét về phần này</string>
@@ -6146,6 +6148,7 @@
     <string name="recordHelperLocalCare">Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.</string>
     <string name="recordHitProblem">gặp sự cố: %1$s</string>
     <string name="recordInterruptRequested">đã yêu cầu ngắt</string>
+    <string name="recordJoinedBy">Các thay đổi này giờ đã có trong game. “%1$s” đã thêm chúng.</string>
     <string name="recordKnowledgeUsedNote">Những gì công việc này khai báo là đã dựa vào, theo đúng phiên bản đã dùng. Mở xem một mục không ghi nhận là đã sử dụng.</string>
     <string name="recordLabelKnowledgeUsed">Kiến thức đã dùng</string>
     <string name="recordLabelLiveValidation">Kiểm chứng trực tiếp</string>

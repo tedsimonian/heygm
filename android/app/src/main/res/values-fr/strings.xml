@@ -1294,6 +1294,8 @@
     <string name="cardMoveBackTitle">Ramener votre GM sur %1$s ?</string>
     <string name="cardNewChoices">D’autres choix</string>
     <string name="cardNewChoicesConfirm">Cette carte se ferme. Votre GM cherche d’autres choix et vous repose la question.</string>
+    <string name="cardNoLimitConfirm">La tâche dépensera alors sans s’arrêter pour vous demander.</string>
+    <string name="cardNoLimitConfirmYes">Retirer la limite</string>
     <string name="cardNoteAnnotate">Annoter</string>
     <string name="cardNoteCancel">Annuler</string>
     <string name="cardNoteCommentLabel">Commentaire sur cette partie</string>
@@ -6550,6 +6552,7 @@
     <string name="recordHelperLocalCare">La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.</string>
     <string name="recordHitProblem">a rencontré un problème : %1$s</string>
     <string name="recordInterruptRequested">interruption demandée</string>
+    <string name="recordJoinedBy">Ces changements sont maintenant dans le jeu. « %1$s » les a ajoutés.</string>
     <string name="recordKnowledgeUsedNote">Ce sur quoi ce travail a déclaré s’appuyer, selon la révision utilisée. En ouvrir une n’enregistre aucune utilisation.</string>
     <string name="recordLabelKnowledgeUsed">Connaissances utilisées</string>
     <string name="recordLabelLiveValidation">Validation en direct</string>

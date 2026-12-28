@@ -1235,6 +1235,8 @@
     <string name="cardMoveBackTitle">Move your GM back to %1$s?</string>
     <string name="cardNewChoices">Other choices</string>
     <string name="cardNewChoicesConfirm">This card closes. Your GM thinks of other choices and asks you again.</string>
+    <string name="cardNoLimitConfirm">It then spends without stopping to ask you.</string>
+    <string name="cardNoLimitConfirmYes">Take the limit off</string>
     <string name="cardNoteAnnotate">Annotate</string>
     <string name="cardNoteCancel">Cancel</string>
     <string name="cardNoteCommentLabel">Comment on this part</string>
@@ -6348,6 +6350,7 @@
     <string name="recordHelperLocalCare">Local merge uses Default rigor; Careful remains requested for pull requests.</string>
     <string name="recordHitProblem">hit a problem: %1$s</string>
     <string name="recordInterruptRequested">interrupt requested</string>
+    <string name="recordJoinedBy">These changes are in the game now. “%1$s” added them.</string>
     <string name="recordKnowledgeUsedNote">What this work declared it relied on, by the revision it used. Opening one records no use.</string>
     <string name="recordLabelKnowledgeUsed">Knowledge used</string>
     <string name="recordLabelLiveValidation">Live validation</string>

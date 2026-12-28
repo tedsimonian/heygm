@@ -448,6 +448,8 @@
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
   "cardNewChoices": "其他选择",
   "cardNewChoicesConfirm": "这张卡片会关闭。你的 GM 会想出其他选择，再问你一次。",
+  "cardNoLimitConfirm": "之后它会继续花费，不再停下来询问你。",
+  "cardNoLimitConfirmYes": "取消上限",
   "cardNoteAnnotate": "批注",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "对这个部分的评论",

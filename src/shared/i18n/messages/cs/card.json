@@ -526,6 +526,8 @@
   "cardMoveBackTitle": "Přesunout vašeho GM zpět k poskytovateli {provider}?",
   "cardNewChoices": "Jiné možnosti",
   "cardNewChoicesConfirm": "Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.",
+  "cardNoLimitConfirm": "Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.",
+  "cardNoLimitConfirmYes": "Zrušit limit",
   "cardNoteAnnotate": "Připomínkovat",
   "cardNoteCancel": "Zrušit",
   "cardNoteCommentLabel": "Komentovat tuto část",

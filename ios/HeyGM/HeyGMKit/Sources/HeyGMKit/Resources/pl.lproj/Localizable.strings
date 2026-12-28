@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "Przenieść twojego GM z powrotem do dostawcy %1$@?";
 "cardNewChoices" = "Inne propozycje";
 "cardNewChoicesConfirm" = "Ta karta się zamknie. Twój GM wymyśli inne propozycje i zapyta cię jeszcze raz.";
+"cardNoLimitConfirm" = "Zadanie będzie wtedy wydawać pieniądze bez zatrzymywania się i pytania.";
+"cardNoLimitConfirmYes" = "Usuń limit";
 "cardNoteAnnotate" = "Dodaj uwagi";
 "cardNoteCancel" = "Anuluj";
 "cardNoteCommentLabel" = "Skomentuj tę część";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.";
 "recordHitProblem" = "napotkano problem: %1$@";
 "recordInterruptRequested" = "poproszono o przerwanie";
+"recordJoinedBy" = "Te zmiany są już w grze. Dodała je praca „%1$@”.";
 "recordKnowledgeUsedNote" = "Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.";
 "recordLabelKnowledgeUsed" = "Użyta wiedza";
 "recordLabelLiveValidation" = "Sprawdzenie na żywo";

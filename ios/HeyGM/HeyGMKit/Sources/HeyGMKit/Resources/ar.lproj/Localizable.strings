@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "هل تعيد GM إلى %1$@؟";
 "cardNewChoices" = "خيارات أخرى";
 "cardNewChoicesConfirm" = "تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.";
+"cardNoLimitConfirm" = "ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.";
+"cardNoLimitConfirmYes" = "إزالة الحد";
 "cardNoteAnnotate" = "إضافة ملاحظة";
 "cardNoteCancel" = "إلغاء";
 "cardNoteCommentLabel" = "تعليق على هذا الجزء";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.";
 "recordHitProblem" = "واجهت مشكلة: %1$@";
 "recordInterruptRequested" = "طُلبت المقاطعة";
+"recordJoinedBy" = "هذه التغييرات أصبحت في اللعبة الآن. أضافتها «%1$@».";
 "recordKnowledgeUsedNote" = "ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.";
 "recordLabelKnowledgeUsed" = "المعرفة المستخدمة";
 "recordLabelLiveValidation" = "التحقق المباشر";

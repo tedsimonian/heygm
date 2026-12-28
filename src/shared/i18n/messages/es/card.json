@@ -500,6 +500,8 @@
   "cardMoveBackTitle": "¿Devolver a tu GM a {provider}?",
   "cardNewChoices": "Otras opciones",
   "cardNewChoicesConfirm": "Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.",
+  "cardNoLimitConfirm": "Entonces gastará sin detenerse a preguntarte.",
+  "cardNoLimitConfirmYes": "Quitar el límite",
   "cardNoteAnnotate": "Anotar",
   "cardNoteCancel": "Cancelar",
   "cardNoteCommentLabel": "Comentar esta parte",

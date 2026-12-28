@@ -1353,6 +1353,8 @@
     <string name="cardMoveBackTitle">Přesunout vašeho GM zpět k poskytovateli %1$s?</string>
     <string name="cardNewChoices">Jiné možnosti</string>
     <string name="cardNewChoicesConfirm">Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.</string>
+    <string name="cardNoLimitConfirm">Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.</string>
+    <string name="cardNoLimitConfirmYes">Zrušit limit</string>
     <string name="cardNoteAnnotate">Připomínkovat</string>
     <string name="cardNoteCancel">Zrušit</string>
     <string name="cardNoteCommentLabel">Komentovat tuto část</string>
@@ -6752,6 +6754,7 @@
     <string name="recordHelperLocalCare">Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.</string>
     <string name="recordHitProblem">nastal problém: %1$s</string>
     <string name="recordInterruptRequested">požádáno o přerušení</string>
+    <string name="recordJoinedBy">Tyto změny jsou teď ve hře. Přidala je práce „%1$s“.</string>
     <string name="recordKnowledgeUsedNote">Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.</string>
     <string name="recordLabelKnowledgeUsed">Použité znalosti</string>
     <string name="recordLabelLiveValidation">Ověření naživo</string>

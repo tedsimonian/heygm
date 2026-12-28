@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "GMを %1$@ に戻しますか？";
 "cardNewChoices" = "別の選択肢";
 "cardNewChoicesConfirm" = "このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。";
+"cardNoLimitConfirm" = "以後は確認のために止まらず、費用を使い続けます。";
+"cardNoLimitConfirmYes" = "上限を外す";
 "cardNoteAnnotate" = "注釈を付ける";
 "cardNoteCancel" = "キャンセル";
 "cardNoteCommentLabel" = "この部分へのコメント";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。";
 "recordHitProblem" = "問題が発生しました：%1$@";
 "recordInterruptRequested" = "中断を要求";
+"recordJoinedBy" = "この変更はもうゲームに入っています。「%1$@」が追加しました。";
 "recordKnowledgeUsedNote" = "この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。";
 "recordLabelKnowledgeUsed" = "使用したナレッジ";
 "recordLabelLiveValidation" = "実地検証";

@@ -996,6 +996,8 @@
 "cardMoveBackTitle" = "¿Devolver a tu GM a %1$@?";
 "cardNewChoices" = "Otras opciones";
 "cardNewChoicesConfirm" = "Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.";
+"cardNoLimitConfirm" = "Entonces gastará sin detenerse a preguntarte.";
+"cardNoLimitConfirmYes" = "Quitar el límite";
 "cardNoteAnnotate" = "Anotar";
 "cardNoteCancel" = "Cancelar";
 "cardNoteCommentLabel" = "Comentar esta parte";
@@ -5537,6 +5539,7 @@
 "recordHelperLocalCare" = "La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.";
 "recordHitProblem" = "encontró un problema: %1$@";
 "recordInterruptRequested" = "interrupción solicitada";
+"recordJoinedBy" = "Estos cambios ya están en el juego. Los añadió «%1$@».";
 "recordKnowledgeUsedNote" = "En qué declaró apoyarse este trabajo, según la versión que usó. Abrir uno no registra ningún uso.";
 "recordLabelKnowledgeUsed" = "Conocimiento usado";
 "recordLabelLiveValidation" = "Validación en vivo";
