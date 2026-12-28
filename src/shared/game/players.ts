@@ -23,6 +23,12 @@ export const playerNoteSchema = z.strictObject({
 });
 export type PlayerNote = z.infer<typeof playerNoteSchema>;
 
+/** A note as a page gets it. How its work ended is read from the task's own record, since the board lets go of closed work after a week. */
+export const playerNoteViewSchema = playerNoteSchema.extend({
+  ended: z.enum(["fixed", "stopped"]).optional(),
+});
+export type PlayerNoteView = z.infer<typeof playerNoteViewSchema>;
+
 /** `game/players.json`. */
 export const playersFileSchema = z.strictObject({
   version: z.literal(1),
@@ -54,11 +60,18 @@ export function noteLines(words: string): string[] {
 export function changeNotes(
   notes: readonly PlayerNote[],
   { add, set }: PlayersChange,
-  now: { at: string; round: number; id: () => string },
+  now: {
+    at: string;
+    round: number;
+    id: () => string;
+    ended: (taskId: string) => PlayerNoteView["ended"];
+  },
 ): PlayerNote[] {
-  // The same words again are news only once the first note was dealt with.
+  // The same words again are news only once the first note was dealt with, not while it is worked on.
   const waiting = new Set(
-    notes.filter(({ to, taskId }) => to === "open" && !taskId).map(({ text }) => sameWords(text)),
+    notes
+      .filter(({ to, taskId }) => to === "open" && !(taskId && now.ended(taskId)))
+      .map(({ text }) => sameWords(text)),
   );
   const added = noteLines(add ?? "")
     .filter((text) => !waiting.has(sameWords(text)))

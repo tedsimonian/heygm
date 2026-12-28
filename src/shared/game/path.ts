@@ -14,7 +14,7 @@ import {
   ownChangeSchema,
   takesPlace,
 } from "./ownAnswers";
-import { playerNoteSchema, playersChangeSchema } from "./players";
+import { playerNoteViewSchema, playersChangeSchema } from "./players";
 
 /**
  * The path from a first idea to a released game and after (docs/game-path.md):
@@ -137,7 +137,7 @@ export const gameViewSchema = z.object({
   /** There is something to play now; an older home sends none. */
   playable: z.boolean().optional(),
   /** What players said, null when that file cannot be read; an older home sends none. */
-  players: z.array(playerNoteSchema).nullable().optional(),
+  players: z.array(playerNoteViewSchema).nullable().optional(),
 });
 export type GameView = z.infer<typeof gameViewSchema>;
 

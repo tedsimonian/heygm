@@ -3521,7 +3521,7 @@
     <string name="gameNotesAdd">Přidat</string>
     <string name="gameNotesAway">Vyřešeno (%1$s)</string>
     <string name="gameNotesFull">To je víc než 300 poznámek, takže se nepřidala žádná. Přidej jich méně.</string>
-    <string name="gameNotesHint">Napiš každou věc na vlastní řádek. Ty vybereš, co opravit.</string>
+    <string name="gameNotesHint">Napiš každou věc na vlastní řádek a bez jmen lidí. Ty vybereš, co opravit.</string>
     <string name="gameNotesMore">Přidat další slova hráčů</string>
     <string name="gameNotesRest">Zobrazit další: %1$s</string>
     <string name="gameNotesTitle">Co řekli hráči</string>

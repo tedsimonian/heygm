@@ -2882,7 +2882,7 @@
 "gameNotesAdd" = "Add these";
 "gameNotesAway" = "Settled (%1$@)";
 "gameNotesFull" = "That is more than 300 notes, so I added none of them. Add fewer.";
-"gameNotesHint" = "Put each thing on its own line. You pick what to fix.";
+"gameNotesHint" = "Put each thing on its own line, and leave out people's names. You pick what to fix.";
 "gameNotesMore" = "Add more of what players said";
 "gameNotesRest" = "Show the other %1$@";
 "gameNotesTitle" = "What players said";

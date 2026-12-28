@@ -3733,7 +3733,7 @@
     <string name="gameNotesAdd">أضف هذه</string>
     <string name="gameNotesAway">محسوم (%1$s)</string>
     <string name="gameNotesFull">هذه أكثر من 300 ملاحظة، لذلك لم أُضِف أيًّا منها. أضف عددًا أقل.</string>
-    <string name="gameNotesHint">اكتب كل أمر في سطر وحده. أنت تختار ما يُصلَح.</string>
+    <string name="gameNotesHint">اكتب كل أمر في سطر وحده، دون أسماء الأشخاص. أنت تختار ما يُصلَح.</string>
     <string name="gameNotesMore">أضف المزيد مما قاله اللاعبون</string>
     <string name="gameNotesRest">عرض الباقي: %1$s</string>
     <string name="gameNotesTitle">ما قاله اللاعبون</string>

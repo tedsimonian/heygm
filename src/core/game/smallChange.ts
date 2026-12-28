@@ -6,6 +6,7 @@
  */
 
 import type { WorkShapeAsk } from "@shared/routingPolicy";
+import { notJoined } from "@shared/tasks";
 import { shortTaskTitle } from "@shared/taskTitle";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 
@@ -23,6 +24,15 @@ export const playerNoteTask = (note: string): SmallTask => ({
     userWords: note,
   },
 });
+
+/** How the work on a note ended, however long ago: fixed only once it is in the game. */
+export function noteEnd(
+  task: Parameters<typeof notJoined>[0] | undefined,
+): "fixed" | "stopped" | undefined {
+  if (!task) return undefined;
+  if (task.status === "dropped" || notJoined(task, "left")) return "stopped";
+  return task.status === "done" && !notJoined(task) ? "fixed" : undefined;
+}
 
 export function smallChangeTask(words: string): SmallTask {
   return {

@@ -21,6 +21,7 @@ import {
   changeNotes,
   PLAYER_NOTES_MAX,
   type PlayerNote,
+  type PlayerNoteView,
   playersFileSchema,
 } from "@shared/game/players";
 import * as m from "@shared/i18n/messages.generated";
@@ -67,6 +68,8 @@ export class GamePaths {
       playable?: (repo: RepoView) => Promise<boolean>;
       /** Told after a game's folder is written or found, so its notebook knows the project is a game. */
       written?: (repoId: string) => Promise<void>;
+      /** How the work on a player's note ended, from its task; nothing while it goes on. */
+      ended?: (taskId: string) => PlayerNoteView["ended"];
     },
   ) {}
 
@@ -306,7 +309,12 @@ export class GamePaths {
       return null;
     });
     if (!before) return;
-    const now = { at: this.now(), round, id: () => randomUUID().slice(0, 8) };
+    const now = {
+      at: this.now(),
+      round,
+      id: () => randomUUID().slice(0, 8),
+      ended: (taskId: string) => this.deps.ended?.(taskId),
+    };
     const changed = players ? changeNotes(before, players, now) : before;
     const after = again ? askAgain(changed) : changed;
     if (after.length > PLAYER_NOTES_MAX) throw new Error(m.gameNotesFull());
@@ -356,9 +364,17 @@ export class GamePaths {
       journey,
       ownPages,
       kept: changed === "",
-      players: await this.players(repo).catch(() => null),
+      players: await this.players(repo).then(
+        (notes) => notes.map((note) => this.withEnd(note)),
+        () => null,
+      ),
       ...(await this.playable(repo)),
     };
+  }
+
+  private withEnd(note: PlayerNote): PlayerNoteView {
+    const ended = note.taskId ? this.deps.ended?.(note.taskId) : undefined;
+    return ended ? { ...note, ended } : note;
   }
 
   private async playable(repo: RepoView): Promise<{ playable?: boolean }> {

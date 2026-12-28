@@ -2882,7 +2882,7 @@
 "gameNotesAdd" = "추가하기";
 "gameNotesAway" = "정리됨(%1$@)";
 "gameNotesFull" = "300개가 넘어 하나도 추가하지 않았습니다. 줄여서 추가하세요.";
-"gameNotesHint" = "한 줄에 하나씩 적으세요. 무엇을 고칠지는 직접 고릅니다.";
+"gameNotesHint" = "한 줄에 하나씩, 사람 이름은 빼고 적으세요. 무엇을 고칠지는 직접 고릅니다.";
 "gameNotesMore" = "플레이어들이 한 말 더 추가";
 "gameNotesRest" = "나머지 %1$@개 보기";
 "gameNotesTitle" = "플레이어들이 한 말";

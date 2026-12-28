@@ -3203,7 +3203,7 @@
     <string name="gameNotesAdd">追加する</string>
     <string name="gameNotesAway">決めたもの（%1$s）</string>
     <string name="gameNotesFull">300件を超えるため、1件も追加しませんでした。減らしてください。</string>
-    <string name="gameNotesHint">1行に1つずつ書いてください。何を直すかはあなたが選びます。</string>
+    <string name="gameNotesHint">1行に1つずつ、人の名前は入れずに書いてください。何を直すかはあなたが選びます。</string>
     <string name="gameNotesMore">プレイヤーの声をさらに追加</string>
     <string name="gameNotesRest">残り%1$s件を表示</string>
     <string name="gameNotesTitle">プレイヤーの声</string>

@@ -45,6 +45,7 @@ import { GameNotebook } from "./game/gameNotebook";
 import { GameNotebookReads } from "./game/gameNotebookReads";
 import { GamePaths } from "./game/gamePaths";
 import { GamePlay } from "./game/gamePlay";
+import { noteEnd } from "./game/smallChange";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -830,6 +831,7 @@ async function buildServices(
     repos,
     playable: async (repo) => (await gamePlay.find(repo)) !== null,
     written: (id) => gameNotebook.look([id]),
+    ended: (id) => noteEnd(tasks.get(id)),
   });
   workspace.bindBeforeLanding((repoDir) => gamePaths.keepBeforeLanding(repoDir));
   void gameNotebook.look(repos.list().map(({ id }) => id));

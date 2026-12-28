@@ -3521,7 +3521,7 @@
     <string name="gameNotesAdd">Dodaj</string>
     <string name="gameNotesAway">Załatwione (%1$s)</string>
     <string name="gameNotesFull">To ponad 300 uwag, więc nie dodano żadnej. Dodaj mniej.</string>
-    <string name="gameNotesHint">Wpisz każdą rzecz w osobnym wierszu. Ty wybierasz, co naprawić.</string>
+    <string name="gameNotesHint">Wpisz każdą rzecz w osobnym wierszu, bez imion i nazwisk. Ty wybierasz, co naprawić.</string>
     <string name="gameNotesMore">Dodaj więcej słów graczy</string>
     <string name="gameNotesRest">Pokaż pozostałe: %1$s</string>
     <string name="gameNotesTitle">Co powiedzieli gracze</string>

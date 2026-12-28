@@ -3203,7 +3203,7 @@
     <string name="gameNotesAdd">Thêm</string>
     <string name="gameNotesAway">Đã xong (%1$s)</string>
     <string name="gameNotesFull">Hơn 300 ghi chú nên tôi chưa thêm gì. Hãy thêm ít hơn.</string>
-    <string name="gameNotesHint">Viết mỗi điều trên một dòng. Bạn chọn điều cần sửa.</string>
+    <string name="gameNotesHint">Viết mỗi điều trên một dòng và bỏ tên người. Bạn chọn điều cần sửa.</string>
     <string name="gameNotesMore">Thêm lời người chơi</string>
     <string name="gameNotesRest">Xem %1$s điều còn lại</string>
     <string name="gameNotesTitle">Người chơi đã nói gì</string>

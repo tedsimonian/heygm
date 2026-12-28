@@ -1,10 +1,10 @@
 import type { GameView } from "@shared/game/path";
-import type { PlayerNote } from "@shared/game/players";
+import type { PlayerNoteView } from "@shared/game/players";
 import { describe, expect, it } from "vitest";
 import { besideNotes, standingOf } from "./PlayerNotes";
 import type { GameWork } from "./useGameTasks";
 
-const note = (more: Partial<PlayerNote> = {}): PlayerNote => ({
+const note = (more: Partial<PlayerNoteView> = {}): PlayerNoteView => ({
   id: "n1",
   text: "slow",
   at: "2026-12-28T00:00:00.000Z",
@@ -31,8 +31,16 @@ describe("how a player's note stands", () => {
   });
 
   it("says when its work was stopped or left out", () => {
-    expect(standingOf(fixing, [])).toEqual({ is: "stopped" });
+    expect(standingOf({ ...fixing, ended: "stopped" }, [])).toEqual({ is: "stopped" });
     expect(standingOf(fixing, work("finished", "left"))).toEqual({ is: "stopped" });
+  });
+
+  it("stays fixed when the board let go of its work, a week after", () => {
+    expect(standingOf({ ...fixing, ended: "fixed" }, [])).toEqual({ is: "fixed" });
+  });
+
+  it("never says that work was stopped only because the board does not show it", () => {
+    expect(standingOf(fixing, [])).toEqual({ is: "unread" });
   });
 
   it("offers no second helper before the board is read", () => {

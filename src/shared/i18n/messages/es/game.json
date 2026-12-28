@@ -282,7 +282,7 @@
   "gameNotesAdd": "Añadir",
   "gameNotesAway": "Resuelto ({count})",
   "gameNotesFull": "Son más de 300 notas, así que no añadí ninguna. Añade menos.",
-  "gameNotesHint": "Pon cada cosa en su propia línea. Tú eliges qué arreglar.",
+  "gameNotesHint": "Pon cada cosa en su propia línea, sin nombres de personas. Tú eliges qué arreglar.",
   "gameNotesMore": "Añadir más de lo que dijeron los jugadores",
   "gameNotesRest": "Mostrar los otros {count}",
   "gameNotesTitle": "Lo que dijeron los jugadores",

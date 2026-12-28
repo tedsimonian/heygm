@@ -282,7 +282,7 @@
   "gameNotesAdd": "添加",
   "gameNotesAway": "已处理（{count}）",
   "gameNotesFull": "超过 300 条，所以一条也没有添加。请少加一些。",
-  "gameNotesHint": "每件事写一行。由你决定修什么。",
+  "gameNotesHint": "每件事写一行，不要写人名。由你决定修什么。",
   "gameNotesMore": "添加更多玩家的话",
   "gameNotesRest": "显示另外 {count} 条",
   "gameNotesTitle": "玩家说了什么",

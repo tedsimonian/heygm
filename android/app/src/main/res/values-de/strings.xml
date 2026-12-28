@@ -3309,7 +3309,7 @@
     <string name="gameNotesAdd">Hinzufügen</string>
     <string name="gameNotesAway">Erledigt (%1$s)</string>
     <string name="gameNotesFull">Das sind mehr als 300 Notizen, darum habe ich keine hinzugefügt. Nimm weniger.</string>
-    <string name="gameNotesHint">Schreib jede Sache in eine eigene Zeile. Du wählst, was behoben wird.</string>
+    <string name="gameNotesHint">Schreib jede Sache in eine eigene Zeile und lass Namen weg. Du wählst, was behoben wird.</string>
     <string name="gameNotesMore">Mehr von dem hinzufügen, was Spieler sagten</string>
     <string name="gameNotesRest">Die anderen %1$s zeigen</string>
     <string name="gameNotesTitle">Was Spieler sagten</string>

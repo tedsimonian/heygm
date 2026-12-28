@@ -3203,7 +3203,7 @@
     <string name="gameNotesAdd">新增</string>
     <string name="gameNotesAway">已處理（%1$s）</string>
     <string name="gameNotesFull">超過 300 則，所以一則也沒有新增。請少加一些。</string>
-    <string name="gameNotesHint">每件事寫一行。由你決定修什麼。</string>
+    <string name="gameNotesHint">每件事寫一行，不要寫人名。由你決定修什麼。</string>
     <string name="gameNotesMore">新增更多玩家的話</string>
     <string name="gameNotesRest">顯示另外 %1$s 則</string>
     <string name="gameNotesTitle">玩家說了什麼</string>

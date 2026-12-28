@@ -282,7 +282,7 @@
   "gameNotesAdd": "Thêm",
   "gameNotesAway": "Đã xong ({count})",
   "gameNotesFull": "Hơn 300 ghi chú nên tôi chưa thêm gì. Hãy thêm ít hơn.",
-  "gameNotesHint": "Viết mỗi điều trên một dòng. Bạn chọn điều cần sửa.",
+  "gameNotesHint": "Viết mỗi điều trên một dòng và bỏ tên người. Bạn chọn điều cần sửa.",
   "gameNotesMore": "Thêm lời người chơi",
   "gameNotesRest": "Xem {count} điều còn lại",
   "gameNotesTitle": "Người chơi đã nói gì",

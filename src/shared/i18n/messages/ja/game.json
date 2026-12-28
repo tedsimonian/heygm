@@ -282,7 +282,7 @@
   "gameNotesAdd": "追加する",
   "gameNotesAway": "決めたもの（{count}）",
   "gameNotesFull": "300件を超えるため、1件も追加しませんでした。減らしてください。",
-  "gameNotesHint": "1行に1つずつ書いてください。何を直すかはあなたが選びます。",
+  "gameNotesHint": "1行に1つずつ、人の名前は入れずに書いてください。何を直すかはあなたが選びます。",
   "gameNotesMore": "プレイヤーの声をさらに追加",
   "gameNotesRest": "残り{count}件を表示",
   "gameNotesTitle": "プレイヤーの声",

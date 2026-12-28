@@ -2882,7 +2882,7 @@
 "gameNotesAdd" = "Dodaj";
 "gameNotesAway" = "Załatwione (%1$@)";
 "gameNotesFull" = "To ponad 300 uwag, więc nie dodano żadnej. Dodaj mniej.";
-"gameNotesHint" = "Wpisz każdą rzecz w osobnym wierszu. Ty wybierasz, co naprawić.";
+"gameNotesHint" = "Wpisz każdą rzecz w osobnym wierszu, bez imion i nazwisk. Ty wybierasz, co naprawić.";
 "gameNotesMore" = "Dodaj więcej słów graczy";
 "gameNotesRest" = "Pokaż pozostałe: %1$@";
 "gameNotesTitle" = "Co powiedzieli gracze";

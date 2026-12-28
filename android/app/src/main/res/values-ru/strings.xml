@@ -3521,7 +3521,7 @@
     <string name="gameNotesAdd">Добавить</string>
     <string name="gameNotesAway">Решено (%1$s)</string>
     <string name="gameNotesFull">Это больше 300 заметок, поэтому ни одна не добавлена. Добавь меньше.</string>
-    <string name="gameNotesHint">Пиши каждую мысль с новой строки. Ты выбираешь, что исправить.</string>
+    <string name="gameNotesHint">Пиши каждую мысль с новой строки и без имён людей. Ты выбираешь, что исправить.</string>
     <string name="gameNotesMore">Добавить ещё слова игроков</string>
     <string name="gameNotesRest">Показать остальные: %1$s</string>
     <string name="gameNotesTitle">Что сказали игроки</string>

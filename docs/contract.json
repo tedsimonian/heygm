@@ -178873,6 +178873,13 @@
                     "taskId": {
                       "type": "string",
                       "maxLength": 64
+                    },
+                    "ended": {
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "stopped"
+                      ]
                     }
                   },
                   "required": [
@@ -179669,6 +179676,13 @@
                     "taskId": {
                       "type": "string",
                       "maxLength": 64
+                    },
+                    "ended": {
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "stopped"
+                      ]
                     }
                   },
                   "required": [
@@ -180926,6 +180940,13 @@
                     "taskId": {
                       "type": "string",
                       "maxLength": 64
+                    },
+                    "ended": {
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "stopped"
+                      ]
                     }
                   },
                   "required": [
@@ -182535,6 +182556,13 @@
                     "taskId": {
                       "type": "string",
                       "maxLength": 64
+                    },
+                    "ended": {
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "stopped"
+                      ]
                     }
                   },
                   "required": [
@@ -183239,6 +183267,13 @@
                         "taskId": {
                           "type": "string",
                           "maxLength": 64
+                        },
+                        "ended": {
+                          "type": "string",
+                          "enum": [
+                            "fixed",
+                            "stopped"
+                          ]
                         }
                       },
                       "required": [
@@ -184159,6 +184194,13 @@
                     "taskId": {
                       "type": "string",
                       "maxLength": 64
+                    },
+                    "ended": {
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "stopped"
+                      ]
                     }
                   },
                   "required": [

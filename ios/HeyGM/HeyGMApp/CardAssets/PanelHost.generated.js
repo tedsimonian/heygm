@@ -114617,37 +114617,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameNotesHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `اكتب كل أمر في سطر وحده. أنت تختار ما يُصلَح.`;
+        return `اكتب كل أمر في سطر وحده، دون أسماء الأشخاص. أنت تختار ما يُصلَح.`;
       case "cs":
-        return `Napiš každou věc na vlastní řádek. Ty vybereš, co opravit.`;
+        return `Napiš každou věc na vlastní řádek a bez jmen lidí. Ty vybereš, co opravit.`;
       case "de":
-        return `Schreib jede Sache in eine eigene Zeile. Du wählst, was behoben wird.`;
+        return `Schreib jede Sache in eine eigene Zeile und lass Namen weg. Du wählst, was behoben wird.`;
       case "es":
-        return `Pon cada cosa en su propia línea. Tú eliges qué arreglar.`;
+        return `Pon cada cosa en su propia línea, sin nombres de personas. Tú eliges qué arreglar.`;
       case "fr":
-        return `Mets chaque remarque sur sa propre ligne. Tu choisis quoi corriger.`;
+        return `Mets chaque remarque sur sa propre ligne, sans le nom des gens. Tu choisis quoi corriger.`;
       case "ja":
-        return `1行に1つずつ書いてください。何を直すかはあなたが選びます。`;
+        return `1行に1つずつ、人の名前は入れずに書いてください。何を直すかはあなたが選びます。`;
       case "ko":
-        return `한 줄에 하나씩 적으세요. 무엇을 고칠지는 직접 고릅니다.`;
+        return `한 줄에 하나씩, 사람 이름은 빼고 적으세요. 무엇을 고칠지는 직접 고릅니다.`;
       case "pl":
-        return `Wpisz każdą rzecz w osobnym wierszu. Ty wybierasz, co naprawić.`;
+        return `Wpisz każdą rzecz w osobnym wierszu, bez imion i nazwisk. Ty wybierasz, co naprawić.`;
       case "pt-BR":
-        return `Coloque cada coisa em uma linha. Você escolhe o que corrigir.`;
+        return `Coloque cada coisa em uma linha, sem nomes de pessoas. Você escolhe o que corrigir.`;
       case "ru":
-        return `Пиши каждую мысль с новой строки. Ты выбираешь, что исправить.`;
+        return `Пиши каждую мысль с новой строки и без имён людей. Ты выбираешь, что исправить.`;
       case "vi":
-        return `Viết mỗi điều trên một dòng. Bạn chọn điều cần sửa.`;
+        return `Viết mỗi điều trên một dòng và bỏ tên người. Bạn chọn điều cần sửa.`;
       case "zh-Hans":
-        return `每件事写一行。由你决定修什么。`;
+        return `每件事写一行，不要写人名。由你决定修什么。`;
       case "zh-Hant":
-        return `每件事寫一行。由你決定修什麼。`;
+        return `每件事寫一行，不要寫人名。由你決定修什麼。`;
       case "en-XA":
-        return `[Þûţ éáçĥ ţĥîñĝ öñ îţš öŵñ ļîñé. Ýöû þîçķ ŵĥáţ ţö ƒîẋ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Þûţ éáçĥ ţĥîñĝ öñ îţš öŵñ ļîñé, áñð ļéáṽé öûţ þéöþļé'š ñáɱéš. Ýöû þîçķ ŵĥáţ ţö ƒîẋ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Put each thing on its own line. You pick what to fix.‬`;
+        return `‮Put each thing on its own line, and leave out people's names. You pick what to fix.‬`;
     }
-    return `Put each thing on its own line. You pick what to fix.`;
+    return `Put each thing on its own line, and leave out people's names. You pick what to fix.`;
   }
   function gameNotesMore() {
     switch (currentLanguage()) {

@@ -1,6 +1,6 @@
 import { GAME_PITCH_MAX } from "@shared/game/answers";
 import type { GameView } from "@shared/game/path";
-import type { PlayerNote } from "@shared/game/players";
+import type { PlayerNote, PlayerNoteView } from "@shared/game/players";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, useId, useState } from "react";
@@ -17,13 +17,17 @@ type Standing =
   | { is: "work"; work: GameWork }
   | { is: "later" | "left" | "fixed" };
 
-export function standingOf(note: PlayerNote, work: readonly GameWork[] | null): Standing {
+export function standingOf(note: PlayerNoteView, work: readonly GameWork[] | null): Standing {
   if (!note.taskId) return { is: note.to };
   const found = work?.find(({ task }) => task.id === note.taskId);
-  // Before the board is read nobody knows, and a note never offers a second helper by mistake.
-  if (!work) return { is: "unread" };
-  if (!found || found.apart === "left") return { is: "stopped" };
-  return found.state === "finished" && !found.apart ? { is: "fixed" } : { is: "work", work: found };
+  if (found?.apart === "left") return { is: "stopped" };
+  if (found)
+    return found.state === "finished" && !found.apart
+      ? { is: "fixed" }
+      : { is: "work", work: found };
+  // The board lets go of closed work after a week, so work it does not show was not
+  // stopped for that: only its own record says so, and nothing offers a second helper before.
+  return { is: note.ended ?? "unread" };
 }
 
 /** The work rows without the ones a player's note shows already. */
@@ -196,7 +200,7 @@ function NoteRow({
         ];
       }
       case "unread":
-        return ["off", null];
+        return ["off", button("work", m.gameWorkOpen(), () => onOpen(note.taskId ?? ""))];
       case "stopped":
         return ["off", decide("open", m.gameNoteBack())];
       case "fixed":

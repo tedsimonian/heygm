@@ -2882,7 +2882,7 @@
 "gameNotesAdd" = "Přidat";
 "gameNotesAway" = "Vyřešeno (%1$@)";
 "gameNotesFull" = "To je víc než 300 poznámek, takže se nepřidala žádná. Přidej jich méně.";
-"gameNotesHint" = "Napiš každou věc na vlastní řádek. Ty vybereš, co opravit.";
+"gameNotesHint" = "Napiš každou věc na vlastní řádek a bez jmen lidí. Ty vybereš, co opravit.";
 "gameNotesMore" = "Přidat další slova hráčů";
 "gameNotesRest" = "Zobrazit další: %1$@";
 "gameNotesTitle" = "Co řekli hráči";

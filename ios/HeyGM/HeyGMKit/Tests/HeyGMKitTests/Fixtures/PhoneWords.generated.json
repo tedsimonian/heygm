@@ -3060,7 +3060,7 @@
   {"said":{"m":"gameNotesAdd"},"words":"Add these"},
   {"said":{"m":"gameNotesAway","a":{"count":"‹count›"}},"words":"Settled (‹count›)"},
   {"said":{"m":"gameNotesFull"},"words":"That is more than 300 notes, so I added none of them. Add fewer."},
-  {"said":{"m":"gameNotesHint"},"words":"Put each thing on its own line. You pick what to fix."},
+  {"said":{"m":"gameNotesHint"},"words":"Put each thing on its own line, and leave out people's names. You pick what to fix."},
   {"said":{"m":"gameNotesMore"},"words":"Add more of what players said"},
   {"said":{"m":"gameNotesRest","a":{"count":"‹count›"}},"words":"Show the other ‹count›"},
   {"said":{"m":"gameNotesTitle"},"words":"What players said"},

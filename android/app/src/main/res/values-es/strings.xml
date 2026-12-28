@@ -3415,7 +3415,7 @@
     <string name="gameNotesAdd">Añadir</string>
     <string name="gameNotesAway">Resuelto (%1$s)</string>
     <string name="gameNotesFull">Son más de 300 notas, así que no añadí ninguna. Añade menos.</string>
-    <string name="gameNotesHint">Pon cada cosa en su propia línea. Tú eliges qué arreglar.</string>
+    <string name="gameNotesHint">Pon cada cosa en su propia línea, sin nombres de personas. Tú eliges qué arreglar.</string>
     <string name="gameNotesMore">Añadir más de lo que dijeron los jugadores</string>
     <string name="gameNotesRest">Mostrar los otros %1$s</string>
     <string name="gameNotesTitle">Lo que dijeron los jugadores</string>

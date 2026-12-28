@@ -257,6 +257,7 @@ Each line they write or paste is one note, on the Demo page and on New Game+, an
 
 No model reads, sorts or counts the notes, so they cost nothing until the person presses a button; **Sort what players say** asks the GM for its view.
 A note keeps the id of its work and never how far it is: the row reads that from the task board, and says "In your game" only when the work is really there.
+The board lets go of closed work after a week, so the page also gets how the work ended from the task itself (`noteEnd`); work nobody can find is never called stopped.
 Pressing twice starts one helper, and a note whose work could not start stays open.
 
 ## Is the engine here?

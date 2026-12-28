@@ -3,7 +3,12 @@ import { askAgain, changeNotes, noteLines, type PlayerNote } from "./players";
 
 const now = (() => {
   let n = 0;
-  return { at: "2026-12-28T10:00:00Z", round: 2, id: () => `n${++n}` };
+  return {
+    at: "2026-12-28T10:00:00Z",
+    round: 2,
+    id: () => `n${++n}`,
+    ended: (id: string) => (id === "T-1" ? ("fixed" as const) : undefined),
+  };
 })();
 const note = (id: string, more: Partial<PlayerNote> = {}): PlayerNote => ({
   id,
@@ -43,8 +48,9 @@ describe("changeNotes", () => {
       ["Got lost", 2, "open"],
     ]);
   });
-  it("does not add a note that still waits, and adds one that was fixed before", () => {
+  it("does not add a note that still waits or is worked on, and adds one that was fixed before", () => {
     expect(changeNotes([note("a")], { add: "Note A" }, now)).toHaveLength(1);
+    expect(changeNotes([note("a", { taskId: "T-2" })], { add: "Note A" }, now)).toHaveLength(1);
     expect(changeNotes([note("a", { taskId: "T-1" })], { add: "Note A" }, now)).toHaveLength(2);
   });
   it("starts over when the person decides again", () => {

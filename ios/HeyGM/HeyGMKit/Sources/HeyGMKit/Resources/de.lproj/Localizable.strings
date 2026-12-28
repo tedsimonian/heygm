@@ -2882,7 +2882,7 @@
 "gameNotesAdd" = "Hinzufügen";
 "gameNotesAway" = "Erledigt (%1$@)";
 "gameNotesFull" = "Das sind mehr als 300 Notizen, darum habe ich keine hinzugefügt. Nimm weniger.";
-"gameNotesHint" = "Schreib jede Sache in eine eigene Zeile. Du wählst, was behoben wird.";
+"gameNotesHint" = "Schreib jede Sache in eine eigene Zeile und lass Namen weg. Du wählst, was behoben wird.";
 "gameNotesMore" = "Mehr von dem hinzufügen, was Spieler sagten";
 "gameNotesRest" = "Die anderen %1$@ zeigen";
 "gameNotesTitle" = "Was Spieler sagten";

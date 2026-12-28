@@ -2882,7 +2882,7 @@
 "gameNotesAdd" = "Ajouter";
 "gameNotesAway" = "Réglé (%1$@)";
 "gameNotesFull" = "Cela fait plus de 300 notes, je n’en ai donc ajouté aucune. Ajoutes-en moins.";
-"gameNotesHint" = "Mets chaque remarque sur sa propre ligne. Tu choisis quoi corriger.";
+"gameNotesHint" = "Mets chaque remarque sur sa propre ligne, sans le nom des gens. Tu choisis quoi corriger.";
 "gameNotesMore" = "Ajouter d’autres avis de joueurs";
 "gameNotesRest" = "Afficher les %1$@ autres";
 "gameNotesTitle" = "Ce que les joueurs ont dit";
