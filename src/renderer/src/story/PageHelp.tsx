@@ -14,6 +14,7 @@ import { openWriterSettings } from "./openStory";
 import { PageButton } from "./StoryNames";
 import { SuggestionCard } from "./SuggestionCard";
 import { failureWords, problemWords } from "./storyWords";
+import { useTyped, wishBox } from "./typed";
 
 type Asking = {
   book: StoryBook;
@@ -77,7 +78,7 @@ export function WriteHelp({
   saveFirst,
   onTaste,
 }: Asking & { onTaste: () => void }) {
-  const [ask, setAsk] = useState("");
+  const [ask, setAsk] = useTyped(wishBox(page.id));
   const { busy, failed, run } = useAsk(saveFirst);
   const write = async () => {
     if (ask.trim() === "" || busy) return;

@@ -479,9 +479,23 @@ test("a blind test hides who wrote each text until one is picked", async () => {
     await tab(m.storyToolWrite());
     await press(m.storyWriteStart());
     await press(m.storyWriteHelp());
+    const wish = "Mara says no to the king.";
+    const ask = screen.locator("[data-story-ask]");
+    const moment = taste.getByLabel(m.storyTasteMoment(), { exact: true });
+    await type(m.storyWhatChange(), wish);
+    await press(m.storyTasteOpen());
+    await expect(moment).toHaveValue(wish);
+    await page.keyboard.press("Escape");
+    await expect(ask).toHaveValue(wish);
+    await expect(ask).toBeFocused();
     await press(m.storyTasteOpen());
     await expect(taste.getByRole("checkbox", { checked: true })).toHaveCount(TASTERS.length);
+    await moment.fill("");
     await type(m.storyTasteMoment(), SAID.met);
+    await press(m.storyBackPlain());
+    await expect(ask).toHaveValue(wish);
+    await press(m.storyTasteOpen());
+    await expect(moment).toHaveValue(SAID.met);
     await press(m.storyTasteGo());
 
     const texts = taste.getByRole("article");
@@ -491,7 +505,7 @@ test("a blind test hides who wrote each text until one is picked", async () => {
     for (const { id } of TASTERS) expect(seen).not.toContain(id);
 
     await press(m.storyTasteNone());
-    await expect(taste.getByLabel(m.storyTasteMoment(), { exact: true })).toHaveValue(SAID.met);
+    await expect(moment).toHaveValue(SAID.met);
     await press(m.storyTasteGo());
     const [, second] = TASTERS;
     const liked = texts.filter({ hasText: second.text });
@@ -502,11 +516,17 @@ test("a blind test hides who wrote each text until one is picked", async () => {
     await expect(screen.getByRole("button", { name: m.storyDone(), exact: true })).toBeFocused();
     await page.keyboard.press("Enter");
 
-    await press(m.storyWriteHelp());
     await expect(screen).toContainText(m.storyWriterNow({ model: second.id }));
+    await expect(ask).toHaveValue(wish);
     await press(m.storyTasteOpen());
     await page.keyboard.press("Escape");
     await expect(taste).toHaveCount(0);
+
+    await pressKey(screen.locator("[data-story-settings]"), "Enter");
+    await pressKey(page.locator("[data-setting] [data-story-taste-open]"), "Enter");
+    await expect(taste).toBeVisible();
+    await press(m.storyBackPlain());
+    await expect(page.getByLabel(m.storyWriterTitle())).toBeInViewport();
   } finally {
     await close();
   }

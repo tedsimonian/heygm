@@ -334,7 +334,7 @@ export class StoryService {
       return `A new page needs title and kind, one of ${SUGGESTED_PAGE_KINDS.join(", ")}.`;
     if (pageId === undefined && this.nameWaits(reader.projectId, input.title ?? ""))
       // i18n-exempt: a tool answer served to a model
-      return `A page called "${input.title?.trim()}" already waits for the person's approval, so no second one was added. Ask the person to look at it on the Story screen.`;
+      return `A page called "${input.title?.trim()}" already waits for the person's approval, so no second one was added. You can't change a page that waits, so don't offer to: the person can edit or approve it on the Story screen, and once it is approved you can suggest a change.`;
     const links = (input.links ?? []).map((name) => ({ name, to: pageNamed(story.pages, name) }));
     const unknown = links.filter(({ to }) => to === undefined).map(({ name }) => name);
     const facts = [

@@ -24,7 +24,7 @@ import { PickSelect } from "./fields";
 import { Lines } from "./Lines";
 import { landInNew } from "./landInNew";
 import { OutlineEditor } from "./OutlineEditor";
-import { lastStory, rememberStory, useStoryAsk } from "./openStory";
+import { lastStory, openWriterSettings, rememberStory, useStoryAsk } from "./openStory";
 import { PageEditor, type PageEditorHandle } from "./PageEditor";
 import { PageMore, PageProblems, PageSuggestions, WriteHelp } from "./PageHelp";
 import { Cast, People } from "./People";
@@ -36,6 +36,7 @@ import { changeOutline, type Saves, SavesContext, saveAll } from "./saves";
 import { startStory } from "./startStory";
 import { kindWord } from "./storyWords";
 import { Taste } from "./Taste";
+import { wishToMoment } from "./typed";
 import { toolWord, Ways } from "./Ways";
 import "../app/work/work.css";
 import "./story.css";
@@ -45,8 +46,8 @@ type StoryPlace =
   | { at: "page"; id: string }
   | { at: "suggestion"; id: string }
   | { at: "outline" }
-  /** The blind test, with the page it was opened from. */
-  | { at: "taste"; from?: string | undefined };
+  /** The blind test, with where it was opened: Help me write on a page, or Settings. */
+  | { at: "taste"; pageId?: string; from: StoryPlace | null | "settings" };
 /** The page the whole story is written on, the list of pages, and the tools this game uses. */
 type View = "write" | "world" | StoryToolId;
 const viewOf = (kind: StoryPageKind): View => (kind === "scene" ? "scenes" : "world");
@@ -71,7 +72,7 @@ export function StoryScreen() {
   const asked = useStoryAsk((s) => s.asked);
   useEffect(() => {
     if (!asked) return;
-    if (asked === "taste") setPlace({ at: "taste" });
+    if (asked === "taste") setPlace({ at: "taste", from: "settings" });
     else {
       setProjectId(asked.projectId);
       setPlace({ at: "page", id: asked.pageId });
@@ -87,6 +88,8 @@ export function StoryScreen() {
   const main = useRef<HTMLDivElement>(null);
   /** The page left last, whose card gets focus back. */
   const left = useRef<string | null>(null);
+  /** The page whose Help me write the blind test was opened from, to come back to. */
+  const [helped, setHelped] = useState<string | null>(null);
   const [landing, setLanding] = useState<string | null>(null);
   const adding = useRef(false);
   const goBack = useRef<(() => void) | null>(null);
@@ -192,6 +195,7 @@ export function StoryScreen() {
 
   const open = (next: StoryPlace | null) => {
     setPlace(next);
+    setHelped(null);
     setOrdering(false);
     setChoosing(false);
     main.current?.scrollTo({ top: 0 });
@@ -262,10 +266,14 @@ export function StoryScreen() {
     if (view === "scenes" || view === "world") setView(viewOf(draft.kind));
     open(null);
   };
-  const leaveTaste = (from: string | undefined) => open(from ? { at: "page", id: from } : null);
+  const leaveTaste = ({ from, pageId }: Extract<StoryPlace, { at: "taste" }>) => {
+    if (from === "settings") return openWriterSettings();
+    open(from);
+    setHelped(pageId ?? null);
+  };
   goBack.current = place
     ? () => {
-        if (place.at === "taste") return leaveTaste(place.from);
+        if (place.at === "taste") return leaveTaste(place);
         setView(back);
         void saveFirst().then(() => open(null));
       }
@@ -297,9 +305,13 @@ export function StoryScreen() {
           page={page}
           writer={writer}
           saveFirst={saveFirst}
-          onTaste={() => open({ at: "taste", from: place?.at === "page" ? page.id : undefined })}
+          onTaste={() => {
+            wishToMoment(page.id);
+            open({ at: "taste", pageId: page.id, from: place });
+          }}
         />
       }
+      helpOpen={helped === page.id}
       more={
         <PageMore
           book={shown}
@@ -501,9 +513,10 @@ export function StoryScreen() {
                 ) : place?.at === "taste" ? (
                   <Taste
                     projectId={chosen}
+                    pageId={place.pageId}
                     writer={writer}
                     onPicked={setWriter}
-                    onDone={() => leaveTaste(place.from)}
+                    onDone={() => leaveTaste(place)}
                   />
                 ) : place ? null : choosing || (view !== "scenes" && view !== "world") ? (
                   drawView(shown)

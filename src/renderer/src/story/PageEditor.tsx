@@ -32,6 +32,7 @@ export function PageEditor({
   suggestions,
   problems,
   help,
+  helpOpen,
   more,
   card,
   writer,
@@ -46,6 +47,8 @@ export function PageEditor({
   problems: ReactNode;
   /** Shown on request, one at a time. */
   help: ReactNode;
+  /** The person comes back to the help they left from. */
+  helpOpen: boolean;
   more: ReactNode;
   card: StoryCard | undefined;
   writer: StoryWriterView | null;
@@ -56,7 +59,7 @@ export function PageEditor({
   const bare = pageText(value) === "";
   // A page with nothing to read opens ready to be written.
   const [editing, setEditing] = useState(bare || main);
-  const [dug, setDug] = useState<"help" | "more" | null>(null);
+  const [dug, setDug] = useState<"help" | "more" | null>(helpOpen ? "help" : null);
   const now = { ...page, draft: value };
   const state = storyPageState(now);
   const isNote = value.kind === "note";

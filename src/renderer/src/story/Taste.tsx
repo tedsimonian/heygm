@@ -11,6 +11,7 @@ import { Button, TextArea } from "../design";
 import { focusWithRing } from "../design/focus";
 import { openWriterSettings } from "./openStory";
 import { failureWords } from "./storyWords";
+import { momentBox, useTyped } from "./typed";
 
 const keyOf = ({ provider, id }: StoryModelRef) => JSON.stringify([provider, id]);
 
@@ -31,16 +32,19 @@ function firstTasters({ using, models }: StoryWriterView): string[] {
  */
 export function Taste({
   projectId,
+  pageId,
   writer,
   onPicked,
   onDone,
 }: {
   projectId: string;
+  /** The page it was opened from, whose own moment it keeps. */
+  pageId?: string | undefined;
   writer: StoryWriterView | null;
   onPicked: (view: StoryWriterView) => void;
   onDone: () => void;
 }) {
-  const [moment, setMoment] = useState(m.storyTasteExample);
+  const [moment, setMoment] = useTyped(momentBox(pageId ?? projectId), m.storyTasteExample());
   const [ticked, setTicked] = useState<string[] | null>(null);
   const [tasted, setTasted] = useState<StoryTasted | null>(null);
   const [liked, setLiked] = useState<StoryModelRef | null>(null);
