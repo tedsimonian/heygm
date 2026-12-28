@@ -12236,9 +12236,9 @@
     <string name="storyKeepWhyExample">Вы оставляете «Король мёртв». Позже помощник пишет: «Король встречает вас у ворот».</string>
     <string name="storyKeepWhyThen">«Искать противоречия» покажет вам оба места, а вы выберете. Помощники тоже читают это перед работой.</string>
     <string name="storyKeepWords">То, что должно оставаться правдой</string>
-    <string name="storyKeyHasPage">Линия: есть страница</string>
+    <string name="storyKeyHasPage">Точки: есть страница</string>
     <string name="storyKeyNoPage">Штрихи: страницы ещё нет</string>
-    <string name="storyKeyTypo">Точки: возможно, опечатка</string>
+    <string name="storyKeyTypo">Две линии: возможно, опечатка</string>
     <string name="storyKindCast">Случайные люди</string>
     <string name="storyKindCharacter">Персонаж</string>
     <string name="storyKindGroup">Группа</string>

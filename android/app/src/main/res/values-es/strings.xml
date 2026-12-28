@@ -11904,9 +11904,9 @@
     <string name="storyKeepWhyExample">Conservas «El rey está muerto». Más tarde un ayudante escribe «El rey te saluda en la puerta».</string>
     <string name="storyKeepWhyThen">«Buscar contradicciones» te muestra las dos y tú eliges. Los ayudantes también leen estas frases antes de empezar.</string>
     <string name="storyKeepWords">Algo que debe seguir siendo verdad</string>
-    <string name="storyKeyHasPage">Línea: tiene página</string>
+    <string name="storyKeyHasPage">Puntos: tiene página</string>
     <string name="storyKeyNoPage">Guiones: aún sin página</string>
-    <string name="storyKeyTypo">Puntos: quizá una errata</string>
+    <string name="storyKeyTypo">Línea doble: quizá una errata</string>
     <string name="storyKindCast">Gente inventada</string>
     <string name="storyKindCharacter">Personaje</string>
     <string name="storyKindGroup">Grupo</string>

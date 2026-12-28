@@ -11572,9 +11572,9 @@
     <string name="storyKeepWhyExample">You keep “The king is dead.” Later a helper writes “The king greets you at the gate.”</string>
     <string name="storyKeepWhyThen">“Look for clashes” shows you both, and you choose. Helpers also read these lines before they start.</string>
     <string name="storyKeepWords">Something that must stay true</string>
-    <string name="storyKeyHasPage">Line: has a page</string>
+    <string name="storyKeyHasPage">Dots: has a page</string>
     <string name="storyKeyNoPage">Dashes: no page yet</string>
-    <string name="storyKeyTypo">Dots: maybe a typo</string>
+    <string name="storyKeyTypo">Two lines: maybe a typo</string>
     <string name="storyKindCast">Made-up people</string>
     <string name="storyKindCharacter">Character</string>
     <string name="storyKindGroup">Group</string>

@@ -9,9 +9,9 @@ import { IconButton } from "../../design/core/IconButton";
 import { StatusDot } from "../../design/core/StatusDot";
 import { helperTitle } from "../cartridge/helperOf";
 import { jobPlaceName } from "../cartridge/paint";
-import { jobPlaceOf, namedPlaceOf } from "../cartridge/places";
+import { jobPlaceOf, namedPlaceOf, runsOf } from "../cartridge/places";
 import { SmallCartridge } from "../cartridge/SmallCartridge";
-import { type CartridgeLook, type PlaceSaid, shellOf } from "../cartridge/table";
+import type { CartridgeLook, PlaceSaid } from "../cartridge/table";
 import { doing, type TableSaid } from "./CrewPlaces";
 import type { CrewGroup } from "./roster";
 import type { CrewFacts } from "./useCrewBoard";
@@ -38,7 +38,7 @@ const LOW_ROWS = 4;
 const LOW_WINDOW = 760;
 
 export type CloserProps = {
-  /** What was pressed: an area, `case` for the trays, or `@` and a computer's id. */
+  /** What was pressed: an area, `tray` for the ones that rest, or `@` and a computer's id. */
   place: string;
   said: TableSaid;
   clusters: readonly CrewGroup[];
@@ -78,9 +78,9 @@ export function CrewCloser({
     ? clusters.find(({ id }) => id === place.slice(1))
     : undefined;
   const mates = said.places.find(({ key }) => key === place)?.mates ?? [];
-  // An area is empty too while everyone who works there rests in the trays.
+  // An area is empty too while everyone who works there rests in the tray.
   const rests = said.places
-    .find(({ key }) => key === "case")
+    .find(({ key }) => key === "tray")
     ?.mates.some(({ id }) => namedPlaceOf(facts?.[id]?.task) === area);
   const title = cluster?.name ?? (area ? jobPlaceName(area) : m.crewResting());
   const away = cluster?.reachable === false;
@@ -113,7 +113,7 @@ export function CrewCloser({
               key={mate.id}
               mate={mate}
               facts={facts?.[mate.id]}
-              look={away || place === "case" ? "resting" : mate.asks ? "asking" : "working"}
+              look={away || place === "tray" ? "resting" : mate.asks ? "asking" : "working"}
               onOpen={() => onOpen?.(mate.id)}
             />
           ))}
@@ -180,7 +180,11 @@ function Mate({
   return (
     <li>
       <button type="button" data-crew-closer-mate={mate.id} onClick={onOpen}>
-        <SmallCartridge place={jobPlaceOf(task)} look={look} shell={shellOf(task?.tier)} />
+        <SmallCartridge
+          place={jobPlaceOf(task)}
+          look={look}
+          {...runsOf(task, facts?.modelName ?? String)}
+        />
         <span>
           <b>{task?.title ?? mate.id}</b>
           {/* A resting one only waits, and what one on a computer that is away does is not known. */}

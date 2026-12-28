@@ -1,6 +1,7 @@
 The small card a word in a text opens: a story's name, or one of HeyGM's own words (`docs/words.md`).
 
-- The word carries a 1.5px `--accent` line, 3px under the text, and nothing else: no color, no icon, no dotted line.
+- The word carries a dotted 2px `--accent` line, 3px under the text, and nothing else: no color, no icon.
+  A solid line is a link, a double `--warn` line a likely misspelling, and a dashed `--hot` line a name with no page yet.
 - The card opens after the pointer rests 250 ms, or at once on a press or Enter, and closes on Escape, a press outside, or a scroll.
 - It says the word, then one or two short sentences.
   One quiet button at most.

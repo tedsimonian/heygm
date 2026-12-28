@@ -10241,9 +10241,9 @@
 "storyKeepWhyExample" = "Du behältst „Der König ist tot.“ Später schreibt ein Helfer: „Der König begrüßt dich am Tor.“";
 "storyKeepWhyThen" = "„Nach Widersprüchen suchen“ zeigt dir beides, und du entscheidest. Helfer lesen diese Sätze auch, bevor sie anfangen.";
 "storyKeepWords" = "Etwas, das wahr bleiben muss";
-"storyKeyHasPage" = "Linie: hat eine Seite";
+"storyKeyHasPage" = "Punkte: hat eine Seite";
 "storyKeyNoPage" = "Striche: noch keine Seite";
-"storyKeyTypo" = "Punkte: vielleicht ein Tippfehler";
+"storyKeyTypo" = "Doppelte Linie: vielleicht ein Tippfehler";
 "storyKindCast" = "Erfundene Leute";
 "storyKindCharacter" = "Figur";
 "storyKindGroup" = "Gruppe";
