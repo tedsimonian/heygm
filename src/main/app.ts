@@ -114,6 +114,7 @@ import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
 import { KeyReminderStore } from "./keyReminders";
+import { saveLastWords } from "./lastWords";
 import { launchMarks } from "./launchMarks";
 import { deferCoreDisposal } from "./lifecycle";
 import { answerStartupAsks, STARTUP_ASK_BUTTONS, startupAsks } from "./linuxStartup";
@@ -1576,7 +1577,10 @@ export async function startApp(
       reopen = opened.reopen;
       if (desktop.closeToIcon && !quitsWithWindow) showTrayIcon(reopen);
 
-      deferCoreDisposal(app, () => shell.dispose());
+      deferCoreDisposal(app, async () => {
+        await saveLastWords(appWindows());
+        await shell.dispose();
+      });
     });
     // The window's start leaves a failure to the process's own handlers
     // (./processErrors.ts); a run that could not start ends with its reason,

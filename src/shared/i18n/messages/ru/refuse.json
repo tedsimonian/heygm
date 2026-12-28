@@ -28,7 +28,7 @@
   "refuseNoMessageToRevert": "Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали",
   "refuseNoOtherCardIsNew": "Других новых карточек нет",
   "refuseNoPageToPointAt": "Не показана страница, на которую можно указать",
-  "refuseNoPictureIsOpen": "Сначала откройте изображение или файл в карточке",
+  "refuseNoPictureIsOpen": "Сначала откройте изображение, файл или редактор",
   "refuseNoReleaseNotesYet": "Примечаний к выпуску пока нет",
   "refuseNoUpdateIsAvailable": "Обновлений нет",
   "refuseNoUpdateIsSavingWorkNow": "Сейчас никакое обновление не сохраняет работу",

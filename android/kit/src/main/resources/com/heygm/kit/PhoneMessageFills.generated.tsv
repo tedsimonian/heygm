@@ -1559,6 +1559,8 @@ commandCrewGroupingProject
 commandCrewGroupingProjectWords		
 commandDevicesTryAgain		
 commandDevicesTryAgainWords		
+commandEditorsOpen		
+commandEditorsOpenWords		
 commandFeedbackStart		
 commandFeedbackStartWords		
 commandFirstMatesGroup		
@@ -2402,6 +2404,169 @@ draftOnlySignIn
 draftOnlyUnavailable		
 draftOnlyUnknown		
 draftOnlyUnsupported		
+editorAdd		
+editorAgain		
+editorAll		
+editorAllOf	name	
+editorAllTogether	count,total	
+editorAskFailed		
+editorAskGm		
+editorAskHint		
+editorAskLabel		
+editorAskSend		
+editorAskTitle	editor	
+editorAskWords	editor,game,words	
+editorAsked		
+editorBack		
+editorBackTo	editor	
+editorChance		
+editorChanceAlways		
+editorChanceMostly		
+editorChanceNever		
+editorChances		
+editorChancesHint		
+editorClashMine		
+editorClashMore		
+editorClashNothing		
+editorClashTheirs		
+editorCopy		
+editorCurveAdd	step	
+editorCurveFirst	step,value	
+editorCurveHint		
+editorCurveLess	before,change,step,value	
+editorCurveMore	before,change,step,value	
+editorDataUnreadable	path	
+editorDiscard		
+editorDiscarded		
+editorDone		
+editorDropTest	count	
+editorDroppedCount	count	
+editorEditRefused		
+editorFilter		
+editorFind		
+editorFix		
+editorFixWords	editor,game,problems	
+editorGone		
+editorKindChoice		
+editorKindNumber		
+editorKindText		
+editorKindYesNo		
+editorLess	name	
+editorLoadFailed		
+editorLost	gone,name	
+editorLostMore	count	
+editorMap		
+editorMapCell	column,row,tile	
+editorMapColumnLeft		
+editorMapColumnRemove		
+editorMapColumnRight		
+editorMapHint		
+editorMapMenu		
+editorMapRowAbove		
+editorMapRowBelow		
+editorMapRowRemove		
+editorMapTiles		
+editorMore	name	
+editorMoved		
+editorMovedMine		
+editorMovedTheirs		
+editorMovedTitle		
+editorName		
+editorNew		
+editorNo		
+editorNotInGame	count	count
+editorNothingFound		
+editorNothingYet		
+editorOneIn	count	
+editorOpenLink		
+editorPickGone	name	
+editorPickNone		
+editorPickOne		
+editorProblem		
+editorProblemWhy		
+editorProperties		
+editorPropertiesEdit		
+editorPropertiesNone		
+editorPropertyAdd		
+editorPropertyAddHint		
+editorPropertyFor		
+editorPropertyForAll		
+editorPropertyForNone		
+editorPropertyForOne	name	
+editorPropertyKind		
+editorPropertyName		
+editorPropertyNameHint		
+editorPropertyNameNeeded		
+editorPropertyNameOf	name	
+editorPropertyNeeded		
+editorPropertyOff		
+editorPropertyOptional		
+editorPropertyOptions		
+editorPropertyOptionsNeeded		
+editorPropertyRemove		
+editorPropertyRemoveOne	name	
+editorPropertyTurnOffFor	name	
+editorPropertyTurnOn		
+editorPropertyTurnOnFor	name	
+editorPropertyTwice		
+editorPropertyUnit		
+editorPropertyUsedBy	all,count	
+editorPropertyUses	name	
+editorRedo		
+editorRemove		
+editorRemoveOne	name	
+editorRowAdd	name	
+editorRowDown	name	
+editorRowUp	name	
+editorRowsNone		
+editorSame		
+editorSave		
+editorSaveCount	count	count
+editorSaveFailed		
+editorSaved	count	count
+editorSaving		
+editorTableHint		
+editorTagsHint		
+editorTheirs		
+editorTreeClear		
+editorTreeDot		
+editorTreeEdit		
+editorTreeHint		
+editorTreeJoin		
+editorTreeJoinPick		
+editorTreeJoinStop		
+editorTreeJoined		
+editorTreeMode		
+editorTreePart		
+editorTreePartFrom	name	
+editorTreePoints	count	
+editorTreeStart		
+editorTreeTry		
+editorTreeTryHint		
+editorUndo		
+editorUnreadable		
+editorUnsaved	count	count
+editorView		
+editorViewCards		
+editorViewTable		
+editorWeight		
+editorWontOpen		
+editorWontOpenBody		
+editorWontOpenTitle	editor	
+editorYes		
+editorsAll		
+editorsAllBody		
+editorsAskHint		
+editorsAskOne		
+editorsAskTitle		
+editorsAskWords	words	
+editorsAsked		
+editorsEmptyBody		
+editorsEmptyHow		
+editorsEmptyTitle		
+editorsHere		
+editorsMakingTitle		
+editorsTitle		
 feedAddListingMoved	title	
 feedAddListingUnread	title	
 feedAddListingWithdrawn	title	
@@ -10419,9 +10584,10 @@ shellWorkWorking
 starAskButton		
 starAskLabel		
 starAskWords		
+storyAdd		
 storyAddChapter		
 storyAddChoice		
-storyAddFact		
+storyAddIt		
 storyAddPage		
 storyAddScene		
 storyAddSceneLast		
@@ -10431,17 +10597,24 @@ storyAliasesHint
 storyAllApproved		
 storyAppearsIn		
 storyApprove		
+storyApproveNamed	name	
 storyApprovePage		
 storyApproveScene		
 storyApproved		
 storyAskPlaceholder		
 storyBack		
+storyBackPlain		
 storyBackWorld		
 storyBeats		
 storyBeatsHint		
 storyBelieved		
+storyBelongs		
+storyBelongsHint		
 storyBoard		
 storyBody		
+storyCanFind		
+storyCanFindHint		
+storyCancel		
 storyCardAlso	names	
 storyCardConnected		
 storyCardEmpty		
@@ -10451,6 +10624,25 @@ storyCardLess
 storyCardMeant	name	
 storyCardMore		
 storyCardNowhere		
+storyCastHides		
+storyCastHidesNothing		
+storyCastHidesReading		
+storyCastHidesWell		
+storyCastHome		
+storyCastHomeHill		
+storyCastHomeMine		
+storyCastJob		
+storyCastJobMedic		
+storyCastJobMiner		
+storyCastJobRopes		
+storyCastNames		
+storyCastNamesHint		
+storyCastSay	home,job,secret	
+storyCastTell		
+storyCastTellHint	example	
+storyCastTown		
+storyCastUntitled		
+storyChangeTools		
 storyChanged		
 storyChapterEmpty		
 storyChapterNumber	number	
@@ -10470,34 +10662,64 @@ storyChoices
 storyClashOther	page	
 storyClashPurpose		
 storyClashThis		
-storyClues		
-storyCluesHint		
 storyConnect		
 storyConnectHow		
-storyConnections		
+storyConnectedHint		
+storyConnectedNone		
+storyConnectedWhy	words	
+storyDone		
 storyDraft		
 storyEarlier		
+storyEdit		
 storyEditChapters		
 storyEditDone		
+storyEditNamed	name	
 storyEditWords		
 storyEffects		
 storyEffectsHint		
-storyEmptyBody		
 storyEmptyTitle		
 storyEndsHere		
-storyFactText		
-storyFacts		
-storyFactsHint		
 storyFailedModelGone		
 storyFailedNoModel		
 storyFailedProvider		
 storyFailedTimeout		
 storyFailedUnreadable		
+storyFindAdd		
+storyFindAlone		
+storyFindExample		
+storyFindHints	secret	
+storyFindOn	page	
+storyFindTells		
+storyFindWhere		
+storyFindWords		
+storyFindWrongAbout	secret	
+storyFindWrongTick		
+storyFindsEmpty		
+storyFindsHint		
+storyFindsOf	secret	
+storyFindsOn		
+storyFindsTitle		
 storyFromChoice	choice	
 storyFromHelper		
 storyFromWriter	model	
 storyHere		
 storyInNoScene		
+storyKeep		
+storyKeepCost	model	
+storyKeepFind		
+storyKeepHint		
+storyKeepIt		
+storyKeepNone		
+storyKeepOwn		
+storyKeepOwnAdd		
+storyKeepWhy		
+storyKeepWhyExample		
+storyKeepWhyThen		
+storyKeepWords		
+storyKeyHasPage		
+storyKeyNoPage		
+storyKeyTypo		
+storyKindCast		
 storyKindCharacter		
 storyKindGroup		
 storyKindItem		
@@ -10509,7 +10731,19 @@ storyKindScene
 storyKindSecret		
 storyKindTerm		
 storyLater		
+storyLineAdd		
+storyLineAddFor	name	
+storyLineAnyTime		
+storyLineExample		
+storyLineNew		
+storyLineWhen		
+storyLineWords	name	
+storyLinesEmpty		
+storyLinesHint		
+storyLinesSaid		
+storyLinesTitle		
 storyMadeWith		
+storyMainTitle		
 storyMore		
 storyMoveDown	name	
 storyMoveEarlier	name	
@@ -10518,18 +10752,49 @@ storyMoveUp	name
 storyMoved		
 storyMovedKeep		
 storyMovedTake		
+storyNameNew	name	
+storyNameNewAsk		
 storyNamedIn		
 storyNewTitle	title	
 storyNo		
+storyNoPageShort		
 storyNoProject		
 storyNoScenes		
+storyNotName		
+storyNotThis		
 storyNote		
+storyOften	count	
+storyOftenOf	name	
 storyOnlyApproved		
 storyOpenPage		
 storyOrder		
 storyOrderDone		
 storyOutline		
 storyPageTitle		
+storyPartAdd		
+storyPartChoice	part	
+storyPartName		
+storyPartOwn	part	
+storyPartOwnShort		
+storyParts		
+storyPartsHint		
+storyPeopleBlank		
+storyPeopleBody		
+storyPeopleFree		
+storyPeopleGame		
+storyPeopleKeep		
+storyPeopleKeepNamed	name	
+storyPeopleKept		
+storyPeopleKeptHint		
+storyPeopleMake		
+storyPeopleMore		
+storyPeopleNoName		
+storyPeopleNobody		
+storyPeopleTitle		
+storyPeopleTown		
+storyPickName		
+storyPickNew		
+storyPickNewKind	kind	
 storyPlayerChooses		
 storyProblemChoiceOpen	choice	
 storyProblemLinkGone		
@@ -10545,6 +10810,7 @@ storyProblemUnreadable	expression
 storyProblems		
 storyProject		
 storyRemembersAfter		
+storyRemembersEdit		
 storyRemove		
 storyRemoveNamed	name	
 storyRemoved	name	
@@ -10552,10 +10818,30 @@ storyRevealedIn
 storyRevealedNever		
 storyRowClose		
 storyRowOpen		
+storyRuleAdd		
+storyRuleFirst		
+storyRuleKind		
+storyRuleKindNever		
+storyRuleKindOnce		
+storyRuleKindWith		
+storyRuleNever	first,second	
+storyRuleOnce	first	
+storyRuleSecond		
+storyRuleWith	first,second	
+storyRules		
+storyRulesHint		
+storySaidAny		
+storySaidEveryday		
+storySaidWhy	count	count
 storySaveFailed		
+storySay		
 storyScenesLoose		
 storyScript		
 storyScriptHint		
+storyShowAll		
+storySilence		
+storySilenceWhy		
+storySpeakerAdd		
 storyStart		
 storyStartChapterBegin		
 storyStartChapterEnd		
@@ -10578,7 +10864,24 @@ storySuggestions
 storySynopsis		
 storyThen		
 storyTitle		
-storyTrue		
+storyToolFinds		
+storyToolLines		
+storyToolPeople		
+storyToolWrite		
+storyTruthAdd		
+storyTruthExample		
+storyTruthFirst		
+storyTruthHidden		
+storyTruthInScene		
+storyTruthNew		
+storyTruthOpen		
+storyTruthPieces	count	count
+storyTruths		
+storyTruthsHint		
+storyTry		
+storyTryHint		
+storyTryPlain		
+storyTypoShort		
 storyUndo		
 storyUntitled	kind	
 storyUsedOld	task	
@@ -10593,13 +10896,31 @@ storyVariables
 storyVariablesHint		
 storyWaiting	count	count
 storyWaitsForYou		
+storyWayFinds		
+storyWayFindsAbout		
+storyWayLines		
+storyWayLinesAbout		
+storyWayPeople		
+storyWayPeopleAbout		
+storyWayScenes		
+storyWayScenesAbout		
+storyWays		
+storyWaysHint		
 storyWhatChange		
 storyWhen		
+storyWhenAdd		
 storyWhenHint		
+storyWhenNew		
+storyWhenNewExample		
+storyWhenNewWords		
+storyWhoTalks		
 storyWorld		
 storyWorldEmpty		
 storyWrite		
+storyWriteBody		
 storyWriteHelp		
+storyWriteStart		
+storyWriteTitle		
 storyWriterAuto		
 storyWriterAutoNow	model	
 storyWriterDescription		

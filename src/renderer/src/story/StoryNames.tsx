@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryCards } from "@shared/story/card";
-import { findMentions, type Mention } from "@shared/story/mentions";
-import { storyPageState } from "@shared/story/types";
+import { findMentions, unknownNames } from "@shared/story/mentions";
+import { type StoryPageKind, storyPageState } from "@shared/story/types";
 import {
   createContext,
   type ReactNode,
@@ -27,8 +27,10 @@ const GAP = 6;
 
 type Box = Pick<DOMRect, "left" | "top" | "bottom">;
 type Shown = {
-  /** More than one only when one name belongs to two pages. */
+  /** More than one only when one name belongs to two pages; none for a name with no page yet. */
   pageIds: readonly string[];
+  /** The word as it is written. */
+  quote?: string;
   box: Box;
   /** A word one or two letters off: what putting it right does. */
   fix?: (title: string) => void;
@@ -43,7 +45,36 @@ type Names = {
   show: (next: Shown) => void;
   close: () => void;
   open: (pageId: string) => void;
+  make: (name: string, kind: StoryPageKind) => void;
+  notName: (word: string) => void;
 };
+
+/** A place in a text that names something: a page for sure, a page one or two letters off, or no page yet. */
+type Word = {
+  from: number;
+  to: number;
+  quote: string;
+  pageIds: string[];
+  sure: "yes" | "no" | "new";
+};
+
+/** Every story word in a text, in order. */
+function wordsIn(text: string, cards: StoryCards, pageId: string | undefined): Word[] {
+  return [
+    ...findMentions(text, cards.index, pageId).map((word) => ({
+      ...word,
+      sure: word.sure ? ("yes" as const) : ("no" as const),
+    })),
+    ...unknownNames(text, cards.index).map((word) => ({
+      ...word,
+      pageIds: [],
+      sure: "new" as const,
+    })),
+  ].sort((a, b) => a.from - b.from);
+}
+
+/** The kinds a name in the middle of a story is likely to be. */
+const NEW_KINDS = ["character", "place", "item", "group"] as const;
 
 const NamesContext = createContext<Names | null>(null);
 
@@ -62,18 +93,23 @@ export function StoryNames({
   cards,
   pageId,
   onOpen,
+  onMake,
+  onNotName,
   children,
 }: {
   cards: StoryCards;
   /** The open page, whose own name is never marked in its own text. */
   pageId: string | undefined;
   onOpen: (pageId: string) => void;
+  /** Makes a page for a name that has none, and leaves the person where they write. */
+  onMake: (name: string, kind: StoryPageKind) => void;
+  onNotName: (word: string) => void;
   children: ReactNode;
 }) {
   const [shown, setShown] = useState<Shown | null>(null);
   const timer = useRef(0);
-  const open = useRef(onOpen);
-  open.current = onOpen;
+  const open = useRef({ onOpen, onMake, onNotName });
+  open.current = { onOpen, onMake, onNotName };
   const later = useCallback((next: Shown | null, wait: number) => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setShown(next), wait);
@@ -96,7 +132,15 @@ export function StoryNames({
       close: () => now(null),
       open: (id) => {
         now(null);
-        open.current(id);
+        open.current.onOpen(id);
+      },
+      make: (name, kind) => {
+        now(null);
+        open.current.onMake(name, kind);
+      },
+      notName: (word) => {
+        now(null);
+        open.current.onNotName(word);
       },
     }),
     [cards, pageId, later, now],
@@ -106,7 +150,7 @@ export function StoryNames({
       {children}
       {shown ? (
         <Card
-          key={shown.pageIds.join()}
+          key={shown.pageIds.join() || shown.quote}
           shown={shown}
           onEnter={() => window.clearTimeout(timer.current)}
         />
@@ -173,12 +217,13 @@ function Card({ shown, onEnter }: { shown: Shown; onEnter: () => void }) {
   }, [close, opener]);
 
   const held = shown.pageIds.flatMap((id) => cards.card(id) ?? []);
-  if (held.length === 0) return null;
+  if (held.length === 0 && !shown.quote) return null;
+  const word = shown.quote?.replace(/['’]s$/, "");
   return createPortal(
     <div
       ref={root}
       role="dialog"
-      aria-label={held.map(({ page }) => page.draft.title).join(", ")}
+      aria-label={held.map(({ page }) => page.draft.title).join(", ") || word}
       data-story-card=""
       style={place ?? { left: 0, top: 0, visibility: "hidden" }}
       onMouseEnter={onEnter}
@@ -199,13 +244,48 @@ function Card({ shown, onEnter }: { shown: Shown; onEnter: () => void }) {
           fix={shown.fix}
         />
       ))}
+      {word && held.length === 0 ? <NewName word={word} /> : null}
+      {word && shown.fix ? <NotName word={word} /> : null}
     </div>,
     document.body,
   );
 }
 
+/** A name nobody has written about yet: what it is makes its page. */
+function NewName({ word }: { word: string }) {
+  const { make } = useNames();
+  return (
+    <section data-story-new-name="">
+      <strong>{m.storyNameNew({ name: word })}</strong>
+      <p>{m.storyNameNewAsk()}</p>
+      <div data-story-row="wrap">
+        {NEW_KINDS.map((kind) => (
+          <Button key={kind} size="sm" variant="secondary" onClick={() => make(word, kind)}>
+            {kindWord(kind)}
+          </Button>
+        ))}
+      </div>
+      <NotName word={word} />
+    </section>
+  );
+}
+
+function NotName({ word }: { word: string }) {
+  const { notName } = useNames();
+  return (
+    <div>
+      <Button size="sm" variant="ghost" onClick={() => notName(word)}>
+        {m.storyNotName()}
+      </Button>
+    </div>
+  );
+}
+
+/** How many of the sentences that connect it a card shows before "Show more". */
+const BESIDE = 3;
+
 function CardPage({
-  card: { page, opening, to, from, first, namedIn },
+  card: { page, opening, to, from, beside, first, namedIn },
   more,
   onMore,
   fix,
@@ -281,7 +361,7 @@ function CardPage({
           )}
         </div>
       )}
-      {to.length + from.length ? (
+      {to.length + from.length + beside.length ? (
         <div data-story-card-part="connected">
           <span data-story-hint="">{m.storyCardConnected()}</span>
           {/* The words sit between the two names they join: "lives in · Harbor" on Mara, "Mara · lives in" on Harbor. */}
@@ -295,6 +375,11 @@ function CardPage({
             <span key={`from ${id}`}>
               {go(id, title)}
               {label ? ` · ${label}` : null}
+            </span>
+          ))}
+          {(more ? beside : beside.slice(0, BESIDE)).map(({ id, title, words }) => (
+            <span key={`beside ${id}`}>
+              {go(id, title)}: <q>{words}</q>
             </span>
           ))}
         </div>
@@ -341,33 +426,130 @@ export function NamedText({ text }: { text: string }) {
   const { cards, pageId, show, point, leave } = useNames();
   const parts: ReactNode[] = [];
   let at = 0;
-  for (const { from, to, sure, pageIds } of findMentions(text, cards.index, pageId)) {
+  for (const { from, to, quote, sure, pageIds } of wordsIn(text, cards, pageId)) {
+    parts.push(text.slice(at, from));
+    at = to;
     // A name spelled wrong is listed under "Things to fix", and Edit the words puts it right.
-    if (!sure) continue;
+    if (sure === "no") {
+      parts.push(
+        <span key={from} data-story-typo="">
+          {text.slice(from, to)}
+        </span>,
+      );
+      continue;
+    }
     parts.push(
-      text.slice(at, from),
       <button
         key={from}
         type="button"
         data-story-go=""
-        data-story-name={pageIds[0]}
+        data-story-name={pageIds[0] ?? ""}
+        data-story-sure={sure}
         aria-haspopup="dialog"
         onMouseEnter={(event) =>
-          point({ pageIds, box: event.currentTarget.getBoundingClientRect() })
+          point({ pageIds, quote, box: event.currentTarget.getBoundingClientRect() })
         }
         onMouseLeave={leave}
         onClick={(event) => {
           const opener = event.currentTarget;
-          show({ pageIds, box: opener.getBoundingClientRect(), opener });
+          show({ pageIds, quote, box: opener.getBoundingClientRect(), opener });
         }}
       >
         {text.slice(from, to)}
       </button>,
     );
+  }
+  parts.push(text.slice(at));
+  return <>{parts}</>;
+}
+
+/** Words on a card that is itself one button: underlined, and a card under the pointer; the page behind it has the keys. */
+export function NamedGlance({ text }: { text: string }) {
+  const { cards, pageId, point, leave } = useNames();
+  const parts: ReactNode[] = [];
+  let at = 0;
+  for (const { from, to, quote, sure, pageIds } of wordsIn(text, cards, pageId)) {
+    if (sure === "no") continue;
+    parts.push(
+      text.slice(at, from),
+      // biome-ignore lint/a11y/noStaticElementInteractions: resting on it only shows what the page behind the card says
+      <span
+        key={from}
+        data-story-glance=""
+        data-story-sure={sure}
+        onMouseEnter={(event) =>
+          point({ pageIds, quote, box: event.currentTarget.getBoundingClientRect() })
+        }
+        onMouseLeave={leave}
+      >
+        {text.slice(from, to)}
+      </span>,
+    );
     at = to;
   }
   parts.push(text.slice(at));
   return <>{parts}</>;
+}
+
+/** What the three underlines mean, beside a field that shows them. */
+export function NamesKey() {
+  return (
+    <p data-story-key="">
+      <span data-story-sure="yes">{m.storyKeyHasPage()}</span>
+      <span data-story-sure="no">{m.storyKeyTypo()}</span>
+      <span data-story-sure="new">{m.storyKeyNoPage()}</span>
+    </p>
+  );
+}
+
+/**
+ * The story words of a field as buttons, so the keyboard reaches each card.
+ * Only the ones that ask for something are listed: a typo, or no page yet.
+ */
+function NamesToSettle({
+  text,
+  words: found,
+  onWords,
+}: {
+  text: string;
+  words: Word[];
+  onWords: (words: string) => void;
+}) {
+  const { show } = useNames();
+  const seen = new Set<string>();
+  const words = found.filter(
+    ({ sure, quote }) => sure !== "yes" && !seen.has(quote) && seen.add(quote),
+  );
+  if (words.length === 0) return null;
+  return (
+    <div data-story-row="wrap" data-story-settle="">
+      {words.map(({ from, to, quote, sure, pageIds }) => (
+        <Button
+          key={quote}
+          size="sm"
+          variant="secondary"
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            const opener = event.currentTarget;
+            show({
+              pageIds,
+              quote,
+              box: opener.getBoundingClientRect(),
+              opener,
+              ...(sure === "no"
+                ? {
+                    fix: (title: string) =>
+                      onWords(text.slice(0, from) + corrected(quote, title) + text.slice(to)),
+                  }
+                : {}),
+            });
+          }}
+        >
+          {quote} · {sure === "no" ? m.storyTypoShort() : m.storyNoPageShort()}
+        </Button>
+      ))}
+    </div>
+  );
 }
 
 /** The styles that decide where each letter of a field stands. */
@@ -397,16 +579,19 @@ const corrected = (quote: string, title: string) => `${title}${/['’]s?$/.exec(
 export function NamedTextArea({
   value,
   onWords,
+  line = false,
   ...rest
 }: Omit<TextAreaProps, "value" | "onChange" | "ref"> & {
   value: string;
+  /** One statement: Enter adds no line, and it grows as the words wrap. */
+  line?: boolean;
   onWords: (words: string) => void;
 }) {
   const { cards, pageId, point, leave, close, open } = useNames();
   const field = useRef<HTMLTextAreaElement>(null);
   const layer = useRef<HTMLDivElement>(null);
-  const under = useRef<Mention | null>(null);
-  const mentions = useMemo(() => findMentions(value, cards.index, pageId), [value, cards, pageId]);
+  const under = useRef<Word | null>(null);
+  const mentions = useMemo(() => wordsIn(value, cards, pageId), [value, cards, pageId]);
 
   const follow = useCallback(() => {
     if (field.current && layer.current)
@@ -438,7 +623,7 @@ export function NamedTextArea({
     follow();
   }, [value, follow]);
 
-  const wordAt = (x: number, y: number): { mention: Mention; box: Box } | null => {
+  const wordAt = (x: number, y: number): { mention: Word; box: Box } | null => {
     const marks = layer.current?.querySelectorAll("mark") ?? [];
     for (const [at, mark] of [...marks].entries()) {
       for (const box of mark.getClientRects()) {
@@ -470,43 +655,57 @@ export function NamedTextArea({
 
   return (
     <div data-story-named="">
-      <TextArea
-        {...rest}
-        ref={field}
-        value={value}
-        onChange={(event) => {
-          under.current = null;
-          close();
-          onWords(event.target.value);
-        }}
-        onScroll={follow}
-        onMouseMove={(event) => {
-          const found = event.buttons === 0 ? wordAt(event.clientX, event.clientY) : null;
-          if (!found) return away();
-          if (found.mention === under.current) return;
-          under.current = found.mention;
-          const { from, to, quote, sure, pageIds } = found.mention;
-          point({
-            pageIds,
-            box: found.box,
-            ...(sure
-              ? {}
-              : {
-                  fix: (title: string) =>
-                    onWords(value.slice(0, from) + corrected(quote, title) + value.slice(to)),
-                }),
-          });
-        }}
-        onMouseLeave={away}
-        onClick={(event) => {
-          if (!event.ctrlKey && !event.metaKey) return;
-          const [only, second] = wordAt(event.clientX, event.clientY)?.mention.pageIds ?? [];
-          if (only && !second) open(only);
-        }}
-      />
-      <div data-story-layer="" aria-hidden="true">
-        <div ref={layer}>{parts}</div>
+      <div data-story-over="">
+        <TextArea
+          {...rest}
+          ref={field}
+          value={value}
+          onChange={(event) => {
+            under.current = null;
+            close();
+            onWords(line ? event.target.value.replace(/\s*\n\s*/g, " ") : event.target.value);
+          }}
+          {...(line
+            ? {
+                rows: 1,
+                "data-story-line": "",
+                onKeyDown: (event) => {
+                  if (event.key === "Enter" && !event.nativeEvent.isComposing)
+                    event.preventDefault();
+                },
+              }
+            : {})}
+          onScroll={follow}
+          onMouseMove={(event) => {
+            const found = event.buttons === 0 ? wordAt(event.clientX, event.clientY) : null;
+            if (!found) return away();
+            if (found.mention === under.current) return;
+            under.current = found.mention;
+            const { from, to, quote, sure, pageIds } = found.mention;
+            point({
+              pageIds,
+              quote,
+              box: found.box,
+              ...(sure !== "no"
+                ? {}
+                : {
+                    fix: (title: string) =>
+                      onWords(value.slice(0, from) + corrected(quote, title) + value.slice(to)),
+                  }),
+            });
+          }}
+          onMouseLeave={away}
+          onClick={(event) => {
+            if (!event.ctrlKey && !event.metaKey) return;
+            const [only, second] = wordAt(event.clientX, event.clientY)?.mention.pageIds ?? [];
+            if (only && !second) open(only);
+          }}
+        />
+        <div data-story-layer="" aria-hidden="true">
+          <div ref={layer}>{parts}</div>
+        </div>
       </div>
+      <NamesToSettle text={value} words={mentions} onWords={onWords} />
     </div>
   );
 }

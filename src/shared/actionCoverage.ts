@@ -178,6 +178,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
   ],
+  "inf:game:editor-save": [
+    "not-a-setting",
+    "What the person saves on an editor of their game, files in that project (docs/game-editors.md), not an app setting",
+  ],
   "inf:repos:offer-folder": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
@@ -621,6 +625,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:story:check": [
     "window",
     "Asks the writing model to compare one page with the approved ones, for the Story screen to show; nothing is set",
+  ],
+  "inf:story:sort": [
+    "window",
+    "Asks the writing model what one page's words hold to keep true or to find, as suggestions the person answers on the Story screen",
   ],
   "inf:story:writer:set": [
     "window",

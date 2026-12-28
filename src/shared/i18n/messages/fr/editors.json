@@ -1,0 +1,15 @@
+{
+  "editorsAll": "Tous les éditeurs",
+  "editorsAllBody": "Cliquez sur l’un d’eux pour modifier votre jeu.",
+  "editorsAskHint": "Les boutiques et leurs prix",
+  "editorsAskOne": "Demander un éditeur à votre GM",
+  "editorsAskTitle": "Que voulez-vous modifier à la main ?",
+  "editorsAskWords": "Fais un éditeur pour ça : {words}",
+  "editorsAsked": "Votre GM l’a reçu. Le nouvel éditeur apparaîtra ici quand il sera prêt.",
+  "editorsEmptyBody": "Un éditeur est un écran fait pour une partie de votre jeu, comme les sorts, un arbre de talents ou une carte. Vous cliquez et glissez, et votre jeu change quand vous enregistrez.",
+  "editorsEmptyHow": "Votre GM en crée un quand votre jeu a quelque chose qui vaut la peine d’être modifié à la main. Vous pouvez aussi en demander un.",
+  "editorsEmptyTitle": "Pas encore d’éditeur",
+  "editorsHere": "Les éditeurs sont ouverts",
+  "editorsMakingTitle": "Votre éditeur arrive",
+  "editorsTitle": "Éditeurs"
+}

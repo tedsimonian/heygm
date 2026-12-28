@@ -2307,6 +2307,102 @@
       <string>%1$ld مشروع</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا تغييرات خارج لعبتك (%1$ld)</string>
+      <key>one</key>
+      <string>تغيير واحد (%1$ld) ليس في لعبتك بعد</string>
+      <key>two</key>
+      <string>تغييران (%1$ld) ليسا في لعبتك بعد</string>
+      <key>few</key>
+      <string>%1$ld تغييرات ليست في لعبتك بعد</string>
+      <key>many</key>
+      <string>%1$ld تغييرًا ليس في لعبتك بعد</string>
+      <key>other</key>
+      <string>%1$ld تغيير ليس في لعبتك بعد</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>حفظ (%1$ld)</string>
+      <key>one</key>
+      <string>حفظ تغيير واحد (%1$ld)</string>
+      <key>two</key>
+      <string>حفظ تغييرين (%1$ld)</string>
+      <key>few</key>
+      <string>حفظ %1$ld تغييرات</string>
+      <key>many</key>
+      <string>حفظ %1$ld تغييرًا</string>
+      <key>other</key>
+      <string>حفظ %1$ld تغيير</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لم يُحفظ أي تغيير (%1$ld).</string>
+      <key>one</key>
+      <string>حُفظ تغيير واحد (%1$ld) في لعبتك. لا يعلم به إلا المساعدون الذين يعملون عليه.</string>
+      <key>two</key>
+      <string>حُفظ تغييران (%1$ld) في لعبتك. لا يعلم بهما إلا المساعدون الذين يعملون عليهما.</string>
+      <key>few</key>
+      <string>حُفظت %1$ld تغييرات في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.</string>
+      <key>many</key>
+      <string>حُفظ %1$ld تغييرًا في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.</string>
+      <key>other</key>
+      <string>حُفظ %1$ld تغيير في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا تغييرات غير محفوظة (%1$ld)</string>
+      <key>one</key>
+      <string>تغيير واحد (%1$ld) غير محفوظ</string>
+      <key>two</key>
+      <string>تغييران (%1$ld) غير محفوظين</string>
+      <key>few</key>
+      <string>%1$ld تغييرات غير محفوظة</string>
+      <key>many</key>
+      <string>%1$ld تغييرًا غير محفوظ</string>
+      <key>other</key>
+      <string>%1$ld تغيير غير محفوظ</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -7969,6 +8065,54 @@
       <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
       <key>other</key>
       <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>one</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>two</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>few</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>many</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>other</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>one</key>
+      <string>عدد القطع في اللعبة: %1$ld. يسهل تفويتها.</string>
+      <key>two</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>few</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>many</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>other</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

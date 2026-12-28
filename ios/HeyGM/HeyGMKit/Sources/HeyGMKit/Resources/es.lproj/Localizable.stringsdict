@@ -1731,6 +1731,78 @@
       <string>%1$ld proyectos</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld cambio aún no está en tu juego</string>
+      <key>many</key>
+      <string>%1$ld de cambios aún no están en tu juego</string>
+      <key>other</key>
+      <string>%1$ld cambios aún no están en tu juego</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Guardar %1$ld cambio</string>
+      <key>many</key>
+      <string>Guardar %1$ld de cambios</string>
+      <key>other</key>
+      <string>Guardar %1$ld cambios</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld cambio guardado en tu juego. Solo se enteran los ayudantes que trabajan en esto.</string>
+      <key>many</key>
+      <string>%1$ld de cambios guardados en tu juego. Solo se enteran los ayudantes que trabajan en esto.</string>
+      <key>other</key>
+      <string>%1$ld cambios guardados en tu juego. Solo se enteran los ayudantes que trabajan en esto.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld cambio sin guardar</string>
+      <key>many</key>
+      <string>%1$ld de cambios sin guardar</string>
+      <key>other</key>
+      <string>%1$ld cambios sin guardar</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5977,6 +6049,42 @@
       <string>No se encontró ninguna contradicción. Leyó %1$ld de páginas aprobadas.</string>
       <key>other</key>
       <string>No se encontró ninguna contradicción. Leyó %1$ld páginas aprobadas.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Esta ganó porque encaja %1$ld cosa. Gana la frase con más.</string>
+      <key>many</key>
+      <string>Esta ganó porque encajan %1$ld de cosas. Gana la frase con más.</string>
+      <key>other</key>
+      <string>Esta ganó porque encajan %1$ld cosas. Gana la frase con más.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Solo %1$ld pieza. Fácil de pasar por alto.</string>
+      <key>many</key>
+      <string>%1$ld de piezas en el juego</string>
+      <key>other</key>
+      <string>%1$ld piezas en el juego</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

@@ -10,6 +10,8 @@ import {
 } from "@shared/story/types";
 import { Button, Input } from "../design";
 import { Field, GlyphButton, PickSelect } from "./fields";
+import { landInNew } from "./landInNew";
+import { SaveTrouble } from "./saves";
 import { problemWords } from "./storyWords";
 import { useAutosave } from "./useAutosave";
 
@@ -67,18 +69,7 @@ export function OutlineEditor({
 
   return (
     <article data-story-outline="">
-      {trouble === "failed" ? <p role="alert">{m.storySaveFailed()}</p> : null}
-      {trouble === "moved" ? (
-        <div role="alert" data-story-row="">
-          <span>{m.storyMoved()}</span>
-          <Button size="sm" variant="secondary" onClick={() => void keepMine()}>
-            {m.storyMovedKeep()}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={adopt}>
-            {m.storyMovedTake()}
-          </Button>
-        </div>
-      ) : null}
+      <SaveTrouble trouble={trouble} onKeep={() => void keepMine()} onTake={adopt} />
       <div key={epoch} data-story-fields="">
         <Field title={m.storyChapters()} hint={m.storyChaptersHint()}>
           {() => (
@@ -135,13 +126,15 @@ export function OutlineEditor({
                   size="sm"
                   variant="secondary"
                   onClick={() =>
-                    change({
-                      ...value,
-                      chapters: [
-                        ...chapters,
-                        { id: `chapter-${crypto.randomUUID()}`, title: "", scenes: [] },
-                      ],
-                    })
+                    landInNew(() =>
+                      change({
+                        ...value,
+                        chapters: [
+                          ...chapters,
+                          { id: `chapter-${crypto.randomUUID()}`, title: "", scenes: [] },
+                        ],
+                      }),
+                    )
                   }
                 >
                   {m.storyAddChapter()}
@@ -170,13 +163,15 @@ export function OutlineEditor({
                   size="sm"
                   variant="secondary"
                   onClick={() =>
-                    change({
-                      ...value,
-                      variables: [
-                        ...variables,
-                        { type: "number", id: "", description: "", initial: 0 },
-                      ],
-                    })
+                    landInNew(() =>
+                      change({
+                        ...value,
+                        variables: [
+                          ...variables,
+                          { type: "number", id: "", description: "", initial: 0 },
+                        ],
+                      }),
+                    )
                   }
                 >
                   {m.storyAddVariable()}

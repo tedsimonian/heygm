@@ -1095,6 +1095,19 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandStoryOpenWords());
     },
   },
+  "editors.open": {
+    get label() {
+      return m.commandEditorsOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandEditorsOpenWords());
+    },
+  },
   // Chosen by name or from the facts over the message box (docs/renderer.md, "All work").
   "work.open": {
     get label() {

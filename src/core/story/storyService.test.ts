@@ -80,6 +80,11 @@ const pageOf = (id: string) => {
 const read = (input: Parameters<StoryService["answer"]>[1], taskId?: string) =>
   story.answer({ projectId: PROJECT, taskId }, input);
 
+const says = (text: string, model = HIGH): QuestionTurn => ({
+  text,
+  source: `${model.provider}/${model.id}`,
+});
+
 describe("approving", () => {
   it("keeps the last approved version for helpers while the draft moves on", () => {
     const id = add(mara());
@@ -196,10 +201,6 @@ describe("what a helper can do", () => {
 });
 
 describe("the writing model", () => {
-  const says = (text: string, model = HIGH): QuestionTurn => ({
-    text,
-    source: `${model.provider}/${model.id}`,
-  });
   it("writes a suggestion that keeps the parts it does not name", async () => {
     const id = add(mara());
     answer = () => says('Here:\n```json\n{"body":"She waits.","note":"Short on purpose."}\n```');
@@ -227,7 +228,10 @@ describe("the writing model", () => {
     });
     expect(asked).toHaveLength(1);
   });
-  it("never reads a private note or a page nobody approved", async () => {
+  // Intent: on Windows with a real AI, a story written but not approved yet was unknown to the
+  // person's own writing model, which made up a town where the story has a river. It now reads
+  // drafts, marked so; a private note stays out, and so does a draft from what helpers read.
+  it("reads a page nobody approved as a draft, and never a private note", async () => {
     const id = add({ ...mara(), body: "Mara knows The Tide and The Vault." });
     add({ ...emptyContent("lore", "The Tide"), body: "UNAPPROVED" }, false);
     add({ ...emptyContent("note", "The Vault"), body: "PRIVATE" });
@@ -236,7 +240,32 @@ describe("the writing model", () => {
       failed: "unreadable",
     });
     expect(asked[0]?.text).toContain("Mara knows");
-    expect(asked[0]?.text).not.toMatch(/UNAPPROVED|PRIVATE/);
+    expect(asked[0]?.text).toMatch(/## lore: The Tide \(id \S+, draft, not final\)\nUNAPPROVED/);
+    expect(asked[0]?.text).not.toContain("PRIVATE");
+    expect(read({ action: "read", pages: ["Mara", "The Tide"] })).not.toContain("UNAPPROVED");
+  });
+  it("reads the pages whose words name the page, the ask's, and the one the story is told on", async () => {
+    const vell = add(emptyContent("place", "Vell"), false);
+    const main = add({ ...emptyContent("lore", "Your story"), body: "MAIN" });
+    const { outline, revision } = story.book(PROJECT);
+    story.saveOutline(PROJECT, { ...outline, main }, revision);
+    add({ ...emptyContent("lore", "Water"), body: "The river Vell floods in spring." });
+    add({ ...emptyContent("item", "Bell"), body: "BRASS" });
+    add({ ...emptyContent("item", "Boat"), body: "UNNAMED" });
+    answer = () => says("{}");
+    await story.write({ projectId: PROJECT, pageId: vell, ask: "Hang the Bell there" }, "x");
+    for (const words of ["MAIN", "The river Vell floods", "BRASS"])
+      expect(asked[0]?.text).toContain(words);
+    expect(asked[0]?.text).not.toContain("UNNAMED");
+  });
+  it("gives the part of a long page that names the page asked about", async () => {
+    const vell = add(emptyContent("place", "Vell"));
+    const filler = "Rain fell on the hills.\n".repeat(600);
+    add({ ...emptyContent("lore", "Water"), body: `${filler}The river Vell floods.\n${filler}` });
+    answer = () => says("{}");
+    await story.write({ projectId: PROJECT, pageId: vell, ask: "More" }, "x");
+    expect(asked[0]?.text).toContain("The river Vell floods.");
+    expect(asked[0]?.text.length).toBeLessThan(12_000);
   });
   it("keeps a clash only when both quotes are really there, and never one said to be on purpose", async () => {
     const other = add(mara());
@@ -284,5 +313,68 @@ describe("the shelf", () => {
     expect(story.saveOutline(PROJECT, outline, 0)).toMatchObject({ saved: true, revision: 1 });
     expect(story.saveOutline(PROJECT, outline, 0)).toEqual({ saved: false });
     expect(story.book(PROJECT).outline).toEqual(outline);
+  });
+});
+
+describe("sorting a page", () => {
+  const written = () =>
+    add(
+      {
+        ...emptyContent("lore", "Your story"),
+        body: "Mara lost her hand. The bar is on the inside.",
+      },
+      false,
+    );
+
+  it("lets each thing it found wait for its own answer, and asks nothing twice", async () => {
+    picked = HIGH;
+    const gate = add(emptyContent("place", "The Gate"), false);
+    const secret = add(emptyContent("secret", "Mara burned the bridge"), false);
+    const page = written();
+    answer = () =>
+      says(
+        JSON.stringify({
+          keep: ["Mara lost her hand."],
+          finds: [
+            { page: gate, text: "The bar is on the inside.", secret },
+            { page: gate, text: "Nobody ever wrote this.", secret: "" },
+            { page: "no-page", text: "Mara lost her hand.", secret: "" },
+          ],
+        }),
+      );
+    expect(await story.sort(page)).toEqual({ found: 2 });
+    const waiting = story.book(PROJECT).suggestions;
+    const keep = waiting.find(({ pageId }) => pageId === page);
+    const find = waiting.find(({ pageId }) => pageId === gate);
+    expect(keep).toMatchObject({
+      pageId: page,
+      change: { addFacts: [{ text: "Mara lost her hand.", truth: "true" }] },
+    });
+    expect(find).toMatchObject({
+      pageId: gate,
+      change: { addClues: [{ text: "The bar is on the inside.", tells: secret, wrong: false }] },
+    });
+    expect(await story.sort(page)).toEqual({ found: 0 });
+    story.answerSuggestion(keep?.id ?? "", true);
+    expect(pageOf(page).draft.facts).toEqual([{ text: "Mara lost her hand.", truth: "true" }]);
+    expect(await story.sort(page)).toEqual({ found: 0 });
+  });
+
+  it("says why when no model can read it, and never sends a private note", async () => {
+    ready = [];
+    expect(await story.sort(written())).toEqual({ failed: "no-model" });
+    ready = ["strong"];
+    const note = add({ ...emptyContent("note", "Mine"), body: "Mara is based on my aunt." }, false);
+    expect(await story.sort(note)).toEqual({ found: 0 });
+    expect(asked).toEqual([]);
+  });
+});
+
+describe("the tools a game shows", () => {
+  it("lets the GM pick them only until the person has", () => {
+    expect(read({ action: "suggest", tells: ["finds", "people"] })).toContain("finds, people");
+    expect(story.book(PROJECT).outline.tools).toEqual(["finds", "people"]);
+    expect(read({ action: "suggest", tells: ["scenes"] })).toContain("Change tools");
+    expect(story.book(PROJECT).outline.tools).toEqual(["finds", "people"]);
   });
 });

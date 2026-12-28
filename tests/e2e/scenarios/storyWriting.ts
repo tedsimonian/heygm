@@ -25,3 +25,25 @@ export const storyWriting =
       return { text: JSON.stringify({ clashes: [{ ...CLASH, page: maraId() }] }) };
     return undefined;
   };
+
+/** A page to sort: a name with no page, a word that is no name, and words a gate can hold. */
+export const SORTED = {
+  words:
+    "The city burned on Bread Day. A woman called Sister Maren saw who did it. The bar is on the inside.",
+  keep: ["Sister Maren saw who burned the city.", "The city burned on Bread Day."],
+  find: "The bar is on the inside.",
+} as const;
+
+/** What the writing model finds in a page's words (docs/story.md, "Must stay true"). */
+export const storySorting =
+  (gateId: () => string): Scenario =>
+  () =>
+  ({ body }) =>
+    body.includes("You read what a person wrote about the game")
+      ? {
+          text: JSON.stringify({
+            keep: SORTED.keep,
+            finds: [{ page: gateId(), text: SORTED.find, secret: "" }],
+          }),
+        }
+      : undefined;
