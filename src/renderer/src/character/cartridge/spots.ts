@@ -1,4 +1,4 @@
-import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
+import { WORK_AREA_IDS } from "@shared/workAreas";
 import { HOME_COMPUTER } from "../crew/roster";
 import { type Seen, see } from "./camera";
 import { type Plan, type Stand, slotStand, TRAY, trayStand } from "./layout";
@@ -12,9 +12,9 @@ import type { BoardFrame, TableFrame } from "./table";
 
 /** A box in px from the scene's middle, and its name's middle. `wide`: the px its name may take. */
 export type SpotFrame = {
-  /** The part's name: an area, `tray` for the ones that rest, `case` for what is finished, `@` and a computer, `family:` and one, `+` and a place. */
+  /** The part's name: an area, `tray` for the ones that rest, `case` for what is finished, `@` and a computer, `+` and a place. */
   key: string;
-  kind: "area" | "computer" | "tray" | "case" | "family" | "pile";
+  kind: "area" | "computer" | "tray" | "case" | "home" | "pile";
   x: number;
   y: number;
   width: number;
@@ -60,16 +60,12 @@ export function spotsOf(
     return { ...seen, y: seen.y - lift };
   };
   const spots: SpotFrame[] = [];
-  const tag = (key: string, kind: "family" | "pile", { x, y }: Seen, alpha = 1) =>
+  const tag = (key: string, kind: "home" | "pile", { x, y }: Seen, alpha = 1) =>
     spots.push({ key, kind, x, y, width: 0, height: 0, name: { x, y }, wide: 0, alpha });
 
   // The GM's own table, on the near edge past the areas.
   const [half = 0, , front = 0] = plan.get("mat") ?? [];
-  tag(HOME_COMPUTER, "family", at(half * 0.7, front + 0.2));
-  for (const family of WORK_FAMILIES) {
-    const [left = 0, , , front = 0] = plan.get(`family:${family}`) ?? [];
-    tag(`family:${family}`, "family", at(left + 0.3, front));
-  }
+  tag(HOME_COMPUTER, "home", at(half * 0.7, front + 0.2));
   for (const area of WORK_AREA_IDS) {
     const [x = 0, y = 0, own = 0] = plan.get(`name:${area}`) ?? [];
     const boxes = [...plan].filter(([part]) => part.startsWith(`slots:${area}:`));
@@ -118,18 +114,6 @@ export function spotsOf(
       alpha: fade.get(part) ?? 1,
     });
   }
-  // A family's word the open lid stands before makes way for it.
-  const open = spots.find(({ key }) => key === "case");
-  if (open && lid > 0)
-    for (const word of spots)
-      if (
-        word.kind === "family" &&
-        word.y > open.y - NAME_HALF * px &&
-        word.y < open.y + open.height &&
-        word.x > open.x - LEAST_NAME * px &&
-        word.x < open.x + open.width
-      )
-        word.alpha = 1 - lid;
   for (const [place, more] of piles) {
     const board = boards.find(({ id }) => place === `@${id}`);
     if (more <= 0 || board?.closed) continue;

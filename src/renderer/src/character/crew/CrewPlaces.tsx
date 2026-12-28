@@ -1,11 +1,10 @@
 import { awayWord } from "@shared/devices";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
+import { WORK_AREA_IDS } from "@shared/workAreas";
 import type React from "react";
 import { StatusDot } from "../../design/core/StatusDot";
-import { FAMILY } from "../cartridge/board";
-import { familyName, jobPlaceName } from "../cartridge/paint";
+import { jobPlaceName } from "../cartridge/paint";
 import { sideways } from "../cartridge/peers";
 import type { SpotFrame } from "../cartridge/spots";
 import type { BoardFrame, PlaceSaid } from "../cartridge/table";
@@ -69,17 +68,6 @@ export function CrewPlaces({
   return (
     <>
       <div className="fm-crew-places">
-        {WORK_FAMILIES.map((family) => (
-          <span
-            key={family}
-            ref={(node) => hold(`family:${family}`, node)}
-            className="fm-crew-tag"
-            data-crew-family={family}
-            style={{ "--crew-family": FAMILY[family] } as React.CSSProperties}
-          >
-            <span>{familyName(family)}</span>
-          </span>
-        ))}
         {WORK_AREA_IDS.map((area) => {
           const mates = matesOf(area);
           const asks = mates.some((mate) => mate.asks);
@@ -237,7 +225,7 @@ export function placeSpots(
       "--crew-place-high": px(spot.height),
       opacity: String(Math.round(spot.alpha * 100) / 100),
     });
-    if (spot.kind === "family" || spot.kind === "pile") continue;
+    if (spot.kind === "home" || spot.kind === "pile") continue;
     write(element, {
       "--crew-name-x": px(spot.name.x - spot.x),
       "--crew-name-y": px(spot.name.y - spot.y),

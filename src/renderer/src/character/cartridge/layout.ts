@@ -11,7 +11,7 @@ import { nameWideIn, type Peer, peerReach, planPeers } from "./peers";
 // their size however small the table is drawn, so in a small window the rows
 // step apart and the table widens until every name has a place of its own.
 
-/** A work area as the table needs it: its name, and the family its neighbours share a heading with. */
+/** A work area as the table needs it: its name, and the family of work it stays in one row with. */
 export type Area = { id: string; family?: string | undefined };
 
 /** The parts by name. Each value is a list of numbers, so one plan can glide into the next. */
@@ -50,7 +50,6 @@ const WIDEST = 1.56;
 /** From one slot box to the next: beside it, and behind it. */
 const BOX = { across: 3.3, deep: 2 } as const;
 const AREA_GAP = 0.32;
-const FAMILY_GAP = 0.3;
 /** Half the console's width, and the room it needs to each side of the middle row. */
 const CONSOLE_HALF = 1.8;
 const MIDDLE_ROW = 1.75;
@@ -64,8 +63,8 @@ const BEHIND_LINE = 1.9;
 const BEFORE_LINE = 2.15;
 /** From a box's middle to its area's name. */
 const NAME_BEFORE = 0.92;
-/** From an area's name to its family's, on the near edge of the field they share. */
-const FAMILY_BEFORE = 0.6;
+/** From an area's name to the table's near edge, where the name of the GM's own computer stands. */
+const EDGE_BEFORE = 0.6;
 const MOST_DEEP = 6;
 
 type Boxes = ReadonlyMap<string, number>;
@@ -91,11 +90,7 @@ type Row = { deep: number; width: number; across: number[] };
 /** One row with its boxes stacked at most `deep`: how many stand side by side in each area, and how wide that is. */
 function rowAt(areas: readonly Area[], boxes: Boxes, deep: number): Row {
   const across = areas.map((area) => Math.ceil((boxes.get(area.id) ?? 1) / deep));
-  const gaps = areas.reduce(
-    (sum, area, at) =>
-      at === 0 ? 0 : sum + AREA_GAP + (area.family === areas[at - 1]?.family ? 0 : FAMILY_GAP),
-    0,
-  );
+  const gaps = Math.max(0, areas.length - 1) * AREA_GAP;
   const width = across.reduce((sum, columns) => sum + columns * BOX.across, gaps);
   const used = Math.max(
     1,
@@ -106,11 +101,11 @@ function rowAt(areas: readonly Area[], boxes: Boxes, deep: number): Row {
 
 /** The copper lines' distance from the middle. */
 const LINE = MIDDLE_ROW + 0.3;
-/** Where the table's edges lie, for rows this deep and family names this far from the areas'. */
-function depthOf(behind: number, before: number, family: number) {
+/** Where the table's edges lie, for rows this deep and a near edge this far from the areas' names. */
+function depthOf(behind: number, before: number, edge: number) {
   return {
-    back: LINE + BEHIND_LINE + (behind - 1) * BOX.deep + 1.05 + family - FAMILY_BEFORE,
-    front: -(LINE + BEFORE_LINE + (before - 1) * BOX.deep + NAME_BEFORE + family + 0.5),
+    back: LINE + BEHIND_LINE + (behind - 1) * BOX.deep + 1.05,
+    front: -(LINE + BEFORE_LINE + (before - 1) * BOX.deep + NAME_BEFORE + edge + 0.2),
   };
 }
 
@@ -132,7 +127,7 @@ function shapeOf(
     for (let b = 1; b <= MOST_DEEP; b++) {
       const rows: [Row, Row] = [rowAt(behind, boxes, a), rowAt(before, boxes, b)];
       const width = Math.max(LEAST_WIDTH, rows[0].width + EDGE * 2, rows[1].width + EDGE * 2);
-      const { back, front } = depthOf(rows[0].deep, rows[1].deep, FAMILY_BEFORE);
+      const { back, front } = depthOf(rows[0].deep, rows[1].deep, EDGE_BEFORE);
       const score = sizeOf(width, back, front);
       if (!best || score > best.score + 1e-9) best = { rows, width, score };
     }
@@ -145,8 +140,7 @@ function shapeOf(
  * Parts: `mat` (half its width, its back, its front), `line` (the copper
  * lines' distance from the middle), `fit` (the scale it is drawn at in this
  * room), `names` (the px of the window a computer's name may take), `slots:<place>:<n>`, `tray` and `case` (their middles), `name:<area>`
- * (its middle, and the width it may take), `family:<name>` (left, right,
- * back, front), and those of ./peers.ts for each other computer.
+ * (its middle, and the width it may take), and those of ./peers.ts for each other computer.
  */
 export function planTable(
   areas: readonly Area[],
@@ -187,8 +181,8 @@ function planAt(
   scale: number,
   names: ReturnType<typeof namesIn>,
 ): Plan {
-  const family = Math.max(FAMILY_BEFORE, NAME_LINE / (UNIT * 0.68 * scale));
-  const { back, front } = depthOf(rows[0].deep, rows[1].deep, family);
+  const edge = Math.max(EDGE_BEFORE, NAME_LINE / (UNIT * 0.68 * scale));
+  const { back, front } = depthOf(rows[0].deep, rows[1].deep, edge);
   const line = LINE;
   // The names need room side by side too, and width is what a window has to spare.
   const narrowest = (least - EDGE * 2) / Math.max(behind.length, before.length);
@@ -209,15 +203,14 @@ function planAt(
     // What the row leaves free is shared out, so the areas stand evenly over the whole table.
     const spare = (width - EDGE * 2 - used) / Math.max(1, row.length);
     let x = -half + EDGE;
-    const families = new Map<string, [number, number]>();
     row.forEach((area, at) => {
-      const gap = at === 0 ? 0 : AREA_GAP + (area.family === row[at - 1]?.family ? 0 : FAMILY_GAP);
+      const gap = at === 0 ? 0 : AREA_GAP;
       if (gap > 0) gaps[index as 0 | 1].push(x + gap / 2);
       x += gap;
       const columns = across[at] ?? 1;
       const own = columns * BOX.across + spare;
       const middle = x + own / 2;
-      const first = away * (line + (away > 0 ? BEHIND_LINE + family - FAMILY_BEFORE : BEFORE_LINE));
+      const first = away * (line + (away > 0 ? BEHIND_LINE : BEFORE_LINE));
       const count = boxes.get(area.id) ?? 1;
       let nearest = first;
       for (let n = 0; n < count; n++) {
@@ -229,18 +222,8 @@ function planAt(
         ]);
       }
       plan.set(`name:${area.id}`, [middle, nearest - NAME_BEFORE, own]);
-      if (area.family !== undefined) {
-        const reach = families.get(area.family);
-        families.set(area.family, [reach?.[0] ?? x, x + own]);
-      }
       x += own;
     });
-    const field =
-      away > 0
-        ? [back - 0.33, line + BEHIND_LINE - NAME_BEFORE - FAMILY_BEFORE]
-        : [-line - 0.24, front + 0.5];
-    for (const [name, [left, right]] of families)
-      plan.set(`family:${name}`, [left, right, ...field]);
   }
 
   // The tray and the case lie halfway between the console and the table's edges.

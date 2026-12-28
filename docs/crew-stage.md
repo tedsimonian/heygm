@@ -41,7 +41,7 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   The area only places the cartridge; it changes nothing about how the work runs.
 - **What it looks like** (`figures.ts`), so it can be told apart at a glance:
   - The shell's color says the kind of job: orange for design, blue for sound, pink for art, green for building.
-    It is the color of the family's outline on the board, and nothing else has a color of its own: yellow alone means it needs the person.
+    Nothing else has a color of its own: yellow alone means it needs the person.
   - The little screen shows the job's area as a picture.
   - The sticker names the model in the words Settings uses, on two lines when it is long.
   - One to five plus signs say how hard the model thinks: low, medium, high, extra high, max (`runsOf` in `places.ts`).
@@ -70,7 +70,7 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
 
 The GM's console is always the board's exact middle, and the board is as wide to its left as to its right (`cartridge/layout.ts`, `layout.test.ts`).
 
-- **Ten areas in four families** (`src/shared/workAreas.ts`) stand in two rows, each under its name, with the families as colored outlines.
+- **Ten areas in four families** (`src/shared/workAreas.ts`) stand in two rows, each under its name, a family always in one row.
   An area with nobody at work keeps its box, quieter.
 - **It grows with the work.**
   Three cartridges fill a slot box; a fourth brings the area another, the area widens or deepens, its neighbours make room, and the board grows on both sides alike.
