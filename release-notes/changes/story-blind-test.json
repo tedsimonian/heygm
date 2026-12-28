@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "story-blind-test",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Pick your writing AI by a blind test",
+      "body": "Two to four of your AIs write the same short moment. You read the texts without names, pick the one you like, and then see who wrote it. That AI writes your story from then on. Each one uses one short answer from your own plan.",
+      "picture": {
+        "dark": "story-blind-test-dark.webp",
+        "light": "story-blind-test-light.webp",
+        "alt": "Two short texts side by side, each with the button I like this one and no name"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
