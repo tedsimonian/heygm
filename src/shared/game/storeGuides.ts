@@ -34,6 +34,8 @@ export type StoreStep = { id: StoreStepId; page?: string };
 type StoreGuide = {
   /** Where the store says what it keeps of a sale; a person's own website has no store. */
   cut?: string;
+  /** The store shows its terms only after a sign-in, so `cut` is a news report and the screen says so. */
+  cutFromNews?: true;
   steps: readonly StoreStep[];
 };
 
@@ -56,8 +58,8 @@ export const STORE_GUIDES: Record<GuidedStore, StoreGuide> = {
     ],
   },
   steam: {
-    // Valve's own terms are behind a sign-in, so this is the news of the day they changed.
     cut: "https://techcrunch.com/?p=1753729",
+    cutFromNews: true,
     steps: [
       { id: "account", page: "https://partner.steamgames.com/steamdirect" },
       { id: "fee", page: `${STEAM}/gettingstarted/appfee` },

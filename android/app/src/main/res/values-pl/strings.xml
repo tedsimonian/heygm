@@ -3252,6 +3252,7 @@
     <string name="gameArtistFree">Darmowe paczki grafik</string>
     <string name="gameArtistHave">Już ją mam</string>
     <string name="gameArtistHaveFolder">Pokaż GM mój folder z grafiką</string>
+    <string name="gameArtistHaveOther">Aby pokazać GM swój folder, przejdź do komputera, na którym działa HeyGM.</string>
     <string name="gameArtistHaveWhy">Grafika kupiona albo zrobiona wcześniej. GM najpierw ją obejrzy, zanim zrobi coś nowego.</string>
     <string name="gameArtistHelpers">Robi ją GM</string>
     <string name="gameArtistMe">Robię ją ja</string>
@@ -3299,9 +3300,9 @@
     <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
     <string name="gameCutEpic">Nic z pierwszego miliona dolarów w roku, potem 12%%.</string>
-    <string name="gameCutGooglePlay">W wielu krajach 10%% pierwszego miliona dolarów w roku i 5%% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.</string>
+    <string name="gameCutGooglePlay">W wielu krajach 10%% pierwszego miliona dolarów w roku, potem więcej, i 5%% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.</string>
     <string name="gameCutItch">Ty wybierasz ile. Bez zmian jest to 10%%. Do tego dochodzą opłaty za kartę.</string>
-    <string name="gameCutSteam">30%%, a po 10 milionach dolarów sprzedaży mniej.</string>
+    <string name="gameCutSteam">30%%, a po 10 milionach dolarów sprzedaży mniej. To z artykułu prasowego z 2018 roku: Steam pokazuje swoje warunki dopiero po zalogowaniu.</string>
     <string name="gameCutWebsite">Nic. Usługa, która przyjmuje płatności, może zatrzymać część.</string>
     <string name="gameDecisionBecause">Dlaczego: %1$s</string>
     <string name="gameDecisionCancel">Anuluj</string>
@@ -3442,7 +3443,7 @@
     <string name="gameGuideCut">Ile zatrzymuje sklep</string>
     <string name="gameGuideDone">Zrobione: %1$s z %2$s</string>
     <string name="gameGuideOpen">Otwórz stronę</string>
-    <string name="gameGuideOpenLabel">Otwórz stronę %2$s: %1$s</string>
+    <string name="gameGuideOpenNews">Otwórz artykuł</string>
     <string name="gameGuideOwn">Nie mam stałych kroków dla opisanego miejsca. Przejdź je z GM.</string>
     <string name="gameGuideTitle">Twoje kroki w każdym sklepie</string>
     <string name="gameHelpersBusy">Twoi pomocnicy pracują</string>

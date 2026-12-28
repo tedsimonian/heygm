@@ -95,7 +95,7 @@ export function StoreGuides({ game }: { game: GameView }) {
 }
 
 function Guide({ store, game }: { store: GuidedStore; game: GameView }) {
-  const { cut, steps } = STORE_GUIDES[store];
+  const { cut, cutFromNews, steps } = STORE_GUIDES[store];
   const did = game.journey.storeSteps[store] ?? [];
   const done = steps.filter(({ id }) => did.includes(id)).length;
   const name = storeWord(store);
@@ -111,7 +111,13 @@ function Guide({ store, game }: { store: GuidedStore; game: GameView }) {
         <p>
           <b>{m.gameGuideCut()}</b> {CUTS[store]()}
         </p>
-        {cut && <OpenPage page={cut} label={`${name}: ${m.gameGuideCut()}`} />}
+        {cut && (
+          <OpenPage
+            page={cut}
+            what={`${name}, ${m.gameGuideCut()}`}
+            words={cutFromNews ? m.gameGuideOpenNews() : undefined}
+          />
+        )}
       </div>
       <ol>
         {steps.map((step) => (
@@ -152,24 +158,28 @@ function Step({
           {id === "forms" && <small>{m.gameStoreFormsTax()}</small>}
         </span>
       </label>
-      {page && (
-        <OpenPage
-          page={page}
-          label={m.gameGuideOpenLabel({ store: storeWord(store), step: title })}
-        />
-      )}
+      {page && <OpenPage page={page} what={`${storeWord(store)}, ${title}`} />}
     </li>
   );
 }
 
-const OpenPage = ({ page, label }: { page: string; label: string }) => (
+/** Many such buttons stand on one page, so the spoken name adds what each opens after the words it shows. */
+const OpenPage = ({
+  page,
+  what,
+  words = m.gameGuideOpen(),
+}: {
+  page: string;
+  what: string;
+  words?: string;
+}) => (
   <Button
     variant="secondary"
     size="sm"
-    aria-label={label}
+    aria-label={`${words}: ${what}`}
     data-game-store-page={page}
     onClick={() => void window.heygm.app.openExternal(page)}
   >
-    {m.gameGuideOpen()}
+    {words}
   </Button>
 );

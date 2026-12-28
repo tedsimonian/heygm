@@ -2934,6 +2934,7 @@
     <string name="gameArtistFree">무료 아트 팩</string>
     <string name="gameArtistHave">이미 가지고 있어요</string>
     <string name="gameArtistHaveFolder">GM에게 내 아트 폴더 보여 주기</string>
+    <string name="gameArtistHaveOther">GM에게 폴더를 보여 주려면 HeyGM이 실행되는 컴퓨터에서 하세요.</string>
     <string name="gameArtistHaveWhy">전에 샀거나 만든 아트예요. GM은 새로 만들기 전에 먼저 그것을 봐요.</string>
     <string name="gameArtistHelpers">GM이 만들어요</string>
     <string name="gameArtistMe">제가 만들어요</string>
@@ -2981,9 +2982,9 @@
     <string name="gameConsoleNote">Nintendo, Sony, Microsoft 같은 콘솔 제조사의 승인을 먼저 받아야 해요. 컴퓨터 버전을 먼저 만들면 기다리는 동안 해 보고 시험할 수 있어요.</string>
     <string name="gameContinue">계속</string>
     <string name="gameCutEpic">해마다 첫 100만 달러까지는 0%%, 그다음은 12%%예요.</string>
-    <string name="gameCutGooglePlay">많은 나라에서 해마다 첫 100만 달러까지 10%%이고, Google로 결제하면 5%%가 더 붙어요. 플레이어가 있는 나라를 확인하세요.</string>
+    <string name="gameCutGooglePlay">많은 나라에서 해마다 첫 100만 달러까지 10%%이고 그 뒤로는 더 높으며, Google로 결제하면 5%%가 더 붙어요. 플레이어가 있는 나라를 확인하세요.</string>
     <string name="gameCutItch">얼마인지 직접 정해요. 바꾸지 않으면 10%%예요. 카드 수수료는 따로 붙어요.</string>
-    <string name="gameCutSteam">30%%이고, 매출이 1,000만 달러를 넘으면 줄어요.</string>
+    <string name="gameCutSteam">30%%이고, 매출이 1,000만 달러를 넘으면 줄어요. 2018년 뉴스 기사에서 본 내용이에요. Steam은 로그인한 뒤에만 조건을 보여 줘요.</string>
     <string name="gameCutWebsite">없어요. 결제를 받는 서비스가 일부를 가져갈 수 있어요.</string>
     <string name="gameDecisionBecause">이유: %1$s</string>
     <string name="gameDecisionCancel">취소</string>
@@ -3124,7 +3125,7 @@
     <string name="gameGuideCut">스토어가 가져가는 몫</string>
     <string name="gameGuideDone">%2$s개 중 %1$s개 완료</string>
     <string name="gameGuideOpen">페이지 열기</string>
-    <string name="gameGuideOpenLabel">%2$s 페이지 열기: %1$s</string>
+    <string name="gameGuideOpenNews">뉴스 기사 열기</string>
     <string name="gameGuideOwn">직접 적은 곳에는 정해진 단계가 없어요. GM과 함께 진행하세요.</string>
     <string name="gameGuideTitle">스토어별 단계</string>
     <string name="gameHelpersBusy">도우미들이 작업 중이에요</string>

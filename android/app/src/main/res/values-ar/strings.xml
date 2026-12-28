@@ -3464,6 +3464,7 @@
     <string name="gameArtistFree">حزم رسوم مجانية</string>
     <string name="gameArtistHave">لديّ بعضها بالفعل</string>
     <string name="gameArtistHaveFolder">أرِ GM مجلد الرسوم الخاص بي</string>
+    <string name="gameArtistHaveOther">لتُري GM مجلدك، اذهب إلى الجهاز الذي يعمل عليه HeyGM.</string>
     <string name="gameArtistHaveWhy">رسوم اشتريتها أو صنعتها من قبل. ينظر إليها GM أولًا قبل أن يصنع أي جديد.</string>
     <string name="gameArtistHelpers">يصنعها GM</string>
     <string name="gameArtistMe">أصنعها بنفسي</string>
@@ -3511,9 +3512,9 @@
     <string name="gameConsoleNote">يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.</string>
     <string name="gameContinue">متابعة</string>
     <string name="gameCutEpic">لا شيء من أول مليون دولار كل سنة، ثم 12%%.</string>
-    <string name="gameCutGooglePlay">في بلدان كثيرة 10%% من أول مليون دولار كل سنة، و5%% إضافية عندما يدفع اللاعبون عبر Google. تحقّق من بلدان لاعبيك.</string>
+    <string name="gameCutGooglePlay">في بلدان كثيرة 10%% من أول مليون دولار كل سنة، وأكثر بعد ذلك، و5%% إضافية عندما يدفع اللاعبون عبر Google. تحقّق من بلدان لاعبيك.</string>
     <string name="gameCutItch">أنت تختار كم. إنها 10%% إن لم تغيّر شيئًا. وتُضاف رسوم البطاقة.</string>
-    <string name="gameCutSteam">30%%، وأقل بعد 10 ملايين دولار من المبيعات.</string>
+    <string name="gameCutSteam">30%%، وأقل بعد 10 ملايين دولار من المبيعات. هذا من تقرير إخباري عام 2018: لا يعرض Steam شروطه إلا بعد تسجيل الدخول.</string>
     <string name="gameCutWebsite">لا شيء. قد تحتفظ الخدمة التي تستلم المدفوعات بجزء.</string>
     <string name="gameDecisionBecause">السبب: %1$s</string>
     <string name="gameDecisionCancel">إلغاء</string>
@@ -3654,7 +3655,7 @@
     <string name="gameGuideCut">ما يحتفظ به المتجر</string>
     <string name="gameGuideDone">تم %1$s من %2$s</string>
     <string name="gameGuideOpen">افتح الصفحة</string>
-    <string name="gameGuideOpenLabel">افتح صفحة %2$s: %1$s</string>
+    <string name="gameGuideOpenNews">افتح التقرير الإخباري</string>
     <string name="gameGuideOwn">ليست لديّ خطوات ثابتة للمكان الذي وصفته. راجعها مع GM.</string>
     <string name="gameGuideTitle">خطواتك في كل متجر</string>
     <string name="gameHelpersBusy">مساعدوك يعملون</string>

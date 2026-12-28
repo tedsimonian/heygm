@@ -171,8 +171,9 @@ A step has a tick, one line where the store asks something of its own, such as a
 - The steps and pages are in `src/shared/game/storeGuides.ts`, read from the stores' own pages on the date in `STORE_GUIDES_AS_OF`, which the screen shows.
   Read them all again before moving that date.
   They are plain text, so they cost no model.
+  Steam shows what it keeps only after a sign-in, so that one line comes from a news report, and the screen says so.
 - The ticks are in the journey as `storeSteps`.
-  A store that is put aside keeps its ticks, and a new round clears only what each release does again: upload, check, publish and play.
+  A store that is put aside keeps its ticks but leaves the helpers' page, and a new round clears only what each release does again: upload, check, publish and play.
 - A console store has no steps here, because its maker shows them only to people it has accepted; nor has a place the person described.
   The screen says so and points to the GM.
 - For tax the screen says only to look up the country's rules or ask an accountant.

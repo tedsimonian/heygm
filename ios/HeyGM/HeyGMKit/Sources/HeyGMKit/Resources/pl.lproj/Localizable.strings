@@ -2613,6 +2613,7 @@
 "gameArtistFree" = "Darmowe paczki grafik";
 "gameArtistHave" = "Już ją mam";
 "gameArtistHaveFolder" = "Pokaż GM mój folder z grafiką";
+"gameArtistHaveOther" = "Aby pokazać GM swój folder, przejdź do komputera, na którym działa HeyGM.";
 "gameArtistHaveWhy" = "Grafika kupiona albo zrobiona wcześniej. GM najpierw ją obejrzy, zanim zrobi coś nowego.";
 "gameArtistHelpers" = "Robi ją GM";
 "gameArtistMe" = "Robię ją ja";
@@ -2660,9 +2661,9 @@
 "gameConsoleNote" = "Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.";
 "gameContinue" = "Dalej";
 "gameCutEpic" = "Nic z pierwszego miliona dolarów w roku, potem 12%%.";
-"gameCutGooglePlay" = "W wielu krajach 10%% pierwszego miliona dolarów w roku i 5%% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.";
+"gameCutGooglePlay" = "W wielu krajach 10%% pierwszego miliona dolarów w roku, potem więcej, i 5%% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.";
 "gameCutItch" = "Ty wybierasz ile. Bez zmian jest to 10%%. Do tego dochodzą opłaty za kartę.";
-"gameCutSteam" = "30%%, a po 10 milionach dolarów sprzedaży mniej.";
+"gameCutSteam" = "30%%, a po 10 milionach dolarów sprzedaży mniej. To z artykułu prasowego z 2018 roku: Steam pokazuje swoje warunki dopiero po zalogowaniu.";
 "gameCutWebsite" = "Nic. Usługa, która przyjmuje płatności, może zatrzymać część.";
 "gameDecisionBecause" = "Dlaczego: %1$@";
 "gameDecisionCancel" = "Anuluj";
@@ -2803,7 +2804,7 @@
 "gameGuideCut" = "Ile zatrzymuje sklep";
 "gameGuideDone" = "Zrobione: %1$@ z %2$@";
 "gameGuideOpen" = "Otwórz stronę";
-"gameGuideOpenLabel" = "Otwórz stronę %2$@: %1$@";
+"gameGuideOpenNews" = "Otwórz artykuł";
 "gameGuideOwn" = "Nie mam stałych kroków dla opisanego miejsca. Przejdź je z GM.";
 "gameGuideTitle" = "Twoje kroki w każdym sklepie";
 "gameHelpersBusy" = "Twoi pomocnicy pracują";

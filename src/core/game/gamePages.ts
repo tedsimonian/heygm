@@ -305,10 +305,13 @@ export function gamePages(journey: Journey): Record<string, string> {
       ],
       ...answered(
         "Steps the person did in each store",
-        GUIDED_STORES.flatMap((store) => {
-          const done = journey.storeSteps[store]?.length ?? 0;
-          return done ? [`${STORE[store]} ${done} of ${STORE_GUIDES[store].steps.length}`] : [];
-        }).join(", ") || undefined,
+        // A store that was put aside keeps its ticks, but is no news to a helper.
+        GUIDED_STORES.filter((store) => a.stores?.includes(store))
+          .flatMap((store) => {
+            const done = journey.storeSteps[store]?.length ?? 0;
+            return done ? [`${STORE[store]} ${done} of ${STORE_GUIDES[store].steps.length}`] : [];
+          })
+          .join(", ") || undefined,
       ),
       ["Released", a.released === "yes" ? "yes" : "not yet"],
       ["Who publishes", "the person, always; never publish, post or send anything for them"],

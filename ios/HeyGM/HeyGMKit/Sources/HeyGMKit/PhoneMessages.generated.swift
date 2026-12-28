@@ -2724,6 +2724,7 @@ public enum PhoneMessages {
     public static func `gameArtistFree`() -> String { PhoneWords.format("gameArtistFree", []) }
     public static func `gameArtistHave`() -> String { PhoneWords.format("gameArtistHave", []) }
     public static func `gameArtistHaveFolder`() -> String { PhoneWords.format("gameArtistHaveFolder", []) }
+    public static func `gameArtistHaveOther`() -> String { PhoneWords.format("gameArtistHaveOther", []) }
     public static func `gameArtistHaveWhy`() -> String { PhoneWords.format("gameArtistHaveWhy", []) }
     public static func `gameArtistHelpers`() -> String { PhoneWords.format("gameArtistHelpers", []) }
     public static func `gameArtistMe`() -> String { PhoneWords.format("gameArtistMe", []) }
@@ -2914,7 +2915,7 @@ public enum PhoneMessages {
     public static func `gameGuideCut`() -> String { PhoneWords.format("gameGuideCut", []) }
     public static func `gameGuideDone`(`done`: String, `total`: String) -> String { PhoneWords.format("gameGuideDone", [`done`, `total`]) }
     public static func `gameGuideOpen`() -> String { PhoneWords.format("gameGuideOpen", []) }
-    public static func `gameGuideOpenLabel`(`step`: String, `store`: String) -> String { PhoneWords.format("gameGuideOpenLabel", [`step`, `store`]) }
+    public static func `gameGuideOpenNews`() -> String { PhoneWords.format("gameGuideOpenNews", []) }
     public static func `gameGuideOwn`() -> String { PhoneWords.format("gameGuideOwn", []) }
     public static func `gameGuideTitle`() -> String { PhoneWords.format("gameGuideTitle", []) }
     public static func `gameHelpersBusy`() -> String { PhoneWords.format("gameHelpersBusy", []) }
@@ -14280,6 +14281,7 @@ extension PhoneWords {
         "gameArtistFree": [],
         "gameArtistHave": [],
         "gameArtistHaveFolder": [],
+        "gameArtistHaveOther": [],
         "gameArtistHaveWhy": [],
         "gameArtistHelpers": [],
         "gameArtistMe": [],
@@ -14470,7 +14472,7 @@ extension PhoneWords {
         "gameGuideCut": [],
         "gameGuideDone": ["done", "total"],
         "gameGuideOpen": [],
-        "gameGuideOpenLabel": ["step", "store"],
+        "gameGuideOpenNews": [],
         "gameGuideOwn": [],
         "gameGuideTitle": [],
         "gameHelpersBusy": [],

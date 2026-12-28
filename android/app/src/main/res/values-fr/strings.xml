@@ -3146,6 +3146,7 @@
     <string name="gameArtistFree">Packs graphiques gratuits</string>
     <string name="gameArtistHave">J’en ai déjà</string>
     <string name="gameArtistHaveFolder">Montrer mon dossier d’images au GM</string>
+    <string name="gameArtistHaveOther">Pour montrer votre dossier au GM, allez sur l’ordinateur où tourne HeyGM.</string>
     <string name="gameArtistHaveWhy">Des images achetées ou faites avant. Le GM les regarde d’abord, avant d’en faire de nouvelles.</string>
     <string name="gameArtistHelpers">Le GM les fait</string>
     <string name="gameArtistMe">Je les fais</string>
@@ -3193,9 +3194,9 @@
     <string name="gameConsoleNote">Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.</string>
     <string name="gameContinue">Continuer</string>
     <string name="gameCutEpic">Rien sur le premier million de dollars de chaque année, puis 12 %%.</string>
-    <string name="gameCutGooglePlay">Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.</string>
+    <string name="gameCutGooglePlay">Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, plus au-delà, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.</string>
     <string name="gameCutItch">C’est vous qui choisissez. 10 %% si vous ne changez rien. Les frais de carte s’ajoutent.</string>
-    <string name="gameCutSteam">30 %%, et moins après 10 millions de dollars de ventes.</string>
+    <string name="gameCutSteam">30 %%, et moins après 10 millions de dollars de ventes. Cela vient d’un article de presse de 2018 : Steam ne montre ses conditions qu’après la connexion.</string>
     <string name="gameCutWebsite">Rien. Le service qui encaisse les paiements peut garder une part.</string>
     <string name="gameDecisionBecause">Pourquoi : %1$s</string>
     <string name="gameDecisionCancel">Annuler</string>
@@ -3336,7 +3337,7 @@
     <string name="gameGuideCut">Ce que la boutique garde</string>
     <string name="gameGuideDone">%1$s sur %2$s faites</string>
     <string name="gameGuideOpen">Ouvrir la page</string>
-    <string name="gameGuideOpenLabel">Ouvrir la page de %2$s : %1$s</string>
+    <string name="gameGuideOpenNews">Ouvrir l’article</string>
     <string name="gameGuideOwn">Je n’ai pas d’étapes fixes pour l’endroit que vous avez décrit. Voyez-les avec le GM.</string>
     <string name="gameGuideTitle">Vos étapes dans chaque boutique</string>
     <string name="gameHelpersBusy">Vos assistants travaillent</string>

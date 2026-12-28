@@ -3252,6 +3252,7 @@
     <string name="gameArtistFree">Bezplatné balíčky grafiky</string>
     <string name="gameArtistHave">Už nějakou mám</string>
     <string name="gameArtistHaveFolder">Ukázat GM moji složku s grafikou</string>
+    <string name="gameArtistHaveOther">Chcete-li GM ukázat svou složku, jděte k počítači, kde běží HeyGM.</string>
     <string name="gameArtistHaveWhy">Grafika, kterou jste koupili nebo udělali dřív. GM se na ni nejdřív podívá, než udělá něco nového.</string>
     <string name="gameArtistHelpers">Udělá ji GM</string>
     <string name="gameArtistMe">Dělám ji já</string>
@@ -3299,9 +3300,9 @@
     <string name="gameConsoleNote">Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.</string>
     <string name="gameContinue">Pokračovat</string>
     <string name="gameCutEpic">Nic z prvního milionu dolarů za rok, potom 12 %%.</string>
-    <string name="gameCutGooglePlay">V mnoha zemích 10 %% z prvního milionu dolarů za rok a o 5 %% víc, když se platí přes Google. Ověřte si země svých hráčů.</string>
+    <string name="gameCutGooglePlay">V mnoha zemích 10 %% z prvního milionu dolarů za rok, potom víc, a o 5 %% víc, když se platí přes Google. Ověřte si země svých hráčů.</string>
     <string name="gameCutItch">Kolik, určíte vy. Když nic nezměníte, je to 10 %%. K tomu poplatky za kartu.</string>
-    <string name="gameCutSteam">30 %%, po 10 milionech dolarů z prodeje méně.</string>
+    <string name="gameCutSteam">30 %%, po 10 milionech dolarů z prodeje méně. Je to z novinového článku z roku 2018: Steam své podmínky ukáže až po přihlášení.</string>
     <string name="gameCutWebsite">Nic. Část si může nechat služba, která přijímá platby.</string>
     <string name="gameDecisionBecause">Proč: %1$s</string>
     <string name="gameDecisionCancel">Zrušit</string>
@@ -3442,7 +3443,7 @@
     <string name="gameGuideCut">Co si nechá obchod</string>
     <string name="gameGuideDone">Hotovo %1$s z %2$s</string>
     <string name="gameGuideOpen">Otevřít stránku</string>
-    <string name="gameGuideOpenLabel">Otevřít stránku %2$s: %1$s</string>
+    <string name="gameGuideOpenNews">Otevřít článek</string>
     <string name="gameGuideOwn">Pro místo, které jste popsali, nemám pevné kroky. Projděte je s GM.</string>
     <string name="gameGuideTitle">Vaše kroky v každém obchodě</string>
     <string name="gameHelpersBusy">Vaši pomocníci pracují</string>

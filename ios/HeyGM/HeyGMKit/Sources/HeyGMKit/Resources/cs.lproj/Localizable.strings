@@ -2613,6 +2613,7 @@
 "gameArtistFree" = "Bezplatné balíčky grafiky";
 "gameArtistHave" = "Už nějakou mám";
 "gameArtistHaveFolder" = "Ukázat GM moji složku s grafikou";
+"gameArtistHaveOther" = "Chcete-li GM ukázat svou složku, jděte k počítači, kde běží HeyGM.";
 "gameArtistHaveWhy" = "Grafika, kterou jste koupili nebo udělali dřív. GM se na ni nejdřív podívá, než udělá něco nového.";
 "gameArtistHelpers" = "Udělá ji GM";
 "gameArtistMe" = "Dělám ji já";
@@ -2660,9 +2661,9 @@
 "gameConsoleNote" = "Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.";
 "gameContinue" = "Pokračovat";
 "gameCutEpic" = "Nic z prvního milionu dolarů za rok, potom 12 %%.";
-"gameCutGooglePlay" = "V mnoha zemích 10 %% z prvního milionu dolarů za rok a o 5 %% víc, když se platí přes Google. Ověřte si země svých hráčů.";
+"gameCutGooglePlay" = "V mnoha zemích 10 %% z prvního milionu dolarů za rok, potom víc, a o 5 %% víc, když se platí přes Google. Ověřte si země svých hráčů.";
 "gameCutItch" = "Kolik, určíte vy. Když nic nezměníte, je to 10 %%. K tomu poplatky za kartu.";
-"gameCutSteam" = "30 %%, po 10 milionech dolarů z prodeje méně.";
+"gameCutSteam" = "30 %%, po 10 milionech dolarů z prodeje méně. Je to z novinového článku z roku 2018: Steam své podmínky ukáže až po přihlášení.";
 "gameCutWebsite" = "Nic. Část si může nechat služba, která přijímá platby.";
 "gameDecisionBecause" = "Proč: %1$@";
 "gameDecisionCancel" = "Zrušit";
@@ -2803,7 +2804,7 @@
 "gameGuideCut" = "Co si nechá obchod";
 "gameGuideDone" = "Hotovo %1$@ z %2$@";
 "gameGuideOpen" = "Otevřít stránku";
-"gameGuideOpenLabel" = "Otevřít stránku %2$@: %1$@";
+"gameGuideOpenNews" = "Otevřít článek";
 "gameGuideOwn" = "Pro místo, které jste popsali, nemám pevné kroky. Projděte je s GM.";
 "gameGuideTitle" = "Vaše kroky v každém obchodě";
 "gameHelpersBusy" = "Vaši pomocníci pracují";

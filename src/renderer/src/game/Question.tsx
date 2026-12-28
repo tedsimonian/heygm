@@ -998,7 +998,9 @@ function OwnArt({ game }: { game: GameView }) {
     <>
       <p className="fm-game-note">{m.gameArtistHaveWhy()}</p>
       {/* A folder on another computer cannot be picked from this one. */}
-      {!view && (
+      {view ? (
+        <p className="fm-game-small">{m.gameArtistHaveOther()}</p>
+      ) : (
         <div>
           <Button
             type="button"

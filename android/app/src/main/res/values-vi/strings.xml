@@ -2934,6 +2934,7 @@
     <string name="gameArtistFree">Gói đồ họa miễn phí</string>
     <string name="gameArtistHave">Tôi đã có sẵn</string>
     <string name="gameArtistHaveFolder">Cho GM xem thư mục hình ảnh của tôi</string>
+    <string name="gameArtistHaveOther">Để cho GM xem thư mục của bạn, hãy dùng máy đang chạy HeyGM.</string>
     <string name="gameArtistHaveWhy">Hình ảnh bạn đã mua hoặc làm trước đây. GM xem chúng trước khi làm thứ gì mới.</string>
     <string name="gameArtistHelpers">GM làm</string>
     <string name="gameArtistMe">Tôi tự làm</string>
@@ -2981,9 +2982,9 @@
     <string name="gameConsoleNote">Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.</string>
     <string name="gameContinue">Tiếp tục</string>
     <string name="gameCutEpic">Không lấy gì từ 1 triệu đô la đầu tiên mỗi năm, sau đó lấy 12%%.</string>
-    <string name="gameCutGooglePlay">Ở nhiều nước là 10%% của 1 triệu đô la đầu tiên mỗi năm, thêm 5%% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.</string>
+    <string name="gameCutGooglePlay">Ở nhiều nước là 10%% của 1 triệu đô la đầu tiên mỗi năm, sau đó cao hơn, thêm 5%% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.</string>
     <string name="gameCutItch">Bạn chọn bao nhiêu. Nếu không đổi gì thì là 10%%. Phí thẻ tính thêm.</string>
-    <string name="gameCutSteam">30%%, và ít hơn sau 10 triệu đô la doanh số.</string>
+    <string name="gameCutSteam">30%%, và ít hơn sau 10 triệu đô la doanh số. Thông tin này từ một bài báo năm 2018: Steam chỉ cho xem điều khoản sau khi bạn đăng nhập.</string>
     <string name="gameCutWebsite">Không gì cả. Dịch vụ nhận thanh toán có thể giữ một phần.</string>
     <string name="gameDecisionBecause">Lý do: %1$s</string>
     <string name="gameDecisionCancel">Hủy</string>
@@ -3124,7 +3125,7 @@
     <string name="gameGuideCut">Phần cửa hàng giữ lại</string>
     <string name="gameGuideDone">Xong %1$s/%2$s</string>
     <string name="gameGuideOpen">Mở trang</string>
-    <string name="gameGuideOpenLabel">Mở trang của %2$s: %1$s</string>
+    <string name="gameGuideOpenNews">Mở bài báo</string>
     <string name="gameGuideOwn">Tôi không có các bước cố định cho nơi bạn mô tả. Hãy làm cùng GM.</string>
     <string name="gameGuideTitle">Các bước của bạn ở mỗi cửa hàng</string>
     <string name="gameHelpersBusy">Các trợ thủ của bạn đang làm việc</string>

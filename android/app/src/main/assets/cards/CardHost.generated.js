@@ -104880,6 +104880,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show the GM my art folder`;
   }
+  function gameArtistHaveOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لتُري GM مجلدك، اذهب إلى الجهاز الذي يعمل عليه HeyGM.`;
+      case "cs":
+        return `Chcete-li GM ukázat svou složku, jděte k počítači, kde běží HeyGM.`;
+      case "de":
+        return `Um dem GM deinen Ordner zu zeigen, geh an den Computer, auf dem HeyGM läuft.`;
+      case "es":
+        return `Para mostrar tu carpeta al GM, ve al ordenador donde funciona HeyGM.`;
+      case "fr":
+        return `Pour montrer votre dossier au GM, allez sur l’ordinateur où tourne HeyGM.`;
+      case "ja":
+        return `GM にフォルダを見せるには、HeyGM が動いているパソコンで操作してください。`;
+      case "ko":
+        return `GM에게 폴더를 보여 주려면 HeyGM이 실행되는 컴퓨터에서 하세요.`;
+      case "pl":
+        return `Aby pokazać GM swój folder, przejdź do komputera, na którym działa HeyGM.`;
+      case "pt-BR":
+        return `Para mostrar sua pasta ao GM, vá ao computador onde o HeyGM roda.`;
+      case "ru":
+        return `Чтобы показать GM свою папку, перейдите к компьютеру, где работает HeyGM.`;
+      case "vi":
+        return `Để cho GM xem thư mục của bạn, hãy dùng máy đang chạy HeyGM.`;
+      case "zh-Hans":
+        return `要让 GM 看你的文件夹，请到运行 HeyGM 的电脑上操作。`;
+      case "zh-Hant":
+        return `要讓 GM 看你的資料夾，請到執行 HeyGM 的電腦上操作。`;
+      case "en-XA":
+        return `[Ţö šĥöŵ ţĥé ĜṀ ýöûŕ ƒöļðéŕ, ĝö ţö ţĥé çöɱþûţéŕ ŵĥéŕé ĤéýĜṀ ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To show the GM your folder, go to the computer where HeyGM runs.‬`;
+    }
+    return `To show the GM your folder, go to the computer where HeyGM runs.`;
+  }
   function gameArtistHaveWhy() {
     switch (currentLanguage()) {
       case "ar":
@@ -106528,37 +106563,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameCutGooglePlay() {
     switch (currentLanguage()) {
       case "ar":
-        return `في بلدان كثيرة 10% من أول مليون دولار كل سنة، و5% إضافية عندما يدفع اللاعبون عبر Google. تحقّق من بلدان لاعبيك.`;
+        return `في بلدان كثيرة 10% من أول مليون دولار كل سنة، وأكثر بعد ذلك، و5% إضافية عندما يدفع اللاعبون عبر Google. تحقّق من بلدان لاعبيك.`;
       case "cs":
-        return `V mnoha zemích 10 % z prvního milionu dolarů za rok a o 5 % víc, když se platí přes Google. Ověřte si země svých hráčů.`;
+        return `V mnoha zemích 10 % z prvního milionu dolarů za rok, potom víc, a o 5 % víc, když se platí přes Google. Ověřte si země svých hráčů.`;
       case "de":
-        return `In vielen Ländern 10 % der ersten Million Dollar im Jahr und 5 % mehr, wenn über Google bezahlt wird. Sieh nach, was in den Ländern deiner Spieler gilt.`;
+        return `In vielen Ländern 10 % der ersten Million Dollar im Jahr, danach mehr, und 5 % mehr, wenn über Google bezahlt wird. Sieh nach, was in den Ländern deiner Spieler gilt.`;
       case "es":
-        return `En muchos países, el 10 % del primer millón de dólares de cada año, y un 5 % más si se paga a través de Google. Mira qué pasa en los países de tus jugadores.`;
+        return `En muchos países, el 10 % del primer millón de dólares de cada año, más a partir de ahí, y un 5 % más si se paga a través de Google. Mira qué pasa en los países de tus jugadores.`;
       case "fr":
-        return `Dans beaucoup de pays, 10 % du premier million de dollars de chaque année, et 5 % de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.`;
+        return `Dans beaucoup de pays, 10 % du premier million de dollars de chaque année, plus au-delà, et 5 % de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.`;
       case "ja":
-        return `多くの国では、毎年最初の100万ドルまでは10%で、Google で支払うとさらに5%です。プレイヤーのいる国を調べてください。`;
+        return `多くの国では、毎年最初の100万ドルまでは10%、それを超えると高くなり、Google で支払うとさらに5%です。プレイヤーのいる国を調べてください。`;
       case "ko":
-        return `많은 나라에서 해마다 첫 100만 달러까지 10%이고, Google로 결제하면 5%가 더 붙어요. 플레이어가 있는 나라를 확인하세요.`;
+        return `많은 나라에서 해마다 첫 100만 달러까지 10%이고 그 뒤로는 더 높으며, Google로 결제하면 5%가 더 붙어요. 플레이어가 있는 나라를 확인하세요.`;
       case "pl":
-        return `W wielu krajach 10% pierwszego miliona dolarów w roku i 5% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.`;
+        return `W wielu krajach 10% pierwszego miliona dolarów w roku, potem więcej, i 5% więcej, gdy płatność idzie przez Google. Sprawdź kraje swoich graczy.`;
       case "pt-BR":
-        return `Em muitos países, 10% do primeiro US$ 1 milhão de cada ano, e mais 5% quando o pagamento passa pelo Google. Veja como é nos países dos seus jogadores.`;
+        return `Em muitos países, 10% do primeiro US$ 1 milhão de cada ano, mais que isso depois, e mais 5% quando o pagamento passa pelo Google. Veja como é nos países dos seus jogadores.`;
       case "ru":
-        return `Во многих странах 10 % с первого миллиона долларов в год и ещё 5 %, когда платят через Google. Проверьте страны ваших игроков.`;
+        return `Во многих странах 10 % с первого миллиона долларов в год, дальше больше, и ещё 5 %, когда платят через Google. Проверьте страны ваших игроков.`;
       case "vi":
-        return `Ở nhiều nước là 10% của 1 triệu đô la đầu tiên mỗi năm, thêm 5% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.`;
+        return `Ở nhiều nước là 10% của 1 triệu đô la đầu tiên mỗi năm, sau đó cao hơn, thêm 5% khi người chơi trả qua Google. Hãy xem quy định ở nước của người chơi.`;
       case "zh-Hans":
-        return `在许多国家，每年前 100 万美元收 10%，玩家通过 Google 付款时再加 5%。请查一查你的玩家所在的国家。`;
+        return `在许多国家，每年前 100 万美元收 10%，超出部分更高，玩家通过 Google 付款时再加 5%。请查一查你的玩家所在的国家。`;
       case "zh-Hant":
-        return `在許多國家，每年前 100 萬美元收 10%，玩家透過 Google 付款時再加 5%。請查一查你的玩家所在的國家。`;
+        return `在許多國家，每年前 100 萬美元收 10%，超出部分更高，玩家透過 Google 付款時再加 5%。請查一查你的玩家所在的國家。`;
       case "en-XA":
-        return `[Îñ ɱáñý çöûñţŕîéš 10% öƒ ţĥé ƒîŕšţ $1 ɱîļļîöñ éáçĥ ýéáŕ, áñð 5% ɱöŕé ŵĥéñ þļáýéŕš þáý ţĥŕöûĝĥ Ĝööĝļé. Ļööķ ûþ ýöûŕ þļáýéŕš' çöûñţŕîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ ɱáñý çöûñţŕîéš 10% öƒ ţĥé ƒîŕšţ $1 ɱîļļîöñ éáçĥ ýéáŕ, ɱöŕé áƒţéŕ ţĥáţ, áñð 5% ɱöŕé ŵĥéñ þļáýéŕš þáý ţĥŕöûĝĥ Ĝööĝļé. Ļööķ ûþ ýöûŕ þļáýéŕš' çöûñţŕîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In many countries 10% of the first $1 million each year, and 5% more when players pay through Google. Look up your players' countries.‬`;
+        return `‮In many countries 10% of the first $1 million each year, more after that, and 5% more when players pay through Google. Look up your players' countries.‬`;
     }
-    return `In many countries 10% of the first $1 million each year, and 5% more when players pay through Google. Look up your players' countries.`;
+    return `In many countries 10% of the first $1 million each year, more after that, and 5% more when players pay through Google. Look up your players' countries.`;
   }
   function gameCutItch() {
     switch (currentLanguage()) {
@@ -106598,37 +106633,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameCutSteam() {
     switch (currentLanguage()) {
       case "ar":
-        return `30%، وأقل بعد 10 ملايين دولار من المبيعات.`;
+        return `30%، وأقل بعد 10 ملايين دولار من المبيعات. هذا من تقرير إخباري عام 2018: لا يعرض Steam شروطه إلا بعد تسجيل الدخول.`;
       case "cs":
-        return `30 %, po 10 milionech dolarů z prodeje méně.`;
+        return `30 %, po 10 milionech dolarů z prodeje méně. Je to z novinového článku z roku 2018: Steam své podmínky ukáže až po přihlášení.`;
       case "de":
-        return `30 %, und weniger ab 10 Millionen Dollar Umsatz.`;
+        return `30 %, und weniger ab 10 Millionen Dollar Umsatz. Das steht in einem Nachrichtenbericht von 2018: Steam zeigt seine Bedingungen erst nach der Anmeldung.`;
       case "es":
-        return `El 30 %, y menos a partir de 10 millones de dólares en ventas.`;
+        return `El 30 %, y menos a partir de 10 millones de dólares en ventas. Es de una noticia de 2018: Steam solo muestra sus condiciones después de iniciar sesión.`;
       case "fr":
-        return `30 %, et moins après 10 millions de dollars de ventes.`;
+        return `30 %, et moins après 10 millions de dollars de ventes. Cela vient d’un article de presse de 2018 : Steam ne montre ses conditions qu’après la connexion.`;
       case "ja":
-        return `30%で、売上が1000万ドルを超えると下がります。`;
+        return `30%で、売上が1000万ドルを超えると下がります。これは2018年のニュース記事によるものです。Steam の条件はサインインした後でしか見られません。`;
       case "ko":
-        return `30%이고, 매출이 1,000만 달러를 넘으면 줄어요.`;
+        return `30%이고, 매출이 1,000만 달러를 넘으면 줄어요. 2018년 뉴스 기사에서 본 내용이에요. Steam은 로그인한 뒤에만 조건을 보여 줘요.`;
       case "pl":
-        return `30%, a po 10 milionach dolarów sprzedaży mniej.`;
+        return `30%, a po 10 milionach dolarów sprzedaży mniej. To z artykułu prasowego z 2018 roku: Steam pokazuje swoje warunki dopiero po zalogowaniu.`;
       case "pt-BR":
-        return `30%, e menos depois de US$ 10 milhões em vendas.`;
+        return `30%, e menos depois de US$ 10 milhões em vendas. Isso vem de uma notícia de 2018: a Steam só mostra seus termos depois que você entra.`;
       case "ru":
-        return `30 %, а после 10 миллионов долларов продаж меньше.`;
+        return `30 %, а после 10 миллионов долларов продаж меньше. Это из новостной статьи 2018 года: Steam показывает свои условия только после входа.`;
       case "vi":
-        return `30%, và ít hơn sau 10 triệu đô la doanh số.`;
+        return `30%, và ít hơn sau 10 triệu đô la doanh số. Thông tin này từ một bài báo năm 2018: Steam chỉ cho xem điều khoản sau khi bạn đăng nhập.`;
       case "zh-Hans":
-        return `30%，销售额超过 1000 万美元后会降低。`;
+        return `30%，销售额超过 1000 万美元后会降低。这来自 2018 年的一篇新闻报道：Steam 只在登录后显示自己的条款。`;
       case "zh-Hant":
-        return `30%，銷售額超過 1000 萬美元後會降低。`;
+        return `30%，銷售額超過 1000 萬美元後會降低。這來自 2018 年的一篇新聞報導：Steam 只在登入後顯示自己的條款。`;
       case "en-XA":
-        return `[30%, áñð ļéšš áƒţéŕ $10 ɱîļļîöñ îñ šáļéš. ~~~~~~~~~~~~~~]`;
+        return `[30%, áñð ļéšš áƒţéŕ $10 ɱîļļîöñ îñ šáļéš. Ţĥîš îš ƒŕöɱ á 2018 ñéŵš ŕéþöŕţ: Šţéáɱ šĥöŵš îţš öŵñ ţéŕɱš öñļý áƒţéŕ ýöû šîĝñ îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮30%, and less after $10 million in sales.‬`;
+        return `‮30%, and less after $10 million in sales. This is from a 2018 news report: Steam shows its own terms only after you sign in.‬`;
     }
-    return `30%, and less after $10 million in sales.`;
+    return `30%, and less after $10 million in sales. This is from a 2018 news report: Steam shows its own terms only after you sign in.`;
   }
   function gameCutWebsite() {
     switch (currentLanguage()) {
@@ -111579,42 +111614,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the page`;
   }
-  function gameGuideOpenLabel(input2) {
-    const step = input2.step;
-    const store = input2.store;
+  function gameGuideOpenNews() {
     switch (currentLanguage()) {
       case "ar":
-        return `افتح صفحة ${store}: ${step}`;
+        return `افتح التقرير الإخباري`;
       case "cs":
-        return `Otevřít stránku ${store}: ${step}`;
+        return `Otevřít článek`;
       case "de":
-        return `Seite von ${store} öffnen: ${step}`;
+        return `Nachrichtenbericht öffnen`;
       case "es":
-        return `Abrir la página de ${store}: ${step}`;
+        return `Abrir la noticia`;
       case "fr":
-        return `Ouvrir la page de ${store} : ${step}`;
+        return `Ouvrir l’article`;
       case "ja":
-        return `${store} のページを開く：${step}`;
+        return `ニュース記事を開く`;
       case "ko":
-        return `${store} 페이지 열기: ${step}`;
+        return `뉴스 기사 열기`;
       case "pl":
-        return `Otwórz stronę ${store}: ${step}`;
+        return `Otwórz artykuł`;
       case "pt-BR":
-        return `Abrir a página de ${store}: ${step}`;
+        return `Abrir a notícia`;
       case "ru":
-        return `Открыть страницу ${store}: ${step}`;
+        return `Открыть статью`;
       case "vi":
-        return `Mở trang của ${store}: ${step}`;
+        return `Mở bài báo`;
       case "zh-Hans":
-        return `打开 ${store} 的页面：${step}`;
+        return `打开新闻报道`;
       case "zh-Hant":
-        return `開啟 ${store} 的頁面：${step}`;
+        return `開啟新聞報導`;
       case "en-XA":
-        return `[Öþéñ ţĥé þáĝé öƒ ${store}: ${step} ~~~~~~~]`;
+        return `[Öþéñ ţĥé ñéŵš ŕéþöŕţ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Open the page of ‬${store}‮: ‬${step}`;
+        return `‮Open the news report‬`;
     }
-    return `Open the page of ${store}: ${step}`;
+    return `Open the news report`;
   }
   function gameGuideOwn() {
     switch (currentLanguage()) {
@@ -396207,6 +396240,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameArtistFree,
     gameArtistHave,
     gameArtistHaveFolder,
+    gameArtistHaveOther,
     gameArtistHaveWhy,
     gameArtistHelpers,
     gameArtistMe,
@@ -396397,7 +396431,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGuideCut,
     gameGuideDone,
     gameGuideOpen,
-    gameGuideOpenLabel,
+    gameGuideOpenNews,
     gameGuideOwn,
     gameGuideTitle,
     gameHelpersBusy,
@@ -406348,6 +406382,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameArtistFree": [],
     "gameArtistHave": [],
     "gameArtistHaveFolder": [],
+    "gameArtistHaveOther": [],
     "gameArtistHaveWhy": [],
     "gameArtistHelpers": [],
     "gameArtistMe": [],
@@ -406538,7 +406573,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGuideCut": [],
     "gameGuideDone": ["done", "total"],
     "gameGuideOpen": [],
-    "gameGuideOpenLabel": ["step", "store"],
+    "gameGuideOpenNews": [],
     "gameGuideOwn": [],
     "gameGuideTitle": [],
     "gameHelpersBusy": [],

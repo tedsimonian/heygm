@@ -2613,6 +2613,7 @@
 "gameArtistFree" = "免费美术素材包";
 "gameArtistHave" = "我已经有一些";
 "gameArtistHaveFolder" = "让 GM 看我的美术文件夹";
+"gameArtistHaveOther" = "要让 GM 看你的文件夹，请到运行 HeyGM 的电脑上操作。";
 "gameArtistHaveWhy" = "你以前买的或做的美术。GM 会先看它，再做新的。";
 "gameArtistHelpers" = "由 GM 制作";
 "gameArtistMe" = "我自己制作";
@@ -2660,9 +2661,9 @@
 "gameConsoleNote" = "任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。";
 "gameContinue" = "继续";
 "gameCutEpic" = "每年前 100 万美元不收，之后收 12%%。";
-"gameCutGooglePlay" = "在许多国家，每年前 100 万美元收 10%%，玩家通过 Google 付款时再加 5%%。请查一查你的玩家所在的国家。";
+"gameCutGooglePlay" = "在许多国家，每年前 100 万美元收 10%%，超出部分更高，玩家通过 Google 付款时再加 5%%。请查一查你的玩家所在的国家。";
 "gameCutItch" = "由你决定。不改就是 10%%。银行卡手续费另算。";
-"gameCutSteam" = "30%%，销售额超过 1000 万美元后会降低。";
+"gameCutSteam" = "30%%，销售额超过 1000 万美元后会降低。这来自 2018 年的一篇新闻报道：Steam 只在登录后显示自己的条款。";
 "gameCutWebsite" = "不收。收款服务可能会留下一部分。";
 "gameDecisionBecause" = "原因：%1$@";
 "gameDecisionCancel" = "取消";
@@ -2803,7 +2804,7 @@
 "gameGuideCut" = "商店留下多少";
 "gameGuideDone" = "已完成 %1$@/%2$@";
 "gameGuideOpen" = "打开页面";
-"gameGuideOpenLabel" = "打开 %2$@ 的页面：%1$@";
+"gameGuideOpenNews" = "打开新闻报道";
 "gameGuideOwn" = "你描述的地方没有固定步骤。和 GM 一起走一遍吧。";
 "gameGuideTitle" = "你在每个商店的步骤";
 "gameHelpersBusy" = "你的帮手正在工作";

@@ -3040,6 +3040,7 @@
     <string name="gameArtistFree">Free art packs</string>
     <string name="gameArtistHave">I already have some</string>
     <string name="gameArtistHaveFolder">Show the GM my art folder</string>
+    <string name="gameArtistHaveOther">To show the GM your folder, go to the computer where HeyGM runs.</string>
     <string name="gameArtistHaveWhy">Art you bought or made before. The GM looks at it first, before it makes anything new.</string>
     <string name="gameArtistHelpers">The GM makes it</string>
     <string name="gameArtistMe">I make it</string>
@@ -3087,9 +3088,9 @@
     <string name="gameConsoleNote">A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.</string>
     <string name="gameContinue">Continue</string>
     <string name="gameCutEpic">Nothing of the first $1 million each year, then 12%%.</string>
-    <string name="gameCutGooglePlay">In many countries 10%% of the first $1 million each year, and 5%% more when players pay through Google. Look up your players\' countries.</string>
+    <string name="gameCutGooglePlay">In many countries 10%% of the first $1 million each year, more after that, and 5%% more when players pay through Google. Look up your players\' countries.</string>
     <string name="gameCutItch">You choose how much. It is 10%% if you change nothing. Card fees come on top.</string>
-    <string name="gameCutSteam">30%%, and less after $10 million in sales.</string>
+    <string name="gameCutSteam">30%%, and less after $10 million in sales. This is from a 2018 news report: Steam shows its own terms only after you sign in.</string>
     <string name="gameCutWebsite">Nothing. The service that takes the payments may keep a part.</string>
     <string name="gameDecisionBecause">Why: %1$s</string>
     <string name="gameDecisionCancel">Cancel</string>
@@ -3230,7 +3231,7 @@
     <string name="gameGuideCut">What the store keeps</string>
     <string name="gameGuideDone">%1$s of %2$s done</string>
     <string name="gameGuideOpen">Open the page</string>
-    <string name="gameGuideOpenLabel">Open the page of %2$s: %1$s</string>
+    <string name="gameGuideOpenNews">Open the news report</string>
     <string name="gameGuideOwn">I have no fixed steps for the place you described. Go through it with the GM.</string>
     <string name="gameGuideTitle">Your steps in each store</string>
     <string name="gameHelpersBusy">Your helpers are working</string>

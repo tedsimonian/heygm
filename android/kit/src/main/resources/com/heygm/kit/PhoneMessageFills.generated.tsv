@@ -2718,6 +2718,7 @@ gameAnswersTitle
 gameArtistFree		
 gameArtistHave		
 gameArtistHaveFolder		
+gameArtistHaveOther		
 gameArtistHaveWhy		
 gameArtistHelpers		
 gameArtistMe		
@@ -2908,7 +2909,7 @@ gameGuideConsole
 gameGuideCut		
 gameGuideDone	done,total	
 gameGuideOpen		
-gameGuideOpenLabel	step,store	
+gameGuideOpenNews		
 gameGuideOwn		
 gameGuideTitle		
 gameHelpersBusy		

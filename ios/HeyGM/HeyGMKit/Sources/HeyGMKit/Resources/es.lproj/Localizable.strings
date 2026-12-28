@@ -2613,6 +2613,7 @@
 "gameArtistFree" = "Paquetes de arte gratuitos";
 "gameArtistHave" = "Ya tengo algo";
 "gameArtistHaveFolder" = "Mostrar al GM mi carpeta de arte";
+"gameArtistHaveOther" = "Para mostrar tu carpeta al GM, ve al ordenador donde funciona HeyGM.";
 "gameArtistHaveWhy" = "Arte que compraste o hiciste antes. El GM lo mira primero, antes de hacer nada nuevo.";
 "gameArtistHelpers" = "Lo hace el GM";
 "gameArtistMe" = "Lo hago yo";
@@ -2660,9 +2661,9 @@
 "gameConsoleNote" = "Un fabricante de consolas, como Nintendo, Sony o Microsoft, tiene que aceptarte primero. Haz antes la versión de ordenador, así puedes jugar y probar mientras esperas.";
 "gameContinue" = "Continuar";
 "gameCutEpic" = "Nada del primer millón de dólares de cada año; después, el 12 %%.";
-"gameCutGooglePlay" = "En muchos países, el 10 %% del primer millón de dólares de cada año, y un 5 %% más si se paga a través de Google. Mira qué pasa en los países de tus jugadores.";
+"gameCutGooglePlay" = "En muchos países, el 10 %% del primer millón de dólares de cada año, más a partir de ahí, y un 5 %% más si se paga a través de Google. Mira qué pasa en los países de tus jugadores.";
 "gameCutItch" = "Tú eliges cuánto. Es el 10 %% si no cambias nada. Las comisiones de la tarjeta van aparte.";
-"gameCutSteam" = "El 30 %%, y menos a partir de 10 millones de dólares en ventas.";
+"gameCutSteam" = "El 30 %%, y menos a partir de 10 millones de dólares en ventas. Es de una noticia de 2018: Steam solo muestra sus condiciones después de iniciar sesión.";
 "gameCutWebsite" = "Nada. El servicio que cobra los pagos puede quedarse una parte.";
 "gameDecisionBecause" = "Por qué: %1$@";
 "gameDecisionCancel" = "Cancelar";
@@ -2803,7 +2804,7 @@
 "gameGuideCut" = "Lo que se queda la tienda";
 "gameGuideDone" = "%1$@ de %2$@ hechos";
 "gameGuideOpen" = "Abrir la página";
-"gameGuideOpenLabel" = "Abrir la página de %2$@: %1$@";
+"gameGuideOpenNews" = "Abrir la noticia";
 "gameGuideOwn" = "No tengo pasos fijos para el sitio que describiste. Repásalo con el GM.";
 "gameGuideTitle" = "Tus pasos en cada tienda";
 "gameHelpersBusy" = "Tus ayudantes están trabajando";

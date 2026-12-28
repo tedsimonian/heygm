@@ -11,6 +11,7 @@ import { PATH_STEPS, type PathChange } from "../../src/shared/game/path";
 import { GUIDED_STORES, STORE_GUIDES } from "../../src/shared/game/storeGuides";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
+import { brokenOn } from "./axe";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
@@ -347,6 +348,7 @@ test("each store has its own steps, and the ones that were done stay done", asyn
     // A store put aside and picked again keeps what was done there.
     await answer(page, "steam").click();
     await expect(steam).toHaveCount(0);
+    await expect.poll(release).not.toContain("Steps the person did in each store");
     await answer(page, "steam").click();
     await expect(steam.locator("summary")).toContainText(
       m.gameGuideDone({ done: "2", total: "10" }),
@@ -355,6 +357,14 @@ test("each store has its own steps, and the ones that were done stay done", asyn
     await steam.locator("summary").click();
     await steam.scrollIntoViewIfNeeded();
     await picture(page, "33-guide-small-window");
+    for (const theme of ["light", "dark"]) {
+      // Colors fade to the other theme, so the fades are ended before the page is read.
+      await page.evaluate((theme) => {
+        document.body.dataset.theme = theme;
+        for (const one of document.getAnimations()) if (one instanceof CSSTransition) one.finish();
+      }, theme);
+      expect(await brokenOn(page, `${theme} store steps`)).toEqual([]);
+    }
     // A new part is uploaded again; the account stays made.
     await page.locator('[data-game-settle="released"]').click();
     await page.locator('[data-game-next-part="part"]').click();

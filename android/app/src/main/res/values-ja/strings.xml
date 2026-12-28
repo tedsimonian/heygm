@@ -2934,6 +2934,7 @@
     <string name="gameArtistFree">無料のアート素材</string>
     <string name="gameArtistHave">もう持っています</string>
     <string name="gameArtistHaveFolder">GM に素材のフォルダを見せる</string>
+    <string name="gameArtistHaveOther">GM にフォルダを見せるには、HeyGM が動いているパソコンで操作してください。</string>
     <string name="gameArtistHaveWhy">買ったものや、前に作ったものです。GM は新しく作る前に、まずそれを見ます。</string>
     <string name="gameArtistHelpers">GM が作る</string>
     <string name="gameArtistMe">自分で作る</string>
@@ -2981,9 +2982,9 @@
     <string name="gameConsoleNote">任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。</string>
     <string name="gameContinue">続ける</string>
     <string name="gameCutEpic">毎年、最初の100万ドルまでは0%%、そのあとは12%%です。</string>
-    <string name="gameCutGooglePlay">多くの国では、毎年最初の100万ドルまでは10%%で、Google で支払うとさらに5%%です。プレイヤーのいる国を調べてください。</string>
+    <string name="gameCutGooglePlay">多くの国では、毎年最初の100万ドルまでは10%%、それを超えると高くなり、Google で支払うとさらに5%%です。プレイヤーのいる国を調べてください。</string>
     <string name="gameCutItch">あなたが決めます。何も変えなければ10%%です。カードの手数料は別にかかります。</string>
-    <string name="gameCutSteam">30%%で、売上が1000万ドルを超えると下がります。</string>
+    <string name="gameCutSteam">30%%で、売上が1000万ドルを超えると下がります。これは2018年のニュース記事によるものです。Steam の条件はサインインした後でしか見られません。</string>
     <string name="gameCutWebsite">ありません。支払いを受けるサービスが一部を取ることがあります。</string>
     <string name="gameDecisionBecause">理由: %1$s</string>
     <string name="gameDecisionCancel">キャンセル</string>
@@ -3124,7 +3125,7 @@
     <string name="gameGuideCut">ストアの取り分</string>
     <string name="gameGuideDone">%2$s のうち %1$s が完了</string>
     <string name="gameGuideOpen">ページを開く</string>
-    <string name="gameGuideOpenLabel">%2$s のページを開く：%1$s</string>
+    <string name="gameGuideOpenNews">ニュース記事を開く</string>
     <string name="gameGuideOwn">あなたが書いた場所には、決まった手順がありません。GM と一緒に進めてください。</string>
     <string name="gameGuideTitle">ストアごとの手順</string>
     <string name="gameHelpersBusy">ヘルパーが作業中です</string>

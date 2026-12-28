@@ -3252,6 +3252,7 @@
     <string name="gameArtistFree">Бесплатные наборы графики</string>
     <string name="gameArtistHave">У меня уже есть</string>
     <string name="gameArtistHaveFolder">Показать GM мою папку с графикой</string>
+    <string name="gameArtistHaveOther">Чтобы показать GM свою папку, перейдите к компьютеру, где работает HeyGM.</string>
     <string name="gameArtistHaveWhy">Графика, которую вы купили или сделали раньше. GM сначала посмотрит на неё, а потом будет делать новое.</string>
     <string name="gameArtistHelpers">Её сделает GM</string>
     <string name="gameArtistMe">Её делаю я</string>
@@ -3299,9 +3300,9 @@
     <string name="gameConsoleNote">Производитель консоли, например Nintendo, Sony или Microsoft, должен сначала вас принять. Сделайте сначала версию для компьютера, чтобы играть и проверять, пока ждёте.</string>
     <string name="gameContinue">Продолжить</string>
     <string name="gameCutEpic">Ничего с первого миллиона долларов в год, потом 12 %%.</string>
-    <string name="gameCutGooglePlay">Во многих странах 10 %% с первого миллиона долларов в год и ещё 5 %%, когда платят через Google. Проверьте страны ваших игроков.</string>
+    <string name="gameCutGooglePlay">Во многих странах 10 %% с первого миллиона долларов в год, дальше больше, и ещё 5 %%, когда платят через Google. Проверьте страны ваших игроков.</string>
     <string name="gameCutItch">Сколько, решаете вы. Если ничего не менять, 10 %%. Комиссия за карту отдельно.</string>
-    <string name="gameCutSteam">30 %%, а после 10 миллионов долларов продаж меньше.</string>
+    <string name="gameCutSteam">30 %%, а после 10 миллионов долларов продаж меньше. Это из новостной статьи 2018 года: Steam показывает свои условия только после входа.</string>
     <string name="gameCutWebsite">Ничего. Часть может оставить себе служба, которая принимает платежи.</string>
     <string name="gameDecisionBecause">Почему: %1$s</string>
     <string name="gameDecisionCancel">Отмена</string>
@@ -3442,7 +3443,7 @@
     <string name="gameGuideCut">Что оставляет себе магазин</string>
     <string name="gameGuideDone">Готово: %1$s из %2$s</string>
     <string name="gameGuideOpen">Открыть страницу</string>
-    <string name="gameGuideOpenLabel">Открыть страницу %2$s: %1$s</string>
+    <string name="gameGuideOpenNews">Открыть статью</string>
     <string name="gameGuideOwn">Для места, которое вы описали, готовых шагов у меня нет. Пройдите их вместе с GM.</string>
     <string name="gameGuideTitle">Ваши шаги в каждом магазине</string>
     <string name="gameHelpersBusy">Ваши помощники работают</string>

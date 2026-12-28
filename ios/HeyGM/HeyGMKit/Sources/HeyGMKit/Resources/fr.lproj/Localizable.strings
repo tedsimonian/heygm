@@ -2613,6 +2613,7 @@
 "gameArtistFree" = "Packs graphiques gratuits";
 "gameArtistHave" = "J’en ai déjà";
 "gameArtistHaveFolder" = "Montrer mon dossier d’images au GM";
+"gameArtistHaveOther" = "Pour montrer votre dossier au GM, allez sur l’ordinateur où tourne HeyGM.";
 "gameArtistHaveWhy" = "Des images achetées ou faites avant. Le GM les regarde d’abord, avant d’en faire de nouvelles.";
 "gameArtistHelpers" = "Le GM les fait";
 "gameArtistMe" = "Je les fais";
@@ -2660,9 +2661,9 @@
 "gameConsoleNote" = "Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.";
 "gameContinue" = "Continuer";
 "gameCutEpic" = "Rien sur le premier million de dollars de chaque année, puis 12 %%.";
-"gameCutGooglePlay" = "Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.";
+"gameCutGooglePlay" = "Dans beaucoup de pays, 10 %% du premier million de dollars de chaque année, plus au-delà, et 5 %% de plus quand le paiement passe par Google. Vérifiez pour les pays de vos joueurs.";
 "gameCutItch" = "C’est vous qui choisissez. 10 %% si vous ne changez rien. Les frais de carte s’ajoutent.";
-"gameCutSteam" = "30 %%, et moins après 10 millions de dollars de ventes.";
+"gameCutSteam" = "30 %%, et moins après 10 millions de dollars de ventes. Cela vient d’un article de presse de 2018 : Steam ne montre ses conditions qu’après la connexion.";
 "gameCutWebsite" = "Rien. Le service qui encaisse les paiements peut garder une part.";
 "gameDecisionBecause" = "Pourquoi : %1$@";
 "gameDecisionCancel" = "Annuler";
@@ -2803,7 +2804,7 @@
 "gameGuideCut" = "Ce que la boutique garde";
 "gameGuideDone" = "%1$@ sur %2$@ faites";
 "gameGuideOpen" = "Ouvrir la page";
-"gameGuideOpenLabel" = "Ouvrir la page de %2$@ : %1$@";
+"gameGuideOpenNews" = "Ouvrir l’article";
 "gameGuideOwn" = "Je n’ai pas d’étapes fixes pour l’endroit que vous avez décrit. Voyez-les avec le GM.";
 "gameGuideTitle" = "Vos étapes dans chaque boutique";
 "gameHelpersBusy" = "Vos assistants travaillent";

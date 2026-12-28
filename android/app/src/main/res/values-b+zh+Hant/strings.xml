@@ -2934,6 +2934,7 @@
     <string name="gameArtistFree">免費美術素材包</string>
     <string name="gameArtistHave">我已經有一些</string>
     <string name="gameArtistHaveFolder">讓 GM 看我的美術資料夾</string>
+    <string name="gameArtistHaveOther">要讓 GM 看你的資料夾，請到執行 HeyGM 的電腦上操作。</string>
     <string name="gameArtistHaveWhy">你以前買的或做的美術。GM 會先看它，再做新的。</string>
     <string name="gameArtistHelpers">由 GM 製作</string>
     <string name="gameArtistMe">我自己製作</string>
@@ -2981,9 +2982,9 @@
     <string name="gameConsoleNote">任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。</string>
     <string name="gameContinue">繼續</string>
     <string name="gameCutEpic">每年前 100 萬美元不收，之後收 12%%。</string>
-    <string name="gameCutGooglePlay">在許多國家，每年前 100 萬美元收 10%%，玩家透過 Google 付款時再加 5%%。請查一查你的玩家所在的國家。</string>
+    <string name="gameCutGooglePlay">在許多國家，每年前 100 萬美元收 10%%，超出部分更高，玩家透過 Google 付款時再加 5%%。請查一查你的玩家所在的國家。</string>
     <string name="gameCutItch">由你決定。不改就是 10%%。信用卡手續費另計。</string>
-    <string name="gameCutSteam">30%%，銷售額超過 1000 萬美元後會降低。</string>
+    <string name="gameCutSteam">30%%，銷售額超過 1000 萬美元後會降低。這來自 2018 年的一篇新聞報導：Steam 只在登入後顯示自己的條款。</string>
     <string name="gameCutWebsite">不收。收款服務可能會留下一部分。</string>
     <string name="gameDecisionBecause">原因：%1$s</string>
     <string name="gameDecisionCancel">取消</string>
@@ -3124,7 +3125,7 @@
     <string name="gameGuideCut">商店留下多少</string>
     <string name="gameGuideDone">已完成 %1$s/%2$s</string>
     <string name="gameGuideOpen">開啟頁面</string>
-    <string name="gameGuideOpenLabel">開啟 %2$s 的頁面：%1$s</string>
+    <string name="gameGuideOpenNews">開啟新聞報導</string>
     <string name="gameGuideOwn">你描述的地方沒有固定步驟。和 GM 一起走一遍吧。</string>
     <string name="gameGuideTitle">你在每個商店的步驟</string>
     <string name="gameHelpersBusy">你的幫手正在工作</string>
