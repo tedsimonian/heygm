@@ -4242,6 +4242,8 @@
     <string name="modelChoiceReviewAway">Lượt rà soát được chuyển sang một nhà cung cấp khác với nhà cung cấp của người xây dựng, bỏ qua %1$s dù mô hình đó còn nhiều hạn mức hơn.</string>
     <string name="modelChoiceReviewKept">%2$s, mô hình ở mức này của nhà cung cấp kia, chỉ còn %1$s%% hoặc ít hơn, nên lượt rà soát vẫn ở lại nhà cung cấp của người xây dựng.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, mô hình ở mức này của nhà cung cấp kia, đã dùng hết hạn mức và sẽ phải dùng đến tín dụng, nên lượt rà soát vẫn ở lại nhà cung cấp của người xây dựng.</string>
+    <string name="modelMissing">Không thấy mô hình của bạn?</string>
+    <string name="modelMissingConnect">Kết nối tài khoản của nó</string>
     <string name="modelReasonReviewKept">Đang rà soát %1$s trên nhà cung cấp của người xây dựng</string>
     <string name="modelReasonReviewKeptUnnamed">Đang rà soát trên nhà cung cấp của người xây dựng</string>
     <string name="modelWhyKindBuild">Triển khai</string>

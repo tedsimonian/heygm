@@ -355,7 +355,14 @@ Specified in the design skill, `components/quota/ModelsBoard.prompt.md`:
 - **Each level's "Add model" picker** opens on a search field.
   Typing lists the listed models first, then up to 12 unlisted matches under "More from your subscriptions".
   Choosing one places it in that level, which keeps it listed.
-- **The first mate picker** offers "Another model by name…" for unlisted first-mate-capable models.
+- **The first mate picker** lists every first-mate-capable model of every connected account,
+  in one group per company (`ModelGroups`,
+  `src/renderer/src/settings/modelGroups.tsx`):
+  the listed models,
+  then the account's older ones.
+  An account with more than 30 older ones, such as OpenRouter's hundreds, keeps those behind "Another model by name…".
+- **Don't see your model?** stands under the first mate picker, the story writer's picker and the Models board, and ends the record's and the review buttons' model menus.
+  A list holds only what connected accounts serve, so its button opens AI accounts.
 - **An empty Not in use lane** points to Add model while unlisted models exist, rather than saying every model is in a level.
 
 `ModelSlotsView.byName` carries what these controls offer.

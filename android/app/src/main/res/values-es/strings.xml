@@ -4498,6 +4498,8 @@
     <string name="modelChoiceReviewAway">La revisión fue a un proveedor distinto del de quien construyó el cambio, dejando de lado %1$s, que tenía más asignación de sobra.</string>
     <string name="modelChoiceReviewKept">A %2$s, el modelo del otro proveedor en este nivel, le quedaba un %1$s%% o menos, así que la revisión se quedó en el proveedor de quien construyó el cambio.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, el modelo del otro proveedor en este nivel, había agotado su asignación y habría gastado créditos, así que la revisión se quedó en el proveedor de quien construyó el cambio.</string>
+    <string name="modelMissing">¿No ves tu modelo?</string>
+    <string name="modelMissingConnect">Conecta su cuenta</string>
     <string name="modelReasonReviewKept">Revisando %1$s en el proveedor de quien construyó el cambio</string>
     <string name="modelReasonReviewKeptUnnamed">Revisando en el proveedor de quien construyó el cambio</string>
     <string name="modelWhyKindBuild">Implementación</string>

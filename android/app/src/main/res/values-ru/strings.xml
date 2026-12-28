@@ -4626,6 +4626,8 @@
     <string name="modelChoiceReviewAway">Ревью ушло к другому провайдеру, не к провайдеру автора изменения, в обход модели %1$s, у которой оставалось больше лимита.</string>
     <string name="modelChoiceReviewKept">У модели %2$s — модели другого провайдера на этом уровне — оставалось %1$s %% лимита или меньше, поэтому ревью осталось у провайдера автора изменения.</string>
     <string name="modelChoiceReviewKeptCredits">Модель %1$s — модель другого провайдера на этом уровне — исчерпала лимит и потратила бы кредиты, поэтому ревью осталось у провайдера автора изменения.</string>
+    <string name="modelMissing">Не видите свою модель?</string>
+    <string name="modelMissingConnect">Подключить её аккаунт</string>
     <string name="modelReasonReviewKept">Ревью задачи %1$s у провайдера автора изменения</string>
     <string name="modelReasonReviewKeptUnnamed">Ревью у провайдера автора изменения</string>
     <string name="modelWhyKindBuild">Реализация</string>

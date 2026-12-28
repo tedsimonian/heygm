@@ -61,7 +61,8 @@ Everything else a subscription serves is reachable by name, never as pills:
   It reads "Every model shown is in a level." followed by "Find more from your subscriptions by name under Add model."
   With nothing unlisted it reads "Every model sits in a level."
 
-The first mate's model picker (Settings → Intelligence) is a native `select` over the listed models plus "Another model by name…", which swaps in the same mono `Input` with a `datalist` of the unlisted models that can run the first mate; Enter or a pick sets the model, and Escape returns to the select.
+The first mate's model picker (Settings → Intelligence) is a `select` with one SelectGroup per company: its listed models, then its older ones, up to 30.
+A company with more older ones keeps them behind "Another model by name…", which swaps in the same mono `Input` with a `datalist` of them; Enter or a pick sets the model, and Escape returns to the select.
 Beside it in the same row sits the first mate's account picker, a second mono `select` labeled "First mate account", 8px to its right and narrower (two `--space-9`), shown only when two or more accounts here of the provider of the first mate's model can answer (not paused, not needing a sign-in, ready); the two stay side by side at every window width, and the row's words wrap beside them.
 With it the row is titled "First mate model and account", and its description names the provider and says it is apart from crew work: "The model your first mate itself answers with, and the Codex account it answers on; crew work keeps its own preferred account.
 Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment."
@@ -82,3 +83,6 @@ A home on an older version that sends no `catalog` lists only its signed-in prov
 The board ends with a ghost "Reset to starting levels" under Decisions.
 A first click arms it as a danger `Button` "Confirm reset", with a ghost "Cancel" beside it and the note "Model pins stay as they are." in `--text-xs` / `--fg-3`.
 The second click puts every model back in its starting levels; Cancel puts the button back unpressed and returns focus to it, as the provider row's "Reset model slots" offers Cancel beside its "Confirm reset".
+
+Under every list of models stands one quiet line, "Don't see your model?" in `--fg-2`, `--text-sm`, then a small ghost Button, "Connect its account", which opens AI accounts (`MissingModelNote`).
+In a menu it is the last item, behind a separator, with "Connect its account" as its detail.

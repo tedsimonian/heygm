@@ -1,7 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryModelRef } from "@shared/story/types";
 import { useEffect } from "react";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { useModelNames } from "../app/useModelNames";
+import { FIRSTMATE_SELECT_STYLE, firstmateModelKey, firstmateModelOptionLabel } from "./GeneralTab";
+import { MissingModelNote, ModelGroups } from "./modelGroups";
 import { SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
@@ -13,6 +15,7 @@ export function StoryWriterRow() {
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
+  const nameOf = useModelNames();
   const view = save.value;
   const picked = view?.picked ?? null;
   const listed = view?.models.some((model) => picked && keyOf(model) === keyOf(picked));
@@ -20,6 +23,7 @@ export function StoryWriterRow() {
     <SettingRow
       id="story-writer"
       error={save.error}
+      below={<MissingModelNote />}
       title={m.storyWriterTitle()}
       description={m.storyWriterDescription()}
       control={
@@ -46,11 +50,16 @@ export function StoryWriterRow() {
           {picked && !listed ? (
             <option value={keyOf(picked)}>{m.storyWriterGone({ model: picked.id })}</option>
           ) : null}
-          {view?.models.map((model) => (
-            <option key={keyOf(model)} value={keyOf(model)}>
-              {model.name}
-            </option>
-          ))}
+          <ModelGroups models={view?.models ?? []}>
+            {(model) => (
+              <option key={keyOf(model)} value={keyOf(model)}>
+                {firstmateModelOptionLabel(
+                  model,
+                  new Map([[firstmateModelKey(model), nameOf(firstmateModelKey(model))]]),
+                )}
+              </option>
+            )}
+          </ModelGroups>
         </select>
       }
     />

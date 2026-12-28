@@ -12,6 +12,7 @@ import { Button } from "../design";
 import { DecisionsGroup } from "./DecisionsGroup";
 import { useLiveVoiceKeyKept } from "./LiveVoiceGroup";
 import { ModelLevels } from "./ModelLevels";
+import { MissingModelNote } from "./modelGroups";
 import { MODELS_WORDS } from "./modelsWords";
 import { SECTION_GAP, SettingError } from "./settingRows";
 import { useFocusThroughSave } from "./useFocusThroughSave";
@@ -200,6 +201,7 @@ export function ModelsSection({
           <SettingError error={decisionsError ?? null} surface="decisions" />
         )}
       </div>
+      <MissingModelNote />
       <ModelLevels
         models={models}
         byName={byName}

@@ -3855,6 +3855,8 @@
 "modelChoiceReviewAway" = "La revue est allée à un autre fournisseur que celui du constructeur, en écartant %1$@, qui avait plus d’allocation disponible.";
 "modelChoiceReviewKept" = "Il restait %1$@ %% ou moins à %2$@, le modèle de l’autre fournisseur à ce niveau, donc la revue est restée chez le fournisseur du constructeur.";
 "modelChoiceReviewKeptCredits" = "%1$@, le modèle de l’autre fournisseur à ce niveau, avait épuisé son allocation et aurait consommé des crédits, donc la revue est restée chez le fournisseur du constructeur.";
+"modelMissing" = "Votre modèle n’apparaît pas ?";
+"modelMissingConnect" = "Connecter son compte";
 "modelReasonReviewKept" = "Revue de %1$@ chez le fournisseur du constructeur";
 "modelReasonReviewKeptUnnamed" = "Revue chez le fournisseur du constructeur";
 "modelWhyKindBuild" = "Réalisation";

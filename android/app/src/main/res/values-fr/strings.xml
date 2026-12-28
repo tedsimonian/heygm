@@ -4498,6 +4498,8 @@
     <string name="modelChoiceReviewAway">La revue est allée à un autre fournisseur que celui du constructeur, en écartant %1$s, qui avait plus d’allocation disponible.</string>
     <string name="modelChoiceReviewKept">Il restait %1$s %% ou moins à %2$s, le modèle de l’autre fournisseur à ce niveau, donc la revue est restée chez le fournisseur du constructeur.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, le modèle de l’autre fournisseur à ce niveau, avait épuisé son allocation et aurait consommé des crédits, donc la revue est restée chez le fournisseur du constructeur.</string>
+    <string name="modelMissing">Votre modèle n’apparaît pas ?</string>
+    <string name="modelMissingConnect">Connecter son compte</string>
     <string name="modelReasonReviewKept">Revue de %1$s chez le fournisseur du constructeur</string>
     <string name="modelReasonReviewKeptUnnamed">Revue chez le fournisseur du constructeur</string>
     <string name="modelWhyKindBuild">Réalisation</string>

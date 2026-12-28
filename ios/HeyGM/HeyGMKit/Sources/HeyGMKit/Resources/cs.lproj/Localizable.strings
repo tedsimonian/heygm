@@ -3855,6 +3855,8 @@
 "modelChoiceReviewAway" = "Posouzení připadlo jinému poskytovateli než poskytovateli autora změny; přeskočen byl model %1$@, kterému zbývalo víc limitu.";
 "modelChoiceReviewKept" = "Model %2$@, model druhého poskytovatele na této úrovni, měl už jen %1$@ %% limitu nebo méně, takže posouzení zůstalo u poskytovatele autora změny.";
 "modelChoiceReviewKeptCredits" = "Model %1$@, model druhého poskytovatele na této úrovni, už vyčerpal svůj limit a čerpal by kredity, takže posouzení zůstalo u poskytovatele autora změny.";
+"modelMissing" = "Nevidíte svůj model?";
+"modelMissingConnect" = "Připojit jeho účet";
 "modelReasonReviewKept" = "Posouzení úkolu %1$@ u poskytovatele autora změny";
 "modelReasonReviewKeptUnnamed" = "Posouzení u poskytovatele autora změny";
 "modelWhyKindBuild" = "Implementace";

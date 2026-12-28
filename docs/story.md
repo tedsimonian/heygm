@@ -140,7 +140,7 @@ Lists only ever grow by a suggestion, so using one never drops the person's own 
 
 ## The writing model
 
-Settings → Intelligence, "Story writing model", picks any connected model that can write.
+Settings → Intelligence, "Story writing model", picks any connected model that can write, listed under the company its account is with.
 With no pick, HeyGM uses the strongest slotted model below the costliest slot.
 A picked model that is not connected is never replaced by another, since the voice is what was picked: the Story screen says so and asks for nothing.
 

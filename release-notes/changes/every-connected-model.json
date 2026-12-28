@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "every-connected-model",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "See every AI model you connected, sorted by company",
+      "body": "The lists for your GM and for story text now show the models of every account you connected, each under its company's name, older models too. If a model is missing, a button under the list opens the page where you connect its account.",
+      "picture": {
+        "dark": "every-connected-model-dark.webp",
+        "light": "every-connected-model-light.webp",
+        "alt": "The open list for your GM's AI model, with models in groups named Claude and Codex, beside the words Don't see your model and a Connect its account button."
+      },
+      "noDocsSite": "The original docs site is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
