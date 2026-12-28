@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { hostname } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { COMMAND_IDS, catalogKeys } from "../../src/shared/keyboard";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { setThemeViaSettings } from "./theme";
@@ -22,8 +23,15 @@ import { runFromSearch } from "./windowKeys";
  */
 const kept = process.env.HEYGM_SAME_WINDOW;
 
+const even = {
+  computer: hostname().replace(/\.local$/i, ""),
+  macKeys: COMMAND_IDS.filter(
+    (id) => catalogKeys(id, "mac").length !== catalogKeys(id, "ctrl").length,
+  ) as string[],
+};
+
 /** Everything the page draws: what ends is ended, what loops stands at its start, and then moves on. */
-function drawn(computer: string) {
+function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
   // What a system or a computer itself decides is evened out while the page is
   // read, so the rest of the page can be compared to the pixel around it.
   const own = document.createElement("style");
@@ -31,6 +39,8 @@ function drawn(computer: string) {
     // Cards over another app's window: Linux gives no app a key over the others (docs/card-overlay.md).
     "[data-setting=keyboard-card-overlay]",
     "[data-setting=keyboard-call-mute]",
+    // Commands whose usual key a Linux or Windows desktop keeps for itself (`systemKeys`).
+    ...macKeys.flatMap((id) => [`[data-keyboard-command="${id}"]`, `[data-command="${id}"]`]),
     // Shown where this computer has no Codex or Claude Code yet.
     "[data-install-client]",
   ].join()} { display: none !important; }`;
@@ -43,6 +53,9 @@ function drawn(computer: string) {
     const even = key
       .replace(/[⌃⌥⇧⌘]+[^\s,.]?|\b(?:(?:Ctrl|Alt|Shift)\+)+[^\s,.]+/g, "Key")
       .replace(/\S*heygm-e2e-\S+/g, "a folder")
+      .replace(/\d+ commands with no key/, "Commands with no key")
+      // Who may read whose files is each system's own rule (`anotherUserHere`).
+      .replace(/(Like every user here, it can read|Windows keeps your user folder).*$/, "")
       .replaceAll(computer, "a computer");
     if (even === node.data) continue;
     said.push([node, node.data]);
@@ -160,9 +173,7 @@ for (const theme of ["dark", "light"] as const) {
         .poll(
           async () => {
             const before = record;
-            record = JSON.stringify(
-              await page.evaluate(drawn, hostname().replace(/\.local$/i, "")),
-            );
+            record = JSON.stringify(await page.evaluate(drawn, even));
             return record === before;
           },
           { message: `${name} comes to rest`, intervals: [300], timeout: 20_000 },
@@ -198,7 +209,13 @@ for (const theme of ["dark", "light"] as const) {
       await read("Find");
       await page.keyboard.press("Escape");
       await topBar("Settings").click();
-      for (const name of await page.getByRole("tab").allTextContents()) {
+      // Some tabs arrive once the app knows this computer, so ask again after each.
+      const seen = new Set<string>();
+      for (;;) {
+        const names = await page.getByRole("tab").allTextContents();
+        const name = names.find((one) => !seen.has(one));
+        if (!name) break;
+        seen.add(name);
         const tab = page.getByRole("tab", { name, exact: true });
         await tab.click();
         await expect(tab).toHaveAttribute("aria-selected", "true");
