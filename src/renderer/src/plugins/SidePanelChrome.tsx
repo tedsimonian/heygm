@@ -55,6 +55,11 @@ export type SidePanelChromeProps = {
   onHeaderKeyDown?: (event: React.KeyboardEvent<HTMLElement>) => void;
   /** The keys that move the panel, named on its chevron for assistive technology. */
   moveKeys?: string;
+  /**
+   * In the studio's side place (app/side): its tab names the first panel, so
+   * only the second draws its title, and neither draws a chevron.
+   */
+  placed?: "first" | "second" | undefined;
   children?: React.ReactNode;
 };
 
@@ -89,10 +94,15 @@ export function SidePanelChrome({
   onHeaderPointerDown,
   onHeaderKeyDown,
   moveKeys,
+  placed,
   children,
 }: SidePanelChromeProps) {
   const showCompact = collapsed && compact != null;
-  const showTitle = !(showCompact && compactReplacesTitle);
+  const showTitle = placed !== "first" && !(showCompact && compactReplacesTitle);
+  const showHeader =
+    placed !== "first" ||
+    running ||
+    [status, headerAction, headerTool, attribution].some((part) => part != null);
   // With no maker's name or summary, the title's run takes the header's
   // room, so what follows it sits at the end; a status mark keeps that room
   // after itself, so it stays beside the title.
@@ -108,6 +118,7 @@ export function SidePanelChrome({
       data-side-panel-newest-last={newestLast ? "" : undefined}
       data-side-panel-placement-y={placementY}
       data-side-panel-collapsed={collapsed ? "" : undefined}
+      data-side-panel-placed={placed}
       aria-label={title}
       // One of the window's parts F6 moves between (app/regions.ts).
       data-window-region="panel"
@@ -120,126 +131,130 @@ export function SidePanelChrome({
         flexDirection: "column",
       }}
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: the header is the panel's drag handle; the keys that move it are heard from its own buttons, the chevron first. */}
-      <header
-        onPointerDown={onHeaderPointerDown}
-        onKeyDown={onHeaderKeyDown}
-        data-panel-handle={onHeaderPointerDown ? "" : undefined}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--space-2)",
-          padding: "var(--space-2) var(--space-2) var(--space-2) var(--space-4)",
-          flexShrink: 0,
-        }}
-      >
-        {showTitle && (
-          <span
-            style={{
-              fontSize: "var(--text-xs)",
-              fontWeight: 500,
-              letterSpacing: "var(--tracking-label)",
-              textTransform: "uppercase",
-              color: "var(--fg-2)",
-              whiteSpace: "nowrap",
-              // Each text run in the header is trimmed to its letters - this
-              // uppercase title to its cap height, the rest to their
-              // x-height - so the row centres them on the chevron (design
-              // skill readme, Type: one line beside a dot or an icon).
-              textBox: "trim-both cap alphabetic",
-              flex: titleTakesRoom && status == null ? 1 : undefined,
-            }}
-          >
-            {title}
-          </span>
-        )}
-        {status != null && (
-          <span
-            data-side-panel-status=""
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flex: titleTakesRoom ? 1 : undefined,
-              minWidth: 0,
-            }}
-          >
-            {status}
-          </span>
-        )}
-        {!collapsed && headerAction}
-        {running && (
-          <span data-side-panel-running="" style={{ display: "inline-flex", flexShrink: 0 }}>
-            <StatusDot tone="busy" label={m.panelStillWorking()} focusable />
-          </span>
-        )}
-        {attribution !== null && (
-          <span
-            data-side-panel-attribution=""
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-3)",
-              whiteSpace: "nowrap",
-              textBox: "trim-both ex alphabetic",
-              overflowX: "clip",
-              textOverflow: "ellipsis",
-              minWidth: 0,
-              // Collapsed with a summary, the maker's name stays beside the
-              // title at its own width, and the summary takes the room left.
-              flex: showCompact ? "0 1 auto" : 1,
-            }}
-          >
-            {attribution}
-          </span>
-        )}
-        {showCompact && (
-          <span
-            data-side-panel-compact=""
-            style={
-              compactReplacesTitle
-                ? {
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "var(--space-2)",
-                    minWidth: 0,
-                    flex: 1,
-                  }
-                : {
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "var(--text-xs)",
-                    color: "var(--fg-3)",
-                    whiteSpace: "nowrap",
-                    textBox: "trim-both ex alphabetic",
-                    overflowX: "clip",
-                    textOverflow: "ellipsis",
-                    minWidth: 0,
-                    flex: 1,
-                    textAlign: "end",
-                  }
-            }
-          >
-            {compact}
-          </span>
-        )}
-        {headerTool}
-        <IconButton
-          label={
-            collapsed
-              ? folded
-                ? m.panelExpandFolded({ title })
-                : m.panelExpand({ title })
-              : m.panelCollapse({ title })
-          }
-          size={24}
-          data-side-panel-chevron=""
-          aria-expanded={!collapsed}
-          aria-keyshortcuts={moveKeys}
-          onClick={onToggleCollapsed}
-          style={{ flexShrink: 0 }}
+      {showHeader && (
+        // biome-ignore lint/a11y/noStaticElementInteractions: the header is the panel's drag handle; the keys that move it are heard from its own buttons, the chevron first.
+        <header
+          onPointerDown={onHeaderPointerDown}
+          onKeyDown={onHeaderKeyDown}
+          data-panel-handle={onHeaderPointerDown ? "" : undefined}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-2)",
+            padding: "var(--space-2) var(--space-2) var(--space-2) var(--space-4)",
+            flexShrink: 0,
+          }}
         >
-          <PanelExpandChevron collapsed={collapsed} />
-        </IconButton>
-      </header>
+          {showTitle && (
+            <span
+              style={{
+                fontSize: "var(--text-xs)",
+                fontWeight: 500,
+                letterSpacing: "var(--tracking-label)",
+                textTransform: "uppercase",
+                color: "var(--fg-2)",
+                whiteSpace: "nowrap",
+                // Each text run in the header is trimmed to its letters - this
+                // uppercase title to its cap height, the rest to their
+                // x-height - so the row centres them on the chevron (design
+                // skill readme, Type: one line beside a dot or an icon).
+                textBox: "trim-both cap alphabetic",
+                flex: titleTakesRoom && status == null ? 1 : undefined,
+              }}
+            >
+              {title}
+            </span>
+          )}
+          {status != null && (
+            <span
+              data-side-panel-status=""
+              style={{
+                display: "flex",
+                alignItems: "center",
+                flex: titleTakesRoom ? 1 : undefined,
+                minWidth: 0,
+              }}
+            >
+              {status}
+            </span>
+          )}
+          {!collapsed && headerAction}
+          {running && (
+            <span data-side-panel-running="" style={{ display: "inline-flex", flexShrink: 0 }}>
+              <StatusDot tone="busy" label={m.panelStillWorking()} focusable />
+            </span>
+          )}
+          {attribution !== null && (
+            <span
+              data-side-panel-attribution=""
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "var(--text-xs)",
+                color: "var(--fg-3)",
+                whiteSpace: "nowrap",
+                textBox: "trim-both ex alphabetic",
+                overflowX: "clip",
+                textOverflow: "ellipsis",
+                minWidth: 0,
+                // Collapsed with a summary, the maker's name stays beside the
+                // title at its own width, and the summary takes the room left.
+                flex: showCompact ? "0 1 auto" : 1,
+              }}
+            >
+              {attribution}
+            </span>
+          )}
+          {showCompact && (
+            <span
+              data-side-panel-compact=""
+              style={
+                compactReplacesTitle
+                  ? {
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "var(--space-2)",
+                      minWidth: 0,
+                      flex: 1,
+                    }
+                  : {
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "var(--text-xs)",
+                      color: "var(--fg-3)",
+                      whiteSpace: "nowrap",
+                      textBox: "trim-both ex alphabetic",
+                      overflowX: "clip",
+                      textOverflow: "ellipsis",
+                      minWidth: 0,
+                      flex: 1,
+                      textAlign: "end",
+                    }
+              }
+            >
+              {compact}
+            </span>
+          )}
+          {headerTool}
+          {!placed && (
+            <IconButton
+              label={
+                collapsed
+                  ? folded
+                    ? m.panelExpandFolded({ title })
+                    : m.panelExpand({ title })
+                  : m.panelCollapse({ title })
+              }
+              size={24}
+              data-side-panel-chevron=""
+              aria-expanded={!collapsed}
+              aria-keyshortcuts={moveKeys}
+              onClick={onToggleCollapsed}
+              style={{ flexShrink: 0 }}
+            >
+              <PanelExpandChevron collapsed={collapsed} />
+            </IconButton>
+          )}
+        </header>
+      )}
       {(!collapsed || keepBody) && (
         <div
           data-side-panel-body=""

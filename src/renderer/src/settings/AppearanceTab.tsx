@@ -12,11 +12,13 @@ import type { AppearanceChoice } from "../app/appearance";
 import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
+import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { Button, GroupedPills, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
+import { railStore } from "../plugins/railStore";
 import { FontRows } from "./FontRows";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
@@ -167,6 +169,7 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
+  const quiet = useQuietStudio();
   const groupingShown = useCrewGroupingShown();
   // On a Mac controlling another, its look is its own (docs/view.md).
   const thisMac = useShellStore((s) => s.thisMac);
@@ -261,6 +264,18 @@ export function AppearanceTab() {
               checked={sideBySideViews}
               aria-label={m.settingsAppearanceSideBySide()}
               onChange={setSideBySideViews}
+            />
+          }
+        />
+        <SettingRow
+          id="keep-studio-open"
+          title={m.settingsAppearanceStudioOpen()}
+          description={m.settingsAppearanceStudioOpenDescription()}
+          control={
+            <Switch
+              checked={!quiet}
+              aria-label={m.settingsAppearanceStudioOpen()}
+              onChange={railStore.setKeepStudioOpen}
             />
           }
         />

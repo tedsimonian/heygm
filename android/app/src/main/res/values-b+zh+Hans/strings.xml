@@ -456,6 +456,7 @@
     <string name="activityMadeAPicture">生成了图片</string>
     <string name="activityMadePicture">生成了图片：%1$s</string>
     <string name="activityPanelLinesLabel">动态条目</string>
+    <string name="activityPanelNothing">这里还没有内容。</string>
     <string name="activitySearchedWebWith">用 %2$s 在网上搜索了“%1$s”</string>
     <string name="attachCancelled">已取消 %1$s</string>
     <string name="automationDaysEveryDay">每天</string>
@@ -3281,7 +3282,6 @@
     <string name="gameGenreTitle">这是哪一类游戏？</string>
     <string name="gameGenreWhy">选最接近的就行。</string>
     <string name="gameGoOn">前往：%1$s</string>
-    <string name="gameGoOnWith">继续 %1$s：%2$s</string>
     <string name="gameHelpersBusy">你的帮手正在工作</string>
     <string name="gameHelpersBusyWhy">你可以离开。轮到你时我会叫你。</string>
     <string name="gameHoursFew">1 到 3 小时</string>
@@ -3350,6 +3350,7 @@
     <string name="gameMemorySuggest">建议你以前选过的答案</string>
     <string name="gameMemoryTitle">我为你以后的游戏记住的内容</string>
     <string name="gameMemoryUnreadable">我无法读取为你的游戏记住的内容，所以没有做任何更改。</string>
+    <string name="gameMenu">%1$s：更多</string>
     <string name="gameMine">我的游戏</string>
     <string name="gameMultiplayerNote">和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。</string>
     <string name="gameMyPick">我的推荐</string>
@@ -3495,6 +3496,7 @@
     <string name="gameReleasedSay">我的游戏发布了</string>
     <string name="gameReleasedTitle">你的游戏发布了吗？</string>
     <string name="gameReleasedWhy">商店里的最后几步由你自己完成。GM 会指导你，但绝不会替你发布。</string>
+    <string name="gameResume">继续 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花园里的灯也少了一盏。</string>
     <string name="gameRetryTitle">玩家失败时会发生什么？</string>
     <string name="gameRetryWhy">他们为什么会想再试一次？如果你的游戏不会失败，可以跳过。</string>
@@ -3537,6 +3539,7 @@
     <string name="gameSpeaksPick">选择一种</string>
     <string name="gameSpeaksTitle">你的游戏要支持哪些语言？</string>
     <string name="gameSpeaksWhy">可以先从一种开始。我会把所有文字放在同一个地方，以后很容易增加语言。</string>
+    <string name="gameStartAnother">再开始一个游戏</string>
     <string name="gameStartEmpty">在这里输入点子，或者按麦克风。</string>
     <string name="gameStartFailed">我无法开始这个游戏。请重试。</string>
     <string name="gameStartHint">一只在夜里送信的飞蛾……</string>
@@ -7543,6 +7546,8 @@
     <string name="settingsAppearanceSizeDescription">放大或缩小文字及其周围的一切。</string>
     <string name="settingsAppearanceSizeDescriptionKey">放大或缩小文字及其周围的一切。%1$s 调整的是同一个大小。</string>
     <string name="settingsAppearanceSizeDescriptionKeys">放大或缩小文字及其周围的一切。%1$s 和 %2$s 调整的是同一个大小。</string>
+    <string name="settingsAppearanceStudioOpen">让工作室里的一切保持打开</string>
+    <string name="settingsAppearanceStudioOpenDescription">消息框和最近的消息一直在棋盘下方，面板在两侧。关闭后，需要时它们会在右侧打开。</string>
     <string name="settingsAppearanceTheme">主题</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="other">显示全部 %1$s 个主题</item>
@@ -9279,6 +9284,7 @@
     <string name="settingsPanelsCollapsed">已折叠</string>
     <string name="settingsPanelsHidden">已隐藏</string>
     <string name="settingsPanelsIntro">每个面板在侧栏上的位置，按顺序排列。</string>
+    <string name="settingsPanelsIntroSide">这些面板会在工作室右侧打开。不想要的可以关掉。</string>
     <string name="settingsPanelsKeysMove">移动 ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">展开或折叠 ·</string>
     <string name="settingsPanelsKeysOtherRail">另一侧栏 ·</string>
@@ -11176,6 +11182,27 @@
     <string name="shellSettingSearchGroup">设置</string>
     <string name="shellSettingSearchHint">方向键选择 · Enter 打开 · Escape 返回</string>
     <string name="shellSettingSearchLabel">搜索设置</string>
+    <string name="shellSideChat">聊天</string>
+    <string name="shellSideClose">关闭面板</string>
+    <string name="shellSideEmpty">%1$s里还没有内容。</string>
+    <string name="shellSideGmAnswered">已回复你</string>
+    <string name="shellSideGmReading">正在读你的消息</string>
+    <string name="shellSideGmWorking">正在工作</string>
+    <string name="shellSideGmWriting">正在回复</string>
+    <string name="shellSideMore">更多</string>
+    <string name="shellSideMoreLabel">更多面板</string>
+    <string name="shellSidePanels">面板</string>
+    <string name="shellSideShowOne">显示一个</string>
+    <string name="shellSideShowTwo">显示两个</string>
+    <string name="shellSideStartAsk">问个问题</string>
+    <string name="shellSideStartAskDraft">我怎样才能</string>
+    <string name="shellSideStartBroken">有东西坏了</string>
+    <string name="shellSideStartBrokenDraft">这里坏了：</string>
+    <string name="shellSideStartChange">改一改</string>
+    <string name="shellSideStartChangeDraft">请改一下</string>
+    <string name="shellSideStartIdea">我有个新点子</string>
+    <string name="shellSideStartIdeaDraft">我的点子：</string>
+    <string name="shellSideTalk">和你的 GM 聊聊</string>
     <string name="shellTopBarBack">返回</string>
     <string name="shellTopBarCloseWindow">关闭窗口</string>
     <string name="shellTopBarMaximize">最大化</string>

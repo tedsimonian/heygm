@@ -23,6 +23,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
 import { pressesSoFar } from "./presses";
 import { focusHoldsBack, heldProjectFocus } from "./projectFocus";
+import { openChat, quietStudio } from "./side/sideStore";
 import {
   type BrowserViewFrom,
   type CenterView,
@@ -642,6 +643,12 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     },
     showView: (view) => {
       const s = get();
+      // The quiet studio's chat stands in the side place, beside whatever is on the stage.
+      if (view === "conversation" && quietStudio()) {
+        openChat();
+        s.focusMainMessage();
+        return;
+      }
       // Side by side a segment puts the keyboard in its view's column.
       if (sideBySide(s) && get().focusColumn(view)) return;
       const from = centerView(s);
@@ -758,6 +765,10 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     // One conversation: opening it again shows it at the round asked.
     openConversation: (entry = {}) => {
       forgetConversationVisit();
+      if (quietStudio()) {
+        openChat(entry);
+        return;
+      }
       set((s) => ({ conversation: entry, viewMove: moveTo(s, "conversation", "slide") }));
       // Side by side its column takes the keyboard, at the round asked.
       if (sideBySide(get())) get().focusColumn("conversation");
@@ -771,6 +782,11 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => (s.conversation ? { conversation: { ...s.conversation, view } } : s)),
     openCardFromConversation: (cardId) => {
       const s = get();
+      if (quietStudio()) {
+        if (!s.cards.some((card) => card.id === cardId) || !s.focusCard(cardId))
+          s.openPastCard(cardId);
+        return;
+      }
       // Side by side the conversation stands in its own column, opened or
       // not, and a tile shows its card in the card's column.
       const beside = sideBySide(s) && conversationOnScreen(s);

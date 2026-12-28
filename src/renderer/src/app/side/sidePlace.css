@@ -1,0 +1,192 @@
+/* The studio's side place (./SidePlace.tsx; docs/renderer.md, "The side place"). */
+:root {
+  --side-place-width: 380px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --side-place-width: 310px;
+  }
+}
+/* The board and the cards keep clear of it as they do of a docked panel, and
+   stand in the middle of what is left. */
+html:has([data-side-place]) {
+  --rail-docked-right: var(--side-place-width);
+  --stage-rails: var(--occupied-rail-right);
+  --stage-shift: calc(var(--occupied-rail-right) / -2);
+}
+html [data-rail-row] [data-rail="right"][data-side-place] {
+  width: var(--side-place-width);
+  /* Under the window's bar, which spans the whole window. */
+  margin: 52px 0 0;
+  padding: 0;
+  gap: 0;
+  pointer-events: auto;
+  border: 2px solid var(--line-1);
+  border-inline-end: 0;
+  border-bottom: 0;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  visibility: visible;
+  animation: fm-side-in var(--dur-med) var(--ease-out);
+}
+@keyframes fm-side-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+/* A card with no room beside it lies under the place, never the place under the card. */
+html[data-rails-folded] [data-rail-row] [data-rail="right"][data-side-place="open"] {
+  width: var(--side-place-width);
+  visibility: visible;
+  position: absolute;
+  inset-block: 0;
+  right: 0; /* physical: the place stands on the right in every language */
+  z-index: 6;
+  box-shadow: var(--shadow-card);
+}
+html [data-rail-row] [data-rail="right"][data-side-place="tucked"],
+html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-side-place] {
+  position: absolute;
+  right: 0; /* physical: the place stands on the right in every language */
+  visibility: hidden;
+}
+
+/* The key a click has would lie on the row under the board, so it waits for more room. */
+@media (max-width: 1300px) {
+  html:has([data-side-place="open"]) [data-key-reminder] {
+    display: none !important;
+  }
+}
+
+.fm-side-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--space-2);
+  border-bottom: 2px solid var(--line-1);
+}
+.fm-side-tab {
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: var(--fg-2);
+  font: 550 var(--text-sm) / 1.2 var(--font-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.fm-side-tab:hover {
+  color: var(--fg-1);
+  background: var(--bg-3);
+}
+.fm-side-tab[aria-pressed="true"] {
+  color: var(--fg-1);
+  border-bottom-color: var(--accent);
+}
+.fm-side-foot {
+  flex: none;
+  display: flex;
+  padding: var(--space-2);
+  border-top: 2px solid var(--line-1);
+}
+
+/* One or two parts share the height evenly, the first one on top. */
+.fm-side-chat,
+.fm-side-empty,
+[data-side-place] > [data-side-panel]:not([data-side-panel-off-rail]) {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  order: 1;
+}
+.fm-side-tabs {
+  order: 0;
+}
+.fm-side-empty[data-second],
+[data-side-place] > [data-side-panel][data-side-panel-placed="second"] {
+  order: 2;
+  border-top: 2px solid var(--line-1);
+}
+.fm-side-foot {
+  order: 3;
+}
+[data-side-place] [data-side-panel-body] {
+  flex: 1 1 0;
+}
+[data-side-place] [data-side-panel-placed="first"] > [data-side-panel-body] {
+  padding-top: var(--space-3);
+}
+.fm-side-empty {
+  box-sizing: border-box;
+  padding: var(--space-5) var(--space-4);
+  color: var(--fg-2);
+  font: 400 var(--text-base) / 1.5 var(--font-ui);
+}
+
+.fm-side-chat {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+}
+.fm-side-messages {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+.fm-side-starts {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+/* With little height the messages come before the four starts. */
+@container (max-height: 380px) {
+  .fm-side-starts {
+    display: none;
+  }
+}
+.fm-side-box {
+  flex: none;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+/* A few words beside the GM, on the empty middle of the board, where no
+   area and no helper stands; the painter moves them with it. */
+.fm-gm-says {
+  position: absolute;
+  top: 0;
+  left: 164px; /* physical: half the console, which the scene places from its left */
+  translate: 0 calc(var(--crew-console-y, 0px) - 50%);
+  /* The words keep their size where the board shrinks to fit. */
+  transform-origin: 0 50%;
+  scale: max(1, calc(1 / var(--crew-fit-scale, 1)));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font: 600 var(--text-sm) / 1 var(--font-ui);
+  white-space: nowrap;
+  box-shadow: var(--button-shadow);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.fm-gm-says:hover {
+  background: var(--bg-3);
+}
