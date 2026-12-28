@@ -43,7 +43,7 @@ export const toolRepetition: Scenario = () => {
           {
             path: "comparison.png",
             bytes: readFileSync(
-              resolve("release-notes/pictures/activity-settles-setting-runs-light.png"),
+              resolve("tests/fixtures/pictures/activity-settles-setting-runs-light.png"),
             ),
           },
         ]),

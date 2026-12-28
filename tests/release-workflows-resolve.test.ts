@@ -794,6 +794,21 @@ describe("resolving a release", () => {
     refusedWith(resolve(clone, { CHANNEL: "stable", PROMOTE: promote, ...rest }), reason);
   });
 
+  // HeyGM starts with no release of its own, so package.json names what the first one follows.
+  it("numbers a project's first release from package.json when no release and no record exist", () => {
+    const clone = join(scratchDir("heygm-release-resolve-"), "clone");
+    mkdirSync(clone);
+    git(clone, "init", "-q", "-b", "main");
+    writeFileSync(join(clone, "package.json"), '{"version":"0.1.30"}');
+    git(clone, "add", "-A");
+    git(clone, "commit", "-q", "-m", "fix: something");
+    const head = git(clone, "rev-parse", "HEAD");
+    git(clone, "update-ref", "refs/remotes/origin/main", head);
+    const first = resolve(clone, { CANDIDATE: head, RUN_NUMBER: "1" });
+    expect(first.status, first.stderr).toBe(0);
+    expect(first.outputs).toMatchObject({ source_commit: head, version: "0.1.31-alpha.1" });
+  });
+
   /**
    * Step 7 of the HeyGM rename (FI3-1780's plan): a repository that
    * starts again from one parentless commit has no tag to number from, so it
