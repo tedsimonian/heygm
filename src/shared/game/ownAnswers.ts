@@ -16,6 +16,8 @@ const OWN = {
   feelings: "beside",
   features: "beside",
   size: "one",
+  weakest: "one",
+  busiest: "one",
   look: "one",
   style: "one",
   palette: "one",

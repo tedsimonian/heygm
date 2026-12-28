@@ -73,6 +73,7 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { lookAtArt } from "./game/artFolder";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
 import { playerNoteTask, smallChangeTask } from "./game/smallChange";
@@ -599,6 +600,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:fresh-choices": async (repoId, ask) =>
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
     "inf:game:look": (path) => lookAtGame(path),
+    "inf:game:look-art": (path) => lookAtArt(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
     "inf:game:diaries": () => services.gameDiaries.view(),
     "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),

@@ -103,7 +103,8 @@ export const REVERSE_COST_LIMITS =
   "DROP TABLE IF EXISTS cost_holds; DROP TABLE IF EXISTS cost_limits;\n";
 /** The task markers table, undone: its one table, which names `tasks`. */
 const REVERSE_TASK_MARKERS = "DROP TABLE IF EXISTS task_markers;\n";
-const REVERSE_GAME_NOTEBOOK = "DROP TABLE IF EXISTS game_notebook_reads;\n";
+const REVERSE_GAME_NOTEBOOK =
+  "DROP TABLE IF EXISTS game_notebook_reads; DROP TABLE IF EXISTS game_notebook_waiting;\n";
 /** The tool calls Settings → Usage counts (docs/saved-data/tool-days.md), undone: its one table. */
 const REVERSE_TOOL_DAYS = "DROP TABLE IF EXISTS tool_days;\n";
 /** Reverse a game's story (docs/story.md), which came with one migration. */
