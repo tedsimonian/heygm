@@ -2,6 +2,7 @@ import {
   editsBetween,
   isObject,
   type Json,
+  namedEdits,
   sameValue,
   withEdits,
   withEditsOver,
@@ -24,6 +25,8 @@ const left = new Map<string, Live>();
 export type EditorTrouble =
   /** A helper changed the same thing in the game meanwhile; the person picks whose stands. */
   { kind: "moved" } | { kind: "failed"; why: string };
+
+const gameFiles = ({ [EDITOR_FILE]: _own, ...files }: EditorData): EditorData => files;
 
 /** The data at one moment, and how many changes it is away from the game. */
 type Step = { data: EditorData; count: number };
@@ -72,7 +75,7 @@ export function useEditor(repoId: string, id: string) {
     // Left before its files were read, it says nothing about what was unsaved.
     if (!read.current) return;
     const { saved, data, count } = live.current;
-    keepDraft(key, { edits: editsBetween(saved, data), count });
+    keepDraft(key, { edits: namedEdits(saved, data), count });
   }, [key]);
   /** Takes the next state in, draws it, and keeps the draft once the hand rests. */
   const now = useCallback(
@@ -147,23 +150,29 @@ export function useEditor(repoId: string, id: string) {
   /** Whether it is in the game now. */
   const save = useCallback(async (): Promise<boolean> => {
     const { saved, data: sent, saving } = live.current;
-    const edits = editsBetween(saved, sent);
+    const edits = namedEdits(saved, sent);
     if (saving || edits.length === 0) return false;
     now({ saving: true, last: null });
     try {
       const answer = await window.heygm.game.saveEditor({ repoId, id, edits });
       if (answer.saved) {
         // What was changed while it saved stays, unsaved, on top of this save.
-        const since = editsBetween(sent, live.current.data);
+        const since = namedEdits(sent, live.current.data);
         const after = editedOf(answer.view);
         const steps = live.current;
+        // Null when a helper changed the same place while it saved: then this save stays what
+        // the person last saw, and their next one asks instead of writing over the helper's.
+        const fits = withEdits(after, since);
         // A step back from here is one change away from the game again, two steps are two.
         const away = (list: Step[]) =>
           list.map(({ data }, n) => ({ data, count: list.length - n }));
-        const kept = sameValue(after, sent)
-          ? { undo: away(steps.undo), redo: away(steps.redo) }
-          : {};
-        adopt(answer.view, withEditsOver(sent, after, since) as EditorData);
+        const kept =
+          !fits || sameValue(after, sent) ? { undo: away(steps.undo), redo: away(steps.redo) } : {};
+        if (fits) adopt(answer.view, withEditsOver(sent, after, since) as EditorData);
+        else {
+          setView(answer.view);
+          now({ saved: sent, newer: null });
+        }
         now({ ...kept, count: since.length > 0 ? 1 : 0 });
         setTrouble(null);
         return true;
@@ -212,12 +221,14 @@ export function useEditor(repoId: string, id: string) {
       const place = at.join("/");
       // Rows added or moved in a hurry are still a step each; nobody types those.
       const rows = Array.isArray(value) && value.some(isObject);
-      const typing = !rows && last?.at === place && Date.now() - last.when < ONE_STEP_MS;
+      // A number typed again is still the one change, though a pause makes it a step of its own.
+      const again = !rows && last?.at === place;
+      const typing = again && Date.now() - last.when < ONE_STEP_MS;
       // Edits a part makes in one go, such as a point's x and y, are one step.
       const same = undo.length > 0 && (together.current || typing);
       now({
         data: next as EditorData,
-        count: same ? Math.max(1, count) : count + 1,
+        count: same || again ? Math.max(1, count) : count + 1,
         undo: same ? undo : [...undo, { data, count }].slice(-STEPS_MAX),
         redo: [],
         last: { at: place, when: Date.now() },
@@ -260,15 +271,15 @@ export function useEditor(repoId: string, id: string) {
   }, [start, look, keep, key]);
 
   const { saved, data, count, newer, undo, redo, saving } = live.current;
-  const files = useMemo(() => {
-    const { [EDITOR_FILE]: _own, ...rest } = data;
-    return rest as EditorData;
-  }, [data]);
+  const files = useMemo(() => gameFiles(data), [data]);
+  const before = useMemo(() => gameFiles(saved), [saved]);
   return {
     view,
     /** The editor's own file, with the properties the person changed. */
     file: data[EDITOR_FILE],
     data: files,
+    /** The same without the person's changes: what the game holds. */
+    saved: before,
     trouble,
     saving,
     /** How many changes are not in the game yet. */

@@ -2445,6 +2445,15 @@
 "editorTreeStart" = "スタート";
 "editorTreeTry" = "ビルドを試す";
 "editorTreeTryHint" = "押すと、そこまでの道ごと取得します。ゲームは変わりません。";
+"editorTry" = "ためす";
+"editorTryBefore" = "変更前";
+"editorTryCopy" = "ゲームのルールの写しです。確かめるには遊んでみてください。";
+"editorTryGame" = "今のゲーム";
+"editorTryHint" = "保存前の数値もそのまま使います。";
+"editorTryNever" = "起こらない";
+"editorTryNow" = "変更後";
+"editorTryWhich" = "どれ";
+"editorTryWrong" = "この数値ではテストできません。";
 "editorUndo" = "取り消す";
 "editorUnreadable" = "このエディターのファイルを読み込めませんでした。";
 "editorView" = "表示";

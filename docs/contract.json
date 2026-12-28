@@ -183642,6 +183642,27 @@
             "items": {
               "type": "string"
             }
+          },
+          "tries": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "copy": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "copy"
+              ]
+            }
           }
         },
         "required": [
@@ -183649,7 +183670,8 @@
           "id",
           "file",
           "data",
-          "problems"
+          "problems",
+          "tries"
         ],
         "$defs": {
           "__schema0": {
@@ -183873,6 +183895,27 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "tries": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "copy": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "copy"
+                  ]
+                }
               }
             },
             "required": [
@@ -183880,7 +183923,8 @@
               "id",
               "file",
               "data",
-              "problems"
+              "problems",
+              "tries"
             ]
           }
         },

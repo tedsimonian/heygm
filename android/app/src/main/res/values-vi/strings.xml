@@ -2745,6 +2745,15 @@
     <string name="editorTreeStart">Bắt đầu</string>
     <string name="editorTreeTry">Thử một lối xây dựng</string>
     <string name="editorTreeTryHint">Bấm vào một mục để lấy nó cùng đường đi tới đó. Việc này không đổi gì trong trò chơi.</string>
+    <string name="editorTry">Thử</string>
+    <string name="editorTryBefore">Trước</string>
+    <string name="editorTryCopy">Bản sao luật của trò chơi. Hãy chơi thử để chắc chắn.</string>
+    <string name="editorTryGame">Trò chơi hiện tại</string>
+    <string name="editorTryHint">Dùng số của bạn, đã lưu hay chưa.</string>
+    <string name="editorTryNever">Không bao giờ</string>
+    <string name="editorTryNow">Với thay đổi của bạn</string>
+    <string name="editorTryWhich">Cái nào</string>
+    <string name="editorTryWrong">Phép thử này không chạy với các số này.</string>
     <string name="editorUndo">Hoàn tác</string>
     <string name="editorUnreadable">Không đọc được tệp của trình chỉnh sửa này.</string>
     <plurals name="editorUnsaved">

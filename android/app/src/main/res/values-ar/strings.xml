@@ -3240,6 +3240,15 @@
     <string name="editorTreeStart">البداية</string>
     <string name="editorTreeTry">تجربة تشكيلة</string>
     <string name="editorTreeTryHint">اضغط على عنصر لأخذه مع الطريق إليه. لا يغيّر هذا شيئًا في لعبتك.</string>
+    <string name="editorTry">جرّب</string>
+    <string name="editorTryBefore">قبل</string>
+    <string name="editorTryCopy">نسخة من قاعدة لعبتك. العب لتتأكد.</string>
+    <string name="editorTryGame">لعبتك الآن</string>
+    <string name="editorTryHint">يستخدم أرقامك، محفوظة أو لا.</string>
+    <string name="editorTryNever">أبدًا</string>
+    <string name="editorTryNow">مع تغييرك</string>
+    <string name="editorTryWhich">أيّها</string>
+    <string name="editorTryWrong">لا يعمل هذا الاختبار بهذه الأرقام.</string>
     <string name="editorUndo">تراجع</string>
     <string name="editorUnreadable">تعذّرت قراءة ملف هذا المحرّر.</string>
     <plurals name="editorUnsaved">

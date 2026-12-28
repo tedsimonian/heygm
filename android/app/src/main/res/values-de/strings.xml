@@ -2844,6 +2844,15 @@
     <string name="editorTreeStart">Start</string>
     <string name="editorTreeTry">Build ausprobieren</string>
     <string name="editorTreeTryHint">Klick etwas an, um es samt Weg dorthin zu nehmen. In deinem Spiel ändert das nichts.</string>
+    <string name="editorTry">Ausprobieren</string>
+    <string name="editorTryBefore">Vorher</string>
+    <string name="editorTryCopy">Eine Kopie der Regel deines Spiels. Spiel es, um sicher zu sein.</string>
+    <string name="editorTryGame">Dein Spiel jetzt</string>
+    <string name="editorTryHint">Nutzt deine Zahlen, gespeichert oder nicht.</string>
+    <string name="editorTryNever">Nie</string>
+    <string name="editorTryNow">Mit deiner Änderung</string>
+    <string name="editorTryWhich">Was</string>
+    <string name="editorTryWrong">Dieser Test geht mit diesen Zahlen nicht.</string>
     <string name="editorUndo">Rückgängig</string>
     <string name="editorUnreadable">Die Datei dieses Editors konnte nicht gelesen werden.</string>
     <plurals name="editorUnsaved">

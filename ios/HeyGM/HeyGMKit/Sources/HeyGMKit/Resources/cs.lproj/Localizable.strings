@@ -2445,6 +2445,15 @@
 "editorTreeStart" = "Start";
 "editorTreeTry" = "Vyzkoušet sestavu";
 "editorTreeTryHint" = "Kliknutím prvek vezmete i s cestou k němu. Ve hře se tím nic nezmění.";
+"editorTry" = "Vyzkoušet";
+"editorTryBefore" = "Předtím";
+"editorTryCopy" = "Kopie pravidla vaší hry. Pro jistotu si hru zahrajte.";
+"editorTryGame" = "Vaše hra teď";
+"editorTryHint" = "Použije vaše čísla, uložená i neuložená.";
+"editorTryNever" = "Nikdy";
+"editorTryNow" = "S vaší změnou";
+"editorTryWhich" = "Co vyzkoušet";
+"editorTryWrong" = "S těmito čísly test nefunguje.";
 "editorUndo" = "Zpět";
 "editorUnreadable" = "Soubor tohoto editoru se nepodařilo přečíst.";
 "editorView" = "Zobrazení";

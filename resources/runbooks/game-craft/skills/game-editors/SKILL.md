@@ -7,13 +7,13 @@ description: "Make a HeyGM editor: a screen where the person sees and edits one 
 
 An editor is one file, `.heygm/editors/<name>.json`, and holds no code. It is written in Google's A2UI 1.0 and puts ready parts over the game's own JSON data. The person clicks and edits in HeyGM under Editors, and when they press Save, everything they changed is written into those same data files.
 
-1. **The game must read the data from JSON files.** If the values sit in code, move them into one first, such as `data/powers.json`, and make the game load it. Never keep a second copy for the editor. Keep the game's own names and rules: point the parts at its keys, and add only what a part needs, such as `x` and `y`. Records are a list with an `id`, or an object by id. A Godot `.tres`, a CSV or a database does not work yet.
+1. **The game must read the data from JSON files.** If the values sit in code, move them into one first, such as `data/powers.json`, and make the game load it. Never keep a second copy for the editor. Keep the game's own names and rules: point the parts at its keys, and add only what a part needs, such as `x` and `y`. A web page opened from the disk cannot read JSON: there keep the data in `data/powers.data.js` as `globalThis.powers = [ ... ];`, one global set to plain JSON and nothing else, loaded by its own script tag before the game's code. Records are a list with an `id`, or an object by id. A Godot `.tres`, a CSV or a database does not work yet.
 2. **Write the editor.** `data` names the files. A value of the game is `{"@path": "/<name>/<key>/<key>"}`. Components are a flat list; the one with the id `root` is the whole editor, and others are named by id.
-3. **Use the narrowest part that shows the system as a player thinks of it,** and only the fields the game reads. One editor for each system. Label a field with the word players use, whatever the key: `wait` is Cooldown, `reach` is Range or Distance, `area` is Area of effect. Put a unit in `unit`, not in the label.
+3. **Use the narrowest part that shows the system as a player thinks of it,** and only the fields the game reads. One editor for each system. Label a field with the word players use, whatever the key: `wait` is Cooldown, `reach` is Range or Distance, `area` is Area of effect. Put a unit in `unit`, not in the label, and give a big number a `step` a player can feel, such as 10 for a speed of 150.
 4. **Follow the game's own systems.** Read its data first: which lists there are, and what points at what. A key that holds the id of another list is a `pick`, never a text to type. A list inside a record is a `list`, and what its rows can be are the `kinds` this game's code knows, in its own words. Invent no system, kind or property the game does not have. Name every file a pick needs under `data`.
 5. **Check it:** each `@path` and key is in the data, each component is used once, the game still runs. HeyGM names what is wrong when the person opens it.
 6. **When the person adds a property on an editor,** you are told, and the game does not use it yet. Build it into the game when they ask, and treat a record without the key as one that does not use it.
-7. **Tell the person** its title and that it is under Editors.
+7. **Tell the person** its title and that it is under Editors once this job is added to the game.
 
 ```json
 {
@@ -47,6 +47,25 @@ Links and rows, from a game where relics act when something happens and a chest 
 { "key": "chest", "label": "Chest", "kind": "list", "weight": "odds",
   "fields": [{ "key": "relic", "label": "Relic", "kind": "pick", "from": { "@path": "/relics" } }, { "key": "odds", "label": "Weight", "kind": "number" }] }
 ```
+
+## Try it
+
+When the numbers decide something a player feels, such as a drop, a fight or a lap, add one `Try` next to them, as in `{ "id": "root", "component": "Row", "children": ["sheet", "try"] }`. It shows what a change does before it is saved. Its `run` file sits beside the editor and exports two functions:
+
+```js
+// .heygm/editors/drops.js, for { "component": "Try", "run": "drops.js", "button": "Defeat Ash Knight", "label": "Cinder Fang, from 100 knights", "unit": "times", "max": 100 }
+import { rollLoot } from "../../src/loot.js";
+// One press, with new luck each time: a short result, and a small line if it helps, never an average.
+export const once = ({ loot }) => ({ says: `${rollLoot(loot).name} dropped!`, more: "Your best weapon." });
+// The bars: one number, the average over many tries, whole when it counts things; Infinity is shown as Never.
+export const many = ({ loot }) => {
+  let hits = 0;
+  for (let n = 0; n < 10000; n++) if (rollLoot(loot).id === "fang") hits++;
+  return hits / 100;
+};
+```
+
+Both get the editor's `data` by name with the person's changes in it, then the picked id when there is a `pick`. Import the game's own rule, never write it a second time; if it is mixed with drawing or input, move it into a file of its own first. A game of plain script tags exports nothing: let that file end with `globalThis.rollLoot = rollLoot;`, give it its own script tag, and here `import "../../loot.js";` and call `globalThis.rollLoot`. It runs alone, without the page, the network or packages, in under 3 seconds, and `Math.random` works. In an engine that is not JavaScript or TypeScript, copy the rule exactly, say in a comment which file it copies, and change both together. Show one thing: no small game. Measure what can still move both ways: "100 of 100 caught" cannot show that a change helps.
 
 ## The parts
 
@@ -87,6 +106,8 @@ Chances {items: @path, name: string, weight?: string = weight}
   A drop table: each item's weight, its real chance, and a test of many drops. It has its own frame and heading, so it needs no Card.
 MapGrid {rows: @path, tiles: [{value: string|number, label: string, color?: string, picture?: string}]}
   A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture.
+Try {run: string, button: string, label: string, unit?: string, max?: number, pick?: @path, name?: string = name}
+  Tries the numbers as they stand, saved or not: a button that does one thing once, and bars that compare one number before and with the change. run is a file with the game's own rule, see Try it. label says what the bars measure, unit follows the number, max is a full bar. pick is a list the person picks one of to try.
 Field {key: string, label: string, kind?: text|long|number|yesno|choice|tags|picture|pick|list = text, min?: number, max?: number, step?: number, unit?: string, options?: [{label: string, value: string|number|boolean}], optional?: boolean, from?: @path, name?: string, fields?: [Field], kinds?: [{value: string, label: string, fields?: [Field]}], by?: string, weight?: string}
   With optional a record may lack the key, and the person switches it on or off for each: only where the game copes without it.
   pick links to a record of another list: from is that list, name the key its records are called by (= name). It holds the record's id, or the word itself in a list of words. The person can press it to open that record in the editor that shows it.

@@ -143,3 +143,41 @@ export function rewriteJson(text: string, now: Json): string {
     body.slice(root.to)
   );
 }
+
+/** `globalThis.powers = `, with comments above it or without. */
+const SCRIPT_HEAD =
+  /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*(?:globalThis|window)\.([A-Za-z_$][\w$]*)\s*=(?!=)/;
+
+/**
+ * A data file in its pieces. A page opened from the disk may load a script and
+ * no JSON, so a game that opens by a double-click keeps its data as one: a
+ * single global set to plain JSON. Null when a script is anything more.
+ */
+function piecesOf(path: string, text: string) {
+  if (/\.json$/i.test(path)) return { head: "", json: text, tail: "" };
+  const found = SCRIPT_HEAD.exec(text.replace(/^\uFEFF/, " "));
+  if (!found) return null;
+  const head = text.slice(0, found[0].length);
+  const json = text.slice(head.length).replace(/\s*;?\s*$/, "");
+  return { head, json, tail: text.slice(head.length + json.length), global: found[1] };
+}
+
+/** What a data file holds, or undefined when it is not data an editor can show. */
+export function dataIn(path: string, text: string): Json | undefined {
+  try {
+    const json = piecesOf(path, text)?.json.replace(/^\uFEFF/, "");
+    return json === undefined ? undefined : (JSON.parse(json) as Json);
+  } catch {
+    return undefined;
+  }
+}
+
+/** The file's text with new data in it. The text has already been read by `dataIn`. */
+export function withDataIn(path: string, text: string, now: Json): string {
+  const pieces = piecesOf(path, text);
+  return pieces ? pieces.head + rewriteJson(pieces.json, now) + pieces.tail : text;
+}
+
+/** The global a data script sets, which the game's code reads. */
+export const globalOf = (path: string, text: string): string | undefined =>
+  piecesOf(path, text)?.global;

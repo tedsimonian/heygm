@@ -6,14 +6,16 @@ import {
   type Json,
   type JsonObject,
   keyFor,
+  namedEdits,
   placeOf,
+  withEdits,
   withEditsOver,
   withEntry,
   withoutEntry,
   withValue,
 } from "./data";
-import { dataProblems, type Editor, readEditor, sourceOf } from "./editor";
-import { rewriteJson } from "./jsonText";
+import { dataProblems, type Editor, mayEdit, readEditor, sourceOf } from "./editor";
+import { dataIn, globalOf, rewriteJson, withDataIn } from "./jsonText";
 import { lostLinks, nameAt, namesIn } from "./links";
 import { type Field, fieldSchema, PART_NAMES, partsPage } from "./parts";
 import { newRow, ofKind, shownAs, withPicks } from "./rows";
@@ -112,6 +114,7 @@ describe("an editor's file", () => {
     "C:/a.json",
     "game.js",
     "a//b.json",
+    ".hidden/a.data.js",
   ])("refuses the data file %s", (path) => {
     expect(problemsOf({ ...tree, data: { tree: path } })).toMatch(/data/);
   });
@@ -204,10 +207,39 @@ describe("a draft", () => {
     });
   });
 
+  it("never lands in a neighbor when a helper put a record in front", () => {
+    const front: JsonObject = { p: [{ id: "new", hit: 1 }, ...(saved.p as JsonObject[])] };
+    const edits = namedEdits(saved, draft);
+    expect(withEdits(saved, edits)).toEqual(draft);
+    expect(withEdits(front, edits)).toBeNull();
+    expect(edits.every(mayEdit)).toBe(true);
+    expect(withEditsOver(saved, front, edits)).toEqual({
+      p: [{ id: "new", hit: 1 }, ...(draft.p as JsonObject[])],
+    });
+  });
+
   it("gives a new property a key the game's code can read, never one in use", () => {
     expect(keyFor("Area of effect", ["areaOfEffect"])).not.toBe("areaOfEffect");
     expect(keyFor("Area of effect", [])).toBe("areaOfEffect");
     expect(keyFor("効果範囲", [])).toMatch(/^[A-Za-z]\w*$/);
+  });
+});
+
+describe("data kept as a script, for a game opened from the disk", () => {
+  const text = '// The log speeds.\nwindow.SPEEDS = {\n  "slow": 1.0,\n  "fast": 3\n};\n';
+
+  it("reads the data and writes back only what changed", () => {
+    expect(dataIn("data/speeds.js", text)).toEqual({ slow: 1, fast: 3 });
+    expect(globalOf("data/speeds.js", text)).toBe("SPEEDS");
+    expect(withDataIn("data/speeds.js", text, { slow: 1, fast: 5 })).toBe(
+      text.replace('"fast": 3', '"fast": 5'),
+    );
+  });
+
+  it("takes no script that does more than set data", () => {
+    for (const more of ["go();", "window.A = {}; go();", "window.A = {a: 1};", "const A = {};"])
+      expect(dataIn("a.js", more)).toBeUndefined();
+    expect(dataIn("a.json", text)).toBeUndefined();
   });
 });
 

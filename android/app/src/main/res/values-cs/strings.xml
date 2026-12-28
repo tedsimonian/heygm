@@ -3042,6 +3042,15 @@
     <string name="editorTreeStart">Start</string>
     <string name="editorTreeTry">Vyzkoušet sestavu</string>
     <string name="editorTreeTryHint">Kliknutím prvek vezmete i s cestou k němu. Ve hře se tím nic nezmění.</string>
+    <string name="editorTry">Vyzkoušet</string>
+    <string name="editorTryBefore">Předtím</string>
+    <string name="editorTryCopy">Kopie pravidla vaší hry. Pro jistotu si hru zahrajte.</string>
+    <string name="editorTryGame">Vaše hra teď</string>
+    <string name="editorTryHint">Použije vaše čísla, uložená i neuložená.</string>
+    <string name="editorTryNever">Nikdy</string>
+    <string name="editorTryNow">S vaší změnou</string>
+    <string name="editorTryWhich">Co vyzkoušet</string>
+    <string name="editorTryWrong">S těmito čísly test nefunguje.</string>
     <string name="editorUndo">Zpět</string>
     <string name="editorUnreadable">Soubor tohoto editoru se nepodařilo přečíst.</string>
     <plurals name="editorUnsaved">

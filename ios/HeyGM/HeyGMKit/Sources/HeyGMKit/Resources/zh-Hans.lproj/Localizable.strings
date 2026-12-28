@@ -2445,6 +2445,15 @@
 "editorTreeStart" = "起点";
 "editorTreeTry" = "试配一套";
 "editorTreeTryHint" = "点一个，就会连同通往它的路径一起点亮。这不会改变你的游戏。";
+"editorTry" = "试一试";
+"editorTryBefore" = "之前";
+"editorTryCopy" = "这是游戏规则的副本。想确认，请玩一下游戏。";
+"editorTryGame" = "你的游戏现在";
+"editorTryHint" = "使用你的数字，保存与否都行。";
+"editorTryNever" = "永远不会";
+"editorTryNow" = "改动后";
+"editorTryWhich" = "哪一个";
+"editorTryWrong" = "这个测试不适用于这些数字。";
 "editorUndo" = "撤销";
 "editorUnreadable" = "无法读取这个编辑器的文件。";
 "editorView" = "视图";

@@ -3042,6 +3042,15 @@
     <string name="editorTreeStart">Старт</string>
     <string name="editorTreeTry">Попробовать сборку</string>
     <string name="editorTreeTryHint">Нажмите, чтобы взять вместе с путём. В игре ничего не изменится.</string>
+    <string name="editorTry">Проверить</string>
+    <string name="editorTryBefore">Было</string>
+    <string name="editorTryCopy">Это копия правила игры. Чтобы убедиться, сыграйте.</string>
+    <string name="editorTryGame">Ваша игра сейчас</string>
+    <string name="editorTryHint">Берёт ваши числа, даже несохранённые.</string>
+    <string name="editorTryNever">Никогда</string>
+    <string name="editorTryNow">С вашим изменением</string>
+    <string name="editorTryWhich">Что именно</string>
+    <string name="editorTryWrong">С такими числами проверка не работает.</string>
     <string name="editorUndo">Отменить</string>
     <string name="editorUnreadable">Не удалось прочитать файл этого редактора.</string>
     <plurals name="editorUnsaved">

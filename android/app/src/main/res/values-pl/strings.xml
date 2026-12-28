@@ -3042,6 +3042,15 @@
     <string name="editorTreeStart">Start</string>
     <string name="editorTreeTry">Wypróbuj build</string>
     <string name="editorTreeTryHint">Kliknij element, żeby go wziąć razem z drogą do niego. W grze nic się nie zmieni.</string>
+    <string name="editorTry">Wypróbuj</string>
+    <string name="editorTryBefore">Przedtem</string>
+    <string name="editorTryCopy">Kopia zasady twojej gry. Zagraj, żeby mieć pewność.</string>
+    <string name="editorTryGame">Twoja gra teraz</string>
+    <string name="editorTryHint">Używa twoich liczb, zapisanych lub nie.</string>
+    <string name="editorTryNever">Nigdy</string>
+    <string name="editorTryNow">Z twoją zmianą</string>
+    <string name="editorTryWhich">Które</string>
+    <string name="editorTryWrong">Ten test nie działa z tymi liczbami.</string>
     <string name="editorUndo">Cofnij</string>
     <string name="editorUnreadable">Nie udało się odczytać pliku tego edytora.</string>
     <plurals name="editorUnsaved">

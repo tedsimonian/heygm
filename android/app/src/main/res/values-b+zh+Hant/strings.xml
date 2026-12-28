@@ -2745,6 +2745,15 @@
     <string name="editorTreeStart">起點</string>
     <string name="editorTreeTry">試配一套</string>
     <string name="editorTreeTryHint">點一個，就會連同通往它的路徑一起點亮。這不會改變你的遊戲。</string>
+    <string name="editorTry">試一試</string>
+    <string name="editorTryBefore">之前</string>
+    <string name="editorTryCopy">這是遊戲規則的副本。想確認，請玩一下遊戲。</string>
+    <string name="editorTryGame">你的遊戲現在</string>
+    <string name="editorTryHint">使用你的數字，有沒有儲存都行。</string>
+    <string name="editorTryNever">永遠不會</string>
+    <string name="editorTryNow">改動後</string>
+    <string name="editorTryWhich">哪一個</string>
+    <string name="editorTryWrong">這個測試不適用於這些數字。</string>
     <string name="editorUndo">復原</string>
     <string name="editorUnreadable">無法讀取這個編輯器的檔案。</string>
     <plurals name="editorUnsaved">

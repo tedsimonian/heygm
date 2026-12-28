@@ -2445,6 +2445,15 @@
 "editorTreeStart" = "Старт";
 "editorTreeTry" = "Попробовать сборку";
 "editorTreeTryHint" = "Нажмите, чтобы взять вместе с путём. В игре ничего не изменится.";
+"editorTry" = "Проверить";
+"editorTryBefore" = "Было";
+"editorTryCopy" = "Это копия правила игры. Чтобы убедиться, сыграйте.";
+"editorTryGame" = "Ваша игра сейчас";
+"editorTryHint" = "Берёт ваши числа, даже несохранённые.";
+"editorTryNever" = "Никогда";
+"editorTryNow" = "С вашим изменением";
+"editorTryWhich" = "Что именно";
+"editorTryWrong" = "С такими числами проверка не работает.";
 "editorUndo" = "Отменить";
 "editorUnreadable" = "Не удалось прочитать файл этого редактора.";
 "editorView" = "Вид";

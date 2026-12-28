@@ -2543,6 +2543,15 @@ editorTreePoints	count
 editorTreeStart		
 editorTreeTry		
 editorTreeTryHint		
+editorTry		
+editorTryBefore		
+editorTryCopy		
+editorTryGame		
+editorTryHint		
+editorTryNever		
+editorTryNow		
+editorTryWhich		
+editorTryWrong		
 editorUndo		
 editorUnreadable		
 editorUnsaved	count	count
