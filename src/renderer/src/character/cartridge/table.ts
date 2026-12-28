@@ -225,7 +225,8 @@ const LOOSE_AT_MS = 450;
 const LOOSE = 0.55;
 /** How long the table takes to grow or shrink: the design's slow move (--dur-slow). */
 const GROW_MS = 700;
-/** Px round the table: its shadow, and the rim under its front edge. */
+/** Px beside the table for its shadow, and px behind and before it, where the rim under its front edge shows too. */
+const BESIDE = 32;
 const ROUND = 46;
 /** Px over the scene: air for a cartridge in flight and for names. */
 const AIR_ABOVE = 150;
@@ -475,12 +476,12 @@ export class CartridgeTable {
     const plans = this.from ? [this.plan, this.from] : [this.plan];
     const peers = this.frame.boards.map(peerOf);
     const reaches = plans.map((plan) => reachOf(plan, peers));
-    const most = (of: (reach: ReturnType<typeof reachOf>) => number) =>
-      Math.ceil(Math.max(...reaches.map(of))) + ROUND;
+    const most = (of: (reach: ReturnType<typeof reachOf>) => number, air: number) =>
+      Math.ceil(Math.max(...reaches.map(of))) + air;
     return {
-      left: this.alone ? 0 : most(({ left }) => left),
-      right: this.alone ? 0 : most(({ right }) => right),
-      half: most(({ up, down }) => (up + down) / 2),
+      left: this.alone ? 0 : most(({ left }) => left, BESIDE),
+      right: this.alone ? 0 : most(({ right }) => right, BESIDE),
+      half: most(({ up, down }) => (up + down) / 2, ROUND),
     };
   }
 
