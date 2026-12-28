@@ -3006,6 +3006,7 @@
     <string name="gameDraftPolish">请帮我打磨我的游戏“%2$s”：把整个游戏玩一遍，列出有问题的地方，先修最严重的。先读 %1$s 里的页面，改动之前先给我看清单。</string>
     <string name="gameDraftRelease">请带我发布我的游戏“%2$s”，一个商店一个商店来：要准备什么、我按哪些按钮、怎么确认成功了。由我自己发布。先读 %1$s 里的页面。</string>
     <string name="gameDraftSafe">请让我的游戏“%2$s”为迎接玩家做好准备：发送任何内容之前先问玩家的崩溃报告、一个明确的反馈地点、玩家看得到的版本号，并保留每个版本的文件。先读 %1$s 里的页面，动手之前先给我看计划。</string>
+    <string name="gameDraftTalk">我现在只想聊聊这个。不要开始做游戏，也不要问我新游戏的问题。%1$s</string>
     <string name="gameDraftUpdate">请帮我为我的游戏“%2$s”制作更新：确认旧存档还能打开，保留旧版本以便退回，并写好更新说明。先读 %1$s 里的页面，再给我看计划。由我自己发布。</string>
     <string name="gameEngineAlso">同样很合适：</string>
     <string name="gameEngineChoose">选择</string>
@@ -3115,6 +3116,7 @@
     <string name="gameIdea8">你是一个幽灵，只有在没人看的时候才能移动东西。</string>
     <string name="gameIdea9">你坐着一座会走路的巨大房子穿越沙漠，每修好一个部件，就会拖慢另一个。</string>
     <string name="gameIdeaChange">每个字都可以改。</string>
+    <string name="gameIdeaKept">请先连接你的 AI。你的想法已保留。</string>
     <string name="gameIdeaName1">飞蛾邮差</string>
     <string name="gameIdeaName2">洪水之上</string>
     <string name="gameIdeaName3">一支蜡烛</string>

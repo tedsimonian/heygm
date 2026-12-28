@@ -107427,6 +107427,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Get my game ${name} ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in ${folder} first, then show me the plan before you build.`;
   }
+  function gameDraftTalk(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أريد الآن أن أتحدث عن هذا فقط. لا تبدأ لعبة ولا تطرح عليّ أسئلتك الخاصة بلعبة جديدة. ${words2}`;
+      case "cs":
+        return `Zatím si o tom chci jen povídat. Nezačínej hru a nepokládej mi své otázky k nové hře. ${words2}`;
+      case "de":
+        return `Ich möchte jetzt nur darüber reden. Starte kein Spiel und stelle mir nicht deine Fragen für ein neues Spiel. ${words2}`;
+      case "es":
+        return `Por ahora solo quiero hablar de esto. No empieces un juego ni me hagas tus preguntas para un juego nuevo. ${words2}`;
+      case "fr":
+        return `Pour le moment, je veux seulement en parler. Ne commence pas de jeu et ne me pose pas tes questions pour un nouveau jeu. ${words2}`;
+      case "ja":
+        return `今はこれについて話したいだけです。ゲームは始めず、新しいゲームのための質問もしないでください。${words2}`;
+      case "ko":
+        return `지금은 이것에 대해 이야기만 하고 싶어요. 게임을 시작하지 말고, 새 게임을 위한 질문도 하지 마세요. ${words2}`;
+      case "pl":
+        return `Na razie chcę tylko o tym porozmawiać. Nie zaczynaj gry i nie zadawaj mi pytań do nowej gry. ${words2}`;
+      case "pt-BR":
+        return `Por enquanto só quero conversar sobre isto. Não comece um jogo e não me faça suas perguntas para um jogo novo. ${words2}`;
+      case "ru":
+        return `Пока я хочу только поговорить об этом. Не начинай игру и не задавай мне вопросы для новой игры. ${words2}`;
+      case "vi":
+        return `Bây giờ tôi chỉ muốn nói chuyện về điều này. Đừng bắt đầu trò chơi và đừng hỏi tôi các câu hỏi cho trò chơi mới. ${words2}`;
+      case "zh-Hans":
+        return `我现在只想聊聊这个。不要开始做游戏，也不要问我新游戏的问题。${words2}`;
+      case "zh-Hant":
+        return `我現在只想聊聊這個。不要開始做遊戲，也不要問我新遊戲的問題。${words2}`;
+      case "en-XA":
+        return `[Î öñļý ŵáñţ ţö ţáļķ áƀöûţ ţĥîš ƒöŕ ñöŵ. Ðö ñöţ šţáŕţ á ĝáɱé, áñð ðö ñöţ ášķ ɱé ýöûŕ ǫûéšţîöñš ƒöŕ á ñéŵ ĝáɱé. ${words2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. ‬${words2}`;
+    }
+    return `I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. ${words2}`;
+  }
   function gameDraftUpdate(input2) {
     const folder = input2.folder;
     const name = input2.name;
@@ -111254,6 +111290,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You can change every word of it.‬`;
     }
     return `You can change every word of it.`;
+  }
+  function gameIdeaKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أولًا، اربط الذكاء الاصطناعي الخاص بك. فكرتك محفوظة.`;
+      case "cs":
+        return `Nejdřív připojte svou AI. Váš nápad je uložený.`;
+      case "de":
+        return `Verbinde zuerst deine KI. Deine Idee ist gespeichert.`;
+      case "es":
+        return `Primero conecta tu IA. Tu idea está guardada.`;
+      case "fr":
+        return `Connectez d’abord votre IA. Votre idée est gardée.`;
+      case "ja":
+        return `まず AI を接続してください。アイデアは残してあります。`;
+      case "ko":
+        return `먼저 AI를 연결하세요. 아이디어는 그대로 있어요.`;
+      case "pl":
+        return `Najpierw połącz swoje AI. Twój pomysł jest zachowany.`;
+      case "pt-BR":
+        return `Primeiro, conecte sua IA. Sua ideia está guardada.`;
+      case "ru":
+        return `Сначала подключите свой ИИ. Ваша идея сохранена.`;
+      case "vi":
+        return `Trước tiên, hãy kết nối AI của bạn. Ý tưởng của bạn đã được giữ lại.`;
+      case "zh-Hans":
+        return `请先连接你的 AI。你的想法已保留。`;
+      case "zh-Hant":
+        return `請先連接你的 AI。你的想法已保留。`;
+      case "en-XA":
+        return `[Ƒîŕšţ, çöññéçţ ýöûŕ ÅÎ. Ýöûŕ îðéá îš ķéþţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First, connect your AI. Your idea is kept.‬`;
+    }
+    return `First, connect your AI. Your idea is kept.`;
   }
   function gameIdeaName1() {
     switch (currentLanguage()) {
@@ -385127,6 +385198,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDraftPolish,
     gameDraftRelease,
     gameDraftSafe,
+    gameDraftTalk,
     gameDraftUpdate,
     gameEngineAlso,
     gameEngineChoose,
@@ -385236,6 +385308,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea8,
     gameIdea9,
     gameIdeaChange,
+    gameIdeaKept,
     gameIdeaName1,
     gameIdeaName2,
     gameIdeaName3,
@@ -394956,6 +395029,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDraftPolish": ["folder", "name"],
     "gameDraftRelease": ["folder", "name"],
     "gameDraftSafe": ["folder", "name"],
+    "gameDraftTalk": ["words"],
     "gameDraftUpdate": ["folder", "name"],
     "gameEngineAlso": [],
     "gameEngineChoose": [],
@@ -395065,6 +395139,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea8": [],
     "gameIdea9": [],
     "gameIdeaChange": [],
+    "gameIdeaKept": [],
     "gameIdeaName1": [],
     "gameIdeaName2": [],
     "gameIdeaName3": [],
