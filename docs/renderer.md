@@ -5,12 +5,66 @@ The crew orbit is `docs/crew-stage.md`.
 
 ## The studio
 
-Home shows one thing at a time: a question or a problem as a card, else the studio with one line over the message box.
-Nothing stands beside it until the person opens it: Tasks, Activity and Automatic jobs are hidden panels in a new profile (`QUIET_PANELS`), and `hiddenPanels` holds `false` for one that was opened.
+Home shows one thing at a time: a question or a problem as a card, else the studio with one line and one row of buttons under the board.
+Nothing stands beside it until the person opens it, and then it opens in one spot, the side place.
+
+### The side place
+
+The side place (`app/side/SidePlace.tsx`,
+its state `app/side/sideStore.ts`) stands on the right,
+380 px wide and 310 px in a small window,
+and holds the chat and every panel as tabs:
+Chat,
+Activity,
+Tasks,
+and More for the rest.
+It shows one of them, or two under each other with Show two: the tasks under the one chosen, or Activity under the tasks.
+Panels in the top bar opens the tab shown last and closes the place; Escape inside it and its ✕ close it too, and the keyboard goes back to Talk to your GM.
+A panel stays mounted once opened, so its page comes back as it was.
+A panel the GM is asked to show opens here.
+
+The chat is the conversation (`ConversationCard`,
+`bare`) with the message box at its foot:
+`HomePrompt` owns the box as always and draws it there (`useSide.foot`),
+so a draft,
+a recording,
+a call and files live on while the chat is closed.
+Talk to your GM,
+in the row under the board after Resume and Play,
+opens it,
+as does everything that asks for the message box:
+its key,
+a draft another part starts,
+a recording,
+a call,
+a dropped file.
+Four buttons over an empty box each start a message for the person to finish.
+
+The row under the board (`game/GoOn.tsx`) keeps this game's own buttons together at its start:
+Resume with the game's name and its step as a badge, Play once there is something to play, and Talk to your GM.
+New Game stands apart at its end.
+With the message box under it the row is as wide as the box.
+
+The board, the row under it and a card stand in the middle of what the place leaves (`--stage-rails`, `--stage-shift` in `design/styles.css`).
+A card that needs the whole window folds the place away as it folds the rails, unless the person is in the place or opens it over the card; it comes back once the card gives the room back.
+
+`keepStudioOpen` in the layout (Settings,
+Appearance,
+"Keep everything open on the studio") keeps the message box and the last turn under the board and the panels on the two rails instead;
+the sections about rails,
+headers and the input's room below describe that studio.
+There every panel stands on its rail unless it is switched off.
+
+### What the GM says
+
+`app/side/GmSays.tsx` says in two or three words beside the GM what it does with a message: Reading your message, Working, Writing back, then Answered you until the answer was seen (`useSide.readTo`).
+The words change in place, never hold the answer, and a press opens the chat, so nothing long lies over the board.
+A light on Talk to your GM says the same.
 
 ### The top bar
 
-`TopBar.tsx` holds words, not pictures: the game in use, or Back away from Home; Studio, Path and Story in the middle; Find and Settings at the end.
+`TopBar.tsx` holds words, not pictures: the game in use, or Back away from Home; Studio, Path and Story in the middle; Panels, Find and Settings at the end.
+The game's name opens a menu with Start another game.
 The sound button shows only while music plays or once it has, and Wrapped only in December.
 
 ### The three facts
@@ -23,7 +77,7 @@ Finished also lists work that ended with no card to tell of it, once, until it i
 The GM's note about work that still goes on is not finished work: it stands in the Working list under the helpers and no count holds it, while a helper's own report is news as before.
 A host note with no button, and a host card whose button gets stopped work going, is a problem.
 
-The line over the message box (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.
+The line under the board (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.
 One question or one problem opens its card; several open a tray that lists them, so each is one press away.
 The others open a tray too, always over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
 `newsAsCards` in the layout brings news forward as cards instead.

@@ -2,5 +2,6 @@
   "activityMadeAPicture": "Bild erstellt",
   "activityMadePicture": "Bild erstellt: {path}",
   "activityPanelLinesLabel": "Aktivitätszeilen",
+  "activityPanelNothing": "Hier ist noch nichts.",
   "activitySearchedWebWith": "Mit {source} im Web nach „{query}“ gesucht"
 }

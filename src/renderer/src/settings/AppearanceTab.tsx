@@ -13,11 +13,13 @@ import type { AppearanceChoice } from "../app/appearance";
 import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
+import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { Button, GroupedPills, KeyWords, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
+import { railStore } from "../plugins/railStore";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { SettingError, SettingRow } from "./settingRows";
 import { ThemeTiles } from "./ThemeTiles";
@@ -324,6 +326,25 @@ export function SideBySideRow() {
           checked={sideBySideViews}
           aria-label={m.settingsAppearanceSideBySide()}
           onChange={setSideBySideViews}
+        />
+      }
+    />
+  );
+}
+
+/** Whether the studio keeps the message box and the panels open round the board. */
+export function StudioOpenRow() {
+  const quiet = useQuietStudio();
+  return (
+    <SettingRow
+      id="keep-studio-open"
+      title={m.settingsAppearanceStudioOpen()}
+      description={m.settingsAppearanceStudioOpenDescription()}
+      control={
+        <Switch
+          checked={!quiet}
+          aria-label={m.settingsAppearanceStudioOpen()}
+          onChange={railStore.setKeepStudioOpen}
         />
       }
     />

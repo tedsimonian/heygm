@@ -85,6 +85,8 @@
   "settingsAppearanceSizeDescription": "放大或缩小文字及其周围的一切。",
   "settingsAppearanceSizeDescriptionKey": "放大或缩小文字及其周围的一切。{key} 调整的是同一个大小。",
   "settingsAppearanceSizeDescriptionKeys": "放大或缩小文字及其周围的一切。{larger} 和 {smaller} 调整的是同一个大小。",
+  "settingsAppearanceStudioOpen": "让工作室里的一切保持打开",
+  "settingsAppearanceStudioOpenDescription": "消息框和最近的消息一直在棋盘下方，面板在两侧。关闭后，需要时它们会在右侧打开。",
   "settingsAppearanceTheme": "主题",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -1946,6 +1948,7 @@
   "settingsPanelsCollapsed": "已折叠",
   "settingsPanelsHidden": "已隐藏",
   "settingsPanelsIntro": "每个面板在侧栏上的位置，按顺序排列。",
+  "settingsPanelsIntroSide": "这些面板会在工作室右侧打开。不想要的可以关掉。",
   "settingsPanelsKeysMove": "移动 ·",
   "settingsPanelsKeysOpenOrCollapse": "展开或折叠 ·",
   "settingsPanelsKeysOtherRail": "另一侧栏 ·",

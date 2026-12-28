@@ -91,6 +91,8 @@
   "settingsAppearanceSizeDescription": "Увеличивает или уменьшает текст и всё вокруг него.",
   "settingsAppearanceSizeDescriptionKey": "Увеличивает или уменьшает текст и всё вокруг него. Сочетание {key} меняет этот же размер.",
   "settingsAppearanceSizeDescriptionKeys": "Увеличивает или уменьшает текст и всё вокруг него. Сочетания {larger} и {smaller} меняют этот же размер.",
+  "settingsAppearanceStudioOpen": "Держать в студии всё открытым",
+  "settingsAppearanceStudioOpenDescription": "Поле сообщения и последние сообщения всегда под доской, а панели по обе стороны. Если выключено, они открываются справа, когда нужны.",
   "settingsAppearanceTheme": "Тема",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -2060,6 +2062,7 @@
   "settingsPanelsCollapsed": "Свёрнута",
   "settingsPanelsHidden": "Скрыта",
   "settingsPanelsIntro": "Где расположена каждая панель в ваших колонках, по порядку.",
+  "settingsPanelsIntroSide": "Эти панели открываются справа в студии. Выключите те, что вам там не нужны.",
   "settingsPanelsKeysMove": "переместить ·",
   "settingsPanelsKeysOpenOrCollapse": "открыть или свернуть ·",
   "settingsPanelsKeysOtherRail": "другая колонка ·",

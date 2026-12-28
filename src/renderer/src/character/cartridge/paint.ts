@@ -217,12 +217,14 @@ const CASE_PICTURE = { steps: 6, width: 4.2, height: 4, middle: 0.5 } as const;
 /** The tick on its shut lid, in dots. */
 const TICK = [0, 1, 2, 3, 2, 1, 0, -1, -2] as const;
 
-/** The case for finished work: shut with its count on the lid, or open with the last ones in it. */
+/** The case for finished work, while it is there: shut with its count on the lid, or open with the last ones in it. */
 function drawCase(ctx: CanvasRenderingContext2D, table: TableFrame) {
   const [x = 0, y = 0] = table.plan.get("case") ?? [];
   const middle = see(x, y, CASE_PICTURE.middle);
   const art = picture("case").image;
-  const { lid, count, held } = table.case;
+  const { on, lid, count, held } = table.case;
+  if (on <= 0) return;
+  ctx.globalAlpha = on;
   const step = Math.round(lid * (CASE_PICTURE.steps - 1));
   const width = CASE_PICTURE.width * CASE_SIZE * middle.unit;
   const height = (width * CASE_PICTURE.height) / CASE_PICTURE.width;
@@ -406,9 +408,9 @@ export function publishTable(canvas: HTMLCanvasElement, table: CartridgeTable): 
         .sort()
         .join(" ");
   if (canvas.dataset.cartridges !== said) canvas.dataset.cartridges = said;
-  // How many pieces the case holds, and whether its lid is up.
-  const { lid, count } = table.shown().case;
-  const stored = table.alone ? "" : `${count}:${lid > 0.5 ? "open" : "shut"}`;
+  // How many pieces the case holds, and whether it is away, open or shut.
+  const { on, lid, count } = table.shown().case;
+  const stored = table.alone ? "" : `${count}:${on <= 0 ? "away" : lid > 0.5 ? "open" : "shut"}`;
   if (canvas.dataset.case !== stored) canvas.dataset.case = stored;
   // Where each one that has landed stands, px from the scene's middle.
   const at = table

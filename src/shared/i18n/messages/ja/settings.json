@@ -85,6 +85,8 @@
   "settingsAppearanceSizeDescription": "テキストとその周りのすべてを大きくしたり小さくしたりします。",
   "settingsAppearanceSizeDescriptionKey": "テキストとその周りのすべてを大きくしたり小さくしたりします。{key} でも同じサイズを変更できます。",
   "settingsAppearanceSizeDescriptionKeys": "テキストとその周りのすべてを大きくしたり小さくしたりします。{larger} と {smaller} でも同じサイズを変更できます。",
+  "settingsAppearanceStudioOpen": "スタジオですべて開いたままにする",
+  "settingsAppearanceStudioOpenDescription": "メッセージ欄と最近のメッセージがいつもボードの下に、パネルが両側に表示されます。オフにすると、必要なときに右側に開きます。",
   "settingsAppearanceTheme": "テーマ",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -1946,6 +1948,7 @@
   "settingsPanelsCollapsed": "折りたたみ",
   "settingsPanelsHidden": "非表示",
   "settingsPanelsIntro": "各パネルがパネル列のどこにあるかを、順番に示します。",
+  "settingsPanelsIntroSide": "これらのパネルはスタジオの右側に開きます。不要なものはオフにしてください。",
   "settingsPanelsKeysMove": "移動 ·",
   "settingsPanelsKeysOpenOrCollapse": "開く/折りたたむ ·",
   "settingsPanelsKeysOtherRail": "反対のパネル列 ·",

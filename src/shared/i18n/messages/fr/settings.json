@@ -89,6 +89,8 @@
   "settingsAppearanceSizeDescription": "Agrandir ou réduire le texte et tout ce qui l’entoure.",
   "settingsAppearanceSizeDescriptionKey": "Agrandir ou réduire le texte et tout ce qui l’entoure. {key} modifie la même taille.",
   "settingsAppearanceSizeDescriptionKeys": "Agrandir ou réduire le texte et tout ce qui l’entoure. {larger} et {smaller} modifient la même taille.",
+  "settingsAppearanceStudioOpen": "Garder tout ouvert dans le studio",
+  "settingsAppearanceStudioOpenDescription": "La zone de message et vos derniers messages restent sous le plateau, et les panneaux des deux côtés. Désactivé, ils s’ouvrent à droite quand vous les demandez.",
   "settingsAppearanceTheme": "Thème",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -2022,6 +2024,7 @@
   "settingsPanelsCollapsed": "Replié",
   "settingsPanelsHidden": "Masqué",
   "settingsPanelsIntro": "L’emplacement de chaque panneau dans vos colonnes, dans l’ordre.",
+  "settingsPanelsIntroSide": "Ces panneaux s’ouvrent à droite de votre studio. Désactivez ceux dont vous ne voulez pas.",
   "settingsPanelsKeysMove": "déplacer ·",
   "settingsPanelsKeysOpenOrCollapse": "ouvrir ou replier ·",
   "settingsPanelsKeysOtherRail": "autre colonne ·",

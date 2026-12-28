@@ -794,28 +794,6 @@
       },
       {
         "on": [
-          "ar-XB home/quiet-messages-dark",
-          "ar-XB home/quiet-messages-light",
-          "en-XA home/quiet-messages-dark",
-          "en-XA home/quiet-messages-light",
-          "pl home/quiet-messages-dark",
-          "pl home/quiet-messages-light"
-        ],
-        "issues": [
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "data-round vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "en-XA home/approval-card-five-actions"
         ],
         "issues": [
@@ -1036,23 +1014,6 @@
       },
       {
         "on": [
-          "ar-XB home/last-turn-whole-words",
-          "en-XA home/last-turn-whole-words",
-          "pl home/last-turn-whole-words"
-        ],
-        "issues": [
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/project-focus-still-click",
           "en-XA home/project-focus-still-click",
           "pl home/project-focus-tail-language",
@@ -1110,21 +1071,6 @@
           "span text: new line",
           "span text: send ·",
           "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/first-launch",
-          "ar-XB home/first-launch",
-          "pl home/first-launch"
-        ],
-        "issues": [
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow"
         ]
       },
       {

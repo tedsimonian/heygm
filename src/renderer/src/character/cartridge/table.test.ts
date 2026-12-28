@@ -99,11 +99,14 @@ describe("the cartridge table", () => {
     expect(stage.shown().cartridges).toMatchObject([{ id: "hero", look: "finished" }]);
     run(stage, crewed(), 1620, 2400);
     expect(stage.shown().cartridges[0]?.flying).not.toBeNull();
-    expect(stage.shown().case).toMatchObject({ lid: 1, count: 1 });
+    expect(stage.shown().case).toMatchObject({ on: 1, lid: 1, count: 1 });
     run(stage, crewed(), 2420, 5000);
     expect(stage.shown().cartridges).toEqual([]);
-    expect(stage.shown().case).toMatchObject({ lid: 0, count: 2 });
+    // Shut, it shows its new count, and then it is gone.
+    expect(stage.shown().case).toMatchObject({ on: 1, lid: 0, count: 2 });
     expect(stage.shown().case.held.map(({ seat }) => seat)).toEqual([1, 0]);
+    run(stage, crewed(), 5020, 6500);
+    expect(stage.shown().case.on).toBe(0);
   });
 
   test("a task that comes back on its way to the case returns to its slot", () => {
@@ -115,24 +118,26 @@ describe("the cartridge table", () => {
     run(stage, crewed(mate("hero")), 2620, 8000);
     expect(where(stage, "hero")).toEqual(slot);
     expect(stage.shown().cartridges[0]?.look).toBe("working");
-    expect(stage.shown().case).toMatchObject({ lid: 0, count: 0 });
+    expect(stage.shown().case).toMatchObject({ on: 0, lid: 0, count: 0 });
   });
 
-  test("the case opens while the person looks in, and holds the last eight", () => {
+  test("no case stands on the table until work is put away, and it shows the last eight", () => {
     const stage = table();
     stage.finished = Array.from({ length: 11 }, (_, i) => finished(`f${i}`));
-    run(stage, crewed(mate("hero")), 0, 0);
-    stage.looksIn = true;
-    run(stage, crewed(mate("hero")), 20, 1000);
-    const { lid, count, held } = stage.shown().case;
-    expect({ lid, count, seats: new Set(held.map(({ seat }) => seat)).size }).toEqual({
+    run(stage, crewed(mate("hero")), 0, 1000);
+    expect(stage.shown().case.on).toBe(0);
+    const leaving = crewed(mate("hero", { phase: "leaving", leaveMode: "home" }));
+    run(stage, leaving, 1020, 3000);
+    const { on, lid, count, held } = stage.shown().case;
+    expect({ on, lid, count, seats: new Set(held.map(({ seat }) => seat)).size }).toEqual({
+      on: 1,
       lid: 1,
       count: 11,
       seats: 8,
     });
-    stage.looksIn = false;
-    stage.arrange(crewed(mate("hero")), [], 1020, true);
-    expect(stage.shown().case.lid).toBe(0);
+    // With reduced motion it does not come at all.
+    stage.arrange(leaving, [], 3020, true);
+    expect(stage.shown().case.on).toBe(0);
   });
 
   test("a cartridge keeps its model and its plus signs when the board no longer names its task", () => {
@@ -355,7 +360,6 @@ describe("the other computers on the table", () => {
       const of = (kind: string) => spots.filter((spot) => spot.kind === kind);
       expect(of("area")).toHaveLength(10);
       expect(of("tray")).toHaveLength(1);
-      expect(of("case")).toHaveLength(1);
       expect(of("computer")).toHaveLength(count);
       expect(new Set(spots.map(({ key }) => key)).size).toBe(spots.length);
       for (const [index, one] of of("computer").entries())

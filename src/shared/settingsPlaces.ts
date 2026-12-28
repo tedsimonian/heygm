@@ -225,6 +225,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceKeepMaximized,
   },
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
+  { section: "appearance", item: "keep-studio-open", title: m.settingsAppearanceStudioOpen },
   {
     section: "appearance",
     item: "crew-labels",

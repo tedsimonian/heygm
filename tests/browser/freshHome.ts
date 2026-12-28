@@ -121,6 +121,7 @@ function listsOpen(saved: ShellPreferences = DEFAULT_SHELL_PREFERENCES): ShellPr
         ...saved.layout.hiddenPanels,
       },
       newsAsCards: true,
+      keepStudioOpen: true,
     },
   };
 }

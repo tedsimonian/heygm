@@ -95,6 +95,8 @@
   "settingsAppearanceSizeDescription": "تكبير النص وكل ما حوله أو تصغيرهما.",
   "settingsAppearanceSizeDescriptionKey": "تكبير النص وكل ما حوله أو تصغيرهما. {key} يغيّر الحجم نفسه.",
   "settingsAppearanceSizeDescriptionKeys": "تكبير النص وكل ما حوله أو تصغيرهما. {larger} و{smaller} يغيّران الحجم نفسه.",
+  "settingsAppearanceStudioOpen": "إبقاء كل شيء مفتوحًا في الاستوديو",
+  "settingsAppearanceStudioOpenDescription": "يبقى مربع الرسالة وآخر رسائلك أسفل اللوحة دائمًا، وتقف اللوحات على الجانبين. عند الإيقاف، تُفتح على اليمين عندما تطلبها.",
   "settingsAppearanceTheme": "السمة",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -2136,6 +2138,7 @@
   "settingsPanelsCollapsed": "مطوية",
   "settingsPanelsHidden": "مخفية",
   "settingsPanelsIntro": "موضع كل لوحة على أشرطتك، بالترتيب.",
+  "settingsPanelsIntroSide": "تُفتح هذه اللوحات على يمين الاستوديو. أوقف ما لا تريده هناك.",
   "settingsPanelsKeysMove": "نقل ·",
   "settingsPanelsKeysOpenOrCollapse": "فتح أو طي ·",
   "settingsPanelsKeysOtherRail": "الشريط الآخر ·",

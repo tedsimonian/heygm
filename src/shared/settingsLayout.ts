@@ -136,6 +136,7 @@ const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "appearance/theme": { page: "look", inner: "themes" },
   "appearance/keep-cards-maximized": { page: "look", more: true },
   "appearance/side-by-side-views": { page: "look", more: true },
+  "appearance/keep-studio-open": { page: "look", more: true },
   "appearance/crew-labels": { page: "look", more: true },
   "appearance/crew-grouping": { page: "look", more: true },
   "appearance/window-wash": { page: "look", more: true },

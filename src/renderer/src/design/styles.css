@@ -211,6 +211,10 @@ html {
   --rail-docked-right: 0px;
   --occupied-rail-left: var(--rail-docked-left);
   --occupied-rail-right: var(--rail-docked-right);
+  /* What a card in the middle keeps clear, and how far that middle stands
+     from the window's; the side place moves both (app/side/sidePlace.css). */
+  --stage-rails: calc(2 * max(var(--occupied-rail-left), var(--occupied-rail-right)));
+  --stage-shift: 0px;
   --crew-stage-rail-left: var(--rail-docked-left);
   --crew-stage-rail-right: var(--rail-docked-right);
 }
@@ -263,7 +267,7 @@ html:has([data-rail="left"] > [data-create-panel-slot]:not([hidden])) {
   --rail-docked-left: var(--rail-width);
 }
 html:has(
-  [data-rail="right"]
+  [data-rail="right"]:not([data-side-place])
     > [data-side-panel]:not([data-side-panel-off-rail]):is(
       :not([data-side-panel-collapsed], [hidden]),
       [data-side-panel-held]

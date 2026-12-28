@@ -14,6 +14,7 @@ import {
   OwnLookNote,
   SideBySideRow,
   SizeRow,
+  StudioOpenRow,
   ThemesPage,
   useSavedLook,
   WindowWashRow,
@@ -96,6 +97,7 @@ function Look() {
           <CrewGroupingRow />
           <KeepMaximizedRow />
           <SideBySideRow />
+          <StudioOpenRow />
           <WindowWashRow />
         </From>
         <From section="general">

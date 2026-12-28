@@ -163,6 +163,7 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     ...settings.getLayout(),
     hiddenPanels: { activity: false, now: false, automation: false },
     newsAsCards: true,
+    keepStudioOpen: true,
   });
   new CardStore(db).upsert({
     id: "card-fm-open-decision",

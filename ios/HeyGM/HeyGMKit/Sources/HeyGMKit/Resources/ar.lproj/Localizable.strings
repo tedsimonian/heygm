@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "صنع صورة";
 "activityMadePicture" = "صنع صورة: %1$@";
 "activityPanelLinesLabel" = "أسطر النشاط";
+"activityPanelNothing" = "لا شيء هنا بعد.";
 "activitySearchedWebWith" = "بحث في الويب باستخدام %2$@ عن \"%1$@\"";
 "attachCancelled" = "أُلغي %1$@";
 "automationDaysEveryDay" = "كل يوم";
@@ -2954,7 +2955,6 @@
 "gameGenreTitle" = "ما نوع اللعبة؟";
 "gameGenreWhy" = "يكفي اختيار الأقرب.";
 "gameGoOn" = "الانتقال إلى: %1$@";
-"gameGoOnWith" = "تابع %1$@: %2$@";
 "gameHelpersBusy" = "مساعدوك يعملون";
 "gameHelpersBusyWhy" = "يمكنك المغادرة. سأناديك عندما يحين دورك.";
 "gameHoursFew" = "من ساعة إلى 3 ساعات";
@@ -3023,6 +3023,7 @@
 "gameMemorySuggest" = "اقتراح ما اخترته سابقًا";
 "gameMemoryTitle" = "ما أتذكّره لألعابك القادمة";
 "gameMemoryUnreadable" = "تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.";
+"gameMenu" = "%1$@: المزيد";
 "gameMine" = "ألعابي";
 "gameMultiplayerNote" = "اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.";
 "gameMyPick" = "اقتراحي";
@@ -3168,6 +3169,7 @@
 "gameReleasedSay" = "لعبتي صدرت";
 "gameReleasedTitle" = "هل صدرت لعبتك؟";
 "gameReleasedWhy" = "أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.";
+"gameResume" = "استأنف %1$@";
 "gameRetryHint" = "تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.";
 "gameRetryTitle" = "ماذا يحدث عندما يفشل اللاعب؟";
 "gameRetryWhy" = "ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.";
@@ -3210,6 +3212,7 @@
 "gameSpeaksPick" = "اختيار لغة";
 "gameSpeaksTitle" = "بأي لغات ستكون لعبتك؟";
 "gameSpeaksWhy" = "يمكنك البدء بلغة واحدة. أحفظ كل النصوص في مكان واحد، فتسهل إضافة لغات أخرى لاحقًا.";
+"gameStartAnother" = "ابدأ لعبة أخرى";
 "gameStartEmpty" = "اكتب فكرتك هنا، أو اضغط على الميكروفون.";
 "gameStartFailed" = "تعذّر بدء هذه اللعبة. حاول مرة أخرى.";
 "gameStartHint" = "عثة تحمل الرسائل ليلًا…";
@@ -6796,6 +6799,8 @@
 "settingsAppearanceSizeDescription" = "تكبير النص وكل ما حوله أو تصغيرهما.";
 "settingsAppearanceSizeDescriptionKey" = "تكبير النص وكل ما حوله أو تصغيرهما. %1$@ يغيّر الحجم نفسه.";
 "settingsAppearanceSizeDescriptionKeys" = "تكبير النص وكل ما حوله أو تصغيرهما. %1$@ و%2$@ يغيّران الحجم نفسه.";
+"settingsAppearanceStudioOpen" = "إبقاء كل شيء مفتوحًا في الاستوديو";
+"settingsAppearanceStudioOpenDescription" = "يبقى مربع الرسالة وآخر رسائلك أسفل اللوحة دائمًا، وتقف اللوحات على الجانبين. عند الإيقاف، تُفتح على اليمين عندما تطلبها.";
 "settingsAppearanceTheme" = "السمة";
 "settingsAppearanceThemeDark" = "داكنة";
 "settingsAppearanceThemeFewer" = "عرض سمات أقل";
@@ -8513,6 +8518,7 @@
 "settingsPanelsCollapsed" = "مطوية";
 "settingsPanelsHidden" = "مخفية";
 "settingsPanelsIntro" = "موضع كل لوحة على أشرطتك، بالترتيب.";
+"settingsPanelsIntroSide" = "تُفتح هذه اللوحات على يمين الاستوديو. أوقف ما لا تريده هناك.";
 "settingsPanelsKeysMove" = "نقل ·";
 "settingsPanelsKeysOpenOrCollapse" = "فتح أو طي ·";
 "settingsPanelsKeysOtherRail" = "الشريط الآخر ·";
@@ -10268,6 +10274,27 @@
 "shellSettingSearchGroup" = "الإعدادات";
 "shellSettingSearchHint" = "مفاتيح الأسهم للاختيار · Enter للفتح · Escape للرجوع";
 "shellSettingSearchLabel" = "البحث في الإعدادات";
+"shellSideChat" = "الدردشة";
+"shellSideClose" = "إغلاق اللوحات";
+"shellSideEmpty" = "لا شيء في %1$@ بعد.";
+"shellSideGmAnswered" = "أجابك";
+"shellSideGmReading" = "يقرأ رسالتك";
+"shellSideGmWorking" = "يعمل";
+"shellSideGmWriting" = "يكتب الرد";
+"shellSideMore" = "المزيد";
+"shellSideMoreLabel" = "المزيد من اللوحات";
+"shellSidePanels" = "اللوحات";
+"shellSideShowOne" = "عرض واحدة";
+"shellSideShowTwo" = "عرض اثنتين";
+"shellSideStartAsk" = "طرح سؤال";
+"shellSideStartAskDraft" = "كيف يمكنني";
+"shellSideStartBroken" = "هناك شيء معطّل";
+"shellSideStartBrokenDraft" = "هذا معطّل:";
+"shellSideStartChange" = "تغيير شيء ما";
+"shellSideStartChangeDraft" = "من فضلك غيّر";
+"shellSideStartIdea" = "لديّ فكرة جديدة";
+"shellSideStartIdeaDraft" = "فكرتي:";
+"shellSideTalk" = "تحدّث إلى GM";
 "shellTopBarBack" = "رجوع";
 "shellTopBarCloseWindow" = "إغلاق النافذة";
 "shellTopBarMaximize" = "تكبير";

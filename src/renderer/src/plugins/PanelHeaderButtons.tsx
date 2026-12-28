@@ -2,6 +2,7 @@ import { type CommandId, panelCommandId } from "@shared/keyboard";
 import type { PanelAskVia, PanelHeaderButton, PanelHeaderIcon } from "@shared/personal/contracts";
 import type { ReactNode } from "react";
 import { useCommandKeys } from "../app/keyHints";
+import { openSide, quietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { IconButton } from "../design";
 import type { SidePanelContribution } from "./contributions";
@@ -112,7 +113,8 @@ export function pressHeaderButton(
 export function pressPanelAsk(panelId: string, ask: string, via: PanelAskVia): void {
   const s = useShellStore.getState();
   if (s.view !== "home") s.setView("home");
-  if (railStore.isCollapsed(panelId)) railStore.toggleCollapsed(panelId);
+  if (quietStudio()) openSide(panelId);
+  else if (railStore.isCollapsed(panelId)) railStore.toggleCollapsed(panelId);
   s.askPanelRoom();
   pushPanelAsk(panelId, ask, via);
 }

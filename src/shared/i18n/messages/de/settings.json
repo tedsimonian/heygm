@@ -87,6 +87,8 @@
   "settingsAppearanceSizeDescription": "Text und alles drumherum größer oder kleiner machen.",
   "settingsAppearanceSizeDescriptionKey": "Text und alles drumherum größer oder kleiner machen. {key} ändert dieselbe Größe.",
   "settingsAppearanceSizeDescriptionKeys": "Text und alles drumherum größer oder kleiner machen. {larger} und {smaller} ändern dieselbe Größe.",
+  "settingsAppearanceStudioOpen": "Im Studio alles offen lassen",
+  "settingsAppearanceStudioOpenDescription": "Das Nachrichtenfeld und deine letzten Nachrichten stehen immer unter dem Brett, Panels auf beiden Seiten. Ausgeschaltet öffnen sie sich rechts, wenn du sie brauchst.",
   "settingsAppearanceTheme": "Design",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -1984,6 +1986,7 @@
   "settingsPanelsCollapsed": "Eingeklappt",
   "settingsPanelsHidden": "Ausgeblendet",
   "settingsPanelsIntro": "Wo jedes Panel auf deinen Leisten sitzt, der Reihe nach.",
+  "settingsPanelsIntroSide": "Diese Panels öffnen sich rechts in deinem Studio. Schalte aus, was du dort nicht willst.",
   "settingsPanelsKeysMove": "verschieben ·",
   "settingsPanelsKeysOpenOrCollapse": "aufklappen oder einklappen ·",
   "settingsPanelsKeysOtherRail": "andere Leiste ·",
