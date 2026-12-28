@@ -77,6 +77,7 @@ import {
   FRAME_WATCHDOG_MISSES,
 } from "../../plugins/frames/frameController";
 import { giveFocusBack, takeFocusFromFrame } from "../../plugins/frames/frameFocus";
+import { setAdvancedOpen, useAdvancedOpen } from "../advancedOpen";
 import { ConversationCard } from "../ConversationCard";
 import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
 import { dictationKeyTakenByPointer } from "../dictationKey";
@@ -395,7 +396,10 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     listColumn,
     conversationColumn,
   );
+  const advancedPlace = card?.recordTaskId !== undefined ? "job" : "card";
+  const advancedOpen = { card: useAdvancedOpen("card"), job: useAdvancedOpen("job") };
   const facts: ViewFacts = {
+    advancedOpen,
     // The card's column is a stage of its own, a full-size card wide, so a
     // thread opens inside it, never over a column beside it.
     layout: sideColumns ? CARD_COLUMN_LAYOUT : layout,
@@ -456,6 +460,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         now.right !== layout.right
       )
         return;
+      if (givesRoom?.advanced) setAdvancedOpen(advancedPlace, false);
       if (givesRoom?.thread) {
         if (view?.request || view?.crewColumn)
           setRequestColumn(view.request?.cardId ?? panelAskOver, "folded");
@@ -1017,13 +1022,24 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const pointedAt = useRef<string | null>(null);
   if (cardFocusTarget !== null) pointedAt.current = cardFocusTarget;
   const restingId = drawnAtRest?.id;
+  // Once a visit: opening a panel beside the card draws it again, and that
+  // card was there already.
+  const settled = useRef<{ id: string; end: () => void } | null>(null);
+  useLayoutEffect(
+    () => () => {
+      if (settled.current?.id !== cardId) return;
+      settled.current?.end();
+      settled.current = null;
+    },
+    [cardId],
+  );
   useLayoutEffect(() => {
     const surface = shellRef.current;
-    if (restingId === undefined || !surface) return;
+    if (restingId === undefined || !surface || settled.current?.id === restingId) return;
     const pointed = pointedAt.current === restingId;
     pointedAt.current = null;
-    if (pointed || restingId === useShellStore.getState().bootCardId) return;
-    return settleCard(surface);
+    const there = pointed || restingId === useShellStore.getState().bootCardId;
+    settled.current = { id: restingId, end: there ? () => {} : settleCard(surface) };
   }, [restingId]);
 
   const viewing = viewer !== null && viewer.cardId === cardId ? viewer : null;
@@ -1304,6 +1320,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     const replying = open && view?.chatFirst === true;
     threadFocus.current =
       typing || replying ? null : { cardId, to: open ? "collapse" : "cue", byKey };
+    if (open && view?.advanced) setAdvancedOpen(advancedPlace, false);
     if (browserColumn) setRequestColumn(request?.cardId ?? cardId, open ? "open" : "folded");
     else if (open) openThread(cardId);
     else closeThread(cardId);
@@ -1451,17 +1468,25 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   };
   return (
     <>
-      {foldsRails && !maximized && view && cardId && (view.threadOpen || canRestoreLonePanels) && (
-        <FoldedRailTabs
-          left={layout.left > 0}
-          right={layout.right > 0}
-          // The docks come back by giving up what folded them: the thread
-          // collapses, or a card folded for its width returns to regular.
-          onShow={() =>
-            view.threadOpen ? showThread(false, false) : dragCard(cardId, THREAD_CARD_MAX)
-          }
-        />
-      )}
+      {foldsRails &&
+        !maximized &&
+        view &&
+        cardId &&
+        (view.threadOpen || view.advanced || canRestoreLonePanels) && (
+          <FoldedRailTabs
+            left={layout.left > 0}
+            right={layout.right > 0}
+            // The docks come back by giving up what folded them: the thread
+            // collapses, or a card folded for its width returns to regular.
+            onShow={() =>
+              view.advanced
+                ? setAdvancedOpen(advancedPlace, false)
+                : view.threadOpen
+                  ? showThread(false, false)
+                  : dragCard(cardId, THREAD_CARD_MAX)
+            }
+          />
+        )}
       {listPlace && lines && card && (
         <div
           ref={listColumn}

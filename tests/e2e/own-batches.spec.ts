@@ -24,6 +24,7 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
+import { openAdvancedTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ownBatch,
@@ -173,6 +174,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
         .locator("[data-card-layer]")
         .getByRole("button", { name: MERGE_WORDS.batch, exact: true }),
     ).toBeVisible();
+    await openAdvancedTab(page, "ai");
     const link = factsStrip(cardBody(page, ownBatchTitle("dates"))).change.getByRole("link", {
       name: branch,
     });
@@ -425,6 +427,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
       "Settings",
     );
     await showCard(page, ownBatchTitle("axis"));
+    await openAdvancedTab(page, "ai");
     const axisStrip = factsStrip(cardBody(page, ownBatchTitle("axis")));
     await expect(axisStrip.batch).toHaveText(BATCH_CHECK_WORDS.sentBack(1), { timeout: 30_000 });
     const history = axisStrip.strip.locator('[data-history="batch"]');

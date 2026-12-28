@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "short-cards",
+      "kind": "feature",
+      "area": "other",
+      "title": "Short cards, and a quest list for every job",
+      "body": "A card now shows a picture and a few words, and every other detail waits in Advanced information, a panel beside the card with its own tabs. A change that could break something wears a clear warning and asks you once more before it goes into your game. A job's page is a list of steps beside its newest picture: press a step to see what happened in it.",
+      "noPicture": "The mock-ups show it; a picture follows with the release.",
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "这台电脑无法控制它",
   "refuseFirstMateShownNow": "已在显示",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM 无法确认这份副本的安装方式",
+  "refuseNoAdvancedInformation": "这张卡片没有高级信息",
   "refuseNoCallIsOn": "当前没有通话",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

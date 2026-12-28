@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
-import { answerStack, bodyDrawn, inFrameTitled, stageAtRest } from "./stack";
+import { answerStack, bodyDrawn, inFrameTitled, openAdvanced, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -88,6 +88,7 @@ test("a merge card's foot state reads whole while the reference can move to the 
   await openWindow(bridge);
   await bodyDrawn(TITLE);
   await stageAtRest();
+  await openAdvanced(bridge, "ai");
   await expect
     .poll(() => inFrameTitled(`${TITLE} facts`, () => document.body.textContent ?? ""))
     .toContain("generated");

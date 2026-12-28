@@ -121,6 +121,7 @@ describe("why a window command cannot run now", () => {
       "cards.maximize",
       "cards.thread",
       "cards.thread-new",
+      "cards.advanced",
       "cards.show-info",
       "cards.show-timeline",
       "cards.show-cards",

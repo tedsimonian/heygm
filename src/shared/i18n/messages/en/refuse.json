@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "This computer cannot control it",
   "refuseFirstMateShownNow": "It is shown now",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM could not confirm how this copy was installed",
+  "refuseNoAdvancedInformation": "This card has no Advanced information",
   "refuseNoCallIsOn": "No call is on",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

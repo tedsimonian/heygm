@@ -20,7 +20,7 @@ import { REVIEW_CAREFULLY_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { reportLine, startedLine } from "./rails";
+import { openAdvancedTab, reportLine, startedLine } from "./rails";
 import {
   MOCK_CAREFUL_BUILDER_REPORT,
   MOCK_CAREFUL_CARD_TITLE,
@@ -119,6 +119,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   const card = shownCard(page, MOCK_CAREFUL_CARD_TITLE);
   await expect(card).toBeVisible({ timeout: 30_000 });
   const frame = cardBody(page, MOCK_CAREFUL_CARD_TITLE);
+  await openAdvancedTab(page, "ai");
   await expect(factsStrip(frame).checks).toHaveText(CHECK_WORDS.green);
   // Default care is not named on the card (INF-3709's plan, the captain's answer 3).
   await expect(factsStrip(frame).care).toHaveCount(0);
@@ -133,7 +134,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // The choice by its whole name: the captain's question above it quotes
   // "review carefully", and a short question's bubble is a button too.
   const reviewChoice = { name: REVIEW_CAREFULLY_WORDS, exact: true };
-  await expect(card.getByRole("button", reviewChoice)).toContainText("2");
+  await expect(card.getByRole("button", reviewChoice)).toHaveAttribute("aria-keyshortcuts", /\+2$/);
   const builderBranch = (await page.evaluate((id) => window.heygm.tasks.detail(id), builder.id))
     .repo?.branch;
   if (!builderBranch) throw new Error("The started builder has no branch.");
@@ -210,6 +211,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
     .toMatchObject({ status: "done" });
   const again = shownCard(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE);
   await expect(again).toBeVisible({ timeout: 30_000 });
+  await openAdvancedTab(page, "ai");
   const againFacts = factsStrip(cardBody(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE));
   await expect(againFacts.care).toHaveText("Careful rigor");
   // The review's risk is among its state's words on rest (INF-3709's plan).

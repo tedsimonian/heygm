@@ -443,7 +443,7 @@
   "recordNoteHostBrowserControlReturned": "you returned control of its browser",
   "recordNoteHostBrowserControlTaken": "you took control of its browser",
   "recordNoteHostBrowserDownloaded": "its browser downloaded {file} from {site}",
-  "recordNoteHostBrowserFileAskedElsewhere": "its page asked for a file, which you cannot attach to a browser on another computer; return control and its helper can attach one from its working copy",
+  "recordNoteHostBrowserFileAskedElsewhere": "its page asked for a file, which you cannot attach to a browser on another computer; give the page back and its helper can attach one from its working copy",
   "recordNoteHostBrowserGone": "its browser stopped working and was closed",
   "recordNoteHostBrowserKeptProfileFailed": "its browser could not open the kept profile, so this sign-in will not stay for later tasks",
   "recordNoteHostBrowserOpened": "opened its browser at {origin}",

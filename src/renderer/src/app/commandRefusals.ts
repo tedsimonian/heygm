@@ -134,6 +134,8 @@ export type WindowFacts = {
    * whose project has tags or that carries tags.
    */
   taskEditTags?: boolean;
+  /** The shown card or job has Advanced information to open or close. */
+  cardAdvanced?: boolean;
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
@@ -292,6 +294,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.link-input",
   "cards.thread",
   "cards.thread-new",
+  "cards.advanced",
   "cards.show-info",
   "cards.show-timeline",
   "cards.show-cards",
@@ -465,6 +468,8 @@ const REFUSALS: Readonly<
   "cards.next-question": questionRefusal,
   "cards.previous-question": questionRefusal,
   "cards.unanswered-question": questionRefusal,
+  "cards.advanced": (s, facts) =>
+    cardRefusal(s) ?? (facts.cardAdvanced ? null : m.refuseNoAdvancedInformation()),
   "cards.show-info": (s) => tabRefusal(s, "cards.show-info"),
   "cards.show-timeline": (s) => tabRefusal(s, "cards.show-timeline"),
   "cards.show-cards": (s) => tabRefusal(s, "cards.show-cards"),

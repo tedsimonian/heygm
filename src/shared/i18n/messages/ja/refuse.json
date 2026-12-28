@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "このコンピュータからは操作できません",
   "refuseFirstMateShownNow": "すでに表示中です",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM はこのコピーのインストール方法を確認できませんでした",
+  "refuseNoAdvancedInformation": "このカードに詳細情報はありません",
   "refuseNoCallIsOn": "通話中ではありません",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

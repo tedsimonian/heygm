@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "這台電腦無法控制它",
   "refuseFirstMateShownNow": "已在顯示",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM 無法確認這份程式的安裝方式",
+  "refuseNoAdvancedInformation": "這張卡片沒有進階資訊",
   "refuseNoCallIsOn": "目前沒有通話",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

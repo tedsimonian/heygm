@@ -14,7 +14,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines } from "./rails";
+import { closeAdvanced, expandDock, noteLines, openAdvancedTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   GITHUB_CHANGE_PROMPT_MARKER,
@@ -147,6 +147,7 @@ test("github: the crew's draft goes for review on the click, a named reviewer is
     expect(github.pulls()).toMatchObject([{ number: 100, draft: true }]);
     const button = page.getByRole("button", { name: m.mergeButtonSendForReview(), exact: true });
     await expect(button).toBeVisible({ timeout: 30_000 });
+    await openAdvancedTab(page, "ai");
     const strip = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE.title));
     await expect(strip.cell("change")).toContainText(`#100 · ${m.settleChangeDraft()}`);
     await expect(strip.approval).toContainText(m.settleApprovalDraftAsksOwners({ who: "@alice" }));
@@ -162,6 +163,7 @@ test("github: the crew's draft goes for review on the click, a named reviewer is
     expect(github.readied()).toEqual([]);
 
     // The captain names a reviewer in a reply: the crew asks that person, once.
+    await closeAdvanced(page);
     const reply = cardReply(page);
     await reply.field.fill(REVIEWER_REPLY);
     await reply.send.click();
@@ -337,6 +339,7 @@ test("gitlab: the crew's draft goes for review on the click, names who may appro
     ]);
     const button = page.getByRole("button", { name: m.mergeButtonSendForReview(), exact: true });
     await expect(button).toBeVisible({ timeout: 30_000 });
+    await openAdvancedTab(page, "ai");
     const strip = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE.title));
     await expect(strip.cell("change")).toContainText(`!1 · ${m.settleChangeDraft()}`);
     // GitLab requests no one on ready: Alice is who may approve, never "asked".
@@ -429,6 +432,7 @@ test("an existing draft with skipped checks sends once from its card and never a
     const task = await taskOf(page, title);
     const delivery = () =>
       readSavedData(userDataDir, (db) => new TaskStore(db).get(task.id)?.delivery);
+    await openAdvancedTab(page, "ai");
     const strip = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE.title));
     await expect(strip.approval).toContainText(m.draftOnlyAsks({ who: "@alice" }));
     await expect(strip.checks).toContainText("skipped");
@@ -440,6 +444,7 @@ test("an existing draft with skipped checks sends once from its card and never a
       name: "send-draft-without-merging",
       dir: test.info().outputPath("evidence", "hero"),
     });
+    await closeAdvanced(page);
     const reply = cardReply(page);
     await reply.field.fill(REVIEWER_REPLY);
     await reply.send.click();

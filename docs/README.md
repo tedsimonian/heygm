@@ -41,6 +41,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 
 ## The project and its rules
 
+- `advanced-information.md`: what a card and a job's page show, the side panel that holds the rest, the risk warning, the quest list and who tells a problem.
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.

@@ -690,6 +690,22 @@ cardAccountSwitchActiveTitle	provider,to
 cardAccountSwitchNoneActiveBody	provider	
 cardAccountSwitchPausedBody	from	
 cardAccountSwitchRemovedBody	provider	
+cardAdvanced		
+cardAdvancedAi		
+cardAdvancedAsked		
+cardAdvancedClose		
+cardAdvancedCopy		
+cardAdvancedCopyGame		
+cardAdvancedCopyName		
+cardAdvancedCopyOf	helper	
+cardAdvancedCopySafe		
+cardAdvancedDid		
+cardAdvancedMore		
+cardAdvancedReading		
+cardAdvancedRisk		
+cardAdvancedThinking		
+cardAdvancedThinkingOf	helper	
+cardAdvancedUnread		
 cardAfterMergeDoerCrewmate		
 cardAfterMergeDoerFirstmate		
 cardAfterMergeLead		
@@ -764,7 +780,6 @@ cardBrowserBlockedPolicy	site
 cardBrowserBlockedPrivate	site	
 cardBrowserControlName	action,holder	
 cardBrowserCopyAddress		
-cardBrowserCrewmateCannotSee		
 cardBrowserDialogAnswer		
 cardBrowserDialogCancel		
 cardBrowserDialogFailed		
@@ -784,7 +799,6 @@ cardBrowserFullPress	count,number	count
 cardBrowserGoogleRefused		
 cardBrowserGoogleRefusedHeld		
 cardBrowserHandFailed	place	
-cardBrowserHidePage		
 cardBrowserHttpUpdate		
 cardBrowserManage		
 cardBrowserMore		
@@ -1093,6 +1107,24 @@ cardOverlayHide
 cardOverlayNothing		
 cardOverlayOpensWindow		
 cardOwnAnswer		
+cardPageCannotSee	helper	
+cardPageClose		
+cardPageGive		
+cardPageGiveNotice	helper	
+cardPageHide	helper	
+cardPageStoppedGone		
+cardPageStoppedHelper	helper	
+cardPageStoppedIdle		
+cardPageStoppedKept		
+cardPageStoppedRecord		
+cardPageStoppedTask		
+cardPageStoppedYou		
+cardPageTake		
+cardPageWhoHelper	helper	
+cardPageWhoNobody		
+cardPageWhoTaking	helper	
+cardPageWhoWaiting	helper	
+cardPageWhoYou		
 cardPagesAbout	question	
 cardPagesAdd		
 cardPagesAll		
@@ -1107,6 +1139,11 @@ cardPagesUse	choice
 cardPagesUseBoth		
 cardPagesUseMine		
 cardPagesUseThis		
+cardPartAsk		
+cardPartAskLeft	count	
+cardPartToAsk		
+cardPartTry		
+cardPartsLabel		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1264,6 +1301,12 @@ cardRevisionLinkWhole
 cardRevisionLinksUnavailable		
 cardRevisionMore	count	
 cardRevisionShowFewer		
+cardRiskConfirm		
+cardRiskConfirmYes		
+cardRiskHigh		
+cardRiskIfWrong		
+cardRiskMedium		
+cardRiskSecondLook		
 cardRunDecline		
 cardRunDeclineWords		
 cardRunFinished	count	count
@@ -1391,6 +1434,7 @@ cardStandingStripLead	button
 cardStandingStripNote		
 cardStandingYes		
 cardTabStripLabel		
+cardTellerGm		
 cardTheirMergeRequest	handle	
 cardTheirPullRequest	handle	
 cardTheirRest	handle,host	
@@ -1466,6 +1510,7 @@ commandCallToggle
 commandCallToggleWords		
 commandCancel		
 commandCancelWords		
+commandCardsAdvancedWords		
 commandCardsChoice1		
 commandCardsChoice1Words		
 commandCardsChoice2		
@@ -3234,6 +3279,7 @@ helperNameArt
 helperNameCode		
 helperNameDesign		
 helperNameLevels		
+helperNamePlain		
 helperNameRelease		
 helperNameSound		
 helperNameStory		
@@ -3540,6 +3586,14 @@ integrationsXSetupStepPage
 integrationsXSetupTitle		
 integrationsXSetupTraining		
 integrationsXSetupWhichApp		
+jobSeePage		
+jobStepEmpty		
+jobStepLook		
+jobStepNow		
+jobStepStart		
+jobStepWork		
+jobTell		
+jobTellNamed	helper	
 keptChecks		
 keptChecksFailed		
 keptConflict		
@@ -6286,6 +6340,7 @@ refuseEveryProjectIsShown
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHeyGMCouldNotConfirmHowThisCopy		
+refuseNoAdvancedInformation		
 refuseNoCallIsOn		
 refuseNoCardInThisProjectIsPutAside	count	count
 refuseNoCardIsShown		

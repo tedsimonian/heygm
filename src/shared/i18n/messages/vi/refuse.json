@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Máy tính này không thể điều khiển nó",
   "refuseFirstMateShownNow": "GM này đang được hiện",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM không thể xác nhận bản sao này đã được cài đặt theo cách nào",
+  "refuseNoAdvancedInformation": "Thẻ này không có thông tin nâng cao",
   "refuseNoCallIsOn": "Không có cuộc gọi nào",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

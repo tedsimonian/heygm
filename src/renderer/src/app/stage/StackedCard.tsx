@@ -15,7 +15,6 @@ import {
   type CardPressInput,
   type CardWidth,
   cardMetaWords,
-  cardModelWords,
   cardTakesReplies,
   firstmateOwnCard,
   MERGE_CLOSES_MARK,
@@ -45,19 +44,23 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useArmedAction } from "../../call/callController";
+import { AdvancedButton } from "../../cards/AdvancedButton";
 import { PointAtButton } from "../../cards/AnnotationControls";
 import { AskedLine } from "../../cards/AskedLine";
 import { afterMergeParts } from "../../cards/afterMergeStrip";
 import { pressQueuedNote } from "../../cards/annotationBridge";
 import { answersLine } from "../../cards/answersLine";
+import { cutsCard } from "../../cards/bodyFold";
 import { bridgeActionIds } from "../../cards/bridgeActions";
 import { CardAttachment } from "../../cards/CardAttachment";
 import { CardFiles } from "../../cards/CardFiles";
+import { CardParts } from "../../cards/CardParts";
 import { CardRefusedLink } from "../../cards/CardRefusedLink";
 import { CardSound } from "../../cards/CardSound";
 import { ChatButton, LiveMessageList, ThreadSegments } from "../../cards/CardThread";
 import { useCardReadingPlace } from "../../cards/cardReadingPlace";
 import { useCardTask } from "../../cards/cardTask";
+import { showPartInBodies } from "../../cards/draftFill";
 import {
   choiceOrder,
   FOOTER_GROUP_ROW,
@@ -66,6 +69,7 @@ import {
   withFooterEnd,
 } from "../../cards/footerGroups";
 import { CARD_BUTTONS, useFooterLift } from "../../cards/footerLift";
+import { HelperTeller } from "../../cards/HelperTeller";
 import {
   CardFactsFrame,
   type CollectAnswers,
@@ -79,6 +83,7 @@ import { QUESTION_EVENT } from "../../cards/questionEvent";
 import { goToPage, pageAt, stepPage, usePage } from "../../cards/questionPaging";
 import { noteAsking, sendFromQuestion } from "../../cards/questionSend";
 import { ReviewModelSplit } from "../../cards/ReviewModelSplit";
+import { RiskBand, riskReading } from "../../cards/RiskBand";
 import { revisedLine } from "../../cards/revisedLine";
 import { SecretAskFields } from "../../cards/SecretAskFields";
 import { SecretBringPicks } from "../../cards/SecretBringPicks";
@@ -87,8 +92,6 @@ import { LinkButtonVotes } from "../../cards/share/LinkInputPanel";
 import { CardProjectParts, CardTaskKey, KeyedText } from "../../cards/TaskKey";
 import { useChoiceAttachmentsHome } from "../../cards/useAnnotationHome";
 import { Button, ResponseCard } from "../../design";
-import { RiskChart, riskBodyInset, riskChartBox } from "../../design/cards/RiskChart";
-import { RISK_CHART_GAP } from "../../design/cards/riskRadar";
 import { VISUALLY_HIDDEN } from "../../design/core/visuallyHidden";
 import { focusWithRing } from "../../design/focus";
 import { AdminStep, terminalSource } from "../../devices/AdminStep";
@@ -110,7 +113,7 @@ import {
 import { homeTakesReviewModels } from "../reviewModelPicks";
 import { withoutKey } from "../stack";
 import { useShellStore } from "../store";
-import { factStripOf } from "./entryView";
+import { factStripOf, stripAsksFirst } from "./entryView";
 
 /**
  * The footer's queue group (inline decisions, contract 4.22): how many of
@@ -152,6 +155,8 @@ function footerAnswers(answers: FrameAnswers): string {
 }
 
 export type StackedCardProps = {
+  /** Whether Advanced information stands beside it; absent on a card with none to show. */
+  advancedOpen?: boolean | undefined;
   /** Where its body's form is read (`HtmlCardBody`'s `collectRef`). */
   collectRef: React.MutableRefObject<CollectAnswers | null>;
   /** Its one collect handle, which its footer and its reply row share (`EntrySurface`). */
@@ -217,6 +222,7 @@ export type StackedCardProps = {
 
 /** A persisted card in its derived chrome, body in the sandboxed frame. */
 export function StackedCard({
+  advancedOpen,
   card,
   chrome,
   theme,
@@ -360,16 +366,19 @@ export function StackedCard({
     [split, card.actions.length],
   );
   const strip = foot ? foot.strip : split?.facts;
+  // Advanced information holds the rest of a long body, and the strip's facts
+  // too, unless one of them needs the person before they say yes.
+  const cut = useMemo(
+    () => advancedOpen !== undefined && cutsCard(card, body),
+    [advancedOpen, card, body],
+  );
+  const quietStrip = advancedOpen !== undefined && !stripAsksFirst(strip ?? "");
   const [factsLine, setFactsLine] = useState<number>();
   // That the merge closes the task, the usual end, waits on the merge
   // button's rest; only a merge that leaves it open says so in the open.
   const closesWords = foot?.closes ? foot.words : undefined;
   // A card the app wrote itself is titled in the window's language (docs/i18n.md).
   const shownTitle = wordedTitle(card.title, card.body);
-  // A merge card's risk chart is chrome at its top right (docs/card-authoring.md
-  // "The risk chart"); the body keeps clear of the box it holds.
-  const asideRef = useRef<HTMLDivElement>(null);
-  const risk = card.risk;
   const marks = split
     ? card.changes?.marks?.map((mark) => (mark > split.at ? mark - split.facts.length : mark))
     : card.changes?.marks;
@@ -377,6 +386,13 @@ export function StackedCard({
   // A closing choice waits until every question the body requires has an
   // answer (the captain's Q2 A); a non-closing one sends what there is.
   const unanswered = asking && answers.answered < answers.of;
+  // A suggestion counts as an answer, so questions behind a tab are read once before a yes sends them.
+  const parts = answers?.parts;
+  const [asksSeen, seeAsks] = useState(false);
+  useEffect(() => {
+    if (parts?.at === "ask") seeAsks(true);
+  }, [parts?.at]);
+  const asksFirst = parts?.all.includes("ask") === true && !asksSeen;
   const closeRef = useRef<HTMLButtonElement>(null);
   const steps = bodyPending || showThread ? 0 : (answers?.steps ?? 0);
   const stepping = steps > 0;
@@ -486,9 +502,17 @@ export function StackedCard({
   useLayoutEffect(() => {
     if (!unlimited && limitOffer !== null) askLimit(null);
   }, [unlimited, limitOffer]);
-  const confirming = discard ?? careful ?? others ?? unlimited;
+  // A change that can cost the person something they had asks before it goes in.
+  const [riskOffer, askRisk] = useState<string | null>(null);
+  const risky = card.risk ? riskReading(card.risk) !== null : false;
+  const confirmsRisk = (action: CardAction) => risky && mergeEffectOf(action) !== undefined;
+  const risked = active && riskOffer === offer ? card.actions.find(confirmsRisk) : undefined;
+  useLayoutEffect(() => {
+    if (!risked && riskOffer !== null) askRisk(null);
+  }, [risked, riskOffer]);
+  const confirming = discard ?? careful ?? others ?? unlimited ?? risked;
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
-  const footPlace = useFooterLift(
+  const { place: footPlace, doorSmall } = useFooterLift(
     bodyElement,
     reply !== undefined && !choicesIn && !bare && !confirming,
     writing || pictureCount > 0 || fileCount > 0,
@@ -596,7 +620,9 @@ export function StackedCard({
           const lit = armed === action.id;
           const words = action.confirmDiscard
             ? m.cardMergeDiscard()
-            : wordedCardText(action.label, card.body, action.labelSaid);
+            : action.default && parts && (unanswered || asksFirst)
+              ? m.cardPartToAsk()
+              : wordedCardText(action.label, card.body, action.labelSaid);
           const button = (half?: { words: ReactNode; style: CSSProperties }) => (
             <Button
               key={action.id}
@@ -647,6 +673,10 @@ export function StackedCard({
               aria-disabled={unanswered && action.default ? true : undefined}
               // The offer this footer belongs to rides the click, read now.
               onClick={(event) => {
+                if (action.default && asksFirst) {
+                  showPartInBodies(card.id, "ask");
+                  return;
+                }
                 if (unanswered && action.default) {
                   void collect(true);
                   return;
@@ -667,6 +697,10 @@ export function StackedCard({
                 }
                 if (liftsLimit(action)) {
                   askLimit(offer);
+                  return;
+                }
+                if (confirmsRisk(action)) {
+                  askRisk(offer);
                   return;
                 }
                 // What pressed it rides the click, read now (./pressInput).
@@ -873,13 +907,26 @@ export function StackedCard({
               yes: m.cardNoLimitConfirmYes(),
               variant: "danger",
             })
-          : undefined;
+          : risked
+            ? ask(risked, () => askRisk(null), {
+                words: m.cardRiskConfirm(),
+                yes: m.cardRiskConfirmYes(),
+                variant: "danger",
+              })
+            : undefined;
+  const advanced =
+    !bare && advancedOpen !== undefined ? (
+      <AdvancedButton place="card" open={advancedOpen} small={doorSmall} />
+    ) : undefined;
   const footer =
     onPages && !page.field ? undefined : card.actions.length > 0 ||
       chat ||
       noteDone ||
       notesFirst ? (
       <>
+        {!confirming && !choicesIn && advanced && (
+          <span style={{ alignSelf: "center", marginInlineEnd: "auto" }}>{advanced}</span>
+        )}
         {!confirming && foot?.words && !foot.closes && (
           <span
             {...{ [MERGE_CLOSES_MARK]: "" }}
@@ -975,7 +1022,6 @@ export function StackedCard({
         quick={card.quick}
         theirs={card.theirs}
         place={card.place}
-        model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}
         asked={
           card.asked ? (
@@ -994,6 +1040,12 @@ export function StackedCard({
           ) : undefined
         }
         unsafeData={card.unsafeData}
+        teller={
+          chrome === "attention" && !bare && !showThread ? (
+            <HelperTeller task={found ?? undefined} />
+          ) : undefined
+        }
+        warning={card.risk && !showThread ? <RiskBand risk={card.risk} /> : undefined}
         width="100%"
         // One column of the pair's single container (`CardSurface`), which
         // holds the surface and the floor.
@@ -1020,11 +1072,6 @@ export function StackedCard({
         comment={fieldAway ? undefined : reply}
         commentEnd={lifted}
         footRow={footPlace === "row"}
-        aside={
-          risk && !showThread
-            ? { node: <RiskChart risk={risk} />, width: riskChartBox().width, ref: asideRef }
-            : undefined
-        }
         attachment={
           !bare &&
           (error ||
@@ -1075,7 +1122,7 @@ export function StackedCard({
         }
         factsLine={factsLine}
         facts={
-          strip && !bare ? (
+          strip && !bare && !quietStrip ? (
             <CardFactsFrame
               facts={strip}
               onLine={setFactsLine}
@@ -1106,12 +1153,16 @@ export function StackedCard({
         ) : (
           <>
             {pages && <QuestionPagesHead cardId={card.id} pages={pages.length} />}
+            {parts && (
+              <CardParts cardId={card.id} parts={parts} left={answers.of - answers.answered} />
+            )}
             <HtmlCardBody
               cardId={cardTakesReplies(card) ? card.id : undefined}
               linkCardId={card.id}
               {...afterMergeParts(card)}
               body={body}
               folds
+              part={cut ? "first" : undefined}
               reveal={bodyEntrance.reveal}
               onDrawn={() => {
                 bodyEntrance.onDrawn();
@@ -1136,9 +1187,6 @@ export function StackedCard({
               revisionStart={(start) =>
                 split && start > split.at ? start - split.facts.length : start
               }
-              {...(risk
-                ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
-                : {})}
               onAction={(actionId, value) => onAction(actionId, "frame", value, undefined, card)}
               onRefusedLink={noteRefusedLink}
               onOpenedLink={clearRefusedLink}

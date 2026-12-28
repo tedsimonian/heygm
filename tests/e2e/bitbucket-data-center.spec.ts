@@ -33,7 +33,7 @@ import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { addedProjects } from "./projects";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines, putInLine, taskKey } from "./rails";
+import { expandDock, noteLines, openAdvancedTab, putInLine, taskKey } from "./rails";
 import {
   GITHUB_CHANGE_PROMPT_MARKER,
   githubChange,
@@ -411,6 +411,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
     );
     expect(stub.requests()).toContain(`GET /rest/build-status/latest/commits/${pushed}`);
     const webUrl = `https://${DATA_CENTER_HOST}/projects/FLD/repos/field-notes/pull-requests/1`;
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, cardTitle));
     await expect(facts.change.locator(`a[href="${webUrl}"]`)).toHaveText("#1");
     const reading = task.delivery?.checks;

@@ -25,6 +25,7 @@
   "commandCallToggleWords": "语音, 说话, 电话, 讲话, 挂断",
   "commandCancel": "关闭或返回",
   "commandCancelWords": "取消, 退出",
+  "commandCardsAdvancedWords": "详情, 模型, 费用, 文件, 风险",
   "commandCardsChoice1": "点击推荐的选项",
   "commandCardsChoice1Words": "卡片, 按钮, 默认, 第一个",
   "commandCardsChoice2": "点击第二个选项",

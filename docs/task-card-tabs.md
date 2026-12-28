@@ -9,7 +9,7 @@ The captain chose the direction on the prototype card FI3-1419: one card per tas
 `TaskTabStrip` (`src/renderer/src/cards/TaskTabStrip.tsx`) draws a tablist under the task's title on the record, the Crewmate tab and the browser view.
 Its tabs come from the task's browser fact and its tab facts: how many cards it showed, how many items its Files tab lists, whether its record holds an Activity line, and whether a crewmate has run it (`taskTabsOf`, `taskTabFactsOf`, `hasCrewmateTab`, `src/renderer/src/cards/taskTabs.ts`):
 
-- `Info` is the record's overview, shaped like the crew summary a task's circle shows on hover (`docs/task-record.md`, "The Info tab"), with the Pull requests line on a task with more than one (INF-2490).
+- `Info` is the job's own page, the quest list (`docs/task-record.md`, "The Info tab").
 - `Timeline` is where the task's time went, every lane on one clock (below, "The Timeline tab").
 - `Cards` is the cards the task showed, with how many beside its name in mono (`data-task-tab-count`).
 - `Files` is every file, picture, demo recording and sound clip the task's cards hold (below, "The Files tab"), with how many beside its name in mono.
@@ -18,6 +18,10 @@ Its tabs come from the task's browser fact and its tab facts: how many cards it 
 - `Browser · <page title>` is the browser view; a page with no title reads `Browser`, and a stopped browser's tab reads `Browser` and says it stopped as the view does ("The view" in `docs/task-browser.md`).
   The site is not in the tab, since nearly every page is a localhost port; it stays in the view's own row and foot line.
 - A browser that holds a second page has a second Browser tab, one per page in the order they opened (`browserTabLabel`, `src/shared/taskBrowser.ts`).
+
+The strip shows while Advanced information is open,
+or while a tab other than Info is shown ([Short cards and Advanced information](advanced-information.md)),
+so a job's page starts with its steps alone.
 
 A task with nothing but Info - no card, no Activity line, no crewmate and no browser - draws no strip.
 

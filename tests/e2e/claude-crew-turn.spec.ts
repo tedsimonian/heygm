@@ -20,7 +20,7 @@ import {
   mockClaudeKeychainLookups,
 } from "./mockClaudeClient";
 import { SPAWN_PROMPT_MARKER, STEER_PROMPT_MARKER } from "./mockProvider";
-import { reportLine, taskKey } from "./rails";
+import { openAdvancedTab, reportLine, taskKey } from "./rails";
 import { shownCard } from "./stack";
 import { claudeStarter } from "./starters";
 import { MAC_ONLY_TAG } from "./tags";
@@ -131,7 +131,7 @@ test("a Claude crew turn shows its card, takes a mid-turn steer, and remains rea
     ).toBeVisible();
     const head = card.locator("[data-card-head]");
     await expect(head.locator("[data-card-meta]")).toHaveText(TITLE);
-    await expect(head.locator("[data-model-chip]")).toHaveText(CLAUDE_MODEL_LABEL);
+    await expect(await openAdvancedTab(page, "ai")).toContainText(CLAUDE_MODEL_LABEL);
     // It rode the running turn: the request that carried it also carried the
     // held step's tool result, and it was never sent again as a turn of its own.
     const headers = mockProvider?.requestHeaders() ?? [];

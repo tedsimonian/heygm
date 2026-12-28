@@ -11,7 +11,7 @@ import {
   FRAME_VOTE_AUTHOR_SHA256,
 } from "@shared/plugins/frameVoteScript";
 import { frameStylesheet } from "../plugins/frames/frameStylesheet";
-import { foldLongBody } from "./bodyFold";
+import { type CutBody, cutBody, foldLongBody } from "./bodyFold";
 import { CARD_SIZES } from "./cardGeometry";
 
 /**
@@ -88,6 +88,9 @@ export function pictureRoom(windowHeight: number): number {
   return Math.min(560, Math.max(160, windowHeight - AROUND_PICTURE));
 }
 
+/** Which half of a cut body this document draws (`cutBody`). */
+export type BodyPart = keyof CutBody;
+
 export function buildPrototypeSrcdoc(
   body: string,
   theme: FrameTheme,
@@ -95,7 +98,7 @@ export function buildPrototypeSrcdoc(
   fontStyle = "",
   votes = false,
   /** On the stage: the words that open a long rest, and how tall a picture may stand (`pictureRoom`). */
-  stage?: { readMore: string; pictureRoom: number },
+  stage?: { readMore: string; pictureRoom: number; part?: BodyPart | undefined },
 ): string {
   const { html } = cardBodyMarkup(body, marks);
   return buildFrameDocument({
@@ -111,7 +114,11 @@ export function buildPrototypeSrcdoc(
     ]
       .filter(Boolean)
       .join("\n"),
-    html: stage ? foldLongBody(html, stage.readMore) : html,
+    html: stage?.part
+      ? (cutBody(html)?.[stage.part] ?? html)
+      : stage
+        ? foldLongBody(html, stage.readMore)
+        : html,
     // Its animations wait until the card is shown, as a scripted page's do.
     held: true,
     // Hidden until the window's look says otherwise (docs/private-details.md).

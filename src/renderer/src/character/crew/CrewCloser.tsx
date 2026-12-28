@@ -1,18 +1,16 @@
 import * as m from "@shared/i18n/messages.generated";
 import { workingLightOf } from "@shared/nowPanel";
 import type { TaskView } from "@shared/tasks";
-import { type WorkArea, workAreaOf } from "@shared/workAreas";
-import { useEffect, useRef, useState } from "react";
+import { workAreaOf } from "@shared/workAreas";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "../../design/core/Button";
 import { IconButton } from "../../design/core/IconButton";
 import { StatusDot } from "../../design/core/StatusDot";
-import { picture, ready, usePictures } from "../cartridge/art";
-import { drawShell } from "../cartridge/figures";
 import { helperTitle } from "../cartridge/helperOf";
 import { jobPlaceName } from "../cartridge/paint";
-import { FILM_STILL } from "../cartridge/pixels";
 import { jobPlaceOf, namedPlaceOf } from "../cartridge/places";
+import { SmallCartridge } from "../cartridge/SmallCartridge";
 import { type CartridgeLook, type PlaceSaid, shellOf } from "../cartridge/table";
 import { doing, type TableSaid } from "./CrewPlaces";
 import type { CrewGroup } from "./roster";
@@ -195,41 +193,5 @@ function Mate({
         </span>
       </button>
     </li>
-  );
-}
-
-/** A crewmate's cartridge as the table shows it, held still. */
-function SmallCartridge({
-  place,
-  look,
-  shell,
-}: {
-  place: WorkArea;
-  look: CartridgeLook;
-  shell: number;
-}) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const pictures = usePictures();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a picture that arrives is drawn
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const sharp = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
-    canvas.width = 30 * sharp;
-    canvas.height = 36 * sharp;
-    ctx.scale(sharp, sharp);
-    const { image } = picture("shells");
-    drawShell(
-      ctx,
-      ready(image) ? image : null,
-      { x: 15, y: 18, width: 48, height: 57.6 },
-      { shell, look, place, t: FILM_STILL },
-    );
-  }, [place, look, shell, pictures]);
-  return (
-    <span aria-hidden="true">
-      <canvas ref={ref} />
-    </span>
   );
 }

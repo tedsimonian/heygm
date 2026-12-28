@@ -136,6 +136,8 @@ function seed(userDataDir: string): Seeded {
       title: SUMMARY_CARD,
       meta: "crewmate 1",
       body:
+        // A body with its own style sheet stands whole on its card, every key in it.
+        "<style>p { margin: 0 0 8px; }</style>" +
         `<p>I read the reconciliation in ${ledger.key} before writing this summary.</p>` +
         `<p>${format.key} still waits on your choice of format.</p>` +
         `<p>The older notes are in <span class="inf-mono">${earlier.key}</span>.</p>` +
@@ -660,8 +662,8 @@ test("a task's record links every other task's key it shows, and its own links o
       await expect(taskKeyLinks(recordFact(page, "blocked-by"))).toHaveText([work.format.key]);
       await expect(taskKeyLinks(recordFact(page, "blocks"))).toHaveText([work.summary.key]);
       // Its own key is drawn once, under Details, where only its project part links (#311).
-      await openRecordDetails(page);
-      const own = taskKeyLinks(recordCard(page)).filter({ hasText: work.ledger.key });
+      const facts = await openRecordDetails(page);
+      const own = taskKeyLinks(facts).filter({ hasText: work.ledger.key });
       await expect(own).toHaveCount(1);
       await expect(own.getByRole("link")).toHaveText([projectPartOf(work.ledger.key)]);
       // The project part stands at full strength and the number is quieter.

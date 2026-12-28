@@ -25,6 +25,7 @@
   "commandCallToggleWords": "голос, говорить, телефон, разговор, положить трубку",
   "commandCancel": "Закрыть или вернуться",
   "commandCancelWords": "отменить, escape, esc, назад",
+  "commandCardsAdvancedWords": "подробности, модель, стоимость, файлы, риск",
   "commandCardsChoice1": "Нажать рекомендуемый вариант",
   "commandCardsChoice1Words": "карточка, кнопка, по умолчанию, первый",
   "commandCardsChoice2": "Нажать второй вариант",
