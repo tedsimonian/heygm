@@ -55,7 +55,7 @@ test("a saved story shows its recorded scenarios and opens their kept evidence",
   writeFileSync(transcript, JSON.stringify(readings, null, 2));
   // e2e-fixture: input -- a real committed app picture exercises the retained image viewer, not the persistence claim
   copyFileSync(
-    resolve("release-notes/pictures/action-reply-line-dark.webp"),
+    resolve("tests/fixtures/pictures/action-reply-line-dark.webp"),
     join(userDataDir, "earlier-view.webp"),
   );
   const media = crewmateCardPicturesDir(appPathsFor(userDataDir), id);

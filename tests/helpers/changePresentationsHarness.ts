@@ -37,7 +37,7 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
   mkdirSync(worktree);
   for (const theme of ["dark", "light"])
     copyFileSync(
-      resolve(`release-notes/pictures/action-reply-line-${theme}.webp`),
+      resolve(`tests/fixtures/pictures/action-reply-line-${theme}.webp`),
       join(worktree, `${theme}.webp`),
     );
   let db = openDatabase(join(root, "data"));

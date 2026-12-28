@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "remove-old-store-jobs",
+      "reason": "Repo rule: removes the original app's App Store pages and its GitHub jobs that never run here; nothing in the app changes."
+    }
+  ]
+}
