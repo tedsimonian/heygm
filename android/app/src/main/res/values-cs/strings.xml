@@ -1192,6 +1192,7 @@
         <item quantity="many">%1$s commitu není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</item>
         <item quantity="other">%1$s commitů není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě</item>
     </plurals>
+    <string name="cardCostClosedTask">Uzavřený úkol „%3$s“ a práce, která z něj vzešla, stály asi %2$s, což je víc než jejich limit %1$s.</string>
     <string name="cardCreditsKeepWaiting">Čekat dál</string>
     <string name="cardCrewRefusedHeld">Na tomto účtu se nespustí žádná nová práce pomocníků a práce pomocníků, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.</string>
     <string name="cardCrewRefusedKeep">Nechat zadržené</string>
@@ -2206,6 +2207,21 @@
     <string name="correctionOfferUntilMerges">Platí hned a zůstane uložený, dokud nebude úkol %1$s sloučen; pak ho aplikace vyřadí.</string>
     <string name="correctionOfferYourCorrection">Vaše oprava</string>
     <string name="crewAPart">Část</string>
+    <string name="crewAreaAsk">Požádat GM: %1$s</string>
+    <string name="crewAreaAskDraft">Začni s: %1$s:</string>
+    <string name="crewAreaEmpty">Zatím tu nikdo nepracuje. Pošlu pomocníka, až to vaše hra bude potřebovat.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s pomocník</item>
+        <item quantity="few">%2$s, %1$s pomocníci</item>
+        <item quantity="many">%2$s, %1$s pomocníka</item>
+        <item quantity="other">%2$s, %1$s pomocníků</item>
+    </plurals>
+    <string name="crewAreaResting">Teď tu nikdo nepracuje. Pomocníci odpočívají.</string>
+    <string name="crewComputerAway">Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.</string>
+    <string name="crewComputerAwayEmpty">Teď se k němu nedostanu. Nic na něm neběželo.</string>
+    <string name="crewComputerReady">Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.</string>
+    <string name="crewFamilyBuild">Vývoj</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
     <string name="crewLabelReview">Posouzení: %1$s</string>
     <string name="crewLabels">Popisky pomocníků</string>
@@ -2214,16 +2230,27 @@
     <string name="crewOrbitLabel">Pomocníci – pracuje: %2$s, bez práce: %1$s</string>
     <string name="crewOutOfReach">Mimo dosah</string>
     <string name="crewPartsCount">Dokončeno: %1$s, běží: %2$s, čeká: %3$s</string>
+    <string name="crewPlaceAnimation">Animace</string>
     <string name="crewPlaceArt">Grafika</string>
     <string name="crewPlaceCode">Kód</string>
+    <string name="crewPlaceDesign">Herní design</string>
     <string name="crewPlaceLevels">Úrovně</string>
+    <string name="crewPlaceRelease">Vydání</string>
     <string name="crewPlaceSound">Zvuk</string>
     <string name="crewPlaceStory">Příběh</string>
     <string name="crewPlaceTests">Testy</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">Předchozí počítače</string>
     <string name="crewPreviousProjects">Předchozí projekty</string>
     <string name="crewProgramsAndParts">Programy a jejich části</string>
     <string name="crewProjectGroups">Skupiny projektů</string>
+    <string name="crewResting">Odpočívají</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Zobrazit %1$s</item>
+        <item quantity="few">Zobrazit všechny (%1$s)</item>
+        <item quantity="many">Zobrazit všechny (%1$s)</item>
+        <item quantity="other">Zobrazit všechny (%1$s)</item>
+    </plurals>
     <string name="crewStateIdle">Nečinný</string>
     <string name="crewStateWorking">Pracuje</string>
     <string name="crewSummaryAnotherTask">jiný úkol</string>

@@ -1039,6 +1039,7 @@
     <plurals name="cardContributionUncredited">
         <item quantity="other">%1$s 个提交未计入任何人名下：其作者或提交者地址不属于任何人</item>
     </plurals>
+    <string name="cardCostClosedTask">已关闭的任务“%3$s”和由它产生的工作共花费约 %2$s，超过了 %1$s 的上限。</string>
     <string name="cardCreditsKeepWaiting">继续等待</string>
     <string name="cardCrewRefusedHeld">在你恢复之前，这个账户不会开始新的助手工作，已在其上的助手工作也会等待。暂停或移除账户仍在设置中进行。</string>
     <string name="cardCrewRefusedKeep">继续保留</string>
@@ -1954,6 +1955,18 @@
     <string name="correctionOfferUntilMerges">这条指示现在就生效，保留到 %1$s 合并为止，届时应用会将其停用。</string>
     <string name="correctionOfferYourCorrection">你的纠正</string>
     <string name="crewAPart">一个部分</string>
+    <string name="crewAreaAsk">请 GM 做%1$s</string>
+    <string name="crewAreaAskDraft">先做%1$s：</string>
+    <string name="crewAreaEmpty">这里还没有人工作。游戏需要时，我会派帮手来。</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="other">%2$s，%1$s 个帮手</item>
+    </plurals>
+    <string name="crewAreaResting">现在这里没有人在工作。助手们正在休息。</string>
+    <string name="crewComputerAway">我现在连不上它。它的帮手会等到它恢复。</string>
+    <string name="crewComputerAwayEmpty">我现在连不上它。那里没有正在运行的任务。</string>
+    <string name="crewComputerReady">它已开机并准备就绪。有任务时我会派给它。</string>
+    <string name="crewFamilyBuild">开发</string>
+    <string name="crewFamilyDesign">设计</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">审查：%1$s</string>
     <string name="crewLabels">助手标签</string>
@@ -1962,16 +1975,24 @@
     <string name="crewOrbitLabel">助手 - %2$s 个工作中，%1$s 个空闲</string>
     <string name="crewOutOfReach">无法联系</string>
     <string name="crewPartsCount">%1$s 个已完成，%2$s 个运行中，%3$s 个等待中</string>
+    <string name="crewPlaceAnimation">动画</string>
     <string name="crewPlaceArt">美术</string>
     <string name="crewPlaceCode">代码</string>
+    <string name="crewPlaceDesign">玩法设计</string>
     <string name="crewPlaceLevels">关卡</string>
+    <string name="crewPlaceRelease">发布</string>
     <string name="crewPlaceSound">声音</string>
     <string name="crewPlaceStory">剧情</string>
     <string name="crewPlaceTests">测试</string>
+    <string name="crewPlaceUi">界面</string>
     <string name="crewPreviousComputers">上一组电脑</string>
     <string name="crewPreviousProjects">上一组项目</string>
     <string name="crewProgramsAndParts">程序及其组成部分</string>
     <string name="crewProjectGroups">项目分组</string>
+    <string name="crewResting">休息中</string>
+    <plurals name="crewShowAll">
+        <item quantity="other">显示全部 %1$s 个</item>
+    </plurals>
     <string name="crewStateIdle">空闲</string>
     <string name="crewStateWorking">工作中</string>
     <string name="crewSummaryAnotherTask">另一个任务</string>

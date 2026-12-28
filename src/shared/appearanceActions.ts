@@ -78,7 +78,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ label: crewLabelsSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "What each helper's label in the helpers animation shows, when asked: short (the default) its task's short title, model names its model, key its task's key, and off shows none. Labels show only while one orbit holds the helpers, 12 or fewer.",
+    line: "What each helper's label in the helpers animation shows, when asked: short (the default) its task's short title, model names its model, key its task's key, and off shows none. A label shows while its helper is pointed at.",
     toRequest: (v, current) => [
       {
         ...(current as Appearance),

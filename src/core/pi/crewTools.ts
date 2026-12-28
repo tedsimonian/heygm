@@ -6,6 +6,7 @@ import type { PlacementRequirements } from "@shared/placement";
 import type { RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import { CLASSIFIABLE_KINDS, type WorkKind, type WorkShapeAsk } from "@shared/routingPolicy";
+import { WORK_AREA_IDS, WORK_AREA_RULE } from "@shared/workAreas";
 import { Type } from "typebox";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CiReadingFact } from "../orchestrator/ciFact";
@@ -445,6 +446,7 @@ const SHAPE_FIELD_RULES = {
   intelligence:
     "Low, medium or high; premium needs the user's premium ask. To the user a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
+  area: WORK_AREA_RULE,
   delivery_ask:
     "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
@@ -495,6 +497,7 @@ const SHAPE_FIELDS = {
   ongoing: "boolean",
   intelligence: "string",
   kind: "string",
+  area: "string",
   delivery_ask: "string",
   basis: "string",
   premium_ask: "boolean",
@@ -748,6 +751,7 @@ export function createCrewTools(delegate: CrewDelegate) {
             ongoing: Type.Optional(Type.Boolean()),
             intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
             kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
+            area: Type.Optional(stringEnum(WORK_AREA_IDS)),
             delivery_ask: Type.Optional(stringEnum(["direct-pr", "local-only"])),
             basis: Type.Optional(Type.String()),
             premium_ask: Type.Optional(Type.Boolean()),
@@ -1208,6 +1212,7 @@ function shapeAskFrom(params: {
   ongoing?: boolean;
   intelligence?: WorkShapeAsk["intelligence"];
   kind?: Exclude<WorkKind, "review">;
+  area?: string;
   basis?: string;
   premium_ask?: boolean;
   override_model_id?: string;
@@ -1240,6 +1245,7 @@ function shapeAskFrom(params: {
     ...(params.ongoing !== undefined ? { ongoing: params.ongoing } : {}),
     ...(params.intelligence ? { intelligence: params.intelligence } : {}),
     ...(params.kind ? { kind: params.kind } : {}),
+    ...(params.area ? { area: params.area } : {}),
     ...(basis ? { basis } : {}),
     ...(params.premium_ask ? { premium_ask: true as const } : {}),
     ...(override ? { override_model_id: override } : {}),

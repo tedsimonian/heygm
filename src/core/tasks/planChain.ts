@@ -717,6 +717,7 @@ export function startPlan(
               basis: planId,
               // A part saved before kinds were asked for builds.
               kind: part.kind ?? "implement",
+              ...(part.area ? { area: part.area } : {}),
               ...(merged.length ? { needs_merge: merged } : {}),
               ...(part.moment === "tag" ? sideEffectTagShape(part) : {}),
             },

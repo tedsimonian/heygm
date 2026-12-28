@@ -1,14 +1,40 @@
-import { boundCamera, type Camera, type CameraFrame, roomCenter, zoomCamera } from "./sceneCamera";
+import { prefersReducedMotion } from "../reducedMotion";
+import {
+  atRest,
+  boundCamera,
+  type Camera,
+  type CameraFrame,
+  type Point,
+  roomCenter,
+  zoomCamera,
+} from "./sceneCamera";
 
 type CameraInput = {
   stage: (target: EventTarget | null) => target is Element;
+  /** Whether a key pressed here is the view's. */
+  keyed: (target: EventTarget | null) => boolean;
   frame: () => CameraFrame | null;
   current: (frame: CameraFrame) => Camera;
   change: (camera: Camera | null) => void;
   invalidate: () => void;
 };
 
-export function followSceneCamera(input: CameraInput): () => void {
+/** What moves the view besides the pointer: its buttons, and keys pressed on them. */
+export type SceneCamera = {
+  pan: (x: number, y: number) => void;
+  /** One step in, or out. */
+  zoom: (way: 1 | -1) => void;
+  reset: () => void;
+};
+
+/** A step of the wheel, a key or a button glides there over about this many ms. */
+const GLIDE_MS = 180;
+/** What one press of a key or a button zooms, and a double click. */
+const STEP = 1.4;
+/** A wheel's step is at least this many px; a trackpad's pinch comes in smaller ones. */
+const NOTCH = 40;
+
+export function followSceneCamera(input: CameraInput): SceneCamera & { stop: () => void } {
   const scope = new AbortController();
   const { signal } = scope;
   let press: { id: number; x: number; y: number; moved: boolean } | null = null;
@@ -20,16 +46,76 @@ export function followSceneCamera(input: CameraInput): () => void {
     const current = input.current(frame);
     const next = action(frame, current);
     if (next.x === current.x && next.y === current.y && next.scale === current.scale) return false;
-    input.change(next);
+    input.change(atRest(frame, next) ? null : next);
     return true;
   };
-  const pan = (x: number, y: number) =>
-    update((frame, camera) => boundCamera(frame, { ...camera, x: camera.x + x, y: camera.y + y }));
-  const zoom = (factor: number, at?: { x: number; y: number }) =>
+  // The view on its way: the scale it goes to, and the point that holds still.
+  let glide: { scale: number; at: Point; home: boolean; raf: number; last: number } | null = null;
+  const halt = () => {
+    if (glide) cancelAnimationFrame(glide.raf);
+    glide = null;
+  };
+  const tick = (now: number) => {
+    if (!glide) return;
+    const { scale, at, home, last } = glide;
+    glide.last = now;
+    // The same way in the same time at any frame rate. A frame's own time can be
+    // older than the press that started the glide, which must not send it backwards.
+    const passed = Math.max(0, Math.min(64, now - last));
+    const part = 1 - Math.exp((-4 * passed) / GLIDE_MS);
+    let there = false;
+    update((frame, camera) => {
+      const next = camera.scale * (scale / camera.scale) ** part;
+      there = Math.abs(next / scale - 1) < 0.004;
+      if (!home) return zoomCamera(frame, camera, there ? scale : next, at);
+      const { rest } = frame;
+      there &&= Math.hypot(camera.x - rest.x, camera.y - rest.y) < 1;
+      return there
+        ? rest
+        : {
+            scale: next,
+            x: camera.x + (rest.x - camera.x) * part,
+            y: camera.y + (rest.y - camera.y) * part,
+          };
+    });
+    if (there) halt();
+    else glide.raf = requestAnimationFrame(tick);
+  };
+  const glideTo = (scale: number, at: Point, home = false) => {
+    halt();
+    glide = { scale, at, home, raf: requestAnimationFrame(tick), last: performance.now() };
+  };
+  const pan = (x: number, y: number) => {
+    halt();
+    return update((frame, camera) =>
+      boundCamera(frame, { ...camera, x: camera.x + x, y: camera.y + y }),
+    );
+  };
+  const zoom = (factor: number, at?: Point) => {
+    halt();
     update((frame, camera) =>
       zoomCamera(frame, camera, camera.scale * factor, at ?? roomCenter(frame.room)),
     );
-  const reset = () => input.change(null);
+  };
+  /** A whole step: steps that come while the view still glides add up. */
+  const zoomStep = (factor: number, at?: Point) => {
+    const frame = input.frame();
+    if (!frame) return;
+    if (prefersReducedMotion()) {
+      zoom(factor, at);
+      return;
+    }
+    const from = glide && !glide.home ? glide.scale : input.current(frame).scale;
+    const scale = Math.max(frame.rest.scale, Math.min(frame.closest, from * factor));
+    glideTo(scale, at ?? roomCenter(frame.room));
+  };
+  const reset = () => {
+    const frame = input.frame();
+    if (!frame || prefersReducedMotion()) {
+      halt();
+      input.change(null);
+    } else glideTo(frame.rest.scale, frame.rest, true);
+  };
   const end = () => {
     press = null;
     delete root.dataset.crewDragging;
@@ -44,17 +130,14 @@ export function followSceneCamera(input: CameraInput): () => void {
           : e.deltaMode === WheelEvent.DOM_DELTA_PAGE
             ? window.innerHeight
             : 1;
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        zoom(Math.exp(-e.deltaY * pixels * (e.ctrlKey ? 0.01 : 0.002)), {
-          x: e.clientX,
-          y: e.clientY,
-        });
-      } else {
-        const side = e.shiftKey && e.deltaX === 0;
-        if (pan(-pixels * (side ? e.deltaY : e.deltaX), side ? 0 : -pixels * e.deltaY))
-          e.preventDefault();
-      }
+      const at = { x: e.clientX, y: e.clientY };
+      const down = e.deltaY * pixels;
+      e.preventDefault();
+      if (e.shiftKey && e.deltaX === 0) pan(-down, 0);
+      else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pan(-e.deltaX * pixels, 0);
+      else if (Math.abs(down) >= NOTCH) zoomStep(Math.exp(-down * 0.0025), at);
+      // A pinch arrives as small steps with Ctrl held, and follows the fingers.
+      else zoom(Math.exp(-down * (e.ctrlKey ? 0.01 : 0.0025)), at);
     },
     { signal, passive: false, capture: true },
   );
@@ -65,6 +148,7 @@ export function followSceneCamera(input: CameraInput): () => void {
       dragged = false;
       if (input.stage(e.target))
         press = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      if (press) halt();
     },
     { signal, capture: true },
   );
@@ -102,14 +186,14 @@ export function followSceneCamera(input: CameraInput): () => void {
   window.addEventListener(
     "dblclick",
     (e) => {
-      if (input.stage(e.target)) reset();
+      if (input.stage(e.target)) zoomStep(STEP, { x: e.clientX, y: e.clientY });
     },
     { signal, capture: true },
   );
   window.addEventListener(
     "keydown",
     (e) => {
-      if (!root.hasAttribute("data-crew-browsing") || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (!input.keyed(e.target) || e.ctrlKey || e.altKey || e.metaKey) return;
       switch (e.key) {
         case "ArrowLeft":
           pan(44, 0);
@@ -125,10 +209,10 @@ export function followSceneCamera(input: CameraInput): () => void {
           break;
         case "+":
         case "=":
-          zoom(1.25);
+          zoomStep(STEP);
           break;
         case "-":
-          zoom(0.8);
+          zoomStep(1 / STEP);
           break;
         case "0":
           reset();
@@ -147,9 +231,15 @@ export function followSceneCamera(input: CameraInput): () => void {
   document.addEventListener("pointerleave", () => delete root.dataset.crewDragging, { signal });
   const invalidate = () => input.invalidate();
   window.addEventListener("resize", invalidate, { signal });
-  return () => {
-    end();
-    scope.abort();
+  return {
+    pan,
+    zoom: (way) => zoomStep(STEP ** way),
+    reset,
+    stop: () => {
+      halt();
+      end();
+      scope.abort();
+    },
   };
 }
 
@@ -180,7 +270,7 @@ export function followSceneBrowsing(input: {
       const targets = [
         ...(input
           .wrap()
-          ?.querySelectorAll<HTMLElement>("[data-crew-model-name], [data-crew-mark]") ?? []),
+          ?.querySelectorAll<HTMLElement>("[data-crew-model-name], [data-crew-place]") ?? []),
       ].filter((target) => target.tabIndex >= 0 && target.getClientRects().length > 0);
       const index = targets.indexOf(document.activeElement as HTMLElement);
       const next =

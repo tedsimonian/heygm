@@ -127,7 +127,10 @@ test("crew labels default to short titles, change at once and survive restart in
     const keyOf = (id: string) => board.tasks.find((row) => row.id === id)?.key ?? "";
     await expect(crewModelName(page, "label-crew-0")).toHaveText(keyOf("label-crew-0"));
     await expect(crewModelName(page, "label-crew-1")).toHaveText(keyOf("label-crew-1"));
-    const fonts = await crewModelName(page, "label-crew-0").evaluate((element) => {
+    await focusOn(crewModelName(page, "label-crew-0"));
+    const shown = page.locator("[data-crew-job]");
+    await expect(shown).toHaveText(keyOf("label-crew-0"));
+    const fonts = await shown.evaluate((element) => {
       const mono = document.createElement("span");
       mono.style.fontFamily = "var(--font-mono)";
       document.body.append(mono);

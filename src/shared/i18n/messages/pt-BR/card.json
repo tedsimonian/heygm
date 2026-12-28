@@ -339,6 +339,7 @@
     "many": "{count} commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa",
     "other": "{count} commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa"
   },
+  "cardCostClosedTask": "A tarefa fechada “{task}” e o trabalho que veio dela gastaram cerca de {spent}, acima do limite de {limit}.",
   "cardCreditsKeepWaiting": "Continuar esperando",
   "cardCrewRefusedHeld": "Nenhum trabalho novo dos ajudantes começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.",
   "cardCrewRefusedKeep": "Manter retida",

@@ -119,7 +119,9 @@ test.beforeEach(async () => {
   const { page } = launched;
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await waitForFirstmateIdle(page);
-  expect((await page.evaluate(() => window.heygm.tasks.board())).tasks).toEqual([]);
+  // The lists this suite opened are filed as done, and are nobody's work.
+  const { tasks } = await page.evaluate(() => window.heygm.tasks.board());
+  expect(tasks.filter((task) => task.kind !== "operation")).toEqual([]);
   await expect.poll(() => crewOnTable(page)).toBe(0);
   await evidence(page, "fresh", false);
 });

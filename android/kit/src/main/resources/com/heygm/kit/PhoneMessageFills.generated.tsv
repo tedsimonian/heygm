@@ -933,6 +933,7 @@ cardConsentUsesEvents	count,integration,names	count
 cardConsentUsesLine	integration,names	
 cardConsentUsesWhy	why	
 cardContributionUncredited	count	count
+cardCostClosedTask	limit,spent,task	
 cardCreditsKeepWaiting		
 cardCrewRefusedHeld		
 cardCrewRefusedKeep		
@@ -1782,6 +1783,16 @@ correctionOfferUntilDone	task,title
 correctionOfferUntilMerges	task	
 correctionOfferYourCorrection		
 crewAPart		
+crewAreaAsk	place	
+crewAreaAskDraft	place	
+crewAreaEmpty		
+crewAreaHelpers	count,place	count
+crewAreaResting		
+crewComputerAway		
+crewComputerAwayEmpty		
+crewComputerReady		
+crewFamilyBuild		
+crewFamilyDesign		
 crewFirstmateLabel	state	
 crewLabelReview	name	
 crewLabels		
@@ -1790,16 +1801,22 @@ crewNextProjects
 crewOrbitLabel	idle,working	
 crewOutOfReach		
 crewPartsCount	finished,running,waiting	
+crewPlaceAnimation		
 crewPlaceArt		
 crewPlaceCode		
+crewPlaceDesign		
 crewPlaceLevels		
+crewPlaceRelease		
 crewPlaceSound		
 crewPlaceStory		
 crewPlaceTests		
+crewPlaceUi		
 crewPreviousComputers		
 crewPreviousProjects		
 crewProgramsAndParts		
 crewProjectGroups		
+crewResting		
+crewShowAll	count	count
 crewStateIdle		
 crewStateWorking		
 crewSummaryAnotherTask		

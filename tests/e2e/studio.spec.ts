@@ -58,6 +58,14 @@ test("the studio shows one question, then the facts, and each opens what it says
       await expect(facts(page)).toBeVisible();
     });
 
+    await test.step("a helper that needs you opens what it asks", async () => {
+      await page.locator('[data-crew-place="code"]').click();
+      await page.locator('[data-crew-closer-mate="studio-rain"]').click();
+      await expect(page.locator("[data-response-card]").getByText(STUDIO.problem)).toBeVisible();
+      await button(page, "Put aside").click();
+      await expect(facts(page)).toBeVisible();
+    });
+
     await test.step("finished lists the news; Escape closes it and gives the place back", async () => {
       const chip = button(page, "2 finished");
       await pressKey(chip, "Enter");
@@ -92,6 +100,7 @@ test("the studio shows one question, then the facts, and each opens what it says
       await button(page, "2 working").click();
       const tray = page.getByRole("dialog", { name: "Working" });
       for (const title of STUDIO.working) await expect(tray.getByText(title)).toBeVisible();
+      for (const name of ["Art guy", "Story guy"]) await expect(tray.getByText(name)).toBeVisible();
       await button(page, "See all work").click();
       await expect(page.getByRole("heading", { name: "All work" })).toBeVisible();
     });
@@ -100,6 +109,8 @@ test("the studio shows one question, then the facts, and each opens what it says
       const section = (name: string) => page.locator(`[data-work-section="${name}"]`);
       for (const title of STUDIO.working) await expect(section("working")).toContainText(title);
       await expect(section("waiting")).toContainText(STUDIO.waiting);
+      await expect(section("working")).toContainText("Art guy");
+      await expect(section("waiting")).toContainText("Helper");
       await expect(section("later")).toContainText(STUDIO.later);
       const row = section("later").getByRole("button").first();
       await row.click();

@@ -13,6 +13,7 @@ const mate = (id: string, status: "working" | "idle", over: Partial<StateWordCre
   id,
   status,
   phase: "landed" as const,
+  asks: false,
   ...over,
 });
 
@@ -45,6 +46,14 @@ describe("a state word", () => {
   it("does not teach an idle word from unknown last-known remote activity", () => {
     const result = run(NO_STATE_WORD, 0, 8000, () => ({
       crew: [mate("remote", "idle", { activityUnknown: true })],
+    }));
+    expect(result.view).toBeNull();
+    expect(result.taught).toEqual([]);
+  });
+
+  it("does not call a crewmate idle that asks the person something", () => {
+    const result = run(NO_STATE_WORD, 0, 8000, () => ({
+      crew: [mate("a", "idle", { asks: true })],
     }));
     expect(result.view).toBeNull();
     expect(result.taught).toEqual([]);

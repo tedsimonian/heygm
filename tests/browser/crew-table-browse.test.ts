@@ -3,14 +3,16 @@ import { commands, userEvent } from "vitest/browser";
 import { openCrewOnComputers } from "./crewWindow";
 
 /**
- * docs/crew-stage.md: "Every crew glyph on the page remains
- * keyboard-inspectable". The camera can leave a crewmate outside the room the
- * panels, the top bar and the message box leave, so Tab to one while browsing
- * the crew moves the scene until it stands inside.
+ * docs/crew-stage.md: every place on the board is reached by keyboard. The
+ * camera can leave a computer outside the room the panels, the top bar and
+ * the message box leave, so Tab to one while browsing the crew moves the
+ * scene until it stands inside.
  */
 
 const target = (id: string) => {
-  const button = document.querySelector<HTMLElement>(`[data-crew-model-name="${id}"]`);
+  const button = document
+    .querySelector(`[data-computer-cluster="${id}"]`)
+    ?.closest<HTMLElement>("[data-crew-place]");
   if (!button) throw new Error(`The stage has no button for ${id}`);
   return button;
 };
@@ -24,7 +26,7 @@ function room() {
   return { left: edge("left"), right: innerWidth - edge("right") };
 }
 
-/** How far a crewmate's button stands to the side of the room, px; 0 when it is whole inside. */
+/** How far a computer's button stands to the side of the room, px; 0 when it is whole inside. */
 function outside(id: string): number {
   const box = target(id).getBoundingClientRect();
   const { left, right } = room();
@@ -33,7 +35,7 @@ function outside(id: string): number {
 
 const COMPUTERS = ["computer-1", "computer-2", "computer-3", "computer-4", "computer-5"];
 
-test("Tab to a crewmate the camera left outside the room brings it into the room", async () => {
+test("Tab to a computer the camera left outside the room brings it into the room", async () => {
   await commands.emulateReducedMotion("reduce");
   await openCrewOnComputers(COMPUTERS.length, COMPUTERS);
   await expect
@@ -44,13 +46,13 @@ test("Tab to a crewmate the camera left outside the room brings it into the room
   const farthest = COMPUTERS.reduce((far, id) => (right(id) > right(far) ? id : far));
   window.dispatchEvent(new Event("inf:browse-crew"));
   expect(document.documentElement.hasAttribute("data-crew-browsing")).toBe(true);
-  // At full size five computers' mats are wider than the smallest window's
-  // room, so moved aside as far as it goes the scene leaves the last one out.
+  // Close up the board is wider than the smallest window's room, so moved
+  // aside as far as it goes the scene leaves the last computer out.
   for (let press = 0; press < 8; press++) await userEvent.keyboard("=");
   for (let press = 0; press < 8; press++) await userEvent.keyboard("{ArrowRight}");
   await expect.poll(() => outside(farthest)).toBeGreaterThan(10);
 
-  for (let press = 0; press < COMPUTERS.length; press++) {
+  for (let press = 0; press < 40; press++) {
     if (document.activeElement === target(farthest)) break;
     await userEvent.keyboard("{Tab}");
   }

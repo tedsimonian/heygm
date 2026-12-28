@@ -24,7 +24,7 @@ export function clusterFixture(
   facts?: (
     computer: number,
     index: number,
-  ) => Partial<Pick<TaskSeed, "title" | "model" | "outcome">>,
+  ) => Partial<Pick<TaskSeed, "title" | "model" | "outcome" | "shape">>,
 ) {
   const dir = scratchDir("fm-cluster-capture-");
   const pairing = new DevicePairing({ dir: join(dir, "devices"), ownUid: 501 });

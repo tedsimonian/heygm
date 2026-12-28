@@ -1,4 +1,5 @@
 import * as m from "./i18n/messages.generated";
+import type { WorkArea } from "./workAreas";
 
 /**
  * What each helper is called: its kind of work and "guy", the one name for
@@ -17,7 +18,7 @@ const HELPER_NAMES = {
   code: m.helperNameCode,
   tests: m.helperNameTests,
   release: m.helperNameRelease,
-} as const;
+} as const satisfies Record<WorkArea, () => string>;
 export type HelperKind = keyof typeof HELPER_NAMES;
 export const HELPER_KINDS = Object.keys(HELPER_NAMES) as HelperKind[];
 

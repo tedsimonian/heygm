@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef, useState } from "react";
+import { CLOSEST } from "../crew/crewCanvas";
 import {
   takeCharacterEmote,
   takeCharacterMove,
@@ -13,7 +14,6 @@ import { prefersReducedMotion } from "../reducedMotion";
 import { onCharacterRequest } from "../requests";
 import { stageClock, stageNow } from "../stageClock";
 import { picture, ready, usePictures } from "./art";
-import { see } from "./camera";
 import "./cartridge.css";
 import { drawConsole, MAX_STARS } from "./figures";
 import type { GmFace } from "./pixels";
@@ -23,9 +23,8 @@ import { type CartridgeTable, CONSOLE_SEEN } from "./table";
 // The GM on the home stage: a handheld console whose screen is its face. The
 // machine (../machine.ts) decides what it shows. The console itself moves only when a cartridge leaves it or comes back.
 
-const unit = see(CONSOLE.x, CONSOLE.y, 0.12 + 1.25 * 0.74).unit;
-const WIDTH = Math.round(4.8 * 0.74 * unit);
-const HEIGHT = Math.round(3 * 0.74 * unit);
+const WIDTH = Math.round(4.8 * CONSOLE.size * CONSOLE_SEEN.unit);
+const HEIGHT = Math.round(3 * CONSOLE.size * CONSOLE_SEEN.unit);
 const PRESS_MS = 260;
 
 export type CartridgeGmProps = {
@@ -44,6 +43,8 @@ export type CartridgeGmProps = {
   hidden: boolean;
   /** Monotonic counter; each increment is a submitted turn. */
   submitSignal: number;
+  /** Whether the view stands closer than full size. */
+  near: boolean;
 };
 
 export function faceOf(snap: Pick<MachineSnapshot, "state" | "folding">, asked: boolean): GmFace {
@@ -82,6 +83,7 @@ export function CartridgeGm({
   folding,
   hidden,
   submitSignal,
+  near,
 }: CartridgeGmProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const inputs = useRef({ listening, busy, folding, hidden, asked });
@@ -140,9 +142,10 @@ export function CartridgeGm({
         press: press < 1 ? Math.sin(press * Math.PI) * 4 : 0,
         stars: Math.min(MAX_STARS, table.stars),
         still,
+        near,
       });
     },
-    `${listening}:${busy}:${folding}:${asked}:${pictures}:${ratio}`,
+    `${near}:${listening}:${busy}:${folding}:${asked}:${pictures}:${ratio}`,
     { followsCards: true },
   );
 
@@ -185,7 +188,6 @@ export function CartridgeGm({
         top: -HEIGHT / 2,
         width: WIDTH,
         height: HEIGHT,
-        translate: alone ? "0px 0px" : `${CONSOLE_SEEN.x}px ${CONSOLE_SEEN.y}px`,
       }}
     />
   );
@@ -194,9 +196,11 @@ export function CartridgeGm({
 function draw(
   canvas: HTMLCanvasElement,
   face: GmFace,
-  on: { t: number; look: number; press: number; stars: number; still: boolean },
+  on: { t: number; look: number; press: number; stars: number; still: boolean; near: boolean },
 ): void {
-  const ratio = window.devicePixelRatio || 1;
+  const own = window.devicePixelRatio || 1;
+  // Seen closer than full size, the console is drawn finer (../crew/crewCanvas.ts).
+  const ratio = on.near ? Math.max(CLOSEST, own) : own;
   const width = Math.round(WIDTH * ratio);
   const height = Math.round(HEIGHT * ratio);
   if (canvas.width !== width || canvas.height !== height) {
