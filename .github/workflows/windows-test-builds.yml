@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - { name: "70", ref: 01488bff531bbd8824b82b78dc51ac0584b08b6e }
+          - { name: "60", ref: c2f64882cbc8953ff3eb9bb32324abbc81734608 }
     defaults:
       run:
         shell: bash
@@ -66,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: ["70"]
+        name: ["60"]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
