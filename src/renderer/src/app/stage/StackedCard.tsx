@@ -76,7 +76,7 @@ import { playCardSound, stopCardSound, useCardSound } from "../../cards/playingS
 import { QuestionPagesFoot, QuestionPagesHead } from "../../cards/QuestionPages";
 import { QuestionStepper } from "../../cards/QuestionStepper";
 import { QUESTION_EVENT } from "../../cards/questionEvent";
-import { goToPage, pageAt, stepPage, usePage } from "../../cards/questionPages";
+import { goToPage, pageAt, stepPage, usePage } from "../../cards/questionPaging";
 import { noteAsking, sendFromQuestion } from "../../cards/questionSend";
 import { ReviewModelSplit } from "../../cards/ReviewModelSplit";
 import { revisedLine } from "../../cards/revisedLine";

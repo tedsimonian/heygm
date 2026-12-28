@@ -19,7 +19,7 @@ import {
   openField,
   stepPage,
   usePage,
-} from "./questionPages";
+} from "./questionPaging";
 import "../game/gamePath.css";
 import "./questionPages.css";
 
