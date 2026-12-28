@@ -14,7 +14,8 @@ export type QuestStep = {
 /**
  * What a person follows a job by: what the helper said and showed, and what
  * was asked and answered. The app's own steps, such as which computer took
- * the job, stand in Advanced information.
+ * the job or which button a card was closed with, stand in Advanced
+ * information.
  */
 const TOLD: ReadonlySet<TaskEventKind> = new Set([
   "ask",
@@ -22,8 +23,6 @@ const TOLD: ReadonlySet<TaskEventKind> = new Set([
   "progress",
   "report",
   "failed",
-  "card_raised",
-  "card_resolved",
   "landed",
   "merged",
   "note",
@@ -34,8 +33,6 @@ const TOLD: ReadonlySet<TaskEventKind> = new Set([
 ]);
 /** These stand in the app's own words, and still tell the person something. */
 const APP_TELLS: ReadonlySet<TaskEventKind> = new Set([
-  "card_raised",
-  "card_resolved",
   "landed",
   "merged",
   "failed",

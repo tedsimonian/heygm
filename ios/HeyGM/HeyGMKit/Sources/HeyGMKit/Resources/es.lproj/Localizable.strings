@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "Hay jugadores que no pueden oír, leer letras pequeñas o pulsar rápido. Cada una de estas cosas deja que más gente disfrute de tu juego.";
 "gameConsoleNote" = "Un fabricante de consolas, como Nintendo, Sony o Microsoft, tiene que aceptarte primero. Haz antes la versión de ordenador, así puedes jugar y probar mientras esperas.";
 "gameContinue" = "Continuar";
+"gameCostChange" = "Cambiar esta cantidad";
+"gameCostFirst" = "En nuestras pruebas, una primera versión pequeña usó entre %2$@ y %1$@, más o menos. Un juego más grande usa más.";
+"gameCostLimit" = "Me detengo y te pregunto al llegar a unos %1$@.";
+"gameCostNoLimit" = "El límite de costo está desactivado, así que no me detengo a preguntar.";
+"gameCostUses" = "Esto usa la cuenta de IA que conectaste.";
 "gameDecisionBecause" = "Por qué: %1$@";
 "gameDecisionCancel" = "Cancelar";
 "gameDecisionChange" = "Cambiar";
@@ -3691,12 +3696,14 @@
 "integrationsXSetupTitle" = "Conectar X con una app propia";
 "integrationsXSetupTraining" = "X prohíbe entrenar un modelo fundacional con sus publicaciones. Con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.";
 "integrationsXSetupWhichApp" = "App de X";
+"jobAdded" = "Añadido al juego";
 "jobSeePage" = "Ver la página web";
 "jobStepEmpty" = "Aún no hay nada aquí.";
 "jobStepLook" = "Tú lo miras";
 "jobStepNow" = "ahora";
 "jobStepStart" = "Empezar";
 "jobStepWork" = "Hacerlo";
+"jobStepWorking" = "Se está trabajando en ello. Las novedades aparecen aquí.";
 "jobTell" = "Dile algo al ayudante";
 "jobTellNamed" = "Decir algo: %1$@";
 "keptChecks" = "Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su ayudante te vuelve a preguntar, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, la fusión se hace cuando se superen sus comprobaciones.";

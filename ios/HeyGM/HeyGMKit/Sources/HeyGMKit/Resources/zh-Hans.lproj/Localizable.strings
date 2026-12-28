@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "有些玩家听不见、看不清小字，或者按不快。下面每一项都能让更多人喜欢你的游戏。";
 "gameConsoleNote" = "任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。";
 "gameContinue" = "继续";
+"gameCostChange" = "更改这个金额";
+"gameCostFirst" = "在我们的测试中，一个小的初版大约用了 %2$@ 到 %1$@。更大的游戏会用得更多。";
+"gameCostLimit" = "花到大约 %1$@ 时，我会停下来问你。";
+"gameCostNoLimit" = "花费上限已关闭，所以我不会停下来问你。";
+"gameCostUses" = "这会使用你连接的 AI 账号。";
 "gameDecisionBecause" = "原因：%1$@";
 "gameDecisionCancel" = "取消";
 "gameDecisionChange" = "修改";
@@ -3691,12 +3696,14 @@
 "integrationsXSetupTitle" = "通过你自己的应用连接 X";
 "integrationsXSetupTraining" = "X 禁止用其帖子训练基础模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。";
 "integrationsXSetupWhichApp" = "X 应用";
+"jobAdded" = "已加入游戏";
 "jobSeePage" = "查看网页";
 "jobStepEmpty" = "这里还没有内容。";
 "jobStepLook" = "你来看看";
 "jobStepNow" = "现在";
 "jobStepStart" = "开始";
 "jobStepWork" = "制作";
+"jobStepWorking" = "正在制作。新消息会显示在这里。";
 "jobTell" = "告诉助手一些事";
 "jobTellNamed" = "告诉%1$@一些事";
 "keptChecks" = "你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的助手会再问你一次；如果没有改变，检查通过后就会合并。";

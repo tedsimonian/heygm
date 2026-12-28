@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "Some players cannot hear, read small words or press fast. Each of these lets more people enjoy your game.";
 "gameConsoleNote" = "A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.";
 "gameContinue" = "Continue";
+"gameCostChange" = "Change this amount";
+"gameCostFirst" = "In our tests, a small first version used about %2$@ to %1$@. A bigger game uses more.";
+"gameCostLimit" = "I stop and ask you at about %1$@.";
+"gameCostNoLimit" = "The cost limit is off, so I do not stop to ask.";
+"gameCostUses" = "This uses the AI account you connected.";
 "gameDecisionBecause" = "Why: %1$@";
 "gameDecisionCancel" = "Cancel";
 "gameDecisionChange" = "Change";
@@ -3691,12 +3696,14 @@
 "integrationsXSetupTitle" = "Connect X through an app of your own";
 "integrationsXSetupTraining" = "X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider's own terms.";
 "integrationsXSetupWhichApp" = "X app";
+"jobAdded" = "Added to the game";
 "jobSeePage" = "See the web page";
 "jobStepEmpty" = "Nothing here yet.";
 "jobStepLook" = "You look at it";
 "jobStepNow" = "now";
 "jobStepStart" = "Get started";
 "jobStepWork" = "Make it";
+"jobStepWorking" = "Working on it. News shows up here.";
 "jobTell" = "Tell the helper something";
 "jobTellNamed" = "Tell the %1$@ something";
 "keptChecks" = "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its helper asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.";

@@ -3306,6 +3306,11 @@
     <string name="gameComfortWhy">Some players cannot hear, read small words or press fast. Each of these lets more people enjoy your game.</string>
     <string name="gameConsoleNote">A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.</string>
     <string name="gameContinue">Continue</string>
+    <string name="gameCostChange">Change this amount</string>
+    <string name="gameCostFirst">In our tests, a small first version used about %2$s to %1$s. A bigger game uses more.</string>
+    <string name="gameCostLimit">I stop and ask you at about %1$s.</string>
+    <string name="gameCostNoLimit">The cost limit is off, so I do not stop to ask.</string>
+    <string name="gameCostUses">This uses the AI account you connected.</string>
     <string name="gameDecisionBecause">Why: %1$s</string>
     <string name="gameDecisionCancel">Cancel</string>
     <string name="gameDecisionChange">Change</string>
@@ -4150,12 +4155,14 @@
     <string name="integrationsXSetupTitle">Connect X through an app of your own</string>
     <string name="integrationsXSetupTraining">X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider\'s own terms.</string>
     <string name="integrationsXSetupWhichApp">X app</string>
+    <string name="jobAdded">Added to the game</string>
     <string name="jobSeePage">See the web page</string>
     <string name="jobStepEmpty">Nothing here yet.</string>
     <string name="jobStepLook">You look at it</string>
     <string name="jobStepNow">now</string>
     <string name="jobStepStart">Get started</string>
     <string name="jobStepWork">Make it</string>
+    <string name="jobStepWorking">Working on it. News shows up here.</string>
     <string name="jobTell">Tell the helper something</string>
     <string name="jobTellNamed">Tell the %1$s something</string>
     <string name="keptChecks">Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its helper asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.</string>

@@ -3526,6 +3526,11 @@
     <string name="gameComfortWhy">Niektórzy gracze nie słyszą, nie przeczytają małych liter albo nie nacisną szybko. Każda z tych rzeczy pozwala większej liczbie osób cieszyć się twoją grą.</string>
     <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
+    <string name="gameCostChange">Zmień tę kwotę</string>
+    <string name="gameCostFirst">W naszych testach mała pierwsza wersja zużyła około %2$s do %1$s. Większa gra zużywa więcej.</string>
+    <string name="gameCostLimit">Przy około %1$s zatrzymam się i zapytam cię.</string>
+    <string name="gameCostNoLimit">Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.</string>
+    <string name="gameCostUses">To korzysta z podłączonego przez ciebie konta AI.</string>
     <string name="gameDecisionBecause">Dlaczego: %1$s</string>
     <string name="gameDecisionCancel">Anuluj</string>
     <string name="gameDecisionChange">Zmień</string>
@@ -4378,12 +4383,14 @@
     <string name="integrationsXSetupTitle">Połącz X przez własną aplikację</string>
     <string name="integrationsXSetupTraining">X zabrania trenowania modelu bazowego na swoich postach. Na czym trenuje Twój dostawca AI, decydują jego własne warunki.</string>
     <string name="integrationsXSetupWhichApp">Aplikacja X</string>
+    <string name="jobAdded">Dodano do gry</string>
     <string name="jobSeePage">Zobacz stronę</string>
     <string name="jobStepEmpty">Jeszcze nic tu nie ma.</string>
     <string name="jobStepLook">Ty to oglądasz</string>
     <string name="jobStepNow">teraz</string>
     <string name="jobStepStart">Start</string>
     <string name="jobStepWork">Praca</string>
+    <string name="jobStepWorking">Praca trwa. Nowości pojawią się tutaj.</string>
     <string name="jobTell">Powiedz coś pomocnikowi</string>
     <string name="jobTellNamed">Powiedz coś: %1$s</string>
     <string name="keptChecks">Twoje scalenie czeka: nie wszystkie kontrole są zaliczone. Twoje zatwierdzenie jest zachowane. Jeśli poprawka zmieni pracę, pomocnik zapyta cię ponownie, chyba że zadanie scala samodzielnie lub obejmuje je jedna z twoich stałych wytycznych; w przeciwnym razie scalenie zostanie wykonane, gdy kontrole będą zaliczone.</string>

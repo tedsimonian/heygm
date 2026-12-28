@@ -1,10 +1,12 @@
 {
+  "jobAdded": "Adicionado ao jogo",
   "jobSeePage": "Ver a página",
   "jobStepEmpty": "Nada aqui ainda.",
   "jobStepLook": "Você dá uma olhada",
   "jobStepNow": "agora",
   "jobStepStart": "Começar",
   "jobStepWork": "Fazer",
+  "jobStepWorking": "Trabalhando nisso. As novidades aparecem aqui.",
   "jobTell": "Diga algo ao ajudante",
   "jobTellNamed": "Dizer algo: {helper}"
 }

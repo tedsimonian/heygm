@@ -3746,6 +3746,11 @@
     <string name="gameComfortWhy">بعض اللاعبين لا يسمعون، أو لا يقرؤون الكلام الصغير، أو لا يضغطون بسرعة. كل خيار من هذه يتيح لمزيد من الناس الاستمتاع بلعبتك.</string>
     <string name="gameConsoleNote">يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.</string>
     <string name="gameContinue">متابعة</string>
+    <string name="gameCostChange">تغيير هذا المبلغ</string>
+    <string name="gameCostFirst">في اختباراتنا، استهلكت نسخة أولى صغيرة نحو %2$s إلى %1$s. واللعبة الأكبر تستهلك أكثر.</string>
+    <string name="gameCostLimit">أتوقف وأسألك عند نحو %1$s.</string>
+    <string name="gameCostNoLimit">حد التكلفة متوقف، لذلك لن أتوقف لأسألك.</string>
+    <string name="gameCostUses">يستخدم هذا حساب الذكاء الاصطناعي الذي ربطته.</string>
     <string name="gameDecisionBecause">السبب: %1$s</string>
     <string name="gameDecisionCancel">إلغاء</string>
     <string name="gameDecisionChange">تغيير</string>
@@ -4606,12 +4611,14 @@
     <string name="integrationsXSetupTitle">ربط X عبر تطبيق خاص بك</string>
     <string name="integrationsXSetupTraining">يمنع X تدريب نموذج أساسي على منشوراته. أما ما يتدرب عليه مزوّد الذكاء الاصطناعي لديك فتحدده شروط ذلك المزوّد.</string>
     <string name="integrationsXSetupWhichApp">تطبيق X</string>
+    <string name="jobAdded">أُضيف إلى اللعبة</string>
     <string name="jobSeePage">عرض صفحة الويب</string>
     <string name="jobStepEmpty">لا جديد هنا بعد.</string>
     <string name="jobStepLook">ألقِ نظرة</string>
     <string name="jobStepNow">الآن</string>
     <string name="jobStepStart">البداية</string>
     <string name="jobStepWork">العمل</string>
+    <string name="jobStepWorking">العمل جارٍ. ستظهر الأخبار هنا.</string>
     <string name="jobTell">قل شيئًا للمساعد</string>
     <string name="jobTellNamed">قل شيئًا: %1$s</string>
     <string name="keptChecks">قرار الدمج ينتظر: لم تنجح كل الفحوصات بعد. موافقتك محفوظة. إذا غيّر إصلاحٌ العمل، يسألك المساعد مجددًا، إلا إذا كانت المهمة تدمج تلقائيًا أو شملها أحد توجيهاتك الدائمة؛ وإلا يُنفَّذ الدمج عند نجاح فحوصاته.</string>

@@ -3416,6 +3416,11 @@
     <string name="gameComfortWhy">Hay jugadores que no pueden oír, leer letras pequeñas o pulsar rápido. Cada una de estas cosas deja que más gente disfrute de tu juego.</string>
     <string name="gameConsoleNote">Un fabricante de consolas, como Nintendo, Sony o Microsoft, tiene que aceptarte primero. Haz antes la versión de ordenador, así puedes jugar y probar mientras esperas.</string>
     <string name="gameContinue">Continuar</string>
+    <string name="gameCostChange">Cambiar esta cantidad</string>
+    <string name="gameCostFirst">En nuestras pruebas, una primera versión pequeña usó entre %2$s y %1$s, más o menos. Un juego más grande usa más.</string>
+    <string name="gameCostLimit">Me detengo y te pregunto al llegar a unos %1$s.</string>
+    <string name="gameCostNoLimit">El límite de costo está desactivado, así que no me detengo a preguntar.</string>
+    <string name="gameCostUses">Esto usa la cuenta de IA que conectaste.</string>
     <string name="gameDecisionBecause">Por qué: %1$s</string>
     <string name="gameDecisionCancel">Cancelar</string>
     <string name="gameDecisionChange">Cambiar</string>
@@ -4264,12 +4269,14 @@
     <string name="integrationsXSetupTitle">Conectar X con una app propia</string>
     <string name="integrationsXSetupTraining">X prohíbe entrenar un modelo fundacional con sus publicaciones. Con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.</string>
     <string name="integrationsXSetupWhichApp">App de X</string>
+    <string name="jobAdded">Añadido al juego</string>
     <string name="jobSeePage">Ver la página web</string>
     <string name="jobStepEmpty">Aún no hay nada aquí.</string>
     <string name="jobStepLook">Tú lo miras</string>
     <string name="jobStepNow">ahora</string>
     <string name="jobStepStart">Empezar</string>
     <string name="jobStepWork">Hacerlo</string>
+    <string name="jobStepWorking">Se está trabajando en ello. Las novedades aparecen aquí.</string>
     <string name="jobTell">Dile algo al ayudante</string>
     <string name="jobTellNamed">Decir algo: %1$s</string>
     <string name="keptChecks">Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su ayudante te vuelve a preguntar, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, la fusión se hace cuando se superen sus comprobaciones.</string>

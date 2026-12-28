@@ -2978,6 +2978,11 @@ public enum PhoneMessages {
     public static func `gameComfortWhy`() -> String { PhoneWords.format("gameComfortWhy", []) }
     public static func `gameConsoleNote`() -> String { PhoneWords.format("gameConsoleNote", []) }
     public static func `gameContinue`() -> String { PhoneWords.format("gameContinue", []) }
+    public static func `gameCostChange`() -> String { PhoneWords.format("gameCostChange", []) }
+    public static func `gameCostFirst`(`high`: String, `low`: String) -> String { PhoneWords.format("gameCostFirst", [`high`, `low`]) }
+    public static func `gameCostLimit`(`limit`: String) -> String { PhoneWords.format("gameCostLimit", [`limit`]) }
+    public static func `gameCostNoLimit`() -> String { PhoneWords.format("gameCostNoLimit", []) }
+    public static func `gameCostUses`() -> String { PhoneWords.format("gameCostUses", []) }
     public static func `gameDecisionBecause`(`why`: String) -> String { PhoneWords.format("gameDecisionBecause", [`why`]) }
     public static func `gameDecisionCancel`() -> String { PhoneWords.format("gameDecisionCancel", []) }
     public static func `gameDecisionChange`() -> String { PhoneWords.format("gameDecisionChange", []) }
@@ -3810,12 +3815,14 @@ public enum PhoneMessages {
     public static func `integrationsXSetupTitle`() -> String { PhoneWords.format("integrationsXSetupTitle", []) }
     public static func `integrationsXSetupTraining`() -> String { PhoneWords.format("integrationsXSetupTraining", []) }
     public static func `integrationsXSetupWhichApp`() -> String { PhoneWords.format("integrationsXSetupWhichApp", []) }
+    public static func `jobAdded`() -> String { PhoneWords.format("jobAdded", []) }
     public static func `jobSeePage`() -> String { PhoneWords.format("jobSeePage", []) }
     public static func `jobStepEmpty`() -> String { PhoneWords.format("jobStepEmpty", []) }
     public static func `jobStepLook`() -> String { PhoneWords.format("jobStepLook", []) }
     public static func `jobStepNow`() -> String { PhoneWords.format("jobStepNow", []) }
     public static func `jobStepStart`() -> String { PhoneWords.format("jobStepStart", []) }
     public static func `jobStepWork`() -> String { PhoneWords.format("jobStepWork", []) }
+    public static func `jobStepWorking`() -> String { PhoneWords.format("jobStepWorking", []) }
     public static func `jobTell`() -> String { PhoneWords.format("jobTell", []) }
     public static func `jobTellNamed`(`helper`: String) -> String { PhoneWords.format("jobTellNamed", [`helper`]) }
     public static func `keptChecks`() -> String { PhoneWords.format("keptChecks", []) }
@@ -14806,6 +14813,11 @@ extension PhoneWords {
         "gameComfortWhy": [],
         "gameConsoleNote": [],
         "gameContinue": [],
+        "gameCostChange": [],
+        "gameCostFirst": ["high", "low"],
+        "gameCostLimit": ["limit"],
+        "gameCostNoLimit": [],
+        "gameCostUses": [],
         "gameDecisionBecause": ["why"],
         "gameDecisionCancel": [],
         "gameDecisionChange": [],
@@ -15638,12 +15650,14 @@ extension PhoneWords {
         "integrationsXSetupTitle": [],
         "integrationsXSetupTraining": [],
         "integrationsXSetupWhichApp": [],
+        "jobAdded": [],
         "jobSeePage": [],
         "jobStepEmpty": [],
         "jobStepLook": [],
         "jobStepNow": [],
         "jobStepStart": [],
         "jobStepWork": [],
+        "jobStepWorking": [],
         "jobTell": [],
         "jobTellNamed": ["helper"],
         "keptChecks": [],

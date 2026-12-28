@@ -97,6 +97,16 @@ test("the first game's start fits the smallest window, asks before it sends, and
   await userEvent.keyboard("{Escape}");
   await shows('[data-game-start-screen="home"]');
 
+  // The yellow button starts paid work, so it asks first and makes nothing yet.
+  await userEvent.fill(box(), "A moth that carries letters");
+  await userEvent.click(part('[data-game-way="idea"]'));
+  await shows('[data-game-sure="yes"]');
+  await shows("[data-game-cost-limit]");
+  expect(bridge.requests("inf:repos:setup")).toHaveLength(0);
+  await userEvent.keyboard("{Escape}");
+  await shows('[data-game-start-screen="home"]');
+  expect(box().value).toBe("A moth that carries letters");
+
   await userEvent.fill(box(), "What can you do?");
   await userEvent.keyboard("{Enter}");
   await shows('[data-game-sure="talk"]');
