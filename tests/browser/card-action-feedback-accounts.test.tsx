@@ -1,6 +1,6 @@
 import type { InvokeChannel } from "@shared/ipc";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { type Locator, page, userEvent } from "vitest/browser";
 import { REQUEST_COPY } from "../../src/preload/readableRequest";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
@@ -92,6 +92,12 @@ async function reportedSoFar(): Promise<void> {
   await reported;
 }
 
+/** The control as a person reaches it: an account is there, so the AIs wait behind Add an AI. */
+async function ready(control: () => Locator): Promise<void> {
+  if (!control().query()) await userEvent.click(page.getByRole("button", { name: "Add an AI" }));
+  await expect.element(control()).toBeEnabled();
+}
+
 test("account connection and sign-in failures keep readable reasons and retryable controls", async () => {
   const home = subscribed(
     await seededHome({ accountId: ACCOUNT_ID, providerId: "openrouter", label: "Personal" }),
@@ -128,18 +134,18 @@ test("account connection and sign-in failures keep readable reasons and retryabl
 
     // Section: a refused request keeps its reason readable and its control retryable.
     let held = holdRefusal(bridge, channel, "TypeError", REQUEST_REASON);
-    await expect.element(control()).toBeEnabled();
+    await ready(control);
     await userEvent.click(control());
     await expect.poll(() => held.calls).toBe(1);
     held.refuse();
     await expectReadable(REQUEST_REASON);
-    await expect.element(control()).toBeEnabled();
+    await ready(control);
     await userEvent.click(control());
     await expect.poll(() => held.calls).toBe(2);
     await expect.poll(feedback).toBeNull();
     held.refuse();
     await expectReadable(REQUEST_REASON);
-    await expect.element(control()).toBeEnabled();
+    await ready(control);
 
     // Section: a refusal with no reason reads the request's own fallback.
     held = holdRefusal(bridge, channel, "Error", "");
@@ -147,7 +153,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
     await expect.poll(() => held.calls).toBe(1);
     held.refuse();
     await expectReadable(REQUEST_COPY[channel].fallback);
-    await expect.element(control()).toBeEnabled();
+    await ready(control);
 
     // Section: the allowance reading after a refused attempt is refused too;
     // the attempt's reason still reads beside its step.
@@ -157,7 +163,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
     await expect.poll(() => held.calls).toBe(1);
     held.refuse();
     await expectReadable(REQUEST_REASON);
-    await expect.element(control()).toBeEnabled();
+    await ready(control);
     await expect.poll(() => readings.calls).toBe(1);
   }
   await reportedSoFar();
