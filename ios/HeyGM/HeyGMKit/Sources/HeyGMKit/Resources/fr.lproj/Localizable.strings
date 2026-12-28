@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Aide-moi à peaufiner mon jeu %2$@ : joue au jeu entier, liste ce qui ne va pas et corrige d’abord le pire. Lis d’abord les pages dans %1$@, puis montre-moi la liste avant de changer quoi que ce soit.";
 "gameDraftRelease" = "Guide-moi pour sortir mon jeu %2$@, une boutique à la fois : quoi préparer, sur quels boutons j’appuie et comment vérifier que ça a marché. Je le publie moi-même. Lis d’abord les pages dans %1$@.";
 "gameDraftSafe" = "Prépare mon jeu %2$@ pour les joueurs : un rapport de plantage qui demande au joueur avant d’envoyer quoi que ce soit, un endroit clair pour les avis et un numéro de version visible, en gardant les fichiers de chaque version. Lis d’abord les pages dans %1$@, puis montre-moi le plan avant de construire.";
+"gameDraftTalk" = "Pour le moment, je veux seulement en parler. Ne commence pas de jeu et ne me pose pas tes questions pour un nouveau jeu. %1$@";
 "gameDraftUpdate" = "Aide-moi à faire une mise à jour de mon jeu %2$@ : vérifie que les anciennes sauvegardes s’ouvrent, garde l’ancienne version pour pouvoir revenir en arrière et écris les notes de mise à jour. Lis d’abord les pages dans %1$@, puis montre-moi le plan. Je la publie moi-même.";
 "gameEngineAlso" = "Convient aussi très bien :";
 "gameEngineChoose" = "Choisir";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "Vous êtes un fantôme qui ne peut déplacer les objets que lorsque personne ne regarde.";
 "gameIdea9" = "Vous traversez un désert dans une maison géante qui marche, et chaque pièce réparée en ralentit une autre.";
 "gameIdeaChange" = "Vous pouvez en changer chaque mot.";
+"gameIdeaKept" = "Connectez d’abord votre IA. Votre idée est gardée.";
 "gameIdeaName1" = "Courrier des papillons";
 "gameIdeaName2" = "Au-dessus des eaux";
 "gameIdeaName3" = "Une seule bougie";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "gars du code";
 "helperNameDesign" = "gars du game design";
 "helperNameLevels" = "gars des niveaux";
+"helperNameRandom" = "gars à tout faire";
 "helperNameRelease" = "gars de la sortie";
 "helperNameSound" = "gars du son";
 "helperNameStory" = "gars de l’histoire";
@@ -5496,10 +5499,8 @@
 "recordContinue" = "Poursuivre";
 "recordCreated" = "Tâche créée : « %1$@ »";
 "recordCrewmateOnModel" = "%1$@ avec %2$@";
-"recordCrewmateReplied" = "L’assistant a répondu sous « %1$@ » : %2$@";
-"recordCrewmateRepliedNamed" = "Le %1$@ a répondu sous « %2$@ » : %3$@";
-"recordCrewmateRepliedUntitled" = "L’assistant a répondu sous une carte : %1$@";
-"recordCrewmateRepliedUntitledNamed" = "Le %1$@ a répondu sous une carte : %2$@";
+"recordCrewmateRepliedNamed" = "Le %1$@ a répondu sous « %2$@ » : %3$@";
+"recordCrewmateRepliedUntitledNamed" = "Le %1$@ a répondu sous une carte : %2$@";
 "recordDeliveredAnswerCarriesOn" = "Sa réponse se poursuit dans %1$@ « %2$@ »";
 "recordDeliveredAnswerNone" = "Son assistant n’a rapporté aucune réponse";
 "recordDeliveredAnswerReported" = "Son assistant a rapporté la réponse";
@@ -6010,9 +6011,7 @@
 "recordStart" = "Démarrer";
 "recordStartAgain" = "Redémarrer";
 "recordStarted" = "%1$@ a démarré.";
-"recordStartedCrewmate" = "Un assistant a démarré.";
 "recordStartedCrewmateNamed" = "Le %1$@ a démarré.";
-"recordStartedCrewmateOn" = "Un assistant a démarré avec %1$@.";
 "recordStartedCrewmateOnNamed" = "Le %1$@ a démarré avec %2$@.";
 "recordStartedOn" = "%2$@ a démarré avec %1$@.";
 "recordStarting" = "Démarrage";
@@ -6034,7 +6033,7 @@
 "recordTagsFailed" = "Votre modification des étiquettes n’a pas pu être enregistrée.";
 "recordTagsNone" = "Aucune étiquette";
 "recordToldCrewmate" = "Vous avez dit à l’assistant : %1$@";
-"recordToldCrewmateNamed" = "Vous avez dit au %1$@ : %2$@";
+"recordToldCrewmateNamed" = "Vous avez dit au %1$@ : %2$@";
 "recordToldCrewmateSomething" = "Vous avez dit quelque chose à l’assistant.";
 "recordToldCrewmateSomethingNamed" = "Vous avez dit quelque chose au %1$@.";
 "recordTryAgain" = "Réessayer";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "L’entreprise d’où vient une IA, comme Anthropic, OpenAI ou Google.";
 "wordPullRequestForms" = "Demande de tirage|demande de tirage|demandes de tirage";
 "wordPullRequestText" = "Une modification terminée qui attend d’entrer dans votre jeu. Vous pouvez la regarder avant.";
+"wordRandomForms" = "Gars à tout faire|gars à tout faire";
+"wordRandomText" = "L’assistant des petites tâches qui n’entrent dans aucun autre type de travail.";
 "wordReasoningForms" = "Raisonnement|raisonnement";
 "wordReasoningText" = "Le temps que l’IA passe à réfléchir avant de répondre. Plus de réflexion aide pour le travail difficile et coûte plus.";
 "wordReleaseForms" = "Gars de la sortie|gars de la sortie";

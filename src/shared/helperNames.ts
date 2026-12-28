@@ -6,7 +6,7 @@ import type { WorkArea } from "./workAreas";
  * What each helper is called: its kind of work and "guy", the one name for
  * each area of a game's work. This list is their one owner: the home
  * stage, the cards and what the GM is told all read it. A helper on work of
- * no named kind is just a helper.
+ * no named kind is the random guy.
  */
 const HELPER_NAMES = {
   design: "helperNameDesign",
@@ -19,7 +19,8 @@ const HELPER_NAMES = {
   code: "helperNameCode",
   tests: "helperNameTests",
   release: "helperNameRelease",
-} as const satisfies Record<WorkArea, MessageName>;
+  random: "helperNameRandom",
+} as const satisfies Record<WorkArea | "random", MessageName>;
 export type HelperKind = keyof typeof HELPER_NAMES;
 export const HELPER_KINDS = Object.keys(HELPER_NAMES) as HelperKind[];
 

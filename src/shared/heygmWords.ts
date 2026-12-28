@@ -36,6 +36,7 @@ const WORDS = {
   code: { group: "people", forms: m.wordCodeForms, text: m.wordCodeText },
   tests: { group: "people", forms: m.wordTestsForms, text: m.wordTestsText },
   release: { group: "people", forms: m.wordReleaseForms, text: m.wordReleaseText },
+  random: { group: "people", forms: m.wordRandomForms, text: m.wordRandomText },
   engine: { group: "game", forms: m.wordEngineForms, text: m.wordEngineText },
   prototype: { group: "game", forms: m.wordPrototypeForms, text: m.wordPrototypeText },
   demo: { group: "game", forms: m.wordDemoForms, text: m.wordDemoText },

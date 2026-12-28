@@ -3224,6 +3224,7 @@
     <string name="gameDraftPolish">Me ajude a polir meu jogo %2$s: jogue o jogo inteiro, liste o que está errado e conserte primeiro os piores problemas. Leia primeiro as páginas em %1$s e me mostre a lista antes de mudar qualquer coisa.</string>
     <string name="gameDraftRelease">Me guie no lançamento do meu jogo %2$s, uma loja por vez: o que preparar, quais botões eu aperto e como conferir se deu certo. A publicação é comigo. Leia primeiro as páginas em %1$s.</string>
     <string name="gameDraftSafe">Deixe meu jogo %2$s pronto para os jogadores: um relatório de falhas que pergunte ao jogador antes de enviar qualquer coisa, um lugar claro para opiniões e um número de versão visível, guardando os arquivos de cada versão. Leia primeiro as páginas em %1$s e me mostre o plano antes de construir.</string>
+    <string name="gameDraftTalk">Por enquanto só quero conversar sobre isto. Não comece um jogo e não me faça suas perguntas para um jogo novo. %1$s</string>
     <string name="gameDraftUpdate">Me ajude a fazer uma atualização do meu jogo %2$s: confira se os jogos salvos antigos ainda abrem, guarde a versão antiga para poder voltar e escreva as notas da atualização. Leia primeiro as páginas em %1$s e me mostre o plano. A publicação é comigo.</string>
     <string name="gameEngineAlso">Também combina muito bem:</string>
     <string name="gameEngineChoose">Escolher</string>
@@ -3333,6 +3334,7 @@
     <string name="gameIdea8">Você é um fantasma que só consegue mover coisas quando ninguém está olhando.</string>
     <string name="gameIdea9">Você atravessa um deserto em uma casa gigante que anda, e cada peça que conserta atrasa outra.</string>
     <string name="gameIdeaChange">Você pode mudar cada palavra.</string>
+    <string name="gameIdeaKept">Primeiro, conecte sua IA. Sua ideia está guardada.</string>
     <string name="gameIdeaName1">Correio das mariposas</string>
     <string name="gameIdeaName2">Acima da enchente</string>
     <string name="gameIdeaName3">Uma única vela</string>
@@ -3666,6 +3668,7 @@
     <string name="helperNameCode">cara do código</string>
     <string name="helperNameDesign">cara do game design</string>
     <string name="helperNameLevels">cara das fases</string>
+    <string name="helperNameRandom">cara aleatório</string>
     <string name="helperNameRelease">cara do lançamento</string>
     <string name="helperNameSound">cara do som</string>
     <string name="helperNameStory">cara da história</string>
@@ -6489,9 +6492,7 @@
     <string name="recordContinue">Continuar</string>
     <string name="recordCreated">Tarefa criada: “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s com %2$s</string>
-    <string name="recordCrewmateReplied">O ajudante respondeu em “%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedNamed">O %1$s respondeu em “%2$s”: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">O ajudante respondeu em um cartão: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">O %1$s respondeu em um cartão: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">A resposta dela continua em %1$s “%2$s”</string>
     <string name="recordDeliveredAnswerNone">O ajudante dela não relatou nenhuma resposta</string>
@@ -7153,9 +7154,7 @@
     <string name="recordStart">Iniciar</string>
     <string name="recordStartAgain">Iniciar de novo</string>
     <string name="recordStarted">%1$s começou.</string>
-    <string name="recordStartedCrewmate">Um ajudante começou.</string>
     <string name="recordStartedCrewmateNamed">O %1$s começou.</string>
-    <string name="recordStartedCrewmateOn">Um ajudante começou com %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">O %1$s começou com %2$s.</string>
     <string name="recordStartedOn">%2$s começou com %1$s.</string>
     <string name="recordStarting">Iniciando</string>
@@ -12982,6 +12981,8 @@
     <string name="wordProviderText">A empresa de onde vem uma IA, como Anthropic, OpenAI ou Google.</string>
     <string name="wordPullRequestForms">Solicitação de pull|solicitação de pull|solicitações de pull</string>
     <string name="wordPullRequestText">Uma mudança pronta que espera para entrar no seu jogo. Você pode olhar antes.</string>
+    <string name="wordRandomForms">Cara aleatório|cara aleatório|caras aleatórios</string>
+    <string name="wordRandomText">O ajudante para tarefas avulsas que não se encaixam em nenhum outro tipo de trabalho.</string>
     <string name="wordReasoningForms">Raciocínio|raciocínio</string>
     <string name="wordReasoningText">Quanto a IA pensa antes de responder. Pensar mais ajuda no que é difícil e custa mais.</string>
     <string name="wordReleaseForms">Cara do lançamento|cara do lançamento|caras do lançamento</string>

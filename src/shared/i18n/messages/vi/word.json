@@ -47,6 +47,8 @@
   "wordProviderText": "Công ty làm ra AI, như Anthropic, OpenAI hay Google.",
   "wordPullRequestForms": "Pull request|pull request",
   "wordPullRequestText": "Một thay đổi đã xong, đang chờ được thêm vào trò chơi. Bạn có thể xem trước.",
+  "wordRandomForms": "Anh việc vặt|anh việc vặt",
+  "wordRandomText": "Trợ thủ cho những việc lẻ không thuộc loại công việc nào khác.",
   "wordReasoningForms": "Suy luận|suy luận",
   "wordReasoningText": "AI nghĩ bao lâu trước khi trả lời. Nghĩ nhiều giúp việc khó và tốn hơn.",
   "wordReleaseForms": "Anh phát hành|anh phát hành",

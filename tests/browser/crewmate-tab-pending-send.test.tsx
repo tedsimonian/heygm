@@ -1,4 +1,4 @@
-import { CREWMATE_WORDS } from "@shared/crewTranscript";
+import { helperName } from "@shared/helperNames";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -63,7 +63,9 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
   useShellStore.getState().openCrewmateView(TASK_ID);
   const tab = () => document.querySelector<HTMLElement>("[data-task-crewmate] .fm-crew-box");
   const dock = () => document.querySelector<HTMLElement>("[data-browser-crew] .fm-crew-box");
-  const field = page.getByRole("textbox", { name: CREWMATE_WORDS.field });
+  const field = page.getByRole("textbox", {
+    name: m.crewmateFieldNamed({ helper: helperName("random") }),
+  });
   await expect.element(field).toBeVisible();
   await stageAtRest();
   const pictures = (box: HTMLElement | null) =>
@@ -85,7 +87,9 @@ test("a line still leaving holds the one send in the Crewmate tab and the browse
   await userEvent.click(cue() as HTMLElement);
   await expect.poll(dock).not.toBeNull();
   await stageAtRest();
-  const docked = page.getByRole("textbox", { name: CREWMATE_WORDS.field });
+  const docked = page.getByRole("textbox", {
+    name: m.crewmateFieldNamed({ helper: helperName("random") }),
+  });
   await expect.element(docked).toHaveValue("Match this picture");
   expect(pictures(dock())).toBe(1);
   expect(fileChips(dock())).toBe(1);

@@ -20,7 +20,6 @@ import {
   POINTED_AT,
   pointedAtLines,
 } from "../../src/shared/cardNotes";
-import { CREWMATE_TAB_LABEL } from "../../src/shared/crewTranscript";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
   ACTIVITY_TAB_LABEL,
@@ -33,7 +32,7 @@ import {
 } from "../../src/shared/taskBrowser";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewComposer, crewmateView, sentWords } from "./crewmateTab";
+import { crewComposer, crewmateView, RANDOM_HELPER, sentWords } from "./crewmateTab";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type Rect, resizeWindow, within } from "./layout";
@@ -212,7 +211,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
         INFO_TAB_LABEL,
         m.taskTabTimeline(),
         ACTIVITY_TAB_LABEL,
-        CREWMATE_TAB_LABEL,
+        RANDOM_HELPER,
         browserTabLabel("Sign up"),
       ]);
       await shoot(view(page, task.id), "tabs-browser-dark.png");

@@ -1,7 +1,7 @@
 import type { ChosenFile } from "@shared/attachments";
 import { TURN_IMAGES_MAX } from "@shared/cards";
 import { COMPOSER_NOTICE_WORDS } from "@shared/composer";
-import { CREWMATE_WORDS } from "@shared/crewTranscript";
+import { helperName } from "@shared/helperNames";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -64,7 +64,9 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openCrewmateView(TASK_ID);
-  const field = page.getByRole("textbox", { name: CREWMATE_WORDS.field });
+  const field = page.getByRole("textbox", {
+    name: m.crewmateFieldNamed({ helper: helperName("random") }),
+  });
   await expect.element(field).toBeVisible();
   await stageAtRest();
   const box = () => document.querySelector<HTMLElement>("[data-task-crewmate] .fm-crew-box");

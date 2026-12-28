@@ -3330,6 +3330,7 @@
     <string name="gameDraftPolish">Pomoz mi vyladit mou hru %2$s: zahraj si ji celou, sepiš, co je špatně, a nejdřív oprav nejhorší problémy. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž seznam, než něco změníš.</string>
     <string name="gameDraftRelease">Proveď mě vydáním mé hry %2$s, jeden obchod po druhém: co připravit, která tlačítka zmáčknu a jak ověřit, že to vyšlo. Zveřejním ji já. Nejdřív si přečti stránky ve složce %1$s.</string>
     <string name="gameDraftSafe">Připrav mou hru %2$s na hráče: hlášení o pádu, které se hráče zeptá, než cokoli pošle, jedno jasné místo pro názory a viditelné číslo verze, s uschovanými soubory každé verze. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán, než začneš stavět.</string>
+    <string name="gameDraftTalk">Zatím si o tom chci jen povídat. Nezačínej hru a nepokládej mi své otázky k nové hře. %1$s</string>
     <string name="gameDraftUpdate">Pomoz mi udělat aktualizaci mé hry %2$s: ověř, že se staré uložené hry otevřou, nech si starou verzi pro návrat a napiš poznámky k vydání. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán. Zveřejním ji já.</string>
     <string name="gameEngineAlso">Také se velmi hodí:</string>
     <string name="gameEngineChoose">Vybrat</string>
@@ -3439,6 +3440,7 @@
     <string name="gameIdea8">Jste duch, který může hýbat věcmi, jen když se nikdo nedívá.</string>
     <string name="gameIdea9">Jdete přes poušť v obřím kráčejícím domě a každá opravená část zpomalí jinou.</string>
     <string name="gameIdeaChange">Můžete změnit každé slovo.</string>
+    <string name="gameIdeaKept">Nejdřív připojte svou AI. Váš nápad je uložený.</string>
     <string name="gameIdeaName1">Můří pošta</string>
     <string name="gameIdeaName2">Nad potopou</string>
     <string name="gameIdeaName3">Jedna svíčka</string>
@@ -3772,6 +3774,7 @@
     <string name="helperNameCode">borec přes kód</string>
     <string name="helperNameDesign">borec přes herní design</string>
     <string name="helperNameLevels">borec přes levely</string>
+    <string name="helperNameRandom">borec přes všechno</string>
     <string name="helperNameRelease">borec přes vydání</string>
     <string name="helperNameSound">borec přes zvuk</string>
     <string name="helperNameStory">borec přes příběh</string>
@@ -6687,9 +6690,7 @@
     <string name="recordContinue">Pokračovat</string>
     <string name="recordCreated">vytvořen úkol „%1$s“</string>
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
-    <string name="recordCrewmateReplied">Pomocník odpověděl pod kartou „%1$s“: %2$s</string>
     <string name="recordCrewmateRepliedNamed">Pod kartou „%2$s“ odpověděl %1$s: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">Pomocník odpověděl pod kartou: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">Pod kartou odpověděl %1$s: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Jeho odpověď pokračuje v úkolu %1$s „%2$s“</string>
     <string name="recordDeliveredAnswerNone">Jeho pomocník neohlásil žádnou odpověď</string>
@@ -7381,9 +7382,7 @@
     <string name="recordStart">Spustit</string>
     <string name="recordStartAgain">Spustit znovu</string>
     <string name="recordStarted">Pomocník %1$s začal pracovat.</string>
-    <string name="recordStartedCrewmate">Pomocník začal pracovat.</string>
     <string name="recordStartedCrewmateNamed">Začal pracovat %1$s.</string>
-    <string name="recordStartedCrewmateOn">Pomocník začal pracovat na modelu %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">Začal pracovat %1$s na modelu %2$s.</string>
     <string name="recordStartedOn">Pomocník %2$s začal pracovat na modelu %1$s.</string>
     <string name="recordStarting">Spouští se</string>
@@ -13350,6 +13349,8 @@
     <string name="wordProviderText">Firma, od které AI pochází, třeba Anthropic, OpenAI nebo Google.</string>
     <string name="wordPullRequestForms">Pull request|pull request|pull requestu|pull requestem|pull requesty|pull requestů</string>
     <string name="wordPullRequestText">Hotová změna, která čeká na přidání do vaší hry. Můžete si ji nejdřív prohlédnout.</string>
+    <string name="wordRandomForms">Borec přes všechno|borec přes všechno|borce přes všechno|borci přes všechno|borcem přes všechno</string>
+    <string name="wordRandomText">Pomocník na drobné úkoly, které nepatří k žádnému jinému druhu práce.</string>
     <string name="wordReasoningForms">Uvažování|uvažování</string>
     <string name="wordReasoningText">Jak dlouho AI přemýšlí, než odpoví. Víc přemýšlení pomůže u těžké práce a stojí víc.</string>
     <string name="wordReleaseForms">Borec přes vydání|borec přes vydání|borce přes vydání|borci přes vydání|borcem přes vydání</string>

@@ -3012,6 +3012,7 @@
     <string name="gameDraftPolish">请帮我打磨我的游戏“%2$s”：把整个游戏玩一遍，列出有问题的地方，先修最严重的。先读 %1$s 里的页面，改动之前先给我看清单。</string>
     <string name="gameDraftRelease">请带我发布我的游戏“%2$s”，一个商店一个商店来：要准备什么、我按哪些按钮、怎么确认成功了。由我自己发布。先读 %1$s 里的页面。</string>
     <string name="gameDraftSafe">请让我的游戏“%2$s”为迎接玩家做好准备：发送任何内容之前先问玩家的崩溃报告、一个明确的反馈地点、玩家看得到的版本号，并保留每个版本的文件。先读 %1$s 里的页面，动手之前先给我看计划。</string>
+    <string name="gameDraftTalk">我现在只想聊聊这个。不要开始做游戏，也不要问我新游戏的问题。%1$s</string>
     <string name="gameDraftUpdate">请帮我为我的游戏“%2$s”制作更新：确认旧存档还能打开，保留旧版本以便退回，并写好更新说明。先读 %1$s 里的页面，再给我看计划。由我自己发布。</string>
     <string name="gameEngineAlso">同样很合适：</string>
     <string name="gameEngineChoose">选择</string>
@@ -3121,6 +3122,7 @@
     <string name="gameIdea8">你是一个幽灵，只有在没人看的时候才能移动东西。</string>
     <string name="gameIdea9">你坐着一座会走路的巨大房子穿越沙漠，每修好一个部件，就会拖慢另一个。</string>
     <string name="gameIdeaChange">每个字都可以改。</string>
+    <string name="gameIdeaKept">请先连接你的 AI。你的想法已保留。</string>
     <string name="gameIdeaName1">飞蛾邮差</string>
     <string name="gameIdeaName2">洪水之上</string>
     <string name="gameIdeaName3">一支蜡烛</string>
@@ -3454,6 +3456,7 @@
     <string name="helperNameCode">代码哥</string>
     <string name="helperNameDesign">策划哥</string>
     <string name="helperNameLevels">关卡哥</string>
+    <string name="helperNameRandom">随机哥</string>
     <string name="helperNameRelease">发布哥</string>
     <string name="helperNameSound">音效哥</string>
     <string name="helperNameStory">剧情哥</string>
@@ -6093,9 +6096,7 @@
     <string name="recordContinue">继续</string>
     <string name="recordCreated">创建了任务“%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s，使用 %2$s</string>
-    <string name="recordCrewmateReplied">助手在“%1$s”下回复：%2$s</string>
     <string name="recordCrewmateRepliedNamed">%1$s在“%2$s”下回复：%3$s</string>
-    <string name="recordCrewmateRepliedUntitled">助手在一张卡片下回复：%1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">%1$s在一张卡片下回复：%2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">它的回答由 %1$s“%2$s”接续</string>
     <string name="recordDeliveredAnswerNone">它的助手没有汇报回答</string>
@@ -6697,9 +6698,7 @@
     <string name="recordStart">开始</string>
     <string name="recordStartAgain">重新开始</string>
     <string name="recordStarted">%1$s 已开始。</string>
-    <string name="recordStartedCrewmate">一位助手已开始。</string>
     <string name="recordStartedCrewmateNamed">%1$s已开始。</string>
-    <string name="recordStartedCrewmateOn">一位助手已使用 %1$s 开始。</string>
     <string name="recordStartedCrewmateOnNamed">%1$s已使用 %2$s 开始。</string>
     <string name="recordStartedOn">%2$s 已使用 %1$s 开始。</string>
     <string name="recordStarting">正在开始</string>
@@ -12246,6 +12245,8 @@
     <string name="wordProviderText">提供 AI 的公司，比如 Anthropic、OpenAI 或 Google。</string>
     <string name="wordPullRequestForms">拉取请求</string>
     <string name="wordPullRequestText">一项已完成、等着加入游戏的改动。你可以先看看。</string>
+    <string name="wordRandomForms">随机哥</string>
+    <string name="wordRandomText">负责不属于其他任何类型的零散工作的助手。</string>
     <string name="wordReasoningForms">推理</string>
     <string name="wordReasoningText">AI 回答前思考多久。想得越多，越能应付难题，花费也越高。</string>
     <string name="wordReleaseForms">发布哥</string>

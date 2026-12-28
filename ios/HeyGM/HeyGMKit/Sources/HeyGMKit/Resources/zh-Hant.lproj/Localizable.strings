@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "請幫我打磨我的遊戲「%2$@」：把整個遊戲玩一遍，列出有問題的地方，先修最嚴重的。先讀 %1$@ 裡的頁面，改動之前先給我看清單。";
 "gameDraftRelease" = "請帶我發行我的遊戲「%2$@」，一個商店一個商店來：要準備什麼、我按哪些按鈕、怎麼確認成功了。由我自己發行。先讀 %1$@ 裡的頁面。";
 "gameDraftSafe" = "請讓我的遊戲「%2$@」為迎接玩家做好準備：傳送任何內容之前先問玩家的當機報告、一個明確的意見回饋地點、玩家看得到的版本號碼，並保留每個版本的檔案。先讀 %1$@ 裡的頁面，動手之前先給我看計畫。";
+"gameDraftTalk" = "我現在只想聊聊這個。不要開始做遊戲，也不要問我新遊戲的問題。%1$@";
 "gameDraftUpdate" = "請幫我為我的遊戲「%2$@」製作更新：確認舊存檔還能開啟，保留舊版本以便退回，並寫好更新說明。先讀 %1$@ 裡的頁面，再給我看計畫。由我自己發行。";
 "gameEngineAlso" = "同樣很適合：";
 "gameEngineChoose" = "選擇";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "你是一個幽靈，只有在沒人看的時候才能移動東西。";
 "gameIdea9" = "你坐著一座會走路的巨大房子穿越沙漠，每修好一個零件，就會拖慢另一個。";
 "gameIdeaChange" = "每個字都可以改。";
+"gameIdeaKept" = "請先連接你的 AI。你的想法已保留。";
 "gameIdeaName1" = "飛蛾郵差";
 "gameIdeaName2" = "洪水之上";
 "gameIdeaName3" = "一支蠟燭";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "程式哥";
 "helperNameDesign" = "企劃哥";
 "helperNameLevels" = "關卡哥";
+"helperNameRandom" = "隨機哥";
 "helperNameRelease" = "發行哥";
 "helperNameSound" = "音效哥";
 "helperNameStory" = "劇情哥";
@@ -5496,9 +5499,7 @@
 "recordContinue" = "繼續";
 "recordCreated" = "建立了任務「%1$@」";
 "recordCrewmateOnModel" = "%1$@，使用 %2$@";
-"recordCrewmateReplied" = "助手在「%1$@」下回覆：%2$@";
 "recordCrewmateRepliedNamed" = "%1$@在「%2$@」下回覆：%3$@";
-"recordCrewmateRepliedUntitled" = "助手在一張卡片下回覆：%1$@";
 "recordCrewmateRepliedUntitledNamed" = "%1$@在一張卡片下回覆：%2$@";
 "recordDeliveredAnswerCarriesOn" = "它的回答由 %1$@「%2$@」接續";
 "recordDeliveredAnswerNone" = "它的助手沒有回報回答";
@@ -6010,9 +6011,7 @@
 "recordStart" = "開始";
 "recordStartAgain" = "重新開始";
 "recordStarted" = "%1$@ 已開始。";
-"recordStartedCrewmate" = "一位助手已開始。";
 "recordStartedCrewmateNamed" = "%1$@已開始。";
-"recordStartedCrewmateOn" = "一位助手已使用 %1$@ 開始。";
 "recordStartedCrewmateOnNamed" = "%1$@已使用 %2$@ 開始。";
 "recordStartedOn" = "%2$@ 已使用 %1$@ 開始。";
 "recordStarting" = "正在啟動";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "提供 AI 的公司，例如 Anthropic、OpenAI 或 Google。";
 "wordPullRequestForms" = "Pull request|pull request|提取要求";
 "wordPullRequestText" = "一項已完成、等著加入遊戲的變更。你可以先看看。";
+"wordRandomForms" = "隨機哥";
+"wordRandomText" = "負責不屬於其他任何類型的零散工作的助手。";
 "wordReasoningForms" = "推理";
 "wordReasoningText" = "AI 回答前思考多久。想得越多，越能應付難題，花費也越高。";
 "wordReleaseForms" = "發行哥";

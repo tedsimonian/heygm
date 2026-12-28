@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Giúp tôi hoàn thiện trò chơi %2$@: chơi hết cả trò chơi, liệt kê chỗ sai và sửa lỗi nặng nhất trước. Đọc các trang trong %1$@ trước, rồi cho tôi xem danh sách trước khi thay đổi bất cứ thứ gì.";
 "gameDraftRelease" = "Hướng dẫn tôi phát hành trò chơi %2$@, từng cửa hàng một: cần chuẩn bị gì, tôi bấm nút nào và cách kiểm tra là đã thành công. Tôi tự phát hành. Đọc các trang trong %1$@ trước.";
 "gameDraftSafe" = "Chuẩn bị trò chơi %2$@ của tôi cho người chơi: báo cáo lỗi hỏi người chơi trước khi gửi bất cứ thứ gì, một nơi rõ ràng để góp ý và số phiên bản mà người chơi thấy được, đồng thời giữ các tệp của mỗi phiên bản. Đọc các trang trong %1$@ trước, rồi cho tôi xem kế hoạch trước khi làm.";
+"gameDraftTalk" = "Bây giờ tôi chỉ muốn nói chuyện về điều này. Đừng bắt đầu trò chơi và đừng hỏi tôi các câu hỏi cho trò chơi mới. %1$@";
 "gameDraftUpdate" = "Giúp tôi làm bản cập nhật cho trò chơi %2$@: kiểm tra các bản lưu cũ vẫn mở được, giữ phiên bản cũ để quay lại và viết ghi chú cập nhật. Đọc các trang trong %1$@ trước, rồi cho tôi xem kế hoạch. Tôi tự phát hành.";
 "gameEngineAlso" = "Cũng rất phù hợp:";
 "gameEngineChoose" = "Chọn";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "Bạn là một hồn ma chỉ di chuyển được đồ vật khi không ai nhìn.";
 "gameIdea9" = "Bạn băng qua sa mạc trong ngôi nhà khổng lồ biết đi, và mỗi bộ phận sửa xong lại làm chậm bộ phận khác.";
 "gameIdeaChange" = "Bạn có thể đổi từng chữ.";
+"gameIdeaKept" = "Trước tiên, hãy kết nối AI của bạn. Ý tưởng của bạn đã được giữ lại.";
 "gameIdeaName1" = "Bướm đưa thư";
 "gameIdeaName2" = "Trên dòng lũ";
 "gameIdeaName3" = "Một ngọn nến";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "anh lập trình";
 "helperNameDesign" = "anh thiết kế game";
 "helperNameLevels" = "anh màn chơi";
+"helperNameRandom" = "anh việc vặt";
 "helperNameRelease" = "anh phát hành";
 "helperNameSound" = "anh âm thanh";
 "helperNameStory" = "anh cốt truyện";
@@ -5496,9 +5499,7 @@
 "recordContinue" = "Tiếp tục";
 "recordCreated" = "Đã tạo tác vụ “%1$@”";
 "recordCrewmateOnModel" = "%1$@ trên %2$@";
-"recordCrewmateReplied" = "Trợ thủ đã trả lời trên “%1$@”: %2$@";
 "recordCrewmateRepliedNamed" = "Trên “%2$@”, %1$@ đã trả lời: %3$@";
-"recordCrewmateRepliedUntitled" = "Trợ thủ đã trả lời trên một thẻ: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Trên một thẻ, %1$@ đã trả lời: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Câu trả lời của nó được tiếp nối trong %1$@ “%2$@”";
 "recordDeliveredAnswerNone" = "Trợ thủ của nó không báo cáo câu trả lời nào";
@@ -6010,9 +6011,7 @@
 "recordStart" = "Bắt đầu";
 "recordStartAgain" = "Bắt đầu lại";
 "recordStarted" = "%1$@ đã bắt đầu.";
-"recordStartedCrewmate" = "Một trợ thủ đã bắt đầu.";
 "recordStartedCrewmateNamed" = "Đã bắt đầu: %1$@.";
-"recordStartedCrewmateOn" = "Một trợ thủ đã bắt đầu trên %1$@.";
 "recordStartedCrewmateOnNamed" = "Đã bắt đầu trên %2$@: %1$@.";
 "recordStartedOn" = "%2$@ đã bắt đầu trên %1$@.";
 "recordStarting" = "Đang khởi chạy";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "Công ty làm ra AI, như Anthropic, OpenAI hay Google.";
 "wordPullRequestForms" = "Pull request|pull request";
 "wordPullRequestText" = "Một thay đổi đã xong, đang chờ được thêm vào trò chơi. Bạn có thể xem trước.";
+"wordRandomForms" = "Anh việc vặt|anh việc vặt";
+"wordRandomText" = "Trợ thủ cho những việc lẻ không thuộc loại công việc nào khác.";
 "wordReasoningForms" = "Suy luận|suy luận";
 "wordReasoningText" = "AI nghĩ bao lâu trước khi trả lời. Nghĩ nhiều giúp việc khó và tốn hơn.";
 "wordReleaseForms" = "Anh phát hành|anh phát hành";

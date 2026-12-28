@@ -3118,6 +3118,7 @@
     <string name="gameDraftPolish">Hilf mir beim Feinschliff meines Spiels %2$s: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in %1$s und zeig mir dann die Liste, bevor du etwas änderst.</string>
     <string name="gameDraftRelease">Führ mich durch die Veröffentlichung meines Spiels %2$s, einen Store nach dem anderen: was ich vorbereite, welche Knöpfe ich drücke und wie ich prüfe, dass es geklappt hat. Ich veröffentliche selbst. Lies zuerst die Seiten in %1$s.</string>
     <string name="gameDraftSafe">Mach mein Spiel %2$s bereit für Spieler: ein Absturzbericht, der den Spieler fragt, bevor er etwas sendet, ein klarer Ort für Rückmeldungen und eine sichtbare Versionsnummer, wobei die Dateien jeder Version aufbewahrt werden. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan, bevor du baust.</string>
+    <string name="gameDraftTalk">Ich möchte jetzt nur darüber reden. Starte kein Spiel und stelle mir nicht deine Fragen für ein neues Spiel. %1$s</string>
     <string name="gameDraftUpdate">Hilf mir, ein Update für mein Spiel %2$s zu machen: Prüfe, dass alte Spielstände noch aufgehen, behalte die alte Version als Rückweg und schreib die Patch Notes. Lies zuerst die Seiten in %1$s und zeig mir dann den Plan. Ich veröffentliche selbst.</string>
     <string name="gameEngineAlso">Passt auch sehr gut:</string>
     <string name="gameEngineChoose">Auswählen</string>
@@ -3227,6 +3228,7 @@
     <string name="gameIdea8">Du bist ein Geist und kannst Dinge nur bewegen, wenn niemand hinsieht.</string>
     <string name="gameIdea9">Du durchquerst eine Wüste in einem riesigen laufenden Haus, und jedes Teil, das du reparierst, bremst ein anderes.</string>
     <string name="gameIdeaChange">Du kannst jedes Wort ändern.</string>
+    <string name="gameIdeaKept">Verbinde zuerst deine KI. Deine Idee ist gespeichert.</string>
     <string name="gameIdeaName1">Mottenpost</string>
     <string name="gameIdeaName2">Über der Flut</string>
     <string name="gameIdeaName3">Eine Kerze</string>
@@ -3560,6 +3562,7 @@
     <string name="helperNameCode">Code-Typ</string>
     <string name="helperNameDesign">Gamedesign-Typ</string>
     <string name="helperNameLevels">Level-Typ</string>
+    <string name="helperNameRandom">Zufalls-Typ</string>
     <string name="helperNameRelease">Release-Typ</string>
     <string name="helperNameSound">Sound-Typ</string>
     <string name="helperNameStory">Story-Typ</string>
@@ -6291,9 +6294,7 @@
     <string name="recordContinue">Fortsetzen</string>
     <string name="recordCreated">Aufgabe „%1$s“ angelegt</string>
     <string name="recordCrewmateOnModel">%1$s mit %2$s</string>
-    <string name="recordCrewmateReplied">Der Helfer hat unter „%1$s“ geantwortet: %2$s</string>
     <string name="recordCrewmateRepliedNamed">Der %1$s hat unter „%2$s“ geantwortet: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">Der Helfer hat unter einer Karte geantwortet: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">Der %1$s hat unter einer Karte geantwortet: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Ihre Antwort geht weiter in %1$s „%2$s“</string>
     <string name="recordDeliveredAnswerNone">Ihr Helfer hat keine Antwort berichtet</string>
@@ -6925,9 +6926,7 @@
     <string name="recordStart">Starten</string>
     <string name="recordStartAgain">Erneut starten</string>
     <string name="recordStarted">%1$s hat gestartet.</string>
-    <string name="recordStartedCrewmate">Ein Helfer hat gestartet.</string>
     <string name="recordStartedCrewmateNamed">Der %1$s hat gestartet.</string>
-    <string name="recordStartedCrewmateOn">Ein Helfer hat mit %1$s gestartet.</string>
     <string name="recordStartedCrewmateOnNamed">Der %1$s hat mit %2$s gestartet.</string>
     <string name="recordStartedOn">%2$s hat mit %1$s gestartet.</string>
     <string name="recordStarting">Startet</string>
@@ -12614,6 +12613,8 @@
     <string name="wordProviderText">Die Firma, von der eine KI kommt, zum Beispiel Anthropic, OpenAI oder Google.</string>
     <string name="wordPullRequestForms">Pull Request|Pull Requests</string>
     <string name="wordPullRequestText">Eine fertige Änderung, die darauf wartet, in dein Spiel zu kommen. Du kannst sie vorher ansehen.</string>
+    <string name="wordRandomForms">Zufalls-Typ|Zufalls-Typen</string>
+    <string name="wordRandomText">Der Helfer für kleine Aufgaben, die zu keiner anderen Arbeit passen.</string>
     <string name="wordReasoningForms">Denkaufwand</string>
     <string name="wordReasoningText">Wie lange die KI nachdenkt, bevor sie antwortet. Mehr hilft bei schwerer Arbeit und kostet mehr.</string>
     <string name="wordReleaseForms">Release-Typ|Release-Typen</string>

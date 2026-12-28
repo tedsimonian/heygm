@@ -2802,6 +2802,7 @@ public enum PhoneMessages {
     public static func `gameDraftPolish`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftPolish", [`folder`, `name`]) }
     public static func `gameDraftRelease`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftRelease", [`folder`, `name`]) }
     public static func `gameDraftSafe`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftSafe", [`folder`, `name`]) }
+    public static func `gameDraftTalk`(`words`: String) -> String { PhoneWords.format("gameDraftTalk", [`words`]) }
     public static func `gameDraftUpdate`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftUpdate", [`folder`, `name`]) }
     public static func `gameEngineAlso`() -> String { PhoneWords.format("gameEngineAlso", []) }
     public static func `gameEngineChoose`() -> String { PhoneWords.format("gameEngineChoose", []) }
@@ -2911,6 +2912,7 @@ public enum PhoneMessages {
     public static func `gameIdea8`() -> String { PhoneWords.format("gameIdea8", []) }
     public static func `gameIdea9`() -> String { PhoneWords.format("gameIdea9", []) }
     public static func `gameIdeaChange`() -> String { PhoneWords.format("gameIdeaChange", []) }
+    public static func `gameIdeaKept`() -> String { PhoneWords.format("gameIdeaKept", []) }
     public static func `gameIdeaName1`() -> String { PhoneWords.format("gameIdeaName1", []) }
     public static func `gameIdeaName2`() -> String { PhoneWords.format("gameIdeaName2", []) }
     public static func `gameIdeaName3`() -> String { PhoneWords.format("gameIdeaName3", []) }
@@ -3244,6 +3246,7 @@ public enum PhoneMessages {
     public static func `helperNameCode`() -> String { PhoneWords.format("helperNameCode", []) }
     public static func `helperNameDesign`() -> String { PhoneWords.format("helperNameDesign", []) }
     public static func `helperNameLevels`() -> String { PhoneWords.format("helperNameLevels", []) }
+    public static func `helperNameRandom`() -> String { PhoneWords.format("helperNameRandom", []) }
     public static func `helperNameRelease`() -> String { PhoneWords.format("helperNameRelease", []) }
     public static func `helperNameSound`() -> String { PhoneWords.format("helperNameSound", []) }
     public static func `helperNameStory`() -> String { PhoneWords.format("helperNameStory", []) }
@@ -5699,9 +5702,7 @@ public enum PhoneMessages {
     public static func `recordContinue`() -> String { PhoneWords.format("recordContinue", []) }
     public static func `recordCreated`(`title`: String) -> String { PhoneWords.format("recordCreated", [`title`]) }
     public static func `recordCrewmateOnModel`(`crewmate`: String, `model`: String) -> String { PhoneWords.format("recordCrewmateOnModel", [`crewmate`, `model`]) }
-    public static func `recordCrewmateReplied`(`title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateReplied", [`title`, `words`]) }
     public static func `recordCrewmateRepliedNamed`(`helper`: String, `title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateRepliedNamed", [`helper`, `title`, `words`]) }
-    public static func `recordCrewmateRepliedUntitled`(`words`: String) -> String { PhoneWords.format("recordCrewmateRepliedUntitled", [`words`]) }
     public static func `recordCrewmateRepliedUntitledNamed`(`helper`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateRepliedUntitledNamed", [`helper`, `words`]) }
     public static func `recordDeliveredAnswerCarriesOn`(`key`: String, `title`: String) -> String { PhoneWords.format("recordDeliveredAnswerCarriesOn", [`key`, `title`]) }
     public static func `recordDeliveredAnswerNone`() -> String { PhoneWords.format("recordDeliveredAnswerNone", []) }
@@ -6243,9 +6244,7 @@ public enum PhoneMessages {
     public static func `recordStart`() -> String { PhoneWords.format("recordStart", []) }
     public static func `recordStartAgain`() -> String { PhoneWords.format("recordStartAgain", []) }
     public static func `recordStarted`(`who`: String) -> String { PhoneWords.format("recordStarted", [`who`]) }
-    public static func `recordStartedCrewmate`() -> String { PhoneWords.format("recordStartedCrewmate", []) }
     public static func `recordStartedCrewmateNamed`(`helper`: String) -> String { PhoneWords.format("recordStartedCrewmateNamed", [`helper`]) }
-    public static func `recordStartedCrewmateOn`(`model`: String) -> String { PhoneWords.format("recordStartedCrewmateOn", [`model`]) }
     public static func `recordStartedCrewmateOnNamed`(`helper`: String, `model`: String) -> String { PhoneWords.format("recordStartedCrewmateOnNamed", [`helper`, `model`]) }
     public static func `recordStartedOn`(`model`: String, `who`: String) -> String { PhoneWords.format("recordStartedOn", [`model`, `who`]) }
     public static func `recordStarting`() -> String { PhoneWords.format("recordStarting", []) }
@@ -11512,6 +11511,8 @@ public enum PhoneMessages {
     public static func `wordProviderText`() -> String { PhoneWords.format("wordProviderText", []) }
     public static func `wordPullRequestForms`() -> String { PhoneWords.format("wordPullRequestForms", []) }
     public static func `wordPullRequestText`() -> String { PhoneWords.format("wordPullRequestText", []) }
+    public static func `wordRandomForms`() -> String { PhoneWords.format("wordRandomForms", []) }
+    public static func `wordRandomText`() -> String { PhoneWords.format("wordRandomText", []) }
     public static func `wordReasoningForms`() -> String { PhoneWords.format("wordReasoningForms", []) }
     public static func `wordReasoningText`() -> String { PhoneWords.format("wordReasoningText", []) }
     public static func `wordReleaseForms`() -> String { PhoneWords.format("wordReleaseForms", []) }
@@ -14391,6 +14392,7 @@ extension PhoneWords {
         "gameDraftPolish": ["folder", "name"],
         "gameDraftRelease": ["folder", "name"],
         "gameDraftSafe": ["folder", "name"],
+        "gameDraftTalk": ["words"],
         "gameDraftUpdate": ["folder", "name"],
         "gameEngineAlso": [],
         "gameEngineChoose": [],
@@ -14500,6 +14502,7 @@ extension PhoneWords {
         "gameIdea8": [],
         "gameIdea9": [],
         "gameIdeaChange": [],
+        "gameIdeaKept": [],
         "gameIdeaName1": [],
         "gameIdeaName2": [],
         "gameIdeaName3": [],
@@ -14833,6 +14836,7 @@ extension PhoneWords {
         "helperNameCode": [],
         "helperNameDesign": [],
         "helperNameLevels": [],
+        "helperNameRandom": [],
         "helperNameRelease": [],
         "helperNameSound": [],
         "helperNameStory": [],
@@ -17288,9 +17292,7 @@ extension PhoneWords {
         "recordContinue": [],
         "recordCreated": ["title"],
         "recordCrewmateOnModel": ["crewmate", "model"],
-        "recordCrewmateReplied": ["title", "words"],
         "recordCrewmateRepliedNamed": ["helper", "title", "words"],
-        "recordCrewmateRepliedUntitled": ["words"],
         "recordCrewmateRepliedUntitledNamed": ["helper", "words"],
         "recordDeliveredAnswerCarriesOn": ["key", "title"],
         "recordDeliveredAnswerNone": [],
@@ -17832,9 +17834,7 @@ extension PhoneWords {
         "recordStart": [],
         "recordStartAgain": [],
         "recordStarted": ["who"],
-        "recordStartedCrewmate": [],
         "recordStartedCrewmateNamed": ["helper"],
-        "recordStartedCrewmateOn": ["model"],
         "recordStartedCrewmateOnNamed": ["helper", "model"],
         "recordStartedOn": ["model", "who"],
         "recordStarting": [],
@@ -23101,6 +23101,8 @@ extension PhoneWords {
         "wordProviderText": [],
         "wordPullRequestForms": [],
         "wordPullRequestText": [],
+        "wordRandomForms": [],
+        "wordRandomText": [],
         "wordReasoningForms": [],
         "wordReasoningText": [],
         "wordReleaseForms": [],

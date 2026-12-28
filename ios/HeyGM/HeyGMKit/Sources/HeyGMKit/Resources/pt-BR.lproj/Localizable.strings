@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Me ajude a polir meu jogo %2$@: jogue o jogo inteiro, liste o que está errado e conserte primeiro os piores problemas. Leia primeiro as páginas em %1$@ e me mostre a lista antes de mudar qualquer coisa.";
 "gameDraftRelease" = "Me guie no lançamento do meu jogo %2$@, uma loja por vez: o que preparar, quais botões eu aperto e como conferir se deu certo. A publicação é comigo. Leia primeiro as páginas em %1$@.";
 "gameDraftSafe" = "Deixe meu jogo %2$@ pronto para os jogadores: um relatório de falhas que pergunte ao jogador antes de enviar qualquer coisa, um lugar claro para opiniões e um número de versão visível, guardando os arquivos de cada versão. Leia primeiro as páginas em %1$@ e me mostre o plano antes de construir.";
+"gameDraftTalk" = "Por enquanto só quero conversar sobre isto. Não comece um jogo e não me faça suas perguntas para um jogo novo. %1$@";
 "gameDraftUpdate" = "Me ajude a fazer uma atualização do meu jogo %2$@: confira se os jogos salvos antigos ainda abrem, guarde a versão antiga para poder voltar e escreva as notas da atualização. Leia primeiro as páginas em %1$@ e me mostre o plano. A publicação é comigo.";
 "gameEngineAlso" = "Também combina muito bem:";
 "gameEngineChoose" = "Escolher";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "Você é um fantasma que só consegue mover coisas quando ninguém está olhando.";
 "gameIdea9" = "Você atravessa um deserto em uma casa gigante que anda, e cada peça que conserta atrasa outra.";
 "gameIdeaChange" = "Você pode mudar cada palavra.";
+"gameIdeaKept" = "Primeiro, conecte sua IA. Sua ideia está guardada.";
 "gameIdeaName1" = "Correio das mariposas";
 "gameIdeaName2" = "Acima da enchente";
 "gameIdeaName3" = "Uma única vela";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "cara do código";
 "helperNameDesign" = "cara do game design";
 "helperNameLevels" = "cara das fases";
+"helperNameRandom" = "cara aleatório";
 "helperNameRelease" = "cara do lançamento";
 "helperNameSound" = "cara do som";
 "helperNameStory" = "cara da história";
@@ -5496,9 +5499,7 @@
 "recordContinue" = "Continuar";
 "recordCreated" = "Tarefa criada: “%1$@”";
 "recordCrewmateOnModel" = "%1$@ com %2$@";
-"recordCrewmateReplied" = "O ajudante respondeu em “%1$@”: %2$@";
 "recordCrewmateRepliedNamed" = "O %1$@ respondeu em “%2$@”: %3$@";
-"recordCrewmateRepliedUntitled" = "O ajudante respondeu em um cartão: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "O %1$@ respondeu em um cartão: %2$@";
 "recordDeliveredAnswerCarriesOn" = "A resposta dela continua em %1$@ “%2$@”";
 "recordDeliveredAnswerNone" = "O ajudante dela não relatou nenhuma resposta";
@@ -6010,9 +6011,7 @@
 "recordStart" = "Iniciar";
 "recordStartAgain" = "Iniciar de novo";
 "recordStarted" = "%1$@ começou.";
-"recordStartedCrewmate" = "Um ajudante começou.";
 "recordStartedCrewmateNamed" = "O %1$@ começou.";
-"recordStartedCrewmateOn" = "Um ajudante começou com %1$@.";
 "recordStartedCrewmateOnNamed" = "O %1$@ começou com %2$@.";
 "recordStartedOn" = "%2$@ começou com %1$@.";
 "recordStarting" = "Iniciando";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "A empresa de onde vem uma IA, como Anthropic, OpenAI ou Google.";
 "wordPullRequestForms" = "Solicitação de pull|solicitação de pull|solicitações de pull";
 "wordPullRequestText" = "Uma mudança pronta que espera para entrar no seu jogo. Você pode olhar antes.";
+"wordRandomForms" = "Cara aleatório|cara aleatório|caras aleatórios";
+"wordRandomText" = "O ajudante para tarefas avulsas que não se encaixam em nenhum outro tipo de trabalho.";
 "wordReasoningForms" = "Raciocínio|raciocínio";
 "wordReasoningText" = "Quanto a IA pensa antes de responder. Pensar mais ajuda no que é difícil e custa mais.";
 "wordReleaseForms" = "Cara do lançamento|cara do lançamento|caras do lançamento";

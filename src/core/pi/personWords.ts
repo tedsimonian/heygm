@@ -13,7 +13,7 @@ const OLD_NAME =
 const SAY: Record<string, string> = {
   captain: '"you" ("you asked")',
   "first mate": '"the GM"',
-  crewmate: 'its kind of work ("the art guy"), or "the helper"',
+  crewmate: 'its kind of work ("the art guy"), or "the random guy"',
 };
 
 /** What a card's body holds and does not say: a map's data is a project's own file, copied and not written. */

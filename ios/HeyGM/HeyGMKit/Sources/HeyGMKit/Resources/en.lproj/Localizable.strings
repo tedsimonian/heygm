@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Help me polish my game %2$@: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in %1$@ first, then show me the list before you change anything.";
 "gameDraftRelease" = "Take me through releasing my game %2$@, one store at a time: what to prepare, which buttons I press, and how to check that it worked. I publish it myself. Read the pages in %1$@ first.";
 "gameDraftSafe" = "Get my game %2$@ ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in %1$@ first, then show me the plan before you build.";
+"gameDraftTalk" = "I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. %1$@";
 "gameDraftUpdate" = "Help me make an update of my game %2$@: check that old saves still open, keep the old version to go back to, and write the patch notes. Read the pages in %1$@ first, then show me the plan. I publish it myself.";
 "gameEngineAlso" = "Also a strong match:";
 "gameEngineChoose" = "Pick";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "You are a ghost who can only move things while nobody is looking.";
 "gameIdea9" = "You cross a desert in a giant walking house, and every part you fix slows another.";
 "gameIdeaChange" = "You can change every word of it.";
+"gameIdeaKept" = "First, connect your AI. Your idea is kept.";
 "gameIdeaName1" = "Moth Mail";
 "gameIdeaName2" = "Above the Flood";
 "gameIdeaName3" = "One Candle";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "coding guy";
 "helperNameDesign" = "game design guy";
 "helperNameLevels" = "levels guy";
+"helperNameRandom" = "random guy";
 "helperNameRelease" = "release guy";
 "helperNameSound" = "sound guy";
 "helperNameStory" = "story guy";
@@ -5496,9 +5499,7 @@
 "recordContinue" = "Continue";
 "recordCreated" = "created \"%1$@\"";
 "recordCrewmateOnModel" = "%1$@ on %2$@";
-"recordCrewmateReplied" = "The helper replied under \"%1$@\": %2$@";
 "recordCrewmateRepliedNamed" = "The %1$@ replied under \"%2$@\": %3$@";
-"recordCrewmateRepliedUntitled" = "The helper replied under a card: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "The %1$@ replied under a card: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Its answer carries on in %1$@ \"%2$@\"";
 "recordDeliveredAnswerNone" = "Its helper reported no answer";
@@ -6010,9 +6011,7 @@
 "recordStart" = "Start";
 "recordStartAgain" = "Start again";
 "recordStarted" = "%1$@ started.";
-"recordStartedCrewmate" = "A helper started.";
 "recordStartedCrewmateNamed" = "The %1$@ started.";
-"recordStartedCrewmateOn" = "A helper started on %1$@.";
 "recordStartedCrewmateOnNamed" = "The %1$@ started on %2$@.";
 "recordStartedOn" = "%2$@ started on %1$@.";
 "recordStarting" = "Starting";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "The company an AI comes from, such as Anthropic, OpenAI or Google.";
 "wordPullRequestForms" = "Pull request|pull request|pull requests|PR|PRs";
 "wordPullRequestText" = "A finished change that waits to be added to your game. You can look at it first.";
+"wordRandomForms" = "Random guy|random guy|random guys";
+"wordRandomText" = "The helper for odd jobs that fit no other kind of work.";
 "wordReasoningForms" = "Reasoning|reasoning";
 "wordReasoningText" = "How long the AI thinks before it answers. More thinking helps with hard work and costs more.";
 "wordReleaseForms" = "Release guy|release guy|release guys";

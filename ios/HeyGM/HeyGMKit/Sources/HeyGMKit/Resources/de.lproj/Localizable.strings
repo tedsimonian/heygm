@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Hilf mir beim Feinschliff meines Spiels %2$@: Spiel es ganz durch, liste auf, was nicht stimmt, und behebe zuerst die schlimmsten Probleme. Lies zuerst die Seiten in %1$@ und zeig mir dann die Liste, bevor du etwas änderst.";
 "gameDraftRelease" = "Führ mich durch die Veröffentlichung meines Spiels %2$@, einen Store nach dem anderen: was ich vorbereite, welche Knöpfe ich drücke und wie ich prüfe, dass es geklappt hat. Ich veröffentliche selbst. Lies zuerst die Seiten in %1$@.";
 "gameDraftSafe" = "Mach mein Spiel %2$@ bereit für Spieler: ein Absturzbericht, der den Spieler fragt, bevor er etwas sendet, ein klarer Ort für Rückmeldungen und eine sichtbare Versionsnummer, wobei die Dateien jeder Version aufbewahrt werden. Lies zuerst die Seiten in %1$@ und zeig mir dann den Plan, bevor du baust.";
+"gameDraftTalk" = "Ich möchte jetzt nur darüber reden. Starte kein Spiel und stelle mir nicht deine Fragen für ein neues Spiel. %1$@";
 "gameDraftUpdate" = "Hilf mir, ein Update für mein Spiel %2$@ zu machen: Prüfe, dass alte Spielstände noch aufgehen, behalte die alte Version als Rückweg und schreib die Patch Notes. Lies zuerst die Seiten in %1$@ und zeig mir dann den Plan. Ich veröffentliche selbst.";
 "gameEngineAlso" = "Passt auch sehr gut:";
 "gameEngineChoose" = "Auswählen";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "Du bist ein Geist und kannst Dinge nur bewegen, wenn niemand hinsieht.";
 "gameIdea9" = "Du durchquerst eine Wüste in einem riesigen laufenden Haus, und jedes Teil, das du reparierst, bremst ein anderes.";
 "gameIdeaChange" = "Du kannst jedes Wort ändern.";
+"gameIdeaKept" = "Verbinde zuerst deine KI. Deine Idee ist gespeichert.";
 "gameIdeaName1" = "Mottenpost";
 "gameIdeaName2" = "Über der Flut";
 "gameIdeaName3" = "Eine Kerze";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "Code-Typ";
 "helperNameDesign" = "Gamedesign-Typ";
 "helperNameLevels" = "Level-Typ";
+"helperNameRandom" = "Zufalls-Typ";
 "helperNameRelease" = "Release-Typ";
 "helperNameSound" = "Sound-Typ";
 "helperNameStory" = "Story-Typ";
@@ -5496,9 +5499,7 @@
 "recordContinue" = "Fortsetzen";
 "recordCreated" = "Aufgabe „%1$@“ angelegt";
 "recordCrewmateOnModel" = "%1$@ mit %2$@";
-"recordCrewmateReplied" = "Der Helfer hat unter „%1$@“ geantwortet: %2$@";
 "recordCrewmateRepliedNamed" = "Der %1$@ hat unter „%2$@“ geantwortet: %3$@";
-"recordCrewmateRepliedUntitled" = "Der Helfer hat unter einer Karte geantwortet: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Der %1$@ hat unter einer Karte geantwortet: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Ihre Antwort geht weiter in %1$@ „%2$@“";
 "recordDeliveredAnswerNone" = "Ihr Helfer hat keine Antwort berichtet";
@@ -6010,9 +6011,7 @@
 "recordStart" = "Starten";
 "recordStartAgain" = "Erneut starten";
 "recordStarted" = "%1$@ hat gestartet.";
-"recordStartedCrewmate" = "Ein Helfer hat gestartet.";
 "recordStartedCrewmateNamed" = "Der %1$@ hat gestartet.";
-"recordStartedCrewmateOn" = "Ein Helfer hat mit %1$@ gestartet.";
 "recordStartedCrewmateOnNamed" = "Der %1$@ hat mit %2$@ gestartet.";
 "recordStartedOn" = "%2$@ hat mit %1$@ gestartet.";
 "recordStarting" = "Startet";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "Die Firma, von der eine KI kommt, zum Beispiel Anthropic, OpenAI oder Google.";
 "wordPullRequestForms" = "Pull Request|Pull Requests";
 "wordPullRequestText" = "Eine fertige Änderung, die darauf wartet, in dein Spiel zu kommen. Du kannst sie vorher ansehen.";
+"wordRandomForms" = "Zufalls-Typ|Zufalls-Typen";
+"wordRandomText" = "Der Helfer für kleine Aufgaben, die zu keiner anderen Arbeit passen.";
 "wordReasoningForms" = "Denkaufwand";
 "wordReasoningText" = "Wie lange die KI nachdenkt, bevor sie antwortet. Mehr hilft bei schwerer Arbeit und kostet mehr.";
 "wordReleaseForms" = "Release-Typ|Release-Typen";

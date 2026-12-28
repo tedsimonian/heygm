@@ -1,7 +1,7 @@
 /**
  * Work the first mate files in a game names its area (`namedArea.ts`): a real
  * model left the optional fact out, so a coin picture stood at Code with a
- * helper called only "Helper". Asked through the served tools, with the call a
+ * helper called only "random guy". Asked through the served tools, with the call a
  * model makes when it leaves the area out.
  */
 

@@ -5,7 +5,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { CREWMATE_TAB_LABEL, CREWMATE_WORDS } from "../../src/shared/crewTranscript";
+import { CREWMATE_WORDS } from "../../src/shared/crewTranscript";
 import { reportSummary } from "../../src/shared/feed";
 import { helperName } from "../../src/shared/helperNames";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -23,6 +23,7 @@ import {
   crewLineKinds,
   crewLines,
   crewmateView,
+  RANDOM_HELPER,
   sentBy,
   sentWords,
 } from "./crewmateTab";
@@ -221,7 +222,7 @@ async function boardTask(page: Page, title: string): Promise<{ id: string; key: 
 const detailOf = (page: Page, id: string): Promise<TaskDetail> =>
   page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
-async function crewmateByKeys(page: Page, helper: string = CREWMATE_TAB_LABEL): Promise<void> {
+async function crewmateByKeys(page: Page, helper: string = RANDOM_HELPER): Promise<void> {
   const { strip, selected } = taskTabs(page);
   await expect(selected).toHaveText(INFO_TAB_LABEL);
   await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(helper);
@@ -259,7 +260,7 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
         }),
       ).toEqual({ connected: true, inert: true, hidden: "true" });
       const { selected } = taskTabs(page);
-      await expect(selected).toHaveText(CREWMATE_TAB_LABEL);
+      await expect(selected).toHaveText(RANDOM_HELPER);
       await untilFocused(selected);
       // Let Info's outgoing motion fully retire before exercising the retained visit.
       await expect(page.locator('[data-stage-entry="parked"]')).toHaveCount(1);

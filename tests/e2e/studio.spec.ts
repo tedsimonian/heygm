@@ -130,7 +130,7 @@ test("the studio shows one question, then the facts, and each opens what it says
       for (const title of STUDIO.working) await expect(section("working")).toContainText(title);
       await expect(section("waiting")).toContainText(STUDIO.waiting);
       await expect(section("working")).toContainText("Art guy");
-      await expect(section("waiting")).toContainText("Helper");
+      await expect(section("waiting")).toContainText("Random guy");
       await expect(section("later")).toContainText(STUDIO.later);
       const row = section("later").getByRole("button").first();
       await row.click();

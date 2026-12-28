@@ -47,6 +47,8 @@
   "wordProviderText": "Anthropic, OpenAI, Google처럼 AI를 만드는 회사예요.",
   "wordPullRequestForms": "끌어오기 요청",
   "wordPullRequestText": "게임에 더해지기를 기다리는 완성된 변경이에요. 먼저 살펴볼 수 있어요.",
+  "wordRandomForms": "만능 장인",
+  "wordRandomText": "다른 어떤 종류에도 맞지 않는 일을 하는 도우미예요.",
   "wordReasoningForms": "추론",
   "wordReasoningText": "AI가 답하기 전에 얼마나 오래 생각하는지예요. 많을수록 어려운 일에 좋고 비용도 더 들어요.",
   "wordReleaseForms": "출시 장인",

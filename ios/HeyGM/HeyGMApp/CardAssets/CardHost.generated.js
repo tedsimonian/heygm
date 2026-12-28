@@ -107643,6 +107643,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Get my game ${name} ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in ${folder} first, then show me the plan before you build.`;
   }
+  function gameDraftTalk(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أريد الآن أن أتحدث عن هذا فقط. لا تبدأ لعبة ولا تطرح عليّ أسئلتك الخاصة بلعبة جديدة. ${words2}`;
+      case "cs":
+        return `Zatím si o tom chci jen povídat. Nezačínej hru a nepokládej mi své otázky k nové hře. ${words2}`;
+      case "de":
+        return `Ich möchte jetzt nur darüber reden. Starte kein Spiel und stelle mir nicht deine Fragen für ein neues Spiel. ${words2}`;
+      case "es":
+        return `Por ahora solo quiero hablar de esto. No empieces un juego ni me hagas tus preguntas para un juego nuevo. ${words2}`;
+      case "fr":
+        return `Pour le moment, je veux seulement en parler. Ne commence pas de jeu et ne me pose pas tes questions pour un nouveau jeu. ${words2}`;
+      case "ja":
+        return `今はこれについて話したいだけです。ゲームは始めず、新しいゲームのための質問もしないでください。${words2}`;
+      case "ko":
+        return `지금은 이것에 대해 이야기만 하고 싶어요. 게임을 시작하지 말고, 새 게임을 위한 질문도 하지 마세요. ${words2}`;
+      case "pl":
+        return `Na razie chcę tylko o tym porozmawiać. Nie zaczynaj gry i nie zadawaj mi pytań do nowej gry. ${words2}`;
+      case "pt-BR":
+        return `Por enquanto só quero conversar sobre isto. Não comece um jogo e não me faça suas perguntas para um jogo novo. ${words2}`;
+      case "ru":
+        return `Пока я хочу только поговорить об этом. Не начинай игру и не задавай мне вопросы для новой игры. ${words2}`;
+      case "vi":
+        return `Bây giờ tôi chỉ muốn nói chuyện về điều này. Đừng bắt đầu trò chơi và đừng hỏi tôi các câu hỏi cho trò chơi mới. ${words2}`;
+      case "zh-Hans":
+        return `我现在只想聊聊这个。不要开始做游戏，也不要问我新游戏的问题。${words2}`;
+      case "zh-Hant":
+        return `我現在只想聊聊這個。不要開始做遊戲，也不要問我新遊戲的問題。${words2}`;
+      case "en-XA":
+        return `[Î öñļý ŵáñţ ţö ţáļķ áƀöûţ ţĥîš ƒöŕ ñöŵ. Ðö ñöţ šţáŕţ á ĝáɱé, áñð ðö ñöţ ášķ ɱé ýöûŕ ǫûéšţîöñš ƒöŕ á ñéŵ ĝáɱé. ${words2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. ‬${words2}`;
+    }
+    return `I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. ${words2}`;
+  }
   function gameDraftUpdate(input2) {
     const folder = input2.folder;
     const name = input2.name;
@@ -111470,6 +111506,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You can change every word of it.‬`;
     }
     return `You can change every word of it.`;
+  }
+  function gameIdeaKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أولًا، اربط الذكاء الاصطناعي الخاص بك. فكرتك محفوظة.`;
+      case "cs":
+        return `Nejdřív připojte svou AI. Váš nápad je uložený.`;
+      case "de":
+        return `Verbinde zuerst deine KI. Deine Idee ist gespeichert.`;
+      case "es":
+        return `Primero conecta tu IA. Tu idea está guardada.`;
+      case "fr":
+        return `Connectez d’abord votre IA. Votre idée est gardée.`;
+      case "ja":
+        return `まず AI を接続してください。アイデアは残してあります。`;
+      case "ko":
+        return `먼저 AI를 연결하세요. 아이디어는 그대로 있어요.`;
+      case "pl":
+        return `Najpierw połącz swoje AI. Twój pomysł jest zachowany.`;
+      case "pt-BR":
+        return `Primeiro, conecte sua IA. Sua ideia está guardada.`;
+      case "ru":
+        return `Сначала подключите свой ИИ. Ваша идея сохранена.`;
+      case "vi":
+        return `Trước tiên, hãy kết nối AI của bạn. Ý tưởng của bạn đã được giữ lại.`;
+      case "zh-Hans":
+        return `请先连接你的 AI。你的想法已保留。`;
+      case "zh-Hant":
+        return `請先連接你的 AI。你的想法已保留。`;
+      case "en-XA":
+        return `[Ƒîŕšţ, çöññéçţ ýöûŕ ÅÎ. Ýöûŕ îðéá îš ķéþţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First, connect your AI. Your idea is kept.‬`;
+    }
+    return `First, connect your AI. Your idea is kept.`;
   }
   function gameIdeaName1() {
     switch (currentLanguage()) {
@@ -123177,6 +123248,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮levels guy‬`;
     }
     return `levels guy`;
+  }
+  function helperNameRandom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل المهام العشوائية`;
+      case "cs":
+        return `borec přes všechno`;
+      case "de":
+        return `Zufalls-Typ`;
+      case "es":
+        return `crack de todo un poco`;
+      case "fr":
+        return `gars à tout faire`;
+      case "ja":
+        return `なんでもくん`;
+      case "ko":
+        return `만능 장인`;
+      case "pl":
+        return `spec od wszystkiego`;
+      case "pt-BR":
+        return `cara aleatório`;
+      case "ru":
+        return `спец по всему`;
+      case "vi":
+        return `anh việc vặt`;
+      case "zh-Hans":
+        return `随机哥`;
+      case "zh-Hant":
+        return `隨機哥`;
+      case "en-XA":
+        return `[ŕáñðöɱ ĝûý ~~~~]`;
+      case "ar-XB":
+        return `‮random guy‬`;
+    }
+    return `random guy`;
   }
   function helperNameRelease() {
     switch (currentLanguage()) {
@@ -169773,43 +169879,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${crewmate} on ${model}`;
   }
-  function recordCrewmateReplied(input2) {
-    const title = input2.title;
-    const words2 = input2.words;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ردّ المساعد في «${title}»: ${words2}`;
-      case "cs":
-        return `Pomocník odpověděl pod kartou „${title}“: ${words2}`;
-      case "de":
-        return `Der Helfer hat unter „${title}“ geantwortet: ${words2}`;
-      case "es":
-        return `El ayudante respondió en «${title}»: ${words2}`;
-      case "fr":
-        return `L’assistant a répondu sous « ${title} » : ${words2}`;
-      case "ja":
-        return `ヘルパーが「${title}」で返信しました：${words2}`;
-      case "ko":
-        return `도우미가 "${title}"에서 답장했어요: ${words2}`;
-      case "pl":
-        return `Odpowiedź pomocnika na karcie „${title}”: ${words2}`;
-      case "pt-BR":
-        return `O ajudante respondeu em “${title}”: ${words2}`;
-      case "ru":
-        return `Помощник ответил в карточке «${title}»: ${words2}`;
-      case "vi":
-        return `Trợ thủ đã trả lời trên “${title}”: ${words2}`;
-      case "zh-Hans":
-        return `助手在“${title}”下回复：${words2}`;
-      case "zh-Hant":
-        return `助手在「${title}」下回覆：${words2}`;
-      case "en-XA":
-        return `[Ţĥé ĥéļþéŕ ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The helper replied under "‬${title}‮": ‬${words2}`;
-    }
-    return `The helper replied under "${title}": ${words2}`;
-  }
   function recordCrewmateRepliedNamed(input2) {
     const helper = input2.helper;
     const title = input2.title;
@@ -169824,7 +169893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `El ${helper} respondió en «${title}»: ${words2}`;
       case "fr":
-        return `Le ${helper} a répondu sous « ${title} » : ${words2}`;
+        return `Le ${helper} a répondu sous « ${title} » : ${words2}`;
       case "ja":
         return `${helper}が「${title}」で返信しました：${words2}`;
       case "ko":
@@ -169848,42 +169917,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The ${helper} replied under "${title}": ${words2}`;
   }
-  function recordCrewmateRepliedUntitled(input2) {
-    const words2 = input2.words;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ردّ المساعد في بطاقة: ${words2}`;
-      case "cs":
-        return `Pomocník odpověděl pod kartou: ${words2}`;
-      case "de":
-        return `Der Helfer hat unter einer Karte geantwortet: ${words2}`;
-      case "es":
-        return `El ayudante respondió en una tarjeta: ${words2}`;
-      case "fr":
-        return `L’assistant a répondu sous une carte : ${words2}`;
-      case "ja":
-        return `ヘルパーがカードで返信しました：${words2}`;
-      case "ko":
-        return `도우미가 카드에서 답장했어요: ${words2}`;
-      case "pl":
-        return `Odpowiedź pomocnika na karcie: ${words2}`;
-      case "pt-BR":
-        return `O ajudante respondeu em um cartão: ${words2}`;
-      case "ru":
-        return `Помощник ответил в карточке: ${words2}`;
-      case "vi":
-        return `Trợ thủ đã trả lời trên một thẻ: ${words2}`;
-      case "zh-Hans":
-        return `助手在一张卡片下回复：${words2}`;
-      case "zh-Hant":
-        return `助手在一張卡片下回覆：${words2}`;
-      case "en-XA":
-        return `[Ţĥé ĥéļþéŕ ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The helper replied under a card: ‬${words2}`;
-    }
-    return `The helper replied under a card: ${words2}`;
-  }
   function recordCrewmateRepliedUntitledNamed(input2) {
     const helper = input2.helper;
     const words2 = input2.words;
@@ -169897,7 +169930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `El ${helper} respondió en una tarjeta: ${words2}`;
       case "fr":
-        return `Le ${helper} a répondu sous une carte : ${words2}`;
+        return `Le ${helper} a répondu sous une carte : ${words2}`;
       case "ja":
         return `${helper}がカードで返信しました：${words2}`;
       case "ko":
@@ -192242,41 +192275,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${who} started.`;
   }
-  function recordStartedCrewmate() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `بدأ مساعد.`;
-      case "cs":
-        return `Pomocník začal pracovat.`;
-      case "de":
-        return `Ein Helfer hat gestartet.`;
-      case "es":
-        return `Un ayudante empezó.`;
-      case "fr":
-        return `Un assistant a démarré.`;
-      case "ja":
-        return `ヘルパーが開始しました。`;
-      case "ko":
-        return `도우미가 시작했어요.`;
-      case "pl":
-        return `Pomocnik rozpoczął pracę.`;
-      case "pt-BR":
-        return `Um ajudante começou.`;
-      case "ru":
-        return `Помощник начал работу.`;
-      case "vi":
-        return `Một trợ thủ đã bắt đầu.`;
-      case "zh-Hans":
-        return `一位助手已开始。`;
-      case "zh-Hant":
-        return `一位助手已開始。`;
-      case "en-XA":
-        return `[Å ĥéļþéŕ šţáŕţéð. ~~~~~~]`;
-      case "ar-XB":
-        return `‮A helper started.‬`;
-    }
-    return `A helper started.`;
-  }
   function recordStartedCrewmateNamed(input2) {
     const helper = input2.helper;
     switch (currentLanguage()) {
@@ -192312,42 +192310,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The ‬${helper}‮ started.‬`;
     }
     return `The ${helper} started.`;
-  }
-  function recordStartedCrewmateOn(input2) {
-    const model = input2.model;
-    switch (currentLanguage()) {
-      case "ar":
-        return `بدأ مساعد باستخدام ${model}.`;
-      case "cs":
-        return `Pomocník začal pracovat na modelu ${model}.`;
-      case "de":
-        return `Ein Helfer hat mit ${model} gestartet.`;
-      case "es":
-        return `Un ayudante empezó con ${model}.`;
-      case "fr":
-        return `Un assistant a démarré avec ${model}.`;
-      case "ja":
-        return `ヘルパーが ${model} で開始しました。`;
-      case "ko":
-        return `도우미가 ${model}(으)로 시작했어요.`;
-      case "pl":
-        return `Pomocnik rozpoczął pracę na modelu ${model}.`;
-      case "pt-BR":
-        return `Um ajudante começou com ${model}.`;
-      case "ru":
-        return `Помощник начал работу на модели ${model}.`;
-      case "vi":
-        return `Một trợ thủ đã bắt đầu trên ${model}.`;
-      case "zh-Hans":
-        return `一位助手已使用 ${model} 开始。`;
-      case "zh-Hant":
-        return `一位助手已使用 ${model} 開始。`;
-      case "en-XA":
-        return `[Å ĥéļþéŕ šţáŕţéð öñ ${model}. ~~~~~~~]`;
-      case "ar-XB":
-        return `‮A helper started on ‬${model}‮.‬`;
-    }
-    return `A helper started on ${model}.`;
   }
   function recordStartedCrewmateOnNamed(input2) {
     const helper = input2.helper;
@@ -193110,7 +193072,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `Le dijiste al ${helper}: ${words2}`;
       case "fr":
-        return `Vous avez dit au ${helper} : ${words2}`;
+        return `Vous avez dit au ${helper} : ${words2}`;
       case "ja":
         return `${helper}に伝えました：${words2}`;
       case "ko":
@@ -392064,6 +392026,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A finished change that waits to be added to your game. You can look at it first.`;
   }
+  function wordRandomForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل المهام العشوائية`;
+      case "cs":
+        return `Borec přes všechno|borec přes všechno|borce přes všechno|borci přes všechno|borcem přes všechno`;
+      case "de":
+        return `Zufalls-Typ|Zufalls-Typen`;
+      case "es":
+        return `Crack de todo un poco|crack de todo un poco|cracks de todo un poco`;
+      case "fr":
+        return `Gars à tout faire|gars à tout faire`;
+      case "ja":
+        return `なんでもくん`;
+      case "ko":
+        return `만능 장인`;
+      case "pl":
+        return `Spec od wszystkiego|spec od wszystkiego|speca od wszystkiego|specowi od wszystkiego|specem od wszystkiego`;
+      case "pt-BR":
+        return `Cara aleatório|cara aleatório|caras aleatórios`;
+      case "ru":
+        return `Спец по всему|спец по всему|спеца по всему|спецу по всему|спецом по всему`;
+      case "vi":
+        return `Anh việc vặt|anh việc vặt`;
+      case "zh-Hans":
+        return `随机哥`;
+      case "zh-Hant":
+        return `隨機哥`;
+      case "en-XA":
+        return `[Ŕáñðöɱ ĝûý|ŕáñðöɱ ĝûý|ŕáñðöɱ ĝûýš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Random guy|random guy|random guys‬`;
+    }
+    return `Random guy|random guy|random guys`;
+  }
+  function wordRandomText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد للمهام المتفرقة التي لا تناسب أي نوع آخر من العمل.`;
+      case "cs":
+        return `Pomocník na drobné úkoly, které nepatří k žádnému jinému druhu práce.`;
+      case "de":
+        return `Der Helfer für kleine Aufgaben, die zu keiner anderen Arbeit passen.`;
+      case "es":
+        return `El ayudante para tareas sueltas que no encajan en ningún otro tipo de trabajo.`;
+      case "fr":
+        return `L’assistant des petites tâches qui n’entrent dans aucun autre type de travail.`;
+      case "ja":
+        return `ほかのどの種類にも入らない作業をするヘルパーです。`;
+      case "ko":
+        return `다른 어떤 종류에도 맞지 않는 일을 하는 도우미예요.`;
+      case "pl":
+        return `Pomocnik od drobnych zadań, które nie pasują do żadnej innej pracy.`;
+      case "pt-BR":
+        return `O ajudante para tarefas avulsas que não se encaixam em nenhum outro tipo de trabalho.`;
+      case "ru":
+        return `Помощник для разных мелких задач, которые не подходят ни к какой другой работе.`;
+      case "vi":
+        return `Trợ thủ cho những việc lẻ không thuộc loại công việc nào khác.`;
+      case "zh-Hans":
+        return `负责不属于其他任何类型的零散工作的助手。`;
+      case "zh-Hant":
+        return `負責不屬於其他任何類型的零散工作的助手。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ öðð ĵöƀš ţĥáţ ƒîţ ñö öţĥéŕ ķîñð öƒ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for odd jobs that fit no other kind of work.‬`;
+    }
+    return `The helper for odd jobs that fit no other kind of work.`;
+  }
   function wordReasoningForms() {
     switch (currentLanguage()) {
       case "ar":
@@ -397454,6 +397486,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDraftPolish,
     gameDraftRelease,
     gameDraftSafe,
+    gameDraftTalk,
     gameDraftUpdate,
     gameEngineAlso,
     gameEngineChoose,
@@ -397563,6 +397596,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea8,
     gameIdea9,
     gameIdeaChange,
+    gameIdeaKept,
     gameIdeaName1,
     gameIdeaName2,
     gameIdeaName3,
@@ -397896,6 +397930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     helperNameCode,
     helperNameDesign,
     helperNameLevels,
+    helperNameRandom,
     helperNameRelease,
     helperNameSound,
     helperNameStory,
@@ -399119,9 +399154,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordContinue,
     recordCreated,
     recordCrewmateOnModel,
-    recordCrewmateReplied,
     recordCrewmateRepliedNamed,
-    recordCrewmateRepliedUntitled,
     recordCrewmateRepliedUntitledNamed,
     recordDeliveredAnswerCarriesOn,
     recordDeliveredAnswerNone,
@@ -399663,9 +399696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordStart,
     recordStartAgain,
     recordStarted,
-    recordStartedCrewmate,
     recordStartedCrewmateNamed,
-    recordStartedCrewmateOn,
     recordStartedCrewmateOnNamed,
     recordStartedOn,
     recordStarting,
@@ -404932,6 +404963,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     wordProviderText,
     wordPullRequestForms,
     wordPullRequestText,
+    wordRandomForms,
+    wordRandomText,
     wordReasoningForms,
     wordReasoningText,
     wordReleaseForms,
@@ -407628,6 +407661,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDraftPolish": ["folder", "name"],
     "gameDraftRelease": ["folder", "name"],
     "gameDraftSafe": ["folder", "name"],
+    "gameDraftTalk": ["words"],
     "gameDraftUpdate": ["folder", "name"],
     "gameEngineAlso": [],
     "gameEngineChoose": [],
@@ -407737,6 +407771,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea8": [],
     "gameIdea9": [],
     "gameIdeaChange": [],
+    "gameIdeaKept": [],
     "gameIdeaName1": [],
     "gameIdeaName2": [],
     "gameIdeaName3": [],
@@ -408070,6 +408105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "helperNameCode": [],
     "helperNameDesign": [],
     "helperNameLevels": [],
+    "helperNameRandom": [],
     "helperNameRelease": [],
     "helperNameSound": [],
     "helperNameStory": [],
@@ -409293,9 +409329,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordContinue": [],
     "recordCreated": ["title"],
     "recordCrewmateOnModel": ["crewmate", "model"],
-    "recordCrewmateReplied": ["title", "words"],
     "recordCrewmateRepliedNamed": ["helper", "title", "words"],
-    "recordCrewmateRepliedUntitled": ["words"],
     "recordCrewmateRepliedUntitledNamed": ["helper", "words"],
     "recordDeliveredAnswerCarriesOn": ["key", "title"],
     "recordDeliveredAnswerNone": [],
@@ -409837,9 +409871,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordStart": [],
     "recordStartAgain": [],
     "recordStarted": ["who"],
-    "recordStartedCrewmate": [],
     "recordStartedCrewmateNamed": ["helper"],
-    "recordStartedCrewmateOn": ["model"],
     "recordStartedCrewmateOnNamed": ["helper", "model"],
     "recordStartedOn": ["model", "who"],
     "recordStarting": [],
@@ -415106,6 +415138,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "wordProviderText": [],
     "wordPullRequestForms": [],
     "wordPullRequestText": [],
+    "wordRandomForms": [],
+    "wordRandomText": [],
     "wordReasoningForms": [],
     "wordReasoningText": [],
     "wordReleaseForms": [],

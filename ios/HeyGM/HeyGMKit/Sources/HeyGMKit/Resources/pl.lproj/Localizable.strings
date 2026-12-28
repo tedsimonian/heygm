@@ -2691,6 +2691,7 @@
 "gameDraftPolish" = "Pomóż mi doszlifować moją grę %2$@: przejdź całą grę, wypisz, co jest nie tak, i najpierw napraw najgorsze problemy. Najpierw przeczytaj strony w %1$@, a potem pokaż mi listę, zanim coś zmienisz.";
 "gameDraftRelease" = "Przeprowadź mnie przez wydanie mojej gry %2$@, sklep po sklepie: co przygotować, które przyciski nacisnąć i jak sprawdzić, że się udało. Publikuję ją ja. Najpierw przeczytaj strony w %1$@.";
 "gameDraftSafe" = "Przygotuj moją grę %2$@ na graczy: raport o awarii, który pyta gracza, zanim cokolwiek wyśle, jedno jasne miejsce na opinie i widoczny numer wersji, z zachowaniem plików każdej wersji. Najpierw przeczytaj strony w %1$@, a potem pokaż mi plan, zanim zaczniesz budować.";
+"gameDraftTalk" = "Na razie chcę tylko o tym porozmawiać. Nie zaczynaj gry i nie zadawaj mi pytań do nowej gry. %1$@";
 "gameDraftUpdate" = "Pomóż mi zrobić aktualizację mojej gry %2$@: sprawdź, czy stare zapisy się otwierają, zachowaj starą wersję, żeby dało się wrócić, i napisz informacje o zmianach. Najpierw przeczytaj strony w %1$@, a potem pokaż mi plan. Publikuję ją ja.";
 "gameEngineAlso" = "Też bardzo pasuje:";
 "gameEngineChoose" = "Wybierz";
@@ -2800,6 +2801,7 @@
 "gameIdea8" = "Jesteś duchem i możesz ruszać rzeczy tylko wtedy, gdy nikt nie patrzy.";
 "gameIdea9" = "Przemierzasz pustynię w ogromnym chodzącym domu, a każda naprawiona część spowalnia inną.";
 "gameIdeaChange" = "Możesz zmienić każde słowo.";
+"gameIdeaKept" = "Najpierw połącz swoje AI. Twój pomysł jest zachowany.";
 "gameIdeaName1" = "Poczta ciem";
 "gameIdeaName2" = "Ponad powodzią";
 "gameIdeaName3" = "Jedna świeca";
@@ -3133,6 +3135,7 @@
 "helperNameCode" = "spec od kodu";
 "helperNameDesign" = "spec od game designu";
 "helperNameLevels" = "spec od poziomów";
+"helperNameRandom" = "spec od wszystkiego";
 "helperNameRelease" = "spec od premiery";
 "helperNameSound" = "spec od dźwięku";
 "helperNameStory" = "spec od fabuły";
@@ -5496,9 +5499,7 @@
 "recordContinue" = "Kontynuuj";
 "recordCreated" = "Utworzono zadanie „%1$@”";
 "recordCrewmateOnModel" = "%1$@ na modelu %2$@";
-"recordCrewmateReplied" = "Odpowiedź pomocnika na karcie „%1$@”: %2$@";
 "recordCrewmateRepliedNamed" = "Na karcie „%2$@” odpowiada %1$@: %3$@";
-"recordCrewmateRepliedUntitled" = "Odpowiedź pomocnika na karcie: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Na karcie odpowiada %1$@: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Jego odpowiedź jest kontynuowana w zadaniu %1$@ „%2$@”";
 "recordDeliveredAnswerNone" = "Jego pomocnik nie zgłosił odpowiedzi";
@@ -6010,9 +6011,7 @@
 "recordStart" = "Uruchom";
 "recordStartAgain" = "Uruchom ponownie";
 "recordStarted" = "%1$@ rozpoczął pracę.";
-"recordStartedCrewmate" = "Pomocnik rozpoczął pracę.";
 "recordStartedCrewmateNamed" = "Pracę zaczyna %1$@.";
-"recordStartedCrewmateOn" = "Pomocnik rozpoczął pracę na modelu %1$@.";
 "recordStartedCrewmateOnNamed" = "Pracę zaczyna %1$@ na modelu %2$@.";
 "recordStartedOn" = "%2$@ rozpoczął pracę na modelu %1$@.";
 "recordStarting" = "Uruchamianie";
@@ -11139,6 +11138,8 @@
 "wordProviderText" = "Firma, od której pochodzi AI, na przykład Anthropic, OpenAI lub Google.";
 "wordPullRequestForms" = "Pull request|pull request|pull requesta|pull requestem|pull requeście|pull requesty|pull requestów";
 "wordPullRequestText" = "Gotowa zmiana, która czeka na dodanie do twojej gry. Możesz ją najpierw obejrzeć.";
+"wordRandomForms" = "Spec od wszystkiego|spec od wszystkiego|speca od wszystkiego|specowi od wszystkiego|specem od wszystkiego";
+"wordRandomText" = "Pomocnik od drobnych zadań, które nie pasują do żadnej innej pracy.";
 "wordReasoningForms" = "Rozumowanie|rozumowanie|rozumowania";
 "wordReasoningText" = "Jak długo AI myśli, zanim odpowie. Więcej myślenia pomaga w trudnej pracy i kosztuje więcej.";
 "wordReleaseForms" = "Spec od premiery|spec od premiery|speca od premiery|specowi od premiery|specem od premiery";
