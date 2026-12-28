@@ -267,6 +267,8 @@ export async function focusFrameAfterStage(
  */
 export async function stageAtRest(page: Page): Promise<void> {
   await expect(page.locator('[data-card-layer] [data-stage-entry="outgoing"]')).toHaveCount(0);
+  // A card that opens by itself takes no press on its buttons at first.
+  await expect(page.locator("[data-card-layer] [data-card-settling]")).toHaveCount(0);
   await page.waitForFunction(
     () => {
       // An animation on what carries the card layer moves every card with
