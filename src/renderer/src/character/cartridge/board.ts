@@ -1,4 +1,3 @@
-import { WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { Layer } from "../crew/crewCanvas";
 import { type PictureName, picture, ready } from "./art";
 import { lean, see, UNIT } from "./camera";
@@ -31,14 +30,6 @@ const PEER: Readonly<Record<Lamps, Colors>> = {
 };
 const COPPER = { rest: "#8d6b45", work: "#f0bd8b" } as const;
 const PRINT = { rest: "#77707a", work: "#c7ada4" } as const;
-
-/** The families' colors, printed soft so the lamps and the cartridges stay the bright things. */
-export const FAMILY: Readonly<Record<WorkFamily, string>> = {
-  design: "#f0a860",
-  sound: "#86a9ec",
-  art: "#ee9aa8",
-  build: "#6fcfa8",
-};
 
 /** A board with round corners, from its four sides in world units. */
 function outline(left: number, right: number, back: number, front: number, round: number): Path2D {
@@ -154,21 +145,6 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
       ctx.fill();
       ctx.stroke();
     }
-  ctx.globalAlpha = 1;
-
-  // A family's areas share a faint tint and a printed line round them.
-  for (const family of WORK_FAMILIES) {
-    const color = FAMILY[family];
-    const [left = 0, right = 0, far = 0, near = 0] = plan.get(`family:${family}`) ?? [];
-    const field = outline(left + 0.06, right - 0.06, far, near, 0.22);
-    ctx.fillStyle = color;
-    ctx.globalAlpha = lamps === "work" ? 0.1 : 0.06;
-    ctx.fill(field);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.globalAlpha = lamps === "work" ? 0.75 : 0.5;
-    ctx.stroke(field);
-  }
   ctx.globalAlpha = 1;
 
   const boxes = partsOf(plan, "slots:").filter(([part]) => !part.startsWith("slots:@"));

@@ -131,22 +131,12 @@ describe("the table's layout", () => {
     expect(new Set(seats.slice(0, 31).map(({ k }) => k)).size).toBe(1);
   });
 
-  test("a family stays together in one row, under one heading", () => {
+  test("a family stays together in one row", () => {
     const rows = rowsOf(FAMILIES).map((row) => [...new Set(row.map(({ family }) => family))]);
     expect(rows).toEqual([
       ["design", "sound"],
       ["art", "build"],
     ]);
-    const table = plan(FAMILIES, { story: 8 });
-    for (const { id, family } of FAMILIES) {
-      const [left = 0, right = 0, back = 0, front = 0] = table.get(`family:${family}`) ?? [];
-      for (const [part, [x = 0, y = 0]] of boxes(table, `slots:${id}:`)) {
-        expect(x - 1.25, part).toBeGreaterThanOrEqual(left);
-        expect(x + 1.25, part).toBeLessThanOrEqual(right);
-        expect(y, part).toBeLessThan(back);
-        expect(y, part).toBeGreaterThan(front);
-      }
-    }
   });
 
   test("in every room the whole scene fits, and each name has a line and a width of its own", () => {
@@ -177,10 +167,10 @@ describe("the table's layout", () => {
           const [before = Number.NEGATIVE_INFINITY] = row[n - 1] ?? [];
           expect((x - before) * see(0, y).unit * scale, at).toBeGreaterThan(80);
         }
-        // An area's name lies a whole line behind its family's.
-        const [, y = 0] = table.get("name:story") ?? [];
-        const [, , , front = 0] = table.get("family:design") ?? [];
-        expect((see(0, front).y - see(0, y).y) * scale, at).toBeGreaterThan(18);
+        // The near edge, with the GM's own computer's name on it, is a whole line before an area's name.
+        const [, y = 0] = table.get("name:code") ?? [];
+        const { front } = mat(table);
+        expect((see(0, front + 0.2).y - see(0, y).y) * scale, at).toBeGreaterThan(18);
       }
     expect(shownIn({ width: 960, height: 392 })).toBeLessThan(
       shownIn({ width: 1440, height: 676 }),

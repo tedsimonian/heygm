@@ -65,7 +65,7 @@ export function jobPlaceName(place: JobPlace): string {
   }[place]();
 }
 
-/** The heading over a family's areas; art and sound share their one area's word. */
+/** A family of work, as All work names it; art and sound share their one area's word. */
 export function familyName(family: WorkFamily): string {
   return {
     design: m.crewFamilyDesign,
