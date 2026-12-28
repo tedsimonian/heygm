@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { COMMAND_IDS, catalogKeys } from "../../src/shared/keyboard";
 import { SETTINGS_INNERS, SETTINGS_PAGE_IDS } from "../../src/shared/settingsLayout";
+import { openDevicesPage } from "./deviceFixtures";
 import { drawnFrameIn } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -227,11 +228,13 @@ for (const theme of ["dark", "light"] as const) {
       for (const id of SETTINGS_PAGE_IDS) {
         await openSettingsPlace(page, id);
         await expect(settingsTab(page, id)).toHaveAttribute("aria-selected", "true");
-        // The ways to reach this computer arrive only once the app has asked the system.
-        if (id === "devices")
-          await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
         await read(`Settings ${id}`);
       }
+      await settingsTab(page, "devices").click();
+      await openDevicesPage(page, "network");
+      // The ways to reach this computer arrive only once the app has asked the system.
+      await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
+      await read("Settings devices network");
       for (const [id, inner] of Object.entries(SETTINGS_INNERS)) {
         await openSettingsPlace(page, id);
         // This one is a page of its own in a frame, which shows once it has drawn.

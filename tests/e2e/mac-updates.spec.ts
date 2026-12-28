@@ -49,6 +49,7 @@ test("a saved channel survives restart and stable never downgrades an ahead alph
       .toMatchObject({ channel: "stable", updateAvailable: false, latestVersion: STABLE_TARGET });
     for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme, { close: false });
+      await openSettingsPlace(page, "version");
       await regionShot(
         page.locator('[data-setting="update-channel"]'),
         test.info().outputPath(`channel-${theme}.png`),
@@ -103,6 +104,7 @@ test("a Mac copy with no certificate leads to the new version's page and install
     await app.evaluate(() => {
       globalThis.__macUpdateFixture.targets.alpha = "0.2.0-beta.1";
     });
+    await panel.getByText(m.settingsAutomationDetails(), { exact: true }).click();
     await panel.getByRole("button", { name: UPDATE_WORDS.check }).click();
     await expect(get).toHaveCount(0);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -477,6 +479,7 @@ test("unknown installation ownership explains the refusal without offering repla
       .toBe(1);
     for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme, { close: false });
+      await openSettingsPlace(page, "version");
       await regionShot(
         page.locator('[data-setting="version"]').locator(".."),
         test.info().outputPath(`unknown-installation-${theme}.png`),

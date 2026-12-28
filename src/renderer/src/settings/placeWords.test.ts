@@ -18,7 +18,7 @@ describe("a card's Settings button names its place", () => {
         settingsPlaceWords({
           effect: { kind: "open", target: "settings", section: "general", item: "start-at-login" },
         }),
-      ).toBe("Settings › Basics › Start at login");
+      ).toBe("Settings › Basics › Start with my computer");
       // A section's own item, such as a project's id, names the page.
       expect(
         settingsPlaceWords({
