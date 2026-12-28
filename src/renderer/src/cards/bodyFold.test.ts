@@ -21,6 +21,37 @@ describe("a long card's first look", () => {
     expect(more).toContain("Checked");
   });
 
+  it("keeps what the person must do after a yes in sight, under the fold", () => {
+    const strip = (who: string) =>
+      `<div data-inf-after-merge="end"><p data-inf-after-merge-lead="${who}">After</p></div>`;
+    const lead = `<h3>Why</h3><p>${words(30)}</p>`;
+    expect(fold(`${lead}${rest}${strip("captain")}`)[1]).toMatch(/<\/details><div data-inf-after/);
+    expect(fold(`${lead}${rest}${strip("crew")}`)[1]).toMatch(/<\/div><\/details>$/);
+  });
+
+  it("shows what finished work looks like before it tells of it", () => {
+    const view = (name: string) =>
+      `<section><p>${name}</p><table><tr><td><img src="${name}"></td></tr></table></section>`;
+    const story = `<h3>Why</h3><p>${words(30)}</p><h3>Before and after</h3><p>Before</p>${view("coin")}${view("shine")}`;
+    const [lead, more] = fold(`${story}${rest}`);
+    expect(lead).toBe(`${view("coin")}<h3>Why</h3><p>${words(30)}</p>`);
+    expect(more).not.toContain("coin");
+    expect(more).toContain(view("shine"));
+    // Words another author wrote may point at their picture, so it stays where it was put.
+    const own = `<h3>Why</h3><p>${words(30)}</p>${rest}<p>Below</p>${view("coin")}`;
+    expect(fold(own)[0]).not.toContain("coin");
+  });
+
+  it("shows one new picture without the table around it", () => {
+    const picture = `<figure style="margin:0"><img src="coin"></figure>`;
+    const [lead] = fold(
+      `<h3>Why</h3><p>${words(30)}</p><h3>Before and after</h3><section><p>The coin</p><table><thead><tr><th>New</th></tr></thead><tbody><tr><td>${picture}</td></tr></tbody></table></section>${rest}`,
+    );
+    expect(lead).toContain(
+      `<section class="inf-first-look">${picture}<p>The coin</p></section><h3>Why</h3>`,
+    );
+  });
+
   it("leaves a short rest open", () => {
     expect(fold(`<p>${words(40)}</p><h3>More</h3><p>${words(20)}</p>`)).toHaveLength(1);
   });

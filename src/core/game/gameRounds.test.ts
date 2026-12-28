@@ -10,6 +10,7 @@ const part = (id: string, ...needs: string[]) => ({
   title: `Round ${id}`,
   goal: `Build round ${id}.`,
   kind: "implement" as const,
+  area: "code",
   needs: needs.map((on) => ({ on, moment: "approved" as const })),
 });
 const ROUNDS = { parts: [part("one"), part("two", "one")], required_actions: [] };

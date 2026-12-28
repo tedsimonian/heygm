@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>cài đặt · %1$ld giá trị</string>
+      <string>lựa chọn của bạn đến giờ · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1177,6 +1177,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld dòng</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@, %1$ld người giúp</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Hiện tất cả %1$ld</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -4621,6 +4649,34 @@
       <string>ld</string>
       <key>other</key>
       <string>Không thấy mâu thuẫn. Đã đọc %1$ld trang được duyệt.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Câu này thắng vì có %1$ld điều phù hợp. Câu có nhiều điều phù hợp nhất sẽ thắng.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld mảnh trong trò chơi</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

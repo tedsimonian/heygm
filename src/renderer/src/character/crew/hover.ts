@@ -63,8 +63,11 @@ export function crewHit(
 
 export type Box = { left: number; top: number; right: number; bottom: number };
 
-/** Where a summary may sit: inside `within`, and over none of `avoid`. */
-export type SummaryRoom = { within: Box; avoid: readonly Box[] };
+/**
+ * Where a summary may sit: inside `within`, and over none of `avoid`. `foot`
+ * is the top of what stands over the message box, for a list that may be long.
+ */
+export type SummaryRoom = { within: Box; avoid: readonly Box[]; foot?: number };
 
 export type SummaryPlacement = {
   /** The panel's top-left corner. */

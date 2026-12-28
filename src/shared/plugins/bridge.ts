@@ -19,6 +19,7 @@ import { KNOWLEDGE_ID_EXACT } from "../knowledge";
 import { FRAME_LINK_HREF_MAX } from "../linkify";
 import type { OnScreenKind } from "../privateDetails";
 import { TASK_KEY_EXACT } from "../taskKeys";
+import type { WordPattern } from "../wordMatch";
 import { mediatedFetchRequestSchema } from "./fetch";
 import type { ReadTransfer } from "./readTransfer";
 
@@ -228,7 +229,8 @@ export const AS_BUILT_WORDS = "As built";
  * is not a preview. A skip sends that option, and the record says so
  * (`cardAnswerLines`).
  */
-export const DEFAULT_WORDS = "Default";
+// i18n-exempt: one of the frame's own tags, which are English in every language, as Recommended is
+export const DEFAULT_WORDS = "Suggested";
 
 const correlationId = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
 const fmMarker = z.literal(FRAME_BRIDGE_VERSION);
@@ -657,6 +659,15 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   /** The page's Esc hid the details a press showed there; the window hides every other shown one too. */
   z.object({ fm: fmMarker, type: z.literal("private-hide"), document: z.string() }),
+  /** The word of HeyGM the pointer is on, in the page's own coordinates, or null as it leaves (`FRAME_WORDS_SCRIPT`). */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("word"),
+    document: z.string(),
+    id: z.string().nullable(),
+    press: z.boolean().optional(),
+    box: z.object({ left: z.number(), top: z.number(), bottom: z.number() }).optional(),
+  }),
   z.object({ fm: fmMarker, type: z.literal("key"), document: z.string(), press: offeredKeySchema }),
   z.object({ fm: fmMarker, type: z.literal("typing"), document: z.string(), typing: z.boolean() }),
   /**
@@ -885,6 +896,8 @@ export type HostMessage =
       colors?: string;
       /** Whether the page hides personal details, and the words its bars say (`FRAME_PRIVATE_SCRIPT`). */
       private?: FramePrivacy;
+      /** The words of HeyGM the page underlines, or null for none (`FRAME_WORDS_SCRIPT`). */
+      words?: WordPattern | null;
     }
   /** The card is shown: a held page releases its scripts and animations. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "activate" }

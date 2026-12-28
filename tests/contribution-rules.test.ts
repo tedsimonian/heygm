@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { plan, provesChange } from "../scripts/contribution/prove-tests.mjs";
+import { parts, plan, provesChange } from "../scripts/contribution/prove-tests.mjs";
 import { contributionProblems, raceProblems, section } from "../scripts/contribution/rules.mjs";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
@@ -252,6 +252,34 @@ describe("the proof that a test tests the change", () => {
     expect(provesChange(notLoaded, "fix")).toBe(false);
     expect(provesChange(notLoaded, "feat")).toBe(true);
     expect(provesChange({ numFailedTests: 0, testResults: [] }, "feat")).toBe(false);
+  });
+
+  it("splits a big change into parts that together hold every test once", () => {
+    const tests = (count: number) =>
+      Array.from({ length: count }, (_, index) => `${index}.test.ts`);
+    expect(parts([])).toEqual([[]]);
+    expect(parts(tests(80))).toEqual([tests(80)]);
+    const split = parts(tests(859));
+    expect(split).toHaveLength(11);
+    expect(Math.max(...split.map((part) => part.length))).toBeLessThanOrEqual(80);
+    expect(split.flat().sort()).toEqual(tests(859).sort());
+  });
+
+  it("needs every part to pass before one part's proof counts", () => {
+    const { jobs } = loadYamlFile(".github/workflows/checks.yml") as {
+      jobs: Record<
+        string,
+        { if?: string; needs?: unknown; steps: { run?: string; env?: object }[] }
+      >;
+    };
+    expect(jobs.all?.needs).toEqual(["code", "windows", "tests", "probes", "window", "proof"]);
+    expect(jobs.proof?.needs).toBe("proof-part");
+    // It still runs, and refuses, when a part failed or never started.
+    expect(jobs.proof?.if).toContain("always()");
+    expect(jobs.proof?.steps[0]).toEqual({
+      run: 'test "$RESULT" = success',
+      env: { RESULT: "${{ needs.proof-part.result }}" },
+    });
   });
 });
 

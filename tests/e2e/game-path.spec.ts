@@ -8,9 +8,11 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { PATH_STEPS, type PathChange } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
+import { resizeWindow } from "./layout";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
 import {
@@ -40,6 +42,15 @@ const at = (page: Page, place: string) =>
   expect(page.locator(`[data-game-path$="/${place}"]`)).toBeVisible();
 const stepIs = (page: Page, step: string, state: string) =>
   expect(page.locator(`[data-game-step="${step}"]`)).toHaveAttribute("data-state", state);
+
+/** The step's choice and its yellow button are in sight without a scroll, in the smallest window too. */
+async function choiceInSight(app: ElectronApplication, page: Page): Promise<void> {
+  const before = await resizeWindow(app, page, SMALLEST_WINDOW);
+  const box = page.locator("[data-game-now]").first();
+  await expect(box.getByRole("heading").first()).toBeInViewport({ ratio: 1 });
+  await expect(box.locator('[data-button="primary"]')).toBeInViewport({ ratio: 1 });
+  await resizeWindow(app, page, before);
+}
 
 /** The start screen, from the button over the message box. */
 async function openStart(page: Page): Promise<Locator> {
@@ -76,6 +87,8 @@ async function keepOpened(app: ElectronApplication): Promise<() => Promise<strin
   return () => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened);
 }
 
+const MOTH_IDEA = "Moth Post. A moth carries letters, but every light pulls it off course.";
+
 test("a first game goes from one box to a release, with a second round", async () => {
   test.setTimeout(180_000);
   const launched = await launchApp({ withMockProvider: true });
@@ -107,7 +120,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(page.locator("[data-game-pick-folder]")).toBeVisible();
       await page.keyboard.press("Escape");
       // Sending the words asks first: a message never starts a game by itself.
-      await pitch.fill("Moth Post. A moth carries letters, but every light pulls it off course.");
+      await pitch.fill(MOTH_IDEA);
       await pitch.press("Enter");
       await expect(page.locator('[data-game-sure="yes"]')).toBeFocused();
       await picture(page, "04-sure");
@@ -126,7 +139,15 @@ test("a first game goes from one box to a release, with a second round", async (
       ]);
       await stepIs(page, "idea", "passed");
       await stepIs(page, "prototype", "here");
+      await expect(page.locator('[data-game-work="working"]')).toContainText(m.gameFirstWait());
+      await page.locator("[data-game-answers] > summary").click();
+      await expect(page.locator('[data-game-said="pitch"]')).toContainText(MOTH_IDEA);
       await picture(page, "06-prototype-working");
+      await expect(page.locator("[data-game-which]")).toContainText("Moth Post");
+      await expect(page.locator("[data-game-mine]")).toHaveCount(0);
+      await page.locator("[data-game-name-change]").click();
+      await expect(page.locator('[data-game-text="name"]')).toHaveValue("Moth Post");
+      await expect(page.locator("[data-game-name-change]")).toHaveCount(0);
       await page.locator('[data-game-step="live"]').click();
       await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
       await expect(page.locator('[data-game-stands="not-started"]')).toBeVisible();
@@ -143,11 +164,14 @@ test("a first game goes from one box to a release, with a second round", async (
       await page.locator("[data-game-rename]").click();
       await expect(page.locator("[data-game-rename]")).toBeDisabled();
       await page.locator('[data-game-step="prototype"]').click();
+      // Its helper is still at work here, so what opens is the game as it was.
+      await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayBefore());
       await page.locator("[data-game-play]").click();
       await expect.poll(opened).toEqual([pathToFileURL(join(folder, "game", "index.html")).href]);
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayedHere());
       await expect(page.locator("[data-game-fun-go]")).toBeDisabled();
       await picture(page, "07-was-it-fun");
+      await choiceInSight(launched.app, page);
       await answer(page, "no").check();
       await expect(page.locator('[data-game-text="not-fun"]')).toBeVisible();
       await picture(page, "08-not-fun");
@@ -161,6 +185,7 @@ test("a first game goes from one box to a release, with a second round", async (
     });
     await test.step("plan, build a part, show it, and go round again", async () => {
       await picture(page, "10-plan");
+      await choiceInSight(launched.app, page);
       await page.locator('[data-game-settle="gamePlan"]').click();
       await at(page, "build");
       await expect(page.locator('[data-game-round="1"]')).toBeVisible();
@@ -168,6 +193,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await page.locator("[data-game-played-elsewhere]").click();
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayedElsewhere());
       await picture(page, "12-build-played");
+      await choiceInSight(launched.app, page);
       await page.locator('[data-game-settle="gamePart"]').click();
       await at(page, "demo");
       // The person's word is kept as their word, never as something the app saw.
@@ -178,6 +204,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await page.locator("[data-game-save-demo]").click();
       await expect(answer(page, "part")).toBeChecked();
       await picture(page, "14-after-a-demo");
+      await choiceInSight(launched.app, page);
       await page.locator('[data-game-next-part="part"]').click();
       await at(page, "build");
       await expect(page.locator('[data-game-round="2"]')).toBeVisible();
@@ -202,9 +229,11 @@ test("a first game goes from one box to a release, with a second round", async (
       expect(pages("release.md")).toContain("text on screen");
       expect(pages("release.md")).toContain("in their words: A mode for one hand");
       await picture(page, "15-polish");
+      await choiceInSight(launched.app, page);
       await page.locator("[data-game-play]").click();
       await page.locator('[data-game-settle="wholeGame"]').click();
       await at(page, "release");
+      await choiceInSight(launched.app, page);
       await answer(page, "itch").click();
       await expect(answer(page, "itch")).toBeChecked();
       for (const words of [m.gameSafeCrash(), m.gameSafeFeedback(), m.gameSafeVersion()]) {
@@ -218,6 +247,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await stepIs(page, "live", "here");
       await expect(page.locator('[data-game-ask="listen"]')).toBeVisible();
       await picture(page, "17-new-game-plus");
+      await choiceInSight(launched.app, page);
     });
     await test.step("the plan is in the game's own project and its history", async () => {
       expect(existsSync(folder)).toBe(true);
@@ -509,11 +539,11 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       }
       await pitch.fill(`${LONG} ${SPOKEN}`);
     });
-    const folder = join(launched.userDataDir, "fleet", "you-steer-a-small");
+    const folder = join(launched.userDataDir, "fleet", "you-steer-a-small-ferry");
     await test.step("start it, and find the files with the game", async () => {
       await page.locator('[data-game-way="idea"]').click();
       await expect(
-        page.getByText(m.gameFirstVersionTask({ name: "You steer a small" })).first(),
+        page.getByText(m.gameFirstVersionTask({ name: "You steer a small ferry…" })).first(),
       ).toBeVisible({ timeout: 30_000 });
       await page.locator('[data-game-step="idea"]').click();
       await expect(page.locator('[data-game-file="river.png"] img')).toBeVisible();
@@ -621,6 +651,17 @@ test("the first version starts from its button, with nothing to send", async () 
     await at(page, "prototype");
     await expect(page.locator("[data-game-work]")).toHaveCount(1);
     await picture(page, "21-first-version-started");
+    // With a second game, the path says which one is open and leads to the other.
+    await page.keyboard.press("Escape");
+    await givenGame(page, "Fog Bell");
+    await at(page, "prototype");
+    const which = page.locator("[data-game-which]");
+    await expect(which).toContainText("Moth Post");
+    await picture(page, "22-which-game");
+    await page.locator("[data-game-mine]").click();
+    await page.locator("[data-game-open]").filter({ hasText: "Fog Bell" }).click();
+    await expect(which).toContainText("Fog Bell");
+    await expect(page.locator("[data-game-work]")).toHaveCount(0);
   } finally {
     await launched.close();
   }
@@ -737,6 +778,73 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
   }
 });
 
+test("a small change is added to a game that came without a history", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true, scenarios: [smallChange] });
+  try {
+    const { page } = launched;
+    const folder = join(launched.userDataDir, "my old ball game");
+    mkdirSync(folder);
+    // e2e-fixture: input -- a one-page game the person made, in a folder no git knows.
+    writeFileSync(join(folder, "index.html"), "<title>Ball</title>");
+    // e2e-fixture: input -- the secret beside it.
+    writeFileSync(join(folder, ".env"), "KEY=mine");
+    smallChangeTurns.file = "index.html";
+    await page.evaluate(async (path) => {
+      const { repo } = await window.heygm.repos.setup({ kind: "adopt", path });
+      await window.heygm.game.start(repo.id, { name: "Ball", way: "existing", at: "prototype" });
+      await window.heygm.game.change(repo.id, {
+        played: { step: "prototype", how: "elsewhere" },
+      });
+    }, folder);
+    await page.locator("[data-open-game-path]").click();
+    await at(page, "prototype");
+    // e2e-fixture: input -- the person goes on by themselves before they ask.
+    writeFileSync(join(folder, "notes.txt"), "the ball is red");
+    await pressKey(answer(page, "change"), "Space");
+    const words = page.locator('[data-game-text="small-change"]');
+    await words.fill(SMALL_CHANGE_WORDS);
+    await pressKey(words, "Enter");
+    await page.locator('[data-game-work="you"] button').click({ timeout: 60_000 });
+    const card = shownCard(page, SMALL_CHANGE_WORDS);
+    await expect(card).toBeVisible();
+    await card.getByRole("button", { name: "Add it to the game" }).click();
+    await expect
+      .poll(() => readFileSync(join(folder, "index.html"), "utf8"), { timeout: 30_000 })
+      .toBe("2\n");
+    const git = (...args: string[]) =>
+      execFileSync("git", ["-C", folder, ...args], { encoding: "utf8" }).trim();
+    expect(git("status", "--porcelain")).toBe("");
+    expect(git("ls-files").split("\n")).toContain("notes.txt");
+    expect(git("ls-files")).not.toContain(".env");
+    expect(readFileSync(join(folder, ".env"), "utf8")).toBe("KEY=mine");
+    // A second change that is closed and not added never reads as done.
+    smallChangeTurns.file = "extra.txt";
+    await page.locator("[data-open-game-path]").click();
+    await at(page, "prototype");
+    await expect(page.locator('[data-game-work="finished"]')).toContainText(m.gameStateDone());
+    // What changed is played again before the person says how it is.
+    await page.locator("[data-game-played-elsewhere]").click();
+    await pressKey(answer(page, "change"), "Space");
+    await words.fill(SMALL_CHANGE_WORDS);
+    await pressKey(words, "Enter");
+    await expect(page.locator('[data-game-work="you"]')).toBeVisible({ timeout: 60_000 });
+    await page.evaluate(async () => {
+      const board = await window.heygm.tasks.board();
+      const open = board.tasks.find(({ status }) => status === "active");
+      if (!open) throw new Error("no open work");
+      await window.heygm.task.closeDone(open.id);
+    });
+    await expect(page.locator("[data-game-apart]")).toContainText(m.shellWorkNotJoined());
+    await expect(page.locator("[data-game-apart]")).not.toContainText(m.gameStateDone());
+    await picture(page, "26-not-in-the-game");
+    expect(existsSync(join(folder, "extra.txt"))).toBe(false);
+  } finally {
+    smallChangeTurns.file = "jump.txt";
+    await launched.close();
+  }
+});
+
 test("a story game opens its own story before the work, and a puzzle is not asked", async () => {
   test.setTimeout(120_000);
   const launched = await launchApp({ withMockProvider: true });
@@ -761,10 +869,7 @@ test("a story game opens its own story before the work, and a puzzle is not aske
     };
     const another = async () => {
       await page.keyboard.press("Escape");
-      await page
-        .locator("[data-game-go-on]")
-        .getByRole("button", { name: m.gameAnother() })
-        .click();
+      await page.locator("[data-game-go-on]").getByRole("button", { name: m.gameNew() }).click();
     };
     await page.locator("[data-open-game-path]").click();
     await at(page, "plan");
@@ -883,14 +988,14 @@ test("the next game knows what the person picked before, and asks before it reme
       await at(page, "prototype");
       // The path goes on with the game that was open, so the new one is picked from the list.
       await page.keyboard.press("Escape");
-      await say(m.gameAnother()).click();
+      await say(m.gameNew()).click();
       await page.locator("[data-game-open]").filter({ hasText: name }).click();
       await at(page, "prototype");
       await questions();
     };
     const openMemory = async () => {
       await page.keyboard.press("Escape");
-      await say(m.gameAnother()).click();
+      await say(m.gameNew()).click();
       await page.locator("[data-game-start-screen] summary").click();
     };
     await test.step("a first game says nothing about the past", async () => {

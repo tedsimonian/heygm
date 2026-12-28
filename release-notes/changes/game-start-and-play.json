@@ -4,7 +4,7 @@
       "id": "game-start-and-play",
       "kind": "feature",
       "title": "Start a game on Home, and play it from HeyGM",
-      "body": "Home now asks what game to make. Type, talk or add pictures, and press Start from an idea; or choose the folder of a game you already have. The Path shows the eight steps in one row, with one button for the next thing. When there is something to play, Play opens it, and only then HeyGM asks if it was fun. Every question lets you describe your own answer, and questions of taste can show you new choices.",
+      "body": "Home now asks what game to make. Type, talk or add pictures, and press Start from an idea; or choose the folder of a game you already have. The Roadmap shows the eight steps, with one button for the next thing. When there is something to play, Play opens it, and only then HeyGM asks if it was fun. Every question lets you describe your own answer, and questions of taste can show you new choices.",
       "area": "other",
       "picture": {
         "dark": "game-start-and-play-dark.webp",
@@ -36,9 +36,21 @@
       "id": "one-round-at-a-time",
       "kind": "improvement",
       "title": "A game is built one round at a time",
-      "body": "When you approve a plan for a game, the first part is built and the Path goes on to Build. The next part no longer starts by itself: it waits there for your yes, so you can play what was built first.",
+      "body": "When you approve a plan for a game, the first part is built and the Roadmap goes on to Build. The next part no longer starts by itself: it waits there for your yes, so you can play what was built first.",
       "area": "other",
       "noPicture": "The Build page shows one more row and one button.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
+    },
+    {
+      "id": "brought-game-is-saved",
+      "kind": "fix",
+      "title": "A game folder you bring in gets a history",
+      "body": "When you start from a game folder that has no history, HeyGM now saves all its files first. So a helper sees the whole game, and Add it to the game works. Keys, passwords, files over 100 MB and what your engine makes again by itself are left out.",
+      "area": "other",
+      "noPicture": "Nothing on the screen changes.",
       "provenance": {
         "origin": "change"
       },

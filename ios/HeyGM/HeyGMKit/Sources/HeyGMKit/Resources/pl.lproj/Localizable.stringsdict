@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>ustawienia · %1$ld wartość</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
       <key>few</key>
-      <string>ustawienia · %1$ld wartości</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
       <key>many</key>
-      <string>ustawienia · %1$ld wartości</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
       <key>other</key>
-      <string>ustawienia · %1$ld wartości</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1681,6 +1681,46 @@
       <string>%1$ld wierszy</string>
       <key>other</key>
       <string>%1$ld wiersza</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld pomocnik</string>
+      <key>few</key>
+      <string>%2$@, %1$ld pomocników</string>
+      <key>many</key>
+      <string>%2$@, %1$ld pomocników</string>
+      <key>other</key>
+      <string>%2$@, %1$ld pomocnika</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Pokaż %1$ld</string>
+      <key>few</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
+      <key>many</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
+      <key>other</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -6601,6 +6641,46 @@
       <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonych stron.</string>
       <key>other</key>
       <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonej strony.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ta wygrała, bo pasuje %1$ld rzecz. Wygrywa kwestia, która ma ich najwięcej.</string>
+      <key>few</key>
+      <string>Ta wygrała, bo pasują %1$ld rzeczy. Wygrywa kwestia, która ma ich najwięcej.</string>
+      <key>many</key>
+      <string>Ta wygrała, bo pasuje %1$ld rzeczy. Wygrywa kwestia, która ma ich najwięcej.</string>
+      <key>other</key>
+      <string>Ta wygrała, bo pasuje %1$ld rzeczy. Wygrywa kwestia, która ma ich najwięcej.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tylko %1$ld element. Łatwo przeoczyć.</string>
+      <key>few</key>
+      <string>%1$ld elementy w grze</string>
+      <key>many</key>
+      <string>%1$ld elementów w grze</string>
+      <key>other</key>
+      <string>%1$ld elementu w grze</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

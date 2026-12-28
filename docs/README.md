@@ -120,6 +120,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `themes.md`: color themes, how six colors become every token with readability floors, and how a theme reaches the window and its frames.
 - `ambient-music.md`: the ambient music, its composer and player.
 - `private-details.md`: the emails, network addresses and keys the window hides on screen, the one list of private details, and the switch.
+- `words.md`: the line under HeyGM's own words, what each means, and the list of all of them.
 - `ui-plugins.md`: the UI plugin system and the app's own panels.
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.
 - `subscriptions-tab.md`: the Subscriptions tab and the honesty rules its rows keep.
@@ -187,7 +188,6 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `mac-installation.md`: installing and updating HeyGM on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.
-- `windows-feasibility.md`: observations from the Windows feasibility work.
 - `linux-packages.md`: Linux packages, their recipes and clean-system checks, and the disposable WSL 2 computer a check can request, on GitHub or on a PC of your own.
 - `docs-site.md`: the public docs site, how it is built, checked and published.
 - `google-verification.md`: how Google's data moves through the app, and what it does against a message written to mislead an agent.

@@ -110,119 +110,507 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  width: min(960px, 100%);
-  margin: var(--space-3) auto auto;
+  width: min(1240px, 100%);
+  margin: 0 auto auto;
 }
-.fm-game-page > form {
+.fm-road-desk > form {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-4);
 }
-.fm-game-page > .fm-path {
-  margin-bottom: var(--space-3);
+/* The map beside the page. In a small or low window, and over a question, it is one strip on top. */
+.fm-road {
+  --map-board: linear-gradient(160deg, #5d4a49, #4a3b3d);
+  --map-foot: #2f2529;
+  --map-rim: #7a625e;
+  --map-hole: #2a2226;
+  --map-wire: #8a6f5a;
+  --map-lit: #7fd8b5;
+  --map-copper: #d8b98a;
+  --map-chip: #3a2f33;
+  --map-chip-over: #4a3d41;
+  --map-chip-line: #857069;
+  --map-chip-foot: #241c20;
+  --map-label: #241019;
+  --map-ink: #f6f0ea;
+  --map-soft: #d5c9cd;
+  --map-here: #ffc83d;
+
+  display: grid;
+  gap: var(--space-4);
+}
+.fm-road-desk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  animation: fm-road-in var(--dur-med) var(--ease-out);
+}
+@keyframes fm-road-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.fm-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding: 6px 0;
+  border-radius: 14px;
+  background: var(--map-board);
+  box-shadow:
+    0 6px 0 var(--map-foot),
+    inset 0 2px 0 var(--map-rim);
+  color: var(--map-ink);
+}
+.fm-map-wires,
+.fm-map-round {
+  display: none;
+}
+/* The wire of the strip: whole, then lit as far as the person has come. */
+.fm-map::before,
+.fm-map::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 32px;
+  inset-inline-start: 6.25%;
+  width: 87.5%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--map-wire);
+}
+.fm-map::after {
+  width: calc(var(--map-index) * 12.5%);
+  background: var(--map-lit);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.fm-map-step {
+  --map-size: 52px;
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  margin-inline: 3px;
+  padding: 0 1px 6px;
+  border: 2px solid transparent;
+  border-radius: var(--game-box-corner);
+  background: none;
+  color: var(--map-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+.fm-map-step b {
+  max-width: 100%;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.fm-map-step .fm-mark {
+  display: none;
+}
+.fm-map-step:hover {
+  background: var(--map-chip-over);
+}
+.fm-map-step[aria-pressed="true"] {
+  border-color: var(--map-ink);
+  background: var(--map-chip-over);
+}
+.fm-map-step[data-state="here"] {
+  border-color: var(--map-here);
+  background: var(--map-chip);
+}
+.fm-map-step:focus-visible {
+  outline: 2px solid var(--map-ink);
+  outline-offset: 2px;
+}
+.fm-map-cartridge {
+  position: relative;
+  display: block;
+  width: var(--map-size);
+  height: calc(var(--map-size) * 1.2);
+  margin: calc(var(--map-size) * -0.06) 0 calc(var(--map-size) * -0.08);
+  background:
+    url("../character/cartridge/art/shells.webp") calc(var(--map-shell) * var(--map-size) * -1) 0 /
+    calc(var(--map-size) * 4) auto no-repeat;
+}
+.fm-map-cartridge svg {
+  position: absolute;
+  /* physical: the label's place on the drawn shell, which is never mirrored */
+  left: 24.4%;
+  top: 41.2%;
+  width: 50.6%;
+  height: 30.6%;
+  background: var(--map-label);
+}
+.fm-map-cartridge path {
+  fill: var(--map-ink);
+}
+.fm-map-cartridge [data-ink="yellow"] {
+  fill: #ffc83d;
+}
+.fm-map-cartridge [data-ink="red"] {
+  fill: #ff7a66;
+}
+.fm-map-cartridge [data-ink="blue"] {
+  fill: #a3c2ff;
+}
+.fm-map-cartridge [data-ink="green"] {
+  fill: #7fd8b5;
+}
+.fm-map-cartridge [data-ink="pink"] {
+  fill: #ffb0a3;
+}
+.fm-map-step:is([data-state="not-started"], [data-state="skipped"]) .fm-map-cartridge {
+  filter: saturate(0.25) brightness(0.75);
+}
+/* The GM's console stands on the step the person is in, and moves with them. */
+.fm-map-gm {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-start: calc((var(--map-index) + 0.5) * 12.5%);
+  margin: -8px 0 0 -56px;
+  width: 44px;
+  pointer-events: none;
+  transition:
+    inset-inline-start var(--dur-slow) var(--ease-out),
+    inset-block-start var(--dur-slow) var(--ease-out);
+}
+.fm-map-gm:dir(rtl) {
+  margin: -8px -56px 0 0;
+}
+.fm-map-gm .fm-game-gm[data-small] {
+  display: block;
+  width: 100%;
 }
 
-/* The row of steps */
-.fm-path {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.3fr) repeat(3, minmax(0, 1fr));
-  align-items: end;
-  gap: var(--space-2);
+@container (max-width: 700px) {
+  .fm-map {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fm-map::before,
+  .fm-map::after,
+  .fm-map-gm {
+    display: none;
+  }
 }
-.fm-path-step {
-  display: grid;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: 10px var(--space-2);
-  border: 2px solid var(--control-line);
-  border-radius: var(--game-box-corner);
-  background: var(--game-panel);
-  color: var(--fg-2);
-  font: inherit;
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: 1.3;
-  text-align: start;
-  overflow-wrap: anywhere;
-  cursor: pointer;
+@media (min-height: 700px) {
+  @container (min-width: 1000px) {
+    .fm-road:not([data-strip]) {
+      grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .fm-road:not([data-strip]) .fm-map {
+      position: sticky;
+      top: 0;
+      display: block;
+      aspect-ratio: 640 / 690;
+      padding: 0;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 16px 16px, var(--map-hole) 5px, transparent 6px),
+        radial-gradient(circle at calc(100% - 16px) 16px, var(--map-hole) 5px, transparent 6px),
+        radial-gradient(circle at 16px calc(100% - 16px), var(--map-hole) 5px, transparent 6px),
+        radial-gradient(
+          circle at calc(100% - 16px) calc(100% - 16px),
+          var(--map-hole) 5px,
+          transparent 6px
+        ),
+        var(--map-board);
+    }
+    .fm-road:not([data-strip]) .fm-map::before,
+    .fm-road:not([data-strip]) .fm-map::after {
+      display: none;
+    }
+    .fm-road:not([data-strip]) .fm-map-wires {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--map-wire);
+      stroke-width: 8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .fm-map-wires:dir(rtl) {
+      scale: -1 1;
+    }
+    .fm-map-wires [data-lit] {
+      stroke: var(--map-lit);
+      stroke-linecap: butt;
+      transition: stroke-dasharray var(--dur-slow) var(--ease-out);
+    }
+    .fm-map-wires [data-back] {
+      stroke: var(--map-copper);
+      stroke-width: 4;
+      stroke-dasharray: 2 9;
+    }
+    .fm-road:not([data-strip]) .fm-map-round {
+      position: absolute;
+      inset-inline: 0;
+      top: 35.4%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 2px 10px;
+      translate: 0 -50%;
+      border-radius: var(--radius-s);
+      background: var(--map-chip);
+      font-size: var(--text-sm);
+    }
+    .fm-road:not([data-strip]) .fm-map-step {
+      --map-size: 76px;
+
+      position: absolute;
+      inset-block-start: var(--map-y);
+      inset-inline-start: var(--map-x);
+      width: 132px;
+      min-height: 136px;
+      margin-inline: -66px 0;
+      padding: 0 4px 8px;
+      translate: 0 -50%;
+      border-color: var(--map-chip-line);
+      background: var(--map-chip);
+      box-shadow: 0 4px 0 var(--map-chip-foot);
+      font-size: var(--text-base);
+    }
+    .fm-road:not([data-strip]) .fm-map-step:hover,
+    .fm-road:not([data-strip]) .fm-map-step[aria-pressed="true"] {
+      background: var(--map-chip-over);
+    }
+    .fm-road:not([data-strip]) .fm-map-step:hover {
+      translate: 0 calc(-50% - 3px);
+    }
+    .fm-road:not([data-strip]) .fm-map-step:active {
+      translate: 0 calc(-50% + 3px);
+      box-shadow: none;
+    }
+    .fm-road:not([data-strip]) .fm-map-step[aria-pressed="true"] {
+      border-color: var(--map-ink);
+    }
+    .fm-road:not([data-strip]) .fm-map-step[data-state="here"] {
+      border-color: var(--map-here);
+    }
+    .fm-road:not([data-strip]) .fm-map-step .fm-mark {
+      display: inline-flex;
+      color: var(--map-soft);
+      background: var(--map-chip-foot);
+    }
+    .fm-road:not([data-strip]) .fm-map-step .fm-mark[data-tone="done"] {
+      color: var(--map-lit);
+    }
+    .fm-road:not([data-strip]) .fm-map-step .fm-mark[data-tone="need"] {
+      color: var(--map-here);
+    }
+    .fm-road:not([data-strip]) .fm-map-step[data-state="here"] .fm-mark {
+      color: var(--map-label);
+      background: var(--map-here);
+    }
+    .fm-road:not([data-strip]) .fm-map-gm {
+      inset-block-start: var(--map-y);
+      inset-inline-start: var(--map-x);
+      margin: -84px 0 0 -90px;
+      width: 56px;
+    }
+    .fm-road:not([data-strip]) .fm-map-gm:dir(rtl) {
+      margin: -84px -90px 0 0;
+    }
+  }
 }
-.fm-path-step:hover {
-  background: var(--game-box-over);
-}
-.fm-path-step i {
-  height: 8px;
-  border-radius: 3px;
-  background: var(--bg-3);
-}
-.fm-path-step small {
-  font-size: var(--text-sm);
-  font-weight: 400;
-}
-.fm-path-step[data-state="passed"] i {
-  background: var(--ok);
-}
-.fm-path-step[data-state="said"] i {
-  background: repeating-linear-gradient(90deg, var(--ok) 0 6px, var(--bg-3) 6px 10px);
-}
-.fm-path-step[data-state="needs-a-look"] i {
-  background: var(--warn);
-}
-.fm-path-step[data-state="here"] {
-  border-color: var(--fg-1);
-  color: var(--fg-1);
-}
-.fm-path-step[data-state="here"] i {
-  background: linear-gradient(90deg, var(--ok) 45%, var(--bg-3) 0);
-}
-.fm-path-step[data-state="here"] i:dir(rtl) {
-  background: linear-gradient(270deg, var(--ok) 45%, var(--bg-3) 0);
-}
-.fm-path-step[data-seen]:not([data-state="here"]) {
-  border-color: var(--accent);
-}
-.fm-path-loop {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-1);
-  /* Its frame goes round the steps without lifting them out of the row. */
-  margin: 0 -2px -8px;
-  padding: 0 6px 6px;
-  border: 2px solid var(--control-line);
-  border-radius: 14px;
-}
-.fm-path-loop p {
-  grid-column: 1 / -1;
+
+/* A step's head */
+.fm-step-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: 5px 0 1px;
-  font-size: var(--text-sm);
-  color: var(--fg-2);
+  justify-content: space-between;
+  gap: var(--space-4);
 }
-.fm-path-loop svg {
-  width: 22px;
-  height: 22px;
-  fill: var(--fg-2);
+.fm-step-head > div {
+  display: grid;
+  gap: var(--space-1);
 }
-.fm-path-loop > svg:dir(rtl) {
-  scale: -1 1;
+@media (max-height: 699px) {
+  .fm-step-head .fm-game-gm {
+    display: none;
+  }
 }
 
-/* Rows with a light: what is done, what waits, what comes */
+/* What the person decides now, its choices and its button in one box */
+.fm-now {
+  --now-line: var(--warn);
+
+  display: grid;
+  border: 2px solid var(--now-line);
+  border-radius: var(--game-panel-corner);
+  background: var(--game-box);
+}
+.fm-now[data-tone="work"] {
+  --now-line: var(--state-working, var(--accent));
+}
+.fm-now[data-tone="done"] {
+  --now-line: var(--ok);
+}
+.fm-now[data-tone="off"] {
+  --now-line: var(--control-line);
+
+  background: var(--game-panel);
+}
+.fm-now > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.fm-now > header > div {
+  flex: 1;
+  min-width: 0;
+}
+.fm-now-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+  color: var(--fg-2);
+}
+.fm-now > header > .fm-now-badge {
+  width: 40px;
+  height: 40px;
+  background: var(--now-line);
+  color: var(--bg-0);
+}
+.fm-now[data-tone="off"] > header > .fm-now-badge {
+  background: var(--bg-3);
+  color: var(--fg-2);
+}
+.fm-pixel-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+.fm-now-body {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
+.fm-now-foot {
+  /* A long box scrolls under its button, so the button never leaves the window. */
+  position: sticky;
+  bottom: calc(var(--space-6) * -1);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 2px solid var(--control-line);
+  border-radius: 0 0 14px 14px;
+  background: inherit;
+}
+.fm-game .fm-now-switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-2);
+}
+.fm-now-switches li {
+  padding: 10px var(--space-3);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+}
+.fm-now .fm-game-option {
+  background: var(--game-panel);
+}
+.fm-now .fm-game-option:hover {
+  background: var(--game-box-over);
+}
+
+/* A label that only tells something: flat, with a picture and a word */
+.fm-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+}
+.fm-mark .fm-pixel-icon {
+  width: 12px;
+  height: 12px;
+}
+.fm-mark[data-tone="done"] {
+  color: var(--ok);
+  background: var(--ok-dim);
+}
+.fm-mark[data-tone="need"] {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}
+.fm-mark[data-tone="work"] {
+  color: var(--state-working, var(--accent));
+  background: color-mix(in srgb, var(--state-working, var(--accent)) 14%, transparent);
+}
+.fm-mark[data-news] {
+  animation: fm-mark-pop 240ms var(--ease-out);
+}
+@keyframes fm-mark-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+
+/* Small rows: what is done, what waits, what comes */
 .fm-game-list {
   display: grid;
-  gap: 2px;
+  gap: 6px;
+}
+.fm-game-list:empty {
+  display: none;
 }
 .fm-game-todo {
   display: grid;
-  grid-template-columns: 12px minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3);
   min-height: 48px;
-  padding: 6px 0;
+  padding: 4px 10px;
+  border: 2px solid var(--control-line);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+}
+.fm-game-todo[data-tone="done"] .fm-now-badge {
+  background: var(--ok-dim);
+  color: var(--ok);
+}
+.fm-game-todo[data-tone="work"] .fm-now-badge {
+  color: var(--state-working, var(--accent));
 }
 .fm-game-todo b,
 .fm-game-answer b {
@@ -246,28 +634,6 @@
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-game-lamp {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--fg-3);
-}
-.fm-game-lamp[data-tone="done"] {
-  background: var(--ok);
-}
-.fm-game-lamp[data-tone="need"] {
-  background: var(--warn);
-}
-.fm-game-lamp[data-tone="work"] {
-  background: var(--state-working, var(--accent));
-}
-.fm-game-line {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--fg-2);
-}
 .fm-game-answer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -281,9 +647,6 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
-}
-.fm-game-switch {
-  padding: var(--space-2) 0;
 }
 .fm-game-more {
   display: block;
@@ -305,10 +668,10 @@
   margin-top: var(--space-2);
 }
 .fm-game-form > button,
-.fm-game-page > form > button {
+.fm-road-desk > form > button {
   align-self: flex-start;
 }
-.fm-game-page > .fm-game-namer {
+.fm-road-desk > .fm-game-namer {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
@@ -470,14 +833,21 @@
   color: var(--fg-2);
 }
 
-/* On Home, over the message box */
+/* On Home, over the message box: one line, since the board keeps clear of one. A long name is cut. */
 .fm-go-on {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   padding-bottom: var(--space-3);
+}
+.fm-go-on-words {
+  /* Room for the letters that hang under a line as tall as the button's. */
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fm-game-part {
@@ -840,19 +1210,19 @@
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
+/* A long question scrolls under its buttons, so the way on is always in sight. */
+.fm-road[data-strip] .fm-game-foot {
+  position: sticky;
+  bottom: calc(var(--space-6) * -1);
+  z-index: 1;
+  margin-top: 0;
+  padding-block: var(--space-3) var(--space-4);
+  background: var(--bg-0);
+}
 .fm-game-grow {
   flex: 1;
 }
 
-@container (max-width: 900px) {
-  .fm-path {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .fm-path-loop {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-}
 @container (max-width: 760px) {
   .fm-game-options[data-columns="3"],
   .fm-game-options[data-columns="4"] {
@@ -866,7 +1236,15 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fm-game-option {
+  .fm-road-desk,
+  .fm-mark[data-news] {
+    animation: none;
+  }
+  .fm-game-option,
+  .fm-map-step,
+  .fm-map-gm,
+  .fm-map::after,
+  .fm-map-wires [data-lit] {
     transition: none;
   }
 }

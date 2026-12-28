@@ -41,7 +41,10 @@ export const CREW_STATE_WORD = {
 } as const;
 
 /** What the rule reads of a crewmate. */
-export type StateWordCrew = Pick<CrewMember, "id" | "status" | "phase" | "activityUnknown">;
+export type StateWordCrew = Pick<
+  CrewMember,
+  "id" | "status" | "phase" | "activityUnknown" | "asks"
+>;
 
 export type StateWordInput = {
   now: number;
@@ -80,9 +83,9 @@ export type StateWordStep = {
   taught: CrewWord | null;
 };
 
-/** The word a crewmate could carry now: in its place, in a state that is known. */
+/** The word a crewmate could carry now: in its place, in a state that is known, and with no question of its own to show. */
 const settledWord = (crew: StateWordCrew): CrewWord | null =>
-  crew.phase === "landed" && !crew.activityUnknown ? crew.status : null;
+  crew.phase === "landed" && !crew.activityUnknown && !crew.asks ? crew.status : null;
 
 export function stepStateWord(state: StateWordState, input: StateWordInput): StateWordStep {
   const { now } = input;
@@ -137,12 +140,12 @@ export function stepStateWord(state: StateWordState, input: StateWordInput): Sta
 }
 
 /**
- * Where the word's anchor sits, in the formation's own pixels: the solid's
- * bottom edge, mirroring the model name above it (./modelLabels.ts).
+ * Where the word's anchor sits, in the formation's own pixels: the top
+ * of the cartridge, clear of the area's name under it.
  */
 export function crewStateWordPlacement(
   frame: { x: number; y: number; size: number },
   extent: number,
 ) {
-  return { x: extent / 2 + frame.x, y: extent / 2 + frame.y + frame.size * 0.4 };
+  return { x: extent / 2 + frame.x, y: extent / 2 + frame.y - frame.size * 0.56 };
 }

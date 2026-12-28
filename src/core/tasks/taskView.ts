@@ -432,6 +432,7 @@ export function viewOf(
       : {}),
     ...(record.pinnedAt != null ? { pinnedAt: record.pinnedAt } : {}),
     ...tagsOf(options.tasks.tagsOf(record.id)),
+    ...(record.shape?.area ? { area: record.shape.area } : {}),
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
     startedAt: record.startedAt,

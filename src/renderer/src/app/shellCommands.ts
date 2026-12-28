@@ -54,6 +54,7 @@ import {
 import { checkModels, computerModelCheck, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { useWords } from "../words/wordStore";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -73,6 +74,7 @@ import {
   stackOf,
   viewBeside,
 } from "./stack";
+import { isSettling } from "./stage/cardSettling";
 import { focusedColumn } from "./stage/columnFocus";
 import { columnBeside } from "./stage/viewColumns";
 import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
@@ -305,7 +307,7 @@ function pressCardChoice(index: number, command: ShellCommandId, via: CommandVia
   if (!entryId || !cardReadyForCommands(s, entryId)) return;
   // Decline may stand beside the field (`useFooterLift`).
   const button = shownPart(entryId, `${CARD_BUTTONS} [data-card-choice="${index}"]`);
-  if (button) pressForCommand(button, command, via);
+  if (button && !isSettling(button)) pressForCommand(button, command, via);
 }
 
 /**
@@ -520,9 +522,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     else shell.bringBackEveryCard();
   },
   "cards.done": (via) =>
-    toShownPart(answerDoneButton, (button) => pressForCommand(button, "cards.done", via)),
+    toShownPart(answerDoneButton, (button) => {
+      if (!isSettling(button)) pressForCommand(button, "cards.done", via);
+    }),
   "cards.decline": (via) =>
-    toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
+    toShownPart(declineButton, (button) => {
+      if (!isSettling(button)) pressForCommand(button, "cards.decline", via);
+    }),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
   "cards.share": () => shareShownCard(),
   "cards.link-input": () => showShownCardLinkInput(),
@@ -602,6 +608,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),
+  "words.open": () => useWords.getState().openList(),
   "story.open": () => useShellStore.getState().setView("story"),
   "work.open": () => openWork(),
   "settings.open": () => useShellStore.getState().setView("settings"),

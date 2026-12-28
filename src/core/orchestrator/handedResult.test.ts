@@ -83,7 +83,7 @@ describe("handed-on result completion", () => {
     const { tasks, done, cardCloses } = fixture("change");
     const paths = { crewmatesDir: scratchDir("heygm-handed-result-") } as AppPaths;
     const original = fileURLToPath(
-      new URL("../../../release-notes/pictures/action-reply-line-dark.webp", import.meta.url),
+      new URL("../../../tests/fixtures/pictures/action-reply-line-dark.webp", import.meta.url),
     );
     const [kept] = await keepHandoverFiles([original], crewmateHandoverDir(paths, "finder"));
     const sessions = new CrewSessions({ options: { tasks, paths } } as unknown as CrewCore);

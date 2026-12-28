@@ -6,6 +6,7 @@ import {
   type StoryChecked,
   type StoryPage,
   type StoryWriterView,
+  smallSuggestion,
 } from "@shared/story/types";
 import { type ReactNode, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -24,7 +25,7 @@ type Asking = {
 };
 
 /** One question to the writing model at a time, with why it failed. */
-function useAsk(saveFirst: Asking["saveFirst"]) {
+export function useAsk(saveFirst: Asking["saveFirst"]) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const run = async <T extends object>(
@@ -54,7 +55,7 @@ export const focusPageActs = (): void =>
 /** What AI wrote for this page, waiting for the person's answer. */
 export function PageSuggestions({ book, page, saveFirst }: Omit<Asking, "writer">) {
   return book.suggestions
-    .filter(({ pageId }) => pageId === page.id)
+    .filter((held) => held.pageId === page.id && smallSuggestion(held) === null)
     .map((suggestion) => (
       <SuggestionCard
         key={suggestion.id}
@@ -135,7 +136,7 @@ export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
   );
 }
 
-const Failed = ({ words }: { words: string | null }) => (
+export const Failed = ({ words }: { words: string | null }) => (
   <div role="status">{words ? <p data-story-failed="">{words}</p> : null}</div>
 );
 
@@ -149,7 +150,7 @@ export function PageMore({
   onRemove,
 }: Asking & { namedIn: readonly string[]; onRemove: () => void }) {
   const titles = new Map(book.pages.map((held) => [held.id, held.draft.title]));
-  const { scene, links, kind } = page.draft;
+  const { scene, kind } = page.draft;
   const remembered = scene
     ? [...(scene.condition ? [`${m.storyWhen()}: ${scene.condition}`] : []), ...scene.effects]
     : [];
@@ -173,15 +174,6 @@ export function PageMore({
       {made.length ? (
         <Part title={m.storyMadeWith()}>
           <p>{made.map(({ taskTitle }) => taskTitle).join(", ")}</p>
-        </Part>
-      ) : null}
-      {links.length ? (
-        <Part title={m.storyConnections()}>
-          <div data-story-row="wrap">
-            {links.map(({ to }) =>
-              titles.has(to) ? <PageButton key={to} id={to} title={titles.get(to) ?? ""} /> : null,
-            )}
-          </div>
         </Part>
       ) : null}
       {namedIn.length ? (

@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { hideRecord } from "./rails";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -57,6 +58,14 @@ test("the studio shows one question, then the facts, and each opens what it says
       await expect(facts(page)).toBeVisible();
     });
 
+    await test.step("a helper that needs you opens what it asks", async () => {
+      await page.locator('[data-crew-place="code"]').click();
+      await page.locator('[data-crew-closer-mate="studio-rain"]').click();
+      await expect(page.locator("[data-response-card]").getByText(STUDIO.problem)).toBeVisible();
+      await button(page, "Put aside").click();
+      await expect(facts(page)).toBeVisible();
+    });
+
     await test.step("finished lists the news; Escape closes it and gives the place back", async () => {
       const chip = button(page, "2 finished");
       await pressKey(chip, "Enter");
@@ -87,10 +96,30 @@ test("the studio shows one question, then the facts, and each opens what it says
       await expect(button(page, /finished$/)).toHaveCount(0);
     });
 
+    await test.step("work that ended with no card is listed until it is opened", async () => {
+      await page.evaluate(() =>
+        localStorage.setItem("heygm.finishedSeen", JSON.stringify({ before: 0, opened: [] })),
+      );
+      await page.reload();
+      const chip = button(page, /^\d+ finished$/);
+      await expect(chip).toBeVisible({ timeout: 20_000 });
+      const count = Number.parseInt(await chip.innerText(), 10);
+      await chip.click();
+      const rows = page.getByRole("dialog", { name: "Finished" }).locator("[data-open-row]");
+      await expect(rows).toHaveCount(count);
+      await expect(rows.first()).toContainText(STUDIO.done);
+      await rows.first().click();
+      await expect(page.locator('[data-record-card="studio-done"]')).toBeVisible();
+      await hideRecord(page).click();
+      if (count > 1) await expect(chip).toHaveText(`${count - 1} finished`);
+      else await expect(chip).toHaveCount(0);
+    });
+
     await test.step("working leads to all work", async () => {
       await button(page, "2 working").click();
       const tray = page.getByRole("dialog", { name: "Working" });
       for (const title of STUDIO.working) await expect(tray.getByText(title)).toBeVisible();
+      for (const name of ["Art guy", "Story guy"]) await expect(tray.getByText(name)).toBeVisible();
       await button(page, "See all work").click();
       await expect(page.getByRole("heading", { name: "All work" })).toBeVisible();
     });
@@ -99,6 +128,8 @@ test("the studio shows one question, then the facts, and each opens what it says
       const section = (name: string) => page.locator(`[data-work-section="${name}"]`);
       for (const title of STUDIO.working) await expect(section("working")).toContainText(title);
       await expect(section("waiting")).toContainText(STUDIO.waiting);
+      await expect(section("working")).toContainText("Art guy");
+      await expect(section("waiting")).toContainText("Helper");
       await expect(section("later")).toContainText(STUDIO.later);
       const row = section("later").getByRole("button").first();
       await row.click();
@@ -131,7 +162,7 @@ test("the studio shows one question, then the facts, and each opens what it says
     });
 
     await test.step("the words in the top bar open their screens", async () => {
-      await button(page, "Path").click();
+      await button(page, "Roadmap").click();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await page.keyboard.press("Escape");
       await button(page, "Story").click();

@@ -558,9 +558,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ · %1$ld default</string>
+      <string>%2$@ · %1$ld suggested</string>
       <key>other</key>
-      <string>%2$@ · %1$ld defaults</string>
+      <string>%2$@ · %1$ld suggested</string>
     </dict>
   </dict>
   <key>cardAnswersToAnswer</key>
@@ -1326,9 +1326,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>settings · %1$ld value</string>
+      <string>your picks so far · %1$ld</string>
       <key>other</key>
-      <string>settings · %1$ld values</string>
+      <string>your picks so far · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1345,6 +1345,38 @@
       <string>%1$ld line</string>
       <key>other</key>
       <string>%1$ld lines</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld helper</string>
+      <key>other</key>
+      <string>%2$@, %1$ld helpers</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Show all %1$ld</string>
+      <key>other</key>
+      <string>Show all %1$ld</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -5281,6 +5313,38 @@
       <string>No clash found. It read %1$ld approved page.</string>
       <key>other</key>
       <string>No clash found. It read %1$ld approved pages.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>This one won because %1$ld thing fits. The line with the most wins.</string>
+      <key>other</key>
+      <string>This one won because %1$ld things fit. The line with the most wins.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Only %1$ld piece. Easy to miss.</string>
+      <key>other</key>
+      <string>%1$ld pieces in the game</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

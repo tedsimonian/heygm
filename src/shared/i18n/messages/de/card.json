@@ -321,6 +321,7 @@
     "one": "{count} Commit wird niemandem gutgeschrieben: Seine Autor- oder Committer-Adresse gehört keiner Person",
     "other": "{count} Commits werden niemandem gutgeschrieben: Ihre Autor- oder Committer-Adresse gehört keiner Person"
   },
+  "cardCostClosedTask": "Die abgeschlossene Aufgabe „{task}“ und die daraus entstandene Arbeit haben etwa {spent} ausgegeben und damit ihr Limit von {limit} überschritten.",
   "cardCreditsKeepWaiting": "Weiter warten",
   "cardCrewRefusedHeld": "Auf diesem Konto startet keine neue Helfer-Arbeit, und Helfer-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.",
   "cardCrewRefusedKeep": "Zurückgehalten lassen",
@@ -474,6 +475,8 @@
   "cardMoveBackTitle": "Deinen GM zurück zu {provider} verschieben?",
   "cardNewChoices": "Andere Vorschläge",
   "cardNewChoicesConfirm": "Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.",
+  "cardNoLimitConfirm": "Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.",
+  "cardNoLimitConfirmYes": "Limit entfernen",
   "cardNoteAnnotate": "Anmerken",
   "cardNoteCancel": "Abbrechen",
   "cardNoteCommentLabel": "Diesen Teil kommentieren",
@@ -522,7 +525,7 @@
   "cardPagesAdd": "Etwas hinzufügen",
   "cardPagesAll": "Deine Antworten",
   "cardPagesAllWhy": "Drück auf eine, um sie zu ändern.",
-  "cardPagesHelpAsk": "Hilf mir bei „{question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.",
+  "cardPagesHelpAsk": "Hilf mir bei „{question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest. Antworte zuerst in Worten und ändere ein Bild erst danach.",
   "cardPagesHelpSent": "Ich habe gefragt. Die Antwort kommt in dieser Karte. Du kannst solange weitermachen.",
   "cardPagesHideHelp": "Hilfe ausblenden",
   "cardPagesNewAsk": "Keine der Möglichkeiten bei „{question}“ passt. Zeig mir neue für diese Frage und behalte meine anderen Antworten.",
@@ -925,8 +928,8 @@
   "cardThreadSettingChanged": "geändert",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "Einstellungen · {count} Wert",
-    "other": "Einstellungen · {count} Werte"
+    "one": "deine Auswahl bisher · {count}",
+    "other": "deine Auswahl bisher · {count}"
   },
   "cardThreadSettingsNote": "Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.",
   "cardThreadSettingsSent": "Einstellungen um {time} mit deiner Antwort gesendet",

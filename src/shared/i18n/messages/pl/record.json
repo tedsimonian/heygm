@@ -291,6 +291,7 @@
   "recordHelperLocalCare": "Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.",
   "recordHitProblem": "napotkano problem: {error}",
   "recordInterruptRequested": "poproszono o przerwanie",
+  "recordJoinedBy": "Te zmiany są już w grze. Dodała je praca „{title}”.",
   "recordKnowledgeUsedNote": "Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.",
   "recordLabelKnowledgeUsed": "Użyta wiedza",
   "recordLabelLiveValidation": "Sprawdzenie na żywo",

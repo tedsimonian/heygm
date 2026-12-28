@@ -422,9 +422,7 @@ function xNetwork(settings: XNetworkOptions = {}) {
                 mime: "image/webp",
                 name: lead.dark!,
                 alt: lead.alt!,
-                bytes: readFileSync(
-                  join(import.meta.dirname, "..", "release-notes/pictures", lead.dark!),
-                ),
+                bytes: readFileSync(join(FIXTURES, "release-notes/pictures", lead.dark!)),
               },
             ],
           };

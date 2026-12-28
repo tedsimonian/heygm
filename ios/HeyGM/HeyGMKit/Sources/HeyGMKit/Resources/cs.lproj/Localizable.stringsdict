@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>nastavení · %1$ld hodnota</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>few</key>
-      <string>nastavení · %1$ld hodnoty</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>many</key>
-      <string>nastavení · %1$ld hodnoty</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>other</key>
-      <string>nastavení · %1$ld hodnot</string>
+      <string>tvé dosavadní volby · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1681,6 +1681,46 @@
       <string>%1$ld řádku</string>
       <key>other</key>
       <string>%1$ld řádků</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld pomocník</string>
+      <key>few</key>
+      <string>%2$@, %1$ld pomocníci</string>
+      <key>many</key>
+      <string>%2$@, %1$ld pomocníka</string>
+      <key>other</key>
+      <string>%2$@, %1$ld pomocníků</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zobrazit %1$ld</string>
+      <key>few</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+      <key>many</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+      <key>other</key>
+      <string>Zobrazit všechny (%1$ld)</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -6601,6 +6641,46 @@
       <string>Žádný rozpor nenalezen. Přečteno %1$ld schválené stránky.</string>
       <key>other</key>
       <string>Žádný rozpor nenalezen. Přečteno %1$ld schválených stránek.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tato vyhrála, protože sedí %1$ld věc. Vyhraje replika, která jich má nejvíc.</string>
+      <key>few</key>
+      <string>Tato vyhrála, protože sedí %1$ld věci. Vyhraje replika, která jich má nejvíc.</string>
+      <key>many</key>
+      <string>Tato vyhrála, protože sedí %1$ld věci. Vyhraje replika, která jich má nejvíc.</string>
+      <key>other</key>
+      <string>Tato vyhrála, protože sedí %1$ld věcí. Vyhraje replika, která jich má nejvíc.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jen %1$ld střípek. Snadno se přehlédne.</string>
+      <key>few</key>
+      <string>%1$ld střípky ve hře</string>
+      <key>many</key>
+      <string>%1$ld střípku ve hře</string>
+      <key>other</key>
+      <string>%1$ld střípků ve hře</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

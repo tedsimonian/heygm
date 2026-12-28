@@ -126,7 +126,7 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
         </div>
       )}
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={() => stepBy(-1)}>
+        <Button variant="secondary" size="lg" onClick={() => stepBy(-1)}>
           {m.gameBack()}
         </Button>
         <span className="fm-game-grow" />

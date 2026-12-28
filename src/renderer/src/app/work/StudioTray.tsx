@@ -3,13 +3,15 @@ import * as m from "@shared/i18n/messages.generated";
 import { feedRelativeAge } from "@shared/relativeAge";
 import type { TaskView } from "@shared/tasks";
 import { type ReactNode, useEffect, useRef } from "react";
+import { helperTitle } from "../../character/cartridge/helperOf";
+import { jobPlaceName } from "../../character/cartridge/paint";
 import { jobPlaceOf } from "../../character/cartridge/places";
 import { Button, IconButton } from "../../design";
 import { useMinute } from "../../design/core/useMinute";
 import { useShellStore } from "../store";
-import { areaWord } from "./areaWords";
+import { clearFinished, sawFinished } from "./finishedSeen";
 import { openTray, openWork, type TrayKind } from "./studio";
-import { areasOf, sinceOf } from "./studioCount";
+import { areasOf, type FinishedFacts, sinceOf } from "./studioCount";
 
 /** The most helpers the Working list names one by one; more are counted by area. */
 const NAMED = 6;
@@ -118,14 +120,15 @@ export function StudioTray({
   tray,
   asks,
   problems,
-  news,
+  finished,
+  earlier,
+  underway,
   working,
   resting,
-}: {
+}: FinishedFacts & {
   tray: TrayKind;
   asks: readonly Card[];
   problems: readonly Card[];
-  news: readonly Card[];
   working: readonly TaskView[];
   resting: readonly TaskView[];
 }) {
@@ -140,7 +143,8 @@ export function StudioTray({
     working: m.shellWorkWorking,
   };
   const title = titles[tray]();
-  const cards = tray === "working" ? null : { need: asks, bad: problems, finished: news }[tray];
+  const cards = tray === "need" ? asks : tray === "bad" ? problems : [];
+  const notes = tray === "finished" ? earlier : tray === "working" ? underway : [];
   const rows = [...working, ...resting].map((task) => ({ task, area: jobPlaceOf(task) }));
   const rests = new Set(resting.map((task) => task.id));
 
@@ -148,57 +152,78 @@ export function StudioTray({
     openTray(null);
     then();
   };
+  const cardRow = (card: Card, tone: string) => (
+    <OpenRow
+      key={card.id}
+      tone={tone}
+      title={card.title}
+      end={feedRelativeAge(card.createdAt, now)}
+      onClick={leave(() => focusCard(card.id))}
+    />
+  );
   return (
     <Tray name={tray} title={title}>
       <div className="fm-tray-rows">
-        {cards ? (
-          cards.length === 0 && tray === "finished" ? (
-            <p className="fm-work-soft">{m.shellFinishedEmpty()}</p>
-          ) : (
-            cards.map((card) => (
-              <OpenRow
-                key={card.id}
-                tone={tray === "finished" ? "done" : tray}
-                title={card.title}
-                end={feedRelativeAge(card.createdAt, now)}
-                onClick={leave(() => focusCard(card.id))}
-              />
-            ))
-          )
-        ) : rows.length > NAMED ? (
-          areasOf(rows).map(({ area, count }) => (
-            <OpenRow
-              key={area}
-              tone="work"
-              title={areaWord(area)}
-              end={String(count)}
-              onClick={() => openWork(area)}
-            />
-          ))
-        ) : (
-          rows.map(({ task, area }) => (
-            <OpenRow
-              key={task.id}
-              tone={rests.has(task.id) ? "rest" : "work"}
-              title={task.title}
-              small={
-                rests.has(task.id) ? `${areaWord(area)} · ${m.shellWorkResting()}` : areaWord(area)
-              }
-              end={feedRelativeAge(sinceOf(task), now)}
-              onClick={leave(() => openRecord(task.id))}
-            />
-          ))
+        {cards.map((card) => cardRow(card, tray))}
+        {tray === "finished" && finished.length === 0 && (
+          <p className="fm-work-soft">{m.shellFinishedEmpty()}</p>
         )}
+        {tray === "finished" &&
+          finished.map(({ card, task, at }) =>
+            card ? (
+              cardRow(card, "done")
+            ) : (
+              <OpenRow
+                key={task.id}
+                tone="done"
+                title={task.title}
+                small={helperTitle(task)}
+                end={feedRelativeAge(at, now)}
+                onClick={leave(() => {
+                  sawFinished(task.id);
+                  openRecord(task.id);
+                })}
+              />
+            ),
+          )}
+        {tray === "working" &&
+          (rows.length > NAMED
+            ? areasOf(rows).map(({ area, count }) => (
+                <OpenRow
+                  key={area}
+                  tone="work"
+                  title={jobPlaceName(area)}
+                  end={String(count)}
+                  onClick={() => openWork(area)}
+                />
+              ))
+            : rows.map(({ task }) => (
+                <OpenRow
+                  key={task.id}
+                  tone={rests.has(task.id) ? "rest" : "work"}
+                  title={task.title}
+                  small={
+                    rests.has(task.id)
+                      ? `${helperTitle(task)} · ${m.shellWorkResting()}`
+                      : helperTitle(task)
+                  }
+                  end={feedRelativeAge(sinceOf(task), now)}
+                  onClick={leave(() => openRecord(task.id))}
+                />
+              )))}
+        {notes.map((card) => cardRow(card, "rest"))}
       </div>
       <div className="fm-work-acts">
         <Button variant="secondary" onClick={() => openWork()}>
           {m.shellWorkOpenAll()}
         </Button>
-        {tray === "finished" && news.length > 0 && (
+        {tray === "finished" && finished.length > 0 && (
           <Button
             variant="ghost"
             onClick={leave(() => {
-              for (const card of news) void minimizeCard(card.id);
+              for (const { card } of finished) if (card) void minimizeCard(card.id);
+              for (const card of earlier) void minimizeCard(card.id);
+              clearFinished();
             })}
           >
             {m.shellFinishedClear()}

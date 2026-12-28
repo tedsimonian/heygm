@@ -25,7 +25,8 @@ const MINI_BASE: DeviceView = {
 
 const cluster = () => document.querySelector<HTMLElement>('[data-computer-cluster="mini"]');
 const reachable = () => cluster()?.getAttribute("data-computer-reachable") ?? null;
-const away = () => cluster()?.querySelector<HTMLElement>("span + span") ?? null;
+const away = () =>
+  cluster()?.querySelector<HTMLElement>(".fm-computer-away, .fm-computer-unreachable") ?? null;
 const said = () => away()?.textContent?.toLowerCase() ?? null;
 const color = (el: Element | null | undefined) => (el ? getComputedStyle(el).color : null);
 /** The warn token as the page resolves it, read off a probe so no color is typed here. */

@@ -4,7 +4,7 @@ import { said as fact, saidList } from "@shared/i18n/said";
 import type { MouseEvent, ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
-import { CardThread, LatestLine, MessageList, settingsRows } from "./CardThread";
+import { CardThread, HelperContext, LatestLine, MessageList, settingsRows } from "./CardThread";
 import { threadWaitLine } from "./useThreadWait";
 
 describe("card thread working state", () => {
@@ -41,6 +41,26 @@ describe("card thread working state", () => {
 });
 
 describe("card thread messages", () => {
+  it("calls the helper by its work, open and collapsed, and only a helper without one", () => {
+    const messages: CardMessage[] = [
+      { id: 1, cardId: "c", who: "crewmate", text: "The lamp is drawn", at: 0 },
+    ];
+    const open = (helper?: string) =>
+      renderToStaticMarkup(
+        <HelperContext value={helper}>
+          <MessageList messages={messages} />
+        </HelperContext>,
+      );
+    const cue = (helper?: string) =>
+      renderToStaticMarkup(
+        <LatestLine cardId="c" messages={messages} helper={helper} onOpen={() => {}} />,
+      );
+    for (const draw of [open, cue]) {
+      expect(draw("art guy")).toContain(">art guy</span>");
+      expect(draw()).toContain(">helper</span>");
+    }
+  });
+
   it("keeps a multi-line reply's line breaks, as typed", () => {
     const markup = renderToStaticMarkup(
       <MessageList
@@ -229,7 +249,7 @@ describe("card thread reply settings", () => {
     expect(markup).toMatch(
       /<button type="button" data-thread-settings-toggle="" aria-expanded="false" aria-controls="[^"]+">/,
     );
-    expect(markup).toContain("settings · 2 values");
+    expect(markup).toContain("your picks so far · 2");
     // Collapsed by default: the panel is not drawn until he opens it.
     expect(markup).not.toContain("data-thread-settings=");
   });

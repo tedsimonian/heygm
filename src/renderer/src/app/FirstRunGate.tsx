@@ -30,6 +30,7 @@ import { JoinAnotherMac } from "../devices/JoinAnotherMac";
 import { SetUpThere } from "../devices/SetUpThere";
 import { useFollowAdded } from "../devices/useFollowAdded";
 import { isView, leftLine, updateThereWords, waitsForUpdate } from "../devices/viewWords";
+import { useGamePath } from "../game/gamePathStore";
 import { useCopied } from "../settings/DevicesLinks";
 import { SettingError } from "../settings/settingRows";
 import { useManagedPolicyRead } from "../settings/useManagedPolicy";
@@ -94,6 +95,9 @@ import "./firstRunGate.css";
  */
 export function FirstRunGate() {
   const firstRun = useShellStore((s) => s.firstRun);
+  const ideaKept = useGamePath(
+    ({ newGame }) => newGame.idea.text.trim() !== "" || newGame.files.length > 0,
+  );
   const loadFirstRun = useShellStore((s) => s.loadFirstRun);
   const thisMac = useShellStore((s) => s.thisMac);
   const view = isView(thisMac);
@@ -364,6 +368,11 @@ export function FirstRunGate() {
                 : accounts.length > 0
                   ? gateRecoveryTitle()
                   : gateHomeTitle()}
+          </p>
+        )}
+        {!connecting && ideaKept && (
+          <p className="fm-gate-sub" data-idea-kept="">
+            {m.gameIdeaKept()}
           </p>
         )}
         {!connecting && view && !fresh && (

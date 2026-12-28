@@ -7,9 +7,15 @@
  *
  * It puts the old code back in the working copy, runs the tests, then restores
  * the change, so it refuses a working copy with uncommitted edits.
+ *
+ * GitHub runs a big change in parts (.github/workflows/checks.yml): `--parts`
+ * prints their numbers, and `--part 2 --proof <file>` runs one of them. Every
+ * part must pass three times with the change. One failing part proves the whole
+ * change, so a part writes the file when it has its proof and leaves the
+ * verdict to the job that joins them.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,6 +36,15 @@ export function plan(nameStatus) {
     (status === "A" ? added : changed).push(path);
   }
   return { tests, changed, added };
+}
+
+/** How many changed test files one computer can run four times in about 45 minutes. */
+const TESTS_A_PART = 80;
+
+/** Deals the tests out in turn, so the slow ones of one folder land in different parts. */
+export function parts(tests) {
+  const count = Math.max(1, Math.ceil(tests.length / TESTS_A_PART));
+  return Array.from({ length: count }, (_, part) => tests.filter((_, index) => index % count === part));
 }
 
 /** Whether the old code's run proves anything: a named test failed or, for a feature, its code was not there to load. */
@@ -54,14 +69,28 @@ function run(tests, folder, name) {
 }
 
 function main(args) {
-  const value = (name) => args[args.indexOf(name) + 1];
-  const type = /^([a-z]+)/.exec(value("--title"))?.[1];
+  const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+  const type = /^([a-z]+)/.exec(value("--title") ?? "")?.[1];
   const base = git("merge-base", value("--base"), "HEAD").trim();
-  const { tests, changed, added } = plan(git("diff", "--name-status", "--no-renames", base, "HEAD"));
-  if (!tests.length) {
-    console.log("No unit test changed, so there is nothing to prove here.");
+  const { tests: all, changed, added } = plan(git("diff", "--name-status", "--no-renames", base, "HEAD"));
+  const split = parts(all);
+  if (args.includes("--parts")) {
+    console.log(JSON.stringify(split.map((_, index) => index + 1)));
     return 0;
   }
+  const part = value("--part");
+  const tests = part === undefined ? all : split[Number(part) - 1];
+  if (!tests) {
+    console.error(`There is no part ${part}; this change has ${split.length}.`);
+    return 1;
+  }
+  const settled = (words) => {
+    const proof = value("--proof");
+    if (proof) writeFileSync(proof, `${words}\n`);
+    console.log(`\n${words}`);
+    return 0;
+  };
+  if (!tests.length) return settled("No unit test changed, so there is nothing to prove here.");
   if (git("status", "--porcelain", "--untracked-files=no").trim()) {
     console.error("Commit or put away your edits first: this puts old code back for a moment.");
     return 1;
@@ -74,22 +103,23 @@ function main(args) {
         return 1;
       }
     }
-    if ((type !== "fix" && type !== "feat") || changed.length + added.length === 0) {
-      console.log("\nThe changed tests pass three times. This kind of change needs no failing run without it.");
-      return 0;
-    }
+    if ((type !== "fix" && type !== "feat") || changed.length + added.length === 0)
+      return settled("The changed tests pass three times. This kind of change needs no failing run without it.");
     try {
       if (changed.length) git("checkout", base, "--", ...changed);
       for (const path of added) rmSync(path);
       if (!provesChange(run(tests, folder, "without"), type)) {
+        if (part !== undefined) {
+          console.log(`\nNo test of part ${part} failed when the change was taken away. Another part must.`);
+          return 0;
+        }
         console.error("\nNot proven: no test failed when the change was taken away. Test what was broken.");
         return 1;
       }
     } finally {
       git("reset", "--hard", "HEAD");
     }
-    console.log("\nProven: the tests fail without the change and pass three times with it.");
-    return 0;
+    return settled("Proven: the tests fail without the change and pass three times with it.");
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

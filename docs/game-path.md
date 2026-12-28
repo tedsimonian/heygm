@@ -1,7 +1,8 @@
 # The path from an idea to a released game
 
 The path leads a person from a first idea to a released game, one question at a time.
-Home is where a first game starts and where a person goes on with one; Path in the top bar opens the path itself, a view of its own over the stage.
+Home is where a first game starts and where a person goes on with one; **Roadmap** in the top bar opens the path itself, a view of its own over the stage.
+People read the word Roadmap; the code and this page say path.
 Escape leaves it, and everything answered so far stays.
 
 The path guides and never gates:
@@ -12,16 +13,17 @@ The GM is the one agent people talk to; code and older text say first mate.
 ## The start
 
 One box asks what game to make (`StartHome.tsx`).
-It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **Start another game** opens it later, with the games there already under it.
+It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **New game** opens it later, with the games there already under it.
 
 - **Start from an idea** makes the game from the words and files in the box:
   the app makes a project,
-  names the game from the first words,
+  names the game from the first words, with three dots when the idea goes on,
   or by its own short name for one of our ideas,
   and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
-- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM.
+- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
+- While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
 - **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
   A game on the web asks for its address on the same sheet, copies it to this computer (`fetchExisting`), and then says what it found in the same way.
@@ -37,15 +39,34 @@ On Home, one row above the message box names the open game and its step, with **
 
 ## A step's page
 
-The eight steps stand in one row at the top (`PathRow.tsx`), and Build and Demo share a frame with the number of the round.
-Below is the page of the step that is open (`StepPage.tsx`): what the step is for, the real work in it, and one yellow button for the next thing.
+The open game's name stands above everything, with **Change the name**, and **My games** when there is more than one (`GamePath.tsx`).
+Beside each other stand the map of the eight steps and the page of the step that is open.
 
+### The map
+
+The map (`RoadMap.tsx`) draws the steps as cartridges on a circuit board, with a wire that is lit as far as the person has come.
+A dotted way back from Demo to Build carries the number of the round.
+A step says **Done**, **You are here** or **Up next**; the steps after that are only dimmed, and say "Not started" to a screen reader.
+In a window that is narrow or low, and over a question or the decisions, the same steps stand in one strip on top, so the page's choice stays in view.
+When a step ends, the wire and the GM's console move once to the next step; with reduced motion they are there at once.
+
+### The page
+
+The page (`StepPage.tsx`) says what the step is for, and puts what matters now in one box (`Now`): the question, its choices and the one yellow button.
+The box's button stays at the window's lower edge when the box is taller than the window.
+Everything else is in small rows below it.
+What can be pressed is a button with an edge and a word; what only tells something is a flat mark with a picture and a word (`Mark.tsx`).
+
+- While helpers work and nothing waits for the person, the box says that they can leave.
 - The work rows are the game's own tasks from the board (`useGameTasks.ts`), each opened by its button.
   Starting the first version or a small change stays on the page, where its row says how it goes.
+  While the first version is made, the row also says that questions with drawings come first and can take 10 minutes.
   A task names its project and not the folder, so a task is matched through the board's `projects[].repos[]`.
+  Finished work that is not in the game says so, as on the page of all work (`notJoined`).
+  While a helper changes the game, the row to play says that what opens is the game from before.
 - A helper that waits for the person makes the yellow button **Answer**.
 - A step the person is not in says how it stands and offers to work on it now.
-- The step's other questions are listed with their answers, each with a way to change it.
+- The idea and the step's other questions are listed with their answers, each with a way to change it.
 
 ## Rounds
 
@@ -273,3 +294,12 @@ The folder may not be a link.
 In a project the app made, the folder is committed when a step ends or the person leaves the path, on its own and with nothing else, so a crewmate's working copy has it.
 Before a task's work is merged, the app commits what the path wrote since then (`keepBeforeLanding`), so an answer or a play never stands in the way of a merge.
 In a folder the person brought, their history is theirs: the files are written and the last page says that they are not committed.
+
+A folder that came without a history gets one from the app (`gameHistory.ts`), because a helper works in a copy made from the last save.
+The whole game is saved when its path starts, when a step ends, before a small change and before a task's work is merged.
+Left out are files with keys and passwords,
+what the engine makes again by itself,
+folders with a history of their own,
+and files over 100 MB;
+the list is in the folder's `.git/info/exclude`,
+so no file of the person's changes.

@@ -132,7 +132,12 @@ A price arriving during text or a running tool is not a turn boundary; queued ch
 Result-boundary charges follow the ordinary failure classification, and cost rounding uses the client's cumulative counter scale rather than only a small turn delta.
 Counters and prices never match calls by equal amounts or arrival-time guesses.
 A resumed attachment gets a fresh receiver route and request set, without replaying earlier session-file rows.
-Calls without a usable ID or streamed completion, model-label mismatches and advisor iterations whose price cannot be split remain on the ordinary terminal path.
+Calls without a usable ID or streamed completion,
+model-label mismatches and replies listing another model's iterations (an advisor's,
+a fallback's),
+whose price cannot be split,
+remain on the ordinary terminal path.
+Claude lists a reply's own sampling as a `message` iteration on every reply, which leaves nothing to split, so such a reply is priced live (`ClaudeCallUsage`).
 The ordinary result normalizer keeps its cumulative-counter and restart rules; live recording does not replace it or fetch a second total.
 A failed or interrupted turn still records the measured calls and its final unrecorded remainder.
 
@@ -431,7 +436,7 @@ It shows the week's total beside the seven days before, one bar for each day, wh
 Each breakdown names its three largest rows and gathers the rest as Everything else, so its rows add up to the week.
 By work needs a home that sorts tasks by cost, and by tool needs one counted tool call; each is offered only then.
 A week nothing priced shows tokens, whatever unit is chosen.
-A week with nothing recorded shows no such view.
+A week with nothing recorded says so in one line there.
 The unit switch and Wrapped stay above it, and everything under "The tab" waits behind All the numbers.
 
 ## The tab
@@ -491,12 +496,22 @@ An open record refreshes after model responses (including a part's), project con
 | The crossing, the card and its answers | `CostLimits` (`src/core/orchestrator/costLimits.ts`) |
 
 - What a task spends is its own ledger records and those of every task under it, its parts, pieces and review included (`CostLimitStore.familySpend`); the first mate's own conversation counts against no task.
-- After each model response is recorded, `CostLimits.recorded` walks from the outermost open task down and holds the first whose family spend reached its limit.
+- After each model response is recorded, `CostLimits.recorded` walks from the outermost task down and holds the first whose family spend reached its limit.
+  A closed task counts too, such as a plan closed once it was approved, so its rounds share one limit with it.
+  A closed task takes no answer, so the outermost open task under it is held in its place, and the card names the closed one.
+  Allow more, or an amount in the captain's words, then sets the closed task's limit, so the next round asks only past the new one; No limit covers the held task alone.
   A task whose limit is no limit, or whose captain's words passed the `cost-limit` hold (`docs/delivery-rigor.md`, "The holds"), is skipped.
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).
   This Mac cannot ask a crewmate on another computer for its safe stop, so its turn stops as Interrupt stops it: a request still waiting on this Mac ends at once, and a change it had sent reports that it may already be done (`docs/helper.md`, "Lost contact").
   A turn already past its limit when the response arrives can spend up to one more turn's cost before it stops, and the card says so.
-- The host raises one card, `card-cost-<task>`, which the first mate answers: Allow more raises the task's own limit by one step, the nearest answer above it or its project's or the app's limit, past what it has spent; No limit for this task lifts it; Stop here sends the family's started work to the backlog with its work kept.
+- The host raises one card,
+  `card-cost-<task>`,
+  which the first mate answers:
+  Allow more raises the task's own limit by one step,
+  the nearest answer above it or its project's or the app's limit,
+  past what it has spent;
+  No limit for this task lifts it once the person says yes to the question that press opens (`liftsLimit` in `StackedCard.tsx`);
+  Stop here sends the family's started work to the backlog with its work kept.
   The first two resume each stopped turn with a `turn-resumed` row.
 - The captain's words move it too: `update_task`'s `cost_limit` sets the task's own limit, `none` lifts it and `follow` returns it to the nearest answer above it, then its project's or the app's, and the `override` passes the hold for the task's current version.
 - Responses the ledger could not price add nothing to the spend, and the card counts them.

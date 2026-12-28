@@ -622,6 +622,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Asks the writing model to compare one page with the approved ones, for the Story screen to show; nothing is set",
   ],
+  "inf:story:sort": [
+    "window",
+    "Asks the writing model what one page's words hold to keep true or to find, as suggestions the person answers on the Story screen",
+  ],
   "inf:story:writer:set": [
     "window",
     "The person's pick of whose voice helps write their story, made in Settings while they compare models",

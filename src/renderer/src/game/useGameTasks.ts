@@ -1,11 +1,16 @@
 import { nowGroupOf } from "@shared/nowPanel";
-import type { TaskBoard, TaskView } from "@shared/tasks";
+import { notJoined, type TaskBoard, type TaskView } from "@shared/tasks";
 import { useEffect, useMemo, useState } from "react";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 
 /** How a piece of the game's work stands for the person. */
 export type WorkState = "you" | "working" | "finished" | "next";
-export type GameWork = { task: TaskView; state: WorkState };
+export type GameWork = {
+  task: TaskView;
+  state: WorkState;
+  /** Finished work that is not in the game: not added yet, or left out by the person. */
+  apart?: "yet" | "left";
+};
 
 const STATES = {
   waiting: "you",
@@ -57,7 +62,9 @@ export function useGameWork(repoId: string): readonly GameWork[] | null {
         .flatMap((task): GameWork[] => {
           if (isNextRound(task)) return [{ task, state: "next" }];
           const group = nowGroupOf(task);
-          return group && group !== "backlog" ? [{ task, state: STATES[group] }] : [];
+          if (!group || group === "backlog") return [];
+          const apart = notJoined(task, "left") ? "left" : notJoined(task) ? "yet" : undefined;
+          return [{ task, state: STATES[group], ...(apart ? { apart } : {}) }];
         }) ?? null,
     [board, repoId],
   );
