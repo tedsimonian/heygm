@@ -303,6 +303,7 @@
     "plural": "count",
     "other": "{count} commit không ghi công cho ai: địa chỉ tác giả hoặc người commit không thuộc về người nào"
   },
+  "cardCostClosedTask": "Tác vụ đã đóng “{task}” và phần việc sinh ra từ nó đã tiêu khoảng {spent}, vượt giới hạn {limit}.",
   "cardCreditsKeepWaiting": "Tiếp tục chờ",
   "cardCrewRefusedHeld": "Không có công việc mới nào của các trợ thủ bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.",
   "cardCrewRefusedKeep": "Tiếp tục giữ lại",

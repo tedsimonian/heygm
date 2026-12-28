@@ -1192,6 +1192,7 @@
         <item quantity="many">%1$s commitów nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
         <item quantity="other">%1$s commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
     </plurals>
+    <string name="cardCostClosedTask">Zamknięte zadanie „%3$s” i praca, która z niego wynikła, kosztowały około %2$s, czyli więcej niż ich limit %1$s.</string>
     <string name="cardCreditsKeepWaiting">Czekaj dalej</string>
     <string name="cardCrewRefusedHeld">Na tym koncie nie rusza żadna nowa praca pomocników, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.</string>
     <string name="cardCrewRefusedKeep">Zostaw zablokowane</string>

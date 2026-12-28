@@ -883,6 +883,7 @@
 "cardConsentUses" = "Uses";
 "cardConsentUsesLine" = "Uses %1$@: %2$@";
 "cardConsentUsesWhy" = "Why, in its words: “%1$@”";
+"cardCostClosedTask" = "“%3$@”, which is closed, and the work that came from it have spent about %2$@, past their limit of %1$@.";
 "cardCreditsKeepWaiting" = "Keep waiting";
 "cardCrewRefusedHeld" = "No new helper work starts on this account, and helper work already on it waits, until you resume it. Pausing or removing the account stays in Settings.";
 "cardCrewRefusedKeep" = "Keep it held";

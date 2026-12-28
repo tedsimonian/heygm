@@ -883,6 +883,7 @@
 "cardConsentUses" = "Používá";
 "cardConsentUsesLine" = "Používá integraci %1$@: %2$@";
 "cardConsentUsesWhy" = "Proč, jeho slovy: „%1$@“";
+"cardCostClosedTask" = "Uzavřený úkol „%3$@“ a práce, která z něj vzešla, stály asi %2$@, což je víc než jejich limit %1$@.";
 "cardCreditsKeepWaiting" = "Čekat dál";
 "cardCrewRefusedHeld" = "Na tomto účtu se nespustí žádná nová práce pomocníků a práce pomocníků, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.";
 "cardCrewRefusedKeep" = "Nechat zadržené";

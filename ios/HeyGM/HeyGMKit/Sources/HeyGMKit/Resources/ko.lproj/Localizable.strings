@@ -883,6 +883,7 @@
 "cardConsentUses" = "사용";
 "cardConsentUsesLine" = "%1$@ 사용: %2$@";
 "cardConsentUsesWhy" = "이유(패널의 말): “%1$@”";
+"cardCostClosedTask" = "닫힌 작업 ‘%3$@’과 거기서 나온 작업이 약 %2$@를 써서 한도 %1$@를 넘었어요.";
 "cardCreditsKeepWaiting" = "계속 기다리기";
 "cardCrewRefusedHeld" = "다시 시작할 때까지 이 계정에서는 새 도우미 작업이 시작되지 않고, 이미 이 계정에서 진행 중인 도우미 작업도 기다립니다. 계정 일시 중지나 제거는 계속 설정에서 합니다.";
 "cardCrewRefusedKeep" = "보류 유지";
