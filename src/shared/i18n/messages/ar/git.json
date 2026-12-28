@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "يمكنك فعل شيء آخر. سيُفتح HeyGM عند الانتهاء.",
+  "gitSetupClose": "إغلاق HeyGM",
+  "gitSetupFailed": "Git غير مثبّت. حاول مرة أخرى.",
+  "gitSetupFailedDownload": "Git غير مثبّت. تحقّق من الإنترنت ثم حاول مرة أخرى.",
+  "gitSetupInstall": "تثبيت Git",
+  "gitSetupNeedsPc": "يحتاج HeyGM إلى Git لنظام Windows. ثبّته على هذا الكمبيوتر، ثم شغّل HeyGM من جديد.",
+  "gitSetupOpens": "يُفتح HeyGM الآن.",
+  "gitSetupReady": "Git جاهز",
+  "gitSetupRunning": "جارٍ تثبيت Git",
+  "gitSetupTitle": "يحتاج HeyGM إلى Git",
+  "gitSetupUnsafe": "الملف الذي نُزّل غير صحيح",
+  "gitSetupUnsafeWhy": "لم يكن الملف الذي وقّعه صانعو Git، لذا لم يفتحه HeyGM. حاول مرة أخرى.",
+  "gitSetupWhy": "يحتفظ Git بكل نسخة من لعبتك، لذا يمكنك الرجوع دائمًا."
+}

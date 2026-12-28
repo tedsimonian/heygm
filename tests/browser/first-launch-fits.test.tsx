@@ -23,7 +23,10 @@ test("the welcome fits the opening window without the message box, which returns
   const gate = await shown('[data-first-run-gate="open"]');
   const overflow = () => gate.scrollHeight - gate.clientHeight;
 
-  // Section: the three choices and the line under them show whole.
+  // Section: the first page shows whole, then the three choices and the line above them.
+  await shown("[data-gate-main]");
+  expect(overflow()).toBeLessThanOrEqual(0);
+  (await shown("[data-gate-where-open]")).click();
   const later = await shown("[data-gate-later]");
   expect(overflow()).toBeLessThanOrEqual(0);
   expect(later.getBoundingClientRect().bottom).toBeLessThanOrEqual(
@@ -32,14 +35,15 @@ test("the welcome fits the opening window without the message box, which returns
   expect(seen(messageBox())).toBe(false);
 
   // Section: One already running and This computer show whole too, and This computer says what to do.
-  await chooseAtWelcome("running");
+  (await shown('[data-gate-choice="running"]')).click();
   await shown("[data-join-chip]");
   expect(overflow()).toBeLessThanOrEqual(0);
   expect(seen(messageBox())).toBe(false);
   (await shown('[data-gate-back="running"]')).click();
+  (await shown('[data-gate-back="where"]')).click();
   await chooseAtWelcome("here");
   await shown("[data-connect-provider]");
-  expect(gate.querySelector("[data-mac-choice]")?.textContent).toBe(m.shellGateTitle());
+  expect(gate.querySelector("[data-gate-title]")?.textContent).toBe(m.accountsListTitle());
   expect(overflow()).toBeLessThanOrEqual(0);
 
   // Section: a subscription that can answer closes the gate, and the box opens.

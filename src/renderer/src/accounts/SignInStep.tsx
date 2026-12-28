@@ -131,7 +131,7 @@ function StepBody({
   const { notice, prompt, ended } = flow;
   const here = useFirstMatePlace().This;
   const close = onClose ? (
-    <Button variant="ghost" size="sm" onClick={onClose}>
+    <Button variant="ghost" size="sm" data-step-back="" onClick={onClose}>
       {ended?.expired ? m.accountsConnectCancel() : m.settingsDevicesDone()}
     </Button>
   ) : null;
@@ -241,7 +241,7 @@ function StepBody({
         </div>
         <div className="fm-code-step-actions">
           {flow.link && <OpenLink link={flow.link} />}
-          <Button variant="ghost" size="sm" onClick={onCancel}>
+          <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
             {m.settingsDevicesCancel()}
           </Button>
         </div>
@@ -321,7 +321,7 @@ function NoticeLine({
           )}
           {notice.url && <CopyAddress key={notice.url} url={notice.url} />}
           {waiting && (
-            <Button variant="ghost" size="sm" onClick={onCancel}>
+            <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
               {m.accountsConnectCancel()}
             </Button>
           )}
@@ -467,7 +467,7 @@ function PasteBack({
         <Button variant="primary" size="sm" type="submit" disabled={!typed}>
           {m.settingsDevicesSignInsSendTo({ who: place.who })}
         </Button>
-        <Button variant="ghost" size="sm" onClick={onCancel}>
+        <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
           {m.settingsDevicesCancel()}
         </Button>
       </form>
@@ -615,7 +615,7 @@ function CodeStep({
           </Button>
         )}
         {url && <CopyAddress url={url} />}
-        <Button variant="ghost" size="sm" onClick={onCancel}>
+        <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
           {m.accountsConnectCancel()}
         </Button>
         {enterprise && (

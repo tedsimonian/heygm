@@ -6,6 +6,7 @@ import { Button, Input } from "../design";
 import { HOLDS_FINDS, Pieces } from "./Finds";
 import { GlyphButton, PickSelect } from "./fields";
 import { FoundPieces, MustStayTrue } from "./Keep";
+import { landInNew } from "./landInNew";
 import { NamedText, PageButton } from "./StoryNames";
 
 type Side = {
@@ -76,7 +77,9 @@ function CanFind({ book, page, value, set }: Side) {
           size="sm"
           variant="secondary"
           disabled={waits}
-          onClick={() => set({ clues: [...value.clues, { text: "", tells: "", wrong: false }] })}
+          onClick={() =>
+            landInNew(() => set({ clues: [...value.clues, { text: "", tells: "", wrong: false }] }))
+          }
         >
           {m.storyFindAdd()}
         </Button>

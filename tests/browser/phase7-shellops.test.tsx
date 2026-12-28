@@ -1,3 +1,5 @@
+import * as m from "@shared/i18n/messages.generated";
+import type { UpdateStatus } from "@shared/update";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
@@ -6,22 +8,23 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Phase 7 (docs/architecture.md §17): the update indicator with the cask
- * upgrade command. A run from source is offered no update, so this test
- * makes one; with no installer marker in the home's own data root and a
+ * upgrade command. A run from source is never behind a release, so the story
+ * makes the offer itself; with no installer marker in the home's own data root and a
  * stable version, the subscription is stable (docs/alpha.md "Update
- * channels"). The fresh home's core answers the rest of it, its upgrade
+ * channels"). The fresh home's core answers the rest, its upgrade
  * command written by the channel module's `upgradeCommandFor`
  * (src/core/update/updateChannels.ts), which a page cannot load.
  */
 
 test("the update indicator opens with the cask upgrade command", async () => {
-  const bridge = fakeBridge(freshHome());
-  const status = await bridge.api.update.status();
-  bridge.answer("inf:update:status", {
-    ...status,
-    latestVersion: "9.9.9",
-    updateAvailable: true,
-    releaseUrl: "https://github.com/tedsimonian/heygm/releases",
+  const home = freshHome();
+  const bridge = fakeBridge({
+    ...home,
+    "inf:update:status": {
+      ...(home["inf:update:status"] as UpdateStatus),
+      latestVersion: "99.0.0",
+      updateAvailable: true,
+    },
   });
   await openSize();
   await openWindow(bridge);
@@ -39,8 +42,10 @@ test("the update indicator opens with the cask upgrade command", async () => {
     "stable",
   );
   await expect.element(page.getByText(upgradeCommand, { exact: true })).toBeVisible();
+  // The release page and another check wait one press deeper.
+  await userEvent.click(page.getByText(m.settingsAutomationDetails(), { exact: true }));
   // INF-3405, the captain's direction B: the offered version links to its release page, and
-  // Check for updates sits beside Copy command.
+  // Check for updates sits under it.
   await expect
     .element(page.getByRole("button", { name: latestVersion as string, exact: true }))
     .toBeVisible();

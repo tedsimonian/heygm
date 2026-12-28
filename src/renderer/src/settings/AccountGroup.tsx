@@ -3,6 +3,7 @@ import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
 import { takesBudget } from "@shared/budgetProviders";
+import { type SetupClient, setupRuns } from "@shared/clientSetup";
 import { isCustomApiProvider } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
 import { catalogEntry, isOneActiveProvider, type ProviderView } from "@shared/providers";
@@ -11,12 +12,14 @@ import type { SignInPlace } from "@shared/signIns";
 import { REMOTE_SIGN_IN_UPDATE_NOTE } from "@shared/signIns";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
+import { InstallRow } from "../accounts/ClientSetup";
 import {
   AuthMethodChoice,
   asksFirst,
   connectMethods,
   ProviderChips,
   type ProviderChipsProps,
+  stepBack,
 } from "../accounts/ConnectChips";
 import { type EnterpriseChoice, SignInStep } from "../accounts/SignInStep";
 import {
@@ -26,6 +29,7 @@ import {
 } from "../accounts/signInFlight";
 import { orderedAccounts, type SignInView } from "../accounts/signInFlow";
 import type { UseOnOffer } from "../accounts/UseOnPanel";
+import { SETUP_PROVIDERS, useClientSetups } from "../accounts/useClientSetups";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { type AccountOff, AccountRow } from "./AccountRow";
@@ -161,8 +165,11 @@ export function AccountGroup({
   reach?: ArrivalReach;
   off?: AccountOff;
   extras?: (account: AccountView) => RowExtras;
-  /** The Add account foot's chips; absent while the computer has said nothing yet. */
-  foot?: Pick<ProviderChipsProps, "providers" | "signInOff" | "place" | "custom" | "setup">;
+  /** Add an AI and its list; absent while the computer has said nothing yet. */
+  foot?: Pick<ProviderChipsProps, "providers" | "signInOff" | "place" | "custom"> & {
+    /** Where it installs what an AI needs, and what to read again once it is there. */
+    setup: { deviceId?: string; onInstalled?: () => void };
+  };
   /** A new account to rename at once, unless its sign-in named it. */
   inviteRename?: string | null;
   /** False inside the computer tabs' box, which draws the list's edge for every computer. */
@@ -248,12 +255,51 @@ export function AccountGroup({
   // A provider that signs in either way asks which first (the same choice
   // the first-launch gate offers); one way goes at once.
   const connect = (provider: ProviderView) => {
+    if (adding) closeList();
     if (asksFirst(provider)) {
       setChoice(provider);
       return;
     }
     add(provider, connectMethods(provider)[0] ?? "api_key");
   };
+  // The list of AIs opens from Add an AI, and by itself while there is no account.
+  const [adding, setAdding] = useState(false);
+  const addRef = useRef<HTMLButtonElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const closeList = () => {
+    setAdding(false);
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) addRef.current?.focus();
+    });
+  };
+  const openList = () => {
+    setAdding(true);
+    requestAnimationFrame(() =>
+      listRef.current?.querySelector<HTMLElement>(".fm-ai-row:not(:disabled)")?.focus(),
+    );
+  };
+  const installs = useClientSetups({
+    providers,
+    off: foot === undefined || foot.signInOff !== undefined,
+    deviceId: foot?.setup.deviceId,
+    ...(foot?.setup.onInstalled ? { onInstalled: foot.setup.onInstalled } : {}),
+  });
+  const setUp = (client: SetupClient) => {
+    if (adding) closeList();
+    installs.install(client);
+  };
+  const usesClient = (client: SetupClient) =>
+    listed.some((account) => account.providerId === SETUP_PROVIDERS[client]);
+  // A finished install stays until its account is connected; one nobody needed here, only while this page watched it.
+  const installRows = installs.states.filter(
+    ({ client, step }) =>
+      setupRuns({ step }) ||
+      (step === "failed"
+        ? installs.missing.includes(client)
+        : client === "claude" && !usesClient(client)
+          ? true
+          : installs.watched === client),
+  );
   const rename = (account: AccountView, label: string) => {
     const trimmed = label.trim();
     if (!trimmed) {
@@ -275,6 +321,7 @@ export function AccountGroup({
     },
   });
 
+  const listOpen = adding || listed.length === 0 || landing.at === FOOT;
   const providerName = (id: string) =>
     providers.find((provider) => provider.id === id)?.name ?? catalogEntry(id)?.name ?? id;
   const step = (flow: SignInView) => (
@@ -453,6 +500,18 @@ export function AccountGroup({
         );
       })}
       {children}
+      {installRows.map((state) => (
+        <InstallRow
+          key={state.client}
+          state={state}
+          signedIn={usesClient(state.client)}
+          onSignIn={(client) => {
+            const provider = providers.find((entry) => entry.id === SETUP_PROVIDERS[client]);
+            if (provider) connect(provider);
+          }}
+          onAgain={installs.install}
+        />
+      ))}
       {/* The foot's landing holds what a new account's sign-in shows under it. */}
       <div ref={landing.at === FOOT ? landing.ref : undefined}>
         {foot && (
@@ -460,15 +519,58 @@ export function AccountGroup({
             className="fm-subs-add"
             data-arrived={landing.at === FOOT && landing.marked ? "" : undefined}
           >
-            <span style={LABEL_STYLE}>{m.settingsSubscriptionsAddAccount()}</span>
-            <ProviderChips
-              {...foot}
-              {...(place ? { placeName: place.who } : {})}
-              accounts={listed}
-              busyProviderId={busyProviderId}
-              onConnect={connect}
-              variant="foot"
-            />
+            {listOpen ? (
+              // biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the list's buttons.
+              <div
+                ref={listRef}
+                className="fm-subs-add-list"
+                onKeyDown={(event) => {
+                  // Escape closes the open list, never Settings with it.
+                  if (event.key === "Escape" && stepBack(event.currentTarget))
+                    event.stopPropagation();
+                }}
+              >
+                <span className="fm-subs-add-title">{m.accountsListTitle()}</span>
+                {installs.wsl && !installs.installing && (
+                  <p className="fm-connect-wsl" data-connect-wsl="">
+                    {m.accountsClaudeInWsl()}
+                  </p>
+                )}
+                <ProviderChips
+                  providers={foot.providers}
+                  {...(foot.signInOff ? { signInOff: foot.signInOff } : {})}
+                  {...(foot.place ? { place: foot.place } : {})}
+                  {...(foot.custom ? { custom: foot.custom } : {})}
+                  {...(place ? { placeName: place.who } : {})}
+                  accounts={listed}
+                  busyProviderId={busyProviderId}
+                  onConnect={connect}
+                  setups={{ ...installs, install: setUp }}
+                  show={landing.provider}
+                  variant="foot"
+                >
+                  {listed.length > 0 && (
+                    <Button
+                      variant="ghost"
+                      data-add-ai-cancel=""
+                      data-step-back=""
+                      onClick={closeList}
+                    >
+                      {m.accountsConnectCancel()}
+                    </Button>
+                  )}
+                </ProviderChips>
+              </div>
+            ) : (
+              <Button
+                ref={addRef}
+                variant={installRows.length > 0 ? "secondary" : "primary"}
+                data-add-ai=""
+                onClick={openList}
+              >
+                {m.accountsAddAi()}
+              </Button>
+            )}
           </div>
         )}
         {landing.at === FOOT ? landing.line : null}
@@ -515,6 +617,8 @@ function useLanding({
   start: (target: { account?: AccountView; provider?: ProviderView }) => void;
 }): {
   at: string | null;
+  /** The provider a new account's landing asks for. */
+  provider: string | undefined;
   marked: boolean;
   ref: React.RefObject<HTMLDivElement | null>;
   line: React.ReactNode;
@@ -570,11 +674,11 @@ function useLanding({
     // takes only its own provider's step: another step left open would
     // otherwise take the keys meant for this one. A row holds only its own.
     const step = provider ? `[data-sign-in-step="${CSS.escape(provider)}"]` : ".fm-sign-in-step";
-    let placed: Element | null = null;
+    let held: Element | null = null;
     const place = (force = false) => {
       const now = document.activeElement;
       const ours =
-        now === placed ||
+        now === held ||
         (now instanceof HTMLElement &&
           (now.matches(":disabled") || now.getAttribute("aria-busy") === "true"));
       if (now && element.contains(now) && !ours) return;
@@ -590,7 +694,7 @@ function useLanding({
         .map((selector) => element.querySelector<HTMLElement>(selector))
         .find(Boolean);
       if (!action || action === now) return;
-      placed = action;
+      held = action;
       action.focus();
     };
     element.scrollIntoView({ block: "center" });
@@ -623,6 +727,7 @@ function useLanding({
 
   return {
     at: landed?.at ?? null,
+    provider: landed?.provider?.id,
     marked,
     ref,
     line:

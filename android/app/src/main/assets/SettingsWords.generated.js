@@ -97,9 +97,9 @@ var PhoneSettingsWords = (function(exports) {
     return ratio - roundedRatio;
   }
   const EVALUATING = /* @__PURE__ */ Symbol("evaluating");
-  function defineLazy(object2, key, getter) {
+  function defineLazy(object2, key2, getter) {
     let value = void 0;
-    Object.defineProperty(object2, key, {
+    Object.defineProperty(object2, key2, {
       get() {
         if (value === EVALUATING) {
           return void 0;
@@ -111,7 +111,7 @@ var PhoneSettingsWords = (function(exports) {
         return value;
       },
       set(v) {
-        Object.defineProperty(object2, key, {
+        Object.defineProperty(object2, key2, {
           value: v
           // configurable: true,
         });
@@ -134,47 +134,47 @@ var PhoneSettingsWords = (function(exports) {
   function sourceShape(schema) {
     return rawShape(schema._zod.def) ?? schema._zod.def.shape;
   }
-  function deferProp(target, key, getter) {
-    Object.defineProperty(target, key, {
+  function deferProp(target, key2, getter) {
+    Object.defineProperty(target, key2, {
       get() {
         const value = getter();
-        assignProp(this, key, value);
+        assignProp(this, key2, value);
         return value;
       },
       enumerable: true,
       configurable: true
     });
   }
-  function putProp(target, key, value) {
-    if (key in target)
-      assignProp(target, key, value);
+  function putProp(target, key2, value) {
+    if (key2 in target)
+      assignProp(target, key2, value);
     else
-      target[key] = value;
+      target[key2] = value;
   }
   function mirrorShape(target, source, keys, wrap) {
     const raw = sourceShape(source);
-    for (const key of keys) {
-      const desc = Object.getOwnPropertyDescriptor(raw, key);
+    for (const key2 of keys) {
+      const desc = Object.getOwnPropertyDescriptor(raw, key2);
       if (!desc.enumerable)
         continue;
       if (desc.get) {
-        deferProp(target, key, () => {
-          const value = source._zod.def.shape[key];
-          return wrap ? wrap(value, key) : value;
+        deferProp(target, key2, () => {
+          const value = source._zod.def.shape[key2];
+          return wrap ? wrap(value, key2) : value;
         });
       } else
-        putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+        putProp(target, key2, wrap ? wrap(desc.value, key2) : desc.value);
     }
   }
   function mirrorProps(target, source) {
-    for (const key of Reflect.ownKeys(source)) {
-      const desc = Object.getOwnPropertyDescriptor(source, key);
+    for (const key2 of Reflect.ownKeys(source)) {
+      const desc = Object.getOwnPropertyDescriptor(source, key2);
       if (!desc.enumerable)
         continue;
       if (desc.get)
-        deferProp(target, key, () => source[key]);
+        deferProp(target, key2, () => source[key2]);
       else
-        putProp(target, key, desc.value);
+        putProp(target, key2, desc.value);
     }
   }
   function mergeDefs(...defs) {
@@ -301,12 +301,12 @@ var PhoneSettingsWords = (function(exports) {
   function maskedKeys(schema, mask) {
     const raw = sourceShape(schema);
     const keys = [];
-    for (const key of Reflect.ownKeys(mask)) {
-      if (!Object.getOwnPropertyDescriptor(raw, key)?.enumerable) {
-        throw new Error(`Unrecognized key: "${String(key)}"`);
+    for (const key2 of Reflect.ownKeys(mask)) {
+      if (!Object.getOwnPropertyDescriptor(raw, key2)?.enumerable) {
+        throw new Error(`Unrecognized key: "${String(key2)}"`);
       }
-      if (mask[key])
-        keys.push(key);
+      if (mask[key2])
+        keys.push(key2);
     }
     return keys;
   }
@@ -319,7 +319,7 @@ var PhoneSettingsWords = (function(exports) {
     }
     const omitted = new Set(maskedKeys(schema, mask));
     const newShape = {};
-    mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key) => !omitted.has(key)));
+    mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key2) => !omitted.has(key2)));
     return clone(schema, mergeDefs(currDef, { shape: newShape, checks: [] }));
   }
   function extend(schema, shape) {
@@ -330,8 +330,8 @@ var PhoneSettingsWords = (function(exports) {
     const hasChecks = checks && checks.length > 0;
     if (hasChecks) {
       const existingShape = sourceShape(schema);
-      for (const key of Reflect.ownKeys(shape)) {
-        if (Object.getOwnPropertyDescriptor(existingShape, key) !== void 0) {
+      for (const key2 of Reflect.ownKeys(shape)) {
+        if (Object.getOwnPropertyDescriptor(existingShape, key2) !== void 0) {
           throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
         }
       }
@@ -378,15 +378,15 @@ var PhoneSettingsWords = (function(exports) {
     }
     const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
     const newShape = {};
-    mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class && ((value, key) => selected && !selected.has(key) ? value : new Class({ type: "optional", innerType: value })));
+    mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class && ((value, key2) => selected && !selected.has(key2) ? value : new Class({ type: "optional", innerType: value })));
     return clone(schema, mergeDefs(schema._zod.def, { shape: newShape, checks: [] }));
   }
   function required(Class, schema, mask) {
     const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
     const newShape = {};
-    mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key) => (
+    mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key2) => (
       // overwrite with non-optional
-      selected && !selected.has(key) ? value : new Class({ type: "nonoptional", innerType: value })
+      selected && !selected.has(key2) ? value : new Class({ type: "nonoptional", innerType: value })
     ));
     return clone(schema, mergeDefs(schema._zod.def, { shape: newShape }));
   }
@@ -518,45 +518,45 @@ var PhoneSettingsWords = (function(exports) {
     return { ...iss };
   }
   function members(proto, table) {
-    for (const key in table) {
-      const desc = Object.getOwnPropertyDescriptor(table, key);
+    for (const key2 in table) {
+      const desc = Object.getOwnPropertyDescriptor(table, key2);
       if (desc.get)
-        Object.defineProperty(proto, key, { ...desc, enumerable: false });
+        Object.defineProperty(proto, key2, { ...desc, enumerable: false });
       else
-        defineBound(proto, key, desc.value);
+        defineBound(proto, key2, desc.value);
     }
   }
-  function own(inst, key, value, enumerable = true) {
-    Object.defineProperty(inst, key, { configurable: true, writable: true, enumerable, value });
+  function own(inst, key2, value, enumerable = true) {
+    Object.defineProperty(inst, key2, { configurable: true, writable: true, enumerable, value });
     return value;
   }
-  function hide(inst, key, value) {
-    return own(inst, key, value, false);
+  function hide(inst, key2, value) {
+    return own(inst, key2, value, false);
   }
   function derived(computes, table) {
-    for (const key in computes) {
-      const compute = computes[key];
-      Object.defineProperty(table, key, {
+    for (const key2 in computes) {
+      const compute = computes[key2];
+      Object.defineProperty(table, key2, {
         configurable: true,
         enumerable: true,
         get() {
-          return own(this, key, compute(this));
+          return own(this, key2, compute(this));
         },
         set(value) {
-          own(this, key, value);
+          own(this, key2, value);
         }
       });
     }
     return table;
   }
-  function defineBound(proto, key, fn) {
-    Object.defineProperty(proto, key, {
+  function defineBound(proto, key2, fn) {
+    Object.defineProperty(proto, key2, {
       configurable: true,
       get() {
-        return this == null ? fn : own(this, key, fn.bind(this));
+        return this == null ? fn : own(this, key2, fn.bind(this));
       },
       set(value) {
-        own(this, key, value);
+        own(this, key2, value);
       }
     });
   }
@@ -573,53 +573,53 @@ var PhoneSettingsWords = (function(exports) {
       return void 0;
     }
   };
-  function defineLazyInternal(inst, key, compute) {
+  function defineLazyInternal(inst, key2, compute) {
     const proto = Object.getPrototypeOf(inst._zod);
-    if (key in proto && installing !== inst._zod) {
+    if (key2 in proto && installing !== inst._zod) {
       installing = void 0;
       return;
     }
     installing = inst._zod;
-    Object.defineProperty(proto, key, {
+    Object.defineProperty(proto, key2, {
       configurable: true,
       get() {
-        Object.defineProperty(this, key, breaker);
+        Object.defineProperty(this, key2, breaker);
         const outer = broke;
         broke = false;
         try {
           const value = compute(this);
           if (broke)
-            delete this[key];
+            delete this[key2];
           else
-            Object.defineProperty(this, key, { configurable: true, writable: true, value });
+            Object.defineProperty(this, key2, { configurable: true, writable: true, value });
           broke = broke || outer;
           return value;
         } catch (err) {
-          delete this[key];
+          delete this[key2];
           broke = broke || outer;
           throw err;
         }
       },
       set(value) {
-        Object.defineProperty(this, key, { configurable: true, writable: true, value });
+        Object.defineProperty(this, key2, { configurable: true, writable: true, value });
       }
     });
   }
-  function installLazyProp(inst, key, make, enumerable) {
-    const proto = claim(inst, key);
+  function installLazyProp(inst, key2, make, enumerable) {
+    const proto = claim(inst, key2);
     if (!proto)
       return;
-    Object.defineProperty(proto, key, {
+    Object.defineProperty(proto, key2, {
       configurable: true,
       get() {
         const desc = { configurable: true, writable: true, enumerable, value: void 0 };
-        Object.defineProperty(this, key, desc);
+        Object.defineProperty(this, key2, desc);
         desc.value = make(this);
-        Object.defineProperty(this, key, desc);
+        Object.defineProperty(this, key2, desc);
         return desc.value;
       },
       set(value) {
-        Object.defineProperty(this, key, { configurable: true, writable: true, enumerable, value });
+        Object.defineProperty(this, key2, { configurable: true, writable: true, enumerable, value });
       }
     });
   }
@@ -784,15 +784,15 @@ var PhoneSettingsWords = (function(exports) {
     }
   };
   const $ZodError = $constructor("$ZodError", initializer$1);
-  function node(obj, key, make) {
-    if (!Object.prototype.hasOwnProperty.call(obj, key)) {
-      if (key === "__proto__") {
-        Object.defineProperty(obj, key, { value: make(), writable: true, enumerable: true, configurable: true });
+  function node(obj, key2, make) {
+    if (!Object.prototype.hasOwnProperty.call(obj, key2)) {
+      if (key2 === "__proto__") {
+        Object.defineProperty(obj, key2, { value: make(), writable: true, enumerable: true, configurable: true });
       } else {
-        obj[key] = make();
+        obj[key2] = make();
       }
     }
-    return obj[key];
+    return obj[key2];
   }
   function flattenError(error2, mapper = (issue2) => issue2.message) {
     const fieldErrors = {};
@@ -1385,16 +1385,16 @@ var PhoneSettingsWords = (function(exports) {
         payload.issues.push({ expected: "object", code: "invalid_type", input: payload.value, inst });
         return void 0;
       }
-      entries ?? (entries = Reflect.ownKeys(def.shape).map((key) => [key, def.shape[key]]));
+      entries ?? (entries = Reflect.ownKeys(def.shape).map((key2) => [key2, def.shape[key2]]));
       const input = payload.value;
       let proms;
-      for (const [key, schema] of entries) {
-        const result = schema._zod.run({ value: input[key], issues: [] }, {});
+      for (const [key2, schema] of entries) {
+        const result = schema._zod.run({ value: input[key2], issues: [] }, {});
         if (result instanceof Promise) {
           proms ?? (proms = []);
-          proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key)));
+          proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key2)));
         } else {
-          handleCheckPropertyResult(result, payload, key);
+          handleCheckPropertyResult(result, payload, key2);
         }
       }
       if (proms)
@@ -2090,8 +2090,8 @@ ${content.join("\n")}
     };
     capSize(inst, arraySize);
   });
-  function handlePropertyResult(result, final, key, input, optin, optout) {
-    const isPresent = key in input;
+  function handlePropertyResult(result, final, key2, input, optin, optout) {
+    const isPresent = key2 in input;
     const isOptionalOut = optout === "optional";
     if (!isPresent && isOptionalOut && optin === "optional") {
       return;
@@ -2100,7 +2100,7 @@ ${content.join("\n")}
       if (optin !== void 0 && isOptionalOut && !isPresent) {
         return;
       }
-      final.issues.push(...prefixIssues(key, result.issues));
+      final.issues.push(...prefixIssues(key2, result.issues));
     }
     if (!isPresent && optin === void 0) {
       if (!result.issues.length) {
@@ -2108,17 +2108,17 @@ ${content.join("\n")}
           code: "invalid_type",
           expected: "nonoptional",
           input: void 0,
-          path: [key]
+          path: [key2]
         });
       }
       return;
     }
     if (result.value === void 0) {
       if (isPresent || optin === "defaulted" && !isOptionalOut) {
-        final.value[key] = void 0;
+        final.value[key2] = void 0;
       }
     } else {
-      final.value[key] = result.value;
+      final.value[key2] = result.value;
     }
   }
   const NO_SYMBOL_KEYS = [];
@@ -2151,28 +2151,28 @@ ${content.join("\n")}
     const optin = _catchall.optin;
     const optout = _catchall.optout;
     let seen = 0;
-    for (const key in input) {
+    for (const key2 in input) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      if (keySet.has(key))
+      if (keySet.has(key2))
         continue;
-      if (key === "__proto__") {
+      if (key2 === "__proto__") {
         if (t === "never")
-          unrecognized.push(key);
+          unrecognized.push(key2);
         continue;
       }
       if (t === "never") {
-        unrecognized.push(key);
+        unrecognized.push(key2);
         continue;
       }
-      const r = _catchall.run({ value: input[key], issues: [] }, ctx);
+      const r = _catchall.run({ value: input[key2], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key, input, optin, optout)));
+        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input, optin, optout)));
       } else {
-        handlePropertyResult(r, payload, key, input, optin, optout);
+        handlePropertyResult(r, payload, key2, input, optin, optout);
       }
     }
     if (unrecognized.length) {
@@ -2209,16 +2209,16 @@ ${content.join("\n")}
     defineLazyInternal(inst, "propValues", (zod) => {
       const shape = zod.def.shape;
       const propValues = {};
-      for (const key in shape) {
-        const field = shape[key]._zod;
+      for (const key2 in shape) {
+        const field = shape[key2]._zod;
         if (field.values) {
-          if (!Object.prototype.hasOwnProperty.call(propValues, key)) {
-            assignProp(propValues, key, /* @__PURE__ */ new Set());
+          if (!Object.prototype.hasOwnProperty.call(propValues, key2)) {
+            assignProp(propValues, key2, /* @__PURE__ */ new Set());
           }
           for (const v of field.values)
-            propValues[key].add(v);
+            propValues[key2].add(v);
           if (field.optin !== void 0)
-            propValues[key].add(void 0);
+            propValues[key2].add(void 0);
         }
       }
       return propValues;
@@ -2245,22 +2245,22 @@ ${content.join("\n")}
       const shape = value.shape;
       const abortEarly = ctx?.abortEarly;
       let seen = payload.issues.length;
-      for (const key of value.allKeys) {
+      for (const key2 of value.allKeys) {
         if (abortEarly && payload.issues.length !== seen) {
           if (aborted(payload, seen))
             break;
           seen = payload.issues.length;
         }
-        if (key === "__proto__")
+        if (key2 === "__proto__")
           continue;
-        const el = shape[key];
+        const el = shape[key2];
         const optin = el._zod.optin;
         const optout = el._zod.optout;
-        const r = el._zod.run({ value: input[key], issues: [] }, ctx);
+        const r = el._zod.run({ value: input[key2], issues: [] }, ctx);
         if (r instanceof Promise) {
-          proms.push(r.then((r2) => handlePropertyResult(r2, payload, key, input, optin, optout)));
+          proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input, optin, optout)));
         } else {
-          handlePropertyResult(r, payload, key, input, optin, optout);
+          handlePropertyResult(r, payload, key2, input, optin, optout);
         }
       }
       if (!catchall) {
@@ -2294,17 +2294,17 @@ ${content.join("\n")}
       doc.write(`const input = payload.value;`);
       const ids = /* @__PURE__ */ Object.create(null);
       let counter = 0;
-      for (const key of normalized.allKeys) {
-        ids[key] = `key_${counter++}`;
+      for (const key2 of normalized.allKeys) {
+        ids[key2] = `key_${counter++}`;
       }
       doc.write(memo2 ? `const newResult = memo.alloc(inst, payload, {}, ctx);` : `const newResult = {};`);
-      for (const key of normalized.allKeys) {
-        if (key === "__proto__")
+      for (const key2 of normalized.allKeys) {
+        if (key2 === "__proto__")
           continue;
-        const id2 = ids[key];
-        const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc(key);
+        const id2 = ids[key2];
+        const k = typeof key2 === "symbol" ? `syms[${syms.indexOf(key2)}]` : esc(key2);
         const isPresent = `${k} in input`;
-        const schema = shape[key];
+        const schema = shape[key2];
         const optin = schema?._zod?.optin;
         const isOptionalIn = optin !== void 0;
         const isOptionalOut = schema?._zod?.optout === "optional";
@@ -2422,7 +2422,7 @@ ${content.join("\n")}
     defineLazyInternal(inst, "optout", (zod) => zod.def.options.some((o) => o._zod.optout === "optional") ? "optional" : void 0);
     defineLazyInternal(inst, "values", (zod) => {
       if (zod.def.options.every((o) => o._zod.values)) {
-        return new Set(zod.def.options.flatMap((option) => Array.from(option._zod.values)));
+        return new Set(zod.def.options.flatMap((option2) => Array.from(option2._zod.values)));
       }
       return void 0;
     });
@@ -2440,8 +2440,8 @@ ${content.join("\n")}
       }
       let async = false;
       const results = [];
-      for (const option of def.options) {
-        const result = option._zod.run({
+      for (const option2 of def.options) {
+        const result = option2._zod.run({
           value: payload.value,
           issues: []
         }, ctx);
@@ -2463,17 +2463,17 @@ ${content.join("\n")}
   });
   function discriminatorMap(def) {
     const map = /* @__PURE__ */ new Map();
-    for (const option of def.options) {
-      const values = option._zod.propValues?.[def.discriminator];
+    for (const option2 of def.options) {
+      const values = option2._zod.propValues?.[def.discriminator];
       if (!values || values.size === 0)
-        throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(option)}"`);
+        throw new Error(`Invalid discriminated union option at index "${def.options.indexOf(option2)}"`);
       for (const value of values) {
         if (map.has(value)) {
           if (value !== void 0)
             throw new Error(`Duplicate discriminator value "${String(value)}"`);
           map.set(value, null);
         } else {
-          map.set(value, option);
+          map.set(value, option2);
         }
       }
     }
@@ -2486,10 +2486,10 @@ ${content.join("\n")}
     defineLazyInternal(inst, "propValues", (zod) => {
       const propValues = {};
       let undefinedCount = 0;
-      for (const option of zod.def.options) {
-        const pv = option._zod.propValues;
+      for (const option2 of zod.def.options) {
+        const pv = option2._zod.propValues;
         if (!pv || Object.keys(pv).length === 0)
-          throw new Error(`Invalid discriminated union option at index "${zod.def.options.indexOf(option)}"`);
+          throw new Error(`Invalid discriminated union option at index "${zod.def.options.indexOf(option2)}"`);
         if (pv[zod.def.discriminator]?.has(void 0))
           undefinedCount++;
         for (const [k, v] of Object.entries(pv)) {
@@ -2505,8 +2505,8 @@ ${content.join("\n")}
         propValues[zod.def.discriminator]?.delete(void 0);
       return propValues;
     });
-    def.options.forEach((option, i) => {
-      const propShape = rawShape(option._zod.def);
+    def.options.forEach((option2, i) => {
+      const propShape = rawShape(option2._zod.def);
       if (propShape && !Object.prototype.hasOwnProperty.call(propShape, def.discriminator)) {
         throw new Error(`Invalid discriminated union option at index "${i}"`);
       }
@@ -2568,21 +2568,21 @@ ${content.join("\n")}
     }
     if (isPlainObject(a) && isPlainObject(b)) {
       const bKeys = Object.keys(b);
-      const sharedKeys = Object.keys(a).filter((key) => bKeys.indexOf(key) !== -1);
+      const sharedKeys = Object.keys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
       const newObj = { ...a, ...b };
       if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
         delete newObj.__proto__;
-      for (const key of sharedKeys) {
-        if (key === "__proto__")
+      for (const key2 of sharedKeys) {
+        if (key2 === "__proto__")
           continue;
-        const sharedValue = mergeValues(a[key], b[key]);
+        const sharedValue = mergeValues(a[key2], b[key2]);
         if (!sharedValue.valid) {
           return {
             valid: false,
-            mergeErrorPath: [key, ...sharedValue.mergeErrorPath]
+            mergeErrorPath: [key2, ...sharedValue.mergeErrorPath]
           };
         }
-        newObj[key] = sharedValue.data;
+        newObj[key2] = sharedValue.data;
       }
       return { valid: true, data: newObj };
     }
@@ -2741,9 +2741,9 @@ ${content.join("\n")}
       return handleTupleResults(itemResults, payload, items, input, optoutStart);
     };
   });
-  function getTupleOptStart(items, key) {
+  function getTupleOptStart(items, key2) {
     for (let i = items.length - 1; i >= 0; i--) {
-      const omittable = key === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+      const omittable = key2 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
       if (!omittable)
         return i + 1;
     }
@@ -2801,12 +2801,12 @@ ${content.join("\n")}
       if (values && !def.partial) {
         payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
         const recordKeys = /* @__PURE__ */ new Set();
-        for (const key of values) {
-          if (typeof key === "string" || typeof key === "number" || typeof key === "symbol") {
-            recordKeys.add(typeof key === "number" ? key.toString() : key);
-            if (key === "__proto__")
+        for (const key2 of values) {
+          if (typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol") {
+            recordKeys.add(typeof key2 === "number" ? key2.toString() : key2);
+            if (key2 === "__proto__")
               continue;
-            const keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+            const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
             if (keyResult instanceof Promise) {
               throw new Error("Async schemas not supported in object keys currently");
             }
@@ -2815,8 +2815,8 @@ ${content.join("\n")}
                 code: "invalid_key",
                 origin: "record",
                 issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config())),
-                input: key,
-                path: [key],
+                input: key2,
+                path: [key2],
                 inst
               });
               continue;
@@ -2824,32 +2824,32 @@ ${content.join("\n")}
             const outKey = keyResult.value;
             if (outKey === "__proto__")
               continue;
-            const result = def.valueType._zod.run({ value: input[key], issues: [] }, ctx);
+            const result = def.valueType._zod.run({ value: input[key2], issues: [] }, ctx);
             if (result instanceof Promise) {
               proms.push(result.then((result2) => {
                 if (result2.issues.length) {
-                  payload.issues.push(...prefixIssues(key, result2.issues));
+                  payload.issues.push(...prefixIssues(key2, result2.issues));
                 }
                 payload.value[outKey] = result2.value;
               }));
             } else {
               if (result.issues.length) {
-                payload.issues.push(...prefixIssues(key, result.issues));
+                payload.issues.push(...prefixIssues(key2, result.issues));
               }
               payload.value[outKey] = result.value;
             }
           }
         }
         let unrecognized;
-        for (const key in input) {
-          if (!recordKeys.has(key)) {
+        for (const key2 in input) {
+          if (!recordKeys.has(key2)) {
             if (def.mode === "loose") {
-              if (key === "__proto__")
+              if (key2 === "__proto__")
                 continue;
-              payload.value[key] = input[key];
+              payload.value[key2] = input[key2];
             } else {
               unrecognized = unrecognized ?? [];
-              unrecognized.push(key);
+              unrecognized.push(key2);
             }
           }
         }
@@ -2865,18 +2865,18 @@ ${content.join("\n")}
       } else {
         payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
         let unrecognized;
-        for (const key of Reflect.ownKeys(input)) {
-          if (key === "__proto__")
+        for (const key2 of Reflect.ownKeys(input)) {
+          if (key2 === "__proto__")
             continue;
-          if (!Object.prototype.propertyIsEnumerable.call(input, key))
+          if (!Object.prototype.propertyIsEnumerable.call(input, key2))
             continue;
-          let keyResult = def.keyType._zod.run({ value: key, issues: [] }, ctx);
+          let keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
           if (keyResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
-          const checkNumericKey = typeof key === "string" && number$1.test(key) && keyResult.issues.length;
+          const checkNumericKey = typeof key2 === "string" && number$1.test(key2) && keyResult.issues.length;
           if (checkNumericKey) {
-            const retryResult = def.keyType._zod.run({ value: Number(key), issues: [] }, ctx);
+            const retryResult = def.keyType._zod.run({ value: Number(key2), issues: [] }, ctx);
             if (retryResult instanceof Promise) {
               throw new Error("Async schemas not supported in object keys currently");
             }
@@ -2886,17 +2886,17 @@ ${content.join("\n")}
           }
           if (keyResult.issues.length) {
             if (def.mode === "loose") {
-              payload.value[key] = input[key];
+              payload.value[key2] = input[key2];
             } else if (values) {
               unrecognized = unrecognized ?? [];
-              unrecognized.push(key);
+              unrecognized.push(key2);
             } else {
               payload.issues.push({
                 code: "invalid_key",
                 origin: "record",
                 issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config())),
-                input: key,
-                path: [key],
+                input: key2,
+                path: [key2],
                 inst
               });
             }
@@ -2905,17 +2905,17 @@ ${content.join("\n")}
           const outKey = keyResult.value;
           if (outKey === "__proto__")
             continue;
-          const result = def.valueType._zod.run({ value: input[key], issues: [] }, ctx);
+          const result = def.valueType._zod.run({ value: input[key2], issues: [] }, ctx);
           if (result instanceof Promise) {
             proms.push(result.then((result2) => {
               if (result2.issues.length) {
-                payload.issues.push(...prefixIssues(key, result2.issues));
+                payload.issues.push(...prefixIssues(key2, result2.issues));
               }
               payload.value[outKey] = result2.value;
             }));
           } else {
             if (result.issues.length) {
-              payload.issues.push(...prefixIssues(key, result.issues));
+              payload.issues.push(...prefixIssues(key2, result.issues));
             }
             payload.value[outKey] = result.value;
           }
@@ -3289,8 +3289,8 @@ ${content.join("\n")}
     };
     const shape = (sh, spread) => {
       let answer = NONE;
-      for (const key of Reflect.ownKeys(sh)) {
-        const desc = Object.getOwnPropertyDescriptor(sh, key);
+      for (const key2 of Reflect.ownKeys(sh)) {
+        const desc = Object.getOwnPropertyDescriptor(sh, key2);
         if (!desc.enumerable)
           continue;
         const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack) : NONE;
@@ -3385,8 +3385,8 @@ ${content.join("\n")}
       case "custom":
         break;
       default: {
-        for (const key in def) {
-          const desc = Object.getOwnPropertyDescriptor(def, key);
+        for (const key2 in def) {
+          const desc = Object.getOwnPropertyDescriptor(def, key2);
           if (!desc || desc.get)
             continue;
           const value = desc.value;
@@ -4217,9 +4217,9 @@ ${content.join("\n")}
   }
   function assignProps(target, ...sources) {
     for (const source of sources) {
-      for (const key of Reflect.ownKeys(source)) {
-        if (Object.prototype.propertyIsEnumerable.call(source, key)) {
-          assignProp(target, key, source[key]);
+      for (const key2 of Reflect.ownKeys(source)) {
+        if (Object.prototype.propertyIsEnumerable.call(source, key2)) {
+          assignProp(target, key2, source[key2]);
         }
       }
     }
@@ -4365,8 +4365,8 @@ ${content.join("\n")}
       if (defId)
         seen.defId = defId;
       const schema2 = seen.schema;
-      for (const key in schema2) {
-        delete schema2[key];
+      for (const key2 in schema2) {
+        delete schema2[key2];
       }
       schema2.$ref = ref;
     };
@@ -4416,14 +4416,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!Array.isArray(options) || options.length === 0 || schema.type !== void 0)
       return;
     const types = [];
-    for (const option of options) {
-      if (!option || typeof option !== "object")
+    for (const option2 of options) {
+      if (!option2 || typeof option2 !== "object")
         return;
-      compactTypeUnion(option);
-      const keys = Object.keys(option);
+      compactTypeUnion(option2);
+      const keys = Object.keys(option2);
       if (keys.length !== 1 || keys[0] !== "type")
         return;
-      const type = option.type;
+      const type = option2.type;
       for (const member of Array.isArray(type) ? type : [type]) {
         if (typeof member !== "string")
           return;
@@ -4447,8 +4447,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     for (const member of members2) {
       if (typeof member !== "object" || member.type !== "object")
         return null;
-      for (const key in member) {
-        if (!FOLDABLE_KEYS.has(key))
+      for (const key2 in member) {
+        if (!FOLDABLE_KEYS.has(key2))
           return null;
       }
       objects.push(member);
@@ -4456,22 +4456,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const properties = {};
     const required2 = /* @__PURE__ */ new Set();
     for (const object2 of objects) {
-      for (const key in object2.properties) {
-        if (Object.prototype.hasOwnProperty.call(properties, key))
+      for (const key2 in object2.properties) {
+        if (Object.prototype.hasOwnProperty.call(properties, key2))
           continue;
         const parts = [];
         for (const other of objects) {
-          const part = other.properties?.[key] ?? undeclaredConstraint(other);
+          const part = other.properties?.[key2] ?? undeclaredConstraint(other);
           if (part === null || part === void 0)
             continue;
           if (!parts.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
             parts.push(part);
         }
         const merged = parts.length === 1 ? parts[0] : foldObjects(parts) ?? { allOf: parts };
-        assignProp(properties, key, merged);
+        assignProp(properties, key2, merged);
       }
-      for (const key of object2.required ?? [])
-        required2.add(key);
+      for (const key2 of object2.required ?? [])
+        required2.add(key2);
     }
     const folded = { type: "object", properties };
     if (required2.size)
@@ -4496,8 +4496,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const allOf = json2.allOf;
     if (!Array.isArray(allOf) || allOf.length < 2)
       return;
-    for (const key of FOLDABLE_KEYS)
-      if (key in json2)
+    for (const key2 of FOLDABLE_KEYS)
+      if (key2 in json2)
         return;
     const unions = allOf.filter((m) => UNION_KEYS.some((k) => Array.isArray(m[k])));
     let folded = null;
@@ -4544,20 +4544,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         assignProps(schema2, _cached);
         const isParentRef = zodSchema._zod.parent === ref;
         if (isParentRef) {
-          for (const key in schema2) {
-            if (key === "$ref" || key === "allOf")
+          for (const key2 in schema2) {
+            if (key2 === "$ref" || key2 === "allOf")
               continue;
-            if (!(key in _cached)) {
-              delete schema2[key];
+            if (!(key2 in _cached)) {
+              delete schema2[key2];
             }
           }
         }
         if (refSchema.$ref && refSeen.def) {
-          for (const key in schema2) {
-            if (key === "$ref" || key === "allOf")
+          for (const key2 in schema2) {
+            if (key2 === "$ref" || key2 === "allOf")
               continue;
-            if (key in refSeen.def && JSON.stringify(schema2[key]) === JSON.stringify(refSeen.def[key])) {
-              delete schema2[key];
+            if (key2 in refSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(refSeen.def[key2])) {
+              delete schema2[key2];
             }
           }
         }
@@ -4569,11 +4569,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         if (parentSeen?.schema.$ref) {
           schema2.$ref = parentSeen.schema.$ref;
           if (parentSeen.def) {
-            for (const key in schema2) {
-              if (key === "$ref" || key === "allOf")
+            for (const key2 in schema2) {
+              if (key2 === "$ref" || key2 === "allOf")
                 continue;
-              if (key in parentSeen.def && JSON.stringify(schema2[key]) === JSON.stringify(parentSeen.def[key])) {
-                delete schema2[key];
+              if (key2 in parentSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(parentSeen.def[key2])) {
+                delete schema2[key2];
               }
             }
           }
@@ -4705,15 +4705,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       return isTransforming(def.in, ctx) || isTransforming(def.out, ctx);
     }
     if (def.type === "object") {
-      for (const key in def.shape) {
-        if (isTransforming(def.shape[key], ctx))
+      for (const key2 in def.shape) {
+        if (isTransforming(def.shape[key2], ctx))
           return true;
       }
       return false;
     }
     if (def.type === "union") {
-      for (const option of def.options) {
-        if (isTransforming(option, ctx))
+      for (const option2 of def.options) {
+        if (isTransforming(option2, ctx))
           return true;
       }
       return false;
@@ -4742,13 +4742,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     extractDefs(ctx, schema);
     return finalize(ctx, schema);
   };
-  const narrowMin = (agg, key, value) => {
-    if (agg[key] === void 0 || value > agg[key])
-      agg[key] = value;
+  const narrowMin = (agg, key2, value) => {
+    if (agg[key2] === void 0 || value > agg[key2])
+      agg[key2] = value;
   };
-  const narrowMax = (agg, key, value) => {
-    if (agg[key] === void 0 || value < agg[key])
-      agg[key] = value;
+  const narrowMax = (agg, key2, value) => {
+    if (agg[key2] === void 0 || value < agg[key2])
+      agg[key2] = value;
   };
   const narrowBoth = (agg, value) => {
     narrowMin(agg, "minimum", value);
@@ -5027,17 +5027,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     json2.type = "object";
     json2.properties = {};
-    for (const key in shape) {
-      assignProp(json2.properties, key, processSchema(shape[key], ctx, {
+    for (const key2 in shape) {
+      assignProp(json2.properties, key2, processSchema(shape[key2], ctx, {
         ...params,
-        path: [...params.path, "properties", key]
+        path: [...params.path, "properties", key2]
       }));
     }
     const requiredKeys = [];
-    for (const key of Object.keys(shape)) {
-      const field = def.shape[key];
+    for (const key2 of Object.keys(shape)) {
+      const field = def.shape[key2];
       if (ctx.io === "input" ? inputOptin(field) === void 0 : field._zod.optout === void 0) {
-        requiredKeys.push(key);
+        requiredKeys.push(key2);
       }
     }
     if (requiredKeys.length > 0) {
@@ -5349,17 +5349,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     seen.ref = innerType;
   };
   const _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
-  function _lazyMethod(proto, key, make) {
-    Object.defineProperty(proto, key, {
+  function _lazyMethod(proto, key2, make) {
+    Object.defineProperty(proto, key2, {
       configurable: true,
       enumerable: false,
       get() {
         const value = make(this);
-        Object.defineProperty(this, key, { value, configurable: true, writable: true });
+        Object.defineProperty(this, key2, { value, configurable: true, writable: true });
         return value;
       },
       set(value) {
-        Object.defineProperty(this, key, { value, configurable: true, writable: true });
+        Object.defineProperty(this, key2, { value, configurable: true, writable: true });
       }
     });
   }
@@ -24015,6 +24015,205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `HeyGM cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.`;
   }
+  const place = array(string().max(200)).min(1).max(24);
+  const editorEditSchema = strictObject({
+    at: place,
+    was: json().optional(),
+    now: json().optional()
+  });
+  const id$1 = string().regex(/^[A-Za-z][\w-]{0,63}$/, "a name of letters, digits, _ and -").transform((name) => name.replaceAll("-", "_"));
+  const words$1 = string().min(1).max(200);
+  const key = string().min(1).max(120);
+  const bound = strictObject({
+    "@path": string().regex(/^\/[^/]/, "a place that starts with / and a name under data")
+  });
+  const option = strictObject({
+    label: words$1,
+    value: union([string().max(200), number(), boolean()])
+  });
+  const FIELD_KINDS = [
+    "text",
+    "long",
+    "number",
+    "yesno",
+    "choice",
+    "tags",
+    "picture",
+    "pick",
+    "list"
+  ];
+  const plainField = {
+    key,
+    label: words$1,
+    kind: _enum(FIELD_KINDS).default("text"),
+    min: number().optional(),
+    max: number().optional(),
+    step: number().positive().optional(),
+    unit: string().max(20).optional(),
+    options: array(option).max(100).optional(),
+    /** A record may go without it, and the person switches it on or off for each one. */
+    optional: boolean().optional(),
+    /** Where a pick's choices are: any list of the game this editor names. */
+    from: bound.optional(),
+    /** The key those records are called by. */
+    name: key.optional()
+  };
+  const withRows = (inside) => strictObject({
+    ...plainField,
+    fields: array(inside).max(40).optional(),
+    kinds: array(
+      strictObject({ value: words$1, label: words$1, fields: array(inside).max(40).default([]) })
+    ).min(1).max(100).optional(),
+    by: key.optional(),
+    weight: key.optional()
+  });
+  const fieldSchema = withRows(withRows(strictObject(plainField)));
+  const fields = array(fieldSchema).min(1).max(40);
+  const children = array(id$1).min(1).max(60);
+  const about = (text) => ({ description: text });
+  ({
+    Column: strictObject({ children }).meta(about("Its children, one under another.")),
+    Row: strictObject({ children }).meta(about("Its children, side by side; they wrap.")),
+    Tabs: strictObject({
+      tabs: array(strictObject({ title: words$1, child: id$1 })).min(1).max(12)
+    }).meta(about("One child at a time, picked by its title.")),
+    Card: strictObject({ child: id$1 }).meta(about("A frame around one child.")),
+    Divider: strictObject({}).meta(about("A line between two children.")),
+    Text: strictObject({
+      text: union([string().max(2e3), bound]),
+      variant: _enum(["body", "caption"]).default("body")
+    }).meta(about("Words, or a value of the game shown as words. Markdown: ### starts a heading.")),
+    TextField: strictObject({
+      label: words$1,
+      value: bound,
+      variant: _enum(["shortText", "longText"]).default("shortText")
+    }).meta(about("Edits one text.")),
+    CheckBox: strictObject({ label: words$1, value: bound }).meta(about("Edits one yes or no.")),
+    ChoicePicker: strictObject({
+      label: words$1,
+      value: bound,
+      options: array(strictObject({ label: words$1, value: string().max(200) })).min(2).max(100),
+      variant: _enum(["mutuallyExclusive", "multipleSelection"]).default("mutuallyExclusive"),
+      displayStyle: _enum(["checkbox", "chips"]).default("chips")
+    }).meta(about("Edits one text picked from a few, or with multipleSelection a list of texts."))
+  });
+  ({
+    Stat: strictObject({
+      label: words$1,
+      value: bound,
+      min: number(),
+      max: number(),
+      step: number().positive().optional(),
+      unit: string().max(20).optional()
+    }).meta(about("Edits one number, by sliding or typing.")),
+    Collection: strictObject({
+      items: bound,
+      name: key,
+      fields,
+      picture: key.optional(),
+      group: key.optional()
+    }).meta(
+      about(
+        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity."
+      )
+    ),
+    Record: strictObject({ value: bound, fields }).meta(
+      about(
+        "The fields of one thing that is in no list of its kind: the player, the rules of a game."
+      )
+    ),
+    Table: strictObject({ items: bound, name: key, fields }).meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
+    SkillTree: strictObject({
+      nodes: bound,
+      name: key,
+      fields,
+      x: key.default("x"),
+      y: key.default("y"),
+      links: key.default("links"),
+      oneWay: boolean().default(false),
+      cost: key.optional(),
+      start: key.optional(),
+      size: key.optional(),
+      picture: key.optional(),
+      totals: array(strictObject({ key, label: words$1 })).max(12).default([])
+    }).meta(
+      about(
+        "Points joined by lines: a passive tree, a level-up tree, a tech tree. Move, join, add and edit points, or try a build. links holds the ids a point is joined to, on either side; with oneWay a line leads only from the point that names it. start marks where a build begins (true). size is 1 to 3. totals adds up number fields of the points taken."
+      )
+    ),
+    Curve: strictObject({
+      points: bound,
+      label: words$1,
+      y: key.optional(),
+      step: string().min(1).max(40).optional(),
+      min: number().default(0),
+      max: number().optional(),
+      round: boolean().default(true)
+    }).meta(
+      about(
+        "One number for each step, drawn as bars to drag: experience per level, enemy health per wave. points is a list of numbers, or of records with y as the number's key. step names one step, such as Level. It has its own frame and heading, so it needs no Card."
+      )
+    ),
+    Chances: strictObject({ items: bound, name: key, weight: key.default("weight") }).meta(
+      about(
+        "A drop table: each item's weight, its real chance, and a test of many drops. It has its own frame and heading, so it needs no Card."
+      )
+    ),
+    MapGrid: strictObject({
+      rows: bound,
+      tiles: array(
+        strictObject({
+          value: union([string().max(40), number()]),
+          label: words$1,
+          color: string().regex(/^#[0-9a-f]{6}$/i, "a color such as #3a7bd5").optional(),
+          picture: words$1.optional()
+        })
+      ).min(1).max(60)
+    }).meta(
+      about(
+        "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture."
+      )
+    )
+  });
+  const EDITOR_VERSION = 1;
+  const editorIdSchema = string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60);
+  const dataFile = string().max(300).regex(
+    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+\.json$/i,
+    "a .json file inside the game, such as data/powers.json"
+  ).refine((path) => path.split("/").every((part) => part !== ""), "a path from the game's folder");
+  strictObject({
+    $schema: string().optional(),
+    version: literal(EDITOR_VERSION),
+    title: string().min(1).max(60),
+    about: string().max(200).optional(),
+    data: record(string().regex(/^[A-Za-z][\w-]{0,39}$/), dataFile).refine((data) => Object.keys(data).length > 0, "at least one data file").refine((data) => Object.keys(data).length <= 12, "at most 12 data files"),
+    components: array(unknown()).min(1).max(200)
+  });
+  strictObject({
+    repoId: string(),
+    game: string(),
+    id: string(),
+    title: string(),
+    about: string().optional(),
+    /** What is wrong with its file; an editor with a problem still lists, so it can be mended. */
+    problem: string().optional(),
+    /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
+    shows: array(string())
+  });
+  const editorViewSchema = strictObject({
+    repoId: string(),
+    id: string(),
+    /** The editor's file as it is, checked again by the window that draws it. */
+    file: json(),
+    data: record(string(), json()),
+    problems: array(string())
+  });
+  strictObject({
+    repoId: string().min(1).max(64),
+    id: editorIdSchema,
+    edits: array(editorEditSchema).min(1)
+  });
+  strictObject({ saved: boolean(), view: editorViewSchema });
   const GAME_CHECK_KINDS = ["build", "rules", "play", "look"];
   const GAME_CHECK_SECONDS = { most: 900 };
   const id = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lower-case words joined by hyphens").max(64);
@@ -24045,8 +24244,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       say("run", "give a check one of run or plan");
     if (check.plan === void 0) return;
     if (check.kind !== "play" && check.kind !== "look") say("kind", "a plan is a play or look check");
-    for (const key of ["mustFail", "seconds"])
-      if (check[key] !== void 0) say(key, "a plan has no use for it");
+    for (const key2 of ["mustFail", "seconds"])
+      if (check[key2] !== void 0) say(key2, "a plan has no use for it");
   });
   strictObject({
     version: literal(1),
@@ -24211,7 +24410,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     body: string().min(1).max(4096).optional(),
     text: pullRequestLines.optional()
   }).superRefine((section, context) => {
-    const given = (fields) => fields.filter((field) => section[field] !== void 0);
+    const given = (fields2) => fields2.filter((field) => section[field] !== void 0);
     const declared = given(DECLARED_FIELDS);
     const free = given([...FREE_FIELDS, "order"]);
     if (declared.length && free.length)
@@ -25977,7 +26176,7 @@ ${events}` : prompt;
   ];
   const customRequestParamsSchema = record(string().min(1).max(64), json()).refine(
     (params) => !Object.keys(params).some(
-      (key) => CUSTOM_RESERVED_REQUEST_KEYS.includes(key)
+      (key2) => CUSTOM_RESERVED_REQUEST_KEYS.includes(key2)
     )
   );
   const customRequestFieldsSchema = object({
@@ -27206,11 +27405,11 @@ ${events}` : prompt;
   };
   function bitbucketServerProjectPage(owner, name) {
     const segments = owner.split("/").filter(Boolean);
-    const key = (segments[0]?.toLowerCase() === "scm" ? segments.slice(1) : segments).join("/");
+    const key2 = (segments[0]?.toLowerCase() === "scm" ? segments.slice(1) : segments).join("/");
     const slug = encodeURIComponent(name.toLowerCase());
-    if (key.startsWith("~"))
-      return `users/${encodeURIComponent(key.slice(1).toLowerCase())}/repos/${slug}`;
-    return `projects/${encodeURIComponent(key.toUpperCase())}/repos/${slug}`;
+    if (key2.startsWith("~"))
+      return `users/${encodeURIComponent(key2.slice(1).toLowerCase())}/repos/${slug}`;
+    return `projects/${encodeURIComponent(key2.toUpperCase())}/repos/${slug}`;
   }
   function changeRequestKind(kind) {
     return CHANGE_REQUEST_KINDS.find((entry) => entry === kind);
@@ -29611,9 +29810,9 @@ ${events}` : prompt;
     changes: array(forgeChangeRowSchema)
   }).strict();
   const FURTHER_KEY = /^([^+@]+)\+([a-z0-9]{8,32})$/;
-  function isForgeSignInKey(key) {
-    if (isForgeHostName(key)) return true;
-    const further = FURTHER_KEY.exec(key);
+  function isForgeSignInKey(key2) {
+    if (isForgeHostName(key2)) return true;
+    const further = FURTHER_KEY.exec(key2);
     return further !== null && isForgeHostName(further[1]);
   }
   const MODEL_CHECK_OUTCOMES = [
@@ -30256,7 +30455,7 @@ ${events}` : prompt;
       }
     };
   }
-  function wordedPlace(place) {
+  function wordedPlace(place2) {
     const word = (fill) => {
       if (typeof fill === "string") return fill;
       switch (fill.m) {
@@ -30273,9 +30472,9 @@ ${events}` : prompt;
       }
     };
     return {
-      label: word(place.said.label),
-      where: word(place.said.where),
-      who: word(place.said.who)
+      label: word(place2.said.label),
+      where: word(place2.said.where),
+      who: word(place2.said.who)
     };
   }
   function devicePlace(devices, deviceId) {
@@ -32426,8 +32625,8 @@ ${events}` : prompt;
   }
   function orderedAccounts(accounts, providers) {
     const order2 = new Map(providers.map((provider, index) => [provider.id, index]));
-    const place = (account) => order2.get(account.providerId) ?? Number.MAX_SAFE_INTEGER;
-    return [...accounts].sort((a, b) => place(a) - place(b) || a.createdAt - b.createdAt);
+    const place2 = (account) => order2.get(account.providerId) ?? Number.MAX_SAFE_INTEGER;
+    return [...accounts].sort((a, b) => place2(a) - place2(b) || a.createdAt - b.createdAt);
   }
   const PACE_TONES = {
     ahead: "warn",
@@ -33670,7 +33869,7 @@ ${events}` : prompt;
       return settingsPhoneRunbooksLead();
     }
   };
-  function accountRow(account, quota, providerName, place, firstmate, now, spend, seat) {
+  function accountRow(account, quota, providerName, place2, firstmate, now, spend, seat) {
     const view = rowView(account, quotaRowOf(quota, account.id), now);
     const dimmed = saysNotActive(seat, view);
     if (dimmed) view.verdict = { text: settingsSubscriptionsNotActive(), tone: "neutral" };
@@ -33715,11 +33914,11 @@ ${events}` : prompt;
       ...view.verdict ? { verdict: view.verdict } : {},
       ...stateText ? {
         state: {
-          text: hereAs(stateText, place.who),
+          text: hereAs(stateText, place2.who),
           danger: view.stateTone === "danger"
         }
       } : {},
-      ...view.signIn && !saysWhere ? { signIn: PHONE_SETTINGS_WORDS.signIn(place.where, view.signInLabel) } : {},
+      ...view.signIn && !saysWhere ? { signIn: PHONE_SETTINGS_WORDS.signIn(place2.where, view.signInLabel) } : {},
       ...seat ? {
         group: {
           place: seat.place,
@@ -33771,7 +33970,7 @@ ${events}` : prompt;
         rows: homeRows
       },
       ...devices.map((device) => {
-        const place = wordedPlace(signInPlace(device));
+        const place2 = wordedPlace(signInPlace(device));
         const note = awayNote(device);
         const listed = orderedAccounts(
           device.signIns?.accounts ?? [],
@@ -33783,7 +33982,7 @@ ${events}` : prompt;
             account,
             device.signIns?.quota,
             nameIn(device.signIns?.providers ?? []),
-            place,
+            place2,
             false,
             now,
             snapshot?.spend,
@@ -33798,12 +33997,12 @@ ${events}` : prompt;
         );
         return {
           id: device.deviceId,
-          label: place.label,
-          line: DEVICE_SIGN_INS_WORDS.own(place.where),
+          label: place2.label,
+          line: DEVICE_SIGN_INS_WORDS.own(place2.where),
           ...note ? { note } : {},
-          ...marked(place.label, why),
+          ...marked(place2.label, why),
           ...rows.length === 0 ? {
-            empty: device.unanswered ? DEVICE_SIGN_INS_WORDS.unanswered(place.who, home) : DEVICE_SIGN_INS_WORDS.none
+            empty: device.unanswered ? DEVICE_SIGN_INS_WORDS.unanswered(place2.who, home) : DEVICE_SIGN_INS_WORDS.none
           } : {},
           rows
         };
