@@ -1361,7 +1361,7 @@ function LivePage({ game, work, all }: PageProps) {
         </div>
         <SmallChange />
       </Now>
-      <PlayerNotes game={game} work={all} adding="open" onOpen={open}>
+      <PlayerNotes game={game} work={all} adding="open" gathers onOpen={open}>
         <div>
           <Button
             variant="secondary"

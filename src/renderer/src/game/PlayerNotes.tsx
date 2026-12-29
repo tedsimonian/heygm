@@ -1,6 +1,12 @@
 import { GAME_PITCH_MAX } from "@shared/game/answers";
 import type { GameView } from "@shared/game/path";
-import { noteEnd, type PlayerNote, type PlayerNoteView } from "@shared/game/players";
+import {
+  byWeight,
+  noteEnd,
+  type PlayerNote,
+  type PlayerNoteView,
+  playersOf,
+} from "@shared/game/players";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, useId } from "react";
@@ -8,6 +14,7 @@ import { useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import { attachFiles, changeGame, fixNote, useGamePath } from "./gamePathStore";
 import { Mark, PixelIcon, type Tone } from "./Mark";
+import { kindWords, PlayerMail } from "./PlayerMail";
 import { fits, TextBox, useTalking } from "./TextBox";
 import type { GameWork } from "./useGameTasks";
 
@@ -46,12 +53,15 @@ export function PlayerNotes({
   game,
   work,
   adding,
+  gathers = false,
   onOpen,
   children,
 }: {
   game: GameView;
   work: readonly GameWork[] | null;
   adding: "open" | "folded" | "none";
+  /** New Game+ also gathers what players say elsewhere (`PlayerMail.tsx`). */
+  gathers?: boolean;
   onOpen: (taskId: string) => void;
   children?: ReactNode;
 }) {
@@ -63,7 +73,9 @@ export function PlayerNotes({
         {m.gameNotesUnreadable()}
       </p>
     );
-  const rows = game.players.map((note) => ({ note, standing: standingOf(note, work) }));
+  const rows = game.players
+    .toSorted(byWeight)
+    .map((note) => ({ note, standing: standingOf(note, work) }));
   const settled = rows.filter(({ standing: { is } }) =>
     (["later", "left", "fixed"] as const).some((one) => one === is),
   );
@@ -80,6 +92,7 @@ export function PlayerNotes({
       <h2 id={title} className="fm-game-subtitle">
         {m.gameNotesTitle()}
       </h2>
+      {gathers && <PlayerMail repoId={game.repoId} notes={game.players} />}
       {list(asking.slice(0, SHOWN))}
       {asking.length > SHOWN && (
         <details className="fm-game-more" data-game-notes-rest="">
@@ -180,8 +193,13 @@ function NoteRow({
         return [
           "need",
           <>
-            {button("fix", m.gameNoteFix(), () => void fixNote(note.id))}
-            {decide("later", m.gameNoteLater())}
+            {note.kind !== "praise" &&
+              button(
+                "fix",
+                note.kind === "wish" ? m.gameNoteBuild() : m.gameNoteFix(),
+                () => void fixNote(note.id),
+              )}
+            {note.kind !== "praise" && decide("later", m.gameNoteLater())}
             {decide("left", m.gameNoteLeave())}
           </>,
         ];
@@ -237,11 +255,41 @@ function NoteRow({
         <PixelIcon name={standing.is === "fixed" ? "tick" : "people"} />
       </i>
       <span>
+        {note.kind && (
+          <span className="fm-game-note-kind" data-kind={note.kind}>
+            {kindWords(note.kind)} · {m.gameMailPlayers({ count: playersOf(note) })}
+          </span>
+        )}
         <b>{note.text}</b>
+        {note.about && <small>{note.about}</small>}
+        {note.from && <NotePlaces note={note} />}
         {standing.is === "stopped" && <small>{m.gameNoteStopped()}</small>}
         {standing.is === "nothing" && <small>{m.gameNoteNothing()}</small>}
       </span>
       <span className="fm-game-todo-end">{end}</span>
     </li>
+  );
+}
+
+/** Where players said it and how many there, each with its newest message where the place gives an address. */
+function NotePlaces({ note }: { note: PlayerNote }) {
+  return (
+    <small className="fm-game-note-places">
+      {note.from?.map(({ place, name, players, link }) => (
+        <span key={place}>
+          {name} ({formatNumber(players)}){" "}
+          {link && (
+            <button
+              type="button"
+              className="fm-game-note-link"
+              aria-label={m.gameNoteOpenAt({ place: name })}
+              onClick={() => void window.heygm.app.openExternal(link)}
+            >
+              {m.gameNoteOpen()}
+            </button>
+          )}
+        </span>
+      ))}
+    </small>
   );
 }
