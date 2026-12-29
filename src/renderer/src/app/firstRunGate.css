@@ -149,6 +149,14 @@ html:has([data-side-place]) .fm-gate-corner:dir(ltr) {
   inset-inline-end: calc(var(--occupied-rail-right) + 16px);
 }
 
+/* So does a panel at that end, collapsed too: its header and buttons stand up there. */
+html:not([data-rails-folded]):has(
+  [data-rail="right"]:not([data-side-place])
+    > [data-side-panel]:not([data-side-panel-off-rail], [hidden])
+) .fm-gate-corner:dir(ltr) {
+  inset-inline-end: calc(var(--rail-width) + 16px);
+}
+
 .fm-gate-corner[data-open="false"] {
   opacity: 0;
   pointer-events: none;

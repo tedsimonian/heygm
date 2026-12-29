@@ -1,4 +1,9 @@
-/** Local game projects for the journeys of HeyGM's checks and its judge. */
+/**
+ * Local game projects for the journeys of HeyGM's checks and its judge.
+ *
+ * @journey-area src/core/factory/gameChecks.ts
+ * @journey-area src/core/factory/gameJudge.ts
+ */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

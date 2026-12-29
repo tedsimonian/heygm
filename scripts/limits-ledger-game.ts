@@ -124,6 +124,11 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a crash's code line is kept to 100 characters, enough to tell two crashes apart; the crash tool holds the whole trace",
     ),
   },
+  "src/core/factory/gameJudge.ts": {
+    SHOWS_MAX: physical(
+      "what shows a broken line is cut to 300 characters on the card; the version's own changes hold the rest",
+    ),
+  },
   "src/shared/game/path.ts": {
     GAME_FILE_MAX_BYTES: physical(
       "a file over 50 MiB is refused in words; the person adds a smaller copy",

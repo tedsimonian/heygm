@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { armWatch } from "../../src/core/orchestrator/checkWatch";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -188,15 +188,15 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       "data-task-wait",
       /.*/,
     );
-    // The crewmate under Waiting on you asks from its slot, the one on its checks waits in
-    // its own, and the idle one whose wait is only reported rests in the case.
+    // The crewmate under Waiting on you asks from its slot, the one on its checks shows them
+    // running in its own, and the idle one whose wait is only reported rests in the case.
     await expect(nowRow(page, key("choice")).locator("[data-task-mark]")).toHaveAttribute(
       "data-task-mark",
       "waiting",
     );
     await expect
       .poll(() => crewLooks(page))
-      .toEqual({ blocked: "resting", choice: "asking", checks: "waiting" });
+      .toEqual({ blocked: "resting", choice: "asking", checks: "checking" });
     const dir = process.env.FM_WAIT_PICTURES;
     if (dir) {
       mkdirSync(dir, { recursive: true });

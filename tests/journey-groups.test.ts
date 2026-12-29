@@ -2,7 +2,6 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DESKTOP_GROUPS, JOURNEY_GROUPS, PARALLEL_GROUPS } from "../scripts/check-lanes.mjs";
 import { timingsFromJourneyReports } from "../scripts/journey-group-timings.ts";
 import {
   fileArgument,
@@ -21,8 +20,9 @@ import { scratchDir } from "./helpers/scratchDirs";
 // and even out the three Mac jobs". The fixture is the committed record of
 // measured times the groups are balanced by and trimmed results from a passing full check.
 const timings = readJourneyTimings();
-const linuxGroups = (lane: JourneyLane) =>
-  JOURNEY_GROUPS.find((group) => group.lane === lane)?.groups ?? 0;
+// How many groups GitHub's Mac splits each lane into; its last desktop group is the project Mac's.
+const HOSTED_PARALLEL = 7;
+const HOSTED_DESKTOP = 10;
 const fixture = (name: string) =>
   JSON.parse(readFileSync(join(root, "tests/fixtures/journey-groups", name), "utf8"));
 
@@ -32,25 +32,24 @@ const splits: {
   count: number;
   jobs?: string[];
 }[] = [
-  // The Linux sweep's groups (INF-9124), widened on GitHub's free hosted
-  // machines (INF-10880): the counts JOURNEY_GROUPS gives source-journeys.yml.
-  { platform: "linux", lane: "parallel", count: linuxGroups("parallel") },
-  { platform: "linux", lane: "desktop", count: linuxGroups("desktop") },
-  // verify.yml: the parallel lanes between the parallel and mac jobs.
+  // The groups .github/workflows/nightly-window.yml plays.
+  { platform: "linux", lane: "parallel", count: 4 },
+  { platform: "linux", lane: "desktop", count: 8 },
+  // The parallel lanes between the parallel and mac jobs.
   { platform: "mac", lane: "parallel", count: 2, jobs: ["parallel", "mac"] },
-  // verify.yml: the desktop lane in two jobs, each alone on its own Mac.
+  // The desktop lane in two jobs, each alone on its own Mac.
   { platform: "mac", lane: "desktop", count: 2 },
-  // verify.yml on GitHub's Macs (INF-6330's plan; the captain's pick on
+  // On GitHub's Macs (INF-6330's plan; the captain's pick on
   // INF-9932; widened in INF-10880): the parallel lanes between the parallel
   // groups and the mac job, and the desktop lane in its groups, the last on
   // the project's Mac.
   {
     platform: "mac-hosted",
     lane: "parallel",
-    count: PARALLEL_GROUPS.length + 1,
-    jobs: [...PARALLEL_GROUPS.map(() => "parallel"), "mac"],
+    count: HOSTED_PARALLEL + 1,
+    jobs: [...Array.from({ length: HOSTED_PARALLEL }, () => "parallel"), "mac"],
   },
-  { platform: "mac-hosted", lane: "desktop", count: DESKTOP_GROUPS.length },
+  { platform: "mac-hosted", lane: "desktop", count: HOSTED_DESKTOP },
 ];
 // The groups a split balances: on GitHub's Mac the desktop lane's last group
 // is the project Mac's journeys, whatever their time.
@@ -115,7 +114,7 @@ describe("journeyGroup", () => {
     const split = {
       platform: "mac-hosted",
       lane: "desktop",
-      count: DESKTOP_GROUPS.length,
+      count: HOSTED_DESKTOP,
     } as const;
     const projectMac = journeyGroup({ ...split, index: split.count }, timings);
     const files = laneFiles("desktop").filter((file) => !projectMac.includes(file));
@@ -164,7 +163,7 @@ describe("journeyGroup", () => {
     const split = {
       platform: "mac-hosted",
       lane: "desktop",
-      count: DESKTOP_GROUPS.length,
+      count: HOSTED_DESKTOP,
     } as const;
     expect(journeyGroup({ ...split, index: split.count }, timings)).toEqual(kept);
     for (let index = 1; index < split.count; index += 1)

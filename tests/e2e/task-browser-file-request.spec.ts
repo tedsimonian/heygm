@@ -39,7 +39,8 @@ test("a page's file request never shows its window: the crewmate attaches from i
   writeFileSync(join(elsewhere, "private.txt"), "not the task's");
   symlinkSync(join(elsewhere, "private.txt"), join(workingCopy, "link.txt"));
   const captainFile = join(elsewhere, "captain-receipt.pdf");
-  writeFileSync(captainFile, "%PDF-1.4 the user's own");
+  const receipt = "%PDF-1.4 the user's own";
+  writeFileSync(captainFile, receipt);
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };
@@ -183,7 +184,9 @@ test("a page's file request never shows its window: the crewmate attaches from i
       }
     };
     await press(40);
-    await expect.poll(() => pageSays(launched.app, url, "chosen")).toBe("captain-receipt.pdf 26");
+    await expect
+      .poll(() => pageSays(launched.app, url, "chosen"))
+      .toBe(`captain-receipt.pdf ${receipt.length}`);
     expect(
       await launched.app.evaluate(
         () => (globalThis as typeof globalThis & { __filesProbe: Probe }).__filesProbe.picks,

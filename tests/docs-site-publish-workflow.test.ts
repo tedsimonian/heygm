@@ -68,8 +68,7 @@ describe("who and what starts a publish", () => {
   // publish runs again after a release ("the docs site's checkouts" below
   // holds what it fetches).
   it("follows the release run", () => {
-    const release = loadYamlFile(".github/upstream-workflows/release.yml") as { name: string };
-    expect(publish.on.workflow_run).toEqual({ workflows: [release.name], types: ["completed"] });
+    expect(publish.on.workflow_run).toEqual({ workflows: ["release"], types: ["completed"] });
   });
 
   // The publish follows the files the site's own check reads, so a change the

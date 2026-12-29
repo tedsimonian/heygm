@@ -261,9 +261,13 @@ export function App() {
   // Landing on another screen moves focus to the back control, or to the
   // screen's own word in the bar, so keyboard users are not stranded in the
   // previous screen's tree. A window drawn again in another language keeps
-  // the focus its language picker took back (LanguageRoot.tsx).
+  // the focus its language picker took back (LanguageRoot.tsx), and Wrapped
+  // its Look, which it takes focus to as it opens (docs/keyboard.md).
   useEffect(() => {
-    if (view !== "home" && !document.activeElement?.closest("[data-setting]")) {
+    if (
+      view !== "home" &&
+      !document.activeElement?.closest("[data-setting], [data-wrapped-view]")
+    ) {
       const word = document.querySelector<HTMLElement>("[data-topbar] [aria-current=page]");
       (backButtonRef.current ?? word)?.focus();
     }

@@ -58,12 +58,12 @@ describe("where the heavy checks run", () => {
     );
     expect(
       ciModeRefusal("journeys", { ...env, HEYGM_LOAD_HOLD: "" }, process.cwd(), args),
-    ).toContain("journeys.yml");
+    ).toContain("HEYGM_CHECKS=local");
     expect(ciModeRefusal("journeys", env, process.cwd(), ["tests/e2e/devices.spec.ts"])).toContain(
-      "journeys.yml",
+      "HEYGM_CHECKS=local",
     );
     expect(ciModeRefusal("phone", env, process.cwd(), args)).toContain("phone.yml");
-    expect(ciModeRefusal("typecheck", env, process.cwd(), args)).toContain("code-checks");
+    expect(ciModeRefusal("typecheck", env, process.cwd(), args)).toContain("checks.yml");
   });
   it("runs them here by default", () => {
     const { run } = computer();
@@ -82,21 +82,20 @@ describe("where the heavy checks run", () => {
     expect(existsSync(join(home, "Library/Caches/heygm-ci"))).toBe(false);
     const replay = run(`${scripts["replay:gate"]} --out ${join(home, "replay-report.json")}`);
     expect(replay.status).toBe(1);
-    expect(replay.stderr).toContain("replay.yml/dispatches");
+    expect(replay.stderr).toContain("HEYGM_CHECKS=local");
     expect(existsSync(join(home, "replay-report.json"))).toBe(false);
   });
 
   // Each refuses in its first command, so neither the checker nor a lint starts.
-  // INF-16644's answer: the route names the branch check as the push's proof
-  // and sends no one to a local check that waits in the heavy-run line.
-  it("refuses the typecheck and every lint outside CI with the setting on, naming the branch check as the push's proof", () => {
+  // The route names the pull request's checks on GitHub and sends no one to a
+  // local check that waits in the heavy-run line.
+  it("refuses the typecheck and every lint outside CI with the setting on, naming the pull request's checks", () => {
     const { run } = computer("ci");
     for (const script of ["typecheck", "check", "lint", "lint:adherence"]) {
       const result = run(scripts[script] ?? "");
       expect(result.status, script).toBe(1);
-      expect(result.stderr, script).toContain("code-checks");
-      expect(result.stderr, script).toContain("that run is the push's proof");
-      expect(result.stderr, script).toContain("ci.yml/dispatches");
+      expect(result.stderr, script).toContain("open a pull request");
+      expect(result.stderr, script).toContain(".github/workflows/checks.yml");
       expect(result.stderr, script).not.toContain("check:changed");
       expect(result.stdout + result.stderr, script).not.toMatch(/Checked \d+ files|tsrs/);
     }
@@ -107,7 +106,7 @@ describe("where the heavy checks run", () => {
     const { run } = computer("ci");
     const result = run(scripts["check:changed"] ?? "");
     expect(result.stdout).toMatch(/check:changed: \d+ changed file/);
-    expect(result.stderr).not.toContain("code-checks");
+    expect(result.stderr).not.toContain("checks.yml");
     expect(result.status, result.stdout + result.stderr).toBe(0);
   }, 665_000);
 
@@ -200,7 +199,7 @@ describe("where the heavy checks run", () => {
       "node node_modules/@playwright/test/cli.js test --no-deps tests/e2e/phase0-guardrails.spec.ts",
     );
     expect(result.status, result.stdout + result.stderr).toBe(1);
-    expect(result.stderr).toContain("journeys.yml/dispatches");
+    expect(result.stderr).toContain("HEYGM_CHECKS=local");
     expect(result.stdout).not.toContain("This run's evidence:");
   }, 30_000);
 

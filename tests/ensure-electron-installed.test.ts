@@ -260,20 +260,11 @@ describe(".github/actions/electron-download", () => {
 
   // Main's check run 42463836430 failed when electron-builder downloaded the
   // universal package's x64 zip, which no cache kept, from the release
-  // server. A key once saved is only ever restored, so the Mac lane, which
-  // names both Mac zips, keeps them under a key of its own that starts from
-  // the install's.
+  // server. A key once saved is only ever restored, so a job that names both
+  // Mac zips keeps them under a key of its own that starts from the install's.
   it("keeps the zips a job names under a key of its own, starting from the install's", () => {
-    const { jobs } = loadYamlFile(".github/upstream-workflows/verify.yml") as {
-      jobs: Record<string, { steps?: Step[] }>;
-    };
-    const download = jobs.lane?.steps?.find((step) =>
-      step.uses?.endsWith("/.github/actions/electron-download"),
-    );
-    const keys = (lane: string) => {
-      const { outputs } = runRecordStep(
-        workflowString(download?.with?.zips ?? "", { matrix: { lane } }),
-      );
+    const keys = (zips: string) => {
+      const { outputs } = runRecordStep(zips);
       const contexts = {
         runner: { os: "macOS", arch: "ARM64" },
         steps: { [record.id ?? ""]: { outputs } },
@@ -286,8 +277,8 @@ describe(".github/actions/electron-download", () => {
       importers: { ".": { devDependencies: { electron: { version: string } } } };
     };
     const own = `electron-macOS-ARM64-${lockfile.importers["."].devDependencies.electron.version}`;
-    expect(keys("mac")).toEqual([`${own}-darwin-arm64-darwin-x64`, own]);
-    expect(keys("parallel")).toEqual([own, ""]);
+    expect(keys("darwin-arm64 darwin-x64")).toEqual([`${own}-darwin-arm64-darwin-x64`, own]);
+    expect(keys("")).toEqual([own, ""]);
   });
 
   // Batch run 48200807362's Mac journeys, on GitHub's Mac, found neither
@@ -413,27 +404,25 @@ describe(".github/actions/electron-download", () => {
 // (docs/test-cohorts.md).
 describe("every package step in the release path", { timeout: 20_000 }, () => {
   type Step = { id?: string; name?: string; run?: string; uses?: string };
-  const steps = (
-    [
-      [".github/upstream-workflows/verify.yml", "lane"],
-      [".github/upstream-workflows/release.yml", "release"],
-      [".github/upstream-workflows/linux-packages.yml", "build"],
-    ] as const
-  ).flatMap(([workflow, job]) => {
-    const { jobs } = loadYamlFile(workflow) as { jobs: Record<string, { steps?: Step[] }> };
-    const jobSteps = jobs[job]?.steps ?? [];
-    // A job with the Electron download step keeps electron_config_cache's
-    // folder in the Actions cache; any other reads electron-builder's own
-    // default cache, which stays on its machine.
-    const kept = jobSteps.some((step) => step.uses?.endsWith("/.github/actions/electron-download"));
-    return jobSteps
-      .filter((step) => step.run?.includes("pnpm exec electron-builder"))
-      .map((step) => ({
-        label: `${workflow} ${job}: ${step.name ?? step.id}`,
-        run: step.run ?? "",
-        kept,
-      }));
-  });
+  const steps = ([[".github/upstream-workflows/linux-packages.yml", "build"]] as const).flatMap(
+    ([workflow, job]) => {
+      const { jobs } = loadYamlFile(workflow) as { jobs: Record<string, { steps?: Step[] }> };
+      const jobSteps = jobs[job]?.steps ?? [];
+      // A job with the Electron download step keeps electron_config_cache's
+      // folder in the Actions cache; any other reads electron-builder's own
+      // default cache, which stays on its machine.
+      const kept = jobSteps.some((step) =>
+        step.uses?.endsWith("/.github/actions/electron-download"),
+      );
+      return jobSteps
+        .filter((step) => step.run?.includes("pnpm exec electron-builder"))
+        .map((step) => ({
+          label: `${workflow} ${job}: ${step.name ?? step.id}`,
+          run: step.run ?? "",
+          kept,
+        }));
+    },
+  );
   const electron = JSON.parse(readFileSync(require.resolve("electron/package.json"), "utf8")) as {
     version: string;
   };
@@ -564,10 +553,8 @@ describe("every package step in the release path", { timeout: 20_000 }, () => {
     return { output, zips: zips ?? [] };
   }
 
-  it("finds the Mac check's package step and the release's Mac and Linux ones", () => {
+  it("finds the Linux package job's step", () => {
     expect(steps.map(({ label }) => label)).toEqual([
-      ".github/upstream-workflows/verify.yml lane: Package the universal app",
-      ".github/upstream-workflows/release.yml release: Package and sign the universal app",
       ".github/upstream-workflows/linux-packages.yml build: Build the Ubuntu package, the Fedora package and the AppImage",
     ]);
   });

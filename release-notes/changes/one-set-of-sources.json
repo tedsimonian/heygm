@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "one-set-of-sources",
+      "reason": "Helpers hold what they look up to the same standard as HeyGM's own guides, and a check keeps the app, the website and the README on one set of sources. No screen changes."
+    }
+  ]
+}

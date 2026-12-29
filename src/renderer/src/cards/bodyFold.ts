@@ -55,6 +55,12 @@ const isTheirYes = (node: Node) =>
   node.attribs?.["data-inf-call"] !== undefined ||
   node.attribs?.["data-inf-after-merge"] !== undefined;
 
+/** Text the person takes out of the app: its Copy is no use where they do not see it. */
+const isToCopy = (node: Node) => node.attribs?.["data-inf-copy"] !== undefined;
+
+/** The app's own stamp of the offer a page draws, which a page must hold to find a part in it (`frameScript.ts`, "reveal"). */
+const isStamp = (node: Node) => node.attribs?.["data-inf-revision-offer"] !== undefined;
+
 /** A demo the person plays says more than words. */
 const isDemo = (node: Node) => node.attribs?.["data-inf-demo"] !== undefined;
 
@@ -246,7 +252,7 @@ export function cutBody(body: string): CutBody | null {
   let open = true;
   const kept = parts.map((part, at) => {
     // That it was added to the game stands beside why, and never in place of it.
-    if (part.attribs?.["data-merge-line"] !== undefined) return true;
+    if (part.attribs?.["data-merge-line"] !== undefined || isStamp(part)) return true;
     const heading = HEADINGS.has(part.name ?? "");
     const adds = heading ? 0 : wordsIn(part);
     if (words >= (heading ? CARD_FROM_WORDS : CARD_WORDS)) open = false;
@@ -264,7 +270,7 @@ export function cutBody(body: string): CutBody | null {
   });
   // The words right before a question say what it is about.
   parts.forEach((part, at) => {
-    if (!some(part, isControl)) return;
+    if (!some(part, isControl) && !some(part, isToCopy)) return;
     kept[at] = true;
     for (let before = at - 1; before >= 0 && !kept[before]; before--) {
       const lead = parts[before] as Node;
@@ -284,5 +290,9 @@ export function cutBody(body: string): CutBody | null {
     rest += html.slice(startIndex, endIndex + 1);
     from = endIndex + 1;
   }
+  // Each half is a page of its own, so each holds the stamp.
+  const stamp = parts.find(isStamp);
+  if (typeof stamp?.startIndex === "number" && typeof stamp.endIndex === "number")
+    rest += html.slice(stamp.startIndex, stamp.endIndex + 1);
   return { first: first + html.slice(from), rest };
 }

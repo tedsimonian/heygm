@@ -148,7 +148,7 @@ test("a Claude Code older than the SDK's own is named with both versions", async
   }
 });
 
-test("with no Claude Code and no account, sign-in stays disabled beside the installation action", async () => {
+test("with no Claude Code and no account, Claude's row installs it first instead of signing in", async () => {
   const userDataDir = scratchDir("heygm-e2e-");
   const app = await launchApp({
     withMockProvider: true,
@@ -161,13 +161,14 @@ test("with no Claude Code and no account, sign-in stays disabled beside the inst
     const name = m.accountsConnectProvider({ provider: "Claude" });
     const chip = list.getByRole("button", { name, exact: true });
     await expect(chip).toBeVisible({ timeout: 15_000 });
-    await expect(chip).toBeDisabled();
-    await expect(chip).toHaveAccessibleDescription(CLAUDE_CLIENT_MISSING_TEXT);
-    const install = list.getByRole("button").and(list.locator('[data-install-client="claude"]'));
-    await expect(install).toBeVisible();
-    await expect(install).toHaveAccessibleName(/\S/);
-    await expect(install).toBeEnabled();
+    // One press installs the client, so the row works and says what it does first.
+    await expect(chip).toBeEnabled();
+    await expect(chip).toHaveAttribute("data-install-client", "claude");
+    const first = m.accountsListInstalls({ client: "Claude Code" });
+    await expect(chip.getByText(first, { exact: true })).toBeVisible();
     await expect(chip.getByText(CLAUDE_CHIP_INSTALL_NOTE)).toHaveCount(0);
+    // Its spoken name covers its words, so the install must be in what describes it.
+    await expect(chip).toHaveAccessibleDescription(first);
   } finally {
     await app.close();
   }

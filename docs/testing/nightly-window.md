@@ -25,7 +25,7 @@ Each part keeps the pictures and records of what failed for 7 days, under "Artif
 ## Playing it by hand
 
 On GitHub: Actions, Nightly window tests, Run workflow.
-A pull request that changes the workflow or its script plays it too.
+A pull request that changes the workflow, its script or the list of known failures plays it too.
 
 One file on one computer:
 

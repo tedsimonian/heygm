@@ -31,7 +31,7 @@ import { resizeWindow } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
-import { feedLineOf } from "./rails";
+import { feedLineOf, openCardRest } from "./rails";
 import {
   MCP_NOTES_ACTION,
   MCP_NOTES_CHANGE_MARKER,
@@ -413,7 +413,7 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
   const card = await approval(page, title);
   // An MCP server's action is covered whole (src/core/integrations/scopes.ts).
   await expect(
-    cardBody(page, title)
+    (await openCardRest(page))
       .locator("[data-inf-ask-reach] dt")
       .filter({ hasText: new RegExp(`^${INTEGRATION_APPROVAL_WORDS.task}$`) })
       .locator("xpath=following-sibling::dd[1]"),

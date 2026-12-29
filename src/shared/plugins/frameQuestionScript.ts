@@ -11,7 +11,11 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
     if (control.closest("[inert]") || control.matches(":disabled") || kindOf(control) === "hidden" || getComputedStyle(control).visibility !== "visible") return false;
     if (!boxless(control)) return true;
     // One in a tab that is not shown is a press away (./framePartsScript.ts).
-    if (control.closest("[data-inf-part-off]") && !control.hidden) return true;
+    var off = control.closest("[data-inf-part-off]");
+    if (off) {
+      for (var at = control; at !== off; at = at.parentElement) if (at.hidden || getComputedStyle(at).display === "none") return false;
+      return true;
+    }
     // A folded section can be opened on landing, but not a control hidden independently of it.
     if (!control.closest("details:not([open])")) return false;
     for (var node = control; node; node = node.parentElement) {

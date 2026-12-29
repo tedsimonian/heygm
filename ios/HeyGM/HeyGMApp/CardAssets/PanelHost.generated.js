@@ -444411,7 +444411,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (control.closest("[inert]") || control.matches(":disabled") || kindOf(control) === "hidden" || getComputedStyle(control).visibility !== "visible") return false;
     if (!boxless(control)) return true;
     // One in a tab that is not shown is a press away (./framePartsScript.ts).
-    if (control.closest("[data-inf-part-off]") && !control.hidden) return true;
+    var off = control.closest("[data-inf-part-off]");
+    if (off) {
+      for (var at = control; at !== off; at = at.parentElement) if (at.hidden || getComputedStyle(at).display === "none") return false;
+      return true;
+    }
     // A folded section can be opened on landing, but not a control hidden independently of it.
     if (!control.closest("details:not([open])")) return false;
     for (var node = control; node; node = node.parentElement) {
@@ -448571,7 +448575,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-jlmA7XacvrBm3jei/jKJORfGtRW4B7Y6LvfT08wYSuk=";
+  const FRAME_BRIDGE_SHA256 = "sha256-P4ndMskgpNhnfaWYgHf9NLRyiNyLA4Yz5Ev1SPPwptA=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

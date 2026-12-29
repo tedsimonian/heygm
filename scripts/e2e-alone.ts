@@ -161,8 +161,8 @@ function specFiles(named: string[]): string[] {
   if (named.length > 0) return named.map((file) => relative(REPO_ROOT, resolve(file)));
   if (!process.env.CI) {
     throw new Error(
-      "The run-alone pass over every spec file is CI-only, like a full end-to-end run " +
-        "(verify.yml). Locally, name the affected files: " +
+      "The run-alone pass over every spec file is CI-only, like a full end-to-end run. " +
+        "Locally, name the affected files: " +
         "node scripts/e2e-alone.ts tests/e2e/<file>.spec.ts",
     );
   }

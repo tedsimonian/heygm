@@ -512,11 +512,8 @@ test("Check for updates finds a release published within the same four hours, by
     await expect(line).toHaveText(`${UPDATE_NOTICES.latest("stable")} ${m.updateCheckedNow()}`);
     await untilFocused(button);
     expect(await button.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-    // Tab reaches it: away and back again, once the stops before it hold still. The local
-    // model section right above the row, which every source checkout draws, draws only when
-    // its own read answers, after the button already took focus; drawn between the two keys,
-    // its switch took the Tab (INF-2840, alpha run 42224755343).
-    await expect(page.locator("[data-local-seat]")).toBeVisible();
+    // Tab reaches it: away and back again. The version has a page of its own, so no setting
+    // drawn late stands before the button to take the Tab.
     await page.keyboard.press("Shift+Tab");
     await expect(button).not.toBeFocused();
     await page.keyboard.press("Tab");

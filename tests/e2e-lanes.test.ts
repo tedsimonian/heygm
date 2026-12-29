@@ -181,7 +181,7 @@ it("refuses local full runs before setup and points to on-demand CI", () => {
     );
     expect(result.status, result.stdout + result.stderr).toBe(1);
     expect(result.stderr).toContain("Full end-to-end runs are CI-only");
-    expect(result.stderr).toContain("gh workflow run verify.yml --ref <branch>");
+    expect(result.stderr).toContain("Locally, name the affected test file");
     expect(result.stdout).not.toContain("This run's evidence:");
   }
 }, 60_000);

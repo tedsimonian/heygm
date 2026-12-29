@@ -546,7 +546,7 @@ describe("a game with no map", () => {
       const fixture = resolve(import.meta.dirname, "../../../tests/fixtures/playtest/web");
       cpSync(fixture, join(at.dir, "game"), { recursive: true });
       const page = (fault: string) => ({
-        "game/index.html": `<script>globalThis.FAULT = "${fault}";</script><canvas id="c" width="640" height="360"></canvas><script src="game.js"></script>`,
+        "game/index.html": `<body style="margin: 0; background: #112233"><script>globalThis.FAULT = "${fault}";</script><canvas id="c" width="640" height="360"></canvas><script src="game.js"></script>`,
       });
       const asked = vi.fn();
       const playtests = new Playtests({

@@ -16,7 +16,7 @@ import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { panelHeaderButton } from "./panelCards";
 import { promptInput } from "./prompt";
-import { expandDock, nowFrame, openAdvancedTab } from "./rails";
+import { expandDock, nowFrame, openAdvancedTab, openCardRest } from "./rails";
 import { DEMO_PROMPT_MARKER, demoCard } from "./scenarios/demoCard";
 import { factsStrip, showCard, shownCard } from "./stack";
 import { commandSearch, pressWindowKey } from "./windowKeys";
@@ -64,8 +64,10 @@ test("Play and a picture on a card open on the first press after focus sat in th
     await showCard(page, DEMO_CARD_TITLE);
     const body = cardBody(page, DEMO_CARD_TITLE);
     const play = body.getByRole("button", { name: /^Play the demo/ });
-    const picture = body.locator("figure:not([data-inf-demo]) img").first();
     await expect(play).toBeVisible();
+    // How it looked before waits in Advanced information, in a card body's frame of its own.
+    const rest = await openCardRest(page);
+    const picture = rest.locator("figure:not([data-inf-demo]) img").first();
     await expect(picture).toBeVisible();
     const viewer = page.locator("[data-picture-viewer]");
     // The person scrolls the card to what they will press before they use the panel. A press

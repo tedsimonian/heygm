@@ -82,6 +82,7 @@ function ProviderChip({
   name,
   reason,
   installs,
+  installsWords,
   busy,
   onConnect,
   children,
@@ -90,6 +91,8 @@ function ProviderChip({
   name: string;
   /** The program a press installs first; absent while the press connects. */
   installs: SetupClient | undefined;
+  /** The words that say so, for whoever hears the row: its name covers what it draws. */
+  installsWords: string | undefined;
   /** Why the chip cannot be pressed; absent while it can. */
   reason: string | undefined;
   busy: boolean;
@@ -105,7 +108,7 @@ function ProviderChip({
       data-install-client={installs}
       aria-label={name}
       title={reason === undefined ? name : undefined}
-      aria-description={reason !== undefined && reason !== name ? reason : undefined}
+      aria-description={reason !== undefined && reason !== name ? reason : installsWords}
       aria-disabled={reason !== undefined ? "true" : undefined}
       disabled={busy}
       {...rest}
@@ -329,10 +332,13 @@ export function ProviderChips({
     // Claude runs only through its own client, so its row installs that first.
     // Codex signs in without one, so its client waits behind Show more.
     const installs = setupClient === "claude" ? setupClient : undefined;
+    const installsWords = installs
+      ? m.accountsListInstalls({ client: CLIENT_SETUP_NAMES[installs] })
+      : undefined;
     const small = busy
       ? m.accountsConnectConnecting()
-      : installs
-        ? m.accountsListInstalls({ client: CLIENT_SETUP_NAMES[installs] })
+      : installsWords !== undefined
+        ? installsWords
         : (note ??
           providerSignInNote(provider) ??
           (account
@@ -349,6 +355,7 @@ export function ProviderChips({
         name={name}
         reason={signInOff ?? (installs ? undefined : reason)}
         installs={installs}
+        installsWords={installsWords}
         busy={busy || (installs !== undefined && installing !== undefined)}
         onConnect={() => (installs ? setups?.install(installs) : onConnect(provider))}
       >

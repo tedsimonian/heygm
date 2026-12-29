@@ -877,9 +877,12 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   await pressKey(sheet.locator("[data-automation-more] > summary"), "Enter");
   await focusOn(sheet.locator("#automation-name"));
   await typeInto(sheet.locator("#automation-name"), "Studio calendar changes");
-  await pressKey(sheet.locator("#automation-when"), "w");
+  await pickByTyping(sheet.locator("#automation-when"), "w");
   const what = sheet.locator("[data-automation-event]");
-  await pickByTyping(what, "a");
+  // Both of Google's events start with the same letter, so the arrow goes on from Gmail's.
+  await pressKey(what, "Enter");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
   await expect(what).toHaveValue(`google/${CALENDAR_CHANGED_EVENT.name}`);
   const calendar = sheet.getByRole("textbox", { name: "Calendar", exact: true });
   await focusOn(calendar);

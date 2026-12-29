@@ -15,7 +15,7 @@ interface Props {
 const { name, show, side = 'right', turn = 0 } = Astro.props;
 const sizes = '(max-width: 40rem) 150vw, (max-width: 60rem) 92vw, 46rem';
 // A phone shows only the part of the screen that matters, so the words in it can be read. The studio stays whole.
-const focus: Partial<Record<Screen, string>> = { start: '50%', picked: '50%', runs: '50%', roadmap: '0%', story: '22%', editor: '100%' };
+const focus: Partial<Record<Screen, string>> = { start: '50%', picked: '50%', runs: '50%', roadmap: '0%', story: '22%', editor: '100%', judge: '0%', keep: '100%', round: '30%', players: '100%', 'players-today': '50%' };
 ---
 
 <div class="screens" data-screens>
