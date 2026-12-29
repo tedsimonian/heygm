@@ -17,11 +17,11 @@ With a big pile, ask the GM to sort it: what many people run into, what a few pe
 
 ## Track down crashes
 
-Press **Fix a crash**, hand your GM the report, and it gets the right guy on the cause. The first release will go further with a guide of its own for crashes. HeyGM will group the reports that share a cause, start with the crash that hits the most players, and tell you if a fixed one ever shows up again.
+Press **Fix a crash**, hand your GM the report, and it gets the right guy on the cause. It groups the reports that share a cause and starts with the crash that hits the most players. If a fixed one ever shows up again, you'll hear about it.
 
 ## Ship updates people look forward to
 
-An update is a small release. Press **Make an update** and your GM plans it with you. It checks that old saves still open, keeps the old version in case you need to go back, and writes patch notes your players will actually read. The first release will add a guide of its own for updates, with each store's rules and the length its notes may have.
+An update is a small release. Press **Make an update** and your GM plans it with you. It checks that old saves still open, keeps the old version in case you need to go back, and writes patch notes your players will actually read, within the length your store allows.
 
 You check it, and you publish it.
 
