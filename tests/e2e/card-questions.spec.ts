@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, type FrameLocator, type Page, test } from "@playwright/test";
+import { expect, type FrameLocator, test } from "@playwright/test";
 import { CAPTAIN_WORDS } from "../../src/core/orchestrator/captainWakes";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";

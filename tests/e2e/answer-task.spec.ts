@@ -47,7 +47,6 @@ import {
   answerTask,
   MOCK_ANSWER_ACTION_LABEL,
   MOCK_ANSWER_CARD_TITLE,
-  MOCK_ANSWER_FINISHED_AGAIN,
   MOCK_ANSWER_LEAVE_LABEL,
   MOCK_ANSWER_REPORT,
 } from "./scenarios/answerTask";

@@ -15,7 +15,6 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { formatDurationShort } from "../../src/shared/quotaSignals";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedDelivery } from "../helpers/taskDelivery";
 import { cardBody } from "./frames";
 import { launchApp, SHORT_TICK } from "./launch";
 import { closeAdvanced, openCardRest, taskKey } from "./rails";
@@ -24,7 +23,7 @@ import {
   STUCK_ALERT_QUESTION,
   stuckAlertReply,
 } from "./scenarios/stuckAlertReply";
-import { cardReply, cardSurface, expectNoCard, shownCard, shownEntry } from "./stack";
+import { cardReply, expectNoCard, shownCard, shownEntry } from "./stack";
 
 /**
  * The idle ladder's last rung, from the captain's chair (idle crew recovery,

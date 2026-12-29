@@ -18,12 +18,10 @@ import { type Rect, resizeWindow, settled, within } from "./layout";
 import { promptInput } from "./prompt";
 import { expandDock, openGroup, pressRow, recordCard } from "./rails";
 import {
-  cardLeave,
   cardReply,
   cardScroller,
   cardSurface,
   clickInBody,
-  closeQuestion,
   showCard,
   shownCard,
   shownEntry,

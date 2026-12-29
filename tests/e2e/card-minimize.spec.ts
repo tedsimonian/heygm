@@ -24,7 +24,6 @@ import {
   cardLeave,
   cardReply,
   clickInBody,
-  closeQuestion,
   minimizeForLegacyView,
   noteDone,
   showCard,
