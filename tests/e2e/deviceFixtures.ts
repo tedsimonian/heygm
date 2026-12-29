@@ -69,6 +69,8 @@ export async function openDevicesPage(page: Page, place: string, options: { keys
   const press = (control: Locator) => (options.keys ? pressKey(control, "Enter") : control.click());
   const devices = page.locator("[data-devices]");
   await expect(devices).toBeVisible();
+  // It names no page until the app knows this computer.
+  await expect(devices).not.toHaveAttribute("data-devices", "");
   if ((await devices.getAttribute("data-devices")) === place) return devices;
   if ((await devices.getAttribute("data-devices")) !== "list") {
     await press(page.locator("[data-settings-back] button"));
