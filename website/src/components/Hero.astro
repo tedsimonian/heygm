@@ -25,6 +25,7 @@ const promises = ['ai', 'tools', 'computers', 'cost', 'home', 'release'];
 const places = t('studio.places').split(' · ');
 const systems = t('edit.systems').split(' · ');
 const tools = t('tools.list').split(' · ');
+const listening = t('players.places').split(' · ');
 const launch = ['store', 'words', 'after'];
 const people = ['new', 'learn', 'pro'];
 const questions = ['code', 'free', 'ai', 'kind', 'where', 'when', 'from'];
@@ -125,6 +126,16 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</fieldset>
 	</section>
 
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('judge.kicker')}</p>
+			<h2>{t('judge.title')}</h2>
+			<p>{t('judge.text')}</p>
+			<a class="more" href={to('features/playtesting/')}>{t('judge.more')}</a>
+		</div>
+		<Screens name="judge" side="left" turn={0.18} show={[{ screen: 'judge', label: '', alt: t('judge.alt') }]} />
+	</section>
+
 	<section class="show">
 		<div class="words">
 			<p class="kicker">{t('notes.kicker')}</p>
@@ -214,6 +225,19 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		</div>
 	</section>
 
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('keep.kicker')}</p>
+			<h2>{t('keep.title')}</h2>
+			<p>{t('keep.text')}</p>
+			<a class="more" href={to('features/roadmap/#4-build')}>{t('keep.more')}</a>
+		</div>
+		<Screens name="keep" side="left" turn={0.18} show={[
+			{ screen: 'keep', label: t('keep.show1'), alt: t('keep.alt1') },
+			{ screen: 'round', label: t('keep.show2'), alt: t('keep.alt2') },
+		]} />
+	</section>
+
 	<section class="kit">
 		<h2>{t('kit.title')}</h2>
 		<ul>
@@ -271,6 +295,21 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 				<div><dt>{t(`launch.${key}.title`)}</dt><dd>{t(`launch.${key}.text`)}</dd></div>
 			))}
 		</dl>
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('players.kicker')}</p>
+			<h2>{t('players.title')}</h2>
+			<p>{t('players.text')}</p>
+			<ul class="chips">{listening.map((place) => <li>{place}</li>)}</ul>
+			<p>{t('players.quiet')}</p>
+			<a class="more" href={to('features/after-launch/')}>{t('players.more')}</a>
+		</div>
+		<Screens name="players" side="left" turn={0.18} show={[
+			{ screen: 'players', label: t('players.show1'), alt: t('players.alt1') },
+			{ screen: 'players-today', label: t('players.show2'), alt: t('players.alt2') },
+		]} />
 	</section>
 
 	<section class="pay">

@@ -77,7 +77,7 @@ Describe your idea in one line. HeyGM asks a few short questions and draws the a
 
 ### It finds the bugs before you do
 
-HeyGM grabs the controls and plays your game before you do. Broken builds go straight back to the guy who made them. If it couldn't test something properly, it tells you. Whether it's fun is your call.
+HeyGM grabs the controls and plays every new version, and broken builds go straight back to the guy who made them. A second AI, the judge, compares each version with your vision and names the line it breaks. If something couldn't be tested properly, you'll be told. Whether it's fun is your call.
 
 <p align="center">
   <picture>
@@ -108,6 +108,17 @@ HeyGM builds editors around your game's own data: drop chances, loot tables, pow
   </picture>
 </p>
 
+### Your players, on one short list
+
+Connect Discord, Steam reviews, Sentry and other places where players talk and crashes land. HeyGM sorts what comes in, turns many reports of one crash into one note, and brings you what matters most once a day. Fix it, save it for the next round, or leave it.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/players-light.webp">
+    <img src="website/src/look/app/players-dark.webp" alt="A box called What players said, with a crash that three players had at the top and buttons to fix it, keep it for the next round or leave it" width="820">
+  </picture>
+</p>
+
 ### No surprise bills
 
 See roughly what a first version will use before it starts, and the amount where HeyGM stops and checks with you. Paid extras over your limit always ask first.
@@ -135,6 +146,7 @@ Your work goes straight from your computer to the AI provider you chose, and to 
 - **Your favorite tools.** Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy.
 - **More computers, more hands.** Pair your other machines and split the work.
 - **A second opinion.** Changes can get an independent review, and HeyGM asks you before it merges, unless you tell it otherwise.
+- **It keeps building.** Turn it on, and approved parts follow each other until something needs you. After each round, your GM picks one thing to do better.
 - **It remembers.** Tell it once how you like things done.
 - **Dailies, done.** Put the chores on a schedule and check the loot later.
 
