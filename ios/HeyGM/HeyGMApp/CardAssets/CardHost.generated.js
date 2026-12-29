@@ -349590,46 +349590,46 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `不會卡死`;
       case "en-XA":
-        return `[Îţ ðöéš ñöţ ƒŕééžé ~~~~~~]`;
+        return `[Îţ ŕûñš ŵîţĥöûţ ƒŕééžîñĝ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮It does not freeze‬`;
+        return `‮It runs without freezing‬`;
     }
-    return `It does not freeze`;
+    return `It runs without freezing`;
   }
   function settleGameCheckBasicCleanLog() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا تُبلغ عن أخطاء`;
+        return `تعمل دون أخطاء`;
       case "cs":
-        return `Nehlásí žádné chyby`;
+        return `Běží bez chyb`;
       case "de":
-        return `Es meldet keine Fehler`;
+        return `Es läuft ohne Fehler`;
       case "es":
-        return `No avisa de errores`;
+        return `Funciona sin errores`;
       case "fr":
-        return `Il ne signale aucune erreur`;
+        return `Il fonctionne sans erreur`;
       case "ja":
-        return `エラーを報告しない`;
+        return `エラーなしで動く`;
       case "ko":
-        return `오류를 알리지 않음`;
+        return `오류 없이 실행됨`;
       case "pl":
-        return `Nie zgłasza błędów`;
+        return `Działa bez błędów`;
       case "pt-BR":
-        return `Ele não informa erros`;
+        return `Ele roda sem erros`;
       case "ru":
-        return `Не сообщает об ошибках`;
+        return `Работает без ошибок`;
       case "vi":
-        return `Không báo lỗi nào`;
+        return `Chạy không có lỗi`;
       case "zh-Hans":
-        return `没有报告错误`;
+        return `运行时没有错误`;
       case "zh-Hant":
-        return `沒有回報錯誤`;
+        return `執行時沒有錯誤`;
       case "en-XA":
-        return `[Îţ ŕéþöŕţš ñö éŕŕöŕš ~~~~~~~]`;
+        return `[Îţ ŕûñš ŵîţĥöûţ éŕŕöŕš ~~~~~~~~]`;
       case "ar-XB":
-        return `‮It reports no errors‬`;
+        return `‮It runs without errors‬`;
     }
-    return `It reports no errors`;
+    return `It runs without errors`;
   }
   function settleGameCheckBasicOpens() {
     switch (currentLanguage()) {
