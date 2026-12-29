@@ -335,7 +335,8 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 				const at = picks.findIndex((p) => p.checked);
 				picks[(at + 1) % picks.length].checked = true;
 			}, 1000);
-			for (const p of picks) p.addEventListener('change', () => clearInterval(timer));
+			// A press on the screen that already shows is a pick too, and changes nothing, so this listens for the press.
+			for (const p of picks) p.addEventListener('click', () => clearInterval(timer));
 		}
 	}
 
