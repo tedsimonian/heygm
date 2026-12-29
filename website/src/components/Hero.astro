@@ -475,6 +475,18 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 		width: 100%;
 		height: 100%;
 	}
+	/* Where a finger scrolls, the scene lies on the page (src/stage/stage.ts). */
+	.live .stage:global(.on-page) {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		overflow: clip;
+	}
+	.stage :global(.screen) {
+		position: fixed;
+		visibility: hidden;
+		height: 100lvh;
+	}
 	.live .pause {
 		display: block;
 		position: fixed;
