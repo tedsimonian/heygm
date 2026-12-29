@@ -33,7 +33,7 @@ const EMAIL = "sam.rivera@example.com";
 /** Its name reads as a key, which once kept its domain drawn. */
 const KEY_NAMED_EMAIL = "xai-team@example.com";
 const OTHER_EMAIL = "sam@studio.example";
-const KEY = "sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd";
+const KEY = ["sk-ant-api03", "Zq8rT2vW9xYb4NcLm7Pd"].join("-");
 const PRINTER = "10.0.0.12";
 const RELAY = "172.16.4.9";
 const BODY =

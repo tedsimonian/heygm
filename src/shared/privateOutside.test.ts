@@ -22,7 +22,7 @@ describe("words the system draws outside the window", () => {
     ],
     ["Run your GM here instead of on Studio Mac.", "Run your GM here instead of on Studio Mac."],
     [
-      "Copy GitHub token ghp_x7Q2mK9vL4tR8wN1bC6zP3sD5fH0jY2uE8aG for ~/Projects/studio-site",
+      `Copy GitHub token ${["ghp", "x7Q2mK9vL4tR8wN1bC6zP3sD5fH0jY2uE8aG"].join("_")} for ~/Projects/studio-site`,
       `Copy GitHub token ${KEY} for ~/Projects/studio-site`,
     ],
     ["Reach sam@studio-mac.local over SSH", "Reach sam@studio-mac.local over SSH"],

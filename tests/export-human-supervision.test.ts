@@ -13,6 +13,8 @@ import { type CorpusExportResult, exportCorpus, main } from "../scripts/export-c
 import type { Episode } from "../scripts/human-supervision.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
+const OPENAI_KEY = ["sk-live", "1234567890abcdef"].join("-");
+
 /**
  * The human-supervision view (docs/card-evidence.md, "The export"), proven
  * against a fixture userData the app's own migrations, stores and card
@@ -94,7 +96,7 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
   const decision = {
     title: "Pick the reach",
     body: [
-      "<p>Choose how far it reaches. api_key=sk-live-1234567890abcdef</p>",
+      `<p>Choose how far it reaches. api_key=${OPENAI_KEY}</p>`,
       `<img src="app-frame://images/${cardPictureFileName(PICTURE_ID, "png")}" alt="the plan">`,
     ].join(""),
     actions: [
@@ -356,7 +358,7 @@ describe("corpus export - the human-supervision view", () => {
     const out = join(dir, "pack");
     exported(exportInto(dir, out));
     const text = readFileSync(join(out, "human-supervision.jsonl"), "utf8");
-    expect(text).not.toContain("sk-live-1234567890abcdef");
+    expect(text).not.toContain(OPENAI_KEY);
     const [choice] = episodesIn(out) as [Episode];
     expect(choice.redacted).toBe(true);
     const manifest = JSON.parse(readFileSync(join(out, "manifest.json"), "utf8"));

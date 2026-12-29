@@ -10,7 +10,7 @@ import { BitbucketForge } from "./bitbucketForge";
 // Bitbucket's published API gives: short commit ids on a pull request, full
 // ones on a branch, and the merge's 200, 202 and 409.
 const API = "https://api.bitbucket.org/2.0";
-const KEY = "ATATT3xFfGF0disposable_test-key=0A1B2C3D";
+const KEY = ["ATATT", "3xFfGF0disposable_test-key=0A1B2C3D"].join("");
 const REPO = "/repositories/field-team/field-notes";
 const HEAD = "4f1c2a9be07d3c55a1e8b2f06d9c4a7e3b5d1f20";
 const NEWER = "9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3";

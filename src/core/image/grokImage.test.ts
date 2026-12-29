@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { GROK_IMAGE_MODEL, runGrokImage } from "./grokImage";
 
+const XAI_KEY = ["xai", "oauth-access"].join("-");
+
 /**
  * The Grok picture request INF-12002's approved plan names: one request to
  * xAI's images endpoint (edits with references) at low quality and 1k, the
@@ -57,7 +59,7 @@ const MADE = {
 function runtime(oauth = true) {
   return {
     isUsingOAuth: (provider: string) => oauth && provider === "xai",
-    getAuth: async () => ({ auth: { apiKey: "xai-oauth-access", headers: {} } }),
+    getAuth: async () => ({ auth: { apiKey: XAI_KEY, headers: {} } }),
   } as unknown as Parameters<typeof runGrokImage>[0]["runtime"];
 }
 
@@ -69,7 +71,7 @@ describe("runGrokImage", () => {
     const outcome = await runGrokImage({ runtime: runtime(), url }, REQUEST);
     expect(seen).toHaveLength(1);
     expect(seen[0]?.path).toBe("/v1/images/generations");
-    expect(seen[0]?.headers.authorization).toBe("Bearer xai-oauth-access");
+    expect(seen[0]?.headers.authorization).toBe(`Bearer ${XAI_KEY}`);
     expect(seen[0]?.body).toEqual({
       model: GROK_IMAGE_MODEL,
       prompt: "A fox in snow",

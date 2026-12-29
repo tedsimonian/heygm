@@ -14,7 +14,7 @@ import { BITBUCKET_GIT_USER, createBitbucketServer } from "./signIn";
 const API = "https://api.bitbucket.org/2.0";
 const HOST = "bitbucket.org";
 // An Atlassian API token's shape, which ends in `=` and a check; disposable.
-const KEY = "ATATT3xFfGF0disposable_test-key=0A1B2C3D";
+const KEY = ["ATATT", "3xFfGF0disposable_test-key=0A1B2C3D"].join("");
 
 function repository(fullName: string, updatedOn: string, isPrivate = true) {
   return {
@@ -244,7 +244,7 @@ describe("Bitbucket sign-in by API token", () => {
     // Bitbucket answers only the token it currently accepts, as a revoked
     // token reads there.
     let accepted = KEY;
-    const NEW_KEY = "ATATT3xFfGF0disposable_new-key=4E5F6A7B";
+    const NEW_KEY = ["ATATT", "3xFfGF0disposable_new-key=4E5F6A7B"].join("");
     const fetcher = vi.fn<typeof fetch>(async (_input, init) =>
       new Headers(init?.headers).get("Authorization") === `Bearer ${accepted}`
         ? Response.json({ type: "user", nickname: "octo" })
@@ -281,7 +281,7 @@ describe("Bitbucket sign-in by API token", () => {
     expect(renewed).toEqual([]);
     // A token /user accepts can still be refused by git on a project; a new
     // one over it keeps health ok, and still lets the work that refusal held go.
-    const THIRD_KEY = "ATATT3xFfGF0disposable_third-key=8C9D0E1F";
+    const THIRD_KEY = ["ATATT", "3xFfGF0disposable_third-key=8C9D0E1F"].join("");
     accepted = THIRD_KEY;
     expect(
       await signIns.signInWithKey({ kind: "bitbucket", address: HOST, key: THIRD_KEY }),

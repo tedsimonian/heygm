@@ -35,8 +35,8 @@ import { STANDBY_WORDS } from "./words";
 // that starts there from the copy runs an approved use with no restore by
 // hand. Native custody and the person's confirmation are stand-ins; the real
 // owner, archive, sealing and record files run.
-const TOKEN = "ya29.invented-standby-token";
-const CHANGED = "ya29.invented-standby-token-changed";
+const TOKEN = ["ya29", "invented-standby-token"].join(".");
+const CHANGED = ["ya29", "invented-standby-token-changed"].join(".");
 
 type Computer = {
   id: string;

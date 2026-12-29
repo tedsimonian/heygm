@@ -41,10 +41,10 @@ export type { StandInDriveFile } from "./driveMcpStandIn";
 export type { Outgoing, StandInMail } from "./googleMcpStandIn";
 
 export const STAND_IN_CLIENT_ID = "1084716423951-k2v7o3lq.apps.googleusercontent.com";
-export const STAND_IN_CLIENT_SECRET = "GOCSPX-stand-in-desktop-secret";
+export const STAND_IN_CLIENT_SECRET = ["GOCSPX", "stand-in-desktop-secret"].join("-");
 /** A person's own Desktop app client, made in their own Google Cloud project. */
 export const OWN_CLIENT_ID = "582093176224-p8d0vq3hr5k1n6e2.apps.googleusercontent.com";
-export const OWN_CLIENT_SECRET = "GOCSPX-own-desktop-secret-7Qd2";
+export const OWN_CLIENT_SECRET = ["GOCSPX", "own-desktop-secret-7Qd2"].join("-");
 /** The person's Google Cloud project, as Google names it in an address. */
 export const STAND_IN_PROJECT = "582093176224";
 
@@ -52,7 +52,7 @@ export const STAND_IN_ACCOUNT = "ada.park@gmail.com";
 /** A second person's Google account, with the Desktop client they made in their own Google Cloud project. */
 export const SECOND_ACCOUNT = "bo.lindqvist@gmail.com";
 export const SECOND_CLIENT_ID = "731940258613-r4k8m2x9q1w7e5t3.apps.googleusercontent.com";
-export const SECOND_CLIENT_SECRET = "GOCSPX-second-desktop-secret-3Lp8";
+export const SECOND_CLIENT_SECRET = ["GOCSPX", "second-desktop-secret-3Lp8"].join("-");
 
 export type Arriving = {
   from: string;

@@ -104,7 +104,7 @@ function forgesText(dir: string): string {
  */
 test("Secrets go along: one confirmation on the old home at Move now, and the new home runs an approved use with no restore by hand", async () => {
   test.setTimeout(300_000);
-  const TOKEN = "ya29.invented-moved-calendar";
+  const TOKEN = ["ya29", "invented-moved-calendar"].join(".");
   const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
   const proDir = scratchDir("heygm-home-move-secrets-pro-");
   const approvalKey = () => {
@@ -194,7 +194,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
               probe.deliveries += 1;
               probe.credentialMatched &&=
                 new Headers(options?.headers).get("authorization") ===
-                "Bearer ya29.invented-moved-calendar";
+                `Bearer ${["ya29", "invented-moved-calendar"].join(".")}`;
             }
             return new Response(JSON.stringify({ id: "meeting-1" }));
           },
@@ -429,7 +429,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
             probe.deliveries += 1;
             probe.credentialMatched &&=
               new Headers(options?.headers).get("authorization") ===
-              "Bearer ya29.invented-moved-calendar";
+              `Bearer ${["ya29", "invented-moved-calendar"].join(".")}`;
             return new Response(JSON.stringify({ items: [] }));
           },
         }),

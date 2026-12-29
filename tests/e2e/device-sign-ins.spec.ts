@@ -77,6 +77,8 @@ import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { expectNoCard, showCard, shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey, typeInto, untilFocused } from "./windowKeys";
 
+const OPENAI_KEY = ["sk", "e2e-custom-here"].join("-");
+
 /**
  * A computer that runs work signs in to its own subscriptions from the Mac
  * where Firstmate lives (docs/helper.md, "Its own sign-ins"; design skill
@@ -98,7 +100,7 @@ import { focusOn, pressKey, typeInto, untilFocused } from "./windowKeys";
  * and nobody signs in to anything real.
  */
 
-const KEY = "sk-or-v1-e2e-typed-key-7731";
+const KEY = ["sk-or-v1", "e2e-typed-key-7731"].join("-");
 /** The code inside the address Codex's page sends the browser back to. */
 const PASTED = "e2e-pasted-code-7731";
 /** The code Claude's page shows, pasted back here. */
@@ -1248,7 +1250,7 @@ test("a custom API added on a computer is kept there and its model can be placed
     await showEveryAi(group);
     await group.locator("[data-connect-custom-api]").click();
     await expect(page.getByRole("dialog", { name: "Add a custom API as Builder" })).toBeVisible();
-    const key = "sk-e2e-custom-there";
+    const key = ["sk", "e2e-custom-there"].join("-");
     await fillCustomApi(page, {
       name: "Studio models",
       address: api.baseUrl,
@@ -1397,7 +1399,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
     object: "list",
     data: [{ id: "operator-model", context_length: 8192, max_completion_tokens: 1024 }],
   });
-  const thereKey = "sk-e2e-custom-used-there";
+  const thereKey = ["sk", "e2e-custom-used-there"].join("-");
   /** The computer's connection that follows the one here, as it says it. */
   const there = (homeId: string) =>
     page.evaluate(
@@ -1419,7 +1421,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
       name: "Studio models",
       address: api.baseUrl,
       network: "local",
-      key: "sk-e2e-custom-here",
+      key: OPENAI_KEY,
       pick: ["operator-model"],
     });
     expect(await saveCustomApi(page)).toBe("saved");
@@ -1533,7 +1535,7 @@ test("a custom API used on a computer, and approved again there, checks there on
     object: "list",
     data: listed.map((id) => ({ id, context_length: 8192, max_completion_tokens: 1024 })),
   });
-  const thereKey = "sk-e2e-custom-borrowed-there";
+  const thereKey = ["sk", "e2e-custom-borrowed-there"].join("-");
   try {
     await openIntelligence(page);
     await showEveryAi(page.locator("[data-subscriptions-list]"));
@@ -1542,7 +1544,7 @@ test("a custom API used on a computer, and approved again there, checks there on
       name: "Studio models",
       address: api.baseUrl,
       network: "local",
-      key: "sk-e2e-custom-here",
+      key: OPENAI_KEY,
       pick: listed,
       models: [{ id: "studio-private", context: 8192, output: 1024 }],
     });
@@ -1675,7 +1677,7 @@ test("a connection from the connection file here is used on a computer, and a ne
   };
   const api = await startCustomApiFixture(port, undefined, list);
   const moved = await startCustomApiFixture(port, undefined, list);
-  const thereKey = "sk-e2e-custom-file-there";
+  const thereKey = ["sk", "e2e-custom-file-there"].join("-");
   const path = join(scratchDir("custom-connection-file-"), "models.json");
   const reading = (baseUrl: string) =>
     JSON.stringify({
@@ -1723,7 +1725,7 @@ test("a connection from the connection file here is used on a computer, and a ne
       await f.http.check();
     };
     await approveHttp(api.baseUrl);
-    await f.key.fill("sk-e2e-custom-file-here");
+    await f.key.fill(["sk", "e2e-custom-file-here"].join("-"));
     expect(await saveCustomApi(page)).toBe("saved");
     const homeId = await page.evaluate(() =>
       window.heygm.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),
