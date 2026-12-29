@@ -110,7 +110,7 @@ HeyGM builds editors around your game's own data: drop chances, loot tables, pow
 
 ### Your players, on one short list
 
-Connect Discord, Steam reviews, Sentry and other places where players talk and crashes land. HeyGM sorts what comes in, turns many reports of one crash into one note, and brings you what matters most once a day. Fix it, save it for the next round, or leave it.
+Connect Discord, Steam reviews, Sentry and other places where players talk and crashes land. HeyGM sorts what comes in, turns many reports of one issue into one note, and brings you what matters most once a day. Fix it, save it for the next round, or leave it.
 
 <p align="center">
   <picture>

@@ -141,7 +141,7 @@
   "launch.after.text": "Fix what matters, build the next part and ship updates people look forward to. HeyGM writes patch notes your players will want to read, and old saves still open.",
   "players.kicker": "Everybody’s talking.",
   "players.title": "Hear every player. Read one short list.",
-  "players.text": "Reviews. Discord messages. Crash reports. Connect the places your players use, and HeyGM sorts it all into short notes, with one note for each crash, however many people hit it. Once a day, your GM brings you the ones that matter most. Fix it now, save it for the next round, or leave it.",
+  "players.text": "Reviews. Discord messages. Crash reports. Connect the places your players use, and HeyGM sorts it all into short notes, with one note for each issue, however many people hit it. Once a day, your GM brings you the ones that matter most. Fix it now, save it for the next round, or leave it.",
   "players.places": "Discord · Slack · Gmail · Steam reviews · Sentry · BugSplat · Firebase Crashlytics · Your own tool",
   "players.quiet": "HeyGM only reads there, and it never answers a player for you. Names and other private details stay out of your notes.",
   "players.more": "See what comes after launch",
