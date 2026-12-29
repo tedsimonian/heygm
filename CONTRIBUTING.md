@@ -15,6 +15,8 @@ Passing every check does not mean a change is accepted. The owner still decides,
 
 A pull request without an accepted issue will be closed. This is not personal. It saves your time and ours.
 
+Please be kind to each other here: `CODE_OF_CONDUCT.md` says what that means and how to report a problem in private.
+
 ## Bugs and ideas
 
 These are always welcome, and you do not need to write code.
