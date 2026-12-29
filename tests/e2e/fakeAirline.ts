@@ -30,7 +30,8 @@ export const BOOKING_REFERENCE = "AUR-7K2Q";
 export const SYNTHETIC_EMAIL = "sam@aurora.example";
 export const SYNTHETIC_PASSWORD = "aurora-synthetic-pass-7";
 export const SYNTHETIC_CARD = "0000 1111 2222 3333";
-export const SYNTHETIC_EXPIRY = "12/29";
+/** Never a day of the year: Chromium dates its own log files MM/DD, and the journeys search them for this. */
+export const SYNTHETIC_EXPIRY = "12/99";
 export const SYNTHETIC_CODE = "7406";
 
 export type FakeAirline = {

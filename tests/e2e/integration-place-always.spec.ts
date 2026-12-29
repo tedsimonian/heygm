@@ -10,6 +10,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { openCardRest } from "./rails";
 import {
   GITHUB_ALWAYS_CALLS,
   GITHUB_ALWAYS_MARKER,
@@ -72,7 +73,8 @@ test("Always allow here on GitHub lets any task change that project, and Remove 
 
   await brief(page, GITHUB_ALWAYS_MARKER);
   const card = await approval(page, changeTitle);
-  await expect(cardBody(page, changeTitle).locator("[data-inf-ask-reach]")).toContainText(
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-reach]")).toContainText(
     INTEGRATION_ASK_WORDS.alwaysHereLine,
   );
   if (evidenceDir) {
