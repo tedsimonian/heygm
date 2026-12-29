@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.7 (2026-12-29)
+
+### New
+
+- **See how your game connects**: Editors now has a picture of how the parts of your game lead to each other, such as which enemies drop a sword and which set it belongs to. Press anything to see what a change to it touches, and open it from there. It also points out what is broken, such as an item no enemy drops. HeyGM draws it from your own game’s editors, so every game gets its own, and it uses no AI.
+
 ## 0.2.0-beta.6 (2026-12-29)
 
 Small work behind the scenes. Nothing you use looks or works differently.
