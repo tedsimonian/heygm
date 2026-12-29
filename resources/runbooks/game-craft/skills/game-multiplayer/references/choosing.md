@@ -7,7 +7,7 @@ Lines marked **Ours** are HeyGM's judgment.
 | Way | How it works | Good for | Watch out |
 |---|---|---|---|
 | **Wait for everyone** (lockstep) | Everyone sends presses, all computers run the same rules | Strategy with many units, turns | Everyone waits for the slowest player. Joining late is hard. All computers must get exactly the same answer ([Fiedler](https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/)) |
-| **Guess and redo** (rollback) | Guess the other player's press, go back and redo it when wrong | Fighting and other fast games for two to four | Exactly the same answer everywhere, plus saving the game and replaying several steps inside one frame ([costs](https://words.infil.net/w02-netcode-p5.html)) |
+| **Guess and redo** (rollback) | Guess the other player's press, go back and redo it when wrong | Fighting and other fast games for two to four | Exactly the same answer everywhere, plus saving the game and replaying several steps inside one frame ([Mortal Kombat's makers](https://gdcvault.com/play/1025471/8-Frames-in-16ms-Rollback), [Riot](https://2xko.riotgames.com/en-us/news/dev/how-2xko-handles-online-play/)) |
 | **One computer decides** (server or host authority) | Players send presses, one computer sends back the truth | Most games: shooters, co-op, survival | Needs guessing for your own player and smoothing for others ([Valve](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking)) |
 | **Each player owns their own things** | Your computer decides about your player | Relaxed games with friends | Easy to cheat, and two players can grab one thing. Never use it for ranked play (**Ours**) |
 
@@ -32,7 +32,7 @@ Lag hurts most when an action must be exact and quick ([Claypool, 2006](https://
 Do not read this as "strategy players enjoy lag". It measured results, not fun.
 
 ### Hits that look fair
-In fast games the deciding computer can go back to what the shooter saw, then check the hit. This is lag compensation. The price is that others are sometimes hit after reaching cover. Set a limit on how far back it goes, and tell the person which side your choice favors.
+In fast games the deciding computer can go back to what the shooter saw, then check the hit. This is lag compensation ([Valve's paper](https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization)). The price is that others are sometimes hit after reaching cover. Set a limit on how far back it goes, and tell the person which side your choice favors.
 
 ## Who hosts
 

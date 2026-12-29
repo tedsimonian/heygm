@@ -2,51 +2,67 @@
 title: The studio
 description: One GM to talk to, and as many AI agents as your game needs.
 ---
-import Shot from '../../../components/Shot.astro';
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
 
-HeyGM is a software factory for games, and a factory runs on a lot of AI agents at once. You could manage them all yourself, each with its own chat, its own context and its own idea of what your game is. Or you could talk to one.
+HeyGM is a software factory for games, and a factory runs on a lot of AI agents at once. You could manage them all yourself. Or you could talk to one.
 
-In a tabletop game, the game master listens to the players and runs the whole adventure. In HeyGM, your GM listens to you and runs the studio.
+That one is your **GM**. In a tabletop game, the game master listens to the players and runs the whole adventure. Yours listens to you and runs the studio.
 
-<Shot screen="studio" alt="The studio: a red handheld console in the middle of a circuit board, with cartridges at work in named places such as Story, Levels, Sound and Code." caption="Every job is a cartridge. Press one to see what it's doing." />
-
-## Meet the guys
-
-Every part of making a game has its own place on the board, and its own kind of guy.
-
-| Guy | Works on |
-| --- | --- |
-| **Game design guy** | Rules, systems and how the game teaches itself |
-| **Story guy** | Characters, scenes, choices and dialogue |
-| **Levels guy** | Maps, pacing and where everything goes |
-| **UI guy** | Menus, HUD and everything players read |
-| **Sound guy** | Effects, music and voices |
-| **Art guy** | Pictures, sprites, models and style |
-| **Animation guy** | Movement, timing and feel |
-| **Coding guy** | The code that makes it all run |
-| **Test guy** | Playing builds and checking other people's work |
-| **Release guy** | Builds, stores and updates |
-
-You never have to pick one. Say "make the boss scarier" and the GM works out whether that's a job for the sound guy, the animation guy or both.
+<Look
+	alt="The studio: a red handheld console in the middle of a circuit board, with cartridges at work in places named Game design, Story, Levels, UI, Sound, Art, Animation, Code, Tests and Release."
+	stops={[
+		{ screen: 'studio', name: 'The board', text: 'Your studio at work. You can feel how busy it is without reading along.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'The GM', text: 'It turns what you say into jobs, hands them out and brings the results back to you.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'The guys', text: 'A lit cartridge is working. One that pops up needs you. Press it to see what it was asked, which model it uses and what it has spent.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'The jobs', text: 'Every job has a plain name, and you can open it whenever you like.' },
+	]}
+/>
 
 ## As many guys as the job needs
 
-Those are the kinds of guys, and you can have as many of each as you need. If your game needs three coding guys, four artists and a tester at the same moment, your GM starts them all. How far you can go depends on your computer and your AI plan, and you can [add another computer](../../setup/computers/) when one isn't enough.
+Three coders, four artists and a tester at the same moment? Your GM starts them all. The only limits are your computer and your AI plan, and you can [add another computer](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="How big is the job?"
+	alt="The GM in the middle of a large board. As the job grows, more and more cartridges click into place around it."
+	slide={{ key: 'much', label: 'Size of the job', from: 0, to: 100, at: 35, low: 'A small fix', high: 'The whole demo' }}
+/>
+
+## Meet the guys
+
+Every part of making a game has its own kind of guy.
+
+<Pick
+	title="Who does what?"
+	answers={[
+		{ pick: 'Game design', name: 'Game design guy', text: 'Rules, systems, and how the game teaches itself without a wall of tutorial text.' },
+		{ pick: 'Story', name: 'Story guy', text: 'Characters, scenes, choices and dialogue. <a href="../story/">See the storyboard</a>' },
+		{ pick: 'Levels', name: 'Levels guy', text: 'Maps, pacing, and where the first scary thing should be.' },
+		{ pick: 'UI', name: 'UI guy', text: 'Menus, HUD and everything players read.' },
+		{ pick: 'Sound', name: 'Sound guy', text: 'Effects, music and voices.' },
+		{ pick: 'Art', name: 'Art guy', text: 'Pictures, sprites, models and one style that holds them together. <a href="../art-and-sound/">Art and sound</a>' },
+		{ pick: 'Animation', name: 'Animation guy', text: 'Movement, timing and feel. The reason a jump feels good.' },
+		{ pick: 'Code', name: 'Coding guy', text: 'The code that makes it all run.' },
+		{ pick: 'Tests', name: 'Test guy', text: "Plays builds and checks other people's work. <a href=\"../playtesting/\">How playtesting works</a>" },
+		{ pick: 'Release', name: 'Release guy', text: 'Builds, stores and updates.' },
+	]}
+/>
+
+You never have to choose. Say "make the boss scarier", and the GM works out whether that's sound, animation or both.
 
 ## What happens when you ask
 
-1. You say what you want, by typing or [by talking](../../setup/voice-and-shortcuts/).
-2. The GM turns it into jobs and hands each one to the right guy. Jobs that don't depend on each other run at the same time.
-3. Each guy works in its own copy of your game, so nobody trips over anybody else.
-4. HeyGM [checks the new version](../playtesting/), and risky work gets a second look from someone who didn't make it.
-5. You get the result to play, with what changed. Keep it, ask for another pass or drop it.
-
-## Look closer whenever you like
-
-The board is there so you can feel the studio working without having to read along. A lit cartridge is busy. One that pops up needs you. When you want the details, press a cartridge to see what that guy was asked, what it has done, which model it's using and what it has spent.
+1. **You say what you want,** by typing or [by talking](../../setup/voice-and-shortcuts/).
+2. **The GM splits it up.** Jobs that don't depend on each other run at the same time.
+3. **Each guy works in its own copy** of your game, so nobody trips over anybody else.
+4. **HeyGM plays the result.** Risky work gets a second look from someone who didn't make it.
+5. **You play it.** Keep it, ask for another pass or drop it.
 
 :::tip[Talk like a director]
-Say what you want the player to feel and let the studio work out how. "The cave should feel like holding your breath" gets you further than "reduce ambient light by 20%". If you do want exactly 20%, say that, and you'll get exactly 20%.
+Say what the player should feel. "The cave should feel like holding your breath" gets you further than "reduce ambient light by 20%". If you want exactly 20%, say that, and you'll get exactly 20%.
 :::
 
 ## Next steps

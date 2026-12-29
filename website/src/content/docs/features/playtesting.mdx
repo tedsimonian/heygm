@@ -3,44 +3,56 @@ title: Playtesting
 description: HeyGM plays your game before you do.
 ---
 import Shot from '../../../components/Shot.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
 
-An AI that says "done" hasn't told you much. Does the game open? Does the jump still work? Does it freeze when the second wave shows up? HeyGM finds out by playing it.
+An AI that says "done" hasn't told you much. Does the game open? Does the jump still work? HeyGM finds out by playing it.
 
-<Shot screen="runs" alt="HeyGM shows a picture of the example game and says: Your game runs. A button says: Play it now." caption="Checked, with a picture to show for it." />
+<Try
+	scene="playtest"
+	title="Would you send this build out?"
+	alt="A recorded test run of the example game. Without a step in the gap the hero falls. With the step, the hero reaches the flag."
+	pick={{ key: 'step', options: ['The first build', 'After the fix'] }}
+/>
 
 ## What happens in a playtest
 
-HeyGM opens the finished build, presses the keys a player would press, takes pictures along the way and watches how the game holds up. It looks for crashes, frozen frames, blank screens, errors, slow frame rates and memory that keeps growing. It also checks the things that matter in your game, like whether the hero really moves when you press right.
+1. **HeyGM opens the build** and presses the keys a player would press.
+2. **It takes pictures** and looks for crashes, frozen frames, blank screens, slow frame rates and memory that keeps growing.
+3. **It checks what matters in your game,** like whether the hero really moves when you press right.
+4. **A build that fails goes back** to the guy who made it, with the pictures.
 
-A build that fails goes back to the guy who made it, together with the pictures. Ask your GM to set up the checks as soon as your game opens, and every new version goes through them before it reaches you.
+Ask your GM to set up the checks as soon as your game opens. From then on, every new version goes through them before it reaches you.
+
+<Shot screen="runs" alt="HeyGM shows a picture of the example game and says: Your game runs. A button says: Play it now." caption="It runs, and here's the picture to show for it." />
 
 ## The games it can play
 
-| Game | How it's played |
-| --- | --- |
-| **Web** | In a hidden page, while you keep working |
-| **Windows** | In its own window, when your keyboard and mouse are free |
-| **Linux** | On a hidden screen of its own |
-| **Android** | On a throwaway copy of your Android emulator |
+<Pick
+	title="What are you making?"
+	answers={[
+		{ pick: 'Web', name: 'A web game', text: 'Played in a hidden page while you keep working, on any computer. Say yes once for the whole project.' },
+		{ pick: 'Windows', name: 'A Windows game', text: 'Played in its own window on a Windows PC. It borrows your screen, keyboard and mouse for a moment, so HeyGM asks every time.' },
+		{ pick: 'Linux', name: 'A Linux game', text: 'Played on a hidden screen of its own, on a Linux computer. Say yes once for the whole project.' },
+		{ pick: 'Android', name: 'An Android game', text: 'Played on a throwaway copy of your Android emulator, on Windows or Linux. Say yes once for the whole project.' },
+	]}
+/>
 
-Web games can be played on any computer. A Windows game needs a Windows PC, a Linux game needs Linux, and an Android game needs either one.
-
-HeyGM asks before it plays a game on your computer. For web, Linux and Android games you can say yes once for the whole project. A Windows game borrows your screen, keyboard and mouse for a moment, so HeyGM asks every time. Whatever it can't check, it tells you, so a green light always means something was really tried.
+Whatever it can't check, it tells you, so a green light always means something was really tried.
 
 ## A second pair of eyes
 
-It's hard to see your own mistakes, and AI is no different. When a change is risky, HeyGM gives it to a guy who didn't make it, on a different company's model when you have one connected. That reviewer reads the work, tries to break it and sends back what it finds.
+It's hard to see your own mistakes, and AI is no different. A risky change goes to a guy who didn't make it, on a different company's model when you have one connected.
 
 There's also a reviewer that looks past the bugs. It holds each new build up against [the vision you wrote](../one-record/) and tells you where the game has started to wander away from it.
 
 ## You're still the one who knows if it's fun
 
-Machines find crashes. People find boredom. When a build passes, play it yourself, and then put it in front of [three to five people](https://unity.com/blog/how-to-playtest-your-first-video-game) who have never seen it.
+Machines find crashes. People find boredom. When a build passes, play it yourself, then put it in front of [three to five people](https://unity.com/blog/how-to-playtest-your-first-video-game) who have never seen it.
 
-1. Tell them the goal and nothing else.
-2. Watch quietly, even when it hurts. Valve gave its Half-Life 2 testers [no hints and no answers](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf).
-3. Note where they stop, sigh or laugh.
-4. Ask what they were trying to do.
+- **Before:** tell them the goal and nothing else.
+- **During:** watch quietly, even when it hurts. Valve gave its Half-Life 2 testers [no hints and no answers](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf). Note where they stop, sigh or laugh.
+- **After:** ask what they were trying to do.
 
 Paste what they said into HeyGM, and each note becomes a fix, a plan for the next round, or something you've decided to leave alone.
 

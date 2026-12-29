@@ -2,22 +2,25 @@
 title: Learn game design
 description: Nine short lessons for the choices only you can make.
 ---
+import Tiles from '../../../components/Tiles.astro';
 
 HeyGM can build almost anything you ask for. Knowing what to ask for is the fun part, and it's a skill you can learn.
 
 Each lesson takes about two minutes. You get one idea, an example, something to try on your own game, and links to the people it came from.
 
-| When you're wondering | Read |
-| --- | --- |
-| What is my game really about? | [Pillars](pillars/) |
-| How should it make people feel? | [Eight kinds of fun](kinds-of-fun/) |
-| Is this going to work? | [Will this game work?](will-it-work/) |
-| My list keeps growing. What now? | [What to leave out](what-to-leave-out/) |
-| Players say it's bad. What do they mean? | [Listening to players](feedback/) |
-| Why does everybody pick the same thing? | [Balance](balance/) |
-| Will this new system fit the rest? | [Systems that fit together](parts-together/) |
-| Why does my game look messy? | [Art direction](art-direction/) |
-| Why does it freeze when the fight starts? | [Smooth or stuttering](stutter/) |
+<Tiles
+	tiles={[
+		{ href: 'pillars/', scene: 'road', values: { step: 2 }, title: 'Pillars', text: 'What is my game really about?' },
+		{ href: 'kinds-of-fun/', scene: 'jump', values: { kind: 2 }, title: 'Eight kinds of fun', text: 'How should it make people feel?' },
+		{ href: 'will-it-work/', scene: 'playtest', values: { step: 0 }, title: 'Will this game work?', text: 'Find the one question that decides it.' },
+		{ href: 'what-to-leave-out/', scene: 'walk', values: { fix: 1 }, title: 'What to leave out', text: 'My list keeps growing. What now?' },
+		{ href: 'feedback/', scene: 'crash', values: { group: 0 }, title: 'Listening to players', text: "They say it's bad. What do they mean?" },
+		{ href: 'balance/', scene: 'loot', values: { chance: 25 }, title: 'Balance', text: 'Why does everybody pick the same thing?' },
+		{ href: 'parts-together/', scene: 'clash', values: { fish: 16 }, title: 'Systems that fit together', text: 'Will this new idea fit the rest?' },
+		{ href: 'art-direction/', scene: 'swap', values: { wipe: 60 }, title: 'Art direction', text: 'Why does my game look messy?' },
+		{ href: 'stutter/', scene: 'stutter', values: { bad: 1 }, title: 'Smooth or stuttering', text: 'Why does it freeze when the fight starts?' },
+	]}
+/>
 
 None of these are laws. Great games break them all the time, usually on purpose. Learn them so you'll know which one you're breaking.
 

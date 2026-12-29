@@ -2,16 +2,22 @@
 title: Use several computers
 description: One studio, on every machine you own.
 ---
+import Try from '../../../components/Try.astro';
 
 You design on a laptop. The big PC with the good graphics card is in the other room. There's an old machine in the closet that never sleeps. HeyGM can put all three to work on one game.
+
+<Try
+	scene="computers"
+	title="How many computers do you have?"
+	alt="Three computers side by side. Each one you add lights up and fills with cartridges at work."
+	pick={{ key: 'many', options: ['One', 'Two', 'Three'], values: [1, 2, 3] }}
+/>
 
 ## Pick where your GM lives
 
 Your GM lives on one computer, and the others connect to it. Choose one that stays on, and the studio keeps working when you close the laptop. You can move your GM later, along with everything it knows.
 
 ## Give the others a job
-
-Each computer you add can do one or both of these:
 
 - **Control the studio.** Open HeyGM there and you'll see the same game, the same board and the same GM.
 - **Take work.** Jobs run on that machine, so your main one stays fast.
@@ -20,7 +26,11 @@ A game can stay on one computer, or HeyGM can choose the best one for each job. 
 
 ## Add a computer
 
-Open **Settings > Devices > Add** on the computer where your GM lives. Send the link to the other computer, or enter its address and let HeyGM do the setup over SSH. Every connection is between your own machines, and you can remove one at any time.
+1. On the computer where your GM lives, open **Settings > Devices > Add**.
+2. Send the link to the other computer, or enter its address and let HeyGM do the setup over SSH.
+3. Choose what it may do.
+
+Every connection is between your own machines, and you can remove one at any time.
 
 ## Next steps
 

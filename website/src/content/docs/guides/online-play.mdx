@@ -1,0 +1,57 @@
+---
+title: Add online play
+description: Two boxes, one room, a terrible connection. Start there.
+---
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
+
+Your game looks perfect on your own computer. Then your friend joins from a train.
+
+<Try
+	scene="net"
+	title="How good is their connection?"
+	alt="Two screens show the same hero. On the left, what you see. On the right, what your friend sees, later and later as the connection gets worse."
+	pick={{ key: 'net', options: ['Home internet', 'A phone on a train', 'Hotel Wi-Fi'] }}
+	under={['What you see', 'What your friend sees']}
+/>
+
+Online play changes how a whole game is built, which is why adding it at the end hurts so much. If your game needs other people, tell HeyGM early, and connecting two players comes before everything else.
+
+## 1. Pick the smallest kind that works
+
+<Pick
+	title="What do your players do to each other?"
+	answers={[
+		{ pick: 'Share a couch', name: 'Same screen', text: 'Party games and couch co-op. You need no servers at all.' },
+		{ pick: 'Take turns', name: 'Take turns', text: "Cards, puzzles, or racing a friend's ghost. You need a simple place to store moves." },
+		{ pick: 'Play with friends', name: 'Friends online', text: 'Co-op, survival and party games. One player hosts, so there are no game servers to rent.' },
+		{ pick: 'Fight strangers', name: 'Strangers online', text: 'Shooters, fighting games and sports. You need servers, matchmaking, protection from cheaters, and a crowd.' },
+	]}
+/>
+
+HeyGM suggests one for your game and says why. For a game between strangers, it also plans something to do when nobody else is online.
+
+## 2. Connect two boxes
+
+Before any art, HeyGM builds the smallest online game there is: two players, one room, a box each, and one thing they both want to grab. Both screens have to agree on who got it. If that feels good, everything you add on top has a chance.
+
+## 3. Make the connection worse
+
+HeyGM puts your game through the kind of internet people really have. It should be fun on **Home** and fair on **Phone**. On **Bad**, nobody should lose their items. HeyGM can also cut the connection for a few seconds, to see if your game comes back.
+
+## 4. Build it like it will be cheated
+
+- **One computer decides** what happened.
+- **Players send what they pressed,** never what they hit.
+- **Hidden things stay hidden.**
+- **Two different versions** of your game never quietly end up in the same match.
+
+:::tip[Tell your GM]
+"Four friends, co-op, one of them hosts, and it's fine if the game ends when the host leaves." One sentence like that saves you weeks.
+:::
+
+## Next steps
+
+- [Make sure your new system fits](../../learn/parts-together/) with the old ones
+- [Balance your game](../../learn/balance/) before you let people compete
+- [Playtest it](../../features/playtesting/)

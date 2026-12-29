@@ -2,31 +2,35 @@
 title: Questions with pictures
 description: Turn the game in your head into decisions a studio can build.
 ---
-import Shot from '../../../components/Shot.astro';
+import Look from '../../../components/Look.astro';
+import Try from '../../../components/Try.astro';
 
-You know exactly how the jump should feel. Explaining it is the hard part. HeyGM closes that gap by asking about one thing at a time and drawing the answers.
+You know exactly how the jump should feel. Explaining it is the hard part. So HeyGM asks about one thing at a time, and draws the answers.
 
-<Shot screen="picked" alt="HeyGM asks how the hero should jump, with three drawings to pick from: one long jump, two jumps in the air, or a slow float down." caption="How should the hero jump? Three drawings, made for this game." />
+<Try
+	scene="jump"
+	title="How should the hero jump?"
+	alt="A small hooded hero jumps across a gap at night. The path changes with the button you press."
+	pick={{ key: 'kind', options: ['One long jump', 'Two jumps in the air', 'A slow float down'] }}
+/>
 
-## Questions about your game, and only yours
+You just made a design decision without a single technical word. In HeyGM it looks like this:
 
-HeyGM doesn't hand you a form. It reads your idea, works out what decides whether that kind of game is good, and asks about that. A platformer gets questions about jumping and falling. A horror game gets asked what the player can't see.
-
-The drawings use your own hero, your own places and your own rules, which makes it much easier to spot the one you meant.
-
-## Three ways out of every list
-
-- **Take the suggestion.** Every question comes with the answer HeyGM would pick for your game.
-- **Say it in your own words.** Choose **Describe my own**, and the studio gets your answer exactly as you wrote it.
-- **Ask for new ones.** Press **None of these** and HeyGM thinks up a fresh set.
-
-If you can't decide, press **Help me choose** and talk it over with the GM.
+<Look
+	alt="HeyGM asks how the hero should jump, with three drawings to pick from."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Your own game', text: 'The drawings use your hero, your places and your rules. A platformer gets asked about jumping. A horror game gets asked what the player can\'t see.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'A suggestion', text: 'Every question comes with the answer HeyGM would pick for your game. Take it, or don\'t.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Your words', text: 'Type your own answer, or say it out loud. The studio gets it exactly as you put it.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'New ones', text: 'Press <b>None of these</b> for a fresh set, or <b>Help me choose</b> to talk it over with the GM.' },
+	]}
+/>
 
 ## Your answers stick
 
-What you decide becomes the vision for your game, line by line, in your words. Every guy reads it before starting work. If a later request goes against one of those lines, HeyGM says so, and you decide which one wins.
+Each answer becomes part of the vision for your game, in your words, and every guy reads it before starting work. If a later request goes against it, HeyGM says so, and you decide which one wins.
 
-Your taste carries over as well. When you start a second game, HeyGM can offer the choices you made last time, such as an art style you love or how much help you like. You choose what it remembers.
+Your taste carries over too. Start a second game, and HeyGM can offer the choices you made last time. You choose what it remembers.
 
 ## Next steps
 

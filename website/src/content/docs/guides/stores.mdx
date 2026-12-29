@@ -3,7 +3,36 @@ title: Choose a store
 description: What each store costs, what it keeps, and how long it makes you wait.
 ---
 
-You can sell your game in more than one place, and many people do. What matters is where you go first, because every store has its own fee, its own cut and its own waiting time.
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
+
+You can sell your game in more than one place, and many people do. What matters is where you go first.
+
+<Pick
+	title="Which one fits you?"
+	answers={[
+		{ pick: "It's my first game", name: 'Start with itch.io', text: 'It costs nothing, it plays in the browser, and you can have a page up today.' },
+		{ pick: 'I want to sell on PC', name: 'Steam, and start early', text: 'Put your page up as soon as you have something worth showing. The wait is long, and wishlists start counting on day one.' },
+		{ pick: 'I want a bigger share', name: 'Add the Epic Games Store', text: 'It keeps nothing on the first million dollars a year.' },
+		{ pick: "It's for phones", name: 'Google Play', text: 'Line up your testers early. A new personal account needs 12 of them for 14 days.' },
+		{ pick: 'I have an audience', name: 'Your own website', text: 'Keep everything except the payment fee.' },
+	]}
+/>
+
+A good route for a first PC game is a free demo on itch.io while your Steam page collects wishlists.
+
+## What you keep
+
+<Try
+	scene="share"
+	alt="Three stacks of coins, one for each store. The red part is what the store keeps."
+	slide={{ key: 'copies', label: 'Copies sold at $10', from: 100, to: 5000, at: 1000, low: '100', high: '5,000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+Some [engines ask for a share](../engines/#what-engines-cost) too, once a game earns a lot.
+
+## Side by side
 
 | | itch.io | Steam | Epic Games Store | Google Play |
 | --- | --- | --- | --- | --- |
@@ -14,20 +43,6 @@ You can sell your game in more than one place, and many people do. What matters 
 | **Plays in the browser** | [Yes](https://itch.io/docs/creators/html5) | No | No | No |
 
 Card fees can come on top. Prices and rules were checked in December 2026, and each one links to its source.
-
-## Which one should you pick?
-
-- **It's your first game, or it runs in a browser:** start with itch.io. It costs nothing, and you can have a page up today.
-- **You want to sell on PC:** put your Steam page up as soon as you have something worth showing. The wait is long, and wishlists start counting on day one.
-- **You want to keep more of each sale:** add the Epic Games Store.
-- **It's made for phones:** go to Google Play, and line up your testers early.
-- **You already have an audience:** sell it on your own website, and keep everything except the payment fee.
-
-A good route for a first PC game is a free demo on itch.io while your Steam page collects wishlists.
-
-## What you keep
-
-Sell 1,000 copies at $10 and you've made $10,000. If the store keeps 30%, you have $7,000. If it keeps 10%, you have $9,000 before card fees. Refunds and taxes come out of what's left, and some [engines ask for a share](../engines/#what-engines-cost) once a game earns a lot.
 
 ## HeyGM has the checklist
 

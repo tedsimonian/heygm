@@ -18,12 +18,12 @@ If the game has an approved story, take names and facts from it. A translation m
 4. Have a fresh helper that did not translate compare each line with the original. It looks for wrong meaning, broken word list, wrong politeness and rude double meanings.
 5. Mark the language **draft** until a person who reads it has played it.
 
-Why a person: a study of AI translating Black Myth: Wukong found it accurate and fluent, but weak on culture and on rude words ([Zhao and others, 2025](https://preview.aclanthology.org/setup/2025.lm4dh-1.16)). A test of eight AI models on finding translation mistakes in games put the best at a score of 0.77 out of 1 ([Tian and Wu, 2026](https://aclanthology.org/2026.amta-research.12/)). So AI checking helps and still misses mistakes.
+Why a person: a study of AI translating Black Myth: Wukong found it accurate and fluent, but weak on culture and on rude words ([Zhao and others, 2025](https://aclanthology.org/2025.lm4dh-1.16/)). A test of eight AI models on finding translation mistakes in games put the best at a score of 0.77 out of 1 ([Tian and Wu, 2026](https://aclanthology.org/2026.amta-research.12/)). So AI checking helps and still misses mistakes.
 
 ## Working with people
 
 - Send the files, the word list, pictures of each screen, and a playable build.
-- Give them a place to ask questions and answer quickly. The game makers' guide asks for early contact, a word list and a trial import before testing ([IGDA](https://www.academia.edu/28116808/Best_Practices_for_Game_Localization)).
+- Give them a place to ask questions and answer quickly. The game makers' guide asks for early contact, a word list and a trial import before testing ([IGDA](https://igda.org/resources-archive/best-practices-for-game-localization/)).
 - Fans who help need credit and a clear agreement. Suggest the person writes one down.
 
 ## When the original words change

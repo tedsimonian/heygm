@@ -1,6 +1,6 @@
 # What each language needs
 
-Steam's code is what Steam gives the game when it asks which language the player chose ([list](https://partner.steamgames.com/doc/store/localization/languages)). Plural forms come from Unicode's rules, for whole numbers.
+Steam's code is what Steam gives the game when it asks which language the player chose ([list](https://partner.steamgames.com/doc/store/localization/languages)). Plural forms come from [Unicode's rules](https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html), for whole numbers.
 
 | Language | Tag | Steam code | Plural forms | Watch for |
 |---|---|---|---|---|

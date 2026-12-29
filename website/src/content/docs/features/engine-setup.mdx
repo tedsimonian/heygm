@@ -2,18 +2,21 @@
 title: Engine setup
 description: Get your engine installed and working, step by step.
 ---
+import Pick from '../../../components/Pick.astro';
 
 Installing a game engine for the first time can take longer than making something move. Which version? Which of these eleven boxes? Why is it asking for an SDK? HeyGM walks you through it.
 
-## Find what you already have
+<Pick
+	title="Do you have your engine already?"
+	answers={[
+		{ pick: 'I think so', name: 'Press Look for it', text: "HeyGM checks your computer. If it's there, you're done." },
+		{ pick: "It's somewhere odd", name: 'Press Choose folder', text: 'Point HeyGM at the place where you keep it.' },
+		{ pick: 'Not yet', name: 'Follow the steps on your screen', text: "On Windows and Linux you get the maker's download page, the file to choose, the options that matter and the ones to leave alone. On a Mac, press <b>Show me how to install it</b>, and your GM takes you through it." },
+		{ pick: "I'm stuck", name: 'Press I am stuck, help me', text: "Tell the GM what's on your screen, and work it out together." },
+	]}
+/>
 
-Press **Look for it** and HeyGM checks your computer for your engine. If it's there, you're done. If it's somewhere HeyGM didn't look, press **Choose folder** and point it there.
-
-## Install what you're missing
-
-On Windows and Linux, HeyGM shows the steps for your engine right there: the maker's download page, the file to choose, the options that matter and the ones to leave alone. When you've finished, press **Look again** to see that it worked.
-
-You do the installing, so nothing lands on your computer without you. If you get stuck, press **I am stuck, help me** and tell the GM what's on your screen. On a Mac, press **Show me how to install it** and your GM takes you through it.
+You do the installing, so nothing lands on your computer without you. When you've finished, press **Look again** to see that it worked.
 
 ## Engines HeyGM knows
 

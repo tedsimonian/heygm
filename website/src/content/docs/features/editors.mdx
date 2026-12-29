@@ -2,42 +2,71 @@
 title: System editors
 description: Editors made for your game, so you can shape every system by hand.
 ---
-import Shot from '../../../components/Shot.astro';
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
 
-Big studios build their own tools. A designer on a big RPG has a skill tree editor, a loot editor and a quest editor, all made for that one game. HeyGM gives your game the same treatment.
+Big studios build their own tools: a skill tree editor, a loot editor, a quest editor, all made for one game. HeyGM does that for yours.
 
-Tell the GM "I want to tune the drops myself" and it builds an editor around your actual loot table. You click, drag and type, and your game's own files change when you save.
+Say "I want to tune the drops myself", and it builds an editor around your actual loot table. Here's why that's worth having:
 
-<Shot screen="editor" alt="An editor for the jumps of the example game. One gap is made narrower, and a test shows that 59 of 100 players would land it, up from 16." caption="An editor for one game's jumps, with a try-out before you save." />
+<Try
+	scene="loot"
+	title="How often should a chest hold a lamp?"
+	alt="Rows of treasure chests open one after another. The ones with a lamp light up."
+	slide={{ key: 'chance', label: 'Chance of a lamp', from: 2, to: 60, at: 20, low: 'Rare', high: 'Common' }}
+/>
+
+One number, and a completely different game. You feel it the moment you drag it, which beats arguing about it in a spreadsheet.
+
+## Change it, try it, save it
+
+<Look
+	alt="An editor for the jumps of the example game. One gap is made narrower, and a test shows that 59 of 100 players would land it, up from 16."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Pick', text: 'Everything in the system, as cards or as a table. This editor is for the gaps in Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Change', text: 'Click, drag or type. Undo remembers your last 200 steps.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Try', text: 'Test the change with your game\'s own rules. A narrower gap takes this jump from 16 players in 100 to 59.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Save', text: 'Your game\'s own files update to match.' },
+	]}
+/>
 
 ## If your game has it, you can edit it
 
-There's no fixed list, because the editors come from your game. They work on the JSON files your game reads its numbers from, and if yours are buried in code, a guy can move them out first. Some editors that people reach for first:
+There's no fixed list, because the editors come from your game.
 
-| System | What you can shape |
-| --- | --- |
-| **Loot and drops** | What falls, how often, and each item's real chance |
-| **Skills and powers** | Damage, cost, cooldowns and effects |
-| **Passive trees** | Points, links and builds, drawn as a tree you can drag around |
-| **Levels and maps** | A grid you paint, one tile at a time |
-| **Enemies and waves** | Who shows up, when, and how tough they are |
-| **Crafting and shops** | Recipes, prices and rewards |
-| **Difficulty curves** | How any number grows from level 1 to the end |
-| **Cards, decks and quests** | Or tires, fish, spells, or whatever your game is made of |
+<Pick
+	title="What do you want to shape?"
+	answers={[
+		{ pick: 'Loot', name: 'Loot and drops', text: "What falls, how often, and each item's real chance." },
+		{ pick: 'Skills', name: 'Skills and powers', text: 'Damage, cost, cooldowns and effects.' },
+		{ pick: 'Passive trees', name: 'Passive trees', text: 'Points, links and builds, drawn as a tree you can drag around.' },
+		{ pick: 'Levels', name: 'Levels and maps', text: 'A grid you paint, one tile at a time.' },
+		{ pick: 'Enemies', name: 'Enemies and waves', text: 'Who shows up, when, and how tough they are.' },
+		{ pick: 'Shops', name: 'Crafting and shops', text: 'Recipes, prices and rewards.' },
+		{ pick: 'Difficulty', name: 'Difficulty curves', text: 'How any number grows from level 1 to the end.' },
+		{ pick: 'Something else', name: 'Whatever your game is made of', text: 'Cards, decks, quests, tires, fish, spells. If it lives in your game, ask for an editor.' },
+	]}
+/>
 
-## Try it before you save it
-
-Change a drop rate and run a thousand kills. Narrow a gap and see how many players would land the jump. An editor can test your change with your game's own rules and show you **before** and **with your change**, side by side. Undo remembers your last 200 steps.
+The editors work on the JSON files your game reads its numbers from. If yours are buried in code, a guy can move them out first.
 
 ## See how everything connects
 
-Your game's systems lean on each other. A sword is dropped by a boss, needed by a quest and improved by a skill. Open **How it connects** and HeyGM draws that web from your own data. Press the sword and you'll see everything that uses it, everything it uses, and how many things a change would touch.
-
-It also points out loose ends: a reward that no longer exists, or a weapon that nothing in the game ever drops.
+A sword is dropped by a boss, needed by a quest and improved by a skill. Open **How it connects** and HeyGM draws that web from your own data. Press the sword to see everything a change would touch, along with loose ends, like a weapon that nothing ever drops.
 
 ## Clashes, caught early
 
-Two good systems can ruin each other. If fishing pays better than fighting, nobody fights. So before a new system gets built, HeyGM looks at what it shares with the ones you have, tells you where they might pull against each other, and suggests a way out. Your decision goes on record, so the question doesn't come back next month.
+Two good systems can ruin each other. Try it:
+
+<Try
+	scene="clash"
+	title="What does a fish sell for?"
+	alt="A field between a pond and two monsters. A crowd of small heroes walks to whichever pays better."
+	slide={{ key: 'fish', label: 'Coins for a fish, when a fight pays 10', from: 2, to: 20, at: 10, low: 'Pocket change', high: 'A fortune' }}
+/>
+
+Before a new system gets built, HeyGM looks at what it shares with the ones you have, tells you where they might pull against each other, and suggests a way out. Your decision goes on record, so the question doesn't come back next month.
 
 ## Next steps
 

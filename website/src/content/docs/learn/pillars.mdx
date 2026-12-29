@@ -3,6 +3,7 @@ title: Pillars
 description: A few promises your game makes, and never breaks.
 ---
 import Drawing from '../../../components/LessonDrawing.astro';
+import Pick from '../../../components/Pick.astro';
 
 Good ideas are dangerous. Every one of them is worth adding, and together they'll turn your tight little game into a pile of features. You need something that can say no.
 
@@ -10,13 +11,19 @@ That's what pillars are for. A pillar is a short rule about the experience your 
 
 <Drawing name="pillars" labels={['Risky light', 'One button', 'Short trips']} alt="Three columns hold up a game. Each column has a name." />
 
-Here are three for a game about a moth that delivers letters at night:
+These three belong to a game about a moth that delivers letters at night: **light helps and hurts**, **one calm button**, and **every trip is short**. Now somebody has an idea.
 
-| Pillar | Says yes to | Says no to |
-| --- | --- | --- |
-| **Light helps and hurts** | Swinging around a lamp to go faster | A lamp that only heals you |
-| **One calm button** | Holding it longer to glide further | A second button to attack |
-| **Every trip is short** | A new three-minute garden | A twenty-minute maze |
+<Pick
+	title="Does it go in?"
+	answers={[
+		{ pick: 'Swing around a lamp', name: 'Yes. Light helps and hurts', text: 'You go faster, and you might get stuck. That is the whole game in one move.' },
+		{ pick: 'A lamp that heals you', name: 'No. This light only helps', text: 'Give it a catch, and it might fit.' },
+		{ pick: 'Hold to glide further', name: 'Yes. One calm button', text: 'The same button does more, and nobody has to learn a new one.' },
+		{ pick: 'A button to attack', name: 'No. That makes two', text: 'And it is hard to stay calm while you are hitting things.' },
+		{ pick: 'A new three-minute garden', name: 'Yes. Every trip is short', text: 'More to see, and still short enough for a bus ride.' },
+		{ pick: 'A twenty-minute maze', name: 'No. Not in this game', text: 'It might be great in the next one.' },
+	]}
+/>
 
 ## Write yours
 
