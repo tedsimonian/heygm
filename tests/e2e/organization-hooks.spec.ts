@@ -160,6 +160,7 @@ test("an organization's hook stops a Pi crewmate with Hooks off and runs before 
     expect((await verdicts(page, taskId))[0]).toMatchObject({ run: false, step: "hook" });
     await pressWindowKey(app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
+    await openSettingsPlace(page, "general", { item: "hooks" });
   });
 
   await test.step("allowManagedHooksOnly locks the person's hooks off, and only the organization's runs", async () => {

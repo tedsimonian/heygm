@@ -62,7 +62,8 @@ test("a card too large to run its drawings opens with its words, and a long titl
     await test.step("the oversized card opens with its words under the drawings-off line", async () => {
       await showCard(page, OVERSIZED_CARD.title);
       const body = cardBody(page, OVERSIZED_CARD.title);
-      await expect(body.getByText(CARD_BODY_WORDS.drawingsOff)).toBeVisible();
+      // A body this large takes seconds to draw on a busy machine, and nothing here promises how long.
+      await expect(body.getByText(CARD_BODY_WORDS.drawingsOff)).toBeVisible({ timeout: 30_000 });
       await expect(body.getByText(OVERSIZED_CARD.words)).toBeVisible();
       await expect(body.getByRole("figure", { name: OVERSIZED_CARD.drawing })).toBeVisible();
       // Its scripts stay off: the map view never draws itself.

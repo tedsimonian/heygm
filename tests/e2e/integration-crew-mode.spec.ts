@@ -11,6 +11,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { openCardRest } from "./rails";
 import {
   GITHUB_MODE_CALLS,
   GITHUB_MODE_MARKER,
@@ -122,7 +123,8 @@ test("under Ask first a crewmate's GitHub read runs, and its change asks once th
 
   const body = cardBody(page, CHANGE_TITLE);
   await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_MODE_REASON);
-  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
   await expect(body.locator("[data-inf-ask-reach]")).toContainText(INTEGRATION_ASK_WORDS.onceLine);
   await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
   await expect(
@@ -182,7 +184,8 @@ test("under Ask first a crewmate's github_write asks once on the same card thoug
   expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
   const body = cardBody(page, CHANGE_TITLE);
   await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_MODE_REASON);
-  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
   await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
   await expect(
     card.getByRole("button", { name: INTEGRATION_ASK_WORDS.alwaysHere, exact: true }),

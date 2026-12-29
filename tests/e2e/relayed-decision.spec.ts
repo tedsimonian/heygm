@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
-import { DECLINE_LABEL } from "../../src/shared/cardLeave";
+import { NEW_CHOICES_LABEL } from "../../src/shared/cardLeave";
 import { launchClaudeCrew } from "./claudeCrew";
 import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
 import type { LaunchedApp } from "./launch";
@@ -44,7 +44,7 @@ test.afterAll(async () => {
 });
 
 /** The plan card's buttons: its crewmate's choices and the app's Decline (INF-3108). */
-const PLAN_BUTTONS = [...MOCK_CLAUDE_PLAN_ACTIONS, DECLINE_LABEL].sort();
+const PLAN_BUTTONS = [...MOCK_CLAUDE_PLAN_ACTIONS, NEW_CHOICES_LABEL].sort();
 
 function actionLabels(card: { actions: { label: string }[] } | undefined): string[] {
   return (card?.actions ?? []).map((action) => action.label).sort();
