@@ -132,7 +132,7 @@
   "status.testing": "In testing",
   "status.planned": "Planned",
   "status.works.note": "You can use this now.",
-  "status.testing.note": "A first piece runs in tests. It is not in the app yet.",
+  "status.testing.note": "It is built and runs in our own tests. You can’t download it yet.",
   "status.planned.note": "This page describes the design. It is not in the app yet.",
   "ask.title": "Questions",
   "ask.code.q": "Do you need to know how to code?",

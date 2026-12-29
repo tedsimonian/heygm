@@ -1,7 +1,7 @@
 ---
 title: What it costs
 description: The app is free. The AI you connect to it may not be.
-status: planned
+status: testing
 ---
 
 The app is free and open source. The AI that does the work is yours, so the cost depends on what you connect.
@@ -19,7 +19,7 @@ The app is free and open source. The AI that does the work is yours, so the cost
 2. It tells you the likely cost.
 3. It waits for your yes.
 
-We may also add a setting where you choose your own limit.
+You can also set your own limit. When a job reaches it, the app stops and asks you.
 
 ## Later costs to know about
 

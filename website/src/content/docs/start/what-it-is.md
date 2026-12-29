@@ -1,7 +1,7 @@
 ---
 title: What it is
 description: A plain explanation of the harness, the GM and the journey.
-status: planned
+status: testing
 ---
 
 Making a game has many jobs: ideas, art, code, sound, testing and selling. Doing all of them alone is hard. This app gives you a team of AI helpers and one clear path to follow.
@@ -10,7 +10,7 @@ Making a game has many jobs: ideas, art, code, sound, testing and selling. Doing
 
 An AI model is like a strong horse. A harness is the gear that lets the horse pull a cart in the right direction. Our harness gives the AI a plan, tools, checks and a memory of your game.
 
-## How it will feel to use
+## How it feels to use
 
 1. You open the app and say what you want to make. "I don't know yet" is a fine answer.
 2. The **GM** asks you simple questions, one at a time.
@@ -30,7 +30,7 @@ An AI model is like a strong horse. A harness is the gear that lets the horse pu
 | --- | --- |
 | What kinds of games? | Any kind: 2D, 3D, web, mobile, computer and console games |
 | Which engine? | Any. We do not have a favorite. See [Choosing an engine](../../make/engines/) |
-| Which computers will the app run on first? | Windows and Linux |
+| Which computers does the app run on? | Windows, Mac and Linux |
 | What about iPhone and iPad? | Not in the first release, because we have no Apple device to test on |
 | Which AI does it use? | Your own: subscriptions you already have, or AI that runs on your computer |
 
