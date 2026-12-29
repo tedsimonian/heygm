@@ -279,6 +279,8 @@ Every later crewmate reads it first (`crew.md` in the Game craft runbook): what 
 The app does not write or check this page.
 Change the page it is given only with a new race.
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
+What a card or a game skill teaches comes from people who made such games, the maker of the engine, store or console, or published research; what HeyGM adds itself is marked **Ours**.
+Link the original, not a copy of it, and never a post whose author has no games, teaching or published work behind them (`tests/game-advice-sources.test.ts`).
 Once the person has played it, the button goes.
 
 A game that tells a story (`tellsStory`: a story or role-playing game, or one with story choices) is offered the Story screen here and again before the plan, opened at this game's story.
