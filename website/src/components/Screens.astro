@@ -13,7 +13,9 @@ interface Props {
 	turn?: number;
 }
 const { name, show, side = 'right', turn = 0 } = Astro.props;
-const sizes = '(max-width: 60rem) 92vw, 46rem';
+const sizes = '(max-width: 40rem) 150vw, (max-width: 60rem) 92vw, 46rem';
+// A phone shows only the part of the screen that matters, so the words in it can be read. The studio stays whole.
+const focus: Partial<Record<Screen, string>> = { start: '50%', picked: '50%', runs: '50%', decisions: '0%', story: '22%', editor: '100%' };
 ---
 
 <div class="screens" data-screens>
@@ -34,7 +36,7 @@ const sizes = '(max-width: 60rem) 92vw, 46rem';
 		<div class="frame">
 			{
 				show.map((s, i) => (
-					<div class="one" data-at={i}>
+					<div class:list={['one', focus[s.screen] && 'near']} data-at={i} style={{ '--focus': focus[s.screen] }}>
 						<Image src={screens[s.screen].dark} alt={s.alt} widths={[800, 1200, 1840]} sizes={sizes} class="dark" />
 						<Image src={screens[s.screen].light} alt={s.alt} widths={[800, 1200, 1840]} sizes={sizes} class="light" />
 					</div>
@@ -137,6 +139,14 @@ const sizes = '(max-width: 60rem) 92vw, 46rem';
 		.peek {
 			width: 10rem;
 			inset-block-end: calc(100% - 2.75rem);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.near :global(img) {
+			aspect-ratio: 1;
+			object-fit: cover;
+			object-position: var(--focus) 0;
 		}
 	}
 

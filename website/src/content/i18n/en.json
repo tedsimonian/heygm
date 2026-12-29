@@ -144,7 +144,7 @@
   "ask.kind.q": "What kind of games can you make?",
   "ask.kind.a": "Any game you can imagine, be it 2D, 3D, web, mobile, or for computer or console.",
   "ask.where.q": "Which computers does it run on?",
-  "ask.where.a": "Windows, Mac and Linux. HeyGM updates itself on Windows and Linux. On a Mac, you download each new version by hand for now.",
+  "ask.where.a": "Windows, Mac and Linux. On Windows and Linux you update with one press. On a Mac you download each new version by hand for now.",
   "ask.when.q": "When can you download it?",
   "ask.when.a": "There’s no date yet. The download button will go at the top of this page. Until then, press Watch on the GitHub page to hear about new versions.",
   "ask.from.q": "What is it built from?",
