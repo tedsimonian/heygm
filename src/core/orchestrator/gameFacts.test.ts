@@ -13,14 +13,14 @@ const words = (all: readonly unknown[] | undefined, language = "en") =>
 describe("a game on the merge card's fact strip", () => {
   // A look is never read as a tested game, and a game nobody opened never as a pass.
   it.each<[BasicOutcome, GameCheckResult[], string, string, string, string]>([
-    ["ran", ["passed", "passed"], "ok", "opens and runs", "It reports no errors: passed.", ""],
+    ["ran", ["passed", "passed"], "ok", "opens and runs", "It runs without errors: passed.", ""],
     [
       "ran",
       ["passed", "failed"],
       "failed",
       "failed",
       "It opens and stays open: passed.",
-      "It reports no errors: failed.",
+      "It runs without errors: failed.",
     ],
     ["no-page", ["not-tested"], "warn", "not checked", "", "found none in this version."],
   ])("says what the basic check saw: %s %s", (basic, results, dot, value, rest, open) => {

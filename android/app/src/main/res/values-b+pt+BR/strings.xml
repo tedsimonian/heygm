@@ -11730,7 +11730,7 @@
     <string name="settleFollowupFilingVerdict">Parecer do seu GM: %1$s</string>
     <string name="settleGameCheckBasic">O HeyGM abriu esta versão e a observou por alguns segundos, sem apertar nenhuma tecla.</string>
     <string name="settleGameCheckBasicAnswers">Ele não trava</string>
-    <string name="settleGameCheckBasicCleanLog">Ele não informa erros</string>
+    <string name="settleGameCheckBasicCleanLog">Ele roda sem erros</string>
     <string name="settleGameCheckBasicOpens">Ele abre e continua aberto</string>
     <string name="settleGameCheckBasicOwnFiles">Ele usa só os próprios arquivos</string>
     <string name="settleGameCheckBasicShows">Ele mostra uma imagem, não uma cor só</string>

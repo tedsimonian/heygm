@@ -10087,7 +10087,7 @@
 "settleFollowupFilingVerdict" = "Veredicto de tu GM: %1$@";
 "settleGameCheckBasic" = "HeyGM abrió esta versión y la observó unos segundos, sin pulsar ninguna tecla.";
 "settleGameCheckBasicAnswers" = "No se queda congelado";
-"settleGameCheckBasicCleanLog" = "No avisa de errores";
+"settleGameCheckBasicCleanLog" = "Funciona sin errores";
 "settleGameCheckBasicOpens" = "Se abre y sigue abierto";
 "settleGameCheckBasicOwnFiles" = "Usa solo sus propios archivos";
 "settleGameCheckBasicShows" = "Muestra una imagen, no un solo color";

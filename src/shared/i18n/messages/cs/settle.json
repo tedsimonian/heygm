@@ -105,7 +105,7 @@
   "settleFollowupFilingVerdict": "Verdikt vašeho GM: {verdict}",
   "settleGameCheckBasic": "HeyGM tuto verzi otevřel a několik sekund ji sledoval, aniž by stiskl jakoukoli klávesu.",
   "settleGameCheckBasicAnswers": "Nezamrzne",
-  "settleGameCheckBasicCleanLog": "Nehlásí žádné chyby",
+  "settleGameCheckBasicCleanLog": "Běží bez chyb",
   "settleGameCheckBasicOpens": "Otevře se a zůstane otevřená",
   "settleGameCheckBasicOwnFiles": "Používá jen vlastní soubory",
   "settleGameCheckBasicShows": "Ukazuje obraz, ne jedinou barvu",

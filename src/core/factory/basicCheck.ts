@@ -15,9 +15,9 @@ import { git } from "../workspace/git";
 // i18n-exempt: served to the crewmate as a tool answer
 const WHAT: Record<BasicCheckId, string> = {
   opens: "The game opens and stays open",
-  answers: "It does not freeze",
+  answers: "It runs without freezing",
   shows: "It shows a picture, not one flat color",
-  "clean-log": "It reports no errors",
+  "clean-log": "It runs without errors",
   "own-files": "It uses only its own files",
 };
 

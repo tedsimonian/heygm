@@ -119,7 +119,7 @@
   "settleFollowupFilingVerdict": "حكم GM: {verdict}",
   "settleGameCheckBasic": "فتح HeyGM هذا الإصدار وراقبه بضع ثوانٍ دون الضغط على أي مفتاح.",
   "settleGameCheckBasicAnswers": "لا تتجمّد",
-  "settleGameCheckBasicCleanLog": "لا تُبلغ عن أخطاء",
+  "settleGameCheckBasicCleanLog": "تعمل دون أخطاء",
   "settleGameCheckBasicOpens": "تفتح وتبقى مفتوحة",
   "settleGameCheckBasicOwnFiles": "تستخدم ملفاتها فقط",
   "settleGameCheckBasicShows": "تعرض صورة، لا لونًا واحدًا",

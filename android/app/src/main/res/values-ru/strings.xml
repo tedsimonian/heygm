@@ -12058,7 +12058,7 @@
     <string name="settleFollowupFilingVerdict">Вердикт вашего GM: %1$s</string>
     <string name="settleGameCheckBasic">HeyGM открыл эту версию и несколько секунд наблюдал за ней, не нажимая клавиш.</string>
     <string name="settleGameCheckBasicAnswers">Не зависает</string>
-    <string name="settleGameCheckBasicCleanLog">Не сообщает об ошибках</string>
+    <string name="settleGameCheckBasicCleanLog">Работает без ошибок</string>
     <string name="settleGameCheckBasicOpens">Открывается и не закрывается</string>
     <string name="settleGameCheckBasicOwnFiles">Использует только свои файлы</string>
     <string name="settleGameCheckBasicShows">Показывает картинку, а не один цвет</string>

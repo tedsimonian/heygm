@@ -11074,7 +11074,7 @@
     <string name="settleFollowupFilingVerdict">Nhận định của GM: %1$s</string>
     <string name="settleGameCheckBasic">HeyGM đã mở phiên bản này và quan sát vài giây, không nhấn phím nào.</string>
     <string name="settleGameCheckBasicAnswers">Không bị treo</string>
-    <string name="settleGameCheckBasicCleanLog">Không báo lỗi nào</string>
+    <string name="settleGameCheckBasicCleanLog">Chạy không có lỗi</string>
     <string name="settleGameCheckBasicOpens">Mở được và không tự đóng</string>
     <string name="settleGameCheckBasicOwnFiles">Chỉ dùng tệp của chính nó</string>
     <string name="settleGameCheckBasicShows">Hiện hình ảnh, không chỉ một màu</string>

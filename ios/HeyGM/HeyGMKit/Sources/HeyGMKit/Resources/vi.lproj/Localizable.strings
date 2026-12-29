@@ -10087,7 +10087,7 @@
 "settleFollowupFilingVerdict" = "Nhận định của GM: %1$@";
 "settleGameCheckBasic" = "HeyGM đã mở phiên bản này và quan sát vài giây, không nhấn phím nào.";
 "settleGameCheckBasicAnswers" = "Không bị treo";
-"settleGameCheckBasicCleanLog" = "Không báo lỗi nào";
+"settleGameCheckBasicCleanLog" = "Chạy không có lỗi";
 "settleGameCheckBasicOpens" = "Mở được và không tự đóng";
 "settleGameCheckBasicOwnFiles" = "Chỉ dùng tệp của chính nó";
 "settleGameCheckBasicShows" = "Hiện hình ảnh, không chỉ một màu";

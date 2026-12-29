@@ -10089,7 +10089,7 @@
 "settleFollowupFilingVerdict" = "GM의 판단: %1$@";
 "settleGameCheckBasic" = "HeyGM이 이 버전을 열고 아무 키도 누르지 않은 채 몇 초 동안 지켜봤습니다.";
 "settleGameCheckBasicAnswers" = "멈추지 않음";
-"settleGameCheckBasicCleanLog" = "오류를 알리지 않음";
+"settleGameCheckBasicCleanLog" = "오류 없이 실행됨";
 "settleGameCheckBasicOpens" = "열리고 계속 열려 있음";
 "settleGameCheckBasicOwnFiles" = "자기 파일만 사용함";
 "settleGameCheckBasicShows" = "한 가지 색이 아니라 화면이 보임";

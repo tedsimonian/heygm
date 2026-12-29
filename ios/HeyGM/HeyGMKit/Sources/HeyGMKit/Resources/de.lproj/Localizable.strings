@@ -10087,7 +10087,7 @@
 "settleFollowupFilingVerdict" = "Urteil deines GM: %1$@";
 "settleGameCheckBasic" = "HeyGM hat diese Version geöffnet und ihr einige Sekunden zugesehen, ohne eine Taste zu drücken.";
 "settleGameCheckBasicAnswers" = "Es friert nicht ein";
-"settleGameCheckBasicCleanLog" = "Es meldet keine Fehler";
+"settleGameCheckBasicCleanLog" = "Es läuft ohne Fehler";
 "settleGameCheckBasicOpens" = "Es öffnet sich und bleibt offen";
 "settleGameCheckBasicOwnFiles" = "Es nutzt nur seine eigenen Dateien";
 "settleGameCheckBasicShows" = "Es zeigt ein Bild, nicht nur eine Farbe";

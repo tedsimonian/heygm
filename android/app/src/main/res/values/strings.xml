@@ -11401,8 +11401,8 @@
     <string name="settleFollowupDeferredSentence">It waits for this to merge, then for your Start. It does not hold this merge up.</string>
     <string name="settleFollowupFilingVerdict">Your GM’s verdict: %1$s</string>
     <string name="settleGameCheckBasic">HeyGM opened this version and watched it for a few seconds, without pressing any key.</string>
-    <string name="settleGameCheckBasicAnswers">It does not freeze</string>
-    <string name="settleGameCheckBasicCleanLog">It reports no errors</string>
+    <string name="settleGameCheckBasicAnswers">It runs without freezing</string>
+    <string name="settleGameCheckBasicCleanLog">It runs without errors</string>
     <string name="settleGameCheckBasicOpens">It opens and stays open</string>
     <string name="settleGameCheckBasicOwnFiles">It uses only its own files</string>
     <string name="settleGameCheckBasicShows">It shows a picture, not one flat color</string>

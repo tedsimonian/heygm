@@ -11402,7 +11402,7 @@
     <string name="settleFollowupFilingVerdict">Urteil deines GM: %1$s</string>
     <string name="settleGameCheckBasic">HeyGM hat diese Version geöffnet und ihr einige Sekunden zugesehen, ohne eine Taste zu drücken.</string>
     <string name="settleGameCheckBasicAnswers">Es friert nicht ein</string>
-    <string name="settleGameCheckBasicCleanLog">Es meldet keine Fehler</string>
+    <string name="settleGameCheckBasicCleanLog">Es läuft ohne Fehler</string>
     <string name="settleGameCheckBasicOpens">Es öffnet sich und bleibt offen</string>
     <string name="settleGameCheckBasicOwnFiles">Es nutzt nur seine eigenen Dateien</string>
     <string name="settleGameCheckBasicShows">Es zeigt ein Bild, nicht nur eine Farbe</string>

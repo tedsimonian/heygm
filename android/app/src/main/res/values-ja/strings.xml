@@ -11074,7 +11074,7 @@
     <string name="settleFollowupFilingVerdict">GMの判断: %1$s</string>
     <string name="settleGameCheckBasic">HeyGMがこのバージョンを開き、キーを押さずに数秒間見守りました。</string>
     <string name="settleGameCheckBasicAnswers">フリーズしない</string>
-    <string name="settleGameCheckBasicCleanLog">エラーを報告しない</string>
+    <string name="settleGameCheckBasicCleanLog">エラーなしで動く</string>
     <string name="settleGameCheckBasicOpens">開いて、開いたままになる</string>
     <string name="settleGameCheckBasicOwnFiles">自分のファイルだけを使う</string>
     <string name="settleGameCheckBasicShows">一色の画面ではなく、絵が表示される</string>

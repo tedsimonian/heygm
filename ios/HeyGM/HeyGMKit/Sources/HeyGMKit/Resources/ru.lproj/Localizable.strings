@@ -10087,7 +10087,7 @@
 "settleFollowupFilingVerdict" = "Вердикт вашего GM: %1$@";
 "settleGameCheckBasic" = "HeyGM открыл эту версию и несколько секунд наблюдал за ней, не нажимая клавиш.";
 "settleGameCheckBasicAnswers" = "Не зависает";
-"settleGameCheckBasicCleanLog" = "Не сообщает об ошибках";
+"settleGameCheckBasicCleanLog" = "Работает без ошибок";
 "settleGameCheckBasicOpens" = "Открывается и не закрывается";
 "settleGameCheckBasicOwnFiles" = "Использует только свои файлы";
 "settleGameCheckBasicShows" = "Показывает картинку, а не один цвет";

@@ -12714,7 +12714,7 @@
     <string name="settleFollowupFilingVerdict">حكم GM: %1$s</string>
     <string name="settleGameCheckBasic">فتح HeyGM هذا الإصدار وراقبه بضع ثوانٍ دون الضغط على أي مفتاح.</string>
     <string name="settleGameCheckBasicAnswers">لا تتجمّد</string>
-    <string name="settleGameCheckBasicCleanLog">لا تُبلغ عن أخطاء</string>
+    <string name="settleGameCheckBasicCleanLog">تعمل دون أخطاء</string>
     <string name="settleGameCheckBasicOpens">تفتح وتبقى مفتوحة</string>
     <string name="settleGameCheckBasicOwnFiles">تستخدم ملفاتها فقط</string>
     <string name="settleGameCheckBasicShows">تعرض صورة، لا لونًا واحدًا</string>

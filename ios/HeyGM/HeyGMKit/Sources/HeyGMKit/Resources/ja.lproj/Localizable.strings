@@ -10087,7 +10087,7 @@
 "settleFollowupFilingVerdict" = "GMの判断: %1$@";
 "settleGameCheckBasic" = "HeyGMがこのバージョンを開き、キーを押さずに数秒間見守りました。";
 "settleGameCheckBasicAnswers" = "フリーズしない";
-"settleGameCheckBasicCleanLog" = "エラーを報告しない";
+"settleGameCheckBasicCleanLog" = "エラーなしで動く";
 "settleGameCheckBasicOpens" = "開いて、開いたままになる";
 "settleGameCheckBasicOwnFiles" = "自分のファイルだけを使う";
 "settleGameCheckBasicShows" = "一色の画面ではなく、絵が表示される";

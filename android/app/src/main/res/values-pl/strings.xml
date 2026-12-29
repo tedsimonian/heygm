@@ -12058,7 +12058,7 @@
     <string name="settleFollowupFilingVerdict">Werdykt twojego GM: %1$s</string>
     <string name="settleGameCheckBasic">HeyGM otworzył tę wersję i obserwował ją przez kilka sekund, nie naciskając żadnego klawisza.</string>
     <string name="settleGameCheckBasicAnswers">Nie zawiesza się</string>
-    <string name="settleGameCheckBasicCleanLog">Nie zgłasza błędów</string>
+    <string name="settleGameCheckBasicCleanLog">Działa bez błędów</string>
     <string name="settleGameCheckBasicOpens">Otwiera się i nie zamyka</string>
     <string name="settleGameCheckBasicOwnFiles">Używa tylko własnych plików</string>
     <string name="settleGameCheckBasicShows">Pokazuje obraz, a nie jeden kolor</string>

@@ -98,7 +98,7 @@
   "settleFollowupFilingVerdict": "Parecer do seu GM: {verdict}",
   "settleGameCheckBasic": "O HeyGM abriu esta versão e a observou por alguns segundos, sem apertar nenhuma tecla.",
   "settleGameCheckBasicAnswers": "Ele não trava",
-  "settleGameCheckBasicCleanLog": "Ele não informa erros",
+  "settleGameCheckBasicCleanLog": "Ele roda sem erros",
   "settleGameCheckBasicOpens": "Ele abre e continua aberto",
   "settleGameCheckBasicOwnFiles": "Ele usa só os próprios arquivos",
   "settleGameCheckBasicShows": "Ele mostra uma imagem, não uma cor só",
