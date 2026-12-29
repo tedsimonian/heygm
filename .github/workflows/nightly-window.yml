@@ -1,0 +1,88 @@
+name: Nightly window tests
+
+# Plays every test that opens the app in its real window, once a night, on
+# GitHub's own machines (docs/testing/nightly-window.md). A pull request plays a
+# few of them (checks.yml, the window job). It needs no key. It runs a stranger's
+# code when a pull request changes this file, so the rules at the top of
+# checks.yml hold here too: no secret, and a read-only token.
+on:
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/nightly-window.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-window-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  play:
+    name: ${{ matrix.lane == 'desktop' && 'One at a time' || 'Side by side' }}, part ${{ matrix.part }} of ${{ matrix.parts }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      # Leaves machines free for the pull requests of the hour.
+      max-parallel: 8
+      matrix:
+        include:
+          - { lane: desktop, part: 1, parts: 8 }
+          - { lane: desktop, part: 2, parts: 8 }
+          - { lane: desktop, part: 3, parts: 8 }
+          - { lane: desktop, part: 4, parts: 8 }
+          - { lane: desktop, part: 5, parts: 8 }
+          - { lane: desktop, part: 6, parts: 8 }
+          - { lane: desktop, part: 7, parts: 8 }
+          - { lane: desktop, part: 8, parts: 8 }
+          - { lane: parallel, part: 1, parts: 4 }
+          - { lane: parallel, part: 2, parts: 4 }
+          - { lane: parallel, part: 3, parts: 4 }
+          - { lane: parallel, part: 4, parts: 4 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/linux-desktop
+      - uses: ./.github/actions/demo-encoder
+      - run: pnpm build
+      # A test that fails is played once more; one that passes then is named as unsteady and stops nothing.
+      - name: Play the tests
+        run: >-
+          scripts/on-screen.sh node scripts/journey-groups.ts
+          --platform linux --lane "$LANE" --group "$PART/$PARTS"
+          -- --no-deps --retries=1 $PROJECTS
+        env:
+          SCREEN: 2560x1600x24
+          LANE: ${{ matrix.lane }}
+          PART: ${{ matrix.part }}
+          PARTS: ${{ matrix.parts }}
+          PROJECTS: ${{ matrix.lane == 'desktop' && '--project=desktop' || '--project=styles --project=renderer --project=application' }}
+          # Ends in time to write what was played.
+          HEYGM_E2E_RUN_MINUTES: 120
+          PLAYWRIGHT_JSON_OUTPUT_FILE: nightly/result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: result-${{ matrix.lane }}-${{ matrix.part }}
+          path: nightly/result.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: failed-${{ matrix.lane }}-${{ matrix.part }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
