@@ -12,6 +12,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { pastePictures, promptInput } from "./prompt";
 import { expandDock, pressRow } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardReply, showCard } from "./stack";
 import { showTabByKeys } from "./taskBrowser";
 import { pressWindowKey } from "./windowKeys";
@@ -239,6 +240,70 @@ test("the boxes that make a game keep their words, and let them go once saved", 
       await launched.page.locator("[data-game-save-demo]").click();
       await launched.page.locator("[data-game-notes-more] > summary").click();
       await expect(box("players")).toHaveValue("");
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a question's own words and a job not saved yet are still there", async () => {
+  test.setTimeout(150_000);
+  let launched = await open();
+  const box = (marker: string) => launched.page.locator(`[data-game-text="${marker}"]`);
+  const until = async (id: string) => {
+    const { page } = launched;
+    const path = page.locator("[data-game-path]");
+    while (!(await page.locator(`[data-game-path$="/${id}"]`).isVisible())) {
+      const now = await path.getAttribute("data-game-path");
+      await page.locator("[data-game-skip]").click();
+      await expect(path).not.toHaveAttribute("data-game-path", now ?? "");
+    }
+  };
+  const questions = async () => {
+    await launched.page.locator('[data-game-step="idea"]').click();
+    await launched.page.locator("[data-game-more-questions]").click();
+  };
+  const jobs = async () => {
+    await launched.page.getByRole("button", { name: "Settings", exact: true }).click();
+    await openSettingsPlace(launched.page, "jobs");
+    await launched.page.locator("[data-automation-new]").click();
+    return launched.page.locator("#automation-prompt");
+  };
+  try {
+    await test.step("the answer, ready to go on with, and saved once by Continue", async () => {
+      await givenGame(launched.page, {});
+      await questions();
+      await until("genre");
+      await launched.page.locator("[data-own-describe]").click();
+      await box("own").fill("A quiet delivery game");
+      launched = await closeAndOpen(launched);
+      await launched.page.locator("[data-open-game-path]").click();
+      await questions();
+      await until("genre");
+      await expect(box("own")).toHaveValue("A quiet delivery game");
+      await launched.page.locator("[data-game-continue]").click();
+      await until("promises");
+      await box("promises").fill("The moth is always kind.");
+      launched = await closeAndOpen(launched);
+      await launched.page.locator("[data-open-game-path]").click();
+      await questions();
+      await until("promises");
+      await expect(box("promises")).toHaveValue("The moth is always kind.");
+      await launched.page.locator("[data-game-continue]").click();
+      await expect
+        .poll(() =>
+          launched.page.evaluate(async () => {
+            const [listed] = await window.heygm.game.list();
+            const game = listed && (await window.heygm.game.open(listed.repoId));
+            return [game?.journey.own.genre, game?.journey.answers.promises];
+          }),
+        )
+        .toEqual(["A quiet delivery game", "The moth is always kind."]);
+    });
+    await test.step("a job", async () => {
+      await (await jobs()).fill("Read what players said each morning");
+      launched = await closeAndOpen(launched);
+      await expect(await jobs()).toHaveValue("Read what players said each morning");
     });
   } finally {
     await launched.close();
