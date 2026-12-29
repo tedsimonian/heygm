@@ -372,7 +372,7 @@ export async function readKeysHidden(
 /** What stands in `downloads/` for a file that could not be read for keys. */
 // i18n-exempt: served only to the crewmate's model
 export const UNREAD_COPY =
-  "This file could not be read for keys, so none of it is here. The whole file is kept for the captain.\n";
+  "This file could not be read for keys, so none of it is here. The whole file is kept for the user.\n";
 
 /** Where the SHA-256 of a download's copy is kept, beside its original. A download's own name never starts with a full stop. */
 export function copyRecordOf(original: string): string {

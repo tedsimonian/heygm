@@ -173,7 +173,7 @@ export function typingSlashCommand(text: string): boolean {
   return first !== undefined && FEEDBACK_WORD.startsWith(first);
 }
 
-/** The same hints with a key's words as Linux writes them (design skill readme, "Linux desktop conventions"). */
+/** The same hints with a key's words as Linux writes them (design skill readme, "One window on every desktop"). */
 const CTRL_HINT_KEYS: Readonly<Record<string, string>> = {
   "⏎": "Enter",
   "⇧⏎": "Shift+Enter",

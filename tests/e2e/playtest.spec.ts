@@ -10,6 +10,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 const fixtures = resolve(import.meta.dirname, "../fixtures/playtest");
@@ -181,7 +182,7 @@ test("a game is played only after a yes from the keyboard, and each result says 
 
     await test.step("Settings shows the results, finds engines after a yes and takes the yes back", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "engines");
       const general = settingsSection(page, "general");
       const section = general.getByRole("region", { name: m.playtestSection() });
       await expect(settingRow(page, "playtest-latest")).toContainText(m.playtestPassed());

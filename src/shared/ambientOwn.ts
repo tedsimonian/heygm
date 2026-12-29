@@ -455,7 +455,7 @@ export const ownStyleSchema = z
     levels: z
       .tuple([levelMix, levelMix, levelMix])
       .optional()
-      .describe("The mix with nobody working, one or two crewmates, and three or more"),
+      .describe("The mix with nobody working, one or two helpers, and three or more"),
     mix: z
       .partialRecord(layer, z.number().min(-60).max(12))
       .optional()

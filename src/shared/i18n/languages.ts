@@ -108,7 +108,7 @@ export function resolveLanguage(
 /**
  * How the main process tells a window's page its language: an argument the
  * preload reads before the first paint, as it does the window's material
- * (src/shared/windowMaterial.ts), and marks on the document as `lang` and
+ * (src/shared/platform.ts), and marks on the document as `lang` and
  * `dir`.
  */
 export const LANGUAGE_ARG = "--fm-language=";

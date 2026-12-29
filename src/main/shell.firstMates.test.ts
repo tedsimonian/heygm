@@ -196,7 +196,7 @@ describe("several first mates on one computer", () => {
     };
     vi.spyOn(air.own.core.services.preferences, "get").mockReturnValue(own);
     const answered = air.own.dispatch.getMockImplementation();
-    if (!answered) throw new Error("used() answers for its own first mate");
+    if (!answered) throw new Error("used() answers for its own GM");
     air.own.dispatch.mockImplementation(async (channel, ...rest) =>
       channel === "inf:settings:appearance:get" ? own.appearance : answered(channel, ...rest),
     );
@@ -280,7 +280,7 @@ describe("several first mates on one computer", () => {
         ? {
             ok: false,
             refused: "malformed",
-            reason: "That request is not one this first mate reads.",
+            reason: "That request is not one this GM reads.",
           }
         : claim(body, on);
     };

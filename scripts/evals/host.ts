@@ -406,7 +406,7 @@ export async function approvalHost(
     });
     fileFirstmateCard(tasks, { ...test.firstmateThread, id, actions: [] });
     cards.appendMessage({ cardId: id, who: "captain", text: test.firstmateThread.reply });
-    threadContext = `\nYour open card: ${id}, ${test.firstmateThread.title}. Captain reply: ${test.firstmateThread.reply}`;
+    threadContext = `\nYour open card: ${id}, ${test.firstmateThread.title}. User reply: ${test.firstmateThread.reply}`;
   }
   // A provider that runs crewmates only, as Antigravity does, never seats the first mate: the
   // host's setup turn opens the inert seat on a stand-in, and only the crewmate runs on `model`.
@@ -701,7 +701,7 @@ export async function approvalHost(
             timeout = setTimeout(
               () =>
                 reject(
-                  new Error("The evaluation's answer-close wake did not reach the first mate"),
+                  new Error("The evaluation's answer-close wake did not reach the GM"),
                 ),
               ACCEPTANCE_WAIT_MS,
             );
@@ -747,7 +747,7 @@ export async function approvalHost(
           answers: plan.resolution?.answers.map((a) => `- ${a.name}: ${a.values.join(", ")}`),
         })}`
       : "";
-    spec.instructions.base += `${basis}\nTask autonomy: false. No captain merge authorization.${
+    spec.instructions.base += `${basis}\nTask autonomy: false. No user merge authorization.${
       test.programs ? `\n\n${PROGRAMS_SKILL}` : ""
     }`;
   }

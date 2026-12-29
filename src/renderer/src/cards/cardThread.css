@@ -269,7 +269,6 @@
 }
 [data-thread-jump-key] {
   margin-inline-start: var(--space-2);
-  color: var(--fg-3);
 }
 
 /* The empty field's key hint gives way before it would run into the hint's words,

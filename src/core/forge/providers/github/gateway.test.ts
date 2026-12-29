@@ -521,7 +521,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       "github",
       "write",
       comment,
-      "The captain asked me to thank the reporter.",
+      "The user asked me to thank the reporter.",
     );
     expect(held).toMatchObject({ refused: "refused" });
     expect(held.text).toContain("The app raised its approval card");
@@ -1095,7 +1095,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     ];
     for (const ask of asks) {
       expect((await answerTask.run(ask)).text).toContain(
-        "Not sent: this task only answers, so every write it makes but a run start or rerun on its own project asks the captain",
+        "Not sent: this task only answers, so every write it makes but a run start or rerun on its own project asks the user",
       );
     }
     expect(
@@ -1135,7 +1135,7 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
       { method: "PATCH" as const, path: "/repos/octo/meter/issues/1", body: '{"state":"closed"}' },
     ])
       expect((await tell.run(ask)).text).toContain(
-        "Not sent: this task does an outside action, so every write it makes but a run start or rerun on its own project asks the captain",
+        "Not sent: this task does an outside action, so every write it makes but a run start or rerun on its own project asks the user",
       );
     expect(seen).toEqual([]);
     expect(

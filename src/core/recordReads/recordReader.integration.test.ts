@@ -244,7 +244,7 @@ describe("finding A: the actual background record reader", () => {
               author: "crewmate",
               priority: 30,
               title: index % 70 === 0 ? `Allow reach audit ${index}?` : `Review report ${index}`,
-              meta: "crewmate 1",
+              meta: "helper 1",
               body: "<p>One question.</p>",
               actions: [{ id: "yes", label: "Yes", default: true }],
               status: "ready",
@@ -301,7 +301,7 @@ describe("finding A: the actual background record reader", () => {
   // INF-6716: while Settings → Usage is open its reads run again after
   // every board update and model reply; on the core's thread each held the
   // window for 15 to 200 ms on a long record.
-  it("answers Settings → Usage's reads in the record process, with usage the core recorded since the last read", async () => {
+  it("answers Settings → AI and spending's reads in the record process, with usage the core recorded since the last read", async () => {
     const dir = scratchDir("heygm-record-usage-");
     const db = openDatabase(dir);
     const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"));

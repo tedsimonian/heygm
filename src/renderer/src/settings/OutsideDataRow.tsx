@@ -61,10 +61,9 @@ export function OutsideDataRow({
       description={note ?? words.description(kept, firstMateName ?? undefined)}
       control={
         <Button
-          variant={armed ? "danger" : "ghost"}
-          size="sm"
+          variant="danger"
           onClick={remove}
-          pending={deleting}
+          pending={armed ? deleting : undefined}
           pendingLabel={words.pending}
         >
           {armed ? words.confirm : words.delete}

@@ -60,9 +60,9 @@ function refusalOf(
   }
   if (command.ref.startsWith("refs/tags/"))
     // i18n-exempt: git's report for a refused ref, read by crewmates and in English
-    return "refused: a tag is made through a write the person approves, never a crewmate's push";
+    return "refused: a tag is made through a write the person approves, never a helper's push";
   // i18n-exempt: git's report for a refused ref, read by crewmates and in English
-  if (!command.ref.startsWith(BRANCH)) return "refused: a crewmate pushes branches only";
+  if (!command.ref.startsWith(BRANCH)) return "refused: a helper pushes branches only";
   const branch = command.ref.slice(BRANCH.length);
   if (repo.defaultBranch === null)
     // i18n-exempt: git's report for a refused ref, read by crewmates and in English

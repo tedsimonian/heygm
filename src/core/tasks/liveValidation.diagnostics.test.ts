@@ -73,7 +73,7 @@ const planned = () =>
     {
       kind: "plan",
       previousRevision: 0,
-      reason: "The captain asked for the plan chart after the plan's words.",
+      reason: "The user asked for the plan chart after the plan's words.",
       scenarios: [scenario],
     },
     ctx,
@@ -340,7 +340,7 @@ describe("INF-8125: diagnostic clearance in any order of record operations", () 
             ).toBe(true);
             const captain = clicked.get(id) === true;
             const named = !bound.has(id) && request?.allowance === yes.card && keptYes;
-            expect(captain || named, "rule 2: a captain's click or a standing yes").toBe(true);
+            expect(captain || named, "rule 2: a user's click or a standing yes").toBe(true);
             counts[diagnostic ? "diagnosticStarts" : "clearStarts"]++;
             counts[captain ? "captainStarts" : "yesStarts"]++;
           } else keptYes = !keptYes;

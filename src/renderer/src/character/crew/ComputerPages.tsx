@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useCommandKeys } from "../../app/keyHints";
+import { KeyCap } from "../../design/core/KeyCap";
 import type { CrewRoster } from "./roster";
 import { pagerUnder } from "./sceneFrame";
 
@@ -77,7 +78,7 @@ function ComputerPageButton({
       {children}
       {keys && (
         <span className="fm-computer-pages-key" data-button-key="" aria-hidden="true">
-          {keys}
+          <KeyCap>{keys}</KeyCap>
         </span>
       )}
     </button>

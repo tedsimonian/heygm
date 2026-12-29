@@ -53,7 +53,7 @@ describe("FirstmateAgent provenance (R2)", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );
@@ -214,7 +214,7 @@ describe("FirstmateAgent provenance (R2)", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );
@@ -237,7 +237,7 @@ describe("FirstmateAgent provenance (R2)", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );

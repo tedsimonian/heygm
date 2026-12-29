@@ -24,7 +24,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { takesPictureSets } from "../app/composer";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
-import { IconButton } from "../design";
+import { IconButton, KeyWords } from "../design";
 import {
   type ClientBox,
   type MarkTool,
@@ -259,7 +259,7 @@ export function PagePointAtHint({ point, owner }: { point: PagePointAt; owner: s
         color: "var(--fg-2)",
       }}
     >
-      {words}
+      <KeyWords>{words}</KeyWords>
     </span>
   );
 }

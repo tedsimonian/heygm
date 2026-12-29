@@ -1,7 +1,14 @@
 import { thisDesktop } from "./desktop";
 
 /** A key the app holds fixed, which no command and no setting changes. */
-export type FixedKey = "Escape" | "Enter" | "ArrowLeft" | "ArrowRight" | "Copy" | "Z";
+export type FixedKey =
+  | "Escape"
+  | "Enter"
+  | "ArrowLeft"
+  | "ArrowRight"
+  | "Copy"
+  | "CloseWindow"
+  | "Z";
 
 /**
  * A control's key hint for a key it always answers to, outside the catalog
@@ -18,6 +25,11 @@ export function fixedKeys(key: FixedKey): {
     return system === "mac"
       ? { keys: "⌘C", "aria-keyshortcuts": "Meta+C" }
       : { keys: "Ctrl+C", "aria-keyshortcuts": "Control+C" }; // i18n-exempt: key name
+  // Closing the window is the system's own key too: a Mac's menu holds it (main/keyboard.ts).
+  if (key === "CloseWindow")
+    return system === "mac"
+      ? { keys: "⌘W", "aria-keyshortcuts": "Meta+W" }
+      : { keys: "Ctrl+W", "aria-keyshortcuts": "Control+W" }; // i18n-exempt: key name
   if (key === "Z") return { keys: "Z", "aria-keyshortcuts": "Z" };
   const keys =
     key === "Escape"

@@ -131,7 +131,7 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
   it.each<[string, AppMoveCheck]>([
     ["has no current reading", async () => "unread"],
     ["does not answer", () => Promise.reject(new Error("no answer within 30 seconds"))],
-  ])("lets the crewmate's turns go on while the computer it goes to %s", async (_what, check) => {
+  ])("lets the helper's turns go on while the computer it goes to %s", async (_what, check) => {
     const h = await startedHere();
     h.supervisor.moves.checksAppMoves(check);
     const own = { waited: 47 };

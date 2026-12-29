@@ -71,9 +71,9 @@ const keysOf = (host: Host) => Object.values(fitOf(runOf(host, [])).keys);
 /** A plan card whose closing fold holds the given words, as a planner puts it up. */
 const planCard = (fold: string, open = false) => ({
   title: "Plan: wake left-out changes when a batch merges",
-  body: `<p>When a batch merges, its left-out changes' crewmates are woken to rebuild at once.</p>
+  body: `<p>When a batch merges, its left-out changes' helpers are woken to rebuild at once.</p>
 <details${open ? " open" : ""}><summary>How this fits</summary><p>${fold}</p></details>
-<details><summary>Builder's spec</summary><p>Wake each left-out change's crewmate at the merge.</p></details>`,
+<details><summary>Builder's spec</summary><p>Wake each left-out change's helper at the merge.</p></details>`,
   asking: false,
   answering: true,
   actions: [

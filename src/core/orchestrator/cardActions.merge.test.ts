@@ -96,7 +96,7 @@ describe("CrewSupervisor", () => {
       requiredActions: [],
       taskId: "merge",
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "merge-pr", label: "Put it in", default: true, effect: SETTLE_MERGE }],
     });
     supervisor.cardActions.act(id, "merge-pr");
@@ -130,7 +130,7 @@ describe("CrewSupervisor", () => {
       requiredActions: [],
       taskId: "merge",
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "merge-pr", label: "Put it in", default: true, effect: SETTLE_MERGE }],
     });
     supervisor.cardActions.act(again, "merge-pr");
@@ -500,7 +500,9 @@ describe("CrewSupervisor", () => {
     expect(tasks.get(taskId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
     expect(crewmate.steer).not.toHaveBeenCalled();
     expect(crewmate.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
-    expect(ops.some((line) => line.includes("the user chose"))).toBe(false);
+    expect(ops.filter((line) => line.includes("the user chose"))).toEqual([
+      expect.stringMatching(/^\[fm-op\] the user chose discard for task .*Discarded\.$/),
+    ]);
   });
 
   it("closing a settle card reaches its crewmate, lands nothing, and wakes no Firstmate", async () => {
@@ -980,7 +982,7 @@ describe("decision actions", () => {
     await tick();
     const first = syncCardId(
       specs[0]?.onCard?.({
-        title: "Delivered means the crewmate stopped",
+        title: "Delivered means the helper stopped",
         body: "<p>closeRecord sets it.</p>",
         actions: [],
       }),
@@ -988,7 +990,7 @@ describe("decision actions", () => {
     const second = syncCardId(
       specs[0]?.onCard?.({
         title: "What delivered means",
-        body: "<p>closeRecord sets it when the crewmate stops.</p>",
+        body: "<p>closeRecord sets it when the helper stops.</p>",
         actions: [],
       }),
     );
@@ -1004,7 +1006,7 @@ describe("decision actions", () => {
     expect(cardStore.chosenAction(second ?? "")).toBe("duplicate");
     expect(events).toContainEqual({
       type: "firstmate_note",
-      text: 'Closed "What delivered means" as a duplicate of "Delivered means the crewmate stopped".',
+      text: 'Closed "What delivered means" as a duplicate of "Delivered means the helper stopped".',
     });
     const eventsBefore = events.length;
     expect(

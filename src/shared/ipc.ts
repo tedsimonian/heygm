@@ -40,6 +40,7 @@ import { dictationSettingsSchema } from "./dictation";
 import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
 import { forgesViewSchema } from "./forges";
+import { gameDiarySchema } from "./game/diary";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
 import {
@@ -378,6 +379,8 @@ export const pushContract = {
   "inf:cards:draft": { payload: cardDraftSchema, surface: "core" },
   // The playtester's whole view: a game waiting for a yes, one being played, or an engine found.
   "inf:playtest:changed": { payload: playtestViewSchema, surface: "core" },
+  // A picture of a game being built was taken, or its job closed: every diary, without the pictures.
+  "inf:game:diaries-changed": { payload: z.array(gameDiarySchema), surface: "core" },
   // The captain clicked a card's notification: the window takes which card
   // (`inf:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
   "inf:cards:notified": { payload: z.object({}), surface: "host" },

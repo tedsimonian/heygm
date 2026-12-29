@@ -687,10 +687,6 @@
   transform: rotate(180deg);
 }
 
-/* The menu floats over the readouts and the line, so it keeps the theme's
-   opaque fill on the see-through window too, where Settings redefines
-   --bg-2 at 55% and keeps the solid value as --settings-solid-bg-2
-   (settingsScreen.css). */
 .fm-usage-cost-menu {
   position: absolute;
   top: calc(100% + 4px);
@@ -698,7 +694,7 @@
   min-width: 240px;
   margin: 0;
   padding: var(--space-2);
-  background: var(--settings-solid-bg-2, var(--bg-2));
+  background: var(--bg-2);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-2);

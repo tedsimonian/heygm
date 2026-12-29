@@ -33,12 +33,14 @@ import { type CrewRouting, crewRoster } from "./crewRoster";
 import { launchApp } from "./launch";
 import { expectClearOf, type Point, slidePointer } from "./layout";
 import {
+  closeAdvanced,
   expandDock,
   expectRecordBody,
   hideRecord,
   nowFrame,
   nowRow,
   openGroup,
+  openRecordDetails,
   POINT_SUMMARY,
   recordCard,
   recordTab,
@@ -99,7 +101,7 @@ function readoutOf(reasoning: Reasoning | undefined): {
   reasoning: string;
   reason: string | null;
 } {
-  if (!reasoning) throw new Error("The fixture recorded no reasoning for this crewmate");
+  if (!reasoning) throw new Error("The fixture recorded no reasoning for this helper");
   return {
     tier: ROUTING.served,
     reasoning: reasoningWord(reasoning),
@@ -258,7 +260,15 @@ test("pointing at a crewmate opens its summary, Escape closes it and clicking op
       // model, which is the record's alone (INF-1714). The fixture's routing
       // row saved no comparison, so it draws the steps and no other models.
       // The checks' running time counts on, so it is read below.
-      const shared = shown.filter(([id]) => id !== "project" && id !== "checks");
+      const shared = shown.filter(
+        ([id]) => !["project", "checks", "status", "task", "plan"].includes(id),
+      );
+      // Its newest word stands on the job's page and the rest in Advanced information.
+      const facts = await openRecordDetails(page);
+      const recordFacts = async () => [
+        ...(await shownTaskFacts(recordCard(page))),
+        ...(await shownTaskFacts(facts)),
+      ];
       const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
       const reason = detail.modelReason ? modelReasonLine(detail.modelReason) : null;
       if (!reason) throw new Error("The fixture's routing decision has no wording");
@@ -266,11 +276,16 @@ test("pointing at a crewmate opens its summary, Escape closes it and clicking op
       await expect
         .poll(async () =>
           Object.fromEntries(
-            (await shownTaskFacts(recordCard(page))).filter(([id]) => id !== "checks"),
+            (await recordFacts())
+              .filter(([id]) => !["checks", "status", "task"].includes(id))
+              // The job's page says the word without its age, which its step's story keeps.
+              .map(([id, text]) => [id, id === "now" ? text.replace(/ @$/, "") : text]),
           ),
         )
         .toEqual({
-          ...Object.fromEntries(shared),
+          ...Object.fromEntries(
+            shared.map(([id, text]) => [id, id === "now" ? text.replace(/ @.*$/, "") : text]),
+          ),
           reasoning: readout.reasoning,
           ...(readout.reason ? { reason: readout.reason } : {}),
           // INF-11730: the record draws the steps that chose the model, its
@@ -281,17 +296,19 @@ test("pointing at a crewmate opens its summary, Escape closes it and clicking op
             ),
           ),
         });
-      await expect(
-        taskFact(recordCard(page), "why").locator("[data-task-why-steps]"),
-      ).toHaveAttribute("aria-label", `${reason}.`);
+      await expect(taskFact(facts, "why").locator("[data-task-why-steps]")).toHaveAttribute(
+        "aria-label",
+        `${reason}.`,
+      );
       // The same checks by the same start, counted to the record's own minute:
       // never less than the summary said, never more than the clock says.
-      const { checks } = Object.fromEntries(await shownTaskFacts(recordCard(page)));
+      const { checks } = Object.fromEntries(await recordFacts());
       const counted = runningWords(span, CHANGE.startedAgo, Date.now());
       expect(counted.slice(counted.indexOf(summaryChecks))).toContain(checks);
-      await expect(recordCard(page).locator("[data-task-plan-list] [data-plan-label]")).toHaveText(
-        PLAN.map((item) => item.label),
-      );
+      for (const [at, item] of PLAN.entries())
+        await expect(recordCard(page).locator("[data-quest-step]").nth(at)).toContainText(
+          item.label,
+        );
       // The record's Activity is a tab of its own (INF-2261).
       await expect(recordTab(page, "activity")).toBeVisible();
       await page.screenshot({ path: test.info().outputPath("crew-hover/record-facts.png") });
@@ -478,6 +495,7 @@ test("resting on a backlog, an idle or a done Tasks row opens the same summary b
       await clickInBody(row);
       await expect(recordCard(page)).toHaveAttribute("data-task-record", idle.id);
       await expect(rowSummary(page)).toHaveCount(0);
+      await closeAdvanced(page);
       await restOnRow(page, done.key);
       await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, done.id);
       await expect(rowSummary(page).locator("[data-crew-summary]")).toBeInViewport();
@@ -635,7 +653,7 @@ test("a pointer that leaves a crewmate as its summary's beat comes due opens no 
       }) as typeof window.clearTimeout;
       // The window lets the crewmate go: every beat still held comes due now.
       const formation = document.querySelector("[data-crew-formation]");
-      if (!formation) throw new Error("The crew formation is not drawn");
+      if (!formation) throw new Error("The helpers formation is not drawn");
       new MutationObserver(() => {
         if (!state.armed || state.letGo || formation.hasAttribute("data-crew-inspecting")) return;
         state.letGo = true;

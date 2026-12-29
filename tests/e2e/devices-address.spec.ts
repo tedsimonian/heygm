@@ -22,10 +22,11 @@ import {
   standInRecord,
 } from "../helpers/standInFirstmate";
 import { waitForFirstmateIdle } from "./crew";
-import { addByAddress, ask, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import { addByAddress, addDevice, ask, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { launchApp } from "./launch";
 import { feedLine, feedLineOf } from "./rails";
 import { savedText } from "./savedText";
+import { settingsTab } from "./settingsPlaces";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -81,10 +82,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     await expect(add).toBeVisible();
     await waitForFirstmateIdle(page);
     await add.click();
-    await expect(page.getByRole("tab", { name: "Devices", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(page, "devices")).toHaveAttribute("aria-selected", "true");
     const check = page.locator("[data-device-confirm-question]");
     await expect(check).toBeVisible();
     await expectOnlyCheckWords(check, sshd.address);
@@ -103,7 +101,7 @@ test("the captain asks Firstmate to add a Mac at its address: Devices reaches it
     expect(readFileSync(record, "utf8")).toContain(STAND_IN_RECORD.link);
 
     // + A computer’s address form: an address nothing answers at says so, here and in the feed.
-    await page.locator('[data-device-add="mac"]').click();
+    await addDevice(page, "mac");
     await page.getByLabel(`The other ${COMPUTER.one}'s address`).fill("sam@no-such-mac.invalid");
     await page.getByRole("button", { name: "Add it", exact: true }).click();
     const refusedAddress = "sam@no-such-mac.invalid";
@@ -224,7 +222,7 @@ test("a Mac whose user runs another Firstmate's work: Add it asks once, Cancel c
     const question = page.locator(`[data-device-leave-question="${sshd.address}"]`);
     const [found] = remoteLoginWords.leaveQuestion({ address: sshd.address, name: "Mac mini" });
     const addByAddress = async () => {
-      await page.locator('[data-device-add="mac"]').click();
+      await addDevice(page, "mac");
       await page.getByLabel(`The other ${COMPUTER.one}'s address`).fill(sshd.address);
       await page.keyboard.press("Enter");
     };
@@ -306,7 +304,7 @@ test("the first reach shows the check line and sends nothing until this is the M
   try {
     const { page } = app;
     await openDevices(page);
-    await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+    await addDevice(page, "mac", { keys: true });
     const question = page.locator("[data-device-address-question]");
     await typeInto(question.getByLabel(`The other ${COMPUTER.one}'s address`), sshd.address);
     await page.keyboard.press("Enter");
@@ -447,7 +445,7 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
     const { page } = app;
     const user = userInfo().username;
     await openDevices(page);
-    await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+    await addDevice(page, "mac", { keys: true });
     const question = page.locator("[data-device-address-question]");
     const field = question.getByLabel(`The other ${COMPUTER.one}'s address`);
     const nearby = question.locator("[data-device-nearby-mac]");
@@ -497,7 +495,7 @@ test("+ A computer’s address form lists Macs nearby but this one, and adds one
     await expect(page.locator("[data-device-adding]")).toHaveCount(0);
     await expect(question).toHaveCount(0);
 
-    await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+    await addDevice(page, "mac", { keys: true });
     await expect(nearby.locator("[data-device-nearby-on-list]")).toHaveText(nearbyMacsWords.onList);
     await pressKey(question.getByRole("button", { name: "Cancel", exact: true }), "Enter");
     const runs = readFileSync(join(dirname(dnsSd), "pids"), "utf8")
@@ -519,7 +517,7 @@ test("+ A computer’s address form says when macOS has not allowed the local ne
   try {
     const { page } = app;
     await openDevices(page);
-    await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+    await addDevice(page, "mac", { keys: true });
     const question = page.locator("[data-device-address-question]");
     const [notAllowed, allowIt] = nearbyMacsWords.notAllowed;
     await expect(question.locator("[data-device-nearby-not-allowed]")).toContainText(notAllowed);
@@ -563,7 +561,7 @@ test("a Mac that did not let your SSH key in asks for that user's password once,
   try {
     const { page } = app;
     await openDevices(page);
-    await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+    await addDevice(page, "mac", { keys: true });
     await typeInto(
       page
         .locator("[data-device-address-question]")

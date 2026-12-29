@@ -43,7 +43,7 @@ describe("device pairing", () => {
   it("finds whether a computer listed before that runs on this Mac from where it dials now", () => {
     const { dir } = pairingAt();
     const [builder, mini, tunneled] = ["builder", "mini", "tunneled"].map((name) =>
-      createKeyIdentity(`Firstmate ${name}`),
+      createKeyIdentity(`GM ${name}`),
     );
     const entry = (id: string, key: KeyIdentity | undefined) => ({
       id,
@@ -96,7 +96,7 @@ describe("device pairing", () => {
     pairing.admit(shown(builder ?? null, "127.0.0.1"));
     expect(pairing.onThisMac("builder")).toBe(true);
     // Where a device joined from, once the list keeps it, is what counts.
-    const studio = createKeyIdentity("Firstmate studio");
+    const studio = createKeyIdentity("GM studio");
     const joined = claimWith(
       pairing,
       pairing.invite({ kind: "work" }).link,

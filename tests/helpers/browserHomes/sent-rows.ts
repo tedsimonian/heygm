@@ -77,7 +77,7 @@ export default function seed(userDataDir: string, home: SentRowsHome): void {
       attachments: kept,
       at: start + 60_000,
     });
-    if (line.id !== 1) throw new Error(`The captain's line was kept as ${line.id}`);
+    if (line.id !== 1) throw new Error(`The user's line was kept as ${line.id}`);
     const gone = kept[1];
     if (gone) rmSync(attachmentPath(gone));
     const files: MessageFile[] = [];

@@ -166,6 +166,32 @@ export function gameToolOf(server: McpServerFacts | undefined): GameTool | undef
   );
 }
 
+/** The tools that make art and sound, which Settings lists apart from what else is connected. */
+const ART_TOOL_IDS: ReadonlySet<string> = new Set([
+  "blender",
+  "pixellab",
+  "tripo",
+  "elevenlabs",
+  "meshy",
+]);
+
+/** Whether a connection's row, by what it runs or the host it reaches, is one of the art and sound tools. */
+export function isArtConnection(row: {
+  runs?: string | undefined;
+  runsAt?: { kind: "program" } | { kind: "address"; host: string } | undefined;
+}): boolean {
+  const tool = gameToolOf(
+    row.runsAt?.kind === "address"
+      ? { url: `https://${row.runsAt.host}` }
+      : { command: (row.runs ?? "").split(/[\s"']+/).filter(Boolean) },
+  );
+  return tool !== undefined && isArtTool(tool);
+}
+
+export function isArtTool(tool: Pick<GameTool, "id">): boolean {
+  return ART_TOOL_IDS.has(tool.id);
+}
+
 /** Whether a call of this tool may cost the person money. */
 export function isPaidTool(tool: GameTool | undefined, name: string): boolean {
   return tool?.paid !== undefined && !named(tool.paid.free, name);

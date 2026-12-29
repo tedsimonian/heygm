@@ -27,7 +27,7 @@ const FROM: KnowledgeDirectionHeard["from"][] = [
 /** Pieces real directions are made of, with the ones a table's syntax could take for its own. */
 const PIECES = [
   "In Harbor, squash-merge every pull request.",
-  'The captain\'s words: "never retry one".',
+  'The user\'s words: "never retry one".',
   "1. A fix for a broken main; 2. Tests added, never skipped.",
   "app-store/manifests/<version>.json",
   "a, b, c",

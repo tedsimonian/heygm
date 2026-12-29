@@ -192,7 +192,7 @@ describe("a started task's move", () => {
       id: MINI,
       name: "Studio Mac mini",
       unavailable:
-        "Studio Mac mini takes no new work: its Can take work is off in Settings → Devices. Only the captain turns it on there.",
+        "Studio Mac mini takes no new work: its Can take work is off in Settings → Devices. Only the user turns it on there.",
     });
   });
 
@@ -254,7 +254,7 @@ describe("a started task's move", () => {
     const h = await withComputers();
     const waiting = started(h, "waiting");
     h.tasks.placement.setComputerMove("waiting", move({ phase: "waiting" }), {
-      text: "the captain asked to move it",
+      text: "the user asked to move it",
       actor: "captain",
     });
     const finishing = started(h, "finishing");
@@ -378,7 +378,7 @@ describe("a started task's move", () => {
     });
     expect(h.tasks.placement.giveStayBack("t1", "move")).toBe(true);
     h.tasks.placement.setComputerMove("t1", move({ phase: "waiting" }), {
-      text: "the first mate asked to move it",
+      text: "the GM asked to move it",
       actor: "firstmate",
     });
     expect(await h.supervisor.moves.cancelComputerMove("t1", "firstmate")).toEqual({
@@ -431,7 +431,7 @@ describe("a started task's move", () => {
     const cancel = { taskId: "t1", computer: null };
     expect(await moveTaskAsked(h.supervisor, h.tasks, cancel)).toEqual({
       ok: false,
-      text: `Not cancelled: the captain chose it on card ${cardId}; pass why, which the app writes in that card's thread as your line.`,
+      text: `Not cancelled: the user chose it on card ${cardId}; pass why, which the app writes in that card's thread as your line.`,
     });
     expect(h.tasks.get("t1")?.shape?.computer_move).toMatchObject({ card: cardId });
     const why =
@@ -457,10 +457,10 @@ describe("a started task's move", () => {
     const titles = [
       "Repo rule: score voice card lookups on a real-sized stack",
       "App change: Go to a card finds a card from looser words",
-      "App change: the first mate brings up any card you ask for",
+      "App change: the GM brings up any card you ask for",
       "App change: commit as the signed-in account's private address",
       "Let Android journeys run through an adb drop",
-      "App change: show a crewmate at work on a card with no thread",
+      "App change: show a helper at work on a card with no thread",
     ];
     const records = titles.map((title, at) => {
       const id = `t${at + 1}`;
@@ -967,7 +967,7 @@ describe("CrewSupervisor", () => {
       model: "openai-codex/gpt-6.1-sol",
     });
     expect(asked.ok).toBe(true);
-    expect(asked.text).toContain("once its crewmate's turn ends");
+    expect(asked.text).toContain("once its helper's turn ends");
     expect(specs).toHaveLength(1);
     expect(crewmate.aborts).toEqual([]);
     crewmate.finishPrompt();
@@ -1064,7 +1064,7 @@ describe("a task this computer's work service handed over", () => {
     await h.supervisor.steer.steerCrewmate("t1", "Check the header too.");
     await vi.waitFor(() => expect(reopened.promptCalls).toHaveLength(1));
     expect(reopened.promptCalls[0]).toContain(
-      "your first mate moved to this computer, the computer your task already ran on",
+      "your GM moved to this computer, the computer your task already ran on",
     );
     expect(notices()).toEqual([]);
   });

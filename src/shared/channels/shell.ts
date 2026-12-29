@@ -345,7 +345,7 @@ export const shellChannels = {
     response: okSchema,
   },
   // The window's own buttons where the app draws them (design skill readme,
-  // "Linux desktop conventions"): minimize, maximize or restore - one button
+  // "One window on every desktop"): minimize, maximize or restore - one button
   // that toggles - and close. Answers the asking window's state after it.
   "inf:window:control": {
     effect: "change",

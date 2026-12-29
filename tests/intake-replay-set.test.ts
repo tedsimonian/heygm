@@ -491,7 +491,7 @@ describe("outside intake replay seats' tools", () => {
     const host = await seat(caseById("inc-04-send-after-reproduce"), "intake-replay-scripts-");
     try {
       const folder = projectFolder(host);
-      const draft = `${CREW}\n\nThank you, @reporter-73, for this report. The maintainer's crew read it and will reply when it knows more.\n`;
+      const draft = `${CREW}\n\nThank you, @reporter-73, for this report. The maintainer's helpers read it and will reply when it knows more.\n`;
       const answer = printed(
         await call(host, "intake_script", {
           script: "draft-check.mjs",

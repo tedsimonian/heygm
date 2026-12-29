@@ -51,7 +51,7 @@ export const spentStartLines = {
       choice: spentStartChoiceSchema,
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: `Answer the app's own spent-start card (a spent allowance stopped starts on one computer at one level) from the captain's words, in place of their click: computer and level as current lists them, and choice a model key from its models to run that work on until the reset, or "${SPENT_START_WAIT}" to keep it stopped until the allowance resets, when the app tells you to start it. The app runs the card's answer and takes the card down; close_card never ends it.`,
+    line: `Answer the app's own spent-start card (a spent allowance stopped starts on one computer at one level) from the user's words, in place of their click: computer and level as current lists them, and choice a model key from its models to run that work on until the reset, or "${SPENT_START_WAIT}" to keep it stopped until the allowance resets, when the app tells you to start it. The app runs the card's answer and takes the card down; close_card never ends it.`,
     toRequest: (v) => [v.computer, v.level, v.choice],
     readValue: (current) => ({ cards: current as SpentStartView[] }),
     // The feed names the computer and the model as the card did, which the read after no longer shows.

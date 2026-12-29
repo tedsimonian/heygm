@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Ten komputer nie może nim sterować",
   "refuseFirstMateShownNow": "Jest teraz pokazany",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "HeyGM nie może potwierdzić, jak zainstalowano tę kopię",
+  "refuseNoAdvancedInformation": "Ta karta nie ma dodatkowych informacji",
   "refuseNoCallIsOn": "Nie trwa żadne połączenie",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

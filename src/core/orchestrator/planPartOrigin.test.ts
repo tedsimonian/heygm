@@ -16,7 +16,7 @@ fakeCrewTimersEachTest();
 const SECOND_PLAN = {
   id: "second-plan",
   title: "Plan the trim to 45,000 tokens",
-  goal: "Plan a second pass that trims the crew's instructions to 45,000 tokens.",
+  goal: "Plan a second pass that trims the helpers' instructions to 45,000 tokens.",
   kind: "plan",
   needs: [],
 };
@@ -68,7 +68,7 @@ describe("an approved plan's parts and the click that approved them", () => {
     const brief = h.crewmate.promptCalls.find((call) => call.includes(SECOND_PLAN.goal)) ?? "";
     const section = brief.slice(brief.indexOf("This work is built on"));
     expect(section).toContain(`This work is built on ${h.tasks.get(h.taskId)?.key}`);
-    expect(section).toContain('The captain closed it by choosing "Approve and build".');
+    expect(section).toContain('The user closed it by choosing "Approve and build".');
     expect(section).toContain("To 45,000 tokens");
     expect(section).toContain(WRITTEN);
   });

@@ -15,6 +15,7 @@ import { FIX_KIND_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { openAdvancedTab, openCardRest } from "./rails";
 import {
   FORMAL_ASKED_MARKER,
   FORMAL_ASKED_TITLE,
@@ -139,7 +140,7 @@ test("a merge card names the rule formal verification checked, or why there was 
       await input.press("Enter");
       const card = shownCard(page, FORMAL_RULE_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
-      const frame = cardBody(page, FORMAL_RULE_TITLE);
+      const frame = await openCardRest(page);
       const block = frame.locator("[data-formal-verification]");
       await expect(block).toContainText("Formal verification");
       await expect(block).toContainText(APPROVED.count);
@@ -166,7 +167,8 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(row).toContainText(APPROVED.seed);
       await pressKey(summary, "Enter");
       await expect(row).not.toHaveAttribute("open", "");
-      const foot = factsStrip(frame);
+      await openAdvancedTab(page, "ai");
+      const foot = factsStrip(cardBody(page, FORMAL_RULE_TITLE));
       await expect(foot.cell("section")).toContainText("Formal verification");
       await expect(foot.section).toHaveText("1 rule");
       await stageAtRest(page);
@@ -191,15 +193,16 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(() => showCard(page, FORMAL_NO_RULE_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FORMAL_NO_RULE_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
-      const how = cardBody(page, FORMAL_NO_RULE_TITLE).locator("details", {
+      const how = (await openCardRest(page)).locator("details", {
         hasText: "How it was checked",
       });
       await clickInBody(how.locator("summary"));
       await expect(how).toHaveAttribute("open", "");
       await expect(how).toContainText(`${APPROVED.noRule} ${FORMAL_NO_RULE_REASON}`);
-      const frame = cardBody(page, FORMAL_NO_RULE_TITLE);
+      const frame = await openCardRest(page);
       await expect(frame.locator("[data-formal-verification]")).toHaveCount(0);
-      await expect(factsStrip(frame).cell("section")).toHaveCount(0);
+      await openAdvancedTab(page, "ai");
+      await expect(factsStrip(cardBody(page, FORMAL_NO_RULE_TITLE)).cell("section")).toHaveCount(0);
       await stageAtRest(page);
       await regionShot(card, test.info().outputPath("formal-no-rule-card.png"));
     });
@@ -211,7 +214,7 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(() => showCard(page, FORMAL_ASKED_TITLE)).toPass({ timeout: 60_000 });
       await expect(shownCard(page, FORMAL_ASKED_TITLE)).toBeVisible({ timeout: 60_000 });
       // The scripted crewmate shows this second story only after the refusal of its first.
-      await expect(cardBody(page, FORMAL_ASKED_TITLE).locator("body")).toContainText(
+      await expect((await openCardRest(page)).locator("body")).toContainText(
         `${APPROVED.noRule} ${FORMAL_NO_RULE_REASON}`,
       );
     });
@@ -227,7 +230,7 @@ test("a merge card names the rule formal verification checked, or why there was 
         await window.heygm.settings.setAppearance({ ...appearance, language: "de" });
       });
       await expect(page.locator("html")).toHaveAttribute("lang", "de");
-      const frame = cardBodyIn(page, FORMAL_WORDED_TITLE, "de");
+      const frame = await openCardRest(page);
       const block = frame.locator("[data-formal-verification]");
       await expect(block).toContainText("Formal verification");
       // A rule in the earlier data shape draws in the same rows.
@@ -237,7 +240,8 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(block.locator("[data-formal-gap]")).toHaveText(
         `Not checked${FORMAL_RULE_EARLIER.unchecked}`,
       );
-      const foot = factsStrip(frame);
+      await openAdvancedTab(page, "ai");
+      const foot = factsStrip(cardBodyIn(page, FORMAL_WORDED_TITLE, "de"));
       await expect(foot.cell("section")).toContainText("Formale Verifikation");
       await expect(foot.section).toHaveText("1 Regel");
       await page.evaluate(async () => {
@@ -255,13 +259,14 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(() => showCard(page, FORMAL_COPY_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FORMAL_COPY_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
-      const frame = cardBody(page, FORMAL_COPY_TITLE);
+      const frame = await openCardRest(page);
       await expect(frame.locator("[data-formal-verification]")).toHaveCount(0);
       await expect(frame.locator("[data-my-checks] h4")).toHaveText(MY_HEADING);
       await expect(frame.locator("[data-my-rule]")).toHaveText(
         `${FORMAL_RULE.rule} (${APPROVED.strength})`,
       );
-      const foot = factsStrip(frame);
+      await openAdvancedTab(page, "ai");
+      const foot = factsStrip(cardBody(page, FORMAL_COPY_TITLE));
       await expect(foot.section).toHaveText("1 rule");
       await stageAtRest(page);
       await regionShot(card, test.info().outputPath("formal-copy-card.png"));
@@ -283,7 +288,7 @@ test("a merge card names the rule formal verification checked, or why there was 
       await expect(() => showCard(page, FREE_SECTION_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FREE_SECTION_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
-      const frame = cardBody(page, FREE_SECTION_TITLE);
+      const frame = await openCardRest(page);
       // It sits under Checked, after the checked facts the app draws.
       const checked = frame.getByRole("heading", { name: TIERED_STORY_HEADINGS[3], exact: true });
       await expect(checked).toBeVisible();
@@ -300,7 +305,8 @@ test("a merge card names the rule formal verification checked, or why there was 
       ]);
       expect(titleTop).toBeGreaterThan(headingTop);
       expect(ownTop).toBeGreaterThan(titleTop);
-      await expect(factsStrip(frame).cell("section")).toHaveCount(0);
+      await openAdvancedTab(page, "ai");
+      await expect(factsStrip(cardBody(page, FREE_SECTION_TITLE)).cell("section")).toHaveCount(0);
       await stageAtRest(page);
       await regionShot(card, test.info().outputPath("free-section-card.png"));
     });

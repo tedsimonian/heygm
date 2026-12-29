@@ -40,13 +40,13 @@ export function checkStepsNow(
     // i18n-exempt: a refusal served to the card's author, never shown to a person
     if (step.when)
       refuse(
-        `step ${step.id} carries now and a when, which only a step kept for the plan's approval takes, since only start_plan reads the captain's answers.`,
+        `step ${step.id} carries now and a when, which only a step kept for the plan's approval takes, since only start_plan reads the user's answers.`,
       );
     const part = parts.find((one) => step.prerequisites.includes(one.id));
     // i18n-exempt: a refusal served to the card's author, never shown to a person
     if (part)
       refuse(
-        `step ${step.id} carries now but waits on part ${part.id}, which is filed only once the captain approves the plan. Leave now out, or name only existing tasks in its prerequisites.`,
+        `step ${step.id} carries now but waits on part ${part.id}, which is filed only once the user approves the plan. Leave now out, or name only existing tasks in its prerequisites.`,
       );
   }
 }
@@ -79,11 +79,11 @@ export function stepsAnswerWords(
     if (one.closed)
       // i18n-exempt: served only to the crewmate that declared the steps
       return [
-        ` Step ${step.id} was filed before as ${one.key}, which has closed, so nothing filed it again and the card says it is closed. To ask the captain for it again, give the step a new id.`,
+        ` Step ${step.id} was filed before as ${one.key}, which has closed, so nothing filed it again and the card says it is closed. To ask the user for it again, give the step a new id.`,
       ];
     // i18n-exempt: served only to the crewmate that declared the steps
     return [
-      ` Step ${step.id} is filed now as ${one.key}, on a card of its own that ${one.shown ? "is up now" : "goes up once the work it waits on is done"}, with its command or instructions and where to do it. Its outcome reaches the first mate; to wait for it, report with waits_on naming ${one.key}.`,
+      ` Step ${step.id} is filed now as ${one.key}, on a card of its own that ${one.shown ? "is up now" : "goes up once the work it waits on is done"}, with its command or instructions and where to do it. Its outcome reaches the GM; to wait for it, report with waits_on naming ${one.key}.`,
     ];
   });
   const left = steps.filter((step) => !byStep.has(step.id)).map((step) => step.id);
@@ -93,7 +93,7 @@ export function stepsAnswerWords(
   const leftWords = !left.length
     ? ""
     : answer
-      ? ` ${named} ${left.length === 1 ? "waits" : "wait"} for the captain's approval of this plan and ${left.length === 1 ? "is" : "are"} not runnable yet: the card lists ${left.length === 1 ? "it" : "them"} under its body, and each gets a card of its own only once the first mate starts the approved plan. A step the captain needs before then, such as an administrator command, takes now: true.`
-      : ` ${named} ${left.length === 1 ? "is" : "are"} drawn on this card only: no merge or approval on it files ${left.length === 1 ? "it" : "them"}. A step the captain needs takes now: true, which files it with a card of its own.`;
+      ? ` ${named} ${left.length === 1 ? "waits" : "wait"} for the user's approval of this plan and ${left.length === 1 ? "is" : "are"} not runnable yet: the card lists ${left.length === 1 ? "it" : "them"} under its body, and each gets a card of its own only once the GM starts the approved plan. A step the user needs before then, such as an administrator command, takes now: true.`
+      : ` ${named} ${left.length === 1 ? "is" : "are"} drawn on this card only: no merge or approval on it files ${left.length === 1 ? "it" : "them"}. A step the user needs takes now: true, which files it with a card of its own.`;
   return `${nowWords.join("")}${leftWords}`;
 }

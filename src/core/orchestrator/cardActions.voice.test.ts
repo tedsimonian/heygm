@@ -54,8 +54,7 @@ fakeCrewTimersEachTest();
 
 type Supervisor = ReturnType<typeof setup>["supervisor"];
 
-const CLICK_ONLY =
-  "This choice stays the captain's own click on the screen, even after a spoken yes.";
+const CLICK_ONLY = "This choice stays the user's own click on the screen, even after a spoken yes.";
 
 /** What `voiceCardActs` press() sends for the card in front, at the version it read. */
 function voiceSubmission(card: Card | undefined) {
@@ -211,7 +210,7 @@ function integrationAsk(id: string): IntegrationAsk {
     place: "GitHub",
     action: "write",
     label: "Change something on GitHub",
-    description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+    description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
     effect: "changes",
     reason: `Open ${id} for the proof the task asks for.`,
     signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -252,7 +251,7 @@ async function integrationCard() {
   h.supervisor.cards.put(
     integrationApprovalCard(ask, { id: taskId, title: "Open the proof pull request" }),
   );
-  await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+  await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
   const ran = () => send.mock.calls.map(([, taken, choice]) => `${taken.ask?.id ?? "-"} ${choice}`);
   return { ...h, taskId, cardId: "integration-ask-pr-a", send, ran };
 }
@@ -300,12 +299,12 @@ async function requestedCheck(h: Awaited<ReturnType<typeof startedTask>>, reques
   const head = "a".repeat(40);
   vi.mocked(h.workspace.branchHead).mockResolvedValue(head);
   const report = h.specs[0]?.onReport;
-  if (!report) throw new Error("the crewmate's report is not bound");
+  if (!report) throw new Error("the helper's report is not bound");
   await report("Planned before the checks.", undefined, {
     validation: {
       kind: "plan",
       previousRevision: 0,
-      reason: "The sign-in checks run against the captain's own account.",
+      reason: "The sign-in checks run against the user's own account.",
       scenarios: [OWN_ACCOUNT],
     },
   });

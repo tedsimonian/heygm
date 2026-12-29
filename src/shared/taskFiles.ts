@@ -35,6 +35,8 @@ export const taskCardPictureSchema = z.strictObject({
   height: z.number().int().positive(),
   /** Verified content identity; absent on a picture kept before pictures carried one. */
   sha256: sha256.optional(),
+  /** The first of a pair that shows a change (docs/card-authoring.md): how it looked before. */
+  before: z.literal(true).optional(),
   /** The recording this picture is the poster of. */
   demo: taskCardDemoSchema.optional(),
 });

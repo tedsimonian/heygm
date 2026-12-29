@@ -8,6 +8,7 @@ import { heroShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -59,7 +60,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
       );
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const line = projectLine(page, "repo-meterlab").getByRole("button");
     await expect(line).toBeVisible();
     await pressKey(line, "Enter");

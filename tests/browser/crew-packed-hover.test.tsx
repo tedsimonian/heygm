@@ -83,7 +83,7 @@ async function coveredCrewmate() {
       ?.dataset.crewModelName;
     if (id && owner && owner !== id) return { id, x, y };
   }
-  throw new Error("no painted crewmate's centre is under a neighbour's target");
+  throw new Error("no painted helper's centre is under a neighbour's target");
 }
 
 test("pressing a covered crewmate in the packed case focuses and opens the painted task", async () => {

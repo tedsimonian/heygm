@@ -48,7 +48,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(unchanged.text).not.toContain("captain-secret");
   });
 
-  const CAPTAIN_HAS_IT = "The captain has control of this task's browser";
+  const CAPTAIN_HAS_IT = "The user has control of this task's browser";
 
   it("lets the crewmate's running command finish, refuses the rest, then hands the page over", async () => {
     const { browsers, browser, page, notes } = await opened();
@@ -118,7 +118,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(browsers.isOpen("t1")).toBe(true);
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });
     const look = (await browser.inspect({})).text;
-    expect(look).toContain("The captain returned control of this browser");
+    expect(look).toContain("The user returned control of this browser");
     for (const kept of [
       "bank.example",
       "bank-intranet",
@@ -156,7 +156,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });
     const look = (await browser.inspect({})).text;
     expect(look).toContain(
-      `The captain returned control of this browser: this is a fresh look at the page as it is now, and refs from before are gone.\nThis page is the browser's own refusal of localhost:1455, another server on ${HERE.this} that this task has not opened`,
+      `The user returned control of this browser: this is a fresh look at the page as it is now, and refs from before are gone.\nThis page is the browser's own refusal of localhost:1455, another server on ${HERE.this} that this task has not opened`,
     );
     expect(look).toContain("heygm-browser-axi open http://localhost:1455/");
     // Its host and port alone: the rest of the address may carry the sign-in's code.
@@ -310,9 +310,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     });
     // Its first look says the captain opened the site over http, not that nothing loaded from it.
     const look = (await browser.inspect({})).text;
-    expect(look).toContain(
-      "The captain opened neverssl.com over plain http while holding this page",
-    );
+    expect(look).toContain("The user opened neverssl.com over plain http while holding this page");
     expect(look).not.toContain("so nothing from it loaded");
   });
 
@@ -482,7 +480,7 @@ describe('a page from the project (docs/task-browser.md, "A page from the projec
     );
     expect(page.opened.allow({ url: "http://127.0.0.1:5173/", topLevel: false })).toBe(false);
     expect((await browsers.forTask("t1").inspect({})).text).toContain(
-      "The captain has control of this task's browser",
+      "The user has control of this task's browser",
     );
     browsers.closeTask("t1");
     expect(browsers.isOpen("t1")).toBe(true);
@@ -619,14 +617,14 @@ describe('a crewmate asks the captain for help (docs/task-browser.md, "Asking fo
     expect(notes).toContain("t1: asked you to take over its browser at localhost:5173");
     expect(browsers.withCaptain("t1")).toBe(true);
     expect((await browser.inspect({})).text).toContain(
-      "You asked the captain to take over this task's browser, so it is paused",
+      "You asked the user to take over this task's browser, so it is paused",
     );
     fire(TASK_BROWSER_IDLE_MS);
     expect(browsers.isOpen("t1")).toBe(true);
     expect(await browsers.takeControl("t1")).toEqual({ ok: true });
     expect(await browsers.requestHelp("t1", request)).toEqual({
       ok: false,
-      text: "the captain already has control of this task's browser.",
+      text: "the user already has control of this task's browser.",
     });
     expect(browsers.fact("t1")).toMatchObject({
       control: "captain",
@@ -679,7 +677,7 @@ describe('the crewmate takes back its request (docs/task-browser.md, "Asking for
     );
     await browser.navigate({ url: "http://localhost:5173/" });
     expect((await browser.close({ withdraw: true })).text).toBe(
-      "No request for the captain's help waits on this browser: it is yours to use as it is.",
+      "No request for the user's help waits on this browser: it is yours to use as it is.",
     );
     await browsers.requestHelp("t1", request);
     expect((await browser.inspect({})).text).toContain("withdraw");
@@ -704,7 +702,7 @@ describe('the crewmate takes back its request (docs/task-browser.md, "Asking for
     await browsers.requestHelp("t1", request);
     expect(await browsers.takeControl("t1")).toEqual({ ok: true });
     expect((await browser.close({ withdraw: true })).text).toContain(
-      "The captain has control of this task's browser",
+      "The user has control of this task's browser",
     );
     expect(browsers.fact("t1")).toMatchObject({ control: "captain" });
     expect(pages[0]?.closed).toBe(false);

@@ -49,7 +49,7 @@ function bodyLines(lineHeight: number): number {
 function footer() {
   const comment = part("[data-card-comment-row]") as HTMLElement;
   const actions = part("[data-card-actions]") as HTMLElement;
-  const buttons = [...actions.querySelectorAll("button")];
+  const buttons = [...actions.querySelectorAll("button:not([data-advanced-button])")];
   const tops = new Set(buttons.map((b) => Math.round(box(b).top)));
   const field = comment.querySelector("[data-card-reply]") as HTMLElement;
   const style = getComputedStyle(actions);

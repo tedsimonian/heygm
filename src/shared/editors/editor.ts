@@ -38,18 +38,18 @@ export const editorIdSchema = z
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   .max(60);
 
-/** A JSON file inside the game, by a plain path that cannot climb out of it or reach hidden folders. */
-// i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
+/** A data file inside the game (`dataIn`), by a plain path that cannot climb out of it or reach hidden folders. */
+// i18n-exempt: what is wrong with an editor file, for the helper that mends it; the person reads editorProblem above it
 const dataFile = z
   .string()
   .max(300)
   .regex(
-    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+\.json$/i,
-    "a .json file inside the game, such as data/powers.json",
+    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+(\.json|\.data\.js)$/i,
+    "a .json or .data.js file inside the game, such as data/powers.json",
   )
   .refine((path) => path.split("/").every((part) => part !== ""), "a path from the game's folder");
 
-// i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
+// i18n-exempt: what is wrong with an editor file, for the helper that mends it; the person reads editorProblem above it
 const fileSchema = z.strictObject({
   $schema: z.string().optional(),
   version: z.literal(EDITOR_VERSION),
@@ -71,7 +71,7 @@ export type Editor = {
 
 // What is wrong with an editor is read by a helper, in English.
 
-// i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
+// i18n-exempt: what is wrong with an editor file, for the helper that mends it; the person reads editorProblem above it
 const WRONG = {
   name: (part: string, path: string, name: string | undefined) =>
     `"${part}": ${path} starts with ${name}, which is not a name under data`,
@@ -327,6 +327,19 @@ export const editorListingSchema = z.strictObject({
 });
 export type EditorListing = z.infer<typeof editorListingSchema>;
 
+/** The script behind a Try part, and whether it imports nothing of the game's own, so holds a copy of its rule. */
+export const tryScriptSchema = z.strictObject({ code: z.string(), copy: z.boolean() });
+export type TryScript = z.infer<typeof tryScriptSchema>;
+
+/** What a test can get wrong in the window, for the helper that mends it. */
+// i18n-exempt: what is wrong with a test, for the helper that mends it
+export const TRY_WRONG = {
+  once: "once must return a sentence, or { says, more }",
+  many: "many must return one number",
+  slow: "it took longer than 3 seconds; try fewer times",
+  start: "it did not start",
+};
+
 export const editorViewSchema = z.strictObject({
   repoId: z.string(),
   id: z.string(),
@@ -334,6 +347,8 @@ export const editorViewSchema = z.strictObject({
   file: z.json(),
   data: z.record(z.string(), z.json()),
   problems: z.array(z.string()),
+  /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
+  tries: z.record(z.string(), tryScriptSchema),
 });
 export type EditorView = z.infer<typeof editorViewSchema>;
 

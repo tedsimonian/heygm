@@ -74,7 +74,7 @@ const DIRECTIONS: [string, MergeDirection | undefined][] = [
   ["stands", STANDS],
   ["revised", { ...STANDS, revision: CITED.revision + 1 }],
   ["unheard", { ...STANDS, heard: undefined }],
-  ["not the captain's", { ...STANDS, origin: "agent" }],
+  ["not the user's", { ...STANDS, origin: "agent" }],
   ["retired", undefined],
 ];
 

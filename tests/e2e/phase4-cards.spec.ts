@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { DEFAULT_WORKSPACE_WORD, MERGE_WORDS } from "../../src/shared/vocabulary";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
-import { MOCK_MODEL_LABEL } from "./mockModels";
+import { MOCK_MODEL_ID } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import {
   ESCAPED_CARD_PROMPT_MARKER,
   escapedCard,
@@ -21,7 +23,7 @@ import {
   MOCK_PREVIEW_HOLD_LABEL,
   MOCK_QUOTA_NOTE_TITLE,
 } from "./scenarios/everyCardKind";
-import { expectNoCard, factsStrip, pager, showCard, shownCard } from "./stack";
+import { expectNoCard, pager, showCard, shownCard } from "./stack";
 
 let launched: LaunchedApp;
 
@@ -90,36 +92,27 @@ test("an entity-escaped body is refused by name and the raw-tag retry renders as
   await input.press("Enter");
   await expect(pager(page, before + 1)).toBeVisible({ timeout: 30_000 });
   await showCard(page, MOCK_ESCAPED_CARD_TITLE);
-  const frame = cardBody(page, MOCK_ESCAPED_CARD_TITLE);
+  await expect(cardBody(page, MOCK_ESCAPED_CARD_TITLE).locator("body")).not.toContainText("<p>");
+  await openAdvancedTab(page, "more");
+  const frame = cardBody(page, m.cardAdvancedMore());
   await expect(frame.locator("p", { hasText: MOCK_ESCAPED_CARD_LEAD })).toHaveText(
     MOCK_ESCAPED_CARD_LEAD,
   );
   await expect(frame.locator("li")).toHaveText(MOCK_ESCAPED_CARD_ITEM);
   await expect(frame.locator("body")).not.toContainText("<p>");
-  // A settle card ends with the host's own facts strip: the project and
-  // the task's effective care are named there, not a delivery posture.
-  const facts = factsStrip(frame);
-  await expect(facts.project).toHaveText(DEFAULT_WORKSPACE_WORD);
-  await expect(facts.care).toHaveText("Quick rigor");
-  // The card names the DISPATCHED model (review F1) on its top line, the
-  // mock transport's model by its catalog name; the strip no longer
-  // repeats it (INF-3709's plan).
-  await expect(shownCard(page, MOCK_ESCAPED_CARD_TITLE).locator("[data-model-chip]")).toHaveText(
-    MOCK_MODEL_LABEL,
-  );
-  // Even a value far wider than the card never widens the card body
-  // (review F2).
-  const overflow = await facts.strip.evaluate((strip) => {
-    const doc = strip.ownerDocument;
-    const project = strip.querySelector('[data-fact="project"]') as HTMLElement;
-    const cell = project.cloneNode(true) as HTMLElement;
-    const value = cell.lastElementChild as HTMLElement;
-    value.textContent = `${"an-unreasonably-long-value-".repeat(12)}end`;
-    project.after(cell);
-    const metrics = {
-      bodyOverflows: doc.documentElement.scrollWidth > doc.documentElement.clientWidth,
-    };
-    cell.remove();
+  // Advanced information names the task's effective care and the DISPATCHED
+  // model (review F1).
+  const facts = await openAdvancedTab(page, "ai");
+  await expect(facts.locator('[data-record-cell="delivery"]')).toContainText("Quick rigor");
+  await expect(facts).toContainText(MOCK_MODEL_ID);
+  // Even a value far wider than the panel never widens it (review F2).
+  const overflow = await facts.evaluate((panel) => {
+    const cell = panel.querySelector('[data-record-cell="delivery"]') as HTMLElement;
+    const wide = cell.cloneNode(true) as HTMLElement;
+    wide.textContent = `${"an-unreasonably-long-value-".repeat(12)}end`;
+    cell.after(wide);
+    const metrics = { bodyOverflows: panel.scrollWidth > panel.clientWidth };
+    wide.remove();
     return metrics;
   });
   expect(overflow.bodyOverflows).toBe(false);

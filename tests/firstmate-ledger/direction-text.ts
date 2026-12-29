@@ -29,9 +29,9 @@ export default [
     says: "waits_for {integration, event, filter?, why} keeps it unstarted until that outside event, such as a deploy run",
   },
   {
-    rule: "secondReach is the other reach the captain would plausibly want, for a second Keep",
+    rule: "secondReach is the other reach the user would plausibly want, for a second Keep",
     home: { wake: "flagged correction" },
-    says: "Give secondReach as the other reach the captain would plausibly want instead, such as everywhere beside a project, so the card offers both Keeps.",
+    says: "Give secondReach as the other reach the user would plausibly want instead, such as everywhere beside a project, so the card offers both Keeps.",
   },
   {
     rule: "an offer that rewords a kept direction names its directionId",
@@ -44,8 +44,8 @@ export default [
     says: "offer it with untilTask: the app retires it once that task is done.",
   },
   {
-    rule: "a task the captain kept in its line stays off later move cards",
+    rule: "a task the user kept in its line stays off later move cards",
     home: { wake: "line wait" },
-    says: "Tasks the captain kept on this computer and the runs going there are not listed; read them with crew_status when you need them.",
+    says: "Tasks the user kept on this computer and the runs going there are not listed; read them with crew_status when you need them.",
   },
 ] satisfies LedgerEntry[];

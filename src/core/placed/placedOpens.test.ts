@@ -63,7 +63,7 @@ describe("a computer's factory", () => {
       machine: THERE,
     };
     await expect(there.open(seat)).rejects.toThrow(
-      "A Pi session held on another computer holds a crewmate's conversation only.",
+      "A Pi session held on another computer holds a helper's conversation only.",
     );
     expect(there.asked).toEqual([]);
   });

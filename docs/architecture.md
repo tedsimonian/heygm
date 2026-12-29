@@ -138,7 +138,12 @@ flowchart TB
 ```
 
 **The loop.**
-Every user turn goes to the **first mate agent** - one persistent model session (a rolling record under `userData/firstmate/`, resumed across restarts) whose system prompt decides per turn: **answer** (a note card), **ask** (one concise decision card), **steer** (route feedback to a running crewmate), or **spawn** (write a brief and commission a crewmate).
+Every user turn goes to the **first mate agent** - one persistent model session (a rolling record under `userData/firstmate/`,
+resumed across restarts) whose system prompt decides per turn:
+**answer** (a note card),
+**ask** (one concise decision card),
+**steer** (route feedback to a running crewmate),
+or **spawn** (write a brief and commission a helper).
 One message skips it (rev-16): `/feedback` while the first mate cannot answer, which the app turns into a feedback task itself (`docs/feedback.md`, "When the first mate cannot answer").
 The backend's built-ins stay off structurally (`builtins: "none"` on the seat's spec); every capability is an app-owned typed tool from the one tool spec (`FIRSTMATE_TOOLS`, `src/core/session/tools.ts`): `emit_card`, `close_card`, the crew tools (`spawn_crewmate` with queue gates, `steer_crewmate`, `interrupt_crewmate`, `settle_task`, `crew_status`), the task graph, the schedule tools (`schedule_prompt`, `cancel_schedule`) and typed lookups - no bash and no built-in file reads since contract v2.
 With its commands on, two read-only verbs, `heygm-project-axi read` and `search`, read inside one project's folder; any wider reading is a crewmate's job (`docs/orchestrator-contract.md`, `docs/axi-commands.md`, "The first mate's reads").
@@ -1354,13 +1359,20 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 Host adapters and system integrations read it, while explicitly supplied platform inputs remain usable in focused tests.
 `src/shared/platform.ts` owns the desktop profile: the fallback login shell and whether Electron supports native login items.
 Mac uses zsh and its existing login-item APIs; Linux uses sh and never calls those APIs.
-The same file owns each desktop's conventions (`desktopConventions`, read in the main process through `hostDesktop()` and in the page through `thisDesktop()`), the design skill's "Linux desktop conventions" in typed form; a Mac keeps every one of today's.
-Linux has them, Windows shares them where it has them, and a platform the app has none for keeps a Mac's.
+The same file owns each desktop's conventions (`desktopConventions`,
+read in the main process through `hostDesktop()` and in the page through `thisDesktop()`),
+the design skill's "One window on every desktop" in typed form.
+The window looks the same on every desktop, and only what the system or its keyboard decides differs; a platform the app has no conventions for takes a Mac's.
 A unit that needs one takes it from its composer rather than reading the host itself: the core's default dictation key comes from `host.app.platform`, and the shell's keys from `ShellOptions.keySystem`, so a unit test reads the same on a Mac and on the Linux runner.
 
 - Keys: a Mac's ⌘, or Ctrl in ⌘'s place on every other desktop (`docs/keyboard.md`, "Keys on each system").
-- Window controls: a Mac's inset buttons under `hiddenInset`, centred on the top bar's line (`src/shared/macWindowButtons.ts`), or a window with no system frame or menu bar whose top bar draws Minimize, Maximize or Restore and Close window at its right (`src/main/windowControls.ts`, the host channels `inf:window:control` and `inf:window:state`).
-  Such a desktop sets no application menu, so no window carries Electron's default menu or its keys; the window takes Ctrl+Q and Ctrl+W itself (`followWindowCommands`).
+- Window controls:
+  on every desktop the window has no system frame,
+  and its top bar draws Minimize,
+  Maximize or Restore and Close window at its right (`src/main/windowControls.ts`,
+  the host channels `inf:window:control` and `inf:window:state`).
+- App menu: a Mac shows the front app's menu at the top of the screen, which no app can leave out, so HeyGM fills it there (`menuBar`).
+  Any other desktop sets no application menu, so no window carries Electron's default menu or its keys; the window takes Ctrl+Q and Ctrl+W itself (`followWindowCommands`).
 - Closing: a Mac keeps HeyGM in its Dock; another desktop keeps it working with its icon in the top bar (`src/main/trayIcon.ts`, drawn by `scripts/render-app-icon.mjs`).
   Pressing that icon, a second launch or a notification's click opens the window again, shown and focused, even one that is there but hidden (`bringWindowForward`, `src/main/runCommand.ts`); a development run quits on either desktop, except one `pnpm dev`'s starter started, which keeps working as the installed app does (`docs/alpha.md`, "Updates from source").
 - Showing a new window: it is made hidden and shows once its page first painted, so it never opens blank; where Chromium draws on Wayland, a compositor sends no frame to a window not yet shown, so it shows once its page finished loading instead (`src/main/showWhenReady.ts`).
@@ -1374,12 +1386,12 @@ A unit that needs one takes it from its composer rather than reading the host it
 - Certificates: every TLS connection of the app's own process that names no certificate list of its own trusts this computer's list as Node read it at start, Node's bundled list included (`trustComputerRootsInBackground`, `src/core/trustedRoots.ts`), on every desktop.
   The app, its windowless run and the work mode read the system list on a thread of their own, since a Mac checks each keychain certificate in turn, and each awaits it before its first request; the commands that answer and end read nothing.
   The platform fetch behind the ChatGPT sign-in, the allowance readers and every project host's requests reaches a company proxy or server this computer trusts; a custom API keeps its own list (`docs/custom-api.md`), and a root the computer trusts only after the app started counts once it starts again.
-- Settings: Show in dock only with a Dock, and Window wash only over a translucent window.
+- Settings: the same rows on every desktop.
 - Dictation: right ⌥ by default on a Mac, right Ctrl elsewhere, where right Alt types accented letters.
 - Stopping a helper: on a Mac, Electron's `utilityProcess.kill()` waits on the main thread for the helper to exit, up to 2 seconds before its SIGKILL and then until the exit, so a helper stuck in a read freezes the whole app.
   Every utility process the main process forks is stopped through `stopsWithoutWaiting` (`src/main/host/stopWithoutWaiting.ts`) instead, on every desktop: SIGTERM at once and SIGKILL 2 seconds later if it is still running, from a timer, while Electron still reports its exit.
 
-The page learns its desktop from a preload argument marked on the document as `data-platform`, before its first paint, as it learns the window's material (`docs/translucent-window.md`); a page with no mark reads as a Mac's.
+The page learns its desktop from a preload argument marked on the document as `data-platform`, before its first paint; a page with no mark reads as a Mac's.
 On a Mac it also learns the macOS major version main reads with Electron's `process.getSystemVersion()`, marked as `data-macos-version` (`thisDesktop().macVersion`), since Chromium's user agent says 10_15_7 on every macOS; the Reduced motion panel names the settings page that version keeps Reduce motion on.
 Speech follows what the computer can do, not its name: whether it has a graphics card and what its speech library lists (section 8, "Where speech runs").
 Words and installers are separate adapters added in their respective Linux pieces.

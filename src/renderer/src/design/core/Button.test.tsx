@@ -1,4 +1,4 @@
-import { VIEW_DRIVER_WORDS } from "@shared/taskBrowser";
+import { viewDriverWords } from "@shared/taskBrowser";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Button } from "./Button";
@@ -32,7 +32,7 @@ describe("a button marked off", () => {
   });
 
   it("keeps an icon button off as a stop too, its label naming why", () => {
-    const label = `Back · ${VIEW_DRIVER_WORDS.crewmate}`;
+    const label = `Back · ${viewDriverWords("crewmate", "art guy")}`;
     const html = renderToStaticMarkup(
       <IconButton label={label} off>
         ‹

@@ -52,7 +52,7 @@ function cutHelp(seat: SqlSeat, shown: number, total: number, engineCut: boolean
       ? // i18n-exempt: served to agents in English
         "or write every row to a file with --out <file>"
       : // i18n-exempt: served to agents in English
-        "or have a crewmate write every row to a file with its --out";
+        "or have a helper write every row to a file with its --out";
   if (shown < total) {
     help.push(
       // i18n-exempt: served to agents in English

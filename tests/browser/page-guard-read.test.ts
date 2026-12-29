@@ -19,7 +19,7 @@ import type { GuardReadCase, GuardReadReading } from "../helpers/browserProvided
  * way the host hears one ask per read.
  */
 
-const WORDS = "the captain's clipboard words";
+const WORDS = "the user's clipboard words";
 
 const CALLS: GuardReadCase["call"][] = ["readText", "read"];
 const PATHS: GuardReadCase["path"][] = ["own", "opened", "opened's own", "nested", "frame"];

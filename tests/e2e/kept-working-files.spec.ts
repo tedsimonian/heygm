@@ -1,13 +1,14 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { fileSizeWords } from "../../src/shared/attachments";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedKeptFiles } from "./keptFilesFixtures";
 import { launchApp } from "./launch";
 import { settingRow } from "./settings";
-import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
+import { pickByArrows, pickByTyping, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * Keep a closed task's working files (INF-8658's approved plan, part 1;
@@ -25,28 +26,10 @@ const DAY = 24 * 60 * 60 * 1000;
 const EVIDENCE_BYTES = 6000;
 
 async function openGeneral(app: Parameters<typeof pressWindowKey>[0], page: Page) {
-  // Settings by its key; General is its first tab.
   await pressWindowKey(app, ",", ["meta"]);
-  await expect(
-    page.getByRole("tab", { name: m.settingsGeneralHeading(), exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
+  await expect(settingsTab(page, "basics")).toHaveAttribute("aria-selected", "true");
+  await openSettingsPlace(page, "general", { item: "kept-working-files", keys: true });
   await expect(settingRow(page, "kept-working-files")).toBeVisible();
-}
-
-/**
- * The length the keyboard picks: a closed select's step keys change it only
- * on Linux (and Windows); on the Mac they open the system menu, which the
- * page cannot drive, so there the focused select takes the option directly.
- * Each key there saves the length it lands on, and a shorter one that ends
- * kept files asks and holds the select, so a shorter pick takes one key.
- */
-async function pickLength(select: Locator, steps: string[], value: string) {
-  if (process.platform === "linux") {
-    for (const key of steps) await pressKey(select, key);
-  } else {
-    await focusOn(select);
-    await select.selectOption(value);
-  }
 }
 
 test("choose, keep, shorten and remove kept working files from the keyboard", async () => {
@@ -61,7 +44,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
       name: m.settingsGeneralKeptFilesLength(),
     });
     await expect(select).toHaveValue("week");
-    await pickLength(select, ["ArrowDown", "ArrowDown"], "90-days");
+    await pickByTyping(select, m.settingsGeneralKeptFiles90Days());
     await expect
       .poll(() => first.page.evaluate(() => window.heygm.retention.keptFiles()))
       .toMatchObject({ length: "90-days", tasks: 0 });
@@ -101,7 +84,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     );
 
     // A week would end OLD-1's time: the row asks once, naming one task, with Keep focused.
-    await pickLength(select, ["Home"], "week");
+    await pickByArrows(select, 0);
     await expect(question).toContainText(
       m.settingsGeneralKeptFilesShorterQuestion({
         count: 1,
@@ -117,7 +100,7 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     expect(readdirSync(keptDir).sort()).toEqual(["NEW-2", "OLD-1", "index.json"]);
 
     // Asked again and confirmed: OLD-1's files go, NEW-2's stay, a week is saved.
-    await pickLength(select, ["Home"], "week");
+    await pickByArrows(select, 0);
     await expect(keep).toBeFocused();
     await pressKey(keep, "Tab");
     const shorten = question.getByRole("button", {
@@ -184,10 +167,12 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     await expect(row.locator("[data-kept-files-held]")).toHaveText(
       m.settingsGeneralKeptFilesHeld({ count: 1, size: fileSizeWords(EVIDENCE_BYTES) }),
     );
+    await openSettingsPlace(page, "general", { item: "purge-task-data", keys: true });
     const purge = settingRow(page, "purge-task-data");
     await pressKey(purge.getByRole("button", { name: m.settingsGeneralPurgeButton() }), "Enter");
     await pressKey(purge.getByRole("button", { name: m.settingsGeneralPurgeConfirm() }), "Enter");
     await expect.poll(() => existsSync(join(keptDir, "LATE-3"))).toBe(false);
+    await openSettingsPlace(page, "general", { item: "kept-working-files", keys: true });
     await expect(row.locator("[data-kept-files-held]")).toHaveCount(0);
     await expect(row.getByRole("button", { name: m.settingsGeneralKeptFilesRemove() })).toHaveCount(
       0,

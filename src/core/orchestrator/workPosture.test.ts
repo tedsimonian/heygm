@@ -524,7 +524,7 @@ describe("a held model group's wait words", () => {
         resetsAt,
       }).workWaitFacts(active).hold;
       expect(group).toEqual({ class: "no_headroom", provider: "Antigravity", resetsAt });
-      expect(threadWaitWords({ on: "account", hold: group }, "crewmate 3", now)).toContain(
+      expect(threadWaitWords({ on: "account", hold: group }, "helper 3", now)).toContain(
         "your Antigravity plan's allowance is used up and resets",
       );
       const credits = heldOn({

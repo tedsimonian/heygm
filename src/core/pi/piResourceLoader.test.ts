@@ -6,13 +6,13 @@ import { createCrewmateResourceLoader } from "./piResourceLoader";
 import { buildCrewmateSystemPrompt } from "./piResources";
 
 it("serves only the supplied prompt and live appended instructions, with a private empty runtime, when it has no working copy", async () => {
-  let appended: string | undefined = "captain's first instruction";
+  let appended: string | undefined = "user's first instruction";
   const first = createCrewmateResourceLoader("base prompt", () => appended);
   const second = createCrewmateResourceLoader();
   expect(first.getSystemPrompt()).toBe("base prompt");
   expect(second.getSystemPrompt()).toBe(buildCrewmateSystemPrompt());
-  expect(first.getAppendSystemPrompt()).toEqual(["captain's first instruction"]);
-  appended = "captain's new instruction";
+  expect(first.getAppendSystemPrompt()).toEqual(["user's first instruction"]);
+  appended = "user's new instruction";
   await first.reload();
   expect(first.getAppendSystemPrompt()).toEqual([appended]);
   appended = undefined;

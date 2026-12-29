@@ -211,11 +211,9 @@ test("the key dialog stays open with the refusal until the key is kept, and only
 });
 
 test("a refused decisions write is said inside the group", async () => {
-  draw(CODEX_ONLY, { error: "The first mate's computer refused the change." });
+  draw(CODEX_ONLY, { error: "The GM's computer refused the change." });
   await shown("[data-decisions-list]");
-  expect(text('[data-slot-group="decisions"]')).toContain(
-    "The first mate's computer refused the change.",
-  );
+  expect(text('[data-slot-group="decisions"]')).toContain("The GM's computer refused the change.");
 });
 
 /**
@@ -259,11 +257,7 @@ test.each([
           }}
           routing={{ dynamicRouting: true, pins: [] }}
           decisions={CODEX_ONLY}
-          open={true}
-          onToggle={() => {}}
           accountsKey=""
-          focusAccountId={null}
-          onFocused={() => {}}
           onSaveRouting={() => {}}
           onSetSlotMembership={() => Promise.resolve(true)}
           onResetSlots={() => {}}
@@ -274,7 +268,7 @@ test.each([
         />,
       ),
     );
-    await shown("[data-live-voice-list]");
+    await shown('[data-decision-provider="gemini"]');
     const apart = m.settingsDecisionsLiveVoiceKeyApart();
     const says = (provider: string) =>
       text(`[data-decision-provider="${provider}"]`).includes(apart) ? [apart] : [];

@@ -9,7 +9,6 @@ import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
   ASK_EACH_TIME_LABEL,
-  RETURN_CONTROL_LABEL,
   SAVED_SIGN_IN_FAILED_LABEL,
   SIGN_IN_MYSELF_LABEL,
   savedCaption,
@@ -35,6 +34,7 @@ import {
   TASK_BROWSER_SAVED_MARKER,
   taskBrowserJourneys,
 } from "./scenarios/taskBrowserJourneys";
+import { openSettingsPlace } from "./settingsPlaces";
 import { SHOWN_ENTRY, showCard, shownCard } from "./stack";
 import {
   canvasReading,
@@ -146,7 +146,7 @@ async function askToSignIn(title: string): Promise<TaskDetail> {
 async function openSignedInSites(): Promise<Locator> {
   const { page } = launched;
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Secrets", exact: true }).click();
+  await openSettingsPlace(page, "keys-kept");
   const section = page.locator("[data-website-sign-ins]");
   await expect(section).toBeVisible();
   return section;
@@ -297,7 +297,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       // The control button at the address's start, whose name also says who holds the page.
       await view(page, a.id)
         .locator("[data-browser-control-button]")
-        .getByRole("button", { name: RETURN_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageGive() })
         .click();
       await expect
         .poll(async () => (await detailTitled(first))?.outcome ?? "", { timeout: 60_000 })
@@ -370,7 +370,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
         .toContain(`${MOCK_SAVED_REPORT_PREFIX} "Signed in as sam@example.com"`);
       const current = (await detailTitled(second)) as TaskDetail;
       expect(current.outcome).toContain(
-        `${MOCK_SAVED_WAKE_SAID} "The captain let this task use the sign-in kept on ${HERE.this} for ${site}, and your browser is yours again:"`,
+        `${MOCK_SAVED_WAKE_SAID} "The user let this task use the sign-in kept on ${HERE.this} for ${site}, and your browser is yours again:"`,
       );
       expect(current.browser).toMatchObject({ state: "open", saved: [site], kept: true });
       expect(current.browser).not.toHaveProperty("control");

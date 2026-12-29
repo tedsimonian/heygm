@@ -6,6 +6,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { promptInput } from "./prompt";
 import { nowFrame } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey, typeInto } from "./windowKeys";
 
@@ -111,7 +112,7 @@ test("the chat and the panels open on the right, only when asked", async () => {
       const keep = page.getByRole("switch", { name: m.settingsAppearanceStudioOpen() });
       const flip = async () => {
         await button(page, "Settings").click();
-        await page.getByRole("tab", { name: "Appearance" }).click();
+        await openSettingsPlace(page, "appearance", { item: "keep-studio-open" });
         await keep.click();
         await button(page, "Back").click();
       };
@@ -173,6 +174,27 @@ test("the GM says in a few words what it does, and the words open the chat", asy
     await expect(place(page).getByRole("log")).toContainText(ANSWER);
     await page.keyboard.press("Escape");
     await expect(says(page)).toHaveCount(0);
+  } finally {
+    await close();
+  }
+});
+
+test("Find and Settings are icons that say their name and open what they name", async () => {
+  test.setTimeout(120_000);
+  const { page, close } = await open({ question: false, problem: false });
+  try {
+    for (const name of [m.shellNavFind(), m.shellTopBarSettings()]) {
+      const icon = page.locator("[data-topbar-actions]").getByRole("button", { name, exact: true });
+      await expect(icon).toHaveText("");
+      await icon.hover();
+      await expect(page.locator("[data-icon-label]")).toContainText(name);
+    }
+    await pressKey(button(page, m.shellNavFind()), "Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await pressKey(button(page, m.shellTopBarSettings()), "Enter");
+    await expect(button(page, m.shellTopBarSettings())).toHaveAttribute("aria-current", "page");
   } finally {
     await close();
   }

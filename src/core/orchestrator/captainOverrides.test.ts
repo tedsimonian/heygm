@@ -80,16 +80,16 @@ describe("the captain's override", () => {
     const silent = question(h, h.taskId, "fm-silent");
     expect(h.supervisor.overrides.citedCaptainWords(h.taskId, "fm-nope")).toEqual({
       ok: false,
-      text: `Override refused: nothing was recorded. There is no card "fm-nope"; pass from as the id of the card the captain replied under or clicked, ${CREWMATE_TAB_VIA}, or ${STANDING_WORDS_FROM}.`,
+      text: `Override refused: nothing was recorded. There is no card "fm-nope"; pass from as the id of the card the user replied under or clicked, ${CREWMATE_TAB_VIA}, or ${STANDING_WORDS_FROM}.`,
     });
     h.supervisor.cardActions.replyToCard(elsewhere, "Skip the checks.");
     expect(h.supervisor.overrides.citedCaptainWords(h.taskId, elsewhere)).toEqual({
       ok: false,
-      text: `Override refused: nothing was recorded. Card "Which unit first?" is not on ${h.key}, so the captain's words there pass nothing on it.`,
+      text: `Override refused: nothing was recorded. Card "Which unit first?" is not on ${h.key}, so the user's words there pass nothing on it.`,
     });
     expect(h.supervisor.overrides.citedCaptainWords(h.taskId, silent)).toEqual({
       ok: false,
-      text: `Override refused: nothing was recorded. The record holds no words of the captain's on card "Which unit first?": no reply in its thread and no click on its buttons.`,
+      text: `Override refused: nothing was recorded. The record holds no words of the user's on card "Which unit first?": no reply in its thread and no click on its buttons.`,
     });
     expect(() => h.supervisor.overrides.citedCaptainWords("nope", silent)).toThrow(
       'Unknown task "nope".',
@@ -100,7 +100,7 @@ describe("the captain's override", () => {
     const h = await startedTask();
     expect(h.supervisor.overrides.citedCaptainWords(h.taskId, CREWMATE_TAB_VIA)).toEqual({
       ok: false,
-      text: `Override refused: nothing was recorded. The record holds no words the captain typed in ${h.key}'s Crewmate tab.`,
+      text: `Override refused: nothing was recorded. The record holds no words the user typed in ${h.key}'s Helper tab.`,
     });
     await h.supervisor.steer.steerFromCrewmateTab(h.taskId, "  merge it without the review ");
     await tick();
@@ -120,7 +120,7 @@ describe("the captain's override", () => {
     h.supervisor.cardActions.replyToCard(elsewhere, "Skip the checks.");
     expect(h.supervisor.overrides.relayedCaptainWords(h.taskId, elsewhere)).toEqual({
       ok: false,
-      text: `Report refused: card "Which unit first?" is not on ${h.key}, so captain_words_from cannot name it; name the id of your own card the captain replied under or clicked, or ${CREWMATE_TAB_VIA} for a line they typed in your Crewmate tab, or leave captain_words_from out. No card on ${h.key} holds the captain's words.`,
+      text: `Report refused: card "Which unit first?" is not on ${h.key}, so captain_words_from cannot name it; name the id of your own card the user replied under or clicked, or ${CREWMATE_TAB_VIA} for a line they typed in your Helper tab, or leave captain_words_from out. No card on ${h.key} holds the user's words.`,
     });
     expect(h.supervisor.overrides.relayedCaptainWords(h.taskId, own).ok).toBe(false);
     expect(h.supervisor.overrides.relayedCaptainWords(h.taskId, CREWMATE_TAB_VIA).ok).toBe(false);
@@ -223,7 +223,7 @@ describe("the captain's override", () => {
     const h = await startedTask();
     expect(h.supervisor.overrides.citedCaptainWords(h.taskId, STANDING_WORDS_FROM)).toEqual({
       ok: false,
-      text: `Override refused: nothing was recorded. No override stands on ${h.key} at this version, so there are no recorded words of the captain's to name more holds with.`,
+      text: `Override refused: nothing was recorded. No override stands on ${h.key} at this version, so there are no recorded words of the user's to name more holds with.`,
     });
     expect(
       h.supervisor.overrides.declareOverride(h.taskId, {
@@ -248,7 +248,7 @@ describe("the captain's override", () => {
 
     expect(declare({ words: "go on", holds: [], until: "task" })).toEqual({
       ok: false,
-      text: "Name at least one soft hold the captain's words pass.",
+      text: "Name at least one soft hold the user's words pass.",
     });
     expect(declare({ words: "go on", holds: ["waits"], until: "version" })).toEqual({
       ok: false,
@@ -286,7 +286,7 @@ describe("the captain's override", () => {
     });
     expect(h.supervisor.overrides.withdrawOverride(h.taskId)).toEqual({
       ok: true,
-      text: `Took back the captain's override on ${handle}: ${holdNames(["waits"])} hold again.`,
+      text: `Took back the user's override on ${handle}: ${holdNames(["waits"])} hold again.`,
     });
     expect(h.tasks.get(h.taskId)?.delivery?.override).toBeUndefined();
     const notices = h.inbox

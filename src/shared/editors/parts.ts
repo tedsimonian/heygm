@@ -242,6 +242,22 @@ const GAME_SCHEMAS = {
         "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture.",
       ),
     ),
+  Try: z
+    .strictObject({
+      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      run: z.string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
+      button: words,
+      label: words,
+      unit: z.string().max(20).optional(),
+      max: z.number().positive().optional(),
+      pick: bound.optional(),
+      name: key.default("name"),
+    })
+    .meta(
+      about(
+        "Tries the numbers as they stand, saved or not: a button that does one thing once, and bars that compare one number before and with the change. run is a file with the game's own rule, see Try it. label says what the bars measure, unit follows the number, max is a full bar. pick is a list the person picks one of to try.",
+      ),
+    ),
 } as const;
 
 const PART_SCHEMAS = { ...GOOGLE_SCHEMAS, ...GAME_SCHEMAS };

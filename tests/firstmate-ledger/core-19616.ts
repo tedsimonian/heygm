@@ -9,13 +9,13 @@ export default [
     says: "The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
   },
   {
-    rule: "a crewmate's card is a thread with that crewmate",
+    rule: "a helper's card is a thread with that helper",
     home: "core",
-    says: "What the captain types under a crewmate's card reaches that crewmate directly",
+    says: "What the user types under a helper's card reaches that helper directly",
   },
   {
-    rule: "the fleet is the Firstmate's to operate",
+    rule: "the fleet is the GM's to operate",
     home: "core",
-    says: "operate - fleet and self management: repositories, schedules, notes, and the captain's own surfaces. Do it now with your tools",
+    says: "operate - fleet and self management: repositories, schedules, notes, and the user's own surfaces. Do it now with your tools",
   },
 ] satisfies LedgerEntry[];

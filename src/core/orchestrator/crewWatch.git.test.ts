@@ -77,7 +77,7 @@ describe("CrewSupervisor", () => {
     });
     await tick();
     const read = sessionSpecs[0]?.tools.find((tool) => tool.name === "github_read");
-    if (!read) throw new Error("the crewmate holds no github_read");
+    if (!read) throw new Error("the helper holds no github_read");
     const start = Date.now();
     crewmate.emit({ type: "tool_start", taskId, callId: "call-1", toolName: "github_read" });
     const reading = read.run(
@@ -891,7 +891,7 @@ describe('the host\'s check watch (docs/forge.md, "The check watch")', () => {
     ["reads work", undefined],
     ["every read fails", new ForgeError("transient", "could not reach GitHub: ECONNRESET")],
   ])(
-    "nudges the crewmate about checks that still run a day after their watch began, while %s",
+    "nudges the helper about checks that still run a day after their watch began, while %s",
     async (_name, failure) => {
       const { crewmate, forge, taskId, tasks, supervisor, at } = await waiting();
       await at(minutes(120));

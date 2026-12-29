@@ -741,7 +741,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
             (await window.heygm.tasks.board()).tasks.find((task) => task.id === id)?.activity,
           taskId,
         ),
-      { message: "the crewmate's answering turn has ended", timeout: 30_000 },
+      { message: "the helper's answering turn has ended", timeout: 30_000 },
     )
     .toBe("idle");
   await windowCaughtUp(page, cardId);

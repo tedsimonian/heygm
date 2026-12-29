@@ -564,7 +564,7 @@ async function sample(large: boolean, closed: number) {
       await settled();
       return live;
     });
-    await measure("first mate context", () => {
+    await measure("GM context", () => {
       payload(agent.buildContextBlock());
       return active + openCards;
     });
@@ -642,7 +642,7 @@ async function sample(large: boolean, closed: number) {
     });
     // A record without the crew facts, read as each such launch reads it.
     settings.setFirstRun({ welcomedAt: null, firstTurnAt: NOW, welcomeState: "skipped" });
-    await measure("first-run crew facts", () => {
+    await measure("first-run helper facts", () => {
       firstRun.reconcile();
       return 1;
     });

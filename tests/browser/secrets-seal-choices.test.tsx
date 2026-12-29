@@ -8,6 +8,7 @@ import {
 } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // The approved Linux recovery choices distinguish starting over with the
@@ -26,7 +27,7 @@ test("Settings separates confirmed Start over from Unlock and password recovery"
   await openWindow(bridge);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
   await userEvent.click(button(m.shellTopBarSettings()));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   const fresh = button(SECRETS_RECOVERY_WORDS.startOverButton);
   await expect.element(button(m.secretsSealAction())).toBeVisible();
   await expect.element(fresh).toBeVisible();

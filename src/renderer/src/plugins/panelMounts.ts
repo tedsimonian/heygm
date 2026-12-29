@@ -101,7 +101,7 @@ function focusWhy(facts: MountFacts, panelId: string, focus: string): string {
   const name = (id: string) => facts.projectNames?.get(id) ?? id;
   const shownIn = (panelProjectsOf(facts.layout, panelId) ?? []).map(name).join(", ");
   // i18n-exempt: served to the crew (why a panel is not drawn)
-  return `the window is focused on ${name(focus)}, and the captain set this panel to show only in ${shownIn}; it is back on its rail at All projects or a focus on one of those`;
+  return `the window is focused on ${name(focus)}, and the user set this panel to show only in ${shownIn}; it is back on its rail at All projects or a focus on one of those`;
 }
 
 function kindOfPlugin(pluginId: string): PanelMountKind {
@@ -252,12 +252,12 @@ function slotNow(layout: Layout): MountFacts["slot"] {
     return { shows: true };
   }
   // i18n-exempt: served to the crew (why a panel is not drawn)
-  if (!panelsOn) return { shows: false, why: "the captain's own panels are switched off" };
+  if (!panelsOn) return { shows: false, why: "the user's own panels are switched off" };
   if (ownPanel !== false)
     return {
       shows: false,
       // i18n-exempt: served to the crew (why a panel is not drawn)
-      why: "it shows only until the captain has a panel of their own",
+      why: "it shows only until the user has a panel of their own",
     };
   // i18n-exempt: served to the crew (why a panel is not drawn)
   return { shows: false, why: "it shows once their third task has finished" };

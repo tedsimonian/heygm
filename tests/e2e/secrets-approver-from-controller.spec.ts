@@ -9,6 +9,7 @@ import { selectDevice } from "./deviceFixtures";
 import type { LaunchedApp } from "./launch";
 import { feedLine } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -39,10 +40,7 @@ const PHONE = { device: "3D1F9B42-7A6C-4E85-B0D3-5C2E8F1A9B64", label: "Planning
 
 async function toDevices(page: Page) {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  await pressKey(
-    page.getByRole("tablist").first().getByRole("tab", { name: "Devices", exact: true }),
-    "Enter",
-  );
+  await openSettingsPlace(page, "devices", { keys: true });
   await expect(page.locator("[data-devices]")).toBeVisible();
 }
 

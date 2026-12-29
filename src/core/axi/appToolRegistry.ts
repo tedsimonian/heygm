@@ -91,7 +91,7 @@ export const APP_TOOL_COMMANDS = [
       {
         verb: "conversation",
         tool: "conversation",
-        does: "read the captain's conversation",
+        does: "read the user's conversation",
         shows: ["since"],
       },
       {
@@ -105,13 +105,13 @@ export const APP_TOOL_COMMANDS = [
     command: CARD_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Show cards to the captain, close your own cards, reply in card threads, and revise required actions.",
+      "Show cards to the user, close your own cards, reply in card threads, and revise required actions.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {
         verb: "emit",
         tool: "emit_card",
-        does: "show cards to the captain",
+        does: "show cards to the user",
         shows: ["id", "body_file"],
         showsWhenNeeded: ["asking", "actions"],
         rulesUnder: [
@@ -229,14 +229,14 @@ export const APP_TOOL_COMMANDS = [
     command: APP_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "List the captain's integrations and run their actions, and read public web pages (an unsafe data reader's own).",
+      "List the user's integrations and run their actions, and read public web pages (an unsafe data reader's own).",
     // Each tool's description sits whole: it says when to call and what not to do after.
     // i18n-exempt: served to the crew in English
     verbs: [
       {
         verb: "integrations",
         tool: "integrations",
-        does: "list the captain's integrations",
+        does: "list the user's integrations",
         describedWhole: true,
       },
       {

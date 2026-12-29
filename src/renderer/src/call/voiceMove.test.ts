@@ -202,7 +202,7 @@ describe("going to a card by voice", () => {
     useShellStore.setState({
       cards: [
         WELCOME,
-        { ...FIX, ended: { by: "firstmate", at: 1, line: "Closed by the first mate." } },
+        { ...FIX, ended: { by: "firstmate", at: 1, line: "Closed by the GM." } },
         RELEASE,
       ],
       cardIndex: 0,

@@ -15,6 +15,7 @@ import type { Scenario } from "./mockProvider";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
+import { openSettingsPlace } from "./settingsPlaces";
 
 export const git = (...args: string[]) =>
   execFileSync("git", args, { stdio: "pipe" }).toString().trim();
@@ -189,13 +190,13 @@ export function healthLines(userDataDir: string): string[] {
 
 export async function openProjects(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Projects" }).click();
+  await openSettingsPlace(page, "games");
 }
 
 /** Settings -> Integrations, where the github.com sign-in lives (INF-775, the captain's q2). */
 export async function openIntegrations(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title }).click();
+  await openSettingsPlace(page, "links");
 }
 
 export async function send(page: Page, text: string) {
@@ -211,7 +212,7 @@ export async function askFirstmate(
   words: string,
   calls: ScriptedCall[],
 ): Promise<string[]> {
-  if (!launched.mockProvider) throw new Error("Asking the first mate needs the mock provider");
+  if (!launched.mockProvider) throw new Error("Asking the GM needs the mock provider");
   await waitForFirstmateIdle(launched.page);
   const answer = launched.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

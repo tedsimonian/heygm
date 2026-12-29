@@ -141,9 +141,9 @@ describe("recoverAtBoot", () => {
 
   it("hands wakes parked on the retired supervision lane to the first mate", async () => {
     const { inbox, run } = boot({ enteredSafeMode: false });
-    const first = inbox.enqueue(SUPERVISION_RECIPIENT, "a crewmate reported");
+    const first = inbox.enqueue(SUPERVISION_RECIPIENT, "a helper reported");
     const second = inbox.enqueue(SUPERVISION_RECIPIENT, "a check finished");
-    const own = inbox.enqueue(FIRSTMATE_RECIPIENT, "the captain asked");
+    const own = inbox.enqueue(FIRSTMATE_RECIPIENT, "the user asked");
     await run();
     expect(inbox.allFor(SUPERVISION_RECIPIENT)).toEqual([]);
     expect(

@@ -145,7 +145,7 @@ describe("Ollama through real Pi sessions", () => {
   it("compacts a resumed long conversation before sending the new ask, then keeps tools and the new ask intact", async () => {
     const f = await setup((request) =>
       !request.tools?.length
-        ? { content: "## Goal\nAnswer the captain.\n## Key context\nThe remembered port is 7443." }
+        ? { content: "## Goal\nAnswer the user.\n## Key context\nThe remembered port is 7443." }
         : request.messages.at(-1)?.role === "tool"
           ? finish
           : cardAnswer,
@@ -183,7 +183,7 @@ describe("Ollama through real Pi sessions", () => {
     session.subscribe((event) => {
       if (event.type === "tool_end" && event.usage) completions.push(event);
     });
-    await session.prompt("Newest captain ask: what is 2 + 2?");
+    await session.prompt("Newest user ask: what is 2 + 2?");
     expect(completions).toHaveLength(1);
     expect(completions[0]?.usage).toEqual({
       input: 12000,
@@ -203,7 +203,7 @@ describe("Ollama through real Pi sessions", () => {
       entries.some((entry) => entry.type === "compaction" && entry.summary.includes("7443")),
     ).toBe(true);
     const request = f.server.requests.find((r) => r.tools?.length);
-    expect(request?.messages.some((m) => m.content.includes("Newest captain ask"))).toBe(true);
+    expect(request?.messages.some((m) => m.content.includes("Newest user ask"))).toBe(true);
     expect(request?.messages.some((m) => m.content.includes("7443"))).toBe(true);
     expect(JSON.stringify(request).length).toBeLessThan(55000);
   });
@@ -272,7 +272,7 @@ describe("Ollama through real Pi sessions", () => {
     });
     const session = await f.create(history.getSessionFile(), "Card accepted", 35);
     try {
-      const failed = session.prompt("new captain question").then(
+      const failed = session.prompt("new user question").then(
         () => undefined,
         (error: unknown) => error,
       );
@@ -295,7 +295,7 @@ describe("Ollama through real Pi sessions", () => {
         saved
           .buildSessionContext()
           .messages.some(
-            (message) => message.role === "user" && message.content === "new captain question",
+            (message) => message.role === "user" && message.content === "new user question",
           ),
       ).toBe(false);
     } finally {
@@ -320,7 +320,7 @@ describe("Ollama through real Pi sessions", () => {
     async (_name, response, expected) => {
       const f = await setup(() => response);
       const session: ModelSession = await f.create();
-      await expect(session.prompt("captain asks")).rejects.toThrow(expected);
+      await expect(session.prompt("user asks")).rejects.toThrow(expected);
     },
   );
 });

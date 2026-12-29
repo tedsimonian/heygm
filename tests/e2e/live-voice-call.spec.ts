@@ -50,6 +50,7 @@ import {
   CALL_WHOLE_REPLY,
   callFinished,
 } from "./scenarios/callFinished";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import {
   commandSearch,
@@ -118,9 +119,7 @@ async function keepFirstmateOnStandIn(page: Page): Promise<void> {
 
 async function openIntelligence(app: LaunchedApp): Promise<Locator> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  const tab = app.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-  await focusOn(tab);
-  await pressKey(tab, "Enter");
+  await openSettingsPlace(app.page, "subscriptions", { item: "live-voice", keys: true });
   const group = app.page.locator('[data-slot-group="live-voice"]');
   await expect(group).toBeVisible();
   return group;
@@ -164,17 +163,12 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
     expect(standIn?.urls).toEqual([]);
   });
 
-  // Live voice is a section beside Models (INF-17677, candidate 23), so a closed Models hides none of it.
-  await test.step("with the Models heading closed in Settings, ⌥⌘C still lands on the first voice to pick", async () => {
-    const heading = page.locator('button[aria-controls="fm-subs-models-panel"]');
-    await expect(heading).toHaveAttribute("aria-expanded", "true");
-    await focusOn(heading);
-    await pressKey(heading, "Enter");
-    await expect(heading).toHaveAttribute("aria-expanded", "false");
+  // Live voice is a page of its own, so another page being open hides none of it.
+  await test.step("with Models open in Settings, ⌥⌘C still lands on the first voice to pick", async () => {
+    await openSettingsPlace(page, "models", { keys: true });
     await pressWindowKey(app.app, "C", ["meta", "alt"]);
     const choose = page.locator("[data-live-voice-land]");
     await expect(choose).toBeFocused();
-    await expect(heading).toHaveAttribute("aria-expanded", "false");
     await expect(choose).toHaveAccessibleName(
       m.settingsLiveVoiceLine({ model: GROK_VOICE_NAME, provider: "Grok" }),
     );
@@ -302,9 +296,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
   launched = await launchApp({ userDataDir, withMockProvider: true });
   const { page } = launched;
   await keepFirstmateOnStandIn(page);
-  // With its one sign-in paused, the Models board has nothing to show; Live voice still shows.
   const group = await openIntelligence(launched);
-  await expect(page.locator('button[aria-controls="fm-subs-models-panel"]')).toHaveCount(0);
   const grok = group.locator('[data-live-voice-source="xai"]');
 
   await test.step("every provider is listed, each saying what it needs, with nothing to pick", async () => {
@@ -347,6 +339,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     });
     await focusOn(paused);
     await pressKey(paused, "Enter");
+    await openSettingsPlace(page, "subscriptions", { item: "live-voice", keys: true });
     await expect(choiceOf(group, GROK_VOICE_NAME, "Grok")).toBeVisible();
     await expect(grok).toHaveAttribute("data-state", "ready");
   });
@@ -370,6 +363,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     await pressKey(bedrockCancel, "Enter");
     await expect(bedrockSignIn).toHaveCount(0);
 
+    await openSettingsPlace(page, "subscriptions", { item: "live-voice", keys: true });
     const openRouterStep = group.locator('[data-live-voice-unlock="openrouter"]');
     await focusOn(openRouterStep);
     await pressKey(openRouterStep, "Enter");
@@ -944,10 +938,9 @@ for (const version of ["0.1.30", "0.1.31-alpha.4"])
       await runFromSearch(app, page, "settings.keyboard");
       await showKeyless(page, "firstmate.reply");
       await showKeyless(page, "call.toggle");
-      const tab = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-      await focusOn(tab);
-      await pressKey(tab, "Enter");
+      await openSettingsPlace(page, "models", { keys: true });
       await expect(page.locator('[data-decision-choice="auto"]')).toBeVisible();
+      await openSettingsPlace(page, "subscriptions", { item: "live-voice", keys: true });
       await expect(liveVoice).toHaveCount(1);
       await page.screenshot({ path: test.info().outputPath("intelligence.png") });
     });

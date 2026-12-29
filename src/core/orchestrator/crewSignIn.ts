@@ -61,7 +61,7 @@ export function signInCardText(facts: {
   const crewmate = where ? `The helper ${where}` : "The helper";
   if (provider && isCustomApiProvider(provider)) {
     const connection = label ? `${label}, your custom connection` : "its custom connection";
-    return `${crewmate} could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}${where ? ` ${where}` : ""}, then Save to check it again.`;
+    return `${crewmate} could not reach ${connection}. In Settings → AI and spending, press Edit on ${label ? "it" : "that connection"}${where ? ` ${where}` : ""}, then Save to check it again.`;
   }
   if (access) return claudeAccessRefusedText(crewmate, access, where);
   const name = PROVIDER_CATALOG.find((entry) => entry.id === provider)?.name;

@@ -112,9 +112,9 @@ export function backlogLeftLine(actor: "captain" | "firstmate", basis?: BacklogS
   const on = !basis
     ? ""
     : "words" in basis
-      ? `, citing the captain: "${basis.words.trim()}"`
+      ? `, citing the user: "${basis.words.trim()}"`
       : ` because ${basis.reason.trim().replace(/[.!?]+$/, "")}`;
-  return `This task left the backlog: ${actor === "captain" ? "the captain" : "the first mate"} started it again${on}. Carry on from where you stopped, with anything that waited on this task while it was there.`;
+  return `This task left the backlog: ${actor === "captain" ? "the user" : "the GM"} started it again${on}. Carry on from where you stopped, with anything that waited on this task while it was there.`;
 }
 
 /**
@@ -806,7 +806,7 @@ export class HostOps {
     this.core.intake.graphChanged();
     return {
       ok: true,
-      text: `Moved ${handle} back to the backlog: its turn stops and its work stays. Nothing wakes it until ${seatTool("update_task")} start_now or the captain's Start.`,
+      text: `Moved ${handle} back to the backlog: its turn stops and its work stays. Nothing wakes it until ${seatTool("update_task")} start_now or the user's Start.`,
     };
   }
 
@@ -854,7 +854,7 @@ export class HostOps {
     return {
       ok: true,
       // i18n-exempt: the report tool's receipt, served only to the crewmate
-      text: `${key} moved to the backlog with your stop. It goes to no review and hears no review handoff until a recorded start: the captain's Start, or the first mate's start citing the captain's words or the reason that cleared.`,
+      text: `${key} moved to the backlog with your stop. It goes to no review and hears no review handoff until a recorded start: the user's Start, or the GM's start citing the user's words or the reason that cleared.`,
     };
   }
 
@@ -876,7 +876,7 @@ export class HostOps {
       return `Could not start ${handle}: ${caught instanceof Error ? caught.message : String(caught)}`;
     }
     // i18n-exempt: served to the first mate's start tools; the captain's Start reads nothing back
-    return `Started ${handle}. Its crewmate carries on in a new conversation.`;
+    return `Started ${handle}. Its helper carries on in a new conversation.`;
   }
 
   /**
@@ -926,8 +926,8 @@ export class HostOps {
     this.core.intake.graphChanged();
     if (crashHeld)
       // i18n-exempt: served to the first mate's start tools; the captain's Start reads nothing back
-      return `${handle} left the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`;
-    return `Started ${handle} again from the backlog. Its crewmate carries on in the same conversation.`;
+      return `${handle} left the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your GM steers it, restarts it or moves it.`;
+    return `Started ${handle} again from the backlog. Its helper carries on in the same conversation.`;
   }
 
   /**
@@ -958,10 +958,10 @@ export class HostOps {
       return audience === "captain"
         ? m.taskStartWithFirstmate({ task: handle })
         : // i18n-exempt: served to the first mate's start tools, never shown to a person
-          `${handle} is assigned to you and was handed to you already; no crewmate starts on it. ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`;
+          `${handle} is assigned to you and was handed to you already; no helper starts on it. ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`;
     if (this.startsUnsaved(record)) return undefined;
     if (record.status !== "open" || record.kind !== "work") {
-      return `Cannot start ${handle} now: it is ${describeStatus(record)}, not queued work.${record.status === "dropped" ? (audience === "tool" ? ` On the captain’s request, use ${seatTool("update_task")} start_again to create a replacement.` : " Use Start again on its record to create a replacement.") : ""}`;
+      return `Cannot start ${handle} now: it is ${describeStatus(record)}, not queued work.${record.status === "dropped" ? (audience === "tool" ? ` On the user’s request, use ${seatTool("update_task")} start_again to create a replacement.` : " Use Start again on its record to create a replacement.") : ""}`;
     }
     // The Firstmate finishes a pending Start; nobody else starts it twice.
     const awaitsFirstmate = audience === "tool" && this.pendingStarts.has(record.id);

@@ -12,7 +12,6 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { RUN_WORDS } from "../../src/main/runCommand";
 import { RETURN_PASTE_WORDS } from "../../src/renderer/src/devices/viewWords";
-import { builtinManifest } from "../../src/renderer/src/plugins/builtin/manifest";
 import { FOLDER_THERE_WORDS } from "../../src/renderer/src/settings/addProjectWords";
 import { claimedPort } from "../helpers/claimedPort";
 import {
@@ -23,7 +22,14 @@ import {
   startGoogleStandIn,
 } from "../helpers/googleStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
-import { BUILDER, linkInTab, openDevices, rowAction, selectDevice } from "./deviceFixtures";
+import {
+  addDevice,
+  BUILDER,
+  linkInTab,
+  openDevices,
+  rowAction,
+  selectDevice,
+} from "./deviceFixtures";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
@@ -42,6 +48,7 @@ import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { readSavedData } from "./savedData";
 import { launchSecrets, secretsEntry } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { showCard, shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -84,12 +91,6 @@ const RUN_NAME = "Mac mini";
 
 /** The seeded sign-in card's one button, named once where it goes in and where it is pressed. */
 const OPEN_SETTINGS_LABEL = "Open settings";
-
-function tabLabel(id: string): string {
-  const section = builtinManifest.contributes.settingsSections.find((entry) => entry.id === id);
-  if (!section) throw new Error(`No Settings section ${id}`);
-  return section.label;
-}
 
 const children: { child: ChildProcessWithoutNullStreams; exited: Promise<number | null> }[] = [];
 let view: LaunchedApp | undefined;
@@ -199,9 +200,7 @@ async function cardOpensSettingsHere(page: Page): Promise<void> {
     const card = shownCard(page, PROVIDER_SIGN_IN_TITLE);
     await pressKey(card.getByRole("button", { name: OPEN_SETTINGS_LABEL, exact: true }), "Enter");
     await expect(settingsSection(page, "subscriptions")).toBeVisible();
-    await expect(
-      page.getByRole("tab", { name: tabLabel("subscriptions"), exact: true }),
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(settingsTab(page, "subscriptions")).toHaveAttribute("aria-selected", "true");
   });
 }
 
@@ -317,7 +316,6 @@ test("another computer controls a first mate started by a command: its Settings,
     // INF-1339: Automation opens by its command too.
     await runFromSearch(app, page, "settings.automation");
     await expect(settingsSection(page, "automation")).toBeVisible();
-    const tabs = page.getByRole("tab");
     for (const id of [
       "general",
       "appearance",
@@ -329,11 +327,11 @@ test("another computer controls a first mate started by a command: its Settings,
       "integrations",
       "devices",
     ])
-      await expect(tabs.filter({ hasText: tabLabel(id) })).toHaveCount(1);
+      await expect(settingsTab(page, id)).toHaveCount(1);
   });
 
   await test.step("a projects folder typed here is checked and saved where the first mate lives", async () => {
-    await pressKey(page.getByRole("tab", { name: tabLabel("projects"), exact: true }), "Enter");
+    await openSettingsPlace(page, "projects", { item: "projects-folder", keys: true });
     const row = settingRow(page, "projects-folder");
     const choose = row.getByRole("button", { name: "Choose folder", exact: true });
     // The button waits for the first mate's answer of where the folder is now.
@@ -429,7 +427,7 @@ test("another computer controls a first mate with its window: a card's Settings 
       await page.keyboard.press("Escape");
       await openDevices(page);
       // A command for another user of the first mate's computer, made here.
-      await pressKey(page.locator('[data-device-add="user"]'), "Enter");
+      await addDevice(page, "user", { keys: true });
       const made = (await linkInTab(page).textContent()) ?? "";
       const link = made.slice(made.indexOf(PAIRING_LINK_PREFIX), made.lastIndexOf("'"));
       const dataDir = scratchDir("run-control-stand-in-");

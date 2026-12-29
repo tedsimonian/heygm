@@ -31,36 +31,41 @@ type Drawn = { label: string; lines: number; box: DOMRect; isDefault: boolean; c
 
 function drawnButtons(): Drawn[] {
   const actions = part("[data-card-actions]") as HTMLElement;
-  return [...actions.querySelectorAll<HTMLButtonElement>("button")].map((button) => {
-    const range = document.createRange();
-    const tops = new Set<number>();
-    let label = "";
-    const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      // The label only: the key and the unshown pending words are hidden from reading too.
-      if (node.parentElement?.closest('[aria-hidden="true"]') || !node.textContent?.trim())
-        continue;
-      label += node.textContent;
-      range.selectNodeContents(node);
-      for (const rect of range.getClientRects()) tops.add(Math.round(rect.top));
-    }
-    return {
-      label: label.trim(),
-      lines: tops.size,
-      box: box(button),
-      isDefault: button.hasAttribute("data-card-action-default"),
-      chat: button.hasAttribute("data-card-chat"),
-    };
-  });
+  return [...actions.querySelectorAll<HTMLButtonElement>("button:not([data-advanced-button])")].map(
+    (button) => {
+      const range = document.createRange();
+      const tops = new Set<number>();
+      let label = "";
+      const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        // The label only: the key and the unshown pending words are hidden from reading too.
+        if (node.parentElement?.closest('[aria-hidden="true"]') || !node.textContent?.trim())
+          continue;
+        label += node.textContent;
+        range.selectNodeContents(node);
+        for (const rect of range.getClientRects()) tops.add(Math.round(rect.top));
+      }
+      return {
+        label: label.trim(),
+        lines: tops.size,
+        box: box(button),
+        isDefault: button.hasAttribute("data-card-action-default"),
+        chat: button.hasAttribute("data-card-chat"),
+      };
+    },
+  );
 }
 
-/** The room inside the buttons' row, and the gap its groups put between two buttons. */
+/** The room inside the buttons' row beside the door to Advanced information, and the gap its groups put between two buttons. */
 function rowRoom(): { width: number; gap: number } {
   const actions = part("[data-card-actions]") as HTMLElement;
   const style = getComputedStyle(actions);
+  const door = shown("[data-advanced-button]") as HTMLElement;
   return {
     width:
       actions.clientWidth -
+      box(door).width -
+      Number.parseFloat(style.columnGap) -
       Number.parseFloat(style.paddingInlineStart) -
       Number.parseFloat(style.paddingInlineEnd),
     gap: Number.parseFloat(style.columnGap),

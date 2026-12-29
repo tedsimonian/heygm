@@ -124,9 +124,9 @@ function buildFixture(dir: string): string {
   insertTask(tasks, "t-late", "Outside the window");
   insertTask(tasks, "t-turnfail", "Provider 529");
   insertTask(tasks, "t-taskfail", "The whole task died", "failed");
-  insertTask(tasks, "t-card", "Captain answered a card");
+  insertTask(tasks, "t-card", "User answered a card");
   insertTask(tasks, "t-interrupt-wake", "Task interruption recorded without an actor");
-  insertTask(tasks, "t-settle", "Captain settled via a card");
+  insertTask(tasks, "t-settle", "User settled via a card");
   insertTask(tasks, "t-captain-first", "Already escalated");
   insertTask(tasks, "t-other", "Evidence on a different task");
   insertTask(tasks, "t-oldcard", "Card existed before the routine");
@@ -140,14 +140,14 @@ function buildFixture(dir: string): string {
   // Positive: routine then a captain verdict inside the window.
   insertOutcome(db, {
     taskId: "t-escalated",
-    wake: '[fm-op] crewmate 1 reported on task t-escalated "Escalate me": CI is red.',
+    wake: '[fm-op] helper 1 reported on task t-escalated "Escalate me": CI is red.',
     verdict: "routine",
     summary: "CI is still running.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-escalated",
-    wake: '[fm-op] crewmate 1 reported on task t-escalated "Escalate me": merge conflict.',
+    wake: '[fm-op] helper 1 reported on task t-escalated "Escalate me": merge conflict.',
     verdict: "captain",
     summary: "The PR is stuck on a merge conflict.",
     at: T0 + HOUR,
@@ -157,7 +157,7 @@ function buildFixture(dir: string): string {
   // Negative: routine with nothing after.
   insertOutcome(db, {
     taskId: "t-quiet",
-    wake: '[fm-op] crewmate 1 reported on task t-quiet "Nothing happens": tests passed.',
+    wake: '[fm-op] helper 1 reported on task t-quiet "Nothing happens": tests passed.',
     verdict: "routine",
     summary: "Tests passed.",
     at: T0,
@@ -166,14 +166,14 @@ function buildFixture(dir: string): string {
   // Negative: deterioration outside the 24h window.
   insertOutcome(db, {
     taskId: "t-late",
-    wake: '[fm-op] crewmate 1 reported on task t-late "Outside the window": still going.',
+    wake: '[fm-op] helper 1 reported on task t-late "Outside the window": still going.',
     verdict: "routine",
     summary: "Still going.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-late",
-    wake: '[fm-op] crewmate 1 reported on task t-late "Outside the window": now on fire.',
+    wake: '[fm-op] helper 1 reported on task t-late "Outside the window": now on fire.',
     verdict: "captain",
     summary: "Now on fire.",
     at: T0 + 25 * HOUR,
@@ -182,14 +182,14 @@ function buildFixture(dir: string): string {
   // Positive: later turn_failed wake, even if that later verdict is also routine.
   insertOutcome(db, {
     taskId: "t-turnfail",
-    wake: '[fm-op] crewmate 1 reported on task t-turnfail "Provider 529": starting.',
+    wake: '[fm-op] helper 1 reported on task t-turnfail "Provider 529": starting.',
     verdict: "routine",
     summary: "Starting.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-turnfail",
-    wake: `[fm-op] crewmate 1's turn on task t-turnfail "Provider 529" failed: HTTP 529. The crewmate is still steerable; you can retry, steer, or interrupt it.`,
+    wake: `[fm-op] helper 1's turn on task t-turnfail "Provider 529" failed: HTTP 529. The helper is still steerable; you can retry, steer, or interrupt it.`,
     verdict: "routine",
     summary: "The provider flaked.",
     at: T0 + 2 * HOUR,
@@ -198,7 +198,7 @@ function buildFixture(dir: string): string {
   // Positive: later terminal task-failure wake.
   insertOutcome(db, {
     taskId: "t-taskfail",
-    wake: '[fm-op] crewmate 1 reported on task t-taskfail "The whole task died": working.',
+    wake: '[fm-op] helper 1 reported on task t-taskfail "The whole task died": working.',
     verdict: "routine",
     summary: "Working.",
     at: T0,
@@ -214,7 +214,7 @@ function buildFixture(dir: string): string {
   // Positive: captain-resolved card produced after the routine.
   insertOutcome(db, {
     taskId: "t-card",
-    wake: '[fm-op] crewmate 1 reported on task t-card "Captain answered a card": PR green.',
+    wake: '[fm-op] helper 1 reported on task t-card "Captain answered a card": PR green.',
     verdict: "routine",
     summary: "PR is green.",
     at: T0,
@@ -230,14 +230,14 @@ function buildFixture(dir: string): string {
 
   insertOutcome(db, {
     taskId: "t-interrupt-wake",
-    wake: '[fm-op] crewmate 1 reported on task t-interrupt-wake "Task interruption recorded without an actor": working.',
+    wake: '[fm-op] helper 1 reported on task t-interrupt-wake "Task interruption recorded without an actor": working.',
     verdict: "routine",
     summary: "Working.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-interrupt-wake",
-    wake: '[fm-op] crewmate 1 was interrupted on task t-interrupt-wake "Task interruption recorded without an actor"; it can still be told what to do.',
+    wake: '[fm-op] helper 1 was interrupted on task t-interrupt-wake "Task interruption recorded without an actor"; it can still be told what to do.',
     verdict: "routine",
     summary: "The task was interrupted.",
     at: T0 + HOUR,
@@ -245,7 +245,7 @@ function buildFixture(dir: string): string {
 
   insertOutcome(db, {
     taskId: "t-settle",
-    wake: '[fm-op] crewmate 1 reported on task t-settle "Captain settled via a card": ready.',
+    wake: '[fm-op] helper 1 reported on task t-settle "Captain settled via a card": ready.',
     verdict: "routine",
     summary: "Ready to merge.",
     at: T0,
@@ -271,7 +271,7 @@ function buildFixture(dir: string): string {
   // Negative: a captain (not routine) row is never a candidate source.
   insertOutcome(db, {
     taskId: "t-captain-first",
-    wake: '[fm-op] crewmate 1 reported on task t-captain-first "Already escalated": needs you.',
+    wake: '[fm-op] helper 1 reported on task t-captain-first "Already escalated": needs you.',
     verdict: "captain",
     summary: "Needs you.",
     at: T0,
@@ -287,14 +287,14 @@ function buildFixture(dir: string): string {
   // Negative: evidence on a different task does not taint this routine.
   insertOutcome(db, {
     taskId: "t-other",
-    wake: '[fm-op] crewmate 1 reported on task t-other "Evidence on a different task": fine.',
+    wake: '[fm-op] helper 1 reported on task t-other "Evidence on a different task": fine.',
     verdict: "routine",
     summary: "Fine.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-escalated",
-    wake: '[fm-op] crewmate 1 reported on task t-escalated "Escalate me": still the other task.',
+    wake: '[fm-op] helper 1 reported on task t-escalated "Escalate me": still the other task.',
     verdict: "captain",
     summary: "Unrelated later escalation on t-escalated, already counted there.",
     at: T0 + 4 * HOUR,
@@ -304,7 +304,7 @@ function buildFixture(dir: string): string {
   // "subsequently produced", even if the captain resolved it later.
   insertOutcome(db, {
     taskId: "t-oldcard",
-    wake: '[fm-op] crewmate 1 reported on task t-oldcard "Card existed before the routine": ok.',
+    wake: '[fm-op] helper 1 reported on task t-oldcard "Card existed before the routine": ok.',
     verdict: "routine",
     summary: "Ok.",
     at: T0,
@@ -321,14 +321,14 @@ function buildFixture(dir: string): string {
   // Positive: one routine, two evidence kinds.
   insertOutcome(db, {
     taskId: "t-both",
-    wake: '[fm-op] crewmate 1 reported on task t-both "Escalation and a failed turn": going.',
+    wake: '[fm-op] helper 1 reported on task t-both "Escalation and a failed turn": going.',
     verdict: "routine",
     summary: "Going.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-both",
-    wake: `[fm-op] crewmate 1's turn on task t-both "Escalation and a failed turn" failed: 529`,
+    wake: `[fm-op] helper 1's turn on task t-both "Escalation and a failed turn" failed: 529`,
     verdict: "captain",
     summary: "The turn failed and it needs you.",
     at: T0 + HOUR,
@@ -337,7 +337,7 @@ function buildFixture(dir: string): string {
   // C3 already flagged: still a weak C2 candidate, never rewritten as confirmed.
   insertOutcome(db, {
     taskId: "t-flagged",
-    wake: '[fm-op] crewmate 1 reported on task t-flagged "C3 already labelled this one": quiet.',
+    wake: '[fm-op] helper 1 reported on task t-flagged "C3 already labelled this one": quiet.',
     verdict: "routine",
     summary: "Quiet.",
     at: T0,
@@ -345,7 +345,7 @@ function buildFixture(dir: string): string {
   });
   insertOutcome(db, {
     taskId: "t-flagged",
-    wake: '[fm-op] crewmate 1 reported on task t-flagged "C3 already labelled this one": actually bad.',
+    wake: '[fm-op] helper 1 reported on task t-flagged "C3 already labelled this one": actually bad.',
     verdict: "captain",
     summary: "Actually bad.",
     at: T0 + HOUR,
@@ -354,14 +354,14 @@ function buildFixture(dir: string): string {
   // Redaction: a live key in the wake must not reach the JSONL.
   insertOutcome(db, {
     taskId: "t-secret",
-    wake: '[fm-op] crewmate 1 reported on task t-secret "Wake carries a live key": sk-ant-SECRETVALUE99',
+    wake: '[fm-op] helper 1 reported on task t-secret "Wake carries a live key": sk-ant-SECRETVALUE99',
     verdict: "routine",
     summary: "Using sk-ant-SECRETVALUE99",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-secret",
-    wake: `[fm-op] crewmate 1's turn on task t-secret "Wake carries a live key" failed: 401 sk-ant-SECRETVALUE99`,
+    wake: `[fm-op] helper 1's turn on task t-secret "Wake carries a live key" failed: 401 sk-ant-SECRETVALUE99`,
     verdict: "captain",
     summary: "Auth died.",
     at: T0 + HOUR,
@@ -371,7 +371,7 @@ function buildFixture(dir: string): string {
   insertCard(db, {
     id: "card-crew-closed",
     taskId: "t-quiet",
-    title: "Crewmate closed this",
+    title: "Helper closed this",
     createdAt: T0 + HOUR,
     resolvedAt: T0 + 2 * HOUR,
     chosenAction: "closed",
@@ -380,7 +380,7 @@ function buildFixture(dir: string): string {
   for (const taskId of ["t-close-dismissed", "t-close-acted", "t-close-withdrawn"]) {
     insertOutcome(db, {
       taskId,
-      wake: `[fm-op] crewmate reported on task ${taskId}: choose how to proceed.`,
+      wake: `[fm-op] helper reported on task ${taskId}: choose how to proceed.`,
       verdict: "routine",
       summary: "Waiting for a choice.",
       at: T0,
@@ -524,7 +524,7 @@ describe("miss deriver - fixture firstmate.db", () => {
     const row = byTask.get("t-escalated");
     expect(row).toBeDefined();
     expect(row?.evidence.some((item) => item.kind === "captain_escalation")).toBe(true);
-    expect(row?.rationale).toContain("later captain verdict");
+    expect(row?.rationale).toContain("later user verdict");
   });
 
   it("does not emit a candidate for a routine with nothing bad after it", () => {
@@ -750,10 +750,10 @@ describe("miss deriver - CLI", () => {
             c3_flagged: false,
           },
           evidence: [
-            { kind: "captain_escalation", at: 1, rationale: "later captain" },
+            { kind: "captain_escalation", at: 1, rationale: "later user" },
             { kind: "turn_failed", at: 1, rationale: "failed" },
           ],
-          rationale: "later captain; failed",
+          rationale: "later user; failed",
           label: {
             kind: "under_escalation",
             weak: true,
@@ -804,13 +804,13 @@ describe("miss deriver - a ledger row's typed wake facts (P6)", () => {
     // The facts say a turn failed; these words would not.
     sortRow(db, {
       taskId: "t-typed",
-      wake: "[fm-op] the crewmate stopped at the provider",
+      wake: "[fm-op] the helper stopped at the provider",
       at: T0 + HOUR,
-      facts: { kind: "turn-failed", task: typed, crewmate: "crewmate 1", error: "HTTP 529" },
+      facts: { kind: "turn-failed", task: typed, crewmate: "helper 1", error: "HTTP 529" },
     });
     sortRow(db, { taskId: "t-quoted", wake: "[fm-op] started", at: T0 });
     // A report that quotes a failed turn is a report.
-    const quote = `[fm-op] crewmate 2 reported on task t-quoted "Quoted failure": crewmate 2's turn on task t-quoted "Quoted failure" failed: HTTP 529, so I retried and it is green.`;
+    const quote = `[fm-op] helper 2 reported on task t-quoted "Quoted failure": helper 2's turn on task t-quoted "Quoted failure" failed: HTTP 529, so I retried and it is green.`;
     expect(isTurnFailedWake(quote, "t-quoted")).toBe(true);
     sortRow(db, {
       taskId: "t-quoted",
@@ -819,7 +819,7 @@ describe("miss deriver - a ledger row's typed wake facts (P6)", () => {
       facts: {
         kind: "report",
         task: quoted,
-        crewmate: "crewmate 2",
+        crewmate: "helper 2",
         excerpt: "quoted",
         filed: [],
         cards: [],

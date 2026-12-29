@@ -466,7 +466,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         action: "decision-use-off",
         evidence: "Turn it on.",
       }),
-    ).rejects.toThrow("stays with the captain");
+    ).rejects.toThrow("stays with the user");
     expect(
       (await core.dispatch("inf:settings:decisions", [])).uses?.find((each) => each.id === use.id)
         ?.on,
@@ -652,7 +652,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       ["copy-stop", { deviceId: "mini" }],
     ] as const) {
       const answer = await change.run({ action, value });
-      expect(answer.text, action).toContain("Give the captain's words");
+      expect(answer.text, action).toContain("Give the user's words");
     }
     for (const [channel, args, action] of [
       ["inf:secrets:action", [{ kind: "delete-history" }], "secret-end-read"],
@@ -665,7 +665,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           action,
           evidence: "Please.",
         }),
-      ).rejects.toThrow("stays with the captain");
+      ).rejects.toThrow("stays with the user");
   });
 
   it("leaves the captain's own clicks on newly claimed requests as they were", async () => {
@@ -1700,7 +1700,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           computer: "Studio",
         }),
       ).rejects.toThrow(
-        "Reads answer the first mate's computer; computer names a window only for a window's own setting.",
+        "Reads answer the GM's computer; computer names a window only for a window's own setting.",
       );
     } finally {
       window.mockRestore();

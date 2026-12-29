@@ -193,7 +193,7 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
       "card-fm-no-headroom",
       null,
       "decision",
-      "Firstmate has used up its allowance",
+      "GM has used up its allowance",
       actions([{ id: "open-settings", label: "Open settings", variant: "primary" }]),
       4,
       null,

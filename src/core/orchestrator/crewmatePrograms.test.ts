@@ -230,7 +230,7 @@ describe("a crewmate's start_program (INF-3022)", () => {
     // A bound is raised only on the captain's words delivered into this turn,
     // as update_task program_bound is on the first mate's (the review's ruling).
     expect(await h.spec?.onStartProgram?.({ program: program.key, bound: 2 })).toContain(
-      "raised only on the captain's words",
+      "raised only on the user's words",
     );
     expect(h.tasks.get(program.id)?.shape?.program?.bound).toBe(1);
     await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, it may run one more.", "captain");
@@ -399,7 +399,7 @@ describe("a crewmate's start_program (INF-3022)", () => {
     expect(h.spec?.onStartProgram).toBeUndefined();
     // INF-8592 finding 3 part 2: a brief that asks for a program is told it has none.
     expect(String(h.sessions[0]?.promptCalls[0])).toContain(
-      "start_program is not served to this task, because the captain switched the Programs runbook off",
+      "start_program is not served to this task, because the user switched the Programs runbook off",
     );
   });
 

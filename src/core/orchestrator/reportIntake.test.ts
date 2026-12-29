@@ -49,7 +49,7 @@ async function builder(delivery: "direct-pr" | "local-only" = "direct-pr") {
   await tick();
   const spec = h.specs.at(-1);
   if (!spec?.onReport || !spec.onFollowup || !spec.onReply || !spec.onCard)
-    throw new Error("the crewmate's tools are not bound");
+    throw new Error("the helper's tools are not bound");
   return {
     ...h,
     crewmate,
@@ -106,7 +106,7 @@ describe("what a crewmate reports", () => {
     h.supervisor.cardActions.replyToCard(cardId, "Why 8?");
     await tick();
     const captainLine = askedOn(h.supervisor, cardId);
-    if (captainLine === undefined) throw new Error("the captain's line is missing");
+    if (captainLine === undefined) throw new Error("the user's line is missing");
     const lifecycle = h.cardStore.get(cardId)?.lifecycleId ?? "";
     const ask = (card: { id: string; lifecycle: string; messageId: number } | null) =>
       h.inbox.requestResponse(h.taskId, "Why 8?", card ? { card } : {}).request.id;
@@ -134,7 +134,7 @@ describe("what a crewmate reports", () => {
     );
     const otherMessage = ask({ id: cardId, lifecycle, messageId: captainLine + 100 });
     expect(line(otherMessage, "r4", captainLine)).toContain(
-      `request ${otherMessage} asks about the captain's message ${captainLine + 100}; name it in answers_message.`,
+      `request ${otherMessage} asks about the user's message ${captainLine + 100}; name it in answers_message.`,
     );
     expect(h.inbox.savedResponse("r1")).toBeUndefined();
 
@@ -170,7 +170,7 @@ describe("what a crewmate reports", () => {
     h.supervisor.cardActions.replyToCard(cardId, "Why 8?");
     await tick();
     const captainLine = askedOn(h.supervisor, cardId);
-    if (captainLine === undefined) throw new Error("the captain's line is missing");
+    if (captainLine === undefined) throw new Error("the user's line is missing");
     const first = h.supervisor.cards.replyAs(
       { actor: "firstmate" },
       { cardId, text: "8 is where the meter stops missing presses.", answersMessage: captainLine },
@@ -184,7 +184,7 @@ describe("what a crewmate reports", () => {
     const response = { requestId: request.id, responseId: "why-8", status: "answered" as const };
     const text = "8 is the press count the meter misses.";
 
-    const refusal = `request ${request.id} asks about the captain's message ${captainLine}, which message ${first.replyId} from your GM already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
+    const refusal = `request ${request.id} asks about the user's message ${captainLine}, which message ${first.replyId} from your GM already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
     expect(h.reply({ cardId, text, answersMessage: captainLine, response })).toContain(refusal);
     expect(h.reply({ cardId, text, response })).toContain(refusal);
     expect(h.inbox.savedResponse("why-8")).toBeUndefined();
@@ -193,7 +193,7 @@ describe("what a crewmate reports", () => {
     // What the refusal names passes: the line as a comment, then the
     // response in the report, while the first mate's line keeps the answer.
     expect(h.reply({ cardId, text, answersMessage: captainLine })).toContain(
-      `added as a comment: your GM had already answered the captain's message ${captainLine}`,
+      `added as a comment: your GM had already answered the user's message ${captainLine}`,
     );
     await h.report("Said why 8 on the card.", undefined, { responses: [response] });
     expect(h.inbox.savedResponse("why-8")).toMatchObject({ requestId: request.id });
@@ -218,7 +218,7 @@ describe("what a crewmate reports", () => {
         scenarios: [
           {
             id: "count-press",
-            source: "the captain's words",
+            source: "the user's words",
             importance: "required",
             action: "Press the meter eight times",
             expected: "The meter reads 8",
@@ -254,7 +254,7 @@ describe("what a crewmate reports", () => {
       scenario: "count-press",
       action: "Post the meter's count",
       destination: "The staging dashboard",
-      audience: "Only the captain",
+      audience: "Only the user",
       visibility: "captain-only" as const,
       persistent: false,
       purpose: "Show the count reaches the dashboard",

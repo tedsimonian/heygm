@@ -43,7 +43,7 @@ import { pressKey, pressKeyEndingApp } from "./windowKeys";
 test.afterEach(endCommands);
 
 /** The card the command's record holds before it starts, which the window beside it shows. */
-const RUN_CARD_TITLE = "A card the command's first mate shows";
+const RUN_CARD_TITLE = "A card the command's GM shows";
 
 function seededDataDir(provider: MockProviderServer): string {
   const userDataDir = scratchDir("heygm-run-window-");
@@ -56,7 +56,7 @@ function seededDataDir(provider: MockProviderServer): string {
       priority: HOST_CARD_PRIORITY,
       title: RUN_CARD_TITLE,
       meta: "HeyGM",
-      body: "<p>Shown by the first mate a command started.</p>",
+      body: "<p>Shown by the GM a command started.</p>",
       actions: [],
       status: "ready",
       createdAt: Date.now(),

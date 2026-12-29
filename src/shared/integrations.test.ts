@@ -138,7 +138,7 @@ describe("the rows of an approval card a click's answers read", () => {
           answer(buildRowAlwaysFieldOf("a"), ["always"]),
           answer(buildRowAlwaysFieldOf("b"), []),
           answer(buildRowAlwaysFieldOf("c"), ["allow"]),
-          answer("anything_else", [], "words of the captain's own"),
+          answer("anything_else", [], "words of the user's own"),
           answer("scope", ["whatever"]),
         ],
         offered,

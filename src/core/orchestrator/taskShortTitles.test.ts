@@ -57,7 +57,7 @@ async function working() {
   });
   await tick();
   const followup = h.specs.at(-1)?.onFollowup;
-  if (!followup) throw new Error("the crewmate's follow-up tool is not bound");
+  if (!followup) throw new Error("the helper's follow-up tool is not bound");
   return { ...h, taskId, followup };
 }
 
@@ -69,7 +69,7 @@ describe("a task's short title", () => {
     const planned = h.supervisor.intake.plan({
       title: "Choose what crew labels show",
       shortTitle: "Helper labels",
-      intent: intentOf("let the captain choose what crew labels show"),
+      intent: intentOf("let the user choose what crew labels show"),
       repoId: "meter",
     });
     expect(planned.shortTitle).toBe("Helper labels");
@@ -119,7 +119,7 @@ describe("a task's short title", () => {
         h.supervisor.intake.commission({
           title: "Choose what crew labels show",
           shortTitle,
-          intent: intentOf("let the captain choose what crew labels show"),
+          intent: intentOf("let the user choose what crew labels show"),
           repoId: "meter",
         }),
       ).rejects.toThrow(`Nothing was spawned. ${named}`);
@@ -127,7 +127,7 @@ describe("a task's short title", () => {
         h.supervisor.intake.plan({
           title: "Choose what crew labels show",
           shortTitle,
-          intent: intentOf("let the captain choose what crew labels show"),
+          intent: intentOf("let the user choose what crew labels show"),
           repoId: "meter",
         }),
       ).toThrow(`Nothing was filed. ${named}`);
@@ -188,7 +188,7 @@ describe("a task's short title", () => {
     const { tools, tasks } = await firstmateSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
-      if (!found) throw new Error(`the first mate serves no ${name}`);
+      if (!found) throw new Error(`the GM serves no ${name}`);
       return found;
     };
     seedTask(tasks, { id: "meter", title: "Count the meter's presses", status: "queued" });
@@ -227,7 +227,7 @@ describe("a task's short title", () => {
       id,
       title: `Build the ${id} part`,
       ...(shortTitle ? { short_title: shortTitle } : {}),
-      goal: `Build the ${id} part of the crew labels.`,
+      goal: `Build the ${id} part of the helpers label.`,
       kind: "implement",
       needs: [],
     });
@@ -260,7 +260,7 @@ describe("a task's short title", () => {
       id,
       title: `Build the ${id} part`,
       short_title: shortTitle,
-      goal: `Build the ${id} part of the crew labels.`,
+      goal: `Build the ${id} part of the helpers label.`,
       kind: "implement",
       needs: [],
     });

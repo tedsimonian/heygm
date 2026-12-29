@@ -56,11 +56,11 @@ function reviewVerdictProblem(
     .filter((scenario) => acceptedGap(state, scenario.id))
     .map((scenario) => scenario.id);
   if (!accepted.length) return ruled;
-  return `${ruled} The captain's accepted gap for ${accepted.join(", ")} leaves that proof missing, so the run and its review stay inconclusive; the host shows the gap as ${LIVE_VALIDATION_WORDS.exception}.`;
+  return `${ruled} The user's accepted gap for ${accepted.join(", ")} leaves that proof missing, so the run and its review stay inconclusive; the host shows the gap as ${LIVE_VALIDATION_WORDS.exception}.`;
 }
 
 function missingAllowance(source: string): string {
-  return `${source === STANDING_WORDS_FROM ? "No standing override of the captain's stands on this task now." : `No current consent from ${source} stands on this task.`} Name a current direction you are served, heard from the captain, by its d: id, standing for the task override, or a kept yes's card from Already allowed whose words cover the request; a direction whose served heard is false is no yes. Otherwise ask through ${appTool("emit_card")}.validation_request.`;
+  return `${source === STANDING_WORDS_FROM ? "No standing override of the user's stands on this task now." : `No current consent from ${source} stands on this task.`} Name a current direction you are served, heard from the user, by its d: id, standing for the task override, or a kept yes's card from Already allowed whose words cover the request; a direction whose served heard is false is no yes. Otherwise ask through ${appTool("emit_card")}.validation_request.`;
 }
 
 /** The project and branch a task publishes its change on. */
@@ -355,7 +355,7 @@ export function recordValidation(
             scenario,
           );
           fail(
-            `Request ${request.id} already exists with different ${changed.length ? changed.join(", ") : "fields"}. Use a new request.id for a changed request and a fresh captain answer.`,
+            `Request ${request.id} already exists with different ${changed.length ? changed.join(", ") : "fields"}. Use a new request.id for a changed request and a fresh user answer.`,
           );
         }
         return state;
@@ -391,7 +391,7 @@ export function recordValidation(
         if (covering)
           // i18n-exempt: served only to the crewmate as its report tool's refusal
           fail(
-            `The captain's approval ${covering.request.id} already covers publishing ${request.publication.branch} to this destination and audience, at every later version, once the reviewer clears the code at that version. While nothing is open for the branch and that approval is unused or its publication failed, ${appTool("open_change")} consumes it at the cleared version. To push a branch that is already published, record effect-state started on ${covering.request.id} at the cleared version, push, then record its outcome. Ask with a new request only for another branch, project, destination or audience.`,
+            `The user's approval ${covering.request.id} already covers publishing ${request.publication.branch} to this destination and audience, at every later version, once the reviewer clears the code at that version. While nothing is open for the branch and that approval is unused or its publication failed, ${appTool("open_change")} consumes it at the cleared version. To push a branch that is already published, record effect-state started on ${covering.request.id} at the cleared version, push, then record its outcome. Ask with a new request only for another branch, project, destination or audience.`,
           );
       }
       if (request.kind === "effect" && request.diagnosticFor !== undefined) {
@@ -430,8 +430,8 @@ export function recordValidation(
           // i18n-exempt: served only to the crewmate as its report tool's refusal
           fail(
             covering.state === "approved"
-              ? `The captain already approved ${covering.request.id}, this same write for this same scenario, and that yes carries to every later version while its request and scenario are unchanged. Send it with validationEffect ${covering.request.id} once a review of this version clears the code and names ${covering.request.id}; ask for no new request or card.`
-              : `${covering.request.id} already asks about this same write for this same scenario, and its clearance and the captain's answer carry to every later version while its request and scenario are unchanged. Keep asking with ${covering.request.id}, binding its card again if none still offers it; record a new request only for a changed write.`,
+              ? `The user already approved ${covering.request.id}, this same write for this same scenario, and that yes carries to every later version while its request and scenario are unchanged. Send it with validationEffect ${covering.request.id} once a review of this version clears the code and names ${covering.request.id}; ask for no new request or card.`
+              : `${covering.request.id} already asks about this same write for this same scenario, and its clearance and the user's answer carry to every later version while its request and scenario are unchanged. Keep asking with ${covering.request.id}, binding its card again if none still offers it; record a new request only for a changed write.`,
           );
       }
       const source = request.kind !== "gap" ? request.allowance : undefined;
@@ -465,7 +465,7 @@ export function recordValidation(
           };
           if (newerNo(state, approval, yes.at))
             fail(
-              `The captain declined this check after that yes; ask again through ${appTool("emit_card")}.validation_request.`,
+              `The user declined this check after that yes; ask again through ${appTool("emit_card")}.validation_request.`,
             );
           state.permissions.push(approval);
           break;
@@ -475,7 +475,7 @@ export function recordValidation(
         if (acceptedGap(state, scenario.id))
           fail(
             // i18n-exempt: served only to the crewmate as its report tool's refusal
-            `The captain already accepted the gap for the check ${scenario.id}, and it stays accepted at later versions; do not ask again. If the check is seen to fail at this version, record a run with its result fail and the kept evidence, whatever approval its resources have: that ends the gap.`,
+            `The user already accepted the gap for the check ${scenario.id}, and it stays accepted at later versions; do not ask again. If the check is seen to fail at this version, record a run with its result fail and the kept evidence, whatever approval its resources have: that ends the gap.`,
           );
         if (request.planned) {
           const problem = plannedGapProblem(scenario);
@@ -558,7 +558,7 @@ export function recordValidation(
         !validationEffectClearance(state, context.head, permission.request)
       )
         fail(
-          "The reviewer must clear the code, or keep open the finding a diagnostic serves, and clear this exact effect before the captain is asked.",
+          "The reviewer must clear the code, or keep open the finding a diagnostic serves, and clear this exact effect before the user is asked.",
         );
       if (
         permission.request.kind === "effect" &&
@@ -629,7 +629,7 @@ export function recordValidation(
         if (carried && !codeReviewAt(state, context.head))
           // i18n-exempt: served only to the crewmate as its report tool's refusal
           fail(
-            `The reviewer must clear the code at the current version ${context.head} before ${permission.request.id} starts there. Its clearance and the captain's yes carry to this version while its request and scenario are unchanged, so ask for no new request or card: hand this version to review and send the write once the code is cleared.`,
+            `The reviewer must clear the code at the current version ${context.head} before ${permission.request.id} starts there. Its clearance and the user's yes carry to this version while its request and scenario are unchanged, so ask for no new request or card: hand this version to review and send the write once the code is cleared.`,
           );
         if (!scenario || !sameScenario(permission.scenario, scenario))
           fail("The scenario changed; ask again.");
@@ -709,26 +709,26 @@ function unapprovedCheckRun(
   head: string,
 ): string {
   // i18n-exempt: served only to the crewmate as its report tool's refusal
-  const ask = `The check ${scenario.id} declares what it uses, and its run needs your approval of those resources and their cost per run first, resting on a yes the captain still keeps. Name a covering direction heard from the captain by its d: id, a kept yes's card, or ${STANDING_WORDS_FROM} for the captain's standing override as a new check request's allowance; otherwise ask through ${appTool("emit_card")}.validation_request. A run of this check that already passed at this version counts once it is approved: record that same run then, never run the check again only because it started first.`;
+  const ask = `The check ${scenario.id} declares what it uses, and its run needs your approval of those resources and their cost per run first, resting on a yes the user still keeps. Name a covering direction heard from the user by its d: id, a kept yes's card, or ${STANDING_WORDS_FROM} for the user's standing override as a new check request's allowance; otherwise ask through ${appTool("emit_card")}.validation_request. A run of this check that already passed at this version counts once it is approved: record that same run then, never run the check again only because it started first.`;
   const effect = checkEffects(state, scenario, head).findLast((permission) =>
     ["approved", "started", "unknown", "succeeded", "failed"].includes(permission.state),
   );
   const id = effect?.request.id;
   if (effect?.state === "approved")
     // i18n-exempt: served only to the crewmate as its report tool's refusal
-    return `The captain's approval ${id} of this check's exact action at this version is unused. Record effect-state started before running it and its outcome after; the run that observed it then counts under that approval.`;
+    return `The user's approval ${id} of this check's exact action at this version is unused. Record effect-state started before running it and its outcome after; the run that observed it then counts under that approval.`;
   if (effect?.state === "started" || effect?.state === "unknown")
     // i18n-exempt: served only to the crewmate as its report tool's refusal
-    return `The captain's approved action ${id} for the check ${scenario.id} has no recorded outcome. Record effect-state succeeded or failed from what it returned, then record this run; never start the action again.`;
+    return `The user's approved action ${id} for the check ${scenario.id} has no recorded outcome. Record effect-state succeeded or failed from what it returned, then record this run; never start the action again.`;
   if (effect && !sameCheckReach(effect.scenario, scenario))
     // i18n-exempt: served only to the crewmate as its report tool's refusal
-    return `The check ${scenario.id}'s declared resources or cost changed since the captain approved action ${id}, so that approval does not cover them. ${ask}`;
+    return `The check ${scenario.id}'s declared resources or cost changed since the user approved action ${id}, so that approval does not cover them. ${ask}`;
   const backed = effect && runBackedBy(state, effect);
   if (backed)
     // i18n-exempt: served only to the crewmate as its report tool's refusal
-    return `The one run of the captain's approved action ${id} is already observed in run ${backed.revision}. Carry that observation as {"scenario": "${scenario.id}", "carriedFrom": ${backed.revision}}; a new live observation of the check needs a new approval. ${ask}`;
+    return `The one run of the user's approved action ${id} is already observed in run ${backed.revision}. Carry that observation as {"scenario": "${scenario.id}", "carriedFrom": ${backed.revision}}; a new live observation of the check needs a new approval. ${ask}`;
   // i18n-exempt: served only to the crewmate as its report tool's refusal
-  return `${ask} An exact action the captain approved for this check at this version, run once with its outcome recorded, covers the run that observed it instead.`;
+  return `${ask} An exact action the user approved for this check at this version, run once with its outcome recorded, covers the run that observed it instead.`;
 }
 
 /**

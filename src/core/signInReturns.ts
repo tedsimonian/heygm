@@ -51,8 +51,7 @@ export const SIGN_IN_RETURN_WORDS = {
     "That is not the address your browser ended on. Copy the whole address from the page that could not be reached.",
   unanswered: "The sign-in did not answer. Start it again.",
   /** The home's refusal to a computer without this change, shown on that computer. */
-  updateHere:
-    "Update HeyGM on this computer to sign in from it. The first mate's computer already can.",
+  updateHere: "Update HeyGM on this computer to sign in from it. The GM's computer already can.",
 } as const;
 
 /** The waiting sign-ins another computer may hand a return to, by return id. */

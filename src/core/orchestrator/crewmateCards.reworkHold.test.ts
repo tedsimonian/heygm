@@ -678,7 +678,7 @@ describe("a reworked merge card's return (INF-6241)", () => {
     const posture = at.supervisor.postures.workPosture(at.tasks.get(at.taskId) as TaskRecord);
     const wait = threadWait(card, posture);
     expect(wait).toEqual({ on: "rework", checks: true });
-    expect(threadWaitWords({ on: "rework", checks: true }, "crewmate 1", Date.now())).toBe(
+    expect(threadWaitWords({ on: "rework", checks: true }, "helper 1", Date.now())).toBe(
       "Answered. Checks are running on the new version, and this card comes back to you when they finish.",
     );
   });
@@ -698,7 +698,7 @@ describe("a reworked merge card's return (INF-6241)", () => {
     await endTurn(at.crewmate, at.taskId);
     await tick();
     const nudged = () =>
-      at.crewmate.promptCalls.filter((line) => line.startsWith("The captain wrote under your"));
+      at.crewmate.promptCalls.filter((line) => line.startsWith("The user wrote under your"));
     /** Fifteen minutes of the idle ladder's passes. */
     const idleFor = async () => {
       for (let minute = 0; minute < 15; minute++) {
@@ -739,7 +739,7 @@ describe("a reworked merge card's return (INF-6241)", () => {
     await at.minute();
     await at.supervisor.steer.steerInternal(
       at.taskId,
-      "The captain wrote under your card and you have not answered.",
+      "The user wrote under your card and you have not answered.",
       SUPERVISOR_STEER,
     );
     await tick();

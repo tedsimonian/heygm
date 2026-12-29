@@ -4,6 +4,7 @@ import { WORK_AREA_IDS } from "../../src/shared/workAreas";
 import { clusterFixture } from "./clusterFixture";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -112,7 +113,7 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
     await test.step("the kept-open studio shows one round over the board", async () => {
       const keepOpen = async () => {
         await page.getByRole("button", { name: "Settings", exact: true }).click();
-        await page.getByRole("tab", { name: "Appearance" }).click();
+        await openSettingsPlace(page, "appearance", { item: "keep-studio-open" });
         await page.getByRole("switch", { name: m.settingsAppearanceStudioOpen() }).click();
         await page.getByRole("button", { name: "Back", exact: true }).click();
       };

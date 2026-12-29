@@ -73,9 +73,9 @@ describe("a step on a website", () => {
     expect(f.tasks.get(step.id)?.status).toBe("open");
     expect(f.tasks.get(step.id)?.delivery?.captainAction?.state).not.toBe("confirmed");
     const about = decodeContext(f.session.prompts[0] as string).about;
-    expect(about).toContain(`required captain action task_id ${step.id}`);
+    expect(about).toContain(`required user action task_id ${step.id}`);
     expect(about).toContain(
-      `Its "Do it in your helpers' browser" choice asks the crew to do this step on dash.cloudflare.com in a task's browser`,
+      `Its "Do it in your helpers' browser" choice asks the helpers to do this step on dash.cloudflare.com in a task's browser`,
     );
     expect(about).toContain("then drop this step with replaced_by naming it");
     await closeFixture(f);

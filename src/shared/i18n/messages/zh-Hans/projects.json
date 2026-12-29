@@ -5,7 +5,7 @@
     "plural": "count",
     "other": "{project} 中的 {count} 个任务现在改为在本地构建，不创建拉取请求。"
   },
-  "projectsFolderCopyStranded": "{copy} 处的工作副本属于一个已不在 {folder} 的项目文件夹，因此保持原样。如果文件夹已移动，请在“设置 → 项目”中输入它的新位置。",
+  "projectsFolderCopyStranded": "{copy} 处的工作副本属于一个已不在 {folder} 的项目文件夹，因此保持原样。如果文件夹已移动，请在“设置 → 游戏和工具”中输入它的新位置。",
   "projectsFolderFollowed": {
     "plural": "count",
     "other": "{project} 现在使用移动后的文件夹。{count} 项未完成的任务随之转移。"
@@ -99,11 +99,11 @@
   "projectsSetupLeftFolder": "它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。",
   "projectsSetupPanels": {
     "plural": "count",
-    "other": "它的文件带有 {count} 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。"
+    "other": "它的文件带有 {count} 个面板，进入时处于关闭状态；可在“设置”→“外观和声音”中逐一开启。"
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "other": "它的文件带有 {count} 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。"
+    "other": "它的文件带有 {count} 本操作手册，进入时处于关闭状态；可在“设置”→“GM 和助手”中逐一开启。"
   },
   "projectsSetupWorkLead": "点击“开始”会将 {name} 添加到你的项目，并由一名助手开始这项工作。在你点击“开始”之前，不会更改任何内容。",
   "projectsSetupWorkLeadInto": "点击“开始”会将仓库 {name} 添加到 {project}（编号前缀 {key}），并由一名助手开始这项工作。在你点击“开始”之前，不会更改任何内容。",

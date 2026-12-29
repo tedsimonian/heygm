@@ -30,7 +30,7 @@ const CARD: Card = {
   author: "crewmate",
   priority: 30,
   title: "Which day should the release go out?",
-  meta: "crewmate 1",
+  meta: "helper 1",
   body: "<fieldset><legend>Release day</legend></fieldset><fieldset><legend>Batch size</legend></fieldset>",
   actions: [
     { id: "ship", label: "Ship on that day", default: true },

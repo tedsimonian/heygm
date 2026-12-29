@@ -158,7 +158,7 @@ describe("forge sign-in resume (#613)", () => {
         () =>
           fmRows
             .slice(heardBeforeClick)
-            .some((r) => r.text.includes("the captain added alori (repo_id ")),
+            .some((r) => r.text.includes("the user added alori (repo_id ")),
         10_000,
       );
 
@@ -202,13 +202,13 @@ describe("forge sign-in resume (#613)", () => {
       () =>
         fmRows
           .slice(heardBeforeClick)
-          .some((r) => r.text.includes("the captain finished signing in to GitHub (github.com)")),
+          .some((r) => r.text.includes("the user finished signing in to GitHub (github.com)")),
       20_000,
     );
 
     const heardAfter = fmRows.slice(heardBeforeClick).map((r) => r.text);
     expect(heardAfter).toEqual([
-      `[fm-op] the captain finished signing in to GitHub (github.com) after choosing Sign in to GitHub on card "Sign in to GitHub to list repositories" (${cardId}). Continue from where that card left off.`,
+      `[fm-op] the user finished signing in to GitHub (github.com) after choosing Sign in to GitHub on card "Sign in to GitHub to list repositories" (${cardId}). Continue from where that card left off.`,
     ]);
   }, 60_000);
 
@@ -247,13 +247,13 @@ describe("forge sign-in resume (#613)", () => {
         () =>
           fmRows
             .slice(heardBeforeClick)
-            .some((r) => r.text.includes("the captain finished signing in to GitLab (gitlab.com)")),
+            .some((r) => r.text.includes("the user finished signing in to GitLab (gitlab.com)")),
         10_000,
       );
 
       const heardAfter = fmRows.slice(heardBeforeClick).map((r) => r.text);
       expect(heardAfter).toEqual([
-        `[fm-op] the captain finished signing in to GitLab (gitlab.com) after choosing Sign in to GitLab on card "Sign in to GitLab to list projects" (${cardId}). Continue from where that card left off.`,
+        `[fm-op] the user finished signing in to GitLab (gitlab.com) after choosing Sign in to GitLab on card "Sign in to GitLab to list projects" (${cardId}). Continue from where that card left off.`,
       ]);
       expect(feed).toContain("firstmate_note: Signed in to GitLab.");
     } finally {

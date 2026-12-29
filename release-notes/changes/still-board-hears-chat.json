@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "still-board-hears-chat",
+      "reason": "With reduced motion on, the studio's board could miss that the chat opened and keep the plan it had for the whole window. The quiet studio has not been in a release yet, so nobody saw it."
+    }
+  ]
+}

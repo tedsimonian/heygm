@@ -41,8 +41,8 @@
   "feedBatchHeldUnansweredHost": "{project}：プロジェクトのホストがマージを確認せず、プルリクエストはそこでまだ開いているため、{label} は保留中です。何も再送信していません。再試行すると新しいマージを送ります。",
   "feedBatchHeldUnnamed": "{project}：チェックが失敗したため、{label} は保留中です。その間に承認された変更は、これを待ちます。",
   "feedBatchLeftForWords": "{project}：チェックの合格から 30 分たっても担当のヘルパーがあなたの新しい言葉に答えなかったため、{task} は {label} から外れました。ほかの変更はそのまま進み、{task} は担当のヘルパーが答えると順番待ちに戻ります。",
-  "feedBatchMergeRunning": "{project}：{place} が {label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → プロジェクト」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。",
-  "feedBatchMergeRunningHost": "{project}：プロジェクトのホストが {label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → プロジェクト」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。",
+  "feedBatchMergeRunning": "{project}：{place} が {label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → ゲームとツール」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。",
+  "feedBatchMergeRunningHost": "{project}：プロジェクトのホストが {label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → ゲームとツール」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。",
   "feedBatchMergedMany": {
     "plural": "count",
     "other": "{project}：{label} を {count} 件の変更とともに、変更ごとに1つのコミットでマージしました。"
@@ -154,7 +154,7 @@
   "feedFailed": "失敗：{problem}",
   "feedFileSettingsApplied": "プロジェクト {name} · {commit} 時点の .heygm/settings.json の設定を使うようになりました。",
   "feedFileSettingsCleared": "プロジェクト {name} · {commit} 時点の .heygm/settings.json は何も設定していないため、プロジェクトに保存された設定が再び適用されます。",
-  "feedFileSettingsWaiting": "プロジェクト {name} · .heygm/settings.json が、あなたがマージしていない変更の {commit} で変わりました。設定 → プロジェクトで適用してください。",
+  "feedFileSettingsWaiting": "プロジェクト {name} · .heygm/settings.json が、あなたがマージしていない変更の {commit} で変わりました。設定 → ゲームとツールで適用してください。",
   "feedFinished": "完了",
   "feedFirstMateMovedKeptConversation": "GMが {provider} ({model}) に移りました。会話はそのまま続きます。",
   "feedFirstMateMovedNewConversation": "GMが {provider} ({model}) に移りました。そこで新しい会話を始めます。",

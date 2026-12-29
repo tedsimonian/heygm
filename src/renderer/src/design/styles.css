@@ -85,34 +85,6 @@ html[data-card-stack-open][data-prompt-on-panels]
   inherits: true;
   initial-value: 0px;
 }
-/* The window is translucent on macOS (docs/translucent-window.md): a shown
-   window is the system material, the preload marks the document, and the
-   body paints --material-tint over it instead of the opaque void. When the
-   person has asked macOS to reduce transparency, the void comes back. */
-html[data-window-material="translucent"] body {
-  /* The strength is the tint's actual opacity; an unset wash is clear (0%). */
-  background: color-mix(in srgb, var(--material-tint) var(--wash-strength, 0%), transparent);
-  transition: background-color var(--dur-med) var(--ease-out);
-}
-/* While Settings shows, the same one tint rises to at least 65%, so its rows
-   and quiet labels read on any desktop; a wash already stronger is kept, and
-   leaving Settings fades it back (docs/translucent-window.md, "Settings on
-   the glass"). Reduce transparency's opaque void below still wins. */
-@media (prefers-reduced-transparency: no-preference) {
-  html[data-window-material="translucent"]:has([data-screen-label="Settings"]) body {
-    background: color-mix(
-      in srgb,
-      var(--material-tint) max(var(--wash-strength, 0%), 65%),
-      transparent
-    );
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  html[data-window-material="translucent"] body {
-    background: var(--bg-0);
-  }
-}
-
 /* Focus (design skill: --focus-ring, never a browser-default outline;
    docs/keyboard.md, "Seeing where focus is"). Every control the keyboard
    reaches draws the ring; inputs keep their own focus style because it
@@ -511,6 +483,17 @@ html[data-card-maximized] [data-prompt-notices] {
 [data-voice-input-field]::placeholder {
   text-align: center;
   color: var(--fg-3);
+}
+/* A hint that names a key is drawn over the field with the key itself, so
+   the placeholder's own words only hold the place for a screen reader. */
+[data-keyed-hint]::placeholder {
+  color: transparent;
+}
+[data-composer-hint] {
+  color: var(--fg-3);
+}
+[data-voice-input-field] + [data-composer-hint] {
+  text-align: center;
 }
 
 /* Stage reveals never own geometry, the pager, or close-out. Keyed surfaces

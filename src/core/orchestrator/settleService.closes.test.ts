@@ -93,7 +93,7 @@ describe("the order a close takes", () => {
       status: "ready",
       createdAt: 1_000,
     });
-    world.closing.expectClosingSentence(TASK, "The captain stopped the meter work.");
+    world.closing.expectClosingSentence(TASK, "The user stopped the meter work.");
     // The cancelled turn already ended: no runtime holds the task.
     world.live.runtime = undefined;
     world.closing.closeRecord(TASK, "cancelled", undefined, "firstmate");
@@ -101,7 +101,7 @@ describe("the order a close takes", () => {
     expect(world.tasks.get(TASK)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
     expect(
       world.tasks.timeline(TASK).find((event) => event.data?.reason === "cancelled")?.data,
-    ).toMatchObject({ closingSentence: "The captain stopped the meter work." });
+    ).toMatchObject({ closingSentence: "The user stopped the meter work." });
     expect(world.cards.get("card-question")).toBeUndefined();
     expect(world.log).toContain("close pull request: dropped/none");
     expect(world.log).toContain("retire worktree: dropped/none");

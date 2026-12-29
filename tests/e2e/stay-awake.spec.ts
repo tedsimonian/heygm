@@ -185,7 +185,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
         updatedAt: now,
       },
       "publish",
-      "The captain's words.",
+      "The user's words.",
     );
     knowledge.close();
     const jev = await startAwakeJev();
@@ -222,7 +222,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
   });
 });
 
-const NEVER_AWAKE = "Never keep my computers awake for the crew; let them sleep as usual.";
+const NEVER_AWAKE = "Never keep my computers awake for the helpers; let them sleep as usual.";
 const JEV_KEY = "ts-live-e2e-0000000000";
 
 /**

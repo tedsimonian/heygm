@@ -6,6 +6,7 @@ import { inLanguage } from "../../src/shared/i18n/current";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -75,7 +76,7 @@ test("each integration row ends with its expand arrow, after the ⋯ menu, in bo
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Integrations", exact: true }));
+  await openSettingsPlace("links");
   await expect.poll(() => document.querySelectorAll("[data-integration-toggle]").length).toBe(2);
 
   for (const row of ROWS)
@@ -98,12 +99,7 @@ test("each integration row ends with its expand arrow, after the ⋯ menu, in bo
   });
   await expect.poll(() => document.documentElement.dir).toBe("rtl");
   // A new language draws Settings again from its first page.
-  await userEvent.click(
-    page.getByRole("tab", {
-      name: inLanguage("ar", () => m.panelSettingsIntegrations()),
-      exact: true,
-    }),
-  );
+  await openSettingsPlace("links");
   await expect.poll(() => document.querySelectorAll("[data-integration-toggle]").length).toBe(2);
   for (const row of ROWS)
     expect(arrowPlace(row.id)).toEqual({ last: true, rightmost: false, leftmost: true });

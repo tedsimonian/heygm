@@ -19,6 +19,8 @@ export default async function seed(
   input?: { repeatedMerge?: boolean; drawing?: boolean },
 ): Promise<void> {
   const db = openDatabase(userDataDir);
+  // One word shorter, so the repeated example stays whole on its card (`cutBody`).
+  const repeated = ANNOTATION_BODY.replace("A change the queue", "What the queue");
   try {
     if (input?.repeatedMerge) {
       const tasks = new TaskService({ db, strict: true });
@@ -37,7 +39,7 @@ export default async function seed(
       ...(input?.repeatedMerge ? { taskId: ID } : {}),
       body:
         (input?.repeatedMerge
-          ? `${ANNOTATION_BODY}${SETTLE_FACTS_OPEN}</div>${ANNOTATION_BODY}`
+          ? `${repeated}${SETTLE_FACTS_OPEN}</div>${repeated}`
           : ANNOTATION_BODY) + (input?.drawing ? ANNOTATION_DRAWING : ""),
       actions: input?.repeatedMerge
         ? [

@@ -17,6 +17,7 @@ import {
 } from "./panelCards";
 import { promptInput } from "./prompt";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
+import { openSettingsPlace } from "./settingsPlaces";
 import { clickInBody, pager } from "./stack";
 import {
   commandSearch,
@@ -176,7 +177,7 @@ test.describe("a panel of the captain's own puts cards on the stack", () => {
 
     await test.step("Keyboard settings lists them for a key of the captain's own", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Keyboard" }).click();
+      await openSettingsPlace(page, "keys");
       const keys = keyboardSettings(page);
       await keys.search.fill("reading list");
       await expect(keys.row(panelCommandId(PANEL, "open"))).toContainText("Reading list");
@@ -278,6 +279,7 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
 
     await test.step("the panels switch takes its cards back with it", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await openSettingsPlace(page, "general", { item: "your-panels" });
       await page.locator('[data-setting="your-panels"] [role="switch"]').click();
       await page.getByRole("button", { name: "Back", exact: true }).click();
       await expect(panel).toHaveCount(0);

@@ -7,7 +7,6 @@ import { SYNC_CAP_MS } from "../../src/core/jobs/jobManager";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
-import automationManifest from "../../src/panels/automation/manifest.json" with { type: "json" };
 import { AUTOMATION_STATE_WORDS } from "../../src/shared/automationWords";
 import {
   fixedHoldWords,
@@ -33,6 +32,7 @@ import {
   expandDock,
   feedLine,
   hideRecord,
+  openAdvancedTab,
   openGroup,
   pressRow,
   putInLine,
@@ -73,6 +73,7 @@ import {
   reviewedTier,
 } from "./scenarios/reviewedTier";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { closeEndedCard, expectCardSeen, factsStrip, showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -370,6 +371,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
 
     await cardTitled(REACH_STOP_CARD_TITLE);
     await showCard(page, REACH_STOP_CARD_TITLE);
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, REACH_STOP_CARD_TITLE));
     await expect(facts.override).toHaveText(overrideCellWords(REACH_STOP_HOLDS));
     await expect(facts.cell("override")).toHaveAttribute("title", rows[0]?.text ?? "");
@@ -525,7 +527,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     });
     expect(saved).toMatchObject({ state: "draft", projectId: project.id });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: automationManifest.title, exact: true }).click();
+    await openSettingsPlace(page, "automation");
     const row = settingsSection(page, "automation").locator(`[data-automation-row="${saved.id}"]`);
     await expect(row).toContainText(AUTOMATION_STATE_WORDS.draft);
     await page.screenshot({ path: out("4-automation-rule.png") });

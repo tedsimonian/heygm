@@ -303,9 +303,9 @@ export type LaunchOptions = {
   frameFocus?: boolean;
   /**
    * The keyboard preset the window starts on (docs/keyboard.md, "Presets"):
-   * Legacy, today's keys, unless a journey names another, since a journey
+   * Standard, today's keys, unless a journey names another, since a journey
    * about the app's keys is written against them; `new-profile` leaves the
-   * preset a new profile starts on, Vim. Picked as Keyboard settings picks
+   * preset a new profile starts on, Standard. Picked as Keyboard settings picks
    * it, once the shell takes the window's keys.
    */
   keys?: PresetId | "new-profile";
@@ -313,7 +313,8 @@ export type LaunchOptions = {
    * Whether Tasks, Activity and finished news stand on Home. A new profile
    * keeps all three away (docs/renderer.md, "The three facts"); a journey
    * reads its work and its cards there, so a launch opens them as a person
-   * who chose them would. `new-profile` leaves the home a new person sees.
+   * who chose them would, and with them Advanced information beside a job.
+   * `new-profile` leaves the home a new person sees.
    */
   lists?: "open" | "new-profile";
   /**
@@ -347,6 +348,8 @@ async function keepListsOpen(page: Page, userDataDir: string): Promise<void> {
     }
   }
   await page.evaluate((next) => window.heygm.settings.setLayout(next), open);
+  // Someone who keeps their lists open reads a job's facts and tabs too (docs/advanced-information.md).
+  await page.evaluate(() => localStorage.setItem("heygm.advancedOpen.job", "1"));
 }
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */

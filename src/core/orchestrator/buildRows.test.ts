@@ -42,7 +42,7 @@ import { holdsReaderData } from "./readerData";
 /** The bundled runbooks, Outside work items' declared offers among them. */
 const RUNBOOKS = join(__dirname, "../../../resources/runbooks");
 const STANDING_PROVENANCE =
-  "Where this comes from: the captain's standing answer for the automation whose reader proposed it started this, with no card.";
+  "Where this comes from: the user's standing answer for the automation whose reader proposed it started this, with no card.";
 
 /** A card's answers picking `choice` on row `askId`, with its From now on ticked when `always`. */
 function picks(askId: string, choice: string, always = false) {
@@ -214,12 +214,12 @@ describe("a reader's offer rows", () => {
     );
     expect(denied.outcome).toEqual({
       kind: "refused",
-      why: "The captain chose Not now. Nothing was filed.",
+      why: "The user chose Not now. Nothing was filed.",
     });
     expect(denied.pick).toEqual({ offer: "reproduce" });
     expect(skipped.outcome).toEqual({
       kind: "refused",
-      why: "The captain's pick files nothing. Nothing was filed.",
+      why: "The user's pick files nothing. Nothing was filed.",
     });
     expect(skipped.pick).toEqual({ offer: "reproduce", choice: "skip" });
     expect(f.filed()).toEqual([]);
@@ -231,7 +231,7 @@ describe("a reader's offer rows", () => {
       {},
     );
     expect(heard).toContain(
-      "sent nothing: The captain's pick files nothing. Nothing was filed. They picked skip on offer reproduce. Follow your runbook guidance for that choice; do not file this row again.",
+      "sent nothing: The user's pick files nothing. Nothing was filed. They picked skip on offer reproduce. Follow your runbook guidance for that choice; do not file this row again.",
     );
     expect(heard).not.toContain("github_write");
     // Not now names no choice, so the reader may ask again with a row.
@@ -240,7 +240,7 @@ describe("a reader's offer rows", () => {
       {},
     );
     expect(declined).toContain(
-      "sent nothing: The captain chose Not now. Nothing was filed. To ask again, call file_followup again with its issue and offer.",
+      "sent nothing: The user chose Not now. Nothing was filed. To ask again, call file_followup again with its issue and offer.",
     );
   });
 
@@ -314,7 +314,7 @@ describe("a reader's offer rows", () => {
     const brief = task?.prompt ?? "";
     expect(brief.startsWith(`Goal: ${ROW.goal}\n\nWhy it is needed:\n${ROW.why}\n\n`)).toBe(true);
     expect(brief).toContain(
-      "Where this comes from: the captain chose to start this from a reader's proposal on an open issue.",
+      "Where this comes from: the user chose to start this from a reader's proposal on an open issue.",
     );
     expect(brief).toContain("This is a bug's reproduce step.");
     expect(brief).not.toContain("#7");
@@ -406,7 +406,7 @@ describe("a reader's offer rows on its automation's standing answer", () => {
     const idea = await f.keep({ title: "Show the reading in watts", offer: "plan" });
     const [step, plan] = f.filed();
     expect(bug).toBe(
-      `Filed as ${step?.key} for issue #7, offer reproduce with choice start, and its start was asked for, which answered: Started ${step?.key}., on the captain's standing answer for this automation: no card asks about it. Do not file it again.`,
+      `Filed as ${step?.key} for issue #7, offer reproduce with choice start, and its start was asked for, which answered: Started ${step?.key}., on the user's standing answer for this automation: no card asks about it. Do not file it again.`,
     );
     expect(idea).toContain(
       `Filed as ${plan?.key} for issue #7, offer plan with choice later, kept for later`,
@@ -492,9 +492,7 @@ describe("a reader's offer rows on its automation's standing answer", () => {
     for (const ask of f.kept()) await f.rows.answer("reader", ask, "once", picks(ask.id, "later"));
     expect(f.filed()).toHaveLength(WRITE_ASK_CAP);
     standing = "later";
-    expect(await f.keep({ title: "Standing case after the captain's filings" })).toContain(
-      "Filed as",
-    );
+    expect(await f.keep({ title: "Standing case after the user's filings" })).toContain("Filed as");
   });
 
   it("says the start was asked for and what it answered, never that the step started", async () => {

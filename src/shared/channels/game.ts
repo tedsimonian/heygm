@@ -7,10 +7,12 @@ import {
   editorViewSchema,
 } from "../editors/editor";
 import { GAME_WAYS } from "../game/answers";
+import { gameDiarySchema } from "../game/diary";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
 import { freshAskSchema, freshChoiceSchema } from "../game/ownAnswers";
 import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
 import {
+  artFolderSchema,
   foundGameSchema,
   gameListingSchema,
   gameStartSchema,
@@ -140,6 +142,13 @@ export const gameChannels = {
     request: z.tuple([z.string().min(1).max(4096)]),
     response: foundGameSchema,
   },
+  "inf:game:look-art": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.string().min(1).max(4096)]),
+    response: artFolderSchema,
+  },
   "inf:game:picture": {
     effect: "read",
     surface: "core",
@@ -147,6 +156,21 @@ export const gameChannels = {
     request: z.tuple([repoId, z.string().min(1).max(200)]),
     /** The file, base64. */
     response: z.strictObject({ type: z.string(), data: z.base64() }).nullable(),
+  },
+  "inf:game:diaries": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(gameDiarySchema),
+  },
+  "inf:game:diary-picture": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), z.number().int()]),
+    /** A PNG, base64; null once a newer picture took its place. */
+    response: z.base64().nullable(),
   },
   // A path is on the first mate's own computer, so only its own window asks. A
   // pasted screenshot has no path, so it comes whole.

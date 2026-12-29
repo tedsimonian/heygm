@@ -1,0 +1,80 @@
+name: Same window on every system
+
+# Opens the real app on Linux, Windows and a Mac and compares everything it
+# draws (docs/testing/same-window.md). It runs a stranger's code, so the rules
+# at the top of checks.yml hold here too: no secret, and a read-only token.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: same-window-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    name: Draw every screen on ${{ matrix.system }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux, machine: ubuntu-24.04 }
+          - { system: windows, machine: windows-2025 }
+          - { system: mac, machine: macos-15 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      HEYGM_SAME_WINDOW: ${{ github.workspace }}/same-window
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/linux-desktop
+        if: matrix.system == 'linux'
+      - run: pnpm build
+      - run: >-
+          ${{ matrix.system == 'linux' && 'xvfb-run -a -s "-screen 0 1600x1000x24"' || '' }}
+          pnpm exec playwright test --no-deps --trace off tests/e2e/same-window.spec.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: same-window-${{ matrix.system }}
+          path: same-window
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: failed-${{ matrix.system }}
+          path: test-results
+          if-no-files-found: ignore
+
+  compare:
+    name: Compare the three systems
+    needs: draw
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: same-window-*
+          path: drawn
+      - run: node scripts/same-window.ts drawn

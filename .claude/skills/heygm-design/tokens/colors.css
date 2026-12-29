@@ -2,7 +2,7 @@
 :root{
   /* base */
   --bg-0:#1a171d; /* void — the opaque fallback; the window paints --material-tint */
-  --material-tint:rgba(26, 23, 29, 1); /* opaque tint mixed toward clear by the wash percentage (docs/translucent-window.md) */
+  --material-tint:rgba(26, 23, 29, 1); /* opaque tint mixed toward clear by the wash percentage */
   --bg-1:#232026; /* surface — panels, input shell */
   --bg-2:#2c2830; /* raised — cards */
   --bg-3:#3a3540; /* overlay hover */

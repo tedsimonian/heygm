@@ -41,7 +41,7 @@ describe("Careful's accepted live-validation contract", () => {
       {
         kind: "plan",
         previousRevision: reread.scenarioRevision,
-        reason: "The captain also asks to check recovery.",
+        reason: "The user also asks to check recovery.",
         scenarios: [{ ...scenario, adverse: "Recover focus after cancelling the action." }],
       },
       ctx,
@@ -56,7 +56,7 @@ describe("Careful's accepted live-validation contract", () => {
     expect(acceptedValidation(observed, head).ready).toBe(false);
     const omitted = review(observed, head, {
       coverage: "missing",
-      omitted: ["The captain also requested frame isolation."],
+      omitted: ["The user also requested frame isolation."],
     });
     expect(acceptedValidation(omitted, head).ready).toBe(false);
     const accepted = review(omitted);
@@ -77,11 +77,11 @@ describe("Careful's accepted live-validation contract", () => {
     const missing = (state: LiveValidation) => acceptedValidation(state, head).missing;
     const planned = plan();
     expect(missing(planned)).toBe(
-      "No live validation run is recorded; the crewmate runs the current scenarios and records the run.",
+      "No live validation run is recorded; the helper runs the current scenarios and records the run.",
     );
     const observed = run(planned);
     expect(missing(observed)).toBe(
-      "No independent review of run 1 at this version is recorded; the reviewer supplies it once your report of the run reaches it: the host returns that report to your open review, and the first mate starts a review when none is open.",
+      "No independent review of run 1 at this version is recorded; the reviewer supplies it once your report of the run reaches it: the host returns that report to your open review, and the GM starts a review when none is open.",
     );
     expect(acceptedValidation(observed, later).missing).toContain(
       "The latest run is at another version",
@@ -93,7 +93,7 @@ describe("Careful's accepted live-validation contract", () => {
       action: "auto-fix",
     } as const;
     expect(missing(review(observed, head, { code: "findings", findings: [finding] }))).toContain(
-      "did not clear the code (code: findings); the crewmate answers its findings",
+      "did not clear the code (code: findings); the helper answers its findings",
     );
     expect(
       missing(review(observed, head, { coverage: "missing", omitted: ["Frame isolation."] })),
@@ -102,7 +102,7 @@ describe("Careful's accepted live-validation contract", () => {
     const differs = review(observed);
     differs.reviews = differs.reviews.map((item) => ({ ...item, verdict: "inconclusive" }));
     expect(missing(differs)).toBe(
-      "The review's verdict (inconclusive) differs from the run's (go); the reviewer re-reads the run and records the verdict it supports, or the crewmate runs the scenarios again.",
+      "The review's verdict (inconclusive) differs from the run's (go); the reviewer re-reads the run and records the verdict it supports, or the helper runs the scenarios again.",
     );
     expect(acceptedValidation(review(observed), head)).not.toHaveProperty("missing");
   });
@@ -164,7 +164,7 @@ describe("Careful's accepted live-validation contract", () => {
       {
         kind: "plan",
         previousRevision: next.scenarioRevision,
-        reason: "The captain dropped this check.",
+        reason: "The user dropped this check.",
         scenarios: [{ ...scenario, id: "another-check" }],
       },
       { ...ctx, head: later },
@@ -178,7 +178,7 @@ describe("Careful's accepted live-validation contract", () => {
   it("INF-3664: a review records only a verdict its run can carry, so an accepted gap's proof read stays inconclusive", () => {
     const permitted = approve(askGap(run(plan(), head, true)), "no-device");
     expect(() => review(permitted, head, { verdict: "go" })).toThrow(
-      "Live validation refused: Go requires completed live proof for every required scenario, but this run lacks live proof for 1 required scenario: keyboard-close. Record verdict inconclusive until every required scenario has completed live proof. Run 1's own record rules out go, so a review of it cannot record it either; record the verdict that run can carry. The captain's accepted gap for keyboard-close leaves that proof missing, so the run and its review stay inconclusive; the host shows the gap as Proceeding without live proof.",
+      "Live validation refused: Go requires completed live proof for every required scenario, but this run lacks live proof for 1 required scenario: keyboard-close. Record verdict inconclusive until every required scenario has completed live proof. Run 1's own record rules out go, so a review of it cannot record it either; record the verdict that run can carry. The user's accepted gap for keyboard-close leaves that proof missing, so the run and its review stay inconclusive; the host shows the gap as Proceeding without live proof.",
     );
     const read = review(permitted);
     expect(read.reviews.at(-1)?.verdict).toBe("inconclusive");
@@ -213,7 +213,7 @@ describe("Careful's accepted live-validation contract", () => {
     // the proof short says so and the builder runs it again.
     const short = review(passed, head, { verdict: "inconclusive" });
     expect(acceptedValidation(short, head).missing).toBe(
-      "The review's verdict (inconclusive) differs from the run's (go); the reviewer re-reads the run and records the verdict it supports, or the crewmate runs the scenarios again.",
+      "The review's verdict (inconclusive) differs from the run's (go); the reviewer re-reads the run and records the verdict it supports, or the helper runs the scenarios again.",
     );
     // The run is judged against the scenarios it ran, not a later plan's.
     const replanned = recordValidation(
@@ -221,7 +221,7 @@ describe("Careful's accepted live-validation contract", () => {
       {
         kind: "plan",
         previousRevision: passed.scenarioRevision,
-        reason: "The captain also asks to check recovery.",
+        reason: "The user also asks to check recovery.",
         scenarios: [scenario, { ...scenario, id: "focus-recovery" }],
       },
       ctx,
@@ -238,7 +238,7 @@ describe("Careful's accepted live-validation contract", () => {
     const permitted = approve(askGap(run(plan(), head, true)), "no-device");
     const missing = {
       coverage: "missing",
-      coverageReason: "The device check has no live run; the captain accepted that gap.",
+      coverageReason: "The device check has no live run; the user accepted that gap.",
       verdict: "inconclusive",
     } as const;
     expect(
@@ -500,7 +500,7 @@ describe("Careful's accepted live-validation contract", () => {
         {
           kind: "plan",
           previousRevision: state.scenarioRevision,
-          reason: "The captain asked for keyboard access.",
+          reason: "The user asked for keyboard access.",
           scenarios: [{ ...scenario, expected }],
         },
         ctx,
@@ -550,7 +550,7 @@ describe("Careful's accepted live-validation contract", () => {
         { kind: "request", request: { ...request, destination: "Another staging project" } },
         ctx,
       ),
-    ).toThrow("fresh captain answer");
+    ).toThrow("fresh user answer");
     expect(acceptedValidation(granted, head).ready).toBe(false);
   });
 
@@ -875,7 +875,7 @@ describe("reachable live proof", () => {
       {
         kind: "plan",
         previousRevision: 1,
-        reason: "The captain also asks for recovery.",
+        reason: "The user also asks for recovery.",
         scenarios: [{ ...scenario, expected: "Focus returns after a cancel too." }],
       },
       ctx,

@@ -18,6 +18,7 @@ import type { Scenario } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { DEVICE_SETUP_FACTS_ASK, deviceSetupFacts } from "./scenarios/deviceSetupFacts";
 import { type ServiceManagerStandIn, serviceManagerStandIn } from "./serviceManagerStandIn";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
@@ -158,12 +159,12 @@ test("setup names the work wait, and sign-in choices return after Fix it in Inte
   );
 
   await openDevices(page);
-  await page.getByRole("tab", { name: m.panelSettingsIntegrations(), exact: true }).click();
+  await openSettingsPlace(page, "integrations");
   const forge = page.locator(`[data-device-forge-wait="${deviceId}"]`);
   await expect(forge).toContainText(reason);
   await expect(forge.getByRole("button")).toHaveCount(0);
 
-  await page.getByRole("tab", { name: m.panelSettingsIntelligence(), exact: true }).click();
+  await openSettingsPlace(page, "accounts");
   await showComputerAccounts(page, deviceId);
   const wait = page.locator(`[data-device-sign-in-wait="${deviceId}"]`);
   await expect(wait).toContainText(reason);
@@ -172,13 +173,10 @@ test("setup names the work wait, and sign-in choices return after Fix it in Inte
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
   await expect(group.locator("[data-subscriptions-list]")).toBeVisible();
 
-  await page.getByRole("tab", { name: m.panelSettingsIntegrations(), exact: true }).click();
+  await openSettingsPlace(page, "integrations");
   await expect(forge).toHaveCount(0);
   await expect(page.locator(`[data-device-forge-row="${deviceId}"]`).first()).toBeVisible();
-  await pressKey(
-    page.getByRole("tab", { name: m.panelSettingsIntegrations(), exact: true }),
-    "Escape",
-  );
+  await page.keyboard.press("Escape");
   await expect(body.locator('[data-setup-row="github"]')).toBeVisible();
   const report = (await page.evaluate(() => window.heygm.devices.signIns())).find(
     (device) => device.deviceId === deviceId,

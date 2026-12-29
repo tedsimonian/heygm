@@ -90,15 +90,15 @@ export const CLIENT_REFUSALS = ["invalid_client", "deleted_client"] as const;
 export const NO_SECRETS =
   "Google keeps its sign-in in Secrets, which this computer does not offer. Google is not available here.";
 export const SECRETS_LOCKED =
-  "Google waits for Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings -> Secrets.";
-export const SIGN_IN_AGAIN = "Google is signed out. Sign in again in Settings -> Integrations.";
+  "Google waits for Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings -> Privacy and data.";
+export const SIGN_IN_AGAIN = "Google is signed out. Sign in again in Settings -> Games and tools.";
 /** Drive's actions, and Docs' and Sheets', which Drive's one permission reaches too. */
 export const DRIVE_WIDE_ACTIONS = [...DRIVE_ACTIONS, ...DOCS_ACTIONS, ...SHEETS_ACTIONS];
 /** The id the probe asks Docs and Sheets about: no file has it, so neither reads one. */
 const PROBE_FILE = "heygm-probe";
 /** A Drive, Docs or Sheets call on a sign-in without Drive's permission: nothing reaches Google. */
 const WITHOUT_DRIVE =
-  "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
+  "Not run: Drive, Docs and Sheets were not added to the user's Google sign-in, so nothing reached Google. The user chooses Sign in again on the Google row in Settings -> Games and tools and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
 
 /** How long a sign-in waits for its first check before it answers, so the row's first reading is the checked one. */
 export const GOOGLE_SIGN_IN_PROBE_WAIT_MS = 5_000;

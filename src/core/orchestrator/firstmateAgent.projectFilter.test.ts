@@ -22,7 +22,7 @@ fakeClockEachTest();
  * "messages: focus" names the one it is focused on).
  */
 const PHONE_ALL =
-  "every project - the captain's latest message came from their phone, whose project filter is at All projects and shows every project, so nothing narrows new work, answers or actions";
+  "every project - the user's latest message came from their phone, whose project filter is at All projects and shows every project, so nothing narrows new work, answers or actions";
 
 describe("the project filter on a first mate input", () => {
   it("names the project, the order that decides a message's project, and the scope", async () => {
@@ -32,7 +32,7 @@ describe("the project filter on a first mate input", () => {
     await drained(session, 1);
     const k = scratch.key;
     expect(decodeContext(session.prompts[0] as string).project_filter).toBe(
-      `${k} "${scratch.name}" - the project filter at the top of the captain's window. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${k}, answers cover ${k}'s work and say how much waits elsewhere, and actions on many tasks act on ${k}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the captain does`,
+      `${k} "${scratch.name}" - the project filter at the top of the user's window. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${k}, answers cover ${k}'s work and say how much waits elsewhere, and actions on many tasks act on ${k}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the user does`,
     );
   });
 
@@ -41,7 +41,7 @@ describe("the project filter on a first mate input", () => {
     void agent.converse({ text: "what's waiting on me?", projectFilter: "all" });
     await drained(session, 1);
     expect(decodeContext(session.prompts[0] as string).project_filter).toBe(
-      "All projects - the project filter at the top of the captain's window shows every project, so nothing narrows new work, answers or actions",
+      "All projects - the project filter at the top of the user's window shows every project, so nothing narrows new work, answers or actions",
     );
   });
 
@@ -63,7 +63,7 @@ describe("the project filter on a first mate input", () => {
     await drained(session, 1);
     const k = scratch.key;
     expect(decodeContext(session.prompts[0] as string).project_filter).toBe(
-      `${k} "${scratch.name}" - the project filter on the captain's phone, which they wrote from. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${k}, answers cover ${k}'s work and say how much waits elsewhere, and actions on many tasks act on ${k}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the captain does`,
+      `${k} "${scratch.name}" - the project filter on the user's phone, which they wrote from. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${k}, answers cover ${k}'s work and say how much waits elsewhere, and actions on many tasks act on ${k}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the user does`,
     );
   });
 

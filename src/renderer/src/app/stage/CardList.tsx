@@ -6,6 +6,7 @@ import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "re
 import { useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
+import { helperTitle } from "../../character/cartridge/helperOf";
 import { CARD_MAX_HEIGHT, cardKindChip } from "../../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../../design/core/Badge";
 import { IconButton } from "../../design/core/IconButton";
@@ -79,7 +80,8 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
-  if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
+  if (entry.crewmateTaskId)
+    return of(helperTitle(task(entry.crewmateTaskId)), entry.crewmateTaskId);
   if (entry.restartLock)
     return of(m.secretsRestartTitle({ computer: entry.restartLock.computer }), undefined);
   if (entry.panelCard) return of(panelCardTitle(entry.panelCard), undefined);

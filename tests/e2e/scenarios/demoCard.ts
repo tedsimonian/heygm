@@ -55,7 +55,7 @@ export const demoCard: Scenario =
           },
           {
             name: "close_card",
-            args: { card_id: cardId, reason: "The captain asked to withdraw this offer." },
+            args: { card_id: cardId, reason: "The user asked to withdraw this offer." },
           },
         ],
       };

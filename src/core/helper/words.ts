@@ -384,8 +384,7 @@ export const helperWords = {
   ],
 
   /** The copy of the first mate's record kept here, and when it is from (docs/devices.md, "Keeping a copy on another computer"). */
-  standby: (from: string) =>
-    `It can run the first mate: it keeps a copy of its record, as of ${from}.`,
+  standby: (from: string) => `It can run the GM: it keeps a copy of its record, as of ${from}.`,
 
   /** Whether it reaches another computer's copy (docs/devices.md, "Copies that reach each other"). */
   copyPeer: (name: string, state: "in-reach" | "out-of-reach" | "no-address") =>

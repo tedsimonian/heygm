@@ -1,4 +1,5 @@
-import { CREWMATE_WORDS } from "@shared/crewTranscript";
+import { helperName } from "@shared/helperNames";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { CREWMATE_FILES_TASK as TASK_ID } from "../fixtures/crewmateTabFiles";
@@ -69,7 +70,9 @@ test("a task's card stays clear of the pager while its crewmate streams, and typ
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openCrewmateView(TASK_ID);
-  const field = page.getByRole("textbox", { name: CREWMATE_WORDS.field });
+  const field = page.getByRole("textbox", {
+    name: m.crewmateFieldNamed({ helper: helperName("random") }),
+  });
   await expect.element(field).toBeVisible();
   await expect.poll(() => document.querySelector("[data-card-pager]")).not.toBeNull();
   await stageAtRest();
@@ -94,10 +97,10 @@ test("a task's card stays clear of the pager while its crewmate streams, and typ
     bridge.push("inf:event", { type: "assistant_delta", taskId: TASK_ID, text: words });
     await expect.poll(() => times(said)).toBe(round);
   }
-  expect(full(), "the streamed words fill the Crewmate tab").toBe(true);
+  expect(full(), "the streamed words fill the Helper tab").toBe(true);
   await stageAtRest();
   const streamed = card();
-  expect(streamed.height, "the tab grew as its crewmate talked").toBeGreaterThan(opened.height);
+  expect(streamed.height, "the tab grew as its helper talked").toBeGreaterThan(opened.height);
   expect(intersects(streamed, rectOf("[data-card-pager-lane]")), "card over the pager").toBe(false);
   expect(intersects(streamed, rectOf("[data-prompt-dock]")), "card over the message box").toBe(
     false,

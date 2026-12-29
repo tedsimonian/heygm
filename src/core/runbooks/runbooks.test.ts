@@ -94,6 +94,20 @@ describe("runbooks over existing prompt and skill doors", () => {
     writeFileSync(path, JSON.stringify({ ...manifest, id: "unplaced" }));
     expect(() => new Runbooks(extra, fixture().settings)).toThrow("built-in runbook order");
   });
+  // Intent: a game skill is taken out whole and never forgotten. Rule: every folder under Game craft's
+  // skills holds a SKILL.md, and the GM's guide names it, because the GM opens only skills it is told of.
+  it("holds no game skill that is half removed or that the GM's guide never names", () => {
+    const craft = join(root, "game-craft");
+    const guide = readFileSync(join(craft, "guide.md"), "utf8");
+    const skills = readdirSync(join(craft, "skills"));
+    // `.heygm/game-map.json` is a game's own file, so it does not count as naming the game-map skill.
+    const named = (skill: string) =>
+      new RegExp(`(?<![\\w/-])${skill}(?![\\w-]|\\.json)`).test(guide);
+    expect(skills.filter((skill) => !existsSync(join(craft, "skills", skill, "SKILL.md")))).toEqual(
+      [],
+    );
+    expect(skills.filter((skill) => !named(skill))).toEqual([]);
+  });
   it("views a fresh read-only temporary copy without changing the real bundle or switches", () => {
     const { books, settings } = fixture();
     const states = settings.getRunbookStates();
@@ -1112,30 +1126,12 @@ describe("runbooks over existing prompt and skill doors", () => {
       "programs",
       "game-balance",
       "game-code",
+      "game-consoles",
       "game-editors",
       "game-languages",
       "game-map",
       "game-multiplayer",
       "game-techniques",
-      "gamedev-craft-audio",
-      "gamedev-craft-audit",
-      "gamedev-craft-character-animation",
-      "gamedev-craft-concept",
-      "gamedev-craft-controls",
-      "gamedev-craft-coop",
-      "gamedev-craft-encounters",
-      "gamedev-craft-feedback",
-      "gamedev-craft-frame-pacing",
-      "gamedev-craft-level-design",
-      "gamedev-craft-loading",
-      "gamedev-craft-loot",
-      "gamedev-craft-movement",
-      "gamedev-craft-onboarding",
-      "gamedev-craft-playtesting",
-      "gamedev-craft-recovery",
-      "gamedev-craft-shipping",
-      "gamedev-craft-vertical-slice",
-      "gamedev-craft-visual-readability",
       "game-assets",
       "bring-secrets",
       "feedback-report",
@@ -1428,7 +1424,7 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(updated.offers()).toEqual(new Set(["batched-pull-requests"]));
     batching.add("docs");
     expect(() => updated.set("batches", false)).toThrow(
-      "website and docs still use batched pull requests. Choose another way for changes to go in Settings, under Projects, then turn this runbook off.",
+      "website and docs still use batched pull requests. Choose another way for changes to go in Settings, under Games and tools, then turn this runbook off.",
     );
     expect(updated.list().find((book) => book.id === "batches")?.enabled).toBe(true);
     // A personal copy keeps the offer, so turning it on in place of ours is allowed.

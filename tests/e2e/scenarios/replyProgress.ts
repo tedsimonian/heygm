@@ -87,5 +87,5 @@ export const replyProgress: Scenario =
         ],
       };
     }
-    return { text: "The card is up and I am holding for the captain." };
+    return { text: "The card is up and I am holding for the user." };
   };

@@ -14,8 +14,9 @@ import {
   SUGGEST_TAGS_PROJECT,
   suggestTags,
 } from "./scenarios/suggestTags";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
-import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
+import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * The approved Suggest tags plan (docs/task-tags.md, "Suggesting tags"): a
@@ -64,9 +65,7 @@ test("Suggest tags in an empty Tags box asks the first mate by keys, with the pr
 
   await test.step("An empty Tags box offers Suggest tags before Add a tag, as its own Tab stop", async () => {
     await pressWindowKey(app, ",", ["meta"]);
-    const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-    await focusOn(projectsTab);
-    await pressKey(projectsTab, "Enter");
+    await openSettingsPlace(page, "projects", { keys: true });
     await pressKey(projectLine(page, SUGGEST_TAGS_PROJECT.id).getByRole("button"), "Enter");
     await expect(tagsBox).toBeVisible();
     await expect(tagsBox.locator("[data-info-mark]")).toHaveAccessibleName(

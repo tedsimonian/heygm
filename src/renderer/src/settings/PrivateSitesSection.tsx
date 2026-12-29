@@ -70,20 +70,15 @@ export function PrivateSitesSectionView({
     <section
       ref={box}
       tabIndex={-1}
-      aria-labelledby={`${ids}-title`}
+      aria-label={PRIVATE_SITES_WORDS.title}
       className="fm-forges-box fm-private-sites"
       data-private-sites=""
     >
-      <div className="fm-private-sites-head">
-        <div id={`${ids}-title`} className="fm-integrations-inbox-title">
-          {PRIVATE_SITES_WORDS.title}
-        </div>
-        <p className="fm-integrations-door-lead">
-          {view.sites.length > 0
-            ? `${PRIVATE_SITES_WORDS.lead} ${PRIVATE_SITES_WORDS.everywhere}`
-            : PRIVATE_SITES_WORDS.lead}
+      {view.sites.length > 0 && (
+        <p className="fm-integrations-door-lead fm-private-sites-head">
+          {PRIVATE_SITES_WORDS.everywhere}
         </p>
-      </div>
+      )}
       {view.sites.length > 0 && (
         <ul className="fm-private-sites-list" aria-label={PRIVATE_SITES_WORDS.title}>
           {view.sites.map((site) => (

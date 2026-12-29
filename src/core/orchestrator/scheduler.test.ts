@@ -85,7 +85,7 @@ function setup() {
 it("persists captain authority across a scheduler restart and carries it in typed wakes", () => {
   const store = new ScheduleStore(openInMemoryDatabase());
   const scheduler = new Scheduler({ store, notify: () => {}, broadcastEvent: () => {} });
-  const requested = scheduler.create({ kind: "every", minutes: 30 }, "a captain request", true);
+  const requested = scheduler.create({ kind: "every", minutes: 30 }, "a user request", true);
   // A reminder Firstmate set for itself: a one-time one, since a recurring
   // rule nobody directed waits as a draft.
   const autonomous = scheduler.create(
@@ -102,7 +102,7 @@ it("persists captain authority across a scheduler restart and carries it in type
   expect(wakes.map((wake) => wake.facts)).toEqual([
     {
       kind: "scheduled",
-      prompt: "a captain request",
+      prompt: "a user request",
       catchUp: false,
       captainRequested: true,
       run: expect.any(Number),

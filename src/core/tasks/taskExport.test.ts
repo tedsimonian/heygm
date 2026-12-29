@@ -70,7 +70,7 @@ function populated() {
   tasks.starts.dispatch("a", {
     workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
     accountId: "acct_1",
-    assignee: "crewmate 1",
+    assignee: "helper 1",
     model: { provider: "openai", id: "gpt-5" },
   });
   tick();

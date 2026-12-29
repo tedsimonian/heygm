@@ -94,7 +94,7 @@ describe("a provider's refusal in a crewmate's report", () => {
 
     expect(answer.ok).toBe(true);
     expect(answer.text).toContain(
-      "Held Antigravity account Work Google account for crew work until the captain resumes it",
+      "Held Antigravity account Work Google account for helper work until the user resumes it",
     );
     expect(holds).toEqual([["acct_agy", true]]);
     const shown = card();

@@ -155,7 +155,7 @@ describe("two accounts of one service", () => {
     const [work, personal] = f.service.roster();
     // The words the crew is told, typed out so a change to what they say fails here.
     expect(work?.several).toBe(
-      "Another connection reaches the same service under another account. Name this one by its connection, say which account you used, and ask the captain before anything is sent or changed when their words leave which account open.",
+      "Another connection reaches the same service under another account. Name this one by its connection, say which account you used, and ask the user before anything is sent or changed when their words leave which account open.",
     );
     expect(personal?.several).toBe(SEVERAL_WORDS);
     expect(f.service.rosterLine()).toBe(

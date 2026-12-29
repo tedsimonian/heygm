@@ -81,7 +81,7 @@ describe("the same provider refusal on one account", () => {
     expect(failedWakes(ops)).toHaveLength(1);
     expect(failedWakes(ops)[0]).toContain(`task ${one} "Merge cards" failed at the provider`);
     expect(failedWakes(ops)[0]).toContain(`The same account serves task ${two} "Test audit".`);
-    expect(failedWakes(ops)[0]).toContain("ask the captain once and name every crewmate");
+    expect(failedWakes(ops)[0]).toContain("ask the user once and name every helper");
 
     // The other crewmate meets the same words: nobody is woken, and its
     // timeline still keeps the failure.

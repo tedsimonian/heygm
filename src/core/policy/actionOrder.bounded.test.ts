@@ -34,7 +34,7 @@ const HOOK_ANSWERS: (OrderFacts["hook"] | undefined)[] = [undefined, "deny", "as
 it("decides every call in the brief's order", async () => {
   let cases = 0;
   for (const pass of PASSES)
-    for (const admin of [undefined, "no deploys from crewmates"])
+    for (const admin of [undefined, "no deploys from helpers"])
       for (const hook of HOOK_ANSWERS)
         for (const mode of APPROVAL_MODES)
           for (const held of [false, true])

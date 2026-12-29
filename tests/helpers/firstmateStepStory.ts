@@ -24,7 +24,7 @@ export const RULE_STEP = {
 export const DIRECTION_STEP = {
   doer: "firstmate",
   title: "Retire the manual batch repair direction",
-  goal: "No heard direction asks the first mate to start a batch repair by hand.",
+  goal: "No heard direction asks the GM to start a batch repair by hand.",
   why: "The shipped queue repairs held batches itself, so the direction now contradicts it.",
 } satisfies AfterMergeStep;
 

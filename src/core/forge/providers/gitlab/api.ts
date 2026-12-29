@@ -12,7 +12,7 @@ import { ForgeError } from "../../forge";
  */
 
 const SCOPE =
-  "A read reaches whatever the key may read through the REST API; a write to this task's own project goes at once, and any other waits on the captain's click.";
+  "A read reaches whatever the key may read through the REST API; a write to this task's own project goes at once, and any other waits on the user's click.";
 
 /** A project's path as the served words write it. */
 const PROJECT_PATH = "/projects/{id}";

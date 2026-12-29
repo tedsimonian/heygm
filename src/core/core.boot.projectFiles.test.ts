@@ -207,8 +207,8 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
     const setup = await projectSetups.propose({ kind: "adopt", path: folder, name: "tide-tables" });
     expect(
       missing(setup.cardId, [
-        "Its files bring 1 runbook, which arrives off; Settings, Runbooks turns it on.",
-        "Its files bring 1 panel, which arrives off; Settings, Panels turns it on.",
+        "Its files bring 1 runbook, which arrives off; Settings → GM and helpers turns it on.",
+        "Its files bring 1 panel, which arrives off; Settings → Look and sound turns it on.",
       ]),
     ).toEqual([]);
 

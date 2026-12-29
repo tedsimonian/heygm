@@ -3,7 +3,7 @@ import { changeLinesShortWords } from "@shared/vocabulary";
 import { expect, test } from "vitest";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
-import { answerStack, bodyDrawn, inFrameTitled, stageAtRest } from "./stack";
+import { answerStack, bodyDrawn, inFrameTitled, openAdvanced, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -52,9 +52,10 @@ test("a merge card counts as seen once shown, though its facts came in after its
     await openWindow(bridge);
     await bodyDrawn(TITLE);
     await stageAtRest();
+    await openAdvanced(bridge, "ai");
 
     // Section: the host's strip gains the Lines fact, as it does once it has
-    // read the change; the card's facts show it above the buttons.
+    // read the change; Advanced information shows it.
     bridge.push("inf:cards", [{ ...card, body: refreshed.body }]);
     await expect
       .poll(() => inFrameTitled(`${TITLE} facts`, () => document.body.textContent ?? ""))

@@ -189,12 +189,12 @@ export type SavedDownload = {
 /** What the crewmate reads beside a download whose keys it was not given. */
 // i18n-exempt: served only to the crewmate's model
 export const KEY_IN_DOWNLOAD_WORDS =
-  "It holds a key, or words shaped like one, so this is a copy where each reads [key hidden]. The whole file is kept for the captain: name this path in your card's files, unchanged, and they save the whole file. If the task needs the key itself, ask the captain on a card to put it where it goes.";
+  "It holds a key, or words shaped like one, so this is a copy where each reads [key hidden]. The whole file is kept for the user: name this path in your card's files, unchanged, and they save the whole file. If the task needs the key itself, ask the user on a card to put it where it goes.";
 
 /** What the crewmate reads beside a download the app could not read for keys. */
 // i18n-exempt: served only to the crewmate's model
 export const UNREAD_DOWNLOAD_WORDS =
-  "It could not be read for keys, so this file holds none of it. The whole file is kept for the captain: name this path in your card's files, unchanged, and they save the whole file.";
+  "It could not be read for keys, so this file holds none of it. The whole file is kept for the user: name this path in your card's files, unchanged, and they save the whole file.";
 
 /**
  * Hands a downloaded file to the crewmate at `path`: the file itself when no

@@ -76,6 +76,7 @@ class Fixture {
 }
 
 const note = (id: string, title = `Title of ${id}`, extra: Record<string, unknown> = {}) => ({
+  bump: "patch",
   entries: [
     {
       id,
@@ -413,6 +414,16 @@ describe("the pull request's notes step", () => {
         exclusions: [{ id: "internal-test", reason: "Tests only." }],
       },
     });
+    // The next version needs to know how big the change is (docs/releases.md).
+    expect(() => f.cli("change", "--base", "main")).toThrow(
+      'release-notes/changes/internal-test.json: say how big the change is with "bump"',
+    );
+    f.commit("test: say how big it is", {
+      "release-notes/changes/internal-test.json": {
+        bump: "patch",
+        exclusions: [{ id: "internal-test", reason: "Tests only." }],
+      },
+    });
     expect(f.cli("change", "--base", "main")).toContain("release-notes/changes/internal-test.json");
     f.git("checkout", "-q", "main");
     f.git("merge", "-q", "--squash", "change");
@@ -420,6 +431,25 @@ describe("the pull request's notes step", () => {
     const source = f.git("rev-parse", "HEAD");
     expect(f.git("merge-base", base, source)).toBe(base);
     expect(f.cli("check", "--source", source, "--reviewed", source)).toContain("all covered");
+  });
+
+  it("asks nothing of a change for files that reached main after its pull request's own base", () => {
+    const { f, base } = released();
+    f.git("checkout", "-q", "-b", "change");
+    f.commit("feat: this change", { "release-notes/changes/mine.json": note("mine") });
+    f.git("checkout", "-q", "main");
+    const { bump: _bump, ...unsized } = note("other");
+    f.commit("feat: another change, from before sizes", {
+      "release-notes/changes/other.json": unsized,
+    });
+    // GitHub checks a pull request out as main with the change merged into it.
+    f.git("merge", "-q", "--no-ff", "--no-edit", "change");
+    expect(() => f.cli("change", "--base", base)).toThrow(/other\.json: say how big/);
+    const step =
+      /name: The change file is here\n.*\n\s+run: node scripts\/release-notes\.ts (.+)/.exec(
+        readFileSync(".github/workflows/checks.yml", "utf8"),
+      )?.[1];
+    expect(f.cli(...(step ?? "").split(" "))).toContain("adds release-notes/changes/mine.json,");
   });
 });
 
@@ -442,7 +472,7 @@ describe("the docs site declaration", () => {
   }
   const declaring = (id: string, extra: Record<string, unknown>) => {
     const { noDocsSite: _reason, ...entry } = note(id).entries[0] as Record<string, unknown>;
-    return { entries: [{ ...entry, ...extra }] };
+    return { bump: "patch", entries: [{ ...entry, ...extra }] };
   };
 
   it("refuses a change whose feature note declares nothing or names a page it did not edit, and passes an edited page or a reason", () => {
@@ -481,7 +511,10 @@ describe("the docs site declaration", () => {
     f.commit("fix: a fix", {
       "src.txt": "1",
       "release-notes/changes/new.json": declaring("new-fix", { kind: "fix" }),
-      "release-notes/changes/tool.json": { exclusions: [{ id: "tool", reason: "Tooling." }] },
+      "release-notes/changes/tool.json": {
+        bump: "patch",
+        exclusions: [{ id: "tool", reason: "Tooling." }],
+      },
     });
     expect(f.cli("change", "--base", "main")).toContain("ledger is consistent");
   });
@@ -612,7 +645,7 @@ describe("the batch's notes step", () => {
   // contributor's commits as they wrote them.
   describe("an outside pull request", () => {
     const OUTSIDE_TITLE = "feat(cards): sort cards by their project";
-    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe crew's verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
+    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe helpers' verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
 
     /** A batch holding one crew change, ready to carry the contributor's three commits. */
     function withContributor(contributorNote: Record<string, unknown> = {}): Fixture {
@@ -753,7 +786,7 @@ describe("a stable promotion", () => {
     pin(f, "1.0.1-alpha.4");
     f.git("tag", "v1.0.1", alphaSource);
     expect(() => f.cli("manifest", "--version", "1.0.1", "--write")).toThrow(
-      /keeps the highlights the captain picked/,
+      /keeps the highlights the user picked/,
     );
     expect(() =>
       f.cli(

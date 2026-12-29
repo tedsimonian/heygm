@@ -45,7 +45,6 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 ## Geral {#general}
 
 - **Abrir ao fazer login** inicia seu imediato quando você faz login no computador onde ele mora.
-- **Mostrar no Dock**, no Mac, esconde o ícone do Dock quando está desligado, e a janela continua.
 - **Avisar quando meu imediato precisar de mim** manda um aviso discreto para decisões e relatórios enquanto a janela está em segundo plano.
   Vale só para seus computadores: celulares e tablets seguem os próprios ajustes de notificação.
   As notas do próprio HeyGM, como as novidades depois de uma atualização, nunca mandam aviso em nenhum aparelho quando chegam; a resposta ao que você escrever embaixo de uma delas manda.
@@ -108,8 +107,6 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Agrupar a animação da tripulação** posiciona a tripulação na animação **Por computador**, o padrão, **Por projeto**, os tripulantes de cada projeto juntos seja qual for o computador que os executa, ou **Sem agrupar**, todos os tripulantes ao redor do seu imediato.
   Vale só neste computador, então seus outros computadores e celulares mantêm a própria escolha.
   Aparece quando você tem dois projetos ou mais ou um segundo computador que executa trabalho, e a busca de comandos e o seu imediato também podem alterá-lo.
-- **Véu da janela**, no Mac, define quanto da cor do tema cobre o fundo desfocado.
-  40% é o padrão, o que mantém o texto legível sobre uma área de trabalho clara.
 - **Tema** é **Escuro**, **Claro** ou um de treze temas com o nome que o autor deu, como **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
   A linha mostra alguns deles; pressione **Mostrar todos os 15 temas** para ver os demais.
   A escolha muda na hora as cores da janela, dos cartões e dos painéis, e as setas do teclado passam de uma opção para outra.

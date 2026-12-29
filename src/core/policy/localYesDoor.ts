@@ -20,7 +20,7 @@ export const LOCAL_YES_KEY_HEADER = "x-heygm-local-yes";
 
 // i18n-exempt: command output; the window words its own refusals from the catalog.
 export const LOCAL_YES_CREW_REFUSED =
-  "A yes on this computer is for the person here, never for the crew, and a program HeyGM started asked, so nothing changed.";
+  "A yes on this computer is for the person here, never for the helpers, and a program HeyGM started asked, so nothing changed.";
 // i18n-exempt: command output.
 export const LOCAL_YES_CALLER_UNREAD =
   "HeyGM could not tell which program asked, so nothing changed.";

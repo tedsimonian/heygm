@@ -27,7 +27,7 @@ const BODY = `
     <label><input type="radio" name="harbour" value="north"> North Basin</label>
     <label><input type="radio" name="harbour" value="south" data-inf-recommended> <span id="south-words">South Basin</span></label>
   </fieldset>
-  <label><span id="notes-words">Notes for the crew</span> <textarea id="notes" name="crew_notes"></textarea></label>
+  <label><span id="notes-words">Notes for the helpers</span> <textarea id="notes" name="crew_notes"></textarea></label>
   <label><span id="line-words">One line for the log</span> <input id="line" type="text" name="log_line"></label>
   <p><span id="preview-words">Preview tide</span> <input id="preview" type="text"></p>`;
 
@@ -74,7 +74,7 @@ test("the send key in a card's question sends a reply and never chooses", async 
   expect(answer("harbour")(alone)).toEqual(["south"]);
 
   // Enter keeps its jobs: a box of lines adds a line and sends nothing.
-  await commands.clickWordsInFrame(`${TITLE} body`, "#notes-words", "Notes for the crew");
+  await commands.clickWordsInFrame(`${TITLE} body`, "#notes-words", "Notes for the helpers");
   await userEvent.keyboard("Bring the chart{Enter}and the log");
   await expect
     .poll(() =>

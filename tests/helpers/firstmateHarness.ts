@@ -791,7 +791,7 @@ export function crewCard(id: string, taskId: string, title: string, body: string
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 2",
+    meta: "helper 2",
     body,
     actions: [],
     status: "ready",

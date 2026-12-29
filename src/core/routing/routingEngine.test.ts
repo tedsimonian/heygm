@@ -58,7 +58,7 @@ describe("route - the reasoning class is the caller's judgment", () => {
     const decision = route({ catalog, available, slotted, pins: [], bucket: "low" });
     expect(decision.bucket).toBe("low");
     expect(decision.choice).toEqual({ provider: "anthropic-claude", id: "gpt-4.1" });
-    expect(decision.reasons[0]).toBe("bucket low (the first mate's judgment)");
+    expect(decision.reasons[0]).toBe("bucket low (the GM's judgment)");
   });
 
   it("defaults to medium when no class was judged", () => {

@@ -757,8 +757,7 @@ export class CrewPrograms {
   fileProgramPart(program: TaskRecord, part: ProgramPartAsk): TaskRecord | { refused: string } {
     if (part.intelligence === "premium" && !program.shape?.premium_ask) {
       return {
-        refused:
-          "This part asks for premium; the captain must request premium for the program first.",
+        refused: "This part asks for premium; the user must request premium for the program first.",
       };
     }
     if (
@@ -771,7 +770,7 @@ export class CrewPrograms {
     ) {
       return {
         // i18n-exempt: a refusal the script's await throws, read by the crewmate's model.
-        refused: `This part names ${part.model}, which is placed at premium; the captain must request premium for the program first.`,
+        refused: `This part names ${part.model}, which is placed at premium; the user must request premium for the program first.`,
       };
     }
     const from = part.from ? this.options.tasks.get(part.from) : undefined;

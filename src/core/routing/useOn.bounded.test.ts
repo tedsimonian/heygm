@@ -264,7 +264,7 @@ describe("an account's Use on, across every bounded case", () => {
             expect(mayServe(c, sibling, null), `sibling ${sibling} ${context}`).toBe(true);
         }
         const bound = seat.resolveAccountId("openai-codex");
-        if (picked !== null) expect(bound, `the captain's pick ${context}`).toBe(picked);
+        if (picked !== null) expect(bound, `the user's pick ${context}`).toBe(picked);
         else if (bound !== undefined)
           expect(mayServe(c, bound, null), `bound by itself ${bound} ${context}`).toBe(true);
         checked += 1;

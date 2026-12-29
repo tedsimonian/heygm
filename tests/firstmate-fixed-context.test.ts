@@ -91,12 +91,7 @@ describe("the Firstmate's fixed context (contract v4.59)", () => {
     // main holds the budget and files the trim.
     const tokens = fixedTokens(await fixedContext(false));
     expect(
-      overLine(
-        "First mate",
-        FIXED_CONTEXT_BOUNDARY,
-        [{ label: "core", tokens }],
-        RAISED_HARD_LINE_FACTOR,
-      ),
+      overLine("GM", FIXED_CONTEXT_BOUNDARY, [{ label: "core", tokens }], RAISED_HARD_LINE_FACTOR),
     ).toEqual([]);
   });
 
@@ -144,33 +139,33 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   // INF-14952 part C: a move stays out of the captain's view, so no card offers one for work
   // its crewmate said needs the computer it is on.
   {
-    intent: "what reaches the captain",
-    rule: "no move is offered for a task whose crewmate said it needs its computer",
+    intent: "what reaches the user",
+    rule: "no move is offered for a task whose helper said it needs its computer",
     home: { guide: "task-settings" },
-    says: "Offer no move for a task whose crewmate said its next steps need the computer it is on.",
+    says: "Offer no move for a task whose helper said its next steps need the computer it is on.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a line's move card leaves off a task whose crewmate said it needs its computer",
+    intent: "what reaches the user",
+    rule: "a line's move card leaves off a task whose helper said it needs its computer",
     home: { wake: "line wait" },
-    says: "Leave off the card, too, each task whose crewmate said its next steps need the computer it is on.",
+    says: "Leave off the card, too, each task whose helper said its next steps need the computer it is on.",
   },
   // #1466 case 1: a stop recorded on a bare Not now silenced begun work, so the captain never
   // got the card saying it stands still.
   {
-    intent: "what reaches the captain",
-    rule: "a declines click with no words is no captain stop",
+    intent: "what reaches the user",
+    rule: "a declines click with no words is no user stop",
     home: { tool: "create_task", parameter: "start_policy" },
-    says: "Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.",
+    says: "Only the user's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.",
   },
   {
     intent: "consent",
-    rule: "a direction saved before heard marks is no yes until the captain ticks it",
+    rule: "a direction saved before heard marks is no yes until the user ticks it",
     home: { wake: "directions to confirm" },
-    says: "Until the captain is heard, each stays an instruction, and no check approval or visible validation effect rests on it.",
+    says: "Until the user is heard, each stays an instruction, and no check approval or visible validation effect rests on it.",
   },
   {
-    intent: "what reaches the captain",
+    intent: "what reaches the user",
     rule: "an agreed follow-up asks once about only its uncovered scope or cost",
     home: { guide: "plans" },
     says: "If authority is missing, reuse a reachable question or ask once about just the uncovered scope or cost.",
@@ -182,8 +177,8 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     says: "Do not lift a stop to arrange the check.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a policy edit asks the captain only what is unclear",
+    intent: "what reaches the user",
+    rule: "a policy edit asks the user only what is unclear",
     home: { tool: "update_task" },
     says: "Ask only unclear task/scope/consent; refusals name blockers.",
   },
@@ -195,15 +190,15 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "consent",
-    rule: "a goal or its constraints add no confirmation ask the captain's words already gave (INF-9858)",
+    rule: "a goal or its constraints add no confirmation ask the user's words already gave (INF-9858)",
     home: { tool: "spawn_crewmate", parameter: "constraints" },
-    says: "Add no ask, here or in the goal, for a confirmation the captain's words already gave.",
+    says: "Add no ask, here or in the goal, for a confirmation the user's words already gave.",
   },
   {
     intent: "consent",
-    rule: "an added panel needs the captain's consent card",
+    rule: "an added panel needs the user's consent card",
     home: { tool: "install_plugin" },
-    says: "only the captain's consent card adds it.",
+    says: "only the user's consent card adds it.",
   },
   {
     intent: "consent",
@@ -212,41 +207,41 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     says: "It authorizes no credential command, permission change, merge, or repair outside the approved work;",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a card only for a captain decision or a fact the captain needs",
+    intent: "what reaches the user",
+    rule: "a card only for a user decision or a fact the user needs",
     home: "core",
-    says: "A card is allowed only when work cannot move forward without a captain decision, or the captain cannot move forward without seeing that fact.",
+    says: "A card is allowed only when work cannot move forward without a user decision, or the user cannot move forward without seeing that fact.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "the captain is left only what the fleet cannot do",
+    intent: "what reaches the user",
+    rule: "the user is left only what the fleet cannot do",
     home: "prompt",
-    says: "Whatever reaches the captain - a question, option or step - leaves them only what the fleet cannot do: choose what they want, give consent the app holds for their click, sign in, enter a password, approval or signing material, or reach a device the fleet cannot.",
+    says: "Whatever reaches the user - a question, option or step - leaves them only what the fleet cannot do: choose what they want, give consent the app holds for their click, sign in, enter a password, approval or signing material, or reach a device the fleet cannot.",
   },
   // INF-17631: "the user should only need to grant permissions, never doing manual mechanical steps themselves."
   {
-    intent: "what reaches the captain",
-    rule: "a mechanical step is never handed to the captain, whose part is the permission",
+    intent: "what reaches the user",
+    rule: "a mechanical step is never handed to the user, whose part is the permission",
     home: "prompt",
     says: "Never hand them a mechanical step, such as copying, pasting or retyping a value, walking through settings, or sending words already settled: their part is the permission.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a missing way is named as a gap and costs the captain only the smallest step",
+    intent: "what reaches the user",
+    rule: "a missing way is named as a gap and costs the user only the smallest step",
     home: "prompt",
     says: "Where the app gives you no way to do it on their yes, name that gap in your report and ask only for the smallest step.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "when in doubt, ask the captain only what only they can decide",
+    intent: "what reaches the user",
+    rule: "when in doubt, ask the user only what only they can decide",
     home: "core",
-    says: "WHEN IN DOUBT: read the record or delegate a read, and ask the captain only what only they can decide.",
+    says: "WHEN IN DOUBT: read the record or delegate a read, and ask the user only what only they can decide.",
   },
   {
     intent: "merges",
-    rule: "the crewmate's merge card decides a green change, never the first mate",
+    rule: "the helper's merge card decides a green change, never the GM",
     home: "core",
-    says: "Green: the crewmate's merge card decides, never you;",
+    says: "Green: the helper's merge card decides, never you;",
   },
   {
     intent: "merges",
@@ -262,9 +257,9 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "merges",
-    rule: "with autonomy off only the captain's click or words merge",
+    rule: "with autonomy off only the user's click or words merge",
     home: "handoff",
-    says: "merging needs the captain’s merge card click or explicit merge words; checks are verification, never consent.",
+    says: "merging needs the user’s merge card click or explicit merge words; checks are verification, never consent.",
   },
   {
     intent: "tests",
@@ -276,19 +271,19 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     intent: "private data",
     rule: "a secret is kept through Secrets, never asked for in another tool",
     home: { tool: "ask_secret" },
-    says: "Never ask for one in another tool: a crewmate moves it (bring-secrets skill).",
+    says: "Never ask for one in another tool: a helper moves it (bring-secrets skill).",
   },
   {
     intent: "private data",
-    rule: "a crewmate is told never to put a secret in a command line",
+    rule: "a helper is told never to put a secret in a command line",
     home: { tool: "spawn_crewmate" },
     says: "never put a secret in a command line;",
   },
   {
     intent: "deleted files",
-    rule: "destruction waits for the captain's choice",
+    rule: "destruction waits for the user's choice",
     home: "core",
-    says: "never confirm destruction without the captain's choice.",
+    says: "never confirm destruction without the user's choice.",
   },
   {
     intent: "deleted files",
@@ -304,27 +299,27 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "deleted files",
-    rule: "removing a project, panel or outside folder needs the captain's typed words",
+    rule: "removing a project, panel or outside folder needs the user's typed words",
     home: { tool: "app_change" },
     says: "project-remove, panel-remove, integration-remove, delete-outside,",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a merge card declares only the captain's own part as a step",
+    intent: "what reaches the user",
+    rule: "a merge card declares only the user's own part as a step",
     home: { tool: "emit_card", parameter: "required_actions" },
-    says: "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.",
+    says: "Declare only the user's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.",
   },
   {
-    intent: "what reaches the captain",
+    intent: "what reaches the user",
     rule: "browser work's sign-in rides with that task's hand-over, never a declared step",
     home: { tool: "emit_card", parameter: "required_actions" },
     says: "that task's browser asks for the sign-in it needs, so the sign-in is never declared.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "work another task does goes undeclared only when it is crew work; a shared captain step is still declared",
+    intent: "what reaches the user",
+    rule: "work another task does goes undeclared only when it is helper work; a shared user step is still declared",
     home: { tool: "emit_card", parameter: "required_actions" },
-    says: "For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.",
+    says: "For helper work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a user step another task also needs is still declared, with that step's sharedId.",
   },
 ];
 
@@ -344,7 +339,7 @@ describe("every rule the trim took out of one text is still served (contract v4.
       if ("wake" in home) return renderWake({ facts: WAKES[home.wake] });
       if ("refusal" in home) return REFUSALS[home.refusal];
       const tool = served.find((candidate) => candidate.name === home.tool);
-      if (!tool) throw new Error(`the Firstmate holds no ${home.tool}`);
+      if (!tool) throw new Error(`the GM holds no ${home.tool}`);
       if (!home.parameter) return tool.description;
       const parameter = tool.parameters.properties?.[home.parameter];
       if (!parameter?.description) {
@@ -359,7 +354,7 @@ describe("every rule the trim took out of one text is still served (contract v4.
     const missing = LEDGER.filter(({ home, says }) => !flat(textOf(home)).includes(says)).map(
       ({ rule }) => rule,
     );
-    expect(missing, "a rule the Firstmate is no longer told").toEqual([]);
+    expect(missing, "a rule the GM is no longer told").toEqual([]);
   });
 
   it("serves each home's text whole to the seat", async () => {
@@ -388,7 +383,7 @@ describe("every rule the trim took out of one text is still served (contract v4.
     const missing = PROTECTED.filter(({ home, says }) => !flat(textOf(home)).includes(says)).map(
       ({ intent, rule }) => `${intent}: ${rule}`,
     );
-    expect(missing, "a protected sentence the Firstmate is no longer told").toEqual([]);
+    expect(missing, "a protected sentence the GM is no longer told").toEqual([]);
   });
 
   it("keeps a protected sentence for each intent", () => {

@@ -35,7 +35,7 @@ describe("adding under the organization's install sources", () => {
     policy = installSources([`folder:${join(h.root, "sources")}`]);
     try {
       expect(await h.installer.install({ source: "path", spec: source })).toContain(
-        "The captain is asked on a card",
+        "The user is asked on a card",
       );
       policy = installSources([`folder:${join(h.root, "approved")}`]);
       h.supervisor.cardActions.act(consentCardId("token-watch"), "add");

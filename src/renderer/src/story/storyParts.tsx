@@ -15,7 +15,13 @@ export function PageState({ page, asked }: { page: StoryPage; asked: boolean }) 
   return (
     <span data-story-state={approved ? "approved" : "waits"}>
       <i className="fm-lamp" data-tone={lamp} />
-      {asked ? m.storySuggestion() : approved ? m.storyStateApproved() : m.storyWaitsForYou()}
+      {asked
+        ? storyPageState(page) === "approved"
+          ? m.storyStateApprovedAsked()
+          : m.storySuggestion()
+        : approved
+          ? m.storyStateApproved()
+          : m.storyWaitsForYou()}
     </span>
   );
 }

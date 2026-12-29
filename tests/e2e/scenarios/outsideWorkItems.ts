@@ -115,13 +115,13 @@ export const outsideIssueCrew: Scenario =
   ({ body, isFirstmate, wantsStream }) => {
     if (isFirstmate || !wantsStream || !body.includes(OUTSIDE_ISSUE_GOAL)) return undefined;
     const { user, results, tail } = sinceLastUser(body);
-    if (calledTool(tail, "report")) return { text: "The writes wait on the captain." };
+    if (calledTool(tail, "report")) return { text: "The writes wait on the user." };
     if (user.includes(WRITE_ANSWERED_LEAD))
       return {
         calls: [
           {
             name: "report",
-            args: { text: `${OUTSIDE_ANSWERED}${user}`, summary: "The captain answered." },
+            args: { text: `${OUTSIDE_ANSWERED}${user}`, summary: "The user answered." },
           },
         ],
       };
@@ -143,7 +143,7 @@ export const outsideIssueCrew: Scenario =
           name: "report",
           args: {
             text: results.join("\n---\n"),
-            summary: "The reply and the close wait on the captain's card.",
+            summary: "The reply and the close wait on the user's card.",
           },
         },
       ],
@@ -159,10 +159,10 @@ export const outsideTicketCrew: Scenario =
   ({ body, isFirstmate, wantsStream }) => {
     if (isFirstmate || !wantsStream || !body.includes(OUTSIDE_TICKET_GOAL)) return undefined;
     const current = sinceLastUser(body);
-    if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
+    if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     if (
       current.user.includes(WRITE_ANSWERED_LEAD) ||
-      current.user.startsWith("[fm-op] the captain's click on ask")
+      current.user.startsWith("[fm-op] the user's click on ask")
     )
       return { calls: [{ name: "report", args: { text: `${OUTSIDE_ANSWERED}${current.user}` } }] };
     if (!calledTool(body, "bash"))

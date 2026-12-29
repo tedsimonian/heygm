@@ -6,7 +6,9 @@ import { inLanguage } from "../../src/shared/i18n/current";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { IntegrationView } from "../../src/shared/integrations";
 import { fakeBridge } from "./bridge";
+import { afterNextFrame } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Issue #240: with the app set to Simplified Chinese, Settings' Intelligence
@@ -28,7 +30,7 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
     "Screen automation events",
     "When an automation sets an Only if condition",
     "Reader check on cards",
-    "When a crewmate shows you a card",
+    "When a helper shows you a card",
     "Extra high",
     "Medium",
     // The global instructions line's {computer} and {computers} blanks.
@@ -37,7 +39,7 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
   ],
   runbooks: [
     "Common workflows",
-    "How the first mate approaches planning",
+    "How the GM approaches planning",
     "Delivery judgment",
     "Testing rules",
     "Rigor levels",
@@ -55,14 +57,14 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
     "Feedback",
     "Advanced architecture",
     "Formal verification",
-    "Give every crewmate a skill",
-    "Make a runbook that tells the first mate",
+    "Give every helper a skill",
+    "Make a runbook that tells the GM",
     "and make it always plan before building",
     "Add the runbook at a web address",
   ],
   integrations: [
     "Integrations",
-    "What your GM and your crew reach outside your projects",
+    "What your GM and your helpers reach outside your projects",
     "Where your projects live",
     "Connections",
     "MCP server",
@@ -134,10 +136,15 @@ test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Sim
   const left: Partial<Record<Tab, string[]>> = {};
   for (const tab of Object.keys(ENGLISH_LEFT) as Tab[]) {
     const english = ENGLISH_LEFT[tab];
-    await userEvent.click(page.getByRole("tab", { name: tabLabel(tab), exact: true }));
-    await expect.element(page.getByRole("tabpanel")).toBeVisible();
-    await expect.element(page.getByRole("tabpanel")).toHaveTextContent(firstWords(tab));
-    const text = (page.getByRole("tabpanel").element() as HTMLElement).innerText;
+    const texts: string[] = [];
+    for (const place of PLACES[tab]) {
+      await openSettingsPlace(place);
+      if (place === PLACES[tab][0])
+        await expect.element(page.getByRole("tabpanel")).toHaveTextContent(firstWords(tab));
+      await afterNextFrame();
+      texts.push((page.getByRole("tabpanel").element() as HTMLElement).innerText);
+    }
+    const text = texts.join("\n");
     // Headings are drawn in capitals, which innerText keeps.
     const found = english.filter((words) =>
       [words, words.toUpperCase()].some((form) =>
@@ -170,8 +177,8 @@ test("Settings' Intelligence, Runbooks, Integrations and Secrets pages speak Sim
       },
     ],
   });
-  await userEvent.click(page.getByRole("tab", { name: tabLabel("secrets"), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: tabLabel("integrations"), exact: true }));
+  await openSettingsPlace("keys-kept");
+  await openSettingsPlace("links");
   const commitsAs = inLanguage("zh-Hans", () => m.settingsForgeCommitsAs());
   await expect.element(page.getByRole("tabpanel")).toHaveTextContent(commitsAs);
   const signedIn = (page.getByRole("tabpanel").element() as HTMLElement).innerText;
@@ -200,16 +207,13 @@ const GITHUB_THROUGH_CLI: IntegrationView = {
   ],
 };
 
-function tabLabel(tab: Tab): string {
-  return inLanguage("zh-Hans", () =>
-    ({
-      subscriptions: m.panelSettingsIntelligence,
-      runbooks: m.panelSettingsRunbooks,
-      integrations: m.panelSettingsIntegrations,
-      secrets: m.panelSettingsSecrets,
-    })[tab](),
-  );
-}
+/** The pages that draw what each of those sections holds (docs/settings.md). */
+const PLACES: Record<Tab, readonly [string, ...string[]]> = {
+  subscriptions: ["models", "ai", "accounts", "voice", "search", "paid", "report", "helpers"],
+  runbooks: ["guides"],
+  integrations: ["links", "tools", "sites", "art", "privacy"],
+  secrets: ["keys-kept"],
+};
 
 /** Words each page draws once it has loaded, so the check reads a drawn page. */
 function firstWords(tab: Tab): string {

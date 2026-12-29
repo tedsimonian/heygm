@@ -105,11 +105,11 @@ describe("the isolated task AXI runtime", () => {
   it("reports channel failures as SDK operational errors", async () => {
     const { connect, invoke } = fixture();
     connect.mockRejectedValueOnce(
-      new Error("The captain holds this browser; wait for returned control"),
+      new Error("The user holds this browser; wait for returned control"),
     );
     const answer = await invoke([]);
     expect(answer.exitCode).toBe(1);
-    expect(answer.text).toContain("The captain holds this browser");
+    expect(answer.text).toContain("The user holds this browser");
   });
 
   it("does not advertise an updater or hooks in global help", async () => {
@@ -138,13 +138,13 @@ describe("the isolated task AXI runtime", () => {
   // keep-a-job rules verbatim alongside its existing description, and CREWMATE_STOPS_LINE points to it.
   it("carries the moved keep-a-job sentences verbatim in stops command help", async () => {
     const movedSentences = [
-      "A job the captain's words ask to keep running after the task, such as a scheduled backup, is theirs, not scaffolding: register no stop for it.",
+      "A job the user's words ask to keep running after the task, such as a scheduled backup, is theirs, not scaffolding: register no stop for it.",
       "Set it up with the system's own scheduler as the account your shell runs as - a systemd user unit or timer on Linux, a launchd agent on a Mac, where cron cannot read protected folders such as Documents - never as a plain background program.",
       `Before you set it up, record a keep with \`heygm-stops-axi keep --label "<the job>" --check '<command that checks it runs>' '<command that removes it>'\`; it answers a kept folder outside your working copy and temporary folder, which no close removes, so keep the job's script and files there and point the job at them.`,
       "A merge or an answer leaves the job running; a discard, cancel or failure runs its remove once.",
-      "Keep a job only when the captain's words asked for it to keep running; otherwise ask on a card first.",
+      "Keep a job only when the user's words asked for it to keep running; otherwise ask on a card first.",
       "Your outcome card names the job, the computer it runs on, when it runs, how to check it and how to remove it.",
-      "A step that needs an administrator, such as a system-wide unit or letting a job run while the captain is logged out, is one required action naming its one command, never a password asked for.",
+      "A step that needs an administrator, such as a system-wide unit or letting a job run while the user is logged out, is one required action naming its one command, never a password asked for.",
     ];
     const tool = stopsAxi("1.0.0", async () => {
       throw new Error("help must not connect");
@@ -183,9 +183,9 @@ describe("the isolated task AXI runtime", () => {
   // ask, place and --how details verbatim alongside its existing description, and CREWMATE_SECRETS_LINE points to it.
   it("carries the moved secrets ask, place and --how sentences verbatim in secrets command help", async () => {
     const movedSentences = [
-      "When the work needs a secret the captain has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: HeyGM draws its own field for the captain, and you hear once which reference was kept, never the value.",
+      "When the work needs a secret the user has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: HeyGM draws its own field for the user, and you hear once which reference was kept, never the value.",
       "A place is only a short label such as staging that tells two secrets of one name apart.",
-      "When the captain must make or find the secret themselves, give `--how`: the clearest layout of how to get it, which its help describes.",
+      "When the user must make or find the secret themselves, give `--how`: the clearest layout of how to get it, which its help describes.",
     ];
     const tool = secretsAxi("1.0.0", async () => {
       throw new Error("help must not connect");
@@ -211,7 +211,7 @@ describe("the isolated task AXI runtime", () => {
         expect(description, `${argv.join(" ")} missing: ${sentence}`).toContain(sentence);
       }
       expect(description).toContain(
-        "Ask the captain to keep a secret, by name and reason, never a value: HeyGM draws its own field for them.",
+        "Ask the user to keep a secret, by name and reason, never a value: HeyGM draws its own field for them.",
       );
     }
     expect(CREWMATE_SECRETS_LINE).toContain("`heygm-secrets-axi ask --help`");
@@ -229,11 +229,11 @@ describe("the isolated task AXI runtime", () => {
     for (const [command, sentence] of [
       [
         "ask",
-        "A value you can make yourself, such as a random token, is never asked of the captain: keep it with `bring` from a generator, such as `openssl rand -hex 32` read as value.",
+        "A value you can make yourself, such as a random token, is never asked of the user: keep it with `bring` from a generator, such as `openssl rand -hex 32` read as value.",
       ],
       [
         "bring",
-        "A value you can make yourself, such as a random token, comes this way too: run a generator, such as `openssl rand -hex 32` read as value, and never ask the captain to make one.",
+        "A value you can make yourself, such as a random token, comes this way too: run a generator, such as `openssl rand -hex 32` read as value, and never ask the user to make one.",
       ],
     ] as const) {
       process.exitCode = 0;

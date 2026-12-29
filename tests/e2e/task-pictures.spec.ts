@@ -48,7 +48,7 @@ async function servedBrief(app: LaunchedApp, title: string): Promise<string> {
   const find = () =>
     (app.mockProvider?.requestBodies() ?? []).find(
       (body) =>
-        body.includes("You are a crewmate") &&
+        body.includes("You are a helper") &&
         body.includes(`Goal: Complete`) &&
         body.includes(title),
     );
@@ -187,7 +187,7 @@ test("a message of nine pictures rides four to the first mate and hands its crew
 
   // The first mate's own request rode the first four and one line on the other five.
   const firstmate = (launched.mockProvider?.requestBodies() ?? []).find(
-    (each) => !each.includes("You are a crewmate") && each.includes(title),
+    (each) => !each.includes("You are a helper") && each.includes(title),
   );
   writeFileSync(testInfo.outputPath("set-firstmate.json"), firstmate ?? "");
   for (const picture of nine.slice(0, 4)) expect(firstmate).toContain(picture.base64);

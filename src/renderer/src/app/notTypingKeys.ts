@@ -3,7 +3,8 @@ import { TYPING_CONTROL_SELECTOR } from "@shared/keyboardOffer";
 import { installedBindings } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
 import { offerNotTypingKey } from "./focusLanding";
-import { available } from "./focusRecovery";
+import { available, modalOpen } from "./focusRecovery";
+import { useShellStore } from "./store";
 
 /** Every editing control, including a read-only prompt, keeps its keys. */
 export function typingTarget(target: EventTarget): boolean {
@@ -49,6 +50,53 @@ export function followNotTypingKeys(): () => void {
   };
   window.addEventListener("keydown", down, true);
   return () => window.removeEventListener("keydown", down, true);
+}
+
+/** The message box this page shows, while it can take words. */
+function openMessageBox(): HTMLTextAreaElement | null {
+  const box = document.querySelector<HTMLTextAreaElement>('textarea[name="task-prompt"]');
+  return box && available(box) && !box.readOnly ? box : null;
+}
+
+/** Controls that find a row by its first letters, so a letter there is theirs. */
+const TAKES_LETTERS =
+  '[role="menu"], [role="menubar"], [role="listbox"], [role="combobox"], [role="tree"], [role="grid"]';
+
+/** Whether a press writes something: a character, or an accent that waits for one. */
+function writes(event: KeyboardEvent): boolean {
+  if (event.repeat || event.isComposing || event.metaKey) return false;
+  // Windows holds Ctrl and Alt for AltGr, which types a character.
+  if ((event.ctrlKey || event.altKey) && !event.getModifierState("AltGraph")) return false;
+  return event.key === "Dead" || (event.key !== " " && [...event.key].length === 1);
+}
+
+/**
+ * While no letter is a command, a letter typed anywhere that is not a text
+ * field starts the message (docs/keyboard.md, "Where focus lands"): the box
+ * says "type", and a click on a word in the bar leaves the keyboard there.
+ * The box takes focus during the press, so the browser writes this same
+ * letter into it, after the words already there. Space stays the button's.
+ */
+export function followTypedWords(): () => void {
+  const down = (event: KeyboardEvent) => {
+    if (
+      !event.isTrusted ||
+      event.defaultPrevented ||
+      !writes(event) ||
+      hasNotTypingKeys(installedBindings()) ||
+      modalOpen()
+    )
+      return;
+    const path = event.composedPath();
+    if (path.some(typingTarget)) return;
+    if (path.some((node) => node instanceof Element && node.matches(TAKES_LETTERS))) return;
+    const s = useShellStore.getState();
+    if (s.commandSearchOpen || s.recordingKeys || s.pickingDictationKey || s.recording) return;
+    openMessageBox()?.focus({ preventScroll: true });
+  };
+  // Last, once the control in focus has had its say.
+  window.addEventListener("keydown", down);
+  return () => window.removeEventListener("keydown", down);
 }
 
 /** The last Escape action, only for message fields and only with this layer installed. */

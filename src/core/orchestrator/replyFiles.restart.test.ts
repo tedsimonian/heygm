@@ -159,7 +159,7 @@ const KINDS: [string, boolean, (sent: Sent) => void][] = [
  */
 function expectEveryFile(crewmate: FakeCrewmate, pictures: boolean) {
   const read = heard(crewmate).find((request) => request.text.includes(WORDS));
-  if (!read) throw new Error("The crewmate never read the reply.");
+  if (!read) throw new Error("The helper never read the reply.");
   expect(read.text).not.toContain(CAPTAIN_FILES_MISSING);
   for (const file of PDFS) {
     const path = new RegExp(
@@ -260,7 +260,7 @@ describe("a quit while a card reply's files cross to a task on this computer", (
     );
   });
   it.each(cases)(
-    "%s cut off after %i of %i copies: the next launch copies them again before the crewmate reads it",
+    "%s cut off after %i of %i copies: the next launch copies them again before the helper reads it",
     async (_kind, arrived, copies, pictures, send) => {
       // Pictures and files finish separately. Once all pictures arrived, only the files are still owed.
       const owed = arrived >= copies - PDFS.length ? PDFS.length : copies;

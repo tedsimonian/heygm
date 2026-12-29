@@ -51,6 +51,11 @@ Widening what leaves is an edit to the allowlist, reviewed, and moves `diagnosti
 
 ### The update check's active mark
 
+HeyGM's updates come from GitHub,
+which cannot count a mark,
+so `packaging/release-source.json` names no counting server and an installed copy sends none (`countsCopies` in `src/core/update/releaseSource.ts`).
+The rest of this section is what a copy does when its release source does count.
+
 The first answered read of the release feed each Pacific day carries one header, `HeyGM-Active: day`, and the first of each Pacific month `HeyGM-Active: day, month`, whatever the Diagnostics switch says.
 It lets HeyGM contributors count the copies in use when Diagnostics is off: the download server passes each mark on as one count with no address, ID or version, stores nothing, and counts nothing for a request without a mark.
 Days and months are Pacific, the stats page's own day, so a copy counts at most once a day there.

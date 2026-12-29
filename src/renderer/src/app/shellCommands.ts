@@ -55,6 +55,7 @@ import { checkModels, computerModelCheck, offersModelCheck } from "../settings/m
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
 import { useWords } from "../words/wordStore";
+import { chooseAdvancedTab, setAdvancedOpen } from "./advancedOpen";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -139,6 +140,12 @@ function stepView(dir: 1 | -1): void {
   s.showView(to);
 }
 
+/** The shown card's or job's own button to Advanced information, or null where it has none. */
+const advancedButton = () =>
+  document.querySelector<HTMLElement>(
+    '[data-card-layer] [data-stage-entry="shown"] [data-advanced-button]',
+  );
+
 /** A tab command on the shown task card's strip, while the store still shows that card. */
 function toTab(command: TabCommand): void {
   const shell = useShellStore.getState();
@@ -199,13 +206,17 @@ const browserControlButton = (entryId: string) =>
 const moveComputerButton = (entryId: string) =>
   shownPart(entryId, "[data-record-move-open]:enabled");
 
-/** The shown record's Details, which hold its Model value and may be closed. */
-const recordDetails = (entryId: string) =>
-  shownPart(entryId, "[data-record-strip]") as HTMLDetailsElement | null;
+/** The shown job's page, where that job may switch its model. */
+const switchableJob = (entryId: string) =>
+  shownPart(entryId, "[data-record-card][data-model-switchable]");
 
-/** The shown record's Model value, a button where its model menu may switch the task. */
-const modelMenuButton = (entryId: string) =>
-  recordDetails(entryId)?.querySelector<HTMLElement>("[data-record-model-menu]:enabled") ?? null;
+/** The job's Model value in Advanced information, a button where its model menu may switch the task. */
+const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]:enabled");
+
+const shownModelMenu = () => {
+  const id = shownEntry(useShellStore.getState())?.id;
+  return id ? modelMenuButton(id) : null;
+};
 
 /** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
 const reviewModelChevron = (entryId: string) =>
@@ -213,13 +224,13 @@ const reviewModelChevron = (entryId: string) =>
 
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
-/** The shown record's Edit tags, on its Info tab while its project has tags. */
+/** The job's Edit tags in Advanced information, while its project has tags. */
 const editTagsButton = (entryId: string) => shownPart(entryId, "[data-record-tags] button");
 
 /**
  * Whether the shown card or task tab is about a task whose project has tags
  * or that carries one, as the board last presented it: Edit tags then opens
- * the record's Info tab first (docs/task-tags.md).
+ * the job's Advanced information first (docs/task-tags.md).
  */
 function shownTaskTaggable(): boolean {
   const entry = shownEntry(useShellStore.getState());
@@ -234,7 +245,11 @@ function shownTaskTaggable(): boolean {
 
 function editTags(): void {
   const entryId = shownEntry(useShellStore.getState())?.id;
-  if (entryId && !editTagsButton(entryId)) toTab("cards.show-info");
+  if (entryId && !editTagsButton(entryId)) {
+    toTab("cards.show-info");
+    chooseAdvancedTab("asked");
+    setAdvancedOpen("job", true);
+  }
   toShownPart(editTagsButton, (button) => button.click());
 }
 
@@ -571,6 +586,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
+  "cards.advanced": () => advancedButton()?.click(),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
@@ -590,12 +606,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // The click itself: the picker opens with focus on its first computer.
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
   // The click itself: the menu opens with focus on the level the task runs at.
-  "task.switch-model": () =>
-    toShownPart(modelMenuButton, (button) => {
-      const details = button.closest("details");
-      if (details) details.open = true;
-      button.click();
-    }),
+  "task.switch-model": () => {
+    if (!shownModelMenu()) {
+      chooseAdvancedTab("ai");
+      setAdvancedOpen("job", true);
+    }
+    toShownPart(modelMenuButton, (button) => button.click());
+  },
   // Opens the menu, never closes it: a second press leaves it open.
   "cards.review-model": () =>
     toShownPart(reviewModelChevron, (button) => {
@@ -620,19 +637,19 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "updates.later": () => {
     void updateLater();
   },
-  // Settings → General, with focus on Check for updates, which it presses.
+  // Settings' version page, with focus on Check for updates, which it presses.
   // On a window that controls another, the first mate's computer's release source is the one read.
   "updates.check": () => {
     if (homeLeads(useShellStore.getState().thisMac)) {
-      openSettingsAt("general", HOME_UPDATE_CHECK);
+      openSettingsAt("version", HOME_UPDATE_CHECK);
       void checkHomeUpdate();
       return;
     }
-    openSettingsAt("general", UPDATE_CHECK);
+    openSettingsAt("version", UPDATE_CHECK);
     void checkForUpdates();
   },
-  // Settings → General, with focus on the first mate's computer's update row.
-  "updates.home": () => openSettingsAt("general", HOME_UPDATE_ROW),
+  // Settings' version page, with focus on the first mate's computer's update row.
+  "updates.home": () => openSettingsAt("version", HOME_UPDATE_ROW),
   "whats-new.show": () => showReleaseNote(null),
   // Home, with /feedback started in the message box for the person's words.
   "feedback.start": () => {
@@ -788,31 +805,53 @@ function openSettingsAt(
     () => document.querySelector(place) !== null,
     () => {
       const now = document.activeElement;
-      if (now !== from && now?.closest(`[data-settings-section="${CSS.escape(section)}"]`)) return;
+      if (now !== from && now?.closest('[data-window-region="settings-section"]')) return;
       const found = document.querySelector<HTMLElement>(place);
       if (found) enter(found);
     },
   );
 }
 
-/** Usage's Choose models: the Models board's heading in Settings → Intelligence, or, with no account to list models from, the GM's own model. */
+/** Usage's Choose models: Settings' page of models, at its first control, or, with no account to list models from, the GM's own model. */
 export function openCrewModels(): void {
   void window.heygm.accounts
     .list()
     .catch(() => [])
     .then((accounts) =>
-      openSettingsAt(
-        "subscriptions",
-        accounts.length > 0
-          ? '[aria-controls="fm-subs-models-panel"]'
-          : '[data-setting="firstmate-model"] select:enabled',
-      ),
+      accounts.length > 0
+        ? openSettingsAt("models", "#fm-subs-models-panel button:not([disabled])")
+        : openSettingsAt("ai", '[data-setting="firstmate-model"] select:enabled'),
     );
 }
 
-/** Usage's Set a cost limit: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */
+/** Usage's Set a cost limit and a game's Change this amount: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt("subscriptions", '[data-setting="cost-limit"] [role="switch"]:enabled');
+  openSettingsAt("ai", '[data-setting="cost-limit"] [role="switch"]:enabled', (found) => {
+    focusWithRing(found);
+    keepInMiddle(found);
+  });
+}
+
+/** How long a settings section may still load the rows above a place it was opened at. */
+const SECTION_LOADS_MS = 3000;
+
+/** Holds a row in the middle while the rows above it load and grow, until the person does anything. */
+function keepInMiddle(found: HTMLElement): void {
+  const row = found.closest("[data-setting]") ?? found;
+  const middle = () => row.scrollIntoView({ block: "center" });
+  middle();
+  const section = found.closest("[data-settings-section]");
+  if (!section) return;
+  const grows = new ResizeObserver(middle);
+  grows.observe(section);
+  const acts = ["wheel", "pointerdown", "keydown"] as const;
+  const stop = () => {
+    grows.disconnect();
+    clearTimeout(timer);
+    for (const act of acts) window.removeEventListener(act, stop, true);
+  };
+  const timer = setTimeout(stop, SECTION_LOADS_MS);
+  for (const act of acts) window.addEventListener(act, stop, true);
 }
 
 /**
@@ -834,23 +873,23 @@ function openAutomation(): void {
   openSettingsAt("automation", "[data-automation-new]");
 }
 
-/** Settings → Integrations, with focus on its first row or add chip; Secrets' app sign-in rows open it too. */
+/** Settings' Other connections, with focus on its first row or add chip; Secrets' app sign-in rows open it too. */
 export function openIntegrations(): void {
   openSettingsAt("integrations", INTEGRATIONS_FIRST);
 }
 
-/** Settings → Intelligence at the reporting connection's row; Secrets' rows for its headers open it. */
+/** Settings' Send usage to another tool, at the reporting connection's row; Secrets' rows for its headers open it. */
 export function openUsageConnection(): void {
   // Remove is the row's one button while the administrator's policy turns the connection off.
   openSettingsAt(
-    "subscriptions",
+    "report",
     "[data-usage-connection-edit], [data-usage-connection-add], [data-usage-connection-remove]",
   );
 }
 
-/** Settings → Intelligence at the Web search list's first added service, from a kept key on Secrets. */
+/** Settings at the Web search list's first added service, from a kept key on Secrets. */
 export function openWebSearchServices(): void {
-  openSettingsAt("subscriptions", "[data-web-search-remove], [data-web-search-add]");
+  openSettingsAt("search", "[data-web-search-remove], [data-web-search-add]");
 }
 
 /**
@@ -859,7 +898,7 @@ export function openWebSearchServices(): void {
  */
 export function openDecisionModels(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: DECISIONS_ITEM } });
-  openSettingsAt("subscriptions", DECISIONS_LANDING);
+  openSettingsAt("models", DECISIONS_LANDING);
 }
 
 /**
@@ -868,13 +907,13 @@ export function openDecisionModels(): void {
  */
 export function openLiveVoiceModels(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
-  openSettingsAt("subscriptions", LIVE_VOICE_LANDING);
+  openSettingsAt("voice", LIVE_VOICE_LANDING);
 }
 
 /** The menu on Live voice's Google row, where a kept Gemini key is replaced or removed; Secrets' row opens it. */
 export function openLiveVoiceKey(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
-  openSettingsAt("subscriptions", LIVE_VOICE_KEY_MENU);
+  openSettingsAt("voice", LIVE_VOICE_KEY_MENU);
 }
 
 /**
@@ -960,7 +999,7 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     taskSwitchModel: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
-      return !!id && modelMenuButton(id) !== null;
+      return !!id && (modelMenuButton(id) !== null || switchableJob(id) !== null);
     })(),
     cardsReviewModel: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
@@ -970,6 +1009,7 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
     })(),
+    cardAdvanced: advancedButton() !== null,
     taskEditTags: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && (editTagsButton(id) !== null || shownTaskTaggable());

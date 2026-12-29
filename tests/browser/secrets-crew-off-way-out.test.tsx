@@ -4,6 +4,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import type { SecretsDesktop, SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Intent: #479, after INF-11736's reproduction - on a deb, rpm or Arch install
@@ -31,7 +32,7 @@ test("the crew-off notice on a package install names the way out its desktop all
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   const notice = () => document.querySelector("[data-secrets-crew-off]")?.textContent ?? "";
 
   await expect.poll(notice).toContain(m.settingsSecretsCrewOffNoDesktop());

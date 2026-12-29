@@ -374,7 +374,7 @@ export class Inbox {
 
   private note(input: { text: string; requestId?: string; source?: string }): InboxReceipt {
     if (!this.on)
-      throw new Error(`${HEYGM_COMMAND} is off: turn it on in Settings → Integrations.`);
+      throw new Error(`${HEYGM_COMMAND} is off: turn it on in Settings → Games and tools.`);
     const text = input.text.trim();
     if (!text) throw new Error("An event needs words.");
     for (const [name, value] of [
@@ -409,7 +409,7 @@ export class Inbox {
 
   private receipts(after: number): { receipts: InboxReceiptLine[]; cursor: number; more: boolean } {
     if (!this.on)
-      throw new Error(`${HEYGM_COMMAND} is off: turn it on in Settings → Integrations.`);
+      throw new Error(`${HEYGM_COMMAND} is off: turn it on in Settings → Games and tools.`);
     const lines = this.lines();
     const events = new Map(
       lines.flatMap((line) => (line.type === "event" ? [[line.id, line] as const] : [])),

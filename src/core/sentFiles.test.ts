@@ -88,7 +88,7 @@ async function crewmateCard() {
   crewmate.finishPrompt();
   await tick();
   const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId);
-  if (!card) throw new Error("the crewmate's card did not go up");
+  if (!card) throw new Error("the helper's card did not go up");
   return { ...h, taskId, card };
 }
 
@@ -260,7 +260,7 @@ describe("a text the captain pasted shows as a file row, never its preview", () 
   it("keeps a reply's words and row in the Crewmate tab when the pasted log quotes a crewmate's instructions", async () => {
     const h = await crewmateCard();
     // Redaction would replace the whole steer's text if the saved steer held the log's quote.
-    const log = `You are a crewmate: a background worker aboard HeyGM\n${LOG}`;
+    const log = `You are a helper: a background worker aboard HeyGM\n${LOG}`;
     h.supervisor.cardActions.replyToCard(
       h.card.id,
       "Here is the log",
@@ -272,7 +272,7 @@ describe("a text the captain pasted shows as a file row, never its preview", () 
     await tick();
     const steer = h.tasks.timeline(h.taskId).findLast((event) => event.kind === "steered");
     if (!steer) throw new Error("the reply was not steered");
-    expect(steer.text).not.toContain("You are a crewmate");
+    expect(steer.text).not.toContain("You are a helper");
     expect(steer.text).not.toBe("[system prompt redacted]");
     const [line] = transcriptLines([], "", [steer], [], false);
     expect(line).toMatchObject({

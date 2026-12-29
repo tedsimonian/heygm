@@ -609,10 +609,7 @@ describe("moving the first mate to a computer that runs work", () => {
     expect(await finished(progress)).toEqual(
       expect.objectContaining({
         stage: "failed",
-        text: HOME_MOVE_WORDS.failedAfterStop(
-          "Mac mini",
-          "This computer could not start the first mate.",
-        ),
+        text: HOME_MOVE_WORDS.failedAfterStop("Mac mini", "This computer could not start the GM."),
       }),
     );
     expect(held).toEqual([HOME_MOVE_WORDS.holding("Mac mini")]);

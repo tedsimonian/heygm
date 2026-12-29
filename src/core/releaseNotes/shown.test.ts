@@ -38,12 +38,12 @@ const tracking = {
 describe("the release notes the app showed", () => {
   it("lists each note that made a card, newest first, each named with its channel", () => {
     const view = releaseNotesView(tracking, "0.1.28-alpha.1");
-    expect(view.name).toBe("alpha 0.1.28-alpha.1");
+    expect(view.name).toBe("0.1.28-alpha.1");
     expect(view.notes).toEqual([
       { version: "0.1.27", name: "stable 0.1.27", cardId: "card-27", listed: false, shownAt: 300 },
       {
         version: "0.1.27-alpha.2",
-        name: "alpha 0.1.27-alpha.2",
+        name: "0.1.27-alpha.2",
         cardId: "card-27a",
         listed: true,
         shownAt: 200,

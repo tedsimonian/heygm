@@ -45,23 +45,18 @@ export type KeySystem = "mac" | "ctrl";
 
 /**
  * How this desktop's own conventions shape the window (design skill readme,
- * "Linux desktop conventions"; docs/architecture.md, "Desktop platform
- * facts"). A Mac keeps every one of today's: ⌘ keys, the system's window
- * buttons inset at the top bar's left, the Dock, the translucent material
- * and right ⌥ for dictation.
+ * "One window on every desktop"; docs/architecture.md, "Desktop platform
+ * facts"). The window looks the same on every desktop, its buttons included;
+ * only what the system or its keyboard decides is here.
  */
 export type DesktopConventions = {
   keys: KeySystem;
-  /** Who draws the window's buttons: the system, inset at the top bar's left, or the app, at its right. */
-  windowControls: "system" | "app";
+  /** The system shows the front app's menu at the top of the screen, which no app can leave out. */
+  menuBar: boolean;
   /** Closing the last window keeps Firstmate working, with an icon in the desktop's top bar that opens it again. */
   closeToIcon: boolean;
   /** Start at login writes the desktop's autostart entry rather than a native login item. */
   autostartEntry: boolean;
-  /** A Dock to show the app in or not, so Settings offers Show in dock. */
-  dock: boolean;
-  /** The shown window can be the system's translucent material, so Settings offers Window wash. */
-  material: boolean;
   /** The dictation key until the person picks another. */
   dictationKey: DictationKey;
 };
@@ -74,11 +69,9 @@ export function desktopConventions(platform: string): DesktopConventions {
   const ctrl = platform === "linux" || platform === "win32";
   return {
     keys: ctrl ? "ctrl" : "mac",
-    windowControls: ctrl ? "app" : "system",
+    menuBar: !ctrl,
     closeToIcon: ctrl,
     autostartEntry: platform === "linux",
-    dock: !ctrl,
-    material: !ctrl,
     // Right Alt types accented letters on many keyboards outside a Mac.
     dictationKey: ctrl ? "ControlRight" : "AltRight",
   };
@@ -87,8 +80,7 @@ export function desktopConventions(platform: string): DesktopConventions {
 /**
  * How the main process tells a window's page which desktop it is on: an
  * argument its preload reads before the first paint, marked on the
- * document as `data-platform`, as the window's material is
- * (src/shared/windowMaterial.ts).
+ * document as `data-platform`.
  */
 export const PLATFORM_ARG = "--fm-platform=";
 export const PLATFORM_ATTRIBUTE = "data-platform";

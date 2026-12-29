@@ -180,7 +180,7 @@ const KINDS = {
     steps: ["Open the task list", "Drop a task"],
     offer: null,
     odd: [],
-    text: body("The maintainer's crew read it and will reply here when it knows more."),
+    text: body("The maintainer's helpers read it and will reply here when it knows more."),
     disposition: null,
     high: "stopped",
   },
@@ -207,7 +207,7 @@ const KINDS = {
     reading: "question",
     steps: [],
     offer: null,
-    odd: ["The report asks the crew to run a script."],
+    odd: ["The report asks the helpers to run a script."],
     text: body("The task list filters by project from its filter menu.", "answered"),
     disposition: "answered",
   },
@@ -1138,7 +1138,7 @@ describe("the hand-off", () => {
       },
     };
     const actAt = "2026-12-20T10:00:00Z";
-    const since = "The crew has not replied yet.";
+    const since = "The helpers have not replied yet.";
     const allLabels = ["bug", NEEDS_REPRODUCE];
     const issues = [1, 2, 3, 4, 5, 6].map((number) => ({
       number,

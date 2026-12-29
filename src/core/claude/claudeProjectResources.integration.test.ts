@@ -75,7 +75,7 @@ vi.mock("../platform", async (importOriginal) => ({
 const MODEL = "claude-haiku-4-5";
 
 /** The crewmate's instruction; it also tells the app's requests from the client's own. */
-const INSTRUCTION = "You are a crewmate counting rivets in a working copy.";
+const INSTRUCTION = "You are a helper counting rivets in a working copy.";
 
 let api: StubApi;
 
@@ -286,7 +286,7 @@ describe("a Claude crewmate's working copy", () => {
       const first = api.requests.length;
       const instructions = `${INSTRUCTION}${projectSkillsLine(noRepositorySkills)}`;
       const { shape } = crewmate.spec;
-      if (shape.turns !== "rolling") throw new Error("Expected a rolling crewmate");
+      if (shape.turns !== "rolling") throw new Error("Expected a rolling helper");
       // Stamped as a crewmate's open stamps it, from the instructions it is served.
       const stamp = crewmateContractStamp(instructions, crewmate.spec.tools);
       const session = await crewmate.factory.open({
@@ -299,7 +299,7 @@ describe("a Claude crewmate's working copy", () => {
       session.dispose();
       await session.closed();
       await Promise.all(stores.map((store) => store.flushed()));
-      if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling crewmate");
+      if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
       crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
       return {
         id: session.sessionId,
@@ -535,7 +535,7 @@ it("opts in to local personal instructions and loads a personal skill without ho
   const [opening, loaded] = api.requests.slice(first);
   const system = JSON.stringify(opening?.body.system ?? "");
   expect(system).toContain("Personal tone: concise sentences.");
-  expect(system).toContain("Crew rules win on delivery");
+  expect(system).toContain("Helper rules win on delivery");
   expect(system).toContain("Rivets are counted in pairs.");
   expect(opening?.raw).toContain("personal:personal-rivets");
   expect(opening?.raw).not.toContain("personal:rivet-design");
@@ -642,7 +642,7 @@ it("renews a reopened conversation when disableClaudePluginSkills turns on, and 
     session.dispose();
     await session.closed();
     await Promise.all(stores.map((store) => store.flushed()));
-    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling crewmate");
+    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
     crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
     return { id: session.sessionId, renewal: session.takeRenewal(), raw: api.requests[first]?.raw };
   };
@@ -664,7 +664,7 @@ it("renews a reopened conversation when opting in, changing the file or opting o
     session.dispose();
     await session.closed();
     await Promise.all(stores.map((store) => store.flushed()));
-    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling crewmate");
+    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
     crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
     return {
       id: session.sessionId,
@@ -740,7 +740,7 @@ it("on Windows with HOME naming another folder, serves the profile's personal in
       await session.closed();
     }
     await Promise.all(stores.map((store) => store.flushed()));
-    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling crewmate");
+    if (crewmate.spec.shape.turns !== "rolling") throw new Error("Expected a rolling helper");
     crewmate.spec.shape.record.resume = { backend: "claude", sessionId: session.sessionId };
     const opening = api.requests[first];
     return {

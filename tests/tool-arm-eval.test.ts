@@ -217,7 +217,7 @@ describe("what each arm serves", () => {
       "A firstmate seat in the tools arm was served the shell stand-in",
     );
     expect(armMismatch("commands", "firstmate", [{ name: "app_command" }, { name: "tasks" }])).toBe(
-      "A first mate seat in the commands arm was still served tasks as tools",
+      "A GM seat in the commands arm was still served tasks as tools",
     );
   });
 

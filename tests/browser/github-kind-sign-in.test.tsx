@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
@@ -22,7 +23,7 @@ const SIGN_IN: Card = {
   priority: 10,
   title: "Sign in to GitHub", // i18n-exempt: not shown, test data
   meta: "firstmate",
-  body: "<p>Sign in to GitHub so the crew can open pull requests.</p>", // i18n-exempt: test data
+  body: "<p>Sign in to GitHub so the helpers can open pull requests.</p>", // i18n-exempt: test data
   actions: [{ id: "sign-in", label: "Sign in", default: true }], // i18n-exempt: test data
   createdAt: 0,
 };
@@ -46,7 +47,7 @@ test("a card's sign-in naming GitHub by its kind starts github.com's code sign-i
 
   await useShellStore.getState().actOnCard(SIGN_IN.id, "sign-in");
 
-  await expect.element(page.getByRole("tabpanel")).toHaveTextContent("Integrations");
+  await expect.element(page.getByRole("tabpanel")).toHaveTextContent(m.settingsInnerLinks());
   await expect.poll(() => bridge.requests("inf:forges:sign-in")).toEqual([["github.com"]]);
   expect(document.querySelector("[data-forge-key-form]")).toBeNull();
 });

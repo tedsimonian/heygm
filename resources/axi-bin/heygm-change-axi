@@ -90,7 +90,7 @@ case $tool in
 esac
 if [ -n "$person" ]; then
   if [ -n "${HEYGM_AXI_KEY:-}" ]; then
-    printf 'error: %s is for you, never for the crew, so it does not run in a task'"'"'s shell\ncode: REFUSED\n' "$tool"
+    printf 'error: %s is for you, never for the helpers, so it does not run in a task'"'"'s shell\ncode: REFUSED\n' "$tool"
     exit 1
   fi
   data=${HEYGM_DATA:-}

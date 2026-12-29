@@ -57,7 +57,7 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
     // i18n-exempt: served to the first mate in English
     description: [
       "Read a text file in a project's folder yourself.",
-      "When the ask names its files, or a few reads settle it, read them and answer it on your own card; a wider survey, anything that changes a file and anything that needs a program run go to a crewmate as before.",
+      "When the ask names its files, or a few reads settle it, read them and answer it on your own card; a wider survey, anything that changes a file and anything that needs a program run go to a helper as before.",
       `It only reads, only inside the project's folder, at most ${READ_MAX_LINES} lines at a time: give from and to for a part of a longer file.`,
       "The project's own instructions file, such as AGENTS.md, is not read for you: read it too when the answer depends on how the project works.",
     ].join(" "),

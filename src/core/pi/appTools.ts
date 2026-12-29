@@ -101,7 +101,7 @@ function heardOf(
   if (change.from === undefined && change.task === undefined) return { ok: true };
   return delegate.heard
     ? delegate.heard(change)
-    : { ok: false, text: "Nothing was saved: this seat cannot check the captain's words." };
+    : { ok: false, text: "Nothing was saved: this seat cannot check the user's words." };
 }
 
 /**
@@ -163,7 +163,7 @@ export async function windowOf(
   if (computer !== undefined) {
     if (!line.change || !isWindowChannel(line.change))
       throw new Error(
-        "computer names a window only for a window's own setting; this one is the first mate's computer's.",
+        "computer names a window only for a window's own setting; this one is the GM's computer's.",
       );
     return windowComputer(dispatch, computer);
   }
@@ -206,7 +206,7 @@ export async function actionRequest(
         surfaces.find((s) => s.title.toLowerCase() === name.toLowerCase());
       if (!found)
         throw new Error(
-          `No surface "${name}". Your surfaces: ${surfaces.map((s) => s.id).join(", ")}. The captain's panels switch is in Settings.`,
+          `No surface "${name}". Your surfaces: ${surfaces.map((s) => s.id).join(", ")}. The user's panels switch is in Settings.`,
         );
       return found;
     };
@@ -371,7 +371,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       name: "app_state",
       label: "App actions",
       description:
-        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's crew part your text leaves out.",
+        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the user asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's crew part your text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -405,7 +405,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
         if (params.read !== undefined) {
           if (params.computer !== undefined)
             throw new Error(
-              "Reads answer the first mate's computer; computer names a window only for a window's own setting.",
+              "Reads answer the GM's computer; computer names a window only for a window's own setting.",
             );
           if (!APP_READ_NAMES.includes(params.read as AppReadName))
             return {
@@ -462,7 +462,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
     boundTool({
       name: "app_change",
       label: "Change app setting",
-      description: `Apply a catalog action (schema: app_state). evidence quotes the captain's ask (their message, card choice or schedule), never your own, except a judgment action's reason; ${OWN_WORDS_ACTIONS.join(", ")} need their typed words. For project-settings, project-runs-on and project-move, on_words true declares the exact change their words named; omit it to propose with its source as evidence, applied only on the app’s card, once. Hands offer a card (project-setup at any wake); yours explain.`,
+      description: `Apply a catalog action (schema: app_state). evidence quotes the user's ask (their message, card choice or schedule), never your own, except a judgment action's reason; ${OWN_WORDS_ACTIONS.join(", ")} need their typed words. For project-settings, project-runs-on and project-move, on_words true declares the exact change their words named; omit it to propose with its source as evidence, applied only on the app’s card, once. Hands offer a card (project-setup at any wake); yours explain.`,
       parameters: Type.Object({
         action: stringEnum(ACTION_NAMES),
         value: Type.Object({}, { additionalProperties: true }),
@@ -472,7 +472,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           Type.String({
             minLength: 1,
             description:
-              "As app_state's computer, for the window the captain means, usually the one captain_at names.",
+              "As app_state's computer, for the window the user means, usually the one captain_at names.",
           }),
         ),
       }),

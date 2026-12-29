@@ -777,7 +777,7 @@ describe("crewMilestoneFor", () => {
         taskId: "t1",
         title: "Fix the login bug",
         machineId: "local",
-        crewmate: "crewmate 1",
+        crewmate: "helper 1",
       }),
     ).toEqual({ name: "ftue_first_spawn_started", data: {} });
     expect(

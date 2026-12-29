@@ -8,6 +8,7 @@ import { heroShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -55,7 +56,7 @@ test("a project's working branch is saved by keys and a space is refused", async
       );
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     await pressKey(projectLine(page, "repo-meterlab").getByRole("button"), "Enter");
     const row = projectSettings(page, "repo-meterlab");
     const field = row.getByRole("textbox", { name: "Working branch" });

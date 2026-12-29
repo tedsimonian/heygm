@@ -89,7 +89,7 @@ export class CardRequiredActions {
     if (!row || row.status !== "open" || action?.cardId !== card.id) return undefined;
     if (!this.host.tasks.delivery.captainActionReady(row.id)) return undefined;
     // i18n-exempt: a refusal served only to the first mate's model
-    return `Card "${card.id}" is a step the captain has not done, and no wait is set to bring it back once it goes down, so it stays up. If it must wait, record the wait first, as the step-reply guidance says: for a release, link_tasks blocks from the task whose change it needs, then update_task side_effect true with moment tag and a moment_tag from the person's words or the project's own tag names; or link_tasks blocks from the task that does or watches the work; or update_task hold with on_event. Its card then comes down by itself and comes back when the wait clears. If the step is no longer needed, use update_task drop with a reason, naming replaced_by when another task does it.`;
+    return `Card "${card.id}" is a step the user has not done, and no wait is set to bring it back once it goes down, so it stays up. If it must wait, record the wait first, as the step-reply guidance says: for a release, link_tasks blocks from the task whose change it needs, then update_task side_effect true with moment tag and a moment_tag from the person's words or the project's own tag names; or link_tasks blocks from the task that does or watches the work; or update_task hold with on_event. Its card then comes down by itself and comes back when the wait clears. If the step is no longer needed, use update_task drop with a reason, naming replaced_by when another task does it.`;
   }
 
   /** A step the first mate took down onto its wait waits as blocked, so the sweep brings it back. */

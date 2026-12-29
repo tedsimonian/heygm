@@ -236,7 +236,7 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
     }
     release = await takeFolderWithin(workDir, options.stopWaitMs ?? SERVICE_STOP_WAIT_MS);
     // i18n-exempt: a line of the log, never shown
-    if (!release) throw new Error("the work service beside the first mate did not stop in time");
+    if (!release) throw new Error("the work service beside the GM did not stop in time");
     const journal = new HandOverJournal(
       joining.steps,
       stepLog,
