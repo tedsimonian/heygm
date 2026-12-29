@@ -12,6 +12,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/nightly-window.yml
+      - scripts/nightly-window.ts
 
 permissions:
   contents: read
@@ -57,8 +58,10 @@ jobs:
       - uses: ./.github/actions/linux-desktop
       - uses: ./.github/actions/demo-encoder
       - run: pnpm build
-      # A test that fails is played once more; one that passes then is named as unsteady and stops nothing.
+      # A test that fails is played once more. The result job says whether what still failed is new.
       - name: Play the tests
+        id: play
+        continue-on-error: true
         run: >-
           scripts/on-screen.sh node scripts/journey-groups.ts
           --platform linux --lane "$LANE" --group "$PART/$PARTS"
@@ -80,9 +83,28 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: failure()
+        if: steps.play.outcome == 'failure'
         with:
           name: failed-${{ matrix.lane }}-${{ matrix.part }}
           path: test-results
           if-no-files-found: ignore
           retention-days: 7
+
+  result:
+    name: Nothing new is broken
+    needs: play
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: result-*
+          path: results
+      - run: node scripts/nightly-window.ts --results results --parts 12

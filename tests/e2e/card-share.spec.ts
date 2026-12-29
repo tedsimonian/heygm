@@ -18,6 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { ShareStandIn } from "../share-page/standIn";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownEntry, stageAtRest } from "./stack";
 import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -388,6 +389,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       expect(new Set((await shareEvents(page)).map((event) => event.id)).size).toBe(1);
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await page.getByRole("button", { name: "Settings" }).click();
+      await openSettingsPlace(page, "shared");
       const row = page.locator("[data-card-links] [data-card-link]");
       await expect(row).toHaveCount(1);
       await expect(row).toContainText(DECISION);
@@ -545,6 +547,7 @@ test("Share is hidden while the service is closed and under the administrator's 
       await expect(search.row("cards.share")).toContainText(m.refuseThisCardCannotBeShared());
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings" }).click();
+      await openSettingsPlace(page, "shared");
       await expect(page.locator("[data-card-links]")).toContainText(
         m.settingsPolicyCardSharingOff(),
       );
