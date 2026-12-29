@@ -110,7 +110,7 @@ HeyGM builds editors around your game's own data: drop chances, loot tables, pow
 
 ### No surprise bills
 
-See roughly what a first version will use before it starts, and the amount where HeyGM stops and checks with you. Pricey extras always ask first.
+See roughly what a first version will use before it starts, and the amount where HeyGM stops and checks with you. Paid extras over your limit always ask first.
 
 <p align="center">
   <picture>
@@ -127,14 +127,14 @@ Want to level up yourself? [Nine quick lessons](https://heygm.dev/learn/) cover 
 
 ## Bring your own gear
 
-Plug in the AI you already pay for: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenRouter or Amazon Bedrock. Running your own server? That works too.
+Plug in the AI you already pay for: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenCode Go, OpenRouter or Amazon Bedrock. Running your own server? That works too.
 
-Your work goes straight from your computer to the AI provider you chose, and to GitHub or GitLab if your project lives there. None of it comes to me.
+Your work goes straight from your computer to the AI provider you chose, and to GitHub, GitLab or Bitbucket if your project lives there. None of it comes to me.
 
 - **The right model for the job.** Your best model saves its energy for the boss fights.
 - **Your favorite tools.** Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy.
 - **More computers, more hands.** Pair your other machines and split the work.
-- **A second opinion.** Changes can get an independent review, and HeyGM asks you before it merges.
+- **A second opinion.** Changes can get an independent review, and HeyGM asks you before it merges, unless you tell it otherwise.
 - **It remembers.** Tell it once how you like things done.
 - **Dailies, done.** Put the chores on a schedule and check the loot later.
 
