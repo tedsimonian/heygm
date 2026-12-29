@@ -57,6 +57,14 @@ jobs:
     steps: &steps
       # Files keep the line ends the repository holds, as on the other systems.
       - run: git config --global core.autocrlf false
+      # A Windows machine starts with a 1024 x 768 screen, where the window folds
+      # its side panels away, and names its temporary folder in the short form
+      # (RUNNER~1) that git answers in full.
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          "TEMP=$env:RUNNER_TEMP", "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
@@ -68,6 +76,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/demo-encoder
+      # Fetched here, because the tests themselves reach no server.
+      - run: node node_modules/@playwright/test/cli.js install ffmpeg
       - run: pnpm build
       # A test that fails is played once more. The result job says whether what still failed is new.
       - name: Play the tests
