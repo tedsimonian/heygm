@@ -124,7 +124,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.thread`, Show or hide the card's thread | window, run by the shell page | ⌘\ (collapse, expand, chat, replies and messages find it too) |
 | `cards.thread-new`, Go to the thread's new messages | window, run by the shell page | none: chosen by name; the shown card's jump down, while the captain reads above the thread's foot (`docs/card-threads.md`, "Keeping your place") |
 | `cards.sound`, Play or pause the card's sound | window, run by the shell page | none: chosen by name (sound, audio, listen and narration find it too); the shown card's sound strip ("Sound clips" in `docs/card-authoring.md`) |
-| `cards.show-info`, Show Info; `cards.show-timeline`, Show Timeline; `cards.show-cards`, Show Cards; `cards.show-files`, Show Files; `cards.show-activity`, Show Activity; `cards.show-crewmate`, Show Crewmate; `cards.show-browser`, Show Browser; `cards.next-tab`, Next tab; `cards.previous-tab`, Previous tab | window, run by the shell page | none: chosen by name (open and task record find Show Info too); on a card about a task, each Show command opens that task's tab in front of the card |
+| `cards.advanced`, Advanced information; `cards.show-info`, Show Info; `cards.show-timeline`, Show Timeline; `cards.show-cards`, Show Cards; `cards.show-files`, Show Files; `cards.show-activity`, Show Activity; `cards.show-crewmate`, Show Crewmate; `cards.show-browser`, Show Browser; `cards.next-tab`, Next tab; `cards.previous-tab`, Previous tab | window, run by the shell page | none: chosen by name (open and task record find Show Info too); on a card about a task, each Show command opens that task's tab in front of the card |
 | `browser.control`, Take or return browser control | window, run by the shell page | none: chosen by name; the shown browser uses the same control and shows an assigned key hint |
 | `browser.address`, Go to the browser's address | window, run by the shell page | ⌥⌘L: the shown browser's address field while you hold its page, with the address selected; ⌘L stays Go to the main message, so a browser's ⌘L, ⌘V, Enter never sends a link to the first mate (`docs/task-browser.md`, "Typing an address") |
 | `browser.page`, Go to the browser page | window, run by the shell page | none: chosen by name; from the request docked beside the page back to the page, which `focus.card-reply` (⇧⌘L) leaves for the request's field |
@@ -433,6 +433,7 @@ The main process's own commands, the size keys, are never refused by the page.
 - `cards.link-input`, Show what came in from the link, is the count just before a shared card's ⋯ menu (`docs/card-links.md`, "What came in from the link"); From the link takes focus, Tab walks its notes' Use in my reply and Remove, and Escape closes it and gives focus back.
   The card layer lends these to the commands (`cardStage.ts`) and says which entry it shows; a command acts only while the store still shows that entry.
   They work on the home screen only, and an arrow refuses at the stack's end.
+- `cards.advanced` opens or closes Advanced information beside the shown card or job (`docs/advanced-information.md`), and is refused on a card that has none.
 - `cards.show-info`, `cards.show-timeline`, `cards.show-cards`, `cards.show-files`, `cards.show-activity`, `cards.show-crewmate`, `cards.show-browser`, `cards.next-tab` and `cards.previous-tab` switch the shown task card's tab (`docs/task-card-tabs.md`).
   The card's strip lends itself to them while it is mounted, and they refuse when the shown card has no tabs, when it has no such tab, when the tab is already shown and when there is no other tab to go to.
   A tab a command chose takes focus, with its ring, on the strip the swap draws.
@@ -977,13 +978,10 @@ With any words typed, the same search lists matching Settings rows under **Setti
 They are the rows the shared list names (`src/shared/settingsPlaces.ts`), in Settings' own order, each with its title and its section on a second line.
 Each word can match the title, the section's name or the other words the list gives a row whose title lacks them, such as inbox for HeyGM command; in another language the English title, section and words find it too.
 A row this window does not draw is not listed:
-Show in dock off a Mac,
-Window wash where the window cannot be the system's material,
 Prefix outside tmux,
 Group crew animation with one project of the person's own,
 no second computer that runs work and By computer chosen,
 Pause when you’re away where presence is not watched,
-Show in dock on a computer that controls another,
 and Start at login and Your panels on a view of a first mate without `home-settings` (`drawnOn`),
 nor a row of a section the window does not show or that waits for an update on the first mate's computer.
 A row Settings draws only while something it reads holds, such as Delete HeyGM Inbox notes once the inbox is on, the update channel where a choice is offered, or the cards overlay where this computer supports it, is never listed, since no window knows that before Settings draws.

@@ -25,6 +25,7 @@
   "commandCallToggleWords": "語音, 說話, 電話, 講話, 掛斷",
   "commandCancel": "關閉或返回",
   "commandCancelWords": "取消, 跳出",
+  "commandCardsAdvancedWords": "詳情, 模型, 費用, 檔案, 風險",
   "commandCardsChoice1": "按下建議的選項",
   "commandCardsChoice1Words": "卡片, 按鈕, 預設, 第一個",
   "commandCardsChoice2": "按下第二個選項",

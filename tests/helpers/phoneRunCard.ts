@@ -32,7 +32,7 @@ export const phoneRunCardCrew: Scenario = () => (request) => {
   if (request.isFirstmate || !request.wantsStream || !request.body.includes(CREW_MARKER))
     return undefined;
   if (request.hasToolResults) return { text: "Waiting on the user." };
-  if (request.latestUserTail.includes("the user chose"))
+  if (request.latestUserTail.includes('the user chose \\"'))
     return { calls: [{ name: "report", args: { text: HEARD } }] };
   const issue = Number(/Triage issue #(\d+)/.exec(request.body)?.[1]);
   return { calls: [{ name: "emit_card", args: ask(issue) }] };

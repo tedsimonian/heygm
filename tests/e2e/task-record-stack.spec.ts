@@ -11,6 +11,8 @@ import {
   expectRecordBody,
   hideRecord,
   nowFrame,
+  openAdvancedTab,
+  openRecordMore,
   pressRow,
   recordCard,
   recordFrameScroll,
@@ -61,7 +63,8 @@ test("records page one per task beside the cards, and the character returns when
     await click(nowFrame(page).locator('[data-now-group-header="backlog"]'));
     await pressRow(page, chart.key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", chart.id);
-    await expect(recordCard(page).locator("[data-record-goal]")).toHaveText(CHART_GOAL);
+    const asked = await openAdvancedTab(page, "asked");
+    await expect(asked.locator("[data-record-goal]")).toHaveText(CHART_GOAL);
     await expect(character).toBeHidden();
     await expect(character).toHaveAttribute("inert", "");
     await page.screenshot({ path: test.info().outputPath("dark-record.png") });
@@ -93,12 +96,12 @@ test("records page one per task beside the cards, and the character returns when
     await expect(recordCard(page)).toHaveAttribute("data-task-record", chart.id);
     // A long record reads to its end in the card's one scroller, never a
     // nested scroll surface inside the body.
-    await click(recordCard(page).locator('[data-record-section="words"] > summary'));
+    await openRecordMore(page);
     const scroller = recordCard(page).locator("[data-card-body]");
     await expect
       .poll(() => scroller.evaluate((el) => el.scrollHeight - el.clientHeight))
       .toBeGreaterThan(0);
-    // The body frame now ends Info (INF-2261), below the opened words: an
+    // The body frame now ends Info (INF-2261), below the quest list: an
     // undrawn frame there paints only once scrolled into view.
     await expectRecordBody(page);
     await expect

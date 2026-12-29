@@ -40,7 +40,7 @@ import {
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { addedProjects, openProject, projectLine } from "./projects";
-import { putInLine, reportLine, taskKey } from "./rails";
+import { openAdvancedTab, putInLine, reportLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import { continueChange } from "./scenarios/continueChange";
 import {
@@ -425,6 +425,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   expect(task).toBeDefined();
   const sentUp = git("-C", bare, "rev-parse", `refs/heads/${task?.repo?.branch}`);
   expect(github.requests()).toContain("POST /api/v3/repos/octo/meterlab/pulls");
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE_CARD_TITLE));
   await expect(
     facts.change.locator(`a[href="https://${ENTERPRISE}/octo/meterlab/pull/100"]`),

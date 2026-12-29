@@ -92,7 +92,7 @@ const colorThemeFileSchema = z.strictObject({
  * Says the look was written or read by a version with the 40% default wash,
  * so its 0% is a later choice that stays. A look an older version saved has
  * no such file, and its 0% moves to 40% once, as the first mate's own
- * settings do (docs/translucent-window.md). Beside the look, not in it: an
+ * settings do. Beside the look, not in it: an
  * older version reads `appearance.json` strictly.
  */
 const WASH_MOVED_FILE = "wash-default-forty.json";

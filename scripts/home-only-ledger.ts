@@ -69,6 +69,7 @@ export const LEDGER: Ledger = {
   "inf:repos:offer-folder": windowOnly,
   "inf:game:add-picture": windowOnly,
   "inf:game:look": windowOnly,
+  "inf:game:look-art": windowOnly,
   "inf:game:play": windowOnly,
   "inf:game:playable": windowOnly,
   "inf:tasks:show": tool,

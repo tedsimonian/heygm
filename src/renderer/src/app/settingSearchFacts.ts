@@ -1,5 +1,4 @@
 import { usePresence } from "../ambient/presence";
-import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
@@ -17,8 +16,6 @@ export function useSettingSearchFacts(): SettingSearchFacts {
   const presence = usePresence((s) => s.watched);
   return {
     thisMac,
-    dock: thisDesktop().dock,
-    material: thisDesktop().material,
     tmux: saved.preset === "tmux",
     grouping,
     presence,

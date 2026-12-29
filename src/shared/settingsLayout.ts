@@ -111,7 +111,6 @@ const SECTION_SPOTS: Readonly<Record<SettingsSectionId, SettingsSpot>> = {
 const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "general/version": { page: "basics", inner: "version" },
   "general/update-channel": { page: "basics", inner: "version" },
-  "general/show-in-dock": { page: "look", more: true },
   "general/private-details": { page: "privacy" },
   "general/diagnostics": { page: "privacy" },
   "general/contribution": { page: "privacy" },
@@ -139,7 +138,6 @@ const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "appearance/keep-studio-open": { page: "look", more: true },
   "appearance/crew-labels": { page: "look", more: true },
   "appearance/crew-grouping": { page: "look", more: true },
-  "appearance/window-wash": { page: "look", more: true },
   "appearance/font-app": { page: "look", more: true },
   "appearance/font-reading": { page: "look", more: true },
   "appearance/font-code": { page: "look", more: true },

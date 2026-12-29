@@ -6,7 +6,7 @@
 # usage: check-app-launch.sh <app> <version>
 #
 # <version> is the release's logical version: stable X.Y.Z, or alpha
-# X.Y.Z-alpha.N (docs/alpha.md "The signed channel workflow"). Both bundle
+# X.Y.Z-beta.N (docs/alpha.md "The signed channel workflow"). Both bundle
 # version fields, CFBundleShortVersionString and CFBundleVersion, carry only
 # its numeric core X.Y.Z - nothing relies on macOS accepting a prerelease
 # suffix there - while the packaged package.json carries the whole logical
@@ -27,8 +27,8 @@ fail() {
 
 [[ -d "$APP_DIR" ]] || fail "no app at $APP_DIR"
 [[ -n "$EXPECTED_VERSION" ]] || fail "usage: check-app-launch.sh <app> <version>"
-[[ "$EXPECTED_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.(0|[1-9][0-9]*))?$ ]] \
-  || fail "version $EXPECTED_VERSION is neither X.Y.Z nor X.Y.Z-alpha.N"
+[[ "$EXPECTED_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(alpha|beta)\.(0|[1-9][0-9]*))?$ ]] \
+  || fail "version $EXPECTED_VERSION is neither X.Y.Z nor X.Y.Z-beta.N"
 NUMERIC_CORE="${EXPECTED_VERSION%%-*}"
 
 for FIELD in CFBundleShortVersionString CFBundleVersion; do

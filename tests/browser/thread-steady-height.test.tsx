@@ -47,7 +47,7 @@ test("a first mate card keeps its top and height as working shows and hides", as
   const field = inShown("[data-card-reply] textarea");
   await userEvent.click(field);
   await userEvent.fill(field, "lead with the caption please");
-  await userEvent.click(page.getByRole("button", { name: "Send", exact: true }));
+  await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
   const list = () => inShown("[data-card-thread] [data-thread-messages]");
   await expect
     .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)

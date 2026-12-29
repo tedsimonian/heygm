@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "copied-game-skills-removed",
+      "reason": "Takes out 19 copied game skills that no release ever carried, because blind tests showed they did not beat plain AI, and corrects the credits."
+    }
+  ]
+}

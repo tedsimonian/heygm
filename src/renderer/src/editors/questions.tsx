@@ -60,6 +60,7 @@ export function AskGm({
         <TextBox
           id={field}
           marker="editor-ask"
+          autoFocus
           rows={3}
           value={words}
           max={ASK_MAX}

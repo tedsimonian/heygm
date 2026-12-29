@@ -242,7 +242,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     await expect(pressed).toHaveCount(1);
     await expect(pressed).toContainText(RELEASE);
     await expect(bubbleWords(pressed.locator('[data-last-turn-bubble="press"]'))).toHaveText(
-      m.shellConversationChose({ label: "Ship it" }),
+      m.shellConversationChose({ label: `${SOMETHING_ELSE} · ${REPLY_FIELD} · Ship it` }),
     );
     const [asked, answer] = [await yourBubble(page).boundingBox(), await pressed.boundingBox()];
     expect(answer?.y).toBeGreaterThanOrEqual((asked?.y ?? 0) + (asked?.height ?? 0));

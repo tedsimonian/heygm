@@ -2,8 +2,7 @@ import { z } from "zod";
 
 /**
  * The game engines the app knows by name (docs/playtest.md, "The engine
- * check"). The ids are the engine skills' folder names without `engine-`.
- * Any other engine works too: a plan only names the built game.
+ * check"). Any other engine works too: a plan only names the built game.
  *
  * `needs` says what a person must install: a program of the engine's own, a
  * developer tool the engine is a library for, or nothing but a browser.

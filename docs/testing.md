@@ -2871,7 +2871,6 @@ It reads five things:
   `HEYGM_BOARD_COVER=minimize` minimizes the window instead of covering it, for a minimized reading on a Mac whose cover hides the page.
   A Mac whose screen is locked or asleep reports no window as hidden, even a minimized one, so its covered reading is the window at rest unhidden: compare covered readings only where `pageHidden` is true.
   An isolated launch reads no presence, so the figures draw there even on a locked screen; with `HEYGM_PRESENCE=system` set, the app reads this Mac's own, and on a locked screen every reading is the app with nobody present (`docs/renderer.md`, "When the figures can be seen"); since nothing draws there, its launches wait for the first mate's state name instead of its first drawn frame.
-  An isolated launch draws its window opaque, so the translucent material a person's window has is not in the reading.
 - **First word.**
   Five short questions typed into the message box (`scripts/board/firstWord.ts`), each answered by the stand-in in one request whose first words it sends at once and whose rest it holds back for a second and a half: the time from Enter to that request reaching the stand-in, from the request to the first words drawn on the reply line, and from Enter to those words, all on the wall clock.
   The printed numbers are the medians of the five.
@@ -2985,8 +2984,26 @@ A Linux runner has no graphics card, so the window composites in software either
 Journeys never use GL there, so they skip that start-up, which depends on what the machine has installed and runs in the process whose stall leaves a window undrawn with no error.
 If a window stops drawing again, the record of what each thread waits on ("Per-run e2e evidence") names that process's threads.
 A journey reads this computer's desktop through `tests/e2e/desktop.ts` (`THIS_DESKTOP`, `HAS_APP_MENU`, and a key's words and `aria-keyshortcuts` through their owners in `src/shared/keyboard.ts`), and its dictation key and hints through `tests/e2e/dictation.ts`, so the same journey reads ⌘ and right ⌥ on a Mac and Ctrl and right Ctrl on Linux.
-A step whose subject only a Mac has - the window wash, Show in dock, the app menu - runs where the desktop has it, the rest of its journey runs on both, and the test carries `MAC_ONLY_TAG` so a pull request's Mac job runs that step.
-A journey whose whole subject is the Mac's skips on Linux, says why and carries `MAC_ONLY_TAG` ("Tests that need a Mac"): the shell keys' default keys (`multiline-composer`, `card-threads`; `docs/composer.md`, "Shell keys"), the window wash (`window-wash`, `activity-runs`), macOS's microphone permission (`mic-access`), macOS's question about other apps' data (`macos-privacy`), the app's own git (`app-git`, `run-work`; `docs/forge.md`, "The app's own git"), the Mac app another Mac downloads with its zip tools (`devices`, `run-work`), `CFFIXED_USER_HOME` (`user-data-folder`) and the real voice model (`voice-freeze.check`).
+A step whose subject only a Mac has,
+such as the app menu,
+runs where the desktop has it,
+the rest of its journey runs on both,
+and the test carries `MAC_ONLY_TAG` so a pull request's Mac job runs that step.
+A journey whose whole subject is the Mac's skips on Linux,
+says why and carries `MAC_ONLY_TAG` ("Tests that need a Mac"):
+the shell keys' default keys (`multiline-composer`,
+`card-threads`;
+`docs/composer.md`,
+"Shell keys"),
+macOS's microphone permission (`mic-access`),
+macOS's question about other apps' data (`macos-privacy`),
+the app's own git (`app-git`,
+`run-work`;
+`docs/forge.md`,
+"The app's own git"),
+the Mac app another Mac downloads with its zip tools (`devices`,
+`run-work`),
+`CFFIXED_USER_HOME` (`user-data-folder`) and the real voice model (`voice-freeze.check`).
 The SSH journeys run on Linux too, against the runner's own OpenSSH (`tests/helpers/sshServer.ts`), on an x64 machine ("Each Linux job's kind").
 The demo encoder is the release's static FFmpeg 7 there ("Recording a demo" above).
 A mock crewmate writes its fixture files one bash call each, since Linux refuses a command argument over 128 KiB (`writeFilesCalls` in `tests/e2e/crewCards.ts`).

@@ -189,7 +189,7 @@ describe("appCommandLines", () => {
       ].join("\n"),
       [
         "- `heygm-card-axi`: Show cards to the user.",
-        '  - `heygm-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`',
+        '  - `heygm-card-axi emit --title "<Sentence-case title of at most 8 everyday words>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`',
         "    A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.",
         '    A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.',
       ].join("\n"),

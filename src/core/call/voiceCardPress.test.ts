@@ -114,7 +114,7 @@ describe("a call's voice answering the card in front", () => {
       readConversation(db).rounds.find(
         (round) => round.kind === "choice" && round.card.id === cardId,
       ),
-    ).toMatchObject({ label: "Ship it", spoken: true });
+    ).toMatchObject({ label: "Friday after lunch · Tell support first · Ship it", spoken: true });
     const served = session.prompts.at(-1) as string;
     expect(served).toContain(
       `Choice on card "Pick the release day" (${cardId}), spoken on a call.`,

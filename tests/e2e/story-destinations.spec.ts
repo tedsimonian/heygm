@@ -18,16 +18,17 @@ import { GITLAB_STUB_PROJECT, seedGitLabSignIn, startGitLabStub } from "./gitlab
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_RISK, SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { heroShot, readyRegion, regionShot } from "./pictures";
+import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
   DESTINATION_STORY_MARKER,
   DESTINATION_STORY_TITLE,
   destinationStory,
 } from "./scenarios/destinationStory";
-import { cardScroller, factsStrip, riskChart, shownCard, stageAtRest } from "./stack";
+import { cardScroller, riskRatings, shownCard, stageAtRest } from "./stack";
 
 /**
  * INF-1965: every destination's completion carries the saved story, radar and merge line.
@@ -112,26 +113,21 @@ for (const kind of ["enterprise", "gitlab", "plain", "local"] as const) {
           name: MERGE_WORDS[kind === "local" ? "land" : "merge-pr"],
           exact: true,
         });
-        const risk = riskChart(page);
+        const risk = riskRatings(page);
         const showStoryTop = async () => {
           await stageAtRest(page);
-          // The radar moves with the body's scroll, inside its fixed chart box.
-          // Prepare the same top-of-story state as the before pictures and read a visible dot.
           await cardScroller(page).evaluate((scroller) => {
             scroller.scrollTop = 0;
           });
-          await expect(risk.dot("blast")).toBeInViewport();
-          await readyRegion(risk.chart);
         };
         const showsStory = async () => {
           await expect(frame.locator("body")).toContainText(why);
-          await expect(risk.chart).toBeVisible();
+          await openAdvancedTab(page, "risk");
           for (const [dimension, rating] of Object.entries(MOCK_RISK))
             await expect(risk.dot(dimension as RiskDimension)).toHaveAttribute(
               "data-risk-level",
               rating.level,
             );
-          await expect(factsStrip(frame).project).toHaveText("meterlab");
         };
         const storyTask = async () =>
           (await page.evaluate(() => window.heygm.cards.list())).find(

@@ -303,6 +303,90 @@
     padding-inline: var(--space-4);
   }
 }
+/* Try it: one press, and what the change does over many. */
+[data-try] {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-1);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-l);
+}
+[data-try] small {
+  color: var(--fg-2);
+}
+[data-editors-main] [data-try-said] {
+  min-height: 52px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+[data-try-bars] {
+  justify-self: stretch;
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--control-line);
+}
+[data-try-bars] h4 {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: var(--text-base);
+  font-weight: 550;
+}
+[data-try-bar] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+[data-try-bar] > i {
+  flex: 1 0 100%;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+}
+[data-try-bar] > i > i {
+  display: block;
+  height: 100%;
+  background: var(--control-edge);
+  transition: width var(--dur-fast) var(--ease-out);
+}
+[data-try-bar="now"] > i > i {
+  background: var(--accent);
+}
+[data-try-wrong] {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+/* With the whole width to itself, the bars stand beside the button. */
+[data-editor-part="Try"] {
+  container-type: inline-size;
+}
+@container (min-width: 700px) {
+  [data-try] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: var(--space-6);
+  }
+  [data-try] > * {
+    grid-column: 1;
+  }
+  [data-try-bars] {
+    grid-area: 1 / 2 / span 6;
+    align-self: start;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+/* Beside long lists it stays in sight, under the head with Save. */
+[data-editors-main] :is(a2ui-basic-row > *, a2ui-basic-row > * > *):has(> [data-try]) {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+}
 /* Google's A2UI parts in the app's look: its library reads these names. */
 [data-editors-main] {
   --a2ui-color-background: var(--bg-0);

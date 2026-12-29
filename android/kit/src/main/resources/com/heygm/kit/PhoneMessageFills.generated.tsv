@@ -700,6 +700,22 @@ cardAccountSwitchActiveTitle	provider,to
 cardAccountSwitchNoneActiveBody	provider	
 cardAccountSwitchPausedBody	from	
 cardAccountSwitchRemovedBody	provider	
+cardAdvanced		
+cardAdvancedAi		
+cardAdvancedAsked		
+cardAdvancedClose		
+cardAdvancedCopy		
+cardAdvancedCopyGame		
+cardAdvancedCopyName		
+cardAdvancedCopyOf	helper	
+cardAdvancedCopySafe		
+cardAdvancedDid		
+cardAdvancedMore		
+cardAdvancedReading		
+cardAdvancedRisk		
+cardAdvancedThinking		
+cardAdvancedThinkingOf	helper	
+cardAdvancedUnread		
 cardAfterMergeDoerCrewmate		
 cardAfterMergeDoerFirstmate		
 cardAfterMergeLead		
@@ -772,10 +788,8 @@ cardBrowserBlockedLocal	site
 cardBrowserBlockedLocalHeld	site	
 cardBrowserBlockedPolicy	site	
 cardBrowserBlockedPrivate	site	
-cardBrowserCannotSeeNamed	helper	
 cardBrowserControlName	action,holder	
 cardBrowserCopyAddress		
-cardBrowserCrewmateCannotSee		
 cardBrowserDialogAnswer		
 cardBrowserDialogCancel		
 cardBrowserDialogFailed		
@@ -795,8 +809,6 @@ cardBrowserFullPress	count,number	count
 cardBrowserGoogleRefused		
 cardBrowserGoogleRefusedHeld		
 cardBrowserHandFailed	place	
-cardBrowserHidePage		
-cardBrowserHidePageNamed	helper	
 cardBrowserHttpUpdate		
 cardBrowserManage		
 cardBrowserMore		
@@ -1105,6 +1117,24 @@ cardOverlayHide
 cardOverlayNothing		
 cardOverlayOpensWindow		
 cardOwnAnswer		
+cardPageCannotSee	helper	
+cardPageClose		
+cardPageGive		
+cardPageGiveNotice	helper	
+cardPageHide	helper	
+cardPageStoppedGone		
+cardPageStoppedHelper	helper	
+cardPageStoppedIdle		
+cardPageStoppedKept		
+cardPageStoppedRecord		
+cardPageStoppedTask		
+cardPageStoppedYou		
+cardPageTake		
+cardPageWhoHelper	helper	
+cardPageWhoNobody		
+cardPageWhoTaking	helper	
+cardPageWhoWaiting	helper	
+cardPageWhoYou		
 cardPagesAbout	question	
 cardPagesAdd		
 cardPagesAll		
@@ -1119,6 +1149,11 @@ cardPagesUse	choice
 cardPagesUseBoth		
 cardPagesUseMine		
 cardPagesUseThis		
+cardPartAsk		
+cardPartAskLeft	count	
+cardPartToAsk		
+cardPartTry		
+cardPartsLabel		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1276,6 +1311,12 @@ cardRevisionLinkWhole
 cardRevisionLinksUnavailable		
 cardRevisionMore	count	
 cardRevisionShowFewer		
+cardRiskConfirm		
+cardRiskConfirmYes		
+cardRiskHigh		
+cardRiskIfWrong		
+cardRiskMedium		
+cardRiskSecondLook		
 cardRunDecline		
 cardRunDeclineWords		
 cardRunFinished	count	count
@@ -1403,6 +1444,7 @@ cardStandingStripLead	button
 cardStandingStripNote		
 cardStandingYes		
 cardTabStripLabel		
+cardTellerGm		
 cardTheirMergeRequest	handle	
 cardTheirPullRequest	handle	
 cardTheirRest	handle,host	
@@ -1478,6 +1520,7 @@ commandCallToggle
 commandCallToggleWords		
 commandCancel		
 commandCancelWords		
+commandCardsAdvancedWords		
 commandCardsChoice1		
 commandCardsChoice1Words		
 commandCardsChoice2		
@@ -2550,6 +2593,15 @@ editorTreePoints	count
 editorTreeStart		
 editorTreeTry		
 editorTreeTryHint		
+editorTry		
+editorTryBefore		
+editorTryCopy		
+editorTryGame		
+editorTryHint		
+editorTryNever		
+editorTryNow		
+editorTryWhich		
+editorTryWrong		
 editorUndo		
 editorUnreadable		
 editorUnsaved	count	count
@@ -2887,6 +2939,9 @@ fseventsdTurnedOffTitle	computer
 fseventsdTurningOff		
 fseventsdUnconfirmed		
 gameAfterPartSub		
+gameAfterRethink		
+gameAfterRethinkGo		
+gameAfterRethinkSub		
 gameAfterTitle		
 gameAfterWhole		
 gameAfterWholeSub		
@@ -2895,6 +2950,11 @@ gameAnother
 gameAnswersMore	count	
 gameAnswersTitle		
 gameArtistFree		
+gameArtistHave		
+gameArtistHaveEmpty		
+gameArtistHaveFolder		
+gameArtistHaveOther		
+gameArtistHaveWhy		
 gameArtistHelpers		
 gameArtistMe		
 gameArtistTitle		
@@ -2906,6 +2966,12 @@ gameBack
 gameBuildPart		
 gameBuildTitle		
 gameBuildWhy		
+gameBusiestDozens		
+gameBusiestFew		
+gameBusiestHundreds		
+gameBusiestThousands		
+gameBusiestTitle		
+gameBusiestWhy		
 gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2931,8 +2997,19 @@ gameComfortNone
 gameComfortText		
 gameComfortTitle		
 gameComfortWhy		
+gameConnectFirst		
 gameConsoleNote		
 gameContinue		
+gameCostChange		
+gameCostFirst	high,low	
+gameCostLimit	limit	
+gameCostNoLimit		
+gameCostUses		
+gameCutEpic		
+gameCutGooglePlay		
+gameCutItch		
+gameCutSteam		
+gameCutWebsite		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -2960,7 +3037,17 @@ gameDemoSave
 gameDemoSaved		
 gameDemoTitle		
 gameDemoWhy		
+gameDiaryBack		
+gameDiaryBuilding		
+gameDiaryMinute	count	
+gameDiaryMore		
+gameDiaryNow		
+gameDiaryOlder		
+gameDiaryPlayNote		
+gameDiaryRuns		
+gameDiaryWait		
 gameDoneMissing		
+gameDraftArtFolder	files,name,path	
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
@@ -2971,6 +3058,7 @@ gameDraftNotFun	folder,name,words
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
+gameDraftRethink	folder,name,words	
 gameDraftSafe	folder,name	
 gameDraftTalk	words	
 gameDraftUpdate	folder,name	
@@ -2990,6 +3078,7 @@ gameEngineOwnWay
 gameEnginePick		
 gameEnginePickSub	count	
 gameEngineRow		
+gameEngineStartSmall		
 gameEngineTitle		
 gameEngineUse	engine	
 gameEngineWhy		
@@ -3064,6 +3153,14 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
+gameGuideChecked	date	
+gameGuideConsole		
+gameGuideCut		
+gameGuideDone	done,total	
+gameGuideOpen		
+gameGuideOpenNews		
+gameGuideOwn		
+gameGuideTitle		
 gameHelpersBusy		
 gameHelpersBusyWhy		
 gameHoursFew		
@@ -3149,15 +3246,32 @@ gameNotFunLabel
 gameNotFunNothing		
 gameNotKept		
 gameNotSure		
+gameNoteBack		
 gameNoteConsole		
 gameNoteExperimental	place	
+gameNoteFix		
+gameNoteFixed		
 gameNoteGenre		
 gameNoteGodotWeb		
+gameNoteGone		
 gameNoteHeavy		
+gameNoteLabel	action,note	
+gameNoteLater		
+gameNoteLeave		
 gameNoteLook		
+gameNoteNoEditor		
 gameNoteNoTarget	place	
+gameNoteStopped		
 gameNoteUsed		
 gameNoteWrapper	place	
+gameNotesAdd		
+gameNotesAway	count	
+gameNotesFull		
+gameNotesHint		
+gameNotesMore		
+gameNotesRest	count	
+gameNotesTitle		
+gameNotesUnreadable		
 gameOpenAgain		
 gameOpenNow		
 gameOpenPath		
@@ -3233,6 +3347,7 @@ gamePlayNothing
 gamePlayOther		
 gamePlayRow		
 gamePlayShort		
+gamePlayWhole		
 gamePlayedChange		
 gamePlayedElsewhere		
 gamePlayedHere		
@@ -3246,6 +3361,9 @@ gamePolishWhy
 gameProblemNewer		
 gameProblemUnreadable		
 gameProjectGone		
+gamePromisesHint		
+gamePromisesTitle		
+gamePromisesWhy		
 gamePurposeFun		
 gamePurposeLearn		
 gamePurposeSell		
@@ -3293,6 +3411,7 @@ gameSafeAsk
 gameSafeCrash		
 gameSafeFeedback		
 gameSafeLeft	count	
+gameSafeRights		
 gameSafeTitle		
 gameSafeVersion		
 gameSafeWhy		
@@ -3334,6 +3453,7 @@ gameStateLook
 gameStateNext		
 gameStateNotYet		
 gameStateOpen		
+gameStateOpenWhy		
 gameStateSaid		
 gameStateSkipped		
 gameStepBuild		
@@ -3343,7 +3463,38 @@ gameStepPlan
 gameStepPolish		
 gameStepPrototype		
 gameStepRelease		
+gameStoreCheckEpic		
 gameStoreConsole		
+gameStoreFeeEpic		
+gameStoreFeeGooglePlay		
+gameStoreFeeSteam		
+gameStoreFormsEpic		
+gameStoreFormsGooglePlay		
+gameStoreFormsItch		
+gameStoreFormsSteam		
+gameStoreFormsTax		
+gameStorePageGooglePlay		
+gameStorePageItch		
+gameStorePageSteam		
+gameStoreQuestionsEpic		
+gameStoreQuestionsGooglePlay		
+gameStoreQuestionsItch		
+gameStoreQuestionsSteam		
+gameStoreSoonSteam		
+gameStoreStepAccount		
+gameStoreStepCheck		
+gameStoreStepDownload		
+gameStoreStepDownloadWhy		
+gameStoreStepFee		
+gameStoreStepForms		
+gameStoreStepPage		
+gameStoreStepPublish		
+gameStoreStepQuestions		
+gameStoreStepSoon		
+gameStoreStepTesters		
+gameStoreStepUpload		
+gameStoreTestersGooglePlay		
+gameStoreUploadItch		
 gameStoreWebsite		
 gameStoresTitle		
 gameStoresWhy		
@@ -3368,6 +3519,11 @@ gameTooLong
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
+gameWeakestOld		
+gameWeakestStrong		
+gameWeakestTitle		
+gameWeakestUsual		
+gameWeakestWhy		
 gameWebFailed		
 gameWebGet		
 gameWebTitle		
@@ -3431,6 +3587,7 @@ helperNameArt
 helperNameCode		
 helperNameDesign		
 helperNameLevels		
+helperNamePlain		
 helperNameRandom		
 helperNameRelease		
 helperNameSound		
@@ -3738,6 +3895,16 @@ integrationsXSetupStepPage
 integrationsXSetupTitle		
 integrationsXSetupTraining		
 integrationsXSetupWhichApp		
+jobAdded		
+jobSeePage		
+jobStepEmpty		
+jobStepLook		
+jobStepNow		
+jobStepStart		
+jobStepWork		
+jobStepWorking		
+jobTell		
+jobTellNamed	helper	
 keptChecks		
 keptChecksFailed		
 keptConflict		
@@ -6489,6 +6656,7 @@ refuseEveryProjectIsShown
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHeyGMCouldNotConfirmHowThisCopy		
+refuseNoAdvancedInformation		
 refuseNoCallIsOn		
 refuseNoCardInThisProjectIsPutAside	count	count
 refuseNoCardIsShown		
@@ -10993,6 +11161,7 @@ storyStartSceneBegin
 storyStartSceneEnd		
 storyStartSceneMiddle		
 storyStateApproved		
+storyStateApprovedAsked		
 storyStateChanged		
 storyStateDraft		
 storySuggestedNow		
@@ -11002,6 +11171,25 @@ storySuggestionUse
 storySuggestionUseHint		
 storySuggestions		
 storySynopsis		
+storyTasteAgain		
+storyTasteBody		
+storyTasteCost		
+storyTasteExample		
+storyTasteFew		
+storyTasteGo		
+storyTasteLike		
+storyTasteMissing	model,why	
+storyTasteMoment		
+storyTasteNone		
+storyTasteOnce		
+storyTasteOne		
+storyTasteOpen		
+storyTastePicked	model	
+storyTasteText	number	
+storyTasteTick	least,most	
+storyTasteTitle		
+storyTasteWho		
+storyTasteYours		
 storyThen		
 storyTitle		
 storyToolFinds		
@@ -11508,6 +11696,7 @@ updateAndRestart
 updateAppImageMissing		
 updateAppImageNotReplaced	target	
 updateAvailable	version	
+updateByHandMac		
 updateCaskFailed	command	
 updateChannelAlpha		
 updateChannelFailed		
@@ -11529,6 +11718,7 @@ updateDownloadUnreachable
 updateDownloading	version	
 updateDownloadingButton		
 updateFromTerminal		
+updateGetNewVersion		
 updateInstallAsksPassword		
 updateInstallReplaces		
 updateInstallerNoStart		

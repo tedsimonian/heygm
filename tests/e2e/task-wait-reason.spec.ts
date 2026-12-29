@@ -26,6 +26,7 @@ import {
   nowRow,
   nowRowGroup,
   openGroup,
+  openRecordDetails,
   pressRow,
   recordCard,
   rowSummary,
@@ -238,7 +239,9 @@ test("a cardless wait opens its record with the reported reason, while a real ch
       taskWaitText(watch, watch.since, true, zone),
       "the watch line on the app's earliest possible clock reading",
     ).toBe(watchLine);
-    await expect(recordCard(page).locator("[data-task-watch]")).toHaveText(watchLine);
+    await expect((await openRecordDetails(page)).locator("[data-task-watch]")).toHaveText(
+      watchLine,
+    );
     await expect(recordCard(page).locator("[data-record-status-reason]")).toHaveCount(0);
     if (dir) await regionShot(recordCard(page), join(dir, "checks-record.png"));
     expect(board.tasks.find((task) => task.id === "checks")?.workPosture).toEqual({

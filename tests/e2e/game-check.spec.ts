@@ -12,6 +12,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import {
   GAME_CHECK_MARKER,
   GAME_CHECK_TITLE,
@@ -74,6 +75,7 @@ test("a game's merge card waits for HeyGM's own check to pass", async () => {
     // That one yes covers the second play too, the one with no keys pressed.
     const card = shownCard(page, GAME_CHECK_TITLE);
     await expect(card).toBeVisible({ timeout: 90_000 });
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, GAME_CHECK_TITLE));
     await expect(facts["game-check"]).toHaveText("passed");
     await facts.cell("game-check").hover();

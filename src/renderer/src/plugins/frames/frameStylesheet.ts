@@ -351,6 +351,10 @@ export const FRAME_BASE_STYLE = `
   a.inf-mono:hover { text-decoration: underline; }
   .inf-muted { color: var(--fg-3); }
   .inf-row { display: flex; align-items: center; gap: var(--space-2); }
+  /* In a narrow card, or Advanced information beside it, a row's name stands above its long text. */
+  @media (max-width: 420px) {
+    .inf-row:has(> :is(b, strong):first-child) { flex-wrap: wrap; row-gap: 0; }
+  }
   .inf-grid { display: grid; gap: var(--space-2); }
   .inf-panel { padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); }
   .inf-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
@@ -634,6 +638,8 @@ export const FRAME_BASE_STYLE = `
      kept there may be one that the options use, so it stays. */
   [data-inf-paged="one"] [data-inf-pages]:has(> [data-inf-page] ~ [data-inf-page-on]) > :not([data-inf-page], [data-inf-page] ~ *, svg),
   [data-inf-paged="one"] [data-inf-page] ~ :not([data-inf-page], :has(~ [data-inf-page]), svg) { display: none; }
+  /* A long card in tabs (framePartsScript.ts): one part shows at a time. */
+  [data-inf-part-off] { display: none !important; }
   [data-inf-paged] [data-inf-page] { margin: 0; border: none; padding: 0; min-width: 0; }
   [data-inf-paged="one"] [data-inf-page] legend, [data-inf-paged="one"] [data-inf-page]:not(fieldset) {
     font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);

@@ -11,6 +11,7 @@ import {
 import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
 import { Button, Input } from "../design";
 import { Field } from "./fields";
+import { landInNew } from "./landInNew";
 import { PageSide } from "./PageSide";
 import { PageWords } from "./PageWords";
 import { SceneFields } from "./SceneFields";
@@ -31,6 +32,7 @@ export function PageEditor({
   suggestions,
   problems,
   help,
+  helpOpen,
   more,
   card,
   writer,
@@ -45,6 +47,8 @@ export function PageEditor({
   problems: ReactNode;
   /** Shown on request, one at a time. */
   help: ReactNode;
+  /** The person comes back to the help they left from. */
+  helpOpen: boolean;
   more: ReactNode;
   card: StoryCard | undefined;
   writer: StoryWriterView | null;
@@ -55,7 +59,7 @@ export function PageEditor({
   const bare = pageText(value) === "";
   // A page with nothing to read opens ready to be written.
   const [editing, setEditing] = useState(bare || main);
-  const [dug, setDug] = useState<"help" | "more" | null>(null);
+  const [dug, setDug] = useState<"help" | "more" | null>(helpOpen ? "help" : null);
   const now = { ...page, draft: value };
   const state = storyPageState(now);
   const isNote = value.kind === "note";
@@ -163,8 +167,10 @@ export function PageEditor({
               variant="secondary"
               data-story-edit=""
               onClick={() => {
-                if (editing) void flush();
-                setEditing(!editing);
+                if (editing) {
+                  void flush();
+                  setEditing(false);
+                } else landInNew(() => setEditing(true), "[data-story-body]");
               }}
             >
               {editing ? m.storyEditDone() : m.storyEditWords()}

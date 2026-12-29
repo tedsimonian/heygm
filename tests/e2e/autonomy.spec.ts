@@ -12,7 +12,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { AUTONOMY_ASK_MARKER, MERGE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { feedLine, putInLine, taskKey } from "./rails";
+import { feedLine, openAdvancedTab, putInLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   AUTONOMY_ASKS_FIRST_MARKER,
@@ -161,6 +161,7 @@ test("the host holds a Firstmate merge where autonomy is off, and the captain's 
   // The strip gives the task's care without the old autonomy cell; the
   // captain still gets the actual merge decision in the footer.
   const frame = cardBody(page, cardTitle);
+  await openAdvancedTab(page, "ai");
   await expect(factsStrip(frame).care).toHaveText("Quick rigor");
   await expect(page.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible();
   // INF-2744: the merge closes the task and drops its own working copy, so
@@ -227,6 +228,7 @@ test("a task the captain said to merge on green merges from its own merge card, 
   const card = shownCard(page, cardTitle);
   await expect(card).toBeVisible({ timeout: 15_000 });
   const frame = cardBody(page, cardTitle);
+  await openAdvancedTab(page, "ai");
   await expect(factsStrip(frame).care).toHaveText("Quick rigor");
   await expect(frame.locator(`[${MERGE_LINE_MARK}]`)).toContainText(mergedWords("", true).trim());
   await expect(card.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toHaveCount(0);

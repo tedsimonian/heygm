@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
-import { useState } from "react";
+import { Children, useState } from "react";
 import { useRestLabelWith } from "./restLabel";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -107,11 +107,11 @@ const pendingLabelBox: React.CSSProperties = {
   paddingBlock: PENDING_LABEL_AIR,
 };
 
-/** A button's own words, also where a mark stands after them, as a link's votes do. */
-function wordsOf(children: React.ReactNode): string | undefined {
-  const first = Array.isArray(children) ? children[0] : children;
-  return typeof first === "string" ? first : undefined;
-}
+/** The words a button shows, also beside a picture or a count it carries. */
+const wordsIn = (children: React.ReactNode): string | undefined =>
+  Children.toArray(children)
+    .filter((child) => typeof child === "string")
+    .join(" ") || undefined;
 
 export function Button({
   variant = "primary",
@@ -140,7 +140,7 @@ export function Button({
   const unavailable = disabled || pending;
   // The note on rest, the pointer's or the keyboard's focus (./restLabel).
   const restLabel = useRestLabelWith(
-    note ?? (keys ? wordsOf(children) : undefined),
+    note ?? (keys ? wordsIn(children) : undefined),
     { fact: note !== undefined, keys: note === undefined ? keys : undefined },
     { ref, onPointerEnter, onPointerLeave, onFocus, onBlur, onKeyDown },
   );

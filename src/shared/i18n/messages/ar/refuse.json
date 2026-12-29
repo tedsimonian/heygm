@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "لا يمكن لهذا الكمبيوتر التحكم فيه",
   "refuseFirstMateShownNow": "إنه معروض الآن",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "تعذّر على HeyGM التأكد من طريقة تثبيت هذه النسخة",
+  "refuseNoAdvancedInformation": "لا توجد معلومات متقدمة لهذه البطاقة",
   "refuseNoCallIsOn": "لا توجد مكالمة جارية",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

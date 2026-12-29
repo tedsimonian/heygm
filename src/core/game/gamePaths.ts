@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { constants, promises as fs } from "node:fs";
 import { basename, extname, join } from "node:path";
 import { picksOf } from "@shared/game/answers";
@@ -16,6 +16,14 @@ import {
   type PathChange,
   readJourney,
 } from "@shared/game/path";
+import {
+  askAgain,
+  changeNotes,
+  PLAYER_NOTES_MAX,
+  type PlayerNote,
+  type PlayerNoteView,
+  playersFileSchema,
+} from "@shared/game/players";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
@@ -26,6 +34,8 @@ import { gamePages } from "./gamePages";
 const GAME_FOLDER = "game";
 const JOURNEY_FILE = "journey.json";
 const JOURNEY_MAX_BYTES = 1024 * 1024;
+const PLAYERS_FILE = "players.json";
+const PLAYERS_MAX_BYTES = 16 * 1024 * 1024;
 /** What a window can show of a file, by its ending. */
 const SHOWN: Partial<Record<string, string>> = {
   ".png": "image/png",
@@ -58,6 +68,8 @@ export class GamePaths {
       playable?: (repo: RepoView) => Promise<boolean>;
       /** Told after a game's folder is written or found, so its notebook knows the project is a game. */
       written?: (repoId: string) => Promise<void>;
+      /** How the work on a player's note ended, from its task; nothing while it goes on. */
+      ended?: (taskId: string) => PlayerNoteView["ended"];
     },
   ) {}
 
@@ -106,6 +118,8 @@ export class GamePaths {
     return this.inTurn(repoId, async (repo) => {
       const before = this.journeyOf(await this.read(repo));
       const after = applyChange(before, change, this.now());
+      // First, so notes that cannot be kept leave the answers as they were.
+      await this.changePlayers(repo, change, before.round);
       const gone = before.pictures.find((picture) => picture.file === change.removePicture);
       // Only the copy in the game goes; the person's own file stays where it is.
       if (gone)
@@ -114,6 +128,32 @@ export class GamePaths {
       const changing = change.played?.how === null;
       const keep = change.step !== undefined || change.leave === true || changing;
       return this.write(repo, after, keep);
+    });
+  }
+
+  /**
+   * Starts the work on one of the players' notes and keeps which task it is.
+   * It holds the game's turn, so two presses never start the same work twice.
+   */
+  fixNote(
+    repoId: string,
+    noteId: string,
+    start: (text: string) => Promise<{ taskId: string }>,
+  ): Promise<GameView> {
+    return this.inTurn(repoId, async (repo) => {
+      const journey = this.journeyOf(await this.read(repo));
+      const notes = await this.players(repo);
+      const note = notes.find(({ id }) => id === noteId);
+      if (!note) throw new Error(m.gameNoteGone());
+      if (note.taskId) return this.view(repo, journey);
+      // Its helper works in a copy made from the last save.
+      await this.keep(repo);
+      const { taskId } = await start(note.text);
+      await this.writePlayers(
+        repo,
+        notes.map((one) => (one.id === noteId ? { ...one, to: "open", taskId } : one)),
+      );
+      return this.view(repo, journey);
     });
   }
 
@@ -236,6 +276,51 @@ export class GamePaths {
     return journey ? { kind: "journey", journey } : { kind: "unreadable" };
   }
 
+  /** What players said, oldest first. A file that cannot be read throws and is never written over. */
+  private async players(repo: RepoView): Promise<PlayerNote[]> {
+    try {
+      const text = await readPlainFile(
+        join(await this.folder(repo), PLAYERS_FILE),
+        PLAYERS_MAX_BYTES,
+      );
+      return text === null ? [] : playersFileSchema.parse(JSON.parse(text)).notes;
+    } catch {
+      throw new Error(m.gameNotesUnreadable());
+    }
+  }
+
+  private async writePlayers(repo: RepoView, notes: PlayerNote[]): Promise<void> {
+    const file = { version: 1, notes } satisfies { version: 1; notes: PlayerNote[] };
+    await replaceFile(
+      join(await this.folder(repo), PLAYERS_FILE),
+      `${JSON.stringify(file, null, 2)}\n`,
+    );
+  }
+
+  private async changePlayers(
+    repo: RepoView,
+    { players, again }: PathChange,
+    round: number,
+  ): Promise<void> {
+    if (!players && !again) return;
+    // A round begins all the same when the notes cannot be read.
+    const before = await this.players(repo).catch((error) => {
+      if (players) throw error;
+      return null;
+    });
+    if (!before) return;
+    const now = {
+      at: this.now(),
+      round,
+      id: () => randomUUID().slice(0, 8),
+      ended: (taskId: string) => this.deps.ended?.(taskId),
+    };
+    const changed = players ? changeNotes(before, players, now) : before;
+    const after = again ? askAgain(changed) : changed;
+    if (after.length > PLAYER_NOTES_MAX) throw new Error(m.gameNotesFull());
+    if (JSON.stringify(after) !== JSON.stringify(before)) await this.writePlayers(repo, after);
+  }
+
   private journeyOf(read: Read): Journey {
     if (read.kind === "journey") return read.journey;
     if (read.kind === "none") throw new Error(m.gamePathMissing());
@@ -279,8 +364,17 @@ export class GamePaths {
       journey,
       ownPages,
       kept: changed === "",
+      players: await this.players(repo).then(
+        (notes) => notes.map((note) => this.withEnd(note)),
+        () => null,
+      ),
       ...(await this.playable(repo)),
     };
+  }
+
+  private withEnd(note: PlayerNote): PlayerNoteView {
+    const ended = note.taskId ? this.deps.ended?.(note.taskId) : undefined;
+    return ended ? { ...note, ended } : note;
   }
 
   private async playable(repo: RepoView): Promise<{ playable?: boolean }> {

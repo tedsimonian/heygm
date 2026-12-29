@@ -6,7 +6,7 @@ import { taskResourceWords } from "../../src/shared/resources";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { expandDock, pressRow, recordCard, taskKey } from "./rails";
+import { expandDock, openRecordDetails, pressRow, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   RESOURCE_USE_MARKER,
@@ -63,7 +63,7 @@ test("a task record shows its real background process share and clears it after 
       .toBe("idle");
     await expandDock(page, "now");
     await pressRow(page, key);
-    const row = recordCard(page).locator("[data-task-resource-use]");
+    const row = (await openRecordDetails(page)).locator("[data-task-resource-use]");
     await expect
       .poll(async () => {
         const view = await page.evaluate(() =>

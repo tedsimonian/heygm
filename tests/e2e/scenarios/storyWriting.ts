@@ -47,3 +47,36 @@ export const storySorting =
           }),
         }
       : undefined;
+
+/** The blind test's two writers, each with words of its own (docs/story.md, "The writing model"). */
+export const TASTERS = [
+  {
+    id: "quill-one",
+    text: "The door was locked. So was his smile. “I just got here,” he said, and wiped the rain that was not on his coat.",
+  },
+  {
+    id: "quill-two",
+    text: "“You have the key?” she asked. He shook his head. It rang in his pocket when he did.",
+  },
+] as const;
+
+export const tasterModels = (port: number): string =>
+  JSON.stringify({
+    providers: {
+      "fm-mock": {
+        name: "Mock provider",
+        baseUrl: `http://127.0.0.1:${port}/v1`,
+        api: "openai-completions",
+        apiKey: "mock-key",
+        models: TASTERS.map(({ id }) => ({ id, input: ["text"] })),
+      },
+    },
+  });
+
+export const storyTasting: Scenario =
+  () =>
+  ({ body }) => {
+    if (!body.includes("You write one short moment for a game")) return undefined;
+    const writer = TASTERS.find(({ id }) => body.includes(`"model":"${id}"`));
+    return writer && { text: JSON.stringify({ text: writer.text }) };
+  };

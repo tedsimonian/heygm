@@ -29,7 +29,7 @@ import { seedHostedOrigins } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
-import { openRecordDetails, recordCard, taskKeyLinks, taskKeyPart } from "./rails";
+import { openRecordDetails, taskKeyLinks, taskKeyPart } from "./rails";
 import { readSavedData } from "./savedData";
 import { BASIS_PROBE, basisPlacement } from "./scenarios/basisPlacement";
 import { settingRow } from "./settings";
@@ -197,10 +197,7 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
     );
     await focusOn(taskKey);
     await pressKey(taskKey, "Enter");
-    const details = recordCard(page).locator("[data-record-details]");
-    await focusOn(details);
-    await pressKey(details, "Enter");
-    const cost = recordCard(page).locator("[data-record-cost]");
+    const cost = (await openRecordDetails(page)).locator("[data-record-cost]");
     await expect(cost).toContainText(
       taskCostWords({ ...spent, limit: DEFAULT_COST_LIMIT, source: "app" }).amount,
     );

@@ -18,12 +18,13 @@ import { MOCK_CLOSING_SENTENCES, MOCK_RISK, SPAWN_PROMPT_MARKER } from "./mockPr
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { openAdvancedTab, taskFact } from "./rails";
 import {
   MOCK_SELF_MERGE_CHANGE_TITLE,
   SELF_MERGE_NOTE_PROMPT_MARKER,
   selfMergeNote,
 } from "./scenarios/selfMergeNote";
-import { factsStrip, riskChart, shownCard } from "./stack";
+import { riskRatings, shownCard } from "./stack";
 
 /**
  * INF-1219, the captain's words: "this card UI in heygm needs an UX
@@ -151,18 +152,17 @@ test("a merge card the app merges on its own shows once, after the merge, with i
     const number = github.merges()[0]?.number;
     await expect(line.locator("a")).toHaveText(`PR #${number}`);
     await expect(line).not.toContainText(MERGE_SETTING_WORDS.project);
-    // The crewmate's own seven ratings from its saved story, as a merge card draws them.
-    const risk = riskChart(page);
+    // The crewmate's own seven ratings from its saved story, in Advanced information.
+    await openAdvancedTab(page, "risk");
+    const risk = riskRatings(page);
     await expect(risk.chart).toBeVisible();
     for (const [dimension, rating] of Object.entries(MOCK_RISK))
       await expect(risk.dot(dimension as RiskDimension)).toHaveAttribute(
         "data-risk-level",
         rating.level,
       );
-    const facts = factsStrip(frame);
-    await expect(facts.project).toHaveText("meterlab");
-    await expect(facts.care).toHaveText("Quick rigor");
-    await expect(facts.change.locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
+    const facts = await openAdvancedTab(page, "ai");
+    await expect(taskFact(facts, "change").locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
     // One note: no closing note of the first mate's beside it.
     expect(
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),

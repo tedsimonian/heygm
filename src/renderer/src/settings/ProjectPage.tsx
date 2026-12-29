@@ -425,8 +425,8 @@ function RepositoryPanel({
             flexWrap: "wrap",
             columnGap: "var(--space-1)",
             padding: "var(--space-1) var(--space-3) 0",
-            // Settings scroll under this strip, so it stays solid where the boxes are see-through.
-            background: "var(--settings-solid-bg-1, var(--bg-1))",
+            // Settings scroll under this strip.
+            background: "var(--bg-1)",
             borderBottom: "1px solid var(--line-1)",
             borderRadius: "var(--radius-m) var(--radius-m) 0 0",
           }}

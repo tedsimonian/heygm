@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isAlphaVersion, isStableVersion } from "@shared/semver";
+import { isEarlyVersion, isStableVersion } from "@shared/semver";
 import { type UpdateChannel, updateChannelSchema } from "@shared/updateChannel";
 import { z } from "zod";
 
@@ -25,7 +25,7 @@ import { z } from "zod";
 export type TapNames = {
   /** The tap's repository on GitHub, `owner/homebrew-name`. */
   repo: string;
-  /** Build-owned object-storage destination; absent for the unchanged Homebrew taps. */
+  /** The folder holding each tag's downloads; absent for the unchanged Homebrew taps. */
   downloadBase?: string;
   releasePage?: string;
   /** The page a person opens for every version, while the tap itself holds none. */
@@ -112,7 +112,7 @@ export function releasePageOf(tag: string, tap: TapNames): string {
 
 export function downloadPrefixOf(tag: string, tap: TapNames): string {
   return tap.downloadBase
-    ? `${tap.downloadBase}releases/${tag}/`
+    ? `${tap.downloadBase}${tag}/`
     : `https://github.com/${tap.repo}/releases/download/${tag}/`;
 }
 
@@ -235,7 +235,7 @@ export function resolveUpdateChannel(
   return (
     readUpdateChannelMarker(dataRoot, currentVersion) ??
     (packageRoot ? readUpdateChannelMarker(packageRoot, currentVersion) : null) ??
-    (isAlphaVersion(currentVersion) ? "alpha" : "stable")
+    (isEarlyVersion(currentVersion) ? "alpha" : "stable")
   );
 }
 
@@ -254,7 +254,7 @@ const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/;
 
 export const updateTargetSchema = z
   .object({
-    /** The logical version the cask installs: stable `X.Y.Z` or alpha `X.Y.Z-alpha.N`. */
+    /** The logical version the cask installs: stable `X.Y.Z` or early `X.Y.Z-beta.N`. */
     version: z.string(),
     releaseUrl: z.string(),
     downloadUrl: z.string(),
@@ -278,7 +278,7 @@ export type UpdateTargets = z.infer<typeof updateTargetsSchema>;
 /** The public tap tag of an artifact version, or null for any other version shape. */
 export function publicTagFor(version: string, tap: TapNames = TAP): string | null {
   if (isStableVersion(version)) return `${tap.stableTagPrefix}${version}`;
-  if (isAlphaVersion(version)) return `${tap.alphaTagPrefix}${version}`;
+  if (isEarlyVersion(version)) return `${tap.alphaTagPrefix}${version}`;
   return null;
 }
 

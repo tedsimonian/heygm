@@ -241,7 +241,8 @@ const fieldIn = (from: Element, cardId: string) =>
  * sit (INF-9039), or alone at the right edge of a row under a thread's field
  * with no choices under it. It never closes the card and takes no number
  * key; its hover label names ⏎, which does the same from the field, and it lights once there is
- * something to send, reading Send. With nothing to send it puts the caret in the field. While
+ * something to send, reading Send, or still Chat beside a card's choices, whose own button may
+ * say Send my answers. With nothing to send it puts the caret in the field. While
  * focus rests on a question of the body it shows the key that sends from there. While notes
  * wait it reads Send 2 notes as the primary button (INF-3786), so the send is
  * named; the notes and the field's words still leave as one reply.
@@ -250,12 +251,15 @@ export function ChatButton({
   cardId,
   collect,
   focusField,
+  besideChoices = false,
   onOpen,
 }: {
   cardId: string;
   collect?: CollectAnswers | undefined;
   /** The field to put the caret in; found inside the card when not given. */
   focusField?: () => void;
+  /** The card has buttons of its own that answer it. */
+  besideChoices?: boolean;
   /**
    * On a card with no field of its own (masked fields, `EntryView.chatFirst`),
    * Chat opens the thread beside the card, whose field takes the caret.
@@ -316,7 +320,7 @@ export function ChatButton({
         if (lit) void sendReply(cardId, collect);
       }}
     >
-      {naming ? sendNotesLabel(notes.length) : lit ? m.gameSend() : m.cardChat()}
+      {naming ? sendNotesLabel(notes.length) : lit && !besideChoices ? m.gameSend() : m.cardChat()}
       {asking && !naming && (
         <span
           data-card-chat-key=""

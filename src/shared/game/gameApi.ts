@@ -1,9 +1,11 @@
 import type { EditorListing, EditorSave, EditorSaved, EditorView } from "../editors/editor";
 import type { GameWay } from "./answers";
+import type { GameDiary } from "./diary";
 import type { GameDecision, GameNotebookView } from "./notebook";
 import type { FreshAsk, FreshChoice } from "./ownAnswers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
 import type {
+  ArtFolder,
   FoundGame,
   GameListing,
   GameStart,
@@ -29,6 +31,8 @@ export type GameApi = {
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
   /** Hands a small change to a plain model, in the person's own words. */
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
+  /** Hands one of the players' notes to a plain model to fix. */
+  fixNote: (repoId: string, noteId: string) => Promise<GameView>;
   /**
    * Opens the game on the computer HeyGM runs on: one task's build, or the
    * newest there is. A game with a path counts it for `step`, or for the step
@@ -41,10 +45,17 @@ export type GameApi = {
   freshChoices: (repoId: string, ask: FreshAsk) => Promise<FreshChoice[]>;
   /** What a folder on this computer says about the game in it; nothing is written. */
   look: (path: string) => Promise<FoundGame>;
+  /** What a folder of the person's own art on this computer holds; nothing is written. */
+  lookArt: (path: string) => Promise<ArtFolder>;
   /** A picture of the game to show; null for another kind of file. */
   picture: (repoId: string, file: string) => Promise<{ type: string; data: string } | null>;
   /** Copies a file on this computer, or a pasted one, into the game; `mine` when it is the person's own work. */
   addPicture: (repoId: string, from: string | PastedFile, mine: boolean) => Promise<GameView>;
+  /** The pictures taken while each open job builds a game (docs/game-path.md, "The picture diary"). */
+  diaries: () => Promise<GameDiary[]>;
+  /** One picture of a diary as a base64 PNG; null when it is gone. */
+  diaryPicture: (taskId: string, id: number) => Promise<string | null>;
+  onDiaries: (listener: (diaries: GameDiary[]) => void) => () => void;
   /** The editors of every game's own systems (docs/game-editors.md). */
   editors: () => Promise<EditorListing[]>;
   editor: (repoId: string, id: string) => Promise<EditorView>;

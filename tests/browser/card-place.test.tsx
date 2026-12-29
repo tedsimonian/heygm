@@ -1,10 +1,11 @@
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
+import { CARD_DRAG_MIN } from "../../src/renderer/src/cards/cardGeometry";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
 import { intersects } from "./layout";
-import { cardLeave, inShown } from "./stack";
+import { cardLeave, inShown, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
@@ -13,7 +14,7 @@ import { openWindow } from "./window";
  * "A card from there"): the title gives way, the place reads whole.
  */
 
-// Longer than a card head has room for at any window size, so the title must give way.
+// Longer than the narrowest card's head has room for, so there the title must give way.
 const TITLE =
   "Hello-World answer only - read the README, report its first line, and say whether anything else in the project changed since yesterday";
 const PLACE = "on Mac mini";
@@ -29,8 +30,19 @@ test("a card from a task on another Mac names where it runs whole, however long 
   // focus, which an earlier file in the same browser session can leave it holding.
   bridge.answer("inf:cards:seen-update", { ok: true });
   await openWindow(bridge);
-  for (const size of [SMALLEST_WINDOW, { width: 1200, height: 800 }]) {
+  for (const size of [
+    { width: 1200, height: 800 },
+    SMALLEST_WINDOW,
+    { ...SMALLEST_WINDOW, narrow: true },
+  ]) {
     await page.viewport(size.width, size.height);
+    if ("narrow" in size) {
+      const layer = document.querySelector<HTMLElement>("[data-card-layer]");
+      layer?.querySelector<HTMLElement>('[data-card-edge="right"]')?.focus();
+      await userEvent.keyboard("{Home}");
+      await expect.poll(() => layer?.getBoundingClientRect().width).toBeCloseTo(CARD_DRAG_MIN, 0);
+      await stageAtRest();
+    }
     await expect.element(page.getByRole("region", { name: CARD, exact: true })).toBeVisible();
     const place = shownHead("[data-card-place]");
     await expect.element(place).toHaveTextContent(PLACE);
@@ -42,9 +54,9 @@ test("a card from a task on another Mac names where it runs whole, however long 
     const name = meta.textContent ?? "";
     expect(name.endsWith("…")).toBe(true);
     expect(TITLE.startsWith(name.slice(0, -1))).toBe(true);
-    expect(readsWhole(meta), "the title gives way").toBe(false);
+    if ("narrow" in size) expect(readsWhole(meta), "the title gives way").toBe(false);
     const box = place.getBoundingClientRect();
-    expect(intersects(box, shownHead("[data-model-chip]").getBoundingClientRect())).toBe(false);
+    expect(intersects(box, meta.getBoundingClientRect())).toBe(false);
     const close = cardLeave();
     expect(intersects(box, close.getBoundingClientRect())).toBe(false);
   }

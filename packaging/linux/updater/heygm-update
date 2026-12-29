@@ -18,8 +18,9 @@
 #   version's own release folder, whose name the strict version pattern
 #   keeps inside it. It empties its environment before it reads anything,
 #   makes its connections with no proxy and with the system's own
-#   certificates, and follows no redirect, so no environment value, argument
-#   or answer changes where it reads from, and no answer names an address.
+#   certificates, and follows a redirect only from GitHub to the servers
+#   GitHub keeps release files on, so no environment value or argument
+#   changes where it reads from.
 # - It installs only the version it was given, only when it is newer than its
 #   own, which is the installed package's (it never goes back or
 #   reinstalls), and only the package that version's release published for
@@ -46,6 +47,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 
 # Filled in as the package is built; never read from anywhere else.
@@ -53,8 +55,8 @@ VERSION = "@VERSION@"
 DOWNLOAD_BASE = "@DOWNLOAD_BASE@"
 INSTALL_SCRIPT = "@INSTALL_SCRIPT@"
 
-# A release's folder at the download base: releases/v<version>/ (downloadPrefixOf).
-RELEASE_PREFIX = DOWNLOAD_BASE + "releases/v"
+# A release's folder at the download base: v<version>/ (downloadPrefixOf).
+RELEASE_PREFIX = DOWNLOAD_BASE + "v"
 PACKAGE_TYPE = "/opt/heygm/resources/package-type"
 CHANNELS = ("stable", "alpha")
 CHIPS = {"x86_64": "x64", "amd64": "x64", "aarch64": "arm64", "arm64": "arm64"}
@@ -83,7 +85,7 @@ TIMEOUT_SECONDS = 60
 NUMBER = r"(?:0|[1-9][0-9]*)"
 STABLE = re.compile(r"\A(" + NUMBER + r")\.(" + NUMBER + r")\.(" + NUMBER + r")\Z")
 ALPHA = re.compile(
-    r"\A(" + NUMBER + r")\.(" + NUMBER + r")\.(" + NUMBER + r")-alpha\.(" + NUMBER + r")\Z"
+    r"\A(" + NUMBER + r")\.(" + NUMBER + r")\.(" + NUMBER + r")-(?:alpha|beta)\.(" + NUMBER + r")\Z"
 )
 # "<sha256>  <name>\n", exactly as the release writes it (scripts/release-storage.mjs).
 SIDECAR = re.compile(rb"\A([0-9a-f]{64})  ([^\n]+)\n?\Z")
@@ -95,7 +97,7 @@ def say(line):
 
 
 def precedence(version):
-    """A stable or alpha version's order: (major, minor, patch, stable?, alpha N), or None."""
+    """A stable or early version's order: (major, minor, patch, stable?, N), or None."""
     stable = STABLE.match(version)
     if stable:
         return tuple(int(part) for part in stable.groups()) + (1, 0)
@@ -107,7 +109,7 @@ def precedence(version):
 
 
 def carries(channel, version):
-    """Stable carries only X.Y.Z; alpha carries X.Y.Z-alpha.N or the stable one handed to it."""
+    """Stable carries only X.Y.Z; alpha carries X.Y.Z-beta.N or the stable one handed to it."""
     if channel == "stable":
         return STABLE.match(version) is not None
     return precedence(version) is not None
@@ -117,15 +119,30 @@ class TooLarge(Exception):
     pass
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
+# GitHub answers a release file's address with a redirect to one of these.
+FILE_SERVERS = ("release-assets.githubusercontent.com", "objects.githubusercontent.com")
+
+
+class ReleaseRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows GitHub's own step from a release file to the server that keeps it, and no other."""
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise urllib.error.HTTPError(req.full_url, code, "redirect refused", headers, fp)
+        asked = urllib.parse.urlsplit(req.full_url)
+        kept = urllib.parse.urlsplit(newurl)
+        if (
+            asked.scheme != "https"
+            or asked.netloc != "github.com"
+            or kept.scheme != "https"
+            or kept.netloc not in FILE_SERVERS
+        ):
+            raise urllib.error.HTTPError(req.full_url, code, "redirect refused", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def opener():
     return urllib.request.build_opener(
         urllib.request.ProxyHandler({}),
-        NoRedirect(),
+        ReleaseRedirect(),
         urllib.request.HTTPSHandler(context=ssl.create_default_context()),
     )
 
@@ -157,7 +174,7 @@ def released(version, chip, kind):
         fetch(url + ".sha256", body.extend, SIDECAR_LIMIT)
     except urllib.error.HTTPError as caught:
         # The release source answers a file it does not hold with 404; any other
-        # answer, a redirect included, is a source that could not be read.
+        # answer, a refused redirect included, is a source that could not be read.
         if caught.code == 404:
             return None
         raise

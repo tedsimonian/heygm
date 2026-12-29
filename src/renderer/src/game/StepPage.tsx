@@ -20,6 +20,7 @@ import { isView } from "../devices/viewWords";
 import { openTask } from "../plugins/point/openTask";
 import { openStory } from "../story/openStory";
 import { FileChips, gamePicture, readFiles, useFilePicker } from "./addedFiles";
+import { CostNote } from "./CostNote";
 import type { HeadingRef } from "./GamePath";
 import { GmPicture } from "./GmPicture";
 import {
@@ -31,6 +32,7 @@ import {
   changeGame,
   finishStep,
   openDecisions,
+  ownLines,
   playGame,
   readGameAgain,
   startAnother,
@@ -44,6 +46,7 @@ import {
   LIVE_ASKS,
   QUESTION_WORDS,
   SAFE_WORDS,
+  SORT_NOTES,
   STEP_WORDS,
   saidWords,
   stateWord,
@@ -51,8 +54,10 @@ import {
 } from "./gameWords";
 import { type IconName, Mark, PixelIcon, type Tone } from "./Mark";
 import { OwnAnswer } from "./OwnAnswer";
+import { besideNotes, PlayerNotes } from "./PlayerNotes";
 import { folderWords } from "./Question";
 import { SmallChange } from "./SmallChange";
+import { StoreGuides } from "./StoreGuides";
 import { FUN_PICTURES, Scene } from "./scenes";
 import { fits, TextBox, useTalking } from "./TextBox";
 import { type GameWork, useGameWork } from "./useGameTasks";
@@ -69,7 +74,12 @@ const LINES: Record<PathStepId, () => string> = {
   live: m.gameLiveWhy,
 };
 
-type PageProps = { game: GameView; work: readonly GameWork[] };
+/** `work` is this step's, and `all` is everything there is; null until it is read. */
+type PageProps = {
+  game: GameView;
+  work: readonly GameWork[];
+  all: readonly GameWork[] | null;
+};
 
 /**
  * One step's own page (docs/game-path.md, "A step's page"), beside the map:
@@ -116,7 +126,7 @@ export function StepPage({
         <GmPicture face={work.some(({ state }) => state === "working") ? "work" : "rest"} small />
       </header>
       {here || step === "idea" ? (
-        <Page step={step} game={game} work={work.slice(-6)} />
+        <Page step={step} game={game} work={work.slice(-6)} all={all} />
       ) : (
         <Elsewhere step={step} state={state} />
       )}
@@ -173,7 +183,7 @@ function Elsewhere({ step, state }: { step: PathStepId; state: ReturnType<typeof
   const later = state === "not-started";
   const words = {
     "not-started": m.gameLaterAfter({ step: STEP_WORDS[before]() }),
-    active: m.gameStateOpen(),
+    active: m.gameStateOpenWhy(),
     passed: m.gameStateDone(),
     skipped: m.gameStateSkipped(),
     "needs-a-look": m.gameLookAgain(),
@@ -387,9 +397,11 @@ function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
       ? m.gamePlayOther()
       : changing
         ? m.gamePlayBefore()
-        : can
-          ? undefined
-          : m.gamePlayNothing();
+        : !can
+          ? m.gamePlayNothing()
+          : step === "build" && game.journey.round > 1
+            ? m.gamePlayWhole()
+            : undefined;
   const row = (
     <Row
       name="play"
@@ -466,6 +478,15 @@ function StoryNote({ game }: { game: GameView }) {
   );
 }
 
+/** A game for several players grows on their connection, so it comes before the plan's other parts. */
+function ConnectFirst({ game }: { game: GameView }) {
+  return game.journey.answers.features?.includes("multiplayer") ? (
+    <p className="fm-game-note" data-game-connect="">
+      {m.gameConnectFirst()}
+    </p>
+  ) : null;
+}
+
 function IdeaPage({ game }: PageProps) {
   const { journey } = game;
   const busy = useGamePath((s) => s.busy);
@@ -506,6 +527,7 @@ function IdeaPage({ game }: PageProps) {
         {journey.answers.pitch && (
           <blockquote className="fm-start-quote">{journey.answers.pitch}</blockquote>
         )}
+        {waits && told && <CostNote repoId={game.repoId} first />}
       </Now>
       <GameName key={journey.name} name={journey.name} />
       <GameFiles game={game} />
@@ -664,7 +686,9 @@ function PrototypePage({ game, work }: PageProps) {
               {play.elsewhere}
             </>
           }
-        />
+        >
+          <CostNote repoId={game.repoId} first />
+        </Now>
       )}
       <StoryNote game={game} />
       <ul className="fm-game-list">
@@ -861,6 +885,7 @@ function PlanPage({ game, work }: PageProps) {
         />
       )}
       <StoryNote game={game} />
+      <ConnectFirst game={game} />
       <ul className="fm-game-list">
         <WorkRows work={work.filter((one) => (waiting ? one !== waiting : !isWorking(one)))} />
       </ul>
@@ -941,7 +966,9 @@ function BuildPage({ game, work }: PageProps) {
               {play.elsewhere}
             </>
           }
-        />
+        >
+          {round && <CostNote repoId={game.repoId} />}
+        </Now>
       )}
       <ul className="fm-game-list">
         <WorkRows
@@ -956,13 +983,19 @@ function BuildPage({ game, work }: PageProps) {
   );
 }
 
-function DemoPage({ game, work }: PageProps) {
+const AFTER_WORDS = {
+  part: { title: m.gameNextPart, sub: m.gameAfterPartSub },
+  whole: { title: m.gameAfterWhole, sub: m.gameAfterWholeSub },
+  rethink: { title: m.gameAfterRethink, sub: m.gameAfterRethinkSub },
+};
+
+function DemoPage({ game, work, all }: PageProps) {
   const { answers, round } = game.journey;
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
   const id = useId();
   const [notes, setNotes] = useState("");
-  const [after, setAfter] = useState<"part" | "whole">("part");
+  const [after, setAfter] = useState<"part" | "whole" | "rethink">("part");
   const shown = answers.demoGame === "yes" || answers.demoGame === "change";
   return (
     <>
@@ -978,32 +1011,43 @@ function DemoPage({ game, work }: PageProps) {
               pending={busy}
               data-game-next-part={after}
               onClick={() =>
-                void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))
+                after === "rethink"
+                  ? askGm(
+                      m.gameDraftRethink({
+                        name: game.journey.name,
+                        folder: folderWords(game),
+                        words: ownLines(answers.demoNotes ?? ""),
+                      }),
+                    )
+                  : void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))
               }
             >
               {after === "part"
                 ? m.gameRoundStart({ number: formatNumber(round + 1) })
-                : m.gameGoOn({ step: STEP_WORDS.polish() })}
+                : after === "rethink"
+                  ? m.gameAfterRethinkGo()
+                  : m.gameGoOn({ step: STEP_WORDS.polish() })}
             </Button>
           }
         >
-          <fieldset className="fm-game-options" data-columns="2">
+          <fieldset className="fm-game-options" data-columns={round === 1 ? 3 : 2}>
             <legend className="fm-game-hidden">{m.gameAfterTitle()}</legend>
-            {(["part", "whole"] as const).map((next) => (
-              <label key={next} className="fm-game-option">
-                <input
-                  type="radio"
-                  name="after"
-                  checked={after === next}
-                  data-game-answer={next}
-                  onChange={() => setAfter(next)}
-                />
-                <span>{next === "part" ? m.gameNextPart() : m.gameAfterWhole()}</span>
-                <span className="fm-game-small">
-                  {next === "part" ? m.gameAfterPartSub() : m.gameAfterWholeSub()}
-                </span>
-              </label>
-            ))}
+            {/* The first demo is the cheapest moment to find out that a game is not worth making. */}
+            {(["part", "whole", ...(round === 1 ? (["rethink"] as const) : [])] as const).map(
+              (next) => (
+                <label key={next} className="fm-game-option">
+                  <input
+                    type="radio"
+                    name="after"
+                    checked={after === next}
+                    data-game-answer={next}
+                    onChange={() => setAfter(next)}
+                  />
+                  <span>{AFTER_WORDS[next].title()}</span>
+                  <span className="fm-game-small">{AFTER_WORDS[next].sub()}</span>
+                </label>
+              ),
+            )}
           </fieldset>
         </Now>
       ) : (
@@ -1018,7 +1062,13 @@ function DemoPage({ game, work }: PageProps) {
               pending={busy}
               disabled={!notes.trim() || !fits(notes, GAME_PITCH_MAX) || talking}
               data-game-save-demo=""
-              onClick={() => void changeGame({ set: { demoGame: "yes", demoNotes: notes.trim() } })}
+              onClick={() =>
+                void changeGame({
+                  set: { demoGame: "yes", demoNotes: notes.trim() },
+                  // A home without the notes keeps the words as before.
+                  ...(game.players ? { players: { add: notes } } : {}),
+                })
+              }
             >
               {m.gameDemoSave()}
             </Button>
@@ -1034,8 +1084,10 @@ function DemoPage({ game, work }: PageProps) {
             onChange={setNotes}
             onAttach={(files) => void attachFiles(files)}
           />
+          {game.players && <p className="fm-game-small">{m.gameNotesHint()}</p>}
         </Now>
       )}
+      <PlayerNotes game={game} work={all} adding={shown ? "folded" : "none"} onOpen={open} />
       <ul className="fm-game-list">
         <Row
           name="copy"
@@ -1054,8 +1106,8 @@ function DemoPage({ game, work }: PageProps) {
             </Button>
           }
         />
-        <WorkRows work={work} />
-        {shown && (
+        <WorkRows work={besideNotes(work, game)} />
+        {shown && !game.players?.length && (
           <Row
             name="people"
             icon="people"
@@ -1224,6 +1276,7 @@ function ReleasePage({ game, work }: PageProps) {
         </fieldset>
         <OwnRow id="stores" game={game} />
       </Now>
+      <StoreGuides game={game} />
       <Now
         icon="list"
         name="safe"
@@ -1256,7 +1309,7 @@ function ReleasePage({ game, work }: PageProps) {
   );
 }
 
-function LivePage({ game, work }: PageProps) {
+function LivePage({ game, work, all }: PageProps) {
   const { folder, journey, ownPages, kept } = game;
   const busy = useGamePath((s) => s.busy);
   return (
@@ -1282,7 +1335,7 @@ function LivePage({ game, work }: PageProps) {
           </>
         }
       >
-        <div className="fm-game-options" data-columns="3">
+        <div className="fm-game-options" data-columns="2">
           {LIVE_ASKS.map(({ id, button, draft }) => (
             <button
               key={id}
@@ -1297,8 +1350,21 @@ function LivePage({ game, work }: PageProps) {
         </div>
         <SmallChange />
       </Now>
+      <PlayerNotes game={game} work={all} adding="open" onOpen={open}>
+        <div>
+          <Button
+            variant="secondary"
+            data-game-ask={SORT_NOTES.id}
+            onClick={() =>
+              askGm(SORT_NOTES.draft({ name: journey.name, folder: folderWords(game) }))
+            }
+          >
+            {SORT_NOTES.button()}
+          </Button>
+        </div>
+      </PlayerNotes>
       <ul className="fm-game-list">
-        <WorkRows work={work} />
+        <WorkRows work={besideNotes(work, game)} />
       </ul>
       <details className="fm-game-more">
         <summary>{m.gameFilesWhere()}</summary>

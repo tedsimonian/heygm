@@ -171,9 +171,12 @@ export function updateStep(
       ...(fromSource(status) ? {} : { secondary: releasesPage() }),
     };
   const found = status.notice === undefined ? null : nothingNewerWords(status);
+  const line = [found, found && checked, status.byHand && UPDATE_STEP_WORDS.byHand]
+    .filter(Boolean)
+    .join(" ");
   return {
     state: "current",
-    line: statusProblem ?? (found && checked ? `${found} ${checked}` : found),
+    line: statusProblem ?? (line || null),
     problem: statusProblem !== null,
     primary: { action: "check", label: UPDATE_WORDS.check, disabled: pressed.busy },
   };
@@ -259,6 +262,15 @@ function offeredStep(
       problem: checkFailed,
       ...offer,
       primary: { action: "copy", label: UPDATE_WORDS.copy },
+      secondary: check,
+    };
+  if (status.byHand)
+    return {
+      state: "available",
+      line: `${found} ${UPDATE_STEP_WORDS.byHand}`,
+      problem: checkFailed,
+      ...linked,
+      primary: { action: "release", label: UPDATE_WORDS.getNewVersion },
       secondary: check,
     };
   // A copy run from source says why it cannot move forward to what it found.

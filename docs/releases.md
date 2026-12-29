@@ -1,0 +1,115 @@
+# Releases
+
+HeyGM ships for Windows, Mac and Linux, always the three together, from one version of the code.
+Everything a release needs lives in this project's own GitHub: no other server and no paid account.
+
+## The switch
+
+Every merge into `main` makes a release page with its version and notes, but installers are off.
+`.github/workflows/release.yml` builds none until the repository variable `MAKE_INSTALLERS` is `on`.
+Only the owner decides when: the words are "Create the installers".
+The Mac build reads the same variable, so there is one switch.
+
+| | Installers off | Installers on |
+| --- | --- | --- |
+| Version, changelog and release page | Yes | Yes |
+| The page says | "No download yet", then what is new | What to download, then what is new |
+| Windows, Mac and Linux files | None | All of them, or no release |
+| Installed copies are offered the version | No | Yes |
+| The product page builds again | No | Yes |
+
+The product page's download button must skip a release that holds no files, because pages with notes alone stay in the list.
+
+## From a change to a release
+
+1. A pull request adds one change file, which says what changed in a player's words and how big it is.
+2. The pull request merges into `main`, and "Checks" passes there.
+3. The release job picks the next version from the change files and writes it into `package.json` and `CHANGELOG.md` (`scripts/release-version.ts`).
+4. With installers on, GitHub's own machines build them, each from that same commit.
+5. A draft release takes the notes and every file, and only then becomes public (`scripts/release/`).
+6. With installers on, the update files on the `update-feed` branch name the new version, so installed copies find it.
+7. The version and the changelog come back to `main`.
+8. With installers on, the product page builds again, so its download button leads to the new files.
+
+The app shows the same notes after it updates, from the same change files (`docs/release-notes.md`).
+If a step fails, nothing after it happens, and the next merge makes the next release with everything in it.
+Two merges close together may share one release.
+
+## How big is the change
+
+`"bump"` in the change file says it.
+
+| `bump` | Use it for | Example: 0.2.0 becomes |
+| --- | --- | --- |
+| `patch` | A fix, or work people do not notice | 0.2.1 |
+| `minor` | Something new | 0.3.0 |
+| `major` | Something people already have stops working | 1.0.0 |
+
+```json
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [{ "id": "my-change", "reason": "Why people do not notice this." }]
+}
+```
+
+`node scripts/release-notes.ts change --base origin/main` checks the file, and so does every pull request.
+The biggest change since the last official version decides the number.
+
+## Beta
+
+While `release-notes/pre.json` exists, every version is a beta: 0.2.0-beta.1, 0.2.0-beta.2 and so on.
+A bigger change starts a bigger version's betas from 1.
+Deleting that file in a pull request makes the next release the official 0.2.0.
+
+Code and older pages call this channel `alpha`; people read "Beta".
+
+## Large features
+
+A large feature gets its own branch, such as `feature/studio-screens`.
+
+- Each piece is a pull request into the feature branch, with its own change file.
+- A piece merges there once "All checks" is green on its exact commit.
+- After each merge into `main`, `main` is merged into the feature branch.
+- One pull request brings the finished feature to `main`, after a test on Windows with a real AI and the owner's yes.
+
+So a feature makes one release, not one for each piece.
+
+## Updates on each system
+
+| System | What the person does |
+| --- | --- |
+| Windows | Presses Update. HeyGM downloads the new version, checks it and restarts. |
+| Linux | Presses Update for the AppImage, the Ubuntu package and the Fedora package (`docs/linux-packages.md`). |
+| Mac | Downloads the new version and installs it over the old one. |
+
+### Mac
+
+macOS lets an app replace itself only when a paid Apple certificate signed it ([Electron's own page](https://github.com/electron/electron/blob/main/docs/api/auto-updater.md)).
+HeyGM has none, so `packaging/release-identity.json` says `"signed": false`.
+Such a copy still finds new versions, says that a Mac needs a new download, and opens that version's page.
+Games and settings live outside the app, in the person's own data folder.
+Expect macOS to ask for Open Anyway again after each download, because the free signature changes with every build.
+Once there is a certificate, `"signed": true` and a signing step bring the Update button back.
+
+## If main takes only pull requests
+
+The rule in `.github/rulesets/main.json` also stops the release job from writing the version to `main`.
+The release still goes out, the job shows a warning, and the next release starts from the last one's tag, so no version is used twice.
+`CHANGELOG.md` on `main` then stays behind.
+
+## Before the installers
+
+Do these in order.
+No installer is public before step 6.
+
+1. Let `release.yml` build the Mac files too: a `mac` job that calls the Mac build's workflow with the release's version and commit, and that `publish` needs.
+   Without it a release with installers stops at the missing Mac file.
+2. Build two betas for Windows and Linux without publishing them, install the first and press Update to get the second.
+   `scripts/windows-update-source.ts` and the `update` job in `.github/upstream-workflows/windows.yml` do this for Windows.
+3. On a Mac, open the installer, start HeyGM, then install a newer build over it and check that games and settings stay.
+4. Replace the original project's picture behind the Mac installer (`FORK.md`, "Not changed yet").
+5. Show the owner the version number and the notes (`node scripts/release-version.ts next`), and wait for a yes.
+6. Set the repository variable `MAKE_INSTALLERS` to `on`.
+   The next merge into `main` makes the first release with files.
+7. Download each file from the product page and open it.

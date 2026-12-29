@@ -55,6 +55,21 @@ const reads = (status: UpdateStatus | null, pressed: Partial<UpdateStepPresses> 
 describe("the update ladder", () => {
   afterEach(() => setCurrentLanguage("en"));
 
+  it("tells a Mac copy to download each new version, with a button to its page", () => {
+    const byHand = "HeyGM can’t update itself on a Mac yet.";
+    expect(step({ ...STATUS, byHand: true })).toMatchObject({
+      state: "current",
+      line: expect.stringContaining(byHand),
+      primary: { action: "check" },
+    });
+    expect(step({ ...OFFERED, install: undefined, byHand: true })).toMatchObject({
+      state: "available",
+      line: expect.stringContaining(byHand),
+      primary: { action: "release", label: "Get the new version" },
+      secondary: { action: "check" },
+    });
+  });
+
   // The ask: lines built on the desktop's short ages read in the window's language.
   it("says in the window's language when it last checked", () => {
     setCurrentLanguage("de");
@@ -115,7 +130,7 @@ describe("the update ladder", () => {
     );
     expect(
       step({ ...STATUS, channel: "alpha", notice: UPDATE_NOTICES.latest("alpha") })?.line,
-    ).toBe("Up to date on Alpha. Checked just now.");
+    ).toBe("Up to date on Beta. Checked just now.");
   });
 
   it("offers Try again and the releases page after a failed check, even with a notice left over", () => {

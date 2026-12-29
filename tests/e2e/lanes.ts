@@ -227,7 +227,6 @@ export const APPLICATION_SUITES = [
   "whats-new.spec.ts",
   "window-shot.spec.ts",
   "window-size.spec.ts",
-  "window-wash.spec.ts",
   "work-posture.spec.ts",
   "rigor-reviewed.spec.ts",
   "rigor-standard.spec.ts",

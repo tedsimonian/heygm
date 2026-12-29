@@ -166,7 +166,7 @@ describe("the first mate's computer's row, leading the update area", () => {
   it("says up to date on its channel with Check alone, and a failed check without calling it up to date", () => {
     const current: HomeUpdate = { ...CHECKED, offered: null, step: "current" };
     expect(homeUpdateView(current, FACTS)).toEqual({
-      line: "Up to date on Alpha. Checked just now.",
+      line: "Up to date on Beta. Checked just now.",
       tone: "plain",
       check: { label: "Check for updates", disabled: false, beside: false },
       primary: null,
