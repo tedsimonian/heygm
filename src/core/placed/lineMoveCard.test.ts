@@ -89,7 +89,7 @@ it("offers the next card id once the captain answered the line's move card", asy
     f.supervisor.cardActions.act(raised, "leave", "chrome");
     await tick();
     expect(() => f.supervisor.cards.addFirstmateCard({ id: first, ...card })).toThrow(
-      "the captain already answered card",
+      "the user already answered card",
     );
 
     await line.forTask("5eed5eed").claim({ pid: 120, demand: big });

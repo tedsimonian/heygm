@@ -54,7 +54,7 @@ it("ends the client's automatic fold prompt with the first mate's summary instru
       res,
       0,
       text(request.body).last.includes(SUMMARY_REQUEST)
-        ? "<summary>1. The captain's live asks: none.</summary>"
+        ? "<summary>1. The user's live asks: none.</summary>"
         : "Aye.",
     );
     finishAnthropicStream(res, "end_turn", 5);

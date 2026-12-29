@@ -36,7 +36,7 @@ export default function seed(userDataDir: string, { cards }: Input): void {
       title: "Show every card kind",
       status: "idle",
       worktreeDir,
-      outcome: "The cards are up and I am holding for the captain.",
+      outcome: "The cards are up and I am holding for the user.",
     });
     const store = new CardStore(db);
     for (const [index, card] of cards.entries())

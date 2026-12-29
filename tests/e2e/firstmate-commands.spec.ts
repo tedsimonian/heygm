@@ -70,10 +70,10 @@ for (const { runtime, prefix, launch, requests } of RUNTIMES) {
     app = await launch(mockProvider);
     const { page } = app;
 
-    const [card, record, help] = await runLines(page, "How is the crew's meter work going?", [
+    const [card, record, help] = await runLines(page, "How is the helpers' meter work going?", [
       [
         `heygm-card-axi emit --title 'Meter work' --body "$(cat <<'EOF'`,
-        '<p>The crew\'s meter holds steady; nothing waits on "you".</p>',
+        '<p>The helpers\'s meter holds steady; nothing waits on "you".</p>',
         "EOF",
         ')"',
       ].join("\n"),

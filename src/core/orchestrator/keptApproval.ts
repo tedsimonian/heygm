@@ -395,8 +395,8 @@ export class KeptApproval {
         taskId,
         "superseded",
         declared.issuer !== undefined
-          ? "its crewmate put up a new merge card"
-          : "the captain clicked merge on another card",
+          ? "its helper put up a new merge card"
+          : "the user clicked merge on another card",
       );
     }
     return undefined;
@@ -472,7 +472,7 @@ export class KeptApproval {
     if (TaskService.isClosed(record)) return false;
     const drop = endsWith(ended);
     if (drop) {
-      this.dropQueued(taskId, ended, ended.reason ?? "the merge is the captain's again", drop);
+      this.dropQueued(taskId, ended, ended.reason ?? "the merge is the user's again", drop);
       ended = this.host.tasks.get(taskId)?.delivery?.mergeAuthorization ?? ended;
     }
     const [next, ...rest] = ended.queued ?? [];
@@ -548,7 +548,7 @@ export class KeptApproval {
       undefined,
       {
         ok: false,
-        text: `The kept merge approvals of ${names} ended with the approval of ${changeName(record, ended.target.prNumber)}: ${inEnglish(why)}. Put up the merge card of each pull request that should still merge; the new card is what the captain or the app approves.`,
+        text: `The kept merge approvals of ${names} ended with the approval of ${changeName(record, ended.target.prNumber)}: ${inEnglish(why)}. Put up the merge card of each pull request that should still merge; the new card is what the user or the app approves.`,
       },
       names,
     );
@@ -576,7 +576,7 @@ export class KeptApproval {
       });
     }
     if (top?.status === "standing" && top.review?.id === review)
-      this.endAuthorization(taskId, "superseded", "its crewmate put up a new merge card");
+      this.endAuthorization(taskId, "superseded", "its helper put up a new merge card");
   }
 
   private mint(
@@ -985,10 +985,10 @@ export class KeptApproval {
         const now = standingAuthorization(this.host.tasks.get(taskId)?.delivery);
         const hold = now?.id === authorization.id ? this.guidanceHoldOf(taskId, now) : {};
         return hold.pending !== undefined
-          ? `the captain's guidance (mark ${hold.pending}) waits for its crewmate to declare its impact`
+          ? `the user's guidance (mark ${hold.pending}) waits for its helper to declare its impact`
           : hold.setAside !== undefined
             ? // i18n-exempt: served in the merge answer, stays English
-              `the captain's guidance (mark ${hold.setAside}) was set aside before its crewmate read it, and waits for the first mate's next message to put it back on its lane${hold.unfit === "bare" ? "; words of it longer than one order to a computer that runs work can carry stay set aside until the task runs on this computer" : hold.unfit === "context" ? "; words of it too long for the order that would carry them now stay set aside until that order fits, as a steer into a turn running there, a prompt with less beside them, a link that speaks a shorter spelling or this app's restart, which counts its orders from one again, can, or until the task runs on this computer" : ""}`
+              `the user's guidance (mark ${hold.setAside}) was set aside before its helper read it, and waits for the GM's next message to put it back on its lane${hold.unfit === "bare" ? "; words of it longer than one order to a computer that runs work can carry stay set aside until the task runs on this computer" : hold.unfit === "context" ? "; words of it too long for the order that would carry them now stay set aside until that order fits, as a steer into a turn running there, a prompt with less beside them, a link that speaks a shorter spelling or this app's restart, which counts its orders from one again, can, or until the task runs on this computer" : ""}`
             : undefined;
       },
       // The host's own merge queue took this version under this approval:
@@ -1040,7 +1040,7 @@ export class KeptApproval {
         if (candidateHead(now) !== dispatchHead || dispatchHead !== head) {
           return MERGE_HOLD_REFUSAL.otherVersion;
         }
-        if (unattended && this.locks.working(taskId)) return "its crewmate started working again";
+        if (unattended && this.locks.working(taskId)) return "its helper started working again";
         if (unattended && this.supersedingCard(taskId, now)) {
           return "a new merge card is up";
         }
@@ -1279,7 +1279,7 @@ export class KeptApproval {
       return { ended: true };
     }
     if (this.supersedingCard(record.id, authorization)) {
-      this.endAuthorization(record.id, "superseded", "its crewmate put up a new merge card");
+      this.endAuthorization(record.id, "superseded", "its helper put up a new merge card");
       return { ended: true };
     }
     if (outstandingGuidance(authorization) !== undefined) return { wait: "guidance" };

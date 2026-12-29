@@ -3,7 +3,7 @@
 An editor is a screen for one system of a person's game, such as its powers, its passive tree, its drops or a level.
 The person clicks, drags and types on it, and the game's own files change when they press **Save**.
 HeyGM ships no editor: each is made for one person's game, from the parts below.
-A crewmate makes an editor by putting ready parts together in one file; it writes no code for the screen, only a small test where one helps.
+A helper makes an editor by putting ready parts together in one file; it writes no code for the screen, only a small test where one helps.
 The person opens editors from the top bar or by the command `editors.open`.
 The page starts on **All editors**: a card for each, with a small drawing of its own data (`EditorPicture.tsx`), its changes that wait, or that it will not open.
 

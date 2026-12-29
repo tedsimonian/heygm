@@ -8,6 +8,7 @@ import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { dockTitle, feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * A run of the captain's own steps on one setting settles where it is
@@ -44,7 +45,7 @@ async function operations(page: Page): Promise<string[]> {
 /** The sizes in `sizes` picked one after another, each saved on its own. */
 async function pickSizes(page: Page, sizes: UiSize[]): Promise<void> {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "appearance", { item: "size" });
   for (const one of sizes) {
     await settingRow(page, "size")
       .getByRole("radio", { name: `${one}%`, exact: true })
@@ -101,7 +102,7 @@ test("a run of window sizes is one Activity line and one change, also after a re
       actor: "firstmate",
       text: size.done({ size: 90 }),
     })?.text;
-    if (!firstmate) throw new Error("Firstmate's change writes no line");
+    if (!firstmate) throw new Error("GM's change writes no line");
     await expect(feedLine(page, firstmate)).toBeVisible({ timeout: 30_000 });
     await waitForFirstmateIdle(page);
     await pickSizes(page, [100]);

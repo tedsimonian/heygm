@@ -29,7 +29,7 @@ describe("a review started with constraints and a delivery note (#564)", () => {
   it("serves both to the reviewer in its first prompt", async () => {
     const ask =
       "On any card you raise, show what src/meter.ts looks like today on the default branch before the first question.";
-    const note = "The captain wants today's file on the card.";
+    const note = "The user wants today's file on the card.";
     const repo = gitRepo();
     try {
       const builder = fakeCrewmate();

@@ -260,7 +260,7 @@ describe("the heartbeat rule", () => {
     expect(() => f.scheduler.update(HEARTBEAT_RULE_ID, {}, { enable: true })).toThrow(refusal);
     expect(() => f.scheduler.cancel(HEARTBEAT_RULE_ID)).toThrow(refusal);
     expect(refusal).toContain("the Heartbeat runbook");
-    expect(refusal).toContain("Settings, Runbooks");
+    expect(refusal).toContain("Settings, GM and helpers");
     expect(f.scheduler.rule(HEARTBEAT_RULE_ID)).toEqual(before);
   });
 

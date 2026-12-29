@@ -42,7 +42,7 @@ const SUMMARY_WORDS = ["create a detailed summary", "context summarization assis
 const CREW_LOG = Array.from(
   { length: 216 },
   (_, line) =>
-    `${line + 1}. Crewmate ${(line % 24) + 1} finished a step and started its next check, waiting on none.`,
+    `${line + 1}. Helper ${(line % 24) + 1} finished a step and started its next check, waiting on none.`,
 ).join("\n");
 
 type Seat = {
@@ -113,7 +113,7 @@ async function seat(backend: "claude" | "pi"): Promise<Seat> {
       size = next;
       afterSummary = reloaded;
       summariesBefore = summaries;
-      const question = `How is the crew at step ${steps.length + 1}?`;
+      const question = `How is the helpers at step ${steps.length + 1}?`;
       const messages =
         backend === "pi"
           ? ["morning", "noon", "evening"].map((log) => `${question} The ${log} log:\n${CREW_LOG}`)

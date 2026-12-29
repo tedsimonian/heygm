@@ -72,7 +72,7 @@ describe("guarded diagnostic lists", () => {
     });
     const handle = { session: h.browsers.session, generation: 1 };
     await h.browsers.takeControl("t1", handle);
-    page.opened.onConsole("error", "captain secret");
+    page.opened.onConsole("error", "user secret");
     page.opened.onNetwork({
       kind: "request",
       id: "captain",
@@ -80,14 +80,14 @@ describe("guarded diagnostic lists", () => {
       type: "Fetch",
       url: "https://example.com/captain",
     });
-    expect((await browser.inspect({ show: "network" })).text).toContain("captain has control");
+    expect((await browser.inspect({ show: "network" })).text).toContain("user has control");
     await h.browsers.returnControl("t1", handle);
     page.opened.onNetwork({ kind: "response", id: "captain", status: 200 });
     expect((await browser.inspect({ show: "network" })).text).toContain("0 requests; 0 kept");
     page.opened.onConsole("error", "returned secret");
     const console = (await browser.inspect({ show: "console" })).text;
     expect(console).toContain("error: 1");
-    for (const secret of ["before control", "captain secret", "returned secret"])
+    for (const secret of ["before control", "user secret", "returned secret"])
       expect(console).not.toContain(secret);
     await browser.close();
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -195,9 +195,7 @@ describe("a task's own browser", () => {
   it("refuses a website over plain http and a private address without opening a browser", async () => {
     const { browsers, pages, guards } = harness();
     const plain = await browsers.forTask("t1").navigate({ url: "http://skyfare.example/" });
-    expect(plain.text).toContain(
-      "over plain http only when it is a private site the captain allowed",
-    );
+    expect(plain.text).toContain("over plain http only when it is a private site the user allowed");
     expect(plain.text).toContain("https://skyfare.example/");
     const router = await browsers.forTask("t1").navigate({ url: "https://192.168.1.1/" });
     expect(router.text).toContain("private network");
@@ -240,7 +238,7 @@ describe("a task's own browser", () => {
     guards[0]?.onRefused(guardSaw("wiki.corp.example", "private", "10.20.30.40"));
     const refused = await browser.navigate({ url: "https://wiki.corp.example:8443/" });
     expect(refused.text).toContain(
-      "wiki.corp.example:8443 leads to 10.20.30.40, an address on a private network such as an office or VPN network, so the browser refused it at the connection. Task browsers reach public websites, the pages on this computer you open and the private sites the captain allowed. The captain can allow it for task browsers: if the task needs wiki.corp.example, ask the first mate in your report (needs_firstmate), naming wiki.corp.example.",
+      "wiki.corp.example:8443 leads to 10.20.30.40, an address on a private network such as an office or VPN network, so the browser refused it at the connection. Task browsers reach public websites, the pages on this computer you open and the private sites the user allowed. The user can allow it for task browsers: if the task needs wiki.corp.example, ask the GM in your report (needs_firstmate), naming wiki.corp.example.",
     );
     // Its lead says it once; the summary does not say it again.
     expect(refused.text).not.toContain("Blocked what the page asked for");
@@ -338,7 +336,7 @@ describe("a task's own browser", () => {
       }),
     ).toBe(false);
     expect((await browser.inspect({})).text).toContain(
-      "- skyfare.example: it asked for a passkey, which this browser does not have, so it told the site at once that none is available. Look on the page for another way, such as a password or a code; a sign-in is still the captain's to make (emit_card browser_handoff).",
+      "- skyfare.example: it asked for a passkey, which this browser does not have, so it told the site at once that none is available. Look on the page for another way, such as a password or a code; a sign-in is still the user's to make (emit_card browser_handoff).",
     );
   });
 

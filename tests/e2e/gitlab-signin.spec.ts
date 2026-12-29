@@ -26,6 +26,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { openAddProject } from "./projects";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /** The captain signs in and clones through real Settings, HTTP and git, using throwaway state. */
@@ -61,7 +62,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
       await resizeWindow(launched.app, page, { width: 1280, height: 800 });
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       if (host === "gitlab.com") {
-        await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
+        await openSettingsPlace(page, "games", { keys: true });
         const add = await openAddProject(page);
         await pressKey(add.getByRole("button", { name: "GitLab repo", exact: true }), "Enter");
         await pressKey(
@@ -69,7 +70,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
           "Enter",
         );
       } else {
-        await page.getByRole("tab", { name: "Integrations", exact: true }).click();
+        await openSettingsPlace(page, "links");
         await pressKey(
           page.getByRole("button", { name: `Sign in to ${GITLAB.name}`, exact: true }),
           "Enter",
@@ -128,7 +129,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
         if (host === "gitlab.com")
           await heroShot(launched.app, page, { region: section, name: "gitlab-sign-in" });
       }
-      await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
+      await openSettingsPlace(page, "games", { keys: true });
       // Projects holds no sign-in row or chip: they are only in Integrations.
       const projects = page.locator('[data-settings-section="projects"]');
       await expect(projects).toBeVisible();
@@ -185,7 +186,7 @@ test("browser sign-in to gitlab.com names the setting GitLab refused and then sh
     const { page } = launched;
     await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     const add = await openAddProject(page);
     await pressKey(add.getByRole("button", { name: "GitLab repo", exact: true }), "Enter");
     await pressKey(

@@ -152,7 +152,7 @@ export function unknownComputersRefusal(
   const ids = new Set(known.map((computer) => computer.id));
   const unknown = on.filter((id) => !ids.has(id));
   if (unknown.length === 0) return undefined;
-  return `Required action ${actionId}: terminal.on names ${unknown.map((id) => `"${id}"`).join(", ")}, which is no computer of this first mate's. Name one or more of: ${known.map((computer) => `${computer.id} (${computer.name})`).join(", ")}.`; // i18n-exempt: a refusal served to the model stays English
+  return `Required action ${actionId}: terminal.on names ${unknown.map((id) => `"${id}"`).join(", ")}, which is no computer of this GM's. Name one or more of: ${known.map((computer) => `${computer.id} (${computer.name})`).join(", ")}.`; // i18n-exempt: a refusal served to the model stays English
 }
 
 /** The host op the step's Run in Terminal button carries (`TerminalStepPress` as JSON). */

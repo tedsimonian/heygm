@@ -163,7 +163,7 @@ describe("work that names several messages carries all their pictures", () => {
       after.data,
       error.data,
     ]);
-    expect(brief?.text).toContain("the captain attached 3 pictures");
+    expect(brief?.text).toContain("the user attached 3 pictures");
     const named = [...(brief?.text ?? "").matchAll(/^- .+: (\/.+)$/gm)].map(
       (line) => line[1] ?? "",
     );

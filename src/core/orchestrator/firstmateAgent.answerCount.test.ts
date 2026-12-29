@@ -96,7 +96,7 @@ describe("one answer for every message it answers", () => {
     await toolsOf(f.specs).get("steer_crewmate")?.execute("s1", {
       task_id: "strip",
       message:
-        "The captain asked why the hover highlight is a thin band. Answer him in your card's thread.",
+        "The user asked why the hover highlight is a thin band. Answer him in your card's thread.",
     });
     await finish(f, "I passed your question on.");
     const [request] = new InboxStore(f.db).pendingResponses("strip");
@@ -114,7 +114,7 @@ describe("one answer for every message it answers", () => {
     f.agent.pokeInbox();
     await drained(f.session, 2);
     expect(f.session.prompts[1]).toContain("do not write it again");
-    await finish(f, "The crewmate answered on its card.");
+    await finish(f, "The helper answered on its card.");
     await tick();
 
     const [ask] = f.tasks.capture.listAsks();
@@ -150,7 +150,7 @@ describe("one answer for every message it answers", () => {
     await toolsOf(f.specs).get("steer_crewmate")?.execute("s1", {
       task_id: "strip",
       message:
-        "The captain asked why the hover highlight is a thin band. Answer him in your card's thread.",
+        "The user asked why the hover highlight is a thin band. Answer him in your card's thread.",
     });
     await finish(f, "I passed your question on.");
     const [request] = new InboxStore(f.db).pendingResponses("strip");
@@ -168,9 +168,9 @@ describe("one answer for every message it answers", () => {
     expect(line.effect).toBe("reply-only");
     f.agent.pokeInbox();
     await drained(f.session, 2);
-    expect(f.session.prompts[1]).toContain("Answer the captain on the original card");
+    expect(f.session.prompts[1]).toContain("Answer the user on the original card");
     expect(f.session.prompts[1]).not.toContain("do not write it again");
-    await finish(f, "The crewmate answered.");
+    await finish(f, "The helper answered.");
     await tick();
 
     expect(f.tasks.capture.listAsks()[0]?.answerCardId ?? null).not.toBe("card-strip-merge");

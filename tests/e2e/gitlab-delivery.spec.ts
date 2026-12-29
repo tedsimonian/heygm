@@ -209,7 +209,7 @@ for (const host of HOSTS) {
       const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (row) => row.title === title,
       );
-      if (!task) throw new Error("The crewmate's task is missing");
+      if (!task) throw new Error("The helper's task is missing");
       // The branch the app named, which the task's record keeps.
       const branch = task.repo?.branch ?? "";
       expect(branch).not.toBe("");
@@ -571,8 +571,7 @@ for (const host of ["gitlab.com"] as const) {
               {
                 headSha,
                 verdict: refusal.crewVerdict,
-                evidence:
-                  "The scripted crew judged the arranged pipeline before the captain's click.",
+                evidence: "The scripted crew judged the arranged pipeline before the user's click.",
                 at: Date.now(),
               },
             ],
@@ -585,7 +584,7 @@ for (const host of ["gitlab.com"] as const) {
         author: "crewmate",
         priority: 30,
         title: READY_CARD_TITLE,
-        meta: "crewmate 1",
+        meta: "helper 1",
         body: "<p>The notes sync on time; the pipeline passed.</p>",
         status: "ready",
         createdAt: Date.now(),

@@ -94,13 +94,13 @@ export async function tryCode(
   let size = 0;
   /** More than a frame takes. */
   const tooMuch = {
-    // i18n-exempt: what is wrong with a test, for the crewmate that mends it
+    // i18n-exempt: what is wrong with a test, for the helper that mends it
     problem: `${run} reaches too much of the game; import only the file with the rule`,
   };
   try {
     for (const path of seen) {
       const text = await read(path);
-      // i18n-exempt: what is wrong with a test, for the crewmate that mends it
+      // i18n-exempt: what is wrong with a test, for the helper that mends it
       if (text === null) return { problem: `${path} is not there` };
       size += Buffer.byteLength(text);
       if (size > FRAME_TEMPLATE_MAX_BYTES) return tooMuch;
@@ -110,7 +110,7 @@ export async function tryCode(
         const to = await resolved(path, name, names, read);
         if (!to)
           return {
-            // i18n-exempt: what is wrong with a test, for the crewmate that mends it
+            // i18n-exempt: what is wrong with a test, for the helper that mends it
             problem: `${path} imports ${name}: a test reaches only the game's own files, so keep the rule in a file without it`,
           };
         links[name] = to;

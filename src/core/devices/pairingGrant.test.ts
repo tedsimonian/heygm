@@ -87,7 +87,7 @@ const JOINS: {
     parts: { control: true, work: true },
   },
   {
-    name: "a desktop with a first mate of its own, which only controls",
+    name: "a desktop with a GM of its own, which only controls",
     body: { kind: "mac", user: BUILDER, window: true, controls: true },
     from: "192.168.1.32",
     parts: { control: true, work: false },

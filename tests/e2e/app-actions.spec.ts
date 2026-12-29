@@ -20,6 +20,7 @@ import {
   relayedSetting,
 } from "./scenarios/relayedSetting";
 import { boxLoginItems, settingRow } from "./settings";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { showCard, shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -70,7 +71,7 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(notifications).toHaveAttribute("aria-checked", "true");
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "look");
     await expect(
       settingRow(page, "crew-labels").getByRole("radio", { name: "Task key", exact: true }),
     ).toBeChecked();
@@ -78,7 +79,7 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
       path: test.info().outputPath("after-settings.png"),
       animations: "disabled",
     });
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     await expect(
       settingRow(page, "projects-folder").locator("[data-projects-folder-path]"),
     ).toContainText("catalog-projects");
@@ -169,7 +170,7 @@ test("Intelligence requests persist and show the same account and routing contro
       await promptInput(page).press("Enter");
     };
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     await expect(page.locator(`[data-account-row="${accountId}"]`)).toContainText(firstLabel);
     await page.screenshot({ path: test.info().outputPath("intelligence-before.png") });
     await page.keyboard.press("Escape");
@@ -229,7 +230,7 @@ test("Intelligence requests persist and show the same account and routing contro
     await expect(feedLine(page, ACTIONS["refresh-usage"].done({}))).toBeVisible();
     await waitForFirstmateIdle(page);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     await expect(page.locator(`[data-account-row="${accountId}"]`)).toContainText(nextLabel);
     await expect(settingRow(page, "dynamic-routing")).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath("intelligence-after.png") });
@@ -302,10 +303,7 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
     ).toBe(true);
     await page.screenshot({ path: test.info().outputPath("decision-key-hand-over.png") });
     await page.getByRole("button", { name: "Open Settings", exact: true }).click();
-    await expect(page.getByRole("tab", { name: "Intelligence", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(page, "accounts")).toHaveAttribute("aria-selected", "true");
     await page.screenshot({ path: test.info().outputPath("decision-key-settings.png") });
     await test.info().attach("piece3-records", {
       body: JSON.stringify(after, null, 2),

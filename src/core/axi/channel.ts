@@ -543,7 +543,7 @@ export class AxiChannel {
     }
     if (request.headers[KEY_HEADER] !== undefined) {
       request.resume();
-      answer(failed(`${HEYGM_COMMAND} is for you, never for the crew.`, "REFUSED"));
+      answer(failed(`${HEYGM_COMMAND} is for you, never for the helpers.`, "REFUSED"));
       return;
     }
     const body = await this.readBody(request);

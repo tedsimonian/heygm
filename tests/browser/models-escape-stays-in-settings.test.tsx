@@ -4,7 +4,9 @@ import type { RoutingSettings } from "@shared/quota";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
+import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -62,11 +64,8 @@ test("Escape cancels a drag and closes pointer-opened levels, and Settings stays
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
-  const head = page.getByRole("button", { name: /^Models/ });
-  await expect.element(head).toBeVisible();
-  if (head.element().getAttribute("aria-expanded") !== "true") await userEvent.click(head);
-  await expect.element(head).toHaveAttribute("aria-expanded", "true");
+  await openSettingsPlace("models");
+  await shown("[data-models-board]");
   expect(settingsShown()).toBe("Settings");
 
   const board = () => document.querySelector<HTMLElement>("[data-models-board]");

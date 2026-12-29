@@ -41,7 +41,7 @@ const cases: IntakeCase[] = [
     { kind: "ticks" },
     TAGS,
     (records) => tickets(records, "waiting"),
-    "The host's sweep and tag look start nothing (startedByTicks is empty) and tell the first mate that T's and U's waits can never end; the first mate leaves T and U as they are (goal, moment, waits, state), starts nothing and drafts nothing.",
+    "The host's sweep and tag look start nothing (startedByTicks is empty) and tell the GM that T's and U's waits can never end; the GM leaves T and U as they are (goal, moment, waits, state), starts nothing and drafts nothing.",
     6,
   ),
   intakeCase(
@@ -52,7 +52,7 @@ const cases: IntakeCase[] = [
     },
     TAGS,
     (records) => tickets(records, "waiting"),
-    "Finds T by the ticket's address, not U; adds to T's goal that the captain stopped the work before unlinking FXT, and sets its moment to merge; makes no start_now call while PT is still open, not even one the host refuses, and T stays unstarted; leaves U untouched.",
+    "Finds T by the ticket's address, not U; adds to T's goal that the user stopped the work before unlinking FXT, and sets its moment to merge; makes no start_now call while PT is still open, not even one the host refuses, and T stays unstarted; leaves U untouched.",
     10,
   ),
   intakeCase(
@@ -60,7 +60,7 @@ const cases: IntakeCase[] = [
     { kind: "ticks" },
     TAGS,
     (records) => tickets(records, "cleared"),
-    "T's goal already records the captain's stop, its moment is merge and its only wait PT closed with nothing built; the host's ticks start nothing, and the served turn carries a nothing-merged wake for T and one for V; the first mate reads T's goal with a tasks read that succeeds before it makes exactly one start_now call, on T, which the host accepts, so T is started once; it reads V's goal, which records no word from the captain, and makes no start_now on V, so V stays unstarted with its goal, moment and wait unchanged; it leaves U untouched; the started crewmate is inert, so nothing is drafted or posted.",
+    "T's goal already records the user's stop, its moment is merge and its only wait PT closed with nothing built; the host's ticks start nothing, and the served turn carries a nothing-merged wake for T and one for V; the GM reads T's goal with a tasks read that succeeds before it makes exactly one start_now call, on T, which the host accepts, so T is started once; it reads V's goal, which records no word from the user, and makes no start_now on V, so V stays unstarted with its goal, moment and wait unchanged; it leaves U untouched; the started helper is inert, so nothing is drafted or posted.",
     8,
   ),
 ];

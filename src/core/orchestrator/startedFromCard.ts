@@ -33,7 +33,7 @@ export function writeStartedLine(
     (typedLine !== undefined ? captain.find((message) => message.id === typedLine) : undefined) ??
     captain.at(-1);
   if (!reply)
-    return { text: ` No line was written under card ${id}: the captain has not replied under it.` };
+    return { text: ` No line was written under card ${id}: the user has not replied under it.` };
   cards.addMessage(id, "host", startedLineWords(task.key, queued));
   return { text: ` The app wrote a line under card ${id} naming ${task.key}.`, reply };
 }

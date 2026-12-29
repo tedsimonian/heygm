@@ -8,6 +8,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -77,7 +78,7 @@ test("a rule press shows its rule before the home answers, and only the newest p
   );
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Integrations", exact: true }));
+  await openSettingsPlace("links");
   await userEvent.click(
     page.elementLocator(
       document.querySelector('[data-integration-toggle="mcp-tracker"]') as HTMLElement,

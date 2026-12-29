@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@、アクション %3$@。設定 → 連携のルールに従います。</string>
+      <string>%2$@、アクション %3$@。設定 → ゲームとツールのルールに従います。</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -2744,7 +2744,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>このファイルからパネルが%1$ld件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。</string>
+      <string>このファイルからパネルが%1$ld件加わり、オフの状態で届きます。設定の見た目と音でそれぞれオンにできます。</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2758,7 +2758,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>このファイルからランブックが%1$ld件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。</string>
+      <string>このファイルからランブックが%1$ld件加わり、オフの状態で届きます。設定のGM とヘルパーでそれぞれオンにできます。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3374,7 +3374,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>このコンピューターで、この読み取りだけを最大 %1$ld 回まで繰り返します。設定 → シークレットで止められます。</string>
+      <string>このコンピューターで、この読み取りだけを最大 %1$ld 回まで繰り返します。設定 → プライバシーとデータで止められます。</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

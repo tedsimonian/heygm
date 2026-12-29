@@ -109,7 +109,7 @@ export class KnowledgeWrites {
       refuse(
         actor.kind === "firstmate"
           ? `Change a standing direction with ${seatTool("app_change")} direction.`
-          : "Directions are the first mate's to keep: report the captain's words or choice with needs_firstmate.",
+          : "Directions are the GM's to keep: report the user's words or choice with needs_firstmate.",
       );
     if (input.action === "retire" || input.action === "retire_many") assertRetirer(actor);
     else if (input.action !== "use") assertRecorder(actor);
@@ -141,10 +141,10 @@ export class KnowledgeWrites {
     const scope = writeScope(actor, input.scope);
     const lane = input.lane ?? laneOf(actor);
     if (actor.kind === "firstmate" && lane !== "personal")
-      refuse("An import or reconciliation is a crewmate's write.");
+      refuse("An import or reconciliation is a helper's write.");
     if (actor.kind === "firstmate" && input.sources?.some((source) => source.kind === "article")) {
       refuse(
-        "An article import is a crewmate's write. Ask a crewmate to save it, and do not extract the article yourself.",
+        "An article import is a helper's write. Ask a helper to save it, and do not extract the article yourself.",
       );
     }
     if (lane === "personal" && input.sources?.some((source) => source.kind === "article"))
@@ -419,12 +419,12 @@ export class KnowledgeWrites {
     const approval = this.handle.deps.approvals?.of(ref);
     if (!approval) {
       refuse(
-        `${ref} has no card the captain resolved with a choice, so there is no approval to stand on. Retire one entry at a time, or ask them first.`,
+        `${ref} has no card the user resolved with a choice, so there is no approval to stand on. Retire one entry at a time, or ask them first.`,
       );
     }
     if (approval.action === undefined) {
       refuse(
-        `The captain dismissed ${approval.key}'s card without choosing; a dismissal approves nothing.`,
+        `The user dismissed ${approval.key}'s card without choosing; a dismissal approves nothing.`,
       );
     }
     const named = new Set(approval.body.match(ID_IN_TEXT) ?? []);

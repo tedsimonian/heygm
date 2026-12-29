@@ -48,7 +48,7 @@ export const projectProposal: Scenario =
                 })),
                 work: MOCK_BATCH_PROPOSED_WORK,
               },
-              evidence: "the captain asked to add these projects together",
+              evidence: "the user asked to add these projects together",
             },
           },
         ],
@@ -69,7 +69,7 @@ export const projectProposal: Scenario =
             args: {
               action: "project-setup",
               value: { kind: "init", name, work: MOCK_NEW_PROJECT_WORK },
-              evidence: "the captain asked to build a habit tracker web app in a new project",
+              evidence: "the user asked to build a habit tracker web app in a new project",
             },
           },
         ],
@@ -86,7 +86,7 @@ export const projectProposal: Scenario =
             args: {
               action: "project-setup",
               value: { kind: "adopt", path, work: MOCK_PROPOSED_WORK },
-              evidence: "the crewmate reported the runner fixes need this project",
+              evidence: "the helper reported the runner fixes need this project",
             },
           },
         ],

@@ -47,6 +47,8 @@
   "wordProviderText": "提供 AI 的公司，例如 Anthropic、OpenAI 或 Google。",
   "wordPullRequestForms": "Pull request|pull request|提取要求",
   "wordPullRequestText": "一項已完成、等著加入遊戲的變更。你可以先看看。",
+  "wordRandomForms": "隨機哥",
+  "wordRandomText": "負責不屬於其他任何類型的零散工作的助手。",
   "wordReasoningForms": "推理",
   "wordReasoningText": "AI 回答前思考多久。想得越多，越能應付難題，花費也越高。",
   "wordReleaseForms": "發行哥",

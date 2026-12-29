@@ -324,7 +324,7 @@ describe("the knowledge browser's reads", () => {
       aliases: ["proof"],
       explanation: "Evidence, explained.",
       standing: null,
-      author: "the first mate",
+      author: "the GM",
       findingsTotal: 1,
     });
     expect(concept.entry.connections.map((link) => [link.kind, link.id])).toEqual(

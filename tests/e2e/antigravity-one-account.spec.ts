@@ -10,6 +10,7 @@ import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
 import { showEveryAi } from "./connectList";
 import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -151,7 +152,7 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
     await expectClaudeConnected(page, CLAUDE);
     await resizeWindow(app, page, { width: 1280, height: 1000 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);

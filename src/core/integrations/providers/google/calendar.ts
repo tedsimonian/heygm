@@ -84,7 +84,7 @@ export const CALENDAR_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Read calendar availability",
     effect: "reads",
     description:
-      "Suggest free times between from and to (RFC 3339 instants with offsets) when everyone in people is free: email addresses, up to 50, the captain's own when omitted. Each free time lasts at least minutes (30 when omitted). No events change and no invitation is sent. The answer lists up to five free times, each with its start and end.",
+      "Suggest free times between from and to (RFC 3339 instants with offsets) when everyone in people is free: email addresses, up to 50, the user's own when omitted. Each free time lasts at least minutes (30 when omitted). No events change and no invitation is sent. The answer lists up to five free times, each with its start and end.",
     input: z
       .strictObject({
         people: z.array(z.email()).min(1).max(50).optional(),

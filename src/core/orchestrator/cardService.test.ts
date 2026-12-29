@@ -1106,7 +1106,7 @@ describe("CardService", () => {
       wait: { for: "close-out", writer: { kind: "crewmate", taskId: "t1" } },
     };
     expect(cards.place(asked)).toEqual(beforeCloseOut);
-    expect(cards.cardRead(asked)?.place).toContain(`the crewmate on ${key} reports`);
+    expect(cards.cardRead(asked)?.place).toContain(`the helper on ${key} reports`);
 
     cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
     expect(cards.place(note)).toEqual({ place: "waiting", wait: { for: "merge" } });
@@ -1118,7 +1118,7 @@ describe("CardService", () => {
 
     cards.setMinimized(asked, true);
     expect(cards.place(asked)).toEqual({ place: "aside" });
-    expect(cards.cardRead(asked)?.place).toContain("put aside by the captain");
+    expect(cards.cardRead(asked)?.place).toContain("put aside by the user");
   });
 
   // INF-15559's plan, part 2: "put aside on a waiting card saves it to
@@ -1570,7 +1570,7 @@ describe("CardService", () => {
     const other = cards.emitCrewmateCard("t2", { ...decision, id: "other-q" }, "m");
     const fm = cards.addFirstmateCard({
       id: "fm-q",
-      title: "First mate note",
+      title: "GM note",
       body: "<p>Heads up.</p>",
       actions: [],
     });

@@ -39,6 +39,7 @@ import { NextKeysHint } from "./NextKeysHint";
 import {
   escapeToMaximizedCard,
   followNotTypingKeys,
+  followTypedWords,
   leaveMessageField,
   typingTarget,
 } from "./notTypingKeys";
@@ -79,6 +80,7 @@ export function App() {
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
+  useEffect(() => followTypedWords(), []);
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
   const setView = useShellStore((s) => s.setView);
@@ -258,9 +260,10 @@ export function App() {
 
   // Landing on another screen moves focus to the back control, or to the
   // screen's own word in the bar, so keyboard users are not stranded in the
-  // previous screen's tree.
+  // previous screen's tree. A window drawn again in another language keeps
+  // the focus its language picker took back (LanguageRoot.tsx).
   useEffect(() => {
-    if (view !== "home") {
+    if (view !== "home" && !document.activeElement?.closest("[data-setting]")) {
       const word = document.querySelector<HTMLElement>("[data-topbar] [aria-current=page]");
       (backButtonRef.current ?? word)?.focus();
     }

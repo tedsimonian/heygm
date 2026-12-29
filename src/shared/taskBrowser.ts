@@ -738,7 +738,7 @@ export const SAVED_SIGN_IN_FAILED_LABEL = "Use my sign-in (did not work last tim
  * its next request card that the saved sign-in did not sign the page in.
  */
 export const SAVED_SIGN_IN_FAILED_WORDS =
-  "If the site still asks for a sign-in, the kept one has ended: ask the captain again on a card with browser_handoff carrying saved_failed true and browser_sign_in true, so the next card leads with the captain signing in.";
+  "If the site still asks for a sign-in, the kept one has ended: ask the user again on a card with browser_handoff carrying saved_failed true and browser_sign_in true, so the next card leads with the user signing in.";
 /** The request card's open-browser action, beside a saved sign-in. */
 export const SIGN_IN_MYSELF_LABEL = "Sign in myself";
 /** The id the host gives the saved sign-in action it adds to a request card. */

@@ -47,6 +47,8 @@
   "wordProviderText": "Anthropic、OpenAI、Google など、AI を提供する会社です。",
   "wordPullRequestForms": "プルリクエスト",
   "wordPullRequestText": "ゲームに加わるのを待っている、できあがった変更です。先に見ることができます。",
+  "wordRandomForms": "なんでもくん",
+  "wordRandomText": "ほかのどの種類にも入らない作業をするヘルパーです。",
   "wordReasoningForms": "推論",
   "wordReasoningText": "AI が答える前にどれだけ考えるかです。多いほど難しい作業に強く、費用も増えます。",
   "wordReleaseForms": "リリースくん",

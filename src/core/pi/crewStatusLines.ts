@@ -46,7 +46,7 @@ function facts(entry: CrewStatusEntry): string[] {
       review?.startsWith("review passed") && !review.includes(" only") ? undefined : review,
     ],
     // i18n-exempt: matches a served English line
-    ["thread", thread?.endsWith("last from captain") ? thread.replace("thread: ", "") : undefined],
+    ["thread", thread?.endsWith("last from user") ? thread.replace("thread: ", "") : undefined],
   ];
   return named.flatMap(([name, words]) =>
     words ? [`${name}: ${cut(words, FACT_CHARACTERS)}`] : [],

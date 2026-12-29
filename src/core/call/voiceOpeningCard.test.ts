@@ -28,11 +28,11 @@ import { VoiceStandIn } from "./voiceStandIn";
  */
 
 const OPENING =
-  "The card the captain had in front as the call began; nothing has been shown on this call yet, and any other card needs looking up";
+  "The card the user had in front as the call began; nothing has been shown on this call yet, and any other card needs looking up";
 const OPENING_NOTE = `[${OPENING}. Do not reply to this note.]`;
 const CHANGED_NOTE =
-  "[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.]";
-const CARD_NOW = "The card in front of the captain right now (it replaces any earlier one):";
+  "[The card in front of the user changed; this replaces any earlier one. Do not reply to this note.]";
+const CARD_NOW = "The card in front of the user right now (it replaces any earlier one):";
 
 /** The card notes a call's replay gave the voices, as `cardNoteOf` writes them. */
 const DARK_MODE_CARD =

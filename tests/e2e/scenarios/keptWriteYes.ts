@@ -42,7 +42,7 @@ export const SEND_ON_CLICK = {
   // e2e-typed-words: the captain's own words that start the first mate's filing
   ask: "post the drafted reply on the cold start issue once I say so",
   title: "Post the reply on the cold start issue once allowed",
-  goal: `Post the drafted reply on https://github.com/octo/meterlab/issues/${STUB_OPEN_ISSUE} once the captain allows it.`,
+  goal: `Post the drafted reply on https://github.com/octo/meterlab/issues/${STUB_OPEN_ISSUE} once the user allows it.`,
 } as const;
 /** A send task that names a direction saved on the first mate's own judgment, never heard. */
 export const SEND_ON_UNHEARD = {
@@ -172,7 +172,7 @@ export const keptWriteFirstmate: Scenario =
                 text,
                 from: card,
               },
-              evidence: "The captain chose Yes, and make it standing on the reply's card.",
+              evidence: "The user chose Yes, and make it standing on the reply's card.",
             },
           },
         ],

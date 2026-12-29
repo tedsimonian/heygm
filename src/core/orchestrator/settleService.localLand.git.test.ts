@@ -77,7 +77,7 @@ type Lab = Awaited<ReturnType<typeof twoCommitsAhead>>;
 describe("a local land's receipt", () => {
   it.each([
     {
-      who: "the captain's merge card press",
+      who: "the user's merge card press",
       autonomy: false,
       clicked: true,
       land: (lab: Lab) => lab.h.supervisor.settling.settle.reportCardSettle(lab.taskId, "land"),
@@ -97,14 +97,14 @@ describe("a local land's receipt", () => {
         ),
     },
     {
-      who: "the first mate's settle",
+      who: "the GM's settle",
       autonomy: true,
       clicked: false,
       land: (lab: Lab): Promise<SettleOutcome> =>
         lab.h.supervisor.settling.settle.settleTaskDetailed(lab.taskId, "land"),
     },
   ])(
-    "counts every commit $who landed as the captain's, and names him only for his own press",
+    "counts every commit $who landed as the user's, and names him only for his own press",
     async ({ autonomy, clicked, land }) => {
       const lab = await twoCommitsAhead(autonomy);
 

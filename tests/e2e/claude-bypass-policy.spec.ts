@@ -8,6 +8,7 @@ import type { LaunchedApp } from "./launch";
 import { sdkBundledClaudeClient } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards } from "./stack";
 import { pressWindowKey } from "./windowKeys";
 
@@ -68,6 +69,7 @@ test("a Claude GM under a policy without permission bypass or auto mode answers 
 
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
+    await openSettingsPlace(page, "general", { item: "claude-policy-crew" });
     const crew = settingRow(page, "claude-policy-crew");
     await expect(crew.locator("[data-claude-policy-value]")).toHaveAttribute(
       "data-claude-policy-value",
@@ -95,6 +97,7 @@ test("a Claude GM under a policy without permission bypass answers with no note,
 
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
+    await openSettingsPlace(page, "general", { item: "claude-policy-crew" });
     const section = settingsSection(page, "general").locator("[data-claude-policy-section]");
     await expect(section).toBeVisible();
     await expect(section).toContainText(m.settingsClaudePolicyHeading());

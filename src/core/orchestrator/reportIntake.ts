@@ -198,7 +198,7 @@ export class ReportIntake {
       title: reader ? readerDataLine(title, at) : title,
       blocks: Boolean(input.blocksMe),
     });
-    return `Filed follow-up ${record.key} "${title}", discovered from your task${input.blocksMe ? " and blocking it: your task cannot land until this one closes" : " and not holding it up"}. The first mate hears about it with your report and decides when it runs; keep going on your own task.`;
+    return `Filed follow-up ${record.key} "${title}", discovered from your task${input.blocksMe ? " and blocking it: your task cannot land until this one closes" : " and not holding it up"}. The GM hears about it with your report and decides when it runs; keep going on your own task.`;
   }
 
   verifyValidationEvidence(taskId: string): void {
@@ -492,7 +492,7 @@ export class ReportIntake {
       if (repeated.length)
         // i18n-exempt: refusal served only to the reviewer crewmate
         throw new Error(
-          `Live validation refused: nothing was recorded. ${repeated.length === 1 ? `Finding ${repeated[0]} already went` : `Findings ${repeated.join(", ")} already went`} to the builder as auto-fix at this version (${assigned.head.slice(0, 7)}, evidence revision ${assigned.revision}), and the captain has not answered or replied under your card since. A finding the builder already has from this version stays out of a new record until the builder answers it; once its answer disputes it, says it cannot make it or leaves it unmade, record it as ask-user for the captain, or drop it if the answer settles it. Findings with new ids still go to the builder as fixes. Record the review again.`,
+          `Live validation refused: nothing was recorded. ${repeated.length === 1 ? `Finding ${repeated[0]} already went` : `Findings ${repeated.join(", ")} already went`} to the builder as auto-fix at this version (${assigned.head.slice(0, 7)}, evidence revision ${assigned.revision}), and the user has not answered or replied under your card since. A finding the builder already has from this version stays out of a new record until the builder answers it; once its answer disputes it, says it cannot make it or leaves it unmade, record it as ask-user for the user, or drop it if the answer settles it. Findings with new ids still go to the builder as fixes. Record the review again.`,
         );
     }
     const current = this.options.tasks.get(owner.id);
@@ -524,7 +524,7 @@ export class ReportIntake {
         ? `scenario revision ${scenarioRevision} (evidence revision ${revision})${retired}`
         : `evidence revision ${revision}`;
     if (!reports)
-      return `Validation ${input.kind} recorded at ${recordedAt}.${approvedFrom || " This records facts, not a finished-work report or permission."} Continue the task; report when the first mate must act.`;
+      return `Validation ${input.kind} recorded at ${recordedAt}.${approvedFrom || " This records facts, not a finished-work report or permission."} Continue the task; report when the GM must act.`;
     // INF-11899 part F: a run no read could judge past inconclusive says so
     // at once, with what passes, instead of waiting on a reader.
     const held = input.kind === "run" ? proofReadHold(recorded) : undefined;
@@ -596,19 +596,19 @@ export class ReportIntake {
       if (retired.length > 0)
         // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
         receipt.push(
-          `Your work is finished, so the app retired the ${retired.length === 1 ? "page" : `${retired.length} pages`} still waiting on the captain's card, never opened: ${retired.map((ask) => ask.url).join(", ")}.`,
+          `Your work is finished, so the app retired the ${retired.length === 1 ? "page" : `${retired.length} pages`} still waiting on the user's card, never opened: ${retired.map((ask) => ask.url).join(", ")}.`,
         );
     }
     if (responseReceipts.length)
       receipt.push(
         ...responseReceipts.map(
           (response) =>
-            `Saved response ${response.responseId}; first mate notification ${response.handledAt !== null ? "already handled (delivery handling, not correctness)" : response.deliveredAt !== null ? "delivered to its session; handling still pending" : "queued immediately (not yet confirmed delivered or handled)"}. Later reports do not replace it.`,
+            `Saved response ${response.responseId}; GM notification ${response.handledAt !== null ? "already handled (delivery handling, not correctness)" : response.deliveredAt !== null ? "delivered to its session; handling still pending" : "queued immediately (not yet confirmed delivered or handled)"}. Later reports do not replace it.`,
         ),
       );
     if (declaration?.wait) {
       receipt.push(
-        "Your task now waits on the captain: nothing nudges you, and you hear when they act or you are steered.",
+        "Your task now waits on the user: nothing nudges you, and you hear when they act or you are steered.",
       );
       const named = declared?.wait?.cardId?.trim();
       if (named && !declaration.wait.cardId)
@@ -628,7 +628,7 @@ export class ReportIntake {
         })
       ) {
         receipt.push(
-          "No card of yours is up, so the first mate is woken to ask them unless one is up when this turn ends.",
+          "No card of yours is up, so the GM is woken to ask them unless one is up when this turn ends.",
         );
       }
     }
@@ -637,7 +637,7 @@ export class ReportIntake {
     const review = this.ownReviewNamed(task, declared);
     if (review)
       receipt.push(
-        `waits_on named ${review}, your task's own review, so no wait was recorded on it: a question its reviewer asks the captain is your task's wait on the captain, so declare waiting_on_captain naming that card.`,
+        `waits_on named ${review}, your task's own review, so no wait was recorded on it: a question its reviewer asks the user is your task's wait on the user, so declare waiting_on_captain naming that card.`,
       );
     if (declaration?.checkBack) {
       const running =
@@ -648,16 +648,16 @@ export class ReportIntake {
     if (declaration?.needsFirstmate) {
       receipt.push(
         this.host.cards.threadAwaitingAuthor(task.id)
-          ? "The first mate is woken for it when this turn ends only if the captain's reply under your card has your answer by then: answer it in that thread or revise the card."
+          ? "The GM is woken for it when this turn ends only if the user's reply under your card has your answer by then: answer it in that thread or revise the card."
           : task.relayWoken?.request === declaration.needsFirstmate
-            ? "The first mate was already woken for this request in this turn."
+            ? "The GM was already woken for this request in this turn."
             : this.host.relayWakesNow(task)
-              ? "The first mate is woken for it now, while your turn goes on."
-              : "The first mate is woken for it when this turn ends.",
+              ? "The GM is woken for it now, while your turn goes on."
+              : "The GM is woken for it when this turn ends.",
       );
     } else if (declaration?.finished && this.host.cards.answerNoteForTask(task.id)) {
       receipt.push(
-        "Your saved answer still waits for the captain's Done on its note or record. This report does not close it, and the first mate reads a finish once, not after every reply; putting it away is not an acknowledgement.",
+        "Your saved answer still waits for the user's Done on its note or record. This report does not close it, and the GM reads a finish once, not after every reply; putting it away is not an acknowledgement.",
       );
     } else if (
       declaration?.finished &&
@@ -675,17 +675,17 @@ export class ReportIntake {
       const decision = open.some((card) => cardWord(card) === "decision");
       // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
       receipt.push(
-        `${reviewers ? "A card about your task is still open, so finished does not close your task while it is up." : decision ? "A card of yours is still open, so finished does not close your task while it is up." : "A card of yours is still open, so finished does not close your task while it is up; the first mate reads a finish once, not after every reply."} ${ORDINARY_NOTE_READ_ACK} When the captain reads your note, the first mate is woken to close your task and no new turn starts for you. A decision waits for its choice; Done receipts a marked answer note or its record.`,
+        `${reviewers ? "A card about your task is still open, so finished does not close your task while it is up." : decision ? "A card of yours is still open, so finished does not close your task while it is up." : "A card of yours is still open, so finished does not close your task while it is up; the GM reads a finish once, not after every reply."} ${ORDINARY_NOTE_READ_ACK} When the user reads your note, the GM is woken to close your task and no new turn starts for you. A decision waits for its choice; Done receipts a marked answer note or its record.`,
       );
     } else if (declaration?.finished) {
-      receipt.push("The first mate hears it when this turn ends and closes your task.");
+      receipt.push("The GM hears it when this turn ends and closes your task.");
     } else if (!declaration?.wait && this.options.tasks.get(task.id)?.shape?.internal_step) {
       receipt.push(
-        "Your internal step's report is handed to the first mate when this turn ends, unless a card, pending reply, or continuing work holds its turn.",
+        "Your internal step's report is handed to the GM when this turn ends, unless a card, pending reply, or continuing work holds its turn.",
       );
     } else if (!declaration?.wait) {
       receipt.push(
-        "It goes on your task's record when this turn ends; whether the first mate is woken for it depends on your task's state. If the first mate must act on it, report again with needs_firstmate.",
+        "It goes on your task's record when this turn ends; whether the GM is woken for it depends on your task's state. If the GM must act on it, report again with needs_firstmate.",
       );
     }
     // A fold can drop the list from the crewmate's conversation (INF-9143), so
@@ -736,8 +736,8 @@ export class ReportIntake {
       const answer = this.options.cardStore.answerTo(card.id, request.card.messageId);
       throw new Error(
         answer
-          ? `request ${request.id} asks about the captain's message ${request.card.messageId}, which message ${answer.id} from ${lineWriterWords(answer)} already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in ${appTool("report")}'s responses.`
-          : `request ${request.id} asks about the captain's message ${request.card.messageId}; name it in answers_message.`,
+          ? `request ${request.id} asks about the user's message ${request.card.messageId}, which message ${answer.id} from ${lineWriterWords(answer)} already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in ${appTool("report")}'s responses.`
+          : `request ${request.id} asks about the user's message ${request.card.messageId}; name it in answers_message.`,
       );
     }
   }
@@ -772,14 +772,14 @@ export class ReportIntake {
       return { id: reference.id, lifecycle, messageId: reference.messageId };
     const facts = !card
       ? `There is no card ${reference.id}.`
-      : `Card ${reference.id}'s current lifecycle is ${card.lifecycleId}, ${messages.length ? `with captain messages ${messages.join(", ")}` : "with no captain message"}.`;
+      : `Card ${reference.id}'s current lifecycle is ${card.lifecycleId}, ${messages.length ? `with user messages ${messages.join(", ")}` : "with no user message"}.`;
     const way = !field
       ? "Read the current card before resubmitting."
       : card && messages.length
         ? `Name one of those messages in ${field}, or leave ${field} out.`
         : `Leave ${field} out.`;
     throw new Error(
-      `The response reference does not name a captain message in that card's current lifecycle. Nothing changed. ${facts} ${way}`,
+      `The response reference does not name a user message in that card's current lifecycle. Nothing changed. ${facts} ${way}`,
     );
   }
 
@@ -810,9 +810,7 @@ export class ReportIntake {
       return cut.delivered;
     };
     if (declared?.needsFirstmate !== undefined && !ask) {
-      throw new Error(
-        "Report refused: needs_firstmate needs a reason - what the first mate must do.",
-      );
+      throw new Error("Report refused: needs_firstmate needs a reason - what the GM must do.");
     }
     const captainWords = this.relayedWords(task, declared?.captainWordsFrom);
     const workWait = declared?.workWait
@@ -868,7 +866,7 @@ export class ReportIntake {
     const reason = wait.reason.replace(/\s+/g, " ").trim();
     if (!reason) {
       throw new Error(
-        "Report refused: waiting_on_captain needs a reason - what the captain still has to read or decide.",
+        "Report refused: waiting_on_captain needs a reason - what the user still has to read or decide.",
       );
     }
     const named = wait.cardId?.trim();
@@ -895,7 +893,7 @@ export class ReportIntake {
     const until = declared.stop.until.replace(/\s+/g, " ").trim();
     if (!why || !until)
       throw new Error(
-        "Report refused: stop needs why (the instruction, check or captain's words that say to pause) and until (what starts it again).",
+        "Report refused: stop needs why (the instruction, check or user's words that say to pause) and until (what starts it again).",
       );
     if (declared.finished || declared.wait || declared.checkBack)
       throw new Error(
@@ -1080,10 +1078,10 @@ export class ReportIntake {
     const waiter = builder ? `the change you read, ${builder.key || builder.id},` : "your task";
     // i18n-exempt: the report tool's receipt, served only to the crewmate
     const closes = stop
-      ? "nothing asks about the stop, and when it closes the first mate hears it"
+      ? "nothing asks about the stop, and when it closes the GM hears it"
       : "nothing nudges you, and when it closes you are steered";
     // i18n-exempt: the report tool's receipt, served only to the crewmate
-    return `${linked.length > 0 ? "Recorded" : "Already recorded"}: ${waiter} waits on ${names.join(", ")}. While that work is underway ${closes}; work nobody has started goes to the first mate.`;
+    return `${linked.length > 0 ? "Recorded" : "Already recorded"}: ${waiter} waits on ${names.join(", ")}. While that work is underway ${closes}; work nobody has started goes to the GM.`;
   }
 
   /**
@@ -1186,7 +1184,7 @@ export function wholeAsksReceipt(
   ].flatMap(([field, words]) => (words ? [`${field} (${words.length} characters)`] : []));
   if (!fields.length) return undefined;
   // i18n-exempt: served to the crewmate's model, which reads English.
-  return `Delivered cut to its first ${DELIVERED_ASK_LIMIT} characters, with a mark naming its counts: ${fields.join(", ")}. This report keeps the whole words; you and the first mate read them with ${appTool("tasks")} key ${taskKey} field reports.`;
+  return `Delivered cut to its first ${DELIVERED_ASK_LIMIT} characters, with a mark naming its counts: ${fields.join(", ")}. This report keeps the whole words; you and the GM read them with ${appTool("tasks")} key ${taskKey} field reports.`;
 }
 
 /**
@@ -1270,5 +1268,5 @@ function approvedFromYes(
       : allowance.startsWith("d:")
         ? `direction ${allowance}`
         : `kept yes on ${allowance}`;
-  return ` The check ${scenarioId} is approved from the captain's ${yes}; run it now with no card, while that yes stands.`;
+  return ` The check ${scenarioId} is approved from the user's ${yes}; run it now with no card, while that yes stands.`;
 }

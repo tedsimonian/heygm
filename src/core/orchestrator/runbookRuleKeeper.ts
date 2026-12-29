@@ -13,7 +13,7 @@ import { computeNextFire, specKey } from "./scheduleTimes";
  */
 export function broughtRuleRefusal(runbook: string): string {
   // i18n-exempt: served to the first mate's schedule tools; Settings offers no edit or delete for this rule
-  return `This automation comes with the ${runbook} runbook, so it cannot be edited or deleted. Pause it, or turn the runbook off in Settings, Runbooks.`;
+  return `This automation comes with the ${runbook} runbook, so it cannot be edited or deleted. Pause it, or turn the runbook off in Settings, GM and helpers.`;
 }
 
 /**

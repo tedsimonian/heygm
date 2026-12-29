@@ -7,7 +7,7 @@ import { AUTOMATIC_COMPUTER, placementDirectedHoldWait } from "../../src/shared/
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { movableClockEntry, startQuarterHour } from "./appClock";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, selectDevice } from "./deviceFixtures";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -134,7 +134,7 @@ test("a task the directions keep off the only computer for now waits, quoting th
   }
 
   await openDevices(page);
-  const row = page.locator('[data-device-row="this-mac"]');
+  const row = await selectDevice(page, "this-mac");
   await expect(row.locator('[data-device-directed="not-now"]')).toHaveText(
     m.settingsDevicesDirectedNotNow({ direction: QUOTED }),
   );

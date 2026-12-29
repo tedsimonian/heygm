@@ -3,9 +3,12 @@ import { hostname } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { COMMAND_IDS, catalogKeys } from "../../src/shared/keyboard";
+import { SETTINGS_INNERS, SETTINGS_PAGE_IDS } from "../../src/shared/settingsLayout";
+import { openDevicesPage } from "./deviceFixtures";
 import { drawnFrameIn } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { runFromSearch } from "./windowKeys";
 
@@ -44,16 +47,34 @@ function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
     ...macKeys.flatMap((id) => [`[data-keyboard-command="${id}"]`, `[data-command="${id}"]`]),
     // Shown where this computer has no Codex or Claude Code yet.
     "[data-install-client]",
+    // A hint's keys are drawn as one cap that says Key: ⌘K is two caps where Ctrl+Shift+K is three.
+    "kbd > :not(:first-child)",
+    "kbd > :first-child > :not([data-even-key])",
   ].join()} { display: none !important; }`;
   document.head.append(own);
   const said: [Text, string][] = [];
+  const evenKeys = [...document.querySelectorAll("kbd > :first-child")].map((cap) => {
+    const key = document.createElement("span");
+    key.setAttribute("data-even-key", "");
+    key.textContent = "Key";
+    cap.append(key);
+    return key;
+  });
   const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (words.nextNode()) {
     const node = words.currentNode as Text;
-    const key = node.parentElement?.closest("kbd") ? node.data.replace(/.+/, "Key") : node.data;
+    const parent = node.parentElement;
+    if (parent?.closest("[data-even-key]")) continue;
+    const key = parent?.closest("kbd > *")
+      ? ""
+      : parent?.closest("kbd")
+        ? node.data.replace(/.+/, "Key")
+        : node.data;
     const even = key
       .replace(/[⌃⌥⇧⌘]+[^\s,.]?|\b(?:(?:Ctrl|Alt|Shift)\+)+[^\s,.]+/g, "Key")
       .replace(/\S*heygm-e2e-\S+/g, "a folder")
+      // Each copy of HeyGM has an install ID of its own.
+      .replace(/\b[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "an install ID")
       .replace(/\d+ commands with no key/, "Commands with no key")
       // Who may read whose files is each system's own rule (`anotherUserHere`).
       .replace(/(Like every user here, it can read|Windows keeps your user folder).*$/, "")
@@ -119,8 +140,20 @@ function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
   );
   for (const loop of loops) loop.play();
   for (const [node, data] of said) node.data = data;
+  for (const key of evenKeys) key.remove();
   own.remove();
   return { looks, elements, moving: moving.toSorted() };
+}
+
+/** Waits for the page's next frame, so what draws itself frame by frame is read as it stands now. */
+function nextFrame(): Promise<void> {
+  return new Promise((done, fail) => {
+    const late = setTimeout(() => fail(new Error("the page drew no frame in 15 s")), 15_000);
+    requestAnimationFrame(() => {
+      clearTimeout(late);
+      done();
+    });
+  });
 }
 
 /** The words a screen draws in a font that is the computer's own, with that font's name. */
@@ -156,7 +189,7 @@ async function computerFonts(page: Page): Promise<string[]> {
 
 for (const theme of ["dark", "light"] as const) {
   test(`the window is drawn the same on every system, ${theme}`, async () => {
-    test.setTimeout(240_000);
+    test.setTimeout(600_000);
     const { app, page, close } = await launchApp({
       withMockProvider: true,
       lists: "new-profile",
@@ -175,11 +208,13 @@ for (const theme of ["dark", "light"] as const) {
         .poll(
           async () => {
             const before = record;
+            // A test's window is never shown, and Windows gives such a window one frame a second.
+            await page.evaluate(nextFrame);
             record = JSON.stringify(await page.evaluate(drawn, even));
             agreed = record === before ? agreed + 1 : 0;
             return agreed;
           },
-          { message: `${name} comes to rest`, intervals: [300], timeout: 20_000 },
+          { message: `${name} comes to rest`, intervals: [300], timeout: 60_000 },
         )
         .toBeGreaterThanOrEqual(3);
       foreign.push(...(await computerFonts(page)).map((line) => `${name}: ${line}`));
@@ -222,22 +257,25 @@ for (const theme of ["dark", "light"] as const) {
       await read("Find");
       await page.keyboard.press("Escape");
       await topBar("Settings").click();
-      // Some tabs arrive once the app knows this computer, so ask again after each.
-      const seen = new Set<string>();
-      for (;;) {
-        const names = await page.getByRole("tab").allTextContents();
-        const name = names.find((one) => !seen.has(one));
-        if (!name) break;
-        seen.add(name);
-        const tab = page.getByRole("tab", { name, exact: true });
-        await tab.click();
-        await expect(tab).toHaveAttribute("aria-selected", "true");
-        // The ways to reach this computer arrive only once the app has asked the system.
-        if (name === "Devices")
-          await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
-        // This tab is a page of its own in a frame, which shows once it has drawn.
-        if (name === "Observe") await expect(drawnFrameIn(page)).toBeVisible();
-        await read(`Settings ${name}`);
+      for (const id of SETTINGS_PAGE_IDS) {
+        await settingsTab(page, id).click();
+        // Its rows, More options among them, arrive once the app knows this computer.
+        if (id === "devices")
+          await expect(page.locator("[data-settings-more-toggle]")).toBeVisible();
+        await openSettingsPlace(page, id);
+        await expect(settingsTab(page, id)).toHaveAttribute("aria-selected", "true");
+        await read(`Settings ${id}`);
+      }
+      await settingsTab(page, "devices").click();
+      await openDevicesPage(page, "network");
+      // The ways to reach this computer arrive only once the app has asked the system.
+      await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
+      await read("Settings devices network");
+      for (const [id, inner] of Object.entries(SETTINGS_INNERS)) {
+        await openSettingsPlace(page, id);
+        // This one is a page of its own in a frame, which shows once it has drawn.
+        if (id === "observe") await expect(drawnFrameIn(page)).toBeVisible();
+        await read(`Settings ${inner.page} ${id}`);
       }
       // Every key picture and sign, those of the other systems' keys too, in each typeface.
       await page.evaluate(() => {

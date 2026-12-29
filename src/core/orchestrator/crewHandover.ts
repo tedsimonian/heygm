@@ -138,7 +138,7 @@ export class CrewHandover {
     const kept = await keptHandoverFiles(crewmateHandoverDir(this.core.options.paths, from.id));
     if (kept.length === 0)
       throw new Error(
-        `${from.key || from.id} has no reported files to hand on: its crewmate passes them in report files.`,
+        `${from.key || from.id} has no reported files to hand on: its helper passes them in report files.`,
       );
     return { from, kept };
   }

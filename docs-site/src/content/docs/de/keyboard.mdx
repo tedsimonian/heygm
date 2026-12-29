@@ -24,17 +24,16 @@ Wähle **Eine Einstellung finden**, um nur Einstellungen aufzulisten.
 
 ## Vorlagen {#presets}
 
-HeyGM bringt Tastensätze mit, die Vorlagen heißen: Vim, Emacs, VS Code, Tmux, Legacy.
-Eine neue Installation beginnt mit Vim.
+HeyGM bringt Tastensätze mit, die Vorlagen heißen: Standard, VS Code, Vim, Emacs, Tmux.
+Eine neue Installation beginnt mit Standard.
 Mit jeder Vorlage öffnet sich HeyGM mit dem Cursor im Nachrichtenfeld, sodass deine ersten Tasten deine Nachricht schreiben.
-Legacy wird nur angeboten, wenn du HeyGM schon verwendet hast, bevor es Vorlagen gab.
-Wähl eine Vorlage in den **Einstellungen** unter **Tastatur**.
+Wähl eine Vorlage in den **Einstellungen** unter **Tastatur und Stimme**.
 
 ## Eine Taste ändern {#change-a-key}
 
-In den **Einstellungen** unter **Tastatur** hat jeder Befehl **Aufnehmen** und ein Menü ⋯ mit **Entfernen** und **Zurücksetzen**.
+In den **Einstellungen** unter **Tastatur und Stimme** → **Tastenkürzel** hat jeder Befehl **Taste ändern** und ein Menü ⋯ mit **Entfernen** und **Zurücksetzen**.
 Befehle ohne Taste bleiben unter der Liste verborgen, bis du sie einblendest.
-Drück **Aufnehmen**, dann die gewünschten Tasten und dann Enter, um sie zu speichern.
+Drück **Taste ändern**, dann die gewünschten Tasten und dann Enter, um sie zu speichern.
 Wenn ein anderer Befehl diese Tasten schon verwendet, sagt HeyGM dir, welcher, bevor sich etwas ändert.
 
 Nach deinem ersten Einbuchstaben-Kurzbefehl zeigt das Nachrichtenfeld **Weiterschreiben** und die Taste zur Rückkehr ins Feld an, wenn Buchstaben Kurzbefehle auslösen. Auf einer maximierten Karte steht der Hinweis stattdessen im Antwortfeld. Der Hinweis erscheint nur, solange das Feld einen Entwurf enthält. Unter Einstellungen → Tastatur kannst du **Tastenhinweis anzeigen, wenn das Eingabefeld nicht im Fokus ist** ausschalten.
@@ -55,6 +54,322 @@ Ein Strich bedeutet, dass der Befehl noch keine Taste hat: Führ ihn über die B
 Zwei Tasten mit einem Leerzeichen dazwischen werden nacheinander gedrückt.
 
 <Tabs syncKey="keyboard-preset">
+<TabItem label="Standard">
+
+**überall im Fenster**
+
+| Befehl | Mac | Linux und Windows |
+| --- | --- | --- |
+| Befehle suchen | <kbd>⌘K</kbd> | <kbd>Ctrl+K</kbd> |
+| Zur Hauptnachricht gehen | <kbd>⌘L</kbd> | <kbd>Ctrl+L</kbd> |
+| Zur Antwort der Karte gehen | <kbd>⇧⌘L</kbd> | <kbd>Ctrl+Shift+L</kbd> |
+| Zum Inhalt der Karte gehen | — | — |
+| Zu den Tasten der Karte gehen | — | — |
+| Die empfohlene Wahl drücken | <kbd>⌘1</kbd> | <kbd>Ctrl+1</kbd> |
+| Die zweite Wahl drücken | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
+| Die dritte Wahl drücken | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
+| Die vierte Wahl drücken | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
+| Modell für die Prüfung dieser Karte wählen | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| Zum nächsten Teil des Fensters gehen | <kbd>F6</kbd> | <kbd>F6</kbd> |
+| Zum vorherigen Teil des Fensters gehen | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
+| Zum Teil des Fensters links gehen | — | — |
+| Zum Teil des Fensters darunter gehen | — | — |
+| Zum Teil des Fensters darüber gehen | — | — |
+| Zum Teil des Fensters rechts gehen | — | — |
+| Nach links | — | — |
+| Nach unten | — | — |
+| Nach oben | — | — |
+| Nach rechts | — | — |
+| Zum Anfang | — | — |
+| Zum Ende | — | — |
+| Eine Seite nach oben | — | — |
+| Eine Seite nach unten | — | — |
+| Schließen oder zurück | — | — |
+| Helfer durchblättern | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
+| Vorherige Arbeitscomputer | — | — |
+| Nächste Arbeitscomputer | — | — |
+| Auf ein Projekt konzentrieren | <kbd>⇧⌘P</kbd> | <kbd>Ctrl+Shift+P</kbd> |
+| Alle Projekte anzeigen | — | — |
+| GM wechseln | <kbd>⌘I</kbd> | <kbd>Ctrl+I</kbd> |
+| Vorherige Karte anzeigen | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
+| Nächste Karte anzeigen | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
+| Nächste neue Karte anzeigen | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Zwischen Kartenstapel und Kartenliste wechseln | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
+| Die Ansicht links zeigen | <kbd>⌥⌘←</kbd> | — |
+| Die Ansicht rechts zeigen | <kbd>⌥⌘→</kbd> | — |
+| Karte beiseitelegen | <kbd>⇧⌘M</kbd> | <kbd>Ctrl+Shift+M</kbd> |
+| Alle Karten beiseitelegen oder zurückholen | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| &#8222;Fertig&#8220; oder &#8222;Verstanden&#8220; der Notiz drücken | — | — |
+| Karte ohne eine der Optionen beenden | — | — |
+| Karte maximieren oder wiederherstellen | — | — |
+| Karte als Link teilen | <kbd>⇧⌘S</kbd> | <kbd>Ctrl+Shift+S</kbd> |
+| Zeigen, was über den Link kam | — | — |
+| In dieser Karte suchen | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
+| Nächsten Treffer suchen | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
+| Vorherigen Treffer suchen | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
+| In dieser Karte oder nach einer Aufgabe suchen | — | — |
+| Cursor in der Karte bewegen | — | — |
+| Wörter in der Karte auswählen | — | — |
+| Zum nächsten überarbeiteten Bereich gehen | — | — |
+| Zur nächsten Frage gehen | <kbd>⌘J</kbd> | <kbd>Ctrl+J</kbd> |
+| Zur vorherigen Frage gehen | <kbd>⇧⌘J</kbd> | <kbd>Ctrl+Shift+J</kbd> |
+| Zur nächsten unbeantworteten Frage gehen | — | — |
+| Auf einen Teil der Karte zeigen | <kbd>⇧⌘A</kbd> | <kbd>Ctrl+Shift+A</kbd> |
+| Sichern, was geöffnet ist | <kbd>⌘S</kbd> | <kbd>Ctrl+S</kbd> |
+| Verlauf der Karte ein- oder ausblenden | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
+| Zu den neuen Nachrichten im Verlauf gehen | — | — |
+| Ton der Karte abspielen oder anhalten | — | — |
+| Erweiterte Infos | — | — |
+| Info anzeigen | — | — |
+| Zeitleiste anzeigen | — | — |
+| Karten anzeigen | — | — |
+| Dateien anzeigen | — | — |
+| Aktivität anzeigen | — | — |
+| Helfer anzeigen | — | — |
+| Browser übernehmen oder zurückgeben | — | — |
+| Zur Adresse des Browsers | <kbd>⌥⌘L</kbd> | <kbd>Ctrl+Alt+L</kbd> |
+| Zur Browserseite wechseln | — | — |
+| Zurück zur Karte | — | — |
+| Aufgabe auf einen anderen Computer verschieben | — | — |
+| Modell der Aufgabe wechseln | — | — |
+| Aufgabe als erledigt schließen | — | — |
+| Tags der Aufgabe bearbeiten | — | — |
+| Browser anzeigen | — | — |
+| Nächster Tab | — | — |
+| Vorheriger Tab | — | — |
+| Geschichte öffnen | — | — |
+| HeyGM-Wörter | — | — |
+| Editoren öffnen | — | — |
+| Alle Arbeiten | — | — |
+| Aufgabe suchen | <kbd>⇧⌘F</kbd> | <kbd>Ctrl+Shift+F</kbd> |
+| Aufgabenboard öffnen | <kbd>⌘B</kbd> | <kbd>Ctrl+B</kbd> |
+| Auf dem Aufgabenboard suchen | — | — |
+| Backlog anzeigen | — | — |
+| Fertige Aufgaben anzeigen | — | — |
+| Deine Anfragen zeigen | — | — |
+| Aufgegebene Aufgaben anzeigen | — | — |
+| Alle Teile einklappen | — | — |
+| Alle Teile ausklappen | — | — |
+| Aufgaben nach Tag filtern | — | — |
+| Aufgaben gruppieren | — | — |
+| Aufgaben nach Tag zeigen | — | — |
+| Ausgewählte Aufgabe verschieben | — | — |
+| Wissen öffnen | — | — |
+| Einstellungen öffnen | <kbd>⌘,</kbd> | <kbd>Ctrl+,</kbd> |
+| Ein Spiel machen | — | — |
+| Tastatureinstellungen öffnen | — | — |
+| Panels anordnen | — | — |
+| Verfügbares Update anzeigen | — | — |
+| Später aktualisieren | — | — |
+| Nach Updates suchen | — | — |
+| Computer des GM aktualisieren | — | — |
+| Neuigkeiten anzeigen | — | — |
+| Feedback senden | — | — |
+| Unterhaltung öffnen | — | — |
+| Deinen GM anrufen oder den Anruf beenden | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
+| Dich in einem Anruf stummschalten oder wieder hörbar machen | — | — |
+| Deine letzte Nachricht zurücknehmen | — | — |
+| Leitfäden öffnen | — | — |
+| Deinen Leitfäden-Ordner öffnen | — | — |
+| Community öffnen | — | — |
+| Nutzung öffnen | — | — |
+| Automatisierung öffnen | — | — |
+| Integrationen öffnen | — | — |
+| Alle Automatisierungen pausieren | — | — |
+| Ambient-Musik abspielen oder stoppen | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
+| Ambient-Musik auswählen | — | — |
+| Persönliche Angaben zeigen oder verbergen | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Helfer-Animation nach Computer gruppieren | — | — |
+| Helfer-Animation nach Projekt gruppieren | — | — |
+| Helfer-Animation nicht gruppieren | — | — |
+| Einheit der Nutzung wechseln | — | — |
+| Wrapped öffnen | — | — |
+| Kontingent erneut prüfen | — | — |
+| Kontingent-Leser festlegen | — | — |
+| Ausgabenbudget festlegen | — | — |
+| Nach neuen Modellen suchen | — | — |
+| Alles größer machen | <kbd>⌘+</kbd>, <kbd>⌘=</kbd>, <kbd>⌃+</kbd>, <kbd>⌃=</kbd> | <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+=</kbd> |
+| Alles kleiner machen | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
+| Zur üblichen Größe zurückkehren | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
+| Zu einer Karte wechseln | — | — |
+| Einstellung finden | — | — |
+
+**in der Hauptnachricht und in der Antwort einer Karte**
+
+| Befehl | Mac | Linux und Windows |
+| --- | --- | --- |
+| Bis zum Zeilenanfang löschen | <kbd>⌃U</kbd> | — |
+| Bis zum Zeilenende löschen | <kbd>⌃K</kbd> | — |
+| Wort vor dem Cursor löschen | <kbd>⌃W</kbd> | — |
+| Zuletzt Gelöschtes wiederherstellen | <kbd>⌃Y</kbd> | — |
+| Karte nach unten scrollen | <kbd>PageDown</kbd> | <kbd>PageDown</kbd> |
+| Karte nach oben scrollen | <kbd>PageUp</kbd> | <kbd>PageUp</kbd> |
+
+**in der Hauptnachricht**
+
+| Befehl | Mac | Linux und Windows |
+| --- | --- | --- |
+| Zuletzt gesendete Nachricht zurückholen | <kbd>↑</kbd>, <kbd>⌃P</kbd> | <kbd>↑</kbd> |
+
+</TabItem>
+<TabItem label="VS Code">
+
+**überall im Fenster**
+
+| Befehl | Mac | Linux und Windows |
+| --- | --- | --- |
+| Befehle suchen | <kbd>⇧⌘P</kbd>, <kbd>F1</kbd> | <kbd>Ctrl+Shift+P</kbd>, <kbd>F1</kbd> |
+| Zur Hauptnachricht gehen | <kbd>⌃⌘I</kbd>, <kbd>⌘L</kbd> | <kbd>Ctrl+L</kbd> |
+| Zur Antwort der Karte gehen | <kbd>⇧⌘L</kbd> | <kbd>Ctrl+Shift+L</kbd> |
+| Zum Inhalt der Karte gehen | — | — |
+| Zu den Tasten der Karte gehen | — | — |
+| Die empfohlene Wahl drücken | <kbd>⌘1</kbd> | <kbd>Ctrl+1</kbd> |
+| Die zweite Wahl drücken | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
+| Die dritte Wahl drücken | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
+| Die vierte Wahl drücken | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
+| Modell für die Prüfung dieser Karte wählen | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| Zum nächsten Teil des Fensters gehen | <kbd>F6</kbd> | <kbd>F6</kbd> |
+| Zum vorherigen Teil des Fensters gehen | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
+| Zum Teil des Fensters links gehen | <kbd>⌘K ⌘←</kbd> | <kbd>Ctrl+K Ctrl+←</kbd> |
+| Zum Teil des Fensters darunter gehen | <kbd>⌘K ⌘↓</kbd> | <kbd>Ctrl+K Ctrl+↓</kbd> |
+| Zum Teil des Fensters darüber gehen | <kbd>⌘K ⌘↑</kbd> | <kbd>Ctrl+K Ctrl+↑</kbd> |
+| Zum Teil des Fensters rechts gehen | <kbd>⌘K ⌘→</kbd> | <kbd>Ctrl+K Ctrl+→</kbd> |
+| Nach links | — | — |
+| Nach unten | — | — |
+| Nach oben | — | — |
+| Nach rechts | — | — |
+| Zum Anfang | — | — |
+| Zum Ende | — | — |
+| Eine Seite nach oben | — | — |
+| Eine Seite nach unten | — | — |
+| Schließen oder zurück | — | — |
+| Helfer durchblättern | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
+| Vorherige Arbeitscomputer | — | — |
+| Nächste Arbeitscomputer | — | — |
+| Auf ein Projekt konzentrieren | <kbd>⌃R</kbd> | — |
+| Alle Projekte anzeigen | — | — |
+| GM wechseln | <kbd>⌘I</kbd> | <kbd>Ctrl+I</kbd> |
+| Vorherige Karte anzeigen | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
+| Nächste Karte anzeigen | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
+| Nächste neue Karte anzeigen | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Zwischen Kartenstapel und Kartenliste wechseln | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
+| Die Ansicht links zeigen | <kbd>⌥⌘←</kbd> | — |
+| Die Ansicht rechts zeigen | <kbd>⌥⌘→</kbd> | — |
+| Karte beiseitelegen | <kbd>⌘K W</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+K W</kbd>, <kbd>Ctrl+Shift+M</kbd> |
+| Alle Karten beiseitelegen oder zurückholen | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| &#8222;Fertig&#8220; oder &#8222;Verstanden&#8220; der Notiz drücken | — | — |
+| Karte ohne eine der Optionen beenden | — | — |
+| Karte maximieren oder wiederherstellen | <kbd>⌘K Z</kbd> | <kbd>Ctrl+K Z</kbd> |
+| Karte als Link teilen | <kbd>⇧⌘S</kbd> | <kbd>Ctrl+Shift+S</kbd> |
+| Zeigen, was über den Link kam | — | — |
+| In dieser Karte suchen | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
+| Nächsten Treffer suchen | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
+| Vorherigen Treffer suchen | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
+| In dieser Karte oder nach einer Aufgabe suchen | — | — |
+| Cursor in der Karte bewegen | — | — |
+| Wörter in der Karte auswählen | — | — |
+| Zum nächsten überarbeiteten Bereich gehen | <kbd>F7</kbd> | <kbd>F7</kbd> |
+| Zur nächsten Frage gehen | <kbd>F8</kbd>, <kbd>⌘J</kbd> | <kbd>F8</kbd>, <kbd>Ctrl+J</kbd> |
+| Zur vorherigen Frage gehen | <kbd>⇧F8</kbd>, <kbd>⇧⌘J</kbd> | <kbd>Shift+F8</kbd>, <kbd>Ctrl+Shift+J</kbd> |
+| Zur nächsten unbeantworteten Frage gehen | — | — |
+| Auf einen Teil der Karte zeigen | <kbd>⇧⌘A</kbd> | <kbd>Ctrl+Shift+A</kbd> |
+| Sichern, was geöffnet ist | <kbd>⌘S</kbd> | <kbd>Ctrl+S</kbd> |
+| Verlauf der Karte ein- oder ausblenden | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
+| Zu den neuen Nachrichten im Verlauf gehen | — | — |
+| Ton der Karte abspielen oder anhalten | — | — |
+| Erweiterte Infos | — | — |
+| Info anzeigen | — | — |
+| Zeitleiste anzeigen | — | — |
+| Karten anzeigen | — | — |
+| Dateien anzeigen | — | — |
+| Aktivität anzeigen | — | — |
+| Helfer anzeigen | <kbd>⌃&#96;</kbd> | — |
+| Browser übernehmen oder zurückgeben | — | — |
+| Zur Adresse des Browsers | <kbd>⌥⌘L</kbd> | <kbd>Ctrl+Alt+L</kbd> |
+| Zur Browserseite wechseln | — | — |
+| Zurück zur Karte | — | — |
+| Aufgabe auf einen anderen Computer verschieben | — | — |
+| Modell der Aufgabe wechseln | — | — |
+| Aufgabe als erledigt schließen | — | — |
+| Tags der Aufgabe bearbeiten | — | — |
+| Browser anzeigen | — | — |
+| Nächster Tab | <kbd>⌃⇥</kbd> | — |
+| Vorheriger Tab | <kbd>⌃⇧⇥</kbd> | — |
+| Geschichte öffnen | — | — |
+| HeyGM-Wörter | — | — |
+| Editoren öffnen | — | — |
+| Alle Arbeiten | — | — |
+| Aufgabe suchen | <kbd>⌘P</kbd>, <kbd>⇧⌘F</kbd> | <kbd>Ctrl+P</kbd>, <kbd>Ctrl+Shift+F</kbd> |
+| Aufgabenboard öffnen | <kbd>⌘B</kbd> | <kbd>Ctrl+B</kbd> |
+| Auf dem Aufgabenboard suchen | — | — |
+| Backlog anzeigen | — | — |
+| Fertige Aufgaben anzeigen | — | — |
+| Deine Anfragen zeigen | — | — |
+| Aufgegebene Aufgaben anzeigen | — | — |
+| Alle Teile einklappen | — | — |
+| Alle Teile ausklappen | — | — |
+| Aufgaben nach Tag filtern | — | — |
+| Aufgaben gruppieren | — | — |
+| Aufgaben nach Tag zeigen | — | — |
+| Ausgewählte Aufgabe verschieben | — | — |
+| Wissen öffnen | — | — |
+| Einstellungen öffnen | <kbd>⌘,</kbd> | <kbd>Ctrl+,</kbd> |
+| Ein Spiel machen | — | — |
+| Tastatureinstellungen öffnen | <kbd>⌘K ⌘S</kbd> | <kbd>Ctrl+K Ctrl+S</kbd> |
+| Panels anordnen | — | — |
+| Verfügbares Update anzeigen | — | — |
+| Später aktualisieren | — | — |
+| Nach Updates suchen | — | — |
+| Computer des GM aktualisieren | — | — |
+| Neuigkeiten anzeigen | — | — |
+| Feedback senden | — | — |
+| Unterhaltung öffnen | — | — |
+| Deinen GM anrufen oder den Anruf beenden | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
+| Dich in einem Anruf stummschalten oder wieder hörbar machen | — | — |
+| Deine letzte Nachricht zurücknehmen | — | — |
+| Leitfäden öffnen | — | — |
+| Deinen Leitfäden-Ordner öffnen | — | — |
+| Community öffnen | — | — |
+| Nutzung öffnen | — | — |
+| Automatisierung öffnen | — | — |
+| Integrationen öffnen | — | — |
+| Alle Automatisierungen pausieren | — | — |
+| Ambient-Musik abspielen oder stoppen | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
+| Ambient-Musik auswählen | — | — |
+| Persönliche Angaben zeigen oder verbergen | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Helfer-Animation nach Computer gruppieren | — | — |
+| Helfer-Animation nach Projekt gruppieren | — | — |
+| Helfer-Animation nicht gruppieren | — | — |
+| Einheit der Nutzung wechseln | — | — |
+| Wrapped öffnen | — | — |
+| Kontingent erneut prüfen | — | — |
+| Kontingent-Leser festlegen | — | — |
+| Ausgabenbudget festlegen | — | — |
+| Nach neuen Modellen suchen | — | — |
+| Alles größer machen | <kbd>⌘+</kbd>, <kbd>⌘=</kbd>, <kbd>⌃+</kbd>, <kbd>⌃=</kbd> | <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+=</kbd> |
+| Alles kleiner machen | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
+| Zur üblichen Größe zurückkehren | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
+| Zu einer Karte wechseln | — | — |
+| Einstellung finden | — | — |
+
+**in der Hauptnachricht und in der Antwort einer Karte**
+
+| Befehl | Mac | Linux und Windows |
+| --- | --- | --- |
+| Bis zum Zeilenanfang löschen | <kbd>⌃U</kbd> | — |
+| Bis zum Zeilenende löschen | <kbd>⌃K</kbd> | — |
+| Wort vor dem Cursor löschen | <kbd>⌃W</kbd> | — |
+| Zuletzt Gelöschtes wiederherstellen | <kbd>⌃Y</kbd> | — |
+| Karte nach unten scrollen | <kbd>PageDown</kbd> | <kbd>PageDown</kbd> |
+| Karte nach oben scrollen | <kbd>PageUp</kbd> | <kbd>PageUp</kbd> |
+
+**in der Hauptnachricht**
+
+| Befehl | Mac | Linux und Windows |
+| --- | --- | --- |
+| Zuletzt gesendete Nachricht zurückholen | <kbd>↑</kbd>, <kbd>⌃P</kbd> | <kbd>↑</kbd> |
+
+</TabItem>
 <TabItem label="Vim">
 
 **überall im Fenster**
@@ -193,7 +508,7 @@ Zwei Tasten mit einem Leerzeichen dazwischen werden nacheinander gedrückt.
 | Alles kleiner machen | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | Zur üblichen Größe zurückkehren | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | Zu einer Karte wechseln | — | — |
-| Eine Einstellung finden | — | — |
+| Einstellung finden | — | — |
 
 **in der Hauptnachricht und in der Antwort einer Karte**
 
@@ -351,7 +666,7 @@ Zwei Tasten mit einem Leerzeichen dazwischen werden nacheinander gedrückt.
 | Alles kleiner machen | <kbd>⌃X ⌃-</kbd>, <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+X Ctrl+Minus</kbd> wenn du nicht schreibst, <kbd>Ctrl+Minus</kbd> |
 | Zur üblichen Größe zurückkehren | <kbd>⌃X ⌃0</kbd>, <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+X Ctrl+0</kbd> wenn du nicht schreibst, <kbd>Ctrl+0</kbd> |
 | Zu einer Karte wechseln | — | — |
-| Eine Einstellung finden | — | — |
+| Einstellung finden | — | — |
 
 **in der Hauptnachricht und in der Antwort einer Karte**
 
@@ -369,164 +684,6 @@ Zwei Tasten mit einem Leerzeichen dazwischen werden nacheinander gedrückt.
 | Befehl | Mac | Linux und Windows |
 | --- | --- | --- |
 | Zuletzt gesendete Nachricht zurückholen | <kbd>↑</kbd> | <kbd>↑</kbd> |
-
-</TabItem>
-<TabItem label="VS Code">
-
-**überall im Fenster**
-
-| Befehl | Mac | Linux und Windows |
-| --- | --- | --- |
-| Befehle suchen | <kbd>⇧⌘P</kbd>, <kbd>F1</kbd> | <kbd>Ctrl+Shift+P</kbd>, <kbd>F1</kbd> |
-| Zur Hauptnachricht gehen | <kbd>⌃⌘I</kbd>, <kbd>⌘L</kbd> | <kbd>Ctrl+L</kbd> |
-| Zur Antwort der Karte gehen | <kbd>⇧⌘L</kbd> | <kbd>Ctrl+Shift+L</kbd> |
-| Zum Inhalt der Karte gehen | — | — |
-| Zu den Tasten der Karte gehen | — | — |
-| Die empfohlene Wahl drücken | <kbd>⌘1</kbd> | <kbd>Ctrl+1</kbd> |
-| Die zweite Wahl drücken | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
-| Die dritte Wahl drücken | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
-| Die vierte Wahl drücken | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| Modell für die Prüfung dieser Karte wählen | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
-| Zum nächsten Teil des Fensters gehen | <kbd>F6</kbd> | <kbd>F6</kbd> |
-| Zum vorherigen Teil des Fensters gehen | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
-| Zum Teil des Fensters links gehen | <kbd>⌘K ⌘←</kbd> | <kbd>Ctrl+K Ctrl+←</kbd> |
-| Zum Teil des Fensters darunter gehen | <kbd>⌘K ⌘↓</kbd> | <kbd>Ctrl+K Ctrl+↓</kbd> |
-| Zum Teil des Fensters darüber gehen | <kbd>⌘K ⌘↑</kbd> | <kbd>Ctrl+K Ctrl+↑</kbd> |
-| Zum Teil des Fensters rechts gehen | <kbd>⌘K ⌘→</kbd> | <kbd>Ctrl+K Ctrl+→</kbd> |
-| Nach links | — | — |
-| Nach unten | — | — |
-| Nach oben | — | — |
-| Nach rechts | — | — |
-| Zum Anfang | — | — |
-| Zum Ende | — | — |
-| Eine Seite nach oben | — | — |
-| Eine Seite nach unten | — | — |
-| Schließen oder zurück | — | — |
-| Helfer durchblättern | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
-| Vorherige Arbeitscomputer | — | — |
-| Nächste Arbeitscomputer | — | — |
-| Auf ein Projekt konzentrieren | <kbd>⌃R</kbd> | — |
-| Alle Projekte anzeigen | — | — |
-| GM wechseln | <kbd>⌘I</kbd> | <kbd>Ctrl+I</kbd> |
-| Vorherige Karte anzeigen | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
-| Nächste Karte anzeigen | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
-| Nächste neue Karte anzeigen | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Zwischen Kartenstapel und Kartenliste wechseln | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
-| Die Ansicht links zeigen | <kbd>⌥⌘←</kbd> | — |
-| Die Ansicht rechts zeigen | <kbd>⌥⌘→</kbd> | — |
-| Karte beiseitelegen | <kbd>⌘K W</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+K W</kbd>, <kbd>Ctrl+Shift+M</kbd> |
-| Alle Karten beiseitelegen oder zurückholen | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| &#8222;Fertig&#8220; oder &#8222;Verstanden&#8220; der Notiz drücken | — | — |
-| Karte ohne eine der Optionen beenden | — | — |
-| Karte maximieren oder wiederherstellen | <kbd>⌘K Z</kbd> | <kbd>Ctrl+K Z</kbd> |
-| Karte als Link teilen | <kbd>⇧⌘S</kbd> | <kbd>Ctrl+Shift+S</kbd> |
-| Zeigen, was über den Link kam | — | — |
-| In dieser Karte suchen | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
-| Nächsten Treffer suchen | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
-| Vorherigen Treffer suchen | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
-| In dieser Karte oder nach einer Aufgabe suchen | — | — |
-| Cursor in der Karte bewegen | — | — |
-| Wörter in der Karte auswählen | — | — |
-| Zum nächsten überarbeiteten Bereich gehen | <kbd>F7</kbd> | <kbd>F7</kbd> |
-| Zur nächsten Frage gehen | <kbd>F8</kbd>, <kbd>⌘J</kbd> | <kbd>F8</kbd>, <kbd>Ctrl+J</kbd> |
-| Zur vorherigen Frage gehen | <kbd>⇧F8</kbd>, <kbd>⇧⌘J</kbd> | <kbd>Shift+F8</kbd>, <kbd>Ctrl+Shift+J</kbd> |
-| Zur nächsten unbeantworteten Frage gehen | — | — |
-| Auf einen Teil der Karte zeigen | <kbd>⇧⌘A</kbd> | <kbd>Ctrl+Shift+A</kbd> |
-| Sichern, was geöffnet ist | <kbd>⌘S</kbd> | <kbd>Ctrl+S</kbd> |
-| Verlauf der Karte ein- oder ausblenden | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
-| Zu den neuen Nachrichten im Verlauf gehen | — | — |
-| Ton der Karte abspielen oder anhalten | — | — |
-| Erweiterte Infos | — | — |
-| Info anzeigen | — | — |
-| Zeitleiste anzeigen | — | — |
-| Karten anzeigen | — | — |
-| Dateien anzeigen | — | — |
-| Aktivität anzeigen | — | — |
-| Helfer anzeigen | <kbd>⌃&#96;</kbd> | — |
-| Browser übernehmen oder zurückgeben | — | — |
-| Zur Adresse des Browsers | <kbd>⌥⌘L</kbd> | <kbd>Ctrl+Alt+L</kbd> |
-| Zur Browserseite wechseln | — | — |
-| Zurück zur Karte | — | — |
-| Aufgabe auf einen anderen Computer verschieben | — | — |
-| Modell der Aufgabe wechseln | — | — |
-| Aufgabe als erledigt schließen | — | — |
-| Tags der Aufgabe bearbeiten | — | — |
-| Browser anzeigen | — | — |
-| Nächster Tab | <kbd>⌃⇥</kbd> | — |
-| Vorheriger Tab | <kbd>⌃⇧⇥</kbd> | — |
-| Geschichte öffnen | — | — |
-| HeyGM-Wörter | — | — |
-| Editoren öffnen | — | — |
-| Alle Arbeiten | — | — |
-| Aufgabe suchen | <kbd>⌘P</kbd>, <kbd>⇧⌘F</kbd> | <kbd>Ctrl+P</kbd>, <kbd>Ctrl+Shift+F</kbd> |
-| Aufgabenboard öffnen | <kbd>⌘B</kbd> | <kbd>Ctrl+B</kbd> |
-| Auf dem Aufgabenboard suchen | — | — |
-| Backlog anzeigen | — | — |
-| Fertige Aufgaben anzeigen | — | — |
-| Deine Anfragen zeigen | — | — |
-| Aufgegebene Aufgaben anzeigen | — | — |
-| Alle Teile einklappen | — | — |
-| Alle Teile ausklappen | — | — |
-| Aufgaben nach Tag filtern | — | — |
-| Aufgaben gruppieren | — | — |
-| Aufgaben nach Tag zeigen | — | — |
-| Ausgewählte Aufgabe verschieben | — | — |
-| Wissen öffnen | — | — |
-| Einstellungen öffnen | <kbd>⌘,</kbd> | <kbd>Ctrl+,</kbd> |
-| Ein Spiel machen | — | — |
-| Tastatureinstellungen öffnen | <kbd>⌘K ⌘S</kbd> | <kbd>Ctrl+K Ctrl+S</kbd> |
-| Panels anordnen | — | — |
-| Verfügbares Update anzeigen | — | — |
-| Später aktualisieren | — | — |
-| Nach Updates suchen | — | — |
-| Computer des GM aktualisieren | — | — |
-| Neuigkeiten anzeigen | — | — |
-| Feedback senden | — | — |
-| Unterhaltung öffnen | — | — |
-| Deinen GM anrufen oder den Anruf beenden | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
-| Dich in einem Anruf stummschalten oder wieder hörbar machen | — | — |
-| Deine letzte Nachricht zurücknehmen | — | — |
-| Leitfäden öffnen | — | — |
-| Deinen Leitfäden-Ordner öffnen | — | — |
-| Community öffnen | — | — |
-| Nutzung öffnen | — | — |
-| Automatisierung öffnen | — | — |
-| Integrationen öffnen | — | — |
-| Alle Automatisierungen pausieren | — | — |
-| Ambient-Musik abspielen oder stoppen | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
-| Ambient-Musik auswählen | — | — |
-| Persönliche Angaben zeigen oder verbergen | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Helfer-Animation nach Computer gruppieren | — | — |
-| Helfer-Animation nach Projekt gruppieren | — | — |
-| Helfer-Animation nicht gruppieren | — | — |
-| Einheit der Nutzung wechseln | — | — |
-| Wrapped öffnen | — | — |
-| Kontingent erneut prüfen | — | — |
-| Kontingent-Leser festlegen | — | — |
-| Ausgabenbudget festlegen | — | — |
-| Nach neuen Modellen suchen | — | — |
-| Alles größer machen | <kbd>⌘+</kbd>, <kbd>⌘=</kbd>, <kbd>⌃+</kbd>, <kbd>⌃=</kbd> | <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+=</kbd> |
-| Alles kleiner machen | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
-| Zur üblichen Größe zurückkehren | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
-| Zu einer Karte wechseln | — | — |
-| Eine Einstellung finden | — | — |
-
-**in der Hauptnachricht und in der Antwort einer Karte**
-
-| Befehl | Mac | Linux und Windows |
-| --- | --- | --- |
-| Bis zum Zeilenanfang löschen | <kbd>⌃U</kbd> | — |
-| Bis zum Zeilenende löschen | <kbd>⌃K</kbd> | — |
-| Wort vor dem Cursor löschen | <kbd>⌃W</kbd> | — |
-| Zuletzt Gelöschtes wiederherstellen | <kbd>⌃Y</kbd> | — |
-| Karte nach unten scrollen | <kbd>PageDown</kbd> | <kbd>PageDown</kbd> |
-| Karte nach oben scrollen | <kbd>PageUp</kbd> | <kbd>PageUp</kbd> |
-
-**in der Hauptnachricht**
-
-| Befehl | Mac | Linux und Windows |
-| --- | --- | --- |
-| Zuletzt gesendete Nachricht zurückholen | <kbd>↑</kbd>, <kbd>⌃P</kbd> | <kbd>↑</kbd> |
 
 </TabItem>
 <TabItem label="Tmux">
@@ -667,7 +824,7 @@ Zwei Tasten mit einem Leerzeichen dazwischen werden nacheinander gedrückt.
 | Alles kleiner machen | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | Zur üblichen Größe zurückkehren | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | Zu einer Karte wechseln | — | — |
-| Eine Einstellung finden | — | — |
+| Einstellung finden | — | — |
 
 **in der Hauptnachricht und in der Antwort einer Karte**
 
@@ -685,164 +842,6 @@ Zwei Tasten mit einem Leerzeichen dazwischen werden nacheinander gedrückt.
 | Befehl | Mac | Linux und Windows |
 | --- | --- | --- |
 | Zuletzt gesendete Nachricht zurückholen | <kbd>↑</kbd> | <kbd>↑</kbd> |
-
-</TabItem>
-<TabItem label="Legacy">
-
-**überall im Fenster**
-
-| Befehl | Mac | Linux und Windows |
-| --- | --- | --- |
-| Befehle suchen | <kbd>⌘K</kbd> | <kbd>Ctrl+K</kbd> |
-| Zur Hauptnachricht gehen | <kbd>⌘L</kbd> | <kbd>Ctrl+L</kbd> |
-| Zur Antwort der Karte gehen | <kbd>⇧⌘L</kbd> | <kbd>Ctrl+Shift+L</kbd> |
-| Zum Inhalt der Karte gehen | — | — |
-| Zu den Tasten der Karte gehen | — | — |
-| Die empfohlene Wahl drücken | <kbd>⌘1</kbd> | <kbd>Ctrl+1</kbd> |
-| Die zweite Wahl drücken | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
-| Die dritte Wahl drücken | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
-| Die vierte Wahl drücken | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| Modell für die Prüfung dieser Karte wählen | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
-| Zum nächsten Teil des Fensters gehen | <kbd>F6</kbd> | <kbd>F6</kbd> |
-| Zum vorherigen Teil des Fensters gehen | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
-| Zum Teil des Fensters links gehen | — | — |
-| Zum Teil des Fensters darunter gehen | — | — |
-| Zum Teil des Fensters darüber gehen | — | — |
-| Zum Teil des Fensters rechts gehen | — | — |
-| Nach links | — | — |
-| Nach unten | — | — |
-| Nach oben | — | — |
-| Nach rechts | — | — |
-| Zum Anfang | — | — |
-| Zum Ende | — | — |
-| Eine Seite nach oben | — | — |
-| Eine Seite nach unten | — | — |
-| Schließen oder zurück | — | — |
-| Helfer durchblättern | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
-| Vorherige Arbeitscomputer | — | — |
-| Nächste Arbeitscomputer | — | — |
-| Auf ein Projekt konzentrieren | <kbd>⇧⌘P</kbd> | <kbd>Ctrl+Shift+P</kbd> |
-| Alle Projekte anzeigen | — | — |
-| GM wechseln | <kbd>⌘I</kbd> | <kbd>Ctrl+I</kbd> |
-| Vorherige Karte anzeigen | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
-| Nächste Karte anzeigen | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
-| Nächste neue Karte anzeigen | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Zwischen Kartenstapel und Kartenliste wechseln | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
-| Die Ansicht links zeigen | <kbd>⌥⌘←</kbd> | — |
-| Die Ansicht rechts zeigen | <kbd>⌥⌘→</kbd> | — |
-| Karte beiseitelegen | <kbd>⇧⌘M</kbd> | <kbd>Ctrl+Shift+M</kbd> |
-| Alle Karten beiseitelegen oder zurückholen | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| &#8222;Fertig&#8220; oder &#8222;Verstanden&#8220; der Notiz drücken | — | — |
-| Karte ohne eine der Optionen beenden | — | — |
-| Karte maximieren oder wiederherstellen | — | — |
-| Karte als Link teilen | <kbd>⇧⌘S</kbd> | <kbd>Ctrl+Shift+S</kbd> |
-| Zeigen, was über den Link kam | — | — |
-| In dieser Karte suchen | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
-| Nächsten Treffer suchen | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
-| Vorherigen Treffer suchen | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
-| In dieser Karte oder nach einer Aufgabe suchen | — | — |
-| Cursor in der Karte bewegen | — | — |
-| Wörter in der Karte auswählen | — | — |
-| Zum nächsten überarbeiteten Bereich gehen | — | — |
-| Zur nächsten Frage gehen | <kbd>⌘J</kbd> | <kbd>Ctrl+J</kbd> |
-| Zur vorherigen Frage gehen | <kbd>⇧⌘J</kbd> | <kbd>Ctrl+Shift+J</kbd> |
-| Zur nächsten unbeantworteten Frage gehen | — | — |
-| Auf einen Teil der Karte zeigen | <kbd>⇧⌘A</kbd> | <kbd>Ctrl+Shift+A</kbd> |
-| Sichern, was geöffnet ist | <kbd>⌘S</kbd> | <kbd>Ctrl+S</kbd> |
-| Verlauf der Karte ein- oder ausblenden | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
-| Zu den neuen Nachrichten im Verlauf gehen | — | — |
-| Ton der Karte abspielen oder anhalten | — | — |
-| Erweiterte Infos | — | — |
-| Info anzeigen | — | — |
-| Zeitleiste anzeigen | — | — |
-| Karten anzeigen | — | — |
-| Dateien anzeigen | — | — |
-| Aktivität anzeigen | — | — |
-| Helfer anzeigen | — | — |
-| Browser übernehmen oder zurückgeben | — | — |
-| Zur Adresse des Browsers | <kbd>⌥⌘L</kbd> | <kbd>Ctrl+Alt+L</kbd> |
-| Zur Browserseite wechseln | — | — |
-| Zurück zur Karte | — | — |
-| Aufgabe auf einen anderen Computer verschieben | — | — |
-| Modell der Aufgabe wechseln | — | — |
-| Aufgabe als erledigt schließen | — | — |
-| Tags der Aufgabe bearbeiten | — | — |
-| Browser anzeigen | — | — |
-| Nächster Tab | — | — |
-| Vorheriger Tab | — | — |
-| Geschichte öffnen | — | — |
-| HeyGM-Wörter | — | — |
-| Editoren öffnen | — | — |
-| Alle Arbeiten | — | — |
-| Aufgabe suchen | <kbd>⇧⌘F</kbd> | <kbd>Ctrl+Shift+F</kbd> |
-| Aufgabenboard öffnen | <kbd>⌘B</kbd> | <kbd>Ctrl+B</kbd> |
-| Auf dem Aufgabenboard suchen | — | — |
-| Backlog anzeigen | — | — |
-| Fertige Aufgaben anzeigen | — | — |
-| Deine Anfragen zeigen | — | — |
-| Aufgegebene Aufgaben anzeigen | — | — |
-| Alle Teile einklappen | — | — |
-| Alle Teile ausklappen | — | — |
-| Aufgaben nach Tag filtern | — | — |
-| Aufgaben gruppieren | — | — |
-| Aufgaben nach Tag zeigen | — | — |
-| Ausgewählte Aufgabe verschieben | — | — |
-| Wissen öffnen | — | — |
-| Einstellungen öffnen | <kbd>⌘,</kbd> | <kbd>Ctrl+,</kbd> |
-| Ein Spiel machen | — | — |
-| Tastatureinstellungen öffnen | — | — |
-| Panels anordnen | — | — |
-| Verfügbares Update anzeigen | — | — |
-| Später aktualisieren | — | — |
-| Nach Updates suchen | — | — |
-| Computer des GM aktualisieren | — | — |
-| Neuigkeiten anzeigen | — | — |
-| Feedback senden | — | — |
-| Unterhaltung öffnen | — | — |
-| Deinen GM anrufen oder den Anruf beenden | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
-| Dich in einem Anruf stummschalten oder wieder hörbar machen | — | — |
-| Deine letzte Nachricht zurücknehmen | — | — |
-| Leitfäden öffnen | — | — |
-| Deinen Leitfäden-Ordner öffnen | — | — |
-| Community öffnen | — | — |
-| Nutzung öffnen | — | — |
-| Automatisierung öffnen | — | — |
-| Integrationen öffnen | — | — |
-| Alle Automatisierungen pausieren | — | — |
-| Ambient-Musik abspielen oder stoppen | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
-| Ambient-Musik auswählen | — | — |
-| Persönliche Angaben zeigen oder verbergen | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Helfer-Animation nach Computer gruppieren | — | — |
-| Helfer-Animation nach Projekt gruppieren | — | — |
-| Helfer-Animation nicht gruppieren | — | — |
-| Einheit der Nutzung wechseln | — | — |
-| Wrapped öffnen | — | — |
-| Kontingent erneut prüfen | — | — |
-| Kontingent-Leser festlegen | — | — |
-| Ausgabenbudget festlegen | — | — |
-| Nach neuen Modellen suchen | — | — |
-| Alles größer machen | <kbd>⌘+</kbd>, <kbd>⌘=</kbd>, <kbd>⌃+</kbd>, <kbd>⌃=</kbd> | <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+=</kbd> |
-| Alles kleiner machen | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
-| Zur üblichen Größe zurückkehren | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
-| Zu einer Karte wechseln | — | — |
-| Eine Einstellung finden | — | — |
-
-**in der Hauptnachricht und in der Antwort einer Karte**
-
-| Befehl | Mac | Linux und Windows |
-| --- | --- | --- |
-| Bis zum Zeilenanfang löschen | <kbd>⌃U</kbd> | — |
-| Bis zum Zeilenende löschen | <kbd>⌃K</kbd> | — |
-| Wort vor dem Cursor löschen | <kbd>⌃W</kbd> | — |
-| Zuletzt Gelöschtes wiederherstellen | <kbd>⌃Y</kbd> | — |
-| Karte nach unten scrollen | <kbd>PageDown</kbd> | <kbd>PageDown</kbd> |
-| Karte nach oben scrollen | <kbd>PageUp</kbd> | <kbd>PageUp</kbd> |
-
-**in der Hauptnachricht**
-
-| Befehl | Mac | Linux und Windows |
-| --- | --- | --- |
-| Zuletzt gesendete Nachricht zurückholen | <kbd>↑</kbd>, <kbd>⌃P</kbd> | <kbd>↑</kbd> |
 
 </TabItem>
 </Tabs>

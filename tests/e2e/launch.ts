@@ -303,9 +303,9 @@ export type LaunchOptions = {
   frameFocus?: boolean;
   /**
    * The keyboard preset the window starts on (docs/keyboard.md, "Presets"):
-   * Legacy, today's keys, unless a journey names another, since a journey
+   * Standard, today's keys, unless a journey names another, since a journey
    * about the app's keys is written against them; `new-profile` leaves the
-   * preset a new profile starts on, Vim. Picked as Keyboard settings picks
+   * preset a new profile starts on, Standard. Picked as Keyboard settings picks
    * it, once the shell takes the window's keys.
    */
   keys?: PresetId | "new-profile";

@@ -243,7 +243,7 @@ function answeredWhileQueued(core: CrewCore, inboxIds: readonly number[]): strin
     if (!line?.contributor) return [];
     return [
       // i18n-exempt: a line of a crewmate's prompt, served to its model
-      `On card "${facts.card.title}" (${facts.card.id}), ${line.contributor.label} already answered the captain's message ${facts.card.messageId} (message ${line.id}): "${line.text}" Do not answer it again; write on its thread only with something new, as a comment.`,
+      `On card "${facts.card.title}" (${facts.card.id}), ${line.contributor.label} already answered the user's message ${facts.card.messageId} (message ${line.id}): "${line.text}" Do not answer it again; write on its thread only with something new, as a comment.`,
     ];
   });
 }

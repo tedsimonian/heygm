@@ -25,6 +25,7 @@ import {
   removeFromLevel,
   setLevelInPanel,
 } from "./modelsBoard";
+import { openSettingsPlace } from "./settingsPlaces";
 import { claudeStarter } from "./starters";
 import { setThemeViaSettings } from "./theme";
 import { pressKey } from "./windowKeys";
@@ -127,7 +128,7 @@ test.beforeAll(async () => {
   });
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);
   await launched.page.getByRole("button", { name: "Settings" }).click();
-  await launched.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(launched.page, "models");
 });
 
 test.afterAll(async () => {
@@ -147,11 +148,9 @@ function dropHint(
 }
 
 async function openModels(page: Page) {
+  await openSettingsPlace(page, "models");
   const models = modelsSection(page);
   await expect(models).toBeVisible({ timeout: 20_000 });
-  const head = models.getByRole("button", { name: /^Models/ });
-  if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
-  await expect(head).toHaveAttribute("aria-expanded", "true");
   return models;
 }
 
@@ -174,6 +173,7 @@ test("the models section offers the connected subscriptions' models only", async
   // behind the section still carries them, the section does not.
   expect(providers).not.toContain("openai-codex");
   expect(providers).not.toContain("openrouter");
+  await openSettingsPlace(page, "accounts");
   await expect(page.locator(`[data-account-row="${GROK_DISABLED}"]`)).toHaveAttribute(
     "data-paused",
     "true",
@@ -368,6 +368,7 @@ test("crew chip providers use muted UI type without renaming their models", asyn
   const catalog = await page.evaluate(() => window.heygm.models.slots());
   for (const theme of ["light", "dark"] as const) {
     await setThemeViaSettings(page, theme, { close: false });
+    await openModels(page);
     for (const model of catalog.models) {
       const pill = modelPill(models, model.slots[0] ?? "off", `${model.provider}/${model.id}`);
       const name = pill.getByRole("button").first();

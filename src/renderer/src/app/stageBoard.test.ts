@@ -26,7 +26,7 @@ function row(id: string, activity: TaskView["activity"]): TaskView {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: "crewmate 1",
+    assignee: "helper 1",
     model: null,
     tier: null,
     repo: null,

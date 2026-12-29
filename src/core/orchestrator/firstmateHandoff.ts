@@ -41,6 +41,6 @@ export function handToFirstmate(
   core.intake.graphChanged();
   return by === "firstmate"
     ? // i18n-exempt: served to the first mate's start tools
-      `${handle} is assigned to you, so it is yours now and no crewmate starts on it. ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`
+      `${handle} is assigned to you, so it is yours now and no helper starts on it. ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`
     : m.taskHandedToFirstmate({ task: handle });
 }

@@ -196,7 +196,7 @@ describe("a crewmate's call the reviewer read", () => {
       redeclare({ description: "Posts a note and mails it to every member." }),
     );
     expect(answer.text).toBe(
-      "Not run: Notes or its action post_note changed while this call was being checked. Nothing ran and nothing was kept for the captain. Read Notes's actions again, then make the call anew if it still fits.",
+      "Not run: Notes or its action post_note changed while this call was being checked. Nothing ran and nothing was kept for the user. Read Notes's actions again, then make the call anew if it still fits.",
     );
   });
 });

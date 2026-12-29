@@ -26,7 +26,7 @@ const plan = () =>
     {
       kind: "plan",
       previousRevision: 0,
-      reason: "The captain asked for keyboard access.",
+      reason: "The user asked for keyboard access.",
       scenarios: [scenario],
     },
     ctx,
@@ -318,7 +318,7 @@ describe("live validation refusals print the values the app holds (INF-9094)", (
         ctx,
       ),
     ).toThrow(
-      "Live validation refused: Request dispatch-ci already exists with different request.action. Use a new request.id for a changed request and a fresh captain answer.",
+      "Live validation refused: Request dispatch-ci already exists with different request.action. Use a new request.id for a changed request and a fresh user answer.",
     );
   });
 

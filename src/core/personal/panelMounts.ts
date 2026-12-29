@@ -74,10 +74,10 @@ function awayLine(mount: PanelMount): string {
       return "";
     case "folded":
       // i18n-exempt: served to the crew (where the window's rails are)
-      return "; the window has its rails folded away right now, for a wide card, a maximized card or the main message, so the captain does not see it until they come back, though it can still be photographed";
+      return "; the window has its rails folded away right now, for a wide card, a maximized card or the main message, so the user does not see it until they come back, though it can still be photographed";
     case "settings":
       // i18n-exempt: served to the crew (where the window's rails are)
-      return "; the captain has Settings open, which folds the window's rails away, so the captain does not see it until they go back, though it can still be photographed";
+      return "; the user has Settings open, which folds the window's rails away, so the user does not see it until they go back, though it can still be photographed";
   }
 }
 
@@ -88,11 +88,11 @@ function stateLine(mount: PanelMount): string {
     case "drawn":
       return `drawn on ${rail}`;
     case "collapsed":
-      return `on ${rail}, collapsed to its header as the captain's layout has it, so its body is out of sight`;
+      return `on ${rail}, collapsed to its header as the user's layout has it, so its body is out of sight`;
     case "folded":
       return `on ${rail}, folded to its header for room: the rail is too short for its body beside the panels around it, so its body is out of sight until the window has room`;
     case "gathered":
-      return `in the More row at the foot of ${rail}: the rail is too short even for its header, so nothing of it is on screen until the captain chooses it there or the window has room`;
+      return `in the More row at the foot of ${rail}: the rail is too short even for its header, so nothing of it is on screen until the user chooses it there or the window has room`;
     case "loading":
       return `on ${rail}, its module still loading`;
     case "stopped":
@@ -100,7 +100,7 @@ function stateLine(mount: PanelMount): string {
     case "off":
       return `registered, but nothing of it is on ${rail}${why}`;
     case "hidden":
-      return "kept off the rails: the captain's layout hides it";
+      return "kept off the rails: the user's layout hides it";
     case "refused":
       return `refused${why}`;
   }

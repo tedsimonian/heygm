@@ -172,7 +172,7 @@ test("the installed package opens sandboxed, reports its version and runs a crew
     const title = `tidy the readme in ${basename(repo)}`;
     const input = promptInput(page);
     await input.click();
-    await input.fill(`commission a crewmate: ${title}`);
+    await input.fill(`commission a helper: ${title}`);
     await input.press("Enter");
     const key = await taskKey(page, title);
     await expect(startedLine(page, key)).toBeVisible({ timeout: 60_000 });

@@ -136,7 +136,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
       open: opened,
     };
     const unasked = async () => {
-      throw new Error("no crewmate here reads a file");
+      throw new Error("no helper here reads a file");
     };
     const fresh = reboot(h, opened, {
       files: { forTask: () => ({ computers: unasked, list: unasked, copy: unasked }) },

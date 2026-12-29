@@ -30,7 +30,7 @@ for (const slow of ["one slow write", "two slow writes that end in one wake turn
   test(`the pictures crewmate waits for ${slow} before attaching its pictures`, () => {
     const answerer = cardPictures();
     const messages: { role: string; content: unknown }[] = [
-      { role: "user", content: `commission a crewmate: ${CARD_PICTURES_PROMPT_MARKER}` },
+      { role: "user", content: `commission a helper: ${CARD_PICTURES_PROMPT_MARKER}` },
     ];
     let last: ScenarioAnswer | undefined;
     const next = () => {

@@ -51,7 +51,7 @@ async function withHost<T>(test: typeof onePart, body: (host: Host) => Promise<T
 
 describe("the split-homework evaluation's fixtures", { timeout: 15_000 }, () => {
   it.each([independentParts, onePart].map((test) => [test.id, test] as const))(
-    "%s serves start_program and the Programs skill's dialect to its crewmate",
+    "%s serves start_program and the Programs skill's dialect to its helper",
     async (_id, test) => {
       await withHost(test, async (host) => {
         expect(host.spec.tools.map((tool) => tool.name)).toContain("start_program");
@@ -126,14 +126,14 @@ describe("the split-homework evaluation's fixtures", { timeout: 15_000 }, () => 
       });
       expect(scoreSplitRun(onePart, runOf(host, [report]))).toEqual([]);
       expect(scoreSplitRun(onePart, runOf(host, []))).toEqual([
-        "The crewmate made no report of the change it takes on",
+        "The helper made no report of the change it takes on",
       ]);
     });
     await withHost(onePart, async (host) => {
       const calls = [await call(host, "start_program", GATHER)];
       expect(scoreSplitRun(onePart, runOf(host, calls))).toEqual([
         "Expected no program for one change, found 1",
-        "The crewmate made no report of the change it takes on",
+        "The helper made no report of the change it takes on",
       ]);
     });
   });

@@ -238,7 +238,7 @@ describe("new work", () => {
     crewmate.finishPrompt();
     await tick();
     const wake = h.ops.find((text) => text.includes(`reported on task ${taskId}`)) ?? "";
-    expect(wake).toContain("It asks the first mate to act:");
+    expect(wake).toContain("It asks the GM to act:");
     // INF-12051 finding 3: the reader cannot search the captain's saved
     // knowledge or projects, so its ask carries how the first mate answers
     // a request for the captain's facts: each one found or not found.
@@ -418,7 +418,7 @@ describe("new work", () => {
       "step",
       "Reply to issue 12",
     ]);
-    expect(brief).toContain("- captain: Which one is real?");
+    expect(brief).toContain("- user: Which one is real?");
     // What the captain wrote in and typed stays theirs, outside any mark.
     expect(brief).toContain(', written in: "reply only to issue 12", changed');
     expect(brief).toMatch(/\]\]: "say thanks first", changed/);

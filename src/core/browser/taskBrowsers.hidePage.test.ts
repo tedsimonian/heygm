@@ -187,8 +187,8 @@ describe("a page the captain hid at Return control", () => {
       `Page: ${PAGE}`,
       "refs: none",
       "did: Did not read the page.",
-      "The captain returned control of this browser, and refs from before are gone.",
-      "The captain kept this page from you when returning control. Open the page you need, go back, or reload it.",
+      "The user returned control of this browser, and refs from before are gone.",
+      "The user kept this page from you when returning control. Open the page you need, go back, or reload it.",
     ]);
     // Nothing was pressed on a page the crewmate cannot see.
     await browser.act({ action: "press", key: "Enter" });

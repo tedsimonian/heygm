@@ -144,7 +144,7 @@ describe("the fixtures replay against the current code", () => {
     const sources = fixture("sep14");
     const recorded = readFirstmateRecording(sources.orchestratorFiles).captain;
     const last = recorded.find((turn) => turn.user === "who sets delivered?");
-    if (!last) throw new Error("sep14 is missing the captain turn that arrived during a drain");
+    if (!last) throw new Error("sep14 is missing the user turn that arrived during a drain");
     const to = last.at + 30_000;
     const report = await replaySession({ ...sources, window: { from: null, to } });
     expect(report.details.captain_turn_order).toEqual(
@@ -1518,7 +1518,7 @@ describe("a Claude-served crewmate's record (the session contract's step 6)", ()
           title: "Plan: solid cards",
           body: "<p>Plan.</p>",
         }),
-        queued("s1", 5, "The captain replied in the thread on your card.", "prompt"),
+        queued("s1", 5, "The user replied in the thread on your card.", "prompt"),
         call("a3", 6, "mcp__firstmate__report", { text: "Revised." }),
       ]
         .map((entry) => JSON.stringify(entry))

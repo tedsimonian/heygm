@@ -47,7 +47,14 @@ import { useFileIntake } from "../attachments/useFileIntake";
 import { helperOf } from "../character/cartridge/helperOf";
 import { useBoardTasks } from "../character/crew/useCrewBoard";
 import { prefersReducedMotion } from "../character/reducedMotion";
-import { Button, focusWithRing, IconButton, type ImageAttachment, MicroLabel } from "../design";
+import {
+  Button,
+  focusWithRing,
+  IconButton,
+  type ImageAttachment,
+  KeyCap,
+  MicroLabel,
+} from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
 import { ComposerCount, ComposerCountAnnouncer, ComposerField } from "../design/core/ComposerField";
 import { isComposing } from "../design/core/composing";
@@ -318,9 +325,9 @@ export function ChatButton({
         <span
           data-card-chat-key=""
           aria-hidden="true"
-          style={{ marginInlineStart: "var(--space-2)", color: "var(--fg-3)" }}
+          style={{ marginInlineStart: "var(--space-2)" }}
         >
-          {questionSendKeyLabel(thisDesktop().keys)}
+          <KeyCap>{questionSendKeyLabel(thisDesktop().keys)}</KeyCap>
         </span>
       )}
     </Button>
@@ -580,11 +587,7 @@ export function ReplyRow({
                 pointerEvents: "none",
               }}
             >
-              <span
-                style={{ fontFamily: "var(--font-mono)", direction: "ltr", unicodeBidi: "isolate" }}
-              >
-                {replyKeys.keys}
-              </span>
+              <KeyCap>{replyKeys.keys}</KeyCap>
             </span>
           )}
           {files && (
@@ -1174,7 +1177,11 @@ export function MessageList({
           onClick={jump}
         >
           {threadJumpWords(unread?.count ?? 0)}
-          {jumpKeys.keys && <span data-thread-jump-key="">{jumpKeys.keys}</span>}
+          {jumpKeys.keys && (
+            <span data-thread-jump-key="">
+              <KeyCap>{jumpKeys.keys}</KeyCap>
+            </span>
+          )}
         </button>
       )}
     </div>

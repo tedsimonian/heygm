@@ -26,7 +26,7 @@ const checks = [
   "Keep the previous version available until the review is complete.",
   "Confirm the checks passed on the version being published.",
   "Read each screenshot and make sure its caption describes it.",
-  "Keep the release highlights in the order the captain chose.",
+  "Keep the release highlights in the order the user chose.",
   "Confirm the new version opens its release notes on first launch.",
   "Make sure unfinished work is named before offering the merge.",
   "Check the download on a second computer before finishing.",

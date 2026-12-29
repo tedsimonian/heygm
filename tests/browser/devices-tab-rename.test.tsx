@@ -9,6 +9,7 @@ import {
   gone,
   MINI,
   openDevices,
+  openDevicesPage,
   refusedAs,
   rowActs,
   STUDIO,
@@ -97,6 +98,7 @@ test("Rename asks one question in place of a row, This computer's included, and 
   await openSize();
   await openWindow(bridge);
   await openDevices();
+  await openDevicesPage("here");
 
   // Section: a row for another user on this computer asks with the name it shows, and once
   // renamed its facts line adds no own name, which is this computer's.

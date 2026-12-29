@@ -15,6 +15,7 @@ import { type HelperRun, startHelper } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * One computer, one row (docs/devices.md, "One computer, one entry"; INF-4835's
@@ -166,7 +167,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
       await expect(page.locator('[data-first-run-gate="open"]')).toHaveCount(0);
       expect(new JoinedHome(join(air.userDataDir, "joined")).read()?.grant.deviceId).toBe(workId);
       await page.getByRole("button", { name: "Settings" }).click();
-      await page.getByRole("tab", { name: "Devices", exact: true }).click();
+      await openSettingsPlace(page, "devices");
       const note = page.locator("[data-carried-on]");
       await expect(note).toHaveText(m.settingsControllingCarriedOn({ name: "MacBook Pro" }));
       // The note's picture, for the change's own evidence when a run names a folder for it.

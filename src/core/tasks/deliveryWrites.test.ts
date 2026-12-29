@@ -283,7 +283,7 @@ describe("a task's kept turn-downs of integration asks (INF-7339 piece 6)", () =
     tasks.delivery.keepWriteAsk("t1", ask("firstmate", 3, { action: "comment", by: "firstmate" }));
     tasks.delivery.recordWriteAskOutcome("t1", "not-now", {
       kind: "refused",
-      why: "The captain chose Not now. Nothing ran.",
+      why: "The user chose Not now. Nothing ran.",
       declined: true,
     });
     tasks.delivery.recordWriteAskOutcome("t1", "off", {
@@ -292,7 +292,7 @@ describe("a task's kept turn-downs of integration asks (INF-7339 piece 6)", () =
     });
     tasks.delivery.recordWriteAskOutcome("t1", "firstmate", {
       kind: "refused",
-      why: "The captain chose Not now. Nothing ran.",
+      why: "The user chose Not now. Nothing ran.",
       declined: true,
     });
     for (let at = 10; at < 10 + WRITE_ASK_CAP; at += 1) {

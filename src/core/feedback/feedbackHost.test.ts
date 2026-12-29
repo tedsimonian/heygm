@@ -92,7 +92,7 @@ describe("the facts the home reads for a report", () => {
       return diagnosticsLines(facts);
     };
     expect(lines(() => ({ outcome: "never-ran", runs: 0, directStart: true }))).toContain(
-      "- Background first mate's latest start (this computer): never ran · runs 0 · direct start asked",
+      "- Background GM's latest start (this computer): never ran · runs 0 · direct start asked",
     );
     expect(lines(() => null).join("\n")).not.toContain("latest start");
   });

@@ -10,6 +10,7 @@ import { takeTurn } from "./inputQueue";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { expandDock } from "./rails";
+import { settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   cardScroller,
@@ -64,7 +65,7 @@ const CARDS = [
   { id: "tides", title: LONG_NOTE, body: lines, actions: [] },
   {
     id: "crew",
-    title: "Choose the crew",
+    title: "Choose the helpers",
     body: "<p>Both crews can sail on Friday.</p>",
     actions: [
       { id: "blue", label: "Blue crew", default: true },
@@ -152,10 +153,7 @@ test("Vim: paging, putting aside and answering chain from the shown card, with n
 
     await test.step("leaving Keyboard settings returns focus to the card", async () => {
       await pressWindowKey(app, "?", ["shift"]);
-      await expect(page.getByRole("tab", { name: "Keyboard", exact: true })).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      await expect(settingsTab(page, "keys")).toHaveAttribute("aria-selected", "true");
       await pressWindowKey(app, "Escape");
       await expect(pagerAt(page, 4, 4)).toBeVisible();
       await expectCardFocused(page);

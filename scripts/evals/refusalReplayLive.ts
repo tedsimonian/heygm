@@ -216,7 +216,7 @@ export async function replayLive<C extends LiveCase>(
   deps: { underClient?: () => boolean; crewFolder?: string; replay?: typeof replayOnce } = {},
 ): Promise<"finished" | "failed" | typeof CLIENT_ENDED> {
   const underClient = deps.underClient ?? claudeCrewClient();
-  if (!underClient()) throw new Error("A live refusal replay must run under the Claude crewmate's own client");
+  if (!underClient()) throw new Error("A live refusal replay must run under the Claude helper's own client");
   const configDir = claudeAccountFolder(input.userData, input.account, deps.crewFolder ?? claudeCrewFolder());
   const replay = deps.replay ?? replayOnce;
   sweepForks(configDir, input.scratchRoot);

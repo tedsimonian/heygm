@@ -28,6 +28,7 @@ import type { LaunchedApp } from "./launch";
 import { feedLine } from "./rails";
 import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -949,17 +950,13 @@ async function openSecrets(page: Page): Promise<void> {
 /** Opens Settings -> Secrets without waiting for what its read answers. */
 async function openSettingsOn(page: Page): Promise<void> {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  const tab = page.getByRole("tablist").first().getByRole("tab", { name: "Secrets", exact: true });
-  await pressKey(tab, "Enter");
+  await openSettingsPlace(page, "keys-kept", { keys: true });
 }
 
 /** Opens Settings -> Devices. */
 async function toDevices(page: Page): Promise<void> {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  await pressKey(
-    page.getByRole("tablist").first().getByRole("tab", { name: "Devices", exact: true }),
-    "Enter",
-  );
+  await openSettingsPlace(page, "devices", { keys: true });
   await expect(page.locator("[data-devices]")).toBeVisible();
 }
 

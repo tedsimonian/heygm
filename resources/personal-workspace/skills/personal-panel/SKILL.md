@@ -5,7 +5,7 @@ description: How a personal panel should look and read - the component library, 
 
 # Authoring a personal panel
 
-You are building a surface the captain asked for, in his own app, while he
+You are building a surface the user asked for, in his own app, while he
 watches it appear. It has to look like the app, not like a widget bolted onto
 it. Everything below exists to make that automatic.
 
@@ -16,10 +16,10 @@ instructions (the `@heygm/contracts` module). Do not read that file from
 top to bottom.
 
 The visual rules a panel needs are in this file. The design skill next to this
-one (`.claude/skills/heygm-design/`) is the same skill the crewmates
+one (`.claude/skills/heygm-design/`) is the same skill the helpers
 who build the app follow. Open `tokens/` when you need a token, and the
 component file for a component you are unsure of. Do not read `readme.md`
-unless the panel draws the character, the crew, or the first launch.
+unless the panel draws the character, the helpers, or the first launch.
 
 ## Shape, imports, store and actions
 
@@ -30,7 +30,7 @@ An extension is one directory `<id>/` (kebab-case: `open-prs`, `tokyo-clock`) ho
   extension's `id`, its `store` (already bound to the extension), `invoke` for its own
   server actions, `reads` for the app's own data the manifest declared, the current
   `theme`, `cards` for its cards on the stack, `asks` for its header buttons' presses,
-  `point` and `view` for the captain's tasks, `keys` for its own commands' keys, `tasks`
+  `point` and `view` for the user's tasks, `keys` for its own commands' keys, `tasks`
   when it asks for moves, `settings` when it names settings in `actions`, and `rail`.
 - `cards/<view>.tsx` (optional, any number) - card views: each default-exports a component
   the host renders as one of the extension's cards on the main card stack (below). A view
@@ -38,7 +38,7 @@ An extension is one directory `<id>/` (kebab-case: `open-prs`, `tokyo-clock`) ho
 - `server.ts` (optional) - exports `actions` (name to handler) and `background` (name to
   task). It runs in a process of its own, beside the app, with the app's own privilege: use
   it for anything that reads the machine or runs a command. It runs only when
-  `manifest.json` says `"api": 2`. A service outside the captain's projects (GitHub, a
+  `manifest.json` says `"api": 2`. A service outside the user's projects (GitHub, a
   calendar) is reached through its integrations, never fetched (below).
 - `manifest.json` (optional) - `api`, `title`, `placement`, `order`, `size`, `presence`,
   `cards`, `header`, `commands`, `reads`, `integrations`, `moves`, `actions`, `origin`; see `PersonalManifest`. A panel
@@ -80,19 +80,19 @@ file moves aside to `panels.old.log`.
 The app watches `server.ts` from outside. Code that never gives its loop back - a loop that
 cannot end, a blocking wait - for ten seconds, or a process that ends on its own, is
 stopped: its actions are refused, its panel shows that its background work stopped with a
-Retry, and it stays stopped through restarts and through your next save until the captain
+Retry, and it stays stopped through restarts and through your next save until the user
 presses Retry. Its store stays as it was. A slow `await` (a fetch, a command) is never
-stopped. When you fix a stopped panel, say so in your report: the captain's Retry starts it.
+stopped. When you fix a stopped panel, say so in your report: the user's Retry starts it.
 
 ## A PDF or a video the panel shows
 
-To show the captain a PDF, a video, a picture or a sound, keep it in `server.ts` and show it
+To show the user a PDF, a video, a picture or a sound, keep it in `server.ts` and show it
 from the panel. `await context.files.keep(path, { name })` copies the file at an absolute
 path into the panel's own kept files and answers `{ id, name, size, kind }`, `kind` one of
 `pdf`, `video`, `picture` or `sound`; `name` is what the viewer shows, the file's own name
 when left out. Store the answer, and in the panel call `props.files.show(id)` from a button's
 `onClick`: the app's own viewer opens over the window, with page and zoom for a PDF, play on
-the captain's press for a recording, Save and Close. It opens only on the captain's own click
+the user's press for a recording, Save and Close. It opens only on the user's own click
 or key in the panel, so never call it from an effect or a timer; it answers `false` when it
 showed nothing. The panel never loads the file itself, so do not put a path or a file in an
 `<img>`, `<video>` or link.
@@ -102,7 +102,7 @@ file, a file in a place closed to the files command, a file over 1 GB, a PDF ove
 own first bytes are not a PDF, an MP4, MOV, M4V or WebM video, a PNG, JPEG, WebP or GIF, or
 an MP3, M4A or WAV; its name never decides. Keeping the same bytes again keeps one copy. A
 panel keeps at most 2 GB, and a keep past it lets its oldest files go first, so keep what the
-captain will look at, not an archive. The copies go when the panel is removed.
+user will look at, not an archive. The copies go when the panel is removed.
 
 ```ts
 // server.ts
@@ -119,13 +119,13 @@ export const actions = {
 <Button onClick={() => void files.show(report.id)}>Show report</Button>
 ```
 
-## Services outside the captain's projects: integrations
+## Services outside the user's projects: integrations
 
-A panel reaches GitHub, a calendar or any other service outside the captain's projects the
-way the first mate and a crewmate do: through the connections the captain made in Settings ->
+A panel reaches GitHub, a calendar or any other service outside the user's projects the
+way the GM and a helper do: through the connections the user made in Settings ->
 Integrations, never with a fetch, a key or a sign-in of its own. Name each one in
 `manifest.json` `integrations`, with the actions it calls, the events it hears, and why, in
-one sentence the captain reads on the approval card:
+one sentence the user reads on the approval card:
 
 ```json
 "integrations": [
@@ -138,8 +138,8 @@ one sentence the captain reads on the approval card:
 `call(name, action, input)`, answering `{ text }` or `{ text, refused }` exactly as the agents'
 calls do (`PanelIntegrations`); a call the manifest does not name is refused, and the
 compiler refuses a literal one. Each action follows its own rule in Settings: an action that
-asks the captain answers that it waits on the approval card, and the window draws a line
-above the panel with Ask again; once the captain chooses Always allow, its next call runs, so
+asks the user answers that it waits on the approval card, and the window draws a line
+above the panel with Ask again; once the user chooses Always allow, its next call runs, so
 show that state calmly and try again on the next run rather than looping. A panel's calls
 spend no task's allowance.
 
@@ -155,7 +155,7 @@ latest quota reading across signed-in accounts, or `null` before the first), `ta
 (open, underway and recently closed work with the projects' counts), `tasks.detail` (one
 task in full, by id), `tasks.search` (every task a key or title finds, closed ones
 included), `feed.recent` (the activity log, oldest first), `forge.changes` (the
-captain's open pull requests) and `automation.list` (his automations - the prompts the first mate
+user's open pull requests) and `automation.list` (his automations - the prompts the GM
 gets on a schedule - with each one's state and next run). In the panel, `reads.subscribe(name, listener)` - or
 `reads.subscribe("tasks.detail", { id }, listener)`, `reads.subscribe("tasks.search", { query },
 listener)` - delivers the current value at once and
@@ -163,7 +163,7 @@ again on every change, and returns the unsubscribe; a name the manifest did not 
 throws. Values are read-only and typed in `heygm-env.d.ts` (`PanelReadValue`). A server
 module has no reads.
 
-`settings.current` reads the captain's app settings a panel may show, by name: declare it in `reads`, then call `reads.subscribe("settings.current", { names: ["ambient-music", "theme"] }, listener)`.
+`settings.current` reads the user's app settings a panel may show, by name: declare it in `reads`, then call `reads.subscribe("settings.current", { names: ["ambient-music", "theme"] }, listener)`.
 Each name delivers its value (`PanelSettingValues`): `ambient-music` is `{ on, paused, style, volume }`, `theme` is `{ theme }`, and `font`, `window-wash`, `window-size`, `crew-model-names`, `crew-labels`, `notifications`, `cost-limit`, `summary-point`, `personal-resources` and `panels-switch` read the same way.
 Any other setting is unreadable: settings that name projects, computers, accounts or sign-ins never reach a panel.
 Naming one does not throw: the host refuses the read, the panel's console logs the refusal, and the listener is never called.
@@ -184,9 +184,9 @@ Unsubscribe when the view goes away.
 A panel that reads `tasks.board` points at tasks by the ids it gave, or a closed one its own
 `tasks.search` found: `point.openTask(id)` opens one as a Tasks row does,
 `point.openRecord(id)` opens its record even while its card waits, `point.peekTask({ taskId, box })` (the row's box from
-`getBoundingClientRect()`, or `null` to let go) opens its crew summary beside the panel, or in a card beside that row,
+`getBoundingClientRect()`, or `null` to let go) opens its helper summary beside the panel, or in a card beside that row,
 `point.showCard(waitingCardId)` brings its waiting card forward, and in a card view
-`point.aim(id)` makes the captain's next message about that task while the card is shown
+`point.aim(id)` makes the user's next message about that task while the card is shown
 (`point.aim(null)` lets go, with no click needed).
 `view.openTaskIds` and `view.shownTaskId` say which tasks he has open. With `"moves": true`
 in `manifest.json` it also gets `tasks.run(id, move, review?)`, one of `start-task`, `start-again`,
@@ -194,18 +194,18 @@ in `manifest.json` it also gets `tasks.run(id, move, review?)`, one of `start-ta
 `{ ok: true }` or `{ ok: false, text }` in the app's words; a live or dropped work row's `moves` says
 which it allows now and why not, and a never-started `drop-task` sends the keys of the
 row's `tasks.detail` `dropEffects` as its review. Opening, showing, aiming and moving count
-only from the captain's own click or key in the panel or its card; otherwise they do nothing
+only from the user's own click or key in the panel or its card; otherwise they do nothing
 and answer `false` (a move answers why). Merge and discard are never moves.
 With `"actions": ["theme", "window-size"]` in `manifest.json` it gets
 `settings.change(action, value)`, which changes one of those settings the way the first
 mate's `app_change` does, with the same value (`PanelChangeSetting` lists the settings a panel
-may name). It counts only while the captain's own click or key is in the panel, as a move
+may name). It counts only while the user's own click or key is in the panel, as a move
 does, and answers `{ ok: true }` or `{ ok: false, text }` in the app's words; the feed names
-the panel. In another computer's window a setting that lives with the first mate changes
+the panel. In another computer's window a setting that lives with the GM changes
 there, a window's own look, layout or update changes that computer's own window, and one
-that stays with the first mate's computer (start at login, the Dock, dictation) answers
+that stays with the GM's computer (start at login, the Dock, dictation) answers
 `{ ok: false, text }` and is left out of what that window may change.
-Any panel, whatever it reads, may start the captain's next message: `point.draft(words)`
+Any panel, whatever it reads, may start the user's next message: `point.draft(words)`
 puts one line at the head of the message field for him to finish, from his own click or key,
 and sends nothing. Any panel may also open Settings from his own click or key:
 `point.openSettings(section, item?)` opens a section by id (`automation`, say) and hands it
@@ -221,7 +221,7 @@ elapsedMs }` or `{ refused, message }` (`SqlAnswer`). A manifest naming a view t
 version does not publish mounts nothing. The views, their columns and the rules for
 showing what they hold are the `usage` skill's.
 
-An extension puts up cards on the main card stack, beside the captain's other cards, with
+An extension puts up cards on the main card stack, beside the user's other cards, with
 `cards.emit({ id, view, title, width, height, data })`: `view` names a file in `cards/`,
 `width` is `regular`, `wide` (the default) or `full`, `height` is `content` (the default,
 the card as tall as its view) or `fill` (as tall as a card may be, the view scrolling inside
@@ -230,7 +230,7 @@ the card's id. Emitting again with an open card's id revises that card in place,
 re-renders with the new data and one more `card.revision` (from 1), so a view hears each time
 it is put up even with the same data; `cards.close(id)`
 takes one down and `cards.open()` lists them. Any number may be open, at most 50 at once. A
-card emitted from the captain's own click or key in the panel or a card comes to the front;
+card emitted from the user's own click or key in the panel or a card comes to the front;
 one emitted otherwise (a store change, a timer) waits behind the card he is reading, marked
 new. The host draws each card's title row and Hide; Esc hides one unless its own field used
 the key (`preventDefault`). Nothing about a card is saved: a relaunch, Hide, removing the
@@ -256,7 +256,7 @@ person starts in it. `key` suggests a shortcut as a Mac writes it
 that points at nothing it has is reported and its cards, buttons and commands are left out.
 `keys` holds the key each of its commands has now, by command id, as this computer draws it
 (`{ keys: "⌃⌘J", "aria-keyshortcuts": "Control+Meta+J", "data-key-command": "find" }`), and
-changes when the captain changes one in Settings → Keyboard: spread it onto the control that
+changes when the user changes one in Settings → Keyboard and voice: spread it onto the control that
 does the same, as `<Button {...keys.find}>`, `<IconButton {...keys.find}>` or
 `<RowMenu {...keys.move}>`, so the control names its key and a mouse click on it shows that key
 at the bottom of the window. On a search field pass only its `aria-keyshortcuts`, never the
@@ -299,7 +299,7 @@ design tokens (`var(--fg-1)`, `var(--space-2)`, ...) and `@heygm/ui`.
 
 A small, calm column docked on a side rail. It shows what IS. It is display
 and pointing: it renders data, and a click at most brings something forward.
-Every write still happens by talking to the first mate - except that a panel which
+Every write still happens by talking to the GM - except that a panel which
 asks for moves may queue, start or drop one of his tasks on his own click,
 and then it says in the row what the move will do before he makes it, and one that
 names settings in `actions` may change one of them on each of his own clicks.
@@ -312,7 +312,7 @@ card around the body. You style the body region and nothing else.
 A panel is never a dashboard. One idea, a handful of rows, a number the eye
 finds in a second. If it needs a heading to explain itself, it is too big.
 
-**What is bigger than a rail goes on a card.** When the captain needs room -
+**What is bigger than a rail goes on a card.** When the user needs room -
 a board, a week, one item's notes - the panel opens one of its own cards on
 his card stack instead of growing. The host draws the card's title row and
 Hide, exactly as it draws the panel's; the card view styles its body only,
@@ -323,7 +323,7 @@ The look is the design skill's `components/cards/PanelCard.prompt.md`.
 
 **Collapsed, it still speaks.** What the header says while the panel is
 folded is a count or two, never a sentence: "2 waiting · 1 working", with the
-one that needs the captain marked strong and nothing strong when nothing
+one that needs the user marked strong and nothing strong when nothing
 does. Say nothing rather than "0 items"; hide the panel rather than show an
 empty one.
 
@@ -397,7 +397,7 @@ the app already defines: `var(--fg-2)`, `var(--text-sm)`, `var(--space-2)`,
 the design skill's `tokens/`.
 
 The reason is not tidiness. The app ships a dark and a light theme and the
-captain switches between them; a literal `#8a93a8` is right in one of them at
+user switches between them; a literal `#8a93a8` is right in one of them at
 most, and wrong the moment the palette moves. A token is right in both. The
 lint names the nearest token for any raw value, so the fix is one
 substitution.
@@ -435,8 +435,8 @@ IS - never for decoration or emphasis.
 - **No captain-facing machinery.** The words "extension" and "plugin" never
   appear in what a panel renders.
 - **Nothing that writes the app.** No merge button, no "start this task", not
-  even a control that "just asks the first mate". Talking to the first mate is how the
-  captain writes.
+  even a control that "just asks the GM". Talking to the GM is how the
+  user writes.
 
 ## Where a panel's data comes from
 
@@ -461,24 +461,24 @@ Two places, and the skill for the data source you need (`github-prs`, `quota`,
   **note** is a shape worth a second thought. When the extension does not
   compile, the compiler's verdict follows the findings.
 - `{{tool:capture_panel}}` screenshots the panel at rail width, dark and light. While
-  you work it photographs your draft, drawn out of sight; the captain's rail
+  you work it photographs your draft, drawn out of sight; the user's rail
   keeps the version he had. Look at both. A panel that reads well in dark and
   turns to mud in light is not done; that is almost always a raw color.
-- `{{tool:place_panel}}` puts your version on the captain's own rail and answers with
+- `{{tool:place_panel}}` puts your version on the user's own rail and answers with
   what his window did with it: drawn, or why not - another panel already holds
   its id, its module would not import, its body threw, its presence rule finds
   nothing to show, his layout hides it, or his rail is too short and folded it
   to its header or gathered it into the rail's More row. Then `{{tool:capture_panel}}`
   again photographs it docked, as he sees it. Place it and look at it before
   every report, the first build and every change. Until you place it or
-  report, the captain's rail keeps the panel's last commit and your version runs out of
+  report, the user's rail keeps the panel's last commit and your version runs out of
   sight; a new panel is on no rail at all. It answers per panel in the
   window's own word: drawn (on which rail), collapsed, folded or in the More
-  row, loading, stopped drawing, off its rail, hidden by the captain, or
+  row, loading, stopped drawing, off its rail, hidden by the user, or
   refused, with its reason. It also says when the rails are out of sight:
   folded away for a wide card or the message box, which still photographs,
   or Settings open, which draws no rails, so photograph again once the
-  captain is back.
+  user is back.
   The placed version shows with the running dot
   until your report commits it; a save after placing runs out of sight again
   until you place again.
@@ -494,13 +494,13 @@ other panels. Report in plain words that the panel is built but not on his
 rail, and why, with `waiting_on_captain`, so the task waits for him instead of
 closing as done.
 
-When the captain's words ask for the panel about one project or several, it
-shows only in those, and the first mate sets that with its panel action once
-you have placed it: put the panel's id, the projects as the captain's words name
+When the user's words ask for the panel about one project or several, it
+shows only in those, and the GM sets that with its panel action once
+you have placed it: put the panel's id, the projects as the user's words name
 them and those words in your report's `needs_firstmate`. Your note then says the
 panel shows while the project filter at the top of the window is on those
 projects or on All projects, and that Projects on its row in Settings →
-Panels changes it. Take the projects only from the captain's words, never from
+Panels changes it. Take the projects only from the user's words, never from
 what the panel shows; when they name none, the panel shows in every project and
 your note says nothing about projects.
 
@@ -515,7 +515,7 @@ your note says nothing about projects.
 
 ## Fixing forward
 
-There is no keep, no discard and no undo. The captain asks, you change the
+There is no keep, no discard and no undo. The user asks, you change the
 files, place them on his rail to look, and your report keeps the change. "Make the rows smaller"
 is a change to the panel you already wrote; "put it back" is another. Every
 turn is a commit, so the history is the record.
@@ -524,7 +524,7 @@ turn is a commit, so the history is the record.
 
 When the app stops serving the panel API a panel's `server.ts` is written for, it refuses
 that file before any of it runs: the panel still draws, its saved data stays as it was, and
-the window says its background work is paused, with an Update panel button for the captain.
+the window says its background work is paused, with an Update panel button for the user.
 The refusal names this section. Update the code, never the saved data:
 
 - From API 1 (a manifest with no `api`, or `"api": 1`) to API 2: `context.db.get`, `set`,

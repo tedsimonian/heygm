@@ -1,14 +1,14 @@
 ---
 name: computer-cleanup
-description: Look into a computer short on memory after the captain agrees; measure memory by owner, offer leftovers by task, and stop only the captain’s picks. Read before a cleanup look.
+description: Look into a computer short on memory after the user agrees; measure memory by owner, offer leftovers by task, and stop only the user’s picks. Read before a cleanup look.
 ---
 
 # A cleanup look
 
-The captain chose ask first: the first mate offers a read-only look before starting you, naming this computer and the use of the captain’s plan’s allowance.
+The user chose ask first: the GM offers a read-only look before starting you, naming this computer and the use of the user’s plan’s allowance.
 Confirm that permission in the task’s brief or card choice; if missing, ask before looking and start no investigation until yes.
 Permission to look is not permission to stop anything.
-Use the computer named in the brief; a shell on another computer cannot inspect it, so {{tool:report}} needs_firstmate to coordinate a crewmate there rather than guessing from local readings.
+Use the computer named in the brief; a shell on another computer cannot inspect it, so {{tool:report}} needs_firstmate to coordinate a helper there rather than guessing from local readings.
 Keep one look per computer, no project, and reuse its card and task while open.
 After an answer, another offer waits for a new memory warning ID, which the app gives only after the computer read normal for 30 minutes, or a new line-blocked notice for a different run; missing readings prove neither.
 No pressure notice authorizes killing, pausing, slowing or moving running work.
@@ -43,7 +43,7 @@ Use only installed programs’ read-only listings, with columns that name no com
 Do not start a stopped runtime, machine, simulator or container merely to list it.
 If a command might start a service, omit it and report the visibility gap.
 Match a candidate’s working folder, parent tree, recorded stop, identifier or named scratch disk against task records and evidence.
-A program whose working folder or files are in the app’s `kept/` folder, or that `kept/jobs.json` lists, is a job the captain asked to keep running after its task closed: its folder name names the task that set it up, but it is never that task’s leftover, and it is never offered to stop.
+A program whose working folder or files are in the app’s `kept/` folder, or that `kept/jobs.json` lists, is a job the user asked to keep running after its task closed: its folder name names the task that set it up, but it is never that task’s leftover, and it is never offered to stop.
 Include the app’s named `work/worktree-trash/` folder when a candidate’s working folder points there; do not sweep other folders to find it.
 A retired folder keeps its original basename with a random suffix; task temporary folders can include `<task-id>-temp-<suffix>`, and older folders can include a timestamp before the original basename.
 Treat the original task id as a lookup lead, not the random suffix; confirm it with {{tool:tasks}} and the task’s recorded paths or timeline.
@@ -56,7 +56,7 @@ A close report is a lead, not a current process reading or authority to rerun it
 Programs of open tasks and CI are named with their owner, never offered as picks, even if idle.
 An uncertain program might belong to open work: name that uncertainty and do not offer it until resolved.
 Programs genuinely outside task ownership may be offered, never recommended, with what they do and the cost of stopping them.
-Unowned does not mean idle or abandoned: the captain’s interactive agent sessions in another terminal tool can be live work.
+Unowned does not mean idle or abandoned: the user’s interactive agent sessions in another terminal tool can be live work.
 State that stopping such a session interrupts that work and may lose unsaved progress; if its role or stopping cost cannot be established, name the uncertainty and do not offer it.
 Do not offer macOS services that need an administrator password, or the app and programs this look needs to remain reachable.
 Report missing access rather than bypassing it.
@@ -74,7 +74,7 @@ Give every candidate a stable checkbox value and an associated label, all under 
 Leave every checkbox unchecked; mark eligible finished-task leftovers data-inf-recommended, but never mark unowned programs recommended.
 This is a closed list of measured candidates, so use data-inf-options-only: a new candidate needs another read, not a free-form stop command.
 The footer offers Stop selected and Leave running; the body’s controls send nothing and stop nothing.
-Mark Stop selected with allows, naming the offered candidates, their stopping/deletion costs, and that the permission covers only the captain’s explicit picks for the rest of this task.
+Mark Stop selected with allows, naming the offered candidates, their stopping/deletion costs, and that the permission covers only the user’s explicit picks for the rest of this task.
 An empty selection stops nothing.
 Keep the mapping from stable values to program identity, start time, ownership evidence, stop method and created or borrowed resources in private task evidence.
 Never interpret an unchecked recommendation, Got it, a dismissal or permission to look as a selection.
@@ -93,10 +93,10 @@ For anything else, use the program’s graceful stop or shutdown command scoped 
 If the command fails or the result is unknown, re-read status and report it; do not escalate to a force stop or repeat an uncertain effect without new permission.
 Delete only the exact disposable resource a finished task created when its deletion was disclosed in the selected item.
 Only stop what a task borrowed; never delete shared disks, images, volumes, simulator sets or personal data.
-A selected unowned program is stopped, not deleted, unless the captain separately authorizes deletion.
+A selected unowned program is stopped, not deleted, unless the user separately authorizes deletion.
 
 Recheck all offered identities, selected and unselected, and take another pressure and memory reading.
 Report which selections stopped, which remained and why, that unselected programs were left alone, and the observed memory change without promising it all came from these stops.
 Keep evidence of the before reading, selection, identity check and after reading.
 Stop and remove this look’s own disposable proof resources before closing; use registered stops for anything the look itself starts.
-The first mate receives the result on this task, not through another cleanup task.
+The GM receives the result on this task, not through another cleanup task.

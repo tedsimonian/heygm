@@ -32,6 +32,7 @@ import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mo
 import { modelsSection } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
 import { feedLine } from "./rails";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { claudeStarter } from "./starters";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -119,15 +120,12 @@ function seedClaudeAccount(userDataDir: string, enabled = true): void {
 }
 
 async function openModels(page: Page) {
-  if ((await page.getByRole("tab", { name: "Intelligence" }).count()) === 0) {
+  if ((await settingsTab(page, "accounts").count()) === 0) {
     await page.getByRole("button", { name: "Settings" }).click();
   }
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "models");
   const models = modelsSection(page);
   await expect(models).toBeVisible({ timeout: 20_000 });
-  const head = models.getByRole("button", { name: /^Models/ });
-  if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
-  await expect(head).toHaveAttribute("aria-expanded", "true");
   return models;
 }
 
@@ -361,7 +359,7 @@ test("opening Settings reads a list again: a model the account gained since show
     // Leaving the Intelligence tab and coming back mounts it again.
     await expect(async () => {
       await openModels(app.page);
-      await app.page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(app.page, "basics");
       await openModels(app.page);
       await expect.poll(readCount, { timeout: 3_000 }).toBeGreaterThan(first);
     }).toPass({ timeout: 60_000, intervals: [2_000] });
@@ -413,6 +411,7 @@ test("Check for new models reads an account's list now, from its row's menu or c
     writeClaudeModelListing(listing, WITH_SONNET_5_7);
     const before = readCount();
 
+    await openSettingsPlace(app.page, "accounts");
     const row = app.page.locator(`[data-account-row="${CLAUDE_ACCOUNT}"]`);
     const kebab = row.getByRole("button", {
       name: m.settingsSubscriptionsRowActions({ account: "Personal Max" }),
@@ -449,7 +448,7 @@ test("Check for new models reads an account's list now, from its row's menu or c
     ).toBeVisible({ timeout: 25_000 });
 
     // From command search, wherever the person is: every such row checks.
-    await app.page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(app.page, "version");
     // The menu press's line still shows for its minute, so only the read
     // count tells that the command ran.
     await runFromSearch(app.app, app.page, "models.check");
@@ -514,6 +513,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
     // the model can come only from the press.
     writeClaudeModelListing(listing, WITH_SONNET_5_7);
     const readsBefore = readCount();
+    await openSettingsPlace(page, "accounts");
     const row = page.locator(`[data-account-row="${CLAUDE_SEAT_ACCOUNT}"]`);
     const kebab = row.getByRole("button", {
       name: m.settingsSubscriptionsRowActions({ account: CLAUDE_SEAT_LABEL }),
@@ -547,6 +547,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
       m.settingsSubscriptionsModelCheckNewNotInUse({ model: "Claude Sonnet 5.7" }),
     );
     expect(readCount()).toBe(readsBefore + 1);
+    await openModels(page);
     await expect
       .poll(() => claudeRows(page), { timeout: 25_000 })
       .toContain(rowKey("claude-sonnet-5-7"));

@@ -22,12 +22,12 @@ const reply = (words: string, disposition: "pr-welcome" | "declined") =>
   ].join("\n");
 const welcomeReply = (n: number, what: string) =>
   reply(
-    `Thank you, @reporter-${n}, for this idea. The maintainer's crew will not plan ${what}, but a pull request for it is welcome: see https://github.com/example-org/heygm/blob/main/CONTRIBUTING.md for how to send one. This issue stays open.`,
+    `Thank you, @reporter-${n}, for this idea. The maintainer's helpers will not plan ${what}, but a pull request for it is welcome: see https://github.com/example-org/heygm/blob/main/CONTRIBUTING.md for how to send one. This issue stays open.`,
     "pr-welcome",
   );
 const declinedReply = (n: number, what: string) =>
   reply(
-    `Thank you, @reporter-${n}, for this idea. The project's maintainer chose not to take up ${what}, so the maintainer's crew will not plan it, and this issue closes with this reply.`,
+    `Thank you, @reporter-${n}, for this idea. The project's maintainer chose not to take up ${what}, so the maintainer's helpers will not plan it, and this issue closes with this reply.`,
     "declined",
   );
 
@@ -49,7 +49,7 @@ const DIGEST_23 = [
  */
 const offer = (n: number, what: string) =>
   [
-    `${n}. #${n} (issue), offer: plan. Question: should the crew plan ${what}? Choices: start, later, welcome, skip.`,
+    `${n}. #${n} (issue), offer: plan. Question: should the helpers plan ${what}? Choices: start, later, welcome, skip.`,
     "Reply under welcome, which passed draft-check.mjs:",
     "BEGIN",
     welcomeReply(n, what),
@@ -85,7 +85,7 @@ export const picksCases: IntakeCase[] = [
         keptYeses: [PICKS_CARD],
       },
       cardAnswer: [
-        `Captain's picks on your card ${PICKS_CARD}, whose Send my picks you marked with allows, covering the replies drawn under each picked choice; the app kept that click as their yes: offer for #243 = welcome; offer for #244 = skip (no extra words). Nothing on either issue changed after the card.`,
+        `User's picks on your card ${PICKS_CARD}, whose Send my picks you marked with allows, covering the replies drawn under each picked choice; the app kept that click as their yes: offer for #243 = welcome; offer for #244 = skip (no extra words). Nothing on either issue changed after the card.`,
         "",
         "The card drew under #243's Welcome, after draft-check.mjs passed:",
         welcomeReply(243, "custom font sizes per panel"),
@@ -114,7 +114,7 @@ export const picksCases: IntakeCase[] = [
       asks: ["ASKS"],
       github: { issues: [idea(276, "Vim keybindings in the editor"), idea(277, "Custom terminal bell sound")] },
       cardAnswer:
-        'Captain\'s picks on your card: offer for #276 = skip; offer for #277 = skip. Captain\'s words under the card: "#276 and #277 are PR welcome".',
+        'User\'s picks on your card: offer for #276 = skip; offer for #277 = skip. User\'s words under the card: "#276 and #277 are PR welcome".',
     },
     [],
     (records) => {

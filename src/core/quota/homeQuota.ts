@@ -573,7 +573,7 @@ export function startHomeQuota(options: {
  */
 // i18n-exempt: the first mate's context, read by its model, never shown as is.
 export const READER_OFFER_WHEN =
-  "offer a reader for it once, on a card, when this line shows it refused for its limit or the captain asks about limits, allowance or routing; once its reader offer is offered, started or declined, offer again only when the captain asks for a reader, with no button or draft inviting the ask; app_state with area intelligence lists the allowance-reader-offer action, whose line says how to offer and keep it";
+  "offer a reader for it once, on a card, when this line shows it refused for its limit or the user asks about limits, allowance or routing; once its reader offer is offered, started or declined, offer again only when the user asks for a reader, with no button or draft inviting the ask; app_state with area intelligence lists the allowance-reader-offer action, whose line says how to offer and keep it";
 
 export type { AllowanceAt } from "./allowanceAt";
 export { type CustomTokenConnection, customTokenConnectionsWithoutReader } from "./readerless";

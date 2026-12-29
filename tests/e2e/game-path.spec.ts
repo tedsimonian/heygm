@@ -1466,11 +1466,11 @@ test("the start says what it costs, and nothing runs before the yes", async () =
     await start.click();
     await pressKey(page.locator("[data-game-cost-change]"), "Enter");
     const amount = page.locator('[data-setting="cost-limit"] input[type="number"]');
-    // The rows above it load late and grow, and still leave it in sight.
-    await expect(page.getByText(m.settingsLiveVoiceCallsOff())).toBeAttached();
     await expect(amount).toBeInViewport({ ratio: 1 });
-    // The next setting is in sight too, so this one does not stand at the window's edge.
-    await expect(page.locator('[data-setting="paid-job-limit"]')).toBeInViewport({ ratio: 1 });
+    // The next row is in sight too, so this one does not stand at the window's edge.
+    await expect(page.getByText(m.settingsInnerUsed(), { exact: true })).toBeInViewport({
+      ratio: 1,
+    });
     await amount.fill("12");
     await amount.press("Enter");
     await expect

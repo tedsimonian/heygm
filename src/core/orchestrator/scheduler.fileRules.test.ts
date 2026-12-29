@@ -74,7 +74,7 @@ describe("a file rule in the Scheduler", () => {
     scheduler.update(rule.id, {}, { enable: true });
     const newer = { ...RULE, prompt: "Reply within a day." };
     expect(() => scheduler.applyFileRule(rule.id, newer, "c".repeat(40))).toThrow(
-      "A rule that is on takes new text only with the captain's approval.",
+      "A rule that is on takes new text only with the user's approval.",
     );
     expect(scheduler.rule(rule.id)).toMatchObject({ prompt: changed.prompt });
     expect(scheduler.applyFileRule(rule.id, newer, "c".repeat(40), { captain: true }).prompt).toBe(

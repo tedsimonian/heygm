@@ -336,11 +336,11 @@ export class PluginInstaller {
       if (agreed && canonicalCapabilities(agreed) === canonicalCapabilities(staged.capabilities)) {
         // An update asking for nothing he did not already agree to (A2a).
         await this.commit(id, staged, existing);
-        return `Updated "${staged.title}" by ${staged.name} to ${staged.version}. It asks for nothing new, so it went in without asking the captain again.`;
+        return `Updated "${staged.title}" by ${staged.name} to ${staged.version}. It asks for nothing new, so it went in without asking the user again.`;
       }
       this.options.records.stage(id, staged);
       this.options.cards.raise(consentCard(id, staged, agreed));
-      return `"${staged.title}" by ${staged.name} ${staged.version} is fetched and checked. The captain is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.`;
+      return `"${staged.title}" by ${staged.name} ${staged.version} is fetched and checked. The user is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.`;
     } finally {
       await rm(workDir, { recursive: true, force: true });
     }
@@ -483,7 +483,7 @@ export class PluginInstaller {
           },
         ],
       });
-      return `The runbook is fetched and pinned. Only the captain's consent card adds it, with the panels it names. Say nothing more about it.${toolsNote(manifest.tools)}`;
+      return `The runbook is fetched and pinned. Only the user's consent card adds it, with the panels it names. Say nothing more about it.${toolsNote(manifest.tools)}`;
     } catch (error) {
       return `Not added: ${errorText(error)}`;
     }
@@ -656,7 +656,7 @@ function toolsNote(tools: readonly RunbookTool[] | undefined): string {
   if (!tools?.length) return "";
   const fence = { label: "added-plugin", value: randomBytes(8).toString("hex"), at: Date.now() };
   // i18n-exempt: a tool answer the first mate words for the person.
-  return ` It works with outside tools the app does not connect by itself. Once the captain adds it and wants one, offer it through app_change integration-add-mcp; one with no runs needs a key or a file first, so point them to its maker's page.\n${fencedAnswer(tools.map((tool) => JSON.stringify(tool)).join("\n"), fence)}`;
+  return ` It works with outside tools the app does not connect by itself. Once the user adds it and wants one, offer it through app_change integration-add-mcp; one with no runs needs a key or a file first, so point them to its maker's page.\n${fencedAnswer(tools.map((tool) => JSON.stringify(tool)).join("\n"), fence)}`;
 }
 
 function identityOf(record: PluginRecord): string | null {

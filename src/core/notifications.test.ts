@@ -430,7 +430,7 @@ describe("CardNotifier", () => {
     });
 
     it("cuts a long body at a whole word with an ellipsis", () => {
-      const sentence = "Every crewmate now names the work it finished in plain words. ";
+      const sentence = "Every helper now names the work it finished in plain words. ";
       const notice = noticeOf(
         card({ id: "long", title: "A long note", body: `<p>${sentence.repeat(20)}</p>` }),
       );
@@ -560,7 +560,7 @@ describe("CardNotifier and HeyGM's own notes (#656)", () => {
         away: fresh("awayAfterStage"),
       },
     };
-    const ENDED = { by: "firstmate" as const, at: 5, line: "The first mate ended this card." };
+    const ENDED = { by: "firstmate" as const, at: 5, line: "The GM ended this card." };
     const inState = (base: Card, state: State): Card[] => {
       if (state === "absent") return [];
       if (state === "ready") return [base];

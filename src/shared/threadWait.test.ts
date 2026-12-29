@@ -39,18 +39,18 @@ describe("what a captain reply under a crewmate's card waits on", () => {
 });
 
 describe("the waiting line's words", () => {
-  const words = (wait: ThreadWait) => threadWaitWords(wait, "crewmate 7", NOW);
+  const words = (wait: ThreadWait) => threadWaitWords(wait, "helper 7", NOW);
 
   // INF-770: the line ends with the way on, since a reply never moves the card.
   it("says the reply is saved, names who goes next and ends with the way on", () => {
     expect(words({ on: "checks" })).toBe(
-      `Saved. Crewmate 7 is waiting for the checks to finish, then answers. ${PUT_ASIDE_WAY_ON}`,
+      `Saved. Helper 7 is waiting for the checks to finish, then answers. ${PUT_ASIDE_WAY_ON}`,
     );
     expect(words({ on: "author" })).toBe(
-      `Saved. Crewmate 7 has not answered yet. ${PUT_ASIDE_WAY_ON}`,
+      `Saved. Helper 7 has not answered yet. ${PUT_ASIDE_WAY_ON}`,
     );
     expect(threadWaitWords({ on: "author" }, undefined, NOW)).toBe(
-      `Saved. The crewmate has not answered yet. ${PUT_ASIDE_WAY_ON}`,
+      `Saved. The helper has not answered yet. ${PUT_ASIDE_WAY_ON}`,
     );
   });
 
@@ -60,10 +60,10 @@ describe("the waiting line's words", () => {
       hold: { class: "no_headroom", provider: "Claude", resetsAt: AT_1_10 },
     });
     expect(spent).toBe(
-      "Saved, not sent yet: your Claude plan's allowance is used up and resets 1:10pm. It goes to crewmate 7 then, on its own. To go on sooner, ask your GM to move the work to another model.",
+      "Saved, not sent yet: your Claude plan's allowance is used up and resets 1:10pm. It goes to helper 7 then, on its own. To go on sooner, ask your GM to move the work to another model.",
     );
     expect(words({ on: "account", hold: { class: "signed_out", provider: "Claude" } })).toContain(
-      "Claude needs you to sign in again. Sign in from Settings, under Intelligence, and it goes to crewmate 7.",
+      "Claude needs you to sign in again. Sign in from Settings, under AI and spending, and it goes to helper 7.",
     );
     const refused = words({ on: "account", hold: { class: "refused", provider: "Claude" } });
     expect(refused).toContain("once you sign in to another Claude account or update Claude");
@@ -75,7 +75,7 @@ describe("the waiting line's words", () => {
   it("names the Mac a held account is on, for a task that runs on another Mac", () => {
     const where = "on Mac mini";
     expect(words({ on: "account", hold: { class: "signed_out", provider: "Claude", where } })).toBe(
-      "Saved, not sent yet: Claude needs you to sign in again on Mac mini. Sign in from Settings, under Intelligence, and it goes to crewmate 7.",
+      "Saved, not sent yet: Claude needs you to sign in again on Mac mini. Sign in from Settings, under AI and spending, and it goes to helper 7.",
     );
     expect(
       words({
@@ -86,7 +86,7 @@ describe("the waiting line's words", () => {
     expect(
       words({ on: "account", hold: { class: "refused", provider: "Claude", where: "as Builder" } }),
     ).toContain(
-      "Claude is refusing this sign-in as Builder. It goes to crewmate 7 once you sign in to another Claude account as Builder or update Claude.",
+      "Claude is refusing this sign-in as Builder. It goes to helper 7 once you sign in to another Claude account as Builder or update Claude.",
     );
   });
 
@@ -103,13 +103,13 @@ describe("the waiting line's words", () => {
       },
     });
     expect(line).toBe(
-      "Saved, not sent yet: this task's model needs extra usage on your Claude plan, and it is used up. It goes to crewmate 7 on its own once extra usage has room again or the plan resets. To go on sooner, ask your GM to move the work to another model.",
+      "Saved, not sent yet: this task's model needs extra usage on your Claude plan, and it is used up. It goes to helper 7 on its own once extra usage has room again or the plan resets. To go on sooner, ask your GM to move the work to another model.",
     );
   });
 
   it("says when an allowance with no known reset comes back without inventing a time", () => {
     const line = words({ on: "account", hold: { class: "no_headroom", provider: "Claude" } });
-    expect(line).toContain("It goes to crewmate 7 once it resets, on its own.");
+    expect(line).toContain("It goes to helper 7 once it resets, on its own.");
     expect(line).not.toMatch(/resets \w/);
   });
 });

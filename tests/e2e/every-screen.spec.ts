@@ -1,8 +1,10 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { SETTINGS_PAGE_IDS } from "../../src/shared/settingsLayout";
 import { brokenOn } from "./axe";
 import { observeElement } from "./frames";
 import { launchApp } from "./launch";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { runFromSearch } from "./windowKeys";
 
@@ -13,7 +15,7 @@ import { runFromSearch } from "./windowKeys";
  * - Promised result: each screen opens, says something, logs no error, and
  *   every control has a name and readable colors.
  * - Data: none; a new person's app with a model connected.
- * - Completion signal: each screen's own heading or selected tab.
+ * - Completion signal: each screen's own heading, or the page opened.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
@@ -29,7 +31,7 @@ const KNOWN: readonly { rule: string; screen: RegExp; most: number }[] = [
 
 for (const theme of ["dark", "light"] as const) {
   test(`every screen opens and can be read, ${theme}`, async () => {
-    test.setTimeout(180_000);
+    test.setTimeout(360_000);
     const { app, page, close } = await launchApp({ withMockProvider: true, lists: "new-profile" });
     const broken: string[] = [];
     page.on("pageerror", (error) => broken.push(`${theme}: ${error.message}`));
@@ -68,17 +70,21 @@ for (const theme of ["dark", "light"] as const) {
       await read("Editors");
       await page.keyboard.press("Escape");
       await topBar("Settings").click();
-      const tabs = await page.getByRole("tab").allTextContents();
-      expect(tabs.length).toBeGreaterThan(5);
-      for (const name of tabs) {
-        const tab = page.getByRole("tab", { name, exact: true });
-        await tab.click();
-        await expect(tab).toHaveAttribute("aria-selected", "true");
-        const panel = page.getByRole("tabpanel");
-        // Observe is a page of its own in a frame; every other section says its own words.
-        if (name === "Observe") await expect(observeElement(page)).toBeVisible();
-        else await expect(panel).toContainText(/\S/);
-        await read(`Settings ${name}`);
+      for (const id of SETTINGS_PAGE_IDS) {
+        const shown = await openSettingsPlace(page, id);
+        await expect(settingsTab(page, id)).toHaveAttribute("aria-selected", "true");
+        await expect(shown).toContainText(/\S/);
+        await read(`Settings ${id}`);
+        const inners = shown.locator("[data-settings-open]");
+        for (const inner of await inners.evaluateAll((buttons) =>
+          buttons.map((button) => button.getAttribute("data-settings-open") ?? ""),
+        )) {
+          const opened = await openSettingsPlace(page, inner);
+          // Observe is a page of its own in a frame; every other page says its own words.
+          if (inner === "observe") await expect(observeElement(page)).toBeVisible();
+          else await expect(opened).toContainText(/\S/);
+          await read(`Settings ${id} ${inner}`);
+        }
       }
       expect(broken).toEqual([]);
     } finally {

@@ -126,7 +126,7 @@ describe("FirstmateAgent durable inbox (design A)", () => {
     notifyProse(
       db,
       agent,
-      "[fm-op] crewmate 1 reported on task ab12: done",
+      "[fm-op] helper 1 reported on task ab12: done",
       "crewmate-report",
       "ab12",
     );
@@ -148,7 +148,7 @@ describe("FirstmateAgent durable inbox (design A)", () => {
     agent.pokeInbox();
     await tick();
     expect(session.prompts).toHaveLength(3);
-    expect(session.prompts[2]).toContain("crewmate 1 reported");
+    expect(session.prompts[2]).toContain("helper 1 reported");
     session.emitTurnEnd("noted");
     session.resolveNextPrompt();
     await tick();
@@ -259,7 +259,7 @@ describe("a program's bound", () => {
     );
     await tick();
     expect(JSON.stringify(await raise())).toContain(
-      "program_bound is raised only on the captain's words",
+      "program_bound is raised only on the user's words",
     );
     expect(f.tasks.get("pr0g")?.shape?.program?.bound).toBe(4);
     await finish();

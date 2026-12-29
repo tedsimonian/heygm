@@ -8,5 +8,5 @@ Once the run starts, keep its request title and squash message unchanged; changi
 Once your proof is accepted, prepare the story with the same request title and squash message, then show your merge card; an approval while the run still runs waits for it.
 For a held batch's fix only, this wins over the `careful-change` skill's push order and the proof handoff's "report without pushing"; every other Careful rule still holds.
 
-Repairs to an existing captain-approved change in the batch follow that change's repair declaration, not the initial review of a new fix.
+Repairs to an existing user-approved change in the batch follow that change's repair declaration, not the initial review of a new fix.
 The repair does not grant approval to merge or waive current checks.

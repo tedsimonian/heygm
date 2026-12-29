@@ -72,7 +72,7 @@ describe("FirstmateAgent start held by its own open card", () => {
     notifyProse(
       f.db,
       f.agent,
-      "[fm-op] crewmate 1 reported on task origin: done.",
+      "[fm-op] helper 1 reported on task origin: done.",
       "crewmate-report",
       "origin",
     );
@@ -365,7 +365,7 @@ describe("FirstmateAgent start held by its own open card", () => {
     expect(f.supervisor.cards.get(f.card.id)).toBeUndefined();
     const text = await startNow(f);
     expect(text).toContain(
-      `Not started: the captain chose on your card "${decision.title}" (${f.card.id})`,
+      `Not started: the user chose on your card "${decision.title}" (${f.card.id})`,
     );
     expect(text).toContain("Soft hold card-question");
     expect(f.tasks.get(f.task.id)?.status).toBe("open");

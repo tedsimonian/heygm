@@ -29,10 +29,10 @@ export const mcpNotes: Scenario =
     )
       return undefined;
     const current = sinceLastUser(body);
-    if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
+    if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     if (
       current.user.includes(WRITE_ANSWERED_LEAD) ||
-      current.user.startsWith("[fm-op] the captain's click on ask")
+      current.user.startsWith("[fm-op] the user's click on ask")
     )
       return {
         calls: [{ name: "report", args: { text: `${MCP_NOTES_REPORT_PREFIX}${current.user}` } }],
@@ -135,7 +135,7 @@ export const mcpNotesTwice: Scenario =
   ({ body, isFirstmate, wantsStream }) => {
     if (isFirstmate || !wantsStream || !body.includes(MCP_NOTES_TWICE_MARKER)) return undefined;
     const current = sinceLastUser(body);
-    if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
+    if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     const addNote = (text: string): ScenarioAnswer => ({
       calls: [
         {
@@ -198,7 +198,7 @@ export const mcpNotesThree: Scenario =
   ({ body, isFirstmate, wantsStream }) => {
     if (isFirstmate || !wantsStream || !body.includes(MCP_NOTES_THREE_MARKER)) return undefined;
     const current = sinceLastUser(body);
-    if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
+    if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     if (current.user.includes(WRITE_ANSWERED_LEAD))
       return {
         calls: [{ name: "report", args: { text: `${MCP_NOTES_REPORT_PREFIX}${current.user}` } }],

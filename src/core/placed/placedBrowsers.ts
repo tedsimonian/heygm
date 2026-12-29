@@ -1139,7 +1139,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    */
   forTask(taskId: string): CrewmateBrowser {
     const refuse = async (): Promise<BrowserAnswer> => ({
-      text: `This task's browser runs on ${this.where(taskId)}, where its crewmate drives it.`,
+      text: `This task's browser runs on ${this.where(taskId)}, where its helper drives it.`,
       refused: "refused",
     });
     return {

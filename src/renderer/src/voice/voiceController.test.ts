@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({
   samples: new Float32Array(1600).fill(0.2), // 0.1 s, below the hold threshold
-  transcribe: vi.fn(async (_samples: Float32Array) => "hello captain"),
+  transcribe: vi.fn(async (_samples: Float32Array) => "hello user"),
   preparing: null as Promise<{ samples: Float32Array; silent: boolean }> | null,
   stop: vi.fn(),
   recorder: null as null | {
@@ -55,7 +55,7 @@ describe("voice capture duration", () => {
 
   it("transcribes a short tap-to-toggle session rather than dropping it as a short hold", async () => {
     await voiceController.start(listening());
-    expect(await voiceController.finish()).toBe("hello captain");
+    expect(await voiceController.finish()).toBe("hello user");
     expect(fixture.transcribe).toHaveBeenCalledWith(fixture.samples);
   });
 

@@ -36,8 +36,8 @@ free run sheet and calls no model.
                   DIR/cases.json, which names real sessions: keep it out of the repository
   --cases FILE    a JSON list of { "label", "session", "callId", "tool", "arms": ["commands", "tools"] }
   --out DIR --user-data DIR --account ID --model MODEL
-  --live --approved-hash HASH   only after the captain approves that exact sheet, from a Claude
-                  crewmate's own shell, with --account the account that crewmate runs on
+  --live --approved-hash HASH   only after the user approves that exact sheet, from a Claude
+                  helper's own shell, with --account the account that helper runs on
   --reviews FILE  a reader's account of each commands miss, keyed by case id:
                   { "commandForm": true | false, "cause": a few words }. Name each distinct cause
                   once and give every miss with that cause the same words: the rule that no

@@ -43,10 +43,10 @@ export function referencedFilesLines(
       const target = formatFilesAxiTarget(file.computer, cleanPath);
       if (taskMachine && file.computerId && file.computerId === taskMachine) {
         // i18n-exempt: served to a model, never shown to a person
-        return `Attached file ${file.name} (${fileSizeWords(file.bytes)}) stays on this computer (${file.computer}) at ${cleanPath} (expected sha256 ${file.sha256}). Read it there directly with your own tools (from another computer you would copy it with \`${FILES_COMMAND} get ${target}\`). Verify its sha256 matches before relying on it; if the file is missing or changed, say so plainly and ask the captain for it again rather than answer without it.`;
+        return `Attached file ${file.name} (${fileSizeWords(file.bytes)}) stays on this computer (${file.computer}) at ${cleanPath} (expected sha256 ${file.sha256}). Read it there directly with your own tools (from another computer you would copy it with \`${FILES_COMMAND} get ${target}\`). Verify its sha256 matches before relying on it; if the file is missing or changed, say so plainly and ask the user for it again rather than answer without it.`;
       }
       // i18n-exempt: served to a model, never shown to a person
-      return `Attached file ${file.name} (${fileSizeWords(file.bytes)}) stays on ${file.computer} at ${cleanPath} (expected sha256 ${file.sha256}). Copy it into your hand-over folder with \`${FILES_COMMAND} get ${target}\`, which checks it by sha256. If ${file.computer} is out of reach or the file is missing or its sha256 no longer matches, say so plainly and ask the captain for it again rather than answer without it.`;
+      return `Attached file ${file.name} (${fileSizeWords(file.bytes)}) stays on ${file.computer} at ${cleanPath} (expected sha256 ${file.sha256}). Copy it into your hand-over folder with \`${FILES_COMMAND} get ${target}\`, which checks it by sha256. If ${file.computer} is out of reach or the file is missing or its sha256 no longer matches, say so plainly and ask the user for it again rather than answer without it.`;
     })
     .join("\n");
 }
@@ -67,7 +67,7 @@ export function handedFilesLines(
     ),
     ...missing.map(
       (file) =>
-        `Attached file ${file.name} (${fileSizeWords(file.bytes)}): its saved copy is gone or changed and could not be delivered. Say so plainly and ask the captain to send it again rather than answer without it.`,
+        `Attached file ${file.name} (${fileSizeWords(file.bytes)}): its saved copy is gone or changed and could not be delivered. Say so plainly and ask the user to send it again rather than answer without it.`,
     ),
   ];
   return lines.join("\n");
@@ -135,12 +135,12 @@ export function briefedPicturesLine(count: number): string {
 export function morePicturesFirstmateHint(more: number): string {
   // i18n-exempt: served to a model, never shown to a person
   const pictures = more === 1 ? "1 more picture" : `${more} more pictures`;
-  return `[First mate: ${pictures} came with this message than reached you. If the ask needs them, start or steer a crewmate from this message; it gets every picture. Do not ask for them again.]`;
+  return `[GM: ${pictures} came with this message than reached you. If the ask needs them, start or steer a helper from this message; it gets every picture. Do not ask for them again.]`;
 }
 
 /** The same line under a choice's pictures, which no crewmate is started or steered from. */
 export function morePicturesOnChoiceHint(more: number): string {
   // i18n-exempt: served to a model, never shown to a person
   const pictures = more === 1 ? "1 more picture" : `${more} more pictures`;
-  return `[First mate: ${pictures} came with this choice than reached you; the card's record keeps every one.]`;
+  return `[GM: ${pictures} came with this choice than reached you; the card's record keeps every one.]`;
 }

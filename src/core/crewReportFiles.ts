@@ -220,7 +220,7 @@ function runPass(places: Places, chunkBytes: number): Promise<CrewReportPass> {
     thread.once("message", resolve);
     thread.once("error", reject);
     // i18n-exempt: a line in the app's own log, read in English like its others
-    thread.once("exit", () => reject(new Error("the crew report thread stopped")));
+    thread.once("exit", () => reject(new Error("the helper report thread stopped")));
     // After the listeners: adding a worker's first "message" listener refs it again in Node.
     thread.unref();
   });

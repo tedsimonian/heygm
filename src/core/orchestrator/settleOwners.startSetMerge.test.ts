@@ -119,7 +119,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
       "answers ask naming another direction",
       { value: `ask:d:${DOCS.id}`, outcome: "answered" as const },
     ],
-  ])("keeps the card for the captain when the merge question %s", async (_when, answer) => {
+  ])("keeps the card for the user when the merge question %s", async (_when, answer) => {
     const { h, card } = await offered("none", answer);
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
     expect(card()?.body).toContain(
@@ -134,7 +134,9 @@ describe("a task set at its start to merge by itself under a direction", () => {
       outcome: "answered",
     });
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
-    expect(card()?.body).toContain("Your direction d:d-meter-fixes leaves this merge to you.");
+    expect(card()?.body).toContain(
+      "You asked to decide about changes like this yourself, so it waits for your yes.",
+    );
     expect(h.forge.merges).toEqual([]);
   });
 
@@ -153,7 +155,7 @@ describe("a task in a project set to merge on its own, with standing directions"
     ["cannot tell", "abstained" as const],
     ["fails", "failed" as const],
   ])(
-    "asks the captain when the merge question %s, and their click merges it",
+    "asks the user when the merge question %s, and their click merges it",
     async (_when, outcome) => {
       const { h, card } = await offered("none", { value: "unsure", outcome }, "project");
       await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));

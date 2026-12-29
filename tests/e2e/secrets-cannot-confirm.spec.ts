@@ -21,6 +21,7 @@ import type { LaunchedApp } from "./launch";
 import { promptInput } from "./prompt";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { commandSearch, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 const TASK = {
@@ -348,6 +349,5 @@ test("Secrets needing recovery on a computer that cannot confirm the person says
 /** Opens Settings -> Secrets without waiting for what its read answers. */
 async function openSecretsPage(page: Page): Promise<void> {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  const tab = page.getByRole("tablist").first().getByRole("tab", { name: "Secrets", exact: true });
-  await pressKey(tab, "Enter");
+  await openSettingsPlace(page, "keys-kept", { keys: true });
 }

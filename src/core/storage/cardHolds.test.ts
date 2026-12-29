@@ -40,7 +40,7 @@ const card = (id: string, createdAt: number, extra: Partial<Card>): Card => ({
   author: "crewmate",
   priority: 30,
   title: `Card ${id}`,
-  meta: "crewmate 1",
+  meta: "helper 1",
   body: "<p>Done.</p>",
   actions: [],
   status: "ready",

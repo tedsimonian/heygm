@@ -131,7 +131,7 @@ type DescribedTool = Pick<BoundTool, "name" | "description" | "parameters">;
  */
 // i18n-exempt: served to the first mate in English
 const COMMAND_ONLY_WORDS: Readonly<Record<string, string>> = {
-  settle_task: "While a task's note is still on the captain's screen, leave the task open.",
+  settle_task: "While a task's note is still on the user's screen, leave the task open.",
 };
 
 /** A tool's description as its command gives it, in the list and in its help alike. */
@@ -246,7 +246,7 @@ function planned(tools: ReadonlyMap<string, BoundTool>, { words }: PlainCommand)
     held.map((tool) => seatToolSpec(tool, tools)),
     "",
     // Help and parsing connect to nothing, and a call goes straight to its tool below.
-    () => Promise.reject(new Error("The first mate's commands open no channel")),
+    () => Promise.reject(new Error("The GM's commands open no channel")),
     "",
     SEAT_COMMAND_TABLE,
   );

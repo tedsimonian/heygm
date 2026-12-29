@@ -27,8 +27,6 @@
 }
 .fm-computer-pages-key {
   margin-inline-start: var(--space-2);
-  font-family: var(--font-mono);
-  color: var(--fg-3);
 }
 .fm-computer-pages button:disabled {
   color: var(--fg-3);

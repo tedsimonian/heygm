@@ -974,13 +974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, działanie %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działanie %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
       <key>few</key>
-      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
       <key>many</key>
-      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
       <key>other</key>
-      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</string>
+      <string>%2$@, działania %3$@, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -3914,13 +3914,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jego pliki zawierają %1$ld panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Wygląd i dźwięk.</string>
       <key>few</key>
-      <string>Jego pliki zawierają %1$ld panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.</string>
       <key>many</key>
-      <string>Jego pliki zawierają %1$ld paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.</string>
       <key>other</key>
-      <string>Jego pliki zawierają %1$ld panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <string>Jego pliki zawierają %1$ld panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3934,13 +3934,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jego pliki zawierają %1$ld procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → GM i pomocnicy.</string>
       <key>few</key>
-      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.</string>
       <key>many</key>
-      <string>Jego pliki zawierają %1$ld procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.</string>
       <key>other</key>
-      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4814,13 +4814,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raz. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raz. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
       <key>few</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
       <key>many</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld razy. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
       <key>other</key>
-      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raza. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</string>
+      <string>Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$ld raza. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

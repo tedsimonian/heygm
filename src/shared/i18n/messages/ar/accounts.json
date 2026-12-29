@@ -177,7 +177,7 @@
   "accountsCustomApiContextFor": "رموز السياق لـ {name}",
   "accountsCustomApiCrewUse": "يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج، في الأسفل ضمن «الذكاء».",
   "accountsCustomApiCrewUseRemote": "يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج، في الأسفل ضمن «الذكاء». لا يعمل أي نموذج هنا إلا على {who}.",
-  "accountsCustomApiCrewUseSettings": "يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج في الإعدادات، ضمن «الذكاء».",
+  "accountsCustomApiCrewUseSettings": "يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج في الإعدادات، ضمن «الذكاء الاصطناعي والإنفاق».",
   "accountsCustomApiDestinationMixed": "لا يستطيع HeyGM الإرسال إلى هذا العنوان. أجاب DNS بـ {answered}. وهذه الإجابات تشير إلى أكثر من نوع واحد من الشبكات.",
   "accountsCustomApiDestinationMixedNever": "لا يستطيع HeyGM الإرسال إلى هذا العنوان. أجاب DNS بـ {answered}. وهذه الإجابات تشير إلى أكثر من نوع واحد من الشبكات. لا يستثني HeyGM أي إجابة تشير إلى {here} أو إلى عنوان ربط محلي أو عنوان بيانات وصفية سحابية.",
   "accountsCustomApiDestinationRefused": "لا يستطيع HeyGM الإرسال إلى هذا العنوان: فهو يشير إلى عنوان محجوز، أو إلى أكثر من نوع واحد من الشبكات.",

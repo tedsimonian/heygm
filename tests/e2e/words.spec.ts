@@ -13,6 +13,7 @@ import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow, settled } from "./layout";
 import type { Scenario } from "./mockProvider";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -166,14 +167,14 @@ for (const theme of ["dark", "light"] as const) {
 
       // Settings underlines the words a game has too.
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const rigor = await lineOf(body, "Rigor");
       await page.mouse.click(rigor.x, rigor.y);
       await expect(card).toContainText(wordText("rigor"));
       await shoot(page, `${theme}-settings`);
       await page.keyboard.press("Escape");
       await expect(card).toHaveCount(0);
-      await expect(page.getByRole("tab", { name: "Runbooks", exact: true })).toBeVisible();
+      await expect(settingsPanel(page, "guides")).toBeVisible();
       await page.keyboard.press("Escape");
 
       // The list alone, by keyboard, in the smallest window: search, no match, and the switch.

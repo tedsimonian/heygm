@@ -57,9 +57,9 @@ describe("crew report answer ownership", () => {
     // WI-12: the wake names the crewmate's card by id - the fact; the
     // steer-not-answer rule stays in the Firstmate's prompt (v2.0).
     expect(report).toMatch(
-      /Its card on the captain's screen: card-[\w-]+ \(note\) "PR 58 is merged"\.$/,
+      /Its card on the user's screen: card-[\w-]+ \(note\) "PR 58 is merged"\.$/,
     );
-    expect(report).not.toContain("steer the crewmate");
+    expect(report).not.toContain("steer the helper");
   });
 
   it("refs the report wake to its task so the consuming turn can place it", async () => {
@@ -202,7 +202,7 @@ describe("the truthful report channel (interaction P0, WI-1)", () => {
     // The receipt promises only what the sort will do (FI3-710): here the
     // Pi crewmate stops, so the report wakes; elsewhere it may not.
     expect(spec.onReport?.("Opened PR 97; every check is green.")).toBe(
-      "Reported. It goes on your task's record when this turn ends; whether the first mate is woken for it depends on your task's state. If the first mate must act on it, report again with needs_firstmate.",
+      "Reported. It goes on your task's record when this turn ends; whether the GM is woken for it depends on your task's state. If the GM must act on it, report again with needs_firstmate.",
     );
     expect(wakes(taskId)).toHaveLength(0);
     await endTurn(crewmate, taskId, "Watching nothing else.");
@@ -465,7 +465,7 @@ describe("INF-2214 reliable requested answers", () => {
         response: { mode: "expected", card: { ...reference, lifecycle: "resolved" } },
       }),
     ).rejects.toThrow(
-      `Nothing changed. Card ${cardId}'s current lifecycle is ${reference.lifecycle}, with captain messages ${reference.messageId}. Name one of those messages in response_context, or leave response_context out.`,
+      `Nothing changed. Card ${cardId}'s current lifecycle is ${reference.lifecycle}, with user messages ${reference.messageId}. Name one of those messages in response_context, or leave response_context out.`,
     );
     // INF-4165 finding 6: the first mate names only the card and the
     // captain's message, never a lifecycle it is not shown. A message that
@@ -474,7 +474,7 @@ describe("INF-2214 reliable requested answers", () => {
       h.supervisor.steer.steerCrewmate(taskId, "Answer the path question.", "firstmate", {
         response: { mode: "expected", card: { id: cardId!, messageId: reference.messageId + 1 } },
       }),
-    ).rejects.toThrow(`with captain messages ${reference.messageId}`);
+    ).rejects.toThrow(`with user messages ${reference.messageId}`);
     expect(h.inbox.pendingResponses(taskId)).toEqual([]);
     // The first try with the card and message is taken, and the request
     // records the card's current lifecycle the app filled in.

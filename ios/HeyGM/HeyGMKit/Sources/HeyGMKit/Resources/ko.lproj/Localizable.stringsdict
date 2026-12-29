@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@, 액션 %3$@, 설정 → 연동의 규칙을 따라요.</string>
+      <string>%2$@, 액션 %3$@, 설정 → 게임과 도구의 규칙을 따라요.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -2744,7 +2744,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>파일에 패널 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.</string>
+      <string>파일에 패널 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 모양과 소리에서 각각 켤 수 있어요.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2758,7 +2758,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>파일에 런북 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요.</string>
+      <string>파일에 런북 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, GM과 도우미에서 각각 켤 수 있어요.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3374,7 +3374,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>이 컴퓨터에서 정확히 이 읽기만 최대 %1$ld번 반복해요. 설정 → 비밀 정보에서 멈출 수 있어요.</string>
+      <string>이 컴퓨터에서 정확히 이 읽기만 최대 %1$ld번 반복해요. 설정 → 개인정보와 데이터에서 멈출 수 있어요.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

@@ -47,6 +47,8 @@
   "wordProviderText": "The company an AI comes from, such as Anthropic, OpenAI or Google.",
   "wordPullRequestForms": "Pull request|pull request|pull requests|PR|PRs",
   "wordPullRequestText": "A finished change that waits to be added to your game. You can look at it first.",
+  "wordRandomForms": "Random guy|random guy|random guys",
+  "wordRandomText": "The helper for odd jobs that fit no other kind of work.",
   "wordReasoningForms": "Reasoning|reasoning",
   "wordReasoningText": "How long the AI thinks before it answers. More thinking helps with hard work and costs more.",
   "wordReleaseForms": "Release guy|release guy|release guys",

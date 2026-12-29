@@ -44,7 +44,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         },
       },
       words:
-        '[fm-op] task 479823ee "Restructure the wakes file" has waited 2.1 hours on its crewmate\'s own check-back, with nothing of its running: "the vendor\'s sandbox resets at 06:00", due in 1h 30m. It no longer counts as the task moving, so the idle ladder now watches the task.',
+        '[fm-op] task 479823ee "Restructure the wakes file" has waited 2.1 hours on its helper\'s own check-back, with nothing of its running: "the vendor\'s sandbox resets at 06:00", due in 1h 30m. It no longer counts as the task moving, so the idle ladder now watches the task.',
     },
   ],
   settled: [
@@ -60,7 +60,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain chose merge for task 479823ee "Restructure the wakes file"; the host settled it and the outcome was: merged pull request #1061',
+        '[fm-op] the user chose merge for task 479823ee "Restructure the wakes file"; the host settled it and the outcome was: merged pull request #1061',
     },
     {
       name: "refused",
@@ -87,7 +87,7 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain chose merge for task 479823ee "Restructure the wakes file"; the host settled it and the outcome was: refused\n```json\n{\n  "refused": "children-open",\n  "task": {\n    "id": "479823ee",\n    "key": "INF-2696",\n    "title": "Restructure the wakes file"\n  },\n  "tasks": [\n    {\n      "id": "c1d2e3f4",\n      "key": "INF-2760",\n      "title": "Continue: split wakes.ts"\n    }\n  ],\n  "ways": [\n    {\n      "label": "Close with its children planned",\n      "tool": "settle_task",\n      "args": {\n        "task_id": "479823ee",\n        "proceed_with_open": true\n      }\n    }\n  ],\n  "text": "INF-2696 has open children."\n}\n```',
+        '[fm-op] the user chose merge for task 479823ee "Restructure the wakes file"; the host settled it and the outcome was: refused\n```json\n{\n  "refused": "children-open",\n  "task": {\n    "id": "479823ee",\n    "key": "INF-2696",\n    "title": "Restructure the wakes file"\n  },\n  "tasks": [\n    {\n      "id": "c1d2e3f4",\n      "key": "INF-2760",\n      "title": "Continue: split wakes.ts"\n    }\n  ],\n  "ways": [\n    {\n      "label": "Close with its children planned",\n      "tool": "settle_task",\n      "args": {\n        "task_id": "479823ee",\n        "proceed_with_open": true\n      }\n    }\n  ],\n  "text": "INF-2696 has open children."\n}\n```',
     },
   ],
   "captain-turn": [
@@ -172,4 +172,4 @@ const CASES: WordsCases<FirstmateOtherWakeKind> = {
   ],
 };
 
-pinWakeWords("the first mate's other wakes, byte for byte", CASES);
+pinWakeWords("the GM's other wakes, byte for byte", CASES);

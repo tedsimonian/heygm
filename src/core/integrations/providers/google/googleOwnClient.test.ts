@@ -154,7 +154,7 @@ describe("the person's own Google client", () => {
     google.revokeElsewhere();
     clock.now += 3_600_000;
     expect((await search(integrations)).text).toContain(
-      "Sign in again in Settings -> Integrations",
+      "Sign in again in Settings -> Games and tools",
     );
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");
     expect(new GoogleClientStore(dir).read()?.refused).toBeUndefined();
@@ -210,7 +210,7 @@ describe("the person's own Google client", () => {
     clock.now += 3_600_000;
     const asked = google.tokens.length;
     expect((await search(integrations)).text).toContain(
-      "Sign in again in Settings -> Integrations",
+      "Sign in again in Settings -> Games and tools",
     );
     expect(google.tokens).toHaveLength(asked);
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");

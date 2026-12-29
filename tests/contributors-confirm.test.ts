@@ -46,7 +46,7 @@ const macLog = [
   "2026-12-10T11:04:34.7710800Z ",
   "2026-12-10T11:04:34.7714690Z ",
   "2026-12-10T11:04:34.7715090Z   1 failed",
-  `2026-12-10T11:04:34.7722460Z     [desktop] › ${FREEZE}:118:1 › the main thread never spends 250 ms of its own processor time at once on a record the captain's size `,
+  `2026-12-10T11:04:34.7722460Z     [desktop] › ${FREEZE}:118:1 › the main thread never spends 250 ms of its own processor time at once on a record the user's size `,
   "2026-12-10T11:04:34.7723610Z   17 passed (11.3m)",
 ].join("\n");
 // The same closing list as the job's own copy of its log holds it, with no time before each line.

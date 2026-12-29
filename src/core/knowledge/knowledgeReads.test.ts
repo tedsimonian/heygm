@@ -59,7 +59,7 @@ async function seed(f: ReturnType<typeof fixture>) {
       action: "publish",
       kind: "concept",
       title,
-      explanation: `${title}, as the crew uses it.`,
+      explanation: `${title}, as the helpers use it.`,
     });
   const evidence = await concept("Evidence");
   const versions = await concept("Source versions");
@@ -145,7 +145,7 @@ describe("reading around an entry", () => {
           retired: false,
         },
         outgoing: true,
-        by: "the crewmate on AL-1",
+        by: "the helper on AL-1",
         at: expect.any(Number),
       },
     ]);

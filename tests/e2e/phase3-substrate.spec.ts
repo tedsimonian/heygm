@@ -24,6 +24,7 @@ import {
   INIT_REPO_PROMPT_MARKER,
   projectSetup,
 } from "./scenarios/projectSetup";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Phase 3 acceptance under the orchestrator loop, agent-first fleet: the
@@ -118,7 +119,7 @@ test("adopts a local repo by asking the agent and refuses a missing folder", asy
   // path, and a repo with no remote merges locally; asking first is the
   // default, so the line does not say it. Remove lives only on its page.
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Projects" }).click();
+  await openSettingsPlace(page, "games");
   const [linked] = await addedProjects(page);
   const row = projectLine(page, linked?.id ?? "");
   await expect(row.getByText(registeredRepo)).toBeVisible();

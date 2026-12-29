@@ -132956,7 +132956,7 @@
                   }
                 },
                 "levels": {
-                  "description": "The mix with nobody working, one or two crewmates, and three or more",
+                  "description": "The mix with nobody working, one or two helpers, and three or more",
                   "type": "array",
                   "prefixItems": [
                     {
@@ -134810,7 +134810,7 @@
                   }
                 },
                 "levels": {
-                  "description": "The mix with nobody working, one or two crewmates, and three or more",
+                  "description": "The mix with nobody working, one or two helpers, and three or more",
                   "type": "array",
                   "prefixItems": [
                     {
@@ -136602,7 +136602,7 @@
                       }
                     },
                     "levels": {
-                      "description": "The mix with nobody working, one or two crewmates, and three or more",
+                      "description": "The mix with nobody working, one or two helpers, and three or more",
                       "type": "array",
                       "prefixItems": [
                         {
@@ -138404,7 +138404,7 @@
                   }
                 },
                 "levels": {
-                  "description": "The mix with nobody working, one or two crewmates, and three or more",
+                  "description": "The mix with nobody working, one or two helpers, and three or more",
                   "type": "array",
                   "prefixItems": [
                     {
@@ -140217,7 +140217,7 @@
                   }
                 },
                 "levels": {
-                  "description": "The mix with nobody working, one or two crewmates, and three or more",
+                  "description": "The mix with nobody working, one or two helpers, and three or more",
                   "type": "array",
                   "prefixItems": [
                     {
@@ -142009,7 +142009,7 @@
                       }
                     },
                     "levels": {
-                      "description": "The mix with nobody working, one or two crewmates, and three or more",
+                      "description": "The mix with nobody working, one or two helpers, and three or more",
                       "type": "array",
                       "prefixItems": [
                         {
@@ -143818,7 +143818,7 @@
                       }
                     },
                     "levels": {
-                      "description": "The mix with nobody working, one or two crewmates, and three or more",
+                      "description": "The mix with nobody working, one or two helpers, and three or more",
                       "type": "array",
                       "prefixItems": [
                         {
@@ -145825,7 +145825,7 @@
                       }
                     },
                     "levels": {
-                      "description": "The mix with nobody working, one or two crewmates, and three or more",
+                      "description": "The mix with nobody working, one or two helpers, and three or more",
                       "type": "array",
                       "prefixItems": [
                         {
@@ -147820,7 +147820,7 @@
                   }
                 },
                 "levels": {
-                  "description": "The mix with nobody working, one or two crewmates, and three or more",
+                  "description": "The mix with nobody working, one or two helpers, and three or more",
                   "type": "array",
                   "prefixItems": [
                     {
@@ -150500,7 +150500,7 @@
                       }
                     },
                     "levels": {
-                      "description": "The mix with nobody working, one or two crewmates, and three or more",
+                      "description": "The mix with nobody working, one or two helpers, and three or more",
                       "type": "array",
                       "prefixItems": [
                         {
@@ -153387,7 +153387,8 @@
             "enum": [
               "AltRight",
               "MetaRight",
-              "ControlRight"
+              "ControlRight",
+              "ShiftRight"
             ]
           }
         },
@@ -153414,7 +153415,8 @@
                 "enum": [
                   "AltRight",
                   "MetaRight",
-                  "ControlRight"
+                  "ControlRight",
+                  "ShiftRight"
                 ]
               }
             },
@@ -153439,7 +153441,8 @@
             "enum": [
               "AltRight",
               "MetaRight",
-              "ControlRight"
+              "ControlRight",
+              "ShiftRight"
             ]
           }
         },
@@ -177396,11 +177399,11 @@
               "preset": {
                 "type": "string",
                 "enum": [
+                  "legacy",
+                  "vscode",
                   "vim",
                   "emacs",
-                  "vscode",
-                  "tmux",
-                  "legacy"
+                  "tmux"
                 ]
               },
               "keys": {
@@ -177602,11 +177605,11 @@
               "preset": {
                 "type": "string",
                 "enum": [
+                  "legacy",
+                  "vscode",
                   "vim",
                   "emacs",
-                  "vscode",
-                  "tmux",
-                  "legacy"
+                  "tmux"
                 ]
               },
               "keys": {
@@ -221223,7 +221226,8 @@
             "enum": [
               "AltRight",
               "MetaRight",
-              "ControlRight"
+              "ControlRight",
+              "ShiftRight"
             ]
           }
         },
@@ -221920,7 +221924,7 @@
                       }
                     },
                     "levels": {
-                      "description": "The mix with nobody working, one or two crewmates, and three or more",
+                      "description": "The mix with nobody working, one or two helpers, and three or more",
                       "type": "array",
                       "prefixItems": [
                         {

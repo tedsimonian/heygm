@@ -8,6 +8,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { seedClockPanels } from "./personalFixtures";
 import { expectRailsDrawn, feedLine } from "./rails";
+import { settingsTab } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 const cities = [
@@ -191,7 +192,7 @@ test("a panel of the captain's own is removed from the remove zone, its chevron 
       await expect(page.locator(`[data-side-panel="${RUNBOOK_PANEL}"]`)).toHaveCount(1);
     });
 
-    await test.step("in Settings → Panels, an app row has no Remove and ⌫ says it can only be hidden", async () => {
+    await test.step("in Settings → Look and sound, an app row has no Remove and ⌫ says it can only be hidden", async () => {
       await runFromSearch(app, page, "settings.panels");
       await expect(row(page, "clock-1").locator("[data-panels-remove]")).toHaveAccessibleName(
         m.panelRemoveNamed({ title: "London" }),
@@ -229,15 +230,12 @@ test("a panel of the captain's own is removed from the remove zone, its chevron 
       expect(existsSync(join(workspace, "clock-1"))).toBe(false);
     });
 
-    await test.step("a runbook row's Runbooks button opens Settings → Runbooks", async () => {
+    await test.step("a runbook row's Runbooks button opens Settings → GM and helpers", async () => {
       await pressKey(row(page, RUNBOOK_PANEL), "Backspace");
       await row(page, RUNBOOK_PANEL)
         .getByRole("button", { name: m.settingsPanelsRunbooks() })
         .click();
-      await expect(page.locator('[role="tab"][id$="-tab-runbooks"]')).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      await expect(settingsTab(page, "runbooks")).toHaveAttribute("aria-selected", "true");
     });
   } finally {
     await launched.close();

@@ -33,6 +33,7 @@ import {
 import { LABEL, PAIRED_FROM_HERE, programTitle, REFERENCE, SH, TOKEN } from "./secretsFixtures";
 import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardMeta, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -76,7 +77,7 @@ test("a paired phone's switch in Devices enrolls its key only through the code c
       (await phone?.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked;
     const toDevices = async () => {
       await runFromSearch(app, page, "settings.secrets");
-      await page.getByRole("tab", { name: "Devices", exact: true }).click();
+      await openSettingsPlace(page, "devices");
       await expect(page.locator("[data-devices]")).toBeVisible();
     };
     expect(await asked()).toBe(false);

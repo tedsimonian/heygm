@@ -24,7 +24,7 @@ fakeClockEachTest();
 
 const TITLE = "The lab plan is already in your project";
 const FOLLOWUP = "one more thing about the lab plan: who builds it";
-const ANSWER = "Crewmate twelve builds the lab plan.";
+const ANSWER = "Helper twelve builds the lab plan.";
 
 /** The first mate's own card, seen by the captain and then ended by the first mate. */
 async function endedFirstmateCard() {
@@ -35,14 +35,14 @@ async function endedFirstmateCard() {
     actions: [{ id: "ok", label: "That's what I meant", default: true }],
   });
   const card = h.supervisor.cards.snapshot()[0];
-  if (!card?.offerId) throw new Error("the first mate's card did not go up");
+  if (!card?.offerId) throw new Error("the GM's card did not go up");
   h.supervisor.cards.seen(card.id, card.offerId);
   h.supervisor.closeCard(card.id, { kind: "firstmate" }, "The plan is being built.");
   if (!h.supervisor.cards.ended.has(card.id)) throw new Error("the card did not stay up ended");
   h.supervisor.cardActions.replyToCard(card.id, FOLLOWUP);
   await drained(h.session, 1);
   const asked = h.supervisor.cards.thread(card.id).messages.at(-1);
-  if (asked?.who !== "captain") throw new Error("the captain's follow-up is not in the thread");
+  if (asked?.who !== "captain") throw new Error("the user's follow-up is not in the thread");
   return { ...h, card, asked: asked.id };
 }
 
@@ -51,7 +51,7 @@ describe("a reply under an ended card reaches its author as under an open one (#
     const h = await endedFirstmateCard();
     const about = decodeContext(h.session.prompts[0] as string).about;
     expect(about).toContain(`about: card ${h.card.id}`);
-    expect(about).toContain("stays on the captain's screen marked ended");
+    expect(about).toContain("stays on the user's screen marked ended");
     expect(about).toContain(`answers_message ${h.asked}`);
     // The card already ended, so there is nothing left to sign off.
     expect(about).not.toContain("signs_off");
@@ -64,7 +64,7 @@ describe("a reply under an ended card reaches its author as under an open one (#
       .get("emit_card")
       ?.execute("c1", { id: h.card.id, title: TITLE, reply: ANSWER, answers_message: h.asked });
     expect(result?.content[0]?.text).toContain(
-      `it answers the captain's message ${h.asked} and ends that question`,
+      `it answers the user's message ${h.asked} and ends that question`,
     );
     const line = h.supervisor.cards.thread(h.card.id).messages.at(-1);
     expect(line).toMatchObject({ who: "firstmate", text: ANSWER, answersMessage: h.asked });

@@ -52,11 +52,11 @@ describe("the reply line beside the captain's last message", () => {
 describe("the reply's words as written, for the conversation", () => {
   it("keeps the closing words' line breaks when they are the line", () => {
     const closing =
-      "I've started a read-only crewmate. It's looking at:\n- which Linux checks run today;\n- the security risk.\n";
+      "I've started a read-only helper. It's looking at:\n- which Linux checks run today;\n- the security risk.\n";
     expect(replyWords({ closing, acted: true })).toBe(closing.trim());
     expect(replyWords({ closing })).toBe(closing.trim());
     expect(replyLine({ closing, acted: true })).toBe(
-      "I've started a read-only crewmate. It's looking at: - which Linux checks run today; - the security risk.",
+      "I've started a read-only helper. It's looking at: - which Linux checks run today; - the security risk.",
     );
   });
 

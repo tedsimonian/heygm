@@ -119,7 +119,7 @@ describe("mock provider consumes the current served snapshot", () => {
   it("does not bind a removed project from history", async () => {
     const result = await calls([
       { role: "user", content: turn([alpha], "hello") },
-      { role: "user", content: turn([], "commission a crewmate: fix alpha") },
+      { role: "user", content: turn([], "commission a helper: fix alpha") },
     ]);
     expect(result[0]).not.toHaveProperty("repo_id");
   });
@@ -206,7 +206,7 @@ function anthropicRequest(tools: string[], messages: unknown[]) {
     body: JSON.stringify({
       model: "claude-haiku-4-5",
       stream: true,
-      system: [{ type: "text", text: "You are a crewmate." }],
+      system: [{ type: "text", text: "You are a helper." }],
       tools: tools.map((name) => ({ name, description: name, input_schema: { type: "object" } })),
       messages,
     }),
@@ -362,7 +362,7 @@ describe("correlated response notices in the scripted model", () => {
   });
 
   it.each(["chat", "anthropic", "responses"] as const)(
-    "keeps a concurrent captain request and tool results in %s",
+    "keeps a concurrent user request and tool results in %s",
     (dialect) => {
       const input = served(
         [],
@@ -495,7 +495,7 @@ describe("the mock Firstmate answers a scripted turn by its whole served segment
           {
             kind: "wake",
             origin: "crewmate-report",
-            body: "[fm-op] crewmate 1 reported on task task-new.",
+            body: "[fm-op] helper 1 reported on task task-new.",
           },
           typed,
         ),
@@ -604,7 +604,7 @@ describe("the mock Firstmate answers a scripted turn by its whole served segment
         content: served(SAME_TITLE_CREW, {
           kind: "wake",
           origin: "crewmate-report",
-          body: "[fm-op] crewmate 1 reported on task task-new.",
+          body: "[fm-op] helper 1 reported on task task-new.",
         }),
       },
     ]);
@@ -820,7 +820,7 @@ describe("browser journeys consume background shell answers", () => {
         },
         { role: "tool", tool_call_id: "open", content: receipt.content },
       ];
-      const answer = () => firstmateAnswer(messages, "You are a crewmate.");
+      const answer = () => firstmateAnswer(messages, "You are a helper.");
       expect((await answer()).calls).toEqual([]);
       const wake = (id: string, tail: string) =>
         frameServedInput([

@@ -79,7 +79,7 @@ const VARIANTS = {
     marker: WAITING_AFTER_MERGE_STORY_MARKER,
   },
   firstmate: {
-    name: "hands an app change to the first mate with no task",
+    name: "hands an app change to the GM with no task",
     marker: FIRSTMATE_AFTER_MERGE_STORY_MARKER,
   },
 } as const;

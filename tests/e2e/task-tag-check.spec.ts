@@ -15,6 +15,7 @@ import { projectLine } from "./projects";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { feedLine } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
@@ -44,7 +45,7 @@ function judge(id: string, state: Record<string, unknown>): string {
 }
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!app.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -133,9 +134,7 @@ test("a new task is tagged in the background, and Check existing tasks tags olde
     const check = tagsBox.locator("[data-tag-check]");
     await test.step("the Tags box says new tasks are tagged, and how many requests a check makes", async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-      await focusOn(projectsTab);
-      await pressKey(projectsTab, "Enter");
+      await openSettingsPlace(page, "projects", { keys: true });
       await pressKey(projectLine(page, "repo-harbour").getByRole("button"), "Enter");
       await expect(check.locator("[data-tag-auto]")).toHaveText(
         m.settingsProjectsTagsAutoOn({ answerer: "Jev" }),
@@ -171,9 +170,7 @@ test("a new task is tagged in the background, and Check existing tasks tags olde
 
     await test.step("a tag added later is offered a check of its own, and Not now puts the offer away", async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-      await focusOn(projectsTab);
-      await pressKey(projectsTab, "Enter");
+      await openSettingsPlace(page, "projects", { keys: true });
       await pressKey(projectLine(page, "repo-harbour").getByRole("button"), "Enter");
       await pressKey(tagsBox.locator("[data-tag-add]"), "Enter");
       const form = tagsBox.locator("[data-project-tag-form]");

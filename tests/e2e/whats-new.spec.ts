@@ -15,6 +15,7 @@ import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { SHOWN_ENTRY, shownCardFrame, stageAtRest } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
 import {
@@ -196,7 +197,7 @@ test("What's new brings the release note back from the Help menu, command search
 
     await test.step("Settings → General lists the note under the version, and Enter opens it", async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "version");
       const row = settingRow(page, "version").locator(`[data-release-note="${VERSION}"]`);
       await expect(row).toBeVisible();
       await pressKey(row, "Enter");
@@ -269,7 +270,7 @@ test("before any release note, every way in says there is none and runs nothing"
     await expect(page.locator("[data-past-card]")).toHaveCount(0);
 
     await pressWindowKey(app, ",", ["meta"]);
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     await expect(settingRow(page, "version")).toBeVisible();
     await expect(settingRow(page, "version").locator("[data-release-note]")).toHaveCount(0);
   } finally {
@@ -312,7 +313,7 @@ test("General reveals older notes from the keyboard and opens the selected saved
   try {
     const { page } = launched;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const version = settingRow(page, "version");
     const rows = version.locator("[data-release-note]");
     await expect(rows).toHaveCount(3);
@@ -345,7 +346,7 @@ test("General reveals older notes from the keyboard and opens the selected saved
     ).toBe(5);
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     await expect(rows).toHaveCount(3);
     await expect(more).toBeVisible();
   } finally {

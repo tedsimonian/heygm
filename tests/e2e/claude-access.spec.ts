@@ -7,6 +7,7 @@ import { claudeSettingsGateway } from "./claudeAccount";
 import { CLAUDE_SEAT_MODEL, NO_CLAUDE_LOGIN_USER, say } from "./claudeSeat";
 import { launchApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 
 /**
@@ -39,7 +40,7 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
     try {
       const { page } = app;
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "accounts");
       await page.getByRole("button", { name: "Connect Claude" }).first().click();
       // Nothing asks for a code: the new account only asks for its name.
       await page.getByRole("button", { name: "Save", exact: true }).click({ timeout: 20_000 });

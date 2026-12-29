@@ -29,7 +29,7 @@ test("the bare stage keeps the arrow at rest and shows the closed hand only whil
     const rest = { x: point.x, y: point.y };
     await page.mouse.move(rest.x, rest.y);
     await nextFrame(page);
-    expect(await crewInspecting(page), "The chosen bare stage is on a crewmate").toBeNull();
+    expect(await crewInspecting(page), "The chosen bare stage is on a helper").toBeNull();
     expect(await cursorAt(page, rest)).toBe("auto");
 
     // The farthest bare stage can lie at either side's window edge, so the drag

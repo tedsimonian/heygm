@@ -3,8 +3,9 @@ import { DEFAULT_TAILSCALE_STATUS } from "@shared/tailscale";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { AIR, gone, refusedAs, shown } from "./devicesTab";
+import { AIR, gone, openDevicesPage, refusedAs, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -41,8 +42,9 @@ test("while the first mate's computer cannot list its devices, this computer's r
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Devices", exact: true }));
+  await openSettingsPlace("devices");
   await shown("[data-controlling-row]");
+  await openDevicesPage("here");
 
   const alone = await shown("[data-this-computer-alone]");
   expect(alone.querySelector(".fm-devices-name")?.textContent).toBe("This computer");

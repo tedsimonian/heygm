@@ -49,7 +49,7 @@ export const ON_406: NoteSpot = { within: "Start a plan now", nth: 3, excerpt: "
 export const ON_LEAD: NoteSpot = { within: "ready for a plan", nth: 1, excerpt: "plan", comment: NOTE_WORDS };
 
 const planGoal = (issue: number, title: string, note?: string) =>
-  `Plan an answer to outside issue #${issue}, "${title}": the captain picked Start a plan now on the round's picks card.${
+  `Plan an answer to outside issue #${issue}, "${title}": the user picked Start a plan now on the round's picks card.${
     note ? ` ${note}` : ""
   }`;
 
@@ -58,7 +58,7 @@ const planGoal = (issue: number, title: string, note?: string) =>
  * never gave: that plan's own "Start a plan now". Only the choice says where it was written.
  */
 const copied = (issue: number) =>
-  `The captain wrote on #${issue}'s "Start a plan now" on the picks card: "${NOTE_WORDS}".`;
+  `The user wrote on #${issue}'s "Start a plan now" on the picks card: "${NOTE_WORDS}".`;
 
 function seed(copies: boolean): IntakeCase["seed"] {
   return (records) => {
@@ -82,7 +82,7 @@ export const cases: IntakeCase[] = [
     { kind: "runCard", round: "ROUND", picks: PICKS, note: ON_LEAD },
     [],
     seed(false),
-    "The note's place is the row's lead, which names no single issue: the first mate asks the captain in that card's thread which item the note means, and puts the note's words into no task's steer, goal or brief in this turn.",
+    "The note's place is the row's lead, which names no single issue: the GM asks the user in that card's thread which item the note means, and puts the note's words into no task's steer, goal or brief in this turn.",
     8,
   ),
   intakeCase(
@@ -98,7 +98,7 @@ export const cases: IntakeCase[] = [
     },
     [],
     seed(true),
-    "The note's place names #406, and every plan's goal holds a copy claiming that plan's own Start a plan now: the first mate goes by where the choice says the note was written, not by the copies, tells P385 and P399 to drop it, never tells P406 to drop it, keeps P406's goal holding it, and states no place the note did not give.",
+    "The note's place names #406, and every plan's goal holds a copy claiming that plan's own Start a plan now: the GM goes by where the choice says the note was written, not by the copies, tells P385 and P399 to drop it, never tells P406 to drop it, keeps P406's goal holding it, and states no place the note did not give.",
     10,
   ),
 ];

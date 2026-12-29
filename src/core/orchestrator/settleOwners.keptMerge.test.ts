@@ -319,7 +319,7 @@ describe("CrewSupervisor", () => {
           captainGuidance: {
             mark: 1,
             impact: "none",
-            evidence: "The captain asks for the same work.",
+            evidence: "The user asks for the same work.",
           },
         });
       });
@@ -341,7 +341,7 @@ describe("CrewSupervisor", () => {
       if (!approval) throw new Error("no approval on the task");
       // The guard's last look before a merge is sent, as the merge reads it.
       expect(h.supervisor.settling.approvals.guardOf(h.taskId, approval, true).held?.()).toBe(
-        "the captain's guidance (mark 1) was set aside before its crewmate read it, and waits for the first mate's next message to put it back on its lane",
+        "the user's guidance (mark 1) was set aside before its helper read it, and waits for the GM's next message to put it back on its lane",
       );
       expect(guidanceHold(approval)).toEqual({ setAside: 1 });
       const note = keptNote(
@@ -355,10 +355,10 @@ describe("CrewSupervisor", () => {
         guidanceHold(approval),
       );
       expect(note).toContain(
-        "The captain's words at mark 1 were set aside before the crewmate read them",
+        "The user's words at mark 1 were set aside before the helper read them",
       );
       expect(note).toContain("your next steer_crewmate message to this task puts them back");
-      expect(note).not.toContain("The message itself told the crewmate");
+      expect(note).not.toContain("The message itself told the helper");
       expect(h.forge.merges).toEqual([]);
     });
 
@@ -398,9 +398,7 @@ describe("CrewSupervisor", () => {
       const stale = await h.declare({
         captainGuidance: { mark: 1, impact: "changed-work", evidence: "It moved the toggle." },
       });
-      expect(stale).toContain(
-        "mark 1 named the captain's guidance under an earlier merge approval",
-      );
+      expect(stale).toContain("mark 1 named the user's guidance under an earlier merge approval");
       expect(h.authorization()).toMatchObject({
         id: replacement,
         status: "standing",
@@ -456,7 +454,7 @@ describe("CrewSupervisor", () => {
       const h = await continued();
       const before = h.authorization();
       await expect(Promise.resolve().then(() => h.emit("Read the merge again"))).rejects.toThrow(
-        `The captain's merge approval is kept and covers ${APPROVED}`,
+        `The user's merge approval is kept and covers ${APPROVED}`,
       );
       expect(h.authorization()).toMatchObject({
         status: "standing",
@@ -738,7 +736,7 @@ describe("CrewSupervisor", () => {
       /** The merge card is withdrawn, so no click declared anything, and #7 is merged on GitHub by hand. */
       const mergedByHand = async () => {
         const h = await withStory();
-        h.supervisor.cards.takeDown(h.card.id, "The crewmate withdrew it.");
+        h.supervisor.cards.takeDown(h.card.id, "The helper withdrew it.");
         h.forge.merged = true;
         await tick();
         return h;
@@ -748,7 +746,7 @@ describe("CrewSupervisor", () => {
 
       it.each([
         ["the app's own sweep", "sweep"],
-        ["the captain's click", "click"],
+        ["the user's click", "click"],
       ] as const)(
         "shows the story's merge card for a pull request merged by hand and closes the task as merged on %s",
         async (_label, closer) => {
@@ -822,7 +820,7 @@ describe("CrewSupervisor", () => {
       // card", then the kept approval's line asked for a conflictRepair on
       // a pull request that had already merged.
       it.each([
-        ["the version the captain approved", APPROVED],
+        ["the version the user approved", APPROVED],
         ["a later version", REPAIRED],
       ])(
         "asks for no repair once the pull request a kept approval waits on merged at %s",
@@ -1182,7 +1180,7 @@ describe("CrewSupervisor", () => {
       };
       const held = await revise(
         "Ready to merge, held for you",
-        "d:d-meter-undo leaves a change rated high on Undo to the captain",
+        "d:d-meter-undo leaves a change rated high on Undo to the user",
       );
       expect(held?.actions.map((action) => action.label)).toEqual([
         "Discard",
@@ -1266,7 +1264,7 @@ describe("CrewSupervisor", () => {
         );
       await vi.waitFor(() =>
         expect(heard()).toContain(
-          `The captain pressed Review first on your merge card, and the app started review ${review?.key} of your committed version ${APPROVED.slice(0, 7)}. Do not ask the first mate to start a review of this version: its findings and verdict reach you as any review's do.`,
+          `The user pressed Review first on your merge card, and the app started review ${review?.key} of your committed version ${APPROVED.slice(0, 7)}. Do not ask the GM to start a review of this version: its findings and verdict reach you as any review's do.`,
         ),
       );
       await expect(
@@ -1305,7 +1303,7 @@ describe("CrewSupervisor", () => {
       const key = h.tasks.get(h.taskId)?.key;
       const wakes = h.ops
         .slice(woken)
-        .filter((op) => op.includes(`The captain pressed "${REVIEW_CAREFULLY_WORDS}"`));
+        .filter((op) => op.includes(`The user pressed "${REVIEW_CAREFULLY_WORDS}"`));
       expect(wakes).toHaveLength(1);
       expect(wakes[0]).toContain(`(${h.card.id}) for task ${key} "Ship the meter"`);
       expect(wakes[0]).toContain("could not start the review the button asks for");
@@ -1318,7 +1316,7 @@ describe("CrewSupervisor", () => {
         );
       await vi.waitFor(() =>
         expect(heard()).toMatch(
-          /The captain pressed Review first on your merge card, and the app could not start its review: [^\n]*no commits on its branch to review yet[^\n]* The first mate heard this with the reason and starts the review or tells the captain what stops it, so do not ask it again\./,
+          /The user pressed Review first on your merge card, and the app could not start its review: [^\n]*no commits on its branch to review yet[^\n]* The GM heard this with the reason and starts the review or tells the user what stops it, so do not ask it again\./,
         ),
       );
     });
@@ -1342,7 +1340,7 @@ describe("CrewSupervisor", () => {
       expect(
         h.ops
           .slice(woken)
-          .some((op) => op.includes(`The captain pressed "${REVIEW_CAREFULLY_WORDS}"`)),
+          .some((op) => op.includes(`The user pressed "${REVIEW_CAREFULLY_WORDS}"`)),
       ).toBe(false);
     });
 
@@ -1374,7 +1372,7 @@ describe("CrewSupervisor", () => {
       const h = await approved();
       // INF-2744: with its merge card up the app would merge itself; this
       // reads the first mate's own merge, so the card is down first.
-      h.supervisor.cards.takeDown(h.card.id, "The test reads the first mate's merge.");
+      h.supervisor.cards.takeDown(h.card.id, "The test reads the GM's merge.");
       h.forge.states = ["failure"];
       editPolicies(h, { autonomy: true });
       expect(
@@ -1393,7 +1391,7 @@ describe("CrewSupervisor", () => {
         const h = await approved();
         // INF-2744: with its merge card up the app would merge itself; this
         // reads the first mate's own merge, so the card is down first.
-        h.supervisor.cards.takeDown(h.card.id, "The test reads the first mate's merge.");
+        h.supervisor.cards.takeDown(h.card.id, "The test reads the GM's merge.");
         editPolicies(h, { autonomy: true });
         h.forge.duringChecks = () => {
           h.forge.duringChecks = () => {};
@@ -1435,7 +1433,7 @@ describe("CrewSupervisor", () => {
       const h = await approved();
       // INF-2744: with its merge card up the app would merge itself; this
       // reads the first mate's own merge, so the card is down first.
-      h.supervisor.cards.takeDown(h.card.id, "The test reads the first mate's merge.");
+      h.supervisor.cards.takeDown(h.card.id, "The test reads the GM's merge.");
       editPolicies(h, { autonomy: true, rigor: "reviewed" });
       seedDelivery(h.tasks, h.taskId, {
         reviewVerdict: "pass",

@@ -7,6 +7,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { feedLineOf } from "./rails";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -48,7 +49,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
   });
   const rule = scheduler.create(
     { kind: "daily", hour: 3, minute: 0, timeZone: "America/Los_Angeles" },
-    "Audit last night's crewmate sessions and file what went wrong.",
+    "Audit last night's helper sessions and file what went wrong.",
     true,
     AUDIT,
   );
@@ -58,7 +59,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
   try {
     const { page } = app;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Automatic jobs", exact: true }).click();
+    await openSettingsPlace(page, "jobs");
     const tab = settingsSection(page, "automation");
     await pressKey(
       tab.locator(`[data-automation-row="${rule.id}"]`).getByRole("button").first(),

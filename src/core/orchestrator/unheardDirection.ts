@@ -67,13 +67,13 @@ export function unheardDirectionNotice(
 /** The notice's words, which only the first mate reads. */
 // i18n-exempt: served to the first mate, never shown to a person
 const NOTICE = {
-  typed: "words the captain typed",
-  spoken: "words the captain spoke on a call",
-  click: (title: string) => `the captain's click on card "${title}"`,
+  typed: "words the user typed",
+  spoken: "words the user spoke on a call",
+  click: (title: string) => `the user's click on card "${title}"`,
   notHeard: (carries: string) =>
-    `Not heard: this change cited no words of the captain's, though this turn carries ${carries}.`,
+    `Not heard: this change cited no words of the user's, though this turn carries ${carries}.`,
   saved: (revision: number, id: string) =>
-    `Revision ${revision} of ${id} is saved on your judgment alone, so no crewmate can use it as the captain's yes.`,
+    `Revision ${revision} of ${id} is saved on your judgment alone, so no helper can use it as the user's yes.`,
   ended: (revision: number, where: string) =>
     `It replaced revision ${revision}, heard ${where}, so the yes that revision gave has ended.`,
   cite: (id: string, from: string) =>
@@ -81,10 +81,10 @@ const NOTICE = {
   noCite: "None of this turn's words or clicks would pass as its citation.",
   /** Where a revision was heard, in the words a citation names it by. */
   where: {
-    turn: () => "from words the captain typed",
+    turn: () => "from words the user typed",
     card: (heard) => `on card ${heard.card ?? ""}${heard.title ? ` ("${heard.title}")` : ""}`,
-    "crewmate-tab": (heard) => `in ${heard.task ?? "a task"}'s Crewmate tab`,
+    "crewmate-tab": (heard) => `in ${heard.task ?? "a task"}'s Helper tab`,
     standing: (heard) => `from ${heard.task ?? "a task"}'s standing reply`,
-    window: () => "from the captain's own change in the window",
+    window: () => "from the user's own change in the window",
   } satisfies Record<KnowledgeDirectionHeard["from"], (heard: KnowledgeDirectionHeard) => string>,
 };

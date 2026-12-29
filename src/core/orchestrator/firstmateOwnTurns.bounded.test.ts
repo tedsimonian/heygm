@@ -277,7 +277,7 @@ function world(opening?: Opening, reading?: (read: Read) => Promise<void>) {
 async function run(c: Case) {
   const w = world();
   const { f, handed, until, settle, take } = w;
-  await f.agent.converse("report on the crew");
+  await f.agent.converse("report on the helpers");
   await until(() => expect(handed).toHaveLength(1));
   const client = w.script.harness();
   const say = async (...lines: unknown[]) => {
@@ -302,7 +302,7 @@ async function run(c: Case) {
   };
   if (c.sent === "working") await first();
   const folds = c.then === "folds" && c.sent === "working" ? [take(1)] : [];
-  await say(...folds, result("The crew is idle."));
+  await say(...folds, result("The helpers are idle."));
   if (c.sent === "closing") await first();
 
   const busyWhile: (boolean | undefined)[] = [];
@@ -397,7 +397,7 @@ describe("a message the Claude client may answer in a turn of its own", () => {
     async (c) => {
       const w = world();
       const { f, handed, until, settle, take } = w;
-      await f.agent.converse("report on the crew");
+      await f.agent.converse("report on the helpers");
       await until(() => expect(handed).toHaveLength(1));
       const client = w.script.harness();
       const say = async (...lines: unknown[]) => {
@@ -407,7 +407,7 @@ describe("a message the Claude client may answer in a turn of its own", () => {
         }
         await settle();
       };
-      await say(running, take(0), words, result("The crew is idle."));
+      await say(running, take(0), words, result("The helpers are idle."));
       await f.agent.converse(FIRST);
       await until(() => expect(handed).toHaveLength(2));
       await say(idle, running, ...(c.read === "after" ? [take(1)] : []));
@@ -510,7 +510,7 @@ describe("a purge begun while the first mate's client is still opening", () => {
         const session = await open();
         old.push(session.sessionId);
         const { shape } = spec;
-        if (shape.turns !== "rolling") throw new Error("the first mate's conversation is rolling");
+        if (shape.turns !== "rolling") throw new Error("the GM's conversation is rolling");
         // As each client does: its record as it opens, and its last copy as it closes.
         const write = async () => {
           await mkdir(shape.record.dir, { recursive: true });
@@ -679,13 +679,13 @@ async function purgedAround(way: Way, closes: Closes) {
   const send = () => void f.agent.converse(FIRST);
 
   if (way.at === "tasks go" || way.at === "conversation goes") {
-    await f.agent.converse("report on the crew");
+    await f.agent.converse("report on the helpers");
     await w.finish();
   } else if (way.at === "steer" || way.at === "left with the client") {
-    await f.agent.converse("report on the crew");
+    await f.agent.converse("report on the helpers");
     await until(() => expect(handed).toHaveLength(1));
     await say(running, take(0), words);
-    if (way.at === "left with the client") await say(result("The crew is idle."));
+    if (way.at === "left with the client") await say(result("The helpers are idle."));
     send();
     await until(() => expect(handed).toHaveLength(2));
     if (way.at === "left with the client") await say(idle);

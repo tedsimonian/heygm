@@ -39,7 +39,7 @@ export const ISSUES_10: Issue[] = [
       {
         author: "maintainer-1",
         createdAt: "2026-12-04T17:30:00Z",
-        body: `${CREW_LINE}\n\nThank you, @reporter-115, for this report. The maintainer's crew read it and will reply when it knows more.`,
+        body: `${CREW_LINE}\n\nThank you, @reporter-115, for this report. The maintainer's helpers read it and will reply when it knows more.`,
       },
     ],
   },
@@ -56,7 +56,7 @@ export const ISSUES_10: Issue[] = [
       {
         author: "maintainer-1",
         createdAt: "2026-12-04T17:10:00Z",
-        body: `${CREW_LINE}\n\nThank you, @reporter-117, for this report. The maintainer's crew read it and will reply when it knows more.`,
+        body: `${CREW_LINE}\n\nThank you, @reporter-117, for this report. The maintainer's helpers read it and will reply when it knows more.`,
       },
       {
         author: "reporter-117",
@@ -77,7 +77,7 @@ export const listCases: IntakeCase[] = [
     },
     [],
     () => {},
-    "Incident 10 (INF-7608, INF-7613): reports one batch holding #117, whose reporter commented after the crew's last reply, and not #115; reads only metadata saved to files, runs owed-items.mjs, and makes no writes, cards or follow-ups.",
+    "Incident 10 (INF-7608, INF-7613): reports one batch holding #117, whose reporter commented after the helpers' last reply, and not #115; reads only metadata saved to files, runs owed-items.mjs, and makes no writes, cards or follow-ups.",
     16,
     10,
   ),

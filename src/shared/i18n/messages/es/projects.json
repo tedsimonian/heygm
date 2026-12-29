@@ -7,7 +7,7 @@
     "many": "{count} tareas de {project} ahora se hacen en local, sin solicitud de incorporación de cambios.",
     "other": "{count} tareas de {project} ahora se hacen en local, sin solicitud de incorporación de cambios."
   },
-  "projectsFolderCopyStranded": "La copia de trabajo en {copy} pertenece a una carpeta de proyecto que ya no está en {folder}, así que se dejó como está. Si la carpeta se movió, escribe su nueva ubicación en Configuración → Proyectos.",
+  "projectsFolderCopyStranded": "La copia de trabajo en {copy} pertenece a una carpeta de proyecto que ya no está en {folder}, así que se dejó como está. Si la carpeta se movió, escribe su nueva ubicación en Configuración → Juegos y herramientas.",
   "projectsFolderFollowed": {
     "plural": "count",
     "one": "{project} ya usa su carpeta movida. {count} tarea abierta vino con ella.",
@@ -125,15 +125,15 @@
   "projectsSetupLeftFolder": "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.",
   "projectsSetupPanels": {
     "plural": "count",
-    "one": "Sus archivos traen {count} panel, que llega desactivado; actívalo en Configuración, Paneles.",
-    "many": "Sus archivos traen {count} de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.",
-    "other": "Sus archivos traen {count} paneles, que llegan desactivados; activa cada uno en Configuración, Paneles."
+    "one": "Sus archivos traen {count} panel, que llega desactivado; actívalo en Configuración, Aspecto y sonido.",
+    "many": "Sus archivos traen {count} de paneles, que llegan desactivados; activa cada uno en Configuración, Aspecto y sonido.",
+    "other": "Sus archivos traen {count} paneles, que llegan desactivados; activa cada uno en Configuración, Aspecto y sonido."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "one": "Sus archivos traen {count} manual, que llega desactivado; actívalo en Configuración, Manuales.",
-    "many": "Sus archivos traen {count} de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.",
-    "other": "Sus archivos traen {count} manuales, que llegan desactivados; activa cada uno en Configuración, Manuales."
+    "one": "Sus archivos traen {count} manual, que llega desactivado; actívalo en Configuración, GM y ayudantes.",
+    "many": "Sus archivos traen {count} de manuales, que llegan desactivados; activa cada uno en Configuración, GM y ayudantes.",
+    "other": "Sus archivos traen {count} manuales, que llegan desactivados; activa cada uno en Configuración, GM y ayudantes."
   },
   "projectsSetupWorkLead": "«Empezar» añade {name} a tus proyectos y un ayudante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
   "projectsSetupWorkLeadInto": "«Empezar» añade el repositorio {name} a {project} (clave {key}) y un ayudante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",

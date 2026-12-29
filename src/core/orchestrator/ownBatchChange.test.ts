@@ -621,7 +621,7 @@ describe("the merge of a change that joins a batch", () => {
 
     it.each<[string, Hold, string]>([
       [
-        "a crewmate's open question",
+        "a helper's open question",
         (_at, kept) => {
           askZone(kept);
           return () => kept.stack.takeDown(QUESTION, "The zone order is settled.");
@@ -629,7 +629,7 @@ describe("the merge of a change that joins a batch", () => {
         'the open question "Which zone reads first?" needs an answer',
       ],
       [
-        "a recorded wait on the captain",
+        "a recorded wait on the user",
         (at) => {
           at.tasks.turns.recordReport(TASK, {
             text: "Choose the zone order before merging.",
@@ -637,15 +637,15 @@ describe("the merge of a change that joins a batch", () => {
           });
           return () => at.tasks.turns.recordReport(TASK, { text: "The zone order is chosen." });
         },
-        "the crewmate is waiting on the captain: Choose the zone order",
+        "the helper is waiting on the user: Choose the zone order",
       ],
       [
-        "a captain gate",
+        "a user gate",
         (at) => {
           at.tasks.placement.setGate(TASK, { kind: "captain", ref: "card-plan" });
           return () => at.tasks.placement.setGate(TASK, null);
         },
-        "the task is parked on the captain",
+        "the task is parked on the user",
       ],
       [
         "a scheduled continuation",
@@ -1022,11 +1022,11 @@ describe("the merge of a change that joins a batch", () => {
     expect(
       await at.service.merges.merge(
         TASK,
-        at.guard({ held: () => "the captain's newer words wait for the crewmate's declaration" }),
+        at.guard({ held: () => "the user's newer words wait for the helper's declaration" }),
       ),
     ).toEqual({
       ok: false,
-      text: "Cannot merge yet: the captain's newer words wait for the crewmate's declaration.",
+      text: "Cannot merge yet: the user's newer words wait for the helper's declaration.",
       plainSaid: { m: "settleHoldGuidance" },
       stop: "guidance",
     });
@@ -1132,7 +1132,7 @@ describe("the merge of a change that joins a batch", () => {
     });
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: `Cannot merge yet: the change was left out of its batch because ${reason}. Its crewmate was told to rebuild it on its batch's version ${on} (branch ${branch}) and declare that push with check_change conflictRepair, giving ${on} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
+      text: `Cannot merge yet: the change was left out of its batch because ${reason}. Its helper was told to rebuild it on its batch's version ${on} (branch ${branch}) and declare that push with check_change conflictRepair, giving ${on} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
       plain: reason,
       plainSaid: { m: "settleHoldBatchLeftOut" },
       stop: "queue",
@@ -1149,7 +1149,7 @@ describe("the merge of a change that joins a batch", () => {
     await at.pass();
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: "Cannot merge yet - the checks of its batch, #31, failed: unit-tests. Its crewmate reads them there and repairs the change in a new version.",
+      text: "Cannot merge yet - the checks of its batch, #31, failed: unit-tests. Its helper reads them there and repairs the change in a new version.",
       plain: "the checks of its batch failed",
       plainSaid: { m: "settleHoldBatchChecksFailed" },
       notGreen: true,
@@ -1198,7 +1198,7 @@ describe("the merge of a change that joins a batch", () => {
     ).toBeUndefined();
     expect(await at.service.merges.merge(TASK, guard)).toEqual({
       ok: false,
-      text: `Cannot merge yet - the change was sent back from its batch #31: ${reason} Its crewmate repairs it in a new version.`,
+      text: `Cannot merge yet - the change was sent back from its batch #31: ${reason} Its helper repairs it in a new version.`,
       plain: "it was sent back from its batch",
       plainSaid: { m: "settleHoldBatchSentBack" },
       notGreen: true,

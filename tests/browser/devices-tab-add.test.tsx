@@ -9,6 +9,7 @@ import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import {
   ADDRESSES,
+  addDevice,
   afterNextFrame,
   button,
   gone,
@@ -85,7 +86,7 @@ test("adding a computer by its address follows each step, keeps a refused addres
   const devices = await openDevices();
 
   const openAddress = async () => {
-    await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
+    await addDevice("mac");
     return shown("[data-device-address-question]");
   };
   const field = () => document.querySelector<HTMLInputElement>("#device-remote-login");

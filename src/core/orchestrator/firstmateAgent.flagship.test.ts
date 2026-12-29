@@ -141,7 +141,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     );
     await tick();
     expect(t.cards().find((card) => card.title === "A provider needs sign in")?.body).toBe(
-      "Your GM could not reach Operator gateway, your custom connection. In Settings → Intelligence, press Edit on it, then Save to check it again.",
+      "Your GM could not reach Operator gateway, your custom connection. In Settings → AI and spending, press Edit on it, then Save to check it again.",
     );
   });
 
@@ -477,7 +477,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     expect(runtimeKind(t.specs[1])).toBe("runtime-acct_grok");
     await tick();
     const grok = t.sessions[1] as FakeSession;
-    expect(grok.prompts[0]).toContain("Your seat moved on the captain's word");
+    expect(grok.prompts[0]).toContain("Your seat moved on the user's word");
     grok.resolveNextPrompt();
     await tick();
 
@@ -517,7 +517,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
       taskId: "firstmate",
       provider: "anthropic-claude",
       accountId: CLAUDE_ACCOUNT,
-      reasons: ["seat pinned", "the captain picked Claude (claude-opus) in Settings"],
+      reasons: ["seat pinned", "the user picked Claude (claude-opus) in Settings"],
     });
     // Codex to Claude crosses backends, so the feed says the conversation is new (#1523).
     expect(notes(t.events)).toContain(
@@ -531,9 +531,9 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     });
     const claude = t.sessions[1] as FakeSession;
     expect(claude.prompts[0]).toContain(
-      "Your seat moved on the captain's word: you now answer on Claude (claude-opus); before, you answered on Codex (gpt-5.5).",
+      "Your seat moved on the user's word: you now answer on Claude (claude-opus); before, you answered on Codex (gpt-5.5).",
     );
-    expect(claude.prompts[0]).toContain('- the captain said "first"');
+    expect(claude.prompts[0]).toContain('- the user said "first"');
   });
 
   it("says in the feed that a move between two Pi subscriptions keeps the conversation, in the captain's language (#1523)", async () => {
@@ -792,7 +792,7 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
       expect(fresh.prompts.join("\n")).toContain("hello");
       expect(fresh.prompts.join("\n")).toContain("Keep the pasted image fix too");
       expect(f.cards().some((c) => c.title === "Your GM hit a problem")).toBe(false);
-      fresh.emitTurnEnd("Hello, Captain.");
+      fresh.emitTurnEnd("Hello, User.");
       fresh.resolveNextPrompt();
       await tick();
       if (backend === "claude") expect(f.settings.getFirstmateClaudeSession()).toBe("fresh");
@@ -969,7 +969,7 @@ describe("the Claude seat under the agent (W1 S6)", () => {
       facts: {
         kind: "idle-stall",
         task: { id: "ab12", title: "Fix" },
-        crewmate: "crewmate 1",
+        crewmate: "helper 1",
         key: "FI3-1",
         idleMs: 20 * 60_000,
         thread: false,
@@ -1095,7 +1095,7 @@ describe("the Claude seat starts over when its instructions change (docs/claude-
       "[fm-op] Your instructions changed, so you now answer in a new conversation on Claude (claude-opus). Your conversation before the change does not carry over to this one",
     );
     expect(seat.prompts[1]).toContain(
-      '- the captain said "remember the word cobalt"; you used no tool; you said "Noted: cobalt."',
+      '- the user said "remember the word cobalt"; you used no tool; you said "Noted: cobalt."',
     );
     expect(seat.prompts[1]).toContain("which word?");
     // INF-1746 R1: the new conversation read no context, so this one is complete.
@@ -1158,7 +1158,7 @@ describe("the Claude seat starts over when its instructions change (docs/claude-
     );
     const prompt = (after.sessions[0] as FakeSession).prompts[0];
     expect(prompt).toContain("[fm-op] Your instructions changed");
-    expect(prompt).toContain('- the captain said "remember the word cobalt"');
+    expect(prompt).toContain('- the user said "remember the word cobalt"');
   });
 });
 
@@ -1250,16 +1250,16 @@ describe("a first mate saved on Antigravity", () => {
     expect(moved[0]?.title).toBe("Your GM moved to gpt-5.5");
     expect(moved[0]?.body).toBe(
       "<p>Antigravity now runs only your helpers, so HeyGM moved your GM to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
-        "<p>To choose another model for your GM, open Settings → Intelligence.</p>",
+        "<p>To choose another model for your GM, open Settings → AI and spending.</p>",
     );
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM inbox WHERE ref = 'seat-moved'").get()).toEqual({
       n: 1,
     });
     const prompt = (t.sessions[0] as FakeSession).prompts[0];
     expect(prompt).toContain(
-      "The app moved your seat by itself, not on the captain's word: you now answer on Codex (gpt-5.5); before, you answered on Antigravity (gemini-3-pro), which now runs crewmates only.",
+      "The app moved your seat by itself, not on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Antigravity (gemini-3-pro), which now runs helpers only.",
     );
-    expect(prompt).toContain('- the captain said "Draft the harbour notice"');
+    expect(prompt).toContain('- the user said "Draft the harbour notice"');
   });
 
   // INF-11448: the wake says the captain's word only when the captain changed
@@ -1289,7 +1289,7 @@ describe("a first mate saved on Antigravity", () => {
     await t.agent.converse("and now?");
     await tick();
     expect((t.sessions[0] as FakeSession).prompts[0]).toContain(
-      "Your seat moved on the captain's word: you now answer on Grok (grok-4.6); before, you answered on Antigravity (gemini-3-pro), which now runs crewmates only.",
+      "Your seat moved on the user's word: you now answer on Grok (grok-4.6); before, you answered on Antigravity (gemini-3-pro), which now runs helpers only.",
     );
   });
 

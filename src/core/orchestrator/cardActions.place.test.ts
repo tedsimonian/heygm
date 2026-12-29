@@ -54,9 +54,9 @@ async function askedAtTheMini(devices: (typeof MINI | typeof PHONE)[]) {
   };
   const emit = () => h.specs[0]?.onCard?.(card);
   const firstAnswer = await emit();
-  await endTurn(crewmate, taskId, "Asked the captain to be at the Mac mini.");
+  await endTurn(crewmate, taskId, "Asked the user to be at the Mac mini.");
   const shown = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
-  if (!shown) throw new Error(`the crewmate's card did not go up: ${JSON.stringify(firstAnswer)}`);
+  if (!shown) throw new Error(`the helper's card did not go up: ${JSON.stringify(firstAnswer)}`);
   return {
     ...h,
     crewmate,
@@ -85,7 +85,7 @@ describe("where the captain is, as a crewmate hears it", () => {
     expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
     const heard = h.crewmate.promptCalls.at(-1) ?? "";
     expect(heard).toContain(`chose "I'm at the Mac mini" (ready).`);
-    expect(heard).toContain(`The captain chose it in their window on ${HOME_NAME}, ${HOME.the}.`);
+    expect(heard).toContain(`The user chose it in their window on ${HOME_NAME}, ${HOME.the}.`);
   });
 
   it("names the phone a reply came from, and emit_card's next answer names it as the latest", async () => {
@@ -99,13 +99,13 @@ describe("where the captain is, as a crewmate hears it", () => {
 
     expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
     const heard = h.crewmate.promptCalls.at(-1) ?? "";
-    expect(heard).toContain(`The captain wrote it in their window on ${PHONE.name}, a phone.`);
+    expect(heard).toContain(`The user wrote it in their window on ${PHONE.name}, a phone.`);
     expect(heard).toContain("give me ten minutes");
 
     h.later(3 * 60_000);
     const answer = await h.emit();
     expect(answer).toContain(
-      `The captain's latest click or words came from their window on ${PHONE.name}, a phone, 3 minutes ago.`,
+      `The user's latest click or words came from their window on ${PHONE.name}, a phone, 3 minutes ago.`,
     );
   });
 
@@ -116,7 +116,7 @@ describe("where the captain is, as a crewmate hears it", () => {
     await tick();
 
     expect(h.crewmate.promptCalls.at(-1) ?? "").toContain(
-      `The captain chose it in their window on ${MINI.name}.`,
+      `The user chose it in their window on ${MINI.name}.`,
     );
   });
 

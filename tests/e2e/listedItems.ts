@@ -52,7 +52,7 @@ export function authorRepository() {
   );
   writeFileSync(
     join(notes, "guide.md"),
-    "When the captain asks for standup notes, gather what each task did yesterday into one note.\n",
+    "When the user asks for standup notes, gather what each task did yesterday into one note.\n",
   );
   const commit = (message: string) => {
     git(local, "add", ".");

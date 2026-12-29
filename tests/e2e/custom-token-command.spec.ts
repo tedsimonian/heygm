@@ -27,6 +27,7 @@ import {
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { savedText } from "./savedText";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -110,14 +111,13 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     expect(account.tokenCommand?.command).toBe(command);
     expect(JSON.stringify(account)).not.toContain("journey-private-token");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const models = await openModelsBoard(page);
     const panel = await openModelPanel(page, levelLane(models, "off"), "operator-model");
     await setLevelInPanel(panel, "operator-model", "medium", true);
     await closeModelPanel(models);
-    await pressKey(page.getByRole("tab", { name: "Intelligence" }), "Escape");
+    await page.keyboard.press("Escape");
     refuseNext = true;
-    const input = promptInput(page);
     await justTalkFromStart(page, `${ANSWER_PROMPT_MARKER}: answer through the gateway`);
     await showCard(page, MOCK_ANSWER_TITLE);
     await expect(
@@ -125,6 +125,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     ).toBeVisible();
     expect(refusals).toBe(1);
     expect(Number(readFileSync(calls, "utf8"))).toBeGreaterThan(1);
+    const input = promptInput(page);
     await input.fill(`${SPAWN_PROMPT_MARKER} token command crew proof`);
     await pressKey(input, "Enter");
     await expect
@@ -147,7 +148,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
       )
       .toBe(true);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const block = customApiBlock(page, account.accountId);
     await expect(block.block.getByRole("alert")).toContainText(CUSTOM_TOKEN_FAILURE.row);
     await regionShot(

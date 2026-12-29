@@ -136,7 +136,7 @@ describe("reading a real database", () => {
       author: "crewmate",
       priority: 30,
       title,
-      meta: "crewmate 1",
+      meta: "helper 1",
       body: "<p>closeRecord keeps the worktree for delivered rows.</p>",
       actions: [],
       status: "ready",

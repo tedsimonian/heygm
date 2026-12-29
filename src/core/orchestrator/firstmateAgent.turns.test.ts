@@ -263,7 +263,7 @@ describe("FirstmateAgent", () => {
       );
       expect(children).not.toHaveBeenCalled();
       for (const row of context.crew)
-        expect(row.thread).toBe("thread: 1 message, last from crewmate");
+        expect(row.thread).toBe("thread: 1 message, last from helper");
       expect(threadStats).not.toHaveBeenCalled();
       expect(threadBatch).toHaveBeenCalledTimes(1);
       expect(new Set(threadBatch.mock.calls[0]?.[0])).toEqual(
@@ -280,7 +280,7 @@ describe("FirstmateAgent", () => {
         text: "What did the checks cover?",
       });
       const afterReply = f.supervisor.facts.crewStatus(started[0])[0]?.thread;
-      expect(afterReply).toBe("thread: 2 messages, last from captain");
+      expect(afterReply).toBe("thread: 2 messages, last from user");
       console.info(JSON.stringify({ intent: "INF-2255 roster reply freshness", afterReply }));
       const queued = f.supervisor.facts.crewStatus("queued-parent")[0];
       expect(children).toHaveBeenCalledWith("queued-parent");
@@ -379,10 +379,10 @@ describe("FirstmateAgent", () => {
     const f = setup({ machines, computerVersions: () => versions });
     try {
       const rule =
-        "Never tell the captain you cannot reach a computer whose ssh.state is connected and that has no ssh.key.";
+        "Never tell the user you cannot reach a computer whose ssh.state is connected and that has no ssh.key.";
       const without = decodeContext(f.agent.buildContextBlock());
       expect(String(without.computers)).toContain(
-        "Each crew line's runs_on is its task's computer.",
+        "Each helper line's runs_on is its task's computer.",
       );
       expect(String(without.computers)).not.toContain(rule);
       versions[1] = { ...mini, ssh: { address: "kun@mini.local", state: "connected" } };
@@ -952,7 +952,7 @@ describe("FirstmateAgent", () => {
     f.supervisor.cards.presentRequiredAction(action?.id ?? "missing");
     const cardId = action?.delivery?.captainAction?.cardId;
     const about = decodeContext(f.agent.buildContextBlock(undefined, undefined, cardId)).about;
-    expect(about).toContain(`required captain action task_id ${action?.id}`);
+    expect(about).toContain(`required user action task_id ${action?.id}`);
     expect(about).toContain("Answer with emit_card using this same id, task_id and reply");
     expect(decodeContext(f.agent.buildContextBlock()).about).toBeUndefined();
     await Promise.resolve();
@@ -973,7 +973,7 @@ describe("FirstmateAgent", () => {
     const turn = session.prompts[0] as string;
     const asked = supervisor.cards.thread(card?.id ?? "").messages[0]?.id;
     expect(decodeContext(turn).about).toBe(
-      `about: card ${card?.id} (decision) "Pick one" - the captain replied in its thread as message ${asked}; answer it with an emit_card reply on this id naming answers_message ${asked}, since your closing words alone leave it open; when your reads leave its question open, start the read that settles it first (a steer's response_context names this card and message), and that reply says what you started; when their words, however put, say they need nothing more from this card and ask, correct or approve nothing, pass signs_off true with that reply instead of close_card; when their words decide what this decision asks, however put, pass settles with that reply, naming what they decided: its choices go and their message is its answer; when their words ask to see this card later, however put, pass puts_off with that reply naming the moment: the same card comes back then, so never promise to raise it yourself`,
+      `about: card ${card?.id} (decision) "Pick one" - the user replied in its thread as message ${asked}; answer it with an emit_card reply on this id naming answers_message ${asked}, since your closing words alone leave it open; when your reads leave its question open, start the read that settles it first (a steer's response_context names this card and message), and that reply says what you started; when their words, however put, say they need nothing more from this card and ask, correct or approve nothing, pass signs_off true with that reply instead of close_card; when their words decide what this decision asks, however put, pass settles with that reply, naming what they decided: its choices go and their message is its answer; when their words ask to see this card later, however put, pass puts_off with that reply naming the moment: the same card comes back then, so never promise to raise it yourself`,
     );
     expect(turn).not.toContain("maybe on screen");
     expect(turn).toContain("[user]\nthe second option is wrong");
@@ -1033,17 +1033,17 @@ describe("FirstmateAgent", () => {
     const revision = {
       id: cardId,
       title: "What Default means for Care",
-      body: "<p>A crewmate is checking the exact rules that choose Default.</p><p>This card changes when it answers.</p>",
+      body: "<p>A helper is checking the exact rules that choose Default.</p><p>This card changes when it answers.</p>",
     };
     // An update alone does not answer him: refused, thread unchanged.
     await expect(emit?.execute("c0", revision)).rejects.toThrow(/waits on your answer/);
     expect(supervisor.cards.thread(cardId).messages.map((message) => message.who)).toEqual([
       "captain",
     ]);
-    await emit?.execute("c1", { ...revision, reply: "A crewmate is checking the exact rules." });
+    await emit?.execute("c1", { ...revision, reply: "A helper is checking the exact rules." });
     expect(shown()).toBeUndefined();
 
-    session.emitTurnEnd("Asked a crewmate for the exact rules.");
+    session.emitTurnEnd("Asked a helper for the exact rules.");
     session.resolveNextPrompt();
     // Its own reply after the revised line is its line, so the closing words
     // are not a second one, and the handoff left the question open.
@@ -1138,12 +1138,12 @@ describe("FirstmateAgent", () => {
     const lines = decodeContext(session.prompts.at(-1) as string).thread_activity ?? [];
     expect(lines[0]).toMatch(/^thread activity since your last turn/);
     const line = (id: string) => lines.find((entry) => entry.startsWith(`- card ${id} `));
-    expect(line(cardId)).toMatch(/last from captain .* - "build it" \(no answer owed\)$/);
+    expect(line(cardId)).toMatch(/last from user .* - "build it" \(no answer owed\)$/);
     expect(line("card-t1-1")).toMatch(
-      /last from captain .* - "what about X\?" \(awaiting the author\)$/,
+      /last from user .* - "what about X\?" \(awaiting the author\)$/,
     );
     expect(line("card-t2-1")).toMatch(
-      /last from captain .* - "never mind" \(card closed, no answer owed\)$/,
+      /last from user .* - "never mind" \(card closed, no answer owed\)$/,
     );
   });
 
@@ -1173,7 +1173,7 @@ describe("FirstmateAgent", () => {
     expect(line(1, own)).toMatch(/"why A\?" \(awaiting your answer\)$/);
     // Its closing words name no message: the note's question is still its own to answer.
     expect(line(1, "card-t58-1")).toMatch(
-      /last from firstmate .* - "It shipped as 0\.2\." \(awaiting your answer\)$/,
+      /last from GM .* - "It shipped as 0\.2\." \(awaiting your answer\)$/,
     );
   });
 
@@ -1204,7 +1204,7 @@ describe("FirstmateAgent", () => {
     await agent.converse({ text: "build this plan again", pastCardId: card?.id });
     const turn = session.prompts.at(-1) as string;
     expect(decodeContext(turn).about).toBe(
-      `past card ${card?.id} "Old plan" (You chose Decline) - the captain is reading it as history; it is closed and nothing on it can be clicked, so any change comes through your tools`,
+      `past card ${card?.id} "Old plan" (You chose Decline) - the user is reading it as history; it is closed and nothing on it can be clicked, so any change comes through your tools`,
     );
     expect(turn.split("[user]\n")[1]).toBe("build this plan again");
   });

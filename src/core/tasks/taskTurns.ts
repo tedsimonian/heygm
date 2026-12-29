@@ -583,7 +583,7 @@ export class TaskTurns {
       });
       return {
         ok: true as const,
-        text: `Held ${name} until ${formatServedLocalTime(hold.until)}: ${reason}. Any turn of it ends the hold; if it is still held at that time, it hears once that its time came. A captain reply it has not answered still brings reminders.`,
+        text: `Held ${name} until ${formatServedLocalTime(hold.until)}: ${reason}. Any turn of it ends the hold; if it is still held at that time, it hears once that its time came. A user reply it has not answered still brings reminders.`,
       };
     });
     return run();
@@ -1045,7 +1045,7 @@ function holdRefusal(
   const name = record.key || record.id;
   if (waitingStep(record))
     // i18n-exempt: a tool answer served to the first mate, not shown to a person
-    return `${name} is a step for the captain, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`;
+    return `${name} is a step for the user, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`;
   return record.kind !== "work" || record.status !== "active"
     ? `${name} has not started; only a started task is held. A queued task waits on its start instead.`
     : record.backlogSince != null
@@ -1053,7 +1053,7 @@ function holdRefusal(
       : record.activity === "running" || record.activity === "starting"
         ? `${name} has a turn running; hold it once that turn ends.`
         : liveGates(record).decision
-          ? `${name} already waits on the captain; that wait stands, so nothing changed.`
+          ? `${name} already waits on the user; that wait stands, so nothing changed.`
           : !Number.isFinite(hold.until) || hold.until <= at
             ? "That time has already passed; give a time still to come."
             : !hold.reason.trim()

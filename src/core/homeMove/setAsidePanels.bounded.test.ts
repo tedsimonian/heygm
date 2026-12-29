@@ -104,7 +104,7 @@ type Computer = ReturnType<typeof computer>;
 
 /** The pass as each kind of computer runs it: the first mate's own, and one that runs work. */
 const RUNS = {
-  "the first mate's computer": async ({ homeData, terminalFolder }: Computer, due: OutsideDue) => [
+  "the GM's computer": async ({ homeData, terminalFolder }: Computer, due: OutsideDue) => [
     ...(await homeSetAsideWords(
       homeData,
       { inReach: () => false, version: () => undefined, ask: async () => ({ tasks: [] }) },

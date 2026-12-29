@@ -12,6 +12,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { levelLane, modelPill, openModelsBoard } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -104,7 +105,7 @@ function seedOpenCodeGo(userDataDir: string, accounts: { id: string; key?: strin
 
 async function openIntelligence(app: LaunchedApp) {
   await app.page.getByRole("button", { name: "Settings" }).click();
-  await app.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(app.page, "accounts");
 }
 
 function accountRow(app: LaunchedApp, accountId: string) {

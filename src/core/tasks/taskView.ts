@@ -14,6 +14,7 @@ import type {
   TaskPlace,
   TaskView,
 } from "@shared/tasks";
+import { type WorkArea, workAreaOfTask } from "@shared/workAreas";
 import { goesIntoOwnBranch } from "@shared/workingBranch";
 import type { WorkPosture } from "@shared/workPosture";
 import { critiqueHolds } from "../orchestrator/critiqueHold";
@@ -625,6 +626,18 @@ export function reviewBuilderOf(record: TaskRecord): string | null {
   return record.shape?.kind === "review" && record.shape.kind_source === "host:review"
     ? record.parentId
     : null;
+}
+
+/** The area a task's work is in, read off its record as the board reads its row (`workAreaOfTask`). */
+export function areaOfRecord(
+  tasks: Pick<TaskService, "tagsOf">,
+  record: TaskRecord,
+): WorkArea | undefined {
+  return workAreaOfTask({
+    tags: tasks.tagsOf(record.id),
+    reviewOf: record.kind === "work" ? reviewBuilderOf(record) : null,
+    area: record.shape?.area,
+  });
 }
 
 /**

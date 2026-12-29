@@ -107,7 +107,7 @@ for (const complete of [true, false]) {
       author: "crewmate",
       priority: 30,
       title: "The meter fix is ready",
-      meta: "crewmate 1",
+      meta: "helper 1",
       body: "<p>The meter now reads correctly.</p>",
       status: "ready",
       createdAt: Date.now(),

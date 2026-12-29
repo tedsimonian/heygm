@@ -151,7 +151,7 @@ function recorder(session: ModelSession): SessionEvent[] {
 
 const crewStatus = (): BoundTool => {
   const found = tools.find((tool) => tool.name === "crew_status");
-  if (!found) throw new Error("the Firstmate has no crew_status tool");
+  if (!found) throw new Error("the GM has no crew_status tool");
   return found;
 };
 
@@ -160,13 +160,13 @@ describe("the Claude seat on the real client", () => {
     const b = claudeSeatBox(api);
     api.answer((request, res) =>
       answersTool(request)
-        ? answerText(request, res, "The crew is idle.")
+        ? answerText(request, res, "The helpers are idle.")
         : answerTool(request, res, "crew_status", {}),
     );
     const session = await b.factory(seatSpec(b));
     const events = recorder(session);
     const first = api.requests.length;
-    await session.prompt("how is the crew?");
+    await session.prompt("how is the helpers?");
 
     const served = api.requests[first];
     expect(served?.body.tools?.map((tool) => tool.name).sort()).toEqual(
@@ -188,7 +188,7 @@ describe("the Claude seat on the real client", () => {
       { type: "model_served", model: { provider: "anthropic-claude", id: MODEL } },
       {
         type: "input_read",
-        textSha256: createHash("sha256").update("how is the crew?").digest("hex"),
+        textSha256: createHash("sha256").update("how is the helpers?").digest("hex"),
         entry: expect.stringMatching(/^id:./),
       },
       { type: "request_started" },
@@ -204,9 +204,9 @@ describe("the Claude seat on the real client", () => {
         spend: { tokens: 6 },
       },
       { type: "request_started" },
-      { type: "assistant_delta", taskId: "firstmate", text: "The crew is idle." },
+      { type: "assistant_delta", taskId: "firstmate", text: "The helpers are idle." },
       { type: "turn_end", taskId: "firstmate", usage: expect.any(Object) },
-      { type: "turn_closed", text: "The crew is idle." },
+      { type: "turn_closed", text: "The helpers are idle." },
     ]);
 
     // The client writes its transcript on its own schedule and the last of
@@ -221,7 +221,7 @@ describe("the Claude seat on the real client", () => {
     expect(state?.prompt?.prefix).not.toBeNull();
     expect(recorded.find((entry) => entry.uuid === state?.prompt?.entryId)).toMatchObject({
       type: "user",
-      message: { content: "how is the crew?" },
+      message: { content: "how is the helpers?" },
     });
   });
 
@@ -232,7 +232,7 @@ describe("the Claude seat on the real client", () => {
     await session.prompt("an op");
     session.setThinkingLevel?.("medium");
     const first = api.requests.length;
-    await session.prompt("the captain asks");
+    await session.prompt("the user asks");
     expect(api.requests[first - 1]?.body.output_config?.effort).toBe("low");
     expect(api.requests[first]?.body.output_config?.effort).toBe("medium");
     session.dispose();
@@ -372,7 +372,7 @@ describe("the Claude seat on the real client", () => {
     const session = await b.factory(seatSpec(b));
     const events = recorder(session);
     const first = api.requests.length;
-    await session.prompt("how is the crew?");
+    await session.prompt("how is the helpers?");
     const served = api.requests.slice(first);
     expect(served.map((request) => request.body.max_tokens)).toEqual(
       Array(4).fill(FIRSTMATE_MAX_OUTPUT_TOKENS),
@@ -512,7 +512,7 @@ describe("the steer priority, measured on the real client", () => {
       const idle = new Promise<void>((resolve, reject) => {
         settled = { at, resolve, reject };
       });
-      input.push(userMessage("how is the crew?", undefined, undefined, randomUUID()));
+      input.push(userMessage("how is the helpers?", undefined, undefined, randomUUID()));
       await gate.entered;
       const queued = clientRecords(b, sessionId, enqueued(steerText));
       input.push(userMessage(steerText, priority, undefined, randomUUID()) as SDKUserMessage);
@@ -563,7 +563,7 @@ describe("the steer priority, measured on the real client", () => {
       stop();
       void session.steer(steerText);
     });
-    await session.prompt("how is the crew?");
+    await session.prompt("how is the helpers?");
     const [asked] = session.steersInQuestion?.() ?? [];
     expect(asked?.text).toBe(steerText);
     expect(session.takeUndeliveredSteers()).toEqual([]);
@@ -594,7 +594,7 @@ describe("the steer priority, measured on the real client", () => {
     );
     const events = recorder(session);
     const first = api.requests.length;
-    const prompt = session.prompt("how is the crew?");
+    const prompt = session.prompt("how is the helpers?");
     await gate.entered;
     const queued = clientRecords(b, session.sessionId, enqueued(steerText));
     await session.steer(steerText);

@@ -501,7 +501,7 @@ describe("a task that runs on a computer that runs work", () => {
       gate: null,
     });
     expect(couldNotStartOf(home.tasks.get("t-bare"))).toBe(
-      `${who} has no subscription of its own that can take this task now. Sign it in to one in Settings → Intelligence.`,
+      `${who} has no subscription of its own that can take this task now. Sign it in to one in Settings → AI and spending.`,
     );
     // Neither this Mac's Codex nor anything else was chosen in its place.
     expect(home.decisions.routing({ taskIds: ["t-bare"], chosen: true })).toEqual([]);

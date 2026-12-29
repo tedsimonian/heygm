@@ -44,7 +44,7 @@ const REPORTED_ON_TASK = (() => {
     { ways: [], text: "" },
   );
   const words = text.slice(text.indexOf(crewmate) + crewmate.length, text.indexOf(task));
-  if (!words.trim()) throw new Error("A report wake names its crewmate and task in no words");
+  if (!words.trim()) throw new Error("A report wake names its helper and task in no words");
   return words;
 })();
 
@@ -270,7 +270,7 @@ test("a crewmate's follow-up is its own task, not a child, and the Firstmate hea
     // request. Its brief names the origin, so the origin's own request is
     // the one without the filing's provenance line.
     const crewRequests = () =>
-      (mockProvider?.requestBodies() ?? []).filter((body) => body.includes("You are a crewmate"));
+      (mockProvider?.requestBodies() ?? []).filter((body) => body.includes("You are a helper"));
     const filedAs = FOLLOWUP_PROVENANCE_OPENING;
     await expect
       .poll(() => crewRequests().find((body) => body.includes(filedAs)) ?? null, {
@@ -287,7 +287,7 @@ test("a crewmate's follow-up is its own task, not a child, and the Firstmate hea
     // FI3-1006's time rule reads the captain's zone from the first turn, not
     // the stamped prompt, and only the app's own home wiring passes it there
     // (`startHomeCrew`).
-    expect(brief).toMatch(/The captain's local time zone is \S+ \(UTC[+-]\d{2}:\d{2}\)\./);
+    expect(brief).toMatch(/The user's local time zone is \S+ \(UTC[+-]\d{2}:\d{2}\)\./);
 
     // The tools agree with the brief: the change that filed it could open a
     // pull request, the answer cannot, and both can still read checks.

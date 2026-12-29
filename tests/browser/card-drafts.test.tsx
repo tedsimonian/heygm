@@ -26,7 +26,7 @@ const BODY = `
     <label><input type="radio" name="harbour" value="south"> South Basin</label>
   </fieldset>
   <label><input id="tide" type="checkbox" name="tide" value="yes"> Keep the tide table</label>
-  <label>Notes for the crew <input id="note" type="text" name="crew_note"></label>`;
+  <label>Notes for the helpers <input id="note" type="text" name="crew_note"></label>`;
 const SOUTH: FrameAnswer = {
   name: "harbour",
   values: ["south"],

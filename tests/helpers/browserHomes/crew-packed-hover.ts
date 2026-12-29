@@ -31,7 +31,7 @@ export default function seed(userDataDir: string, { crew }: Input): void {
         title: `Packed crew ${i}`,
         status: "idle",
         worktreeDir,
-        outcome: "Fixture crew is waiting for the captain.",
+        outcome: "Fixture crew is waiting for the user.",
         createdAt: Date.now() + i,
       });
     }

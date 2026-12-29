@@ -17,8 +17,8 @@ export const RELAYED_SETTING_CARD = "The task board reads better in the light th
 export const RELAYED_SETTING_CHOICE = { id: "use-light", label: "Use the light theme" };
 /** The first mate's evidence: his choice, as the crewmate relayed it. */
 // e2e-typed-words: the scripted first mate's own evidence; it only shares a phrase with the product's
-export const RELAYED_SETTING_EVIDENCE = `The captain chose "${RELAYED_SETTING_CHOICE.label}" on the crewmate's card about the task board.`;
-const RELAY_ASK = "switch the app to the light theme, as the captain chose on my card";
+export const RELAYED_SETTING_EVIDENCE = `The user chose "${RELAYED_SETTING_CHOICE.label}" on the helper's card about the task board.`;
+const RELAY_ASK = "switch the app to the light theme, as the user chose on my card";
 
 export type RelayedSettingSeen = { results: string[] };
 
@@ -62,8 +62,8 @@ function move(
         {
           name: "report",
           args: {
-            text: `The captain chose "${RELAYED_SETTING_CHOICE.label}" on the card.`,
-            summary: "The captain chose the light theme for the task board.",
+            text: `The user chose "${RELAYED_SETTING_CHOICE.label}" on the card.`,
+            summary: "The user chose the light theme for the task board.",
             needs_firstmate: RELAY_ASK,
           },
         },

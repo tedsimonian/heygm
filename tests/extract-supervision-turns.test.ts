@@ -320,10 +320,10 @@ async function sha256(text: string): Promise<string> {
 }
 
 describe("supervision-turn extractor - R2 framed sessions and decisions", () => {
-  const WAKE = '[fm-op] crewmate 1 reported on task t-r2 "Fix flaky test": CI green.';
+  const WAKE = '[fm-op] helper 1 reported on task t-r2 "Fix flaky test": CI green.';
   // A report quoting the host's context label: only the frame tells the halves apart.
   const QUOTING =
-    '[fm-op] crewmate 1 reported on task t-old "Old work": log says\n\n[context] task t9 fine';
+    '[fm-op] helper 1 reported on task t-old "Old work": log says\n\n[context] task t9 fine';
   const LIVE_KEY = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH";
 
   async function buildUserData(): Promise<{ userData: string; sessionFile: string }> {
@@ -421,7 +421,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
         T0 + 2010,
         "fc2",
         "report_outcome",
-        "Recorded and escalated to the Firstmate agent.",
+        "Recorded and escalated to the GM agent.",
       ),
       callEntry("f6", "f5", T0 + 2500, [], "Escalated."),
       // A clean turn that never reported.
@@ -429,7 +429,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
         "u1",
         "f6",
         T0 + 60_000,
-        `[wake] [fm-op] crewmate 1 reported on task t-r2 "Fix flaky test": hm\n\n[context] task t-r2 "Fix flaky test"`,
+        `[wake] [fm-op] helper 1 reported on task t-r2 "Fix flaky test": hm\n\n[context] task t-r2 "Fix flaky test"`,
       ),
       callEntry("u2", "u1", T0 + 61_000, [], "Not sure."),
     ];
@@ -466,7 +466,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
       wake_kind: "crewmate-report",
     });
     // A pre-R2 host-sorted repeat: no model, and an earlier row triaged the same wake.
-    const repeatWake = '[fm-op] crewmate 1 reported on task t-repeat "Repeated update": done';
+    const repeatWake = '[fm-op] helper 1 reported on task t-repeat "Repeated update": done';
     insertOutcome(db, {
       id: 3,
       task_id: "t-repeat",
@@ -730,9 +730,9 @@ describe("supervision-turn extractor - archive scope", () => {
       });
       outcomeId = new DecisionStore(db).recordSort({
         taskId: "current-task",
-        wake: "crewmate reported: checks passed",
+        wake: "helper reported: checks passed",
         verdict: "captain",
-        summary: "The captain can merge the change.",
+        summary: "The user can merge the change.",
         rule: "captain",
       });
     } finally {

@@ -12,7 +12,7 @@ import { REMOTE_ACCESS_DISABLED } from "../../src/shared/managedPolicy";
 import { answersAt } from "../helpers/answersAt";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, openDevicesPage } from "./deviceFixtures";
 import { builtAppDir, hermeticEnv, launchApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
 import { windowShot } from "./pictures";
@@ -89,10 +89,12 @@ test("the organization suspends a paired computer and its controls until the pol
     peers.push(peer);
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
     await openDevices(page);
+    await openDevicesPage(page, "add");
     await expect(page.locator('[data-device-add="mac"]')).toBeVisible();
     expect(existsSync(phoneDoor)).toBe(true);
-    const studio = page.locator(`[data-device-select="${device.deviceId}"]`);
-    await expect(studio).toContainText("Studio Mac");
+    await openDevicesPage(page, "list");
+    const studio = page.getByRole("button", { name: "Open Studio Mac", exact: true });
+    await expect(studio).toBeVisible();
     await atRest(studio);
     await studio.scrollIntoViewIfNeeded();
     await expect(studio).toBeInViewport({ ratio: 1 });
@@ -120,6 +122,7 @@ test("the organization suspends a paired computer and its controls until the pol
 
     rmSync(file);
     await expect(notice).toHaveCount(0);
+    await openDevicesPage(page, "add");
     await expect(page.locator('[data-device-add="mac"]')).toBeVisible();
     peers.push(await connectClient(device));
   } finally {

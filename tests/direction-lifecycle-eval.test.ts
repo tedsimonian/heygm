@@ -69,7 +69,7 @@ describe("direction lifecycle evaluation isolation", () => {
       const args = {
         action: "direction",
         value: { op: "retire", id: "d:fixture-local-time", expectedRevision: 1 },
-        evidence: "Fictional captain chose Retire after seeing the covered rule.",
+        evidence: "Fictional user chose Retire after seeing the covered rule.",
       };
       const output = await change.run(args);
       expect(host.effect("app_change", args, output), output.text).toBe("success");

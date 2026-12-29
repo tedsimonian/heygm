@@ -79,7 +79,7 @@ function fixture() {
 }
 
 const ANSWER =
-  "Right, nothing special from you. The first mate steers the 11 owners to put up fresh merge cards.";
+  "Right, nothing special from you. The GM steers the 11 owners to put up fresh merge cards.";
 
 describe("a signed-off answer the captain had seen", () => {
   it("stays on the window's stack, ended with one Close, with the crewmate's answer in its thread", () => {

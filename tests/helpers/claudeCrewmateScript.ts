@@ -154,5 +154,5 @@ export const baseSpec = {
   taskId: "task-1",
   cwd: "/tmp/worktree",
   configDir: "/accounts/anthropic-claude/acct_a",
-  systemPrompt: "You are a crewmate.",
+  systemPrompt: "You are a helper.",
 };

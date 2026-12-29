@@ -47,6 +47,8 @@
   "wordProviderText": "Die Firma, von der eine KI kommt, zum Beispiel Anthropic, OpenAI oder Google.",
   "wordPullRequestForms": "Pull Request|Pull Requests",
   "wordPullRequestText": "Eine fertige Änderung, die darauf wartet, in dein Spiel zu kommen. Du kannst sie vorher ansehen.",
+  "wordRandomForms": "Zufalls-Typ|Zufalls-Typen",
+  "wordRandomText": "Der Helfer für kleine Aufgaben, die zu keiner anderen Arbeit passen.",
   "wordReasoningForms": "Denkaufwand",
   "wordReasoningText": "Wie lange die KI nachdenkt, bevor sie antwortet. Mehr hilft bei schwerer Arbeit und kostet mehr.",
   "wordReleaseForms": "Release-Typ|Release-Typen",

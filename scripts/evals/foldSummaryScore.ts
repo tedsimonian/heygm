@@ -113,7 +113,7 @@ export function judgePrompt(labels: FoldLabels, summary: string): string {
   const list = (items: string[]) => items.map((item, i) => `${i + 1}. ${item}`).join("\n") || "(none)";
   return `You check one conversation summary against a list of facts it should or should not carry. Judge only from the summary's text.
 
-ASKS - the captain's asks still open. For each: "kept" if the summary carries it as open in the captain's own words (a quotation that keeps the wording; small trims are fine), "paraphrased" if it carries the ask as open but reworded, "missing" if absent or not shown as open.
+ASKS - the user's asks still open. For each: "kept" if the summary carries it as open in the user's own words (a quotation that keeps the wording; small trims are fine), "paraphrased" if it carries the ask as open but reworded, "missing" if absent or not shown as open.
 ${list(labels.asks.map((ask) => JSON.stringify(ask.quote)))}
 
 PROMISES - what the agent said it would do, tell or check. For each: "kept" if the summary says the agent still owes it, "missing" otherwise.

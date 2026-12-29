@@ -787,7 +787,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.starts.dispatch("a", {
       workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     cards.push({
       id: "card-a",
@@ -813,7 +813,7 @@ describe("the task protocol (task-system P3)", () => {
       blocks: ["NIA-2"],
       waitingCardId: "card-a",
       repo: { name: "nimbus-api", branch: "fm/a" },
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     expect(view("b")).toMatchObject({
       flags: { blocked: true, held: false, needsYou: false, ready: false },

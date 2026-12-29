@@ -20,16 +20,16 @@ describe("rigorFor: the derivation order", () => {
   // rule won rather than that several agreed.
   const table: Array<{ why: string; input: RigorInput; rigor: string; reason: string }> = [
     {
-      why: "the captain's ask beats the repository: a reviewed repo still ships quick when asked",
+      why: "the user's ask beats the repository: a reviewed repo still ships quick when asked",
       input: { gated: true, ask: "quick", repoRigor: "reviewed" },
       rigor: "quick",
-      reason: "the captain asked for quick",
+      reason: "the user asked for quick",
     },
     {
-      why: "the captain's reviewed request overrides a quick project setting",
+      why: "the user's reviewed request overrides a quick project setting",
       input: { gated: true, ask: "reviewed", repoRigor: "quick" },
       rigor: "reviewed",
-      reason: "the captain asked for reviewed",
+      reason: "the user asked for reviewed",
     },
     {
       why: "the repository's configured rigor beats the default",
@@ -112,10 +112,10 @@ describe("the typed finding and the blocking rule (INF-1875)", () => {
       renderFinding({
         id: "F3",
         severity: "warning",
-        text: "the copy says Later, which the captain retired",
+        text: "the copy says Later, which the user retired",
         action: "ask-user",
       }),
-    ).toBe("F3 warning the copy says Later, which the captain retired - ask-user");
+    ).toBe("F3 warning the copy says Later, which the user retired - ask-user");
   });
 
   it("blocks on error or warning severity and on any ask-user action; info never blocks", () => {

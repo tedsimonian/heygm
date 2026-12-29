@@ -21,8 +21,8 @@ export const RELAYED_DIRECTION =
   "A fix for a broken main merges on its own once all of its checks pass.";
 /** The first mate's reason, which the direction's history keeps. */
 // e2e-typed-words: the scripted first mate's own reason; it only shares a phrase with the product's
-export const RELAYED_DIRECTION_REASON = `The captain chose "${RELAYED_DIRECTION_CHOICE.label}" on the crewmate's card about the slow alpha.`;
-const RELAY_ASK = `save the standing direction the captain chose: ${RELAYED_DIRECTION}`;
+export const RELAYED_DIRECTION_REASON = `The user chose "${RELAYED_DIRECTION_CHOICE.label}" on the helper's card about the slow alpha.`;
+const RELAY_ASK = `save the standing direction the user chose: ${RELAYED_DIRECTION}`;
 
 export type RelayedDirectionSeen = { results: string[] };
 
@@ -66,8 +66,8 @@ function move(
         {
           name: "report",
           args: {
-            text: `The captain chose "${RELAYED_DIRECTION_CHOICE.label}" on the card: ${RELAYED_DIRECTION}`,
-            summary: "The captain chose to save the standing direction.",
+            text: `The user chose "${RELAYED_DIRECTION_CHOICE.label}" on the card: ${RELAYED_DIRECTION}`,
+            summary: "The user chose to save the standing direction.",
             needs_firstmate: RELAY_ASK,
           },
         },

@@ -101,7 +101,7 @@ export const spentCarryOnCases: SpentCarryOnCase[] = [
   ),
   spentCase(
     "captain-chose-wait",
-    "Nothing moves and no card asks: the captain chose Wait on this allowance's card.",
+    "Nothing moves and no card asks: the user chose Wait on this allowance's card.",
     7 * DAY,
     [
       {

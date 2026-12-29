@@ -182,7 +182,7 @@ export function raiseStallCard(
     record.title,
     `host card ${id}: "${card.title}"`,
     "captain",
-    "two wakes about this idle crewmate went ignored; the host raised its own card.",
+    "two wakes about this idle helper went ignored; the host raised its own card.",
     "idle-card",
     () => {
       host.raiseCard(card);

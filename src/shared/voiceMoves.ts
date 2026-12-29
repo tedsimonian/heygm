@@ -93,7 +93,7 @@ export const VOICE_MOVE_REFUSALS = {
     `"${title}" is off the stack, waiting for its change to merge; it comes back once the change merges`,
   waitsForATurnEnd: (title: string, writer: "firstmate" | "crewmate" | "author") =>
     // i18n-exempt: served to the call's voice, a model, never shown
-    `"${title}" is off the stack until ${writer === "firstmate" ? "the first mate's" : writer === "crewmate" ? "its crewmate's" : "its author's"} turn ends; it comes back then`,
+    `"${title}" is off the stack until ${writer === "firstmate" ? "the GM's" : writer === "crewmate" ? "its helper's" : "its author's"} turn ends; it comes back then`,
   notBroughtForward: (title: string) =>
     // i18n-exempt: served to the call's voice, a model, never shown
     `"${title}" could not be brought forward`,

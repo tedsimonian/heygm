@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { KeyCap } from "./KeyCap";
 import { useRestLabel } from "./restLabel";
 
 export type GroupedPillsOption<T extends string = string> = {
@@ -181,7 +182,7 @@ export function GroupedPills<T extends string>({
       {keys && (
         // Decoration: the group names its key in aria-keyshortcuts.
         <span data-grouped-pills-key="" aria-hidden="true" style={KEY_STYLE}>
-          {keys}
+          <KeyCap>{keys}</KeyCap>
         </span>
       )}
     </div>
@@ -192,11 +193,6 @@ export function GroupedPills<T extends string>({
 const KEY_STYLE: CSSProperties = {
   alignSelf: "center",
   padding: "0 var(--space-2)",
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--text-sm)",
-  fontWeight: 500,
-  color: "var(--fg-3)",
-  whiteSpace: "nowrap",
 };
 
 /**

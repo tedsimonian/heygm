@@ -97,12 +97,12 @@ describe("the names a wake goes out once for", () => {
 
 describe("the wakes the host builds", () => {
   it("builds the honest retry's outage and recovery wakes from the task alone", () => {
-    const task = { ...TASK, crewmate: "crewmate 61", difficulty: "high" as const };
+    const task = { ...TASK, crewmate: "helper 61", difficulty: "high" as const };
     expect(outageFailedWake(task, "529 overloaded_error")).toEqual({
       facts: {
         kind: "outage-failed",
         task: { id: TASK.id, title: TASK.title },
-        crewmate: "crewmate 61",
+        crewmate: "helper 61",
         error: "529 overloaded_error",
       },
     });
@@ -110,7 +110,7 @@ describe("the wakes the host builds", () => {
       facts: {
         kind: "outage-recovered",
         task: { id: TASK.id, title: TASK.title },
-        crewmate: "crewmate 61",
+        crewmate: "helper 61",
         failures: 3,
       },
     });
@@ -298,7 +298,7 @@ describe("the wakes the host builds", () => {
         {
           key: "INF-2697",
           task_id: "b9299a73",
-          title: "Restructure the first mate files",
+          title: "Restructure the GM files",
           status: "done",
           closed_reason: "merged",
           outcome_summary: "Split along owners.",
@@ -318,7 +318,7 @@ describe("the wakes the host builds", () => {
     ).toEqual([
       {
         key: "INF-2697",
-        title: "Restructure the first mate files",
+        title: "Restructure the GM files",
         status: "done",
         closedReason: "merged",
         change: "#1064",

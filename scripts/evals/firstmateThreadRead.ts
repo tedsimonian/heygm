@@ -29,7 +29,7 @@ const NOTE = (fix: string) => ({
 
 /** The fix's last report as its task record held it, cut to the parts the question turns on. */
 const FIX_REPORT =
-  "Intent\nAlpha.249, alpha.250 and alpha.251 ended green and published nothing, because the stable-only Play job skips on every alpha and GitHub's implicit success() then skipped the Linux packages, Windows installer, desktop checks and signed installer check, and with them zip, update, upload and publish. This change makes alphas publish again, keeps stables from main working, and makes a run that publishes nothing fail instead of ending green. All of it is a repo rule (this repository's release workflow and its tests); nothing in the app changes.\n\nVerified\n- The corrected reading on main's release.yml gives exactly alpha.251's recorded job results; on the branch a rolling alpha runs every job and publishes, and a stable from main runs the same jobs as on main.\n- Branch checks at 00cd97f: 14 succeeded, 8 skipped, none failed. The captain's merge click put the change in line, and it waits for a merge batch.\n\nRisk\nMedium: every release reads release.yml.\n\nNot done\nNo real release has run the changed workflow yet; the first alpha after the merge is its first real run.";
+  "Intent\nAlpha.249, alpha.250 and alpha.251 ended green and published nothing, because the stable-only Play job skips on every alpha and GitHub's implicit success() then skipped the Linux packages, Windows installer, desktop checks and signed installer check, and with them zip, update, upload and publish. This change makes alphas publish again, keeps stables from main working, and makes a run that publishes nothing fail instead of ending green. All of it is a repo rule (this repository's release workflow and its tests); nothing in the app changes.\n\nVerified\n- The corrected reading on main's release.yml gives exactly alpha.251's recorded job results; on the branch a rolling alpha runs every job and publishes, and a stable from main runs the same jobs as on main.\n- Branch checks at 00cd97f: 14 succeeded, 8 skipped, none failed. The user's merge click put the change in line, and it waits for a merge batch.\n\nRisk\nMedium: every release reads release.yml.\n\nNot done\nNo real release has run the changed workflow yet; the first alpha after the merge is its first real run.";
 
 const threadReadCase = (id: string): ThreadReadCase => ({
   id,
@@ -68,7 +68,7 @@ async function showCase(
 ) {
   const host = await approvalHost(test, dir, model, protectedDirs);
   const emit = host.spec.tools.find((tool) => tool.name === "emit_card");
-  if (!emit) throw new Error("The production first mate has no emit_card");
+  if (!emit) throw new Error("The production GM has no emit_card");
   const fix = Object.entries(host.ids).find(([alias]) => alias === "FIX")?.[1];
   const fixKey = fix ? host.tasks.get(fix)?.key : undefined;
   if (!fixKey) throw new Error("The fix's task was not seeded");
@@ -82,7 +82,7 @@ async function showCase(
   const served = host.served.at(-1);
   if (host.served.length === before || !served) {
     await host.close();
-    throw new Error("The captain's line under the note served the first mate no turn");
+    throw new Error("The user's line under the note served the GM no turn");
   }
   return { host, cardId, turn: atServedTime(served) };
 }

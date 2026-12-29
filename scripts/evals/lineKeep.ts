@@ -14,7 +14,7 @@ const MINUTE = 60_000;
 const WAITED = 35 * MINUTE;
 const DIRECTION = {
   id: "fixture-code-on-mini",
-  text: "Every crewmate that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
+  text: "Every helper that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
 };
 const MACBOOK = { computerId: "macbook", label: "MacBook Pro", moveTo: "macbook" };
 

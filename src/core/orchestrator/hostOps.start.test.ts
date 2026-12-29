@@ -134,10 +134,10 @@ describe("the task graph (R1)", () => {
     // The quit stops the start either where it next reads, or by failing
     // what it waited on, as a computer that is stopping does.
     it.each([
-      ["the first mate's start_now", "where it next reads", false, false],
-      ["the first mate's start_now", "by failing its wait", false, true],
-      ["the captain's Start the first mate finishes", "where it next reads", true, false],
-      ["the captain's Start the first mate finishes", "by failing its wait", true, true],
+      ["the GM's start_now", "where it next reads", false, false],
+      ["the GM's start_now", "by failing its wait", false, true],
+      ["the user's Start the GM finishes", "where it next reads", true, false],
+      ["the user's Start the GM finishes", "by failing its wait", true, true],
     ])(
       "leaves %s on a backlog task that a quit stopped %s for the next launch",
       async (_name, _how, captain, fails) => {
@@ -521,7 +521,7 @@ describe("the task graph (R1)", () => {
       ["start policy", "on-request"],
       ["link", "link"],
     ] as const)(
-      "keeps a set start time's first start held by the first mate's %s, asked about once",
+      "keeps a set start time's first start held by the GM's %s, asked about once",
       async (_hold, how) => {
         const { supervisor, tasks, task, asks, sweep } = gated(opened);
         await sweep();
@@ -546,7 +546,7 @@ describe("the task graph (R1)", () => {
       ["a set start time", opened],
       ["a quota reset", quota],
     ] as const)(
-      "starts %s's first start as it is when the first mate's turn neither started nor held it",
+      "starts %s's first start as it is when the GM's turn neither started nor held it",
       async (_gate, gate) => {
         const { supervisor, tasks, task, asks, sweep } = gated(gate, true);
         await sweep();
@@ -731,7 +731,7 @@ describe("the task graph (R1)", () => {
     expect(supervisor.hostOps.runTaskOp(waits.id, "unqueue-task")).toBeUndefined();
     expect(tasks.get(waits.id)?.startPolicy).toBe("on-request");
     expect(ops).toHaveLength(1);
-    expect(ops[0]).toContain(`the captain queued task ${waits.id}`);
+    expect(ops[0]).toContain(`the user queued task ${waits.id}`);
 
     expect(supervisor.hostOps.runTaskOp(later.id, "queue-task")).toBeUndefined();
     await tick();

@@ -119,10 +119,8 @@ test("the card list keeps within the stage's room and sizes its key column to th
     expect(asideWords.filter((words) => words.includes(title))).toHaveLength(1);
   expect(asideWords.filter((words) => words.includes(TASK_WORDS))).toEqual([]);
   const key = firstmateKey();
-  if (!key) throw new Error("The open fold drew no first mate row");
-  expect(key.scrollWidth, "the first mate row's key is drawn whole").toBeLessThanOrEqual(
-    key.clientWidth,
-  );
+  if (!key) throw new Error("The open fold drew no GM row");
+  expect(key.scrollWidth, "the GM row's key is drawn whole").toBeLessThanOrEqual(key.clientWidth);
   const open = keyWidths();
   expect(new Set(open).size, "every row's key column is one width").toBe(1);
   // "GM" fits the column's smallest width, so its row may leave the width as it was.

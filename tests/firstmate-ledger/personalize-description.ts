@@ -5,6 +5,6 @@ export default [
   {
     rule: "a surface removed with personalize is answered by its feed line, never a card",
     home: "core",
-    says: "removing a surface is one personalize call, a lasting instruction for the panels built for the captain is one app_change direction scoped to the personal workspace, and the feed line is the whole answer - no card.",
+    says: "removing a surface is one personalize call, a lasting instruction for the panels built for the user is one app_change direction scoped to the personal workspace, and the feed line is the whole answer - no card.",
   },
 ] satisfies LedgerEntry[];

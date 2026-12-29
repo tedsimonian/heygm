@@ -696,7 +696,7 @@ describe("a task that runs on a computer that runs work", () => {
       workers: [{ name: "Builder", sameComputer: true }],
     });
     expect(said(brief)).toContain(told);
-    expect(JSON.stringify(brief?.body.system)).not.toContain("The captain's computers");
+    expect(JSON.stringify(brief?.body.system)).not.toContain("The user's computers");
     expect(kinds(home, "t-first").filter((kind) => kind === "progress")).toHaveLength(1);
     expect(home.inbox.allFor("t-first")).toEqual([]);
     expect(home.inbox.inFlight("t-first")).toEqual([]);

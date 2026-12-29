@@ -40,7 +40,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 const ACCOUNT = "acct_claude";
 const MODEL = "claude-opus-5-5";
-const CREW_INSTRUCTION = "You are a crewmate whose captain turned their own hooks on.";
+const CREW_INSTRUCTION = "You are a helper whose user turned their own hooks on.";
 
 /** Refuses a `touch`, read from Claude Code's input. */
 const GUARD: HookRun = {

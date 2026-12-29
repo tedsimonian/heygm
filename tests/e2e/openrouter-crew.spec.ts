@@ -23,6 +23,7 @@ import {
   DESTINATION_STORY_TITLE,
   destinationStory,
 } from "./scenarios/destinationStory";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard, stageAtRest } from "./stack";
 
 /**
@@ -83,7 +84,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
 
     await test.step("project: a new project started in Settings", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Projects", exact: true }).click();
+      await openSettingsPlace(page, "games");
       const add = await openAddProject(page);
       await add.getByRole("button", { name: "New project", exact: true }).click();
       await add.getByLabel("Name", { exact: true }).fill(PROJECT);

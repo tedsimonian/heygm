@@ -39,7 +39,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
   writeFileSync(join(elsewhere, "private.txt"), "not the task's");
   symlinkSync(join(elsewhere, "private.txt"), join(workingCopy, "link.txt"));
   const captainFile = join(elsewhere, "captain-receipt.pdf");
-  writeFileSync(captainFile, "%PDF-1.4 the captain's own");
+  writeFileSync(captainFile, "%PDF-1.4 the user's own");
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };

@@ -23,7 +23,7 @@ export const keptFilesLines = {
     change: "inf:retention:kept-files:set",
     current: "inf:retention:kept-files:get",
     value: z.strictObject({ length: keptFilesLengthSchema }),
-    line: 'Set how long a closed task\'s working files (evidence, temporary folder, scratch) are kept after its close when asked: "week" (the default), "30-days", "90-days", "year" or "forever" (until the captain removes them). A shorter length deletes at once the kept files whose time it ends; goes says how many tasks\' files each length would delete now.',
+    line: 'Set how long a closed task\'s working files (evidence, temporary folder, scratch) are kept after its close when asked: "week" (the default), "30-days", "90-days", "year" or "forever" (until the user removes them). A shorter length deletes at once the kept files whose time it ends; goes says how many tasks\' files each length would delete now.',
     toRequest: (v) => [v.length],
     readValue: (c) => c as KeptFilesView,
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done

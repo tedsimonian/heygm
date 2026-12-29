@@ -12611,37 +12611,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsCustomApiCrewUseSettings() {
     switch (currentLanguage()) {
       case "ar":
-        return `يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج في الإعدادات، ضمن «الذكاء».`;
+        return `يُضبط استخدام المساعدين لهذه النماذج في جدول النماذج في الإعدادات، ضمن «الذكاء الاصطناعي والإنفاق».`;
       case "cs":
-        return `Jak pomocníci tyto modely používá, se nastavuje na Tabuli modelů v Nastavení, v sekci Inteligence.`;
+        return `Jak pomocníci tyto modely používá, se nastavuje na Tabuli modelů v Nastavení, v sekci AI a útrata.`;
       case "de":
-        return `Wie die Helfer diese Modelle nutzen, legst du in den Einstellungen unter Intelligenz auf der Modelltafel fest.`;
+        return `Wie die Helfer diese Modelle nutzen, legst du in den Einstellungen unter KI und Kosten auf der Modelltafel fest.`;
       case "es":
-        return `El uso de estos modelos por los ayudantes se configura en el tablero Modelos de Configuración, en Inteligencia.`;
+        return `El uso de estos modelos por los ayudantes se configura en el tablero Modelos de Configuración, en IA y gastos.`;
       case "fr":
-        return `L’usage de ces modèles par les assistants se règle dans le tableau Modèles des Réglages, sous Intelligence.`;
+        return `L’usage de ces modèles par les assistants se règle dans le tableau Modèles des Réglages, sous IA et dépenses.`;
       case "ja":
-        return `これらのモデルをヘルパーがどう使うかは、設定の「インテリジェンス」にあるモデルボードで設定します。`;
+        return `これらのモデルをヘルパーがどう使うかは、設定の「AI と費用」にあるモデルボードで設定します。`;
       case "ko":
-        return `도우미들이 이 모델을 쓰는 방식은 설정의 지능 아래 모델 보드에서 정해요.`;
+        return `도우미들이 이 모델을 쓰는 방식은 설정의 AI와 비용 아래 모델 보드에서 정해요.`;
       case "pl":
-        return `Użycie tych modeli przez pomocników ustawia się na Tablicy modeli w Ustawieniach, w sekcji Inteligencja.`;
+        return `Użycie tych modeli przez pomocników ustawia się na Tablicy modeli w Ustawieniach, w sekcji AI i wydatki.`;
       case "pt-BR":
-        return `O uso destes modelos pelos ajudantes é definido no quadro Modelos, em Ajustes, na seção Inteligência.`;
+        return `O uso destes modelos pelos ajudantes é definido no quadro Modelos, em Ajustes, na seção IA e gastos.`;
       case "ru":
-        return `Как помощники используют эти модели, задаётся на доске моделей в Настройках, в разделе «Интеллект».`;
+        return `Как помощники используют эти модели, задаётся на доске моделей в Настройках, в разделе «ИИ и расходы».`;
       case "vi":
-        return `Việc dùng các mô hình này cho các trợ thủ được thiết lập trong bảng Mô hình thuộc Cài đặt, mục Trí tuệ.`;
+        return `Việc dùng các mô hình này cho các trợ thủ được thiết lập trong bảng Mô hình thuộc Cài đặt, mục AI và chi tiêu.`;
       case "zh-Hans":
-        return `助手们如何使用这些模型，在“设置”的“智能”下的模型面板中设置。`;
+        return `助手们如何使用这些模型，在“设置”的“AI 和花费”下的模型面板中设置。`;
       case "zh-Hant":
-        return `助手如何使用這些模型，在「設定」的「智慧等級」中的模型面板設定。`;
+        return `助手如何使用這些模型，在「設定」的「AI 和花費」中的模型面板設定。`;
       case "en-XA":
-        return `[Ĥéļþéŕ ûšé ƒöŕ ţĥéšé ɱöðéļš îš šéţ öñ ţĥé Ṁöðéļš ƀöáŕð îñ Šéţţîñĝš, ûñðéŕ Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥéļþéŕ ûšé ƒöŕ ţĥéšé ɱöðéļš îš šéţ öñ ţĥé Ṁöðéļš ƀöáŕð îñ Šéţţîñĝš, ûñðéŕ ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Helper use for these models is set on the Models board in Settings, under Intelligence.‬`;
+        return `‮Helper use for these models is set on the Models board in Settings, under AI and spending.‬`;
     }
-    return `Helper use for these models is set on the Models board in Settings, under Intelligence.`;
+    return `Helper use for these models is set on the Models board in Settings, under AI and spending.`;
   }
   function accountsCustomApiDestinationMixed(input2) {
     const answered2 = input2.answered;
@@ -34107,37 +34107,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input2.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `اربط اشتراكًا آخر من الإعدادات ← الذكاء لمواصلة العمل. يبقى تسجيل دخولك إلى ${provider} محفوظًا لحين عودته.`;
+        return `اربط اشتراكًا آخر من الإعدادات ← الذكاء الاصطناعي والإنفاق لمواصلة العمل. يبقى تسجيل دخولك إلى ${provider} محفوظًا لحين عودته.`;
       case "cs":
-        return `Chcete-li pracovat dál, připojte v Nastavení → Inteligence jiné předplatné. Vaše přihlášení ke službě ${provider} zůstane uložené pro dobu, kdy se služba vrátí.`;
+        return `Chcete-li pracovat dál, připojte v Nastavení → AI a útrata jiné předplatné. Vaše přihlášení ke službě ${provider} zůstane uložené pro dobu, kdy se služba vrátí.`;
       case "de":
-        return `Verbinde unter Einstellungen → Intelligenz ein anderes Abo, um weiterzuarbeiten. Deine ${provider}-Anmeldung bleibt gespeichert, bis es zurückkommt.`;
+        return `Verbinde unter Einstellungen → KI und Kosten ein anderes Abo, um weiterzuarbeiten. Deine ${provider}-Anmeldung bleibt gespeichert, bis es zurückkommt.`;
       case "es":
-        return `Conecta otra suscripción en Configuración → Inteligencia para seguir trabajando. Tu inicio de sesión de ${provider} queda guardado para cuando vuelva.`;
+        return `Conecta otra suscripción en Configuración → IA y gastos para seguir trabajando. Tu inicio de sesión de ${provider} queda guardado para cuando vuelva.`;
       case "fr":
-        return `Connectez un autre abonnement dans Réglages → Intelligence pour continuer. Votre connexion ${provider} reste enregistrée pour son retour.`;
+        return `Connectez un autre abonnement dans Réglages → IA et dépenses pour continuer. Votre connexion ${provider} reste enregistrée pour son retour.`;
       case "ja":
-        return `作業を続けるには、設定 → インテリジェンス で別のサブスクリプションを接続してください。${provider} のサインインは再開に備えて保存されたままです。`;
+        return `作業を続けるには、設定 → AI と費用 で別のサブスクリプションを接続してください。${provider} のサインインは再開に備えて保存されたままです。`;
       case "ko":
-        return `계속 작업하려면 설정 → 지능에서 다른 구독을 연결하세요. ${provider} 로그인은 다시 제공될 때를 위해 저장된 채로 남아요.`;
+        return `계속 작업하려면 설정 → AI와 비용에서 다른 구독을 연결하세요. ${provider} 로그인은 다시 제공될 때를 위해 저장된 채로 남아요.`;
       case "pl":
-        return `Aby pracować dalej, połącz inną subskrypcję w sekcji Ustawienia → Inteligencja. Twoje logowanie ${provider} pozostaje zapisane do czasu, gdy dostawca wróci.`;
+        return `Aby pracować dalej, połącz inną subskrypcję w sekcji Ustawienia → AI i wydatki. Twoje logowanie ${provider} pozostaje zapisane do czasu, gdy dostawca wróci.`;
       case "pt-BR":
-        return `Conecte outra assinatura em Ajustes → Inteligência para continuar trabalhando. Seu login do ${provider} fica salvo para quando ele voltar.`;
+        return `Conecte outra assinatura em Ajustes → IA e gastos para continuar trabalhando. Seu login do ${provider} fica salvo para quando ele voltar.`;
       case "ru":
-        return `Чтобы продолжить работу, подключите другую подписку в разделе Настройки → Интеллект. Ваш вход в ${provider} сохранится до его возвращения.`;
+        return `Чтобы продолжить работу, подключите другую подписку в разделе Настройки → ИИ и расходы. Ваш вход в ${provider} сохранится до его возвращения.`;
       case "vi":
-        return `Hãy kết nối gói đăng ký khác trong Cài đặt → Trí tuệ để tiếp tục làm việc. Đăng nhập ${provider} của bạn vẫn được lưu cho đến khi ${provider} trở lại.`;
+        return `Hãy kết nối gói đăng ký khác trong Cài đặt → AI và chi tiêu để tiếp tục làm việc. Đăng nhập ${provider} của bạn vẫn được lưu cho đến khi ${provider} trở lại.`;
       case "zh-Hans":
-        return `要继续工作，请在 设置 → 智能 中连接其他订阅。你的 ${provider} 登录会保留，等它回来时再用。`;
+        return `要继续工作，请在 设置 → AI 和花费 中连接其他订阅。你的 ${provider} 登录会保留，等它回来时再用。`;
       case "zh-Hant":
-        return `要繼續工作，請在 設定 → 智慧等級 中連接其他訂閱方案。你的 ${provider} 登入會保留，等它回來時再用。`;
+        return `要繼續工作，請在 設定 → AI 和花費 中連接其他訂閱方案。你的 ${provider} 登入會保留，等它回來時再用。`;
       case "en-XA":
-        return `[Çöññéçţ áñöţĥéŕ šûƀšçŕîþţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ţö ķééþ ŵöŕķîñĝ. Ýöûŕ ${provider} šîĝñ-îñ šţáýš šáṽéð ƒöŕ ŵĥéñ îţ çöɱéš ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöññéçţ áñöţĥéŕ šûƀšçŕîþţîöñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ ţö ķééþ ŵöŕķîñĝ. Ýöûŕ ${provider} šîĝñ-îñ šţáýš šáṽéð ƒöŕ ŵĥéñ îţ çöɱéš ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Connect another subscription in Settings → Intelligence to keep working. Your ‬${provider}‮ sign-in stays saved for when it comes back.‬`;
+        return `‮Connect another subscription in Settings → AI and spending to keep working. Your ‬${provider}‮ sign-in stays saved for when it comes back.‬`;
     }
-    return `Connect another subscription in Settings → Intelligence to keep working. Your ${provider} sign-in stays saved for when it comes back.`;
+    return `Connect another subscription in Settings → AI and spending to keep working. Your ${provider} sign-in stays saved for when it comes back.`;
   }
   function cardComingSoonOpen() {
     switch (currentLanguage()) {
@@ -36237,37 +36237,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const list = input2.list;
     switch (currentLanguage()) {
       case "ar":
-        return `${list}. لا يربط HeyGM هذه الأدوات من تلقاء نفسه. أضف ما تريده منها في الإعدادات → التكاملات.`;
+        return `${list}. لا يربط HeyGM هذه الأدوات من تلقاء نفسه. أضف ما تريده منها في الإعدادات → الألعاب والأدوات.`;
       case "cs":
-        return `${list}. HeyGM je sám nepřipojuje. Ty, které chcete, přidejte v Nastavení → Integrace.`;
+        return `${list}. HeyGM je sám nepřipojuje. Ty, které chcete, přidejte v Nastavení → Hry a nástroje.`;
       case "de":
-        return `${list}. HeyGM verbindet diese nicht von selbst. Füge die gewünschten unter Einstellungen → Integrationen hinzu.`;
+        return `${list}. HeyGM verbindet diese nicht von selbst. Füge die gewünschten unter Einstellungen → Spiele und Werkzeuge hinzu.`;
       case "es":
-        return `${list}. HeyGM no las conecta por su cuenta. Agrega las que quieras en Configuración → Integraciones.`;
+        return `${list}. HeyGM no las conecta por su cuenta. Agrega las que quieras en Configuración → Juegos y herramientas.`;
       case "fr":
-        return `${list}. HeyGM ne les connecte pas de lui-même. Ajoutez ceux que vous voulez dans Réglages → Intégrations.`;
+        return `${list}. HeyGM ne les connecte pas de lui-même. Ajoutez ceux que vous voulez dans Réglages → Jeux et outils.`;
       case "ja":
-        return `${list}。HeyGM が自動で接続することはありません。使いたいものを「設定 → 連携」で追加してください。`;
+        return `${list}。HeyGM が自動で接続することはありません。使いたいものを「設定 → ゲームとツール」で追加してください。`;
       case "ko":
-        return `${list}. HeyGM이 스스로 연결하지 않아요. 원하는 도구를 설정 → 연동에서 추가하세요.`;
+        return `${list}. HeyGM이 스스로 연결하지 않아요. 원하는 도구를 설정 → 게임과 도구에서 추가하세요.`;
       case "pl":
-        return `${list}. HeyGM nie łączy ich samodzielnie. Dodaj te, które chcesz, w Ustawienia → Integracje.`;
+        return `${list}. HeyGM nie łączy ich samodzielnie. Dodaj te, które chcesz, w Ustawienia → Gry i narzędzia.`;
       case "pt-BR":
-        return `${list}. O HeyGM não as conecta sozinho. Adicione as que quiser em Ajustes → Integrações.`;
+        return `${list}. O HeyGM não as conecta sozinho. Adicione as que quiser em Ajustes → Jogos e ferramentas.`;
       case "ru":
-        return `${list}. HeyGM не подключает их сам. Добавьте нужные в разделе «Настройки → Интеграции».`;
+        return `${list}. HeyGM не подключает их сам. Добавьте нужные в разделе «Настройки → Игры и инструменты».`;
       case "vi":
-        return `${list}. HeyGM không tự kết nối các công cụ này. Hãy thêm công cụ bạn muốn trong Cài đặt → Tích hợp.`;
+        return `${list}. HeyGM không tự kết nối các công cụ này. Hãy thêm công cụ bạn muốn trong Cài đặt → Trò chơi và công cụ.`;
       case "zh-Hans":
-        return `${list}。HeyGM 不会自行连接它们。请在“设置 → 集成”中添加你想要的。`;
+        return `${list}。HeyGM 不会自行连接它们。请在“设置 → 游戏和工具”中添加你想要的。`;
       case "zh-Hant":
-        return `${list}。HeyGM 不會自行連接它們。請在「設定 → 整合」中加入你想要的。`;
+        return `${list}。HeyGM 不會自行連接它們。請在「設定 → 遊戲和工具」中加入你想要的。`;
       case "en-XA":
-        return `[${list}. ĤéýĜṀ ðöéš ñöţ çöññéçţ ţĥéšé ƀý îţšéļƒ. Åðð ţĥé öñéš ýöû ŵáñţ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${list}. ĤéýĜṀ ðöéš ñöţ çöññéçţ ţĥéšé ƀý îţšéļƒ. Åðð ţĥé öñéš ýöû ŵáñţ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${list}‮. HeyGM does not connect these by itself. Add the ones you want in Settings → Integrations.‬`;
+        return `${list}‮. HeyGM does not connect these by itself. Add the ones you want in Settings → Games and tools.‬`;
     }
-    return `${list}. HeyGM does not connect these by itself. Add the ones you want in Settings → Integrations.`;
+    return `${list}. HeyGM does not connect these by itself. Add the ones you want in Settings → Games and tools.`;
   }
   function cardConsentTurnBackOn() {
     switch (currentLanguage()) {
@@ -36418,130 +36418,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → التكاملات.`;
+            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → الألعاب والأدوات.`;
           case "one":
-            return `${integration}، الإجراء ${names}، وفق قاعدته في الإعدادات → التكاملات.`;
+            return `${integration}، الإجراء ${names}، وفق قاعدته في الإعدادات → الألعاب والأدوات.`;
           case "two":
-            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → التكاملات.`;
+            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → الألعاب والأدوات.`;
           case "few":
-            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → التكاملات.`;
+            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → الألعاب والأدوات.`;
           case "many":
-            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → التكاملات.`;
+            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → الألعاب والأدوات.`;
           default:
-            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → التكاملات.`;
+            return `${integration}، الإجراءات ${names}، وفق قاعدته في الإعدادات → الألعاب والأدوات.`;
         }
       case "cs":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Integrace.`;
+            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Hry a nástroje.`;
           case "few":
-            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Integrace.`;
+            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Hry a nástroje.`;
           case "many":
-            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Integrace.`;
+            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Hry a nástroje.`;
           default:
-            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Integrace.`;
+            return `${integration}, akce ${names}, podle jejího pravidla v Nastavení → Hry a nástroje.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, Aktion ${names}, nach ihrer Regel unter Einstellungen → Integrationen.`;
+            return `${integration}, Aktion ${names}, nach ihrer Regel unter Einstellungen → Spiele und Werkzeuge.`;
           default:
-            return `${integration}, Aktionen ${names}, nach ihrer Regel unter Einstellungen → Integrationen.`;
+            return `${integration}, Aktionen ${names}, nach ihrer Regel unter Einstellungen → Spiele und Werkzeuge.`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, acción ${names}, según su regla en Configuración → Integraciones.`;
+            return `${integration}, acción ${names}, según su regla en Configuración → Juegos y herramientas.`;
           case "many":
-            return `${integration}, acciones ${names}, según su regla en Configuración → Integraciones.`;
+            return `${integration}, acciones ${names}, según su regla en Configuración → Juegos y herramientas.`;
           default:
-            return `${integration}, acciones ${names}, según su regla en Configuración → Integraciones.`;
+            return `${integration}, acciones ${names}, según su regla en Configuración → Juegos y herramientas.`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, action ${names}, selon sa règle dans Réglages → Intégrations.`;
+            return `${integration}, action ${names}, selon sa règle dans Réglages → Jeux et outils.`;
           case "many":
-            return `${integration}, actions ${names}, selon sa règle dans Réglages → Intégrations.`;
+            return `${integration}, actions ${names}, selon sa règle dans Réglages → Jeux et outils.`;
           default:
-            return `${integration}, actions ${names}, selon sa règle dans Réglages → Intégrations.`;
+            return `${integration}, actions ${names}, selon sa règle dans Réglages → Jeux et outils.`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${integration}、アクション ${names}。設定 → 連携のルールに従います。`;
+            return `${integration}、アクション ${names}。設定 → ゲームとツールのルールに従います。`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${integration}, 액션 ${names}, 설정 → 연동의 규칙을 따라요.`;
+            return `${integration}, 액션 ${names}, 설정 → 게임과 도구의 규칙을 따라요.`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, działanie ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.`;
+            return `${integration}, działanie ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.`;
           case "few":
-            return `${integration}, działania ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.`;
+            return `${integration}, działania ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.`;
           case "many":
-            return `${integration}, działania ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.`;
+            return `${integration}, działania ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.`;
           default:
-            return `${integration}, działania ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.`;
+            return `${integration}, działania ${names}, zgodnie z regułą tej integracji w sekcji Ustawienia → Gry i narzędzia.`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, ação ${names}, sob a regra dela em Ajustes → Integrações.`;
+            return `${integration}, ação ${names}, sob a regra dela em Ajustes → Jogos e ferramentas.`;
           case "many":
-            return `${integration}, ações ${names}, sob a regra dela em Ajustes → Integrações.`;
+            return `${integration}, ações ${names}, sob a regra dela em Ajustes → Jogos e ferramentas.`;
           default:
-            return `${integration}, ações ${names}, sob a regra dela em Ajustes → Integrações.`;
+            return `${integration}, ações ${names}, sob a regra dela em Ajustes → Jogos e ferramentas.`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${integration}, действие ${names}, по её правилу в разделе Настройки → Интеграции.`;
+            return `${integration}, действие ${names}, по её правилу в разделе Настройки → Игры и инструменты.`;
           case "few":
-            return `${integration}, действия ${names}, по её правилу в разделе Настройки → Интеграции.`;
+            return `${integration}, действия ${names}, по её правилу в разделе Настройки → Игры и инструменты.`;
           case "many":
-            return `${integration}, действия ${names}, по её правилу в разделе Настройки → Интеграции.`;
+            return `${integration}, действия ${names}, по её правилу в разделе Настройки → Игры и инструменты.`;
           default:
-            return `${integration}, действия ${names}, по её правилу в разделе Настройки → Интеграции.`;
+            return `${integration}, действия ${names}, по её правилу в разделе Настройки → Игры и инструменты.`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${integration}, hành động ${names}, theo quy tắc trong Cài đặt → Tích hợp.`;
+            return `${integration}, hành động ${names}, theo quy tắc trong Cài đặt → Trò chơi và công cụ.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${integration}，操作 ${names}，遵循“设置” → “集成”中的规则。`;
+            return `${integration}，操作 ${names}，遵循“设置” → “游戏和工具”中的规则。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${integration}，動作 ${names}，遵循「設定 → 整合」中的規則。`;
+            return `${integration}，動作 ${names}，遵循「設定 → 遊戲和工具」中的規則。`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[${integration}, áçţîöñ ${names}, ûñðéŕ îţš ŕûļé îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~]`;
+            return `[${integration}, áçţîöñ ${names}, ûñðéŕ îţš ŕûļé îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš. ~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[${integration}, áçţîöñš ${names}, ûñðéŕ îţš ŕûļé îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~]`;
+            return `[${integration}, áçţîöñš ${names}, ûñðéŕ îţš ŕûļé îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš. ~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `${integration}‮, action ‬${names}‮, under its rule in Settings → Integrations.‬`;
+            return `${integration}‮, action ‬${names}‮, under its rule in Settings → Games and tools.‬`;
           default:
-            return `${integration}‮, actions ‬${names}‮, under its rule in Settings → Integrations.‬`;
+            return `${integration}‮, actions ‬${names}‮, under its rule in Settings → Games and tools.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `${integration}, action ${names}, under its rule in Settings → Integrations.`;
+        return `${integration}, action ${names}, under its rule in Settings → Games and tools.`;
       default:
-        return `${integration}, actions ${names}, under its rule in Settings → Integrations.`;
+        return `${integration}, actions ${names}, under its rule in Settings → Games and tools.`;
     }
   }
   function cardConsentUsesEvents(input2) {
@@ -38860,37 +38860,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardFirstmateCrewOnlyChoose() {
     switch (currentLanguage()) {
       case "ar":
-        return `لاختيار نموذج آخر لـ GM، افتح الإعدادات ← الذكاء.`;
+        return `لاختيار نموذج آخر لـ GM، افتح الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Chcete-li pro GM vybrat jiný model, otevřete Nastavení → Inteligence.`;
+        return `Chcete-li pro GM vybrat jiný model, otevřete Nastavení → AI a útrata.`;
       case "de":
-        return `Um ein anderes Modell für deinen GM zu wählen, öffne Einstellungen → Intelligenz.`;
+        return `Um ein anderes Modell für deinen GM zu wählen, öffne Einstellungen → KI und Kosten.`;
       case "es":
-        return `Para elegir otro modelo para tu GM, abre Configuración → Inteligencia.`;
+        return `Para elegir otro modelo para tu GM, abre Configuración → IA y gastos.`;
       case "fr":
-        return `Pour choisir un autre modèle pour votre GM, ouvrez Réglages → Intelligence.`;
+        return `Pour choisir un autre modèle pour votre GM, ouvrez Réglages → IA et dépenses.`;
       case "ja":
-        return `GMの別のモデルを選ぶには、設定 → インテリジェンス を開いてください。`;
+        return `GMの別のモデルを選ぶには、設定 → AI と費用 を開いてください。`;
       case "ko":
-        return `GM의 다른 모델을 고르려면 설정 → 지능을 여세요.`;
+        return `GM의 다른 모델을 고르려면 설정 → AI와 비용을 여세요.`;
       case "pl":
-        return `Aby wybrać inny model dla swojego GM, otwórz Ustawienia → Inteligencja.`;
+        return `Aby wybrać inny model dla swojego GM, otwórz Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `Para escolher outro modelo para o seu GM, abra Ajustes → Inteligência.`;
+        return `Para escolher outro modelo para o seu GM, abra Ajustes → IA e gastos.`;
       case "ru":
-        return `Чтобы выбрать для GM другую модель, откройте Настройки → Интеллект.`;
+        return `Чтобы выбрать для GM другую модель, откройте Настройки → ИИ и расходы.`;
       case "vi":
-        return `Để chọn mô hình khác cho GM, hãy mở Cài đặt → Trí tuệ.`;
+        return `Để chọn mô hình khác cho GM, hãy mở Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `要为 GM 选择其他模型，请打开 设置 → 智能。`;
+        return `要为 GM 选择其他模型，请打开 设置 → AI 和花费。`;
       case "zh-Hant":
-        return `要為 GM 選擇其他模型，請打開 設定 → 智慧等級。`;
+        return `要為 GM 選擇其他模型，請打開 設定 → AI 和花費。`;
       case "en-XA":
-        return `[Ţö çĥööšé áñöţĥéŕ ɱöðéļ ƒöŕ ýöûŕ ĜṀ, öþéñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö çĥööšé áñöţĥéŕ ɱöðéļ ƒöŕ ýöûŕ ĜṀ, öþéñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To choose another model for your GM, open Settings → Intelligence.‬`;
+        return `‮To choose another model for your GM, open Settings → AI and spending.‬`;
     }
-    return `To choose another model for your GM, open Settings → Intelligence.`;
+    return `To choose another model for your GM, open Settings → AI and spending.`;
   }
   function cardFirstmateCrewOnlyOpen() {
     switch (currentLanguage()) {
@@ -41672,72 +41672,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input2.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `يبقى GM على ${provider}. يمكنك تغييره في أي وقت من الإعدادات ← الذكاء.`;
+        return `يبقى GM على ${provider}. يمكنك تغييره في أي وقت من الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Váš GM zůstane u poskytovatele ${provider}. Změnit to můžete kdykoli v Nastavení → Inteligence.`;
+        return `Váš GM zůstane u poskytovatele ${provider}. Změnit to můžete kdykoli v Nastavení → AI a útrata.`;
       case "de":
-        return `Dein GM bleibt bei ${provider}. Du kannst das jederzeit unter Einstellungen → Intelligenz ändern.`;
+        return `Dein GM bleibt bei ${provider}. Du kannst das jederzeit unter Einstellungen → KI und Kosten ändern.`;
       case "es":
-        return `Tu GM sigue en ${provider}. Puedes cambiarlo cuando quieras en Configuración → Inteligencia.`;
+        return `Tu GM sigue en ${provider}. Puedes cambiarlo cuando quieras en Configuración → IA y gastos.`;
       case "fr":
-        return `Votre GM reste sur ${provider}. Modifiez-le à tout moment dans Réglages → Intelligence.`;
+        return `Votre GM reste sur ${provider}. Modifiez-le à tout moment dans Réglages → IA et dépenses.`;
       case "ja":
-        return `GMは ${provider} のままにします。いつでも 設定 → インテリジェンス から変更できます。`;
+        return `GMは ${provider} のままにします。いつでも 設定 → AI と費用 から変更できます。`;
       case "ko":
-        return `GM이 ${provider}에 머뭅니다. 설정 → 지능에서 언제든 바꿀 수 있습니다.`;
+        return `GM이 ${provider}에 머뭅니다. 설정 → AI와 비용에서 언제든 바꿀 수 있습니다.`;
       case "pl":
-        return `Twój GM pozostaje przy dostawcy ${provider}. Możesz to zmienić w każdej chwili w sekcji Ustawienia → Inteligencja.`;
+        return `Twój GM pozostaje przy dostawcy ${provider}. Możesz to zmienić w każdej chwili w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `Seu GM continua em ${provider}. Mude quando quiser em Ajustes → Inteligência.`;
+        return `Seu GM continua em ${provider}. Mude quando quiser em Ajustes → IA e gastos.`;
       case "ru":
-        return `Ваш GM остаётся у провайдера ${provider}. Это можно изменить в любой момент в разделе Настройки → Интеллект.`;
+        return `Ваш GM остаётся у провайдера ${provider}. Это можно изменить в любой момент в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `GM của bạn ở lại trên ${provider}. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt → Trí tuệ.`;
+        return `GM của bạn ở lại trên ${provider}. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `你的 GM 会继续留在 ${provider}。你随时可以在 设置 → 智能 中更改。`;
+        return `你的 GM 会继续留在 ${provider}。你随时可以在 设置 → AI 和花费 中更改。`;
       case "zh-Hant":
-        return `你的 GM 會繼續留在 ${provider}。你隨時可以在 設定 → 智慧等級 中變更。`;
+        return `你的 GM 會繼續留在 ${provider}。你隨時可以在 設定 → AI 和花費 中變更。`;
       case "en-XA":
-        return `[Ýöûŕ ĜṀ šţáýš öñ ${provider}. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ šţáýš öñ ${provider}. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your GM stays on ‬${provider}‮. Change it any time in Settings → Intelligence.‬`;
+        return `‮Your GM stays on ‬${provider}‮. Change it any time in Settings → AI and spending.‬`;
     }
-    return `Your GM stays on ${provider}. Change it any time in Settings → Intelligence.`;
+    return `Your GM stays on ${provider}. Change it any time in Settings → AI and spending.`;
   }
   function cardMoveBackDeclinedNoteNoCurrent() {
     switch (currentLanguage()) {
       case "ar":
-        return `يبقى GM كما هو. يمكنك تغييره في أي وقت من الإعدادات ← الذكاء.`;
+        return `يبقى GM كما هو. يمكنك تغييره في أي وقت من الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Váš GM zůstane, kde je. Změnit to můžete kdykoli v Nastavení → Inteligence.`;
+        return `Váš GM zůstane, kde je. Změnit to můžete kdykoli v Nastavení → AI a útrata.`;
       case "de":
-        return `Dein GM bleibt beim aktuellen Anbieter. Du kannst das jederzeit unter Einstellungen → Intelligenz ändern.`;
+        return `Dein GM bleibt beim aktuellen Anbieter. Du kannst das jederzeit unter Einstellungen → KI und Kosten ändern.`;
       case "es":
-        return `Tu GM sigue donde está. Puedes cambiarlo cuando quieras en Configuración → Inteligencia.`;
+        return `Tu GM sigue donde está. Puedes cambiarlo cuando quieras en Configuración → IA y gastos.`;
       case "fr":
-        return `Votre GM reste où il est. Modifiez-le à tout moment dans Réglages → Intelligence.`;
+        return `Votre GM reste où il est. Modifiez-le à tout moment dans Réglages → IA et dépenses.`;
       case "ja":
-        return `GMは現在のままにします。いつでも 設定 → インテリジェンス から変更できます。`;
+        return `GMは現在のままにします。いつでも 設定 → AI と費用 から変更できます。`;
       case "ko":
-        return `GM이 현재 자리에 머뭅니다. 설정 → 지능에서 언제든 바꿀 수 있습니다.`;
+        return `GM이 현재 자리에 머뭅니다. 설정 → AI와 비용에서 언제든 바꿀 수 있습니다.`;
       case "pl":
-        return `Twój GM pozostaje tam, gdzie jest. Możesz to zmienić w każdej chwili w sekcji Ustawienia → Inteligencja.`;
+        return `Twój GM pozostaje tam, gdzie jest. Możesz to zmienić w każdej chwili w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `Seu GM continua onde está. Mude quando quiser em Ajustes → Inteligência.`;
+        return `Seu GM continua onde está. Mude quando quiser em Ajustes → IA e gastos.`;
       case "ru":
-        return `Ваш GM остаётся там, где он есть. Это можно изменить в любой момент в разделе Настройки → Интеллект.`;
+        return `Ваш GM остаётся там, где он есть. Это можно изменить в любой момент в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `GM của bạn ở lại vị trí hiện tại. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt → Trí tuệ.`;
+        return `GM của bạn ở lại vị trí hiện tại. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `你的 GM 会继续留在当前提供方。你随时可以在 设置 → 智能 中更改。`;
+        return `你的 GM 会继续留在当前提供方。你随时可以在 设置 → AI 和花费 中更改。`;
       case "zh-Hant":
-        return `你的 GM 會繼續留在目前提供方。你隨時可以在 設定 → 智慧等級 中變更。`;
+        return `你的 GM 會繼續留在目前提供方。你隨時可以在 設定 → AI 和花費 中變更。`;
       case "en-XA":
-        return `[Ýöûŕ ĜṀ šţáýš ŵĥéŕé îţ îš. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ šţáýš ŵĥéŕé îţ îš. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your GM stays where it is. Change it any time in Settings → Intelligence.‬`;
+        return `‮Your GM stays where it is. Change it any time in Settings → AI and spending.‬`;
     }
-    return `Your GM stays where it is. Change it any time in Settings → Intelligence.`;
+    return `Your GM stays where it is. Change it any time in Settings → AI and spending.`;
   }
   function cardMoveBackMove(input2) {
     const provider = input2.provider;
@@ -45137,37 +45137,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardPicturesUnreadNoReader() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يقرأ الصور أيٌّ من نماذجك التي تستطيع العمل GMًا للمستخدم. أضف اشتراكًا فيه نموذج كهذا في الإعدادات، ضمن «الذكاء».`;
+        return `لا يقرأ الصور أيٌّ من نماذجك التي تستطيع العمل GMًا للمستخدم. أضف اشتراكًا فيه نموذج كهذا في الإعدادات، ضمن «الذكاء الاصطناعي والإنفاق».`;
       case "cs":
-        return `Žádný z vašich modelů, na kterých může běžet váš GM, neumí číst obrázky. Přidejte v Nastavení v části Inteligence předplatné, které takový model nabízí.`;
+        return `Žádný z vašich modelů, na kterých může běžet váš GM, neumí číst obrázky. Přidejte v Nastavení v části AI a útrata předplatné, které takový model nabízí.`;
       case "de":
-        return `Keines deiner Modelle, die deinem GM antworten können, liest Bilder. Füg in den Einstellungen unter Intelligenz ein Abo mit einem solchen Modell hinzu.`;
+        return `Keines deiner Modelle, die deinem GM antworten können, liest Bilder. Füg in den Einstellungen unter KI und Kosten ein Abo mit einem solchen Modell hinzu.`;
       case "es":
-        return `Ninguno de tus modelos que pueden responder como tu GM lee imágenes. Agrega una suscripción con uno en Configuración, en Inteligencia.`;
+        return `Ninguno de tus modelos que pueden responder como tu GM lee imágenes. Agrega una suscripción con uno en Configuración, en IA y gastos.`;
       case "fr":
-        return `Aucun de vos modèles capables de répondre comme votre GM ne lit les images. Ajoutez un abonnement qui en propose un dans les Réglages, sous Intelligence.`;
+        return `Aucun de vos modèles capables de répondre comme votre GM ne lit les images. Ajoutez un abonnement qui en propose un dans les Réglages, sous IA et dépenses.`;
       case "ja":
-        return `GMとして答えられるモデルの中に、画像を読めるものがありません。設定の「インテリジェンス」で、画像を読めるモデルのあるサブスクリプションを追加してください。`;
+        return `GMとして答えられるモデルの中に、画像を読めるものがありません。設定の「AI と費用」で、画像を読めるモデルのあるサブスクリプションを追加してください。`;
       case "ko":
-        return `GM으로 답할 수 있는 모델 중에 사진을 읽는 모델이 없어요. 설정의 지능에서 그런 모델이 있는 구독을 추가하세요.`;
+        return `GM으로 답할 수 있는 모델 중에 사진을 읽는 모델이 없어요. 설정의 AI와 비용에서 그런 모델이 있는 구독을 추가하세요.`;
       case "pl":
-        return `Żaden z twoich modeli, które mogą obsługiwać twojego GM, nie czyta obrazów. Dodaj subskrypcję z takim modelem w Ustawieniach, w sekcji Inteligencja.`;
+        return `Żaden z twoich modeli, które mogą obsługiwać twojego GM, nie czyta obrazów. Dodaj subskrypcję z takim modelem w Ustawieniach, w sekcji AI i wydatki.`;
       case "pt-BR":
-        return `Nenhum dos seus modelos que podem responder como seu GM lê imagens. Adicione uma assinatura com um deles em Ajustes, na seção Inteligência.`;
+        return `Nenhum dos seus modelos que podem responder como seu GM lê imagens. Adicione uma assinatura com um deles em Ajustes, na seção IA e gastos.`;
       case "ru":
-        return `Ни одна из ваших моделей, которые могут работать GM, не читает изображения. Добавьте подписку с такой моделью в Настройках, в разделе «Интеллект».`;
+        return `Ни одна из ваших моделей, которые могут работать GM, не читает изображения. Добавьте подписку с такой моделью в Настройках, в разделе «ИИ и расходы».`;
       case "vi":
-        return `Không có mô hình nào của bạn dành cho GM đọc được ảnh. Hãy thêm một gói đăng ký có mô hình đọc ảnh trong Cài đặt, mục Trí tuệ.`;
+        return `Không có mô hình nào của bạn dành cho GM đọc được ảnh. Hãy thêm một gói đăng ký có mô hình đọc ảnh trong Cài đặt, mục AI và chi tiêu.`;
       case "zh-Hans":
-        return `你能用作 GM 的模型中，没有能读取图片的。请在“设置”的“智能”下添加一个包含此类模型的订阅。`;
+        return `你能用作 GM 的模型中，没有能读取图片的。请在“设置”的“AI 和花费”下添加一个包含此类模型的订阅。`;
       case "zh-Hant":
-        return `你能用作 GM 的模型中，沒有能讀取圖片的。請在「設定」的「智慧等級」中加入含有這類模型的訂閱方案。`;
+        return `你能用作 GM 的模型中，沒有能讀取圖片的。請在「設定」的「AI 和花費」中加入含有這類模型的訂閱方案。`;
       case "en-XA":
-        return `[Ñöñé öƒ ýöûŕ ɱöðéļš ţĥáţ çáñ áñšŵéŕ ýöûŕ ĜṀ ŕéáðš þîçţûŕéš. Åðð á šûƀšçŕîþţîöñ ŵîţĥ öñé îñ Šéţţîñĝš, ûñðéŕ Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöñé öƒ ýöûŕ ɱöðéļš ţĥáţ çáñ áñšŵéŕ ýöûŕ ĜṀ ŕéáðš þîçţûŕéš. Åðð á šûƀšçŕîþţîöñ ŵîţĥ öñé îñ Šéţţîñĝš, ûñðéŕ ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮None of your models that can answer your GM reads pictures. Add a subscription with one in Settings, under Intelligence.‬`;
+        return `‮None of your models that can answer your GM reads pictures. Add a subscription with one in Settings, under AI and spending.‬`;
     }
-    return `None of your models that can answer your GM reads pictures. Add a subscription with one in Settings, under Intelligence.`;
+    return `None of your models that can answer your GM reads pictures. Add a subscription with one in Settings, under AI and spending.`;
   }
   function cardPicturesUnreadReader(input2) {
     const model = input2.model;
@@ -54719,37 +54719,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardShareRefusedOpenLinks() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل الروابط المجانية قيد الاستخدام. أنهِ واحدًا منها في الإعدادات، ضمن المشاركة، لتشارك بطاقة أخرى.`;
+        return `كل الروابط المجانية قيد الاستخدام. أنهِ واحدًا منها في الإعدادات، ضمن «الخصوصية والبيانات»، لتشارك بطاقة أخرى.`;
       case "cs":
-        return `Všechny bezplatné odkazy se používají. Chcete-li sdílet další, jeden ukončete v Nastavení v části Sdílení.`;
+        return `Všechny bezplatné odkazy se používají. Chcete-li sdílet další, jeden ukončete v Nastavení v části Soukromí a data.`;
       case "de":
-        return `Alle kostenlosen Links sind in Gebrauch. Beende einen in den Einstellungen unter „Teilen“, um eine weitere Karte zu teilen.`;
+        return `Alle kostenlosen Links sind in Gebrauch. Beende einen in den Einstellungen unter „Datenschutz und Daten“, um eine weitere Karte zu teilen.`;
       case "es":
-        return `Todos los enlaces gratuitos están en uso. Termina uno en Configuración, en Compartir, para compartir otra tarjeta.`;
+        return `Todos los enlaces gratuitos están en uso. Termina uno en Configuración, en Privacidad y datos, para compartir otra tarjeta.`;
       case "fr":
-        return `Tous les liens gratuits sont utilisés. Mettez fin à l’un d’eux dans Réglages, section Partage, pour partager une autre carte.`;
+        return `Tous les liens gratuits sont utilisés. Mettez fin à l’un d’eux dans Réglages, section Confidentialité et données, pour partager une autre carte.`;
       case "ja":
-        return `無料リンクはすべて使用中です。別のカードを共有するには、設定の「共有」でリンクを1つ終了してください。`;
+        return `無料リンクはすべて使用中です。別のカードを共有するには、設定の「プライバシーとデータ」でリンクを1つ終了してください。`;
       case "ko":
-        return `무료 링크를 모두 쓰고 있어요. 다른 카드를 공유하려면 설정의 공유에서 링크 하나를 종료하세요.`;
+        return `무료 링크를 모두 쓰고 있어요. 다른 카드를 공유하려면 설정의 개인정보와 데이터에서 링크 하나를 종료하세요.`;
       case "pl":
-        return `Wszystkie darmowe linki są w użyciu. Zakończ jeden w Ustawieniach, w sekcji Udostępnianie, aby udostępnić kolejną kartę.`;
+        return `Wszystkie darmowe linki są w użyciu. Zakończ jeden w Ustawieniach, w sekcji Prywatność i dane, aby udostępnić kolejną kartę.`;
       case "pt-BR":
-        return `Todos os links gratuitos estão em uso. Encerre um em Ajustes, em Compartilhamento, para compartilhar outro cartão.`;
+        return `Todos os links gratuitos estão em uso. Encerre um em Ajustes, em Privacidade e dados, para compartilhar outro cartão.`;
       case "ru":
-        return `Все бесплатные ссылки заняты. Закройте одну в Настройках, в разделе «Общий доступ», чтобы поделиться другой карточкой.`;
+        return `Все бесплатные ссылки заняты. Закройте одну в Настройках, в разделе «Приватность и данные», чтобы поделиться другой карточкой.`;
       case "vi":
-        return `Mọi liên kết miễn phí đều đang được dùng. Hãy kết thúc một liên kết trong Cài đặt, mục Chia sẻ, để chia sẻ thẻ khác.`;
+        return `Mọi liên kết miễn phí đều đang được dùng. Hãy kết thúc một liên kết trong Cài đặt, mục Quyền riêng tư và dữ liệu, để chia sẻ thẻ khác.`;
       case "zh-Hans":
-        return `免费链接已全部在用。请在设置的“共享”中结束一个链接，再分享另一张卡片。`;
+        return `免费链接已全部在用。请在设置的“隐私和数据”中结束一个链接，再分享另一张卡片。`;
       case "zh-Hant":
-        return `免費連結已全部在使用中。請在設定的「分享」中結束一個連結，再分享另一張卡片。`;
+        return `免費連結已全部在使用中。請在設定的「隱私和資料」中結束一個連結，再分享另一張卡片。`;
       case "en-XA":
-        return `[Éṽéŕý ƒŕéé ļîñķ îš îñ ûšé. Éñð öñé îñ Šéţţîñĝš, ûñðéŕ Šĥáŕîñĝ, ţö šĥáŕé áñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý ƒŕéé ļîñķ îš îñ ûšé. Éñð öñé îñ Šéţţîñĝš, ûñðéŕ Þŕîṽáçý áñð ðáţá, ţö šĥáŕé áñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every free link is in use. End one in Settings, under Sharing, to share another.‬`;
+        return `‮Every free link is in use. End one in Settings, under Privacy and data, to share another.‬`;
     }
-    return `Every free link is in use. End one in Settings, under Sharing, to share another.`;
+    return `Every free link is in use. End one in Settings, under Privacy and data, to share another.`;
   }
   function cardShareRefusedTooBig() {
     switch (currentLanguage()) {
@@ -68127,7 +68127,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "cs":
         return `Najít nastavení`;
       case "de":
-        return `Eine Einstellung finden`;
+        return `Einstellung finden`;
       case "es":
         return `Buscar un ajuste`;
       case "fr":
@@ -74401,6 +74401,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Message to the helper`;
   }
+  function crewmateFieldNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسالة إلى ${helper}`;
+      case "cs":
+        return `Zpráva, komu: ${helper}`;
+      case "de":
+        return `Nachricht an den ${helper}`;
+      case "es":
+        return `Mensaje para el ${helper}`;
+      case "fr":
+        return `Message au ${helper}`;
+      case "ja":
+        return `${helper}へのメッセージ`;
+      case "ko":
+        return `${helper}에게 보낼 메시지`;
+      case "pl":
+        return `Wiadomość, do kogo: ${helper}`;
+      case "pt-BR":
+        return `Mensagem ao ${helper}`;
+      case "ru":
+        return `Сообщение, кому: ${helper}`;
+      case "vi":
+        return `Tin nhắn cho ${helper}`;
+      case "zh-Hans":
+        return `发给${helper}的消息`;
+      case "zh-Hant":
+        return `給${helper}的訊息`;
+      case "en-XA":
+        return `[Ṁéššáĝé ţö ţĥé ${helper} ~~~~~]`;
+      case "ar-XB":
+        return `‮Message to the ‬${helper}`;
+    }
+    return `Message to the ${helper}`;
+  }
   function crewmateFirstmate() {
     switch (currentLanguage()) {
       case "ar":
@@ -76644,6 +76680,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tell the helper what to do next`;
   }
+  function crewmatePlaceholderIdleNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قل ما يفعله ${helper} بعد ذلك`;
+      case "cs":
+        return `Napište, co má dělat dál ${helper}`;
+      case "de":
+        return `Sag dem ${helper}, was er als Nächstes tun soll`;
+      case "es":
+        return `Dile al ${helper} qué hacer a continuación`;
+      case "fr":
+        return `Dites au ${helper} quoi faire ensuite`;
+      case "ja":
+        return `${helper}に次の作業を伝える`;
+      case "ko":
+        return `${helper}에게 다음에 할 일을 알려 주세요`;
+      case "pl":
+        return `Napisz, co ma dalej robić ${helper}`;
+      case "pt-BR":
+        return `Diga ao ${helper} o que fazer em seguida`;
+      case "ru":
+        return `Напишите, что дальше делает ${helper}`;
+      case "vi":
+        return `Cho ${helper} biết cần làm gì tiếp theo`;
+      case "zh-Hans":
+        return `告诉${helper}接下来做什么`;
+      case "zh-Hant":
+        return `告訴${helper}接下來要做什麼`;
+      case "en-XA":
+        return `[Ţéļļ ţĥé ${helper} ŵĥáţ ţö ðö ñéẋţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell the ‬${helper}‮ what to do next‬`;
+    }
+    return `Tell the ${helper} what to do next`;
+  }
   function crewmatePlaceholderWorking() {
     switch (currentLanguage()) {
       case "ar":
@@ -76678,6 +76750,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Tell the helper something; it hears it at its next step‬`;
     }
     return `Tell the helper something; it hears it at its next step`;
+  }
+  function crewmatePlaceholderWorkingNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب شيئًا يسمعه ${helper} في الخطوة التالية`;
+      case "cs":
+        return `Napište, co má při dalším kroku slyšet ${helper}`;
+      case "de":
+        return `Sag dem ${helper} etwas für den nächsten Schritt`;
+      case "es":
+        return `Dile algo al ${helper} para el siguiente paso`;
+      case "fr":
+        return `Dites quelque chose au ${helper} pour la prochaine étape`;
+      case "ja":
+        return `${helper}に伝えます。次のステップで届きます`;
+      case "ko":
+        return `${helper}에게 말을 전하세요. 다음 단계에서 들어요`;
+      case "pl":
+        return `Napisz, co w następnym kroku ma usłyszeć ${helper}`;
+      case "pt-BR":
+        return `Diga algo ao ${helper} para o próximo passo`;
+      case "ru":
+        return `Напишите, что на следующем шаге учтёт ${helper}`;
+      case "vi":
+        return `Nhắn gì đó cho ${helper} ở bước tiếp theo`;
+      case "zh-Hans":
+        return `告诉${helper}一些事，下一步时会听到`;
+      case "zh-Hant":
+        return `對${helper}說些話，下一步會聽到`;
+      case "en-XA":
+        return `[Ţéļļ ţĥé ${helper} šöɱéţĥîñĝ ƒöŕ ţĥé ñéẋţ šţéþ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell the ‬${helper}‮ something for the next step‬`;
+    }
+    return `Tell the ${helper} something for the next step`;
   }
   function crewmatePlan() {
     switch (currentLanguage()) {
@@ -76925,6 +77033,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮to the helper‬`;
     }
     return `to the helper`;
+  }
+  function crewmateSendsToNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى ${helper}`;
+      case "cs":
+        return `komu: ${helper}`;
+      case "de":
+        return `an den ${helper}`;
+      case "es":
+        return `para el ${helper}`;
+      case "fr":
+        return `au ${helper}`;
+      case "ja":
+        return `${helper}へ`;
+      case "ko":
+        return `${helper}에게`;
+      case "pl":
+        return `do kogo: ${helper}`;
+      case "pt-BR":
+        return `ao ${helper}`;
+      case "ru":
+        return `кому: ${helper}`;
+      case "vi":
+        return `tới ${helper}`;
+      case "zh-Hans":
+        return `发给${helper}`;
+      case "zh-Hant":
+        return `給${helper}`;
+      case "en-XA":
+        return `[ţö ţĥé ${helper} ~~~]`;
+      case "ar-XB":
+        return `‮to the ‬${helper}`;
+    }
+    return `to the ${helper}`;
   }
   function crewmateShowCard() {
     switch (currentLanguage()) {
@@ -85195,37 +85339,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesMoveLookOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع GM البحث عن مساحة ما دام دليل التشغيل Computer cleanup متوقفًا. شغّله أولًا من الإعدادات، أدلة التشغيل.`;
+        return `لا يستطيع GM البحث عن مساحة ما دام دليل التشغيل Computer cleanup متوقفًا. شغّله أولًا من الإعدادات، GM والمساعدون.`;
       case "cs":
-        return `Váš GM nemůže hledat volné místo, dokud je vypnutý postup „Úklid počítače“. Nejdřív ho zapněte v Nastavení, v části Postupy.`;
+        return `Váš GM nemůže hledat volné místo, dokud je vypnutý postup „Úklid počítače“. Nejdřív ho zapněte v Nastavení, v části GM a pomocníci.`;
       case "de":
-        return `Dein GM kann nicht nach Platz suchen, solange der Leitfaden Computer cleanup aus ist. Schalte ihn zuerst unter Einstellungen, Leitfäden ein.`;
+        return `Dein GM kann nicht nach Platz suchen, solange der Leitfaden Computer cleanup aus ist. Schalte ihn zuerst unter Einstellungen, GM und Helfer ein.`;
       case "es":
-        return `Tu GM no puede buscar espacio mientras el manual Computer cleanup esté desactivado. Actívalo primero en Configuración, Manuales.`;
+        return `Tu GM no puede buscar espacio mientras el manual Computer cleanup esté desactivado. Actívalo primero en Configuración, GM y ayudantes.`;
       case "fr":
-        return `Votre GM ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, Procédures.`;
+        return `Votre GM ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, GM et assistants.`;
       case "ja":
-        return `Computer cleanup ランブックがオフの間は、GMは空き容量を探せません。先に 設定、ランブック でオンにしてください。`;
+        return `Computer cleanup ランブックがオフの間は、GMは空き容量を探せません。先に 設定、GM とヘルパー でオンにしてください。`;
       case "ko":
-        return `Computer cleanup 런북이 꺼져 있는 동안에는 GM이 공간을 찾을 수 없어요. 먼저 설정, 런북에서 켜세요.`;
+        return `Computer cleanup 런북이 꺼져 있는 동안에는 GM이 공간을 찾을 수 없어요. 먼저 설정, GM과 도우미에서 켜세요.`;
       case "pl":
-        return `Twój GM nie może szukać miejsca, gdy procedura „Porządki na komputerze” jest wyłączona. Najpierw włącz ją w sekcji Ustawienia → Procedury.`;
+        return `Twój GM nie może szukać miejsca, gdy procedura „Porządki na komputerze” jest wyłączona. Najpierw włącz ją w sekcji Ustawienia → GM i pomocnicy.`;
       case "pt-BR":
-        return `Seu GM não pode procurar espaço enquanto o manual Computer cleanup estiver desligado. Ligue-o primeiro em Ajustes, Manuais.`;
+        return `Seu GM não pode procurar espaço enquanto o manual Computer cleanup estiver desligado. Ligue-o primeiro em Ajustes, GM e ajudantes.`;
       case "ru":
-        return `GM не может искать место, пока руководство «Очистка компьютера» выключено. Сначала включите его в разделе Настройки → Руководства.`;
+        return `GM не может искать место, пока руководство «Очистка компьютера» выключено. Сначала включите его в разделе Настройки → GM и помощники.`;
       case "vi":
-        return `GM của bạn không thể tìm dung lượng trống khi quy trình Dọn dẹp máy tính đang tắt. Hãy bật nó trong Cài đặt, Quy trình trước.`;
+        return `GM của bạn không thể tìm dung lượng trống khi quy trình Dọn dẹp máy tính đang tắt. Hãy bật nó trong Cài đặt, GM và trợ thủ trước.`;
       case "zh-Hans":
-        return `Computer cleanup 操作手册关闭时，你的 GM 无法查找可腾出的空间。请先在 设置、操作手册 中打开它。`;
+        return `Computer cleanup 操作手册关闭时，你的 GM 无法查找可腾出的空间。请先在 设置、GM 和助手 中打开它。`;
       case "zh-Hant":
-        return `Computer cleanup 作業手冊關閉時，你的 GM 無法查找可騰出的空間。請先在 設定、作業手冊 中開啟它。`;
+        return `Computer cleanup 作業手冊關閉時，你的 GM 無法查找可騰出的空間。請先在 設定、GM 和助手 中開啟它。`;
       case "en-XA":
-        return `[Ýöûŕ ĜṀ çáññöţ ļööķ ƒöŕ šþáçé ŵĥîļé ţĥé Çöɱþûţéŕ çļéáñûþ ŕûñƀööķ îš öƒƒ. Ţûŕñ îţ öñ îñ Šéţţîñĝš, Ŕûñƀööķš, ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ çáññöţ ļööķ ƒöŕ šþáçé ŵĥîļé ţĥé Çöɱþûţéŕ çļéáñûþ ŕûñƀööķ îš öƒƒ. Ţûŕñ îţ öñ îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš, ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your GM cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.‬`;
+        return `‮Your GM cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings → GM and helpers, first.‬`;
     }
-    return `Your GM cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.`;
+    return `Your GM cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings → GM and helpers, first.`;
   }
   function devicesMoveLookRoom(input2) {
     const computer = input2.computer;
@@ -85990,37 +86134,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const server = input2.server;
     switch (currentLanguage()) {
       case "ar":
-        return `يشغّل ${server} البرنامج ${program2}، وهو غير موجود على ${computer}. ثبّته هناك، أو غيّر أمر الخادم من الإعدادات، التكاملات، بعد النقل.`;
+        return `يشغّل ${server} البرنامج ${program2}، وهو غير موجود على ${computer}. ثبّته هناك، أو غيّر أمر الخادم من الإعدادات، الألعاب والأدوات، بعد النقل.`;
       case "cs":
-        return `Server ${server} spouští program ${program2}, který počítač ${computer} nemá. Nainstalujte ho tam, nebo po přesunu změňte příkaz serveru v Nastavení, v části Integrace.`;
+        return `Server ${server} spouští program ${program2}, který počítač ${computer} nemá. Nainstalujte ho tam, nebo po přesunu změňte příkaz serveru v Nastavení, v části Hry a nástroje.`;
       case "de":
-        return `${server} startet ${program2}, das auf ${computer} fehlt. Installiere es dort oder ändere nach dem Umzug den Befehl des Servers unter Einstellungen, Integrationen.`;
+        return `${server} startet ${program2}, das auf ${computer} fehlt. Installiere es dort oder ändere nach dem Umzug den Befehl des Servers unter Einstellungen, Spiele und Werkzeuge.`;
       case "es":
-        return `${server} inicia ${program2}, que ${computer} no tiene. Instálalo allí o cambia el comando del servidor en Configuración, Integraciones, después de la mudanza.`;
+        return `${server} inicia ${program2}, que ${computer} no tiene. Instálalo allí o cambia el comando del servidor en Configuración, Juegos y herramientas, después de la mudanza.`;
       case "fr":
-        return `${server} lance ${program2}, qui n’est pas sur ${computer}. Installez-le là-bas, ou modifiez la commande du serveur dans Réglages, Intégrations, après le déplacement.`;
+        return `${server} lance ${program2}, qui n’est pas sur ${computer}. Installez-le là-bas, ou modifiez la commande du serveur dans Réglages, Jeux et outils, après le déplacement.`;
       case "ja":
-        return `${server} は ${program2} を起動しますが、${computer} にはありません。そこにインストールするか、移動後に 設定、連携 でサーバーのコマンドを変更してください。`;
+        return `${server} は ${program2} を起動しますが、${computer} にはありません。そこにインストールするか、移動後に 設定、ゲームとツール でサーバーのコマンドを変更してください。`;
       case "ko":
-        return `${server}은(는) ${program2}을(를) 실행하지만 ${computer}에는 없어요. 그곳에 설치하거나, 이동 후 설정, 연동에서 서버의 명령을 바꾸세요.`;
+        return `${server}은(는) ${program2}을(를) 실행하지만 ${computer}에는 없어요. 그곳에 설치하거나, 이동 후 설정, 게임과 도구에서 서버의 명령을 바꾸세요.`;
       case "pl":
-        return `Serwer ${server} uruchamia program ${program2}, którego nie ma na komputerze ${computer}. Zainstaluj go tam albo po przeniesieniu zmień polecenie serwera w sekcji Ustawienia, Integracje.`;
+        return `Serwer ${server} uruchamia program ${program2}, którego nie ma na komputerze ${computer}. Zainstaluj go tam albo po przeniesieniu zmień polecenie serwera w sekcji Ustawienia, Gry i narzędzia.`;
       case "pt-BR":
-        return `${server} inicia ${program2}, que não existe em ${computer}. Instale-o lá ou mude o comando do servidor em Ajustes, Integrações, depois da mudança.`;
+        return `${server} inicia ${program2}, que não existe em ${computer}. Instale-o lá ou mude o comando do servidor em Ajustes, Jogos e ferramentas, depois da mudança.`;
       case "ru":
-        return `${server} запускает ${program2}, а на ${computer} этой программы нет. Установите её там или измените команду сервера в разделе Настройки → Интеграции после переноса.`;
+        return `${server} запускает ${program2}, а на ${computer} этой программы нет. Установите её там или измените команду сервера в разделе Настройки → Игры и инструменты после переноса.`;
       case "vi":
-        return `${server} chạy ${program2}, nhưng ${computer} không có chương trình này. Hãy cài nó trên máy đó, hoặc đổi lệnh của máy chủ trong Cài đặt, Tích hợp sau khi chuyển.`;
+        return `${server} chạy ${program2}, nhưng ${computer} không có chương trình này. Hãy cài nó trên máy đó, hoặc đổi lệnh của máy chủ trong Cài đặt, Trò chơi và công cụ sau khi chuyển.`;
       case "zh-Hans":
-        return `${server} 会启动 ${program2}，但 ${computer} 上没有它。请在那里安装，或在迁移后到 设置、集成 中修改该服务器的命令。`;
+        return `${server} 会启动 ${program2}，但 ${computer} 上没有它。请在那里安装，或在迁移后到 设置、游戏和工具 中修改该服务器的命令。`;
       case "zh-Hant":
-        return `${server} 會啟動 ${program2}，但 ${computer} 上沒有它。請在那裡安裝，或在移動後到 設定、整合 中修改該伺服器的命令。`;
+        return `${server} 會啟動 ${program2}，但 ${computer} 上沒有它。請在那裡安裝，或在移動後到 設定、遊戲和工具 中修改該伺服器的命令。`;
       case "en-XA":
-        return `[${server} šţáŕţš ${program2}, ŵĥîçĥ ${computer} ðöéš ñöţ ĥáṽé. Îñšţáļļ îţ ţĥéŕé, öŕ çĥáñĝé ţĥé šéŕṽéŕ'š çöɱɱáñð îñ Šéţţîñĝš, Îñţéĝŕáţîöñš, áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${server} šţáŕţš ${program2}, ŵĥîçĥ ${computer} ðöéš ñöţ ĥáṽé. Îñšţáļļ îţ ţĥéŕé, öŕ çĥáñĝé ţĥé šéŕṽéŕ'š çöɱɱáñð îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš, áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${server}‮ starts ‬${program2}‮, which ‬${computer}‮ does not have. Install it there, or change the server's command in Settings, Integrations, after the move.‬`;
+        return `${server}‮ starts ‬${program2}‮, which ‬${computer}‮ does not have. Install it there, or change the server's command in Settings → Games and tools, after the move.‬`;
     }
-    return `${server} starts ${program2}, which ${computer} does not have. Install it there, or change the server's command in Settings, Integrations, after the move.`;
+    return `${server} starts ${program2}, which ${computer} does not have. Install it there, or change the server's command in Settings → Games and tools, after the move.`;
   }
   function devicesMoveProject(input2) {
     const computer = input2.computer;
@@ -88127,37 +88271,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const from = input2.from;
     switch (currentLanguage()) {
       case "ar":
-        return `انتقل GM من ${from} إلى ${computer}، ولا يبدأ عند تسجيل الدخول إلى ${computer}. لتغيير ذلك، شغّل «البدء عند تسجيل الدخول» في الإعدادات ← عام على ${computer}`;
+        return `انتقل GM من ${from} إلى ${computer}، ولا يبدأ عند تسجيل الدخول إلى ${computer}. لتغيير ذلك، شغّل «البدء مع حاسوبي» في الإعدادات ← الأساسيات على ${computer}`;
       case "cs":
-        return `Váš GM se přesunul z počítače ${from} na počítač ${computer} a při přihlášení k počítači ${computer} se nespustí. Chcete-li to změnit, zapněte na počítači ${computer} „Spustit při přihlášení“ v Nastavení → Obecné`;
+        return `Váš GM se přesunul z počítače ${from} na počítač ${computer} a při přihlášení k počítači ${computer} se nespustí. Chcete-li to změnit, zapněte na počítači ${computer} „Spouštět s počítačem“ v Nastavení → Základy`;
       case "de":
-        return `Dein GM ist von ${from} auf ${computer} umgezogen und startet nicht bei der Anmeldung auf ${computer}. Um das zu ändern, schalte auf ${computer} unter Einstellungen → Allgemein „Bei Anmeldung starten“ ein`;
+        return `Dein GM ist von ${from} auf ${computer} umgezogen und startet nicht bei der Anmeldung auf ${computer}. Um das zu ändern, schalte auf ${computer} unter Einstellungen → Grundlagen „Mit meinem Computer starten“ ein`;
       case "es":
-        return `Tu GM se mudó de ${from} a ${computer} y no se inicia al iniciar sesión en ${computer}. Para cambiarlo, activa «Abrir al iniciar sesión» en Configuración → General en ${computer}`;
+        return `Tu GM se mudó de ${from} a ${computer} y no se inicia al iniciar sesión en ${computer}. Para cambiarlo, activa «Iniciar con mi computadora» en Configuración → Lo básico en ${computer}`;
       case "fr":
-        return `Votre GM est passé de ${from} à ${computer} et ne démarre pas à la connexion sur ${computer}. Pour changer cela, activez « Ouvrir à la connexion » dans Réglages → Général sur ${computer}`;
+        return `Votre GM est passé de ${from} à ${computer} et ne démarre pas à la connexion sur ${computer}. Pour changer cela, activez « Démarrer avec mon ordinateur » dans Réglages → L’essentiel sur ${computer}`;
       case "ja":
-        return `GMが ${from} から ${computer} へ移りました。${computer} へのサインイン時には起動しません。変更するには、${computer} の 設定 → 一般 で「サインイン時に起動」をオンにしてください`;
+        return `GMが ${from} から ${computer} へ移りました。${computer} へのサインイン時には起動しません。変更するには、${computer} の 設定 → 基本 で「コンピューターと一緒に起動」をオンにしてください`;
       case "ko":
-        return `GM이 ${from}에서 ${computer}(으)로 옮겨졌으며, ${computer}에 로그인할 때 시작되지 않습니다. 바꾸려면 ${computer}의 설정 → 일반에서 ‘로그인 시 시작’을 켜세요`;
+        return `GM이 ${from}에서 ${computer}(으)로 옮겨졌으며, ${computer}에 로그인할 때 시작되지 않습니다. 바꾸려면 ${computer}의 설정 → 기본에서 ‘컴퓨터와 함께 시작’을 켜세요`;
       case "pl":
-        return `Twój GM przeniósł się z komputera ${from} na komputer ${computer} i nie uruchamia się przy logowaniu na komputerze ${computer}. Aby to zmienić, włącz „Uruchamiaj przy logowaniu” w sekcji Ustawienia → Ogólne na komputerze ${computer}`;
+        return `Twój GM przeniósł się z komputera ${from} na komputer ${computer} i nie uruchamia się przy logowaniu na komputerze ${computer}. Aby to zmienić, włącz „Uruchamiaj z komputerem” w sekcji Ustawienia → Podstawy na komputerze ${computer}`;
       case "pt-BR":
-        return `Seu GM se mudou de ${from} para ${computer} e não inicia quando você faz login em ${computer}. Para mudar isso, ative “Abrir ao fazer login” em Ajustes → Geral em ${computer}`;
+        return `Seu GM se mudou de ${from} para ${computer} e não inicia quando você faz login em ${computer}. Para mudar isso, ative “Iniciar com meu computador” em Ajustes → Básico em ${computer}`;
       case "ru":
-        return `GM перешёл с компьютера ${from} на компьютер ${computer} и не запускается при входе в систему на компьютере ${computer}. Чтобы изменить это, включите «Запускать при входе в систему» в разделе Настройки → Основные на компьютере ${computer}`;
+        return `GM перешёл с компьютера ${from} на компьютер ${computer} и не запускается при входе в систему на компьютере ${computer}. Чтобы изменить это, включите «Запускать вместе с компьютером» в разделе Настройки → Основное на компьютере ${computer}`;
       case "vi":
-        return `GM của bạn đã chuyển từ ${from} sang ${computer} và không khởi chạy khi đăng nhập vào ${computer}. Để thay đổi, hãy bật “Khởi chạy khi đăng nhập” trong Cài đặt → Chung trên ${computer}`;
+        return `GM của bạn đã chuyển từ ${from} sang ${computer} và không khởi chạy khi đăng nhập vào ${computer}. Để thay đổi, hãy bật “Khởi động cùng máy tính” trong Cài đặt → Cơ bản trên ${computer}`;
       case "zh-Hans":
-        return `你的 GM 已从 ${from} 搬到 ${computer}，不会在登录 ${computer} 时启动。如需更改，请在 ${computer} 的 设置 → 通用 中打开“登录时启动”`;
+        return `你的 GM 已从 ${from} 搬到 ${computer}，不会在登录 ${computer} 时启动。如需更改，请在 ${computer} 的 设置 → 基础 中打开“随电脑启动”`;
       case "zh-Hant":
-        return `你的 GM 已從 ${from} 搬到 ${computer}，不會在登入 ${computer} 時啟動。如要變更，請在 ${computer} 的 設定 → 一般 中開啟「登入時啟動」`;
+        return `你的 GM 已從 ${from} 搬到 ${computer}，不會在登入 ${computer} 時啟動。如要變更，請在 ${computer} 的 設定 → 基本 中開啟「隨電腦啟動」`;
       case "en-XA":
-        return `[Ýöûŕ ĜṀ ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð ðöéš ñöţ šţáŕţ ŵĥéñ ${computer} šîĝñš îñ. Ţö çĥáñĝé ţĥáţ, ţûŕñ öñ Šţáŕţ áţ ļöĝîñ îñ Šéţţîñĝš → Ĝéñéŕáļ öñ ${computer} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð ðöéš ñöţ šţáŕţ ŵĥéñ ${computer} šîĝñš îñ. Ţö çĥáñĝé ţĥáţ, ţûŕñ öñ Šţáŕţ ŵîţĥ ɱý çöɱþûţéŕ îñ Šéţţîñĝš → Ɓášîçš öñ ${computer} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your GM moved from ‬${from}‮ to ‬${computer}‮, and does not start when ‬${computer}‮ signs in. To change that, turn on Start at login in Settings → General on ‬${computer}`;
+        return `‮Your GM moved from ‬${from}‮ to ‬${computer}‮, and does not start when ‬${computer}‮ signs in. To change that, turn on Start with my computer in Settings → Basics on ‬${computer}`;
     }
-    return `Your GM moved from ${from} to ${computer}, and does not start when ${computer} signs in. To change that, turn on Start at login in Settings → General on ${computer}`;
+    return `Your GM moved from ${from} to ${computer}, and does not start when ${computer} signs in. To change that, turn on Start with my computer in Settings → Basics on ${computer}`;
   }
   function devicesNearbyPort() {
     switch (currentLanguage()) {
@@ -102111,74 +102255,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const project = input2.project;
     switch (currentLanguage()) {
       case "ar":
-        return `${project}: قبِل ${place2} دمج الدفعة ${label} وما زال يعرضه قيد التنفيذ، لذا لا يُرسل شيء مرة أخرى وتنتظر التغييرات الموافق عليها في الأثناء. إعادة المحاولة في الإعدادات ← المشاريع تغلق طلب السحب ذاك وتجمع التغييرات في طلب جديد.`;
+        return `${project}: قبِل ${place2} دمج الدفعة ${label} وما زال يعرضه قيد التنفيذ، لذا لا يُرسل شيء مرة أخرى وتنتظر التغييرات الموافق عليها في الأثناء. إعادة المحاولة في الإعدادات ← الألعاب والأدوات تغلق طلب السحب ذاك وتجمع التغييرات في طلب جديد.`;
       case "cs":
-        return `${project}: služba ${place2} přijala sloučení dávky ${label} a stále ho hlásí jako probíhající, takže se nic znovu neodesílá a změny schválené mezitím čekají. „Zkusit znovu“ v Nastavení → Projekty tento pull request zavře a spojí změny do nového.`;
+        return `${project}: služba ${place2} přijala sloučení dávky ${label} a stále ho hlásí jako probíhající, takže se nic znovu neodesílá a změny schválené mezitím čekají. „Zkusit znovu“ v Nastavení → Hry a nástroje tento pull request zavře a spojí změny do nového.`;
       case "de":
-        return `${project}: ${place2} hat das Zusammenführen von ${label} angenommen und meldet es noch als laufend, deshalb wird nichts erneut gesendet, und inzwischen bestätigte Änderungen warten. Erneut versuchen unter Einstellungen → Projekte schließt diesen Pull Request und fasst die Änderungen in einem neuen zusammen.`;
+        return `${project}: ${place2} hat das Zusammenführen von ${label} angenommen und meldet es noch als laufend, deshalb wird nichts erneut gesendet, und inzwischen bestätigte Änderungen warten. Erneut versuchen unter Einstellungen → Spiele und Werkzeuge schließt diesen Pull Request und fasst die Änderungen in einem neuen zusammen.`;
       case "es":
-        return `${project}: ${place2} aceptó la fusión de ${label} y todavía la indica como en curso, así que no se vuelve a enviar nada y los cambios aprobados mientras tanto esperan. Volver a intentar en Configuración → Proyectos cierra esa solicitud de incorporación de cambios y reúne los cambios en una nueva.`;
+        return `${project}: ${place2} aceptó la fusión de ${label} y todavía la indica como en curso, así que no se vuelve a enviar nada y los cambios aprobados mientras tanto esperan. Volver a intentar en Configuración → Juegos y herramientas cierra esa solicitud de incorporación de cambios y reúne los cambios en una nueva.`;
       case "fr":
-        return `${project} : ${place2} a accepté la fusion de ${label} et l’indique toujours comme en cours, donc rien n’est renvoyé et les modifications approuvées entre-temps attendent. Réessayer dans Réglages → Projets ferme cette demande de tirage et regroupe les modifications dans une nouvelle.`;
+        return `${project} : ${place2} a accepté la fusion de ${label} et l’indique toujours comme en cours, donc rien n’est renvoyé et les modifications approuvées entre-temps attendent. Réessayer dans Réglages → Jeux et outils ferme cette demande de tirage et regroupe les modifications dans une nouvelle.`;
       case "ja":
-        return `${project}：${place2} が ${label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → プロジェクト」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。`;
+        return `${project}：${place2} が ${label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → ゲームとツール」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。`;
       case "ko":
-        return `${project}: ${place2}이(가) ${label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 프로젝트에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.`;
+        return `${project}: ${place2}이(가) ${label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 게임과 도구에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.`;
       case "pl":
-        return `${project}: scalenie pakietu ${label} zostało przyjęte (${place2}) i nadal jest tam widoczne jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.`;
+        return `${project}: scalenie pakietu ${label} zostało przyjęte (${place2}) i nadal jest tam widoczne jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Gry i narzędzia zamknie ten pull request i połączy zmiany w nowym.`;
       case "pt-BR":
-        return `${project}: o ${place2} aceitou a mesclagem de ${label} e ainda a mostra como em andamento, então nada é enviado de novo e as alterações aprovadas enquanto isso esperam. Tentar de novo em Ajustes → Projetos fecha essa solicitação de pull e reúne as alterações em uma nova.`;
+        return `${project}: o ${place2} aceitou a mesclagem de ${label} e ainda a mostra como em andamento, então nada é enviado de novo e as alterações aprovadas enquanto isso esperam. Tentar de novo em Ajustes → Jogos e ferramentas fecha essa solicitação de pull e reúne as alterações em uma nova.`;
       case "ru":
-        return `${project}: ${place2} принял слияние пакета ${label} и всё ещё показывает его как выполняющееся, поэтому повторно ничего не отправляется, а изменения, одобренные за это время, ждут. «Повторить» в разделе Настройки → Проекты закроет этот пул-реквест и объединит изменения в новом.`;
+        return `${project}: ${place2} принял слияние пакета ${label} и всё ещё показывает его как выполняющееся, поэтому повторно ничего не отправляется, а изменения, одобренные за это время, ждут. «Повторить» в разделе Настройки → Игры и инструменты закроет этот пул-реквест и объединит изменения в новом.`;
       case "vi":
-        return `${project}: ${place2} đã nhận lệnh gộp ${label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Dự án để đóng pull request đó và gom các thay đổi vào một pull request mới.`;
+        return `${project}: ${place2} đã nhận lệnh gộp ${label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Trò chơi và công cụ để đóng pull request đó và gom các thay đổi vào một pull request mới.`;
       case "zh-Hans":
-        return `${project}：${place2} 已接受 ${label} 的合并，仍显示为进行中，因此不会再次发送任何内容，期间批准的改动也在等待。在“设置” → “项目”中重试会关闭那个拉取请求，并把这些改动组合到一个新的拉取请求中。`;
+        return `${project}：${place2} 已接受 ${label} 的合并，仍显示为进行中，因此不会再次发送任何内容，期间批准的改动也在等待。在“设置” → “游戏和工具”中重试会关闭那个拉取请求，并把这些改动组合到一个新的拉取请求中。`;
       case "zh-Hant":
-        return `${project}：${place2} 已接受 ${label} 的合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。在「設定 → 專案」中按再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
+        return `${project}：${place2} 已接受 ${label} 的合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。在「設定 → 遊戲和工具」中按再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
       case "en-XA":
-        return `[${project}: ${place2} ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Þŕöĵéçţš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${place2} ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${place2}‮ took the merge of ‬${label}‮ and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.‬`;
+        return `${project}‮: ‬${place2}‮ took the merge of ‬${label}‮ and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Games and tools closes that pull request and combines the changes on a new one.‬`;
     }
-    return `${project}: ${place2} took the merge of ${label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.`;
+    return `${project}: ${place2} took the merge of ${label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Games and tools closes that pull request and combines the changes on a new one.`;
   }
   function feedBatchMergeRunningHost(input2) {
     const label = input2.label;
     const project = input2.project;
     switch (currentLanguage()) {
       case "ar":
-        return `${project}: قبِل مستضيف المشروع دمج الدفعة ${label} وما زال يعرضه قيد التنفيذ، لذا لا يُرسل شيء مرة أخرى وتنتظر التغييرات الموافق عليها في الأثناء. إعادة المحاولة في الإعدادات ← المشاريع تغلق طلب السحب ذاك وتجمع التغييرات في طلب جديد.`;
+        return `${project}: قبِل مستضيف المشروع دمج الدفعة ${label} وما زال يعرضه قيد التنفيذ، لذا لا يُرسل شيء مرة أخرى وتنتظر التغييرات الموافق عليها في الأثناء. إعادة المحاولة في الإعدادات ← الألعاب والأدوات تغلق طلب السحب ذاك وتجمع التغييرات في طلب جديد.`;
       case "cs":
-        return `${project}: hostitel projektu přijal sloučení dávky ${label} a stále ho hlásí jako probíhající, takže se nic znovu neodesílá a změny schválené mezitím čekají. „Zkusit znovu“ v Nastavení → Projekty tento pull request zavře a spojí změny do nového.`;
+        return `${project}: hostitel projektu přijal sloučení dávky ${label} a stále ho hlásí jako probíhající, takže se nic znovu neodesílá a změny schválené mezitím čekají. „Zkusit znovu“ v Nastavení → Hry a nástroje tento pull request zavře a spojí změny do nového.`;
       case "de":
-        return `${project}: Der Host des Projekts hat das Zusammenführen von ${label} angenommen und meldet es noch als laufend, deshalb wird nichts erneut gesendet, und inzwischen bestätigte Änderungen warten. Erneut versuchen unter Einstellungen → Projekte schließt diesen Pull Request und fasst die Änderungen in einem neuen zusammen.`;
+        return `${project}: Der Host des Projekts hat das Zusammenführen von ${label} angenommen und meldet es noch als laufend, deshalb wird nichts erneut gesendet, und inzwischen bestätigte Änderungen warten. Erneut versuchen unter Einstellungen → Spiele und Werkzeuge schließt diesen Pull Request und fasst die Änderungen in einem neuen zusammen.`;
       case "es":
-        return `${project}: el sitio que aloja el proyecto aceptó la fusión de ${label} y todavía la indica como en curso, así que no se vuelve a enviar nada y los cambios aprobados mientras tanto esperan. Volver a intentar en Configuración → Proyectos cierra esa solicitud de incorporación de cambios y reúne los cambios en una nueva.`;
+        return `${project}: el sitio que aloja el proyecto aceptó la fusión de ${label} y todavía la indica como en curso, así que no se vuelve a enviar nada y los cambios aprobados mientras tanto esperan. Volver a intentar en Configuración → Juegos y herramientas cierra esa solicitud de incorporación de cambios y reúne los cambios en una nueva.`;
       case "fr":
-        return `${project} : l’hébergeur du projet a accepté la fusion de ${label} et l’indique toujours comme en cours, donc rien n’est renvoyé et les modifications approuvées entre-temps attendent. Réessayer dans Réglages → Projets ferme cette demande de tirage et regroupe les modifications dans une nouvelle.`;
+        return `${project} : l’hébergeur du projet a accepté la fusion de ${label} et l’indique toujours comme en cours, donc rien n’est renvoyé et les modifications approuvées entre-temps attendent. Réessayer dans Réglages → Jeux et outils ferme cette demande de tirage et regroupe les modifications dans une nouvelle.`;
       case "ja":
-        return `${project}：プロジェクトのホストが ${label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → プロジェクト」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。`;
+        return `${project}：プロジェクトのホストが ${label} のマージを受け付け、まだ実行中と表示しているため、何も再送信せず、その間に承認された変更は待ちます。「設定 → ゲームとツール」で再試行すると、そのプルリクエストを閉じて、変更を新しいプルリクエストにまとめます。`;
       case "ko":
-        return `${project}: 프로젝트 호스트가 ${label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 프로젝트에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.`;
+        return `${project}: 프로젝트 호스트가 ${label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 게임과 도구에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.`;
       case "pl":
-        return `${project}: hosting projektu przyjął scalenie pakietu ${label} i nadal widzi je jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.`;
+        return `${project}: hosting projektu przyjął scalenie pakietu ${label} i nadal widzi je jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Gry i narzędzia zamknie ten pull request i połączy zmiany w nowym.`;
       case "pt-BR":
-        return `${project}: o host do projeto aceitou a mesclagem de ${label} e ainda a mostra como em andamento, então nada é enviado de novo e as alterações aprovadas enquanto isso esperam. Tentar de novo em Ajustes → Projetos fecha essa solicitação de pull e reúne as alterações em uma nova.`;
+        return `${project}: o host do projeto aceitou a mesclagem de ${label} e ainda a mostra como em andamento, então nada é enviado de novo e as alterações aprovadas enquanto isso esperam. Tentar de novo em Ajustes → Jogos e ferramentas fecha essa solicitação de pull e reúne as alterações em uma nova.`;
       case "ru":
-        return `${project}: хостинг проекта принял слияние пакета ${label} и всё ещё показывает его как выполняющееся, поэтому повторно ничего не отправляется, а изменения, одобренные за это время, ждут. «Повторить» в разделе Настройки → Проекты закроет этот пул-реквест и объединит изменения в новом.`;
+        return `${project}: хостинг проекта принял слияние пакета ${label} и всё ещё показывает его как выполняющееся, поэтому повторно ничего не отправляется, а изменения, одобренные за это время, ждут. «Повторить» в разделе Настройки → Игры и инструменты закроет этот пул-реквест и объединит изменения в новом.`;
       case "vi":
-        return `${project}: máy chủ dự án đã nhận lệnh gộp ${label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Dự án để đóng pull request đó và gom các thay đổi vào một pull request mới.`;
+        return `${project}: máy chủ dự án đã nhận lệnh gộp ${label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Trò chơi và công cụ để đóng pull request đó và gom các thay đổi vào một pull request mới.`;
       case "zh-Hans":
-        return `${project}：项目的托管平台已接受 ${label} 的合并，仍显示为进行中，因此不会再次发送任何内容，期间批准的改动也在等待。在“设置” → “项目”中重试会关闭那个拉取请求，并把这些改动组合到一个新的拉取请求中。`;
+        return `${project}：项目的托管平台已接受 ${label} 的合并，仍显示为进行中，因此不会再次发送任何内容，期间批准的改动也在等待。在“设置” → “游戏和工具”中重试会关闭那个拉取请求，并把这些改动组合到一个新的拉取请求中。`;
       case "zh-Hant":
-        return `${project}：專案的主機已接受 ${label} 的合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。在「設定 → 專案」中按再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
+        return `${project}：專案的主機已接受 ${label} 的合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。在「設定 → 遊戲和工具」中按再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
       case "en-XA":
-        return `[${project}: ţĥé þŕöĵéçţ'š ĥöšţ ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Þŕöĵéçţš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ţĥé þŕöĵéçţ'š ĥöšţ ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: the project's host took the merge of ‬${label}‮ and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.‬`;
+        return `${project}‮: the project's host took the merge of ‬${label}‮ and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Games and tools closes that pull request and combines the changes on a new one.‬`;
     }
-    return `${project}: the project's host took the merge of ${label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.`;
+    return `${project}: the project's host took the merge of ${label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Games and tools closes that pull request and combines the changes on a new one.`;
   }
   function feedBatchMergedMany(input2) {
     const count = formatNumber(input2.count);
@@ -106198,37 +106342,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `المشروع ${name} · تغيّر ملفه ‎.heygm/settings.json‎ عند ${commit} في تغيير لم تدمجه. طبّقه من الإعدادات ← المشاريع.`;
+        return `المشروع ${name} · تغيّر ملفه ‎.heygm/settings.json‎ عند ${commit} في تغيير لم تدمجه. طبّقه من الإعدادات ← الألعاب والأدوات.`;
       case "cs":
-        return `Projekt ${name} · jeho soubor .heygm/settings.json se změnil v commitu ${commit}, ve změně sloučené bez vás. Použijte ho v Nastavení → Projekty.`;
+        return `Projekt ${name} · jeho soubor .heygm/settings.json se změnil v commitu ${commit}, ve změně sloučené bez vás. Použijte ho v Nastavení → Hry a nástroje.`;
       case "de":
-        return `Projekt ${name} · seine .heygm/settings.json wurde bei ${commit} in einer Änderung geändert, die du nicht zusammengeführt hast. Übernimm sie unter Einstellungen → Projekte.`;
+        return `Projekt ${name} · seine .heygm/settings.json wurde bei ${commit} in einer Änderung geändert, die du nicht zusammengeführt hast. Übernimm sie unter Einstellungen → Spiele und Werkzeuge.`;
       case "es":
-        return `Proyecto ${name} · su .heygm/settings.json cambió en ${commit} en un cambio que no fusionaste. Aplícalo en Configuración → Proyectos.`;
+        return `Proyecto ${name} · su .heygm/settings.json cambió en ${commit} en un cambio que no fusionaste. Aplícalo en Configuración → Juegos y herramientas.`;
       case "fr":
-        return `Projet ${name} · son .heygm/settings.json a changé à ${commit} dans une modification que tu n’as pas fusionnée. Applique-la dans Réglages → Projets.`;
+        return `Projet ${name} · son .heygm/settings.json a changé à ${commit} dans une modification que tu n’as pas fusionnée. Applique-la dans Réglages → Jeux et outils.`;
       case "ja":
-        return `プロジェクト ${name} · .heygm/settings.json が、あなたがマージしていない変更の ${commit} で変わりました。設定 → プロジェクトで適用してください。`;
+        return `プロジェクト ${name} · .heygm/settings.json が、あなたがマージしていない変更の ${commit} で変わりました。設定 → ゲームとツールで適用してください。`;
       case "ko":
-        return `프로젝트 ${name} · .heygm/settings.json이 병합하지 않은 변경의 ${commit}에서 바뀌었습니다. 설정 → 프로젝트에서 적용하세요.`;
+        return `프로젝트 ${name} · .heygm/settings.json이 병합하지 않은 변경의 ${commit}에서 바뀌었습니다. 설정 → 게임과 도구에서 적용하세요.`;
       case "pl":
-        return `Projekt ${name} · plik .heygm/settings.json zmienił się w wersji ${commit}, w zmianie scalonej nie przez ciebie. Zastosuj go w sekcji Ustawienia → Projekty.`;
+        return `Projekt ${name} · plik .heygm/settings.json zmienił się w wersji ${commit}, w zmianie scalonej nie przez ciebie. Zastosuj go w sekcji Ustawienia → Gry i narzędzia.`;
       case "pt-BR":
-        return `Projeto ${name} · seu .heygm/settings.json mudou em ${commit} numa alteração que você não mesclou. Aplique-a em Ajustes → Projetos.`;
+        return `Projeto ${name} · seu .heygm/settings.json mudou em ${commit} numa alteração que você não mesclou. Aplique-a em Ajustes → Jogos e ferramentas.`;
       case "ru":
-        return `Проект ${name} · его .heygm/settings.json изменился на коммите ${commit} в изменении, которое вы не сливали. Примените его в разделе Настройки → Проекты.`;
+        return `Проект ${name} · его .heygm/settings.json изменился на коммите ${commit} в изменении, которое вы не сливали. Примените его в разделе Настройки → Игры и инструменты.`;
       case "vi":
-        return `Dự án ${name} · tệp .heygm/settings.json đã thay đổi tại ${commit} trong một thay đổi bạn chưa gộp. Hãy áp dụng trong Cài đặt → Dự án.`;
+        return `Dự án ${name} · tệp .heygm/settings.json đã thay đổi tại ${commit} trong một thay đổi bạn chưa gộp. Hãy áp dụng trong Cài đặt → Trò chơi và công cụ.`;
       case "zh-Hans":
-        return `项目 ${name} · 其 .heygm/settings.json 在你未合并的更改中于 ${commit} 处发生了变化。请在 设置 → 项目 中应用。`;
+        return `项目 ${name} · 其 .heygm/settings.json 在你未合并的更改中于 ${commit} 处发生了变化。请在 设置 → 游戏和工具 中应用。`;
       case "zh-Hant":
-        return `專案 ${name} · 其 .heygm/settings.json 在你未合併的變更中於 ${commit} 處發生了變化。請在 設定 → 專案 中套用。`;
+        return `專案 ${name} · 其 .heygm/settings.json 在你未合併的變更中於 ${commit} 處發生了變化。請在 設定 → 遊戲和工具 中套用。`;
       case "en-XA":
-        return `[Þŕöĵéçţ ${name} · îţš .ĥéýĝɱ/šéţţîñĝš.ĵšöñ çĥáñĝéð áţ ${commit} îñ á çĥáñĝé ýöû ðîð ñöţ ɱéŕĝé. Åþþļý îţ îñ Šéţţîñĝš → Þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĵéçţ ${name} · îţš .ĥéýĝɱ/šéţţîñĝš.ĵšöñ çĥáñĝéð áţ ${commit} îñ á çĥáñĝé ýöû ðîð ñöţ ɱéŕĝé. Åþþļý îţ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Project ‬${name}‮ · its .heygm/settings.json changed at ‬${commit}‮ in a change you did not merge. Apply it in Settings → Projects.‬`;
+        return `‮Project ‬${name}‮ · its .heygm/settings.json changed at ‬${commit}‮ in a change you did not merge. Apply it in Settings → Games and tools.‬`;
     }
-    return `Project ${name} · its .heygm/settings.json changed at ${commit} in a change you did not merge. Apply it in Settings → Projects.`;
+    return `Project ${name} · its .heygm/settings.json changed at ${commit} in a change you did not merge. Apply it in Settings → Games and tools.`;
   }
   function feedFinished() {
     switch (currentLanguage()) {
@@ -135713,6 +135857,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `helper`;
   }
+  function helperNameRandom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل المهام العشوائية`;
+      case "cs":
+        return `borec přes všechno`;
+      case "de":
+        return `Zufalls-Typ`;
+      case "es":
+        return `crack de todo un poco`;
+      case "fr":
+        return `gars à tout faire`;
+      case "ja":
+        return `なんでもくん`;
+      case "ko":
+        return `만능 장인`;
+      case "pl":
+        return `spec od wszystkiego`;
+      case "pt-BR":
+        return `cara aleatório`;
+      case "ru":
+        return `спец по всему`;
+      case "vi":
+        return `anh việc vặt`;
+      case "zh-Hans":
+        return `随机哥`;
+      case "zh-Hant":
+        return `隨機哥`;
+      case "en-XA":
+        return `[ŕáñðöɱ ĝûý ~~~~]`;
+      case "ar-XB":
+        return `‮random guy‬`;
+    }
+    return `random guy`;
+  }
   function helperNameRelease() {
     switch (currentLanguage()) {
       case "ar":
@@ -136421,37 +136600,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsAskFirstLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `إجراءات المساعدين مضبوطة على السؤال أولًا، لذلك يطلب كل تغيير أو إرسال إذنك مرة واحدة.`;
+        return `ما يُسمح للمساعدين بفعله مضبوطة على السؤال أولًا، لذلك يطلب كل تغيير أو إرسال إذنك مرة واحدة.`;
       case "cs":
-        return `Akce pomocníků jsou nastavené na „Nejdřív se zeptat“, takže se vás aplikace na každou změnu nebo odeslání jednou zeptá.`;
+        return `Co smějí pomocníci dělat jsou nastavené na „Nejdřív se zeptat“, takže se vás aplikace na každou změnu nebo odeslání jednou zeptá.`;
       case "de":
-        return `Helfer-Aktionen steht auf Vorher fragen, daher fragt jede Änderung und jedes Senden dich einmal.`;
+        return `Was Helfer tun dürfen steht auf Vorher fragen, daher fragt jede Änderung und jedes Senden dich einmal.`;
       case "es":
-        return `Acciones de los ayudantes está en Preguntar antes, así que cada cambio o envío te pregunta una vez.`;
+        return `Qué pueden hacer los ayudantes está en Preguntar antes, así que cada cambio o envío te pregunta una vez.`;
       case "fr":
-        return `Actions des assistants est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.`;
+        return `Ce que les assistants peuvent faire est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.`;
       case "ja":
-        return `ヘルパーの操作が「先に確認」なので、変更や送信は毎回一度ずつ確認します。`;
+        return `ヘルパーがしてよいことが「先に確認」なので、変更や送信は毎回一度ずつ確認します。`;
       case "ko":
-        return `도우미들의 동작이 먼저 묻기로 되어 있어, 변경이나 전송마다 한 번씩 묻습니다.`;
+        return `도우미가 할 수 있는 일이 먼저 묻기로 되어 있어, 변경이나 전송마다 한 번씩 묻습니다.`;
       case "pl":
-        return `Działania pomocników są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.`;
+        return `Co mogą robić pomocnicy są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.`;
       case "pt-BR":
-        return `Ações dos ajudantes está em Perguntar antes, então cada alteração ou envio pede sua permissão uma vez.`;
+        return `O que os ajudantes podem fazer está em Perguntar antes, então cada alteração ou envio pede sua permissão uma vez.`;
       case "ru":
-        return `Действия помощников стоят на «Сначала спрашивать», поэтому каждое изменение или отправка запрашивает ваше разрешение один раз.`;
+        return `Что можно делать помощникам стоят на «Сначала спрашивать», поэтому каждое изменение или отправка запрашивает ваше разрешение один раз.`;
       case "vi":
-        return `Thao tác của các trợ thủ đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.`;
+        return `Trợ thủ được làm gì đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.`;
       case "zh-Hans":
-        return `助手操作设为先询问，因此每次更改或发送都会询问你一次。`;
+        return `助手可以做什么设为先询问，因此每次更改或发送都会询问你一次。`;
       case "zh-Hant":
-        return `助手操作設為先問過你，因此每次變更或傳送都會詢問你一次。`;
+        return `助手可以做什麼設為先問過你，因此每次變更或傳送都會詢問你一次。`;
       case "en-XA":
-        return `[Ĥéļþéŕ áçţîöñš îš Åšķ ƒîŕšţ, šö éṽéŕý çĥáñĝé öŕ šéñð ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[“Ŵĥáţ ĥéļþéŕš ɱáý ðö” îš šéţ ţö Åšķ ƒîŕšţ, šö éṽéŕý çĥáñĝé öŕ šéñð ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Helper actions is Ask first, so every change or send asks you once.‬`;
+        return `‮“What helpers may do” is set to Ask first, so every change or send asks you once.‬`;
     }
-    return `Helper actions is Ask first, so every change or send asks you once.`;
+    return `“What helpers may do” is set to Ask first, so every change or send asks you once.`;
   }
   function integrationsAskOnce() {
     switch (currentLanguage()) {
@@ -141823,37 +142002,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsGoogleSetUpFirst() {
     switch (currentLanguage()) {
       case "ar":
-        return `أعدّ عميل Google الخاص بك أولًا، من الإعدادات ← التكاملات ← Google.`;
+        return `أعدّ عميل Google الخاص بك أولًا، من الإعدادات ← الألعاب والأدوات ← Google.`;
       case "cs":
-        return `Nejdřív si nastavte vlastního klienta Google v Nastavení → Integrace → Google.`;
+        return `Nejdřív si nastavte vlastního klienta Google v Nastavení → Hry a nástroje → Google.`;
       case "de":
-        return `Richte zuerst deinen eigenen Google-Client ein, unter Einstellungen → Integrationen → Google.`;
+        return `Richte zuerst deinen eigenen Google-Client ein, unter Einstellungen → Spiele und Werkzeuge → Google.`;
       case "es":
-        return `Primero configura tu propio cliente de Google, en Ajustes → Integraciones → Google.`;
+        return `Primero configura tu propio cliente de Google, en Ajustes → Juegos y herramientas → Google.`;
       case "fr":
-        return `Configurez d’abord votre propre client Google, dans Réglages → Intégrations → Google.`;
+        return `Configurez d’abord votre propre client Google, dans Réglages → Jeux et outils → Google.`;
       case "ja":
-        return `先に自分の Google クライアントを設定してください（設定 → 連携 → Google）。`;
+        return `先に自分の Google クライアントを設定してください（設定 → ゲームとツール → Google）。`;
       case "ko":
-        return `먼저 내 Google 클라이언트를 설정하세요. 설정 → 연동 → Google에서 할 수 있습니다.`;
+        return `먼저 내 Google 클라이언트를 설정하세요. 설정 → 게임과 도구 → Google에서 할 수 있습니다.`;
       case "pl":
-        return `Najpierw skonfiguruj własnego klienta Google w sekcji Ustawienia → Integracje → Google.`;
+        return `Najpierw skonfiguruj własnego klienta Google w sekcji Ustawienia → Gry i narzędzia → Google.`;
       case "pt-BR":
-        return `Primeiro configure seu próprio cliente do Google, em Ajustes → Integrações → Google.`;
+        return `Primeiro configure seu próprio cliente do Google, em Ajustes → Jogos e ferramentas → Google.`;
       case "ru":
-        return `Сначала настройте собственный клиент Google в разделе Настройки → Интеграции → Google.`;
+        return `Сначала настройте собственный клиент Google в разделе Настройки → Игры и инструменты → Google.`;
       case "vi":
-        return `Hãy thiết lập ứng dụng khách Google của riêng bạn trước trong Cài đặt → Tích hợp → Google.`;
+        return `Hãy thiết lập ứng dụng khách Google của riêng bạn trước trong Cài đặt → Trò chơi và công cụ → Google.`;
       case "zh-Hans":
-        return `请先设置你自己的 Google 客户端：设置 → 集成 → Google。`;
+        return `请先设置你自己的 Google 客户端：设置 → 游戏和工具 → Google。`;
       case "zh-Hant":
-        return `請先設定你自己的 Google 用戶端：設定 → 整合 → Google。`;
+        return `請先設定你自己的 Google 用戶端：設定 → 遊戲和工具 → Google。`;
       case "en-XA":
-        return `[Šéţ ûþ ýöûŕ öŵñ Ĝööĝļé çļîéñţ ƒîŕšţ, îñ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ĝööĝļé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéţ ûþ ýöûŕ öŵñ Ĝööĝļé çļîéñţ ƒîŕšţ, îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš → Ĝööĝļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Set up your own Google client first, in Settings → Integrations → Google.‬`;
+        return `‮Set up your own Google client first, in Settings → Games and tools → Google.‬`;
     }
-    return `Set up your own Google client first, in Settings → Integrations → Google.`;
+    return `Set up your own Google client first, in Settings → Games and tools → Google.`;
   }
   function integrationsGoogleSetupChoose() {
     switch (currentLanguage()) {
@@ -143124,37 +143303,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsMcpEditHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `يتلقى الأمر الجديد المفاتيح المحفوظة. يعيد HeyGM فحص إجراءاته ويلغي الموافقات السابقة. بعد الحفظ، أعد ربط قواعد الأحداث وحالات الانتظار المتأثرة في الإعدادات ← الأتمتة.`;
+        return `يتلقى الأمر الجديد المفاتيح المحفوظة. يعيد HeyGM فحص إجراءاته ويلغي الموافقات السابقة. بعد الحفظ، أعد ربط قواعد الأحداث وحالات الانتظار المتأثرة في الإعدادات ← GM والمساعدون.`;
       case "cs":
-        return `Nový příkaz dostane uložené klíče. Aplikace HeyGM znovu zkontroluje jeho akce a zruší dřívější schválení. Po uložení znovu propojte dotčená pravidla událostí a zadržení v Nastavení → Automatizace.`;
+        return `Nový příkaz dostane uložené klíče. Aplikace HeyGM znovu zkontroluje jeho akce a zruší dřívější schválení. Po uložení znovu propojte dotčená pravidla událostí a zadržení v Nastavení → GM a pomocníci.`;
       case "de":
-        return `Der neue Befehl erhält die gespeicherten Schlüssel. HeyGM prüft seine Aktionen erneut und widerruft frühere Freigaben. Verbinde betroffene Ereignisregeln und Haltebedingungen nach dem Speichern unter Einstellungen → Automatisierung erneut.`;
+        return `Der neue Befehl erhält die gespeicherten Schlüssel. HeyGM prüft seine Aktionen erneut und widerruft frühere Freigaben. Verbinde betroffene Ereignisregeln und Haltebedingungen nach dem Speichern unter Einstellungen → GM und Helfer erneut.`;
       case "es":
-        return `El nuevo comando recibe las claves guardadas. HeyGM vuelve a comprobar sus acciones y borra las aprobaciones anteriores. Después de guardar, vuelve a conectar las reglas de eventos y las esperas afectadas en Configuración → Automatización.`;
+        return `El nuevo comando recibe las claves guardadas. HeyGM vuelve a comprobar sus acciones y borra las aprobaciones anteriores. Después de guardar, vuelve a conectar las reglas de eventos y las esperas afectadas en Configuración → GM y ayudantes.`;
       case "fr":
-        return `La nouvelle commande reçoit les clés enregistrées. HeyGM vérifie de nouveau ses actions et retire les autorisations précédentes. Après l’enregistrement, reconnectez les règles d’événement et les attentes concernées dans Réglages → Automatisation.`;
+        return `La nouvelle commande reçoit les clés enregistrées. HeyGM vérifie de nouveau ses actions et retire les autorisations précédentes. Après l’enregistrement, reconnectez les règles d’événement et les attentes concernées dans Réglages → GM et assistants.`;
       case "ja":
-        return `新しいコマンドに保存済みのキーが渡されます。HeyGM はアクションを再確認し、以前の承認を取り消します。 保存したら、設定 → オートメーションで対象のイベントルールと保留を再接続してください。`;
+        return `新しいコマンドに保存済みのキーが渡されます。HeyGM はアクションを再確認し、以前の承認を取り消します。 保存したら、設定 → GM とヘルパーで対象のイベントルールと保留を再接続してください。`;
       case "ko":
-        return `새 명령에 저장된 키가 전달됩니다. HeyGM가 작업을 다시 확인하고 이전 승인을 지웁니다. 저장한 뒤 설정 → 자동화에서 영향을 받는 이벤트 규칙과 대기를 다시 연결하세요.`;
+        return `새 명령에 저장된 키가 전달됩니다. HeyGM가 작업을 다시 확인하고 이전 승인을 지웁니다. 저장한 뒤 설정 → GM과 도우미에서 영향을 받는 이벤트 규칙과 대기를 다시 연결하세요.`;
       case "pl":
-        return `Nowe polecenie otrzymuje zapisane klucze. HeyGM ponownie sprawdza jego działania i usuwa wcześniejsze zezwolenia. Po zapisaniu połącz ponownie reguły zdarzeń i blokady, których to dotyczy, w sekcji Ustawienia → Automatyzacja.`;
+        return `Nowe polecenie otrzymuje zapisane klucze. HeyGM ponownie sprawdza jego działania i usuwa wcześniejsze zezwolenia. Po zapisaniu połącz ponownie reguły zdarzeń i blokady, których to dotyczy, w sekcji Ustawienia → GM i pomocnicy.`;
       case "pt-BR":
-        return `O novo comando recebe as chaves salvas. O HeyGM verifica as ações de novo e remove as aprovações anteriores. Depois de salvar, reconecte as regras de evento e as esperas afetadas em Configurações → Automação.`;
+        return `O novo comando recebe as chaves salvas. O HeyGM verifica as ações de novo e remove as aprovações anteriores. Depois de salvar, reconecte as regras de evento e as esperas afetadas em Configurações → GM e ajudantes.`;
       case "ru":
-        return `Новая команда получит сохранённые ключи. HeyGM заново проверит её действия и сбросит прежние одобрения. После сохранения снова подключите затронутые правила событий и задержки в разделе Настройки → Автоматизация.`;
+        return `Новая команда получит сохранённые ключи. HeyGM заново проверит её действия и сбросит прежние одобрения. После сохранения снова подключите затронутые правила событий и задержки в разделе Настройки → GM и помощники.`;
       case "vi":
-        return `Lệnh mới sẽ nhận các khóa đã lưu. HeyGM sẽ kiểm tra lại các hành động của kết nối và xóa các phê duyệt trước đó. Hãy kết nối lại các quy tắc sự kiện và mục tạm giữ bị ảnh hưởng trong Cài đặt → Tự động hóa sau khi lưu.`;
+        return `Lệnh mới sẽ nhận các khóa đã lưu. HeyGM sẽ kiểm tra lại các hành động của kết nối và xóa các phê duyệt trước đó. Hãy kết nối lại các quy tắc sự kiện và mục tạm giữ bị ảnh hưởng trong Cài đặt → GM và trợ thủ sau khi lưu.`;
       case "zh-Hans":
-        return `新命令会收到已保存的密钥。HeyGM 会重新检查操作并清除之前的批准。 保存后，请在设置 → 自动化中重新连接受影响的事件规则和等待条件。`;
+        return `新命令会收到已保存的密钥。HeyGM 会重新检查操作并清除之前的批准。 保存后，请在设置 → GM 和助手中重新连接受影响的事件规则和等待条件。`;
       case "zh-Hant":
-        return `新命令會收到已儲存的金鑰。HeyGM 會重新檢查動作並清除先前的核准。 儲存後，請在設定 → 自動化中重新連接受影響的事件規則和等待條件。`;
+        return `新命令會收到已儲存的金鑰。HeyGM 會重新檢查動作並清除先前的核准。 儲存後，請在設定 → GM 和助手中重新連接受影響的事件規則和等待條件。`;
       case "en-XA":
-        return `[Ţĥé ñéŵ çöɱɱáñð ŕéçéîṽéš ţĥé šáṽéð ķéýš. ĤéýĜṀ çĥéçķš îţš áçţîöñš áĝáîñ áñð çļéáŕš þŕîöŕ áþþŕöṽáļš. Ŕéçöññéçţ áƒƒéçţéð éṽéñţ ŕûļéš áñð ĥöļðš îñ Šéţţîñĝš → Åûţöɱáţîöñ áƒţéŕ šáṽîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ñéŵ çöɱɱáñð ŕéçéîṽéš ţĥé šáṽéð ķéýš. ĤéýĜṀ çĥéçķš îţš áçţîöñš áĝáîñ áñð çļéáŕš þŕîöŕ áþþŕöṽáļš. Ŕéçöññéçţ áƒƒéçţéð éṽéñţ ŕûļéš áñð ĥöļðš îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš áƒţéŕ šáṽîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The new command receives the saved keys. HeyGM checks its actions again and clears prior approvals. Reconnect affected event rules and holds in Settings → Automation after saving.‬`;
+        return `‮The new command receives the saved keys. HeyGM checks its actions again and clears prior approvals. Reconnect affected event rules and holds in Settings → GM and helpers after saving.‬`;
     }
-    return `The new command receives the saved keys. HeyGM checks its actions again and clears prior approvals. Reconnect affected event rules and holds in Settings → Automation after saving.`;
+    return `The new command receives the saved keys. HeyGM checks its actions again and clears prior approvals. Reconnect affected event rules and holds in Settings → GM and helpers after saving.`;
   }
   function integrationsMcpEditRefreshPending() {
     switch (currentLanguage()) {
@@ -143617,37 +143796,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsMcpKeyLocked() {
     switch (currentLanguage()) {
       case "ar":
-        return `الأسرار مقفلة. افتح قفلها من الإعدادات ← الأسرار.`;
+        return `الأسرار مقفلة. افتح قفلها من الإعدادات ← الخصوصية والبيانات.`;
       case "cs":
-        return `Tajné údaje jsou zamčené. Odemkněte je v Nastavení → Tajné údaje.`;
+        return `Tajné údaje jsou zamčené. Odemkněte je v Nastavení → Soukromí a data.`;
       case "de":
-        return `Geheimnisse ist gesperrt. Entsperre es unter Einstellungen → Geheimnisse.`;
+        return `Geheimnisse ist gesperrt. Entsperre es unter Einstellungen → Datenschutz und Daten.`;
       case "es":
-        return `Secretos está bloqueado. Desbloquéalo en Configuración → Secretos.`;
+        return `Secretos está bloqueado. Desbloquéalo en Configuración → Privacidad y datos.`;
       case "fr":
-        return `Secrets est verrouillé. Déverrouillez-le dans Réglages → Secrets.`;
+        return `Secrets est verrouillé. Déverrouillez-le dans Réglages → Confidentialité et données.`;
       case "ja":
-        return `シークレットがロックされています。設定 → シークレットでロックを解除してください。`;
+        return `シークレットがロックされています。設定 → プライバシーとデータでロックを解除してください。`;
       case "ko":
-        return `비밀 정보가 잠겨 있어요. 설정 → 비밀 정보에서 잠금을 해제하세요.`;
+        return `비밀 정보가 잠겨 있어요. 설정 → 개인정보와 데이터에서 잠금을 해제하세요.`;
       case "pl":
-        return `Sekrety są zablokowane. Odblokuj je w Ustawienia → Sekrety.`;
+        return `Sekrety są zablokowane. Odblokuj je w Ustawienia → Prywatność i dane.`;
       case "pt-BR":
-        return `Segredos está bloqueado. Desbloqueie em Ajustes → Segredos.`;
+        return `Segredos está bloqueado. Desbloqueie em Ajustes → Privacidade e dados.`;
       case "ru":
-        return `Секреты заблокированы. Разблокируйте их в Настройки → Секреты.`;
+        return `Секреты заблокированы. Разблокируйте их в Настройки → Приватность и данные.`;
       case "vi":
-        return `Bí mật đang bị khóa. Hãy mở khóa trong Cài đặt → Bí mật.`;
+        return `Bí mật đang bị khóa. Hãy mở khóa trong Cài đặt → Quyền riêng tư và dữ liệu.`;
       case "zh-Hans":
-        return `机密已锁定。请在设置 → 机密中解锁。`;
+        return `机密已锁定。请在设置 → 隐私和数据中解锁。`;
       case "zh-Hant":
-        return `機密已鎖定。請在設定 → 機密中解鎖。`;
+        return `機密已鎖定。請在設定 → 隱私和資料中解鎖。`;
       case "en-XA":
-        return `[Šéçŕéţš îš ļöçķéð. Ûñļöçķ îţ îñ Šéţţîñĝš → Šéçŕéţš. ~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš îš ļöçķéð. Ûñļöçķ îţ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets is locked. Unlock it in Settings → Secrets.‬`;
+        return `‮Secrets is locked. Unlock it in Settings → Privacy and data.‬`;
     }
-    return `Secrets is locked. Unlock it in Settings → Secrets.`;
+    return `Secrets is locked. Unlock it in Settings → Privacy and data.`;
   }
   function integrationsMcpKeyNoSecrets(input2) {
     const name = input2.name;
@@ -143867,37 +144046,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsMcpKeyUnreadable() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّرت قراءة الأسرار الآن. حاول مرة أخرى، وإذا تكرر ذلك فافتح الإعدادات ← الأسرار.`;
+        return `تعذّرت قراءة الأسرار الآن. حاول مرة أخرى، وإذا تكرر ذلك فافتح الإعدادات ← الخصوصية والبيانات.`;
       case "cs":
-        return `Tajné údaje teď nešlo přečíst. Zkuste to znovu, a pokud se to opakuje, otevřete Nastavení → Tajné údaje.`;
+        return `Tajné údaje teď nešlo přečíst. Zkuste to znovu, a pokud se to opakuje, otevřete Nastavení → Soukromí a data.`;
       case "de":
-        return `Geheimnisse konnte gerade nicht gelesen werden. Versuche es erneut, und wenn das weiter passiert, öffne Einstellungen → Geheimnisse.`;
+        return `Geheimnisse konnte gerade nicht gelesen werden. Versuche es erneut, und wenn das weiter passiert, öffne Einstellungen → Datenschutz und Daten.`;
       case "es":
-        return `No se pudo leer Secretos ahora. Vuelve a intentarlo y, si sigue pasando, abre Configuración → Secretos.`;
+        return `No se pudo leer Secretos ahora. Vuelve a intentarlo y, si sigue pasando, abre Configuración → Privacidad y datos.`;
       case "fr":
-        return `Secrets n’a pas pu être lu pour l’instant. Réessayez et, si cela continue, ouvrez Réglages → Secrets.`;
+        return `Secrets n’a pas pu être lu pour l’instant. Réessayez et, si cela continue, ouvrez Réglages → Confidentialité et données.`;
       case "ja":
-        return `今はシークレットを読み取れませんでした。もう一度お試しください。繰り返し起きる場合は、設定 → シークレットを開いてください。`;
+        return `今はシークレットを読み取れませんでした。もう一度お試しください。繰り返し起きる場合は、設定 → プライバシーとデータを開いてください。`;
       case "ko":
-        return `지금은 비밀 정보를 읽지 못했어요. 다시 시도하고, 계속 이러면 설정 → 비밀 정보를 여세요.`;
+        return `지금은 비밀 정보를 읽지 못했어요. 다시 시도하고, 계속 이러면 설정 → 개인정보와 데이터를 여세요.`;
       case "pl":
-        return `Nie udało się teraz odczytać Sekretów. Spróbuj ponownie, a jeśli to się powtarza, otwórz Ustawienia → Sekrety.`;
+        return `Nie udało się teraz odczytać Sekretów. Spróbuj ponownie, a jeśli to się powtarza, otwórz Ustawienia → Prywatność i dane.`;
       case "pt-BR":
-        return `Não foi possível ler Segredos agora. Tente de novo e, se continuar acontecendo, abra Ajustes → Segredos.`;
+        return `Não foi possível ler Segredos agora. Tente de novo e, se continuar acontecendo, abra Ajustes → Privacidade e dados.`;
       case "ru":
-        return `Сейчас не удалось прочитать Секреты. Попробуйте снова, а если это повторяется, откройте Настройки → Секреты.`;
+        return `Сейчас не удалось прочитать Секреты. Попробуйте снова, а если это повторяется, откройте Настройки → Приватность и данные.`;
       case "vi":
-        return `Hiện không đọc được Bí mật. Hãy thử lại, và nếu vẫn xảy ra, mở Cài đặt → Bí mật.`;
+        return `Hiện không đọc được Bí mật. Hãy thử lại, và nếu vẫn xảy ra, mở Cài đặt → Quyền riêng tư và dữ liệu.`;
       case "zh-Hans":
-        return `暂时无法读取机密。请重试；如果一直这样，请打开设置 → 机密。`;
+        return `暂时无法读取机密。请重试；如果一直这样，请打开设置 → 隐私和数据。`;
       case "zh-Hant":
-        return `暫時無法讀取機密。請再試一次；如果一直發生，請開啟設定 → 機密。`;
+        return `暫時無法讀取機密。請再試一次；如果一直發生，請開啟設定 → 隱私和資料。`;
       case "en-XA":
-        return `[Šéçŕéţš çöûļð ñöţ ƀé ŕéáð ĵûšţ ñöŵ. Ţŕý áĝáîñ, áñð îƒ ţĥîš ķééþš ĥáþþéñîñĝ, öþéñ Šéţţîñĝš → Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš çöûļð ñöţ ƀé ŕéáð ĵûšţ ñöŵ. Ţŕý áĝáîñ, áñð îƒ ţĥîš ķééþš ĥáþþéñîñĝ, öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets could not be read just now. Try again, and if this keeps happening, open Settings → Secrets.‬`;
+        return `‮Secrets could not be read just now. Try again, and if this keeps happening, open Settings → Privacy and data.‬`;
     }
-    return `Secrets could not be read just now. Try again, and if this keeps happening, open Settings → Secrets.`;
+    return `Secrets could not be read just now. Try again, and if this keeps happening, open Settings → Privacy and data.`;
   }
   function integrationsMcpKeysUnreadable() {
     switch (currentLanguage()) {
@@ -151233,41 +151412,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The task continues after this merge.`;
   }
-  function mergeDirectionAsk(input2) {
-    const id2 = input2.id;
+  function mergeDirectionAsk() {
     switch (currentLanguage()) {
       case "ar":
-        return `يترك توجيهك ${id2} قرار هذا الدمج لك.`;
+        return `طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.`;
       case "cs":
-        return `Vaše zásada ${id2} nechává toto sloučení na vás.`;
+        return `O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.`;
       case "de":
-        return `Deine Anweisung ${id2} überlässt dir diese Zusammenführung.`;
+        return `Du wolltest über solche Änderungen selbst entscheiden, deshalb wartet es auf dein Ja.`;
       case "es":
-        return `Tu directriz ${id2} te reserva esta fusión.`;
+        return `Pediste decidir tú sobre cambios como este, así que espera tu sí.`;
       case "fr":
-        return `Votre directive ${id2} vous réserve cette fusion.`;
+        return `Vous avez demandé à décider vous-même de ce genre de changement, il attend donc votre accord.`;
       case "ja":
-        return `指示 ${id2} により、このマージはあなたが判断します。`;
+        return `このような変更は自分で決めるとのことなので、あなたの承認を待っています。`;
       case "ko":
-        return `지침 ${id2}에 따라 이번 병합은 직접 결정합니다.`;
+        return `이런 변경은 직접 결정하겠다고 하셔서 승인을 기다리고 있어요.`;
       case "pl":
-        return `Twoja wytyczna ${id2} zostawia decyzję o tym scaleniu tobie.`;
+        return `O takich zmianach chcesz decydować samodzielnie, więc czeka to na twoją zgodę.`;
       case "pt-BR":
-        return `Sua diretriz ${id2} deixa esta mesclagem a seu critério.`;
+        return `Você pediu para decidir sobre mudanças como esta, então ela espera o seu sim.`;
       case "ru":
-        return `Согласно вашему указанию ${id2}, решение об этом слиянии принимаете вы.`;
+        return `Вы просили решать о таких изменениях самостоятельно, поэтому ждём вашего согласия.`;
       case "vi":
-        return `Theo chỉ dẫn ${id2}, bạn quyết định lần hợp nhất này.`;
+        return `Bạn đã yêu cầu tự quyết định những thay đổi như thế này, nên nó đang chờ bạn đồng ý.`;
       case "zh-Hans":
-        return `根据你的指示 ${id2}，此次合并由你决定。`;
+        return `你说过这类更改由你自己决定，所以正在等你同意。`;
       case "zh-Hant":
-        return `根據你的指示 ${id2}，這次合併由你決定。`;
+        return `你說過這類變更由你自己決定，所以正在等你同意。`;
       case "en-XA":
-        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ļéáṽéš ţĥîš ɱéŕĝé ţö ýöû. ~~~~~~~~~~~~~~]`;
+        return `[Ýöû ášķéð ţö ðéçîðé áƀöûţ çĥáñĝéš ļîķé ţĥîš ýöûŕšéļƒ, šö îţ ŵáîţš ƒöŕ ýöûŕ ýéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your direction ‬${id2}‮ leaves this merge to you.‬`;
+        return `‮You asked to decide about changes like this yourself, so it waits for your yes.‬`;
     }
-    return `Your direction ${id2} leaves this merge to you.`;
+    return `You asked to decide about changes like this yourself, so it waits for your yes.`;
   }
   function mergeDirectionAtVersion(input2) {
     const answer = input2.answer;
@@ -152837,72 +153015,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const who = input2.who;
     switch (currentLanguage()) {
       case "ar":
-        return `طلب ${who} تغييرات على طلب السحب. ينتظر مساعدوك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.`;
+        return `طلب ${who} تغييرات على طلب السحب. ينتظر مساعدوك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، GM والمساعدون.`;
       case "cs":
-        return `${who} požaduje změny v pull requestu. Vaši pomocníci čekají na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části Postupy.`;
+        return `${who} požaduje změny v pull requestu. Vaši pomocníci čekají na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části GM a pomocníci.`;
       case "de":
-        return `${who} hat Änderungen am Pull Request angefordert. Deine Helfer warten auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, Leitfäden ein.`;
+        return `${who} hat Änderungen am Pull Request angefordert. Deine Helfer warten auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, GM und Helfer ein.`;
       case "es":
-        return `${who} pidió cambios en la solicitud de incorporación de cambios. Tus ayudantes esperan tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.`;
+        return `${who} pidió cambios en la solicitud de incorporación de cambios. Tus ayudantes esperan tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, GM y ayudantes.`;
       case "fr":
-        return `${who} a demandé des modifications sur la demande de tirage. Vos assistants attendent votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.`;
+        return `${who} a demandé des modifications sur la demande de tirage. Vos assistants attendent votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, GM et assistants.`;
       case "ja":
-        return `${who} がプルリクエストに変更を求めました。ヘルパーはあなたの指示を待ちます。レビューのコメントにヘルパーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。`;
+        return `${who} がプルリクエストに変更を求めました。ヘルパーはあなたの指示を待ちます。レビューのコメントにヘルパーが自分で対応するようにするには、設定のGM とヘルパーで「プルリクエストのコメント」をオンにしてください。`;
       case "ko":
-        return `${who}님이 끌어오기 요청에 변경을 요청했어요. 도우미는 지시를 기다려요. 검토 댓글에 도우미가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.`;
+        return `${who}님이 끌어오기 요청에 변경을 요청했어요. 도우미는 지시를 기다려요. 검토 댓글에 도우미가 직접 대응하게 하려면 설정의 GM과 도우미에서 '끌어오기 요청 댓글'을 켜세요.`;
       case "pl":
-        return `${who} prosi o zmiany w pull requeście. Twoi pomocnicy czekają na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.`;
+        return `${who} prosi o zmiany w pull requeście. Twoi pomocnicy czekają na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → GM i pomocnicy.`;
       case "pt-BR":
-        return `${who} pediu mudanças na solicitação de pull. Seus ajudantes esperam sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.`;
+        return `${who} pediu mudanças na solicitação de pull. Seus ajudantes esperam sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, GM e ajudantes.`;
       case "ru":
-        return `${who} попросил внести изменения в пул-реквест. Ваши помощники ждут вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.`;
+        return `${who} попросил внести изменения в пул-реквест. Ваши помощники ждут вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → GM и помощники.`;
       case "vi":
-        return `${who} đã yêu cầu chỉnh sửa trên pull request. Các trợ thủ của bạn đang chờ lệnh của bạn. Để các trợ thủ tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.`;
+        return `${who} đã yêu cầu chỉnh sửa trên pull request. Các trợ thủ của bạn đang chờ lệnh của bạn. Để các trợ thủ tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, GM và trợ thủ.`;
       case "zh-Hans":
-        return `${who} 要求对拉取请求进行修改。你的助手会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。`;
+        return `${who} 要求对拉取请求进行修改。你的助手会等你的指示。要让它自行回应审查评论，请在设置的GM 和助手中打开“拉取请求评论”。`;
       case "zh-Hant":
-        return `${who} 要求修改這個 pull request。你的助手會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。`;
+        return `${who} 要求修改這個 pull request。你的助手會等你的指示。若要讓它自行回應審查留言，請在設定的GM 和助手中開啟「pull request 留言」。`;
       case "en-XA":
-        return `[${who} ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ ĥéļþéŕš ŵáîţ ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ ţĥéɱ áñšŵéŕ ŕéṽîéŵ çöɱɱéñţš öñ ţĥéîŕ öŵñ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${who} ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ ĥéļþéŕš ŵáîţ ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ ţĥéɱ áñšŵéŕ ŕéṽîéŵ çöɱɱéñţš öñ ţĥéîŕ öŵñ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${who}‮ asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings, Runbooks.‬`;
+        return `${who}‮ asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings → GM and helpers.‬`;
     }
-    return `${who} asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings, Runbooks.`;
+    return `${who} asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings → GM and helpers.`;
   }
   function mergeReviewChangesRunbookUnnamed() {
     switch (currentLanguage()) {
       case "ar":
-        return `طلب أحد المراجعين تغييرات على طلب السحب. ينتظر مساعدوك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.`;
+        return `طلب أحد المراجعين تغييرات على طلب السحب. ينتظر مساعدوك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، GM والمساعدون.`;
       case "cs":
-        return `Posuzovatel požaduje změny v pull requestu. Vaši pomocníci čekají na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části Postupy.`;
+        return `Posuzovatel požaduje změny v pull requestu. Vaši pomocníci čekají na vaše slovo. Pokud má na komentáře z posouzení odpovídat sama, zapněte „Komentáře k pull requestům“ v Nastavení v části GM a pomocníci.`;
       case "de":
-        return `Jemand hat im Review Änderungen am Pull Request angefordert. Deine Helfer warten auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, Leitfäden ein.`;
+        return `Jemand hat im Review Änderungen am Pull Request angefordert. Deine Helfer warten auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, GM und Helfer ein.`;
       case "es":
-        return `Un revisor pidió cambios en la solicitud de incorporación de cambios. Tus ayudantes esperan tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.`;
+        return `Un revisor pidió cambios en la solicitud de incorporación de cambios. Tus ayudantes esperan tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, GM y ayudantes.`;
       case "fr":
-        return `Un relecteur a demandé des modifications sur la demande de tirage. Vos assistants attendent votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.`;
+        return `Un relecteur a demandé des modifications sur la demande de tirage. Vos assistants attendent votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, GM et assistants.`;
       case "ja":
-        return `レビュアーがプルリクエストに変更を求めました。ヘルパーはあなたの指示を待ちます。レビューのコメントにヘルパーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。`;
+        return `レビュアーがプルリクエストに変更を求めました。ヘルパーはあなたの指示を待ちます。レビューのコメントにヘルパーが自分で対応するようにするには、設定のGM とヘルパーで「プルリクエストのコメント」をオンにしてください。`;
       case "ko":
-        return `검토자가 끌어오기 요청에 변경을 요청했어요. 도우미는 지시를 기다려요. 검토 댓글에 도우미가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.`;
+        return `검토자가 끌어오기 요청에 변경을 요청했어요. 도우미는 지시를 기다려요. 검토 댓글에 도우미가 직접 대응하게 하려면 설정의 GM과 도우미에서 '끌어오기 요청 댓글'을 켜세요.`;
       case "pl":
-        return `Recenzent prosi o zmiany w pull requeście. Twoi pomocnicy czekają na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.`;
+        return `Recenzent prosi o zmiany w pull requeście. Twoi pomocnicy czekają na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → GM i pomocnicy.`;
       case "pt-BR":
-        return `Um revisor pediu mudanças na solicitação de pull. Seus ajudantes esperam sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.`;
+        return `Um revisor pediu mudanças na solicitação de pull. Seus ajudantes esperam sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, GM e ajudantes.`;
       case "ru":
-        return `Ревьюер попросил внести изменения в пул-реквест. Ваши помощники ждут вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.`;
+        return `Ревьюер попросил внести изменения в пул-реквест. Ваши помощники ждут вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → GM и помощники.`;
       case "vi":
-        return `Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Các trợ thủ của bạn đang chờ lệnh của bạn. Để các trợ thủ tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.`;
+        return `Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Các trợ thủ của bạn đang chờ lệnh của bạn. Để các trợ thủ tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, GM và trợ thủ.`;
       case "zh-Hans":
-        return `一位审查者要求对拉取请求进行修改。你的助手会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。`;
+        return `一位审查者要求对拉取请求进行修改。你的助手会等你的指示。要让它自行回应审查评论，请在设置的GM 和助手中打开“拉取请求评论”。`;
       case "zh-Hant":
-        return `一位審查者要求修改這個 pull request。你的助手會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。`;
+        return `一位審查者要求修改這個 pull request。你的助手會等你的指示。若要讓它自行回應審查留言，請在設定的GM 和助手中開啟「pull request 留言」。`;
       case "en-XA":
-        return `[Å ŕéṽîéŵéŕ ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ ĥéļþéŕš ŵáîţ ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ ţĥéɱ áñšŵéŕ ŕéṽîéŵ çöɱɱéñţš öñ ţĥéîŕ öŵñ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ŕéṽîéŵéŕ ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ ĥéļþéŕš ŵáîţ ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ ţĥéɱ áñšŵéŕ ŕéṽîéŵ çöɱɱéñţš öñ ţĥéîŕ öŵñ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A reviewer asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings, Runbooks.‬`;
+        return `‮A reviewer asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings → GM and helpers.‬`;
     }
-    return `A reviewer asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings, Runbooks.`;
+    return `A reviewer asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings → GM and helpers.`;
   }
   function mergeRuleCodeQuality() {
     switch (currentLanguage()) {
@@ -157123,37 +157301,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeAmbientMusic() {
     switch (currentLanguage()) {
       case "ar":
-        return `الموسيقى المحيطة`;
+        return `الموسيقى`;
       case "cs":
-        return `Ambientní hudba`;
+        return `Hudba`;
       case "de":
-        return `Hintergrundmusik`;
+        return `Musik`;
       case "es":
-        return `Música ambiental`;
+        return `Música`;
       case "fr":
-        return `Musique d’ambiance`;
+        return `Musique`;
       case "ja":
-        return `環境音楽`;
+        return `音楽`;
       case "ko":
-        return `배경 음악`;
+        return `음악`;
       case "pl":
-        return `Muzyka w tle`;
+        return `Muzyka`;
       case "pt-BR":
-        return `Música ambiente`;
+        return `Música`;
       case "ru":
-        return `Фоновая музыка`;
+        return `Музыка`;
       case "vi":
-        return `Nhạc nền`;
+        return `Nhạc`;
       case "zh-Hans":
-        return `环境音乐`;
+        return `音乐`;
       case "zh-Hant":
-        return `環境音樂`;
+        return `音樂`;
       case "en-XA":
-        return `[Åɱƀîéñţ ɱûšîç ~~~~~]`;
+        return `[Ṁûšîç ~~]`;
       case "ar-XB":
-        return `‮Ambient music‬`;
+        return `‮Music‬`;
     }
-    return `Ambient music`;
+    return `Music`;
   }
   function panelChangeAmbientOwnStyle() {
     switch (currentLanguage()) {
@@ -157963,37 +158141,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeDictation() {
     switch (currentLanguage()) {
       case "ar":
-        return `الإملاء`;
+        return `تكلّم بدلًا من الكتابة`;
       case "cs":
-        return `Diktování`;
+        return `Mluvit místo psaní`;
       case "de":
-        return `Diktat`;
+        return `Sprechen statt tippen`;
       case "es":
-        return `Dictado`;
+        return `Hablar en vez de escribir`;
       case "fr":
-        return `Dictée`;
+        return `Parler au lieu de taper`;
       case "ja":
-        return `音声入力`;
+        return `打つ代わりに話す`;
       case "ko":
-        return `받아쓰기`;
+        return `입력 대신 말하기`;
       case "pl":
-        return `Dyktowanie`;
+        return `Mów zamiast pisać`;
       case "pt-BR":
-        return `Ditado`;
+        return `Falar em vez de digitar`;
       case "ru":
-        return `Диктовка`;
+        return `Говорить вместо набора`;
       case "vi":
-        return `Nhập giọng nói`;
+        return `Nói thay vì gõ`;
       case "zh-Hans":
-        return `听写`;
+        return `用说的代替打字`;
       case "zh-Hant":
-        return `聽寫`;
+        return `用說的代替打字`;
       case "en-XA":
-        return `[Ðîçţáţîöñ ~~~]`;
+        return `[Ţáļķ îñšţéáð öƒ ţýþé ~~~~~~~]`;
       case "ar-XB":
-        return `‮Dictation‬`;
+        return `‮Talk instead of type‬`;
     }
-    return `Dictation`;
+    return `Talk instead of type`;
   }
   function panelChangeFirstmateAccount() {
     switch (currentLanguage()) {
@@ -159261,72 +159439,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeSideBySideViews() {
     switch (currentLanguage()) {
       case "ar":
-        return `عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة`;
+        return `عرض الأقسام جنبًا إلى جنب`;
       case "cs":
-        return `Zobrazení vedle sebe v širokých oknech`;
+        return `Zobrazovat pohledy vedle sebe`;
       case "de":
-        return `Ansichten in breiten Fenstern nebeneinander zeigen`;
+        return `Ansichten nebeneinander zeigen`;
       case "es":
-        return `Mostrar las vistas lado a lado en ventanas anchas`;
+        return `Mostrar las vistas lado a lado`;
       case "fr":
-        return `Afficher les vues côte à côte dans les fenêtres larges`;
+        return `Afficher les vues côte à côte`;
       case "ja":
-        return `広いウィンドウでビューを並べて表示`;
+        return `表示を横に並べる`;
       case "ko":
-        return `넓은 창에서 보기를 나란히 표시`;
+        return `보기를 나란히 표시`;
       case "pl":
-        return `Pokazuj widoki obok siebie w szerokich oknach`;
+        return `Pokazuj widoki obok siebie`;
       case "pt-BR":
-        return `Mostrar as visualizações lado a lado em janelas largas`;
+        return `Mostrar as visões lado a lado`;
       case "ru":
-        return `Показывать виды рядом в широких окнах`;
+        return `Показывать виды рядом`;
       case "vi":
-        return `Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng`;
+        return `Hiện các phần cạnh nhau`;
       case "zh-Hans":
-        return `在宽窗口中并排显示视图`;
+        return `并排显示视图`;
       case "zh-Hant":
-        return `在寬視窗中並排顯示檢視`;
+        return `並排顯示檢視`;
       case "en-XA":
-        return `[Šĥöŵ ṽîéŵš šîðé ƀý šîðé öñ ŵîðé ŵîñðöŵš ~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ ṽîéŵš šîðé ƀý šîðé ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show views side by side on wide windows‬`;
+        return `‮Show views side by side‬`;
     }
-    return `Show views side by side on wide windows`;
+    return `Show views side by side`;
   }
   function panelChangeStartAtLogin() {
     switch (currentLanguage()) {
       case "ar":
-        return `التشغيل عند تسجيل الدخول`;
+        return `البدء مع حاسوبي`;
       case "cs":
-        return `Spouštět po přihlášení`;
+        return `Spouštět s počítačem`;
       case "de":
-        return `Beim Anmelden starten`;
+        return `Mit meinem Computer starten`;
       case "es":
-        return `Abrir al iniciar sesión`;
+        return `Iniciar con mi computadora`;
       case "fr":
-        return `Ouvrir à la connexion`;
+        return `Démarrer avec mon ordinateur`;
       case "ja":
-        return `ログイン時に起動`;
+        return `コンピューターと一緒に起動`;
       case "ko":
-        return `로그인 시 시작`;
+        return `컴퓨터와 함께 시작`;
       case "pl":
-        return `Uruchamiaj przy logowaniu`;
+        return `Uruchamiaj z komputerem`;
       case "pt-BR":
-        return `Abrir ao iniciar a sessão`;
+        return `Iniciar com meu computador`;
       case "ru":
-        return `Запускать при входе в систему`;
+        return `Запускать вместе с компьютером`;
       case "vi":
-        return `Khởi chạy khi đăng nhập`;
+        return `Khởi động cùng máy tính`;
       case "zh-Hans":
-        return `登录时启动`;
+        return `随电脑启动`;
       case "zh-Hant":
-        return `登入時啟動`;
+        return `隨電腦啟動`;
       case "en-XA":
-        return `[Šţáŕţ áţ ļöĝîñ ~~~~~]`;
+        return `[Šţáŕţ ŵîţĥ ɱý çöɱþûţéŕ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start at login‬`;
+        return `‮Start with my computer‬`;
     }
-    return `Start at login`;
+    return `Start with my computer`;
   }
   function panelChangeSummaryPoint() {
     switch (currentLanguage()) {
@@ -165620,73 +165798,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function placeUseOnNoneHere() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد حساب على هذا الكمبيوتر مسموح له بتشغيل عمل هذا المشروع. أضف المشروع إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.`;
+        return `لا يوجد حساب على هذا الكمبيوتر مسموح له بتشغيل عمل هذا المشروع. أضف المشروع إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Žádný účet na tomto počítači nesmí spouštět práci tohoto projektu. Přidejte projekt do volby „Použít pro“ u některého účtu v Nastavení → Inteligence.`;
+        return `Žádný účet na tomto počítači nesmí spouštět práci tohoto projektu. Přidejte projekt do volby „Použít pro“ u některého účtu v Nastavení → AI a útrata.`;
       case "de":
-        return `Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.`;
+        return `Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → KI und Kosten zu „Verwenden für“ eines Kontos hinzu.`;
       case "es":
-        return `Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.`;
+        return `Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → IA y gastos.`;
       case "fr":
-        return `Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.`;
+        return `Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → IA et dépenses.`;
       case "ja":
-        return `このコンピュータには、このプロジェクトの作業を実行できるアカウントがありません。設定 → インテリジェンス で、どれかのアカウントの使用先にこのプロジェクトを加えてください。`;
+        return `このコンピュータには、このプロジェクトの作業を実行できるアカウントがありません。設定 → AI と費用 で、どれかのアカウントの使用先にこのプロジェクトを加えてください。`;
       case "ko":
-        return `이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.`;
+        return `이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → AI와 비용에서 계정의 사용 범위에 이 프로젝트를 추가하세요.`;
       case "pl":
-        return `Żadne konto na tym komputerze nie może wykonywać pracy tego projektu. Dodaj projekt do listy „Używaj w” wybranego konta w sekcji Ustawienia → Inteligencja.`;
+        return `Żadne konto na tym komputerze nie może wykonywać pracy tego projektu. Dodaj projekt do listy „Używaj w” wybranego konta w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.`;
+        return `Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → IA e gastos.`;
       case "ru":
-        return `Ни один аккаунт на этом компьютере не может выполнять работу этого проекта. Добавьте проект в «Использовать в» у аккаунта в разделе Настройки → Интеллект.`;
+        return `Ни один аккаунт на этом компьютере не может выполнять работу этого проекта. Добавьте проект в «Использовать в» у аккаунта в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.`;
+        return `Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。`;
+        return `这台电脑上没有账户可以运行这个项目的工作。在 设置 → AI 和花费 中把这个项目加入某个账户的“用于”。`;
       case "zh-Hant":
-        return `這台電腦上沒有帳號可以執行這個專案的工作。在 設定 → 智慧等級 中把這個專案加入某個帳號的「用於」。`;
+        return `這台電腦上沒有帳號可以執行這個專案的工作。在 設定 → AI 和花費 中把這個專案加入某個帳號的「用於」。`;
       case "en-XA":
-        return `[Ñö áççöûñţ öñ ţĥîš çöɱþûţéŕ ɱáý ŕûñ ţĥîš þŕöĵéçţ'š ŵöŕķ. Åðð ţĥé þŕöĵéçţ ţö áñ áççöûñţ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö áççöûñţ öñ ţĥîš çöɱþûţéŕ ɱáý ŕûñ ţĥîš þŕöĵéçţ'š ŵöŕķ. Åðð ţĥé þŕöĵéçţ ţö áñ áççöûñţ'š Ûšé öñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.‬`;
+        return `‮No account on this computer may run this project's work. Add the project to an account's Use on in Settings → AI and spending.‬`;
     }
-    return `No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.`;
+    return `No account on this computer may run this project's work. Add the project to an account's Use on in Settings → AI and spending.`;
   }
   function placeUseOnWait(input2) {
     const project = input2.project;
     switch (currentLanguage()) {
       case "ar":
-        return `في الانتظار: لا يوجد حساب يمكن استخدامه مسموح له بتشغيل ${project}. أضف ${project} إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.`;
+        return `في الانتظار: لا يوجد حساب يمكن استخدامه مسموح له بتشغيل ${project}. أضف ${project} إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Čeká: žádný účet, který by mohl použít, nesmí spouštět projekt ${project}. Přidejte projekt ${project} do volby „Použít pro“ u některého účtu v Nastavení → Inteligence.`;
+        return `Čeká: žádný účet, který by mohl použít, nesmí spouštět projekt ${project}. Přidejte projekt ${project} do volby „Použít pro“ u některého účtu v Nastavení → AI a útrata.`;
       case "de":
-        return `Wartet: Kein Konto, das sie nutzen könnte, darf ${project} ausführen. Füge ${project} unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.`;
+        return `Wartet: Kein Konto, das sie nutzen könnte, darf ${project} ausführen. Füge ${project} unter Einstellungen → KI und Kosten zu „Verwenden für“ eines Kontos hinzu.`;
       case "es":
-        return `Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar ${project}. Añade ${project} al «Usar en» de una cuenta en Configuración → Inteligencia.`;
+        return `Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar ${project}. Añade ${project} al «Usar en» de una cuenta en Configuración → IA y gastos.`;
       case "fr":
-        return `En attente : aucun compte utilisable ne peut faire tourner ${project}. Ajoutez ${project} au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.`;
+        return `En attente : aucun compte utilisable ne peut faire tourner ${project}. Ajoutez ${project} au réglage « Utiliser pour » d’un compte dans Réglages → IA et dépenses.`;
       case "ja":
-        return `待機中: 使えるアカウントのうち ${project} を実行できるものがありません。設定 → インテリジェンス で、どれかのアカウントの使用先に ${project} を加えてください。`;
+        return `待機中: 使えるアカウントのうち ${project} を実行できるものがありません。設定 → AI と費用 で、どれかのアカウントの使用先に ${project} を加えてください。`;
       case "ko":
-        return `대기 중: 쓸 수 있는 계정 가운데 ${project}을(를) 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 ${project}을(를) 추가하세요.`;
+        return `대기 중: 쓸 수 있는 계정 가운데 ${project}을(를) 실행할 수 있는 계정이 없습니다. 설정 → AI와 비용에서 계정의 사용 범위에 ${project}을(를) 추가하세요.`;
       case "pl":
-        return `Oczekiwanie: żadne dostępne konto nie może wykonywać pracy projektu ${project}. Dodaj projekt ${project} do listy „Używaj w” wybranego konta w sekcji Ustawienia → Inteligencja.`;
+        return `Oczekiwanie: żadne dostępne konto nie może wykonywać pracy projektu ${project}. Dodaj projekt ${project} do listy „Używaj w” wybranego konta w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `Aguardando: nenhuma conta que ela poderia usar pode rodar ${project}. Adicione ${project} ao “Usar em” de uma conta em Ajustes → Inteligência.`;
+        return `Aguardando: nenhuma conta que ela poderia usar pode rodar ${project}. Adicione ${project} ao “Usar em” de uma conta em Ajustes → IA e gastos.`;
       case "ru":
-        return `Ожидание: ни один подходящий аккаунт не может выполнять работу проекта ${project}. Добавьте проект ${project} в «Использовать в» у аккаунта в разделе Настройки → Интеллект.`;
+        return `Ожидание: ни один подходящий аккаунт не может выполнять работу проекта ${project}. Добавьте проект ${project} в «Использовать в» у аккаунта в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `Đang chờ: không có tài khoản phù hợp nào được phép chạy ${project}. Hãy thêm ${project} vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.`;
+        return `Đang chờ: không có tài khoản phù hợp nào được phép chạy ${project}. Hãy thêm ${project} vào mục Dùng cho của một tài khoản trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `等待中：可用的账户都不能运行 ${project}。在 设置 → 智能 中把 ${project} 加入某个账户的“用于”。`;
+        return `等待中：可用的账户都不能运行 ${project}。在 设置 → AI 和花费 中把 ${project} 加入某个账户的“用于”。`;
       case "zh-Hant":
-        return `等待中：可用的帳號都不能執行 ${project}。在 設定 → 智慧等級 中把 ${project} 加入某個帳號的「用於」。`;
+        return `等待中：可用的帳號都不能執行 ${project}。在 設定 → AI 和花費 中把 ${project} 加入某個帳號的「用於」。`;
       case "en-XA":
-        return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé ɱáý ŕûñ ${project}. Åðð ${project} ţö áñ áççöûñţ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé ɱáý ŕûñ ${project}. Åðð ${project} ţö áñ áççöûñţ'š Ûšé öñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting: no account it could use may run ‬${project}‮. Add ‬${project}‮ to an account's Use on in Settings → Intelligence.‬`;
+        return `‮Waiting: no account it could use may run ‬${project}‮. Add ‬${project}‮ to an account's Use on in Settings → AI and spending.‬`;
     }
-    return `Waiting: no account it could use may run ${project}. Add ${project} to an account's Use on in Settings → Intelligence.`;
+    return `Waiting: no account it could use may run ${project}. Add ${project} to an account's Use on in Settings → AI and spending.`;
   }
   function placeWaitMoveAsked(input2) {
     const from = input2.from;
@@ -173091,37 +173269,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const folder = input2.folder;
     switch (currentLanguage()) {
       case "ar":
-        return `نسخة العمل في ${copy} تابعة لمجلد مشروع لم يعد في ${folder}، لذلك تُركت كما هي. إذا نُقل المجلد، فأدخل موقعه الجديد في الإعدادات ← المشاريع.`;
+        return `نسخة العمل في ${copy} تابعة لمجلد مشروع لم يعد في ${folder}، لذلك تُركت كما هي. إذا نُقل المجلد، فأدخل موقعه الجديد في الإعدادات ← الألعاب والأدوات.`;
       case "cs":
-        return `Pracovní kopie ${copy} patří ke složce projektu, která už není na místě ${folder}, takže zůstala beze změny. Pokud se složka přesunula, zadejte její nové umístění v Nastavení → Projekty.`;
+        return `Pracovní kopie ${copy} patří ke složce projektu, která už není na místě ${folder}, takže zůstala beze změny. Pokud se složka přesunula, zadejte její nové umístění v Nastavení → Hry a nástroje.`;
       case "de":
-        return `Die Arbeitskopie unter ${copy} gehört zu einem Projektordner, der nicht mehr unter ${folder} liegt, daher blieb sie, wie sie ist. Wenn der Ordner verschoben wurde, gib seinen neuen Ort unter Einstellungen → Projekte ein.`;
+        return `Die Arbeitskopie unter ${copy} gehört zu einem Projektordner, der nicht mehr unter ${folder} liegt, daher blieb sie, wie sie ist. Wenn der Ordner verschoben wurde, gib seinen neuen Ort unter Einstellungen → Spiele und Werkzeuge ein.`;
       case "es":
-        return `La copia de trabajo en ${copy} pertenece a una carpeta de proyecto que ya no está en ${folder}, así que se dejó como está. Si la carpeta se movió, escribe su nueva ubicación en Configuración → Proyectos.`;
+        return `La copia de trabajo en ${copy} pertenece a una carpeta de proyecto que ya no está en ${folder}, así que se dejó como está. Si la carpeta se movió, escribe su nueva ubicación en Configuración → Juegos y herramientas.`;
       case "fr":
-        return `La copie de travail dans ${copy} appartient à un dossier de projet qui n’est plus dans ${folder}, elle a donc été laissée telle quelle. Si le dossier a été déplacé, saisissez son nouvel emplacement dans Réglages → Projets.`;
+        return `La copie de travail dans ${copy} appartient à un dossier de projet qui n’est plus dans ${folder}, elle a donc été laissée telle quelle. Si le dossier a été déplacé, saisissez son nouvel emplacement dans Réglages → Jeux et outils.`;
       case "ja":
-        return `${copy} の作業コピーが属するプロジェクトのフォルダが ${folder} にないため、そのまま残しました。フォルダを移動した場合は、「設定 → プロジェクト」で新しい場所を入力してください。`;
+        return `${copy} の作業コピーが属するプロジェクトのフォルダが ${folder} にないため、そのまま残しました。フォルダを移動した場合は、「設定 → ゲームとツール」で新しい場所を入力してください。`;
       case "ko":
-        return `${copy}에 있는 작업 사본의 프로젝트 폴더가 더 이상 ${folder}에 없어서 그대로 두었어요. 폴더를 옮겼다면 설정 → 프로젝트에서 새 위치를 입력하세요.`;
+        return `${copy}에 있는 작업 사본의 프로젝트 폴더가 더 이상 ${folder}에 없어서 그대로 두었어요. 폴더를 옮겼다면 설정 → 게임과 도구에서 새 위치를 입력하세요.`;
       case "pl":
-        return `Kopia robocza ${copy} należy do folderu projektu, którego nie ma już pod ścieżką ${folder}, więc pozostała bez zmian. Jeśli folder został przeniesiony, podaj jego nowe położenie w Ustawienia → Projekty.`;
+        return `Kopia robocza ${copy} należy do folderu projektu, którego nie ma już pod ścieżką ${folder}, więc pozostała bez zmian. Jeśli folder został przeniesiony, podaj jego nowe położenie w Ustawienia → Gry i narzędzia.`;
       case "pt-BR":
-        return `A cópia de trabalho em ${copy} pertence a uma pasta de projeto que não está mais em ${folder}, então ficou como está. Se a pasta foi movida, informe o novo local em Configurações → Projetos.`;
+        return `A cópia de trabalho em ${copy} pertence a uma pasta de projeto que não está mais em ${folder}, então ficou como está. Se a pasta foi movida, informe o novo local em Configurações → Jogos e ferramentas.`;
       case "ru":
-        return `Рабочая копия ${copy} принадлежит папке проекта, которой больше нет по пути ${folder}, поэтому она оставлена как есть. Если папку переместили, укажите её новое расположение в разделе «Настройки → Проекты».`;
+        return `Рабочая копия ${copy} принадлежит папке проекта, которой больше нет по пути ${folder}, поэтому она оставлена как есть. Если папку переместили, укажите её новое расположение в разделе «Настройки → Игры и инструменты».`;
       case "vi":
-        return `Bản sao làm việc tại ${copy} thuộc về một thư mục dự án không còn ở ${folder}, nên được giữ nguyên. Nếu thư mục đã được di chuyển, hãy nhập vị trí mới trong Cài đặt → Dự án.`;
+        return `Bản sao làm việc tại ${copy} thuộc về một thư mục dự án không còn ở ${folder}, nên được giữ nguyên. Nếu thư mục đã được di chuyển, hãy nhập vị trí mới trong Cài đặt → Trò chơi và công cụ.`;
       case "zh-Hans":
-        return `${copy} 处的工作副本属于一个已不在 ${folder} 的项目文件夹，因此保持原样。如果文件夹已移动，请在“设置 → 项目”中输入它的新位置。`;
+        return `${copy} 处的工作副本属于一个已不在 ${folder} 的项目文件夹，因此保持原样。如果文件夹已移动，请在“设置 → 游戏和工具”中输入它的新位置。`;
       case "zh-Hant":
-        return `${copy} 的工作副本屬於一個已不在 ${folder} 的專案資料夾，因此保持原樣。如果資料夾已移動，請在「設定 → 專案」輸入它的新位置。`;
+        return `${copy} 的工作副本屬於一個已不在 ${folder} 的專案資料夾，因此保持原樣。如果資料夾已移動，請在「設定 → 遊戲和工具」輸入它的新位置。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕķîñĝ çöþý áţ ${copy} ƀéļöñĝš ţö á þŕöĵéçţ ƒöļðéŕ ţĥáţ îš ñö ļöñĝéŕ áţ ${folder}, šö îţ ŵáš ļéƒţ áš îţ îš. Îƒ ţĥé ƒöļðéŕ ɱöṽéð, éñţéŕ îţš ñéŵ ļöçáţîöñ îñ Šéţţîñĝš → Þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕķîñĝ çöþý áţ ${copy} ƀéļöñĝš ţö á þŕöĵéçţ ƒöļðéŕ ţĥáţ îš ñö ļöñĝéŕ áţ ${folder}, šö îţ ŵáš ļéƒţ áš îţ îš. Îƒ ţĥé ƒöļðéŕ ɱöṽéð, éñţéŕ îţš ñéŵ ļöçáţîöñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The working copy at ‬${copy}‮ belongs to a project folder that is no longer at ‬${folder}‮, so it was left as it is. If the folder moved, enter its new location in Settings → Projects.‬`;
+        return `‮The working copy at ‬${copy}‮ belongs to a project folder that is no longer at ‬${folder}‮, so it was left as it is. If the folder moved, enter its new location in Settings → Games and tools.‬`;
     }
-    return `The working copy at ${copy} belongs to a project folder that is no longer at ${folder}, so it was left as it is. If the folder moved, enter its new location in Settings → Projects.`;
+    return `The working copy at ${copy} belongs to a project folder that is no longer at ${folder}, so it was left as it is. If the folder moved, enter its new location in Settings → Games and tools.`;
   }
   function projectsFolderFollowed(input2) {
     const count = formatNumber(input2.count);
@@ -176246,130 +176424,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.`;
           case "one":
-            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّلها من الإعدادات، اللوحات.`;
+            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّلها من الإعدادات، المظهر والصوت.`;
           case "two":
-            return `تجلب ملفاته ${count} لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، اللوحات.`;
+            return `تجلب ملفاته ${count} لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، المظهر والصوت.`;
           case "few":
-            return `تجلب ملفاته ${count} لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+            return `تجلب ملفاته ${count} لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.`;
           case "many":
-            return `تجلب ملفاته ${count} لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+            return `تجلب ملفاته ${count} لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.`;
           default:
-            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، المظهر والصوت.`;
         }
       case "cs":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Jeho soubory přinášejí ${count} panel ve vypnutém stavu; zapnete ho v Nastavení v části Panely.`;
+            return `Jeho soubory přinášejí ${count} panel ve vypnutém stavu; zapnete ho v Nastavení v části Vzhled a zvuk.`;
           case "few":
-            return `Jeho soubory přinášejí ${count} panely ve vypnutém stavu; každý zapnete v Nastavení v části Panely.`;
+            return `Jeho soubory přinášejí ${count} panely ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.`;
           case "many":
-            return `Jeho soubory přinášejí ${count} panelu ve vypnutém stavu; každý zapnete v Nastavení v části Panely.`;
+            return `Jeho soubory přinášejí ${count} panelu ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.`;
           default:
-            return `Jeho soubory přinášejí ${count} panelů ve vypnutém stavu; každý zapnete v Nastavení v části Panely.`;
+            return `Jeho soubory přinášejí ${count} panelů ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Seine Dateien bringen ${count} Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.`;
+            return `Seine Dateien bringen ${count} Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Aussehen und Ton schaltest du es ein.`;
           default:
-            return `Seine Dateien bringen ${count} Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein.`;
+            return `Seine Dateien bringen ${count} Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Aussehen und Ton schaltest du jedes ein.`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Sus archivos traen ${count} panel, que llega desactivado; actívalo en Configuración, Paneles.`;
+            return `Sus archivos traen ${count} panel, que llega desactivado; actívalo en Configuración, Aspecto y sonido.`;
           case "many":
-            return `Sus archivos traen ${count} de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.`;
+            return `Sus archivos traen ${count} de paneles, que llegan desactivados; activa cada uno en Configuración, Aspecto y sonido.`;
           default:
-            return `Sus archivos traen ${count} paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.`;
+            return `Sus archivos traen ${count} paneles, que llegan desactivados; activa cada uno en Configuración, Aspecto y sonido.`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Ses fichiers apportent ${count} panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.`;
+            return `Ses fichiers apportent ${count} panneau, qui arrive désactivé ; activez-le dans Réglages, Apparence et son.`;
           case "many":
-            return `Ses fichiers apportent ${count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.`;
+            return `Ses fichiers apportent ${count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.`;
           default:
-            return `Ses fichiers apportent ${count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.`;
+            return `Ses fichiers apportent ${count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `このファイルからパネルが${count}件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。`;
+            return `このファイルからパネルが${count}件加わり、オフの状態で届きます。設定の見た目と音でそれぞれオンにできます。`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `파일에 패널 ${count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.`;
+            return `파일에 패널 ${count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 모양과 소리에서 각각 켤 수 있어요.`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Jego pliki zawierają ${count} panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.`;
+            return `Jego pliki zawierają ${count} panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Wygląd i dźwięk.`;
           case "few":
-            return `Jego pliki zawierają ${count} panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.`;
+            return `Jego pliki zawierają ${count} panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.`;
           case "many":
-            return `Jego pliki zawierają ${count} paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.`;
+            return `Jego pliki zawierają ${count} paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.`;
           default:
-            return `Jego pliki zawierają ${count} panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.`;
+            return `Jego pliki zawierają ${count} panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Os arquivos dele trazem ${count} painel, que chega desativado; ative-o em Ajustes, Painéis.`;
+            return `Os arquivos dele trazem ${count} painel, que chega desativado; ative-o em Ajustes, Aparência e som.`;
           case "many":
-            return `Os arquivos dele trazem ${count} painéis, que chegam desativados; ative cada um em Ajustes, Painéis.`;
+            return `Os arquivos dele trazem ${count} painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.`;
           default:
-            return `Os arquivos dele trazem ${count} painéis, que chegam desativados; ative cada um em Ajustes, Painéis.`;
+            return `Os arquivos dele trazem ${count} painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `В его файлах есть ${count} панель. Она появится выключенной; включить её можно в Настройках, в разделе «Панели».`;
+            return `В его файлах есть ${count} панель. Она появится выключенной; включить её можно в Настройках, в разделе «Вид и звук».`;
           case "few":
-            return `В его файлах есть ${count} панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».`;
+            return `В его файлах есть ${count} панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Вид и звук».`;
           case "many":
-            return `В его файлах есть ${count} панелей. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».`;
+            return `В его файлах есть ${count} панелей. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Вид и звук».`;
           default:
-            return `В его файлах есть ${count} панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».`;
+            return `В его файлах есть ${count} панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Вид и звук».`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `Các tệp của nó có ${count} bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.`;
+            return `Các tệp của nó có ${count} bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Giao diện và âm thanh.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `它的文件带有 ${count} 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。`;
+            return `它的文件带有 ${count} 个面板，进入时处于关闭状态；可在“设置”→“外观和声音”中逐一开启。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `它的檔案帶有 ${count} 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。`;
+            return `它的檔案帶有 ${count} 個面板，加入時處於關閉狀態；可在「設定」→「外觀和聲音」中逐一開啟。`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Îţš ƒîļéš ƀŕîñĝ ${count} þáñéļ, ŵĥîçĥ áŕŕîṽéš öƒƒ; Šéţţîñĝš, Þáñéļš ţûŕñš îţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ƒîļéš ƀŕîñĝ ${count} þáñéļ, ŵĥîçĥ áŕŕîṽéš öƒƒ; Šéţţîñĝš → Ļööķ áñð šöûñð ţûŕñš îţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Îţš ƒîļéš ƀŕîñĝ ${count} þáñéļš, ŵĥîçĥ áŕŕîṽé öƒƒ; Šéţţîñĝš, Þáñéļš ţûŕñš éáçĥ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ƒîļéš ƀŕîñĝ ${count} þáñéļš, ŵĥîçĥ áŕŕîṽé öƒƒ; Šéţţîñĝš → Ļööķ áñð šöûñð ţûŕñš éáçĥ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮Its files bring ‬${count}‮ panel, which arrives off; Settings, Panels turns it on.‬`;
+            return `‮Its files bring ‬${count}‮ panel, which arrives off; Settings → Look and sound turns it on.‬`;
           default:
-            return `‮Its files bring ‬${count}‮ panels, which arrive off; Settings, Panels turns each on.‬`;
+            return `‮Its files bring ‬${count}‮ panels, which arrive off; Settings → Look and sound turns each on.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `Its files bring ${count} panel, which arrives off; Settings, Panels turns it on.`;
+        return `Its files bring ${count} panel, which arrives off; Settings → Look and sound turns it on.`;
       default:
-        return `Its files bring ${count} panels, which arrive off; Settings, Panels turns each on.`;
+        return `Its files bring ${count} panels, which arrive off; Settings → Look and sound turns each on.`;
     }
   }
   function projectsSetupRunbooks(input2) {
@@ -176378,130 +176556,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `تجلب ملفاته ${count} دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.`;
+            return `تجلب ملفاته ${count} دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.`;
           case "one":
-            return `تجلب ملفاته ${count} دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، أدلة التشغيل.`;
+            return `تجلب ملفاته ${count} دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، GM والمساعدون.`;
           case "two":
-            return `تجلب ملفاته ${count} دليلَي تشغيل يصلان متوقفين؛ شغّل كلًّا منهما من الإعدادات، أدلة التشغيل.`;
+            return `تجلب ملفاته ${count} دليلَي تشغيل يصلان متوقفين؛ شغّل كلًّا منهما من الإعدادات، GM والمساعدون.`;
           case "few":
-            return `تجلب ملفاته ${count} أدلة تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.`;
+            return `تجلب ملفاته ${count} أدلة تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.`;
           case "many":
-            return `تجلب ملفاته ${count} دليلَ تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.`;
+            return `تجلب ملفاته ${count} دليلَ تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.`;
           default:
-            return `تجلب ملفاته ${count} دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.`;
+            return `تجلب ملفاته ${count} دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، GM والمساعدون.`;
         }
       case "cs":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Jeho soubory přinášejí ${count} postup ve vypnutém stavu; zapnete ho v Nastavení v části Postupy.`;
+            return `Jeho soubory přinášejí ${count} postup ve vypnutém stavu; zapnete ho v Nastavení v části GM a pomocníci.`;
           case "few":
-            return `Jeho soubory přinášejí ${count} postupy ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.`;
+            return `Jeho soubory přinášejí ${count} postupy ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.`;
           case "many":
-            return `Jeho soubory přinášejí ${count} postupu ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.`;
+            return `Jeho soubory přinášejí ${count} postupu ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.`;
           default:
-            return `Jeho soubory přinášejí ${count} postupů ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.`;
+            return `Jeho soubory přinášejí ${count} postupů ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Seine Dateien bringen ${count} Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.`;
+            return `Seine Dateien bringen ${count} Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, GM und Helfer schaltest du ihn ein.`;
           default:
-            return `Seine Dateien bringen ${count} Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein.`;
+            return `Seine Dateien bringen ${count} Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, GM und Helfer schaltest du jeden ein.`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Sus archivos traen ${count} manual, que llega desactivado; actívalo en Configuración, Manuales.`;
+            return `Sus archivos traen ${count} manual, que llega desactivado; actívalo en Configuración, GM y ayudantes.`;
           case "many":
-            return `Sus archivos traen ${count} de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.`;
+            return `Sus archivos traen ${count} de manuales, que llegan desactivados; activa cada uno en Configuración, GM y ayudantes.`;
           default:
-            return `Sus archivos traen ${count} manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.`;
+            return `Sus archivos traen ${count} manuales, que llegan desactivados; activa cada uno en Configuración, GM y ayudantes.`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Ses fichiers apportent ${count} procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.`;
+            return `Ses fichiers apportent ${count} procédure, qui arrive désactivée ; activez-la dans Réglages, GM et assistants.`;
           case "many":
-            return `Ses fichiers apportent ${count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.`;
+            return `Ses fichiers apportent ${count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.`;
           default:
-            return `Ses fichiers apportent ${count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.`;
+            return `Ses fichiers apportent ${count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `このファイルからランブックが${count}件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。`;
+            return `このファイルからランブックが${count}件加わり、オフの状態で届きます。設定のGM とヘルパーでそれぞれオンにできます。`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `파일에 런북 ${count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요.`;
+            return `파일에 런북 ${count}개가 들어 있고, 꺼진 채로 들어와요. 설정, GM과 도우미에서 각각 켤 수 있어요.`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Jego pliki zawierają ${count} procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.`;
+            return `Jego pliki zawierają ${count} procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → GM i pomocnicy.`;
           case "few":
-            return `Jego pliki zawierają ${count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.`;
+            return `Jego pliki zawierają ${count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.`;
           case "many":
-            return `Jego pliki zawierają ${count} procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.`;
+            return `Jego pliki zawierają ${count} procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.`;
           default:
-            return `Jego pliki zawierają ${count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.`;
+            return `Jego pliki zawierają ${count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Os arquivos dele trazem ${count} manual, que chega desativado; ative-o em Ajustes, Manuais.`;
+            return `Os arquivos dele trazem ${count} manual, que chega desativado; ative-o em Ajustes, GM e ajudantes.`;
           case "many":
-            return `Os arquivos dele trazem ${count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais.`;
+            return `Os arquivos dele trazem ${count} manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.`;
           default:
-            return `Os arquivos dele trazem ${count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais.`;
+            return `Os arquivos dele trazem ${count} manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `В его файлах есть ${count} руководство. Оно появится выключенным; включить его можно в Настройках, в разделе «Руководства».`;
+            return `В его файлах есть ${count} руководство. Оно появится выключенным; включить его можно в Настройках, в разделе «GM и помощники».`;
           case "few":
-            return `В его файлах есть ${count} руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».`;
+            return `В его файлах есть ${count} руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «GM и помощники».`;
           case "many":
-            return `В его файлах есть ${count} руководств. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».`;
+            return `В его файлах есть ${count} руководств. Они появятся выключенными; включить каждое можно в Настройках, в разделе «GM и помощники».`;
           default:
-            return `В его файлах есть ${count} руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».`;
+            return `В его файлах есть ${count} руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «GM и помощники».`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `Các tệp của nó có ${count} quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình.`;
+            return `Các tệp của nó có ${count} quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → GM và trợ thủ.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `它的文件带有 ${count} 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。`;
+            return `它的文件带有 ${count} 本操作手册，进入时处于关闭状态；可在“设置”→“GM 和助手”中逐一开启。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `它的檔案帶有 ${count} 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。`;
+            return `它的檔案帶有 ${count} 份作業手冊，加入時處於關閉狀態；可在「設定」→「GM 和助手」中逐一開啟。`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Îţš ƒîļéš ƀŕîñĝ ${count} ŕûñƀööķ, ŵĥîçĥ áŕŕîṽéš öƒƒ; Šéţţîñĝš, Ŕûñƀööķš ţûŕñš îţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ƒîļéš ƀŕîñĝ ${count} ŕûñƀööķ, ŵĥîçĥ áŕŕîṽéš öƒƒ; Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš ţûŕñš îţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Îţš ƒîļéš ƀŕîñĝ ${count} ŕûñƀööķš, ŵĥîçĥ áŕŕîṽé öƒƒ; Šéţţîñĝš, Ŕûñƀööķš ţûŕñš éáçĥ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Îţš ƒîļéš ƀŕîñĝ ${count} ŕûñƀööķš, ŵĥîçĥ áŕŕîṽé öƒƒ; Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš ţûŕñš éáçĥ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮Its files bring ‬${count}‮ runbook, which arrives off; Settings, Runbooks turns it on.‬`;
+            return `‮Its files bring ‬${count}‮ runbook, which arrives off; Settings → GM and helpers turns it on.‬`;
           default:
-            return `‮Its files bring ‬${count}‮ runbooks, which arrive off; Settings, Runbooks turns each on.‬`;
+            return `‮Its files bring ‬${count}‮ runbooks, which arrive off; Settings → GM and helpers turns each on.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `Its files bring ${count} runbook, which arrives off; Settings, Runbooks turns it on.`;
+        return `Its files bring ${count} runbook, which arrives off; Settings → GM and helpers turns it on.`;
       default:
-        return `Its files bring ${count} runbooks, which arrive off; Settings, Runbooks turns each on.`;
+        return `Its files bring ${count} runbooks, which arrive off; Settings → GM and helpers turns each on.`;
     }
   }
   function projectsSetupWorkLead(input2) {
@@ -182695,78 +182873,80 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${crewmate} on ${model}`;
   }
-  function recordCrewmateReplied(input2) {
+  function recordCrewmateRepliedNamed(input2) {
+    const helper = input2.helper;
     const title = input2.title;
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `ردّ المساعد في «${title}»: ${words2}`;
+        return `ردّ ${helper} في «${title}»: ${words2}`;
       case "cs":
-        return `Pomocník odpověděl pod kartou „${title}“: ${words2}`;
+        return `Pod kartou „${title}“ odpověděl ${helper}: ${words2}`;
       case "de":
-        return `Der Helfer hat unter „${title}“ geantwortet: ${words2}`;
+        return `Der ${helper} hat unter „${title}“ geantwortet: ${words2}`;
       case "es":
-        return `El ayudante respondió en «${title}»: ${words2}`;
+        return `El ${helper} respondió en «${title}»: ${words2}`;
       case "fr":
-        return `L’assistant a répondu sous « ${title} » : ${words2}`;
+        return `Le ${helper} a répondu sous « ${title} » : ${words2}`;
       case "ja":
-        return `ヘルパーが「${title}」で返信しました：${words2}`;
+        return `${helper}が「${title}」で返信しました：${words2}`;
       case "ko":
-        return `도우미가 "${title}"에서 답장했어요: ${words2}`;
+        return `"${title}"에 달린 ${helper}의 답장: ${words2}`;
       case "pl":
-        return `Odpowiedź pomocnika na karcie „${title}”: ${words2}`;
+        return `Na karcie „${title}” odpowiada ${helper}: ${words2}`;
       case "pt-BR":
-        return `O ajudante respondeu em “${title}”: ${words2}`;
+        return `O ${helper} respondeu em “${title}”: ${words2}`;
       case "ru":
-        return `Помощник ответил в карточке «${title}»: ${words2}`;
+        return `В карточке «${title}» ответил ${helper}: ${words2}`;
       case "vi":
-        return `Trợ thủ đã trả lời trên “${title}”: ${words2}`;
+        return `Trên “${title}”, ${helper} đã trả lời: ${words2}`;
       case "zh-Hans":
-        return `助手在“${title}”下回复：${words2}`;
+        return `${helper}在“${title}”下回复：${words2}`;
       case "zh-Hant":
-        return `助手在「${title}」下回覆：${words2}`;
+        return `${helper}在「${title}」下回覆：${words2}`;
       case "en-XA":
-        return `[Ţĥé ĥéļþéŕ ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~~~]`;
+        return `[Ţĥé ${helper} ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮The helper replied under "‬${title}‮": ‬${words2}`;
+        return `‮The ‬${helper}‮ replied under "‬${title}‮": ‬${words2}`;
     }
-    return `The helper replied under "${title}": ${words2}`;
+    return `The ${helper} replied under "${title}": ${words2}`;
   }
-  function recordCrewmateRepliedUntitled(input2) {
+  function recordCrewmateRepliedUntitledNamed(input2) {
+    const helper = input2.helper;
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `ردّ المساعد في بطاقة: ${words2}`;
+        return `ردّ ${helper} في بطاقة: ${words2}`;
       case "cs":
-        return `Pomocník odpověděl pod kartou: ${words2}`;
+        return `Pod kartou odpověděl ${helper}: ${words2}`;
       case "de":
-        return `Der Helfer hat unter einer Karte geantwortet: ${words2}`;
+        return `Der ${helper} hat unter einer Karte geantwortet: ${words2}`;
       case "es":
-        return `El ayudante respondió en una tarjeta: ${words2}`;
+        return `El ${helper} respondió en una tarjeta: ${words2}`;
       case "fr":
-        return `L’assistant a répondu sous une carte : ${words2}`;
+        return `Le ${helper} a répondu sous une carte : ${words2}`;
       case "ja":
-        return `ヘルパーがカードで返信しました：${words2}`;
+        return `${helper}がカードで返信しました：${words2}`;
       case "ko":
-        return `도우미가 카드에서 답장했어요: ${words2}`;
+        return `카드에 달린 ${helper}의 답장: ${words2}`;
       case "pl":
-        return `Odpowiedź pomocnika na karcie: ${words2}`;
+        return `Na karcie odpowiada ${helper}: ${words2}`;
       case "pt-BR":
-        return `O ajudante respondeu em um cartão: ${words2}`;
+        return `O ${helper} respondeu em um cartão: ${words2}`;
       case "ru":
-        return `Помощник ответил в карточке: ${words2}`;
+        return `В карточке ответил ${helper}: ${words2}`;
       case "vi":
-        return `Trợ thủ đã trả lời trên một thẻ: ${words2}`;
+        return `Trên một thẻ, ${helper} đã trả lời: ${words2}`;
       case "zh-Hans":
-        return `助手在一张卡片下回复：${words2}`;
+        return `${helper}在一张卡片下回复：${words2}`;
       case "zh-Hant":
-        return `助手在一張卡片下回覆：${words2}`;
+        return `${helper}在一張卡片下回覆：${words2}`;
       case "en-XA":
-        return `[Ţĥé ĥéļþéŕ ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~~~]`;
+        return `[Ţĥé ${helper} ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The helper replied under a card: ‬${words2}`;
+        return `‮The ‬${helper}‮ replied under a card: ‬${words2}`;
     }
-    return `The helper replied under a card: ${words2}`;
+    return `The ${helper} replied under a card: ${words2}`;
   }
   function recordDeliveredAnswerCarriesOn(input2) {
     const key2 = input2.key;
@@ -205162,76 +205342,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${who} started.`;
   }
-  function recordStartedCrewmate() {
+  function recordStartedCrewmateNamed(input2) {
+    const helper = input2.helper;
     switch (currentLanguage()) {
       case "ar":
-        return `بدأ مساعد.`;
+        return `بدأ ${helper}.`;
       case "cs":
-        return `Pomocník začal pracovat.`;
+        return `Začal pracovat ${helper}.`;
       case "de":
-        return `Ein Helfer hat gestartet.`;
+        return `Der ${helper} hat gestartet.`;
       case "es":
-        return `Un ayudante empezó.`;
+        return `El ${helper} empezó.`;
       case "fr":
-        return `Un assistant a démarré.`;
+        return `Le ${helper} a démarré.`;
       case "ja":
-        return `ヘルパーが開始しました。`;
+        return `${helper}が開始しました。`;
       case "ko":
-        return `도우미가 시작했어요.`;
+        return `${helper} 시작했어요.`;
       case "pl":
-        return `Pomocnik rozpoczął pracę.`;
+        return `Pracę zaczyna ${helper}.`;
       case "pt-BR":
-        return `Um ajudante começou.`;
+        return `O ${helper} começou.`;
       case "ru":
-        return `Помощник начал работу.`;
+        return `Начал работу ${helper}.`;
       case "vi":
-        return `Một trợ thủ đã bắt đầu.`;
+        return `Đã bắt đầu: ${helper}.`;
       case "zh-Hans":
-        return `一位助手已开始。`;
+        return `${helper}已开始。`;
       case "zh-Hant":
-        return `一位助手已開始。`;
+        return `${helper}已開始。`;
       case "en-XA":
-        return `[Å ĥéļþéŕ šţáŕţéð. ~~~~~~]`;
+        return `[Ţĥé ${helper} šţáŕţéð. ~~~~~]`;
       case "ar-XB":
-        return `‮A helper started.‬`;
+        return `‮The ‬${helper}‮ started.‬`;
     }
-    return `A helper started.`;
+    return `The ${helper} started.`;
   }
-  function recordStartedCrewmateOn(input2) {
+  function recordStartedCrewmateOnNamed(input2) {
+    const helper = input2.helper;
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `بدأ مساعد باستخدام ${model}.`;
+        return `بدأ ${helper} باستخدام ${model}.`;
       case "cs":
-        return `Pomocník začal pracovat na modelu ${model}.`;
+        return `Začal pracovat ${helper} na modelu ${model}.`;
       case "de":
-        return `Ein Helfer hat mit ${model} gestartet.`;
+        return `Der ${helper} hat mit ${model} gestartet.`;
       case "es":
-        return `Un ayudante empezó con ${model}.`;
+        return `El ${helper} empezó con ${model}.`;
       case "fr":
-        return `Un assistant a démarré avec ${model}.`;
+        return `Le ${helper} a démarré avec ${model}.`;
       case "ja":
-        return `ヘルパーが ${model} で開始しました。`;
+        return `${helper}が ${model} で開始しました。`;
       case "ko":
-        return `도우미가 ${model}(으)로 시작했어요.`;
+        return `${helper} 시작했어요. 모델: ${model}`;
       case "pl":
-        return `Pomocnik rozpoczął pracę na modelu ${model}.`;
+        return `Pracę zaczyna ${helper} na modelu ${model}.`;
       case "pt-BR":
-        return `Um ajudante começou com ${model}.`;
+        return `O ${helper} começou com ${model}.`;
       case "ru":
-        return `Помощник начал работу на модели ${model}.`;
+        return `Начал работу ${helper} на модели ${model}.`;
       case "vi":
-        return `Một trợ thủ đã bắt đầu trên ${model}.`;
+        return `Đã bắt đầu trên ${model}: ${helper}.`;
       case "zh-Hans":
-        return `一位助手已使用 ${model} 开始。`;
+        return `${helper}已使用 ${model} 开始。`;
       case "zh-Hant":
-        return `一位助手已使用 ${model} 開始。`;
+        return `${helper}已使用 ${model} 開始。`;
       case "en-XA":
-        return `[Å ĥéļþéŕ šţáŕţéð öñ ${model}. ~~~~~~~]`;
+        return `[Ţĥé ${helper} šţáŕţéð öñ ${model}. ~~~~~~]`;
       case "ar-XB":
-        return `‮A helper started on ‬${model}‮.‬`;
+        return `‮The ‬${helper}‮ started on ‬${model}‮.‬`;
     }
-    return `A helper started on ${model}.`;
+    return `The ${helper} started on ${model}.`;
   }
   function recordStartedOn(input2) {
     const model = input2.model;
@@ -205944,6 +206126,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You told the helper: ${words2}`;
   }
+  function recordToldCrewmateNamed(input2) {
+    const helper = input2.helper;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلت إلى ${helper}: ${words2}`;
+      case "cs":
+        return `Vaše zpráva, komu: ${helper}. ${words2}`;
+      case "de":
+        return `Du hast dem ${helper} gesagt: ${words2}`;
+      case "es":
+        return `Le dijiste al ${helper}: ${words2}`;
+      case "fr":
+        return `Vous avez dit au ${helper} : ${words2}`;
+      case "ja":
+        return `${helper}に伝えました：${words2}`;
+      case "ko":
+        return `${helper}에게 말했어요: ${words2}`;
+      case "pl":
+        return `Twoja wiadomość, do kogo: ${helper}. ${words2}`;
+      case "pt-BR":
+        return `Você disse ao ${helper}: ${words2}`;
+      case "ru":
+        return `Ваше сообщение, кому: ${helper}. ${words2}`;
+      case "vi":
+        return `Bạn đã nói với ${helper}: ${words2}`;
+      case "zh-Hans":
+        return `你告诉${helper}：${words2}`;
+      case "zh-Hant":
+        return `你告訴${helper}：${words2}`;
+      case "en-XA":
+        return `[Ýöû ţöļð ţĥé ${helper}: ${words2} ~~~~~]`;
+      case "ar-XB":
+        return `‮You told the ‬${helper}‮: ‬${words2}`;
+    }
+    return `You told the ${helper}: ${words2}`;
+  }
   function recordToldCrewmateSomething() {
     switch (currentLanguage()) {
       case "ar":
@@ -205978,6 +206197,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You told the helper something.‬`;
     }
     return `You told the helper something.`;
+  }
+  function recordToldCrewmateSomethingNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلت شيئًا إلى ${helper}.`;
+      case "cs":
+        return `Vaše zpráva, komu: ${helper}.`;
+      case "de":
+        return `Du hast dem ${helper} etwas gesagt.`;
+      case "es":
+        return `Le dijiste algo al ${helper}.`;
+      case "fr":
+        return `Vous avez dit quelque chose au ${helper}.`;
+      case "ja":
+        return `${helper}に何かを伝えました。`;
+      case "ko":
+        return `${helper}에게 무언가를 말했어요.`;
+      case "pl":
+        return `Twoja wiadomość, do kogo: ${helper}.`;
+      case "pt-BR":
+        return `Você disse algo ao ${helper}.`;
+      case "ru":
+        return `Ваше сообщение, кому: ${helper}.`;
+      case "vi":
+        return `Bạn đã nói gì đó với ${helper}.`;
+      case "zh-Hans":
+        return `你对${helper}说了些什么。`;
+      case "zh-Hant":
+        return `你對${helper}說了些什麼。`;
+      case "en-XA":
+        return `[Ýöû ţöļð ţĥé ${helper} šöɱéţĥîñĝ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You told the ‬${helper}‮ something.‬`;
+    }
+    return `You told the ${helper} something.`;
   }
   function recordTryAgain() {
     switch (currentLanguage()) {
@@ -214763,72 +215018,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function resetCommandNoConfirmation() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع هذا الحاسوب التأكد هنا من أنك أنت، لذا لم يُعَد تعيين أي شيء. استخدم إعادة تعيين HeyGM في الإعدادات ← عام، أو على الشاشة التي يعرضها HeyGM عندما يتعذّر فتحه.`;
+        return `لا يستطيع هذا الحاسوب التأكد هنا من أنك أنت، لذا لم يُعَد تعيين أي شيء. استخدم إعادة تعيين HeyGM في الإعدادات ← الخصوصية والبيانات، أو على الشاشة التي يعرضها HeyGM عندما يتعذّر فتحه.`;
       case "cs":
-        return `Tento počítač tu nemůže ověřit vaši totožnost, takže se nic neresetovalo. Použijte „Resetovat aplikaci HeyGM“ v Nastavení → Obecné nebo na obrazovce, kterou aplikace HeyGM zobrazí, když se nemůže otevřít.`;
+        return `Tento počítač tu nemůže ověřit vaši totožnost, takže se nic neresetovalo. Použijte „Resetovat aplikaci HeyGM“ v Nastavení → Soukromí a data nebo na obrazovce, kterou aplikace HeyGM zobrazí, když se nemůže otevřít.`;
       case "de":
-        return `Dieser Computer kann hier nicht bestätigen, dass du es bist, also wurde nichts zurückgesetzt. Nutze HeyGM zurücksetzen unter Einstellungen → Allgemein oder auf dem Bildschirm, den HeyGM zeigt, wenn es sich nicht öffnen kann.`;
+        return `Dieser Computer kann hier nicht bestätigen, dass du es bist, also wurde nichts zurückgesetzt. Nutze HeyGM zurücksetzen unter Einstellungen → Datenschutz und Daten oder auf dem Bildschirm, den HeyGM zeigt, wenn es sich nicht öffnen kann.`;
       case "es":
-        return `Este ordenador no puede confirmar aquí que eres tú, así que no se restableció nada. Usa Restablecer HeyGM en Configuración → General, o en la pantalla que muestra HeyGM cuando no puede abrirse.`;
+        return `Este ordenador no puede confirmar aquí que eres tú, así que no se restableció nada. Usa Restablecer HeyGM en Configuración → Privacidad y datos, o en la pantalla que muestra HeyGM cuando no puede abrirse.`;
       case "fr":
-        return `Cet ordinateur ne peut pas confirmer ici que c’est bien vous, rien n’a donc été réinitialisé. Utilisez Réinitialiser HeyGM dans Réglages → Général, ou sur l’écran qu’HeyGM affiche quand il ne peut pas s’ouvrir.`;
+        return `Cet ordinateur ne peut pas confirmer ici que c’est bien vous, rien n’a donc été réinitialisé. Utilisez Réinitialiser HeyGM dans Réglages → Confidentialité et données, ou sur l’écran qu’HeyGM affiche quand il ne peut pas s’ouvrir.`;
       case "ja":
-        return `このコンピュータではここであなた本人かを確認できないため、何もリセットしていません。設定 → 一般の「HeyGM をリセット」か、HeyGM が開けないときに表示される画面を使ってください。`;
+        return `このコンピュータではここであなた本人かを確認できないため、何もリセットしていません。設定 → プライバシーとデータの「HeyGM をリセット」か、HeyGM が開けないときに表示される画面を使ってください。`;
       case "ko":
-        return `이 컴퓨터는 여기서 본인인지 확인할 수 없어서 아무것도 재설정하지 않았어요. 설정 → 일반의 HeyGM 재설정이나, HeyGM가 열리지 않을 때 보이는 화면을 사용하세요.`;
+        return `이 컴퓨터는 여기서 본인인지 확인할 수 없어서 아무것도 재설정하지 않았어요. 설정 → 개인정보와 데이터의 HeyGM 재설정이나, HeyGM가 열리지 않을 때 보이는 화면을 사용하세요.`;
       case "pl":
-        return `Ten komputer nie może tu potwierdzić, że to ty, więc niczego nie zresetowano. Użyj „Zresetuj HeyGM” w sekcji Ustawienia → Ogólne albo na ekranie, który HeyGM pokazuje, gdy nie może się otworzyć.`;
+        return `Ten komputer nie może tu potwierdzić, że to ty, więc niczego nie zresetowano. Użyj „Zresetuj HeyGM” w sekcji Ustawienia → Prywatność i dane albo na ekranie, który HeyGM pokazuje, gdy nie może się otworzyć.`;
       case "pt-BR":
-        return `Este computador não consegue confirmar aqui que é você, então nada foi redefinido. Use Redefinir o HeyGM em Ajustes → Geral, ou na tela que o HeyGM mostra quando não consegue abrir.`;
+        return `Este computador não consegue confirmar aqui que é você, então nada foi redefinido. Use Redefinir o HeyGM em Ajustes → Privacidade e dados, ou na tela que o HeyGM mostra quando não consegue abrir.`;
       case "ru":
-        return `Этот компьютер не может здесь подтвердить, что это вы, поэтому ничего не сброшено. Используйте «Сбросить HeyGM» в Настройках → Основные или на экране, который HeyGM показывает, когда не может открыться.`;
+        return `Этот компьютер не может здесь подтвердить, что это вы, поэтому ничего не сброшено. Используйте «Сбросить HeyGM» в Настройках → Приватность и данные или на экране, который HeyGM показывает, когда не может открыться.`;
       case "vi":
-        return `Máy tính này không thể xác nhận danh tính của bạn tại đây, nên chưa có gì bị đặt lại. Hãy dùng mục Đặt lại HeyGM trong Cài đặt → Chung, hoặc trên màn hình HeyGM hiển thị khi không thể mở.`;
+        return `Máy tính này không thể xác nhận danh tính của bạn tại đây, nên chưa có gì bị đặt lại. Hãy dùng mục Đặt lại HeyGM trong Cài đặt → Quyền riêng tư và dữ liệu, hoặc trên màn hình HeyGM hiển thị khi không thể mở.`;
       case "zh-Hans":
-        return `这台电脑无法在这里确认是你本人，所以没有重置任何内容。请使用“设置 → 通用”中的“重置 HeyGM”，或 HeyGM 无法打开时显示的界面。`;
+        return `这台电脑无法在这里确认是你本人，所以没有重置任何内容。请使用“设置 → 隐私和数据”中的“重置 HeyGM”，或 HeyGM 无法打开时显示的界面。`;
       case "zh-Hant":
-        return `這台電腦無法在這裡確認是你本人，所以沒有重設任何內容。請使用「設定 → 一般」中的「重設 HeyGM」，或 HeyGM 無法開啟時顯示的畫面。`;
+        return `這台電腦無法在這裡確認是你本人，所以沒有重設任何內容。請使用「設定 → 隱私和資料」中的「重設 HeyGM」，或 HeyGM 無法開啟時顯示的畫面。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû ĥéŕé, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ ĤéýĜṀ îñ Šéţţîñĝš → Ĝéñéŕáļ, öŕ öñ ţĥé šçŕééñ ĤéýĜṀ šĥöŵš ŵĥéñ îţ çáññöţ öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû ĥéŕé, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ ĤéýĜṀ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá, öŕ öñ ţĥé šçŕééñ ĤéýĜṀ šĥöŵš ŵĥéñ îţ çáññöţ öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot confirm it is you here, so nothing was reset. Use Reset HeyGM in Settings → General, or on the screen HeyGM shows when it cannot open.‬`;
+        return `‮This computer cannot confirm it is you here, so nothing was reset. Use Reset HeyGM in Settings → Privacy and data, or on the screen HeyGM shows when it cannot open.‬`;
     }
-    return `This computer cannot confirm it is you here, so nothing was reset. Use Reset HeyGM in Settings → General, or on the screen HeyGM shows when it cannot open.`;
+    return `This computer cannot confirm it is you here, so nothing was reset. Use Reset HeyGM in Settings → Privacy and data, or on the screen HeyGM shows when it cannot open.`;
   }
   function resetCommandRunning() {
     switch (currentLanguage()) {
       case "ar":
-        return `HeyGM مفتوح على هذا الحاسوب، لذا لم يُعَد تعيين أي شيء. استخدم إعادة تعيين HeyGM في الإعدادات ← عام، أو أغلق HeyGM وشغّل هذا الأمر مرة أخرى.`;
+        return `HeyGM مفتوح على هذا الحاسوب، لذا لم يُعَد تعيين أي شيء. استخدم إعادة تعيين HeyGM في الإعدادات ← الخصوصية والبيانات، أو أغلق HeyGM وشغّل هذا الأمر مرة أخرى.`;
       case "cs":
-        return `Aplikace HeyGM je na tomto počítači otevřená, takže se nic neresetovalo. Použijte „Resetovat aplikaci HeyGM“ v Nastavení → Obecné, nebo aplikaci HeyGM ukončete a spusťte tento příkaz znovu.`;
+        return `Aplikace HeyGM je na tomto počítači otevřená, takže se nic neresetovalo. Použijte „Resetovat aplikaci HeyGM“ v Nastavení → Soukromí a data, nebo aplikaci HeyGM ukončete a spusťte tento příkaz znovu.`;
       case "de":
-        return `HeyGM ist auf diesem Computer geöffnet, also wurde nichts zurückgesetzt. Nutze HeyGM zurücksetzen unter Einstellungen → Allgemein, oder beende HeyGM und führe dies erneut aus.`;
+        return `HeyGM ist auf diesem Computer geöffnet, also wurde nichts zurückgesetzt. Nutze HeyGM zurücksetzen unter Einstellungen → Datenschutz und Daten, oder beende HeyGM und führe dies erneut aus.`;
       case "es":
-        return `HeyGM está abierto en este ordenador, así que no se restableció nada. Usa Restablecer HeyGM en Configuración → General, o cierra HeyGM y vuelve a ejecutar esto.`;
+        return `HeyGM está abierto en este ordenador, así que no se restableció nada. Usa Restablecer HeyGM en Configuración → Privacidad y datos, o cierra HeyGM y vuelve a ejecutar esto.`;
       case "fr":
-        return `HeyGM est ouvert sur cet ordinateur, rien n’a donc été réinitialisé. Utilisez Réinitialiser HeyGM dans Réglages → Général, ou quittez HeyGM et relancez cette commande.`;
+        return `HeyGM est ouvert sur cet ordinateur, rien n’a donc été réinitialisé. Utilisez Réinitialiser HeyGM dans Réglages → Confidentialité et données, ou quittez HeyGM et relancez cette commande.`;
       case "ja":
-        return `このコンピュータで HeyGM が開いているため、何もリセットしていません。設定 → 一般の「HeyGM をリセット」を使うか、HeyGM を終了してからもう一度実行してください。`;
+        return `このコンピュータで HeyGM が開いているため、何もリセットしていません。設定 → プライバシーとデータの「HeyGM をリセット」を使うか、HeyGM を終了してからもう一度実行してください。`;
       case "ko":
-        return `이 컴퓨터에 HeyGM가 열려 있어서 아무것도 재설정하지 않았어요. 설정 → 일반의 HeyGM 재설정을 사용하거나, HeyGM를 종료한 뒤 다시 실행하세요.`;
+        return `이 컴퓨터에 HeyGM가 열려 있어서 아무것도 재설정하지 않았어요. 설정 → 개인정보와 데이터의 HeyGM 재설정을 사용하거나, HeyGM를 종료한 뒤 다시 실행하세요.`;
       case "pl":
-        return `HeyGM jest otwarte na tym komputerze, więc niczego nie zresetowano. Użyj „Zresetuj HeyGM” w sekcji Ustawienia → Ogólne albo zakończ HeyGM i uruchom to polecenie ponownie.`;
+        return `HeyGM jest otwarte na tym komputerze, więc niczego nie zresetowano. Użyj „Zresetuj HeyGM” w sekcji Ustawienia → Prywatność i dane albo zakończ HeyGM i uruchom to polecenie ponownie.`;
       case "pt-BR":
-        return `O HeyGM está aberto neste computador, então nada foi redefinido. Use Redefinir o HeyGM em Ajustes → Geral, ou feche o HeyGM e execute isto de novo.`;
+        return `O HeyGM está aberto neste computador, então nada foi redefinido. Use Redefinir o HeyGM em Ajustes → Privacidade e dados, ou feche o HeyGM e execute isto de novo.`;
       case "ru":
-        return `Приложение HeyGM открыто на этом компьютере, поэтому ничего не сброшено. Используйте «Сбросить HeyGM» в Настройках → Основные или завершите HeyGM и запустите эту команду снова.`;
+        return `Приложение HeyGM открыто на этом компьютере, поэтому ничего не сброшено. Используйте «Сбросить HeyGM» в Настройках → Приватность и данные или завершите HeyGM и запустите эту команду снова.`;
       case "vi":
-        return `HeyGM đang mở trên máy tính này, nên chưa có gì bị đặt lại. Hãy dùng mục Đặt lại HeyGM trong Cài đặt → Chung, hoặc thoát HeyGM rồi chạy lại lệnh này.`;
+        return `HeyGM đang mở trên máy tính này, nên chưa có gì bị đặt lại. Hãy dùng mục Đặt lại HeyGM trong Cài đặt → Quyền riêng tư và dữ liệu, hoặc thoát HeyGM rồi chạy lại lệnh này.`;
       case "zh-Hans":
-        return `HeyGM 正在这台电脑上运行，所以没有重置任何内容。请使用“设置 → 通用”中的“重置 HeyGM”，或退出 HeyGM 后再运行一次。`;
+        return `HeyGM 正在这台电脑上运行，所以没有重置任何内容。请使用“设置 → 隐私和数据”中的“重置 HeyGM”，或退出 HeyGM 后再运行一次。`;
       case "zh-Hant":
-        return `HeyGM 正在這台電腦上開啟，所以沒有重設任何內容。請使用「設定 → 一般」中的「重設 HeyGM」，或結束 HeyGM 後再執行一次。`;
+        return `HeyGM 正在這台電腦上開啟，所以沒有重設任何內容。請使用「設定 → 隱私和資料」中的「重設 HeyGM」，或結束 HeyGM 後再執行一次。`;
       case "en-XA":
-        return `[ĤéýĜṀ îš öþéñ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ ĤéýĜṀ îñ Šéţţîñĝš → Ĝéñéŕáļ, öŕ ǫûîţ ĤéýĜṀ áñð ŕûñ ţĥîš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ îš öþéñ öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ ŵáš ŕéšéţ. Ûšé Ŕéšéţ ĤéýĜṀ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá, öŕ ǫûîţ ĤéýĜṀ áñð ŕûñ ţĥîš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM is open on this computer, so nothing was reset. Use Reset HeyGM in Settings → General, or quit HeyGM and run this again.‬`;
+        return `‮HeyGM is open on this computer, so nothing was reset. Use Reset HeyGM in Settings → Privacy and data, or quit HeyGM and run this again.‬`;
     }
-    return `HeyGM is open on this computer, so nothing was reset. Use Reset HeyGM in Settings → General, or quit HeyGM and run this again.`;
+    return `HeyGM is open on this computer, so nothing was reset. Use Reset HeyGM in Settings → Privacy and data, or quit HeyGM and run this again.`;
   }
   function resetConfirmReason() {
     switch (currentLanguage()) {
@@ -218252,130 +218507,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         switch (pluralCategory(input2.uses)) {
           case "zero":
-            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرة. يمكنك إيقافها في الإعدادات ← الأسرار.`;
+            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.`;
           case "one":
-            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرة واحدة. يمكنك إيقافها في الإعدادات ← الأسرار.`;
+            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرة واحدة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.`;
           case "two":
-            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرتين. يمكنك إيقافها في الإعدادات ← الأسرار.`;
+            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى مرتين. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.`;
           case "few":
-            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرات. يمكنك إيقافها في الإعدادات ← الأسرار.`;
+            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرات. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.`;
           case "many":
-            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرة. يمكنك إيقافها في الإعدادات ← الأسرار.`;
+            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.`;
           default:
-            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرة. يمكنك إيقافها في الإعدادات ← الأسرار.`;
+            return `على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى ${uses} مرة. يمكنك إيقافها في الإعدادات ← الخصوصية والبيانات.`;
         }
       case "cs":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Tajné údaje.`;
+            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Soukromí a data.`;
           case "few":
-            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Tajné údaje.`;
+            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Soukromí a data.`;
           case "many":
-            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Tajné údaje.`;
+            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Soukromí a data.`;
           default:
-            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Tajné údaje.`;
+            return `Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro ${uses} použití. Můžete to zastavit v Nastavení → Soukromí a data.`;
         }
       case "de":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu ${uses}-mal. Du kannst es in Einstellungen → Geheimnisse beenden.`;
+            return `Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu ${uses}-mal. Du kannst es in Einstellungen → Datenschutz und Daten beenden.`;
           default:
-            return `Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu ${uses}-mal. Du kannst es in Einstellungen → Geheimnisse beenden.`;
+            return `Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu ${uses}-mal. Du kannst es in Einstellungen → Datenschutz und Daten beenden.`;
         }
       case "es":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `En tu computadora, repite solo esta lectura exacta, hasta ${uses} vez. Puedes detenerla en Configuración → Secretos.`;
+            return `En tu computadora, repite solo esta lectura exacta, hasta ${uses} vez. Puedes detenerla en Configuración → Privacidad y datos.`;
           case "many":
-            return `En tu computadora, repite solo esta lectura exacta, hasta ${uses} veces. Puedes detenerla en Configuración → Secretos.`;
+            return `En tu computadora, repite solo esta lectura exacta, hasta ${uses} veces. Puedes detenerla en Configuración → Privacidad y datos.`;
           default:
-            return `En tu computadora, repite solo esta lectura exacta, hasta ${uses} veces. Puedes detenerla en Configuración → Secretos.`;
+            return `En tu computadora, repite solo esta lectura exacta, hasta ${uses} veces. Puedes detenerla en Configuración → Privacidad y datos.`;
         }
       case "fr":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à ${uses} fois. Vous pouvez l’arrêter dans Réglages → Secrets.`;
+            return `Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à ${uses} fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.`;
           case "many":
-            return `Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à ${uses} fois. Vous pouvez l’arrêter dans Réglages → Secrets.`;
+            return `Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à ${uses} fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.`;
           default:
-            return `Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à ${uses} fois. Vous pouvez l’arrêter dans Réglages → Secrets.`;
+            return `Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à ${uses} fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.`;
         }
       case "ja":
         switch (pluralCategory(input2.uses)) {
           default:
-            return `このコンピューターで、この読み取りだけを最大 ${uses} 回まで繰り返します。設定 → シークレットで止められます。`;
+            return `このコンピューターで、この読み取りだけを最大 ${uses} 回まで繰り返します。設定 → プライバシーとデータで止められます。`;
         }
       case "ko":
         switch (pluralCategory(input2.uses)) {
           default:
-            return `이 컴퓨터에서 정확히 이 읽기만 최대 ${uses}번 반복해요. 설정 → 비밀 정보에서 멈출 수 있어요.`;
+            return `이 컴퓨터에서 정확히 이 읽기만 최대 ${uses}번 반복해요. 설정 → 개인정보와 데이터에서 멈출 수 있어요.`;
         }
       case "pl":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} raz. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.`;
+            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} raz. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.`;
           case "few":
-            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} razy. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.`;
+            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} razy. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.`;
           case "many":
-            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} razy. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.`;
+            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} razy. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.`;
           default:
-            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} raza. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.`;
+            return `Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej ${uses} raza. Możesz to zatrzymać w sekcji Ustawienia → Prywatność i dane.`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `No seu computador, repete só esta leitura exata, até ${uses} vez. Você pode pará-la em Ajustes → Segredos.`;
+            return `No seu computador, repete só esta leitura exata, até ${uses} vez. Você pode pará-la em Ajustes → Privacidade e dados.`;
           case "many":
-            return `No seu computador, repete só esta leitura exata, até ${uses} vezes. Você pode pará-la em Ajustes → Segredos.`;
+            return `No seu computador, repete só esta leitura exata, até ${uses} vezes. Você pode pará-la em Ajustes → Privacidade e dados.`;
           default:
-            return `No seu computador, repete só esta leitura exata, até ${uses} vezes. Você pode pará-la em Ajustes → Segredos.`;
+            return `No seu computador, repete só esta leitura exata, até ${uses} vezes. Você pode pará-la em Ajustes → Privacidade e dados.`;
         }
       case "ru":
         switch (pluralCategory(input2.uses)) {
           case "one":
-            return `На вашем компьютере повторяет только это чтение, до ${uses} раза. Остановить его можно в разделе Настройки → Секреты.`;
+            return `На вашем компьютере повторяет только это чтение, до ${uses} раза. Остановить его можно в разделе Настройки → Приватность и данные.`;
           case "few":
-            return `На вашем компьютере повторяет только это чтение, до ${uses} раз. Остановить его можно в разделе Настройки → Секреты.`;
+            return `На вашем компьютере повторяет только это чтение, до ${uses} раз. Остановить его можно в разделе Настройки → Приватность и данные.`;
           case "many":
-            return `На вашем компьютере повторяет только это чтение, до ${uses} раз. Остановить его можно в разделе Настройки → Секреты.`;
+            return `На вашем компьютере повторяет только это чтение, до ${uses} раз. Остановить его можно в разделе Настройки → Приватность и данные.`;
           default:
-            return `На вашем компьютере повторяет только это чтение, до ${uses} раз. Остановить его можно в разделе Настройки → Секреты.`;
+            return `На вашем компьютере повторяет только это чтение, до ${uses} раз. Остановить его можно в разделе Настройки → Приватность и данные.`;
         }
       case "vi":
         switch (pluralCategory(input2.uses)) {
           default:
-            return `Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa ${uses} lần. Bạn có thể dừng trong Cài đặt → Bí mật.`;
+            return `Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa ${uses} lần. Bạn có thể dừng trong Cài đặt → Quyền riêng tư và dữ liệu.`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.uses)) {
           default:
-            return `在你的电脑上，只重复这一次完全相同的读取，最多 ${uses} 次。你可以在设置 → 机密中停止。`;
+            return `在你的电脑上，只重复这一次完全相同的读取，最多 ${uses} 次。你可以在设置 → 隐私和数据中停止。`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.uses)) {
           default:
-            return `在你的電腦上，只重複這次完全相同的讀取，最多 ${uses} 次。你可以在設定 → 機密中停止。`;
+            return `在你的電腦上，只重複這次完全相同的讀取，最多 ${uses} 次。你可以在設定 → 隱私和資料中停止。`;
         }
       case "en-XA":
         switch (pluralCategory(input2.uses, "en")) {
           case "one":
-            return `[Öñ ýöûŕ çöɱþûţéŕ, ŕéþéáţš öñļý ţĥîš éẋáçţ ŕéáð, ûþ ţö ${uses} ţîɱé. Ýöû çáñ šţöþ îţ îñ Šéţţîñĝš → Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Öñ ýöûŕ çöɱþûţéŕ, ŕéþéáţš öñļý ţĥîš éẋáçţ ŕéáð, ûþ ţö ${uses} ţîɱé. Ýöû çáñ šţöþ îţ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Öñ ýöûŕ çöɱþûţéŕ, ŕéþéáţš öñļý ţĥîš éẋáçţ ŕéáð, ûþ ţö ${uses} ţîɱéš. Ýöû çáñ šţöþ îţ îñ Šéţţîñĝš → Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Öñ ýöûŕ çöɱþûţéŕ, ŕéþéáţš öñļý ţĥîš éẋáçţ ŕéáð, ûþ ţö ${uses} ţîɱéš. Ýöû çáñ šţöþ îţ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.uses, "en")) {
           case "one":
-            return `‮On your computer, repeats only this exact read, up to ‬${uses}‮ time. You can stop it in Settings → Secrets.‬`;
+            return `‮On your computer, repeats only this exact read, up to ‬${uses}‮ time. You can stop it in Settings → Privacy and data.‬`;
           default:
-            return `‮On your computer, repeats only this exact read, up to ‬${uses}‮ times. You can stop it in Settings → Secrets.‬`;
+            return `‮On your computer, repeats only this exact read, up to ‬${uses}‮ times. You can stop it in Settings → Privacy and data.‬`;
         }
     }
     switch (pluralCategory(input2.uses)) {
       case "one":
-        return `On your computer, repeats only this exact read, up to ${uses} time. You can stop it in Settings → Secrets.`;
+        return `On your computer, repeats only this exact read, up to ${uses} time. You can stop it in Settings → Privacy and data.`;
       default:
-        return `On your computer, repeats only this exact read, up to ${uses} times. You can stop it in Settings → Secrets.`;
+        return `On your computer, repeats only this exact read, up to ${uses} times. You can stop it in Settings → Privacy and data.`;
     }
   }
   function secretsApprovalReason() {
@@ -219722,37 +219977,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `ليس لدى ${computer} شاشة لنافذة مخزن الأسرار، لذا لا تستطيع هذه البطاقة فتح قفله. توضّح الإعدادات ← الأسرار الطريقة.`;
+        return `ليس لدى ${computer} شاشة لنافذة مخزن الأسرار، لذا لا تستطيع هذه البطاقة فتح قفله. توضّح الإعدادات ← الخصوصية والبيانات الطريقة.`;
       case "cs":
-        return `Počítač ${computer} nemá obrazovku pro výzvu úložiště tajných údajů, takže ho tato karta nemůže odemknout. Postup najdete v Nastavení → Tajné údaje.`;
+        return `Počítač ${computer} nemá obrazovku pro výzvu úložiště tajných údajů, takže ho tato karta nemůže odemknout. Postup najdete v Nastavení → Soukromí a data.`;
       case "de":
-        return `${computer} hat keinen Bildschirm für die Abfrage des Geheimnisspeichers, daher kann diese Karte ihn nicht entsperren. Einstellungen → Geheimnisse sagt, wie es geht.`;
+        return `${computer} hat keinen Bildschirm für die Abfrage des Geheimnisspeichers, daher kann diese Karte ihn nicht entsperren. Einstellungen → Datenschutz und Daten sagt, wie es geht.`;
       case "es":
-        return `${computer} no tiene pantalla para el aviso del almacén de secretos, así que esta tarjeta no puede desbloquearlo. Ajustes → Secretos explica cómo.`;
+        return `${computer} no tiene pantalla para el aviso del almacén de secretos, así que esta tarjeta no puede desbloquearlo. Ajustes → Privacidad y datos explica cómo.`;
       case "fr":
-        return `${computer} n'a pas d'écran pour l'invite du stockage des secrets, donc cette carte ne peut pas le déverrouiller. Réglages → Secrets explique comment faire.`;
+        return `${computer} n'a pas d'écran pour l'invite du stockage des secrets, donc cette carte ne peut pas le déverrouiller. Réglages → Confidentialité et données explique comment faire.`;
       case "ja":
-        return `${computer} には、シークレット保管場所の確認画面を出す画面がないため、このカードではロックを解除できません。方法は 設定 → シークレット にあります。`;
+        return `${computer} には、プライバシーとデータ保管場所の確認画面を出す画面がないため、このカードではロックを解除できません。方法は 設定 → プライバシーとデータ にあります。`;
       case "ko":
-        return `${computer}에는 비밀 저장소의 안내 창을 띄울 화면이 없어서 이 카드로는 잠금을 해제할 수 없어요. 방법은 설정 → 비밀 정보에 있어요.`;
+        return `${computer}에는 비밀 저장소의 안내 창을 띄울 화면이 없어서 이 카드로는 잠금을 해제할 수 없어요. 방법은 설정 → 개인정보와 데이터에 있어요.`;
       case "pl":
-        return `Komputer ${computer} nie ma ekranu, na którym pojawiłby się monit magazynu sekretów, więc ta karta nie może go odblokować. Jak to zrobić, podaje sekcja Ustawienia → Sekrety.`;
+        return `Komputer ${computer} nie ma ekranu, na którym pojawiłby się monit magazynu sekretów, więc ta karta nie może go odblokować. Jak to zrobić, podaje sekcja Ustawienia → Prywatność i dane.`;
       case "pt-BR":
-        return `${computer} não tem tela para o aviso do armazenamento de segredos, então este cartão não consegue desbloqueá-lo. Ajustes → Segredos explica como.`;
+        return `${computer} não tem tela para o aviso do armazenamento de segredos, então este cartão não consegue desbloqueá-lo. Ajustes → Privacidade e dados explica como.`;
       case "ru":
-        return `У компьютера ${computer} нет экрана для запроса хранилища секретов, поэтому эта карточка не может его разблокировать. Как это сделать, сказано в разделе Настройки → Секреты.`;
+        return `У компьютера ${computer} нет экрана для запроса хранилища секретов, поэтому эта карточка не может его разблокировать. Как это сделать, сказано в разделе Настройки → Приватность и данные.`;
       case "vi":
-        return `${computer} không có màn hình để hiện hộp thoại của kho bí mật, nên thẻ này không mở khóa được. Cài đặt → Bí mật cho biết cách làm.`;
+        return `${computer} không có màn hình để hiện hộp thoại của kho bí mật, nên thẻ này không mở khóa được. Cài đặt → Quyền riêng tư và dữ liệu cho biết cách làm.`;
       case "zh-Hans":
-        return `${computer}没有屏幕来显示机密存储的提示，所以这张卡片无法解锁它。设置 → 机密中有解锁方法。`;
+        return `${computer}没有屏幕来显示机密存储的提示，所以这张卡片无法解锁它。设置 → 隐私和数据中有解锁方法。`;
       case "zh-Hant":
-        return `${computer}沒有螢幕來顯示機密儲存區的提示，所以這張卡片無法解鎖它。設定 → 機密中有解鎖方法。`;
+        return `${computer}沒有螢幕來顯示機密儲存區的提示，所以這張卡片無法解鎖它。設定 → 隱私和資料中有解鎖方法。`;
       case "en-XA":
-        return `[${computer} ĥáš ñö šçŕééñ ƒöŕ ţĥé šéçŕéţ šţöŕé'š þŕöɱþţ, šö ţĥîš çáŕð çáññöţ ûñļöçķ îţ. Šéţţîñĝš → Šéçŕéţš šáýš ĥöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} ĥáš ñö šçŕééñ ƒöŕ ţĥé šéçŕéţ šţöŕé'š þŕöɱþţ, šö ţĥîš çáŕð çáññöţ ûñļöçķ îţ. Šéţţîñĝš → Þŕîṽáçý áñð ðáţá šáýš ĥöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${computer}‮ has no screen for the secret store's prompt, so this card cannot unlock it. Settings → Secrets says how.‬`;
+        return `${computer}‮ has no screen for the secret store's prompt, so this card cannot unlock it. Settings → Privacy and data says how.‬`;
     }
-    return `${computer} has no screen for the secret store's prompt, so this card cannot unlock it. Settings → Secrets says how.`;
+    return `${computer} has no screen for the secret store's prompt, so this card cannot unlock it. Settings → Privacy and data says how.`;
   }
   function secretsAskNoStoreHow() {
     switch (currentLanguage()) {
@@ -220003,37 +220258,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsAskRecovery() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحتاج تخزين الأسرار إلى استرداد قبل أن يحفظ أي شيء. افتح الإعدادات ← الأسرار لترى الخيارات.`;
+        return `يحتاج تخزين الأسرار إلى استرداد قبل أن يحفظ أي شيء. افتح الإعدادات ← الخصوصية والبيانات لترى الخيارات.`;
       case "cs":
-        return `Úložiště Tajných údajů potřebuje obnovu, než bude moct cokoli uložit. Možnosti najdete v Nastavení → Tajné údaje.`;
+        return `Úložiště Tajných údajů potřebuje obnovu, než bude moct cokoli uložit. Možnosti najdete v Nastavení → Soukromí a data.`;
       case "de":
-        return `Der Speicher für Geheimnisse muss wiederhergestellt werden, bevor er etwas speichern kann. Öffne Einstellungen → Geheimnisse, um die Möglichkeiten zu sehen.`;
+        return `Der Speicher für Geheimnisse muss wiederhergestellt werden, bevor er etwas speichern kann. Öffne Einstellungen → Datenschutz und Daten, um die Möglichkeiten zu sehen.`;
       case "es":
-        return `El almacén de Secretos necesita recuperarse antes de poder guardar nada. Abre Ajustes → Secretos para ver las opciones.`;
+        return `El almacén de Secretos necesita recuperarse antes de poder guardar nada. Abre Ajustes → Privacidad y datos para ver las opciones.`;
       case "fr":
-        return `Le stockage de Secrets doit être récupéré avant de pouvoir enregistrer quoi que ce soit. Ouvrez Réglages → Secrets pour voir les options.`;
+        return `Le stockage de Secrets doit être récupéré avant de pouvoir enregistrer quoi que ce soit. Ouvrez Réglages → Confidentialité et données pour voir les options.`;
       case "ja":
-        return `シークレットの保管場所は、何かを保存する前に復旧が必要です。設定 → シークレットを開いて、方法を確認してください。`;
+        return `シークレットの保管場所は、何かを保存する前に復旧が必要です。設定 → プライバシーとデータを開いて、方法を確認してください。`;
       case "ko":
-        return `비밀 정보 저장소는 무엇이든 저장하기 전에 복구가 필요해요. 설정 → 비밀 정보를 열어 방법을 확인하세요.`;
+        return `비밀 정보 저장소는 무엇이든 저장하기 전에 복구가 필요해요. 설정 → 개인정보와 데이터를 열어 방법을 확인하세요.`;
       case "pl":
-        return `Magazyn Sekretów wymaga odzyskania, zanim będzie mógł cokolwiek zapisać. Otwórz Ustawienia → Sekrety, aby zobaczyć opcje.`;
+        return `Magazyn Sekretów wymaga odzyskania, zanim będzie mógł cokolwiek zapisać. Otwórz Ustawienia → Prywatność i dane, aby zobaczyć opcje.`;
       case "pt-BR":
-        return `O armazenamento de Segredos precisa de recuperação antes de salvar qualquer coisa. Abra Ajustes → Segredos para ver as opções.`;
+        return `O armazenamento de Segredos precisa de recuperação antes de salvar qualquer coisa. Abra Ajustes → Privacidade e dados para ver as opções.`;
       case "ru":
-        return `Секреты нужно восстановить, прежде чем в них можно будет что-то сохранить. Откройте Настройки → Секреты, чтобы увидеть варианты.`;
+        return `Секреты нужно восстановить, прежде чем в них можно будет что-то сохранить. Откройте Настройки → Приватность и данные, чтобы увидеть варианты.`;
       case "vi":
-        return `Kho lưu trữ Bí mật cần khôi phục trước khi có thể lưu. Mở Cài đặt → Bí mật để xem các tùy chọn.`;
+        return `Kho lưu trữ Bí mật cần khôi phục trước khi có thể lưu. Mở Cài đặt → Quyền riêng tư và dữ liệu để xem các tùy chọn.`;
       case "zh-Hans":
-        return `机密存储需要先恢复才能保存内容。打开设置 → 机密查看可选做法。`;
+        return `机密存储需要先恢复才能保存内容。打开设置 → 隐私和数据查看可选做法。`;
       case "zh-Hant":
-        return `機密儲存區需要先復原才能儲存內容。打開設定 → 機密查看可用做法。`;
+        return `機密儲存區需要先復原才能儲存內容。打開設定 → 隱私和資料查看可用做法。`;
       case "en-XA":
-        return `[Šéçŕéţš šţöŕáĝé ñééðš ŕéçöṽéŕý ƀéƒöŕé îţ çáñ šáṽé áñýţĥîñĝ. Öþéñ Šéţţîñĝš → Šéçŕéţš ţö šéé ţĥé öþţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš šţöŕáĝé ñééðš ŕéçöṽéŕý ƀéƒöŕé îţ çáñ šáṽé áñýţĥîñĝ. Öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá ţö šéé ţĥé öþţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets storage needs recovery before it can save anything. Open Settings → Secrets to see the options.‬`;
+        return `‮Secrets storage needs recovery before it can save anything. Open Settings → Privacy and data to see the options.‬`;
     }
-    return `Secrets storage needs recovery before it can save anything. Open Settings → Secrets to see the options.`;
+    return `Secrets storage needs recovery before it can save anything. Open Settings → Privacy and data to see the options.`;
   }
   function secretsAskReplaceMany(input2) {
     const count = formatNumber(input2.count);
@@ -224995,37 +225250,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsSealNoCopy() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على شريحة TPM فتح الأسرار. إذا لم تتوفر نسخة صالحة في سلسلة المفاتيح، استخدم نسخة احتياطية أو ابدأ من جديد في «الإعدادات»، «الأسرار».`;
+        return `تعذّر على شريحة TPM فتح الأسرار. إذا لم تتوفر نسخة صالحة في سلسلة المفاتيح، استخدم نسخة احتياطية أو ابدأ من جديد في «الإعدادات»، «الخصوصية والبيانات».`;
       case "cs":
-        return `TPM nedokázal otevřít tajné údaje. Bez použitelné kopie v klíčence použijte zálohu nebo začněte znovu v Nastavení → Tajné údaje.`;
+        return `TPM nedokázal otevřít tajné údaje. Bez použitelné kopie v klíčence použijte zálohu nebo začněte znovu v Nastavení → Soukromí a data.`;
       case "de":
-        return `Das TPM konnte die Geheimnisse nicht öffnen. Ohne nutzbare Kopie im Schlüsselbund kannst du unter Einstellungen → Geheimnisse ein Backup verwenden oder neu anfangen.`;
+        return `Das TPM konnte die Geheimnisse nicht öffnen. Ohne nutzbare Kopie im Schlüsselbund kannst du unter Einstellungen → Datenschutz und Daten ein Backup verwenden oder neu anfangen.`;
       case "es":
-        return `El TPM no pudo abrir Secretos. Si no hay una copia utilizable en el llavero, usa una copia de seguridad o empieza de nuevo en Ajustes → Secretos.`;
+        return `El TPM no pudo abrir Secretos. Si no hay una copia utilizable en el llavero, usa una copia de seguridad o empieza de nuevo en Ajustes → Privacidad y datos.`;
       case "fr":
-        return `Le TPM n’a pas pu ouvrir les secrets. Sans copie utilisable dans le trousseau, utilisez une sauvegarde ou repartez de zéro dans Réglages → Secrets.`;
+        return `Le TPM n’a pas pu ouvrir les secrets. Sans copie utilisable dans le trousseau, utilisez une sauvegarde ou repartez de zéro dans Réglages → Confidentialité et données.`;
       case "ja":
-        return `TPM でシークレットを開けませんでした。キーリングのコピーを使えない場合は、「設定」→「シークレット」でバックアップを使うか、最初からやり直してください。`;
+        return `TPM でシークレットを開けませんでした。キーリングのコピーを使えない場合は、「設定」→「プライバシーとデータ」でバックアップを使うか、最初からやり直してください。`;
       case "ko":
-        return `TPM이 비밀 정보를 열지 못했어요. 키링에 사용할 수 있는 사본이 없으면 설정 → 비밀 정보에서 백업을 사용하거나 처음부터 다시 시작하세요.`;
+        return `TPM이 비밀 정보를 열지 못했어요. 키링에 사용할 수 있는 사본이 없으면 설정 → 개인정보와 데이터에서 백업을 사용하거나 처음부터 다시 시작하세요.`;
       case "pl":
-        return `Moduł TPM nie mógł otworzyć sekretów. Jeśli nie można użyć kopii w bazie kluczy, skorzystaj z kopii zapasowej lub zacznij od nowa w Ustawieniach → Sekrety.`;
+        return `Moduł TPM nie mógł otworzyć sekretów. Jeśli nie można użyć kopii w bazie kluczy, skorzystaj z kopii zapasowej lub zacznij od nowa w Ustawieniach → Prywatność i dane.`;
       case "pt-BR":
-        return `O TPM não conseguiu abrir os segredos. Sem uma cópia utilizável no chaveiro, use um backup ou recomece em Ajustes → Segredos.`;
+        return `O TPM não conseguiu abrir os segredos. Sem uma cópia utilizável no chaveiro, use um backup ou recomece em Ajustes → Privacidade e dados.`;
       case "ru":
-        return `Модуль TPM не смог открыть секреты. Если копию в связке ключей нельзя использовать, восстановите секреты из резервной копии или начните заново в разделе «Настройки» → «Секреты».`;
+        return `Модуль TPM не смог открыть секреты. Если копию в связке ключей нельзя использовать, восстановите секреты из резервной копии или начните заново в разделе «Настройки» → «Приватность и данные».`;
       case "vi":
-        return `TPM không thể mở Bí mật. Nếu không dùng được bản sao trong chuỗi khóa, hãy dùng bản sao lưu hoặc bắt đầu lại trong Cài đặt → Bí mật.`;
+        return `TPM không thể mở Bí mật. Nếu không dùng được bản sao trong chuỗi khóa, hãy dùng bản sao lưu hoặc bắt đầu lại trong Cài đặt → Quyền riêng tư và dữ liệu.`;
       case "zh-Hans":
-        return `TPM 无法打开机密。如果密钥环中没有可用的副本，请在“设置”→“机密”中使用备份或重新开始。`;
+        return `TPM 无法打开机密。如果密钥环中没有可用的副本，请在“设置”→“隐私和数据”中使用备份或重新开始。`;
       case "zh-Hant":
-        return `TPM 無法開啟機密。如果金鑰圈中沒有可用的副本，請在「設定」→「機密」中使用備份或重新開始。`;
+        return `TPM 無法開啟機密。如果金鑰圈中沒有可用的副本，請在「設定」→「隱私和資料」中使用備份或重新開始。`;
       case "en-XA":
-        return `[Ţĥé ŢÞṀ çöûļðñ’ţ öþéñ Šéçŕéţš. Ŵîţĥöûţ á ûšáƀļé ķéýŕîñĝ çöþý, ûšé á ƀáçķûþ öŕ šţáŕţ öṽéŕ îñ Šéţţîñĝš, Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŢÞṀ çöûļðñ’ţ öþéñ Šéçŕéţš. Ŵîţĥöûţ á ûšáƀļé ķéýŕîñĝ çöþý, ûšé á ƀáçķûþ öŕ šţáŕţ öṽéŕ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings, Secrets.‬`;
+        return `‮The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings → Privacy and data.‬`;
     }
-    return `The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings, Secrets.`;
+    return `The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings → Privacy and data.`;
   }
   function secretsSealRecover() {
     switch (currentLanguage()) {
@@ -226834,37 +227089,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAddProjectLabel() {
     switch (currentLanguage()) {
       case "ar":
-        return `إضافة مشروع`;
+        return `إضافة لعبة`;
       case "cs":
-        return `Přidat projekt`;
+        return `Přidat hru`;
       case "de":
-        return `Projekt hinzufügen`;
+        return `Spiel hinzufügen`;
       case "es":
-        return `Agregar proyecto`;
+        return `Agregar un juego`;
       case "fr":
-        return `Ajouter un projet`;
+        return `Ajouter un jeu`;
       case "ja":
-        return `プロジェクトを追加`;
+        return `ゲームを追加`;
       case "ko":
-        return `프로젝트 추가`;
+        return `게임 추가`;
       case "pl":
-        return `Dodaj projekt`;
+        return `Dodaj grę`;
       case "pt-BR":
-        return `Adicionar projeto`;
+        return `Adicionar um jogo`;
       case "ru":
-        return `Добавить проект`;
+        return `Добавить игру`;
       case "vi":
-        return `Thêm dự án`;
+        return `Thêm trò chơi`;
       case "zh-Hans":
-        return `添加项目`;
+        return `添加游戏`;
       case "zh-Hant":
-        return `加入專案`;
+        return `加入遊戲`;
       case "en-XA":
-        return `[Åðð þŕöĵéçţ ~~~~]`;
+        return `[Åðð á ĝáɱé ~~~~]`;
       case "ar-XB":
-        return `‮Add project‬`;
+        return `‮Add a game‬`;
     }
-    return `Add project`;
+    return `Add a game`;
   }
   function settingsAddProjectLimitedAccounts() {
     switch (currentLanguage()) {
@@ -227298,37 +227553,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const project = input2.project;
     switch (currentLanguage()) {
       case "ar":
-        return `أُضيف ${project}. تعذّر تأكيد الوصول للحسابات ${accounts}. تحقّق من «الاستخدام في» ضمن الإعدادات ← الذكاء.`;
+        return `أُضيف ${project}. تعذّر تأكيد الوصول للحسابات ${accounts}. تحقّق من «الاستخدام في» ضمن الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Přidáno: ${project}. U účtů ${accounts} se nepodařilo ověřit přístup. Zkontrolujte „Použít pro“ v Nastavení → Inteligence.`;
+        return `Přidáno: ${project}. U účtů ${accounts} se nepodařilo ověřit přístup. Zkontrolujte „Použít pro“ v Nastavení → AI a útrata.`;
       case "de":
-        return `${project} wurde hinzugefügt. Der Zugriff für ${accounts} konnte nicht bestätigt werden. Prüfe „Verwenden für“ unter Einstellungen → Intelligenz.`;
+        return `${project} wurde hinzugefügt. Der Zugriff für ${accounts} konnte nicht bestätigt werden. Prüfe „Verwenden für“ unter Einstellungen → KI und Kosten.`;
       case "es":
-        return `Se añadió ${project}. No se pudo confirmar el acceso de ${accounts}. Revisa «Usar en» en Configuración → Inteligencia.`;
+        return `Se añadió ${project}. No se pudo confirmar el acceso de ${accounts}. Revisa «Usar en» en Configuración → IA y gastos.`;
       case "fr":
-        return `${project} a été ajouté. Impossible de confirmer l’accès pour ${accounts}. Vérifiez « Utiliser pour » dans Réglages → Intelligence.`;
+        return `${project} a été ajouté. Impossible de confirmer l’accès pour ${accounts}. Vérifiez « Utiliser pour » dans Réglages → IA et dépenses.`;
       case "ja":
-        return `${project} を追加しました。${accounts} のアクセスを確認できませんでした。設定 → インテリジェンスで使用先を確認してください。`;
+        return `${project} を追加しました。${accounts} のアクセスを確認できませんでした。設定 → AI と費用で使用先を確認してください。`;
       case "ko":
-        return `${project}을(를) 추가했습니다. ${accounts}의 액세스를 확인하지 못했습니다. 설정 → 지능에서 사용 범위를 확인하세요.`;
+        return `${project}을(를) 추가했습니다. ${accounts}의 액세스를 확인하지 못했습니다. 설정 → AI와 비용에서 사용 범위를 확인하세요.`;
       case "pl":
-        return `Dodano projekt ${project}. Nie udało się potwierdzić dostępu dla kont: ${accounts}. Sprawdź „Używaj w” w sekcji Ustawienia → Inteligencja.`;
+        return `Dodano projekt ${project}. Nie udało się potwierdzić dostępu dla kont: ${accounts}. Sprawdź „Używaj w” w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `${project} foi adicionado. Não foi possível confirmar o acesso de ${accounts}. Confira “Usar em” em Ajustes → Inteligência.`;
+        return `${project} foi adicionado. Não foi possível confirmar o acesso de ${accounts}. Confira “Usar em” em Ajustes → IA e gastos.`;
       case "ru":
-        return `Проект ${project} добавлен. Не удалось подтвердить доступ для аккаунтов: ${accounts}. Проверьте «Использовать в» в разделе «Настройки → Интеллект».`;
+        return `Проект ${project} добавлен. Не удалось подтвердить доступ для аккаунтов: ${accounts}. Проверьте «Использовать в» в разделе «Настройки → ИИ и расходы».`;
       case "vi":
-        return `Đã thêm ${project}. Không thể xác nhận quyền truy cập cho ${accounts}. Hãy kiểm tra mục Dùng cho trong Cài đặt → Trí tuệ.`;
+        return `Đã thêm ${project}. Không thể xác nhận quyền truy cập cho ${accounts}. Hãy kiểm tra mục Dùng cho trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `已添加 ${project}。无法确认 ${accounts} 的访问权限。请在设置 → 智能中检查“用于”。`;
+        return `已添加 ${project}。无法确认 ${accounts} 的访问权限。请在设置 → AI 和花费中检查“用于”。`;
       case "zh-Hant":
-        return `已新增 ${project}。無法確認 ${accounts} 的存取權限。請在設定 → 智慧等級中查看「用於」。`;
+        return `已新增 ${project}。無法確認 ${accounts} 的存取權限。請在設定 → AI 和花費中查看「用於」。`;
       case "en-XA":
-        return `[Åððéð ${project}. Åççéšš çöûļð ñöţ ƀé çöñƒîŕɱéð ƒöŕ ${accounts}. Çĥéçķ Ûšé öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åððéð ${project}. Åççéšš çöûļð ñöţ ƀé çöñƒîŕɱéð ƒöŕ ${accounts}. Çĥéçķ Ûšé öñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Added ‬${project}‮. Access could not be confirmed for ‬${accounts}‮. Check Use on in Settings → Intelligence.‬`;
+        return `‮Added ‬${project}‮. Access could not be confirmed for ‬${accounts}‮. Check Use on in Settings → AI and spending.‬`;
     }
-    return `Added ${project}. Access could not be confirmed for ${accounts}. Check Use on in Settings → Intelligence.`;
+    return `Added ${project}. Access could not be confirmed for ${accounts}. Check Use on in Settings → AI and spending.`;
   }
   function settingsAddProjectStart() {
     switch (currentLanguage()) {
@@ -227831,37 +228086,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceCardSize() {
     switch (currentLanguage()) {
       case "ar":
-        return `حجم البطاقة الافتراضي`;
+        return `حجم البطاقة`;
       case "cs":
-        return `Výchozí velikost karet`;
+        return `Velikost karet`;
       case "de":
-        return `Standardgröße der Karten`;
+        return `Kartengröße`;
       case "es":
-        return `Tamaño predeterminado de las tarjetas`;
+        return `Tamaño de las tarjetas`;
       case "fr":
-        return `Taille des cartes par défaut`;
+        return `Taille des cartes`;
       case "ja":
-        return `カードの標準サイズ`;
+        return `カードの大きさ`;
       case "ko":
-        return `기본 카드 크기`;
+        return `카드 크기`;
       case "pl":
-        return `Domyślny rozmiar karty`;
+        return `Rozmiar kart`;
       case "pt-BR":
-        return `Tamanho padrão dos cartões`;
+        return `Tamanho dos cartões`;
       case "ru":
-        return `Размер карточек по умолчанию`;
+        return `Размер карточек`;
       case "vi":
-        return `Kích thước thẻ mặc định`;
+        return `Cỡ thẻ`;
       case "zh-Hans":
-        return `默认卡片大小`;
+        return `卡片大小`;
       case "zh-Hant":
-        return `預設卡片大小`;
+        return `卡片大小`;
       case "en-XA":
-        return `[Ðéƒáûļţ çáŕð šîžé ~~~~~~]`;
+        return `[Çáŕð šîžé ~~~]`;
       case "ar-XB":
-        return `‮Default card size‬`;
+        return `‮Card size‬`;
     }
-    return `Default card size`;
+    return `Card size`;
   }
   function settingsAppearanceCardSizeDescription() {
     switch (currentLanguage()) {
@@ -228638,37 +228893,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceSideBySide() {
     switch (currentLanguage()) {
       case "ar":
-        return `عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة`;
+        return `عرض الأقسام جنبًا إلى جنب`;
       case "cs":
-        return `Zobrazení vedle sebe v širokých oknech`;
+        return `Zobrazovat pohledy vedle sebe`;
       case "de":
-        return `Ansichten in breiten Fenstern nebeneinander zeigen`;
+        return `Ansichten nebeneinander zeigen`;
       case "es":
-        return `Mostrar las vistas lado a lado en ventanas anchas`;
+        return `Mostrar las vistas lado a lado`;
       case "fr":
-        return `Afficher les vues côte à côte dans les fenêtres larges`;
+        return `Afficher les vues côte à côte`;
       case "ja":
-        return `広いウィンドウでビューを並べて表示`;
+        return `表示を横に並べる`;
       case "ko":
-        return `넓은 창에서 보기를 나란히 표시`;
+        return `보기를 나란히 표시`;
       case "pl":
-        return `Pokazuj widoki obok siebie w szerokich oknach`;
+        return `Pokazuj widoki obok siebie`;
       case "pt-BR":
-        return `Mostrar as visualizações lado a lado em janelas largas`;
+        return `Mostrar as visões lado a lado`;
       case "ru":
-        return `Показывать виды рядом в широких окнах`;
+        return `Показывать виды рядом`;
       case "vi":
-        return `Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng`;
+        return `Hiện các phần cạnh nhau`;
       case "zh-Hans":
-        return `在宽窗口中并排显示视图`;
+        return `并排显示视图`;
       case "zh-Hant":
-        return `在寬視窗中並排顯示檢視`;
+        return `並排顯示檢視`;
       case "en-XA":
-        return `[Šĥöŵ ṽîéŵš šîðé ƀý šîðé öñ ŵîðé ŵîñðöŵš ~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ ṽîéŵš šîðé ƀý šîðé ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show views side by side on wide windows‬`;
+        return `‮Show views side by side‬`;
     }
-    return `Show views side by side on wide windows`;
+    return `Show views side by side`;
   }
   function settingsAppearanceSideBySideDescription() {
     switch (currentLanguage()) {
@@ -228708,37 +228963,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceSize() {
     switch (currentLanguage()) {
       case "ar":
-        return `الحجم`;
+        return `حجم النص`;
       case "cs":
-        return `Velikost`;
+        return `Velikost textu`;
       case "de":
-        return `Größe`;
+        return `Textgröße`;
       case "es":
-        return `Tamaño`;
+        return `Tamaño del texto`;
       case "fr":
-        return `Taille`;
+        return `Taille du texte`;
       case "ja":
-        return `サイズ`;
+        return `文字の大きさ`;
       case "ko":
-        return `크기`;
+        return `글자 크기`;
       case "pl":
-        return `Rozmiar`;
+        return `Rozmiar tekstu`;
       case "pt-BR":
-        return `Tamanho`;
+        return `Tamanho do texto`;
       case "ru":
-        return `Размер`;
+        return `Размер текста`;
       case "vi":
-        return `Kích thước`;
+        return `Cỡ chữ`;
       case "zh-Hans":
-        return `大小`;
+        return `文字大小`;
       case "zh-Hant":
-        return `大小`;
+        return `文字大小`;
       case "en-XA":
-        return `[Šîžé ~~]`;
+        return `[Ţéẋţ šîžé ~~~]`;
       case "ar-XB":
-        return `‮Size‬`;
+        return `‮Text size‬`;
     }
-    return `Size`;
+    return `Text size`;
   }
   function settingsAppearanceSizeDescription() {
     switch (currentLanguage()) {
@@ -229616,37 +229871,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const runbook = input2.runbook;
     switch (currentLanguage()) {
       case "ar":
-        return `يأتي مع دليل التشغيل ${runbook}. لتغييره أو إزالته، أوقف دليل التشغيل من الإعدادات، أدلة التشغيل.`;
+        return `يأتي مع دليل التشغيل ${runbook}. لتغييره أو إزالته، أوقف دليل التشغيل من الإعدادات، GM والمساعدون.`;
       case "cs":
-        return `Dodává ji postup ${runbook}. Chcete-li ji změnit nebo odebrat, vypněte tento postup v Nastavení, Postupy.`;
+        return `Dodává ji postup ${runbook}. Chcete-li ji změnit nebo odebrat, vypněte tento postup v Nastavení, GM a pomocníci.`;
       case "de":
-        return `Gehört zum Leitfaden ${runbook}. Um sie zu ändern oder zu entfernen, schalte den Leitfaden unter Einstellungen, Leitfäden aus.`;
+        return `Gehört zum Leitfaden ${runbook}. Um sie zu ändern oder zu entfernen, schalte den Leitfaden unter Einstellungen, GM und Helfer aus.`;
       case "es":
-        return `Viene con el manual ${runbook}. Para cambiarla o quitarla, desactiva el manual en Configuración, Manuales.`;
+        return `Viene con el manual ${runbook}. Para cambiarla o quitarla, desactiva el manual en Configuración, GM y ayudantes.`;
       case "fr":
-        return `Fournie par la procédure ${runbook}. Pour la modifier ou la retirer, désactivez la procédure dans Réglages, Procédures.`;
+        return `Fournie par la procédure ${runbook}. Pour la modifier ou la retirer, désactivez la procédure dans Réglages, GM et assistants.`;
       case "ja":
-        return `ランブック「${runbook}」に付属しています。変更や削除をするには、設定のランブックでこのランブックをオフにしてください。`;
+        return `ランブック「${runbook}」に付属しています。変更や削除をするには、設定のGM とヘルパーでこのランブックをオフにしてください。`;
       case "ko":
-        return `${runbook} 런북과 함께 제공됩니다. 바꾸거나 없애려면 설정의 런북에서 이 런북을 끄세요.`;
+        return `${runbook} 런북과 함께 제공됩니다. 바꾸거나 없애려면 설정의 GM과 도우미에서 이 런북을 끄세요.`;
       case "pl":
-        return `Jest częścią procedury ${runbook}. Aby ją zmienić lub usunąć, wyłącz tę procedurę w sekcji Ustawienia → Procedury.`;
+        return `Jest częścią procedury ${runbook}. Aby ją zmienić lub usunąć, wyłącz tę procedurę w sekcji Ustawienia → GM i pomocnicy.`;
       case "pt-BR":
-        return `Vem com o manual ${runbook}. Para alterá-la ou removê-la, desative o manual em Ajustes, Manuais.`;
+        return `Vem com o manual ${runbook}. Para alterá-la ou removê-la, desative o manual em Ajustes, GM e ajudantes.`;
       case "ru":
-        return `Появилась вместе с руководством ${runbook}. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → Руководства.`;
+        return `Появилась вместе с руководством ${runbook}. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → GM и помощники.`;
       case "vi":
-        return `Đi kèm với quy trình ${runbook}. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, Quy trình.`;
+        return `Đi kèm với quy trình ${runbook}. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, GM và trợ thủ.`;
       case "zh-Hans":
-        return `随 ${runbook} 操作手册提供。要更改或移除它，请在设置的操作手册中关闭该手册。`;
+        return `随 ${runbook} 操作手册提供。要更改或移除它，请在设置的GM 和助手中关闭该手册。`;
       case "zh-Hant":
-        return `隨 ${runbook} 作業手冊提供。若要變更或移除，請在設定的作業手冊中關閉該手冊。`;
+        return `隨 ${runbook} 作業手冊提供。若要變更或移除，請在設定的GM 和助手中關閉該手冊。`;
       case "en-XA":
-        return `[Çöɱéš ŵîţĥ ţĥé ${runbook} ŕûñƀööķ. Ţö çĥáñĝé öŕ ŕéɱöṽé îţ, ţûŕñ ţĥé ŕûñƀööķ öƒƒ îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöɱéš ŵîţĥ ţĥé ${runbook} ŕûñƀööķ. Ţö çĥáñĝé öŕ ŕéɱöṽé îţ, ţûŕñ ţĥé ŕûñƀööķ öƒƒ îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Comes with the ‬${runbook}‮ runbook. To change or remove it, turn the runbook off in Settings, Runbooks.‬`;
+        return `‮Comes with the ‬${runbook}‮ runbook. To change or remove it, turn the runbook off in Settings → GM and helpers.‬`;
     }
-    return `Comes with the ${runbook} runbook. To change or remove it, turn the runbook off in Settings, Runbooks.`;
+    return `Comes with the ${runbook} runbook. To change or remove it, turn the runbook off in Settings → GM and helpers.`;
   }
   function settingsAutomationCancelCleared() {
     switch (currentLanguage()) {
@@ -229712,11 +229967,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已變更。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was changed.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was changed.‬`;
     }
-    return `Taken back before your GM read it, because the automation was changed.`;
+    return `Taken back before your GM read it, because the automatic job was changed.`;
   }
   function settingsAutomationCancelPaused() {
     switch (currentLanguage()) {
@@ -229747,11 +230002,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已暫停。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was paused.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was paused.‬`;
     }
-    return `Taken back before your GM read it, because the automation was paused.`;
+    return `Taken back before your GM read it, because the automatic job was paused.`;
   }
   function settingsAutomationCard(input2) {
     const title = input2.title;
@@ -233415,11 +233670,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨這台電腦的時鐘，所以你旅行時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationLocalTimeNoteThere(input2) {
     const where = input2.where;
@@ -233451,11 +233706,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨 ${where} 上的時鐘，所以那台電腦移動到別的時區時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationMinutes() {
     switch (currentLanguage()) {
@@ -234652,11 +234907,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `此自動化的執行學到的內容，讓之後的執行更快開始。執行啟動的助手會編輯它們，你也可以。它們是建議，絕不是指令。`;
       case "en-XA":
-        return `[Ŵĥáţ ţĥîš áûţöɱáţîöñ'š ŕûñš ļéáŕñéð, šö ļáţéŕ ŕûñš šţáŕţ ƒášţéŕ. Å ĥéļþéŕ á ŕûñ šţáŕţš éðîţš ţĥéɱ; ýöû çáñ ţöö. Ţĥéý áŕé áðṽîçé, ñéṽéŕ îñšţŕûçţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ţĥîš áûţöɱáţîç ĵöƀ'š ŕûñš ļéáŕñéð, šö ļáţéŕ ŕûñš šţáŕţ ƒášţéŕ. Å ĥéļþéŕ á ŕûñ šţáŕţš éðîţš ţĥéɱ; ýöû çáñ ţöö. Ţĥéý áŕé áðṽîçé, ñéṽéŕ îñšţŕûçţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What this automation's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.‬`;
+        return `‮What this automatic job's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.‬`;
     }
-    return `What this automation's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.`;
+    return `What this automatic job's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.`;
   }
   function settingsAutomationNotesOlder() {
     switch (currentLanguage()) {
@@ -234687,11 +234942,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `寫於你上次變更此自動化之前。`;
       case "en-XA":
-        return `[Ŵŕîţţéñ ƀéƒöŕé ýöû ļášţ çĥáñĝéð ţĥîš áûţöɱáţîöñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Ŵŕîţţéñ ƀéƒöŕé ýöû ļášţ çĥáñĝéð ţĥîš áûţöɱáţîç ĵöƀ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Written before you last changed this automation.‬`;
+        return `‮Written before you last changed this automatic job.‬`;
     }
-    return `Written before you last changed this automation.`;
+    return `Written before you last changed this automatic job.`;
   }
   function settingsAutomationNotesSave() {
     switch (currentLanguage()) {
@@ -236846,11 +237101,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `開啟這項自動化`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîöñ ~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîç ĵöƀ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on this automation‬`;
+        return `‮Turn on this automatic job‬`;
     }
-    return `Turn on this automation`;
+    return `Turn on this automatic job`;
   }
   function settingsAutomationTurnOnQuestion() {
     switch (currentLanguage()) {
@@ -236916,11 +237171,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `目前無法讀取你的自動化。`;
       case "en-XA":
-        return `[Ýöûŕ áûţöɱáţîöñš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áûţöɱáţîç ĵöƀš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your automations cannot be read right now.‬`;
+        return `‮Your automatic jobs cannot be read right now.‬`;
     }
-    return `Your automations cannot be read right now.`;
+    return `Your automatic jobs cannot be read right now.`;
   }
   function settingsAutomationUnsaved() {
     switch (currentLanguage()) {
@@ -236986,11 +237241,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `此自動化每天執行多次，此版本的應用程式無法顯示。請更新應用程式後再變更它。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ŕûñš áţ šéṽéŕáļ ţîɱéš á ðáý, ŵĥîçĥ ţĥîš ṽéŕšîöñ öƒ ţĥé áþþ çáññöţ šĥöŵ. Ûþðáţé ţĥé áþþ ţö çĥáñĝé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ŕûñš áţ šéṽéŕáļ ţîɱéš á ðáý, ŵĥîçĥ ţĥîš ṽéŕšîöñ öƒ ţĥé áþþ çáññöţ šĥöŵ. Ûþðáţé ţĥé áþþ ţö çĥáñĝé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.‬`;
+        return `‮This automatic job runs at several times a day, which this version of the app cannot show. Update the app to change it.‬`;
     }
-    return `This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.`;
+    return `This automatic job runs at several times a day, which this version of the app cannot show. Update the app to change it.`;
   }
   function settingsAutomationUpdateHomeForTimes() {
     switch (currentLanguage()) {
@@ -237021,46 +237276,46 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在為自動化設定每天多個時間之前，請先更新你的 GM 所在的電腦上的 HeyGM。`;
       case "en-XA":
-        return `[Ûþðáţé ĤéýĜṀ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ĜṀ ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîöñ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé ĤéýĜṀ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ĜṀ ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîç ĵöƀ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update HeyGM on the computer where your GM lives before giving an automation several times a day.‬`;
+        return `‮Update HeyGM on the computer where your GM lives before giving an automatic job several times a day.‬`;
     }
-    return `Update HeyGM on the computer where your GM lives before giving an automation several times a day.`;
+    return `Update HeyGM on the computer where your GM lives before giving an automatic job several times a day.`;
   }
   function settingsAutomationUseOnNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `«الاستخدام في» الخاص بتكاملها في الإعدادات ← التكاملات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.`;
+        return `«الاستخدام في» الخاص بتكاملها في الإعدادات ← الألعاب والأدوات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.`;
       case "cs":
-        return `Volba „Použít pro“ jeho integrace v Nastavení → Integrace projekt tohoto pravidla vylučuje, takže pravidlo nečte žádné události, dokud „Použít pro“ projekt neuvede nebo se pravidlo nepřesune do uvedeného projektu.`;
+        return `Volba „Použít pro“ jeho integrace v Nastavení → Hry a nástroje projekt tohoto pravidla vylučuje, takže pravidlo nečte žádné události, dokud „Použít pro“ projekt neuvede nebo se pravidlo nepřesune do uvedeného projektu.`;
       case "de":
-        return `„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.`;
+        return `„Verwenden für“ ihrer Integration unter Einstellungen → Spiele und Werkzeuge schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.`;
       case "es":
-        return `El «Usar en» de su integración, en Configuración → Integraciones, deja fuera el proyecto de esta regla, así que no lee eventos hasta que «Usar en» incluya el proyecto o la regla pase a un proyecto incluido.`;
+        return `El «Usar en» de su integración, en Configuración → Juegos y herramientas, deja fuera el proyecto de esta regla, así que no lee eventos hasta que «Usar en» incluya el proyecto o la regla pase a un proyecto incluido.`;
       case "fr":
-        return `Le réglage « Utiliser pour » de son intégration, dans Réglages → Intégrations, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.`;
+        return `Le réglage « Utiliser pour » de son intégration, dans Réglages → Jeux et outils, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.`;
       case "ja":
-        return `設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。`;
+        return `設定 → ゲームとツール で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。`;
       case "ko":
-        return `설정 → 연동에서 이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서, 사용 범위에 프로젝트가 들어가거나 규칙이 포함된 프로젝트로 옮겨질 때까지 이벤트를 읽지 않아요.`;
+        return `설정 → 게임과 도구에서 이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서, 사용 범위에 프로젝트가 들어가거나 규칙이 포함된 프로젝트로 옮겨질 때까지 이벤트를 읽지 않아요.`;
       case "pl":
-        return `Ustawienie „Używaj w” jej integracji w sekcji Ustawienia → Integracje pomija projekt tej reguły, więc nie odczytuje ona zdarzeń, dopóki „Używaj w” nie obejmie projektu albo reguła nie przejdzie do objętego projektu.`;
+        return `Ustawienie „Używaj w” jej integracji w sekcji Ustawienia → Gry i narzędzia pomija projekt tej reguły, więc nie odczytuje ona zdarzeń, dopóki „Używaj w” nie obejmie projektu albo reguła nie przejdzie do objętego projektu.`;
       case "pt-BR":
-        return `O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.`;
+        return `O “Usar em” da integração dela, em Ajustes → Jogos e ferramentas, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.`;
       case "ru":
-        return `«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.`;
+        return `«Использовать в» её интеграции в разделе Настройки → Игры и инструменты не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.`;
       case "vi":
-        return `Mục Dùng cho của tích hợp trong Cài đặt → Tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.`;
+        return `Mục Dùng cho của tích hợp trong Cài đặt → Trò chơi và công cụ không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.`;
       case "zh-Hans":
-        return `它的集成在 设置 → 集成 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。`;
+        return `它的集成在 设置 → 游戏和工具 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。`;
       case "zh-Hant":
-        return `它的整合在 設定 → 整合 中的「用於」沒有包含這條規則的專案，所以在「用於」包含該專案或規則移到已包含的專案之前，它不會讀取任何事件。`;
+        return `它的整合在 設定 → 遊戲和工具 中的「用於」沒有包含這條規則的專案，所以在「用於」包含該專案或規則移到已包含的專案之前，它不會讀取任何事件。`;
       case "en-XA":
-        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš ûñţîļ Ûšé öñ ļîšţš ţĥé þŕöĵéçţ öŕ ţĥé ŕûļé ɱöṽéš ţö á ļîšţéð öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš ûñţîļ Ûšé öñ ļîšţš ţĥé þŕöĵéçţ öŕ ţĥé ŕûļé ɱöṽéš ţö á ļîšţéð öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.‬`;
+        return `‮Its integration's Use on in Settings → Games and tools keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.‬`;
     }
-    return `Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.`;
+    return `Its integration's Use on in Settings → Games and tools keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.`;
   }
   function settingsAutomationUseOnWhen() {
     switch (currentLanguage()) {
@@ -237619,11 +237874,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîç ĵöƀš ŕûñ öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input2) {
     const where = input2.where;
@@ -237655,11 +237910,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîç ĵöƀš ŕûñ öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automatic jobs run on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automatic jobs run on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneThisComputer(input2) {
     const zone = input2.zone;
@@ -237696,6 +237951,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${zone}‮ · this computer‬`;
     }
     return `${zone} · this computer`;
+  }
+  function settingsBackTo(input2) {
+    const page = input2.page;
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى ${page}`;
+      case "cs":
+        return `Zpět: ${page}`;
+      case "de":
+        return `Zurück zu ${page}`;
+      case "es":
+        return `Volver a ${page}`;
+      case "fr":
+        return `Retour : ${page}`;
+      case "ja":
+        return `${page}に戻る`;
+      case "ko":
+        return `${page}(으)로 돌아가기`;
+      case "pl":
+        return `Wróć: ${page}`;
+      case "pt-BR":
+        return `Voltar para ${page}`;
+      case "ru":
+        return `Назад: ${page}`;
+      case "vi":
+        return `Quay lại ${page}`;
+      case "zh-Hans":
+        return `返回${page}`;
+      case "zh-Hant":
+        return `返回${page}`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ${page} ~~~]`;
+      case "ar-XB":
+        return `‮Back to ‬${page}`;
+    }
+    return `Back to ${page}`;
   }
   function settingsBudgetAllFree() {
     switch (currentLanguage()) {
@@ -238764,37 +239055,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudePolicyCrewAskFirst() {
     switch (currentLanguage()) {
       case "ar":
-        return `يعملون في وضع السؤال أولًا لـ Claude Code، لأن السياسة توقف تجاوز الأذونات والوضع التلقائي معًا. تعمل القراءات والتعديلات داخل نسخة العمل، ولا يعمل أي إجراء آخر إلا بعد موافقتك على بطاقة، مهما كان إعداد إجراءات المساعدين لديك.`;
+        return `يعملون في وضع السؤال أولًا لـ Claude Code، لأن السياسة توقف تجاوز الأذونات والوضع التلقائي معًا. تعمل القراءات والتعديلات داخل نسخة العمل، ولا يعمل أي إجراء آخر إلا بعد موافقتك على بطاقة، مهما كان إعداد ما يُسمح للمساعدين بفعله لديك.`;
       case "cs":
-        return `Pracují v režimu dotazu předem Claude Code, protože politika vypíná obcházení oprávnění i automatický režim. Čtení a úpravy uvnitř pracovní kopie proběhnou; každá jiná akce proběhne až po vašem souhlasu na kartě, ať máte „Akce pomocníků“ nastavené jakkoli.`;
+        return `Pracují v režimu dotazu předem Claude Code, protože politika vypíná obcházení oprávnění i automatický režim. Čtení a úpravy uvnitř pracovní kopie proběhnou; každá jiná akce proběhne až po vašem souhlasu na kartě, ať máte „Co smějí pomocníci dělat“ nastavené jakkoli.`;
       case "de":
-        return `Sie arbeiten im Vorher-fragen-Modus von Claude Code, weil die Richtlinie sowohl das Umgehen von Berechtigungen als auch den automatischen Modus ausschaltet. Lesen und Bearbeitungen in der Arbeitskopie laufen; jede andere Aktion läuft erst nach deinem Ja auf einer Karte, egal wie deine Einstellung für Helfer-Aktionen ist.`;
+        return `Sie arbeiten im Vorher-fragen-Modus von Claude Code, weil die Richtlinie sowohl das Umgehen von Berechtigungen als auch den automatischen Modus ausschaltet. Lesen und Bearbeitungen in der Arbeitskopie laufen; jede andere Aktion läuft erst nach deinem Ja auf einer Karte, egal wie deine Einstellung für Was Helfer tun dürfen ist.`;
       case "es":
-        return `Trabajan en el modo de preguntar antes de Claude Code, porque la política desactiva tanto la omisión de permisos como el modo automático. Las lecturas y las ediciones dentro de la copia de trabajo se ejecutan; cualquier otra acción se ejecuta solo después de tu sí en una tarjeta, sea cual sea tu ajuste de Acciones de los ayudantes.`;
+        return `Trabajan en el modo de preguntar antes de Claude Code, porque la política desactiva tanto la omisión de permisos como el modo automático. Las lecturas y las ediciones dentro de la copia de trabajo se ejecutan; cualquier otra acción se ejecuta solo después de tu sí en una tarjeta, sea cual sea tu ajuste de Qué pueden hacer los ayudantes.`;
       case "fr":
-        return `Ils travaillent dans le mode « demander d’abord » de Claude Code, car la politique désactive à la fois le contournement des autorisations et le mode automatique. Les lectures et les modifications dans la copie de travail s’exécutent ; toute autre action ne s’exécute qu’après votre oui sur une carte, quel que soit votre réglage Actions des assistants.`;
+        return `Ils travaillent dans le mode « demander d’abord » de Claude Code, car la politique désactive à la fois le contournement des autorisations et le mode automatique. Les lectures et les modifications dans la copie de travail s’exécutent ; toute autre action ne s’exécute qu’après votre oui sur une carte, quel que soit votre réglage Ce que les assistants peuvent faire.`;
       case "ja":
-        return `ポリシーが権限のバイパスと自動モードの両方をオフにしているため、Claude Code の先に確認モードで作業します。読み取りと作業コピー内の編集は実行されます。それ以外の操作は、「ヘルパーの操作」の設定にかかわらず、カードであなたが承認してから実行されます。`;
+        return `ポリシーが権限のバイパスと自動モードの両方をオフにしているため、Claude Code の先に確認モードで作業します。読み取りと作業コピー内の編集は実行されます。それ以外の操作は、「ヘルパーがしてよいこと」の設定にかかわらず、カードであなたが承認してから実行されます。`;
       case "ko":
-        return `정책이 권한 우회와 자동 모드를 모두 꺼 두었기 때문에 Claude Code의 먼저 묻기 모드에서 작업합니다. 읽기와 작업 사본 안의 편집은 실행됩니다. 그 밖의 작업은 ‘도우미들의 동작’ 설정과 관계없이 카드에서 내가 허락한 뒤에만 실행됩니다.`;
+        return `정책이 권한 우회와 자동 모드를 모두 꺼 두었기 때문에 Claude Code의 먼저 묻기 모드에서 작업합니다. 읽기와 작업 사본 안의 편집은 실행됩니다. 그 밖의 작업은 ‘도우미가 할 수 있는 일’ 설정과 관계없이 카드에서 내가 허락한 뒤에만 실행됩니다.`;
       case "pl":
-        return `Pracują w trybie „najpierw pytaj” Claude Code, ponieważ zasady wyłączają zarówno pomijanie uprawnień, jak i tryb automatyczny. Odczyty i edycje w kopii roboczej są wykonywane; każde inne działanie jest wykonywane dopiero po twojej zgodzie na karcie, niezależnie od ustawienia „Działania pomocników”.`;
+        return `Pracują w trybie „najpierw pytaj” Claude Code, ponieważ zasady wyłączają zarówno pomijanie uprawnień, jak i tryb automatyczny. Odczyty i edycje w kopii roboczej są wykonywane; każde inne działanie jest wykonywane dopiero po twojej zgodzie na karcie, niezależnie od ustawienia „Co mogą robić pomocnicy”.`;
       case "pt-BR":
-        return `Eles trabalham no modo de perguntar antes do Claude Code, porque a política desativa tanto o bypass de permissões quanto o modo automático. Leituras e edições dentro da cópia de trabalho são executadas; qualquer outra ação só é executada depois do seu sim em um cartão, seja qual for a sua configuração de Ações dos ajudantes.`;
+        return `Eles trabalham no modo de perguntar antes do Claude Code, porque a política desativa tanto o bypass de permissões quanto o modo automático. Leituras e edições dentro da cópia de trabalho são executadas; qualquer outra ação só é executada depois do seu sim em um cartão, seja qual for a sua configuração de O que os ajudantes podem fazer.`;
       case "ru":
         return `Они работают в режиме «сначала спрашивать» Claude Code, потому что политика отключает и обход разрешений, и автоматический режим. Чтение и правки внутри рабочей копии выполняются; любое другое действие выполняется только после вашего согласия на карточке, какой бы ни была ваша настройка действий помощников.`;
       case "vi":
         return `Họ làm việc ở chế độ hỏi trước của Claude Code, vì chính sách tắt cả chế độ bỏ qua xác nhận quyền lẫn chế độ tự động. Việc đọc và chỉnh sửa bên trong bản làm việc vẫn chạy; mọi thao tác khác chỉ chạy sau khi bạn đồng ý trên một thẻ, dù cài đặt thao tác của các trợ thủ của bạn là gì.`;
       case "zh-Hans":
-        return `由于该策略同时关闭了权限绕过和自动模式，它们在 Claude Code 的先询问模式下工作。读取和工作副本内的编辑会执行；其他每个操作都要在你于卡片上同意后才会执行，无论你的助手操作设置如何。`;
+        return `由于该策略同时关闭了权限绕过和自动模式，它们在 Claude Code 的先询问模式下工作。读取和工作副本内的编辑会执行；其他每个操作都要在你于卡片上同意后才会执行，无论你的助手可以做什么设置如何。`;
       case "zh-Hant":
-        return `由於該政策同時關閉了權限繞過和自動模式，它們在 Claude Code 的先問過你模式下工作。讀取和工作副本內的編輯會執行；其他每個操作都要在你於卡片上同意後才會執行，無論你的助手操作設定如何。`;
+        return `由於該政策同時關閉了權限繞過和自動模式，它們在 Claude Code 的先問過你模式下工作。讀取和工作副本內的編輯會執行；其他每個操作都要在你於卡片上同意後才會執行，無論你的助手可以做什麼設定如何。`;
       case "en-XA":
-        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š ášķ-ƒîŕšţ ɱöðé, ƀéçáûšé ţĥé þöļîçý ţûŕñš öƒƒ ƀöţĥ þéŕɱîššîöñ ƀýþášš áñð áûţö ɱöðé. Ŕéáðš áñð éðîţš îñšîðé ţĥé ŵöŕķîñĝ çöþý ŕûñ; éṽéŕý öţĥéŕ áçţîöñ ŕûñš öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð, ŵĥáţéṽéŕ ýöûŕ Ĥéļþéŕ áçţîöñš šéţţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š ášķ-ƒîŕšţ ɱöðé, ƀéçáûšé ţĥé þöļîçý ţûŕñš öƒƒ ƀöţĥ þéŕɱîššîöñ ƀýþášš áñð áûţö ɱöðé. Ŕéáðš áñð éðîţš îñšîðé ţĥé ŵöŕķîñĝ çöþý ŕûñ; éṽéŕý öţĥéŕ áçţîöñ ŕûñš öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð, ŵĥáţéṽéŕ ýöû çĥöšé ûñðéŕ “Ŵĥáţ ĥéļþéŕš ɱáý ðö”. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever your Helper actions setting.‬`;
+        return `‮They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever you chose under “What helpers may do”.‬`;
     }
-    return `They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever your Helper actions setting.`;
+    return `They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever you chose under “What helpers may do”.`;
   }
   function settingsClaudePolicyCrewAuto() {
     switch (currentLanguage()) {
@@ -240604,37 +240895,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const limit = input2.limit;
     switch (currentLanguage()) {
       case "ar":
-        return `تتوقف المهمة والعمل التابع لها عند نقطة آمنة وتسألك حين يتجاوز إنفاقها التقديري ${limit}، وفق تقدير الإعدادات → الاستخدام.`;
+        return `بعد نحو ${limit}، تتوقف المهمة عند نقطة آمنة وتسألك.`;
       case "cs":
-        return `Úkol a práce pod ním se zastaví v bezpečném bodě a zeptají se vás, jakmile jejich odhadovaná útrata překročí ${limit}, jak ji odhaduje Nastavení → Využití.`;
+        return `Po překročení asi ${limit} se práce zastaví na bezpečném místě a zeptá se vás.`;
       case "de":
-        return `Eine Aufgabe und die Arbeit darunter halten an einer sicheren Stelle an und fragen dich, sobald ihre geschätzten Kosten ${limit} übersteigen, so wie Einstellungen → Nutzung sie schätzt.`;
+        return `Ab etwa ${limit} hält die Arbeit an einer sicheren Stelle an und fragt dich.`;
       case "es":
-        return `Una tarea y el trabajo que depende de ella se detienen en un punto seguro y te preguntan cuando su gasto estimado supera ${limit}, según la estimación de Configuración → Uso.`;
+        return `Al pasar de unos ${limit}, el trabajo se detiene en un punto seguro y te pregunta.`;
       case "fr":
-        return `Une tâche et le travail qui en dépend s’arrêtent à un point sûr et vous demandent dès que leur dépense estimée dépasse ${limit}, selon l’estimation de Réglages → Utilisation.`;
+        return `Au-delà d’environ ${limit}, le travail s’arrête à un moment sûr et vous demande.`;
       case "ja":
-        return `推定費用（設定 → 使用量 での見積もり）が ${limit} を超えると、タスクとその配下の作業は安全な区切りで止まり、確認を求めます。`;
+        return `およそ ${limit} を超えると、作業は安全なところで止まり、あなたに確認します。`;
       case "ko":
-        return `작업과 그 아래의 작업은 추정 비용이 ${limit}을(를) 넘으면 안전한 지점에서 멈추고 사용자님께 물어요. 추정은 설정 → 사용량 기준이에요.`;
+        return `약 ${limit}을 넘으면 작업이 안전한 지점에서 멈추고 물어봐요.`;
       case "pl":
-        return `Zadanie i podległa mu praca zatrzymują się w bezpiecznym momencie i pytają cię, gdy ich szacowany wydatek przekroczy ${limit}, według szacunku z Ustawienia → Użycie.`;
+        return `Po przekroczeniu około ${limit} praca zatrzymuje się w bezpiecznym miejscu i pyta cię.`;
       case "pt-BR":
-        return `Uma tarefa e o trabalho abaixo dela param em um ponto seguro e perguntam a você quando o gasto estimado passa de ${limit}, conforme a estimativa de Ajustes → Uso.`;
+        return `Ao passar de cerca de ${limit}, o trabalho para em um ponto seguro e pergunta a você.`;
       case "ru":
-        return `Задача и вложенная в неё работа останавливаются в безопасной точке и спрашивают вас, как только их оценочные расходы превысят ${limit} (по оценке раздела Настройки → Использование).`;
+        return `После примерно ${limit} работа остановится в безопасном месте и спросит вас.`;
       case "vi":
-        return `Một tác vụ và các công việc thuộc tác vụ đó sẽ dừng ở điểm an toàn và hỏi bạn khi chi phí ước tính vượt quá ${limit}, theo cách ước tính của Cài đặt → Sử dụng.`;
+        return `Khi vượt khoảng ${limit}, công việc dừng ở điểm an toàn và hỏi bạn.`;
       case "zh-Hans":
-        return `当估算花费超过 ${limit}（按设置 → 用量的估算）时，任务及其下的工作会在安全的节点停下并问你。`;
+        return `超过约 ${limit} 时，任务会在安全的地方停下来问你。`;
       case "zh-Hant":
-        return `當估計花費超過 ${limit}（依設定 → 用量的估計）時，任務和它底下的工作會在安全的時間點停下並問你。`;
+        return `超過約 ${limit} 時，工作會在安全的地方停下來問你。`;
       case "en-XA":
-        return `[Å ţášķ áñð ţĥé ŵöŕķ ûñðéŕ îţ šţöþ áţ á šáƒé þöîñţ áñð ášķ ýöû öñçé ţĥéîŕ éšţîɱáţéð šþéñð þáššéš ${limit}, áš Šéţţîñĝš → Ûšáĝé éšţîɱáţéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þášţ áƀöûţ ${limit}, ţĥé ĵöƀ šţöþš áţ á šáƒé þöîñţ áñð ášķš ýöû. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A task and the work under it stop at a safe point and ask you once their estimated spend passes ‬${limit}‮, as Settings → Usage estimates it.‬`;
+        return `‮Past about ‬${limit}‮, the job stops at a safe point and asks you.‬`;
     }
-    return `A task and the work under it stop at a safe point and ask you once their estimated spend passes ${limit}, as Settings → Usage estimates it.`;
+    return `Past about ${limit}, the job stops at a safe point and asks you.`;
   }
   function settingsCostLimitDescriptionOff() {
     switch (currentLanguage()) {
@@ -240678,72 +240969,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const tasks = input2.tasks;
     switch (currentLanguage()) {
       case "ar":
-        return `تتوقف المهمة والعمل التابع لها عند نقطة آمنة وتسألك حين يتجاوز إنفاقها التقديري ${limit}، وفق تقدير الإعدادات → الاستخدام. في آخر ${days} يوم، كانت ${asked} من أصل ${tasks} مهمة ستسأل.`;
+        return `بعد نحو ${limit}، تتوقف المهمة عند نقطة آمنة وتسألك. في آخر ${days} يوم، كانت ${asked} من أصل ${tasks} مهمة ستسأل.`;
       case "cs":
-        return `Úkol a práce pod ním se zastaví v bezpečném bodě a zeptají se vás, jakmile jejich odhadovaná útrata překročí ${limit}, jak ji odhaduje Nastavení → Využití. Úkoly, které by se v posledních ${days} dnech zeptaly: ${asked} z ${tasks}.`;
+        return `Po překročení asi ${limit} se práce zastaví na bezpečném místě a zeptá se vás. Úkoly, které by se v posledních ${days} dnech zeptaly: ${asked} z ${tasks}.`;
       case "de":
-        return `Eine Aufgabe und die Arbeit darunter halten an einer sicheren Stelle an und fragen dich, sobald ihre geschätzten Kosten ${limit} übersteigen, so wie Einstellungen → Nutzung sie schätzt. In den letzten ${days} Tagen hätten ${asked} von ${tasks} Aufgaben gefragt.`;
+        return `Ab etwa ${limit} hält die Arbeit an einer sicheren Stelle an und fragt dich. In den letzten ${days} Tagen hätten ${asked} von ${tasks} Aufgaben gefragt.`;
       case "es":
-        return `Una tarea y el trabajo que depende de ella se detienen en un punto seguro y te preguntan cuando su gasto estimado supera ${limit}, según la estimación de Configuración → Uso. En los últimos ${days} días, ${asked} de ${tasks} tareas habrían preguntado.`;
+        return `Al pasar de unos ${limit}, el trabajo se detiene en un punto seguro y te pregunta. En los últimos ${days} días, ${asked} de ${tasks} tareas habrían preguntado.`;
       case "fr":
-        return `Une tâche et le travail qui en dépend s’arrêtent à un point sûr et vous demandent dès que leur dépense estimée dépasse ${limit}, selon l’estimation de Réglages → Utilisation. Sur les ${days} derniers jours, ${asked} sur ${tasks} tâches auraient demandé.`;
+        return `Au-delà d’environ ${limit}, le travail s’arrête à un moment sûr et vous demande. Sur les ${days} derniers jours, ${asked} sur ${tasks} tâches auraient demandé.`;
       case "ja":
-        return `推定費用（設定 → 使用量 での見積もり）が ${limit} を超えると、タスクとその配下の作業は安全な区切りで止まり、確認を求めます。過去${days}日間では、${tasks}件のタスクのうち${asked}件が確認を求めていたはずです。`;
+        return `およそ ${limit} を超えると、作業は安全なところで止まり、あなたに確認します。過去${days}日間では、${tasks}件のタスクのうち${asked}件が確認を求めていたはずです。`;
       case "ko":
-        return `작업과 그 아래의 작업은 추정 비용이 ${limit}을(를) 넘으면 안전한 지점에서 멈추고 사용자님께 물어요. 추정은 설정 → 사용량 기준이에요. 지난 ${days}일 동안 작업 ${tasks}개 중 ${asked}개가 물었을 거예요.`;
+        return `약 ${limit}을 넘으면 작업이 안전한 지점에서 멈추고 물어봐요. 지난 ${days}일 동안 작업 ${tasks}개 중 ${asked}개가 물었을 거예요.`;
       case "pl":
-        return `Zadanie i podległa mu praca zatrzymują się w bezpiecznym momencie i pytają cię, gdy ich szacowany wydatek przekroczy ${limit}, według szacunku z Ustawienia → Użycie. W ostatnich ${days} dniach zapytałoby ${asked} z ${tasks} zadań.`;
+        return `Po przekroczeniu około ${limit} praca zatrzymuje się w bezpiecznym miejscu i pyta cię. W ostatnich ${days} dniach zapytałoby ${asked} z ${tasks} zadań.`;
       case "pt-BR":
-        return `Uma tarefa e o trabalho abaixo dela param em um ponto seguro e perguntam a você quando o gasto estimado passa de ${limit}, conforme a estimativa de Ajustes → Uso. Nos últimos ${days} dias, ${asked} de ${tasks} tarefas teriam perguntado.`;
+        return `Ao passar de cerca de ${limit}, o trabalho para em um ponto seguro e pergunta a você. Nos últimos ${days} dias, ${asked} de ${tasks} tarefas teriam perguntado.`;
       case "ru":
-        return `Задача и вложенная в неё работа останавливаются в безопасной точке и спрашивают вас, как только их оценочные расходы превысят ${limit} (по оценке раздела Настройки → Использование). За последние ${days} дн. спросили бы задач: ${asked} из ${tasks}.`;
+        return `После примерно ${limit} работа остановится в безопасном месте и спросит вас. За последние ${days} дн. спросили бы задач: ${asked} из ${tasks}.`;
       case "vi":
-        return `Một tác vụ và các công việc thuộc tác vụ đó sẽ dừng ở điểm an toàn và hỏi bạn khi chi phí ước tính vượt quá ${limit}, theo cách ước tính của Cài đặt → Sử dụng. Trong ${days} ngày qua, ${asked} trên ${tasks} tác vụ sẽ đã dừng để hỏi.`;
+        return `Khi vượt khoảng ${limit}, công việc dừng ở điểm an toàn và hỏi bạn. Trong ${days} ngày qua, ${asked} trên ${tasks} tác vụ sẽ đã dừng để hỏi.`;
       case "zh-Hans":
-        return `当估算花费超过 ${limit}（按设置 → 用量的估算）时，任务及其下的工作会在安全的节点停下并问你。在过去 ${days} 天里，${tasks} 个任务中有 ${asked} 个会询问。`;
+        return `超过约 ${limit} 时，任务会在安全的地方停下来问你。在过去 ${days} 天里，${tasks} 个任务中有 ${asked} 个会询问。`;
       case "zh-Hant":
-        return `當估計花費超過 ${limit}（依設定 → 用量的估計）時，任務和它底下的工作會在安全的時間點停下並問你。在過去 ${days} 天內，${tasks} 項任務中有 ${asked} 項會詢問。`;
+        return `超過約 ${limit} 時，工作會在安全的地方停下來問你。在過去 ${days} 天內，${tasks} 項任務中有 ${asked} 項會詢問。`;
       case "en-XA":
-        return `[Å ţášķ áñð ţĥé ŵöŕķ ûñðéŕ îţ šţöþ áţ á šáƒé þöîñţ áñð ášķ ýöû öñçé ţĥéîŕ éšţîɱáţéð šþéñð þáššéš ${limit}, áš Šéţţîñĝš → Ûšáĝé éšţîɱáţéš îţ. Îñ ţĥé ļášţ ${days} ðáýš, ${asked} öƒ ${tasks} ţášķš ŵöûļð ĥáṽé ášķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þášţ áƀöûţ ${limit}, ţĥé ĵöƀ šţöþš áţ á šáƒé þöîñţ áñð ášķš ýöû. Îñ ţĥé ļášţ ${days} ðáýš, ${asked} öƒ ${tasks} ţášķš ŵöûļð ĥáṽé ášķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A task and the work under it stop at a safe point and ask you once their estimated spend passes ‬${limit}‮, as Settings → Usage estimates it. In the last ‬${days}‮ days, ‬${asked}‮ of ‬${tasks}‮ tasks would have asked.‬`;
+        return `‮Past about ‬${limit}‮, the job stops at a safe point and asks you. In the last ‬${days}‮ days, ‬${asked}‮ of ‬${tasks}‮ tasks would have asked.‬`;
     }
-    return `A task and the work under it stop at a safe point and ask you once their estimated spend passes ${limit}, as Settings → Usage estimates it. In the last ${days} days, ${asked} of ${tasks} tasks would have asked.`;
+    return `Past about ${limit}, the job stops at a safe point and asks you. In the last ${days} days, ${asked} of ${tasks} tasks would have asked.`;
   }
   function settingsCostLimitDescriptionUnread() {
     switch (currentLanguage()) {
       case "ar":
-        return `تتوقف المهمة والعمل التابع لها عند نقطة آمنة وتسألك قبل إنفاق المزيد.`;
+        return `تتوقف المهمة عند نقطة آمنة وتسألك قبل أن تنفق المزيد.`;
       case "cs":
-        return `Úkol a práce pod ním se zastaví v bezpečném bodě a zeptají se vás, než utratí víc.`;
+        return `Práce se zastaví na bezpečném místě a zeptá se vás, než utratí víc.`;
       case "de":
-        return `Eine Aufgabe und die Arbeit darunter halten an einer sicheren Stelle an und fragen dich, bevor sie mehr ausgeben.`;
+        return `Die Arbeit hält an einer sicheren Stelle an und fragt dich, bevor sie mehr ausgibt.`;
       case "es":
-        return `Una tarea y el trabajo que depende de ella se detienen en un punto seguro y te preguntan antes de gastar más.`;
+        return `El trabajo se detiene en un punto seguro y te pregunta antes de gastar más.`;
       case "fr":
-        return `Une tâche et le travail qui en dépend s’arrêtent à un point sûr et vous demandent avant de dépenser davantage.`;
+        return `Le travail s’arrête à un moment sûr et vous demande avant de dépenser plus.`;
       case "ja":
-        return `タスクとその配下の作業は、さらに使う前に安全な区切りで止まり、確認を求めます。`;
+        return `作業は安全なところで止まり、それ以上使う前にあなたに確認します。`;
       case "ko":
-        return `작업과 그 아래의 작업은 안전한 지점에서 멈추고, 더 쓰기 전에 사용자님께 물어요.`;
+        return `작업이 안전한 지점에서 멈추고 더 쓰기 전에 물어봐요.`;
       case "pl":
-        return `Zadanie i podległa mu praca zatrzymują się w bezpiecznym momencie i pytają cię, zanim wydadzą więcej.`;
+        return `Praca zatrzymuje się w bezpiecznym miejscu i pyta cię, zanim wyda więcej.`;
       case "pt-BR":
-        return `Uma tarefa e o trabalho abaixo dela param em um ponto seguro e perguntam a você antes de gastar mais.`;
+        return `O trabalho para em um ponto seguro e pergunta a você antes de gastar mais.`;
       case "ru":
-        return `Задача и вложенная в неё работа останавливаются в безопасной точке и спрашивают вас, прежде чем потратить больше.`;
+        return `Работа остановится в безопасном месте и спросит вас, прежде чем тратить больше.`;
       case "vi":
-        return `Một tác vụ và các công việc thuộc tác vụ đó sẽ dừng ở điểm an toàn và hỏi bạn trước khi chi thêm.`;
+        return `Công việc dừng ở điểm an toàn và hỏi bạn trước khi chi thêm.`;
       case "zh-Hans":
-        return `任务及其下的工作会在安全的节点停下，先问你再继续花费。`;
+        return `任务会在安全的地方停下来，先问你再继续花费。`;
       case "zh-Hant":
-        return `任務和它底下的工作會在安全的時間點停下，先問過你再繼續花費。`;
+        return `工作會在安全的地方停下來，先問你再繼續花費。`;
       case "en-XA":
-        return `[Å ţášķ áñð ţĥé ŵöŕķ ûñðéŕ îţ šţöþ áţ á šáƒé þöîñţ áñð ášķ ýöû ƀéƒöŕé ţĥéý šþéñð ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ĵöƀ šţöþš áţ á šáƒé þöîñţ áñð ášķš ýöû ƀéƒöŕé îţ šþéñðš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A task and the work under it stop at a safe point and ask you before they spend more.‬`;
+        return `‮The job stops at a safe point and asks you before it spends more.‬`;
     }
-    return `A task and the work under it stop at a safe point and ask you before they spend more.`;
+    return `The job stops at a safe point and asks you before it spends more.`;
   }
   function settingsCostLimitSwitchLabel() {
     switch (currentLanguage()) {
@@ -240783,72 +241074,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsCostLimitTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `السؤال قبل أن تنفق المهمة أكثر من`;
+        return `اسألني قبل أن تنفق مهمة أكثر من`;
       case "cs":
         return `Zeptat se, než úkol utratí víc než`;
       case "de":
-        return `Fragen, bevor eine Aufgabe mehr ausgibt als`;
+        return `Frag mich, bevor eine Aufgabe mehr kostet als`;
       case "es":
-        return `Preguntar antes de que una tarea gaste más de`;
+        return `Preguntarme antes de que una tarea gaste más de`;
       case "fr":
-        return `Demander avant qu’une tâche dépense plus de`;
+        return `Me demander avant qu’une tâche dépense plus de`;
       case "ja":
-        return `タスクがこの金額を超えて使う前に確認`;
+        return `仕事の費用が次を超える前に聞く`;
       case "ko":
-        return `작업이 이 금액보다 더 쓰기 전에 묻기`;
+        return `작업 비용이 다음을 넘기 전에 묻기`;
       case "pl":
-        return `Pytaj, zanim zadanie wyda więcej niż`;
+        return `Zapytaj mnie, zanim zadanie wyda więcej niż`;
       case "pt-BR":
         return `Perguntar antes que uma tarefa gaste mais de`;
       case "ru":
-        return `Спрашивать, когда расходы задачи превысят`;
+        return `Спрашивать, прежде чем задача потратит больше`;
       case "vi":
-        return `Hỏi trước khi tác vụ chi nhiều hơn`;
+        return `Hỏi tôi trước khi một việc tốn quá`;
       case "zh-Hans":
-        return `任务花费超过此金额前先询问`;
+        return `任务花费超过此数前先问我`;
       case "zh-Hant":
-        return `任務花費超過此金額前先問過你`;
+        return `任務花費超過此數前先問我`;
       case "en-XA":
-        return `[Åšķ ƀéƒöŕé á ţášķ šþéñðš ɱöŕé ţĥáñ ~~~~~~~~~~~~]`;
+        return `[Åšķ ɱé ƀéƒöŕé á ĵöƀ šþéñðš öṽéŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask before a task spends more than‬`;
+        return `‮Ask me before a job spends over‬`;
     }
-    return `Ask before a task spends more than`;
+    return `Ask me before a job spends over`;
   }
   function settingsCrewActions() {
     switch (currentLanguage()) {
       case "ar":
-        return `إجراءات المساعدين`;
+        return `ما يُسمح للمساعدين بفعله`;
       case "cs":
-        return `Akce pomocníků`;
+        return `Co smějí pomocníci dělat`;
       case "de":
-        return `Helfer-Aktionen`;
+        return `Was Helfer tun dürfen`;
       case "es":
-        return `Acciones de los ayudantes`;
+        return `Qué pueden hacer los ayudantes`;
       case "fr":
-        return `Actions des assistants`;
+        return `Ce que les assistants peuvent faire`;
       case "ja":
-        return `ヘルパーの操作`;
+        return `ヘルパーがしてよいこと`;
       case "ko":
-        return `도우미들의 동작`;
+        return `도우미가 할 수 있는 일`;
       case "pl":
-        return `Działania pomocników`;
+        return `Co mogą robić pomocnicy`;
       case "pt-BR":
-        return `Ações dos ajudantes`;
+        return `O que os ajudantes podem fazer`;
       case "ru":
-        return `Действия помощников`;
+        return `Что можно делать помощникам`;
       case "vi":
-        return `Thao tác của các trợ thủ`;
+        return `Trợ thủ được làm gì`;
       case "zh-Hans":
-        return `助手操作`;
+        return `助手可以做什么`;
       case "zh-Hant":
-        return `助手操作`;
+        return `助手可以做什麼`;
       case "en-XA":
-        return `[Ĥéļþéŕ áçţîöñš ~~~~~]`;
+        return `[Ŵĥáţ ĥéļþéŕš ɱáý ðö ~~~~~~~]`;
       case "ar-XB":
-        return `‮Helper actions‬`;
+        return `‮What helpers may do‬`;
     }
-    return `Helper actions`;
+    return `What helpers may do`;
   }
   function settingsCrewActionsAsk() {
     switch (currentLanguage()) {
@@ -241755,11 +242046,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `略過不符合自動化條件的事件`;
       case "en-XA":
-        return `[Šķîþš éṽéñţš ţĥáţ ɱîšš áñ áûţöɱáţîöñ'š çöñðîţîöñ ~~~~~~~~~~~~~~~~]`;
+        return `[Šķîþš éṽéñţš ţĥáţ ɱîšš áñ áûţöɱáţîç ĵöƀ'š çöñðîţîöñ ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Skips events that miss an automation's condition‬`;
+        return `‮Skips events that miss an automatic job's condition‬`;
     }
-    return `Skips events that miss an automation's condition`;
+    return `Skips events that miss an automatic job's condition`;
   }
   function settingsDecisionUseEventScreenName() {
     switch (currentLanguage()) {
@@ -245204,37 +245495,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionsKeyNotKept() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.`;
+        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الخصوصية والبيانات، ثم أضف المفتاح مرة أخرى.`;
       case "cs":
-        return `Tajné údaje teď klíč nedokázaly uložit. Otevřete Nastavení → Tajné údaje a pak klíč přidejte znovu.`;
+        return `Tajné údaje teď klíč nedokázaly uložit. Otevřete Nastavení → Soukromí a data a pak klíč přidejte znovu.`;
       case "de":
-        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Schlüssel dann erneut hinzu.`;
+        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Datenschutz und Daten und füge den Schlüssel dann erneut hinzu.`;
       case "es":
-        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Secretos y vuelve a agregar la clave.`;
+        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Privacidad y datos y vuelve a agregar la clave.`;
       case "fr":
-        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Secrets, puis ajoutez de nouveau la clé.`;
+        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Confidentialité et données, puis ajoutez de nouveau la clé.`;
       case "ja":
-        return `シークレットが今キーを保管できませんでした。設定 → シークレットを開いてから、もう一度キーを追加してください。`;
+        return `シークレットが今キーを保管できませんでした。設定 → プライバシーとデータを開いてから、もう一度キーを追加してください。`;
       case "ko":
-        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 비밀 정보를 연 다음 키를 다시 추가하세요.`;
+        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 개인정보와 데이터를 연 다음 키를 다시 추가하세요.`;
       case "pl":
-        return `Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Sekrety, a potem dodaj klucz ponownie.`;
+        return `Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Prywatność i dane, a potem dodaj klucz ponownie.`;
       case "pt-BR":
-        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Segredos e adicione a chave de novo.`;
+        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Privacidade e dados e adicione a chave de novo.`;
       case "ru":
-        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.`;
+        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Приватность и данные, затем добавьте ключ снова.`;
       case "vi":
-        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại khóa.`;
+        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Quyền riêng tư và dữ liệu, rồi thêm lại khóa.`;
       case "zh-Hans":
-        return `机密暂时无法保存密钥。请打开设置 → 机密，然后重新添加密钥。`;
+        return `机密暂时无法保存密钥。请打开设置 → 隐私和数据，然后重新添加密钥。`;
       case "zh-Hant":
-        return `機密暫時無法保存金鑰。請開啟設定 → 機密，然後重新新增金鑰。`;
+        return `機密暫時無法保存金鑰。請開啟設定 → 隱私和資料，然後重新新增金鑰。`;
       case "en-XA":
-        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Šéçŕéţš, ţĥéñ áðð ţĥé ķéý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá, ţĥéñ áðð ţĥé ķéý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.‬`;
+        return `‮Secrets could not keep the key just now. Open Settings → Privacy and data, then add the key again.‬`;
     }
-    return `Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.`;
+    return `Secrets could not keep the key just now. Open Settings → Privacy and data, then add the key again.`;
   }
   function settingsDecisionsKeyPlaceholder(input2) {
     const vendor = input2.vendor;
@@ -246488,37 +246779,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `يطرح HeyGM سؤال قرار على ${model} بمفتاحك، كما شغّلته في الإعدادات ← الذكاء.`;
+        return `يطرح HeyGM سؤال قرار على ${model} بمفتاحك، كما شغّلته في الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Aplikace HeyGM klade modelu ${model} rozhodovací otázku s vaším klíčem, jak je zapnuto v Nastavení → Inteligence.`;
+        return `Aplikace HeyGM klade modelu ${model} rozhodovací otázku s vaším klíčem, jak je zapnuto v Nastavení → AI a útrata.`;
       case "de":
-        return `HeyGM stellt ${model} mit deinem Schlüssel eine Entscheidungsfrage, wie du es in Einstellungen → Intelligenz eingeschaltet hast.`;
+        return `HeyGM stellt ${model} mit deinem Schlüssel eine Entscheidungsfrage, wie du es in Einstellungen → KI und Kosten eingeschaltet hast.`;
       case "es":
-        return `HeyGM hace a ${model} una pregunta de decisión con tu clave, como lo activaste en Configuración → Inteligencia.`;
+        return `HeyGM hace a ${model} una pregunta de decisión con tu clave, como lo activaste en Configuración → IA y gastos.`;
       case "fr":
-        return `HeyGM pose à ${model} une question de décision avec votre clé, comme vous l’avez activé dans Réglages → Intelligence.`;
+        return `HeyGM pose à ${model} une question de décision avec votre clé, comme vous l’avez activé dans Réglages → IA et dépenses.`;
       case "ja":
-        return `設定 → インテリジェンス でオンにしたとおり、HeyGM はあなたのキーで ${model} に判断の質問をたずねます。`;
+        return `設定 → AI と費用 でオンにしたとおり、HeyGM はあなたのキーで ${model} に判断の質問をたずねます。`;
       case "ko":
-        return `설정 → 지능에서 켠 대로 HeyGM가 내 키로 ${model}에 결정 질문을 해요.`;
+        return `설정 → AI와 비용에서 켠 대로 HeyGM가 내 키로 ${model}에 결정 질문을 해요.`;
       case "pl":
-        return `HeyGM zadaje modelowi ${model} pytanie decyzyjne z użyciem twojego klucza, zgodnie z tym, co włączono w sekcji Ustawienia → Inteligencja.`;
+        return `HeyGM zadaje modelowi ${model} pytanie decyzyjne z użyciem twojego klucza, zgodnie z tym, co włączono w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `O HeyGM faz ao ${model} uma pergunta de decisão com sua chave, como você ativou em Ajustes → Inteligência.`;
+        return `O HeyGM faz ao ${model} uma pergunta de decisão com sua chave, como você ativou em Ajustes → IA e gastos.`;
       case "ru":
-        return `HeyGM задаёт модели ${model} вопрос решения с вашим ключом, как вы включили в разделе Настройки → Интеллект.`;
+        return `HeyGM задаёт модели ${model} вопрос решения с вашим ключом, как вы включили в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `HeyGM hỏi ${model} một câu hỏi quyết định bằng khóa của bạn, như bạn đã bật trong Cài đặt → Trí tuệ.`;
+        return `HeyGM hỏi ${model} một câu hỏi quyết định bằng khóa của bạn, như bạn đã bật trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `按你在设置 → 智能中开启的，HeyGM 用你的密钥向 ${model} 提出一个决定问题。`;
+        return `按你在设置 → AI 和花费中开启的，HeyGM 用你的密钥向 ${model} 提出一个决定问题。`;
       case "zh-Hant":
-        return `依你在設定 → 智慧等級 中開啟的，HeyGM 用你的金鑰向 ${model} 提出一個決定問題。`;
+        return `依你在設定 → AI 和花費 中開啟的，HeyGM 用你的金鑰向 ${model} 提出一個決定問題。`;
       case "en-XA":
-        return `[ĤéýĜṀ ášķš ${model} á ðéçîšîöñ ǫûéšţîöñ ŵîţĥ ýöûŕ ķéý, áš ýöû ţûŕñéð îţ öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ášķš ${model} á ðéçîšîöñ ǫûéšţîöñ ŵîţĥ ýöûŕ ķéý, áš ýöû ţûŕñéð îţ öñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM asks ‬${model}‮ a decision question with your key, as you turned it on in Settings → Intelligence.‬`;
+        return `‮HeyGM asks ‬${model}‮ a decision question with your key, as you turned it on in Settings → AI and spending.‬`;
     }
-    return `HeyGM asks ${model} a decision question with your key, as you turned it on in Settings → Intelligence.`;
+    return `HeyGM asks ${model} a decision question with your key, as you turned it on in Settings → AI and spending.`;
   }
   function settingsDecisionsUseResult() {
     switch (currentLanguage()) {
@@ -248361,6 +248652,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add`;
   }
+  function settingsDevicesAddAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنه التحكم في GM أو المساعدة في العمل.`;
+      case "cs":
+        return `Může ovládat vašeho GM nebo pomáhat s prací.`;
+      case "de":
+        return `Er kann deinen GM steuern oder bei der Arbeit helfen.`;
+      case "es":
+        return `Puede controlar a tu GM o ayudar con el trabajo.`;
+      case "fr":
+        return `Il peut piloter votre GM, ou aider au travail.`;
+      case "ja":
+        return `GM を操作したり、仕事を手伝ったりできます。`;
+      case "ko":
+        return `GM을 조작하거나 작업을 도울 수 있어요.`;
+      case "pl":
+        return `Może sterować GM albo pomagać w pracy.`;
+      case "pt-BR":
+        return `Ele pode controlar seu GM ou ajudar no trabalho.`;
+      case "ru":
+        return `Он может управлять GM или помогать в работе.`;
+      case "vi":
+        return `Máy đó có thể điều khiển GM, hoặc giúp làm việc.`;
+      case "zh-Hans":
+        return `它可以控制你的 GM，也可以帮忙干活。`;
+      case "zh-Hant":
+        return `它可以控制你的 GM，也可以幫忙做事。`;
+      case "en-XA":
+        return `[Îţ çáñ çöñţŕöļ ýöûŕ ĜṀ, öŕ ĥéļþ ŵîţĥ ŵöŕķ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It can control your GM, or help with work.‬`;
+    }
+    return `It can control your GM, or help with work.`;
+  }
   function settingsDevicesAddByAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -248781,6 +249107,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A phone‬`;
     }
     return `A phone`;
+  }
+  function settingsDevicesAddTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة حاسوب`;
+      case "cs":
+        return `Přidat počítač`;
+      case "de":
+        return `Einen Computer hinzufügen`;
+      case "es":
+        return `Agregar una computadora`;
+      case "fr":
+        return `Ajouter un ordinateur`;
+      case "ja":
+        return `コンピューターを追加`;
+      case "ko":
+        return `컴퓨터 추가`;
+      case "pl":
+        return `Dodaj komputer`;
+      case "pt-BR":
+        return `Adicionar um computador`;
+      case "ru":
+        return `Добавить компьютер`;
+      case "vi":
+        return `Thêm máy tính`;
+      case "zh-Hans":
+        return `添加电脑`;
+      case "zh-Hant":
+        return `新增電腦`;
+      case "en-XA":
+        return `[Åðð á çöɱþûţéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add a computer‬`;
+    }
+    return `Add a computer`;
   }
   function settingsDevicesAddUser() {
     switch (currentLanguage()) {
@@ -249492,6 +249853,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Address‬`;
     }
     return `Address`;
+  }
+  function settingsDevicesAnotherGm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `GM آخر`;
+      case "cs":
+        return `Jiný GM`;
+      case "de":
+        return `Ein anderer GM`;
+      case "es":
+        return `Otro GM`;
+      case "fr":
+        return `Un autre GM`;
+      case "ja":
+        return `別の GM`;
+      case "ko":
+        return `다른 GM`;
+      case "pl":
+        return `Inny GM`;
+      case "pt-BR":
+        return `Outro GM`;
+      case "ru":
+        return `Другой GM`;
+      case "vi":
+        return `GM khác`;
+      case "zh-Hans":
+        return `另一个 GM`;
+      case "zh-Hant":
+        return `另一個 GM`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ĜṀ ~~~~]`;
+      case "ar-XB":
+        return `‮Another GM‬`;
+    }
+    return `Another GM`;
+  }
+  function settingsDevicesAnotherGmAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحكّم في GM على حاسوب آخر.`;
+      case "cs":
+        return `Ovládejte GM na jiném počítači.`;
+      case "de":
+        return `Steuere einen GM auf einem anderen Computer.`;
+      case "es":
+        return `Controla un GM en otra computadora.`;
+      case "fr":
+        return `Pilotez un GM sur un autre ordinateur.`;
+      case "ja":
+        return `別のコンピューターの GM を操作します。`;
+      case "ko":
+        return `다른 컴퓨터의 GM을 조작해요.`;
+      case "pl":
+        return `Steruj GM na innym komputerze.`;
+      case "pt-BR":
+        return `Controle um GM em outro computador.`;
+      case "ru":
+        return `Управляйте GM на другом компьютере.`;
+      case "vi":
+        return `Điều khiển GM trên máy tính khác.`;
+      case "zh-Hans":
+        return `控制另一台电脑上的 GM。`;
+      case "zh-Hant":
+        return `控制另一台電腦上的 GM。`;
+      case "en-XA":
+        return `[Çöñţŕöļ á ĜṀ öñ á ðîƒƒéŕéñţ çöɱþûţéŕ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Control a GM on a different computer.‬`;
+    }
+    return `Control a GM on a different computer.`;
   }
   function settingsDevicesAnotherUserHere() {
     switch (currentLanguage()) {
@@ -251764,6 +252195,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It has not reached this computer since it joined. macOS lets HeyGM on ‬${device}‮ use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.‬`;
     }
     return `It has not reached this computer since it joined. macOS lets HeyGM on ${device} use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.`;
+  }
+  function settingsDevicesHereAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعيش GM هنا.`;
+      case "cs":
+        return `Tady bydlí váš GM.`;
+      case "de":
+        return `Hier lebt dein GM.`;
+      case "es":
+        return `Aquí vive tu GM.`;
+      case "fr":
+        return `Votre GM vit ici.`;
+      case "ja":
+        return `GM はここにいます。`;
+      case "ko":
+        return `GM이 여기 있어요.`;
+      case "pl":
+        return `Tu mieszka twój GM.`;
+      case "pt-BR":
+        return `Seu GM mora aqui.`;
+      case "ru":
+        return `Здесь живёт ваш GM.`;
+      case "vi":
+        return `GM của bạn ở đây.`;
+      case "zh-Hans":
+        return `你的 GM 就在这里。`;
+      case "zh-Hant":
+        return `你的 GM 就在這裡。`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ļîṽéš ĥéŕé. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM lives here.‬`;
+    }
+    return `Your GM lives here.`;
   }
   function settingsDevicesIdle() {
     switch (currentLanguage()) {
@@ -254953,6 +255419,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your GM runs here. Move it to which computer first?‬`;
     }
     return `Your GM runs here. Move it to which computer first?`;
+  }
+  function settingsDevicesNetwork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشبكة`;
+      case "cs":
+        return `Síť`;
+      case "de":
+        return `Netzwerk`;
+      case "es":
+        return `Red`;
+      case "fr":
+        return `Réseau`;
+      case "ja":
+        return `ネットワーク`;
+      case "ko":
+        return `네트워크`;
+      case "pl":
+        return `Sieć`;
+      case "pt-BR":
+        return `Rede`;
+      case "ru":
+        return `Сеть`;
+      case "vi":
+        return `Mạng`;
+      case "zh-Hans":
+        return `网络`;
+      case "zh-Hant":
+        return `網路`;
+      case "en-XA":
+        return `[Ñéţŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮Network‬`;
+    }
+    return `Network`;
+  }
+  function settingsDevicesNetworkAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف تجد حواسيبك بعضها. معظم الناس لا يغيّرون هذا أبدًا.`;
+      case "cs":
+        return `Jak se vaše počítače najdou. Většina lidí to nikdy nemění.`;
+      case "de":
+        return `Wie deine Computer einander finden. Die meisten ändern das nie.`;
+      case "es":
+        return `Cómo se encuentran tus computadoras. La mayoría nunca lo cambia.`;
+      case "fr":
+        return `Comment vos ordinateurs se trouvent. La plupart des gens n’y touchent jamais.`;
+      case "ja":
+        return `コンピューター同士が見つけ合う方法です。ほとんどの人は変えません。`;
+      case "ko":
+        return `컴퓨터끼리 서로 찾는 방법이에요. 대부분은 바꾸지 않아요.`;
+      case "pl":
+        return `Jak twoje komputery się odnajdują. Większość osób nigdy tego nie zmienia.`;
+      case "pt-BR":
+        return `Como seus computadores se encontram. A maioria nunca muda isso.`;
+      case "ru":
+        return `Как ваши компьютеры находят друг друга. Большинство это не меняет.`;
+      case "vi":
+        return `Cách các máy tính tìm thấy nhau. Hầu hết mọi người không đổi mục này.`;
+      case "zh-Hans":
+        return `你的电脑怎样互相找到。大多数人从不改这里。`;
+      case "zh-Hant":
+        return `你的電腦怎樣互相找到。大多數人從不改這裡。`;
+      case "en-XA":
+        return `[Ĥöŵ ýöûŕ çöɱþûţéŕš ƒîñð éáçĥ öţĥéŕ. Ṁöšţ þéöþļé ñéṽéŕ çĥáñĝé ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How your computers find each other. Most people never change this.‬`;
+    }
+    return `How your computers find each other. Most people never change this.`;
   }
   function settingsDevicesNoNewWork() {
     switch (currentLanguage()) {
@@ -266982,6 +267518,113 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Could not reach ${host} - try again.`;
   }
+  function settingsFound(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم العثور على ${count}`;
+      case "cs":
+        return `Nalezeno: ${count}`;
+      case "de":
+        return `${count} gefunden`;
+      case "es":
+        return `Encontrados: ${count}`;
+      case "fr":
+        return `Trouvés : ${count}`;
+      case "ja":
+        return `${count} 件見つかりました`;
+      case "ko":
+        return `${count}개 찾음`;
+      case "pl":
+        return `Znaleziono: ${count}`;
+      case "pt-BR":
+        return `Encontrados: ${count}`;
+      case "ru":
+        return `Найдено: ${count}`;
+      case "vi":
+        return `Tìm thấy ${count}`;
+      case "zh-Hans":
+        return `找到 ${count} 项`;
+      case "zh-Hant":
+        return `找到 ${count} 項`;
+      case "en-XA":
+        return `[Ƒöûñð ${count} ~~]`;
+      case "ar-XB":
+        return `‮Found ‬${count}`;
+    }
+    return `Found ${count}`;
+  }
+  function settingsFoundNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُعثر على شيء`;
+      case "cs":
+        return `Nic nenalezeno`;
+      case "de":
+        return `Nichts gefunden`;
+      case "es":
+        return `No se encontró nada`;
+      case "fr":
+        return `Aucun résultat`;
+      case "ja":
+        return `見つかりません`;
+      case "ko":
+        return `찾은 것이 없어요`;
+      case "pl":
+        return `Nic nie znaleziono`;
+      case "pt-BR":
+        return `Nada encontrado`;
+      case "ru":
+        return `Ничего не найдено`;
+      case "vi":
+        return `Không tìm thấy gì`;
+      case "zh-Hans":
+        return `没有找到`;
+      case "zh-Hant":
+        return `沒有找到`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ƒöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing found‬`;
+    }
+    return `Nothing found`;
+  }
+  function settingsFoundNoneHint(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد إعداد باسم «${words2}». جرّب كلمة أخرى مثل «موسيقى»، أو اسأل GM.`;
+      case "cs":
+        return `Žádné nastavení se nejmenuje „${words2}“. Zkuste jiné slovo, třeba „hudba“, nebo se zeptejte svého GM.`;
+      case "de":
+        return `Keine Einstellung heißt „${words2}“. Versuch ein anderes Wort, etwa „Musik“, oder frag deinen GM.`;
+      case "es":
+        return `Ningún ajuste se llama «${words2}». Prueba con otra palabra, como «música», o pregúntale a tu GM.`;
+      case "fr":
+        return `Aucun réglage ne s’appelle « ${words2} ». Essayez un autre mot, comme « musique », ou demandez à votre GM.`;
+      case "ja":
+        return `「${words2}」という設定はありません。「音楽」など別の言葉で探すか、GM に聞いてください。`;
+      case "ko":
+        return `“${words2}”라는 설정이 없어요. “음악” 같은 다른 말로 찾거나 GM에게 물어보세요.`;
+      case "pl":
+        return `Żadne ustawienie nie nazywa się „${words2}”. Spróbuj innego słowa, na przykład „muzyka”, albo zapytaj GM.`;
+      case "pt-BR":
+        return `Nenhum ajuste se chama “${words2}”. Tente outra palavra, como “música”, ou pergunte ao seu GM.`;
+      case "ru":
+        return `Настройки «${words2}» нет. Попробуйте другое слово, например «музыка», или спросите GM.`;
+      case "vi":
+        return `Không có cài đặt nào tên “${words2}”. Hãy thử từ khác, như “nhạc”, hoặc hỏi GM.`;
+      case "zh-Hans":
+        return `没有叫“${words2}”的设置。换个词试试，比如“音乐”，或者问问你的 GM。`;
+      case "zh-Hant":
+        return `沒有叫「${words2}」的設定。換個詞試試，例如「音樂」，或者問問你的 GM。`;
+      case "en-XA":
+        return `[Ñö šéţţîñĝ îš çáļļéð “${words2}”. Ţŕý áñöţĥéŕ ŵöŕð, šûçĥ áš “ɱûšîç”, öŕ ášķ ýöûŕ ĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No setting is called “‬${words2}‮”. Try another word, such as “music”, or ask your GM.‬`;
+    }
+    return `No setting is called “${words2}”. Try another word, such as “music”, or ask your GM.`;
+  }
   function settingsGeneralCustomApi() {
     switch (currentLanguage()) {
       case "ar":
@@ -267020,37 +267663,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralDictation() {
     switch (currentLanguage()) {
       case "ar":
-        return `الإملاء`;
+        return `تكلّم بدلًا من الكتابة`;
       case "cs":
-        return `Diktování`;
+        return `Mluvit místo psaní`;
       case "de":
-        return `Diktat`;
+        return `Sprechen statt tippen`;
       case "es":
-        return `Dictado`;
+        return `Hablar en vez de escribir`;
       case "fr":
-        return `Dictée`;
+        return `Parler au lieu de taper`;
       case "ja":
-        return `音声入力`;
+        return `打つ代わりに話す`;
       case "ko":
-        return `받아쓰기`;
+        return `입력 대신 말하기`;
       case "pl":
-        return `Dyktowanie`;
+        return `Mów zamiast pisać`;
       case "pt-BR":
-        return `Ditado`;
+        return `Falar em vez de digitar`;
       case "ru":
-        return `Диктовка`;
+        return `Говорить вместо набора`;
       case "vi":
-        return `Đọc chính tả`;
+        return `Nói thay vì gõ`;
       case "zh-Hans":
-        return `听写`;
+        return `用说的代替打字`;
       case "zh-Hant":
-        return `聽寫`;
+        return `用說的代替打字`;
       case "en-XA":
-        return `[Ðîçţáţîöñ ~~~]`;
+        return `[Ţáļķ îñšţéáð öƒ ţýþé ~~~~~~~]`;
       case "ar-XB":
-        return `‮Dictation‬`;
+        return `‮Talk instead of type‬`;
     }
-    return `Dictation`;
+    return `Talk instead of type`;
   }
   function settingsGeneralDictationDescription(input2) {
     const place2 = input2.place;
@@ -267160,42 +267803,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsGeneralDictationPicking(input2) {
     const first = input2.first;
+    const fourth = input2.fourth;
     const key2 = input2.key;
     const second = input2.second;
     const third = input2.third;
     switch (currentLanguage()) {
       case "ar":
-        return `اضغط ${first} الأيمن أو ${second} الأيمن أو ${third} الأيمن ليصبح المفتاح الذي تضغط عليه مطولًا للإملاء. Esc يُبقي ${key2} الأيمن.`;
+        return `اضغط ${first} الأيمن أو ${second} الأيمن أو ${third} الأيمن أو ${fourth} الأيمن ليصبح مفتاح التحدث. Esc يُبقي ${key2} الأيمن.`;
       case "cs":
-        return `Stiskněte klávesu, kterou budete při diktování držet: pravý ${first}, pravý ${second} nebo pravý ${third}. Esc ponechá pravý ${key2}.`;
+        return `Stiskněte klávesu, kterou chcete používat k mluvení: pravý ${first}, pravý ${second}, pravý ${third} nebo pravý ${fourth}. Esc ponechá pravý ${key2}.`;
       case "de":
-        return `Drück rechte ${first}, rechte ${second} oder rechte ${third} als Taste, die du fürs Diktat hältst. Esc behält rechte ${key2}.`;
+        return `Drück rechte ${first}, rechte ${second}, rechte ${third} oder rechte ${fourth}, um sie zu deiner Sprechtaste zu machen. Esc behält rechte ${key2}.`;
       case "es":
-        return `Presiona ${first} derecha, ${second} derecha o ${third} derecha para elegir la tecla que mantendrás para dictar. Esc conserva ${key2} derecha.`;
+        return `Presiona ${first} derecha, ${second} derecha, ${third} derecha o ${fourth} derecha para usarla como tecla para hablar. Esc conserva ${key2} derecha.`;
       case "fr":
-        return `Appuyez sur ${first} droite, ${second} droite ou ${third} droite pour choisir la touche à maintenir pendant la dictée. Esc conserve ${key2} droite.`;
+        return `Appuyez sur ${first} droite, ${second} droite, ${third} droite ou ${fourth} droite pour en faire votre touche pour parler. Esc conserve ${key2} droite.`;
       case "ja":
-        return `右 ${first}、右 ${second}、右 ${third} のいずれかを押して、音声入力で押し続けるキーにします。Esc で右 ${key2} のままにします。`;
+        return `右 ${first}、右 ${second}、右 ${third}、右 ${fourth} のいずれかを押すと、話すキーになります。Esc で右 ${key2} のままにします。`;
       case "ko":
-        return `받아쓰기 때 누르고 있을 키로 오른쪽 ${first}, 오른쪽 ${second}, 오른쪽 ${third} 중 하나를 누르세요. Esc를 누르면 오른쪽 ${key2} 키를 그대로 써요.`;
+        return `말하기 키로 쓸 오른쪽 ${first}, 오른쪽 ${second}, 오른쪽 ${third}, 오른쪽 ${fourth} 중 하나를 누르세요. Esc를 누르면 오른쪽 ${key2} 키를 그대로 써요.`;
       case "pl":
-        return `Naciśnij prawy ${first}, prawy ${second} lub prawy ${third} – ten klawisz będzie przytrzymywany do dyktowania. Esc zostawia prawy ${key2}.`;
+        return `Naciśnij prawy ${first}, prawy ${second}, prawy ${third} lub prawy ${fourth}, aby używać go do mówienia. Esc zostawia prawy ${key2}.`;
       case "pt-BR":
-        return `Pressione o ${first} direito, o ${second} direito ou o ${third} direito para escolher a tecla a segurar no ditado. Esc mantém o ${key2} direito.`;
+        return `Pressione o ${first} direito, o ${second} direito, o ${third} direito ou o ${fourth} direito para usá-lo como tecla de falar. Esc mantém o ${key2} direito.`;
       case "ru":
-        return `Нажмите правый ${first}, правый ${second} или правый ${third} — эту клавишу вы будете удерживать для диктовки. Esc оставит правый ${key2}.`;
+        return `Нажмите правый ${first}, правый ${second}, правый ${third} или правый ${fourth} — он станет клавишей для речи. Esc оставит правый ${key2}.`;
       case "vi":
-        return `Nhấn phím ${first} phải, ${second} phải hoặc ${third} phải để giữ khi đọc chính tả. Esc giữ nguyên phím ${key2} phải.`;
+        return `Nhấn phím ${first} phải, ${second} phải, ${third} phải hoặc ${fourth} phải để dùng làm phím nói. Esc giữ nguyên phím ${key2} phải.`;
       case "zh-Hans":
-        return `按右侧 ${first}、右侧 ${second} 或右侧 ${third} 设为按住听写的键。按 Esc 保留右侧 ${key2}。`;
+        return `按右侧 ${first}、右侧 ${second}、右侧 ${third} 或右侧 ${fourth}，把它设为说话键。按 Esc 保留右侧 ${key2}。`;
       case "zh-Hant":
-        return `按下右側 ${first}、右側 ${second} 或右側 ${third} 設為按住聽寫的鍵。按 Esc 保留右側 ${key2}。`;
+        return `按下右側 ${first}、右側 ${second}、右側 ${third} 或右側 ${fourth}，把它設為說話鍵。按 Esc 保留右側 ${key2}。`;
       case "en-XA":
-        return `[Þŕéšš ŕîĝĥţ ${first}, ŕîĝĥţ ${second} öŕ ŕîĝĥţ ${third} ţö ĥöļð ƒöŕ ðîçţáţîöñ. Éšç ķééþš ŕîĝĥţ ${key2}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš ŕîĝĥţ ${first}, ŕîĝĥţ ${second}, ŕîĝĥţ ${third} öŕ ŕîĝĥţ ${fourth} ţö ɱáķé îţ ýöûŕ ţáļķ ķéý. Éšç ķééþš ŕîĝĥţ ${key2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Press right ‬${first}‮, right ‬${second}‮ or right ‬${third}‮ to hold for dictation. Esc keeps right ‬${key2}‮.‬`;
+        return `‮Press right ‬${first}‮, right ‬${second}‮, right ‬${third}‮ or right ‬${fourth}‮ to make it your talk key. Esc keeps right ‬${key2}‮.‬`;
     }
-    return `Press right ${first}, right ${second} or right ${third} to hold for dictation. Esc keeps right ${key2}.`;
+    return `Press right ${first}, right ${second}, right ${third} or right ${fourth} to make it your talk key. Esc keeps right ${key2}.`;
   }
   function settingsGeneralDictationPickingKey() {
     switch (currentLanguage()) {
@@ -267267,40 +267911,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `right`;
   }
+  function settingsGeneralDictationShiftWindows() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يسألك Windows عن مفاتيح التصفية إذا ضغطت على Shift لمدة 8 ثوانٍ. للكلام الطويل، اضغطه مرة للبدء ومرة للإيقاف.`;
+      case "cs":
+        return `Když podržíte Shift 8 sekund, Windows se mohou zeptat na filtrování kláves. Při delším mluvení ho stiskněte jednou pro začátek a jednou pro konec.`;
+      case "de":
+        return `Wenn du Shift 8 Sekunden hältst, fragt Windows vielleicht nach der Anschlagverzögerung. Drück sie bei langen Texten einmal zum Starten und einmal zum Stoppen.`;
+      case "es":
+        return `Si mantienes Shift 8 segundos, Windows puede preguntarte por las teclas filtro. Para hablar más tiempo, presiónala una vez para empezar y otra para parar.`;
+      case "fr":
+        return `Si vous maintenez Shift 8 secondes, Windows peut vous proposer les touches filtres. Pour parler longtemps, appuyez une fois pour commencer et une fois pour arrêter.`;
+      case "ja":
+        return `Shift を8秒押し続けると、Windows がフィルターキー機能について尋ねることがあります。長く話すときは、1回押して開始し、もう1回押して止めてください。`;
+      case "ko":
+        return `Shift를 8초 동안 누르고 있으면 Windows가 필터 키를 물어볼 수 있어요. 길게 말할 때는 한 번 눌러 시작하고 한 번 더 눌러 멈추세요.`;
+      case "pl":
+        return `Gdy przytrzymasz Shift przez 8 sekund, Windows może zapytać o klawisze filtru. Przy dłuższym mówieniu naciśnij go raz, aby zacząć, i raz, aby skończyć.`;
+      case "pt-BR":
+        return `Se você segurar Shift por 8 segundos, o Windows pode perguntar sobre as Teclas de Filtragem. Para falar por mais tempo, pressione uma vez para começar e outra para parar.`;
+      case "ru":
+        return `Если держать Shift 8 секунд, Windows может спросить о фильтрации ввода. Чтобы говорить долго, нажмите один раз для начала и ещё раз для остановки.`;
+      case "vi":
+        return `Nếu bạn giữ Shift trong 8 giây, Windows có thể hỏi về Phím lọc. Khi nói lâu, hãy nhấn một lần để bắt đầu và một lần để dừng.`;
+      case "zh-Hans":
+        return `按住 Shift 8 秒时，Windows 可能会询问是否启用筛选键。要长时间说话，请按一下开始，再按一下停止。`;
+      case "zh-Hant":
+        return `按住 Shift 8 秒時，Windows 可能會詢問是否啟用篩選鍵。要長時間說話，請按一下開始，再按一下停止。`;
+      case "en-XA":
+        return `[Ŵîñðöŵš ɱáý ášķ áƀöûţ Ƒîļţéŕ Ķéýš îƒ ýöû ĥöļð Šĥîƒţ ƒöŕ 8 šéçöñðš. Ƒöŕ ļöñĝ ţáļķš, þŕéšš îţ öñçé ţö šţáŕţ áñð öñçé ţö šţöþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Windows may ask about Filter Keys if you hold Shift for 8 seconds. For long talks, press it once to start and once to stop.‬`;
+    }
+    return `Windows may ask about Filter Keys if you hold Shift for 8 seconds. For long talks, press it once to start and once to stop.`;
+  }
   function settingsGeneralFirstMateModel() {
     switch (currentLanguage()) {
       case "ar":
-        return `نموذج GM`;
+        return `نموذج الذكاء الاصطناعي لـ GM`;
       case "cs":
-        return `Model GM`;
+        return `Model AI vašeho GM`;
       case "de":
-        return `Modell des GM`;
+        return `Das KI-Modell deines GM`;
       case "es":
-        return `Modelo del GM`;
+        return `El modelo de IA de tu GM`;
       case "fr":
-        return `Modèle du GM`;
+        return `Le modèle d’IA de votre GM`;
       case "ja":
-        return `GMのモデル`;
+        return `GM の AI モデル`;
       case "ko":
-        return `GM 모델`;
+        return `GM의 AI 모델`;
       case "pl":
-        return `Model GM`;
+        return `Model AI twojego GM`;
       case "pt-BR":
-        return `Modelo do GM`;
+        return `O modelo de IA do seu GM`;
       case "ru":
-        return `Модель GM`;
+        return `Модель ИИ вашего GM`;
       case "vi":
-        return `Mô hình của GM`;
+        return `Mô hình AI của GM`;
       case "zh-Hans":
-        return `GM 模型`;
+        return `你的 GM 用的 AI 模型`;
       case "zh-Hant":
-        return `GM 的模型`;
+        return `你的 GM 用的 AI 模型`;
       case "en-XA":
-        return `[ĜṀ ɱöðéļ ~~~]`;
+        return `[Ýöûŕ ĜṀ’š ÅÎ ɱöðéļ ~~~~~~]`;
       case "ar-XB":
-        return `‮GM model‬`;
+        return `‮Your GM’s AI model‬`;
     }
-    return `GM model`;
+    return `Your GM’s AI model`;
   }
   function settingsGeneralFirstMateModelAccount() {
     switch (currentLanguage()) {
@@ -267375,37 +268054,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralKeptFiles() {
     switch (currentLanguage()) {
       case "ar":
-        return `الاحتفاظ بملفات عمل المهمة المغلقة`;
+        return `الاحتفاظ بملفات المهمة المنتهية`;
       case "cs":
-        return `Uchovávat pracovní soubory uzavřených úkolů`;
+        return `Uchovat soubory hotového úkolu`;
       case "de":
-        return `Arbeitsdateien abgeschlossener Aufgaben behalten`;
+        return `Dateien einer fertigen Aufgabe behalten`;
       case "es":
-        return `Conservar los archivos de trabajo de una tarea cerrada`;
+        return `Conservar los archivos de una tarea terminada`;
       case "fr":
-        return `Garder les fichiers de travail d’une tâche close`;
+        return `Garder les fichiers d’une tâche finie`;
       case "ja":
-        return `終了したタスクの作業ファイルを残す期間`;
+        return `終わった仕事のファイルを残す`;
       case "ko":
-        return `끝난 작업의 작업 파일 보관`;
+        return `끝난 작업의 파일 보관`;
       case "pl":
-        return `Zachowuj pliki robocze zamkniętego zadania`;
+        return `Zachowaj pliki ukończonego zadania`;
       case "pt-BR":
-        return `Manter os arquivos de trabalho de uma tarefa fechada`;
+        return `Guardar os arquivos de uma tarefa concluída`;
       case "ru":
-        return `Хранить рабочие файлы закрытой задачи`;
+        return `Хранить файлы завершённой задачи`;
       case "vi":
-        return `Giữ tệp làm việc của tác vụ đã đóng`;
+        return `Giữ tệp của việc đã xong`;
       case "zh-Hans":
-        return `保留已关闭任务的工作文件`;
+        return `保留已完成任务的文件`;
       case "zh-Hant":
-        return `保留已關閉任務的工作檔案`;
+        return `保留已完成任務的檔案`;
       case "en-XA":
-        return `[Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš ~~~~~~~~~~~~]`;
+        return `[Ķééþ á ƒîñîšĥéð ĵöƀ’š ƒîļéš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Keep a closed task's working files‬`;
+        return `‮Keep a finished job’s files‬`;
     }
-    return `Keep a closed task's working files`;
+    return `Keep a finished job’s files`;
   }
   function settingsGeneralKeptFiles30Days() {
     switch (currentLanguage()) {
@@ -268266,37 +268945,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const provider = input2.provider;
     switch (currentLanguage()) {
       case "ar":
-        return `النموذج الذي يجيب به GM نفسه، وحساب ${provider} الذي يجيب عبره؛ ويحتفظ عمل المساعدين بحسابه المفضّل. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.`;
+        return `يجيب GM عبر حساب ${provider} هذا. يختار الوضع التلقائي نموذجًا جيدًا لكل سؤال. يبدأ التغيير مع الإجابة التالية.`;
       case "cs":
-        return `Model, kterým odpovídá sám váš GM, a účet u poskytovatele ${provider}, přes který odpovídá; práce pomocníků si ponechává svůj upřednostňovaný účet. Volba „Automaticky“ zkouší napříč vašimi předplatnými modely pro těžké úkoly, pak pro běžné, pak modely na vyžádání a nakonec pro jednoduché; změna se projeví v nejbližší chvíli nečinnosti.`;
+        return `Váš GM odpovídá přes tento účet ${provider}. Automatika vybere na každou otázku vhodný model. Změna platí od další odpovědi.`;
       case "de":
-        return `Das Modell, mit dem dein GM selbst antwortet, und das Konto bei ${provider}, über das er antwortet; die Arbeit der Helfer behält ihr eigenes bevorzugtes Konto. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.`;
+        return `Dein GM antwortet über dieses ${provider}-Konto. Auto wählt für jede Frage ein gutes Modell. Eine Änderung gilt ab der nächsten Antwort.`;
       case "es":
-        return `El modelo con el que responde tu GM y la cuenta de ${provider} en la que responde; el trabajo de los ayudantes conserva su propia cuenta preferida. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.`;
+        return `Tu GM responde con esta cuenta de ${provider}. Auto elige un buen modelo para cada pregunta. El cambio empieza con la próxima respuesta.`;
       case "fr":
-        return `Le modèle avec lequel votre GM répond lui-même, et le compte ${provider} sur lequel il répond ; le travail des assistants garde son propre compte préféré. Auto essaie vos modèles pour les tâches difficiles, puis normales, à la demande, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.`;
+        return `Votre GM répond avec ce compte ${provider}. Auto choisit un bon modèle pour chaque question. Un changement s’applique dès la réponse suivante.`;
       case "ja":
-        return `GM自身が応答に使うモデルと、応答に使う ${provider} のアカウントです。ヘルパーの作業はそれぞれ優先のアカウントを使います。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。`;
+        return `GM はこの ${provider} アカウントで答えます。「自動」は質問ごとに合うモデルを選びます。変更は次の返事から使われます。`;
       case "ko":
-        return `GM이 직접 답할 때 쓰는 모델과, 답할 때 쓰는 ${provider} 계정이에요. 도우미들의 작업은 각자 선호하는 계정을 그대로 써요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.`;
+        return `GM이 이 ${provider} 계정으로 답해요. 자동은 질문마다 알맞은 모델을 골라요. 바꾸면 다음 답변부터 적용돼요.`;
       case "pl":
-        return `Model, którym odpowiada sam GM, oraz konto dostawcy ${provider}, z którego odpowiada; praca pomocników zachowuje własne preferowane konto. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.`;
+        return `Twój GM odpowiada przez to konto ${provider}. Tryb automatyczny wybiera dobry model do każdego pytania. Zmiana działa od następnej odpowiedzi.`;
       case "pt-BR":
-        return `O modelo com que o próprio GM responde e a conta do ${provider} em que ele responde; o trabalho dos ajudantes mantém a própria conta preferida. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.`;
+        return `Seu GM responde por esta conta ${provider}. O modo Auto escolhe um bom modelo para cada pergunta. A mudança vale a partir da próxima resposta.`;
       case "ru":
-        return `Модель, которой отвечает сам ваш GM, и аккаунт ${provider}, через который он отвечает; работа помощников идёт через свой предпочтительный аккаунт. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только GM освободится.`;
+        return `Ваш GM отвечает через этот аккаунт ${provider}. «Авто» выбирает хорошую модель для каждого вопроса. Изменение действует со следующего ответа.`;
       case "vi":
-        return `Mô hình mà GM trực tiếp dùng để trả lời và tài khoản ${provider} mà GM sử dụng; công việc của các trợ thủ vẫn dùng tài khoản ưu tiên riêng. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, theo yêu cầu, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.`;
+        return `GM của bạn trả lời bằng tài khoản ${provider} này. Chế độ tự động chọn mô hình phù hợp cho từng câu hỏi. Thay đổi có hiệu lực từ câu trả lời kế tiếp.`;
       case "zh-Hans":
-        return `你的 GM 自己回答时使用的模型，以及它所用的 ${provider} 账户；助手的工作仍使用各自偏好的账户。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。`;
+        return `你的 GM 用这个 ${provider} 账户回答。“自动”会为每个问题挑选合适的模型。更改从下一次回答开始生效。`;
       case "zh-Hant":
-        return `你的 GM 自己回覆時使用的模型，以及它使用的 ${provider} 帳號；助手的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。`;
+        return `你的 GM 用這個 ${provider} 帳號回答。「自動」會為每個問題挑選合適的模型。變更從下一次回答開始生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ĜṀ îţšéļƒ áñšŵéŕš ŵîţĥ, áñð ţĥé ${provider} áççöûñţ îţ áñšŵéŕš öñ; ĥéļþéŕ ŵöŕķ ķééþš îţš öŵñ þŕéƒéŕŕéð áççöûñţ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, öñ ðéɱáñð, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ áñšŵéŕš öñ ţĥîš ${provider} áççöûñţ. Åûţö þîçķš á ĝööð ɱöðéļ ƒöŕ éáçĥ ǫûéšţîöñ. Å çĥáñĝé šţáŕţš ŵîţĥ ţĥé ñéẋţ áñšŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your GM itself answers with, and the ‬${provider}‮ account it answers on; helper work keeps its own preferred account. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮Your GM answers on this ‬${provider}‮ account. Auto picks a good model for each question. A change starts with the next answer.‬`;
     }
-    return `The model your GM itself answers with, and the ${provider} account it answers on; helper work keeps its own preferred account. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `Your GM answers on this ${provider} account. Auto picks a good model for each question. A change starts with the next answer.`;
   }
   function settingsGeneralModelAuto() {
     switch (currentLanguage()) {
@@ -268406,37 +269085,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralModelDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `النموذج الذي يجيب به GM نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم نماذج «عند الطلب» ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.`;
+        return `يختار الوضع التلقائي نموذجًا جيدًا لكل سؤال. يبدأ التغيير مع الإجابة التالية.`;
       case "cs":
-        return `Model, kterým odpovídá sám váš GM. Volba „Automaticky“ zkouší napříč vašimi předplatnými modely pro těžké úkoly, pak pro běžné, pak modely na vyžádání a nakonec pro jednoduché; změna se projeví v nejbližší chvíli nečinnosti.`;
+        return `Automatika vybere na každou otázku vhodný model. Změna platí od další odpovědi.`;
       case "de":
-        return `Das Modell, mit dem dein GM selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, „Auf Abruf“ und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.`;
+        return `Auto wählt für jede Frage ein gutes Modell. Eine Änderung gilt ab der nächsten Antwort.`;
       case "es":
-        return `El modelo con el que responde tu GM. Automático prueba tus modelos para tareas difíciles, luego normales, bajo demanda y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.`;
+        return `Auto elige uno bueno para cada pregunta. El cambio empieza con la próxima respuesta.`;
       case "fr":
-        return `Le modèle avec lequel votre GM répond lui-même. Auto essaie vos modèles pour les tâches difficiles, puis normales, à la demande, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.`;
+        return `Auto choisit un bon modèle pour chaque question. Un changement s’applique dès la réponse suivante.`;
       case "ja":
-        return `GM自身が応答に使うモデルです。「自動」はサブスクリプション全体で、難しいタスク向け、普通、オンデマンド、簡単の順にモデルを試します。変更は次に手が空いたときに反映されます。`;
+        return `「自動」は質問ごとに合うモデルを選びます。変更は次の返事から使われます。`;
       case "ko":
-        return `GM이 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 온디맨드, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.`;
+        return `자동은 질문마다 알맞은 모델을 골라요. 바꾸면 다음 답변부터 적용돼요.`;
       case "pl":
-        return `Model, którym odpowiada sam GM. Tryb Auto próbuje twoich modeli do zadań trudnych, potem zwykłych, modeli na żądanie i na końcu prostych, we wszystkich twoich subskrypcjach; zmiana zaczyna działać w najbliższej bezczynnej chwili.`;
+        return `Tryb automatyczny wybiera dobry model do każdego pytania. Zmiana działa od następnej odpowiedzi.`;
       case "pt-BR":
-        return `O modelo com que o próprio GM responde. Automático tenta seus modelos para tarefas difíceis, depois normais, sob demanda e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.`;
+        return `O modo Auto escolhe um bom modelo para cada pergunta. A mudança vale a partir da próxima resposta.`;
       case "ru":
-        return `Модель, которой отвечает сам ваш GM. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем модели по запросу, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только GM освободится.`;
+        return `«Авто» выбирает хорошую модель для каждого вопроса. Изменение действует со следующего ответа.`;
       case "vi":
-        return `Mô hình mà GM trực tiếp dùng để trả lời. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, theo yêu cầu, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.`;
+        return `Chế độ tự động chọn mô hình phù hợp cho từng câu hỏi. Thay đổi có hiệu lực từ câu trả lời kế tiếp.`;
       case "zh-Hans":
-        return `你的 GM 自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、按需，最后是简单；更改会在下一次空闲时生效。`;
+        return `“自动”会为每个问题挑选合适的模型。更改从下一次回答开始生效。`;
       case "zh-Hant":
-        return `你的 GM 自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、隨需，最後是簡單；變更會在下一次閒置時生效。`;
+        return `「自動」會為每個問題挑選合適的模型。變更從下一次回答開始生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ĜṀ îţšéļƒ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, öñ ðéɱáñð, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åûţö þîçķš á ĝööð öñé ƒöŕ éáçĥ ǫûéšţîöñ. Å çĥáñĝé šţáŕţš ŵîţĥ ţĥé ñéẋţ áñšŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your GM itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮Auto picks a good one for each question. A change starts with the next answer.‬`;
     }
-    return `The model your GM itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `Auto picks a good one for each question. A change starts with the next answer.`;
   }
   function settingsGeneralModelStranded(input2) {
     const model = input2.model;
@@ -268477,37 +269156,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralNotify() {
     switch (currentLanguage()) {
       case "ar":
-        return `إشعاري عندما يحتاج إليّ GM`;
+        return `أخبرني عندما يحتاج إليّ GM`;
       case "cs":
-        return `Upozornit mě, když mě GM potřebuje`;
+        return `Dát mi vědět, když mě GM potřebuje`;
       case "de":
-        return `Benachrichtigen, wenn mein GM mich braucht`;
+        return `Sag mir, wenn mein GM mich braucht`;
       case "es":
         return `Avisarme cuando mi GM me necesite`;
       case "fr":
-        return `M’avertir quand mon GM a besoin de moi`;
+        return `Me prévenir quand mon GM a besoin de moi`;
       case "ja":
-        return `GMが呼んでいるときに通知`;
+        return `GM が呼んでいるときに知らせる`;
       case "ko":
-        return `GM이 나를 필요로 할 때 알림`;
+        return `GM이 나를 필요로 할 때 알려 주기`;
       case "pl":
-        return `Powiadamiaj mnie, gdy GM mnie potrzebuje`;
+        return `Daj mi znać, gdy GM mnie potrzebuje`;
       case "pt-BR":
         return `Avisar quando meu GM precisar de mim`;
       case "ru":
-        return `Уведомлять, когда я нужен моему GM`;
+        return `Сообщать, когда я нужен моему GM`;
       case "vi":
-        return `Thông báo khi GM cần tôi`;
+        return `Báo cho tôi khi GM cần tôi`;
       case "zh-Hans":
-        return `GM 需要我时通知我`;
+        return `GM 需要我时告诉我`;
       case "zh-Hant":
-        return `GM 需要我時通知我`;
+        return `GM 需要我時告訴我`;
       case "en-XA":
-        return `[Ñöţîƒý ɱé ŵĥéñ ɱý ĜṀ ñééðš ɱé ~~~~~~~~~~]`;
+        return `[Ţéļļ ɱé ŵĥéñ ɱý ĜṀ ñééðš ɱé ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Notify me when my GM needs me‬`;
+        return `‮Tell me when my GM needs me‬`;
     }
-    return `Notify me when my GM needs me`;
+    return `Tell me when my GM needs me`;
   }
   function settingsGeneralNotifyDescription() {
     switch (currentLanguage()) {
@@ -268652,107 +269331,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralPurge() {
     switch (currentLanguage()) {
       case "ar":
-        return `محو بيانات المهام`;
+        return `حذف كل سجلات العمل`;
       case "cs":
-        return `Trvale smazat data úkolů`;
+        return `Smazat všechny záznamy o práci`;
       case "de":
-        return `Aufgabendaten endgültig löschen`;
+        return `Alle Arbeitsaufzeichnungen löschen`;
       case "es":
-        return `Eliminar los datos de las tareas`;
+        return `Borrar todos los registros de trabajo`;
       case "fr":
-        return `Effacer les données des tâches`;
+        return `Supprimer tous les relevés de travail`;
       case "ja":
-        return `タスクのデータを消去`;
+        return `作業の記録をすべて削除`;
       case "ko":
-        return `작업 데이터 완전 삭제`;
+        return `모든 작업 기록 삭제`;
       case "pl":
-        return `Usuń trwale dane zadań`;
+        return `Usuń wszystkie zapisy pracy`;
       case "pt-BR":
-        return `Excluir dados das tarefas`;
+        return `Apagar todos os registros de trabalho`;
       case "ru":
-        return `Безвозвратно удалить данные задач`;
+        return `Удалить все записи о работе`;
       case "vi":
-        return `Xóa sạch dữ liệu tác vụ`;
+        return `Xóa mọi bản ghi công việc`;
       case "zh-Hans":
-        return `清除任务数据`;
+        return `删除所有工作记录`;
       case "zh-Hant":
-        return `清除任務資料`;
+        return `刪除所有工作紀錄`;
       case "en-XA":
-        return `[Þûŕĝé ţášķ ðáţá ~~~~~]`;
+        return `[Ðéļéţé áļļ ŵöŕķ ŕéçöŕðš ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Purge task data‬`;
+        return `‮Delete all work records‬`;
     }
-    return `Purge task data`;
+    return `Delete all work records`;
   }
   function settingsGeneralPurgeButton() {
     switch (currentLanguage()) {
       case "ar":
-        return `محو`;
+        return `حذف`;
       case "cs":
-        return `Trvale smazat`;
+        return `Smazat`;
       case "de":
-        return `Endgültig löschen`;
+        return `Löschen`;
       case "es":
-        return `Eliminar`;
+        return `Borrar`;
       case "fr":
-        return `Effacer`;
+        return `Supprimer`;
       case "ja":
-        return `消去`;
+        return `削除`;
       case "ko":
-        return `완전 삭제`;
+        return `삭제`;
       case "pl":
-        return `Usuń trwale`;
+        return `Usuń`;
       case "pt-BR":
-        return `Excluir`;
+        return `Apagar`;
       case "ru":
-        return `Удалить безвозвратно`;
+        return `Удалить`;
       case "vi":
-        return `Xóa sạch`;
+        return `Xóa`;
       case "zh-Hans":
-        return `清除`;
+        return `删除`;
       case "zh-Hant":
-        return `清除`;
+        return `刪除`;
       case "en-XA":
-        return `[Þûŕĝé ~~]`;
+        return `[Ðéļéţé ~~]`;
       case "ar-XB":
-        return `‮Purge‬`;
+        return `‮Delete‬`;
     }
-    return `Purge`;
+    return `Delete`;
   }
   function settingsGeneralPurgeConfirm() {
     switch (currentLanguage()) {
       case "ar":
-        return `تأكيد المحو`;
+        return `احذف السجلات`;
       case "cs":
-        return `Potvrdit trvalé smazání`;
+        return `Smazat záznamy`;
       case "de":
-        return `Löschen bestätigen`;
+        return `Aufzeichnungen löschen`;
       case "es":
-        return `Confirmar la eliminación`;
+        return `Borrar los registros`;
       case "fr":
-        return `Confirmer l’effacement`;
+        return `Supprimer les relevés`;
       case "ja":
-        return `消去を確定`;
+        return `記録を削除`;
       case "ko":
-        return `삭제 확인`;
+        return `기록 삭제`;
       case "pl":
-        return `Potwierdź trwałe usunięcie`;
+        return `Usuń zapisy`;
       case "pt-BR":
-        return `Confirmar exclusão`;
+        return `Apagar os registros`;
       case "ru":
-        return `Подтвердить удаление`;
+        return `Удалить записи`;
       case "vi":
-        return `Xác nhận xóa sạch`;
+        return `Xóa các bản ghi`;
       case "zh-Hans":
-        return `确认清除`;
+        return `删除这些记录`;
       case "zh-Hant":
-        return `確認清除`;
+        return `刪除這些紀錄`;
       case "en-XA":
-        return `[Çöñƒîŕɱ þûŕĝé ~~~~~]`;
+        return `[Ðéļéţé ţĥé ŕéçöŕðš ~~~~~~]`;
       case "ar-XB":
-        return `‮Confirm purge‬`;
+        return `‮Delete the records‬`;
     }
-    return `Confirm purge`;
+    return `Delete the records`;
   }
   function settingsGeneralPurgeDescription() {
     switch (currentLanguage()) {
@@ -269108,37 +269787,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralResetKeeps() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحتفظ المشاريع الموجودة في مجلداتك بكل ملفاتها وإيداعاتها. لمحو المهام فقط، استخدم محو بيانات المهام.`;
+        return `تحتفظ المشاريع الموجودة في مجلداتك بكل ملفاتها وإيداعاتها. لمحو المهام فقط، استخدم حذف كل سجلات العمل.`;
       case "cs":
-        return `Projekty ve vašich vlastních složkách si ponechají všechny soubory i commity. Chcete-li smazat jen úkoly, použijte „Trvale smazat data úkolů“.`;
+        return `Projekty ve vašich vlastních složkách si ponechají všechny soubory i commity. Chcete-li smazat jen úkoly, použijte „Smazat všechny záznamy o práci“.`;
       case "de":
-        return `Projekte in deinen eigenen Ordnern behalten jede Datei und jeden Commit. Um nur Aufgaben zu löschen, nutze Aufgabendaten endgültig löschen.`;
+        return `Projekte in deinen eigenen Ordnern behalten jede Datei und jeden Commit. Um nur Aufgaben zu löschen, nutze Alle Arbeitsaufzeichnungen löschen.`;
       case "es":
-        return `Los proyectos en tus propias carpetas conservan todos sus archivos y commits. Para borrar solo las tareas, usa Eliminar los datos de las tareas.`;
+        return `Los proyectos en tus propias carpetas conservan todos sus archivos y commits. Para borrar solo las tareas, usa Borrar todos los registros de trabajo.`;
       case "fr":
-        return `Les projets dans vos propres dossiers gardent tous leurs fichiers et commits. Pour effacer seulement les tâches, utilisez Effacer les données des tâches.`;
+        return `Les projets dans vos propres dossiers gardent tous leurs fichiers et commits. Pour effacer seulement les tâches, utilisez Supprimer tous les relevés de travail.`;
       case "ja":
-        return `ご自身のフォルダにあるプロジェクトは、すべてのファイルとコミットがそのまま残ります。タスクだけを消すには「タスクのデータを消去」を使ってください。`;
+        return `ご自身のフォルダにあるプロジェクトは、すべてのファイルとコミットがそのまま残ります。タスクだけを消すには「作業の記録をすべて削除」を使ってください。`;
       case "ko":
-        return `내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요. 작업만 지우려면 작업 데이터 완전 삭제를 사용하세요.`;
+        return `내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요. 작업만 지우려면 모든 작업 기록 삭제를 사용하세요.`;
       case "pl":
-        return `Projekty w twoich własnych folderach zachowują wszystkie pliki i commity. Aby wyczyścić tylko zadania, użyj opcji „Usuń trwale dane zadań”.`;
+        return `Projekty w twoich własnych folderach zachowują wszystkie pliki i commity. Aby wyczyścić tylko zadania, użyj opcji „Usuń wszystkie zapisy pracy”.`;
       case "pt-BR":
-        return `Os projetos nas suas próprias pastas mantêm todos os arquivos e commits. Para apagar só as tarefas, use Excluir dados das tarefas.`;
+        return `Os projetos nas suas próprias pastas mantêm todos os arquivos e commits. Para apagar só as tarefas, use Apagar todos os registros de trabalho.`;
       case "ru":
-        return `Проекты в ваших собственных папках сохранят все файлы и коммиты. Чтобы очистить только задачи, используйте «Безвозвратно удалить данные задач».`;
+        return `Проекты в ваших собственных папках сохранят все файлы и коммиты. Чтобы очистить только задачи, используйте «Удалить все записи о работе».`;
       case "vi":
-        return `Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit. Để chỉ xóa tác vụ, hãy dùng Xóa sạch dữ liệu tác vụ.`;
+        return `Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit. Để chỉ xóa tác vụ, hãy dùng Xóa mọi bản ghi công việc.`;
       case "zh-Hans":
-        return `你自己文件夹中的项目会保留所有文件和提交。如果只想清除任务，请使用“清除任务数据”。`;
+        return `你自己文件夹中的项目会保留所有文件和提交。如果只想清除任务，请使用“删除所有工作记录”。`;
       case "zh-Hant":
-        return `你自己資料夾中的專案會保留所有檔案和提交。如果只想清除任務，請使用「清除任務資料」。`;
+        return `你自己資料夾中的專案會保留所有檔案和提交。如果只想清除任務，請使用「刪除所有工作紀錄」。`;
       case "en-XA":
-        return `[Þŕöĵéçţš îñ ýöûŕ öŵñ ƒöļðéŕš ķééþ éṽéŕý ƒîļé áñð çöɱɱîţ. Ţö çļéáŕ ţášķš öñļý, ûšé Þûŕĝé ţášķ ðáţá. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĵéçţš îñ ýöûŕ öŵñ ƒöļðéŕš ķééþ éṽéŕý ƒîļé áñð çöɱɱîţ. Ţö çļéáŕ ţášķš öñļý, ûšé Ðéļéţé áļļ ŵöŕķ ŕéçöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Projects in your own folders keep every file and commit. To clear tasks only, use Purge task data.‬`;
+        return `‮Projects in your own folders keep every file and commit. To clear tasks only, use Delete all work records.‬`;
     }
-    return `Projects in your own folders keep every file and commit. To clear tasks only, use Purge task data.`;
+    return `Projects in your own folders keep every file and commit. To clear tasks only, use Delete all work records.`;
   }
   function settingsGeneralResetKeptFiles(input2) {
     const size = input2.size;
@@ -269620,37 +270299,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralStartAtLogin() {
     switch (currentLanguage()) {
       case "ar":
-        return `البدء عند تسجيل الدخول`;
+        return `البدء مع حاسوبي`;
       case "cs":
-        return `Spustit při přihlášení`;
+        return `Spouštět s počítačem`;
       case "de":
-        return `Bei Anmeldung starten`;
+        return `Mit meinem Computer starten`;
       case "es":
-        return `Abrir al iniciar sesión`;
+        return `Iniciar con mi computadora`;
       case "fr":
-        return `Ouvrir à la connexion`;
+        return `Démarrer avec mon ordinateur`;
       case "ja":
-        return `サインイン時に起動`;
+        return `コンピューターと一緒に起動`;
       case "ko":
-        return `로그인 시 시작`;
+        return `컴퓨터와 함께 시작`;
       case "pl":
-        return `Uruchamiaj przy logowaniu`;
+        return `Uruchamiaj z komputerem`;
       case "pt-BR":
-        return `Abrir ao fazer login`;
+        return `Iniciar com meu computador`;
       case "ru":
-        return `Запускать при входе в систему`;
+        return `Запускать вместе с компьютером`;
       case "vi":
-        return `Khởi chạy khi đăng nhập`;
+        return `Khởi động cùng máy tính`;
       case "zh-Hans":
-        return `登录时启动`;
+        return `随电脑启动`;
       case "zh-Hant":
-        return `登入時啟動`;
+        return `隨電腦啟動`;
       case "en-XA":
-        return `[Šţáŕţ áţ ļöĝîñ ~~~~~]`;
+        return `[Šţáŕţ ŵîţĥ ɱý çöɱþûţéŕ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start at login‬`;
+        return `‮Start with my computer‬`;
     }
-    return `Start at login`;
+    return `Start with my computer`;
   }
   function settingsGeneralTasksPurged(input2) {
     const count = formatNumber(input2.count);
@@ -274611,6 +275290,1616 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The Image generation list could not be saved. Try again.`;
   }
+  function settingsInnerAccounts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسابات الذكاء الاصطناعي`;
+      case "cs":
+        return `Účty AI`;
+      case "de":
+        return `KI-Konten`;
+      case "es":
+        return `Cuentas de IA`;
+      case "fr":
+        return `Comptes IA`;
+      case "ja":
+        return `AI アカウント`;
+      case "ko":
+        return `AI 계정`;
+      case "pl":
+        return `Konta AI`;
+      case "pt-BR":
+        return `Contas de IA`;
+      case "ru":
+        return `Аккаунты ИИ`;
+      case "vi":
+        return `Tài khoản AI`;
+      case "zh-Hans":
+        return `AI 账号`;
+      case "zh-Hant":
+        return `AI 帳號`;
+      case "en-XA":
+        return `[ÅÎ áççöûñţš ~~~~]`;
+      case "ar-XB":
+        return `‮AI accounts‬`;
+    }
+    return `AI accounts`;
+  }
+  function settingsInnerAccountsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم HeyGM اشتراك الذكاء الاصطناعي الذي لديك.`;
+      case "cs":
+        return `HeyGM používá tarif AI, který už máte.`;
+      case "de":
+        return `HeyGM nutzt das KI-Abo, das du schon hast.`;
+      case "es":
+        return `HeyGM usa el plan de IA que ya tienes.`;
+      case "fr":
+        return `HeyGM utilise l’abonnement IA que vous avez déjà.`;
+      case "ja":
+        return `すでにお持ちの AI プランを HeyGM が使います。`;
+      case "ko":
+        return `이미 쓰고 있는 AI 요금제를 HeyGM가 사용해요.`;
+      case "pl":
+        return `HeyGM używa planu AI, który już masz.`;
+      case "pt-BR":
+        return `O HeyGM usa o plano de IA que você já tem.`;
+      case "ru":
+        return `HeyGM использует подписку на ИИ, которая у вас уже есть.`;
+      case "vi":
+        return `HeyGM dùng gói AI bạn đã có sẵn.`;
+      case "zh-Hans":
+        return `HeyGM 使用你已有的 AI 套餐。`;
+      case "zh-Hant":
+        return `HeyGM 使用你已有的 AI 方案。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ûšéš ţĥé ÅÎ þļáñ ýöû áļŕéáðý ĥáṽé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM uses the AI plan you already have.‬`;
+    }
+    return `HeyGM uses the AI plan you already have.`;
+  }
+  function settingsInnerArt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدوات الفن والصوت`;
+      case "cs":
+        return `Nástroje pro grafiku a zvuk`;
+      case "de":
+        return `Werkzeuge für Grafik und Ton`;
+      case "es":
+        return `Herramientas de arte y sonido`;
+      case "fr":
+        return `Outils d’image et de son`;
+      case "ja":
+        return `アートと音のツール`;
+      case "ko":
+        return `아트와 사운드 도구`;
+      case "pl":
+        return `Narzędzia do grafiki i dźwięku`;
+      case "pt-BR":
+        return `Ferramentas de arte e som`;
+      case "ru":
+        return `Инструменты для графики и звука`;
+      case "vi":
+        return `Công cụ hình ảnh và âm thanh`;
+      case "zh-Hans":
+        return `美术和声音工具`;
+      case "zh-Hant":
+        return `美術和聲音工具`;
+      case "en-XA":
+        return `[Åŕţ áñð šöûñð ţööļš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Art and sound tools‬`;
+    }
+    return `Art and sound tools`;
+  }
+  function settingsInnerArtAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم حسابك. يخبرك HeyGM بالسعر قبل أي مهمة مدفوعة.`;
+      case "cs":
+        return `Použijte vlastní účet. HeyGM řekne cenu před placeným úkolem.`;
+      case "de":
+        return `Nimm dein eigenes Konto. HeyGM nennt den Preis vor einer bezahlten Aufgabe.`;
+      case "es":
+        return `Usa tu propia cuenta. HeyGM te dice el precio antes de una tarea de pago.`;
+      case "fr":
+        return `Utilisez votre compte. HeyGM annonce le prix avant une tâche payante.`;
+      case "ja":
+        return `自分のアカウントを使います。有料の仕事の前に HeyGM が値段を伝えます。`;
+      case "ko":
+        return `내 계정을 사용하세요. 유료 작업 전에 HeyGM가 가격을 알려 줘요.`;
+      case "pl":
+        return `Użyj własnego konta. HeyGM poda cenę przed płatnym zadaniem.`;
+      case "pt-BR":
+        return `Use sua própria conta. O HeyGM diz o preço antes de uma tarefa paga.`;
+      case "ru":
+        return `Используйте свой аккаунт. HeyGM назовёт цену до платной задачи.`;
+      case "vi":
+        return `Dùng tài khoản của bạn. HeyGM báo giá trước khi làm việc trả phí.`;
+      case "zh-Hans":
+        return `用你自己的账号。付费任务开始前，HeyGM 会先说价格。`;
+      case "zh-Hant":
+        return `用你自己的帳號。付費任務開始前，HeyGM 會先說價格。`;
+      case "en-XA":
+        return `[Ɓŕîñĝ ýöûŕ öŵñ áççöûñţ. ĤéýĜṀ šáýš ţĥé þŕîçé ƀéƒöŕé á þáîð ĵöƀ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Bring your own account. HeyGM says the price before a paid job.‬`;
+    }
+    return `Bring your own account. HeyGM says the price before a paid job.`;
+  }
+  function settingsInnerEngines() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محركات الألعاب`;
+      case "cs":
+        return `Herní enginy`;
+      case "de":
+        return `Spiel-Engines`;
+      case "es":
+        return `Motores de juego`;
+      case "fr":
+        return `Moteurs de jeu`;
+      case "ja":
+        return `ゲームエンジン`;
+      case "ko":
+        return `게임 엔진`;
+      case "pl":
+        return `Silniki gier`;
+      case "pt-BR":
+        return `Motores de jogo`;
+      case "ru":
+        return `Игровые движки`;
+      case "vi":
+        return `Công cụ làm game (engine)`;
+      case "zh-Hans":
+        return `游戏引擎`;
+      case "zh-Hant":
+        return `遊戲引擎`;
+      case "en-XA":
+        return `[Ĝáɱé éñĝîñéš ~~~~]`;
+      case "ar-XB":
+        return `‮Game engines‬`;
+    }
+    return `Game engines`;
+  }
+  function settingsInnerEnginesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل مع أي محرك أو بدونه. HeyGM يبحث فقط ولا يثبّت شيئًا.`;
+      case "cs":
+        return `Funguje s každým enginem i bez něj. HeyGM se jen dívá, nic neinstaluje.`;
+      case "de":
+        return `Geht mit jeder Engine oder ohne. HeyGM schaut nur nach und installiert nichts.`;
+      case "es":
+        return `Funciona con cualquier motor, o sin ninguno. HeyGM solo mira; no instala nada.`;
+      case "fr":
+        return `Marche avec tout moteur, ou sans. HeyGM regarde seulement, il n’installe rien.`;
+      case "ja":
+        return `どのエンジンでも、なしでも使えます。HeyGM は探すだけで、何もインストールしません。`;
+      case "ko":
+        return `어떤 엔진이든, 없어도 돼요. HeyGM는 찾아보기만 하고 아무것도 설치하지 않아요.`;
+      case "pl":
+        return `Działa z każdym silnikiem albo bez niego. HeyGM tylko sprawdza, niczego nie instaluje.`;
+      case "pt-BR":
+        return `Funciona com qualquer motor, ou sem nenhum. O HeyGM só olha; não instala nada.`;
+      case "ru":
+        return `Работает с любым движком и без него. HeyGM только смотрит и ничего не ставит.`;
+      case "vi":
+        return `Dùng được với mọi engine, hoặc không cần. HeyGM chỉ tìm, không cài gì.`;
+      case "zh-Hans":
+        return `任何引擎都行，没有也行。HeyGM 只查看，不安装任何东西。`;
+      case "zh-Hant":
+        return `任何引擎都行，沒有也行。HeyGM 只查看，不安裝任何東西。`;
+      case "en-XA":
+        return `[Ŵöŕķš ŵîţĥ áñý éñĝîñé, öŕ ñöñé. ĤéýĜṀ öñļý ļööķš. Îţ îñšţáļļš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Works with any engine, or none. HeyGM only looks. It installs nothing.‬`;
+    }
+    return `Works with any engine, or none. HeyGM only looks. It installs nothing.`;
+  }
+  function settingsInnerGames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألعابك`;
+      case "cs":
+        return `Vaše hry`;
+      case "de":
+        return `Deine Spiele`;
+      case "es":
+        return `Tus juegos`;
+      case "fr":
+        return `Vos jeux`;
+      case "ja":
+        return `あなたのゲーム`;
+      case "ko":
+        return `내 게임`;
+      case "pl":
+        return `Twoje gry`;
+      case "pt-BR":
+        return `Seus jogos`;
+      case "ru":
+        return `Ваши игры`;
+      case "vi":
+        return `Trò chơi của bạn`;
+      case "zh-Hans":
+        return `你的游戏`;
+      case "zh-Hant":
+        return `你的遊戲`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱéš ~~~~]`;
+      case "ar-XB":
+        return `‮Your games‬`;
+    }
+    return `Your games`;
+  }
+  function settingsInnerGamesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلدات الألعاب التي يعمل فيها HeyGM.`;
+      case "cs":
+        return `Složky her, ve kterých HeyGM pracuje.`;
+      case "de":
+        return `Die Spieleordner, in denen HeyGM arbeitet.`;
+      case "es":
+        return `Las carpetas de juegos donde trabaja HeyGM.`;
+      case "fr":
+        return `Les dossiers de jeux où HeyGM travaille.`;
+      case "ja":
+        return `HeyGM が作業するゲームのフォルダーです。`;
+      case "ko":
+        return `HeyGM가 작업하는 게임 폴더예요.`;
+      case "pl":
+        return `Foldery gier, w których pracuje HeyGM.`;
+      case "pt-BR":
+        return `As pastas de jogos em que o HeyGM trabalha.`;
+      case "ru":
+        return `Папки игр, с которыми работает HeyGM.`;
+      case "vi":
+        return `Các thư mục trò chơi HeyGM làm việc.`;
+      case "zh-Hans":
+        return `HeyGM 工作所在的游戏文件夹。`;
+      case "zh-Hant":
+        return `HeyGM 工作所在的遊戲資料夾。`;
+      case "en-XA":
+        return `[Ţĥé ĝáɱé ƒöļðéŕš ĤéýĜṀ ŵöŕķš îñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The game folders HeyGM works in.‬`;
+    }
+    return `The game folders HeyGM works in.`;
+  }
+  function settingsInnerGuides() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأدلة`;
+      case "cs":
+        return `Průvodci`;
+      case "de":
+        return `Anleitungen`;
+      case "es":
+        return `Guías`;
+      case "fr":
+        return `Guides`;
+      case "ja":
+        return `ガイド`;
+      case "ko":
+        return `가이드`;
+      case "pl":
+        return `Poradniki`;
+      case "pt-BR":
+        return `Guias`;
+      case "ru":
+        return `Руководства`;
+      case "vi":
+        return `Hướng dẫn`;
+      case "zh-Hans":
+        return `指南`;
+      case "zh-Hant":
+        return `指南`;
+      case "en-XA":
+        return `[Ĝûîðéš ~~]`;
+      case "ar-XB":
+        return `‮Guides‬`;
+    }
+    return `Guides`;
+  }
+  function settingsInnerGuidesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يعرفه GM، مثل كيفية صقل لعبة.`;
+      case "cs":
+        return `Co váš GM umí, třeba jak hru vypilovat.`;
+      case "de":
+        return `Was dein GM weiß, zum Beispiel wie man ein Spiel verfeinert.`;
+      case "es":
+        return `Lo que sabe tu GM, por ejemplo cómo pulir un juego.`;
+      case "fr":
+        return `Ce que sait votre GM, par exemple comment peaufiner un jeu.`;
+      case "ja":
+        return `ゲームの磨き方など、GM が知っていることです。`;
+      case "ko":
+        return `게임을 다듬는 방법처럼 GM이 아는 것들이에요.`;
+      case "pl":
+        return `Co wie twój GM, na przykład jak dopracować grę.`;
+      case "pt-BR":
+        return `O que seu GM sabe, como dar polimento a um jogo.`;
+      case "ru":
+        return `Что знает ваш GM: например, как отшлифовать игру.`;
+      case "vi":
+        return `Những gì GM biết, như cách trau chuốt một trò chơi.`;
+      case "zh-Hans":
+        return `你的 GM 懂的东西，比如怎样打磨游戏。`;
+      case "zh-Hant":
+        return `你的 GM 懂的東西，例如怎樣打磨遊戲。`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöûŕ ĜṀ ķñöŵš, šûçĥ áš ĥöŵ ţö þöļîšĥ á ĝáɱé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What your GM knows, such as how to polish a game.‬`;
+    }
+    return `What your GM knows, such as how to polish a game.`;
+  }
+  function settingsInnerJobs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام التلقائية`;
+      case "cs":
+        return `Automatické úkoly`;
+      case "de":
+        return `Automatische Aufgaben`;
+      case "es":
+        return `Tareas automáticas`;
+      case "fr":
+        return `Tâches automatiques`;
+      case "ja":
+        return `自動の仕事`;
+      case "ko":
+        return `자동 작업`;
+      case "pl":
+        return `Zadania automatyczne`;
+      case "pt-BR":
+        return `Tarefas automáticas`;
+      case "ru":
+        return `Автоматические задачи`;
+      case "vi":
+        return `Công việc tự động`;
+      case "zh-Hans":
+        return `自动任务`;
+      case "zh-Hant":
+        return `自動任務`;
+      case "en-XA":
+        return `[Åûţöɱáţîç ĵöƀš ~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic jobs‬`;
+    }
+    return `Automatic jobs`;
+  }
+  function settingsInnerJobsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهام ينفّذها GM وحده في وقت تختاره.`;
+      case "cs":
+        return `Úkoly, které GM dělá sám v čas, který určíte.`;
+      case "de":
+        return `Aufgaben, die dein GM von selbst erledigt, wann du willst.`;
+      case "es":
+        return `Tareas que tu GM hace solo, a la hora que elijas.`;
+      case "fr":
+        return `Des tâches que votre GM fait tout seul, à l’heure choisie.`;
+      case "ja":
+        return `選んだ時刻に GM が自分でする仕事です。`;
+      case "ko":
+        return `정한 시간에 GM이 스스로 하는 일이에요.`;
+      case "pl":
+        return `Zadania, które GM robi sam o wybranej porze.`;
+      case "pt-BR":
+        return `Tarefas que seu GM faz sozinho, na hora que você escolher.`;
+      case "ru":
+        return `Задачи, которые GM делает сам в выбранное вами время.`;
+      case "vi":
+        return `Việc GM tự làm, vào lúc bạn chọn.`;
+      case "zh-Hans":
+        return `你的 GM 在你选的时间自己做的任务。`;
+      case "zh-Hant":
+        return `你的 GM 在你選的時間自己做的任務。`;
+      case "en-XA":
+        return `[Ĵöƀš ýöûŕ ĜṀ ðöéš ƀý îţšéļƒ, áţ á ţîɱé ýöû þîçķ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Jobs your GM does by itself, at a time you pick.‬`;
+    }
+    return `Jobs your GM does by itself, at a time you pick.`;
+  }
+  function settingsInnerKeepOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاء قائمة مفتوحة`;
+      case "cs":
+        return `Nechat seznam otevřený`;
+      case "de":
+        return `Eine Liste offen halten`;
+      case "es":
+        return `Dejar una lista abierta`;
+      case "fr":
+        return `Garder une liste ouverte`;
+      case "ja":
+        return `リストを開いたままにする`;
+      case "ko":
+        return `목록 열어 두기`;
+      case "pl":
+        return `Zostaw listę otwartą`;
+      case "pt-BR":
+        return `Deixar uma lista aberta`;
+      case "ru":
+        return `Держать список открытым`;
+      case "vi":
+        return `Giữ một danh sách luôn mở`;
+      case "zh-Hans":
+        return `让列表保持打开`;
+      case "zh-Hant":
+        return `讓清單保持開啟`;
+      case "en-XA":
+        return `[Ķééþ á ļîšţ öþéñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep a list open‬`;
+    }
+    return `Keep a list open`;
+  }
+  function settingsInnerKeepOpenAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر القوائم التي تبقى بجانب الاستوديو.`;
+      case "cs":
+        return `Vyberte, které seznamy zůstanou vedle studia.`;
+      case "de":
+        return `Wähle, welche Listen neben deinem Studio bleiben.`;
+      case "es":
+        return `Elige qué listas se quedan junto a tu estudio.`;
+      case "fr":
+        return `Choisissez les listes qui restent à côté de votre studio.`;
+      case "ja":
+        return `スタジオの横に残すリストを選びます。`;
+      case "ko":
+        return `스튜디오 옆에 둘 목록을 고르세요.`;
+      case "pl":
+        return `Wybierz listy, które zostają obok studia.`;
+      case "pt-BR":
+        return `Escolha quais listas ficam ao lado do seu estúdio.`;
+      case "ru":
+        return `Выберите списки, которые остаются рядом со студией.`;
+      case "vi":
+        return `Chọn danh sách nào nằm cạnh studio của bạn.`;
+      case "zh-Hans":
+        return `选择哪些列表留在工作室旁边。`;
+      case "zh-Hant":
+        return `選擇哪些清單留在工作室旁邊。`;
+      case "en-XA":
+        return `[Çĥööšé ŵĥîçĥ ļîšţš šţáý ƀéšîðé ýöûŕ šţûðîö. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose which lists stay beside your studio.‬`;
+    }
+    return `Choose which lists stay beside your studio.`;
+  }
+  function settingsInnerKeys() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختصارات لوحة المفاتيح`;
+      case "cs":
+        return `Klávesové zkratky`;
+      case "de":
+        return `Tastenkürzel`;
+      case "es":
+        return `Atajos de teclado`;
+      case "fr":
+        return `Raccourcis clavier`;
+      case "ja":
+        return `キーボードショートカット`;
+      case "ko":
+        return `키보드 단축키`;
+      case "pl":
+        return `Skróty klawiszowe`;
+      case "pt-BR":
+        return `Atalhos de teclado`;
+      case "ru":
+        return `Сочетания клавиш`;
+      case "vi":
+        return `Phím tắt`;
+      case "zh-Hans":
+        return `键盘快捷键`;
+      case "zh-Hant":
+        return `鍵盤快速鍵`;
+      case "en-XA":
+        return `[Ķéýƀöáŕð šĥöŕţçûţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Keyboard shortcuts‬`;
+    }
+    return `Keyboard shortcuts`;
+  }
+  function settingsInnerKeysAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطّلع على كل الاختصارات، وغيّر أيًّا منها.`;
+      case "cs":
+        return `Prohlédněte si všechny zkratky a kteroukoli změňte.`;
+      case "de":
+        return `Sieh dir alle Tastenkürzel an und ändere sie, wie du willst.`;
+      case "es":
+        return `Mira todos los atajos y cambia el que quieras.`;
+      case "fr":
+        return `Voyez tous les raccourcis et changez ceux que vous voulez.`;
+      case "ja":
+        return `すべてのショートカットを見て、好きなものを変えられます。`;
+      case "ko":
+        return `모든 단축키를 보고 원하는 대로 바꿔요.`;
+      case "pl":
+        return `Zobacz wszystkie skróty i zmień dowolny z nich.`;
+      case "pt-BR":
+        return `Veja todos os atalhos e mude o que quiser.`;
+      case "ru":
+        return `Все сочетания клавиш: смотрите и меняйте любое.`;
+      case "vi":
+        return `Xem mọi phím tắt và đổi phím bạn muốn.`;
+      case "zh-Hans":
+        return `查看所有快捷键，并可更改任意一个。`;
+      case "zh-Hant":
+        return `查看所有快速鍵，並可更改任何一個。`;
+      case "en-XA":
+        return `[Šéé éṽéŕý šĥöŕţçûţ, áñð çĥáñĝé áñý öƒ ţĥéɱ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See every shortcut, and change any of them.‬`;
+    }
+    return `See every shortcut, and change any of them.`;
+  }
+  function settingsInnerLinks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتصالات أخرى`;
+      case "cs":
+        return `Další připojení`;
+      case "de":
+        return `Andere Verbindungen`;
+      case "es":
+        return `Otras conexiones`;
+      case "fr":
+        return `Autres connexions`;
+      case "ja":
+        return `そのほかの接続`;
+      case "ko":
+        return `다른 연결`;
+      case "pl":
+        return `Inne połączenia`;
+      case "pt-BR":
+        return `Outras conexões`;
+      case "ru":
+        return `Другие подключения`;
+      case "vi":
+        return `Kết nối khác`;
+      case "zh-Hans":
+        return `其他连接`;
+      case "zh-Hant":
+        return `其他連線`;
+      case "en-XA":
+        return `[Öţĥéŕ çöññéçţîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Other connections‬`;
+    }
+    return `Other connections`;
+  }
+  function settingsInnerLinksAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين تُحفظ شيفرتك، وتطبيقات عملك.`;
+      case "cs":
+        return `Kde je váš kód a vaše pracovní aplikace.`;
+      case "de":
+        return `Wo dein Code liegt, und deine Arbeits-Apps.`;
+      case "es":
+        return `Dónde se guarda tu código, y tus apps de trabajo.`;
+      case "fr":
+        return `Où se trouve votre code, et vos apps de travail.`;
+      case "ja":
+        return `コードの保管場所と、仕事で使うアプリです。`;
+      case "ko":
+        return `코드를 보관하는 곳과 업무용 앱이에요.`;
+      case "pl":
+        return `Gdzie trzymasz kod i twoje aplikacje do pracy.`;
+      case "pt-BR":
+        return `Onde seu código fica, e seus apps de trabalho.`;
+      case "ru":
+        return `Где хранится ваш код, и ваши рабочие приложения.`;
+      case "vi":
+        return `Nơi giữ mã của bạn, và các ứng dụng công việc.`;
+      case "zh-Hans":
+        return `代码存放的地方，以及你的工作应用。`;
+      case "zh-Hant":
+        return `程式碼存放的地方，以及你的工作應用程式。`;
+      case "en-XA":
+        return `[Ŵĥéŕé ýöûŕ çöðé îš ķéþţ, áñð ýöûŕ ŵöŕķ áþþš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where your code is kept, and your work apps.‬`;
+    }
+    return `Where your code is kept, and your work apps.`;
+  }
+  function settingsInnerModels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النماذج للمهام`;
+      case "cs":
+        return `Modely pro úkoly`;
+      case "de":
+        return `Modelle für Aufgaben`;
+      case "es":
+        return `Modelos para las tareas`;
+      case "fr":
+        return `Modèles pour les tâches`;
+      case "ja":
+        return `仕事ごとのモデル`;
+      case "ko":
+        return `작업별 모델`;
+      case "pl":
+        return `Modele do zadań`;
+      case "pt-BR":
+        return `Modelos para as tarefas`;
+      case "ru":
+        return `Модели для задач`;
+      case "vi":
+        return `Mô hình cho công việc`;
+      case "zh-Hans":
+        return `任务用的模型`;
+      case "zh-Hant":
+        return `任務用的模型`;
+      case "en-XA":
+        return `[Ṁöðéļš ƒöŕ ĵöƀš ~~~~~]`;
+      case "ar-XB":
+        return `‮Models for jobs‬`;
+    }
+    return `Models for jobs`;
+  }
+  function settingsInnerModelsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام السهلة للنماذج الصغيرة، والصعبة للنماذج القوية.`;
+      case "cs":
+        return `Snadné úkoly dostanou malé modely, těžké ty silné.`;
+      case "de":
+        return `Leichte Aufgaben gehen an kleine Modelle, schwere an starke.`;
+      case "es":
+        return `Las tareas fáciles van a modelos pequeños; las difíciles, a los potentes.`;
+      case "fr":
+        return `Les tâches faciles vont aux petits modèles, les difficiles aux plus forts.`;
+      case "ja":
+        return `簡単な仕事は小さなモデル、難しい仕事は強いモデルに任せます。`;
+      case "ko":
+        return `쉬운 일은 작은 모델이, 어려운 일은 강한 모델이 맡아요.`;
+      case "pl":
+        return `Łatwe zadania trafiają do małych modeli, trudne do mocnych.`;
+      case "pt-BR":
+        return `Tarefas fáceis vão para modelos pequenos; as difíceis, para os fortes.`;
+      case "ru":
+        return `Простые задачи идут малым моделям, сложные — сильным.`;
+      case "vi":
+        return `Việc dễ giao cho mô hình nhỏ, việc khó cho mô hình mạnh.`;
+      case "zh-Hans":
+        return `简单的任务交给小模型，难的交给强模型。`;
+      case "zh-Hant":
+        return `簡單的任務交給小模型，難的交給強模型。`;
+      case "en-XA":
+        return `[Éášý ĵöƀš ĝö ţö šɱáļļ ɱöðéļš, ĥáŕð ĵöƀš ţö šţŕöñĝ öñéš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Easy jobs go to small models, hard jobs to strong ones.‬`;
+    }
+    return `Easy jobs go to small models, hard jobs to strong ones.`;
+  }
+  function settingsInnerMusic() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نمط الموسيقى ومستوى صوتها`;
+      case "cs":
+        return `Styl a hlasitost hudby`;
+      case "de":
+        return `Musikstil und Lautstärke`;
+      case "es":
+        return `Estilo y volumen de la música`;
+      case "fr":
+        return `Style et volume de la musique`;
+      case "ja":
+        return `音楽のスタイルと音量`;
+      case "ko":
+        return `음악 스타일과 볼륨`;
+      case "pl":
+        return `Styl i głośność muzyki`;
+      case "pt-BR":
+        return `Estilo e volume da música`;
+      case "ru":
+        return `Стиль и громкость музыки`;
+      case "vi":
+        return `Kiểu và âm lượng nhạc`;
+      case "zh-Hans":
+        return `音乐风格和音量`;
+      case "zh-Hant":
+        return `音樂風格和音量`;
+      case "en-XA":
+        return `[Ṁûšîç šţýļé áñð ṽöļûɱé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Music style and volume‬`;
+    }
+    return `Music style and volume`;
+  }
+  function settingsInnerMusicAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر نمطًا أو صِف نمطك.`;
+      case "cs":
+        return `Vyberte styl, nebo popište vlastní.`;
+      case "de":
+        return `Wähle einen Stil oder beschreib deinen eigenen.`;
+      case "es":
+        return `Elige un estilo o describe el tuyo.`;
+      case "fr":
+        return `Choisissez un style, ou décrivez le vôtre.`;
+      case "ja":
+        return `スタイルを選ぶか、言葉で伝えます。`;
+      case "ko":
+        return `스타일을 고르거나 직접 설명하세요.`;
+      case "pl":
+        return `Wybierz styl albo opisz własny.`;
+      case "pt-BR":
+        return `Escolha um estilo ou descreva o seu.`;
+      case "ru":
+        return `Выберите стиль или опишите свой.`;
+      case "vi":
+        return `Chọn một kiểu, hoặc tự mô tả.`;
+      case "zh-Hans":
+        return `选一种风格，或者描述你想要的。`;
+      case "zh-Hant":
+        return `選一種風格，或者描述你想要的。`;
+      case "en-XA":
+        return `[Þîçķ á šţýļé, öŕ ðéšçŕîƀé ýöûŕ öŵñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick a style, or describe your own.‬`;
+    }
+    return `Pick a style, or describe your own.`;
+  }
+  function settingsInnerObserve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المراقبة`;
+      case "cs":
+        return `Observe`;
+      case "de":
+        return `Beobachten`;
+      case "es":
+        return `Observar`;
+      case "fr":
+        return `Observer`;
+      case "ja":
+        return `オブザーブ`;
+      case "ko":
+        return `관찰`;
+      case "pl":
+        return `Obserwacja`;
+      case "pt-BR":
+        return `Observar`;
+      case "ru":
+        return `Наблюдение`;
+      case "vi":
+        return `Quan sát`;
+      case "zh-Hans":
+        return `观察`;
+      case "zh-Hant":
+        return `觀察`;
+      case "en-XA":
+        return `[Öƀšéŕṽé ~~~]`;
+      case "ar-XB":
+        return `‮Observe‬`;
+    }
+    return `Observe`;
+  }
+  function settingsInnerObserveAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السجل الكامل لما فعله كل ذكاء اصطناعي.`;
+      case "cs":
+        return `Úplný záznam toho, co která AI udělala.`;
+      case "de":
+        return `Die vollständige Aufzeichnung, was jede KI getan hat.`;
+      case "es":
+        return `El registro completo de lo que hizo cada IA.`;
+      case "fr":
+        return `Le relevé complet de ce que chaque IA a fait.`;
+      case "ja":
+        return `それぞれの AI がしたことの全記録です。`;
+      case "ko":
+        return `각 AI가 한 일의 전체 기록이에요.`;
+      case "pl":
+        return `Pełny zapis tego, co zrobiła każda AI.`;
+      case "pt-BR":
+        return `O registro completo do que cada IA fez.`;
+      case "ru":
+        return `Полная запись того, что сделал каждый ИИ.`;
+      case "vi":
+        return `Bản ghi đầy đủ những gì mỗi AI đã làm.`;
+      case "zh-Hans":
+        return `每个 AI 做过什么的完整记录。`;
+      case "zh-Hant":
+        return `每個 AI 做過什麼的完整紀錄。`;
+      case "en-XA":
+        return `[Ţĥé ƒûļļ ŕéçöŕð öƒ ŵĥáţ éáçĥ ÅÎ ðîð. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The full record of what each AI did.‬`;
+    }
+    return `The full record of what each AI did.`;
+  }
+  function settingsInnerPaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفن والصوت المدفوعان`;
+      case "cs":
+        return `Placená grafika a zvuk`;
+      case "de":
+        return `Bezahlte Grafik und Töne`;
+      case "es":
+        return `Arte y sonido de pago`;
+      case "fr":
+        return `Images et sons payants`;
+      case "ja":
+        return `有料のアートと音`;
+      case "ko":
+        return `유료 아트와 사운드`;
+      case "pl":
+        return `Płatna grafika i dźwięk`;
+      case "pt-BR":
+        return `Arte e som pagos`;
+      case "ru":
+        return `Платная графика и звук`;
+      case "vi":
+        return `Hình ảnh và âm thanh trả phí`;
+      case "zh-Hans":
+        return `付费的美术和声音`;
+      case "zh-Hant":
+        return `付費的美術和聲音`;
+      case "en-XA":
+        return `[Þáîð áŕţ áñð šöûñð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Paid art and sound‬`;
+    }
+    return `Paid art and sound`;
+  }
+  function settingsInnerPaidAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعرف التكلفة المتوقعة أولًا.`;
+      case "cs":
+        return `Nejdřív se dozvíte pravděpodobnou cenu.`;
+      case "de":
+        return `Du erfährst zuerst, was es wohl kostet.`;
+      case "es":
+        return `Primero te dice el costo probable.`;
+      case "fr":
+        return `On vous dit d’abord le coût probable.`;
+      case "ja":
+        return `先におよその費用をお知らせします。`;
+      case "ko":
+        return `예상 비용을 먼저 알려 드려요.`;
+      case "pl":
+        return `Najpierw poznasz prawdopodobny koszt.`;
+      case "pt-BR":
+        return `Você fica sabendo antes o custo provável.`;
+      case "ru":
+        return `Сначала вы узнаёте примерную цену.`;
+      case "vi":
+        return `Bạn được báo chi phí dự kiến trước.`;
+      case "zh-Hans":
+        return `会先告诉你大概的花费。`;
+      case "zh-Hant":
+        return `會先告訴你大概的花費。`;
+      case "en-XA":
+        return `[Ýöû ĥéáŕ ţĥé ļîķéļý çöšţ ƒîŕšţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You hear the likely cost first.‬`;
+    }
+    return `You hear the likely cost first.`;
+  }
+  function settingsInnerReport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال الاستخدام إلى أداة أخرى`;
+      case "cs":
+        return `Posílat využití do jiného nástroje`;
+      case "de":
+        return `Verbrauch an ein anderes Tool senden`;
+      case "es":
+        return `Enviar el uso a otra herramienta`;
+      case "fr":
+        return `Envoyer l’utilisation à un autre outil`;
+      case "ja":
+        return `使用量を別のツールに送る`;
+      case "ko":
+        return `사용량을 다른 도구로 보내기`;
+      case "pl":
+        return `Wysyłaj zużycie do innego narzędzia`;
+      case "pt-BR":
+        return `Enviar o uso para outra ferramenta`;
+      case "ru":
+        return `Отправлять расход в другой инструмент`;
+      case "vi":
+        return `Gửi mức dùng sang công cụ khác`;
+      case "zh-Hans":
+        return `把用量发送到其他工具`;
+      case "zh-Hant":
+        return `把用量傳送到其他工具`;
+      case "en-XA":
+        return `[Šéñð ûšáĝé ţö áñöţĥéŕ ţööļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send usage to another tool‬`;
+    }
+    return `Send usage to another tool`;
+  }
+  function settingsInnerReportAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للاستوديوهات التي تتابع تكاليفها في مكان آخر.`;
+      case "cs":
+        return `Pro studia, která už náklady sledují jinde.`;
+      case "de":
+        return `Für Studios, die ihre Kosten schon woanders verfolgen.`;
+      case "es":
+        return `Para estudios que ya siguen sus costos en otro lugar.`;
+      case "fr":
+        return `Pour les studios qui suivent déjà leurs coûts ailleurs.`;
+      case "ja":
+        return `すでに別の場所で費用を見ているスタジオ向けです。`;
+      case "ko":
+        return `이미 다른 곳에서 비용을 살펴보는 스튜디오를 위한 기능이에요.`;
+      case "pl":
+        return `Dla studiów, które już śledzą koszty gdzie indziej.`;
+      case "pt-BR":
+        return `Para estúdios que já acompanham os custos em outro lugar.`;
+      case "ru":
+        return `Для студий, которые уже следят за расходами в другом месте.`;
+      case "vi":
+        return `Dành cho studio đã theo dõi chi phí ở nơi khác.`;
+      case "zh-Hans":
+        return `适合已经在别处查看花费的工作室。`;
+      case "zh-Hant":
+        return `適合已經在別處查看花費的工作室。`;
+      case "en-XA":
+        return `[Ƒöŕ šţûðîöš ţĥáţ áļŕéáðý ŵáţçĥ ţĥéîŕ çöšţš šöɱéŵĥéŕé éļšé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮For studios that already watch their costs somewhere else.‬`;
+    }
+    return `For studios that already watch their costs somewhere else.`;
+  }
+  function settingsInnerSearch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في الويب`;
+      case "cs":
+        return `Vyhledávání na webu`;
+      case "de":
+        return `Websuche`;
+      case "es":
+        return `Búsqueda web`;
+      case "fr":
+        return `Recherche web`;
+      case "ja":
+        return `ウェブ検索`;
+      case "ko":
+        return `웹 검색`;
+      case "pl":
+        return `Wyszukiwanie w sieci`;
+      case "pt-BR":
+        return `Busca na web`;
+      case "ru":
+        return `Поиск в интернете`;
+      case "vi":
+        return `Tìm kiếm trên web`;
+      case "zh-Hans":
+        return `网页搜索`;
+      case "zh-Hant":
+        return `網頁搜尋`;
+      case "en-XA":
+        return `[Ŵéƀ šéáŕçĥ ~~~~]`;
+      case "ar-XB":
+        return `‮Web search‬`;
+    }
+    return `Web search`;
+  }
+  function settingsInnerSearchAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين يبحث المساعدون عن المعلومات.`;
+      case "cs":
+        return `Kde pomocníci hledají informace.`;
+      case "de":
+        return `Wo Helfer etwas nachschlagen.`;
+      case "es":
+        return `Dónde buscan información los ayudantes.`;
+      case "fr":
+        return `Où les assistants cherchent des informations.`;
+      case "ja":
+        return `ヘルパーが調べものをする場所です。`;
+      case "ko":
+        return `도우미가 정보를 찾는 곳이에요.`;
+      case "pl":
+        return `Gdzie pomocnicy szukają informacji.`;
+      case "pt-BR":
+        return `Onde os ajudantes pesquisam.`;
+      case "ru":
+        return `Где помощники ищут сведения.`;
+      case "vi":
+        return `Nơi các trợ thủ tra cứu.`;
+      case "zh-Hans":
+        return `助手在哪里查资料。`;
+      case "zh-Hant":
+        return `助手在哪裡查資料。`;
+      case "en-XA":
+        return `[Ŵĥéŕé ĥéļþéŕš ļööķ ţĥîñĝš ûþ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where helpers look things up.‬`;
+    }
+    return `Where helpers look things up.`;
+  }
+  function settingsInnerSecrets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفاتيح وعمليات الدخول`;
+      case "cs":
+        return `Klíče a přihlášení`;
+      case "de":
+        return `Schlüssel und Anmeldungen`;
+      case "es":
+        return `Claves e inicios de sesión`;
+      case "fr":
+        return `Clés et connexions`;
+      case "ja":
+        return `キーとサインイン`;
+      case "ko":
+        return `키와 로그인`;
+      case "pl":
+        return `Klucze i logowania`;
+      case "pt-BR":
+        return `Chaves e logins`;
+      case "ru":
+        return `Ключи и входы`;
+      case "vi":
+        return `Khóa và đăng nhập`;
+      case "zh-Hans":
+        return `密钥和登录`;
+      case "zh-Hant":
+        return `金鑰和登入`;
+      case "en-XA":
+        return `[Ķéýš áñð šîĝñ-îñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Keys and sign-ins‬`;
+    }
+    return `Keys and sign-ins`;
+  }
+  function settingsInnerSecretsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفاتيح السرية والمواقع التي سجّلت الدخول إليها. يستخدمها المساعدون دون رؤيتها.`;
+      case "cs":
+        return `Tajné klíče a weby, kde jste přihlášeni. Pomocníci je používají, ale nevidí.`;
+      case "de":
+        return `Geheime Schlüssel und Websites, bei denen du angemeldet bist. Helfer nutzen sie, ohne sie zu sehen.`;
+      case "es":
+        return `Claves secretas y sitios donde iniciaste sesión. Los ayudantes las usan sin verlas.`;
+      case "fr":
+        return `Les clés secrètes et les sites où vous êtes connecté. Les assistants s’en servent sans les voir.`;
+      case "ja":
+        return `秘密のキーと、サインインしたサイトです。ヘルパーは見ずに使います。`;
+      case "ko":
+        return `비밀 키와 로그인한 사이트예요. 도우미는 보지 않고 사용해요.`;
+      case "pl":
+        return `Tajne klucze i strony, na których się logujesz. Pomocnicy używają ich, ale ich nie widzą.`;
+      case "pt-BR":
+        return `Chaves secretas e sites em que você entrou. Os ajudantes usam sem ver.`;
+      case "ru":
+        return `Секретные ключи и сайты, где вы вошли. Помощники пользуются ими, но не видят их.`;
+      case "vi":
+        return `Khóa bí mật và trang bạn đã đăng nhập. Trợ thủ dùng mà không nhìn thấy.`;
+      case "zh-Hans":
+        return `秘密密钥，以及你登录过的网站。助手能用，但看不到。`;
+      case "zh-Hant":
+        return `秘密金鑰，以及你登入過的網站。助手能用，但看不到。`;
+      case "en-XA":
+        return `[Šéçŕéţ ķéýš, áñð šîţéš ýöû šîĝñéð îñ ţö. Ĥéļþéŕš ûšé ţĥéɱ ŵîţĥöûţ šééîñĝ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secret keys, and sites you signed in to. Helpers use them without seeing them.‬`;
+    }
+    return `Secret keys, and sites you signed in to. Helpers use them without seeing them.`;
+  }
+  function settingsInnerSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي سيُرسل`;
+      case "cs":
+        return `Co by se odeslalo`;
+      case "de":
+        return `Was gesendet würde`;
+      case "es":
+        return `Qué se enviaría`;
+      case "fr":
+        return `Ce qui serait envoyé`;
+      case "ja":
+        return `送られる内容`;
+      case "ko":
+        return `전송될 내용`;
+      case "pl":
+        return `Co zostałoby wysłane`;
+      case "pt-BR":
+        return `O que seria enviado`;
+      case "ru":
+        return `Что было бы отправлено`;
+      case "vi":
+        return `Những gì sẽ được gửi`;
+      case "zh-Hans":
+        return `会发送什么`;
+      case "zh-Hant":
+        return `會傳送什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ ŵöûļð ƀé šéñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮What would be sent‬`;
+    }
+    return `What would be sent`;
+  }
+  function settingsInnerSentAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاهد الكلمات نفسها قبل أن تغادر.`;
+      case "cs":
+        return `Podívejte se na přesná slova, než odejdou.`;
+      case "de":
+        return `Sieh dir die genauen Wörter an, bevor sie rausgehen.`;
+      case "es":
+        return `Mira las palabras exactas antes de que salgan.`;
+      case "fr":
+        return `Voyez les mots exacts avant leur départ.`;
+      case "ja":
+        return `送られる前に、そのままの内容を確かめられます。`;
+      case "ko":
+        return `나가기 전에 정확한 내용을 확인하세요.`;
+      case "pl":
+        return `Zobacz dokładne słowa, zanim zostaną wysłane.`;
+      case "pt-BR":
+        return `Veja as palavras exatas antes de saírem.`;
+      case "ru":
+        return `Посмотрите точный текст до отправки.`;
+      case "vi":
+        return `Xem chính xác nội dung trước khi gửi đi.`;
+      case "zh-Hans":
+        return `在发出之前查看原文。`;
+      case "zh-Hant":
+        return `在送出之前查看原文。`;
+      case "en-XA":
+        return `[Šéé ţĥé éẋáçţ ŵöŕðš ƀéƒöŕé ţĥéý ļéáṽé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See the exact words before they leave.‬`;
+    }
+    return `See the exact words before they leave.`;
+  }
+  function settingsInnerShared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الروابط المشتركة`;
+      case "cs":
+        return `Sdílené odkazy`;
+      case "de":
+        return `Geteilte Links`;
+      case "es":
+        return `Enlaces compartidos`;
+      case "fr":
+        return `Liens partagés`;
+      case "ja":
+        return `共有リンク`;
+      case "ko":
+        return `공유 링크`;
+      case "pl":
+        return `Udostępnione linki`;
+      case "pt-BR":
+        return `Links compartilhados`;
+      case "ru":
+        return `Общие ссылки`;
+      case "vi":
+        return `Liên kết đã chia sẻ`;
+      case "zh-Hans":
+        return `分享的链接`;
+      case "zh-Hant":
+        return `分享的連結`;
+      case "en-XA":
+        return `[Šĥáŕéð ļîñķš ~~~~]`;
+      case "ar-XB":
+        return `‮Shared links‬`;
+    }
+    return `Shared links`;
+  }
+  function settingsInnerSharedAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل من لديه الرابط يرى تلك البطاقة حتى توقفه.`;
+      case "cs":
+        return `Kdo má odkaz, uvidí tu kartu, dokud ho nezastavíte.`;
+      case "de":
+        return `Wer den Link hat, sieht die Karte, bis du ihn stoppst.`;
+      case "es":
+        return `Quien tenga un enlace ve esa tarjeta hasta que lo detengas.`;
+      case "fr":
+        return `Toute personne ayant un lien voit la carte tant que vous ne l’arrêtez pas.`;
+      case "ja":
+        return `リンクを持つ人は、止めるまでそのカードを見られます。`;
+      case "ko":
+        return `링크가 있는 사람은 중지할 때까지 그 카드를 볼 수 있어요.`;
+      case "pl":
+        return `Kto ma link, widzi tę kartę, dopóki go nie zatrzymasz.`;
+      case "pt-BR":
+        return `Quem tiver um link vê aquele cartão até você parar.`;
+      case "ru":
+        return `Все, у кого есть ссылка, видят карточку, пока вы её не остановите.`;
+      case "vi":
+        return `Ai có liên kết đều xem được thẻ đó cho đến khi bạn dừng.`;
+      case "zh-Hans":
+        return `有链接的人都能看到那张卡片，直到你停止分享。`;
+      case "zh-Hant":
+        return `有連結的人都能看到那張卡片，直到你停止分享。`;
+      case "en-XA":
+        return `[Åñýöñé ŵîţĥ á ļîñķ çáñ šéé ţĥáţ çáŕð ûñţîļ ýöû šţöþ îţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Anyone with a link can see that card until you stop it.‬`;
+    }
+    return `Anyone with a link can see that card until you stop it.`;
+  }
+  function settingsInnerSites() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المواقع الخاصة`;
+      case "cs":
+        return `Soukromé weby`;
+      case "de":
+        return `Private Websites`;
+      case "es":
+        return `Sitios privados`;
+      case "fr":
+        return `Sites privés`;
+      case "ja":
+        return `プライベートサイト`;
+      case "ko":
+        return `비공개 사이트`;
+      case "pl":
+        return `Strony prywatne`;
+      case "pt-BR":
+        return `Sites privados`;
+      case "ru":
+        return `Закрытые сайты`;
+      case "vi":
+        return `Trang riêng tư`;
+      case "zh-Hans":
+        return `私人网站`;
+      case "zh-Hant":
+        return `私人網站`;
+      case "en-XA":
+        return `[Þŕîṽáţé šîţéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Private sites‬`;
+    }
+    return `Private sites`;
+  }
+  function settingsInnerSitesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مواقع في المنزل أو العمل يُسمح للمساعدين بفتحها.`;
+      case "cs":
+        return `Weby doma nebo v práci, které smějí pomocníci otevřít.`;
+      case "de":
+        return `Websites zu Hause oder bei der Arbeit, die Helfer öffnen dürfen.`;
+      case "es":
+        return `Sitios de tu casa o trabajo que los ayudantes pueden abrir.`;
+      case "fr":
+        return `Les sites de la maison ou du travail que les assistants peuvent ouvrir.`;
+      case "ja":
+        return `ヘルパーが開いてもよい、家や職場のサイトです。`;
+      case "ko":
+        return `도우미가 열 수 있는 집이나 회사의 사이트예요.`;
+      case "pl":
+        return `Strony w domu lub pracy, które pomocnicy mogą otwierać.`;
+      case "pt-BR":
+        return `Sites de casa ou do trabalho que os ajudantes podem abrir.`;
+      case "ru":
+        return `Домашние и рабочие сайты, которые помощникам можно открывать.`;
+      case "vi":
+        return `Trang ở nhà hoặc nơi làm việc mà trợ thủ được mở.`;
+      case "zh-Hans":
+        return `助手可以打开的家里或公司网站。`;
+      case "zh-Hant":
+        return `助手可以開啟的家裡或公司網站。`;
+      case "en-XA":
+        return `[Šîţéš áţ ĥöɱé öŕ áţ ŵöŕķ ţĥáţ ĥéļþéŕš ɱáý öþéñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sites at home or at work that helpers may open.‬`;
+    }
+    return `Sites at home or at work that helpers may open.`;
+  }
+  function settingsInnerThemes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السمات`;
+      case "cs":
+        return `Motivy`;
+      case "de":
+        return `Designs`;
+      case "es":
+        return `Temas`;
+      case "fr":
+        return `Thèmes`;
+      case "ja":
+        return `テーマ`;
+      case "ko":
+        return `테마`;
+      case "pl":
+        return `Motywy`;
+      case "pt-BR":
+        return `Temas`;
+      case "ru":
+        return `Темы`;
+      case "vi":
+        return `Chủ đề`;
+      case "zh-Hans":
+        return `主题`;
+      case "zh-Hant":
+        return `佈景主題`;
+      case "en-XA":
+        return `[Ţĥéɱéš ~~]`;
+      case "ar-XB":
+        return `‮Themes‬`;
+    }
+    return `Themes`;
+  }
+  function settingsInnerThemesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر واحدة أو اصنع سمتك. يتغيّر التطبيق كله فورًا.`;
+      case "cs":
+        return `Vyberte si, nebo vytvořte vlastní. Celá aplikace se hned změní.`;
+      case "de":
+        return `Wähle eins oder mach dein eigenes. Die ganze App ändert sich sofort.`;
+      case "es":
+        return `Elige uno o crea el tuyo. Toda la app cambia al instante.`;
+      case "fr":
+        return `Choisissez-en un, ou créez le vôtre. Toute l’app change aussitôt.`;
+      case "ja":
+        return `選ぶか、自分で作れます。アプリ全体がすぐ変わります。`;
+      case "ko":
+        return `하나를 고르거나 직접 만드세요. 앱 전체가 바로 바뀌어요.`;
+      case "pl":
+        return `Wybierz jeden albo zrób własny. Cała aplikacja zmieni się od razu.`;
+      case "pt-BR":
+        return `Escolha um ou crie o seu. O app inteiro muda na hora.`;
+      case "ru":
+        return `Выберите готовую или создайте свою. Всё приложение изменится сразу.`;
+      case "vi":
+        return `Chọn một cái, hoặc tự tạo. Cả ứng dụng đổi ngay.`;
+      case "zh-Hans":
+        return `选一个，或者自己做一个。整个应用会马上改变。`;
+      case "zh-Hant":
+        return `選一個，或者自己做一個。整個應用程式會馬上改變。`;
+      case "en-XA":
+        return `[Þîçķ öñé, öŕ ɱáķé ýöûŕ öŵñ. Ţĥé ŵĥöļé áþþ çĥáñĝéš áţ öñçé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick one, or make your own. The whole app changes at once.‬`;
+    }
+    return `Pick one, or make your own. The whole app changes at once.`;
+  }
+  function settingsInnerUsed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما استخدمته`;
+      case "cs":
+        return `Co jste využili`;
+      case "de":
+        return `Was du verbraucht hast`;
+      case "es":
+        return `Lo que usaste`;
+      case "fr":
+        return `Ce que vous avez utilisé`;
+      case "ja":
+        return `使った量`;
+      case "ko":
+        return `사용한 양`;
+      case "pl":
+        return `Ile zużyto`;
+      case "pt-BR":
+        return `O que você usou`;
+      case "ru":
+        return `Что израсходовано`;
+      case "vi":
+        return `Bạn đã dùng bao nhiêu`;
+      case "zh-Hans":
+        return `你用了多少`;
+      case "zh-Hant":
+        return `你用了多少`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ûšéð ~~~~~]`;
+      case "ar-XB":
+        return `‮What you used‬`;
+    }
+    return `What you used`;
+  }
+  function settingsInnerUsedAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرموز والتكلفة التقديرية حسب اللعبة والمهمة.`;
+      case "cs":
+        return `Tokeny a odhad ceny podle hry a úkolu.`;
+      case "de":
+        return `Tokens und geschätzte Kosten, je Spiel und Aufgabe.`;
+      case "es":
+        return `Tokens y costo estimado, por juego y tarea.`;
+      case "fr":
+        return `Jetons et coût probable, par jeu et par tâche.`;
+      case "ja":
+        return `ゲームと仕事ごとのトークンとおよその費用です。`;
+      case "ko":
+        return `게임과 작업별 토큰과 예상 비용이에요.`;
+      case "pl":
+        return `Tokeny i szacowany koszt, według gry i zadania.`;
+      case "pt-BR":
+        return `Tokens e custo provável, por jogo e tarefa.`;
+      case "ru":
+        return `Токены и примерная стоимость по играм и задачам.`;
+      case "vi":
+        return `Token và chi phí ước tính, theo trò chơi và công việc.`;
+      case "zh-Hans":
+        return `按游戏和任务列出令牌和估算花费。`;
+      case "zh-Hant":
+        return `按遊戲和任務列出權杖和估計花費。`;
+      case "en-XA":
+        return `[Ţöķéñš áñð ļîķéļý çöšţ, ƀý ĝáɱé áñð ĵöƀ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tokens and likely cost, by game and job.‬`;
+    }
+    return `Tokens and likely cost, by game and job.`;
+  }
+  function settingsInnerVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار والتحديثات`;
+      case "cs":
+        return `Verze a aktualizace`;
+      case "de":
+        return `Version und Updates`;
+      case "es":
+        return `Versión y actualizaciones`;
+      case "fr":
+        return `Version et mises à jour`;
+      case "ja":
+        return `バージョンとアップデート`;
+      case "ko":
+        return `버전과 업데이트`;
+      case "pl":
+        return `Wersja i aktualizacje`;
+      case "pt-BR":
+        return `Versão e atualizações`;
+      case "ru":
+        return `Версия и обновления`;
+      case "vi":
+        return `Phiên bản và cập nhật`;
+      case "zh-Hans":
+        return `版本和更新`;
+      case "zh-Hant":
+        return `版本和更新`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ áñð ûþðáţéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Version and updates‬`;
+    }
+    return `Version and updates`;
+  }
+  function settingsInnerVersionAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الجديد، وأي تحديثات تصلك.`;
+      case "cs":
+        return `Co je nového a jaké aktualizace dostáváte.`;
+      case "de":
+        return `Was neu ist und welche Updates du bekommst.`;
+      case "es":
+        return `Qué hay de nuevo y qué actualizaciones recibes.`;
+      case "fr":
+        return `Les nouveautés, et les mises à jour que vous recevez.`;
+      case "ja":
+        return `新しくなった点と、届くアップデートです。`;
+      case "ko":
+        return `새로운 점과 받을 업데이트예요.`;
+      case "pl":
+        return `Co nowego i jakie aktualizacje dostajesz.`;
+      case "pt-BR":
+        return `O que há de novo e quais atualizações você recebe.`;
+      case "ru":
+        return `Что нового и какие обновления вы получаете.`;
+      case "vi":
+        return `Có gì mới, và bạn nhận bản cập nhật nào.`;
+      case "zh-Hans":
+        return `有什么新内容，以及你会收到哪些更新。`;
+      case "zh-Hant":
+        return `有什麼新內容，以及你會收到哪些更新。`;
+      case "en-XA":
+        return `[Ŵĥáţ îš ñéŵ, áñð ŵĥîçĥ ûþðáţéš ýöû ĝéţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What is new, and which updates you get.‬`;
+    }
+    return `What is new, and which updates you get.`;
+  }
+  function settingsInnerVoice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت المباشر`;
+      case "cs":
+        return `Živý hlas`;
+      case "de":
+        return `Live-Stimme`;
+      case "es":
+        return `Voz en vivo`;
+      case "fr":
+        return `Voix en direct`;
+      case "ja":
+        return `ライブ音声`;
+      case "ko":
+        return `실시간 음성`;
+      case "pl":
+        return `Głos na żywo`;
+      case "pt-BR":
+        return `Voz ao vivo`;
+      case "ru":
+        return `Живой голос`;
+      case "vi":
+        return `Giọng nói trực tiếp`;
+      case "zh-Hans":
+        return `实时语音`;
+      case "zh-Hant":
+        return `即時語音`;
+      case "en-XA":
+        return `[Ļîṽé ṽöîçé ~~~~]`;
+      case "ar-XB":
+        return `‮Live voice‬`;
+    }
+    return `Live voice`;
+  }
+  function settingsInnerVoiceAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت الذي يكلمك به GM في المكالمة.`;
+      case "cs":
+        return `Hlas, kterým s vámi GM mluví při hovoru.`;
+      case "de":
+        return `Die Stimme, mit der dein GM in einem Anruf spricht.`;
+      case "es":
+        return `La voz con la que tu GM habla en una llamada.`;
+      case "fr":
+        return `La voix de votre GM pendant un appel.`;
+      case "ja":
+        return `通話で GM が話す声です。`;
+      case "ko":
+        return `통화할 때 GM이 말하는 목소리예요.`;
+      case "pl":
+        return `Głos, którym GM mówi podczas rozmowy.`;
+      case "pt-BR":
+        return `A voz com que seu GM fala em uma chamada.`;
+      case "ru":
+        return `Голос, которым GM говорит во время звонка.`;
+      case "vi":
+        return `Giọng GM dùng khi gọi thoại.`;
+      case "zh-Hans":
+        return `通话时你的 GM 用的声音。`;
+      case "zh-Hant":
+        return `通話時你的 GM 用的聲音。`;
+      case "en-XA":
+        return `[Ţĥé ṽöîçé ýöûŕ ĜṀ ţáļķš ŵîţĥ öñ á çáļļ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The voice your GM talks with on a call.‬`;
+    }
+    return `The voice your GM talks with on a call.`;
+  }
   function settingsIntegrationsAccountProjects(input2) {
     const account = input2.account;
     const projects = input2.projects;
@@ -274998,37 +277287,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `يتيح لبرامجك ووكلاء الذكاء الاصطناعي الخاصين بك على ${computer} قراءة بطاقاتك ومهامك والتصرف فيها باسمك.`;
+        return `يتيح لبرامجك ووكلاء الذكاء الاصطناعي على ${computer} قراءة بطاقاتك والرد عليها باسمك.`;
       case "cs":
-        return `Vaše vlastní programy a agenti AI, které spouští ${computer}, mohou vaším jménem číst vaše karty a úkoly a pracovat s nimi.`;
+        return `Umožní vašim programům a agentům AI v ${computer} číst vaše karty a odpovídat na ně za vás.`;
       case "de":
-        return `Lässt deine eigenen Programme und KI-Agenten auf ${computer} in deinem Namen deine Karten und Aufgaben lesen und bearbeiten.`;
+        return `Lässt deine eigenen Programme und KI-Agenten auf ${computer} deine Karten in deinem Namen lesen und beantworten.`;
       case "es":
-        return `Permite que tus propios programas y agentes de IA en ${computer} lean tus tarjetas y tareas y actúen sobre ellas en tu nombre.`;
+        return `Permite que tus propios programas y agentes de IA en ${computer} lean y respondan tus tarjetas como tú.`;
       case "fr":
-        return `Permet à vos propres programmes et agents d’IA sur ${computer} de lire vos cartes et vos tâches et d’agir dessus en votre nom.`;
+        return `Permet à vos propres programmes et agents d’IA sur ${computer} de lire vos cartes et d’y répondre à votre place.`;
       case "ja":
-        return `${computer}上のあなた自身のプログラムや AI エージェントが、あなたとしてカードやタスクを読んで操作できるようにします。`;
+        return `${computer}上のあなたのプログラムや AI エージェントが、あなたとしてカードを読んで答えられるようにします。`;
       case "ko":
-        return `${computer}에 있는 내 프로그램과 AI 에이전트가 내 이름으로 카드와 작업을 읽고 처리할 수 있어요.`;
+        return `${computer}에 있는 내 프로그램과 AI 에이전트가 나 대신 카드를 읽고 답하게 해요.`;
       case "pl":
-        return `Pozwala twoim własnym programom i agentom AI na komputerze ${computer} odczytywać twoje karty i zadania i działać na nich jako ty.`;
+        return `Pozwala twoim programom i agentom AI na ${computer} czytać twoje karty i odpowiadać na nie w twoim imieniu.`;
       case "pt-BR":
-        return `Permite que seus próprios programas e agentes de IA em ${computer} leiam seus cartões e tarefas e ajam sobre eles como você.`;
+        return `Permite que seus próprios programas e agentes de IA em ${computer} leiam e respondam seus cartões como você.`;
       case "ru":
-        return `Позволяет вашим собственным программам и ИИ-агентам, которые запускает ${computer}, читать ваши карточки и задачи и работать с ними от вашего имени.`;
+        return `Позволяет вашим программам и ИИ-агентам на ${computer} читать ваши карточки и отвечать на них от вашего имени.`;
       case "vi":
-        return `Cho phép các chương trình và tác nhân AI của riêng bạn trên ${computer} đọc và xử lý thẻ và tác vụ thay mặt bạn.`;
+        return `Cho phép chương trình và tác nhân AI của bạn trên ${computer} đọc và trả lời thẻ thay bạn.`;
       case "zh-Hans":
-        return `让 ${computer} 上你自己的程序和 AI 智能体以你的身份读取和处理你的卡片与任务。`;
+        return `让${computer}上你自己的程序和 AI 代理以你的身份阅读并回答卡片。`;
       case "zh-Hant":
-        return `讓 ${computer} 上你自己的程式和 AI 代理程式以你的身分讀取和處理你的卡片與任務。`;
+        return `讓${computer}上你自己的程式和 AI 代理以你的身分閱讀並回答卡片。`;
       case "en-XA":
-        return `[Ļéţš ýöûŕ öŵñ þŕöĝŕáɱš áñð ÅÎ áĝéñţš öñ ${computer} ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļéţš ýöûŕ öŵñ þŕöĝŕáɱš áñð ÅÎ áĝéñţš öñ ${computer} ŕéáð áñð áñšŵéŕ ýöûŕ çáŕðš áš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Lets your own programs and AI agents on ‬${computer}‮ read and act on your cards and tasks as you.‬`;
+        return `‮Lets your own programs and AI agents on ‬${computer}‮ read and answer your cards as you.‬`;
     }
-    return `Lets your own programs and AI agents on ${computer} read and act on your cards and tasks as you.`;
+    return `Lets your own programs and AI agents on ${computer} read and answer your cards as you.`;
   }
   function settingsIntegrationsCommandOffKept() {
     switch (currentLanguage()) {
@@ -275239,41 +277528,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Copying...‬`;
     }
     return `Copying...`;
-  }
-  function settingsIntegrationsData() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `البيانات`;
-      case "cs":
-        return `Data`;
-      case "de":
-        return `Daten`;
-      case "es":
-        return `Datos`;
-      case "fr":
-        return `Données`;
-      case "ja":
-        return `データ`;
-      case "ko":
-        return `데이터`;
-      case "pl":
-        return `Dane`;
-      case "pt-BR":
-        return `Dados`;
-      case "ru":
-        return `Данные`;
-      case "vi":
-        return `Dữ liệu`;
-      case "zh-Hans":
-        return `数据`;
-      case "zh-Hant":
-        return `資料`;
-      case "en-XA":
-        return `[Ðáţá ~~]`;
-      case "ar-XB":
-        return `‮Data‬`;
-    }
-    return `Data`;
   }
   function settingsIntegrationsDestructive() {
     switch (currentLanguage()) {
@@ -276483,41 +278737,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The GM’s computer.`;
   }
-  function settingsIntegrationsIntro() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `ما يصل إليه GM ومساعدوك خارج مشاريعك، وكيف يصل كل حاسوب إلى حيث تُستضاف مشاريعك.`;
-      case "cs":
-        return `K čemu mají váš GM a pomocníci přístup mimo vaše projekty a jak se každý počítač dostane tam, kde vaše projekty sídlí.`;
-      case "de":
-        return `Was dein GM und deine Helfer außerhalb deiner Projekte erreichen, und wie jeder Computer erreicht, wo deine Projekte liegen.`;
-      case "es":
-        return `Lo que tu GM y tus ayudantes alcanzan fuera de tus proyectos, y cómo cada computadora llega a donde se alojan tus proyectos.`;
-      case "fr":
-        return `Ce que votre GM et vos assistants atteignent en dehors de vos projets, et comment chaque ordinateur atteint là où vos projets sont hébergés.`;
-      case "ja":
-        return `GMとヘルパーがプロジェクトの外で届く先と、各コンピュータがプロジェクトの保管先に届く方法です。`;
-      case "ko":
-        return `GM과 도우미들이 프로젝트 밖에서 닿을 수 있는 곳, 그리고 각 컴퓨터가 프로젝트가 있는 곳에 닿는 방법이에요.`;
-      case "pl":
-        return `To, do czego twój GM i twoi pomocnicy mają dostęp poza twoimi projektami, oraz to, jak każdy komputer łączy się z miejscem, w którym znajdują się twoje projekty.`;
-      case "pt-BR":
-        return `O que seu GM e seus ajudantes alcançam fora dos seus projetos, e como cada computador chega aonde seus projetos ficam.`;
-      case "ru":
-        return `Что ваш GM и помощники используют за пределами ваших проектов и как каждый компьютер попадает туда, где размещены ваши проекты.`;
-      case "vi":
-        return `Những nơi GM và các trợ thủ truy cập bên ngoài các dự án của bạn, và cách mỗi máy tính truy cập nơi lưu trữ dự án.`;
-      case "zh-Hans":
-        return `你的 GM 和助手能在你的项目之外访问的内容，以及每台电脑如何访问项目托管处。`;
-      case "zh-Hant":
-        return `你的 GM 和助手能在你的專案之外存取的內容，以及每台電腦如何存取專案所在處。`;
-      case "en-XA":
-        return `[Ŵĥáţ ýöûŕ ĜṀ áñð ýöûŕ ĥéļþéŕš ŕéáçĥ öûţšîðé ýöûŕ þŕöĵéçţš, áñð ĥöŵ éáçĥ çöɱþûţéŕ ŕéáçĥéš ŵĥéŕé ýöûŕ þŕöĵéçţš ļîṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮What your GM and your helpers reach outside your projects, and how each computer reaches where your projects live.‬`;
-    }
-    return `What your GM and your helpers reach outside your projects, and how each computer reaches where your projects live.`;
-  }
   function settingsIntegrationsKeepAccount() {
     switch (currentLanguage()) {
       case "ar":
@@ -277693,41 +279912,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `through GitHub CLI`;
   }
-  function settingsIntegrationsTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التكاملات`;
-      case "cs":
-        return `Integrace`;
-      case "de":
-        return `Integrationen`;
-      case "es":
-        return `Integraciones`;
-      case "fr":
-        return `Intégrations`;
-      case "ja":
-        return `連携`;
-      case "ko":
-        return `연동`;
-      case "pl":
-        return `Integracje`;
-      case "pt-BR":
-        return `Integrações`;
-      case "ru":
-        return `Интеграции`;
-      case "vi":
-        return `Tích hợp`;
-      case "zh-Hans":
-        return `集成`;
-      case "zh-Hant":
-        return `整合`;
-      case "en-XA":
-        return `[Îñţéĝŕáţîöñš ~~~~]`;
-      case "ar-XB":
-        return `‮Integrations‬`;
-    }
-    return `Integrations`;
-  }
   function settingsIntegrationsUnreachable() {
     switch (currentLanguage()) {
       case "ar":
@@ -278046,6 +280230,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your GM and keeps a copy of the other.‬`;
     }
     return `Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your GM and keeps a copy of the other.`;
+  }
+  function settingsKeepOpenActivity() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما حدث للتو`;
+      case "cs":
+        return `Co se právě stalo`;
+      case "de":
+        return `Was gerade passiert ist`;
+      case "es":
+        return `Lo que acaba de pasar`;
+      case "fr":
+        return `Ce qui vient de se passer`;
+      case "ja":
+        return `いま起きたこと`;
+      case "ko":
+        return `방금 일어난 일`;
+      case "pl":
+        return `Co się właśnie stało`;
+      case "pt-BR":
+        return `O que acabou de acontecer`;
+      case "ru":
+        return `Что только что произошло`;
+      case "vi":
+        return `Vừa xảy ra`;
+      case "zh-Hans":
+        return `刚刚发生的事`;
+      case "zh-Hant":
+        return `剛剛發生的事`;
+      case "en-XA":
+        return `[Ŵĥáţ ĵûšţ ĥáþþéñéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮What just happened‬`;
+    }
+    return `What just happened`;
+  }
+  function settingsKeepOpenActivityAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل خطوة يتخذها GM والمساعدون، لحظة حدوثها.`;
+      case "cs":
+        return `Každý krok GM a pomocníků ve chvíli, kdy se stane.`;
+      case "de":
+        return `Jeder Schritt deines GM und der Helfer, sobald er passiert.`;
+      case "es":
+        return `Cada paso de tu GM y sus ayudantes, en el momento.`;
+      case "fr":
+        return `Chaque étape de votre GM et des assistants, en direct.`;
+      case "ja":
+        return `GMとヘルパーの一つひとつの動きを、その場で表示します。`;
+      case "ko":
+        return `GM과 도우미의 모든 단계를 바로 보여 줍니다.`;
+      case "pl":
+        return `Każdy krok GM i pomocników, gdy tylko nastąpi.`;
+      case "pt-BR":
+        return `Cada passo do seu GM e dos ajudantes, na hora.`;
+      case "ru":
+        return `Каждый шаг GM и помощников сразу, как он сделан.`;
+      case "vi":
+        return `Từng bước của GM và các trợ thủ, ngay khi diễn ra.`;
+      case "zh-Hans":
+        return `GM 和助手的每一步，实时显示。`;
+      case "zh-Hant":
+        return `GM 和助手的每一步，即時顯示。`;
+      case "en-XA":
+        return `[Éáçĥ šţéþ ýöûŕ ĜṀ áñð ĥéļþéŕš ţáķé, áš îţ ĥáþþéñš. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each step your GM and helpers take, as it happens.‬`;
+    }
+    return `Each step your GM and helpers take, as it happens.`;
+  }
+  function settingsKeepOpenCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض العمل المكتمل كبطاقات`;
+      case "cs":
+        return `Zobrazovat hotovou práci jako karty`;
+      case "de":
+        return `Fertige Arbeit als Karten zeigen`;
+      case "es":
+        return `Mostrar el trabajo terminado como tarjetas`;
+      case "fr":
+        return `Afficher le travail terminé en cartes`;
+      case "ja":
+        return `完了した作業をカードで表示`;
+      case "ko":
+        return `완료된 작업을 카드로 표시`;
+      case "pl":
+        return `Pokazuj ukończoną pracę jako karty`;
+      case "pt-BR":
+        return `Mostrar trabalho concluído como cartões`;
+      case "ru":
+        return `Показывать готовую работу карточками`;
+      case "vi":
+        return `Hiện việc đã xong dưới dạng thẻ`;
+      case "zh-Hans":
+        return `以卡片显示已完成的工作`;
+      case "zh-Hant":
+        return `以卡片顯示已完成的工作`;
+      case "en-XA":
+        return `[Šĥöŵ ƒîñîšĥéð ŵöŕķ áš çáŕðš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show finished work as cards‬`;
+    }
+    return `Show finished work as cards`;
+  }
+  function settingsKeepOpenCardsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند الإيقاف، ينتظر العمل المكتمل بهدوء في «مكتمل». الأسئلة تُفتح دائمًا كبطاقات.`;
+      case "cs":
+        return `Když je vypnuto, hotová práce tiše čeká v Hotovo. Otázky se vždy otevřou jako karty.`;
+      case "de":
+        return `Wenn aus, wartet fertige Arbeit still unter Fertig. Fragen öffnen sich immer als Karten.`;
+      case "es":
+        return `Si está desactivado, el trabajo terminado espera en Listo. Las preguntas siempre se abren como tarjetas.`;
+      case "fr":
+        return `Désactivé, le travail terminé attend dans Terminé. Les questions s’ouvrent toujours en cartes.`;
+      case "ja":
+        return `オフのとき、完了した作業は「完了」で静かに待ちます。質問はいつもカードで開きます。`;
+      case "ko":
+        return `끄면 완료된 작업은 완료에서 조용히 기다립니다. 질문은 항상 카드로 열립니다.`;
+      case "pl":
+        return `Gdy wyłączone, ukończona praca czeka spokojnie w Gotowe. Pytania zawsze otwierają się jako karty.`;
+      case "pt-BR":
+        return `Desligado, o trabalho concluído espera em Pronto. As perguntas sempre abrem como cartões.`;
+      case "ru":
+        return `Если выключено, готовая работа тихо ждёт в разделе «Готово». Вопросы всегда открываются карточками.`;
+      case "vi":
+        return `Khi tắt, việc đã xong chờ trong mục Đã xong. Câu hỏi luôn mở thành thẻ.`;
+      case "zh-Hans":
+        return `关闭时，已完成的工作会安静地留在“已完成”中。问题始终以卡片打开。`;
+      case "zh-Hant":
+        return `關閉時，已完成的工作會安靜地留在「已完成」中。問題一律以卡片開啟。`;
+      case "en-XA":
+        return `[Öƒƒ, ƒîñîšĥéð ŵöŕķ ŵáîţš ǫûîéţļý îñ Ƒîñîšĥéð. Ǫûéšţîöñš áļŵáýš öþéñ áš çáŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off, finished work waits quietly in Finished. Questions always open as cards.‬`;
+    }
+    return `Off, finished work waits quietly in Finished. Questions always open as cards.`;
+  }
+  function settingsKeepOpenWorkAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبقى كل مهمة ظاهرة بجانب الاستوديو.`;
+      case "cs":
+        return `Každý úkol zůstane vidět vedle studia.`;
+      case "de":
+        return `Jeder Job bleibt neben deinem Studio sichtbar.`;
+      case "es":
+        return `Cada tarea queda a la vista junto a tu estudio.`;
+      case "fr":
+        return `Chaque tâche reste visible à côté de votre studio.`;
+      case "ja":
+        return `すべてのジョブがスタジオの横にいつも表示されます。`;
+      case "ko":
+        return `모든 작업이 스튜디오 옆에 계속 보입니다.`;
+      case "pl":
+        return `Każde zadanie pozostaje widoczne obok studia.`;
+      case "pt-BR":
+        return `Cada tarefa fica à vista ao lado do seu estúdio.`;
+      case "ru":
+        return `Все задачи всегда видны рядом со студией.`;
+      case "vi":
+        return `Mọi việc luôn hiển thị bên cạnh studio.`;
+      case "zh-Hans":
+        return `每项工作都会一直显示在工作室旁边。`;
+      case "zh-Hant":
+        return `每項工作都會一直顯示在工作室旁邊。`;
+      case "en-XA":
+        return `[Éṽéŕý ĵöƀ šţáýš îñ ṽîéŵ ƀéšîðé ýöûŕ šţûðîö. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every job stays in view beside your studio.‬`;
+    }
+    return `Every job stays in view beside your studio.`;
   }
   function settingsKeyboardAddBeside() {
     switch (currentLanguage()) {
@@ -279416,6 +281775,216 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No other command uses it.‬`;
     }
     return `No other command uses it.`;
+  }
+  function settingsKeyboardGiveBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة المفتاح`;
+      case "cs":
+        return `Vrátit`;
+      case "de":
+        return `Zurückgeben`;
+      case "es":
+        return `Devolvérsela`;
+      case "fr":
+        return `Le lui rendre`;
+      case "ja":
+        return `キーを戻す`;
+      case "ko":
+        return `키 돌려주기`;
+      case "pl":
+        return `Oddaj skrót`;
+      case "pt-BR":
+        return `Devolver`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Trả lại phím`;
+      case "zh-Hans":
+        return `还给它`;
+      case "zh-Hant":
+        return `還給它`;
+      case "en-XA":
+        return `[Ĝîṽé îţ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Give it back‬`;
+    }
+    return `Give it back`;
+  }
+  function settingsKeyboardGroupCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسئلة والبطاقات`;
+      case "cs":
+        return `Otázky a karty`;
+      case "de":
+        return `Fragen und Karten`;
+      case "es":
+        return `Preguntas y tarjetas`;
+      case "fr":
+        return `Questions et cartes`;
+      case "ja":
+        return `質問とカード`;
+      case "ko":
+        return `질문과 카드`;
+      case "pl":
+        return `Pytania i karty`;
+      case "pt-BR":
+        return `Perguntas e cartões`;
+      case "ru":
+        return `Вопросы и карточки`;
+      case "vi":
+        return `Câu hỏi và thẻ`;
+      case "zh-Hans":
+        return `问题和卡片`;
+      case "zh-Hant":
+        return `問題和卡片`;
+      case "en-XA":
+        return `[Ǫûéšţîöñš áñð çáŕðš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Questions and cards‬`;
+    }
+    return `Questions and cards`;
+  }
+  function settingsKeyboardGroupLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحجم والصوت والخصوصية`;
+      case "cs":
+        return `Velikost, zvuk a soukromí`;
+      case "de":
+        return `Größe, Ton und Privatsphäre`;
+      case "es":
+        return `Tamaño, sonido y privacidad`;
+      case "fr":
+        return `Taille, son et confidentialité`;
+      case "ja":
+        return `サイズ・音・プライバシー`;
+      case "ko":
+        return `크기, 소리, 개인정보`;
+      case "pl":
+        return `Rozmiar, dźwięk i prywatność`;
+      case "pt-BR":
+        return `Tamanho, som e privacidade`;
+      case "ru":
+        return `Размер, звук и приватность`;
+      case "vi":
+        return `Kích thước, âm thanh và riêng tư`;
+      case "zh-Hans":
+        return `大小、声音和隐私`;
+      case "zh-Hant":
+        return `大小、聲音和隱私`;
+      case "en-XA":
+        return `[Šîžé, šöûñð áñð þŕîṽáçý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Size, sound and privacy‬`;
+    }
+    return `Size, sound and privacy`;
+  }
+  function settingsKeyboardGroupMove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التنقل`;
+      case "cs":
+        return `Pohyb po okně`;
+      case "de":
+        return `Umherbewegen`;
+      case "es":
+        return `Moverse`;
+      case "fr":
+        return `Se déplacer`;
+      case "ja":
+        return `移動する`;
+      case "ko":
+        return `이동하기`;
+      case "pl":
+        return `Poruszanie się`;
+      case "pt-BR":
+        return `Mover-se`;
+      case "ru":
+        return `Перемещение`;
+      case "vi":
+        return `Di chuyển`;
+      case "zh-Hans":
+        return `移动`;
+      case "zh-Hant":
+        return `移動`;
+      case "en-XA":
+        return `[Ṁöṽé áŕöûñð ~~~~]`;
+      case "ar-XB":
+        return `‮Move around‬`;
+    }
+    return `Move around`;
+  }
+  function settingsKeyboardGroupOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث والفتح`;
+      case "cs":
+        return `Hledání a otevírání`;
+      case "de":
+        return `Finden und öffnen`;
+      case "es":
+        return `Buscar y abrir`;
+      case "fr":
+        return `Trouver et ouvrir`;
+      case "ja":
+        return `探す・開く`;
+      case "ko":
+        return `찾기와 열기`;
+      case "pl":
+        return `Szukanie i otwieranie`;
+      case "pt-BR":
+        return `Encontrar e abrir`;
+      case "ru":
+        return `Найти и открыть`;
+      case "vi":
+        return `Tìm và mở`;
+      case "zh-Hans":
+        return `查找和打开`;
+      case "zh-Hant":
+        return `尋找和開啟`;
+      case "en-XA":
+        return `[Ƒîñð áñð öþéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Find and open‬`;
+    }
+    return `Find and open`;
+  }
+  function settingsKeyboardGroupWrite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحدث والكتابة`;
+      case "cs":
+        return `Mluvení a psaní`;
+      case "de":
+        return `Sprechen und schreiben`;
+      case "es":
+        return `Hablar y escribir`;
+      case "fr":
+        return `Parler et écrire`;
+      case "ja":
+        return `話す・書く`;
+      case "ko":
+        return `말하기와 쓰기`;
+      case "pl":
+        return `Mówienie i pisanie`;
+      case "pt-BR":
+        return `Falar e escrever`;
+      case "ru":
+        return `Говорить и писать`;
+      case "vi":
+        return `Nói và viết`;
+      case "zh-Hans":
+        return `说话和书写`;
+      case "zh-Hant":
+        return `說話和書寫`;
+      case "en-XA":
+        return `[Ţáļķ áñð ŵŕîţé ~~~~~]`;
+      case "ar-XB":
+        return `‮Talk and write‬`;
+    }
+    return `Talk and write`;
   }
   function settingsKeyboardJobChangesInputSource(input2) {
     const key2 = input2.key;
@@ -282040,37 +284609,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsKeyboardPreset() {
     switch (currentLanguage()) {
       case "ar":
-        return `الإعداد المسبق`;
+        return `نمط المفاتيح`;
       case "cs":
-        return `Předvolba`;
+        return `Styl kláves`;
       case "de":
-        return `Vorlage`;
+        return `Tastenstil`;
       case "es":
-        return `Preajuste`;
+        return `Estilo de teclas`;
       case "fr":
-        return `Préréglage`;
+        return `Style de touches`;
       case "ja":
-        return `プリセット`;
+        return `キーのスタイル`;
       case "ko":
-        return `프리셋`;
+        return `키 스타일`;
       case "pl":
-        return `Zestaw`;
+        return `Styl klawiszy`;
       case "pt-BR":
-        return `Predefinição`;
+        return `Estilo de teclas`;
       case "ru":
-        return `Набор`;
+        return `Стиль клавиш`;
       case "vi":
-        return `Bộ phím mẫu`;
+        return `Kiểu phím`;
       case "zh-Hans":
-        return `预设`;
+        return `按键风格`;
       case "zh-Hant":
-        return `配置`;
+        return `按鍵風格`;
       case "en-XA":
-        return `[Þŕéšéţ ~~]`;
+        return `[Ķéý šţýļé ~~~]`;
       case "ar-XB":
-        return `‮Preset‬`;
+        return `‮Key style‬`;
     }
-    return `Preset`;
+    return `Key style`;
   }
   function settingsKeyboardPresetDescription() {
     switch (currentLanguage()) {
@@ -282106,6 +284675,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A whole set of keys to start from. Each keeps the keys you change in it.‬`;
     }
     return `A whole set of keys to start from. Each keeps the keys you change in it.`;
+  }
+  function settingsKeyboardPresetStandard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قياسي`;
+      case "cs":
+        return `Standardní`;
+      case "de":
+        return `Standard`;
+      case "es":
+        return `Estándar`;
+      case "fr":
+        return `Standard`;
+      case "ja":
+        return `標準`;
+      case "ko":
+        return `표준`;
+      case "pl":
+        return `Standardowy`;
+      case "pt-BR":
+        return `Padrão`;
+      case "ru":
+        return `Обычный`;
+      case "vi":
+        return `Tiêu chuẩn`;
+      case "zh-Hans":
+        return `标准`;
+      case "zh-Hant":
+        return `標準`;
+      case "en-XA":
+        return `[Šţáñðáŕð ~~~]`;
+      case "ar-XB":
+        return `‮Standard‬`;
+    }
+    return `Standard`;
   }
   function settingsKeyboardPress() {
     switch (currentLanguage()) {
@@ -282145,73 +284749,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsKeyboardRecord() {
     switch (currentLanguage()) {
       case "ar":
-        return `تسجيل`;
+        return `تغيير المفتاح`;
       case "cs":
-        return `Nahrát`;
+        return `Změnit klávesu`;
       case "de":
-        return `Aufnehmen`;
+        return `Taste ändern`;
       case "es":
-        return `Grabar`;
+        return `Cambiar tecla`;
       case "fr":
-        return `Capturer`;
+        return `Changer de raccourci`;
       case "ja":
-        return `記録`;
+        return `キーを変更`;
       case "ko":
-        return `기록`;
+        return `키 바꾸기`;
       case "pl":
-        return `Nagraj`;
+        return `Zmień skrót`;
       case "pt-BR":
-        return `Gravar`;
+        return `Mudar tecla`;
       case "ru":
-        return `Записать`;
+        return `Изменить клавишу`;
       case "vi":
-        return `Ghi phím`;
+        return `Đổi phím`;
       case "zh-Hans":
-        return `录制`;
+        return `更改按键`;
       case "zh-Hant":
-        return `錄製`;
+        return `更改按鍵`;
       case "en-XA":
-        return `[Ŕéçöŕð ~~]`;
+        return `[Çĥáñĝé ķéý ~~~~]`;
       case "ar-XB":
-        return `‮Record‬`;
+        return `‮Change key‬`;
     }
-    return `Record`;
+    return `Change key`;
   }
   function settingsKeyboardRecordLabel(input2) {
     const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تسجيل مفتاح لـ ${command2}`;
+        return `تغيير المفتاح: ${command2}`;
       case "cs":
-        return `Nahrát klávesu pro příkaz ${command2}`;
+        return `Změnit klávesu pro příkaz ${command2}`;
       case "de":
-        return `Eine Taste für ${command2} aufnehmen`;
+        return `Taste ändern für ${command2}`;
       case "es":
-        return `Grabar una tecla para ${command2}`;
+        return `Cambiar tecla de ${command2}`;
       case "fr":
-        return `Capturer une touche pour ${command2}`;
+        return `Changer de raccourci pour ${command2}`;
       case "ja":
-        return `${command2} のキーを記録`;
+        return `${command2} のキーを変更`;
       case "ko":
-        return `${command2}에 쓸 키 기록`;
+        return `${command2}에 쓸 키 바꾸기`;
       case "pl":
-        return `Nagraj skrót polecenia ${command2}`;
+        return `Zmień skrót polecenia ${command2}`;
       case "pt-BR":
-        return `Gravar uma tecla para ${command2}`;
+        return `Mudar tecla de ${command2}`;
       case "ru":
-        return `Записать клавишу для команды «${command2}»`;
+        return `Изменить клавишу для команды «${command2}»`;
       case "vi":
-        return `Ghi phím cho ${command2}`;
+        return `Đổi phím cho ${command2}`;
       case "zh-Hans":
-        return `为 ${command2} 录制一个按键`;
+        return `更改按键：${command2}`;
       case "zh-Hant":
-        return `為 ${command2} 錄製一個按鍵`;
+        return `更改按鍵：${command2}`;
       case "en-XA":
-        return `[Ŕéçöŕð á ķéý ƒöŕ ${command2} ~~~~~~]`;
+        return `[Çĥáñĝé ķéý ƒöŕ ${command2} ~~~~~]`;
       case "ar-XB":
-        return `‮Record a key for ‬${command2}`;
+        return `‮Change key for ‬${command2}`;
     }
-    return `Record a key for ${command2}`;
+    return `Change key for ${command2}`;
   }
   function settingsKeyboardRecorderKeys(input2) {
     const addKey = input2.addKey;
@@ -282901,37 +285505,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsKeyboardReminders() {
     switch (currentLanguage()) {
       case "ar":
-        return `إظهار مفتاح الإجراء بعد النقر عليه`;
+        return `إظهار المفتاح بعد أن أنقر`;
       case "cs":
-        return `Po kliknutí ukázat klávesu akce`;
+        return `Po kliknutí ukázat klávesu`;
       case "de":
-        return `Nach einem Klick die Taste der Aktion zeigen`;
+        return `Taste nach dem Klicken zeigen`;
       case "es":
-        return `Mostrar la tecla de una acción después de hacer clic`;
+        return `Mostrar la tecla después de hacer clic`;
       case "fr":
-        return `Montrer le raccourci d’une action après un clic`;
+        return `Montrer la touche après un clic`;
       case "ja":
-        return `クリックした操作のキーを表示`;
+        return `クリックの後にキーを見せる`;
       case "ko":
-        return `클릭한 동작의 키 보여 주기`;
+        return `클릭한 뒤 키 보여 주기`;
       case "pl":
-        return `Pokazuj skrót działania po jego kliknięciu`;
+        return `Pokaż klawisz po kliknięciu`;
       case "pt-BR":
-        return `Mostrar a tecla de uma ação depois de clicar`;
+        return `Mostrar a tecla depois que eu clicar`;
       case "ru":
-        return `Подсказывать клавишу действия после щелчка мышью`;
+        return `Показывать клавишу после щелчка`;
       case "vi":
-        return `Hiện phím tắt của thao tác sau khi tôi nhấp chuột`;
+        return `Hiện phím sau khi tôi bấm`;
       case "zh-Hans":
-        return `点击后显示该操作的按键`;
+        return `点击后显示按键`;
       case "zh-Hant":
-        return `點按後顯示該動作的按鍵`;
+        return `點按後顯示按鍵`;
       case "en-XA":
-        return `[Šĥöŵ áñ áçţîöñ'š ķéý áƒţéŕ Î çļîçķ îţ ~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ ţĥé ķéý áƒţéŕ Î çļîçķ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show an action's key after I click it‬`;
+        return `‮Show the key after I click‬`;
     }
-    return `Show an action's key after I click it`;
+    return `Show the key after I click`;
   }
   function settingsKeyboardRemindersDescription() {
     switch (currentLanguage()) {
@@ -283251,37 +285855,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsKeyboardTypingMark() {
     switch (currentLanguage()) {
       case "ar":
-        return `إظهار تلميح المفتاح عندما لا يكون حقل الإدخال محددًا`;
+        return `إظهار كيفية العودة إلى الكتابة`;
       case "cs":
-        return `Ukázat tip na klávesu, když pole pro zprávu není aktivní`;
+        return `Ukázat, jak se vrátit k psaní`;
       case "de":
-        return `Tastenhinweis anzeigen, wenn das Eingabefeld nicht im Fokus ist`;
+        return `Zeigen, wie ich zurück zum Tippen komme`;
       case "es":
-        return `Mostrar la tecla cuando el campo de entrada no tiene el foco`;
+        return `Mostrar cómo volver a escribir`;
       case "fr":
-        return `Afficher la touche lorsque le champ de saisie n’a pas le focus`;
+        return `Montrer comment revenir à la saisie`;
       case "ja":
-        return `入力欄にフォーカスがないときにキーのヒントを表示`;
+        return `入力に戻る方法を見せる`;
       case "ko":
-        return `입력란에 포커스가 없을 때 키 힌트 표시`;
+        return `입력으로 돌아가는 방법 보여 주기`;
       case "pl":
-        return `Pokazuj podpowiedź skrótu, gdy pole wiadomości jest nieaktywne`;
+        return `Pokaż, jak wrócić do pisania`;
       case "pt-BR":
-        return `Mostrar a dica de tecla quando o campo de entrada estiver sem foco`;
+        return `Mostrar como voltar a digitar`;
       case "ru":
-        return `Показывать подсказку клавиши, когда поле ввода не в фокусе`;
+        return `Показывать, как вернуться к набору`;
       case "vi":
-        return `Hiện gợi ý phím khi không chọn ô nhập`;
+        return `Hiện cách quay lại gõ chữ`;
       case "zh-Hans":
-        return `输入框失去焦点时显示按键提示`;
+        return `显示怎样回到输入`;
       case "zh-Hant":
-        return `輸入框失去焦點時顯示按鍵提示`;
+        return `顯示怎樣回到輸入`;
       case "en-XA":
-        return `[Šĥöŵ ķéý ĥîñţ ŵĥéñ îñþûţ îš öûţ öƒ ƒöçûš ~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ ĥöŵ ţö ĝéţ ƀáçķ ţö ţýþîñĝ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show key hint when input is out of focus‬`;
+        return `‮Show how to get back to typing‬`;
     }
-    return `Show key hint when input is out of focus`;
+    return `Show how to get back to typing`;
   }
   function settingsKeyboardTypingMarkDescription() {
     switch (currentLanguage()) {
@@ -283565,6 +286169,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${key2}‮ types “‬${character}‮”, which no text field will take from this key once it is a shortcut.‬`;
     }
     return `${key2} types “${character}”, which no text field will take from this key once it is a shortcut.`;
+  }
+  function settingsKeyboardWithoutKey(input2) {
+    const command2 = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخلّى «${command2}» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.`;
+      case "cs":
+        return `Příkaz „${command2}“ přenechal svou klávesu tomuto příkazu a stále žádnou nemá.`;
+      case "de":
+        return `„${command2}“ hat seine Taste hierfür abgegeben und hat noch immer keine.`;
+      case "es":
+        return `«${command2}» cedió su tecla a este y sigue sin tecla.`;
+      case "fr":
+        return `« ${command2} » a cédé son raccourci à cette commande et n’en a toujours pas.`;
+      case "ja":
+        return `「${command2}」はこのコマンドにキーを譲ったため、まだキーがありません。`;
+      case "ko":
+        return `“${command2}”의 키가 이 명령으로 옮겨져 아직 키가 없어요.`;
+      case "pl":
+        return `Polecenie „${command2}” oddało swój skrót temu poleceniu i nadal go nie ma.`;
+      case "pt-BR":
+        return `“${command2}” cedeu sua tecla a este e continua sem tecla.`;
+      case "ru":
+        return `Команда «${command2}» отдала свою клавишу этой команде и пока осталась без неё.`;
+      case "vi":
+        return `“${command2}” đã nhường phím cho lệnh này và vẫn chưa có phím.`;
+      case "zh-Hans":
+        return `“${command2}”已把按键让给此命令，目前仍没有按键。`;
+      case "zh-Hant":
+        return `「${command2}」已把按鍵讓給此指令，目前仍沒有按鍵。`;
+      case "en-XA":
+        return `[“${command2}” ĝáṽé ûþ îţš ķéý ƒöŕ ţĥîš öñé, áñð šţîļļ ĥáš ñö ķéý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${command2}‮” gave up its key for this one, and still has no key.‬`;
+    }
+    return `“${command2}” gave up its key for this one, and still has no key.`;
   }
   function settingsLanguage() {
     switch (currentLanguage()) {
@@ -286480,37 +289120,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLiveVoiceKeyNotKept() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.`;
+        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الخصوصية والبيانات، ثم أضف المفتاح مرة أخرى.`;
       case "cs":
-        return `Tajné údaje teď klíč nedokázaly uložit. Otevřete Nastavení → Tajné údaje a pak klíč přidejte znovu.`;
+        return `Tajné údaje teď klíč nedokázaly uložit. Otevřete Nastavení → Soukromí a data a pak klíč přidejte znovu.`;
       case "de":
-        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Schlüssel dann erneut hinzu.`;
+        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Datenschutz und Daten und füge den Schlüssel dann erneut hinzu.`;
       case "es":
-        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Secretos y vuelve a agregar la clave.`;
+        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Privacidad y datos y vuelve a agregar la clave.`;
       case "fr":
-        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Secrets, puis ajoutez de nouveau la clé.`;
+        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Confidentialité et données, puis ajoutez de nouveau la clé.`;
       case "ja":
-        return `シークレットが今キーを保管できませんでした。設定 → シークレットを開いてから、もう一度キーを追加してください。`;
+        return `シークレットが今キーを保管できませんでした。設定 → プライバシーとデータを開いてから、もう一度キーを追加してください。`;
       case "ko":
-        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 비밀 정보를 연 다음 키를 다시 추가하세요.`;
+        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 개인정보와 데이터를 연 다음 키를 다시 추가하세요.`;
       case "pl":
-        return `Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Sekrety, a potem dodaj klucz ponownie.`;
+        return `Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Prywatność i dane, a potem dodaj klucz ponownie.`;
       case "pt-BR":
-        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Segredos e adicione a chave de novo.`;
+        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Privacidade e dados e adicione a chave de novo.`;
       case "ru":
-        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.`;
+        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Приватность и данные, затем добавьте ключ снова.`;
       case "vi":
-        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại khóa.`;
+        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Quyền riêng tư và dữ liệu, rồi thêm lại khóa.`;
       case "zh-Hans":
-        return `机密暂时无法保存密钥。请打开设置 → 机密，然后重新添加密钥。`;
+        return `机密暂时无法保存密钥。请打开设置 → 隐私和数据，然后重新添加密钥。`;
       case "zh-Hant":
-        return `機密暫時無法保存金鑰。請開啟設定 → 機密，然後重新新增金鑰。`;
+        return `機密暫時無法保存金鑰。請開啟設定 → 隱私和資料，然後重新新增金鑰。`;
       case "en-XA":
-        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Šéçŕéţš, ţĥéñ áðð ţĥé ķéý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá, ţĥéñ áðð ţĥé ķéý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.‬`;
+        return `‮Secrets could not keep the key just now. Open Settings → Privacy and data, then add the key again.‬`;
     }
-    return `Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.`;
+    return `Secrets could not keep the key just now. Open Settings → Privacy and data, then add the key again.`;
   }
   function settingsLiveVoiceKeyNote() {
     switch (currentLanguage()) {
@@ -289480,37 +292120,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLiveVoiceWhyNoStorage() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع هذا الحاسوب حفظ المفاتيح، لذا لا يمكن إضافة مفتاح Gemini هنا.`;
+        return `لا يستطيع HeyGM حفظ المفاتيح هنا، لذا لا يمكن إضافة مفتاح Gemini.`;
       case "cs":
-        return `Tento počítač nedokáže uchovat klíč, takže sem nelze přidat žádný klíč Gemini.`;
+        return `HeyGM tady nedokáže uchovat klíč, takže nelze přidat žádný klíč Gemini.`;
       case "de":
-        return `Dieser Computer kann keinen Schlüssel aufbewahren, deshalb lässt sich hier kein Gemini-Schlüssel hinzufügen.`;
+        return `HeyGM kann hier keinen Schlüssel aufbewahren, deshalb lässt sich kein Gemini-Schlüssel hinzufügen.`;
       case "es":
-        return `Esta computadora no puede guardar claves, así que aquí no se puede agregar una clave de Gemini.`;
+        return `HeyGM no puede guardar claves aquí, así que no se puede agregar una clave de Gemini.`;
       case "fr":
-        return `Cet ordinateur ne peut pas garder de clé, aucune clé Gemini ne peut donc être ajoutée ici.`;
+        return `HeyGM ne peut pas garder de clé ici, aucune clé Gemini ne peut donc être ajoutée.`;
       case "ja":
-        return `このコンピューターはキーを保管できないため、ここでは Gemini キーを追加できません。`;
+        return `HeyGM はここではキーを保管できないため、Gemini キーを追加できません。`;
       case "ko":
-        return `이 컴퓨터는 키를 보관할 수 없어서 여기에는 Gemini 키를 추가할 수 없어요.`;
+        return `HeyGM이 여기에서는 키를 보관할 수 없어서 Gemini 키를 추가할 수 없어요.`;
       case "pl":
-        return `Ten komputer nie może przechowywać kluczy, więc nie da się tu dodać klucza Gemini.`;
+        return `HeyGM nie może tu przechowywać kluczy, więc nie da się dodać klucza Gemini.`;
       case "pt-BR":
-        return `Este computador não consegue guardar chaves, então nenhuma chave do Gemini pode ser adicionada aqui.`;
+        return `O HeyGM não consegue guardar chaves aqui, então nenhuma chave do Gemini pode ser adicionada.`;
       case "ru":
-        return `Этот компьютер не может хранить ключи, поэтому ключ Gemini здесь добавить нельзя.`;
+        return `HeyGM не может хранить здесь ключи, поэтому ключ Gemini добавить нельзя.`;
       case "vi":
-        return `Máy tính này không thể giữ khóa, nên không thể thêm khóa Gemini ở đây.`;
+        return `HeyGM không thể giữ khóa ở đây, nên không thể thêm khóa Gemini.`;
       case "zh-Hans":
-        return `这台电脑无法保存密钥，因此不能在这里添加 Gemini 密钥。`;
+        return `HeyGM 无法在这里保存密钥，因此不能添加 Gemini 密钥。`;
       case "zh-Hant":
-        return `這台電腦無法保存金鑰，因此不能在這裡新增 Gemini 金鑰。`;
+        return `HeyGM 無法在這裡保存金鑰，因此不能新增 Gemini 金鑰。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ķééþ á ķéý, šö ñö Ĝéɱîñî ķéý çáñ ƀé áððéð ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çáññöţ ķééþ á ķéý ĥéŕé, šö ñö Ĝéɱîñî ķéý çáñ ƀé áððéð. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot keep a key, so no Gemini key can be added here.‬`;
+        return `‮HeyGM cannot keep a key here, so no Gemini key can be added.‬`;
     }
-    return `This computer cannot keep a key, so no Gemini key can be added here.`;
+    return `HeyGM cannot keep a key here, so no Gemini key can be added.`;
   }
   function settingsLiveVoiceWhyOpenaiAddress(input2) {
     const address = input2.address;
@@ -290147,6 +292787,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The local model setting could not be saved. Try again.`;
   }
+  function settingsLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `داكن أو فاتح`;
+      case "cs":
+        return `Tmavý nebo světlý`;
+      case "de":
+        return `Dunkel oder hell`;
+      case "es":
+        return `Oscuro o claro`;
+      case "fr":
+        return `Sombre ou clair`;
+      case "ja":
+        return `ダークかライトか`;
+      case "ko":
+        return `어둡게 또는 밝게`;
+      case "pl":
+        return `Ciemny lub jasny`;
+      case "pt-BR":
+        return `Escuro ou claro`;
+      case "ru":
+        return `Тёмный или светлый`;
+      case "vi":
+        return `Tối hay sáng`;
+      case "zh-Hans":
+        return `深色或浅色`;
+      case "zh-Hant":
+        return `深色或淺色`;
+      case "en-XA":
+        return `[Ðáŕķ öŕ ļîĝĥţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Dark or light‬`;
+    }
+    return `Dark or light`;
+  }
+  function settingsLookAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توجد سمات أخرى في المظهر والصوت.`;
+      case "cs":
+        return `Další motivy jsou ve Vzhledu a zvuku.`;
+      case "de":
+        return `Mehr Designs gibt es unter Aussehen und Ton.`;
+      case "es":
+        return `Hay más temas en Aspecto y sonido.`;
+      case "fr":
+        return `D’autres thèmes sont dans Apparence et son.`;
+      case "ja":
+        return `ほかのテーマは「見た目と音」にあります。`;
+      case "ko":
+        return `다른 테마는 모양과 소리에 있어요.`;
+      case "pl":
+        return `Więcej motywów jest w sekcji Wygląd i dźwięk.`;
+      case "pt-BR":
+        return `Há mais temas em Aparência e som.`;
+      case "ru":
+        return `Другие темы — в разделе «Вид и звук».`;
+      case "vi":
+        return `Có thêm chủ đề trong Giao diện và âm thanh.`;
+      case "zh-Hans":
+        return `更多主题在“外观和声音”里。`;
+      case "zh-Hant":
+        return `更多佈景主題在「外觀和聲音」裡。`;
+      case "en-XA":
+        return `[Ṁöŕé ţĥéɱéš áŕé îñ Ļööķ áñð šöûñð. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮More themes are in Look and sound.‬`;
+    }
+    return `More themes are in Look and sound.`;
+  }
   function settingsMenuPaused() {
     switch (currentLanguage()) {
       case "ar":
@@ -290286,6 +292996,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Models‬`;
     }
     return `Models`;
+  }
+  function settingsModelsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصّل حساب ذكاء اصطناعي أولًا، ثم يمكنك اختيار النماذج هنا.`;
+      case "cs":
+        return `Nejdřív připojte účet AI. Pak tu můžete vybrat modely.`;
+      case "de":
+        return `Verbinde zuerst ein KI-Konto. Dann kannst du hier Modelle wählen.`;
+      case "es":
+        return `Primero conecta una cuenta de IA. Luego podrás elegir modelos aquí.`;
+      case "fr":
+        return `Connectez d’abord un compte IA. Vous pourrez ensuite choisir les modèles ici.`;
+      case "ja":
+        return `先に AI アカウントを接続してください。その後ここでモデルを選べます。`;
+      case "ko":
+        return `먼저 AI 계정을 연결하세요. 그러면 여기서 모델을 고를 수 있어요.`;
+      case "pl":
+        return `Najpierw połącz konto AI. Potem wybierzesz tu modele.`;
+      case "pt-BR":
+        return `Conecte primeiro uma conta de IA. Depois você pode escolher modelos aqui.`;
+      case "ru":
+        return `Сначала подключите аккаунт ИИ. Потом здесь можно будет выбрать модели.`;
+      case "vi":
+        return `Hãy kết nối tài khoản AI trước. Sau đó bạn chọn mô hình ở đây.`;
+      case "zh-Hans":
+        return `先连接一个 AI 账号，然后就能在这里选择模型。`;
+      case "zh-Hant":
+        return `先連接一個 AI 帳號，然後就能在這裡選擇模型。`;
+      case "en-XA":
+        return `[Çöññéçţ áñ ÅÎ áççöûñţ ƒîŕšţ. Ţĥéñ ýöû çáñ çĥööšé ɱöðéļš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect an AI account first. Then you can choose models here.‬`;
+    }
+    return `Connect an AI account first. Then you can choose models here.`;
   }
   function settingsModelsNotInUse() {
     switch (currentLanguage()) {
@@ -290675,6 +293420,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${count} not in use`;
   }
+  function settingsMoreOptions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيارات أخرى`;
+      case "cs":
+        return `Další možnosti`;
+      case "de":
+        return `Mehr Optionen`;
+      case "es":
+        return `Más opciones`;
+      case "fr":
+        return `Plus d’options`;
+      case "ja":
+        return `その他のオプション`;
+      case "ko":
+        return `옵션 더 보기`;
+      case "pl":
+        return `Więcej opcji`;
+      case "pt-BR":
+        return `Mais opções`;
+      case "ru":
+        return `Ещё параметры`;
+      case "vi":
+        return `Tùy chọn khác`;
+      case "zh-Hans":
+        return `更多选项`;
+      case "zh-Hant":
+        return `更多選項`;
+      case "en-XA":
+        return `[Ṁöŕé öþţîöñš ~~~~]`;
+      case "ar-XB":
+        return `‮More options‬`;
+    }
+    return `More options`;
+  }
   function settingsOffPanelFromProject(input2) {
     const project = input2.project;
     switch (currentLanguage()) {
@@ -290710,6 +293490,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮From ‬${project}`;
     }
     return `From ${project}`;
+  }
+  function settingsOpenNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح ${name}`;
+      case "cs":
+        return `Otevřít: ${name}`;
+      case "de":
+        return `${name} öffnen`;
+      case "es":
+        return `Abrir ${name}`;
+      case "fr":
+        return `Ouvrir ${name}`;
+      case "ja":
+        return `${name}を開く`;
+      case "ko":
+        return `${name} 열기`;
+      case "pl":
+        return `Otwórz: ${name}`;
+      case "pt-BR":
+        return `Abrir ${name}`;
+      case "ru":
+        return `Открыть: ${name}`;
+      case "vi":
+        return `Mở ${name}`;
+      case "zh-Hans":
+        return `打开${name}`;
+      case "zh-Hant":
+        return `開啟${name}`;
+      case "en-XA":
+        return `[Öþéñ ${name} ~~]`;
+      case "ar-XB":
+        return `‮Open ‬${name}`;
+    }
+    return `Open ${name}`;
   }
   function settingsOutsideDataDelete(input2) {
     const what = input2.what;
@@ -290889,6 +293705,566 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮X content‬`;
     }
     return `X content`;
+  }
+  function settingsPageAi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الذكاء الاصطناعي والإنفاق`;
+      case "cs":
+        return `AI a útrata`;
+      case "de":
+        return `KI und Kosten`;
+      case "es":
+        return `IA y gastos`;
+      case "fr":
+        return `IA et dépenses`;
+      case "ja":
+        return `AI と費用`;
+      case "ko":
+        return `AI와 비용`;
+      case "pl":
+        return `AI i wydatki`;
+      case "pt-BR":
+        return `IA e gastos`;
+      case "ru":
+        return `ИИ и расходы`;
+      case "vi":
+        return `AI và chi tiêu`;
+      case "zh-Hans":
+        return `AI 和花费`;
+      case "zh-Hant":
+        return `AI 和花費`;
+      case "en-XA":
+        return `[ÅÎ áñð šþéñðîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮AI and spending‬`;
+    }
+    return `AI and spending`;
+  }
+  function settingsPageAiAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي ذكاء اصطناعي يؤدي العمل، وكم قد يكلّف.`;
+      case "cs":
+        return `Která AI pracuje a kolik může stát.`;
+      case "de":
+        return `Welche KI arbeitet und was sie kosten darf.`;
+      case "es":
+        return `Qué IA hace el trabajo y cuánto puede costar.`;
+      case "fr":
+        return `Quelle IA fait le travail, et ce qu’elle peut coûter.`;
+      case "ja":
+        return `どの AI が働き、いくらまで使えるかです。`;
+      case "ko":
+        return `어떤 AI가 일하고 비용이 얼마나 들 수 있는지예요.`;
+      case "pl":
+        return `Która AI pracuje i ile może kosztować.`;
+      case "pt-BR":
+        return `Qual IA faz o trabalho e quanto pode custar.`;
+      case "ru":
+        return `Какой ИИ работает и сколько он может стоить.`;
+      case "vi":
+        return `AI nào làm việc, và có thể tốn bao nhiêu.`;
+      case "zh-Hans":
+        return `由哪个 AI 干活，最多花多少。`;
+      case "zh-Hant":
+        return `由哪個 AI 做事，最多花多少。`;
+      case "en-XA":
+        return `[Ŵĥîçĥ ÅÎ ðöéš ţĥé ŵöŕķ, áñð ŵĥáţ îţ ɱáý çöšţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which AI does the work, and what it may cost.‬`;
+    }
+    return `Which AI does the work, and what it may cost.`;
+  }
+  function settingsPageBasics() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأساسيات`;
+      case "cs":
+        return `Základy`;
+      case "de":
+        return `Grundlagen`;
+      case "es":
+        return `Lo básico`;
+      case "fr":
+        return `L’essentiel`;
+      case "ja":
+        return `基本`;
+      case "ko":
+        return `기본`;
+      case "pl":
+        return `Podstawy`;
+      case "pt-BR":
+        return `Básico`;
+      case "ru":
+        return `Основное`;
+      case "vi":
+        return `Cơ bản`;
+      case "zh-Hans":
+        return `基础`;
+      case "zh-Hant":
+        return `基本`;
+      case "en-XA":
+        return `[Ɓášîçš ~~]`;
+      case "ar-XB":
+        return `‮Basics‬`;
+    }
+    return `Basics`;
+  }
+  function settingsPageBasicsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأشياء القليلة التي يغيّرها معظم الناس.`;
+      case "cs":
+        return `Pár věcí, které mění většina lidí.`;
+      case "de":
+        return `Die wenigen Dinge, die die meisten ändern.`;
+      case "es":
+        return `Lo poco que cambia la mayoría.`;
+      case "fr":
+        return `Les quelques réglages que la plupart des gens changent.`;
+      case "ja":
+        return `多くの人が変えるものだけです。`;
+      case "ko":
+        return `대부분의 사람이 바꾸는 몇 가지예요.`;
+      case "pl":
+        return `Kilka rzeczy, które zmienia większość osób.`;
+      case "pt-BR":
+        return `O pouco que a maioria das pessoas muda.`;
+      case "ru":
+        return `То немногое, что меняет большинство.`;
+      case "vi":
+        return `Vài thứ mà hầu hết mọi người thay đổi.`;
+      case "zh-Hans":
+        return `大多数人会改的几项。`;
+      case "zh-Hant":
+        return `大多數人會改的幾項。`;
+      case "en-XA":
+        return `[Ţĥé ƒéŵ ţĥîñĝš ɱöšţ þéöþļé çĥáñĝé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The few things most people change.‬`;
+    }
+    return `The few things most people change.`;
+  }
+  function settingsPageDevices() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأجهزة`;
+      case "cs":
+        return `Zařízení`;
+      case "de":
+        return `Geräte`;
+      case "es":
+        return `Dispositivos`;
+      case "fr":
+        return `Appareils`;
+      case "ja":
+        return `デバイス`;
+      case "ko":
+        return `기기`;
+      case "pl":
+        return `Urządzenia`;
+      case "pt-BR":
+        return `Dispositivos`;
+      case "ru":
+        return `Устройства`;
+      case "vi":
+        return `Thiết bị`;
+      case "zh-Hans":
+        return `设备`;
+      case "zh-Hant":
+        return `裝置`;
+      case "en-XA":
+        return `[Ðéṽîçéš ~~~]`;
+      case "ar-XB":
+        return `‮Devices‬`;
+    }
+    return `Devices`;
+  }
+  function settingsPageDevicesAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حواسيبك الأخرى.`;
+      case "cs":
+        return `Vaše další počítače.`;
+      case "de":
+        return `Deine anderen Computer.`;
+      case "es":
+        return `Tus otras computadoras.`;
+      case "fr":
+        return `Vos autres ordinateurs.`;
+      case "ja":
+        return `ほかのコンピューターです。`;
+      case "ko":
+        return `내 다른 컴퓨터들이에요.`;
+      case "pl":
+        return `Twoje inne komputery.`;
+      case "pt-BR":
+        return `Seus outros computadores.`;
+      case "ru":
+        return `Другие ваши компьютеры.`;
+      case "vi":
+        return `Các máy tính khác của bạn.`;
+      case "zh-Hans":
+        return `你的其他电脑。`;
+      case "zh-Hant":
+        return `你的其他電腦。`;
+      case "en-XA":
+        return `[Ýöûŕ öţĥéŕ çöɱþûţéŕš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your other computers.‬`;
+    }
+    return `Your other computers.`;
+  }
+  function settingsPageHelpers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `GM والمساعدون`;
+      case "cs":
+        return `GM a pomocníci`;
+      case "de":
+        return `GM und Helfer`;
+      case "es":
+        return `GM y ayudantes`;
+      case "fr":
+        return `GM et assistants`;
+      case "ja":
+        return `GM とヘルパー`;
+      case "ko":
+        return `GM과 도우미`;
+      case "pl":
+        return `GM i pomocnicy`;
+      case "pt-BR":
+        return `GM e ajudantes`;
+      case "ru":
+        return `GM и помощники`;
+      case "vi":
+        return `GM và trợ thủ`;
+      case "zh-Hans":
+        return `GM 和助手`;
+      case "zh-Hant":
+        return `GM 和助手`;
+      case "en-XA":
+        return `[ĜṀ áñð ĥéļþéŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮GM and helpers‬`;
+    }
+    return `GM and helpers`;
+  }
+  function settingsPageHelpersAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يعمل GM ومساعدوه.`;
+      case "cs":
+        return `Jak váš GM a jeho pomocníci pracují.`;
+      case "de":
+        return `Wie dein GM und seine Helfer arbeiten.`;
+      case "es":
+        return `Cómo trabajan tu GM y sus ayudantes.`;
+      case "fr":
+        return `Comment travaillent votre GM et ses assistants.`;
+      case "ja":
+        return `GM とヘルパーの働き方です。`;
+      case "ko":
+        return `GM과 도우미들이 일하는 방식이에요.`;
+      case "pl":
+        return `Jak pracuje twój GM i jego pomocnicy.`;
+      case "pt-BR":
+        return `Como seu GM e os ajudantes trabalham.`;
+      case "ru":
+        return `Как работают ваш GM и его помощники.`;
+      case "vi":
+        return `GM và các trợ thủ làm việc ra sao.`;
+      case "zh-Hans":
+        return `你的 GM 和助手怎样工作。`;
+      case "zh-Hant":
+        return `你的 GM 和助手怎樣工作。`;
+      case "en-XA":
+        return `[Ĥöŵ ýöûŕ ĜṀ áñð îţš ĥéļþéŕš ŵöŕķ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How your GM and its helpers work.‬`;
+    }
+    return `How your GM and its helpers work.`;
+  }
+  function settingsPageKeyboard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لوحة المفاتيح والصوت`;
+      case "cs":
+        return `Klávesnice a hlas`;
+      case "de":
+        return `Tastatur und Stimme`;
+      case "es":
+        return `Teclado y voz`;
+      case "fr":
+        return `Clavier et voix`;
+      case "ja":
+        return `キーボードと声`;
+      case "ko":
+        return `키보드와 음성`;
+      case "pl":
+        return `Klawiatura i głos`;
+      case "pt-BR":
+        return `Teclado e voz`;
+      case "ru":
+        return `Клавиатура и голос`;
+      case "vi":
+        return `Bàn phím và giọng nói`;
+      case "zh-Hans":
+        return `键盘和语音`;
+      case "zh-Hant":
+        return `鍵盤和語音`;
+      case "en-XA":
+        return `[Ķéýƀöáŕð áñð ṽöîçé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Keyboard and voice‬`;
+    }
+    return `Keyboard and voice`;
+  }
+  function settingsPageKeyboardAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب أسرع، أو تكلّم بدلًا من ذلك.`;
+      case "cs":
+        return `Pište rychleji, nebo raději mluvte.`;
+      case "de":
+        return `Tippe schneller oder sprich einfach.`;
+      case "es":
+        return `Escribe más rápido, o habla.`;
+      case "fr":
+        return `Tapez plus vite, ou parlez.`;
+      case "ja":
+        return `速く打つか、声で話せます。`;
+      case "ko":
+        return `더 빠르게 입력하거나, 말로 하세요.`;
+      case "pl":
+        return `Pisz szybciej albo po prostu mów.`;
+      case "pt-BR":
+        return `Digite mais rápido, ou fale.`;
+      case "ru":
+        return `Печатайте быстрее или говорите.`;
+      case "vi":
+        return `Gõ nhanh hơn, hoặc cứ nói.`;
+      case "zh-Hans":
+        return `打字更快，或者直接说。`;
+      case "zh-Hant":
+        return `打字更快，或者直接說。`;
+      case "en-XA":
+        return `[Ţýþé ƒášţéŕ, öŕ ţáļķ îñšţéáð. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Type faster, or talk instead.‬`;
+    }
+    return `Type faster, or talk instead.`;
+  }
+  function settingsPageLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المظهر والصوت`;
+      case "cs":
+        return `Vzhled a zvuk`;
+      case "de":
+        return `Aussehen und Ton`;
+      case "es":
+        return `Aspecto y sonido`;
+      case "fr":
+        return `Apparence et son`;
+      case "ja":
+        return `見た目と音`;
+      case "ko":
+        return `모양과 소리`;
+      case "pl":
+        return `Wygląd i dźwięk`;
+      case "pt-BR":
+        return `Aparência e som`;
+      case "ru":
+        return `Вид и звук`;
+      case "vi":
+        return `Giao diện và âm thanh`;
+      case "zh-Hans":
+        return `外观和声音`;
+      case "zh-Hant":
+        return `外觀和聲音`;
+      case "en-XA":
+        return `[Ļööķ áñð šöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Look and sound‬`;
+    }
+    return `Look and sound`;
+  }
+  function settingsPageLookAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يبدو HeyGM وما الذي تسمعه.`;
+      case "cs":
+        return `Jak HeyGM vypadá a co slyšíte.`;
+      case "de":
+        return `Wie HeyGM aussieht und was du hörst.`;
+      case "es":
+        return `Cómo se ve HeyGM y qué escuchas.`;
+      case "fr":
+        return `L’apparence de HeyGM et ce que vous entendez.`;
+      case "ja":
+        return `HeyGM の見た目と、聞こえる音です。`;
+      case "ko":
+        return `HeyGM가 보이는 모습과 들리는 소리예요.`;
+      case "pl":
+        return `Jak wygląda HeyGM i co słyszysz.`;
+      case "pt-BR":
+        return `Como o HeyGM aparece e o que você ouve.`;
+      case "ru":
+        return `Как выглядит HeyGM и что вы слышите.`;
+      case "vi":
+        return `HeyGM trông ra sao và bạn nghe thấy gì.`;
+      case "zh-Hans":
+        return `HeyGM 的样子和你听到的声音。`;
+      case "zh-Hant":
+        return `HeyGM 的樣子和你聽到的聲音。`;
+      case "en-XA":
+        return `[Ĥöŵ ĤéýĜṀ ļööķš áñð ŵĥáţ ýöû ĥéáŕ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How HeyGM looks and what you hear.‬`;
+    }
+    return `How HeyGM looks and what you hear.`;
+  }
+  function settingsPagePrivacy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخصوصية والبيانات`;
+      case "cs":
+        return `Soukromí a data`;
+      case "de":
+        return `Datenschutz und Daten`;
+      case "es":
+        return `Privacidad y datos`;
+      case "fr":
+        return `Confidentialité et données`;
+      case "ja":
+        return `プライバシーとデータ`;
+      case "ko":
+        return `개인정보와 데이터`;
+      case "pl":
+        return `Prywatność i dane`;
+      case "pt-BR":
+        return `Privacidade e dados`;
+      case "ru":
+        return `Приватность и данные`;
+      case "vi":
+        return `Quyền riêng tư và dữ liệu`;
+      case "zh-Hans":
+        return `隐私和数据`;
+      case "zh-Hant":
+        return `隱私和資料`;
+      case "en-XA":
+        return `[Þŕîṽáçý áñð ðáţá ~~~~~~]`;
+      case "ar-XB":
+        return `‮Privacy and data‬`;
+    }
+    return `Privacy and data`;
+  }
+  function settingsPagePrivacyAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يُحفظ أو يُشارك أو يُحذف.`;
+      case "cs":
+        return `Co se uchovává, sdílí nebo maže.`;
+      case "de":
+        return `Was behalten, geteilt oder gelöscht wird.`;
+      case "es":
+        return `Qué se guarda, se comparte o se borra.`;
+      case "fr":
+        return `Ce qui est gardé, partagé ou supprimé.`;
+      case "ja":
+        return `残すもの、共有するもの、消すものです。`;
+      case "ko":
+        return `무엇을 보관하고, 공유하고, 지우는지예요.`;
+      case "pl":
+        return `Co jest przechowywane, udostępniane i usuwane.`;
+      case "pt-BR":
+        return `O que é guardado, compartilhado ou apagado.`;
+      case "ru":
+        return `Что хранится, чем делятся и что удаляется.`;
+      case "vi":
+        return `Những gì được giữ, chia sẻ hoặc xóa.`;
+      case "zh-Hans":
+        return `保留、分享或删除哪些内容。`;
+      case "zh-Hant":
+        return `保留、分享或刪除哪些內容。`;
+      case "en-XA":
+        return `[Ŵĥáţ îš ķéþţ, šĥáŕéð öŕ ðéļéţéð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What is kept, shared or deleted.‬`;
+    }
+    return `What is kept, shared or deleted.`;
+  }
+  function settingsPageTools() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الألعاب والأدوات`;
+      case "cs":
+        return `Hry a nástroje`;
+      case "de":
+        return `Spiele und Werkzeuge`;
+      case "es":
+        return `Juegos y herramientas`;
+      case "fr":
+        return `Jeux et outils`;
+      case "ja":
+        return `ゲームとツール`;
+      case "ko":
+        return `게임과 도구`;
+      case "pl":
+        return `Gry i narzędzia`;
+      case "pt-BR":
+        return `Jogos e ferramentas`;
+      case "ru":
+        return `Игры и инструменты`;
+      case "vi":
+        return `Trò chơi và công cụ`;
+      case "zh-Hans":
+        return `游戏和工具`;
+      case "zh-Hant":
+        return `遊戲和工具`;
+      case "en-XA":
+        return `[Ĝáɱéš áñð ţööļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Games and tools‬`;
+    }
+    return `Games and tools`;
+  }
+  function settingsPageToolsAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألعابك والأدوات التي تستخدمها.`;
+      case "cs":
+        return `Vaše hry a nástroje, které používají.`;
+      case "de":
+        return `Deine Spiele und die Werkzeuge dafür.`;
+      case "es":
+        return `Tus juegos y las herramientas que usan.`;
+      case "fr":
+        return `Vos jeux, et les outils qu’ils utilisent.`;
+      case "ja":
+        return `あなたのゲームと、使うツールです。`;
+      case "ko":
+        return `내 게임과 게임에 쓰는 도구예요.`;
+      case "pl":
+        return `Twoje gry i narzędzia, których używają.`;
+      case "pt-BR":
+        return `Seus jogos e as ferramentas que eles usam.`;
+      case "ru":
+        return `Ваши игры и инструменты для них.`;
+      case "vi":
+        return `Trò chơi của bạn và công cụ dùng cho chúng.`;
+      case "zh-Hans":
+        return `你的游戏，以及它们用的工具。`;
+      case "zh-Hant":
+        return `你的遊戲，以及它們用的工具。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱéš, áñð ţĥé ţööļš ţĥéý ûšé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your games, and the tools they use.‬`;
+    }
+    return `Your games, and the tools they use.`;
   }
   function settingsPaidJobLimitAmountLabel() {
     switch (currentLanguage()) {
@@ -292883,37 +296259,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لإنشاء أتمتة أو تغييرها أو حذفها، افتح الإعدادات ← الأتمتة على ${home}.`;
+        return `لإنشاء أتمتة أو تغييرها أو حذفها، افتح الإعدادات ← GM والمساعدون على ${home}.`;
       case "cs":
-        return `Chcete-li automatizaci vytvořit, změnit nebo smazat, otevřete na počítači ${home} Nastavení → Automatizace.`;
+        return `Chcete-li automatizaci vytvořit, změnit nebo smazat, otevřete na počítači ${home} Nastavení → GM a pomocníci.`;
       case "de":
-        return `Um eine Automatisierung zu erstellen, zu ändern oder zu löschen, öffne Einstellungen → Automatisierung auf ${home}.`;
+        return `Um eine Automatisierung zu erstellen, zu ändern oder zu löschen, öffne Einstellungen → GM und Helfer auf ${home}.`;
       case "es":
-        return `Para crear, cambiar o eliminar una automatización, abre Configuración → Automatización en ${home}.`;
+        return `Para crear, cambiar o eliminar una automatización, abre Configuración → GM y ayudantes en ${home}.`;
       case "fr":
-        return `Pour créer, modifier ou supprimer une automatisation, ouvrez Réglages → Automatisation sur ${home}.`;
+        return `Pour créer, modifier ou supprimer une automatisation, ouvrez Réglages → GM et assistants sur ${home}.`;
       case "ja":
-        return `自動化を作成、変更、削除するには、${home} で「設定 → 自動化」を開いてください。`;
+        return `自動化を作成、変更、削除するには、${home} で「設定 → GM とヘルパー」を開いてください。`;
       case "ko":
-        return `자동화를 만들거나 바꾸거나 삭제하려면 ${home}에서 설정 → 자동화를 여세요.`;
+        return `자동화를 만들거나 바꾸거나 삭제하려면 ${home}에서 설정 → GM과 도우미를 여세요.`;
       case "pl":
-        return `Aby utworzyć, zmienić lub usunąć automatyzację, otwórz Ustawienia → Automatyzacja na komputerze ${home}.`;
+        return `Aby utworzyć, zmienić lub usunąć automatyzację, otwórz Ustawienia → GM i pomocnicy na komputerze ${home}.`;
       case "pt-BR":
-        return `Para criar, alterar ou apagar uma automação, abra Ajustes → Automação em ${home}.`;
+        return `Para criar, alterar ou apagar uma automação, abra Ajustes → GM e ajudantes em ${home}.`;
       case "ru":
-        return `Чтобы создать, изменить или удалить автоматизацию, откройте «Настройки → Автоматизация» на компьютере ${home}.`;
+        return `Чтобы создать, изменить или удалить автоматизацию, откройте «Настройки → GM и помощники» на компьютере ${home}.`;
       case "vi":
-        return `Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → Tự động hóa trên ${home}.`;
+        return `Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → GM và trợ thủ trên ${home}.`;
       case "zh-Hans":
-        return `要创建、更改或删除自动化，请在 ${home} 上打开“设置” → “自动化”。`;
+        return `要创建、更改或删除自动化，请在 ${home} 上打开“设置” → “GM 和助手”。`;
       case "zh-Hant":
-        return `若要建立、變更或刪除自動化，請在 ${home} 上開啟「設定 → 自動化」。`;
+        return `若要建立、變更或刪除自動化，請在 ${home} 上開啟「設定 → GM 和助手」。`;
       case "en-XA":
-        return `[Ţö ɱáķé, çĥáñĝé öŕ ðéļéţé áñ áûţöɱáţîöñ, öþéñ Šéţţîñĝš → Åûţöɱáţîöñ öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ɱáķé, çĥáñĝé öŕ ðéļéţé áñ áûţöɱáţîöñ, öþéñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To make, change or delete an automation, open Settings → Automation on ‬${home}‮.‬`;
+        return `‮To make, change or delete an automation, open Settings → GM and helpers on ‬${home}‮.‬`;
     }
-    return `To make, change or delete an automation, open Settings → Automation on ${home}.`;
+    return `To make, change or delete an automation, open Settings → GM and helpers on ${home}.`;
   }
   function settingsPhoneByFirstMate() {
     switch (currentLanguage()) {
@@ -293095,37 +296471,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لا توجد مشاريع بعد. أضف واحدًا في الإعدادات ← المشاريع على ${home}.`;
+        return `لا توجد مشاريع بعد. أضف واحدًا في الإعدادات ← الألعاب والأدوات على ${home}.`;
       case "cs":
-        return `Zatím žádné projekty. Přidejte nějaký na počítači ${home} v Nastavení → Projekty.`;
+        return `Zatím žádné projekty. Přidejte nějaký na počítači ${home} v Nastavení → Hry a nástroje.`;
       case "de":
-        return `Noch keine Projekte. Füg eins unter Einstellungen → Projekte auf ${home} hinzu.`;
+        return `Noch keine Projekte. Füg eins unter Einstellungen → Spiele und Werkzeuge auf ${home} hinzu.`;
       case "es":
-        return `Aún no hay proyectos. Agrega uno en Configuración → Proyectos en ${home}.`;
+        return `Aún no hay proyectos. Agrega uno en Configuración → Juegos y herramientas en ${home}.`;
       case "fr":
-        return `Pas encore de projet. Ajoutez-en un dans Réglages → Projets sur ${home}.`;
+        return `Pas encore de projet. Ajoutez-en un dans Réglages → Jeux et outils sur ${home}.`;
       case "ja":
-        return `プロジェクトはまだありません。${home} の「設定 → プロジェクト」で追加してください。`;
+        return `プロジェクトはまだありません。${home} の「設定 → ゲームとツール」で追加してください。`;
       case "ko":
-        return `아직 프로젝트가 없어요. ${home}의 설정 → 프로젝트에서 추가하세요.`;
+        return `아직 프로젝트가 없어요. ${home}의 설정 → 게임과 도구에서 추가하세요.`;
       case "pl":
-        return `Nie ma jeszcze projektów. Dodaj projekt w sekcji Ustawienia → Projekty na komputerze ${home}.`;
+        return `Nie ma jeszcze projektów. Dodaj projekt w sekcji Ustawienia → Gry i narzędzia na komputerze ${home}.`;
       case "pt-BR":
-        return `Ainda não há projetos. Adicione um em Ajustes → Projetos em ${home}.`;
+        return `Ainda não há projetos. Adicione um em Ajustes → Jogos e ferramentas em ${home}.`;
       case "ru":
-        return `Проектов пока нет. Добавьте проект в разделе «Настройки → Проекты» на компьютере ${home}.`;
+        return `Проектов пока нет. Добавьте проект в разделе «Настройки → Игры и инструменты» на компьютере ${home}.`;
       case "vi":
-        return `Chưa có dự án nào. Hãy thêm một dự án trong Cài đặt → Dự án trên ${home}.`;
+        return `Chưa có dự án nào. Hãy thêm một dự án trong Cài đặt → Trò chơi và công cụ trên ${home}.`;
       case "zh-Hans":
-        return `还没有项目。请在 ${home} 上的“设置” → “项目”中添加一个。`;
+        return `还没有项目。请在 ${home} 上的“设置” → “游戏和工具”中添加一个。`;
       case "zh-Hant":
-        return `還沒有專案。請在 ${home} 上的「設定 → 專案」加入一個。`;
+        return `還沒有專案。請在 ${home} 上的「設定 → 遊戲和工具」加入一個。`;
       case "en-XA":
-        return `[Ñö þŕöĵéçţš ýéţ. Åðð öñé îñ Šéţţîñĝš → Þŕöĵéçţš öñ ${home}. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö þŕöĵéçţš ýéţ. Åðð öñé îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No projects yet. Add one in Settings → Projects on ‬${home}‮.‬`;
+        return `‮No projects yet. Add one in Settings → Games and tools on ‬${home}‮.‬`;
     }
-    return `No projects yet. Add one in Settings → Projects on ${home}.`;
+    return `No projects yet. Add one in Settings → Games and tools on ${home}.`;
   }
   function settingsPhonePauseAllAsk(input2) {
     const count = formatNumber(input2.count);
@@ -293263,37 +296639,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لإضافة مشروع أو إزالته، أو تغيير مجلده، افتح الإعدادات ← المشاريع على ${home}.`;
+        return `لإضافة مشروع أو إزالته، أو تغيير مجلده، افتح الإعدادات ← الألعاب والأدوات على ${home}.`;
       case "cs":
-        return `Chcete-li přidat nebo odebrat projekt či změnit jeho složku, otevřete na počítači ${home} Nastavení → Projekty.`;
+        return `Chcete-li přidat nebo odebrat projekt či změnit jeho složku, otevřete na počítači ${home} Nastavení → Hry a nástroje.`;
       case "de":
-        return `Um ein Projekt hinzuzufügen oder zu entfernen oder seinen Ordner zu ändern, öffne Einstellungen → Projekte auf ${home}.`;
+        return `Um ein Projekt hinzuzufügen oder zu entfernen oder seinen Ordner zu ändern, öffne Einstellungen → Spiele und Werkzeuge auf ${home}.`;
       case "es":
-        return `Para agregar o quitar un proyecto, o cambiar su carpeta, abre Configuración → Proyectos en ${home}.`;
+        return `Para agregar o quitar un proyecto, o cambiar su carpeta, abre Configuración → Juegos y herramientas en ${home}.`;
       case "fr":
-        return `Pour ajouter ou retirer un projet, ou changer son dossier, ouvrez Réglages → Projets sur ${home}.`;
+        return `Pour ajouter ou retirer un projet, ou changer son dossier, ouvrez Réglages → Jeux et outils sur ${home}.`;
       case "ja":
-        return `プロジェクトの追加や削除、フォルダの変更をするには、${home} で「設定 → プロジェクト」を開いてください。`;
+        return `プロジェクトの追加や削除、フォルダの変更をするには、${home} で「設定 → ゲームとツール」を開いてください。`;
       case "ko":
-        return `프로젝트를 추가하거나 제거하거나 폴더를 바꾸려면 ${home}에서 설정 → 프로젝트를 여세요.`;
+        return `프로젝트를 추가하거나 제거하거나 폴더를 바꾸려면 ${home}에서 설정 → 게임과 도구를 여세요.`;
       case "pl":
-        return `Aby dodać lub usunąć projekt albo zmienić jego folder, otwórz Ustawienia → Projekty na komputerze ${home}.`;
+        return `Aby dodać lub usunąć projekt albo zmienić jego folder, otwórz Ustawienia → Gry i narzędzia na komputerze ${home}.`;
       case "pt-BR":
-        return `Para adicionar ou remover um projeto, ou mudar a pasta dele, abra Ajustes → Projetos em ${home}.`;
+        return `Para adicionar ou remover um projeto, ou mudar a pasta dele, abra Ajustes → Jogos e ferramentas em ${home}.`;
       case "ru":
-        return `Чтобы добавить или удалить проект либо сменить его папку, откройте «Настройки → Проекты» на компьютере ${home}.`;
+        return `Чтобы добавить или удалить проект либо сменить его папку, откройте «Настройки → Игры и инструменты» на компьютере ${home}.`;
       case "vi":
-        return `Để thêm, gỡ dự án hoặc đổi thư mục của dự án, hãy mở Cài đặt → Dự án trên ${home}.`;
+        return `Để thêm, gỡ dự án hoặc đổi thư mục của dự án, hãy mở Cài đặt → Trò chơi và công cụ trên ${home}.`;
       case "zh-Hans":
-        return `要添加或移除项目，或更改它的文件夹，请在 ${home} 上打开“设置” → “项目”。`;
+        return `要添加或移除项目，或更改它的文件夹，请在 ${home} 上打开“设置” → “游戏和工具”。`;
       case "zh-Hant":
-        return `若要加入或移除專案，或變更它的資料夾，請在 ${home} 上開啟「設定 → 專案」。`;
+        return `若要加入或移除專案，或變更它的資料夾，請在 ${home} 上開啟「設定 → 遊戲和工具」。`;
       case "en-XA":
-        return `[Ţö áðð öŕ ŕéɱöṽé á þŕöĵéçţ, öŕ çĥáñĝé îţš ƒöļðéŕ, öþéñ Šéţţîñĝš → Þŕöĵéçţš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö áðð öŕ ŕéɱöṽé á þŕöĵéçţ, öŕ çĥáñĝé îţš ƒöļðéŕ, öþéñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To add or remove a project, or change its folder, open Settings → Projects on ‬${home}‮.‬`;
+        return `‮To add or remove a project, or change its folder, open Settings → Games and tools on ‬${home}‮.‬`;
     }
-    return `To add or remove a project, or change its folder, open Settings → Projects on ${home}.`;
+    return `To add or remove a project, or change its folder, open Settings → Games and tools on ${home}.`;
   }
   function settingsPhoneRunbooksLead() {
     switch (currentLanguage()) {
@@ -293707,37 +297083,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const reason = input2.reason;
     switch (currentLanguage()) {
       case "ar":
-        return `${reason} اختر تكاملها مجددًا في الإعدادات ← الأتمتة على ${home}.`;
+        return `${reason} اختر تكاملها مجددًا في الإعدادات ← GM والمساعدون على ${home}.`;
       case "cs":
-        return `${reason} Integraci této automatizace znovu vyberte na počítači ${home} v Nastavení → Automatizace.`;
+        return `${reason} Integraci této automatizace znovu vyberte na počítači ${home} v Nastavení → GM a pomocníci.`;
       case "de":
-        return `${reason} Wähl ihre Integration unter Einstellungen → Automatisierung auf ${home} erneut aus.`;
+        return `${reason} Wähl ihre Integration unter Einstellungen → GM und Helfer auf ${home} erneut aus.`;
       case "es":
-        return `${reason} Vuelve a elegir su integración en Configuración → Automatización en ${home}.`;
+        return `${reason} Vuelve a elegir su integración en Configuración → GM y ayudantes en ${home}.`;
       case "fr":
-        return `${reason} Choisissez de nouveau son intégration dans Réglages → Automatisation sur ${home}.`;
+        return `${reason} Choisissez de nouveau son intégration dans Réglages → GM et assistants sur ${home}.`;
       case "ja":
-        return `${reason}連携は、${home} の「設定 → 自動化」で選び直してください。`;
+        return `${reason}連携は、${home} の「設定 → GM とヘルパー」で選び直してください。`;
       case "ko":
-        return `${reason} ${home}의 설정 → 자동화에서 연동을 다시 고르세요.`;
+        return `${reason} ${home}의 설정 → GM과 도우미에서 연동을 다시 고르세요.`;
       case "pl":
-        return `${reason} Wybierz ponownie jej integrację w sekcji Ustawienia → Automatyzacja na komputerze ${home}.`;
+        return `${reason} Wybierz ponownie jej integrację w sekcji Ustawienia → GM i pomocnicy na komputerze ${home}.`;
       case "pt-BR":
-        return `${reason} Escolha a integração dela de novo em Ajustes → Automação em ${home}.`;
+        return `${reason} Escolha a integração dela de novo em Ajustes → GM e ajudantes em ${home}.`;
       case "ru":
-        return `${reason} Снова выберите интеграцию этой автоматизации в разделе «Настройки → Автоматизация» на компьютере ${home}.`;
+        return `${reason} Снова выберите интеграцию этой автоматизации в разделе «Настройки → GM и помощники» на компьютере ${home}.`;
       case "vi":
-        return `${reason} Hãy chọn lại tích hợp của nó trong Cài đặt → Tự động hóa trên ${home}.`;
+        return `${reason} Hãy chọn lại tích hợp của nó trong Cài đặt → GM và trợ thủ trên ${home}.`;
       case "zh-Hans":
-        return `${reason} 请在 ${home} 上的“设置” → “自动化”中重新选择它的集成。`;
+        return `${reason} 请在 ${home} 上的“设置” → “GM 和助手”中重新选择它的集成。`;
       case "zh-Hant":
-        return `${reason}請在 ${home} 上的「設定 → 自動化」重新選擇它的整合。`;
+        return `${reason}請在 ${home} 上的「設定 → GM 和助手」重新選擇它的整合。`;
       case "en-XA":
-        return `[${reason} Þîçķ îţš îñţéĝŕáţîöñ áĝáîñ îñ Šéţţîñĝš → Åûţöɱáţîöñ öñ ${home}. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[${reason} Þîçķ îţš îñţéĝŕáţîöñ áĝáîñ îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${reason}‮ Pick its integration again in Settings → Automation on ‬${home}‮.‬`;
+        return `${reason}‮ Pick its integration again in Settings → GM and helpers on ‬${home}‮.‬`;
     }
-    return `${reason} Pick its integration again in Settings → Automation on ${home}.`;
+    return `${reason} Pick its integration again in Settings → GM and helpers on ${home}.`;
   }
   function settingsPhoneTodayPartial() {
     switch (currentLanguage()) {
@@ -293778,73 +297154,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الاستخدام على ${home}.`;
+        return `المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الذكاء الاصطناعي والإنفاق على ${home}.`;
       case "cs":
-        return `Nedávné úkoly a podrobnosti o jednotlivých modelech najdete na počítači ${home} v Nastavení → Využití.`;
+        return `Nedávné úkoly a podrobnosti o jednotlivých modelech najdete na počítači ${home} v Nastavení → AI a útrata.`;
       case "de":
-        return `Letzte Aufgaben und die Details zu jedem Modell stehen unter Einstellungen → Nutzung auf ${home}.`;
+        return `Letzte Aufgaben und die Details zu jedem Modell stehen unter Einstellungen → KI und Kosten auf ${home}.`;
       case "es":
-        return `Las tareas recientes y el detalle de cada modelo están en Configuración → Uso en ${home}.`;
+        return `Las tareas recientes y el detalle de cada modelo están en Configuración → IA y gastos en ${home}.`;
       case "fr":
-        return `Les tâches récentes et le détail de chaque modèle se trouvent dans Réglages → Utilisation sur ${home}.`;
+        return `Les tâches récentes et le détail de chaque modèle se trouvent dans Réglages → IA et dépenses sur ${home}.`;
       case "ja":
-        return `最近のタスクと各モデルの詳細は、${home} の「設定 → 使用量」にあります。`;
+        return `最近のタスクと各モデルの詳細は、${home} の「設定 → AI と費用」にあります。`;
       case "ko":
-        return `최근 작업과 모델별 세부 정보는 ${home}의 설정 → 사용량에 있어요.`;
+        return `최근 작업과 모델별 세부 정보는 ${home}의 설정 → AI와 비용에 있어요.`;
       case "pl":
-        return `Ostatnie zadania i szczegóły każdego modelu są w sekcji Ustawienia → Użycie na komputerze ${home}.`;
+        return `Ostatnie zadania i szczegóły każdego modelu są w sekcji Ustawienia → AI i wydatki na komputerze ${home}.`;
       case "pt-BR":
-        return `As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em ${home}.`;
+        return `As tarefas recentes e os detalhes de cada modelo estão em Ajustes → IA e gastos em ${home}.`;
       case "ru":
-        return `Недавние задачи и подробности по каждой модели — в разделе «Настройки → Использование» на компьютере ${home}.`;
+        return `Недавние задачи и подробности по каждой модели — в разделе «Настройки → ИИ и расходы» на компьютере ${home}.`;
       case "vi":
-        return `Các tác vụ gần đây và chi tiết từng mô hình nằm trong Cài đặt → Sử dụng trên ${home}.`;
+        return `Các tác vụ gần đây và chi tiết từng mô hình nằm trong Cài đặt → AI và chi tiêu trên ${home}.`;
       case "zh-Hans":
-        return `最近的任务和各模型的明细在 ${home} 上的“设置” → “用量”中。`;
+        return `最近的任务和各模型的明细在 ${home} 上的“设置” → “AI 和花费”中。`;
       case "zh-Hant":
-        return `最近的任務和各模型的詳細資料在 ${home} 上的「設定 → 用量」。`;
+        return `最近的任務和各模型的詳細資料在 ${home} 上的「設定 → AI 和花費」。`;
       case "en-XA":
-        return `[Ŕéçéñţ ţášķš áñð éáçĥ ɱöðéļ'š ðéţáîļ áŕé îñ Šéţţîñĝš → Ûšáĝé öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéçéñţ ţášķš áñð éáçĥ ɱöðéļ'š ðéţáîļ áŕé îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Recent tasks and each model's detail are in Settings → Usage on ‬${home}‮.‬`;
+        return `‮Recent tasks and each model's detail are in Settings → AI and spending on ‬${home}‮.‬`;
     }
-    return `Recent tasks and each model's detail are in Settings → Usage on ${home}.`;
+    return `Recent tasks and each model's detail are in Settings → AI and spending on ${home}.`;
   }
   function settingsPhoneUseOnThere(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على ${home}.`;
+        return `«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← الألعاب والأدوات على ${home}.`;
       case "cs":
-        return `Nastavení „Použít pro“ jeho integrace vylučuje projekt tohoto pravidla, takže nečte žádné události. Změňte „Použít pro“ na počítači ${home} v Nastavení → Integrace.`;
+        return `Nastavení „Použít pro“ jeho integrace vylučuje projekt tohoto pravidla, takže nečte žádné události. Změňte „Použít pro“ na počítači ${home} v Nastavení → Hry a nástroje.`;
       case "de":
-        return `„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Integrationen auf ${home}.`;
+        return `„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Spiele und Werkzeuge auf ${home}.`;
       case "es":
-        return `El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Integraciones en ${home}.`;
+        return `El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Juegos y herramientas en ${home}.`;
       case "fr":
-        return `Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Intégrations sur ${home}.`;
+        return `Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Jeux et outils sur ${home}.`;
       case "ja":
-        return `この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。${home} の「設定 → 連携」で使用先を変更してください。`;
+        return `この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。${home} の「設定 → ゲームとツール」で使用先を変更してください。`;
       case "ko":
-        return `이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서 이벤트를 읽지 않아요. ${home}의 설정 → 연동에서 사용 범위를 바꾸세요.`;
+        return `이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서 이벤트를 읽지 않아요. ${home}의 설정 → 게임과 도구에서 사용 범위를 바꾸세요.`;
       case "pl":
-        return `Ustawienie „Używaj w” jej integracji pomija projekt tej reguły, więc nie odczytuje ona zdarzeń. Zmień „Używaj w” w sekcji Ustawienia → Integracje na komputerze ${home}.`;
+        return `Ustawienie „Używaj w” jej integracji pomija projekt tej reguły, więc nie odczytuje ona zdarzeń. Zmień „Używaj w” w sekcji Ustawienia → Gry i narzędzia na komputerze ${home}.`;
       case "pt-BR":
-        return `O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em ${home}.`;
+        return `O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Jogos e ferramentas em ${home}.`;
       case "ru":
-        return `«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Интеграции» на компьютере ${home}.`;
+        return `«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Игры и инструменты» на компьютере ${home}.`;
       case "vi":
-        return `Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Tích hợp trên ${home}.`;
+        return `Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Trò chơi và công cụ trên ${home}.`;
       case "zh-Hans":
-        return `它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 ${home} 上的“设置” → “集成”中更改“用于”。`;
+        return `它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 ${home} 上的“设置” → “游戏和工具”中更改“用于”。`;
       case "zh-Hant":
-        return `它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 ${home} 上的「設定 → 整合」更改「用於」。`;
+        return `它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 ${home} 上的「設定 → 遊戲和工具」更改「用於」。`;
       case "en-XA":
-        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš. Çĥáñĝé Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš. Çĥáñĝé Ûšé öñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ‬${home}‮.‬`;
+        return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Games and tools on ‬${home}‮.‬`;
     }
-    return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ${home}.`;
+    return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Games and tools on ${home}.`;
   }
   function settingsPlaceMissing(input2) {
     const setting = input2.setting;
@@ -294063,37 +297439,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPlaceWordsCostLimit() {
     switch (currentLanguage()) {
       case "ar":
-        return `الإنفاق, ميزانية, مال, تكلفة, دولارات`;
+        return `الإنفاق, ميزانية, مال, تكلفة, دولارات, حد, سقف, الحد الأقصى`;
       case "cs":
-        return `výdaje, rozpočet, peníze, náklady, dolary`;
+        return `výdaje, rozpočet, peníze, náklady, dolary, limit, strop, maximum`;
       case "de":
-        return `Ausgaben, Budget, Geld, Kosten, Dollar`;
+        return `Ausgaben, Budget, Geld, Kosten, Dollar, Limit, Grenze, Kostenlimit, Obergrenze, Maximum`;
       case "es":
-        return `gasto, presupuesto, dinero, coste, dólares`;
+        return `gasto, presupuesto, dinero, coste, dólares, límite, tope, máximo`;
       case "fr":
-        return `dépenses, budget, argent, coût, dollars`;
+        return `dépenses, budget, argent, coût, dollars, limite, plafond, maximum`;
       case "ja":
-        return `支出, 予算, お金, コスト, ドル`;
+        return `支出, 予算, お金, コスト, ドル, 上限, 制限, 限度`;
       case "ko":
-        return `지출, 예산, 돈, 비용, 달러`;
+        return `지출, 예산, 돈, 비용, 달러, 한도, 제한, 상한`;
       case "pl":
-        return `wydatki, budżet, pieniądze, koszt, dolary`;
+        return `wydatki, budżet, pieniądze, koszt, dolary, limit, granica, maksimum`;
       case "pt-BR":
-        return `gastos, orçamento, dinheiro, custo, dólares`;
+        return `gastos, orçamento, dinheiro, custo, dólares, limite, teto, máximo`;
       case "ru":
-        return `расходы, бюджет, деньги, стоимость, доллары`;
+        return `расходы, бюджет, деньги, стоимость, доллары, лимит, предел, максимум`;
       case "vi":
-        return `chi tiêu, ngân sách, tiền, chi phí, đô la`;
+        return `chi tiêu, ngân sách, tiền, chi phí, đô la, giới hạn, hạn mức, tối đa`;
       case "zh-Hans":
-        return `花费, 预算, 钱, 费用, 美元`;
+        return `花费, 预算, 钱, 费用, 美元, 上限, 限制, 限额`;
       case "zh-Hant":
-        return `花費, 預算, 錢, 費用, 美元`;
+        return `花費, 預算, 錢, 費用, 美元, 上限, 限制, 限額`;
       case "en-XA":
-        return `[šþéñðîñĝ, ƀûðĝéţ, ɱöñéý, çöšţ, ðöļļáŕš ~~~~~~~~~~~~~]`;
+        return `[šþéñðîñĝ, ƀûðĝéţ, ɱöñéý, çöšţ, ðöļļáŕš, ļîɱîţ, çáþ, ɱáẋîɱûɱ ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮spending, budget, money, cost, dollars‬`;
+        return `‮spending, budget, money, cost, dollars, limit, cap, maximum‬`;
     }
-    return `spending, budget, money, cost, dollars`;
+    return `spending, budget, money, cost, dollars, limit, cap, maximum`;
   }
   function settingsPlaceWordsCrewLabels() {
     switch (currentLanguage()) {
@@ -294159,11 +297535,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當機報告, 記錄, 隱私, 分享`;
       case "en-XA":
-        return `[çŕášĥ ŕéþöŕţš, ļöĝš, þŕîṽáçý, šĥáŕîñĝ ~~~~~~~~~~~~~]`;
+        return `[ðîáĝñöšţîçš, çŕášĥ ŕéþöŕţš, ļöĝš, þŕîṽáçý, šĥáŕîñĝ ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮crash reports, logs, privacy, sharing‬`;
+        return `‮diagnostics, crash reports, logs, privacy, sharing‬`;
     }
-    return `crash reports, logs, privacy, sharing`;
+    return `diagnostics, crash reports, logs, privacy, sharing`;
   }
   function settingsPlaceWordsDictation() {
     switch (currentLanguage()) {
@@ -294264,11 +297640,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `vim, emacs, tmux, 快捷鍵, 按鍵`;
       case "en-XA":
-        return `[ṽîɱ, éɱáçš, ţɱûẋ, šĥöŕţçûţš, ķéýš ~~~~~~~~~~~]`;
+        return `[þŕéšéţ, ṽîɱ, éɱáçš, ţɱûẋ, šĥöŕţçûţš, ķéýš ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮vim, emacs, tmux, shortcuts, keys‬`;
+        return `‮preset, vim, emacs, tmux, shortcuts, keys‬`;
     }
-    return `vim, emacs, tmux, shortcuts, keys`;
+    return `preset, vim, emacs, tmux, shortcuts, keys`;
   }
   function settingsPlaceWordsNotifications() {
     switch (currentLanguage()) {
@@ -294299,11 +297675,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `通知, 提醒, 橫幅`;
       case "en-XA":
-        return `[ñöţîƒîçáţîöñš, áļéŕţš, ƀáññéŕš ~~~~~~~~~~]`;
+        return `[ñöţîƒý, ñöţîƒîçáţîöñš, áļéŕţš, ƀáññéŕš ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮notifications, alerts, banners‬`;
+        return `‮notify, notifications, alerts, banners‬`;
     }
-    return `notifications, alerts, banners`;
+    return `notify, notifications, alerts, banners`;
   }
   function settingsPlaceWordsPaidJobLimit() {
     switch (currentLanguage()) {
@@ -294544,11 +297920,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `開機, 啟動, 開啟, 自動啟動`;
       case "en-XA":
-        return `[šţáŕţûþ, ļáûñçĥ, öþéñ, ƀööţ ~~~~~~~~~]`;
+        return `[ļöĝîñ, šţáŕţûþ, ļáûñçĥ, öþéñ, ƀööţ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮startup, launch, open, boot‬`;
+        return `‮login, startup, launch, open, boot‬`;
     }
-    return `startup, launch, open, boot`;
+    return `login, startup, launch, open, boot`;
   }
   function settingsPlaceWordsStopCommand() {
     switch (currentLanguage()) {
@@ -296174,72 +299550,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyDiagnostics() {
     switch (currentLanguage()) {
       case "ar":
-        return `التشخيص`;
+        return `إرسال تقارير مجهولة عن التطبيق`;
       case "cs":
-        return `Diagnostika`;
+        return `Posílat anonymní hlášení o aplikaci`;
       case "de":
-        return `Diagnose`;
+        return `Anonyme App-Berichte senden`;
       case "es":
-        return `Diagnósticos`;
+        return `Enviar informes anónimos de la app`;
       case "fr":
-        return `Diagnostics`;
+        return `Envoyer des rapports anonymes sur l’app`;
       case "ja":
-        return `診断`;
+        return `匿名のアプリレポートを送る`;
       case "ko":
-        return `진단`;
+        return `익명 앱 보고서 보내기`;
       case "pl":
-        return `Diagnostyka`;
+        return `Wysyłaj anonimowe raporty o aplikacji`;
       case "pt-BR":
-        return `Diagnóstico`;
+        return `Enviar relatórios anônimos do app`;
       case "ru":
-        return `Диагностика`;
+        return `Отправлять анонимные отчёты о приложении`;
       case "vi":
-        return `Chẩn đoán`;
+        return `Gửi báo cáo ẩn danh về ứng dụng`;
       case "zh-Hans":
-        return `诊断`;
+        return `发送匿名应用报告`;
       case "zh-Hant":
-        return `診斷`;
+        return `傳送匿名應用程式報告`;
       case "en-XA":
-        return `[Ðîáĝñöšţîçš ~~~~]`;
+        return `[Šéñð áñöñýɱöûš áþþ ŕéþöŕţš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Diagnostics‬`;
+        return `‮Send anonymous app reports‬`;
     }
-    return `Diagnostics`;
+    return `Send anonymous app reports`;
   }
   function settingsPolicyDiagnosticsOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `متوقف. لا يرسل HeyGM أي تشخيص من هذا الحاسوب أو من الهواتف المقترنة به.`;
+        return `متوقفة. لا يرسل HeyGM أي تقارير من هذا الحاسوب ولا من الهواتف المقترنة به.`;
       case "cs":
-        return `Vypnuto. Aplikace HeyGM neodesílá žádná diagnostická data z tohoto počítače ani z telefonů s ním spárovaných.`;
+        return `Vypnuto. HeyGM z tohoto počítače ani ze spárovaných telefonů neposílá žádná hlášení.`;
       case "de":
-        return `Aus. HeyGM sendet keine Diagnose von diesem Computer oder den damit gekoppelten Telefonen.`;
+        return `Aus. HeyGM sendet keine App-Berichte von diesem Computer oder den damit gekoppelten Telefonen.`;
       case "es":
-        return `Desactivados. HeyGM no envía diagnósticos desde esta computadora ni desde los teléfonos vinculados a ella.`;
+        return `Desactivado. HeyGM no envía informes desde esta computadora ni desde los teléfonos vinculados.`;
       case "fr":
-        return `Désactivés. HeyGM n’envoie aucun diagnostic depuis cet ordinateur ni depuis les téléphones associés.`;
+        return `Désactivé. HeyGM n’envoie aucun rapport depuis cet ordinateur ni depuis les téléphones associés.`;
       case "ja":
-        return `オフ。HeyGM はこのコンピューターからも、ペアリングした電話からも診断を送りません。`;
+        return `オフ。HeyGM はこのコンピューターからも、ペアリングした電話からもレポートを送りません。`;
       case "ko":
-        return `꺼짐. HeyGM는 이 컴퓨터와 연결된 휴대폰에서 진단을 보내지 않아요.`;
+        return `꺼짐. HeyGM은 이 컴퓨터나 연결된 휴대전화에서 보고를 보내지 않아요.`;
       case "pl":
-        return `Wyłączone. HeyGM nie wysyła żadnych danych diagnostycznych z tego komputera ani ze sparowanych z nim telefonów.`;
+        return `Wyłączone. HeyGM nie wysyła raportów z tego komputera ani ze sparowanych telefonów.`;
       case "pt-BR":
-        return `Desativado. O HeyGM não envia diagnóstico deste computador nem dos telefones pareados a ele.`;
+        return `Desativado. O HeyGM não envia relatórios deste computador nem dos celulares pareados.`;
       case "ru":
-        return `Отключена. HeyGM не отправляет диагностику с этого компьютера и связанных с ним телефонов.`;
+        return `Выключено. HeyGM не отправляет отчёты с этого компьютера и сопряжённых телефонов.`;
       case "vi":
-        return `Tắt. HeyGM không gửi chẩn đoán từ máy tính này hay các điện thoại đã ghép nối với nó.`;
+        return `Tắt. HeyGM không gửi báo cáo nào từ máy tính này hay các điện thoại đã ghép nối.`;
       case "zh-Hans":
-        return `已关闭。HeyGM 不会从这台电脑或与它配对的手机发送诊断。`;
+        return `已关闭。HeyGM 不会从这台电脑或已配对的手机发送任何报告。`;
       case "zh-Hant":
-        return `已關閉。HeyGM 不會從這台電腦或與它配對的手機傳送診斷。`;
+        return `已關閉。HeyGM 不會從這台電腦或已配對的手機傳送任何報告。`;
       case "en-XA":
-        return `[Öƒƒ. ĤéýĜṀ šéñðš ñö Ðîáĝñöšţîçš ƒŕöɱ ţĥîš çöɱþûţéŕ öŕ ţĥé þĥöñéš þáîŕéð ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öƒƒ. ĤéýĜṀ šéñðš ñö áþþ ŕéþöŕţš ƒŕöɱ ţĥîš çöɱþûţéŕ öŕ ţĥé þĥöñéš þáîŕéð ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Off. HeyGM sends no Diagnostics from this computer or the phones paired with it.‬`;
+        return `‮Off. HeyGM sends no app reports from this computer or the phones paired with it.‬`;
     }
-    return `Off. HeyGM sends no Diagnostics from this computer or the phones paired with it.`;
+    return `Off. HeyGM sends no app reports from this computer or the phones paired with it.`;
   }
   function settingsPolicyFrom(input2) {
     const sources2 = input2.sources;
@@ -296457,37 +299833,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyHooksRun() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعمل قبل كل استدعاء من المساعدين أو بعده، قبل خطافاتك الخاصة. تسرد الإعدادات، عام كل واحد منها. على Claude، يعمل الخطاف الذي تحمله أيضًا إعدادات Claude Code المُدارة وفق قواعد Claude Code بدلًا من ذلك.`;
+        return `تعمل قبل كل استدعاء من المساعدين أو بعده، قبل خطافاتك الخاصة. تسرد الإعدادات، GM والمساعدون كل واحد منها. على Claude، يعمل الخطاف الذي تحمله أيضًا إعدادات Claude Code المُدارة وفق قواعد Claude Code بدلًا من ذلك.`;
       case "cs":
-        return `Spouštějí se před každým voláním pomocníka nebo po něm, ještě před vašimi vlastními hooky. Každý z nich najdete v Nastavení v části Obecné. U Claude se hook, který obsahují i spravovaná nastavení samotného Claude Code, místo toho spouští podle pravidel Claude Code.`;
+        return `Spouštějí se před každým voláním pomocníka nebo po něm, ještě před vašimi vlastními hooky. Každý z nich najdete v Nastavení v části GM a pomocníci. U Claude se hook, který obsahují i spravovaná nastavení samotného Claude Code, místo toho spouští podle pravidel Claude Code.`;
       case "de":
-        return `Sie laufen vor oder nach jedem Aufruf eines Helfers, vor deinen eigenen Hooks. Einstellungen, Allgemein listet jeden auf. Auf Claude läuft ein Hook, den auch die verwalteten Einstellungen von Claude Code enthalten, stattdessen nach den Regeln von Claude Code.`;
+        return `Sie laufen vor oder nach jedem Aufruf eines Helfers, vor deinen eigenen Hooks. Einstellungen, GM und Helfer listet jeden auf. Auf Claude läuft ein Hook, den auch die verwalteten Einstellungen von Claude Code enthalten, stattdessen nach den Regeln von Claude Code.`;
       case "es":
-        return `Se ejecutan antes o después de cada llamada de un ayudante, antes que tus propios hooks. Ajustes, General enumera cada uno. En Claude, uno que también tienen los ajustes administrados de Claude Code se ejecuta en cambio según las reglas de Claude Code.`;
+        return `Se ejecutan antes o después de cada llamada de un ayudante, antes que tus propios hooks. Ajustes, GM y ayudantes enumera cada uno. En Claude, uno que también tienen los ajustes administrados de Claude Code se ejecuta en cambio según las reglas de Claude Code.`;
       case "fr":
-        return `Ils s’exécutent avant ou après chaque appel d’un assistant, avant vos propres hooks. Réglages, Général les liste un par un. Sur Claude, un hook que les réglages gérés de Claude Code contiennent aussi s’exécute plutôt selon les règles de Claude Code.`;
+        return `Ils s’exécutent avant ou après chaque appel d’un assistant, avant vos propres hooks. Réglages, GM et assistants les liste un par un. Sur Claude, un hook que les réglages gérés de Claude Code contiennent aussi s’exécute plutôt selon les règles de Claude Code.`;
       case "ja":
-        return `ヘルパーの呼び出しの前後に、自分のフックより先に実行されます。設定の「一般」にそれぞれが表示されます。 Claude では、Claude Code 自身の管理設定にも含まれるフックは、代わりに Claude Code のルールで実行されます。`;
+        return `ヘルパーの呼び出しの前後に、自分のフックより先に実行されます。設定の「GM とヘルパー」にそれぞれが表示されます。 Claude では、Claude Code 自身の管理設定にも含まれるフックは、代わりに Claude Code のルールで実行されます。`;
       case "ko":
-        return `도우미의 각 호출 전이나 후에, 내 훅보다 먼저 실행돼요. 설정의 일반에서 하나씩 볼 수 있어요. Claude에서는 Claude Code 자체의 관리 설정에도 있는 훅이 대신 Claude Code의 규칙대로 실행돼요.`;
+        return `도우미의 각 호출 전이나 후에, 내 훅보다 먼저 실행돼요. 설정의 GM과 도우미에서 하나씩 볼 수 있어요. Claude에서는 Claude Code 자체의 관리 설정에도 있는 훅이 대신 Claude Code의 규칙대로 실행돼요.`;
       case "pl":
-        return `Uruchamiają się przed każdym wywołaniem pomocnika lub po nim, przed twoimi własnymi hookami. Każdy z nich jest wymieniony w sekcji Ustawienia → Ogólne. W przypadku Claude hook, który znajduje się też w ustawieniach zarządzanych Claude Code, działa według reguł Claude Code.`;
+        return `Uruchamiają się przed każdym wywołaniem pomocnika lub po nim, przed twoimi własnymi hookami. Każdy z nich jest wymieniony w sekcji Ustawienia → GM i pomocnicy. W przypadku Claude hook, który znajduje się też w ustawieniach zarządzanych Claude Code, działa według reguł Claude Code.`;
       case "pt-BR":
-        return `Eles são executados antes ou depois de cada chamada de um ajudante, antes dos seus próprios hooks. Ajustes, Geral lista cada um. No Claude, um que as configurações gerenciadas do próprio Claude Code também têm é executado pelas regras do Claude Code.`;
+        return `Eles são executados antes ou depois de cada chamada de um ajudante, antes dos seus próprios hooks. Ajustes, GM e ajudantes lista cada um. No Claude, um que as configurações gerenciadas do próprio Claude Code também têm é executado pelas regras do Claude Code.`;
       case "ru":
-        return `Они запускаются до или после каждого вызова помощника, раньше ваших собственных хуков. Каждый указан в разделе «Настройки», «Общие». На Claude хук, который есть и в управляемых настройках самого Claude Code, запускается по правилам Claude Code.`;
+        return `Они запускаются до или после каждого вызова помощника, раньше ваших собственных хуков. Каждый указан в разделе «Настройки», «GM и помощники». На Claude хук, который есть и в управляемых настройках самого Claude Code, запускается по правилам Claude Code.`;
       case "vi":
-        return `Chúng chạy trước hoặc sau mỗi lệnh gọi của trợ thủ, trước hook của riêng bạn. Cài đặt, Chung liệt kê từng hook. Trên Claude, hook mà cài đặt được quản lý của chính Claude Code cũng có sẽ chạy theo quy tắc của Claude Code thay vào đó.`;
+        return `Chúng chạy trước hoặc sau mỗi lệnh gọi của trợ thủ, trước hook của riêng bạn. Cài đặt, GM và trợ thủ liệt kê từng hook. Trên Claude, hook mà cài đặt được quản lý của chính Claude Code cũng có sẽ chạy theo quy tắc của Claude Code thay vào đó.`;
       case "zh-Hans":
-        return `它们在每次助手调用之前或之后运行，先于你自己的钩子。设置的“通用”中逐个列出。在 Claude 上，Claude Code 自己的托管设置中也有的钩子改为按 Claude Code 的规则运行。`;
+        return `它们在每次助手调用之前或之后运行，先于你自己的钩子。设置的“GM 和助手”中逐个列出。在 Claude 上，Claude Code 自己的托管设置中也有的钩子改为按 Claude Code 的规则运行。`;
       case "zh-Hant":
-        return `它們在每次助手呼叫之前或之後執行，先於你自己的 Hook。設定的「一般」中逐一列出。在 Claude 上，Claude Code 自己的受管設定中也有的 Hook 改為依 Claude Code 的規則執行。`;
+        return `它們在每次助手呼叫之前或之後執行，先於你自己的 Hook。設定的「GM 和助手」中逐一列出。在 Claude 上，Claude Code 自己的受管設定中也有的 Hook 改為依 Claude Code 的規則執行。`;
       case "en-XA":
-        return `[Ţĥéý ŕûñ ƀéƒöŕé öŕ áƒţéŕ éáçĥ šţéþ á ĥéļþéŕ ţáķéš, áĥéáð öƒ ýöûŕ öŵñ ĥööķš. Šéţţîñĝš, Ĝéñéŕáļ ļîšţš éáçĥ öñé. Öñ Çļáûðé, öñé ţĥáţ Çļáûðé Çöðé'š öŵñ ɱáñáĝéð šéţţîñĝš áļšö ĥöļð ŕûñš ûñðéŕ Çļáûðé Çöðé'š ŕûļéš îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéý ŕûñ ƀéƒöŕé öŕ áƒţéŕ éáçĥ šţéþ á ĥéļþéŕ ţáķéš, áĥéáð öƒ ýöûŕ öŵñ ĥööķš. Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš ļîšţš éáçĥ öñé. Öñ Çļáûðé, öñé ţĥáţ Çļáûðé Çöðé'š öŵñ ɱáñáĝéð šéţţîñĝš áļšö ĥöļð ŕûñš ûñðéŕ Çļáûðé Çöðé'š ŕûļéš îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮They run before or after each step a helper takes, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.‬`;
+        return `‮They run before or after each step a helper takes, ahead of your own hooks. Settings → GM and helpers lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.‬`;
     }
-    return `They run before or after each step a helper takes, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.`;
+    return `They run before or after each step a helper takes, ahead of your own hooks. Settings → GM and helpers lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.`;
   }
   function settingsPolicyInstallSources() {
     switch (currentLanguage()) {
@@ -297374,37 +300750,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyPersonal() {
     switch (currentLanguage()) {
       case "ar":
-        return `التعليمات والمهارات العامة`;
+        return `استخدام قواعدي لكل مساعد`;
       case "cs":
-        return `Globální pokyny a dovednosti`;
+        return `Moje vlastní pravidla pro každého pomocníka`;
       case "de":
-        return `Globale Anweisungen und Skills`;
+        return `Meine eigenen Regeln für jeden Helfer`;
       case "es":
-        return `Instrucciones y habilidades globales`;
+        return `Usar mis propias reglas para cada ayudante`;
       case "fr":
-        return `Instructions et compétences globales`;
+        return `Mes propres règles pour chaque assistant`;
       case "ja":
-        return `全体の指示とスキル`;
+        return `すべてのヘルパーに自分のルールを使う`;
       case "ko":
-        return `전역 지침과 스킬`;
+        return `모든 도우미에게 내 규칙 쓰기`;
       case "pl":
-        return `Globalne instrukcje i umiejętności`;
+        return `Moje własne zasady dla każdego pomocnika`;
       case "pt-BR":
-        return `Instruções e habilidades globais`;
+        return `Usar minhas próprias regras em cada ajudante`;
       case "ru":
-        return `Глобальные инструкции и навыки`;
+        return `Мои правила для каждого помощника`;
       case "vi":
-        return `Chỉ dẫn và kỹ năng chung`;
+        return `Dùng quy tắc của tôi cho mọi trợ thủ`;
       case "zh-Hans":
-        return `全局说明和技能`;
+        return `让每个助手都用我自己的规则`;
       case "zh-Hant":
-        return `全域指示和技能`;
+        return `讓每個助手都用我自己的規則`;
       case "en-XA":
-        return `[Ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš ~~~~~~~~~~]`;
+        return `[Ûšé ɱý öŵñ ŕûļéš ƒöŕ éṽéŕý ĥéļþéŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Global instructions and skills‬`;
+        return `‮Use my own rules for every helper‬`;
     }
-    return `Global instructions and skills`;
+    return `Use my own rules for every helper`;
   }
   function settingsPolicyPersonalOff() {
     switch (currentLanguage()) {
@@ -298964,37 +302340,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyUsageConnection() {
     switch (currentLanguage()) {
       case "ar":
-        return `تقارير الاستخدام`;
+        return `إرسال الاستخدام إلى أداة أخرى`;
       case "cs":
-        return `Hlášení využití`;
+        return `Posílat využití do jiného nástroje`;
       case "de":
-        return `Nutzungsberichte`;
+        return `Verbrauch an ein anderes Tool senden`;
       case "es":
-        return `Informes de uso`;
+        return `Enviar el uso a otra herramienta`;
       case "fr":
-        return `Rapports d’utilisation`;
+        return `Envoyer l’utilisation à un autre outil`;
       case "ja":
-        return `使用量の報告`;
+        return `使用量を別のツールに送る`;
       case "ko":
-        return `사용량 보고`;
+        return `사용량을 다른 도구로 보내기`;
       case "pl":
-        return `Raportowanie użycia`;
+        return `Wysyłaj zużycie do innego narzędzia`;
       case "pt-BR":
-        return `Relatórios de uso`;
+        return `Enviar o uso para outra ferramenta`;
       case "ru":
-        return `Отчёты об использовании`;
+        return `Отправлять расход в другой инструмент`;
       case "vi":
-        return `Báo cáo sử dụng`;
+        return `Gửi mức dùng sang công cụ khác`;
       case "zh-Hans":
-        return `用量报告`;
+        return `把用量发送到其他工具`;
       case "zh-Hant":
-        return `用量回報`;
+        return `把用量傳送到其他工具`;
       case "en-XA":
-        return `[Ûšáĝé ŕéþöŕţîñĝ ~~~~~]`;
+        return `[Šéñð ûšáĝé ţö áñöţĥéŕ ţööļ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Usage reporting‬`;
+        return `‮Send usage to another tool‬`;
     }
-    return `Usage reporting`;
+    return `Send usage to another tool`;
   }
   function settingsPolicyUsageConnectionOff() {
     switch (currentLanguage()) {
@@ -299209,37 +302585,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsAccountsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `الحسابات التي يمكن أن يعمل عليها عمل هذا المشروع. غيّر «الاستخدام في» لحساب من الإعدادات ← الذكاء.`;
+        return `الحسابات التي يمكن أن يعمل عليها عمل هذا المشروع. غيّر «الاستخدام في» لحساب من الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Účty, na kterých smí práce tohoto projektu běžet. „Použít pro“ u účtu změníte v Nastavení → Inteligence.`;
+        return `Účty, na kterých smí práce tohoto projektu běžet. „Použít pro“ u účtu změníte v Nastavení → AI a útrata.`;
       case "de":
-        return `Die Konten, mit denen die Arbeit dieses Projekts laufen darf. „Verwenden für“ eines Kontos änderst du unter Einstellungen → Intelligenz.`;
+        return `Die Konten, mit denen die Arbeit dieses Projekts laufen darf. „Verwenden für“ eines Kontos änderst du unter Einstellungen → KI und Kosten.`;
       case "es":
-        return `Las cuentas en las que puede ejecutarse el trabajo de este proyecto. Cambia el «Usar en» de una cuenta en Configuración → Inteligencia.`;
+        return `Las cuentas en las que puede ejecutarse el trabajo de este proyecto. Cambia el «Usar en» de una cuenta en Configuración → IA y gastos.`;
       case "fr":
-        return `Les comptes sur lesquels le travail de ce projet peut tourner. Modifiez le réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.`;
+        return `Les comptes sur lesquels le travail de ce projet peut tourner. Modifiez le réglage « Utiliser pour » d’un compte dans Réglages → IA et dépenses.`;
       case "ja":
-        return `このプロジェクトの作業に使えるアカウントです。アカウントの使用先は 設定 → インテリジェンス で変更します。`;
+        return `このプロジェクトの作業に使えるアカウントです。アカウントの使用先は 設定 → AI と費用 で変更します。`;
       case "ko":
-        return `이 프로젝트의 작업이 실행될 수 있는 계정입니다. 계정의 사용 범위는 설정 → 지능에서 바꿉니다.`;
+        return `이 프로젝트의 작업이 실행될 수 있는 계정입니다. 계정의 사용 범위는 설정 → AI와 비용에서 바꿉니다.`;
       case "pl":
-        return `Konta, na których może działać praca w tym projekcie. Ustawienie „Używaj w” danego konta zmienisz w sekcji Ustawienia → Inteligencja.`;
+        return `Konta, na których może działać praca w tym projekcie. Ustawienie „Używaj w” danego konta zmienisz w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `As contas em que o trabalho deste projeto pode rodar. Mude o “Usar em” de uma conta em Ajustes → Inteligência.`;
+        return `As contas em que o trabalho deste projeto pode rodar. Mude o “Usar em” de uma conta em Ajustes → IA e gastos.`;
       case "ru":
-        return `Аккаунты, на которых может выполняться работа этого проекта. Изменить «Использовать в» для аккаунта можно в разделе «Настройки → Интеллект».`;
+        return `Аккаунты, на которых может выполняться работа этого проекта. Изменить «Использовать в» для аккаунта можно в разделе «Настройки → ИИ и расходы».`;
       case "vi":
-        return `Các tài khoản có thể dùng để chạy công việc của dự án này. Đổi mục Dùng cho của từng tài khoản trong Cài đặt → Trí tuệ.`;
+        return `Các tài khoản có thể dùng để chạy công việc của dự án này. Đổi mục Dùng cho của từng tài khoản trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `此项目的工作可以使用的账户。在 设置 → 智能 中更改账户的“用于”。`;
+        return `此项目的工作可以使用的账户。在 设置 → AI 和花费 中更改账户的“用于”。`;
       case "zh-Hant":
-        return `這個專案的工作可以使用的帳號。在 設定 → 智慧等級 中變更帳號的「用於」。`;
+        return `這個專案的工作可以使用的帳號。在 設定 → AI 和花費 中變更帳號的「用於」。`;
       case "en-XA":
-        return `[Ţĥé áççöûñţš ţĥîš þŕöĵéçţ'š ŵöŕķ ɱáý ŕûñ öñ. Çĥáñĝé áñ áççöûñţ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áççöûñţš ţĥîš þŕöĵéçţ'š ŵöŕķ ɱáý ŕûñ öñ. Çĥáñĝé áñ áççöûñţ'š Ûšé öñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The accounts this project's work may run on. Change an account's Use on in Settings → Intelligence.‬`;
+        return `‮The accounts this project's work may run on. Change an account's Use on in Settings → AI and spending.‬`;
     }
-    return `The accounts this project's work may run on. Change an account's Use on in Settings → Intelligence.`;
+    return `The accounts this project's work may run on. Change an account's Use on in Settings → AI and spending.`;
   }
   function settingsProjectsAccountsLine(input2) {
     const accounts = input2.accounts;
@@ -304127,37 +307503,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsIntegrationsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.`;
+        return `الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← الألعاب والأدوات.`;
       case "cs":
-        return `Připojení omezená volbou „Použít pro“, ke kterým má práce tohoto projektu přístup. „Použít pro“ u připojení změníte v Nastavení → Integrace.`;
+        return `Připojení omezená volbou „Použít pro“, ke kterým má práce tohoto projektu přístup. „Použít pro“ u připojení změníte v Nastavení → Hry a nástroje.`;
       case "de":
-        return `Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.`;
+        return `Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Spiele und Werkzeuge.`;
       case "es":
-        return `Las conexiones limitadas por «Usar en» a las que puede llegar el trabajo de este proyecto. Cambia el «Usar en» de una conexión en Configuración → Integraciones.`;
+        return `Las conexiones limitadas por «Usar en» a las que puede llegar el trabajo de este proyecto. Cambia el «Usar en» de una conexión en Configuración → Juegos y herramientas.`;
       case "fr":
-        return `Les connexions limitées par « Utiliser pour » que le travail de ce projet peut atteindre. Modifiez le réglage « Utiliser pour » d’une connexion dans Réglages → Intégrations.`;
+        return `Les connexions limitées par « Utiliser pour » que le travail de ce projet peut atteindre. Modifiez le réglage « Utiliser pour » d’une connexion dans Réglages → Jeux et outils.`;
       case "ja":
-        return `使用先で制限された接続のうち、このプロジェクトの作業が使えるものです。接続の使用先は 設定 → 連携 で変更します。`;
+        return `使用先で制限された接続のうち、このプロジェクトの作業が使えるものです。接続の使用先は 設定 → ゲームとツール で変更します。`;
       case "ko":
-        return `사용 범위로 제한된 연결 중 이 프로젝트의 작업이 쓸 수 있는 연결입니다. 연결의 사용 범위는 설정 → 연동에서 바꿉니다.`;
+        return `사용 범위로 제한된 연결 중 이 프로젝트의 작업이 쓸 수 있는 연결입니다. 연결의 사용 범위는 설정 → 게임과 도구에서 바꿉니다.`;
       case "pl":
-        return `Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Integracje.`;
+        return `Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Gry i narzędzia.`;
       case "pt-BR":
-        return `As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Integrações.`;
+        return `As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Jogos e ferramentas.`;
       case "ru":
-        return `Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».`;
+        return `Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Игры и инструменты».`;
       case "vi":
-        return `Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.`;
+        return `Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Trò chơi và công cụ.`;
       case "zh-Hans":
-        return `受“用于”限制、此项目的工作可以使用的连接。在 设置 → 集成 中更改连接的“用于”。`;
+        return `受“用于”限制、此项目的工作可以使用的连接。在 设置 → 游戏和工具 中更改连接的“用于”。`;
       case "zh-Hant":
-        return `受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 整合 中變更連線的「用於」。`;
+        return `受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 遊戲和工具 中變更連線的「用於」。`;
       case "en-XA":
-        return `[Ţĥé çöññéçţîöñš ļîɱîţéð ƀý Ûšé öñ ţĥáţ ţĥîš þŕöĵéçţ'š ŵöŕķ ɱáý ŕéáçĥ. Çĥáñĝé á çöññéçţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöññéçţîöñš ļîɱîţéð ƀý Ûšé öñ ţĥáţ ţĥîš þŕöĵéçţ'š ŵöŕķ ɱáý ŕéáçĥ. Çĥáñĝé á çöññéçţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Ĝáɱéš áñð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.‬`;
+        return `‮The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Games and tools.‬`;
     }
-    return `The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.`;
+    return `The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Games and tools.`;
   }
   function settingsProjectsIntegrationsNone() {
     switch (currentLanguage()) {
@@ -306130,37 +309506,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsTagsAutoOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `وسم المهام تلقائيًا متوقف في الإعدادات ← الذكاء، لذا لا تحصل المهام الجديدة على وسوم من تلقاء نفسها.`;
+        return `وسم المهام تلقائيًا متوقف في الإعدادات ← الذكاء الاصطناعي والإنفاق، لذا لا تحصل المهام الجديدة على وسوم من تلقاء نفسها.`;
       case "cs":
-        return `Volba „Automaticky označovat úkoly štítky“ je v Nastavení → Inteligence vypnutá, takže nové úkoly samy žádné štítky nedostanou.`;
+        return `Volba „Automaticky označovat úkoly štítky“ je v Nastavení → AI a útrata vypnutá, takže nové úkoly samy žádné štítky nedostanou.`;
       case "de":
-        return `Aufgaben automatisch taggen ist in Einstellungen → Intelligenz aus, daher bekommen neue Aufgaben keine Tags von selbst.`;
+        return `Aufgaben automatisch taggen ist in Einstellungen → KI und Kosten aus, daher bekommen neue Aufgaben keine Tags von selbst.`;
       case "es":
-        return `Etiquetar tareas automáticamente está desactivado en Ajustes → Inteligencia, así que las tareas nuevas no reciben etiquetas por sí solas.`;
+        return `Etiquetar tareas automáticamente está desactivado en Ajustes → IA y gastos, así que las tareas nuevas no reciben etiquetas por sí solas.`;
       case "fr":
-        return `Étiqueter les tâches automatiquement est désactivé dans Réglages → Intelligence, donc les nouvelles tâches ne reçoivent pas d'étiquettes d'elles-mêmes.`;
+        return `Étiqueter les tâches automatiquement est désactivé dans Réglages → IA et dépenses, donc les nouvelles tâches ne reçoivent pas d'étiquettes d'elles-mêmes.`;
       case "ja":
-        return `タスクに自動でタグを付けるは 設定 → インテリジェンス でオフのため、新しいタスクに自動でタグは付きません。`;
+        return `タスクに自動でタグを付けるは 設定 → AI と費用 でオフのため、新しいタスクに自動でタグは付きません。`;
       case "ko":
-        return `작업에 자동으로 태그 달기가 설정 → 인텔리전스에서 꺼져 있어 새 작업에 태그가 저절로 달리지 않습니다.`;
+        return `작업에 자동으로 태그 달기가 설정 → AI와 비용에서 꺼져 있어 새 작업에 태그가 저절로 달리지 않습니다.`;
       case "pl":
-        return `Opcja „Automatyczne nadawanie etykiet zadaniom” jest wyłączona w sekcji Ustawienia → Inteligencja, więc nowe zadania nie dostają etykiet samoczynnie.`;
+        return `Opcja „Automatyczne nadawanie etykiet zadaniom” jest wyłączona w sekcji Ustawienia → AI i wydatki, więc nowe zadania nie dostają etykiet samoczynnie.`;
       case "pt-BR":
-        return `Etiquetar tarefas automaticamente está desativado em Ajustes → Inteligência, então novas tarefas não recebem etiquetas sozinhas.`;
+        return `Etiquetar tarefas automaticamente está desativado em Ajustes → IA e gastos, então novas tarefas não recebem etiquetas sozinhas.`;
       case "ru":
-        return `«Автоматически помечать задачи метками» выключено в разделе «Настройки → Интеллект», поэтому новые задачи сами меток не получают.`;
+        return `«Автоматически помечать задачи метками» выключено в разделе «Настройки → ИИ и расходы», поэтому новые задачи сами меток не получают.`;
       case "vi":
-        return `Tự động gắn nhãn tác vụ đang tắt trong Cài đặt → Trí tuệ, nên tác vụ mới sẽ không tự có nhãn.`;
+        return `Tự động gắn nhãn tác vụ đang tắt trong Cài đặt → AI và chi tiêu, nên tác vụ mới sẽ không tự có nhãn.`;
       case "zh-Hans":
-        return `自动为任务添加标签已在 设置 → 智能 中关闭，因此新任务不会自动获得标签。`;
+        return `自动为任务添加标签已在 设置 → AI 和花费 中关闭，因此新任务不会自动获得标签。`;
       case "zh-Hant":
-        return `自動為任務加上標籤已在 設定 → 智慧 中關閉，因此新任務不會自動獲得標籤。`;
+        return `自動為任務加上標籤已在 設定 → AI 和花費 中關閉，因此新任務不會自動獲得標籤。`;
       case "en-XA":
-        return `[Ţáĝ ţášķš áûţöɱáţîçáļļý îš öƒƒ îñ Šéţţîñĝš → Îñţéļļîĝéñçé, šö ñéŵ ţášķš ĝéţ ñö ţáĝš öñ ţĥéîŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáĝ ţášķš áûţöɱáţîçáļļý îš öƒƒ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ, šö ñéŵ ţášķš ĝéţ ñö ţáĝš öñ ţĥéîŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Tag tasks automatically is off in Settings → Intelligence, so new tasks get no tags on their own.‬`;
+        return `‮Tag tasks automatically is off in Settings → AI and spending, so new tasks get no tags on their own.‬`;
     }
-    return `Tag tasks automatically is off in Settings → Intelligence, so new tasks get no tags on their own.`;
+    return `Tag tasks automatically is off in Settings → AI and spending, so new tasks get no tags on their own.`;
   }
   function settingsProjectsTagsAutoOn(input2) {
     const answerer = input2.answerer;
@@ -309750,37 +313126,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookCleanUiDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.`;
+        return `ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.`;
       case "cs":
-        return `Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.`;
+        return `Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.`;
       case "de":
-        return `Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.`;
+        return `Was eine Ansicht aufgeräumt hält, für Helfer, deren Arbeit ändert, was man sieht.`;
       case "es":
-        return `Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.`;
+        return `Lo que mantiene limpia una pantalla, para los ayudantes cuyo trabajo cambia lo que ve una persona.`;
       case "fr":
-        return `Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.`;
+        return `Ce qui garde un écran épuré, pour les assistants dont le travail change ce que l’on voit.`;
       case "ja":
-        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。`;
+        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。`;
       case "ko":
-        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미와 검토자를 위한 것이에요. 화면이 없는 프로젝트에는 아무것도 제공하지 않아요.`;
+        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미를 위한 것이에요.`;
       case "pl":
-        return `Co utrzymuje przejrzystość ekranu, dla pomocników i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.`;
+        return `Co utrzymuje przejrzystość ekranu, dla pomocników, których praca zmienia to, co widzi człowiek.`;
       case "pt-BR":
-        return `O que mantém uma tela limpa, para ajudantes e revisores cujo trabalho muda o que as pessoas veem. Projetos sem telas não recebem nada.`;
+        return `O que mantém uma tela limpa, para ajudantes cujo trabalho muda o que as pessoas veem.`;
       case "ru":
-        return `Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.`;
+        return `Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.`;
       case "vi":
-        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.`;
+        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ có công việc thay đổi những gì người dùng nhìn thấy.`;
       case "zh-Hans":
-        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手和审查者使用。没有界面的项目不会收到任何内容。`;
+        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手使用。`;
       case "zh-Hant":
-        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。`;
+        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。`;
       case "en-XA":
-        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš áñð ŕéṽîéŵéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. Þŕöĵéçţš ŵîţĥöûţ šçŕééñš áŕé šéŕṽéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.‬`;
+        return `‮What keeps a screen clean, for helpers whose work changes what a person sees.‬`;
     }
-    return `What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.`;
+    return `What keeps a screen clean, for helpers whose work changes what a person sees.`;
   }
   function settingsRunbookCleanUiName() {
     switch (currentLanguage()) {
@@ -315676,37 +319052,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsKeptDecisionModels() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ HeyGM بهذا المفتاح لنموذج قرارات شغّلته ويرسله دون أن يسألك: تشغيل النموذج بمفتاحه كان موافقتك. استبدله أو أزله في الإعدادات ← الذكاء.`;
+        return `يحتفظ HeyGM بهذا المفتاح لنموذج قرارات شغّلته ويرسله دون أن يسألك: تشغيل النموذج بمفتاحه كان موافقتك. استبدله أو أزله في الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `HeyGM tento klíč uchovává pro zapnutý model pro rozhodování a odesílá ho bez ptaní: zapnutí modelu s tímto klíčem bylo vaším souhlasem. Nahradit nebo odebrat ho můžete v Nastavení → Inteligence.`;
+        return `HeyGM tento klíč uchovává pro zapnutý model pro rozhodování a odesílá ho bez ptaní: zapnutí modelu s tímto klíčem bylo vaším souhlasem. Nahradit nebo odebrat ho můžete v Nastavení → AI a útrata.`;
       case "de":
-        return `HeyGM bewahrt diesen Schlüssel für ein Entscheidungsmodell auf, das du eingeschaltet hast, und sendet ihn ohne Rückfrage: Das Einschalten des Modells mit seinem Schlüssel war deine Zustimmung. Ersetze oder entferne ihn in Einstellungen → Intelligenz.`;
+        return `HeyGM bewahrt diesen Schlüssel für ein Entscheidungsmodell auf, das du eingeschaltet hast, und sendet ihn ohne Rückfrage: Das Einschalten des Modells mit seinem Schlüssel war deine Zustimmung. Ersetze oder entferne ihn in Einstellungen → KI und Kosten.`;
       case "es":
-        return `HeyGM guarda esta clave para un modelo de decisiones que activaste y la envía sin preguntar: activar el modelo con su clave fue tu consentimiento. Reemplázala o quítala en Configuración → Inteligencia.`;
+        return `HeyGM guarda esta clave para un modelo de decisiones que activaste y la envía sin preguntar: activar el modelo con su clave fue tu consentimiento. Reemplázala o quítala en Configuración → IA y gastos.`;
       case "fr":
-        return `HeyGM garde cette clé pour un modèle de décision que vous avez activé et l’envoie sans demander : activer le modèle avec sa clé valait accord. Remplacez-la ou retirez-la dans Réglages → Intelligence.`;
+        return `HeyGM garde cette clé pour un modèle de décision que vous avez activé et l’envoie sans demander : activer le modèle avec sa clé valait accord. Remplacez-la ou retirez-la dans Réglages → IA et dépenses.`;
       case "ja":
-        return `HeyGM はオンにした判断用モデルのためにこのキーを保管し、確認せずに送信します。キーを入れてモデルをオンにしたことが同意です。置き換えや削除は 設定 → インテリジェンス で行ってください。`;
+        return `HeyGM はオンにした判断用モデルのためにこのキーを保管し、確認せずに送信します。キーを入れてモデルをオンにしたことが同意です。置き換えや削除は 設定 → AI と費用 で行ってください。`;
       case "ko":
-        return `HeyGM는 켠 결정 모델을 위해 이 키를 보관하고 묻지 않고 보냅니다. 키와 함께 모델을 켠 것이 동의입니다. 설정 → 지능에서 바꾸거나 지우세요.`;
+        return `HeyGM는 켠 결정 모델을 위해 이 키를 보관하고 묻지 않고 보냅니다. 키와 함께 모델을 켠 것이 동의입니다. 설정 → AI와 비용에서 바꾸거나 지우세요.`;
       case "pl":
-        return `HeyGM przechowuje ten klucz dla włączonego przez ciebie modelu decyzji i wysyła go bez pytania: włączenie modelu z jego kluczem było twoją zgodą. Zastąp go lub usuń w sekcji Ustawienia → Inteligencja.`;
+        return `HeyGM przechowuje ten klucz dla włączonego przez ciebie modelu decyzji i wysyła go bez pytania: włączenie modelu z jego kluczem było twoją zgodą. Zastąp go lub usuń w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `O HeyGM guarda esta chave para um modelo de decisão que você ativou e a envia sem perguntar: ativar o modelo com a chave foi o seu consentimento. Substitua ou remova em Ajustes → Inteligência.`;
+        return `O HeyGM guarda esta chave para um modelo de decisão que você ativou e a envia sem perguntar: ativar o modelo com a chave foi o seu consentimento. Substitua ou remova em Ajustes → IA e gastos.`;
       case "ru":
-        return `HeyGM хранит этот ключ для включённой вами модели решений и отправляет его, не спрашивая: включив модель с её ключом, вы дали согласие. Заменить или удалить его можно в разделе Настройки → Интеллект.`;
+        return `HeyGM хранит этот ключ для включённой вами модели решений и отправляет его, не спрашивая: включив модель с её ключом, вы дали согласие. Заменить или удалить его можно в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `HeyGM giữ khóa này cho một mô hình quyết định bạn đã bật và gửi đi mà không hỏi lại: việc bật mô hình cùng khóa của nó là sự đồng ý của bạn. Thay hoặc gỡ bỏ trong Cài đặt → Trí tuệ.`;
+        return `HeyGM giữ khóa này cho một mô hình quyết định bạn đã bật và gửi đi mà không hỏi lại: việc bật mô hình cùng khóa của nó là sự đồng ý của bạn. Thay hoặc gỡ bỏ trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `HeyGM 为你开启的决定模型保存此密钥，并在发送时不再询问：用密钥开启该模型即表示你已同意。在设置 → 智能中替换或移除。`;
+        return `HeyGM 为你开启的决定模型保存此密钥，并在发送时不再询问：用密钥开启该模型即表示你已同意。在设置 → AI 和花费中替换或移除。`;
       case "zh-Hant":
-        return `HeyGM 為你開啟的決定模型保存此金鑰，並在傳送時不再詢問：用金鑰開啟該模型即表示你已同意。在設定 → 智慧等級 中更換或移除。`;
+        return `HeyGM 為你開啟的決定模型保存此金鑰，並在傳送時不再詢問：用金鑰開啟該模型即表示你已同意。在設定 → AI 和花費 中更換或移除。`;
       case "en-XA":
-        return `[ĤéýĜṀ ķééþš ţĥîš ķéý ƒöŕ á ðéçîšîöñ ɱöðéļ ýöû ţûŕñéð öñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: ţûŕñîñĝ ţĥé ɱöðéļ öñ ŵîţĥ îţš ķéý ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ķééþš ţĥîš ķéý ƒöŕ á ðéçîšîöñ ɱöðéļ ýöû ţûŕñéð öñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: ţûŕñîñĝ ţĥé ɱöðéļ öñ ŵîţĥ îţš ķéý ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.‬`;
+        return `‮HeyGM keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → AI and spending.‬`;
     }
-    return `HeyGM keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.`;
+    return `HeyGM keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → AI and spending.`;
   }
   function settingsSecretsKeptForProgram() {
     switch (currentLanguage()) {
@@ -315781,37 +319157,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsKeptLiveVoice() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ HeyGM بهذا المفتاح لنماذج الصوت المباشر من Gemini ويرسله دون أن يسألك: إضافته في الإعدادات ← الذكاء كانت موافقتك. استبدله أو أزله هناك.`;
+        return `يحتفظ HeyGM بهذا المفتاح لنماذج الصوت المباشر من Gemini ويرسله دون أن يسألك: إضافته في الإعدادات ← الذكاء الاصطناعي والإنفاق كانت موافقتك. استبدله أو أزله هناك.`;
       case "cs":
-        return `HeyGM tento klíč uchovává pro modely živého hlasu Gemini a odesílá ho bez ptaní: jeho přidání v Nastavení → Inteligence bylo vaším souhlasem. Nahradit nebo odebrat ho můžete tam.`;
+        return `HeyGM tento klíč uchovává pro modely živého hlasu Gemini a odesílá ho bez ptaní: jeho přidání v Nastavení → AI a útrata bylo vaším souhlasem. Nahradit nebo odebrat ho můžete tam.`;
       case "de":
-        return `HeyGM bewahrt diesen Schlüssel für Gemini-Live-Sprachmodelle auf und sendet ihn ohne Rückfrage: Das Hinzufügen unter Einstellungen → Intelligenz war deine Zustimmung. Ersetze oder entferne ihn dort.`;
+        return `HeyGM bewahrt diesen Schlüssel für Gemini-Live-Sprachmodelle auf und sendet ihn ohne Rückfrage: Das Hinzufügen unter Einstellungen → KI und Kosten war deine Zustimmung. Ersetze oder entferne ihn dort.`;
       case "es":
-        return `HeyGM guarda esta clave para los modelos de voz en vivo de Gemini y la envía sin preguntar: agregarla en Configuración → Inteligencia fue tu consentimiento. Reemplázala o quítala allí.`;
+        return `HeyGM guarda esta clave para los modelos de voz en vivo de Gemini y la envía sin preguntar: agregarla en Configuración → IA y gastos fue tu consentimiento. Reemplázala o quítala allí.`;
       case "fr":
-        return `HeyGM garde cette clé pour les modèles de voix en direct Gemini et l’envoie sans demander : l’ajouter dans Réglages → Intelligence valait accord. Remplacez-la ou retirez-la là-bas.`;
+        return `HeyGM garde cette clé pour les modèles de voix en direct Gemini et l’envoie sans demander : l’ajouter dans Réglages → IA et dépenses valait accord. Remplacez-la ou retirez-la là-bas.`;
       case "ja":
-        return `HeyGM は Gemini のライブ音声モデルのためにこのキーを保管し、確認せずに送信します。設定 → インテリジェンス でキーを追加したことが同意です。置き換えや削除はそこで行ってください。`;
+        return `HeyGM は Gemini のライブ音声モデルのためにこのキーを保管し、確認せずに送信します。設定 → AI と費用 でキーを追加したことが同意です。置き換えや削除はそこで行ってください。`;
       case "ko":
-        return `HeyGM는 Gemini 실시간 음성 모델을 위해 이 키를 보관하고 묻지 않고 보냅니다. 설정 → 지능에서 키를 추가한 것이 동의입니다. 그곳에서 바꾸거나 지우세요.`;
+        return `HeyGM는 Gemini 실시간 음성 모델을 위해 이 키를 보관하고 묻지 않고 보냅니다. 설정 → AI와 비용에서 키를 추가한 것이 동의입니다. 그곳에서 바꾸거나 지우세요.`;
       case "pl":
-        return `HeyGM przechowuje ten klucz dla modeli głosu na żywo Gemini i wysyła go bez pytania: dodanie go w sekcji Ustawienia → Inteligencja było twoją zgodą. Zastąp go lub usuń tam.`;
+        return `HeyGM przechowuje ten klucz dla modeli głosu na żywo Gemini i wysyła go bez pytania: dodanie go w sekcji Ustawienia → AI i wydatki było twoją zgodą. Zastąp go lub usuń tam.`;
       case "pt-BR":
-        return `O HeyGM guarda esta chave para os modelos de voz ao vivo do Gemini e a envia sem perguntar: adicioná-la em Ajustes → Inteligência foi o seu consentimento. Substitua ou remova lá.`;
+        return `O HeyGM guarda esta chave para os modelos de voz ao vivo do Gemini e a envia sem perguntar: adicioná-la em Ajustes → IA e gastos foi o seu consentimento. Substitua ou remova lá.`;
       case "ru":
-        return `HeyGM хранит этот ключ для моделей живого голоса Gemini и отправляет его, не спрашивая: добавив его в разделе Настройки → Интеллект, вы дали согласие. Заменить или удалить его можно там же.`;
+        return `HeyGM хранит этот ключ для моделей живого голоса Gemini и отправляет его, не спрашивая: добавив его в разделе Настройки → ИИ и расходы, вы дали согласие. Заменить или удалить его можно там же.`;
       case "vi":
-        return `HeyGM giữ khóa này cho các mô hình giọng nói trực tiếp của Gemini và gửi đi mà không hỏi lại: việc thêm khóa trong Cài đặt → Trí tuệ là sự đồng ý của bạn. Thay hoặc gỡ bỏ ở đó.`;
+        return `HeyGM giữ khóa này cho các mô hình giọng nói trực tiếp của Gemini và gửi đi mà không hỏi lại: việc thêm khóa trong Cài đặt → AI và chi tiêu là sự đồng ý của bạn. Thay hoặc gỡ bỏ ở đó.`;
       case "zh-Hans":
-        return `HeyGM 为 Gemini 实时语音模型保存此密钥，并在发送时不再询问：在设置 → 智能中添加它即表示你已同意。在那里替换或移除。`;
+        return `HeyGM 为 Gemini 实时语音模型保存此密钥，并在发送时不再询问：在设置 → AI 和花费中添加它即表示你已同意。在那里替换或移除。`;
       case "zh-Hant":
-        return `HeyGM 為 Gemini 即時語音模型保存此金鑰，並在傳送時不再詢問：在設定 → 智慧等級 中新增它即表示你已同意。在那裡更換或移除。`;
+        return `HeyGM 為 Gemini 即時語音模型保存此金鑰，並在傳送時不再詢問：在設定 → AI 和花費 中新增它即表示你已同意。在那裡更換或移除。`;
       case "en-XA":
-        return `[ĤéýĜṀ ķééþš ţĥîš ķéý ƒöŕ Ĝéɱîñî ļîṽé ṽöîçé ɱöðéļš áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ķééþš ţĥîš ķéý ƒöŕ Ĝéɱîñî ļîṽé ṽöîçé ɱöðéļš áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.‬`;
+        return `‮HeyGM keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → AI and spending was your consent. Replace or remove it there.‬`;
     }
-    return `HeyGM keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.`;
+    return `HeyGM keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → AI and spending was your consent. Replace or remove it there.`;
   }
   function settingsSecretsKeptSignIn() {
     switch (currentLanguage()) {
@@ -315851,72 +319227,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsKeptUsageReport() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ HeyGM بهذه الترويسة لاتصال التقارير لديك ويرسلها دون أن يسألك: حفظ الاتصال كان موافقتك. غيّرها أو أزلها في الإعدادات ← الذكاء.`;
+        return `يحتفظ HeyGM بهذه الترويسة لاتصال التقارير لديك ويرسلها دون أن يسألك: حفظ الاتصال كان موافقتك. غيّرها أو أزلها في الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `HeyGM tuto hlavičku uchovává pro vaše připojení pro hlášení a odesílá ji bez ptaní: uložení připojení bylo vaším souhlasem. Změnit nebo odebrat ji můžete v Nastavení → Inteligence.`;
+        return `HeyGM tuto hlavičku uchovává pro vaše připojení pro hlášení a odesílá ji bez ptaní: uložení připojení bylo vaším souhlasem. Změnit nebo odebrat ji můžete v Nastavení → AI a útrata.`;
       case "de":
-        return `HeyGM bewahrt diesen Header für deine Berichtsverbindung auf und sendet ihn ohne Rückfrage: Das Speichern der Verbindung war deine Zustimmung. Ändere oder entferne ihn in Einstellungen → Intelligenz.`;
+        return `HeyGM bewahrt diesen Header für deine Berichtsverbindung auf und sendet ihn ohne Rückfrage: Das Speichern der Verbindung war deine Zustimmung. Ändere oder entferne ihn in Einstellungen → KI und Kosten.`;
       case "es":
-        return `HeyGM guarda este encabezado para tu conexión de informes y lo envía sin preguntar: guardar la conexión fue tu consentimiento. Cámbialo o quítalo en Configuración → Inteligencia.`;
+        return `HeyGM guarda este encabezado para tu conexión de informes y lo envía sin preguntar: guardar la conexión fue tu consentimiento. Cámbialo o quítalo en Configuración → IA y gastos.`;
       case "fr":
-        return `HeyGM conserve cet en-tête pour votre connexion de rapports et l’envoie sans demander : enregistrer la connexion valait accord. Modifiez-le ou retirez-le dans Réglages → Intelligence.`;
+        return `HeyGM conserve cet en-tête pour votre connexion de rapports et l’envoie sans demander : enregistrer la connexion valait accord. Modifiez-le ou retirez-le dans Réglages → IA et dépenses.`;
       case "ja":
-        return `HeyGM はこのヘッダーをレポート接続のために保管し、確認せずに送信します。接続を保存したことが同意です。変更や削除は 設定 → インテリジェンス で行ってください。`;
+        return `HeyGM はこのヘッダーをレポート接続のために保管し、確認せずに送信します。接続を保存したことが同意です。変更や削除は 設定 → AI と費用 で行ってください。`;
       case "ko":
-        return `HeyGM는 이 헤더를 보고 연결을 위해 보관하고 묻지 않고 보냅니다. 연결을 저장한 것이 동의입니다. 설정 → 지능에서 바꾸거나 지우세요.`;
+        return `HeyGM는 이 헤더를 보고 연결을 위해 보관하고 묻지 않고 보냅니다. 연결을 저장한 것이 동의입니다. 설정 → AI와 비용에서 바꾸거나 지우세요.`;
       case "pl":
-        return `HeyGM przechowuje ten nagłówek dla twojego połączenia raportowania i wysyła go bez pytania: zapisanie połączenia było twoją zgodą. Zmień go lub usuń w sekcji Ustawienia → Inteligencja.`;
+        return `HeyGM przechowuje ten nagłówek dla twojego połączenia raportowania i wysyła go bez pytania: zapisanie połączenia było twoją zgodą. Zmień go lub usuń w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `O HeyGM guarda este cabeçalho para sua conexão de relatórios e o envia sem perguntar: salvar a conexão foi o seu consentimento. Altere ou remova em Ajustes → Inteligência.`;
+        return `O HeyGM guarda este cabeçalho para sua conexão de relatórios e o envia sem perguntar: salvar a conexão foi o seu consentimento. Altere ou remova em Ajustes → IA e gastos.`;
       case "ru":
-        return `HeyGM хранит этот заголовок для вашего подключения для отчётов и отправляет его, не спрашивая: сохранив подключение, вы дали согласие. Изменить или удалить его можно в разделе Настройки → Интеллект.`;
+        return `HeyGM хранит этот заголовок для вашего подключения для отчётов и отправляет его, не спрашивая: сохранив подключение, вы дали согласие. Изменить или удалить его можно в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `HeyGM giữ tiêu đề (header) này cho kết nối báo cáo của bạn và gửi đi mà không hỏi lại: việc lưu kết nối là sự đồng ý của bạn. Thay đổi hoặc gỡ bỏ trong Cài đặt → Trí tuệ.`;
+        return `HeyGM giữ tiêu đề (header) này cho kết nối báo cáo của bạn và gửi đi mà không hỏi lại: việc lưu kết nối là sự đồng ý của bạn. Thay đổi hoặc gỡ bỏ trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `HeyGM 为你的报告连接保存此请求头，并在发送时不再询问：保存连接即表示你已同意。在设置 → “智能”中修改或移除。`;
+        return `HeyGM 为你的报告连接保存此请求头，并在发送时不再询问：保存连接即表示你已同意。在设置 → “AI 和花费”中修改或移除。`;
       case "zh-Hant":
-        return `HeyGM 為你的報告連線保存此標頭，並在傳送時不再詢問：儲存連線即表示你已同意。在設定 → 智慧等級 中修改或移除。`;
+        return `HeyGM 為你的報告連線保存此標頭，並在傳送時不再詢問：儲存連線即表示你已同意。在設定 → AI 和花費 中修改或移除。`;
       case "en-XA":
-        return `[ĤéýĜṀ ķééþš ţĥîš ĥéáðéŕ ƒöŕ ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: šáṽîñĝ ţĥé çöññéçţîöñ ŵáš ýöûŕ çöñšéñţ. Çĥáñĝé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ķééþš ţĥîš ĥéáðéŕ ƒöŕ ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: šáṽîñĝ ţĥé çöññéçţîöñ ŵáš ýöûŕ çöñšéñţ. Çĥáñĝé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM keeps this header for your reporting connection and sends it without asking: saving the connection was your consent. Change or remove it in Settings → Intelligence.‬`;
+        return `‮HeyGM keeps this header for your reporting connection and sends it without asking: saving the connection was your consent. Change or remove it in Settings → AI and spending.‬`;
     }
-    return `HeyGM keeps this header for your reporting connection and sends it without asking: saving the connection was your consent. Change or remove it in Settings → Intelligence.`;
+    return `HeyGM keeps this header for your reporting connection and sends it without asking: saving the connection was your consent. Change or remove it in Settings → AI and spending.`;
   }
   function settingsSecretsKeptWebSearch() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ HeyGM بهذا المفتاح لخدمة بحث أضفتها إلى البحث على الويب ويرسله دون أن يسألك: إضافة الخدمة كانت موافقتك. أزلها في الإعدادات ← الذكاء.`;
+        return `يحتفظ HeyGM بهذا المفتاح لخدمة بحث أضفتها إلى البحث على الويب ويرسله دون أن يسألك: إضافة الخدمة كانت موافقتك. أزلها في الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `HeyGM tento klíč uchovává pro vyhledávací službu přidanou do seznamu „Vyhledávání na webu“ a odesílá ho bez ptaní: přidání služby bylo vaším souhlasem. Odebrat ho můžete v Nastavení → Inteligence.`;
+        return `HeyGM tento klíč uchovává pro vyhledávací službu přidanou do seznamu „Vyhledávání na webu“ a odesílá ho bez ptaní: přidání služby bylo vaším souhlasem. Odebrat ho můžete v Nastavení → AI a útrata.`;
       case "de":
-        return `HeyGM bewahrt diesen Schlüssel für einen Suchdienst auf, den du zur Websuche hinzugefügt hast, und sendet ihn ohne Rückfrage: Das Hinzufügen des Dienstes war deine Zustimmung. Entferne ihn in Einstellungen → Intelligenz.`;
+        return `HeyGM bewahrt diesen Schlüssel für einen Suchdienst auf, den du zur Websuche hinzugefügt hast, und sendet ihn ohne Rückfrage: Das Hinzufügen des Dienstes war deine Zustimmung. Entferne ihn in Einstellungen → KI und Kosten.`;
       case "es":
-        return `HeyGM guarda esta clave para un servicio de búsqueda que agregaste a Búsqueda web y la envía sin preguntar: agregar el servicio fue tu consentimiento. Quítalo en Configuración → Inteligencia.`;
+        return `HeyGM guarda esta clave para un servicio de búsqueda que agregaste a Búsqueda web y la envía sin preguntar: agregar el servicio fue tu consentimiento. Quítalo en Configuración → IA y gastos.`;
       case "fr":
-        return `HeyGM garde cette clé pour un service de recherche que vous avez ajouté à Recherche web et l’envoie sans demander : ajouter le service valait accord. Retirez-le dans Réglages → Intelligence.`;
+        return `HeyGM garde cette clé pour un service de recherche que vous avez ajouté à Recherche web et l’envoie sans demander : ajouter le service valait accord. Retirez-le dans Réglages → IA et dépenses.`;
       case "ja":
-        return `HeyGM はウェブ検索に追加した検索サービスのためにこのキーを保管し、確認せずに送信します。サービスを追加したことが同意です。削除は 設定 → インテリジェンス で行ってください。`;
+        return `HeyGM はウェブ検索に追加した検索サービスのためにこのキーを保管し、確認せずに送信します。サービスを追加したことが同意です。削除は 設定 → AI と費用 で行ってください。`;
       case "ko":
-        return `HeyGM는 웹 검색에 추가한 검색 서비스를 위해 이 키를 보관하고 묻지 않고 보냅니다. 서비스를 추가한 것이 동의입니다. 설정 → 지능에서 제거하세요.`;
+        return `HeyGM는 웹 검색에 추가한 검색 서비스를 위해 이 키를 보관하고 묻지 않고 보냅니다. 서비스를 추가한 것이 동의입니다. 설정 → AI와 비용에서 제거하세요.`;
       case "pl":
-        return `HeyGM przechowuje ten klucz dla usługi wyszukiwania dodanej przez ciebie do wyszukiwania w sieci i wysyła go bez pytania: dodanie usługi było twoją zgodą. Usuń go w sekcji Ustawienia → Inteligencja.`;
+        return `HeyGM przechowuje ten klucz dla usługi wyszukiwania dodanej przez ciebie do wyszukiwania w sieci i wysyła go bez pytania: dodanie usługi było twoją zgodą. Usuń go w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `O HeyGM guarda esta chave para um serviço de pesquisa que você adicionou a Pesquisa na web e a envia sem perguntar: adicionar o serviço foi o seu consentimento. Remova em Ajustes → Inteligência.`;
+        return `O HeyGM guarda esta chave para um serviço de pesquisa que você adicionou a Pesquisa na web e a envia sem perguntar: adicionar o serviço foi o seu consentimento. Remova em Ajustes → IA e gastos.`;
       case "ru":
-        return `HeyGM хранит этот ключ для поискового сервиса, который вы добавили в Веб-поиск, и отправляет его, не спрашивая: добавив сервис, вы дали согласие. Удалить его можно в разделе Настройки → Интеллект.`;
+        return `HeyGM хранит этот ключ для поискового сервиса, который вы добавили в Веб-поиск, и отправляет его, не спрашивая: добавив сервис, вы дали согласие. Удалить его можно в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `HeyGM giữ khóa này cho một dịch vụ tìm kiếm bạn đã thêm vào Tìm kiếm trên web và gửi đi mà không hỏi lại: việc thêm dịch vụ là sự đồng ý của bạn. Gỡ bỏ trong Cài đặt → Trí tuệ.`;
+        return `HeyGM giữ khóa này cho một dịch vụ tìm kiếm bạn đã thêm vào Tìm kiếm trên web và gửi đi mà không hỏi lại: việc thêm dịch vụ là sự đồng ý của bạn. Gỡ bỏ trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `HeyGM 为你添加到网页搜索的搜索服务保存此密钥，并在发送时不再询问：添加该服务即表示你已同意。在设置 → 智能中移除。`;
+        return `HeyGM 为你添加到网页搜索的搜索服务保存此密钥，并在发送时不再询问：添加该服务即表示你已同意。在设置 → AI 和花费中移除。`;
       case "zh-Hant":
-        return `HeyGM 為你新增到網頁搜尋的搜尋服務保存此金鑰，並在傳送時不再詢問：新增該服務即表示你已同意。在設定 → 智慧等級 中移除。`;
+        return `HeyGM 為你新增到網頁搜尋的搜尋服務保存此金鑰，並在傳送時不再詢問：新增該服務即表示你已同意。在設定 → AI 和花費 中移除。`;
       case "en-XA":
-        return `[ĤéýĜṀ ķééþš ţĥîš ķéý ƒöŕ á šéáŕçĥ šéŕṽîçé ýöû áððéð ţö Ŵéƀ šéáŕçĥ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ ţĥé šéŕṽîçé ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ķééþš ţĥîš ķéý ƒöŕ á šéáŕçĥ šéŕṽîçé ýöû áððéð ţö Ŵéƀ šéáŕçĥ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ ţĥé šéŕṽîçé ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → Intelligence.‬`;
+        return `‮HeyGM keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → AI and spending.‬`;
     }
-    return `HeyGM keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → Intelligence.`;
+    return `HeyGM keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → AI and spending.`;
   }
   function settingsSecretsKeyringChanged(input2) {
     const mac = input2.mac;
@@ -316591,37 +319967,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsNoScreenKeyring() {
     switch (currentLanguage()) {
       case "ar":
-        return `ليس لهذا الحاسوب شاشة لنافذة مخزن الأسرار. افتح قفله من الإعدادات ← الأسرار في نافذة على حاسوب آخر، بكلمة مرور سلسلة المفاتيح.`;
+        return `ليس لهذا الحاسوب شاشة لنافذة مخزن الأسرار. افتح قفله من الإعدادات ← الخصوصية والبيانات في نافذة على حاسوب آخر، بكلمة مرور سلسلة المفاتيح.`;
       case "cs":
-        return `Tento počítač nemá obrazovku pro výzvu úložiště tajných údajů. Odemkněte ho heslem klíčenky v Nastavení → Tajné údaje v okně na jiném počítači.`;
+        return `Tento počítač nemá obrazovku pro výzvu úložiště tajných údajů. Odemkněte ho heslem klíčenky v Nastavení → Soukromí a data v okně na jiném počítači.`;
       case "de":
-        return `Dieser Computer hat keinen Bildschirm für die Abfrage des Geheimnisspeichers. Entsperre ihn in Einstellungen → Geheimnisse in einem Fenster auf einem anderen Computer, mit dem Schlüsselbund-Passwort.`;
+        return `Dieser Computer hat keinen Bildschirm für die Abfrage des Geheimnisspeichers. Entsperre ihn in Einstellungen → Datenschutz und Daten in einem Fenster auf einem anderen Computer, mit dem Schlüsselbund-Passwort.`;
       case "es":
-        return `Este ordenador no tiene pantalla para el aviso del almacén de secretos. Desbloquéalo en Ajustes → Secretos en una ventana de otro ordenador, con la contraseña del llavero.`;
+        return `Este ordenador no tiene pantalla para el aviso del almacén de secretos. Desbloquéalo en Ajustes → Privacidad y datos en una ventana de otro ordenador, con la contraseña del llavero.`;
       case "fr":
-        return `Cet ordinateur n'a pas d'écran pour l'invite du stockage des secrets. Déverrouillez-le dans Réglages → Secrets dans une fenêtre sur un autre ordinateur, avec le mot de passe du trousseau.`;
+        return `Cet ordinateur n'a pas d'écran pour l'invite du stockage des secrets. Déverrouillez-le dans Réglages → Confidentialité et données dans une fenêtre sur un autre ordinateur, avec le mot de passe du trousseau.`;
       case "ja":
-        return `このコンピュータには、シークレット保管場所の確認画面を出す画面がありません。別のコンピュータのウインドウで 設定 → シークレット を開き、キーリングのパスワードでロックを解除してください。`;
+        return `このコンピュータには、プライバシーとデータ保管場所の確認画面を出す画面がありません。別のコンピュータのウインドウで 設定 → プライバシーとデータ を開き、キーリングのパスワードでロックを解除してください。`;
       case "ko":
-        return `이 컴퓨터에는 비밀 저장소의 안내 창을 띄울 화면이 없어요. 다른 컴퓨터의 창에서 설정 → 비밀 정보를 열고 키링 비밀번호로 잠금을 해제하세요.`;
+        return `이 컴퓨터에는 비밀 저장소의 안내 창을 띄울 화면이 없어요. 다른 컴퓨터의 창에서 설정 → 개인정보와 데이터를 열고 키링 비밀번호로 잠금을 해제하세요.`;
       case "pl":
-        return `Ten komputer nie ma ekranu, na którym magazyn sekretów mógłby wyświetlić swoje pytanie. Odblokuj go hasłem bazy kluczy w sekcji Ustawienia → Sekrety, w oknie na innym komputerze.`;
+        return `Ten komputer nie ma ekranu, na którym magazyn sekretów mógłby wyświetlić swoje pytanie. Odblokuj go hasłem bazy kluczy w sekcji Ustawienia → Prywatność i dane, w oknie na innym komputerze.`;
       case "pt-BR":
-        return `Este computador não tem tela para o aviso do armazenamento de segredos. Desbloqueie-o em Ajustes → Segredos numa janela em outro computador, com a senha do chaveiro.`;
+        return `Este computador não tem tela para o aviso do armazenamento de segredos. Desbloqueie-o em Ajustes → Privacidade e dados numa janela em outro computador, com a senha do chaveiro.`;
       case "ru":
-        return `У этого компьютера нет экрана для запроса хранилища секретов. Разблокируйте его в разделе Настройки → Секреты в окне на другом компьютере, указав пароль связки ключей.`;
+        return `У этого компьютера нет экрана для запроса хранилища секретов. Разблокируйте его в разделе Настройки → Приватность и данные в окне на другом компьютере, указав пароль связки ключей.`;
       case "vi":
-        return `Máy tính này không có màn hình để hiện hộp thoại của kho bí mật. Hãy mở khóa trong Cài đặt → Bí mật ở một cửa sổ trên máy tính khác, bằng mật khẩu chuỗi khóa.`;
+        return `Máy tính này không có màn hình để hiện hộp thoại của kho bí mật. Hãy mở khóa trong Cài đặt → Quyền riêng tư và dữ liệu ở một cửa sổ trên máy tính khác, bằng mật khẩu chuỗi khóa.`;
       case "zh-Hans":
-        return `这台电脑没有屏幕来显示机密存储的提示。请在另一台电脑的窗口中打开设置 → 机密，用密钥环密码解锁。`;
+        return `这台电脑没有屏幕来显示机密存储的提示。请在另一台电脑的窗口中打开设置 → 隐私和数据，用密钥环密码解锁。`;
       case "zh-Hant":
-        return `這台電腦沒有螢幕來顯示機密儲存區的提示。請在另一台電腦的視窗中開啟設定 → 機密，用金鑰圈密碼解鎖。`;
+        return `這台電腦沒有螢幕來顯示機密儲存區的提示。請在另一台電腦的視窗中開啟設定 → 隱私和資料，用金鑰圈密碼解鎖。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö šçŕééñ ƒöŕ ţĥé šéçŕéţ šţöŕé'š þŕöɱþţ. Ûñļöçķ îţ îñ Šéţţîñĝš → Šéçŕéţš îñ á ŵîñðöŵ öñ áñöţĥéŕ çöɱþûţéŕ, ŵîţĥ ţĥé ķéýŕîñĝ þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö šçŕééñ ƒöŕ ţĥé šéçŕéţ šţöŕé'š þŕöɱþţ. Ûñļöçķ îţ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá îñ á ŵîñðöŵ öñ áñöţĥéŕ çöɱþûţéŕ, ŵîţĥ ţĥé ķéýŕîñĝ þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer has no screen for the secret store's prompt. Unlock it in Settings → Secrets in a window on another computer, with the keyring password.‬`;
+        return `‮This computer has no screen for the secret store's prompt. Unlock it in Settings → Privacy and data in a window on another computer, with the keyring password.‬`;
     }
-    return `This computer has no screen for the secret store's prompt. Unlock it in Settings → Secrets in a window on another computer, with the keyring password.`;
+    return `This computer has no screen for the secret store's prompt. Unlock it in Settings → Privacy and data in a window on another computer, with the keyring password.`;
   }
   function settingsSecretsNoneYet() {
     switch (currentLanguage()) {
@@ -317228,73 +320604,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const mac = input2.mac;
     switch (currentLanguage()) {
       case "ar":
-        return `افتح الإعدادات ← الأسرار على ${mac} لتأكيد الإزالة.`;
+        return `افتح الإعدادات ← الخصوصية والبيانات على ${mac} لتأكيد الإزالة.`;
       case "cs":
-        return `Toto odebrání potvrďte v Nastavení → Tajné údaje na počítači ${mac}.`;
+        return `Toto odebrání potvrďte v Nastavení → Soukromí a data na počítači ${mac}.`;
       case "de":
-        return `Öffne Einstellungen → Geheimnisse auf ${mac}, um das Entfernen zu bestätigen.`;
+        return `Öffne Einstellungen → Datenschutz und Daten auf ${mac}, um das Entfernen zu bestätigen.`;
       case "es":
-        return `Abre Configuración → Secretos en ${mac} para confirmar la eliminación.`;
+        return `Abre Configuración → Privacidad y datos en ${mac} para confirmar la eliminación.`;
       case "fr":
-        return `Ouvrez Réglages → Secrets sur ${mac} pour confirmer le retrait.`;
+        return `Ouvrez Réglages → Confidentialité et données sur ${mac} pour confirmer le retrait.`;
       case "ja":
-        return `${mac} の設定 → シークレットを開いて、削除を確認してください。`;
+        return `${mac} の設定 → プライバシーとデータを開いて、削除を確認してください。`;
       case "ko":
-        return `제거를 확인하려면 ${mac}에서 설정 → 비밀 정보를 여세요.`;
+        return `제거를 확인하려면 ${mac}에서 설정 → 개인정보와 데이터를 여세요.`;
       case "pl":
-        return `Otwórz Ustawienia → Sekrety na komputerze ${mac}, aby potwierdzić to usunięcie.`;
+        return `Otwórz Ustawienia → Prywatność i dane na komputerze ${mac}, aby potwierdzić to usunięcie.`;
       case "pt-BR":
-        return `Abra Ajustes → Segredos em ${mac} para confirmar a remoção.`;
+        return `Abra Ajustes → Privacidade e dados em ${mac} para confirmar a remoção.`;
       case "ru":
-        return `Откройте Настройки → Секреты на компьютере ${mac}, чтобы подтвердить это удаление.`;
+        return `Откройте Настройки → Приватность и данные на компьютере ${mac}, чтобы подтвердить это удаление.`;
       case "vi":
-        return `Mở Cài đặt → Bí mật trên ${mac} để xác nhận việc gỡ bỏ này.`;
+        return `Mở Cài đặt → Quyền riêng tư và dữ liệu trên ${mac} để xác nhận việc gỡ bỏ này.`;
       case "zh-Hans":
-        return `请在 ${mac} 上打开设置 → 机密，确认移除。`;
+        return `请在 ${mac} 上打开设置 → 隐私和数据，确认移除。`;
       case "zh-Hant":
-        return `請在 ${mac} 上開啟設定 → 機密，確認移除。`;
+        return `請在 ${mac} 上開啟設定 → 隱私和資料，確認移除。`;
       case "en-XA":
-        return `[Öþéñ Šéţţîñĝš → Šéçŕéţš öñ ${mac} ţö çöñƒîŕɱ ţĥîš ŕéɱöṽáļ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá öñ ${mac} ţö çöñƒîŕɱ ţĥîš ŕéɱöṽáļ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open Settings → Secrets on ‬${mac}‮ to confirm this removal.‬`;
+        return `‮Open Settings → Privacy and data on ‬${mac}‮ to confirm this removal.‬`;
     }
-    return `Open Settings → Secrets on ${mac} to confirm this removal.`;
+    return `Open Settings → Privacy and data on ${mac} to confirm this removal.`;
   }
   function settingsSecretsRemovalStartsHere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
       case "ar":
-        return `ابدأ الإزالة من صفّها هنا، ثم أكّدها في الإعدادات ← الأسرار على ${mac}.`;
+        return `ابدأ الإزالة من صفّها هنا، ثم أكّدها في الإعدادات ← الخصوصية والبيانات على ${mac}.`;
       case "cs":
-        return `Odebrání spusťte zde v řádku tajného údaje a pak ho potvrďte v Nastavení → Tajné údaje na počítači ${mac}.`;
+        return `Odebrání spusťte zde v řádku tajného údaje a pak ho potvrďte v Nastavení → Soukromí a data na počítači ${mac}.`;
       case "de":
-        return `Starte das Entfernen hier in der Zeile und bestätige es auf ${mac} unter Einstellungen → Geheimnisse.`;
+        return `Starte das Entfernen hier in der Zeile und bestätige es auf ${mac} unter Einstellungen → Datenschutz und Daten.`;
       case "es":
-        return `Inicia la eliminación desde su fila aquí y confírmala en Ajustes → Secretos en ${mac}.`;
+        return `Inicia la eliminación desde su fila aquí y confírmala en Ajustes → Privacidad y datos en ${mac}.`;
       case "fr":
-        return `Démarrez le retrait depuis sa ligne ici, puis confirmez-le dans Réglages → Secrets sur ${mac}.`;
+        return `Démarrez le retrait depuis sa ligne ici, puis confirmez-le dans Réglages → Confidentialité et données sur ${mac}.`;
       case "ja":
-        return `ここで対象の行から削除を開始し、${mac} の「設定」→「シークレット」で確認してください。`;
+        return `ここで対象の行から削除を開始し、${mac} の「設定」→「プライバシーとデータ」で確認してください。`;
       case "ko":
-        return `여기에서 해당 행의 제거를 시작한 뒤 ${mac}의 설정 → 비밀 정보에서 확인하세요.`;
+        return `여기에서 해당 행의 제거를 시작한 뒤 ${mac}의 설정 → 개인정보와 데이터에서 확인하세요.`;
       case "pl":
-        return `Rozpocznij usuwanie tutaj, w wierszu sekretu, a potem potwierdź je w sekcji Ustawienia → Sekrety na komputerze ${mac}.`;
+        return `Rozpocznij usuwanie tutaj, w wierszu sekretu, a potem potwierdź je w sekcji Ustawienia → Prywatność i dane na komputerze ${mac}.`;
       case "pt-BR":
-        return `Inicie a remoção pela linha correspondente aqui e confirme em Ajustes → Segredos no ${mac}.`;
+        return `Inicie a remoção pela linha correspondente aqui e confirme em Ajustes → Privacidade e dados no ${mac}.`;
       case "ru":
-        return `Начните удаление в строке секрета здесь, затем подтвердите его в разделе Настройки → Секреты на компьютере ${mac}.`;
+        return `Начните удаление в строке секрета здесь, затем подтвердите его в разделе Настройки → Приватность и данные на компьютере ${mac}.`;
       case "vi":
-        return `Bắt đầu gỡ bỏ từ dòng của mục tại đây, rồi xác nhận trong Cài đặt → Bí mật trên ${mac}.`;
+        return `Bắt đầu gỡ bỏ từ dòng của mục tại đây, rồi xác nhận trong Cài đặt → Quyền riêng tư và dữ liệu trên ${mac}.`;
       case "zh-Hans":
-        return `在此处的对应行发起移除，再到 ${mac} 上的“设置 → 机密”确认。`;
+        return `在此处的对应行发起移除，再到 ${mac} 上的“设置 → 隐私和数据”确认。`;
       case "zh-Hant":
-        return `在此處的對應列發起移除，再到 ${mac} 上的「設定 → 機密」確認。`;
+        return `在此處的對應列發起移除，再到 ${mac} 上的「設定 → 隱私和資料」確認。`;
       case "en-XA":
-        return `[Šţáŕţ á ŕéɱöṽáļ ƒŕöɱ îţš ŕöŵ ĥéŕé, ţĥéñ çöñƒîŕɱ îţ îñ Šéţţîñĝš → Šéçŕéţš öñ ${mac}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţáŕţ á ŕéɱöṽáļ ƒŕöɱ îţš ŕöŵ ĥéŕé, ţĥéñ çöñƒîŕɱ îţ îñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá öñ ${mac}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start a removal from its row here, then confirm it in Settings → Secrets on ‬${mac}‮.‬`;
+        return `‮Start a removal from its row here, then confirm it in Settings → Privacy and data on ‬${mac}‮.‬`;
     }
-    return `Start a removal from its row here, then confirm it in Settings → Secrets on ${mac}.`;
+    return `Start a removal from its row here, then confirm it in Settings → Privacy and data on ${mac}.`;
   }
   function settingsSecretsRestartToUse() {
     switch (currentLanguage()) {
@@ -318322,37 +321698,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingCatalog() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل ما يمكن أن يرسله التشخيص`;
+        return `كل ما يمكن أن يقوله التقرير`;
       case "cs":
-        return `Vše, co může Diagnostika odeslat`;
+        return `Vše, co může hlášení obsahovat`;
       case "de":
-        return `Alles, was Diagnose senden kann`;
+        return `Alles, was ein Bericht sagen kann`;
       case "es":
-        return `Todo lo que Diagnósticos puede enviar`;
+        return `Todo lo que puede decir un informe`;
       case "fr":
-        return `Tout ce que Diagnostics peut envoyer`;
+        return `Tout ce qu’un rapport peut dire`;
       case "ja":
-        return `診断が送信できるすべての内容`;
+        return `レポートに含まれることのすべて`;
       case "ko":
-        return `진단이 보낼 수 있는 모든 것`;
+        return `보고에 담길 수 있는 모든 것`;
       case "pl":
-        return `Wszystko, co może wysyłać Diagnostyka`;
+        return `Wszystko, co może zawierać raport`;
       case "pt-BR":
-        return `Tudo o que Diagnóstico pode enviar`;
+        return `Tudo o que um relatório pode dizer`;
       case "ru":
-        return `Всё, что может отправлять «Диагностика»`;
+        return `Всё, что может быть в отчёте`;
       case "vi":
-        return `Mọi thứ Chẩn đoán có thể gửi`;
+        return `Mọi điều một báo cáo có thể chứa`;
       case "zh-Hans":
-        return `诊断可能发送的全部内容`;
+        return `报告可能包含的全部内容`;
       case "zh-Hant":
-        return `診斷可能傳送的所有內容`;
+        return `報告可能包含的全部內容`;
       case "en-XA":
-        return `[Éṽéŕýţĥîñĝ Ðîáĝñöšţîçš çáñ šéñð ~~~~~~~~~~~]`;
+        return `[Éṽéŕýţĥîñĝ á ŕéþöŕţ çáñ šáý ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Everything Diagnostics can send‬`;
+        return `‮Everything a report can say‬`;
     }
-    return `Everything Diagnostics can send`;
+    return `Everything a report can say`;
   }
   function settingsSharingCatalogNote() {
     switch (currentLanguage()) {
@@ -318462,72 +321838,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingDiagnostics() {
     switch (currentLanguage()) {
       case "ar":
-        return `التشخيص`;
+        return `إرسال تقارير مجهولة عن التطبيق`;
       case "cs":
-        return `Diagnostika`;
+        return `Posílat anonymní hlášení o aplikaci`;
       case "de":
-        return `Diagnose`;
+        return `Anonyme App-Berichte senden`;
       case "es":
-        return `Diagnósticos`;
+        return `Enviar informes anónimos de la app`;
       case "fr":
-        return `Diagnostics`;
+        return `Envoyer des rapports anonymes sur l’app`;
       case "ja":
-        return `診断`;
+        return `匿名のアプリレポートを送る`;
       case "ko":
-        return `진단`;
+        return `익명 앱 보고서 보내기`;
       case "pl":
-        return `Diagnostyka`;
+        return `Wysyłaj anonimowe raporty o aplikacji`;
       case "pt-BR":
-        return `Diagnóstico`;
+        return `Enviar relatórios anônimos do app`;
       case "ru":
-        return `Диагностика`;
+        return `Отправлять анонимные отчёты о приложении`;
       case "vi":
-        return `Chẩn đoán`;
+        return `Gửi báo cáo ẩn danh về ứng dụng`;
       case "zh-Hans":
-        return `诊断`;
+        return `发送匿名应用报告`;
       case "zh-Hant":
-        return `診斷`;
+        return `傳送匿名應用程式報告`;
       case "en-XA":
-        return `[Ðîáĝñöšţîçš ~~~~]`;
+        return `[Šéñð áñöñýɱöûš áþþ ŕéþöŕţš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Diagnostics‬`;
+        return `‮Send anonymous app reports‬`;
     }
-    return `Diagnostics`;
+    return `Send anonymous app reports`;
   }
   function settingsSharingDiagnosticsLocked() {
     switch (currentLanguage()) {
       case "ar":
-        return `توقف مؤسستك التشخيص على هذا الحاسوب: لا تُحفظ أي أحداث ولا تُرسل، ولا يوجد معرّف تثبيت.`;
+        return `أوقفت مؤسستك تقارير التطبيق على هذا الحاسوب: لا يُحفظ شيء ولا يُرسل، ولا يوجد معرّف تثبيت.`;
       case "cs":
-        return `Vaše organizace má na tomto počítači Diagnostiku vypnutou: žádné události se neuchovávají ani neodesílají a neexistuje žádné ID instalace.`;
+        return `Vaše organizace na tomto počítači hlášení aplikace vypnula: nic se neukládá ani neodesílá a neexistuje ID instalace.`;
       case "de":
-        return `Deine Organisation schaltet die Diagnose auf diesem Computer aus: Es werden keine Ereignisse gespeichert oder gesendet, und es gibt keine Installations-ID.`;
+        return `Deine Organisation schaltet App-Berichte auf diesem Computer aus: Nichts wird behalten oder gesendet, und es gibt keine Installations-ID.`;
       case "es":
-        return `Tu organización desactiva los diagnósticos en esta computadora: no se guarda ni se envía ningún evento, y no hay ID de instalación.`;
+        return `Tu organización desactiva los informes de la aplicación en esta computadora: no se guarda ni se envía nada, y no hay ID de instalación.`;
       case "fr":
-        return `Votre organisation désactive les diagnostics sur cet ordinateur : aucun événement n’est conservé ni envoyé, et il n’y a pas d’ID d’installation.`;
+        return `Votre organisation désactive les rapports de l’application sur cet ordinateur : rien n’est gardé ni envoyé, et il n’y a pas d’ID d’installation.`;
       case "ja":
-        return `このコンピューターでは組織が診断をオフにしています。イベントは保存も送信もされず、インストール ID もありません。`;
+        return `組織がこのコンピューターでアプリのレポートをオフにしています。何も保存も送信もされず、インストール ID もありません。`;
       case "ko":
-        return `이 컴퓨터에서 조직이 진단을 껐어요. 이벤트를 보관하거나 보내지 않고, 설치 ID도 없어요.`;
+        return `조직이 이 컴퓨터에서 앱 보고를 껐어요. 아무것도 보관하거나 보내지 않고, 설치 ID도 없어요.`;
       case "pl":
-        return `Twoja organizacja wyłącza Diagnostykę na tym komputerze: żadne zdarzenia nie są przechowywane ani wysyłane i nie ma identyfikatora instalacji.`;
+        return `Twoja organizacja wyłącza raporty aplikacji na tym komputerze: nic nie jest zapisywane ani wysyłane i nie ma identyfikatora instalacji.`;
       case "pt-BR":
-        return `Sua organização desativa o diagnóstico neste computador: nenhum evento é guardado nem enviado, e não há ID de instalação.`;
+        return `Sua organização desativa os relatórios do app neste computador: nada é guardado nem enviado, e não há ID de instalação.`;
       case "ru":
-        return `Ваша организация отключила диагностику на этом компьютере: события не сохраняются и не отправляются, идентификатора установки нет.`;
+        return `Ваша организация отключила отчёты приложения на этом компьютере: ничего не хранится и не отправляется, ID установки нет.`;
       case "vi":
-        return `Tổ chức của bạn tắt chẩn đoán trên máy tính này: không sự kiện nào được giữ hay gửi, và không có ID cài đặt.`;
+        return `Tổ chức của bạn tắt báo cáo ứng dụng trên máy tính này: không có gì được giữ hay gửi, và không có ID cài đặt.`;
       case "zh-Hans":
-        return `你的组织在这台电脑上关闭了诊断：不保留也不发送任何事件，也没有安装 ID。`;
+        return `你的组织在这台电脑上关闭了应用报告：不保存也不发送任何内容，也没有安装 ID。`;
       case "zh-Hant":
-        return `你的組織在這台電腦上關閉了診斷：不保留也不傳送任何事件，也沒有安裝 ID。`;
+        return `你的組織在這台電腦上關閉了應用程式報告：不保存也不傳送任何內容，也沒有安裝 ID。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ţûŕñš Ðîáĝñöšţîçš öƒƒ öñ ţĥîš çöɱþûţéŕ: ñö éṽéñţš áŕé ķéþţ öŕ šéñţ, áñð ţĥéŕé îš ñö îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ ţûŕñš áþþ ŕéþöŕţš öƒƒ öñ ţĥîš çöɱþûţéŕ: ñöţĥîñĝ îš ķéþţ öŕ šéñţ, áñð ţĥéŕé îš ñö îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization turns Diagnostics off on this computer: no events are kept or sent, and there is no install ID.‬`;
+        return `‮Your organization turns app reports off on this computer: nothing is kept or sent, and there is no install ID.‬`;
     }
-    return `Your organization turns Diagnostics off on this computer: no events are kept or sent, and there is no install ID.`;
+    return `Your organization turns app reports off on this computer: nothing is kept or sent, and there is no install ID.`;
   }
   function settingsSharingDiagnosticsNowhere(input2) {
     const summary = input2.summary;
@@ -318605,72 +321981,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingDiagnosticsSentTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `التشخيصات المُرسلة`;
+        return `التقارير المرسلة`;
       case "cs":
-        return `Odeslaná diagnostická data`;
+        return `Odeslaná hlášení`;
       case "de":
-        return `Gesendete Diagnosedaten`;
+        return `Gesendete Berichte`;
       case "es":
-        return `Diagnósticos enviados`;
+        return `Informes enviados`;
       case "fr":
-        return `Diagnostics envoyés`;
+        return `Rapports envoyés`;
       case "ja":
-        return `送信済みの診断`;
+        return `送信済みのレポート`;
       case "ko":
-        return `보낸 진단`;
+        return `보낸 보고`;
       case "pl":
-        return `Wysłane dane diagnostyczne`;
+        return `Wysłane raporty`;
       case "pt-BR":
-        return `Diagnósticos enviados`;
+        return `Relatórios enviados`;
       case "ru":
-        return `Отправленные диагностические данные`;
+        return `Отправленные отчёты`;
       case "vi":
-        return `Chẩn đoán đã gửi`;
+        return `Báo cáo đã gửi`;
       case "zh-Hans":
-        return `已发送的诊断`;
+        return `已发送的报告`;
       case "zh-Hant":
-        return `已傳送的診斷`;
+        return `已傳送的報告`;
       case "en-XA":
-        return `[Ðîáĝñöšţîçš šéñţ ~~~~~~]`;
+        return `[Ŕéþöŕţš šéñţ ~~~~]`;
       case "ar-XB":
-        return `‮Diagnostics sent‬`;
+        return `‮Reports sent‬`;
     }
-    return `Diagnostics sent`;
+    return `Reports sent`;
+  }
+  function settingsSharingDiagnosticsShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حقائق صغيرة، مثل «فُتح HeyGM». لا لعبتك ولا كلماتك أبدًا.`;
+      case "cs":
+        return `Drobné údaje, například „HeyGM se otevřel“. Nikdy vaše hra ani vaše slova.`;
+      case "de":
+        return `Kleine Fakten wie „HeyGM wurde geöffnet“. Nie dein Spiel oder deine Worte.`;
+      case "es":
+        return `Datos pequeños, como «HeyGM se abrió». Nunca tu juego ni tus palabras.`;
+      case "fr":
+        return `De petits faits, comme « HeyGM s’est ouvert ». Jamais votre jeu ni vos mots.`;
+      case "ja":
+        return `「HeyGM が開いた」のような小さな事実だけです。ゲームやあなたの言葉は決して送りません。`;
+      case "ko":
+        return `“HeyGM이 열림” 같은 작은 사실만 보내요. 내 게임이나 내가 쓴 말은 절대 보내지 않아요.`;
+      case "pl":
+        return `Drobne fakty, na przykład „HeyGM się otworzył”. Nigdy twoja gra ani twoje słowa.`;
+      case "pt-BR":
+        return `Pequenos fatos, como “O HeyGM foi aberto”. Nunca seu jogo nem suas palavras.`;
+      case "ru":
+        return `Небольшие факты, например «HeyGM открыт». Никогда ваша игра или ваши слова.`;
+      case "vi":
+        return `Những thông tin nhỏ, như “HeyGM đã mở”. Không bao giờ có trò chơi hay lời của bạn.`;
+      case "zh-Hans":
+        return `只是小小的事实，例如“HeyGM 已打开”。绝不包含你的游戏或你写的话。`;
+      case "zh-Hant":
+        return `只是小小的事實，例如「HeyGM 已開啟」。絕不包含你的遊戲或你寫的話。`;
+      case "en-XA":
+        return `[Šɱáļļ ƒáçţš, šûçĥ áš “ĤéýĜṀ öþéñéð”. Ñéṽéŕ ýöûŕ ĝáɱé öŕ ýöûŕ ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Small facts, such as “HeyGM opened”. Never your game or your words.‬`;
+    }
+    return `Small facts, such as “HeyGM opened”. Never your game or your words.`;
   }
   function settingsSharingDiagnosticsWaiting() {
     switch (currentLanguage()) {
       case "ar":
-        return `تشخيصات بانتظار الإرسال`;
+        return `تقارير تنتظر الإرسال`;
       case "cs":
-        return `Diagnostická data čekající na odeslání`;
+        return `Hlášení čekající na odeslání`;
       case "de":
-        return `Diagnosedaten, die auf das Senden warten`;
+        return `Berichte, die auf das Senden warten`;
       case "es":
-        return `Diagnósticos pendientes de envío`;
+        return `Informes por enviar`;
       case "fr":
-        return `Diagnostics en attente d’envoi`;
+        return `Rapports en attente d’envoi`;
       case "ja":
-        return `送信待ちの診断`;
+        return `送信待ちのレポート`;
       case "ko":
-        return `보내기를 기다리는 진단`;
+        return `보내기를 기다리는 보고`;
       case "pl":
-        return `Dane diagnostyczne czekające na wysłanie`;
+        return `Raporty czekające na wysłanie`;
       case "pt-BR":
-        return `Diagnósticos aguardando envio`;
+        return `Relatórios esperando envio`;
       case "ru":
-        return `Диагностические данные, ожидающие отправки`;
+        return `Отчёты, ожидающие отправки`;
       case "vi":
-        return `Chẩn đoán đang chờ gửi`;
+        return `Báo cáo đang chờ gửi`;
       case "zh-Hans":
-        return `等待发送的诊断`;
+        return `等待发送的报告`;
       case "zh-Hant":
-        return `等待傳送的診斷`;
+        return `等待傳送的報告`;
       case "en-XA":
-        return `[Ðîáĝñöšţîçš ŵáîţîñĝ ţö šéñð ~~~~~~~~~]`;
+        return `[Ŕéþöŕţš ŵáîţîñĝ ţö šéñð ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Diagnostics waiting to send‬`;
+        return `‮Reports waiting to send‬`;
     }
-    return `Diagnostics waiting to send`;
+    return `Reports waiting to send`;
   }
   function settingsSharingEventCardLinkCreated() {
     switch (currentLanguage()) {
@@ -318851,72 +322262,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const place2 = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `معرّف التثبيت عشوائي، لا يرتبط بأي شيء عنك أو عن ${place2}، ويُستبدل بمعرّف جديد كلما أُوقف التشخيص ثم شُغّل من جديد.`;
+        return `معرّف التثبيت عشوائي ولا يرتبط بأي شيء عنك أو عن ${place2}. تحصل على معرّف جديد كلما أوقفت التقارير ثم شغّلتها.`;
       case "cs":
-        return `ID instalace je náhodné, nesouvisí s ničím, co by prozradilo vás nebo ${place2}, a pokaždé, když se Diagnostika vypne a znovu zapne, nahradí se novým.`;
+        return `ID instalace je náhodné a nesouvisí s vámi ani s ${place2}. Nové dostanete pokaždé, když hlášení vypnete a znovu zapnete.`;
       case "de":
-        return `Die Installations-ID ist zufällig, mit nichts über dich oder ${place2} verknüpft und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.`;
+        return `Die Installations-ID ist zufällig und mit nichts über dich oder ${place2} verknüpft. Du bekommst jedes Mal eine neue, wenn du Berichte aus- und wieder einschaltest.`;
       case "es":
-        return `El ID de instalación es aleatorio, no está ligado a nada sobre ti ni sobre ${place2}, y se reemplaza por uno nuevo cada vez que Diagnósticos se desactiva y se vuelve a activar.`;
+        return `El ID de instalación es aleatorio y no está ligado a nada sobre ti ni sobre ${place2}. Recibes uno nuevo cada vez que desactivas y vuelves a activar los informes.`;
       case "fr":
-        return `L’identifiant d’installation est aléatoire, n’est lié à rien qui vous concerne ni à ${place2}, et il est remplacé par un nouveau chaque fois que Diagnostics est désactivé puis réactivé.`;
+        return `L’ID d’installation est aléatoire et n’est lié à rien sur vous ni sur ${place2}. Vous en recevez un nouveau chaque fois que vous désactivez puis réactivez les rapports.`;
       case "ja":
-        return `インストール ID はランダムで、あなたや ${place2} に関する情報とは結び付いていません。診断をオフにしてからオンに戻すたびに、新しい ID に置き換わります。`;
+        return `インストール ID はランダムで、あなたや ${place2} に関する情報とは結び付いていません。レポートをオフにしてからオンに戻すたびに、新しい ID になります。`;
       case "ko":
-        return `설치 ID는 무작위로 만들어지고, 여러분이나 ${place2}에 관한 어떤 정보와도 연결되지 않아요. 진단을 껐다가 다시 켤 때마다 새 ID로 바뀌어요.`;
+        return `설치 ID는 무작위이고 나나 ${place2}에 관한 어떤 것과도 연결되지 않아요. 보고를 껐다가 다시 켤 때마다 새 ID를 받아요.`;
       case "pl":
-        return `Identyfikator instalacji jest losowy, nie wskazuje ani na ciebie, ani na ${place2} i jest zastępowany nowym za każdym razem, gdy Diagnostyka zostaje wyłączona i ponownie włączona.`;
+        return `Identyfikator instalacji jest losowy i nie wiąże się z niczym o tobie ani o ${place2}. Nowy dostajesz za każdym razem, gdy wyłączysz i znów włączysz raporty.`;
       case "pt-BR":
-        return `O ID de instalação é aleatório, não está ligado a nada sobre você nem sobre ${place2} e é trocado por um novo sempre que Diagnóstico é desligado e ligado de novo.`;
+        return `O ID de instalação é aleatório e não está ligado a nada sobre você ou ${place2}. Você recebe um novo cada vez que desativa e reativa os relatórios.`;
       case "ru":
-        return `Идентификатор установки случайный: ни вы, ни ${place2} с ним никак не связаны. Он заменяется новым всякий раз, когда «Диагностику» выключают и снова включают.`;
+        return `ID установки случайный и не связан ни с вами, ни с ${place2}. Вы получаете новый каждый раз, когда выключаете и снова включаете отчёты.`;
       case "vi":
-        return `Mã cài đặt là ngẫu nhiên, không gắn với bất kỳ thông tin nào về bạn hay ${place2}, và sẽ được thay bằng mã mới mỗi khi Chẩn đoán tắt rồi bật lại.`;
+        return `ID cài đặt là ngẫu nhiên và không gắn với điều gì về bạn hay ${place2}. Bạn nhận ID mới mỗi lần tắt rồi bật lại báo cáo.`;
       case "zh-Hans":
-        return `安装 ID 是随机生成的，与你或 ${place2} 的任何信息都无关，并且每次关闭再打开诊断时都会换成新的。`;
+        return `安装 ID 是随机的，与你或${place2}的任何信息都无关。每次关闭再打开报告，都会换一个新的 ID。`;
       case "zh-Hant":
-        return `安裝 ID 是隨機產生的，和你或 ${place2} 的任何資訊都無關，而且每次關閉再開啟診斷時，都會換成新的 ID。`;
+        return `安裝 ID 是隨機的，與你或${place2}的任何資訊都無關。每次關閉再開啟報告，都會換一個新的 ID。`;
       case "en-XA":
-        return `[Ţĥé îñšţáļļ ÎÐ îš ŕáñðöɱ, ţîéð ţö ñöţĥîñĝ áƀöûţ ýöû öŕ ${place2}, áñð ŕéþļáçéð ŵîţĥ á ñéŵ öñé ŵĥéñéṽéŕ Ðîáĝñöšţîçš îš ţûŕñéð öƒƒ áñð ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé îñšţáļļ ÎÐ îš ŕáñðöɱ áñð ţîéð ţö ñöţĥîñĝ áƀöûţ ýöû öŕ ${place2}. Ýöû ĝéţ á ñéŵ öñé éáçĥ ţîɱé ýöû ţûŕñ ŕéþöŕţš öƒƒ áñð öñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The install ID is random, tied to nothing about you or ‬${place2}‮, and replaced with a new one whenever Diagnostics is turned off and back on.‬`;
+        return `‮The install ID is random and tied to nothing about you or ‬${place2}‮. You get a new one each time you turn reports off and on again.‬`;
     }
-    return `The install ID is random, tied to nothing about you or ${place2}, and replaced with a new one whenever Diagnostics is turned off and back on.`;
+    return `The install ID is random and tied to nothing about you or ${place2}. You get a new one each time you turn reports off and on again.`;
   }
   function settingsSharingNoInstallId() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد ما دام التشخيص متوقفًا`;
+        return `لا يوجد ما دامت التقارير متوقفة`;
       case "cs":
-        return `žádné, dokud je Diagnostika vypnutá`;
+        return `žádné, dokud jsou hlášení vypnutá`;
       case "de":
-        return `keine, solange Diagnose aus ist`;
+        return `keine, solange Berichte aus sind`;
       case "es":
-        return `ninguno mientras Diagnósticos está desactivado`;
+        return `ninguno mientras los informes están desactivados`;
       case "fr":
-        return `aucun tant que Diagnostics est désactivé`;
+        return `aucun tant que les rapports sont désactivés`;
       case "ja":
-        return `診断がオフの間はなし`;
+        return `レポートがオフの間はありません`;
       case "ko":
-        return `진단이 꺼져 있는 동안은 없음`;
+        return `보고가 꺼져 있는 동안은 없음`;
       case "pl":
-        return `brak, dopóki Diagnostyka jest wyłączona`;
+        return `brak, gdy raporty są wyłączone`;
       case "pt-BR":
-        return `nenhum enquanto Diagnóstico estiver desligado`;
+        return `nenhum enquanto os relatórios estiverem desativados`;
       case "ru":
-        return `нет, пока «Диагностика» выключена`;
+        return `нет, пока отчёты выключены`;
       case "vi":
-        return `không có khi Chẩn đoán đang tắt`;
+        return `không có khi báo cáo đang tắt`;
       case "zh-Hans":
-        return `诊断关闭时没有`;
+        return `报告关闭时没有`;
       case "zh-Hant":
-        return `診斷關閉時沒有`;
+        return `報告關閉時沒有`;
       case "en-XA":
-        return `[ñöñé ŵĥîļé Ðîáĝñöšţîçš îš öƒƒ ~~~~~~~~~~]`;
+        return `[ñöñé ŵĥîļé ŕéþöŕţš áŕé öƒƒ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮none while Diagnostics is off‬`;
+        return `‮none while reports are off‬`;
     }
-    return `none while Diagnostics is off`;
+    return `none while reports are off`;
   }
   function settingsSharingNoRecords() {
     switch (currentLanguage()) {
@@ -319238,37 +322649,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingUpdateCheck() {
     switch (currentLanguage()) {
       case "ar":
-        return `أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات HeyGM contributors أيضًا بما إذا كان HeyGM على هذا الحاسوب قد تحقّق اليوم وهذا الشهر، لكي تُحصي عدد الحواسيب التي تستخدم التطبيق. ولا يحمل أي معرّف.`;
+        return `سواء كانت التقارير مفعّلة أم لا، يعدّ فحص الإصدار الجديد هذا الحاسوب مرة في اليوم ومرة في الشهر. لا يحمل اسمًا ولا معرّفًا.`;
       case "cs":
-        return `Bez ohledu na Diagnostiku sděluje kontrola aktualizací společnosti HeyGM contributors také, zda aplikace HeyGM na tomto počítači už dnes a tento měsíc kontrolu provedla, aby šlo spočítat, kolik počítačů aplikaci používá. Nenese žádné ID.`;
+        return `Ať jsou hlášení zapnutá, nebo ne, kontrola nové verze započítá tento počítač jednou denně a jednou měsíčně. Neobsahuje jméno ani ID.`;
       case "de":
-        return `Unabhängig von Diagnose teilt die Suche nach Updates HeyGM contributors außerdem mit, ob HeyGM auf diesem Computer heute und in diesem Monat schon gesucht hat, damit HeyGM contributors zählen kann, wie viele Computer die App nutzen. Sie enthält keine ID.`;
+        return `Ob Berichte an oder aus sind: Die Suche nach einer neuen Version zählt diesen Computer einmal am Tag und einmal im Monat mit. Sie enthält keinen Namen und keine ID.`;
       case "es":
-        return `Diga lo que diga Diagnósticos, la búsqueda de actualizaciones también le indica a HeyGM contributors si HeyGM en esta computadora ya buscó hoy y este mes, para contar cuántas computadoras usan la app. No lleva ningún ID.`;
+        return `Con los informes activados o no, la búsqueda de una versión nueva cuenta esta computadora una vez al día y una vez al mes. No lleva nombre ni ID.`;
       case "fr":
-        return `Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à HeyGM contributors si HeyGM sur cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci, pour compter combien d’ordinateurs utilisent l’application. Elle ne contient aucun identifiant.`;
+        return `Que les rapports soient activés ou non, la recherche d’une nouvelle version compte cet ordinateur une fois par jour et une fois par mois. Elle ne porte ni nom ni ID.`;
       case "ja":
-        return `診断の設定にかかわらず、アップデートの確認では、このコンピューターの HeyGM が今日と今月すでに確認したかどうかも HeyGM contributors に伝わります。HeyGM を使っているコンピューターの台数を数えるためで、ID は含まれません。`;
+        return `レポートのオン・オフにかかわらず、新しいバージョンの確認では、このコンピューターを1日1回、月1回だけ数えます。名前も ID も含みません。`;
       case "ko":
-        return `진단 설정과 관계없이, 업데이트 확인은 이 컴퓨터의 HeyGM가 오늘과 이번 달에 이미 확인했는지도 HeyGM contributors에 알려요. 앱을 쓰는 컴퓨터 수를 세기 위해서이고, ID는 담기지 않아요.`;
+        return `보고를 켜든 끄든, 새 버전 확인은 이 컴퓨터를 하루 한 번, 한 달에 한 번 세요. 이름도 ID도 담기지 않아요.`;
       case "pl":
-        return `Niezależnie od ustawienia Diagnostyki sprawdzanie aktualizacji informuje też HeyGM contributors, czy HeyGM na tym komputerze sprawdzało już aktualizacje dzisiaj i w tym miesiącu, aby można było policzyć, na ilu komputerach aplikacja jest używana. Nie zawiera żadnego identyfikatora.`;
+        return `Niezależnie od raportów sprawdzanie nowej wersji liczy ten komputer raz dziennie i raz w miesiącu. Nie zawiera nazwy ani identyfikatora.`;
       case "pt-BR":
-        return `Seja qual for o Diagnóstico, a verificação de atualizações também informa à HeyGM contributors se o HeyGM neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.`;
+        return `Com relatórios ligados ou não, a busca por uma nova versão conta este computador uma vez por dia e uma vez por mês. Ela não leva nome nem ID.`;
       case "ru":
-        return `Независимо от «Диагностики», проверка обновлений также сообщает HeyGM contributors, проверяло ли приложение HeyGM на этом компьютере обновления сегодня и в этом месяце, чтобы считать, сколько компьютеров им пользуются. Идентификатора она не передаёт.`;
+        return `Включены отчёты или нет, проверка новой версии учитывает этот компьютер раз в день и раз в месяц. В ней нет ни имени, ни ID.`;
       case "vi":
-        return `Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho HeyGM contributors biết HeyGM trên máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa, để đếm số lượng máy tính đang dùng ứng dụng. Lần kiểm tra này không kèm mã nào.`;
+        return `Dù báo cáo bật hay tắt, việc kiểm tra phiên bản mới cũng đếm máy tính này một lần mỗi ngày và một lần mỗi tháng. Nó không mang tên hay ID.`;
       case "zh-Hans":
-        return `无论诊断是否开启，检查更新时也会告诉 HeyGM contributors 这台电脑上的 HeyGM 今天和本月是否已经检查过，以便统计有多少台电脑在使用它。其中不含任何 ID。`;
+        return `无论报告是否打开，检查新版本时都会把这台电脑每天计一次、每月计一次。其中没有名称，也没有 ID。`;
       case "zh-Hant":
-        return `無論診斷是否開啟，檢查更新時也會告訴 HeyGM contributors 這台電腦上的 HeyGM 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。`;
+        return `無論報告是否開啟，檢查新版本時都會把這台電腦每天計一次、每月計一次。其中沒有名稱，也沒有 ID。`;
       case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš ĤéýĜṀ çöñţŕîƀûţöŕš ŵĥéţĥéŕ ĤéýĜṀ öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéþöŕţš öñ öŕ öƒƒ, ţĥé çĥéçķ ƒöŕ á ñéŵ ṽéŕšîöñ áļšö çöûñţš ţĥîš çöɱþûţéŕ öñçé á ðáý áñð öñçé á ɱöñţĥ. Îţ çáŕŕîéš ñö ñáɱé áñð ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Whatever Diagnostics says, the update check also tells HeyGM contributors whether HeyGM on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.‬`;
+        return `‮Reports on or off, the check for a new version also counts this computer once a day and once a month. It carries no name and no ID.‬`;
     }
-    return `Whatever Diagnostics says, the update check also tells HeyGM contributors whether HeyGM on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.`;
+    return `Reports on or off, the check for a new version also counts this computer once a day and once a month. It carries no name and no ID.`;
   }
   function settingsSharingWhatWouldLeave(input2) {
     const place2 = input2.place;
@@ -319309,72 +322720,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSoundAmbientMusic() {
     switch (currentLanguage()) {
       case "ar":
-        return `موسيقى هادئة`;
+        return `الموسيقى`;
       case "cs":
-        return `Ambientní hudba`;
+        return `Hudba`;
       case "de":
-        return `Ambient-Musik`;
+        return `Musik`;
       case "es":
-        return `Música ambiental`;
+        return `Música`;
       case "fr":
-        return `Musique d’ambiance`;
+        return `Musique`;
       case "ja":
-        return `アンビエント音楽`;
+        return `音楽`;
       case "ko":
-        return `앰비언트 음악`;
+        return `음악`;
       case "pl":
-        return `Muzyka w tle`;
+        return `Muzyka`;
       case "pt-BR":
-        return `Música ambiente`;
+        return `Música`;
       case "ru":
-        return `Фоновая музыка`;
+        return `Музыка`;
       case "vi":
-        return `Nhạc nền`;
+        return `Nhạc`;
       case "zh-Hans":
-        return `环境音乐`;
+        return `音乐`;
       case "zh-Hant":
-        return `環境音樂`;
+        return `音樂`;
       case "en-XA":
-        return `[Åɱƀîéñţ ɱûšîç ~~~~~]`;
+        return `[Ṁûšîç ~~]`;
       case "ar-XB":
-        return `‮Ambient music‬`;
+        return `‮Music‬`;
     }
-    return `Ambient music`;
+    return `Music`;
   }
   function settingsSoundAmbientMusicDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `موسيقى هادئة تُولَّد إجرائيًا على حاسوبك أثناء تشغيلها، فلا تتكرر أبدًا. تتبع المساعدين وترن نغمة عندما ينتظرك شيء.`;
+        return `موسيقى هادئة أثناء عملك. ترنّ عندما ينتظرك شيء.`;
       case "cs":
-        return `Klidná hudba, kterou váš počítač procedurálně generuje přímo při přehrávání, takže se nikdy neopakuje. Sleduje dění u pomocníků a zazvoní, když na vás něco čeká.`;
+        return `Klidná hudba při práci. Zacinká, když na vás něco čeká.`;
       case "de":
-        return `Ruhige Musik, prozedural auf deinem Computer erzeugt, während sie läuft, darum wiederholt sie sich nie. Die Musik folgt den Helfern und lässt ein Glockenspiel erklingen, wenn etwas auf dich wartet.`;
+        return `Ruhige Musik, während du arbeitest. Sie klingelt, wenn etwas auf dich wartet.`;
       case "es":
-        return `Música tranquila, generada de forma procedural en tu computadora mientras suena, así que nunca se repite. Sigue a los ayudantes y suena una campanilla cuando algo te espera.`;
+        return `Música tranquila mientras trabajas. Suena un aviso cuando algo te espera.`;
       case "fr":
-        return `Une musique apaisante, générée de façon procédurale sur votre ordinateur au fil de l’écoute, si bien qu’elle ne tourne jamais en boucle. La musique suit les assistants et sonne un carillon quand quelque chose vous attend.`;
+        return `Une musique calme pendant que vous travaillez. Elle tinte quand quelque chose vous attend.`;
       case "ja":
-        return `あなたのコンピューターで再生しながらプロシージャル生成する穏やかな音楽なので、ループしません。ヘルパーの動きに合わせて変わり、あなたを待つものがあるとチャイムが鳴ります。`;
+        return `作業中の静かな音楽です。待っているものがあるとチャイムが鳴ります。`;
       case "ko":
-        return `이 컴퓨터에서 재생하는 동안 절차적으로 생성하는 잔잔한 음악이라 반복되지 않아요. 도우미들의 작업을 따라 바뀌고, 사용자님을 기다리는 일이 있으면 차임이 울려요.`;
+        return `일하는 동안 잔잔한 음악이 나와요. 기다리는 일이 있으면 종소리가 나요.`;
       case "pl":
-        return `Spokojna muzyka, generowana proceduralnie na twoim komputerze w trakcie odtwarzania, więc nigdy się nie zapętla. Podąża za pomocnikami i odzywa się dzwonkiem, gdy coś na ciebie czeka.`;
+        return `Spokojna muzyka podczas pracy. Dzwoni, gdy coś na ciebie czeka.`;
       case "pt-BR":
-        return `Música tranquila, gerada proceduralmente no seu computador enquanto toca, então nunca se repete. A música acompanha os ajudantes e toca um sino quando algo espera por você.`;
+        return `Música calma enquanto você trabalha. Ela toca um sinal quando algo espera por você.`;
       case "ru":
-        return `Спокойная музыка, которую ваш компьютер создаёт прямо во время звучания, поэтому она никогда не повторяется по кругу. Она следует за работой помощников и подаёт сигнал, когда что-то ждёт вас.`;
+        return `Спокойная музыка во время работы. Она звенит, когда вас что-то ждёт.`;
       case "vi":
-        return `Nhạc dịu nhẹ, được tạo trực tiếp theo thuật toán trên máy tính của bạn khi phát nên không bao giờ lặp lại. Nhạc đi theo nhịp các trợ thủ và ngân chuông khi có việc chờ bạn.`;
+        return `Nhạc êm khi bạn làm việc. Có tiếng chuông khi có việc chờ bạn.`;
       case "zh-Hans":
-        return `在你的电脑上边播放边程序化生成的舒缓音乐，因此从不循环。它随助手的工作变化，有事等你时会轻声提示。`;
+        return `工作时的轻音乐。有事等你时会响一声。`;
       case "zh-Hant":
-        return `在你的電腦上邊播放邊程序化生成的舒緩音樂，因此從不循環。它隨助手的工作變化，有事等你時會輕聲提示。`;
+        return `工作時的輕音樂。有事等你時會響一聲。`;
       case "en-XA":
-        return `[Çáļɱ ɱûšîç, þŕöçéðûŕáļļý ĝéñéŕáţéð öñ ýöûŕ çöɱþûţéŕ áš îţ þļáýš, šö îţ ñéṽéŕ ļööþš. Îţ ƒöļļöŵš ýöûŕ ĥéļþéŕš áñð çĥîɱéš ŵĥéñ šöɱéţĥîñĝ ŵáîţš ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çáļɱ ɱûšîç ŵĥîļé ýöû ŵöŕķ. Îţ çĥîɱéš ŵĥéñ šöɱéţĥîñĝ ŵáîţš ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Calm music, procedurally generated on your computer as it plays, so it never loops. It follows your helpers and chimes when something waits for you.‬`;
+        return `‮Calm music while you work. It chimes when something waits for you.‬`;
     }
-    return `Calm music, procedurally generated on your computer as it plays, so it never loops. It follows your helpers and chimes when something waits for you.`;
+    return `Calm music while you work. It chimes when something waits for you.`;
   }
   function settingsSoundHeading() {
     switch (currentLanguage()) {
@@ -321740,6 +325151,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Nothing recorded this month‬`;
     }
     return `Nothing recorded this month`;
+  }
+  function settingsSpotPath(input2) {
+    const inner = input2.inner;
+    const page = input2.page;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${page}، ${inner}`;
+      case "cs":
+        return `${page}, ${inner}`;
+      case "de":
+        return `${page}, ${inner}`;
+      case "es":
+        return `${page}, ${inner}`;
+      case "fr":
+        return `${page}, ${inner}`;
+      case "ja":
+        return `${page}、${inner}`;
+      case "ko":
+        return `${page}, ${inner}`;
+      case "pl":
+        return `${page}, ${inner}`;
+      case "pt-BR":
+        return `${page}, ${inner}`;
+      case "ru":
+        return `${page}, ${inner}`;
+      case "vi":
+        return `${page}, ${inner}`;
+      case "zh-Hans":
+        return `${page}，${inner}`;
+      case "zh-Hant":
+        return `${page}，${inner}`;
+      case "en-XA":
+        return `[${page}, ${inner} ~]`;
+      case "ar-XB":
+        return `${page}‮, ‬${inner}`;
+    }
+    return `${page}, ${inner}`;
+  }
+  function settingsStartAtLoginAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يُفتح HeyGM عندما تسجّل الدخول إلى هذا الحاسوب.`;
+      case "cs":
+        return `HeyGM se otevře, když se přihlásíte k tomuto počítači.`;
+      case "de":
+        return `HeyGM öffnet sich, wenn du dich an diesem Computer anmeldest.`;
+      case "es":
+        return `HeyGM se abre cuando inicias sesión en esta computadora.`;
+      case "fr":
+        return `HeyGM s’ouvre quand vous ouvrez une session sur cet ordinateur.`;
+      case "ja":
+        return `このコンピューターにサインインすると HeyGM が開きます。`;
+      case "ko":
+        return `이 컴퓨터에 로그인하면 HeyGM가 열려요.`;
+      case "pl":
+        return `HeyGM otwiera się, gdy logujesz się na tym komputerze.`;
+      case "pt-BR":
+        return `O HeyGM abre quando você entra neste computador.`;
+      case "ru":
+        return `HeyGM открывается, когда вы входите в систему на этом компьютере.`;
+      case "vi":
+        return `HeyGM mở khi bạn đăng nhập vào máy tính này.`;
+      case "zh-Hans":
+        return `你登录这台电脑时，HeyGM 会打开。`;
+      case "zh-Hant":
+        return `你登入這台電腦時，HeyGM 會開啟。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öþéñš ŵĥéñ ýöû šîĝñ îñ ţö ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM opens when you sign in to this computer.‬`;
+    }
+    return `HeyGM opens when you sign in to this computer.`;
   }
   function settingsSteppedDownKept() {
     switch (currentLanguage()) {
@@ -325493,72 +328976,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsPersonalResourcesDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `تستخدم محادثات المساعدين الجديدة التعليمات والمهارات العامة على الحاسوب الذي يقيم عليه GM، ومعها مهارات إضافات الوكلاء التي شغّلتها هناك. تحتفظ الحواسيب الأخرى التي تشغّل العمل بنسخة، لا تُرسل من جديد إلا عند تغيّرها. قواعد المساعدين تحكم التسليم؛ وملفك يوجّه الأسلوب والتقدير.`;
+        return `يقرأ المساعدون الجدد أيضًا ملفات التعليمات والمهارات التي تحتفظ بها لأدوات الذكاء الاصطناعي على حاسوب GM.`;
       case "cs":
-        return `Nové konverzace pomocníků používají globální pokyny a dovednosti z počítače, na kterém běží váš GM, spolu s dovednostmi pluginů agenta, které tam máte zapnuté. Ostatní počítače, na kterých běží práce, si uchovávají kopii, která se znovu odešle jen při změně. Doručení se řídí pravidly pomocníků; váš soubor určuje styl a úsudek.`;
+        return `Noví pomocníci čtou také soubory s pokyny a dovednostmi, které máte pro své nástroje AI v počítači svého GM.`;
       case "de":
-        return `Neue Unterhaltungen von Helfern verwenden die globalen Anweisungen und Skills auf dem Computer, auf dem dein GM lebt, samt den Skills der Agenten-Plugins, die du dort eingeschaltet hast. Andere Computer, die Arbeit ausführen, behalten eine Kopie, die nur nach einer Änderung neu gesendet wird. Die Helfer-Regeln bestimmen die Lieferung; deine Datei leitet Stil und Urteil.`;
+        return `Neue Helfer lesen auch die Anweisungs- und Skill-Dateien, die du für deine KI-Werkzeuge auf dem Computer deines GM hast.`;
       case "es":
-        return `Las nuevas conversaciones de los ayudantes usan las instrucciones y habilidades globales de la computadora donde vive tu GM, junto con las habilidades de los plugins de agente que activaste allí. Otras computadoras que ejecutan trabajo guardan una copia, que se vuelve a enviar solo cuando cambia. Las reglas de los ayudantes rigen la entrega; tu archivo orienta el estilo y el criterio.`;
+        return `Los ayudantes nuevos también leen los archivos de instrucciones y habilidades que tienes para tus herramientas de IA en la computadora de tu GM.`;
       case "fr":
-        return `Les nouvelles conversations des assistants utilisent les instructions et compétences globales du ordinateur où vit votre GM, avec les compétences des plugins d’agent que vous y avez activés. Les autres ordinateurs qui exécutent du travail en gardent une copie, renvoyée seulement quand elle change. Les règles des assistants régissent la livraison ; votre fichier guide le style et le jugement.`;
+        return `Les nouveaux assistants lisent aussi les fichiers d’instructions et de compétences que vous gardez pour vos outils d’IA sur l’ordinateur de votre GM.`;
       case "ja":
-        return `新しいヘルパーの会話では、GMがいるコンピューターの全体の指示とスキルと、そこでオンにしたエージェントプラグインのスキルを使います。作業を実行するほかのコンピューターはその写しを持ち、変更されたときだけ送り直されます。届け方はヘルパーのルールが決め、あなたのファイルは書き方と判断の指針になります。`;
+        return `新しいヘルパーは、GM のコンピューターにある、あなたの AI ツール用の指示とスキルのファイルも読みます。`;
       case "ko":
-        return `새 도우미 대화는 GM이 있는 컴퓨터의 전역 지침과 스킬, 그리고 거기서 켠 에이전트 플러그인의 스킬을 써요. 작업을 실행하는 다른 컴퓨터는 사본을 보관하고, 바뀔 때만 다시 받아요. 전달 방식은 도우미 규칙이 정하고, 사용자님의 파일은 스타일과 판단을 이끌어요.`;
+        return `새 도우미는 GM 컴퓨터에 있는 내 AI 도구용 지침과 스킬 파일도 읽어요.`;
       case "pl":
-        return `Nowe rozmowy pomocników korzystają z globalnych instrukcji i umiejętności komputera, na którym działa twój GM, oraz z umiejętności wtyczek agenta, które tam włączono. Inne komputery wykonujące pracę przechowują kopię, wysyłaną ponownie tylko wtedy, gdy się zmieni. Zasady pomocników rządzą dostarczaniem; twój plik kształtuje styl i ocenę sytuacji.`;
+        return `Nowi pomocnicy czytają też pliki z instrukcjami i umiejętnościami, które trzymasz dla swoich narzędzi AI na komputerze GM.`;
       case "pt-BR":
-        return `As novas conversas dos ajudantes usam as instruções e habilidades globais do computador onde mora seu GM, junto com as habilidades dos plugins de agente que você ativou lá. Os outros computadores que executam trabalho guardam uma cópia, enviada de novo só quando ela muda. As regras dos ajudantes regem a entrega; seu arquivo orienta o estilo e o julgamento.`;
+        return `Os novos ajudantes também leem os arquivos de instruções e habilidades que você mantém para suas ferramentas de IA no computador do seu GM.`;
       case "ru":
-        return `Новые разговоры помощников используют глобальные инструкции и навыки компьютера, где живёт ваш GM, а также навыки плагинов агента, которые вы там включили. Другие компьютеры, выполняющие работу, хранят копию и получают её заново, только когда она меняется. Правила помощников определяют доставку, а ваш файл задаёт стиль и подход к решениям.`;
+        return `Новые помощники также читают файлы инструкций и навыков, которые вы храните для своих ИИ-инструментов на компьютере GM.`;
       case "vi":
-        return `Các cuộc trò chuyện mới của trợ thủ dùng chỉ dẫn và kỹ năng chung của máy tính nơi GM ở, cùng kỹ năng của các plugin tác nhân bạn đã bật ở đó. Các máy tính khác chạy việc sẽ giữ một bản sao, chỉ gửi lại khi có thay đổi. Quy tắc các trợ thủ điều phối việc bàn giao; tệp của bạn định hướng phong cách và đánh giá.`;
+        return `Trợ thủ mới cũng đọc các tệp hướng dẫn và kỹ năng bạn giữ cho công cụ AI trên máy tính của GM.`;
       case "zh-Hans":
-        return `新的助手对话使用你的 GM 所在电脑上的全局说明和技能，以及你在那里开启的智能体插件的技能。运行工作的其他电脑会保留一份副本，只在内容变化时重新发送。助手规则决定交付方式；你的文件引导风格和判断。`;
+        return `新助手也会读取你在 GM 的电脑上为自己的 AI 工具保存的说明和技能文件。`;
       case "zh-Hant":
-        return `新的助手對話會使用你的 GM 所在電腦上的全域指示和技能，以及你在那裡開啟的代理程式外掛的技能。執行工作的其他電腦會保留一份副本，只在內容變更時重新傳送。助手規則決定交付方式；你的檔案引導風格和判斷。`;
+        return `新助手也會讀取你在 GM 的電腦上為自己的 AI 工具保存的說明和技能檔案。`;
       case "en-XA":
-        return `[Ñéŵ ĥéļþéŕ šéššîöñš ûšé ţĥé ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ĜṀ ļîṽéš, ŵîţĥ ţĥé šķîļļš öƒ ţĥé áĝéñţ þļûĝîñš ýöû ţûŕñéð öñ ţĥéŕé. Öţĥéŕ çöɱþûţéŕš ţĥáţ ŕûñ ŵöŕķ ķééþ á çöþý, šéñţ áĝáîñ öñļý ŵĥéñ îţ çĥáñĝéš. Ĥéļþéŕ ŕûļéš ĝöṽéŕñ ðéļîṽéŕý; ýöûŕ ƒîļé ĝûîðéš šţýļé áñð ĵûðĝɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñéŵ ĥéļþéŕš áļšö ŕéáð ţĥé îñšţŕûçţîöñ áñð šķîļļ ƒîļéš ýöû ķééþ ƒöŕ ýöûŕ ÅÎ ţööļš öñ ýöûŕ ĜṀ’š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮New helper sessions use the global instructions and skills of the computer where your GM lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Helper rules govern delivery; your file guides style and judgment.‬`;
+        return `‮New helpers also read the instruction and skill files you keep for your AI tools on your GM’s computer.‬`;
     }
-    return `New helper sessions use the global instructions and skills of the computer where your GM lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Helper rules govern delivery; your file guides style and judgment.`;
+    return `New helpers also read the instruction and skill files you keep for your AI tools on your GM’s computer.`;
   }
   function settingsSubscriptionsPersonalResourcesTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `التعليمات والمهارات العامة`;
+        return `استخدام قواعدي لكل مساعد`;
       case "cs":
-        return `Globální pokyny a dovednosti`;
+        return `Moje vlastní pravidla pro každého pomocníka`;
       case "de":
-        return `Globale Anweisungen und Skills`;
+        return `Meine eigenen Regeln für jeden Helfer`;
       case "es":
-        return `Instrucciones y habilidades globales`;
+        return `Usar mis propias reglas para cada ayudante`;
       case "fr":
-        return `Instructions et compétences globales`;
+        return `Mes propres règles pour chaque assistant`;
       case "ja":
-        return `全体の指示とスキル`;
+        return `すべてのヘルパーに自分のルールを使う`;
       case "ko":
-        return `전역 지침과 스킬`;
+        return `모든 도우미에게 내 규칙 쓰기`;
       case "pl":
-        return `Globalne instrukcje i umiejętności`;
+        return `Moje własne zasady dla każdego pomocnika`;
       case "pt-BR":
-        return `Instruções e habilidades globais`;
+        return `Usar minhas próprias regras em cada ajudante`;
       case "ru":
-        return `Глобальные инструкции и навыки`;
+        return `Мои правила для каждого помощника`;
       case "vi":
-        return `Chỉ dẫn và kỹ năng chung`;
+        return `Dùng quy tắc của tôi cho mọi trợ thủ`;
       case "zh-Hans":
-        return `全局说明和技能`;
+        return `让每个助手都用我自己的规则`;
       case "zh-Hant":
-        return `全域指示和技能`;
+        return `讓每個助手都用我自己的規則`;
       case "en-XA":
-        return `[Ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš ~~~~~~~~~~]`;
+        return `[Ûšé ɱý öŵñ ŕûļéš ƒöŕ éṽéŕý ĥéļþéŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Global instructions and skills‬`;
+        return `‮Use my own rules for every helper‬`;
     }
-    return `Global instructions and skills`;
+    return `Use my own rules for every helper`;
   }
   function settingsSubscriptionsReaderEmpty() {
     switch (currentLanguage()) {
@@ -327172,37 +330655,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const tokens = input2.tokens;
     switch (currentLanguage()) {
       case "ar":
-        return `يلخّص المساعدون المحادثة عند ${tokens} من الرموز، ويلخّصها GM بعد ذلك حين يكون لديه مساعدون كثيرون. ويلخّص كلاهما قبل ذلك حين يرفع النموذج سعره بعد نقطة أدنى.`;
+        return `يلخّص GM والمساعدون الجزء القديم لتوفير التكلفة، عادةً عند ${tokens} رمز.`;
       case "cs":
-        return `Pomocníci shrnují konverzaci po dosažení ${tokens} tokenů a váš GM později, když má mnoho pomocníků. Obojí nastane dřív tam, kde model účtuje víc už od nižší hranice.`;
+        return `Váš GM a pomocníci shrnou starou část, aby ušetřili, obvykle při ${tokens} tokenech.`;
       case "de":
-        return `Deine Helfer fassen eine Unterhaltung bei ${tokens} Tokens zusammen, dein GM bei vielen Helfern später. Beide tun es früher, wo ein Modell schon ab einem niedrigeren Punkt mehr berechnet.`;
+        return `Dein GM und die Helfer fassen den alten Teil zusammen, um Kosten zu sparen, meist bei ${tokens} Tokens.`;
       case "es":
-        return `Los ayudantes resumen una conversación a los ${tokens} tokens, y tu GM más tarde cuando tiene muchos ayudantes. Ambos lo hacen antes si un modelo cobra más a partir de un punto más bajo.`;
+        return `Tu GM y los ayudantes resumen la parte antigua para ahorrar, normalmente a los ${tokens} tokens.`;
       case "fr":
-        return `Les assistants résument une conversation à ${tokens} jetons, et votre GM plus tard quand ses assistants sont nombreux. Les deux le font plus tôt quand un modèle facture davantage au-delà d’un seuil plus bas.`;
+        return `Votre GM et les assistants résument l’ancienne partie pour réduire le coût, en général à ${tokens} jetons.`;
       case "ja":
-        return `ヘルパーは会話が ${tokens} トークンに達すると要約し、GMはヘルパーが多いときはそれより後に要約します。それより手前で料金が上がるモデルでは、どちらもその前に要約します。`;
+        return `GM とヘルパーは古い部分を要約して費用を抑えます。通常は ${tokens} トークンの時点です。`;
       case "ko":
-        return `도우미들은 대화가 ${tokens}토큰에 이르면 요약하고, GM은 도우미가 많으면 더 나중에 요약해요. 더 낮은 지점부터 요금이 오르는 모델에서는 둘 다 그 전에 요약해요.`;
+        return `GM과 도우미가 비용을 아끼려고 오래된 부분을 요약해요. 보통 ${tokens} 토큰에서 해요.`;
       case "pl":
-        return `Pomocnicy streszczają rozmowę przy ${tokens} tokenów, a Twój GM później, gdy ma wielu pomocników. Jedno i drugie następuje wcześniej, jeśli model powyżej niższego progu liczy drożej.`;
+        return `Twój GM i pomocnicy streszczają starą część, żeby obniżyć koszt, zwykle przy ${tokens} tokenach.`;
       case "pt-BR":
-        return `Os ajudantes resumem uma conversa em ${tokens} tokens, e seu GM mais tarde quando há muitos ajudantes. Os dois resumem antes quando um modelo cobra mais a partir de um ponto mais baixo.`;
+        return `Seu GM e os ajudantes resumem a parte antiga para economizar, normalmente aos ${tokens} tokens.`;
       case "ru":
-        return `Помощники делают сводку разговора, когда в нём набирается ${tokens} токенов, а ваш GM — позже, если помощников много. У моделей, которые после меньшего порога берут дороже, сводка в обоих случаях делается раньше.`;
+        return `GM и помощники сжимают старую часть, чтобы сэкономить, обычно при ${tokens} токенах.`;
       case "vi":
-        return `Các trợ thủ tóm tắt cuộc trò chuyện ở mốc ${tokens} token, còn GM tóm tắt muộn hơn khi các trợ thủ đông. Cả hai tóm tắt sớm hơn khi mô hình tính phí cao hơn sau một ngưỡng thấp hơn.`;
+        return `GM và trợ thủ tóm tắt phần cũ để tiết kiệm, thường ở ${tokens} token.`;
       case "zh-Hans":
-        return `助手在对话达到 ${tokens} 个 token 时总结；助手多时，你的 GM 会晚一些再总结。若模型在更低的位置开始加价，两者都会提前总结。`;
+        return `你的 GM 和助手会总结旧内容来节省费用，通常在 ${tokens} 个令牌时进行。`;
       case "zh-Hant":
-        return `助手會在對話達到 ${tokens} 個 token 時摘要；助手多時，你的 GM 會晚一點才摘要。若模型在更低的位置開始加價，兩者都會提早摘要。`;
+        return `你的 GM 和助手會總結舊內容來節省費用，通常在 ${tokens} 個權杖時進行。`;
       case "en-XA":
-        return `[Ýöûŕ ĥéļþéŕš šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, áñð ýöûŕ ĜṀ ļáţéŕ ŵĥéñ îţ ĥáš ɱáñý ĥéļþéŕš. Åļļ ðö šö šööñéŕ ŵĥéŕé á ɱöðéļ çĥáŕĝéš ɱöŕé þášţ á ļöŵéŕ þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ áñð ĥéļþéŕš šûɱ ûþ ţĥé öļð þáŕţ ţö šáṽé çöšţ, ûšûáļļý áţ ${tokens} ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your helpers summarize a conversation at ‬${tokens}‮ tokens, and your GM later when it has many helpers. All do so sooner where a model charges more past a lower point.‬`;
+        return `‮Your GM and helpers sum up the old part to save cost, usually at ‬${tokens}‮ tokens.‬`;
     }
-    return `Your helpers summarize a conversation at ${tokens} tokens, and your GM later when it has many helpers. All do so sooner where a model charges more past a lower point.`;
+    return `Your GM and helpers sum up the old part to save cost, usually at ${tokens} tokens.`;
   }
   function settingsSummaryPointDescriptionModelLimit() {
     switch (currentLanguage()) {
@@ -327456,37 +330939,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSummaryPointTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `تلخيص المحادثات الطويلة عند`;
+        return `اختصار المحادثات الطويلة`;
       case "cs":
-        return `Kdy shrnovat dlouhé konverzace`;
+        return `Zkracovat dlouhé konverzace`;
       case "de":
-        return `Lange Unterhaltungen zusammenfassen bei`;
+        return `Lange Chats kürzen`;
       case "es":
-        return `Resumir conversaciones largas a los`;
+        return `Acortar los chats largos`;
       case "fr":
-        return `Résumer les longues conversations à`;
+        return `Raccourcir les longues discussions`;
       case "ja":
-        return `長い会話を要約する位置`;
+        return `長い会話を短くする`;
       case "ko":
-        return `긴 대화를 요약하는 지점`;
+        return `긴 대화 줄이기`;
       case "pl":
-        return `Streszczaj długie rozmowy przy`;
+        return `Skracaj długie rozmowy`;
       case "pt-BR":
-        return `Resumir conversas longas em`;
+        return `Encurtar conversas longas`;
       case "ru":
-        return `Порог сводки длинных разговоров`;
+        return `Сокращать длинные беседы`;
       case "vi":
-        return `Tóm tắt cuộc trò chuyện dài ở mốc`;
+        return `Rút gọn cuộc trò chuyện dài`;
       case "zh-Hans":
-        return `长对话在此处总结`;
+        return `缩短很长的对话`;
       case "zh-Hant":
-        return `長對話在此處摘要`;
+        return `縮短很長的對話`;
       case "en-XA":
-        return `[Šûɱɱáŕîžé ļöñĝ çöñṽéŕšáţîöñš áţ ~~~~~~~~~~~]`;
+        return `[Šĥöŕţéñ ļöñĝ çĥáţš ~~~~~~]`;
       case "ar-XB":
-        return `‮Summarize long conversations at‬`;
+        return `‮Shorten long chats‬`;
     }
-    return `Summarize long conversations at`;
+    return `Shorten long chats`;
   }
   function settingsSummaryPointTokens(input2) {
     const tokens = input2.tokens;
@@ -330040,109 +333523,109 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const host = input2.host;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يصل استخدام مساعديك إلى ${host}، وهو اتصال التقارير الخاص بك في الإعدادات ← الذكاء. رفض ${host} آخر إرسال: راجع هناك عنوان الاتصال وترويساته.`;
+        return `لا يصل استخدام مساعديك إلى ${host}، وهو اتصال التقارير الخاص بك في الإعدادات ← الذكاء الاصطناعي والإنفاق. رفض ${host} آخر إرسال: راجع هناك عنوان الاتصال وترويساته.`;
       case "cs":
-        return `Využití vašich pomocníků se nedostává na server ${host}, vaše připojení pro hlášení v Nastavení → Inteligence. Server ${host} poslední odeslání odmítl: zkontrolujte tam adresu a hlavičky připojení.`;
+        return `Využití vašich pomocníků se nedostává na server ${host}, vaše připojení pro hlášení v Nastavení → AI a útrata. Server ${host} poslední odeslání odmítl: zkontrolujte tam adresu a hlavičky připojení.`;
       case "de":
-        return `Die Nutzung deiner Helfer kommt nicht bei ${host} an, deiner Berichtsverbindung in Einstellungen → Intelligenz. ${host} hat den letzten Versand abgewiesen: Prüfe dort Adresse und Header der Verbindung.`;
+        return `Die Nutzung deiner Helfer kommt nicht bei ${host} an, deiner Berichtsverbindung in Einstellungen → KI und Kosten. ${host} hat den letzten Versand abgewiesen: Prüfe dort Adresse und Header der Verbindung.`;
       case "es":
-        return `El uso de tus ayudantes no está llegando a ${host}, tu conexión de informes en Configuración → Inteligencia. ${host} rechazó el último envío: revisa allí la dirección y los encabezados de la conexión.`;
+        return `El uso de tus ayudantes no está llegando a ${host}, tu conexión de informes en Configuración → IA y gastos. ${host} rechazó el último envío: revisa allí la dirección y los encabezados de la conexión.`;
       case "fr":
-        return `L’utilisation de vos assistants n’arrive pas à ${host}, votre connexion de rapports dans Réglages → Intelligence. ${host} a refusé le dernier envoi : vérifiez-y l’adresse et les en-têtes de la connexion.`;
+        return `L’utilisation de vos assistants n’arrive pas à ${host}, votre connexion de rapports dans Réglages → IA et dépenses. ${host} a refusé le dernier envoi : vérifiez-y l’adresse et les en-têtes de la connexion.`;
       case "ja":
-        return `ヘルパーの使用量が、設定 → インテリジェンスの報告用の接続 ${host} に届いていません。${host} が前回の送信を拒否しました。そこで接続のアドレスとヘッダーを確認してください。`;
+        return `ヘルパーの使用量が、設定 → AI と費用の報告用の接続 ${host} に届いていません。${host} が前回の送信を拒否しました。そこで接続のアドレスとヘッダーを確認してください。`;
       case "ko":
-        return `도우미들의 사용량이 설정 → 지능의 보고 연결인 ${host}에 전달되지 않고 있어요. ${host}에서 마지막 전송을 거부했어요. 거기서 연결의 주소와 헤더를 확인하세요.`;
+        return `도우미들의 사용량이 설정 → AI와 비용의 보고 연결인 ${host}에 전달되지 않고 있어요. ${host}에서 마지막 전송을 거부했어요. 거기서 연결의 주소와 헤더를 확인하세요.`;
       case "pl":
-        return `Użycie twoich pomocników nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → Inteligencja. ${host} odrzucił ostatnią wysyłkę: sprawdź tam adres i nagłówki połączenia.`;
+        return `Użycie twoich pomocników nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → AI i wydatki. ${host} odrzucił ostatnią wysyłkę: sprawdź tam adres i nagłówki połączenia.`;
       case "pt-BR":
-        return `O uso dos seus ajudantes não está chegando a ${host}, sua conexão de relatórios em Ajustes → Inteligência. ${host} recusou o último envio: confira lá o endereço e os cabeçalhos da conexão.`;
+        return `O uso dos seus ajudantes não está chegando a ${host}, sua conexão de relatórios em Ajustes → IA e gastos. ${host} recusou o último envio: confira lá o endereço e os cabeçalhos da conexão.`;
       case "ru":
-        return `Данные об использовании ваших помощников не доходят до сервера ${host} — вашего подключения для отчётов в разделе Настройки → Интеллект. Сервер ${host} отклонил последнюю отправку: проверьте там адрес и заголовки подключения.`;
+        return `Данные об использовании ваших помощников не доходят до сервера ${host} — вашего подключения для отчётов в разделе Настройки → ИИ и расходы. Сервер ${host} отклонил последнюю отправку: проверьте там адрес и заголовки подключения.`;
       case "vi":
-        return `Mức sử dụng của các trợ thủ không tới được ${host}, kết nối báo cáo của bạn trong Cài đặt → Trí tuệ. ${host} đã từ chối lần gửi gần nhất: hãy kiểm tra địa chỉ và tiêu đề (header) của kết nối tại đó.`;
+        return `Mức sử dụng của các trợ thủ không tới được ${host}, kết nối báo cáo của bạn trong Cài đặt → AI và chi tiêu. ${host} đã từ chối lần gửi gần nhất: hãy kiểm tra địa chỉ và tiêu đề (header) của kết nối tại đó.`;
       case "zh-Hans":
-        return `助手的用量没有送达 ${host}，即你在设置 → 智能中的报告连接。${host} 拒收了上一次发送：请在那里检查连接的地址和请求头。`;
+        return `助手的用量没有送达 ${host}，即你在设置 → AI 和花费中的报告连接。${host} 拒收了上一次发送：请在那里检查连接的地址和请求头。`;
       case "zh-Hant":
-        return `助手的用量沒有送達 ${host}，也就是你在設定 → 智慧等級中的回報連線。${host} 拒收了上一次傳送：請在那裡檢查連線的位址和標頭。`;
+        return `助手的用量沒有送達 ${host}，也就是你在設定 → AI 和花費中的回報連線。${host} 拒收了上一次傳送：請在那裡檢查連線的位址和標頭。`;
       case "en-XA":
-        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ${host} ţûŕñéð ţĥé ļášţ šéñð áŵáý: çĥéçķ ţĥé çöññéçţîöñ’š áððŕéšš áñð ĥéáðéŕš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. ${host} ţûŕñéð ţĥé ļášţ šéñð áŵáý: çĥéçķ ţĥé çöññéçţîöñ’š áððŕéšš áñð ĥéáðéŕš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your helpers’ usage is not reaching ‬${host}‮, your reporting connection in Settings → Intelligence. ‬${host}‮ turned the last send away: check the connection’s address and headers there.‬`;
+        return `‮Your helpers’ usage is not reaching ‬${host}‮, your reporting connection in Settings → AI and spending. ‬${host}‮ turned the last send away: check the connection’s address and headers there.‬`;
     }
-    return `Your helpers’ usage is not reaching ${host}, your reporting connection in Settings → Intelligence. ${host} turned the last send away: check the connection’s address and headers there.`;
+    return `Your helpers’ usage is not reaching ${host}, your reporting connection in Settings → AI and spending. ${host} turned the last send away: check the connection’s address and headers there.`;
   }
   function settingsUsageConnectionLineSecure(input2) {
     const host = input2.host;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يصل استخدام مساعديك إلى ${host}، وهو اتصال التقارير الخاص بك في الإعدادات ← الذكاء. تعذّر على التطبيق إنشاء اتصال آمن بـ ${host}. إذا كان ${host} تابعًا لشركتك، فاجعل هذا الحاسوب يثق به، ثم أغلق HeyGM وافتحه من جديد.`;
+        return `لا يصل استخدام مساعديك إلى ${host}، وهو اتصال التقارير الخاص بك في الإعدادات ← الذكاء الاصطناعي والإنفاق. تعذّر على التطبيق إنشاء اتصال آمن بـ ${host}. إذا كان ${host} تابعًا لشركتك، فاجعل هذا الحاسوب يثق به، ثم أغلق HeyGM وافتحه من جديد.`;
       case "cs":
-        return `Využití vašich pomocníků se nedostává na server ${host}, vaše připojení pro hlášení v Nastavení → Inteligence. Aplikace se nemohla k serveru ${host} bezpečně připojit. Pokud server ${host} patří vaší firmě, nastavte tento počítač, aby mu důvěřoval, a pak aplikaci HeyGM ukončete a znovu otevřete.`;
+        return `Využití vašich pomocníků se nedostává na server ${host}, vaše připojení pro hlášení v Nastavení → AI a útrata. Aplikace se nemohla k serveru ${host} bezpečně připojit. Pokud server ${host} patří vaší firmě, nastavte tento počítač, aby mu důvěřoval, a pak aplikaci HeyGM ukončete a znovu otevřete.`;
       case "de":
-        return `Die Nutzung deiner Helfer kommt nicht bei ${host} an, deiner Berichtsverbindung in Einstellungen → Intelligenz. Die App konnte keine sichere Verbindung zu ${host} herstellen. Gehört ${host} deiner Firma, lass diesen Computer ihm vertrauen, beende HeyGM dann und öffne es erneut.`;
+        return `Die Nutzung deiner Helfer kommt nicht bei ${host} an, deiner Berichtsverbindung in Einstellungen → KI und Kosten. Die App konnte keine sichere Verbindung zu ${host} herstellen. Gehört ${host} deiner Firma, lass diesen Computer ihm vertrauen, beende HeyGM dann und öffne es erneut.`;
       case "es":
-        return `El uso de tus ayudantes no está llegando a ${host}, tu conexión de informes en Configuración → Inteligencia. La app no pudo conectarse de forma segura a ${host}. Si ${host} es de tu empresa, haz que esta computadora confíe en él; luego cierra HeyGM y vuelve a abrirlo.`;
+        return `El uso de tus ayudantes no está llegando a ${host}, tu conexión de informes en Configuración → IA y gastos. La app no pudo conectarse de forma segura a ${host}. Si ${host} es de tu empresa, haz que esta computadora confíe en él; luego cierra HeyGM y vuelve a abrirlo.`;
       case "fr":
-        return `L’utilisation de vos assistants n’arrive pas à ${host}, votre connexion de rapports dans Réglages → Intelligence. L’app n’a pas pu se connecter de façon sécurisée à ${host}. Si ${host} appartient à votre entreprise, faites en sorte que cet ordinateur lui fasse confiance, puis quittez HeyGM et rouvrez-le.`;
+        return `L’utilisation de vos assistants n’arrive pas à ${host}, votre connexion de rapports dans Réglages → IA et dépenses. L’app n’a pas pu se connecter de façon sécurisée à ${host}. Si ${host} appartient à votre entreprise, faites en sorte que cet ordinateur lui fasse confiance, puis quittez HeyGM et rouvrez-le.`;
       case "ja":
-        return `ヘルパーの使用量が、設定 → インテリジェンスの報告用の接続 ${host} に届いていません。アプリが ${host} に安全に接続できませんでした。${host} が会社のものなら、このコンピューターが信頼するように設定してから、HeyGM を終了してもう一度開いてください。`;
+        return `ヘルパーの使用量が、設定 → AI と費用の報告用の接続 ${host} に届いていません。アプリが ${host} に安全に接続できませんでした。${host} が会社のものなら、このコンピューターが信頼するように設定してから、HeyGM を終了してもう一度開いてください。`;
       case "ko":
-        return `도우미들의 사용량이 설정 → 지능의 보고 연결인 ${host}에 전달되지 않고 있어요. 앱이 ${host}에 안전하게 연결하지 못했어요. 회사 자체 주소라면 이 컴퓨터에서 신뢰하도록 설정한 뒤 HeyGM를 종료하고 다시 열어 주세요.`;
+        return `도우미들의 사용량이 설정 → AI와 비용의 보고 연결인 ${host}에 전달되지 않고 있어요. 앱이 ${host}에 안전하게 연결하지 못했어요. 회사 자체 주소라면 이 컴퓨터에서 신뢰하도록 설정한 뒤 HeyGM를 종료하고 다시 열어 주세요.`;
       case "pl":
-        return `Użycie twoich pomocników nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → Inteligencja. Aplikacja nie mogła bezpiecznie połączyć się z ${host}. Jeśli ${host} należy do twojej firmy, ustaw na tym komputerze zaufanie do niego, a potem zamknij i otwórz ponownie HeyGM.`;
+        return `Użycie twoich pomocników nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → AI i wydatki. Aplikacja nie mogła bezpiecznie połączyć się z ${host}. Jeśli ${host} należy do twojej firmy, ustaw na tym komputerze zaufanie do niego, a potem zamknij i otwórz ponownie HeyGM.`;
       case "pt-BR":
-        return `O uso dos seus ajudantes não está chegando a ${host}, sua conexão de relatórios em Ajustes → Inteligência. O app não conseguiu se conectar com segurança a ${host}. Se ${host} for da sua empresa, faça este computador confiar nele e depois encerre o HeyGM e abra-o novamente.`;
+        return `O uso dos seus ajudantes não está chegando a ${host}, sua conexão de relatórios em Ajustes → IA e gastos. O app não conseguiu se conectar com segurança a ${host}. Se ${host} for da sua empresa, faça este computador confiar nele e depois encerre o HeyGM e abra-o novamente.`;
       case "ru":
-        return `Данные об использовании ваших помощников не доходят до сервера ${host} — вашего подключения для отчётов в разделе Настройки → Интеллект. Приложению не удалось установить защищённое соединение с сервером ${host}. Если сервер ${host} принадлежит вашей компании, настройте этот компьютер так, чтобы он ему доверял, затем закройте и снова откройте HeyGM.`;
+        return `Данные об использовании ваших помощников не доходят до сервера ${host} — вашего подключения для отчётов в разделе Настройки → ИИ и расходы. Приложению не удалось установить защищённое соединение с сервером ${host}. Если сервер ${host} принадлежит вашей компании, настройте этот компьютер так, чтобы он ему доверял, затем закройте и снова откройте HeyGM.`;
       case "vi":
-        return `Mức sử dụng của các trợ thủ không tới được ${host}, kết nối báo cáo của bạn trong Cài đặt → Trí tuệ. Ứng dụng không thể kết nối an toàn tới ${host}. Nếu ${host} thuộc công ty bạn, hãy để máy tính này tin cậy máy chủ đó, rồi thoát và mở lại HeyGM.`;
+        return `Mức sử dụng của các trợ thủ không tới được ${host}, kết nối báo cáo của bạn trong Cài đặt → AI và chi tiêu. Ứng dụng không thể kết nối an toàn tới ${host}. Nếu ${host} thuộc công ty bạn, hãy để máy tính này tin cậy máy chủ đó, rồi thoát và mở lại HeyGM.`;
       case "zh-Hans":
-        return `助手的用量没有送达 ${host}，即你在设置 → 智能中的报告连接。应用无法与 ${host} 建立安全连接。如果 ${host} 是你公司自己的，请让这台电脑信任它，然后退出 HeyGM 并重新打开。`;
+        return `助手的用量没有送达 ${host}，即你在设置 → AI 和花费中的报告连接。应用无法与 ${host} 建立安全连接。如果 ${host} 是你公司自己的，请让这台电脑信任它，然后退出 HeyGM 并重新打开。`;
       case "zh-Hant":
-        return `助手的用量沒有送達 ${host}，也就是你在設定 → 智慧等級中的回報連線。程式無法與 ${host} 建立安全連線。如果 ${host} 是你公司自己的，請讓這台電腦信任它，然後結束 HeyGM 並重新開啟。`;
+        return `助手的用量沒有送達 ${host}，也就是你在設定 → AI 和花費中的回報連線。程式無法與 ${host} 建立安全連線。如果 ${host} 是你公司自己的，請讓這台電腦信任它，然後結束 HeyGM 並重新開啟。`;
       case "en-XA":
-        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. Ţĥé áþþ çöûļð ñöţ çöññéçţ ţö ${host} šéçûŕéļý. Îƒ ${host} îš ýöûŕ çöɱþáñý’š öŵñ, ĥáṽé ţĥîš çöɱþûţéŕ ţŕûšţ îţ, ţĥéñ ǫûîţ áñð ŕéöþéñ ĤéýĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. Ţĥé áþþ çöûļð ñöţ çöññéçţ ţö ${host} šéçûŕéļý. Îƒ ${host} îš ýöûŕ çöɱþáñý’š öŵñ, ĥáṽé ţĥîš çöɱþûţéŕ ţŕûšţ îţ, ţĥéñ ǫûîţ áñð ŕéöþéñ ĤéýĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your helpers’ usage is not reaching ‬${host}‮, your reporting connection in Settings → Intelligence. The app could not connect to ‬${host}‮ securely. If ‬${host}‮ is your company’s own, have this computer trust it, then quit and reopen HeyGM.‬`;
+        return `‮Your helpers’ usage is not reaching ‬${host}‮, your reporting connection in Settings → AI and spending. The app could not connect to ‬${host}‮ securely. If ‬${host}‮ is your company’s own, have this computer trust it, then quit and reopen HeyGM.‬`;
     }
-    return `Your helpers’ usage is not reaching ${host}, your reporting connection in Settings → Intelligence. The app could not connect to ${host} securely. If ${host} is your company’s own, have this computer trust it, then quit and reopen HeyGM.`;
+    return `Your helpers’ usage is not reaching ${host}, your reporting connection in Settings → AI and spending. The app could not connect to ${host} securely. If ${host} is your company’s own, have this computer trust it, then quit and reopen HeyGM.`;
   }
   function settingsUsageConnectionLineUnreachable(input2) {
     const host = input2.host;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يصل استخدام مساعديك إلى ${host}، وهو اتصال التقارير الخاص بك في الإعدادات ← الذكاء. تعذّر على آخر إرسال الوصول إلى ${host}.`;
+        return `لا يصل استخدام مساعديك إلى ${host}، وهو اتصال التقارير الخاص بك في الإعدادات ← الذكاء الاصطناعي والإنفاق. تعذّر على آخر إرسال الوصول إلى ${host}.`;
       case "cs":
-        return `Využití vašich pomocníků se nedostává na server ${host}, vaše připojení pro hlášení v Nastavení → Inteligence. Poslední odeslání se k serveru ${host} nedostalo.`;
+        return `Využití vašich pomocníků se nedostává na server ${host}, vaše připojení pro hlášení v Nastavení → AI a útrata. Poslední odeslání se k serveru ${host} nedostalo.`;
       case "de":
-        return `Die Nutzung deiner Helfer kommt nicht bei ${host} an, deiner Berichtsverbindung in Einstellungen → Intelligenz. Der letzte Versand hat ${host} nicht erreicht.`;
+        return `Die Nutzung deiner Helfer kommt nicht bei ${host} an, deiner Berichtsverbindung in Einstellungen → KI und Kosten. Der letzte Versand hat ${host} nicht erreicht.`;
       case "es":
-        return `El uso de tus ayudantes no está llegando a ${host}, tu conexión de informes en Configuración → Inteligencia. El último envío no pudo llegar a ${host}.`;
+        return `El uso de tus ayudantes no está llegando a ${host}, tu conexión de informes en Configuración → IA y gastos. El último envío no pudo llegar a ${host}.`;
       case "fr":
-        return `L’utilisation de vos assistants n’arrive pas à ${host}, votre connexion de rapports dans Réglages → Intelligence. Le dernier envoi n’a pas pu joindre ${host}.`;
+        return `L’utilisation de vos assistants n’arrive pas à ${host}, votre connexion de rapports dans Réglages → IA et dépenses. Le dernier envoi n’a pas pu joindre ${host}.`;
       case "ja":
-        return `ヘルパーの使用量が、設定 → インテリジェンスの報告用の接続 ${host} に届いていません。前回の送信は ${host} に到達できませんでした。`;
+        return `ヘルパーの使用量が、設定 → AI と費用の報告用の接続 ${host} に届いていません。前回の送信は ${host} に到達できませんでした。`;
       case "ko":
-        return `도우미들의 사용량이 설정 → 지능의 보고 연결인 ${host}에 전달되지 않고 있어요. 마지막 전송이 ${host}에 닿지 못했어요.`;
+        return `도우미들의 사용량이 설정 → AI와 비용의 보고 연결인 ${host}에 전달되지 않고 있어요. 마지막 전송이 ${host}에 닿지 못했어요.`;
       case "pl":
-        return `Użycie twoich pomocników nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → Inteligencja. Ostatnia wysyłka nie dotarła do ${host}.`;
+        return `Użycie twoich pomocników nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → AI i wydatki. Ostatnia wysyłka nie dotarła do ${host}.`;
       case "pt-BR":
-        return `O uso dos seus ajudantes não está chegando a ${host}, sua conexão de relatórios em Ajustes → Inteligência. O último envio não conseguiu alcançar ${host}.`;
+        return `O uso dos seus ajudantes não está chegando a ${host}, sua conexão de relatórios em Ajustes → IA e gastos. O último envio não conseguiu alcançar ${host}.`;
       case "ru":
-        return `Данные об использовании ваших помощников не доходят до сервера ${host} — вашего подключения для отчётов в разделе Настройки → Интеллект. Последняя отправка не дошла до сервера ${host}.`;
+        return `Данные об использовании ваших помощников не доходят до сервера ${host} — вашего подключения для отчётов в разделе Настройки → ИИ и расходы. Последняя отправка не дошла до сервера ${host}.`;
       case "vi":
-        return `Mức sử dụng của các trợ thủ không tới được ${host}, kết nối báo cáo của bạn trong Cài đặt → Trí tuệ. Lần gửi gần nhất không thể liên lạc với ${host}.`;
+        return `Mức sử dụng của các trợ thủ không tới được ${host}, kết nối báo cáo của bạn trong Cài đặt → AI và chi tiêu. Lần gửi gần nhất không thể liên lạc với ${host}.`;
       case "zh-Hans":
-        return `助手的用量没有送达 ${host}，即你在设置 → 智能中的报告连接。上一次发送无法访问 ${host}。`;
+        return `助手的用量没有送达 ${host}，即你在设置 → AI 和花费中的报告连接。上一次发送无法访问 ${host}。`;
       case "zh-Hant":
-        return `助手的用量沒有送達 ${host}，也就是你在設定 → 智慧等級中的回報連線。上一次傳送連不上 ${host}。`;
+        return `助手的用量沒有送達 ${host}，也就是你在設定 → AI 和花費中的回報連線。上一次傳送連不上 ${host}。`;
       case "en-XA":
-        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. Ţĥé ļášţ šéñð çöûļð ñöţ ŕéáçĥ ${host}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ. Ţĥé ļášţ šéñð çöûļð ñöţ ŕéáçĥ ${host}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your helpers’ usage is not reaching ‬${host}‮, your reporting connection in Settings → Intelligence. The last send could not reach ‬${host}‮.‬`;
+        return `‮Your helpers’ usage is not reaching ‬${host}‮, your reporting connection in Settings → AI and spending. The last send could not reach ‬${host}‮.‬`;
     }
-    return `Your helpers’ usage is not reaching ${host}, your reporting connection in Settings → Intelligence. The last send could not reach ${host}.`;
+    return `Your helpers’ usage is not reaching ${host}, your reporting connection in Settings → AI and spending. The last send could not reach ${host}.`;
   }
   function settingsUsageConnectionLockedNone() {
     switch (currentLanguage()) {
@@ -330498,37 +333981,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageConnectionProblemSecretsLocked() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على الأسرار حفظ ترويسة الآن. افتح الإعدادات ← الأسرار، ثم احفظ مرة أخرى.`;
+        return `تعذّر على الأسرار حفظ ترويسة الآن. افتح الإعدادات ← الخصوصية والبيانات، ثم احفظ مرة أخرى.`;
       case "cs":
-        return `Tajné údaje teď nemohly hlavičku uložit. Otevřete Nastavení → Tajné údaje a pak uložte znovu.`;
+        return `Tajné údaje teď nemohly hlavičku uložit. Otevřete Nastavení → Soukromí a data a pak uložte znovu.`;
       case "de":
-        return `Geheimnisse konnte gerade keinen Header aufbewahren. Öffne Einstellungen → Geheimnisse und speichere dann erneut.`;
+        return `Geheimnisse konnte gerade keinen Header aufbewahren. Öffne Einstellungen → Datenschutz und Daten und speichere dann erneut.`;
       case "es":
-        return `Secretos no pudo guardar un encabezado ahora. Abre Configuración → Secretos y vuelve a guardar.`;
+        return `Secretos no pudo guardar un encabezado ahora. Abre Configuración → Privacidad y datos y vuelve a guardar.`;
       case "fr":
-        return `Secrets n’a pas pu garder un en-tête pour l’instant. Ouvrez Réglages → Secrets, puis enregistrez de nouveau.`;
+        return `Secrets n’a pas pu garder un en-tête pour l’instant. Ouvrez Réglages → Confidentialité et données, puis enregistrez de nouveau.`;
       case "ja":
-        return `シークレットが今ヘッダーを保管できませんでした。設定 → シークレットを開いてから、もう一度保存してください。`;
+        return `シークレットが今ヘッダーを保管できませんでした。設定 → プライバシーとデータを開いてから、もう一度保存してください。`;
       case "ko":
-        return `비밀 정보가 지금 헤더를 보관하지 못했습니다. 설정 → 비밀 정보를 연 다음 다시 저장하세요.`;
+        return `비밀 정보가 지금 헤더를 보관하지 못했습니다. 설정 → 개인정보와 데이터를 연 다음 다시 저장하세요.`;
       case "pl":
-        return `Sekrety nie mogły teraz zapisać nagłówka. Otwórz Ustawienia → Sekrety, a potem zapisz ponownie.`;
+        return `Sekrety nie mogły teraz zapisać nagłówka. Otwórz Ustawienia → Prywatność i dane, a potem zapisz ponownie.`;
       case "pt-BR":
-        return `Segredos não conseguiu guardar um cabeçalho agora. Abra Ajustes → Segredos e salve de novo.`;
+        return `Segredos não conseguiu guardar um cabeçalho agora. Abra Ajustes → Privacidade e dados e salve de novo.`;
       case "ru":
-        return `Сейчас не удалось сохранить заголовок в Секретах. Откройте Настройки → Секреты, затем сохраните ещё раз.`;
+        return `Сейчас не удалось сохранить заголовок в Секретах. Откройте Настройки → Приватность и данные, затем сохраните ещё раз.`;
       case "vi":
-        return `Bí mật hiện không thể lưu tiêu đề (header). Mở Cài đặt → Bí mật, rồi lưu lại.`;
+        return `Bí mật hiện không thể lưu tiêu đề (header). Mở Cài đặt → Quyền riêng tư và dữ liệu, rồi lưu lại.`;
       case "zh-Hans":
-        return `机密暂时无法保存请求头。请打开设置 → 机密，然后再保存一次。`;
+        return `机密暂时无法保存请求头。请打开设置 → 隐私和数据，然后再保存一次。`;
       case "zh-Hant":
-        return `機密暫時無法保存標頭。請開啟設定 → 機密，然後再儲存一次。`;
+        return `機密暫時無法保存標頭。請開啟設定 → 隱私和資料，然後再儲存一次。`;
       case "en-XA":
-        return `[Šéçŕéţš çöûļð ñöţ ķééþ á ĥéáðéŕ ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Šéçŕéţš, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš çöûļð ñöţ ķééþ á ĥéáðéŕ ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets could not keep a header just now. Open Settings → Secrets, then save again.‬`;
+        return `‮Secrets could not keep a header just now. Open Settings → Privacy and data, then save again.‬`;
     }
-    return `Secrets could not keep a header just now. Open Settings → Secrets, then save again.`;
+    return `Secrets could not keep a header just now. Open Settings → Privacy and data, then save again.`;
   }
   function settingsUsageConnectionProtocol() {
     switch (currentLanguage()) {
@@ -330991,37 +334474,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageConnectionTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `تقارير الاستخدام`;
+        return `إرسال الاستخدام إلى أداة أخرى`;
       case "cs":
-        return `Hlášení využití`;
+        return `Posílat využití do jiného nástroje`;
       case "de":
-        return `Nutzungsberichte`;
+        return `Verbrauch an ein anderes Tool senden`;
       case "es":
-        return `Informes de uso`;
+        return `Enviar el uso a otra herramienta`;
       case "fr":
-        return `Rapports d’utilisation`;
+        return `Envoyer l’utilisation à un autre outil`;
       case "ja":
-        return `使用量の報告`;
+        return `使用量を別のツールに送る`;
       case "ko":
-        return `사용량 보고`;
+        return `사용량을 다른 도구로 보내기`;
       case "pl":
-        return `Raportowanie użycia`;
+        return `Wysyłaj zużycie do innego narzędzia`;
       case "pt-BR":
-        return `Relatórios de uso`;
+        return `Enviar o uso para outra ferramenta`;
       case "ru":
-        return `Отчёты об использовании`;
+        return `Отправлять расход в другой инструмент`;
       case "vi":
-        return `Báo cáo sử dụng`;
+        return `Gửi mức dùng sang công cụ khác`;
       case "zh-Hans":
-        return `用量报告`;
+        return `把用量发送到其他工具`;
       case "zh-Hant":
-        return `用量回報`;
+        return `把用量傳送到其他工具`;
       case "en-XA":
-        return `[Ûšáĝé ŕéþöŕţîñĝ ~~~~~]`;
+        return `[Šéñð ûšáĝé ţö áñöţĥéŕ ţööļ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Usage reporting‬`;
+        return `‮Send usage to another tool‬`;
     }
-    return `Usage reporting`;
+    return `Send usage to another tool`;
   }
   function settingsUsageConnectionUseOperation(input2) {
     const host = input2.host;
@@ -336561,37 +340044,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const host = input2.host;
     switch (currentLanguage()) {
       case "ar":
-        return `يُبلَّغ عن استخدام مساعديك أيضًا إلى ${host}، كما يطلب اتصال التقارير في الإعدادات ← الذكاء.`;
+        return `يُبلَّغ عن استخدام مساعديك أيضًا إلى ${host}، كما يطلب اتصال التقارير في الإعدادات ← الذكاء الاصطناعي والإنفاق.`;
       case "cs":
-        return `Využití vašich pomocníků se navíc hlásí na server ${host}, jak žádá vaše připojení pro hlášení v Nastavení → Inteligence.`;
+        return `Využití vašich pomocníků se navíc hlásí na server ${host}, jak žádá vaše připojení pro hlášení v Nastavení → AI a útrata.`;
       case "de":
-        return `Die Nutzung deiner Helfer wird außerdem an ${host} gemeldet, wie es deine Berichtsverbindung in Einstellungen → Intelligenz verlangt.`;
+        return `Die Nutzung deiner Helfer wird außerdem an ${host} gemeldet, wie es deine Berichtsverbindung in Einstellungen → KI und Kosten verlangt.`;
       case "es":
-        return `El uso de tus ayudantes también se informa a ${host}, como pide tu conexión de informes en Configuración → Inteligencia.`;
+        return `El uso de tus ayudantes también se informa a ${host}, como pide tu conexión de informes en Configuración → IA y gastos.`;
       case "fr":
-        return `L’utilisation de vos assistants est aussi signalée à ${host}, comme le demande votre connexion de rapports dans Réglages → Intelligence.`;
+        return `L’utilisation de vos assistants est aussi signalée à ${host}, comme le demande votre connexion de rapports dans Réglages → IA et dépenses.`;
       case "ja":
-        return `設定 → インテリジェンスの報告用の接続に従い、ヘルパーの使用量は ${host} にも報告されます。`;
+        return `設定 → AI と費用の報告用の接続に従い、ヘルパーの使用量は ${host} にも報告されます。`;
       case "ko":
-        return `설정 → 지능의 보고 연결에 따라 도우미들의 사용량은 ${host}에도 보고됩니다.`;
+        return `설정 → AI와 비용의 보고 연결에 따라 도우미들의 사용량은 ${host}에도 보고됩니다.`;
       case "pl":
-        return `Użycie twoich pomocników jest też raportowane do serwera ${host}, zgodnie z twoim połączeniem raportowania w sekcji Ustawienia → Inteligencja.`;
+        return `Użycie twoich pomocników jest też raportowane do serwera ${host}, zgodnie z twoim połączeniem raportowania w sekcji Ustawienia → AI i wydatki.`;
       case "pt-BR":
-        return `O uso dos seus ajudantes também é informado a ${host}, como pede sua conexão de relatórios em Ajustes → Inteligência.`;
+        return `O uso dos seus ajudantes também é informado a ${host}, como pede sua conexão de relatórios em Ajustes → IA e gastos.`;
       case "ru":
-        return `Данные об использовании ваших помощников также отправляются на сервер ${host}, как задано в вашем подключении для отчётов в разделе Настройки → Интеллект.`;
+        return `Данные об использовании ваших помощников также отправляются на сервер ${host}, как задано в вашем подключении для отчётов в разделе Настройки → ИИ и расходы.`;
       case "vi":
-        return `Mức sử dụng của các trợ thủ cũng được báo cáo tới ${host}, theo kết nối báo cáo của bạn trong Cài đặt → Trí tuệ.`;
+        return `Mức sử dụng của các trợ thủ cũng được báo cáo tới ${host}, theo kết nối báo cáo của bạn trong Cài đặt → AI và chi tiêu.`;
       case "zh-Hans":
-        return `按照你在设置 → 智能中的报告连接，助手的用量也会报告给 ${host}。`;
+        return `按照你在设置 → AI 和花费中的报告连接，助手的用量也会报告给 ${host}。`;
       case "zh-Hant":
-        return `依照你在設定 → 智慧等級中的回報連線，助手的用量也會回報給 ${host}。`;
+        return `依照你在設定 → AI 和花費中的回報連線，助手的用量也會回報給 ${host}。`;
       case "en-XA":
-        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš áļšö ŕéþöŕţéð ţö ${host}, áš ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĥéļþéŕš’ ûšáĝé îš áļšö ŕéþöŕţéð ţö ${host}, áš ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → ÅÎ áñð šþéñðîñĝ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your helpers’ usage is also reported to ‬${host}‮, as your reporting connection in Settings → Intelligence asks.‬`;
+        return `‮Your helpers’ usage is also reported to ‬${host}‮, as your reporting connection in Settings → AI and spending asks.‬`;
     }
-    return `Your helpers’ usage is also reported to ${host}, as your reporting connection in Settings → Intelligence asks.`;
+    return `Your helpers’ usage is also reported to ${host}, as your reporting connection in Settings → AI and spending asks.`;
   }
   function settingsUsageReportsTo(input2) {
     const host = input2.host;
@@ -337652,41 +341135,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No record of this task has a price, so it has no estimate.‬`;
     }
     return `No record of this task has a price, so it has no estimate.`;
-  }
-  function settingsUsageTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الاستخدام`;
-      case "cs":
-        return `Využití`;
-      case "de":
-        return `Nutzung`;
-      case "es":
-        return `Uso`;
-      case "fr":
-        return `Utilisation`;
-      case "ja":
-        return `使用量`;
-      case "ko":
-        return `사용량`;
-      case "pl":
-        return `Użycie`;
-      case "pt-BR":
-        return `Uso`;
-      case "ru":
-        return `Использование`;
-      case "vi":
-        return `Sử dụng`;
-      case "zh-Hans":
-        return `用量`;
-      case "zh-Hant":
-        return `用量`;
-      case "en-XA":
-        return `[Ûšáĝé ~~]`;
-      case "ar-XB":
-        return `‮Usage‬`;
-    }
-    return `Usage`;
   }
   function settingsUsageToday() {
     switch (currentLanguage()) {
@@ -341545,37 +344993,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsWebSearchProblemSecretsLocked() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف الخدمة مرة أخرى.`;
+        return `تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الخصوصية والبيانات، ثم أضف الخدمة مرة أخرى.`;
       case "cs":
-        return `Tajné údaje teď nemohly klíč uložit. Otevřete Nastavení → Tajné údaje a pak službu přidejte znovu.`;
+        return `Tajné údaje teď nemohly klíč uložit. Otevřete Nastavení → Soukromí a data a pak službu přidejte znovu.`;
       case "de":
-        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Dienst dann erneut hinzu.`;
+        return `Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Datenschutz und Daten und füge den Dienst dann erneut hinzu.`;
       case "es":
-        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Secretos y vuelve a agregar el servicio.`;
+        return `Secretos no pudo guardar la clave ahora. Abre Configuración → Privacidad y datos y vuelve a agregar el servicio.`;
       case "fr":
-        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Secrets, puis ajoutez de nouveau le service.`;
+        return `Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Confidentialité et données, puis ajoutez de nouveau le service.`;
       case "ja":
-        return `シークレットが今キーを保管できませんでした。設定 → シークレットを開いてから、もう一度サービスを追加してください。`;
+        return `シークレットが今キーを保管できませんでした。設定 → プライバシーとデータを開いてから、もう一度サービスを追加してください。`;
       case "ko":
-        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 비밀 정보를 연 다음 서비스를 다시 추가하세요.`;
+        return `비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 개인정보와 데이터를 연 다음 서비스를 다시 추가하세요.`;
       case "pl":
-        return `Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Sekrety, a potem dodaj usługę ponownie.`;
+        return `Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Prywatność i dane, a potem dodaj usługę ponownie.`;
       case "pt-BR":
-        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Segredos e adicione o serviço de novo.`;
+        return `Segredos não conseguiu guardar a chave agora. Abra Ajustes → Privacidade e dados e adicione o serviço de novo.`;
       case "ru":
-        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте сервис снова.`;
+        return `Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Приватность и данные, затем добавьте сервис снова.`;
       case "vi":
-        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại dịch vụ.`;
+        return `Bí mật hiện không thể lưu khóa. Mở Cài đặt → Quyền riêng tư và dữ liệu, rồi thêm lại dịch vụ.`;
       case "zh-Hans":
-        return `机密暂时无法保存密钥。请打开设置 → 机密，然后重新添加该服务。`;
+        return `机密暂时无法保存密钥。请打开设置 → 隐私和数据，然后重新添加该服务。`;
       case "zh-Hant":
-        return `機密暫時無法保存金鑰。請開啟設定 → 機密，然後重新新增該服務。`;
+        return `機密暫時無法保存金鑰。請開啟設定 → 隱私和資料，然後重新新增該服務。`;
       case "en-XA":
-        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Šéçŕéţš, ţĥéñ áðð ţĥé šéŕṽîçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéçŕéţš çöûļð ñöţ ķééþ ţĥé ķéý ĵûšţ ñöŵ. Öþéñ Šéţţîñĝš → Þŕîṽáçý áñð ðáţá, ţĥéñ áðð ţĥé šéŕṽîçé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Secrets could not keep the key just now. Open Settings → Secrets, then add the service again.‬`;
+        return `‮Secrets could not keep the key just now. Open Settings → Privacy and data, then add the service again.‬`;
     }
-    return `Secrets could not keep the key just now. Open Settings → Secrets, then add the service again.`;
+    return `Secrets could not keep the key just now. Open Settings → Privacy and data, then add the service again.`;
   }
   function settingsWebSearchRefused(input2) {
     const service = input2.service;
@@ -347997,37 +351445,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settleProblemNotSignedIn() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يُسجَّل دخول التطبيق حيث يُستضاف المشروع - سجّل الدخول من الإعدادات ← المشاريع، أو أبقِ المشروع على هذا الكمبيوتر`;
+        return `لم يُسجَّل دخول التطبيق حيث يُستضاف المشروع - سجّل الدخول من الإعدادات ← الألعاب والأدوات، أو أبقِ المشروع على هذا الكمبيوتر`;
       case "cs":
-        return `aplikace není přihlášená tam, kde je projekt uložený – přihlaste se v Nastavení → Projekty, nebo projekt ponechte na tomto počítači`;
+        return `aplikace není přihlášená tam, kde je projekt uložený – přihlaste se v Nastavení → Hry a nástroje, nebo projekt ponechte na tomto počítači`;
       case "de":
-        return `die App ist dort, wo das Projekt liegt, nicht angemeldet – melde sie unter Einstellungen → Projekte an oder behalte das Projekt auf diesem Computer`;
+        return `die App ist dort, wo das Projekt liegt, nicht angemeldet – melde sie unter Einstellungen → Spiele und Werkzeuge an oder behalte das Projekt auf diesem Computer`;
       case "es":
-        return `la app no ha iniciado sesión donde está el proyecto: inicia sesión en Configuración → Proyectos o deja el proyecto en esta computadora`;
+        return `la app no ha iniciado sesión donde está el proyecto: inicia sesión en Configuración → Juegos y herramientas o deja el proyecto en esta computadora`;
       case "fr":
-        return `l’app n’est pas connectée là où se trouve le projet – connectez-la dans Réglages → Projets, ou gardez le projet sur cet ordinateur`;
+        return `l’app n’est pas connectée là où se trouve le projet – connectez-la dans Réglages → Jeux et outils, ou gardez le projet sur cet ordinateur`;
       case "ja":
-        return `アプリがプロジェクトの保管先にサインインしていません - 設定 → プロジェクトでサインインするか、プロジェクトをこのコンピューターに置いたままにしてください`;
+        return `アプリがプロジェクトの保管先にサインインしていません - 設定 → ゲームとツールでサインインするか、ゲームとツールをこのコンピューターに置いたままにしてください`;
       case "ko":
-        return `앱이 프로젝트가 있는 곳에 로그인되어 있지 않아요. 설정 → 프로젝트에서 로그인하거나 프로젝트를 이 컴퓨터에 두세요`;
+        return `앱이 프로젝트가 있는 곳에 로그인되어 있지 않아요. 설정 → 게임과 도구에서 로그인하거나 프로젝트를 이 컴퓨터에 두세요`;
       case "pl":
-        return `aplikacja nie jest zalogowana tam, gdzie znajduje się projekt – zaloguj się w sekcji Ustawienia → Projekty albo zostaw projekt na tym komputerze`;
+        return `aplikacja nie jest zalogowana tam, gdzie znajduje się projekt – zaloguj się w sekcji Ustawienia → Gry i narzędzia albo zostaw projekt na tym komputerze`;
       case "pt-BR":
-        return `o app não fez login onde o projeto fica - faça login em Ajustes → Projetos ou mantenha o projeto neste computador`;
+        return `o app não fez login onde o projeto fica - faça login em Ajustes → Jogos e ferramentas ou mantenha o projeto neste computador`;
       case "ru":
-        return `приложение не вошло туда, где размещён проект — войдите в разделе Настройки → Проекты или оставьте проект на этом компьютере`;
+        return `приложение не вошло туда, где размещён проект — войдите в разделе Настройки → Игры и инструменты или оставьте проект на этом компьютере`;
       case "vi":
-        return `ứng dụng chưa đăng nhập vào nơi lưu trữ dự án - hãy đăng nhập trong Cài đặt → Dự án, hoặc giữ dự án trên máy tính này`;
+        return `ứng dụng chưa đăng nhập vào nơi lưu trữ dự án - hãy đăng nhập trong Cài đặt → Trò chơi và công cụ, hoặc giữ dự án trên máy tính này`;
       case "zh-Hans":
-        return `应用没有登录项目托管处——请在 设置 → 项目 中登录，或把项目保留在这台电脑上`;
+        return `应用没有登录项目托管处——请在 设置 → 游戏和工具 中登录，或把项目保留在这台电脑上`;
       case "zh-Hant":
-        return `應用程式沒有登入專案所在處，請在 設定 → 專案 中登入，或把專案留在這部電腦上`;
+        return `應用程式沒有登入專案所在處，請在 設定 → 遊戲和工具 中登入，或把專案留在這部電腦上`;
       case "en-XA":
-        return `[ţĥé áþþ îš ñöţ šîĝñéð îñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš - šîĝñ îñ ûñðéŕ Šéţţîñĝš, Þŕöĵéçţš, öŕ ķééþ ţĥé þŕöĵéçţ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ţĥé áþþ îš ñöţ šîĝñéð îñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš - šîĝñ îñ ûñðéŕ Šéţţîñĝš → Ĝáɱéš áñð ţööļš, öŕ ķééþ ţĥé þŕöĵéçţ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on this computer‬`;
+        return `‮the app is not signed in where the project lives - sign in under Settings → Games and tools, or keep the project on this computer‬`;
     }
-    return `the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on this computer`;
+    return `the app is not signed in where the project lives - sign in under Settings → Games and tools, or keep the project on this computer`;
   }
   function settleProblemProjectNotFound() {
     switch (currentLanguage()) {
@@ -348067,37 +351515,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settleProblemSignInAgain() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يقبل مستضيف المشروع تسجيل الدخول على هذا الكمبيوتر - سجّل الدخول مجددًا من الإعدادات ← المشاريع`;
+        return `لم يقبل مستضيف المشروع تسجيل الدخول على هذا الكمبيوتر - سجّل الدخول مجددًا من الإعدادات ← الألعاب والأدوات`;
       case "cs":
-        return `hostitel projektu nepřijal přihlášení na tomto počítači – přihlaste se znovu v Nastavení → Projekty`;
+        return `hostitel projektu nepřijal přihlášení na tomto počítači – přihlaste se znovu v Nastavení → Hry a nástroje`;
       case "de":
-        return `der Host des Projekts hat die Anmeldung auf diesem Computer nicht akzeptiert – melde dich unter Einstellungen → Projekte erneut an`;
+        return `der Host des Projekts hat die Anmeldung auf diesem Computer nicht akzeptiert – melde dich unter Einstellungen → Spiele und Werkzeuge erneut an`;
       case "es":
-        return `el sitio que aloja el proyecto no aceptó el inicio de sesión en esta computadora: vuelve a iniciar sesión en Configuración → Proyectos`;
+        return `el sitio que aloja el proyecto no aceptó el inicio de sesión en esta computadora: vuelve a iniciar sesión en Configuración → Juegos y herramientas`;
       case "fr":
-        return `l’hébergeur du projet n’a pas accepté la connexion sur cet ordinateur – reconnectez-vous dans Réglages → Projets`;
+        return `l’hébergeur du projet n’a pas accepté la connexion sur cet ordinateur – reconnectez-vous dans Réglages → Jeux et outils`;
       case "ja":
-        return `プロジェクトのホストがこのコンピューターのサインインを受け付けませんでした - 設定 → プロジェクトでもう一度サインインしてください`;
+        return `プロジェクトのホストがこのコンピューターのサインインを受け付けませんでした - 設定 → ゲームとツールでもう一度サインインしてください`;
       case "ko":
-        return `프로젝트 호스트가 이 컴퓨터의 로그인을 받아들이지 않았어요. 설정 → 프로젝트에서 다시 로그인하세요`;
+        return `프로젝트 호스트가 이 컴퓨터의 로그인을 받아들이지 않았어요. 설정 → 게임과 도구에서 다시 로그인하세요`;
       case "pl":
-        return `hosting projektu nie przyjął logowania na tym komputerze – zaloguj się ponownie w sekcji Ustawienia → Projekty`;
+        return `hosting projektu nie przyjął logowania na tym komputerze – zaloguj się ponownie w sekcji Ustawienia → Gry i narzędzia`;
       case "pt-BR":
-        return `o host do projeto não aceitou o login neste computador - faça login de novo em Ajustes → Projetos`;
+        return `o host do projeto não aceitou o login neste computador - faça login de novo em Ajustes → Jogos e ferramentas`;
       case "ru":
-        return `хостинг проекта не принял вход на этом компьютере — войдите снова в разделе Настройки → Проекты`;
+        return `хостинг проекта не принял вход на этом компьютере — войдите снова в разделе Настройки → Игры и инструменты`;
       case "vi":
-        return `máy chủ dự án không chấp nhận đăng nhập trên máy tính này - hãy đăng nhập lại trong Cài đặt → Dự án`;
+        return `máy chủ dự án không chấp nhận đăng nhập trên máy tính này - hãy đăng nhập lại trong Cài đặt → Trò chơi và công cụ`;
       case "zh-Hans":
-        return `项目的托管平台没有接受这台电脑上的登录——请在 设置 → 项目 中重新登录`;
+        return `项目的托管平台没有接受这台电脑上的登录——请在 设置 → 游戏和工具 中重新登录`;
       case "zh-Hant":
-        return `專案的主機沒有接受這部電腦上的登入，請在 設定 → 專案 中重新登入`;
+        return `專案的主機沒有接受這部電腦上的登入，請在 設定 → 遊戲和工具 中重新登入`;
       case "en-XA":
-        return `[ţĥé þŕöĵéçţ'š ĥöšţ ðîð ñöţ áççéþţ ţĥé šîĝñ-îñ öñ ţĥîš çöɱþûţéŕ - šîĝñ îñ áĝáîñ ûñðéŕ Šéţţîñĝš, Þŕöĵéçţš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ţĥé þŕöĵéçţ'š ĥöšţ ðîð ñöţ áççéþţ ţĥé šîĝñ-îñ öñ ţĥîš çöɱþûţéŕ - šîĝñ îñ áĝáîñ ûñðéŕ Šéţţîñĝš → Ĝáɱéš áñð ţööļš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮the project's host did not accept the sign-in on this computer - sign in again under Settings, Projects‬`;
+        return `‮the project's host did not accept the sign-in on this computer - sign in again under Settings → Games and tools‬`;
     }
-    return `the project's host did not accept the sign-in on this computer - sign in again under Settings, Projects`;
+    return `the project's host did not accept the sign-in on this computer - sign in again under Settings → Games and tools`;
   }
   function settleProblemSignInRefused() {
     switch (currentLanguage()) {
@@ -358784,9 +362232,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "cs":
         return `${key2} pro psaní`;
       case "de":
-        return `${key2} zum Schreiben`;
+        return `${key2}: schreiben`;
       case "es":
-        return `${key2} para escribir`;
+        return `${key2}: escribir`;
       case "fr":
         return `${key2} pour écrire`;
       case "ja":
@@ -358796,7 +362244,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `${key2} – pisz`;
       case "pt-BR":
-        return `${key2} para escrever`;
+        return `${key2}: escrever`;
       case "ru":
         return `${key2} — написать`;
       case "vi":
@@ -376669,37 +380117,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyWriterDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `نموذج الذكاء الاصطناعي الذي يساعدك في كتابة قصتك ويبحث فيها عن تناقضات. لكل نموذج صوت مختلف، فجرّب عدة نماذج. ما يكتبه اقتراح فقط حتى تعتمده.`;
+        return `يساعدك على الكتابة ويبحث عن التناقضات. كلماته اقتراح إلى أن توافق عليها.`;
       case "cs":
-        return `Model AI, který vám pomáhá psát příběh a hledá v něm rozpory. Každý model má jiný hlas, tak jich pár vyzkoušejte. Co napíše, je jen návrh, dokud to neschválíte.`;
+        return `Pomáhá vám psát a hledá rozpory. Jeho slova jsou návrh, dokud je neschválíte.`;
       case "de":
-        return `Das KI-Modell, das dir beim Schreiben deiner Geschichte hilft und darin nach Widersprüchen sucht. Jedes Modell klingt anders, also probier ein paar aus. Was es schreibt, ist nur ein Vorschlag, bis du es freigibst.`;
+        return `Es hilft dir beim Schreiben und sucht Widersprüche. Seine Worte sind ein Vorschlag, bis du sie freigibst.`;
       case "es":
-        return `El modelo de IA que te ayuda a escribir tu historia y busca contradicciones en ella. Cada modelo tiene una voz distinta, así que prueba varios. Lo que escribe es solo una sugerencia hasta que lo apruebas.`;
+        return `Te ayuda a escribir y busca contradicciones. Sus palabras son una sugerencia hasta que las apruebes.`;
       case "fr":
-        return `Le modèle d’IA qui vous aide à écrire votre histoire et y cherche les contradictions. Chaque modèle a sa propre voix, alors essayez-en plusieurs. Ce qu’il écrit n’est qu’une suggestion tant que vous ne l’avez pas approuvé.`;
+        return `Il vous aide à écrire et cherche les contradictions. Ses mots restent une suggestion tant que vous ne les approuvez pas.`;
       case "ja":
-        return `物語を書くのを手伝い、矛盾を探す AI モデルです。モデルによって文章の雰囲気が違うので、いくつか試してください。承認するまでは、書かれたものはすべて提案です。`;
+        return `書くのを手伝い、食い違いを探します。書いた言葉は、あなたが承認するまで提案のままです。`;
       case "ko":
-        return `이야기 쓰기를 돕고 모순을 찾는 AI 모델이에요. 모델마다 말투가 다르니 몇 가지를 써 보세요. 모델이 쓴 글은 승인하기 전까지 제안일 뿐이에요.`;
+        return `글쓰기를 돕고 어긋나는 부분을 찾아요. 승인하기 전까지는 제안일 뿐이에요.`;
       case "pl":
-        return `Model AI, który pomaga pisać historię i szuka w niej sprzeczności. Każdy model ma inny głos, więc wypróbuj kilka. To, co napisze, jest tylko propozycją, dopóki tego nie zatwierdzisz.`;
+        return `Pomaga ci pisać i szuka sprzeczności. Jego słowa są propozycją, dopóki ich nie zatwierdzisz.`;
       case "pt-BR":
-        return `O modelo de IA que ajuda você a escrever sua história e procura contradições nela. Cada modelo tem uma voz diferente, então experimente alguns. O que ele escreve é só uma sugestão até você aprovar.`;
+        return `Ajuda você a escrever e procura contradições. As palavras são uma sugestão até você aprovar.`;
       case "ru":
-        return `Модель ИИ, которая помогает писать историю и ищет в ней противоречия. У каждой модели свой голос, поэтому попробуйте несколько. То, что она пишет, — только предложение, пока вы его не одобрите.`;
+        return `Помогает писать и ищет противоречия. Его слова — только предложение, пока вы их не одобрите.`;
       case "vi":
-        return `Mô hình AI giúp bạn viết câu chuyện và tìm mâu thuẫn trong đó. Mỗi mô hình có giọng riêng, nên hãy thử vài mô hình. Điều nó viết chỉ là gợi ý cho đến khi bạn duyệt.`;
+        return `Giúp bạn viết và tìm chỗ mâu thuẫn. Lời nó viết chỉ là gợi ý cho đến khi bạn duyệt.`;
       case "zh-Hans":
-        return `帮助你写故事并查找其中矛盾的 AI 模型。不同模型的文风不同，不妨多试几个。在你批准之前，它写的内容都只是建议。`;
+        return `它帮你写作并找出矛盾。在你批准之前，它写的只是建议。`;
       case "zh-Hant":
-        return `幫你寫故事並找出其中矛盾的 AI 模型。不同模型的文風不同，不妨多試幾個。在你核准之前，它寫的內容都只是建議。`;
+        return `它幫你寫作並找出矛盾。在你核准之前，它寫的只是建議。`;
       case "en-XA":
-        return `[Ţĥé ÅÎ ɱöðéļ ţĥáţ ĥéļþš ýöû ŵŕîţé ýöûŕ šţöŕý áñð ļööķš ƒöŕ çļášĥéš îñ îţ. Ðîƒƒéŕéñţ ɱöðéļš ĥáṽé ðîƒƒéŕéñţ ṽöîçéš, šö ţŕý á ƒéŵ. Ŵĥáţ îţ ŵŕîţéš îš öñļý á šûĝĝéšţîöñ ûñţîļ ýöû áþþŕöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ĥéļþš ýöû ŵŕîţé áñð ļööķš ƒöŕ çļášĥéš. Îţš ŵöŕðš áŕé á šûĝĝéšţîöñ ûñţîļ ýöû áþþŕöṽé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The AI model that helps you write your story and looks for clashes in it. Different models have different voices, so try a few. What it writes is only a suggestion until you approve it.‬`;
+        return `‮It helps you write and looks for clashes. Its words are a suggestion until you approve them.‬`;
     }
-    return `The AI model that helps you write your story and looks for clashes in it. Different models have different voices, so try a few. What it writes is only a suggestion until you approve it.`;
+    return `It helps you write and looks for clashes. Its words are a suggestion until you approve them.`;
   }
   function storyWriterGone(input2) {
     const model = input2.model;
@@ -376811,37 +380259,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyWriterTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `نموذج كتابة القصة`;
+        return `من يكتب نص القصة`;
       case "cs":
-        return `Model pro psaní příběhu`;
+        return `Kdo píše text příběhu`;
       case "de":
-        return `Modell für Geschichten`;
+        return `Wer den Storytext schreibt`;
       case "es":
-        return `Modelo para escribir historias`;
+        return `Quién escribe el texto de la historia`;
       case "fr":
-        return `Modèle pour écrire l’histoire`;
+        return `Qui écrit le texte de l’histoire`;
       case "ja":
-        return `物語を書くモデル`;
+        return `ストーリーの文章を書くモデル`;
       case "ko":
-        return `이야기 쓰기 모델`;
+        return `스토리 글을 쓰는 모델`;
       case "pl":
-        return `Model do pisania historii`;
+        return `Kto pisze tekst fabuły`;
       case "pt-BR":
-        return `Modelo para escrever histórias`;
+        return `Quem escreve o texto da história`;
       case "ru":
-        return `Модель для историй`;
+        return `Кто пишет текст истории`;
       case "vi":
-        return `Mô hình viết truyện`;
+        return `Ai viết phần cốt truyện`;
       case "zh-Hans":
-        return `故事写作模型`;
+        return `谁来写故事文本`;
       case "zh-Hant":
-        return `故事寫作模型`;
+        return `誰來寫故事文字`;
       case "en-XA":
-        return `[Šţöŕý ŵŕîţîñĝ ɱöðéļ ~~~~~~~]`;
+        return `[Ŵĥö ŵŕîţéš šţöŕý ţéẋţ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Story writing model‬`;
+        return `‮Who writes story text‬`;
     }
-    return `Story writing model`;
+    return `Who writes story text`;
   }
   function storyYes() {
     switch (currentLanguage()) {
@@ -377166,6 +380614,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮the helper is driving‬`;
     }
     return `the helper is driving`;
+  }
+  function taskBrowserDriverNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${helper} يتحكم فيه`;
+      case "cs":
+        return `ovládá ho ${helper}`;
+      case "de":
+        return `der ${helper} steuert`;
+      case "es":
+        return `el ${helper} lo está manejando`;
+      case "fr":
+        return `le ${helper} pilote`;
+      case "ja":
+        return `${helper}が操作中`;
+      case "ko":
+        return `${helper}님이 조작 중이에요`;
+      case "pl":
+        return `steruje ${helper}`;
+      case "pt-BR":
+        return `o ${helper} está conduzindo`;
+      case "ru":
+        return `управляет ${helper}`;
+      case "vi":
+        return `${helper} đang điều khiển`;
+      case "zh-Hans":
+        return `${helper}正在操作`;
+      case "zh-Hant":
+        return `${helper}正在操作`;
+      case "en-XA":
+        return `[ţĥé ${helper} îš ðŕîṽîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮the ‬${helper}‮ is driving‬`;
+    }
+    return `the ${helper} is driving`;
   }
   function taskBrowserDriverNobody() {
     switch (currentLanguage()) {
@@ -381255,37 +384739,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function taskKeptAboutForever() {
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ HeyGM بهذه الملفات حتى تزيلها من الإعدادات، عام، الاحتفاظ بملفات عمل المهمة المغلقة.`;
+        return `يحتفظ HeyGM بهذه الملفات حتى تزيلها من الإعدادات، GM والمساعدون، الاحتفاظ بملفات المهمة المنتهية.`;
       case "cs":
-        return `HeyGM tyto soubory uchovává, dokud je neodstraníte v Nastavení, Obecné, Uchovávat pracovní soubory uzavřeného úkolu.`;
+        return `HeyGM tyto soubory uchovává, dokud je neodstraníte v Nastavení, GM a pomocníci, Uchovat soubory hotového úkolu.`;
       case "de":
-        return `HeyGM behält diese Dateien, bis du sie unter Einstellungen, Allgemein, Arbeitsdateien abgeschlossener Aufgaben behalten entfernst.`;
+        return `HeyGM behält diese Dateien, bis du sie unter Einstellungen, GM und Helfer, Dateien einer fertigen Aufgabe behalten entfernst.`;
       case "es":
-        return `HeyGM conserva estos archivos hasta que los elimines en Configuración, General, Conservar los archivos de trabajo de una tarea cerrada.`;
+        return `HeyGM conserva estos archivos hasta que los elimines en Configuración, GM y ayudantes, Conservar los archivos de una tarea terminada.`;
       case "fr":
-        return `HeyGM garde ces fichiers jusqu’à ce que vous les retiriez dans Réglages, Général, Garder les fichiers de travail d’une tâche close.`;
+        return `HeyGM garde ces fichiers jusqu’à ce que vous les retiriez dans Réglages, GM et assistants, Garder les fichiers d’une tâche finie.`;
       case "ja":
-        return `HeyGM はこれらのファイルを、設定の一般にある「終了したタスクの作業ファイルを残す期間」で削除するまで残します。`;
+        return `HeyGM はこれらのファイルを、設定のGM とヘルパーにある「終わった仕事のファイルを残す」で削除するまで残します。`;
       case "ko":
-        return `HeyGM는 설정, 일반, 끝난 작업의 작업 파일 보관에서 직접 지울 때까지 이 파일을 보관해요.`;
+        return `HeyGM는 설정, GM과 도우미, 끝난 작업의 파일 보관에서 직접 지울 때까지 이 파일을 보관해요.`;
       case "pl":
-        return `HeyGM przechowuje te pliki, dopóki ich nie usuniesz w sekcji Ustawienia → Ogólne → „Zachowuj pliki robocze zamkniętego zadania”.`;
+        return `HeyGM przechowuje te pliki, dopóki ich nie usuniesz w sekcji Ustawienia → GM i pomocnicy → „Zachowaj pliki ukończonego zadania”.`;
       case "pt-BR":
-        return `O HeyGM mantém estes arquivos até você removê-los em Ajustes, Geral, Manter os arquivos de trabalho de uma tarefa fechada.`;
+        return `O HeyGM mantém estes arquivos até você removê-los em Ajustes, GM e ajudantes, Guardar os arquivos de uma tarefa concluída.`;
       case "ru":
-        return `HeyGM хранит эти файлы, пока вы не удалите их в разделе «Настройки» → «Основные» → «Хранить рабочие файлы закрытой задачи».`;
+        return `HeyGM хранит эти файлы, пока вы не удалите их в разделе «Настройки» → «GM и помощники» → «Хранить файлы завершённой задачи».`;
       case "vi":
-        return `HeyGM giữ các tệp này cho đến khi bạn gỡ bỏ chúng trong Cài đặt, Chung, Giữ tệp làm việc của tác vụ đã đóng.`;
+        return `HeyGM giữ các tệp này cho đến khi bạn gỡ bỏ chúng trong Cài đặt, GM và trợ thủ, Giữ tệp của việc đã xong.`;
       case "zh-Hans":
-        return `HeyGM 会保留这些文件，直到你在“设置”>“通用”>“保留已关闭任务的工作文件”中移除。`;
+        return `HeyGM 会保留这些文件，直到你在“设置”>“GM 和助手”>“保留已完成任务的文件”中移除。`;
       case "zh-Hant":
-        return `HeyGM 會保留這些檔案，直到你在「設定」>「一般」>「保留已關閉任務的工作檔案」中移除。`;
+        return `HeyGM 會保留這些檔案，直到你在「設定」>「GM 和助手」>「保留已完成任務的檔案」中移除。`;
       case "en-XA":
-        return `[ĤéýĜṀ ķééþš ţĥéšé ƒîļéš ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš, Ĝéñéŕáļ, Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ķééþš ţĥéšé ƒîļéš ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš → Ķééþ á ƒîñîšĥéð ĵöƀ’š ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM keeps these files until you remove them in Settings, General, Keep a closed task's working files.‬`;
+        return `‮HeyGM keeps these files until you remove them in Settings → GM and helpers → Keep a finished job’s files.‬`;
     }
-    return `HeyGM keeps these files until you remove them in Settings, General, Keep a closed task's working files.`;
+    return `HeyGM keeps these files until you remove them in Settings → GM and helpers → Keep a finished job’s files.`;
   }
   function taskKeptAboutRecord() {
     switch (currentLanguage()) {
@@ -381326,37 +384810,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const until = input2.until;
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ HeyGM بهذه الملفات حتى ${until}، ثم يحذفها. يمكنك تغيير ذلك من الإعدادات، عام، الاحتفاظ بملفات عمل المهمة المغلقة.`;
+        return `يحتفظ HeyGM بهذه الملفات حتى ${until}، ثم يحذفها. يمكنك تغيير ذلك من الإعدادات، GM والمساعدون، الاحتفاظ بملفات المهمة المنتهية.`;
       case "cs":
-        return `HeyGM tyto soubory uchová do ${until} a pak je smaže. Změnit to můžete v Nastavení, Obecné, Uchovávat pracovní soubory uzavřeného úkolu.`;
+        return `HeyGM tyto soubory uchová do ${until} a pak je smaže. Změnit to můžete v Nastavení, GM a pomocníci, Uchovat soubory hotového úkolu.`;
       case "de":
-        return `HeyGM behält diese Dateien bis ${until} und löscht sie dann. Du änderst das unter Einstellungen, Allgemein, Arbeitsdateien abgeschlossener Aufgaben behalten.`;
+        return `HeyGM behält diese Dateien bis ${until} und löscht sie dann. Du änderst das unter Einstellungen, GM und Helfer, Dateien einer fertigen Aufgabe behalten.`;
       case "es":
-        return `HeyGM conserva estos archivos hasta el ${until} y luego los elimina. Puedes cambiarlo en Configuración, General, Conservar los archivos de trabajo de una tarea cerrada.`;
+        return `HeyGM conserva estos archivos hasta el ${until} y luego los elimina. Puedes cambiarlo en Configuración, GM y ayudantes, Conservar los archivos de una tarea terminada.`;
       case "fr":
-        return `HeyGM garde ces fichiers jusqu’au ${until}, puis les supprime. Vous pouvez le changer dans Réglages, Général, Garder les fichiers de travail d’une tâche close.`;
+        return `HeyGM garde ces fichiers jusqu’au ${until}, puis les supprime. Vous pouvez le changer dans Réglages, GM et assistants, Garder les fichiers d’une tâche finie.`;
       case "ja":
-        return `HeyGM はこれらのファイルを${until}まで残し、その後削除します。設定の一般にある「終了したタスクの作業ファイルを残す期間」で変更できます。`;
+        return `HeyGM はこれらのファイルを${until}まで残し、その後削除します。設定のGM とヘルパーにある「終わった仕事のファイルを残す」で変更できます。`;
       case "ko":
-        return `HeyGM는 이 파일을 ${until}까지 보관한 뒤 지워요. 설정, 일반, 끝난 작업의 작업 파일 보관에서 바꿀 수 있어요.`;
+        return `HeyGM는 이 파일을 ${until}까지 보관한 뒤 지워요. 설정, GM과 도우미, 끝난 작업의 파일 보관에서 바꿀 수 있어요.`;
       case "pl":
-        return `HeyGM przechowuje te pliki do ${until}, a potem je usuwa. Zmienisz to w sekcji Ustawienia → Ogólne → „Zachowuj pliki robocze zamkniętego zadania”.`;
+        return `HeyGM przechowuje te pliki do ${until}, a potem je usuwa. Zmienisz to w sekcji Ustawienia → GM i pomocnicy → „Zachowaj pliki ukończonego zadania”.`;
       case "pt-BR":
-        return `O HeyGM mantém estes arquivos até ${until} e depois os exclui. Mude isso em Ajustes, Geral, Manter os arquivos de trabalho de uma tarefa fechada.`;
+        return `O HeyGM mantém estes arquivos até ${until} e depois os exclui. Mude isso em Ajustes, GM e ajudantes, Guardar os arquivos de uma tarefa concluída.`;
       case "ru":
-        return `HeyGM хранит эти файлы до ${until}, затем удаляет их. Изменить это можно в разделе «Настройки» → «Основные» → «Хранить рабочие файлы закрытой задачи».`;
+        return `HeyGM хранит эти файлы до ${until}, затем удаляет их. Изменить это можно в разделе «Настройки» → «GM и помощники» → «Хранить файлы завершённой задачи».`;
       case "vi":
-        return `HeyGM giữ các tệp này đến ${until}, sau đó sẽ xóa chúng. Bạn có thể thay đổi trong Cài đặt, Chung, Giữ tệp làm việc của tác vụ đã đóng.`;
+        return `HeyGM giữ các tệp này đến ${until}, sau đó sẽ xóa chúng. Bạn có thể thay đổi trong Cài đặt, GM và trợ thủ, Giữ tệp của việc đã xong.`;
       case "zh-Hans":
-        return `HeyGM 会保留这些文件至 ${until}，然后删除。可在“设置”>“通用”>“保留已关闭任务的工作文件”中更改。`;
+        return `HeyGM 会保留这些文件至 ${until}，然后删除。可在“设置”>“GM 和助手”>“保留已完成任务的文件”中更改。`;
       case "zh-Hant":
-        return `HeyGM 會保留這些檔案至 ${until}，然後刪除。可在「設定」>「一般」>「保留已關閉任務的工作檔案」中變更。`;
+        return `HeyGM 會保留這些檔案至 ${until}，然後刪除。可在「設定」>「GM 和助手」>「保留已完成任務的檔案」中變更。`;
       case "en-XA":
-        return `[ĤéýĜṀ ķééþš ţĥéšé ƒîļéš ûñţîļ ${until}, ţĥéñ ðéļéţéš ţĥéɱ. Çĥáñĝé ţĥîš îñ Šéţţîñĝš, Ĝéñéŕáļ, Ķééþ á çļöšéð ţášķ'š ŵöŕķîñĝ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ķééþš ţĥéšé ƒîļéš ûñţîļ ${until}, ţĥéñ ðéļéţéš ţĥéɱ. Çĥáñĝé ţĥîš îñ Šéţţîñĝš → ĜṀ áñð ĥéļþéŕš → Ķééþ á ƒîñîšĥéð ĵöƀ’š ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM keeps these files until ‬${until}‮, then deletes them. Change this in Settings, General, Keep a closed task's working files.‬`;
+        return `‮HeyGM keeps these files until ‬${until}‮, then deletes them. Change this in Settings → GM and helpers → Keep a finished job’s files.‬`;
     }
-    return `HeyGM keeps these files until ${until}, then deletes them. Change this in Settings, General, Keep a closed task's working files.`;
+    return `HeyGM keeps these files until ${until}, then deletes them. Change this in Settings → GM and helpers → Keep a finished job’s files.`;
   }
   function taskKeptAboutWhat() {
     switch (currentLanguage()) {
@@ -398741,37 +402225,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function updateWindowsChannelNotPutBack() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على HeyGM إعادة قناة التحديث التي كان يتبعها من قبل، لذا تحقّق من القناة في الإعدادات ← عام.`;
+        return `تعذّر على HeyGM إعادة قناة التحديث التي كان يتبعها من قبل، لذا تحقّق من القناة في الإعدادات ← الإصدار والتحديثات.`;
       case "cs":
-        return `Aplikace HeyGM nemohla obnovit kanál aktualizací, který dříve sledovala, proto kanál zkontrolujte v Nastavení → Obecné.`;
+        return `Aplikace HeyGM nemohla obnovit kanál aktualizací, který dříve sledovala, proto kanál zkontrolujte v Nastavení → Verze a aktualizace.`;
       case "de":
-        return `HeyGM konnte den zuvor verwendeten Update-Kanal nicht wiederherstellen. Prüfe den Kanal unter Einstellungen → Allgemein.`;
+        return `HeyGM konnte den zuvor verwendeten Update-Kanal nicht wiederherstellen. Prüfe den Kanal unter Einstellungen → Version und Updates.`;
       case "es":
-        return `HeyGM no pudo restaurar el canal de actualizaciones que seguía antes; revisa el canal en Configuración → General.`;
+        return `HeyGM no pudo restaurar el canal de actualizaciones que seguía antes; revisa el canal en Configuración → Versión y actualizaciones.`;
       case "fr":
-        return `HeyGM n’a pas pu rétablir le canal de mise à jour suivi auparavant ; vérifiez le canal dans Réglages → Général.`;
+        return `HeyGM n’a pas pu rétablir le canal de mise à jour suivi auparavant ; vérifiez le canal dans Réglages → Version et mises à jour.`;
       case "ja":
-        return `HeyGM は以前のアップデートチャンネルに戻せませんでした。設定 → 一般 でチャンネルを確認してください。`;
+        return `HeyGM は以前のアップデートチャンネルに戻せませんでした。設定 → バージョンとアップデート でチャンネルを確認してください。`;
       case "ko":
-        return `HeyGM가 이전에 따르던 업데이트 채널로 되돌릴 수 없습니다. 설정 → 일반에서 채널을 확인하세요.`;
+        return `HeyGM가 이전에 따르던 업데이트 채널로 되돌릴 수 없습니다. 설정 → 버전과 업데이트에서 채널을 확인하세요.`;
       case "pl":
-        return `HeyGM nie udało się przywrócić wcześniejszego kanału aktualizacji, więc sprawdź kanał w sekcji Ustawienia → Ogólne.`;
+        return `HeyGM nie udało się przywrócić wcześniejszego kanału aktualizacji, więc sprawdź kanał w sekcji Ustawienia → Wersja i aktualizacje.`;
       case "pt-BR":
-        return `O HeyGM não conseguiu restaurar o canal de atualização que seguia antes; confira o canal em Ajustes → Geral.`;
+        return `O HeyGM não conseguiu restaurar o canal de atualização que seguia antes; confira o canal em Ajustes → Versão e atualizações.`;
       case "ru":
-        return `HeyGM не удалось вернуть прежний канал обновлений, поэтому проверьте канал в разделе Настройки → Основные.`;
+        return `HeyGM не удалось вернуть прежний канал обновлений, поэтому проверьте канал в разделе Настройки → Версия и обновления.`;
       case "vi":
-        return `HeyGM không thể khôi phục kênh cập nhật đã theo dõi trước đó, nên hãy kiểm tra kênh trong Cài đặt → Chung.`;
+        return `HeyGM không thể khôi phục kênh cập nhật đã theo dõi trước đó, nên hãy kiểm tra kênh trong Cài đặt → Phiên bản và cập nhật.`;
       case "zh-Hans":
-        return `HeyGM 无法恢复之前所用的更新渠道，请在 设置 → 通用 中检查渠道。`;
+        return `HeyGM 无法恢复之前所用的更新渠道，请在 设置 → 版本和更新 中检查渠道。`;
       case "zh-Hant":
-        return `HeyGM 無法還原先前使用的更新通道，請在 設定 → 一般 中檢查通道。`;
+        return `HeyGM 無法還原先前使用的更新通道，請在 設定 → 版本和更新 中檢查通道。`;
       case "en-XA":
-        return `[ĤéýĜṀ çöûļð ñöţ þûţ ƀáçķ ţĥé ûþðáţé çĥáññéļ îţ ƒöļļöŵéð ƀéƒöŕé, šö çĥéçķ ţĥé çĥáññéļ îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çöûļð ñöţ þûţ ƀáçķ ţĥé ûþðáţé çĥáññéļ îţ ƒöļļöŵéð ƀéƒöŕé, šö çĥéçķ ţĥé çĥáññéļ îñ Šéţţîñĝš → Ṽéŕšîöñ áñð ûþðáţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM could not put back the update channel it followed before, so check the channel in Settings → General.‬`;
+        return `‮HeyGM could not put back the update channel it followed before, so check the channel in Settings → Version and updates.‬`;
     }
-    return `HeyGM could not put back the update channel it followed before, so check the channel in Settings → General.`;
+    return `HeyGM could not put back the update channel it followed before, so check the channel in Settings → Version and updates.`;
   }
   function updateWindowsInstallFailed() {
     switch (currentLanguage()) {
@@ -404000,6 +407484,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A finished change that waits to be added to your game. You can look at it first.`;
   }
+  function wordRandomForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل المهام العشوائية`;
+      case "cs":
+        return `Borec přes všechno|borec přes všechno|borce přes všechno|borci přes všechno|borcem přes všechno`;
+      case "de":
+        return `Zufalls-Typ|Zufalls-Typen`;
+      case "es":
+        return `Crack de todo un poco|crack de todo un poco|cracks de todo un poco`;
+      case "fr":
+        return `Gars à tout faire|gars à tout faire`;
+      case "ja":
+        return `なんでもくん`;
+      case "ko":
+        return `만능 장인`;
+      case "pl":
+        return `Spec od wszystkiego|spec od wszystkiego|speca od wszystkiego|specowi od wszystkiego|specem od wszystkiego`;
+      case "pt-BR":
+        return `Cara aleatório|cara aleatório|caras aleatórios`;
+      case "ru":
+        return `Спец по всему|спец по всему|спеца по всему|спецу по всему|спецом по всему`;
+      case "vi":
+        return `Anh việc vặt|anh việc vặt`;
+      case "zh-Hans":
+        return `随机哥`;
+      case "zh-Hant":
+        return `隨機哥`;
+      case "en-XA":
+        return `[Ŕáñðöɱ ĝûý|ŕáñðöɱ ĝûý|ŕáñðöɱ ĝûýš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Random guy|random guy|random guys‬`;
+    }
+    return `Random guy|random guy|random guys`;
+  }
+  function wordRandomText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد للمهام المتفرقة التي لا تناسب أي نوع آخر من العمل.`;
+      case "cs":
+        return `Pomocník na drobné úkoly, které nepatří k žádnému jinému druhu práce.`;
+      case "de":
+        return `Der Helfer für kleine Aufgaben, die zu keiner anderen Arbeit passen.`;
+      case "es":
+        return `El ayudante para tareas sueltas que no encajan en ningún otro tipo de trabajo.`;
+      case "fr":
+        return `L’assistant des petites tâches qui n’entrent dans aucun autre type de travail.`;
+      case "ja":
+        return `ほかのどの種類にも入らない作業をするヘルパーです。`;
+      case "ko":
+        return `다른 어떤 종류에도 맞지 않는 일을 하는 도우미예요.`;
+      case "pl":
+        return `Pomocnik od drobnych zadań, które nie pasują do żadnej innej pracy.`;
+      case "pt-BR":
+        return `O ajudante para tarefas avulsas que não se encaixam em nenhum outro tipo de trabalho.`;
+      case "ru":
+        return `Помощник для разных мелких задач, которые не подходят ни к какой другой работе.`;
+      case "vi":
+        return `Trợ thủ cho những việc lẻ không thuộc loại công việc nào khác.`;
+      case "zh-Hans":
+        return `负责不属于其他任何类型的零散工作的助手。`;
+      case "zh-Hant":
+        return `負責不屬於其他任何類型的零散工作的助手。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ öðð ĵöƀš ţĥáţ ƒîţ ñö öţĥéŕ ķîñð öƒ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for odd jobs that fit no other kind of work.‬`;
+    }
+    return `The helper for odd jobs that fit no other kind of work.`;
+  }
   function wordReasoningForms() {
     switch (currentLanguage()) {
       case "ar":
@@ -408511,6 +412065,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateEmpty,
     crewmateFailed,
     crewmateField,
+    crewmateFieldNamed,
     crewmateFirstmate,
     crewmateFold,
     crewmateIdle,
@@ -408568,7 +412123,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmatePictureSmaller,
     crewmatePicturesMissing,
     crewmatePlaceholderIdle,
+    crewmatePlaceholderIdleNamed,
     crewmatePlaceholderWorking,
+    crewmatePlaceholderWorkingNamed,
     crewmatePlan,
     crewmateProgress,
     crewmateQueued,
@@ -408576,6 +412133,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateRoutedAgain,
     crewmateRunning,
     crewmateSendsTo,
+    crewmateSendsToNamed,
     crewmateShowCard,
     crewmateSpentCredits,
     crewmateSpentLimit,
@@ -410177,6 +413735,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     helperNameDesign,
     helperNameLevels,
     helperNamePlain,
+    helperNameRandom,
     helperNameRelease,
     helperNameSound,
     helperNameStory,
@@ -411411,8 +414970,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordContinue,
     recordCreated,
     recordCrewmateOnModel,
-    recordCrewmateReplied,
-    recordCrewmateRepliedUntitled,
+    recordCrewmateRepliedNamed,
+    recordCrewmateRepliedUntitledNamed,
     recordDeliveredAnswerCarriesOn,
     recordDeliveredAnswerNone,
     recordDeliveredAnswerReported,
@@ -411955,8 +415514,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordStart,
     recordStartAgain,
     recordStarted,
-    recordStartedCrewmate,
-    recordStartedCrewmateOn,
+    recordStartedCrewmateNamed,
+    recordStartedCrewmateOnNamed,
     recordStartedOn,
     recordStarting,
     recordStatusCardWaitLifted,
@@ -411977,7 +415536,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordTagsFailed,
     recordTagsNone,
     recordToldCrewmate,
+    recordToldCrewmateNamed,
     recordToldCrewmateSomething,
+    recordToldCrewmateSomethingNamed,
     recordTryAgain,
     recordUndated,
     recordUnlinkedBlockedBy,
@@ -412803,6 +416364,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationZoneNote,
     settingsAutomationZoneNoteThere,
     settingsAutomationZoneThisComputer,
+    settingsBackTo,
     settingsBudgetAllFree,
     settingsBudgetAmount,
     settingsBudgetAmountWrong,
@@ -413099,6 +416661,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAbilityWorkNamed,
     settingsDevicesAbilityWorkNamedHere,
     settingsDevicesAdd,
+    settingsDevicesAddAbout,
     settingsDevicesAddByAddress,
     settingsDevicesAddByAddressNamed,
     settingsDevicesAddByCommand,
@@ -413111,6 +416674,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAddIt,
     settingsDevicesAddOtherWays,
     settingsDevicesAddPhone,
+    settingsDevicesAddTitle,
     settingsDevicesAddUser,
     settingsDevicesAddWays,
     settingsDevicesAddedBy,
@@ -413131,6 +416695,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAddressOnlyHere,
     settingsDevicesAddressSay,
     settingsDevicesAddressTitle,
+    settingsDevicesAnotherGm,
+    settingsDevicesAnotherGmAbout,
     settingsDevicesAnotherUserHere,
     settingsDevicesAwakeBattery,
     settingsDevicesAwakeCannot,
@@ -413187,6 +416753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesFixIt,
     settingsDevicesFixItNamed,
     settingsDevicesHeldLine,
+    settingsDevicesHereAbout,
     settingsDevicesIdle,
     settingsDevicesIntroHere,
     settingsDevicesIntroThere,
@@ -413277,6 +416844,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesMoveSwitchesOn,
     settingsDevicesMoveTo,
     settingsDevicesMoveWhereAsk,
+    settingsDevicesNetwork,
+    settingsDevicesNetworkAbout,
     settingsDevicesNoNewWork,
     settingsDevicesNoSignIns,
     settingsDevicesOtherAddress,
@@ -413594,6 +417163,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeThisMacRole,
     settingsForgeTryAgain,
     settingsForgeUnreachable,
+    settingsFound,
+    settingsFoundNone,
+    settingsFoundNoneHint,
     settingsGeneralCustomApi,
     settingsGeneralDictation,
     settingsGeneralDictationDescription,
@@ -413602,6 +417174,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralDictationPicking,
     settingsGeneralDictationPickingKey,
     settingsGeneralDictationRight,
+    settingsGeneralDictationShiftWindows,
     settingsGeneralFirstMateModel,
     settingsGeneralFirstMateModelAccount,
     settingsGeneralHeading,
@@ -413780,6 +417353,52 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsImageGenerationHeading,
     settingsImageGenerationIntro,
     settingsImageGenerationSaveFailed,
+    settingsInnerAccounts,
+    settingsInnerAccountsAbout,
+    settingsInnerArt,
+    settingsInnerArtAbout,
+    settingsInnerEngines,
+    settingsInnerEnginesAbout,
+    settingsInnerGames,
+    settingsInnerGamesAbout,
+    settingsInnerGuides,
+    settingsInnerGuidesAbout,
+    settingsInnerJobs,
+    settingsInnerJobsAbout,
+    settingsInnerKeepOpen,
+    settingsInnerKeepOpenAbout,
+    settingsInnerKeys,
+    settingsInnerKeysAbout,
+    settingsInnerLinks,
+    settingsInnerLinksAbout,
+    settingsInnerModels,
+    settingsInnerModelsAbout,
+    settingsInnerMusic,
+    settingsInnerMusicAbout,
+    settingsInnerObserve,
+    settingsInnerObserveAbout,
+    settingsInnerPaid,
+    settingsInnerPaidAbout,
+    settingsInnerReport,
+    settingsInnerReportAbout,
+    settingsInnerSearch,
+    settingsInnerSearchAbout,
+    settingsInnerSecrets,
+    settingsInnerSecretsAbout,
+    settingsInnerSent,
+    settingsInnerSentAbout,
+    settingsInnerShared,
+    settingsInnerSharedAbout,
+    settingsInnerSites,
+    settingsInnerSitesAbout,
+    settingsInnerThemes,
+    settingsInnerThemesAbout,
+    settingsInnerUsed,
+    settingsInnerUsedAbout,
+    settingsInnerVersion,
+    settingsInnerVersionAbout,
+    settingsInnerVoice,
+    settingsInnerVoiceAbout,
     settingsIntegrationsAccountProjects,
     settingsIntegrationsAccountRemoval,
     settingsIntegrationsActionCount,
@@ -413795,7 +417414,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsConnectionsLead,
     settingsIntegrationsConnectionsTitle,
     settingsIntegrationsCopying,
-    settingsIntegrationsData,
     settingsIntegrationsDestructive,
     settingsIntegrationsDirectionYesCount,
     settingsIntegrationsDirectionYesEverywhere,
@@ -413822,7 +417440,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsGroupSends,
     settingsIntegrationsHomeLine,
     settingsIntegrationsHomeLineNone,
-    settingsIntegrationsIntro,
     settingsIntegrationsKeepAccount,
     settingsIntegrationsLeaveProjectsWaiting,
     settingsIntegrationsMcpAdd,
@@ -413856,7 +417473,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsTaskYeses,
     settingsIntegrationsTaskYesesNote,
     settingsIntegrationsThroughCli,
-    settingsIntegrationsTitle,
     settingsIntegrationsUnreachable,
     settingsIntegrationsUseOnUnread,
     settingsKeepHomeBoth,
@@ -413866,6 +417482,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeepHomeOther,
     settingsKeepHomeSay,
     settingsKeepHomeWaits,
+    settingsKeepOpenActivity,
+    settingsKeepOpenActivityAbout,
+    settingsKeepOpenCards,
+    settingsKeepOpenCardsAbout,
+    settingsKeepOpenWorkAbout,
     settingsKeyboardAddBeside,
     settingsKeyboardCallMute,
     settingsKeyboardCallMuteChangeLabel,
@@ -413904,6 +417525,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashSame,
     settingsKeyboardClashStarts,
     settingsKeyboardFree,
+    settingsKeyboardGiveBack,
+    settingsKeyboardGroupCards,
+    settingsKeyboardGroupLook,
+    settingsKeyboardGroupMove,
+    settingsKeyboardGroupOpen,
+    settingsKeyboardGroupWrite,
     settingsKeyboardJobChangesInputSource,
     settingsKeyboardJobCharacterBack,
     settingsKeyboardJobCharacterForward,
@@ -413977,6 +417604,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardPrefixSaving,
     settingsKeyboardPreset,
     settingsKeyboardPresetDescription,
+    settingsKeyboardPresetStandard,
     settingsKeyboardPress,
     settingsKeyboardRecord,
     settingsKeyboardRecordLabel,
@@ -414018,6 +417646,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardWarningClose,
     settingsKeyboardWarningOption,
     settingsKeyboardWarningOptionTypes,
+    settingsKeyboardWithoutKey,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -414204,10 +417833,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLocalSeatOff,
     settingsLocalSeatRun,
     settingsLocalSeatSaveFailed,
+    settingsLook,
+    settingsLookAbout,
     settingsMenuPaused,
     settingsModelsAutomaticChoice,
     settingsModelsDormantPins,
     settingsModelsHeading,
+    settingsModelsNone,
     settingsModelsNotInUse,
     settingsModelsReset,
     settingsModelsResetCancel,
@@ -414219,12 +417851,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsModelsSummaryAlwaysUse,
     settingsModelsSummaryNew,
     settingsModelsSummaryNotInUse,
+    settingsMoreOptions,
     settingsOffPanelFromProject,
+    settingsOpenNamed,
     settingsOutsideDataDelete,
     settingsOutsideDataDeleteButton,
     settingsOutsideDataDescription,
     settingsOutsideDataGoogleContent,
     settingsOutsideDataXContent,
+    settingsPageAi,
+    settingsPageAiAbout,
+    settingsPageBasics,
+    settingsPageBasicsAbout,
+    settingsPageDevices,
+    settingsPageDevicesAbout,
+    settingsPageHelpers,
+    settingsPageHelpersAbout,
+    settingsPageKeyboard,
+    settingsPageKeyboardAbout,
+    settingsPageLook,
+    settingsPageLookAbout,
+    settingsPagePrivacy,
+    settingsPagePrivacyAbout,
+    settingsPageTools,
+    settingsPageToolsAbout,
     settingsPaidJobLimitAmountLabel,
     settingsPaidJobLimitDescription,
     settingsPaidJobLimitDescriptionOff,
@@ -414959,6 +418609,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingDiagnosticsNowhere,
     settingsSharingDiagnosticsSent,
     settingsSharingDiagnosticsSentTitle,
+    settingsSharingDiagnosticsShort,
     settingsSharingDiagnosticsWaiting,
     settingsSharingEventCardLinkCreated,
     settingsSharingEventIosSceneLevel,
@@ -415039,6 +418690,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSpendNoEstimate,
     settingsSpendNoPrice,
     settingsSpendNothing,
+    settingsSpotPath,
+    settingsStartAtLoginAbout,
     settingsSteppedDownKept,
     settingsSteppedDownLabel,
     settingsSteppedDownNothing,
@@ -415467,7 +419120,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageTaskTokensPartial,
     settingsUsageTaskToolsLabel,
     settingsUsageTaskUnpriced,
-    settingsUsageTitle,
     settingsUsageToday,
     settingsUsageTodaySoFar,
     settingsUsageTokensRecorded,
@@ -416528,6 +420180,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBacklogStartedOnWordsHeld,
     taskBrowserDriverCaptain,
     taskBrowserDriverCrewmate,
+    taskBrowserDriverNamed,
     taskBrowserDriverNobody,
     taskBrowserDriverTaking,
     taskBrowserDriverWaiting,
@@ -417196,6 +420849,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     wordProviderText,
     wordPullRequestForms,
     wordPullRequestText,
+    wordRandomForms,
+    wordRandomText,
     wordReasoningForms,
     wordReasoningText,
     wordReleaseForms,
@@ -419013,6 +422668,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateEmpty": [],
     "crewmateFailed": [],
     "crewmateField": [],
+    "crewmateFieldNamed": ["helper"],
     "crewmateFirstmate": [],
     "crewmateFold": [],
     "crewmateIdle": [],
@@ -419070,7 +422726,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmatePictureSmaller": [],
     "crewmatePicturesMissing": ["count", "crewmate"],
     "crewmatePlaceholderIdle": [],
+    "crewmatePlaceholderIdleNamed": ["helper"],
     "crewmatePlaceholderWorking": [],
+    "crewmatePlaceholderWorkingNamed": ["helper"],
     "crewmatePlan": [],
     "crewmateProgress": [],
     "crewmateQueued": [],
@@ -419078,6 +422736,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateRoutedAgain": ["left", "model"],
     "crewmateRunning": [],
     "crewmateSendsTo": [],
+    "crewmateSendsToNamed": ["helper"],
     "crewmateShowCard": [],
     "crewmateSpentCredits": ["provider", "time"],
     "crewmateSpentLimit": ["limit", "provider", "time"],
@@ -420679,6 +424338,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "helperNameDesign": [],
     "helperNameLevels": [],
     "helperNamePlain": [],
+    "helperNameRandom": [],
     "helperNameRelease": [],
     "helperNameSound": [],
     "helperNameStory": [],
@@ -421102,7 +424762,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeButtonSkippingRules": [],
     "mergeButtonWhenChecksPass": [],
     "mergeContinues": [],
-    "mergeDirectionAsk": ["id"],
+    "mergeDirectionAsk": [],
     "mergeDirectionAtVersion": ["answer", "head"],
     "mergeDirectionInvalidated": [],
     "mergeDirectionNone": [],
@@ -421913,8 +425573,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordContinue": [],
     "recordCreated": ["title"],
     "recordCrewmateOnModel": ["crewmate", "model"],
-    "recordCrewmateReplied": ["title", "words"],
-    "recordCrewmateRepliedUntitled": ["words"],
+    "recordCrewmateRepliedNamed": ["helper", "title", "words"],
+    "recordCrewmateRepliedUntitledNamed": ["helper", "words"],
     "recordDeliveredAnswerCarriesOn": ["key", "title"],
     "recordDeliveredAnswerNone": [],
     "recordDeliveredAnswerReported": [],
@@ -422457,8 +426117,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordStart": [],
     "recordStartAgain": [],
     "recordStarted": ["who"],
-    "recordStartedCrewmate": [],
-    "recordStartedCrewmateOn": ["model"],
+    "recordStartedCrewmateNamed": ["helper"],
+    "recordStartedCrewmateOnNamed": ["helper", "model"],
     "recordStartedOn": ["model", "who"],
     "recordStarting": [],
     "recordStatusCardWaitLifted": ["event"],
@@ -422479,7 +426139,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordTagsFailed": [],
     "recordTagsNone": [],
     "recordToldCrewmate": ["words"],
+    "recordToldCrewmateNamed": ["helper", "words"],
     "recordToldCrewmateSomething": [],
+    "recordToldCrewmateSomethingNamed": ["helper"],
     "recordTryAgain": [],
     "recordUndated": ["summary"],
     "recordUnlinkedBlockedBy": ["title"],
@@ -423305,6 +426967,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationZoneNote": [],
     "settingsAutomationZoneNoteThere": ["where"],
     "settingsAutomationZoneThisComputer": ["zone"],
+    "settingsBackTo": ["page"],
     "settingsBudgetAllFree": [],
     "settingsBudgetAmount": [],
     "settingsBudgetAmountWrong": [],
@@ -423601,6 +427264,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAbilityWorkNamed": ["device"],
     "settingsDevicesAbilityWorkNamedHere": [],
     "settingsDevicesAdd": [],
+    "settingsDevicesAddAbout": [],
     "settingsDevicesAddByAddress": [],
     "settingsDevicesAddByAddressNamed": ["device"],
     "settingsDevicesAddByCommand": [],
@@ -423613,6 +427277,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAddIt": [],
     "settingsDevicesAddOtherWays": [],
     "settingsDevicesAddPhone": [],
+    "settingsDevicesAddTitle": [],
     "settingsDevicesAddUser": [],
     "settingsDevicesAddWays": [],
     "settingsDevicesAddedBy": ["device", "when"],
@@ -423633,6 +427298,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAddressOnlyHere": [],
     "settingsDevicesAddressSay": ["sshOn"],
     "settingsDevicesAddressTitle": [],
+    "settingsDevicesAnotherGm": [],
+    "settingsDevicesAnotherGmAbout": [],
     "settingsDevicesAnotherUserHere": [],
     "settingsDevicesAwakeBattery": [],
     "settingsDevicesAwakeCannot": [],
@@ -423689,6 +427356,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesFixIt": [],
     "settingsDevicesFixItNamed": ["device"],
     "settingsDevicesHeldLine": ["device"],
+    "settingsDevicesHereAbout": [],
     "settingsDevicesIdle": [],
     "settingsDevicesIntroHere": ["reads"],
     "settingsDevicesIntroThere": ["reads"],
@@ -423779,6 +427447,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesMoveSwitchesOn": ["device"],
     "settingsDevicesMoveTo": ["device"],
     "settingsDevicesMoveWhereAsk": [],
+    "settingsDevicesNetwork": [],
+    "settingsDevicesNetworkAbout": [],
     "settingsDevicesNoNewWork": [],
     "settingsDevicesNoSignIns": [],
     "settingsDevicesOtherAddress": [],
@@ -424096,14 +427766,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeThisMacRole": [],
     "settingsForgeTryAgain": [],
     "settingsForgeUnreachable": ["host"],
+    "settingsFound": ["count"],
+    "settingsFoundNone": [],
+    "settingsFoundNoneHint": ["words"],
     "settingsGeneralCustomApi": [],
     "settingsGeneralDictation": [],
     "settingsGeneralDictationDescription": ["place"],
     "settingsGeneralDictationKey": [],
     "settingsGeneralDictationOnView": [],
-    "settingsGeneralDictationPicking": ["first", "key", "second", "third"],
+    "settingsGeneralDictationPicking": ["first", "fourth", "key", "second", "third"],
     "settingsGeneralDictationPickingKey": [],
     "settingsGeneralDictationRight": [],
+    "settingsGeneralDictationShiftWindows": [],
     "settingsGeneralFirstMateModel": [],
     "settingsGeneralFirstMateModelAccount": [],
     "settingsGeneralHeading": [],
@@ -424282,6 +427956,52 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsImageGenerationHeading": [],
     "settingsImageGenerationIntro": [],
     "settingsImageGenerationSaveFailed": [],
+    "settingsInnerAccounts": [],
+    "settingsInnerAccountsAbout": [],
+    "settingsInnerArt": [],
+    "settingsInnerArtAbout": [],
+    "settingsInnerEngines": [],
+    "settingsInnerEnginesAbout": [],
+    "settingsInnerGames": [],
+    "settingsInnerGamesAbout": [],
+    "settingsInnerGuides": [],
+    "settingsInnerGuidesAbout": [],
+    "settingsInnerJobs": [],
+    "settingsInnerJobsAbout": [],
+    "settingsInnerKeepOpen": [],
+    "settingsInnerKeepOpenAbout": [],
+    "settingsInnerKeys": [],
+    "settingsInnerKeysAbout": [],
+    "settingsInnerLinks": [],
+    "settingsInnerLinksAbout": [],
+    "settingsInnerModels": [],
+    "settingsInnerModelsAbout": [],
+    "settingsInnerMusic": [],
+    "settingsInnerMusicAbout": [],
+    "settingsInnerObserve": [],
+    "settingsInnerObserveAbout": [],
+    "settingsInnerPaid": [],
+    "settingsInnerPaidAbout": [],
+    "settingsInnerReport": [],
+    "settingsInnerReportAbout": [],
+    "settingsInnerSearch": [],
+    "settingsInnerSearchAbout": [],
+    "settingsInnerSecrets": [],
+    "settingsInnerSecretsAbout": [],
+    "settingsInnerSent": [],
+    "settingsInnerSentAbout": [],
+    "settingsInnerShared": [],
+    "settingsInnerSharedAbout": [],
+    "settingsInnerSites": [],
+    "settingsInnerSitesAbout": [],
+    "settingsInnerThemes": [],
+    "settingsInnerThemesAbout": [],
+    "settingsInnerUsed": [],
+    "settingsInnerUsedAbout": [],
+    "settingsInnerVersion": [],
+    "settingsInnerVersionAbout": [],
+    "settingsInnerVoice": [],
+    "settingsInnerVoiceAbout": [],
     "settingsIntegrationsAccountProjects": ["account", "projects"],
     "settingsIntegrationsAccountRemoval": ["account"],
     "settingsIntegrationsActionCount": ["count"],
@@ -424297,7 +428017,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsConnectionsLead": [],
     "settingsIntegrationsConnectionsTitle": [],
     "settingsIntegrationsCopying": [],
-    "settingsIntegrationsData": [],
     "settingsIntegrationsDestructive": [],
     "settingsIntegrationsDirectionYesCount": ["count"],
     "settingsIntegrationsDirectionYesEverywhere": [],
@@ -424324,7 +428043,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsGroupSends": [],
     "settingsIntegrationsHomeLine": ["count", "hosts"],
     "settingsIntegrationsHomeLineNone": [],
-    "settingsIntegrationsIntro": [],
     "settingsIntegrationsKeepAccount": [],
     "settingsIntegrationsLeaveProjectsWaiting": [],
     "settingsIntegrationsMcpAdd": [],
@@ -424358,7 +428076,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsTaskYeses": [],
     "settingsIntegrationsTaskYesesNote": [],
     "settingsIntegrationsThroughCli": [],
-    "settingsIntegrationsTitle": [],
     "settingsIntegrationsUnreachable": [],
     "settingsIntegrationsUseOnUnread": [],
     "settingsKeepHomeBoth": ["home", "other"],
@@ -424368,6 +428085,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeepHomeOther": ["other"],
     "settingsKeepHomeSay": ["other"],
     "settingsKeepHomeWaits": [],
+    "settingsKeepOpenActivity": [],
+    "settingsKeepOpenActivityAbout": [],
+    "settingsKeepOpenCards": [],
+    "settingsKeepOpenCardsAbout": [],
+    "settingsKeepOpenWorkAbout": [],
     "settingsKeyboardAddBeside": [],
     "settingsKeyboardCallMute": [],
     "settingsKeyboardCallMuteChangeLabel": [],
@@ -424406,6 +428128,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashSame": ["command", "keys", "place"],
     "settingsKeyboardClashStarts": ["command", "keys", "place"],
     "settingsKeyboardFree": [],
+    "settingsKeyboardGiveBack": [],
+    "settingsKeyboardGroupCards": [],
+    "settingsKeyboardGroupLook": [],
+    "settingsKeyboardGroupMove": [],
+    "settingsKeyboardGroupOpen": [],
+    "settingsKeyboardGroupWrite": [],
     "settingsKeyboardJobChangesInputSource": ["key"],
     "settingsKeyboardJobCharacterBack": ["key"],
     "settingsKeyboardJobCharacterForward": ["key"],
@@ -424479,6 +428207,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardPrefixSaving": [],
     "settingsKeyboardPreset": [],
     "settingsKeyboardPresetDescription": [],
+    "settingsKeyboardPresetStandard": [],
     "settingsKeyboardPress": [],
     "settingsKeyboardRecord": [],
     "settingsKeyboardRecordLabel": ["command"],
@@ -424520,6 +428249,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardWarningClose": [],
     "settingsKeyboardWarningOption": ["key"],
     "settingsKeyboardWarningOptionTypes": ["character", "key"],
+    "settingsKeyboardWithoutKey": ["command"],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],
@@ -424706,10 +428436,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLocalSeatOff": [],
     "settingsLocalSeatRun": [],
     "settingsLocalSeatSaveFailed": [],
+    "settingsLook": [],
+    "settingsLookAbout": [],
     "settingsMenuPaused": [],
     "settingsModelsAutomaticChoice": [],
     "settingsModelsDormantPins": [],
     "settingsModelsHeading": [],
+    "settingsModelsNone": [],
     "settingsModelsNotInUse": [],
     "settingsModelsReset": [],
     "settingsModelsResetCancel": [],
@@ -424721,12 +428454,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsModelsSummaryAlwaysUse": ["count"],
     "settingsModelsSummaryNew": ["count"],
     "settingsModelsSummaryNotInUse": ["count"],
+    "settingsMoreOptions": [],
     "settingsOffPanelFromProject": ["project"],
+    "settingsOpenNamed": ["name"],
     "settingsOutsideDataDelete": ["what"],
     "settingsOutsideDataDeleteButton": [],
     "settingsOutsideDataDescription": ["computer", "days", "what"],
     "settingsOutsideDataGoogleContent": [],
     "settingsOutsideDataXContent": [],
+    "settingsPageAi": [],
+    "settingsPageAiAbout": [],
+    "settingsPageBasics": [],
+    "settingsPageBasicsAbout": [],
+    "settingsPageDevices": [],
+    "settingsPageDevicesAbout": [],
+    "settingsPageHelpers": [],
+    "settingsPageHelpersAbout": [],
+    "settingsPageKeyboard": [],
+    "settingsPageKeyboardAbout": [],
+    "settingsPageLook": [],
+    "settingsPageLookAbout": [],
+    "settingsPagePrivacy": [],
+    "settingsPagePrivacyAbout": [],
+    "settingsPageTools": [],
+    "settingsPageToolsAbout": [],
     "settingsPaidJobLimitAmountLabel": [],
     "settingsPaidJobLimitDescription": ["limit"],
     "settingsPaidJobLimitDescriptionOff": [],
@@ -425461,6 +429212,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingDiagnosticsNowhere": ["summary"],
     "settingsSharingDiagnosticsSent": ["destination", "summary"],
     "settingsSharingDiagnosticsSentTitle": [],
+    "settingsSharingDiagnosticsShort": [],
     "settingsSharingDiagnosticsWaiting": [],
     "settingsSharingEventCardLinkCreated": [],
     "settingsSharingEventIosSceneLevel": [],
@@ -425541,6 +429293,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSpendNoEstimate": [],
     "settingsSpendNoPrice": ["count"],
     "settingsSpendNothing": [],
+    "settingsSpotPath": ["inner", "page"],
+    "settingsStartAtLoginAbout": [],
     "settingsSteppedDownKept": [],
     "settingsSteppedDownLabel": [],
     "settingsSteppedDownNothing": ["name"],
@@ -425969,7 +429723,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageTaskTokensPartial": [],
     "settingsUsageTaskToolsLabel": ["task"],
     "settingsUsageTaskUnpriced": [],
-    "settingsUsageTitle": [],
     "settingsUsageToday": [],
     "settingsUsageTodaySoFar": [],
     "settingsUsageTokensRecorded": ["tokens"],
@@ -427030,6 +430783,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBacklogStartedOnWordsHeld": ["words"],
     "taskBrowserDriverCaptain": [],
     "taskBrowserDriverCrewmate": [],
+    "taskBrowserDriverNamed": ["helper"],
     "taskBrowserDriverNobody": [],
     "taskBrowserDriverTaking": [],
     "taskBrowserDriverWaiting": [],
@@ -427698,6 +431452,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "wordProviderText": [],
     "wordPullRequestForms": [],
     "wordPullRequestText": [],
+    "wordRandomForms": [],
+    "wordRandomText": [],
     "wordReasoningForms": [],
     "wordReasoningText": [],
     "wordReleaseForms": [],
@@ -438453,7 +442209,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const PANEL_CHANGES = {
     "project-setup": [
       "ruling",
-      "Adding a project stays on its own setup card and Settings → Projects (FI3-1531)"
+      "Adding a project stays on its own setup card and Settings → Games and tools (FI3-1531)"
     ],
     "project-remove": ["destructive", "Takes a project off the list and ends its planned work"],
     "project-settings": true,
@@ -438485,7 +442241,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "device-tailscale": [
       "consent",
       // i18n-exempt: inventory reason read by panel-changes check, never shown
-      "Joins or leaves the person's Tailscale network; requires the captain's click in Settings -> Devices"
+      "Joins or leaves the person's Tailscale network; requires the user's click in Settings -> Devices"
     ],
     theme: true,
     font: true,
@@ -438497,31 +442253,31 @@ ${FRAME_KEYBOARD_SCRIPT}
     "panel-remove": ["destructive", "Removes a panel and its folder from the rail"],
     "task-actions": ["crew-only", "A panel moves tasks through its own moves grant"],
     settle: ["consent", "A merge or discard stays on its task's own card"],
-    "card-close": ["consent", "Closing a card stays the captain's on that card"],
+    "card-close": ["consent", "Closing a card stays the user's on that card"],
     "plugin-consent": ["consent", "A panel never answers its own or another panel's approval card"],
     recovery: ["consent", "Recovery buttons stay on the recovery card"],
     "ask-first-merge": ["consent", "An ask-first project's merge stays on its merge card"],
     "show-card": ["crew-only", "A panel brings a card forward through its own pointing"],
     "card-aside": [
       "window",
-      "Putting a card aside stays the captain's minus, their voice and the first mate on their ask"
+      "Putting a card aside stays the user's minus, their voice and the GM on their ask"
     ],
     "show-whats-new": true,
     direction: [
       "consent",
-      "A standing direction instructs every agent; only the captain's words or the first mate write one"
+      "A standing direction instructs every agent; only the user's words or the GM write one"
     ],
     "start-at-login": true,
     "show-in-dock": true,
     "release-page": true,
     "integration-add": ["credential", "Connecting an integration signs in to it"],
-    "integration-add-mcp": ["consent", "Runs a program the captain names on this computer"],
+    "integration-add-mcp": ["consent", "Runs a program the user names on this computer"],
     "integration-remove": ["destructive", "Forgets an integration and its sign-in"],
     "delete-outside": ["destructive", "Deletes saved Google or X content"],
     "integration-settings": true,
-    "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
-    "integration-group-rule": ["consent", "A group's allowance is the captain's consent"],
-    hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
+    "integration-action-rule": ["consent", "An action's allowance is the user's consent"],
+    "integration-group-rule": ["consent", "A group's allowance is the user's consent"],
+    hooks: ["consent", "Only the user's click in Settings turns a hook on"],
     "integration-key": ["credential", "An integration's key"],
     "integration-check": true,
     "forge-commit-identity": [
@@ -438529,12 +442285,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Commit attribution requires an explicit identity from the person"
     ],
     "forge-sign-out": ["credential", "Ends a project host's sign-in"],
-    diagnostics: ["consent", "Diagnostics is the captain's consent to share"],
-    contribution: ["consent", "Contribution is the captain's consent to share"],
-    "sharing-ask": ["consent", "The sharing ask is the captain's own answer"],
+    diagnostics: ["consent", "Diagnostics is the user's consent to share"],
+    contribution: ["consent", "Contribution is the user's consent to share"],
+    "sharing-ask": ["consent", "The sharing ask is the user's own answer"],
     purge: ["destructive", "Erases this conversation"],
     "kept-files": ["destructive", "A shorter time deletes kept working files at once"],
-    "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
+    "panels-switch": ["consent", "The panels switch is the user's consent to run panels at all"],
     dictation: true,
     "firstmate-model": true,
     "firstmate-account": true,
@@ -438560,11 +442316,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "account-disconnect": ["credential", "Forgets an account's sign-in"],
     "allowance-reader-offer": [
       "not-a-setting",
-      "The first mate's own record of its offer to have a crewmate write a reader, not a setting"
+      "The GM's own record of its offer to have a helper write a reader, not a setting"
     ],
     "spent-start": [
       "consent",
-      "Answering the app's spent-start card stays the captain's, by its buttons or their words"
+      "Answering the app's spent-start card stays the user's, by its buttons or their words"
     ],
     "projects-folder": true,
     "custom-connection-file": true,
@@ -438574,7 +442330,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "summary-point": true,
     "crew-actions": [
       "consent",
-      "Helper actions is the captain's choice of how much the crew does without a yes"
+      "Helper actions is the user's choice of how much the helpers do without a yes"
     ],
     notifications: true,
     runbook: true,
@@ -438606,21 +442362,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     "automation-edit": true,
     "automation-state": true,
     "automation-pause-all": true,
-    "automation-notes": ["crew-only", "An automation's notes are written by its run's crewmate"],
+    "automation-notes": ["crew-only", "An automation's notes are written by its run's helper"],
     "automation-delete": ["destructive", "Deletes an automation and its run history"],
-    "automation-apply": ["consent", "Applies a project file's change the captain looked at"],
+    "automation-apply": ["consent", "Applies a project file's change the user looked at"],
     "project-file-apply": [
       "consent",
-      "Applies a change to a repository's settings file the captain looked at"
+      "Applies a change to a repository's settings file the user looked at"
     ],
     "kept-job-remove": ["destructive", "Runs a kept job's remove"],
     "device-change-address": ["other-computer", "Changes how this computer reaches another"],
-    "home-move": ["other-computer", "Moves the first mate's whole record to another computer"],
+    "home-move": ["other-computer", "Moves the GM's whole record to another computer"],
     "standby-keep": ["other-computer", "Keeps a copy of the record on another computer"],
     "device-forge-sign-in": ["credential", "Signs another computer in to GitHub"],
-    "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
+    "keep-home": ["other-computer", "Chooses which of two GMs keeps the record"],
     "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
-    "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+    "secrets-page": ["credential", "Secrets stay in Settings → Privacy and data"],
     "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
     "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
     "update-channel": true,
@@ -438629,7 +442385,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "inbox-link": true,
     "panel-retry": [
       "consent",
-      "Starting a panel's stopped background work again is the captain's call on that panel"
+      "Starting a panel's stopped background work again is the user's call on that panel"
     ],
     "panel-ask-again": ["consent", "A panel's integration ask is answered on its own card"],
     "decision-use-off": true,
@@ -442181,7 +445937,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (!rows.some((row) => row.current)) {
         return {
           // i18n-exempt: a card check refusal served to the author model, never shown
-          problem: "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the captain sees what each way gains or gives up against it."
+          problem: "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the user sees what each way gains or gives up against it."
         };
       }
     } else if (descendants(question, (each) => hasHook(each.attribs, "current")).length > 0) {
@@ -443280,10 +447036,10 @@ a:hover {
   h6 { font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; }
   p, ul, ol, pre, blockquote, figure, dl, table, details { margin: 0 0 var(--space-2); }
   figcaption { font-size: var(--text-sm); color: var(--fg-3); margin-top: var(--space-1); }
-  /* A quote reads as the captain's words do in the task record: a hairline at its start. */
+  /* A quote reads as the user's words do in the task record: a hairline at its start. */
   blockquote { padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line-1); }
   blockquote > :last-child { margin-bottom: 0; }
-  /* The lit quote: the one passage a card asks the reader to notice, such as the captain's own
+  /* The lit quote: the one passage a card asks the reader to notice, such as the user's own
      message on the app's unanswered-message notice, with an optional micro label above it. */
   blockquote.inf-lit {
     position: relative; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px);
@@ -443298,7 +447054,7 @@ a:hover {
   .inf-quote-k { display: block; font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: 2px; }
   /* Old and new wording of one passage (src/shared/wordingMarks.ts): side by side while each
      keeps 20rem, stacked on a narrower card; removed words struck on the danger tint, added
-     words on the ok tint, the tints the crew's edit lines use. Spaces stay as written. Only a
+     words on the ok tint, the tints the helpers' edit lines use. Spaces stay as written. Only a
      drawn figure, whose quotes stand in sides, is set out: one the app left as written reads
      as the author's own quotes. */
   [data-inf-wording]:has(> [data-inf-wording-side]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-2) var(--space-4); }
@@ -443595,7 +447351,7 @@ a:hover {
   /* The app's line on a merge card: whether its click closes the task (INF-2490). */
   .inf-facts > .inf-merge-closes { flex-basis: 100%; min-width: 0; margin: 0; font-size: var(--text-sm); color: var(--fg-2); }
   /* A merge card's foot (INF-3709's plan): a status line, one state per fact, the
-     reference at its far end, then what needs the captain. The rules above still
+     reference at its far end, then what needs the user. The rules above still
      draw the strips saved on past cards and the setup card's cells. */
   .inf-facts > .inf-foot-line { flex-basis: 100%; min-width: 0; max-width: none; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-5); }
   /* The states take the room the reference leaves, which keeps it at the far end. */
@@ -443621,7 +447377,7 @@ a:hover {
   .inf-foot-ref { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-3); white-space: nowrap; }
   .inf-foot-ref > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .inf-facts > .inf-foot-needs { flex-basis: 100%; min-width: 0; display: grid; gap: 6px; padding-inline-start: var(--space-4); }
-  /* Why a state needs the captain, such as the batch's own words, wrapped whole (INF-3208). */
+  /* Why a state needs the user, such as the batch's own words, wrapped whole (INF-3208). */
   .inf-foot-why { margin: 0; font-size: var(--text-sm); color: var(--fg-2); max-width: 76ch; overflow-wrap: anywhere; }
   .inf-foot-why a { white-space: nowrap; }
   /* A failed check: the verdict, never broken, then the name on the same line, cut by
@@ -443688,7 +447444,7 @@ a:hover {
   .inf-gantt-key-tick { width: 2px; height: 12px; background: var(--fg-2); }
   .inf-gantt-key-if { width: 18px; height: 10px; border: 1px dashed var(--line-2); border-radius: var(--radius-s); background: var(--bg-3); }
   .inf-gantt-key-outside { width: 8px; height: 8px; margin-inline: 1px; background: var(--fg-2); transform: rotate(45deg); }
-  /* A plan card's steps only the captain can do, beside its chart (planStepsPanel): the after-merge strip's look. */
+  /* A plan card's steps only the user can do, beside its chart (planStepsPanel): the after-merge strip's look. */
   .inf-plan-steps { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); color: var(--fg-2); }
   .inf-plan-steps p { margin: 0; }
   .inf-plan-steps-k { color: var(--warn); }
@@ -443902,7 +447658,7 @@ a:hover {
     padding: 0 var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs);
   }
   [data-inf-recommendation] { margin-top: var(--space-1); }
-  /* On a question the captain may skip (INF-4425), the author's pick is its
+  /* On a question the user may skip (INF-4425), the author's pick is its
      Default: the same pill with that word, and while the question is
      untouched its radio or checkbox drawn as a hollow ring in the pill's
      color, the control's own size - a square for a checkbox. Any pick in
@@ -452089,7 +455845,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "made-up number",
       name: "the stronger-model limit",
-      way: "the captain names the model"
+      way: "the user names the model"
     },
     "program-bound": {
       appliesWhen: ["file"],
@@ -452097,7 +455853,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the program's bound",
-      way: "on the captain's words the crewmate that started it raises it with start_program, or the first mate with update_task program_bound"
+      way: "on the user's words the helper that started it raises it with start_program, or the GM with update_task program_bound"
     },
     "start-waits": {
       appliesWhen: ["start", "move"],
@@ -452105,7 +455861,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "record",
       name: "a start's waits",
-      way: "the first mate removes the wait on the captain's words"
+      way: "the GM removes the wait on the user's words"
     },
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "card-question": {
@@ -452114,7 +455870,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the open question card",
-      way: "the first mate has read the captain's answer on that card, the captain types their own words, or the first mate withdraws the card, and the first mate starts the task again"
+      way: "the GM has read the user's answer on that card, the user types their own words, or the GM withdraws the card, and the GM starts the task again"
     },
     "load-line": {
       appliesWhen: ["run"],
@@ -452137,7 +455893,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "record",
       name: "the model levels",
-      way: "the captain places a model that can take it on a level in Settings, names one for the task, or adds a sign-in that serves one where it runs"
+      way: "the user places a model that can take it on a level in Settings, names one for the task, or adds a sign-in that serves one where it runs"
     },
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "kept-write": {
@@ -452146,7 +455902,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the kept write",
-      way: `the captain clicks the button that sends it, or ${WRITE_SLOT} names as its allowance a yes that still stands and covers it: a direction the task's crew is served, heard from the captain, by its d: id, a card on the task's Already allowed list, or standing for the captain's standing override`
+      way: `the user clicks the button that sends it, or ${WRITE_SLOT} names as its allowance a yes that still stands and covers it: a direction the task's helpers are served, heard from the user, by its d: id, a card on the task's Already allowed list, or standing for the user's standing override`
     },
     // i18n-exempt: the merge refusal is served to agents in English
     "draft-review-only": {
@@ -452155,7 +455911,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the review-only merge hold",
-      way: "the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it"
+      way: "the user chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it"
     },
     "host-rules": {
       appliesWhen: ["merge"],
@@ -452311,19 +456067,19 @@ ${startersHtml()}`;
     }
   ];
   const MERGE_HOLD_REFUSAL = {
-    captainWait: (reason) => `the crewmate is waiting on the captain: ${reason}`,
+    captainWait: (reason) => `the helper is waiting on the user: ${reason}`,
     openQuestion: (title) => `the open question "${title}" needs an answer`,
     storyNotReady: "the newest story is not ready at this version.",
     commitAfterCard: "another commit came after the merge card.",
-    parked: "the task is parked on the captain",
+    parked: "the task is parked on the user",
     allowance: "the task is waiting for your plan's allowance",
     scheduled: "the task is waiting for its scheduled continuation",
     reviewQuestions: "the review's open ",
     closed: "the task closed",
     settingsChanged: "its policies changed; recheck the current requirements before trying again",
     destinationChanged: "the requested destination does not match its current delivery policy",
-    crewmateWorking: "its crewmate is still working",
-    crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
+    crewmateWorking: "its helper is still working",
+    crewmateWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
     offerChecking: "The current merge offer is being checked.",
     /** After whose approval it was, such as "the captain's". */
     approvalEnded: "merge approval ended",
@@ -456351,7 +460107,7 @@ ${startersHtml()}`;
       toRequest: () => [],
       invalidate: { pollMs: 6e4 },
       // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
-      description: "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → Intelligence, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again."
+      description: "The host the usage report sends every model's work to, from a company's Claude Code reporting setup; claudeOnly, set only by older builds, when only Claude's own records go there; null when no host is known, which includes Claude's own client reporting straight to a company setup this app cannot read; connection is the host of the reporting connection the person added in Settings → AI and spending, which gets the same work too; connectionRefusal is why that connection's last send did not get through (unreachable, secure-connection or refused), until a send does or the person saves it again."
     }),
     "usage.tasks": entry({
       channel: "inf:usage:tasks",
@@ -456397,7 +460153,7 @@ ${startersHtml()}`;
       // up-to-the-minute count.
       invalidate: { pollMs: WRAPPED_POLL_MS },
       // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
-      description: "What the crew did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the captain made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of crew time, tokens, the estimated dollars Usage shows, estimated crew time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent."
+      description: "What the helpers did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the user made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of helper time, tokens, the estimated dollars Usage shows, estimated helper time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent."
     }),
     // The captain's own panels, as the app has them mounted right now
     // (talk-to-personalize Step 5). Observe's Panels group: not a session -
@@ -456511,7 +460267,7 @@ ${startersHtml()}`;
         // every crewmate's model request ends a turn (`responseMovesRecord`).
         events: (event, args, held) => event.type === "personalized" || event.type === "repo_configured" || (event.type === "turn_end" || event.type === "tool_end" && event.usage !== void 0) && responseMovesRecord(event.taskId, args.id, held) || (event.type === "task_changed" || event.type === "task_event" || event.type === "task_browser" || event.type === "tool_start" || event.type === "tool_end") && event.taskId === args.id
       },
-      description: "One task in full: goal, the captain's words, graph, report, timeline, delivery."
+      description: "One task in full: goal, the user's words, graph, report, timeline, delivery."
     }),
     // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate
     // tab"): the crewmate's sessions as a transcript, re-read when the task
@@ -456535,7 +460291,7 @@ ${startersHtml()}`;
         pollMs: 1e3,
         sameValue: (current, next2) => current.revision === next2.revision
       },
-      description: "One task's crewmate session as a transcript: its words, calls, blocks and what it was told."
+      description: "One task's helper session as a transcript: its words, calls, blocks and what it was told."
     }),
     // What the crewmate is writing in its running turn, before its session holds it.
     "tasks.crewmate.live": entry({
@@ -456546,7 +460302,7 @@ ${startersHtml()}`;
         events: (event, args) => CREWMATE_LIVE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
         sameValue: (current, next2) => current.text === next2.text && current.since === next2.since
       },
-      description: "What one task's crewmate is writing in its running turn, and since when."
+      description: "What one task's helper is writing in its running turn, and since when."
     }),
     // Typed text finds closed work the board no longer lists (FI3-579 piece
     // 3). Re-read when the board changes, so a dropped task appears at once.
@@ -456694,7 +460450,7 @@ ${startersHtml()}`;
       args: noArgs,
       toRequest: () => [],
       invalidate: { valueFromPush: "inf:shell:preferences" },
-      description: "The theme, the rail layout, and the panels switch the host applies for the captain."
+      description: "The theme, the rail layout, and the panels switch the host applies for the user."
     }),
     // The app settings a panel may read (primitives/live-reads.md,
     // "settings.current"): each named action catalog line's panel value, and
@@ -457327,7 +461083,7 @@ ${startersHtml()}`;
   }
   function taskMovesOf(task) {
     if (task.requiredAction && task.status === "open") {
-      const captainOwns = no("This action waits for you, not a crewmate.");
+      const captainOwns = no("This action waits for you, not a helper.");
       return {
         "answer-done": no("This is not an answer task."),
         "dismiss-question": no("This is not a question."),
@@ -458034,7 +461790,7 @@ svg { ${pinned} }
     const wireDim = fromLch({ L: dark ? 0.5 : 0.744, C: a.C * (dark ? 0.8 : 0.5), H: a.H });
     if (colorDistance(accent, hot) < APART.accentHot)
       faults.push(
-        `hot ${hot} is too close to accent ${accent}: a working crewmate would look like an idle one. Give hot a hue well away from accent.`
+        `hot ${hot} is too close to accent ${accent}: a working helper would look like an idle one. Give hot a hue well away from accent.`
       );
     if (colorDistance(accent, danger) < APART.accentDanger)
       faults.push(

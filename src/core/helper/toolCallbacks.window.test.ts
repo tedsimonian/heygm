@@ -90,7 +90,7 @@ describe("a review window's reads on a computer that runs work", () => {
         { since: SINCE, until: UNTIL, limit: 5 },
         new AbortController().signal,
       ),
-    ).rejects.toThrow("Update HeyGM there, or ask the first mate with report --needs-firstmate");
+    ).rejects.toThrow("Update HeyGM there, or ask the GM with report --needs-firstmate");
     expect(asked).toEqual([]);
     // A list without a window still goes to that home.
     await callbacks.onQueryTasks?.({ status: "live" }, new AbortController().signal);

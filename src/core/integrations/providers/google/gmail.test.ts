@@ -93,7 +93,7 @@ describe("Gmail through its MCP server", () => {
     clock.now = Date.UTC(2027, 1, 1);
     const asked = google.seen.length;
     expect(await save()).toEqual({
-      text: "Since February 1, 2027 Google hands an AI agent no attached file, so nothing was saved. Ask the captain to save it from Gmail.",
+      text: "Since February 1, 2027 Google hands an AI agent no attached file, so nothing was saved. Ask the user to save it from Gmail.",
       refused: "refused",
     });
     expect(google.seen).toHaveLength(asked);

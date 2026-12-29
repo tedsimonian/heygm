@@ -1,13 +1,15 @@
 import * as m from "@shared/i18n/messages.generated";
+import { SETTINGS_PAGE_IDS } from "@shared/settingsLayout";
 import { beforeAll, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
- * The captain's picks on INF-17677 for Settings' tab list and its Keyboard tab
+ * The captain's picks on INF-17677 for Settings' page list and its Keyboard page
  * (candidates 14 and 16), read from the drawn window.
  */
 beforeAll(async () => {
@@ -16,25 +18,19 @@ beforeAll(async () => {
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
 });
 
-const openTab = (name: string) => userEvent.click(page.getByRole("tab", { name, exact: true }));
-
-test("space alone splits the tabs into the window, the work and what it connects to", async () => {
-  await openTab("General");
+// Eight pages that fit one glance need no groups: the approved drawing spaces them evenly.
+test("the eight pages stand in one even list", async () => {
   const tabs = [...document.querySelectorAll<HTMLElement>("[data-settings-tab]")];
+  expect(tabs.map((tab) => tab.dataset.settingsTab)).toEqual([...SETTINGS_PAGE_IDS]);
   const box = (tab: HTMLElement) => tab.getBoundingClientRect();
-  const gaps = tabs.slice(1).map((tab, index) => ({
-    before: tab.dataset.settingsTab,
-    room: box(tab).top - box(tabs[index] as HTMLElement).bottom,
-  }));
-  const usual = Math.min(...gaps.map((gap) => gap.room));
-  expect(gaps.filter((gap) => gap.room > usual + 8).map((gap) => gap.before)).toEqual([
-    "projects",
-    "integrations",
-  ]);
+  const gaps = tabs
+    .slice(1)
+    .map((tab, index) => Math.round(box(tab).top - box(tabs[index] as HTMLElement).bottom));
+  expect(new Set(gaps).size).toBe(1);
 });
 
 test("a command is one line with its rarer controls in a menu, and those with no key wait behind a button", async () => {
-  await openTab("Keyboard");
+  await openSettingsPlace("keys");
   const row = await shown('[data-keyboard-command="commands.search"]');
   expect([...row.querySelectorAll("button")].map((button) => button.textContent)).toEqual([
     m.settingsKeyboardRecord(),

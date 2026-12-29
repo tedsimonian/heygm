@@ -206,7 +206,7 @@ export function afterWords(after: PostHooks, before: readonly string[] = []): st
   // i18n-exempt: served to the crewmate's model, never shown
   if (after.fail)
     lines.push(
-      `${after.fail.organization ? "A hook the captain's organization set" : "A hook the captain turned on"} failed this call's result after it ran, so treat the call as failed: ${after.fail.words}`,
+      `${after.fail.organization ? "A hook the user's organization set" : "A hook the user turned on"} failed this call's result after it ran, so treat the call as failed: ${after.fail.words}`,
     );
   // i18n-exempt: served to the crewmate's model, never shown
   for (const words of after.context) lines.push(`A hook added: ${words}`);

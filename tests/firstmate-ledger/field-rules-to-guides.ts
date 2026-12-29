@@ -6,7 +6,7 @@ export default [
   {
     rule: "a wait on another task's end is a link_tasks blocks, never a hold beside it",
     home: { guide: "delivery" },
-    says: "A wait on another task's end, or on the captain's go for it, is a link_tasks blocks from that task alone, never a hold beside it",
+    says: "A wait on another task's end, or on the user's go for it, is a link_tasks blocks from that task alone, never a hold beside it",
   },
   {
     rule: "a hold's wake and lift rules",
@@ -14,9 +14,9 @@ export default [
     says: "Any turn, on_event or on_update ends it sooner, telling the task what arrived. null lifts it",
   },
   {
-    rule: "a side-effect task whose waits close with nothing merged is linked, dropped or started on the captain's word",
+    rule: "a side-effect task whose waits close with nothing merged is linked, dropped or started on the user's word",
     home: { guide: "outside-actions" },
-    says: "link the work that ships it, drop it, or start_now on the captain's word, which its goal may already record; ask only when it does not.",
+    says: "link the work that ships it, drop it, or start_now on the user's word, which its goal may already record; ask only when it does not.",
   },
   {
     rule: "a side-effect task's tag moment waits for the project's tags",

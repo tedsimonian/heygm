@@ -40,7 +40,7 @@ vi.setConfig({ testTimeout: 30_000 });
 const STOPPED_MS = 15_000;
 
 const MODEL = "claude-haiku-4-5";
-const INSTRUCTION = "You are a crewmate looking for the business project's folder.";
+const INSTRUCTION = "You are a helper looking for the business project's folder.";
 const TASK = "d744e482";
 
 let api: StubApi;

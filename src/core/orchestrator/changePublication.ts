@@ -96,7 +96,7 @@ const OPEN_STEPS = {
 /** What open_change answers for a change that joins this person's batch instead of opening a pull request. */
 export const BATCH_OPEN_WORDS = {
   confirmed: (branch: string) =>
-    `Confirmed the story on the pushed branch ${branch}. This project merges approved changes together, as one batch pull request, so this change opens no pull request of its own: its story is published on its batch's pull request once the change is approved. Read its checks with ${appTool("check_change")}, which reads the checks the project runs on the pushed branch; if the project runs none there, declare that with ${appTool("check_change")} absentChecks after the local gate. That declaration covers this branch only: the batch pull request runs the project's pull request checks and merges once they pass. Then show the merge card: the captain's click on it, or the task's autonomy, puts this version in line for the project's next batch, where it merges as one commit of its own. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card.`,
+    `Confirmed the story on the pushed branch ${branch}. This project merges approved changes together, as one batch pull request, so this change opens no pull request of its own: its story is published on its batch's pull request once the change is approved. Read its checks with ${appTool("check_change")}, which reads the checks the project runs on the pushed branch; if the project runs none there, declare that with ${appTool("check_change")} absentChecks after the local gate. That declaration covers this branch only: the batch pull request runs the project's pull request checks and merges once they pass. Then show the merge card: the user's click on it, or the task's autonomy, puts this version in line for the project's next batch, where it merges as one commit of its own. If the rest of your work needs this merged first, list it in the story's afterMerge and end this task with the merge card.`,
   around:
     "This change has no pull request of its own: it merges in this project's batch, so there are no words around its story to change. Pass presentation alone.",
   /** A confirm that restarts a passed early run with the same files (INF-8069 / INF-9435). */
@@ -112,7 +112,7 @@ export const BATCH_OPEN_WORDS = {
   /** A branch other than the task's own that the task never adopted as its rebuild, named or not (INF-11915, INF-10458). */
   // i18n-exempt: served to the crewmate in open_change's and show_merge_card's answers, never shown to a person
   undeclared: (own: string, branch: string) =>
-    `Nothing was published: this project merges approved changes together, as one batch pull request, and a change joins its batch only from its task's own branch, ${own}. ${branch} is not it, so it would open a pull request of its own that merges alone. If you rebuilt this task's work on ${branch}, declare it with ${appTool("check_change")} rebuild, which makes it the task's own branch, then publish again. A stacked change onto another task's branch passes ${appTool("open_change")} base. Any other pull request of its own in this project is the captain's choice: report it to the first mate instead of publishing. Its story stays with the branch it was prepared on, so pass the story again.`,
+    `Nothing was published: this project merges approved changes together, as one batch pull request, and a change joins its batch only from its task's own branch, ${own}. ${branch} is not it, so it would open a pull request of its own that merges alone. If you rebuilt this task's work on ${branch}, declare it with ${appTool("check_change")} rebuild, which makes it the task's own branch, then publish again. A stacked change onto another task's branch passes ${appTool("open_change")} base. Any other pull request of its own in this project is the user's choice: report it to the GM instead of publishing. Its story stays with the branch it was prepared on, so pass the story again.`,
   /** The branch work goes into could not be read, so a base naming it cannot be told from a stacked change's. */
   // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
   workBranchUnread: (base: string, why: string) =>
@@ -607,7 +607,7 @@ export class ChangePublication {
         );
         if (input.recovery?.squash) return reconciledMessage(forge, change);
         await this.checks.run(taskId, "crewmate");
-        return `Published the crew's story in a comment on ${numberLabel(forge, selected.number)}. The contributor's description is unchanged. ${change.url ?? ""}`;
+        return `Published the helpers' story in a comment on ${numberLabel(forge, selected.number)}. The contributor's description is unchanged. ${change.url ?? ""}`;
       } catch (caught) {
         if (isSignInForgeFailure(caught))
           return crewSignInText(this.context.signInFact(located.forge, located.record.repoId));
@@ -1379,7 +1379,7 @@ export class ChangePublication {
         `${place} did not allow the change on ${repo?.name ?? record.title} - ask its owner for write access.`,
         record.id,
       );
-      return `${place} did not allow opening the change: ${asSentence(message)} Report this as a blocker: the captain needs write access to the project there.`;
+      return `${place} did not allow opening the change: ${asSentence(message)} Report this as a blocker: the user needs write access to the project there.`;
     }
     if (caught instanceof ForgeError && caught.failure === "refused") {
       return refusedOpenWords(place, message, facts);

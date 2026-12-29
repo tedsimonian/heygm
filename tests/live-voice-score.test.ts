@@ -499,7 +499,7 @@ describe("the call replay's card lookups", () => {
     };
     const say = "Show me the card about refusing sign-ins and keys in the record.";
     const both = lookedUp(say, fits, {
-      said: "Two cards fit: the kept copy of the record, or the moving first mate's record. Which one?",
+      said: "Two cards fit: the kept copy of the record, or the moving GM's record. Which one?",
     });
     const one = lookedUp(say, fits, { said: "Do you mean the one about a kept copy?" });
     const guessed = lookedUp(say, fits, { found: ["kept"], said: "Here's the kept copy card." });

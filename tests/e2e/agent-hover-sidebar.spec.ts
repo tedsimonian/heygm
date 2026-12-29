@@ -47,7 +47,7 @@ async function stageAnchors(page: Page) {
       const hit = document.elementFromPoint(point.x, point.y);
       if (hit?.closest("[data-rail]")) return [];
       const id = element.getAttribute("data-crew-model-anchor");
-      if (!id) throw new Error("The painted crewmate anchor has no task");
+      if (!id) throw new Error("The painted helper anchor has no task");
       // Another crewmate's name can cover this glyph. Point only where
       // the browser can deliver input to this task, not that other name.
       const named = hit?.closest("[data-crew-model-name], [data-crew-mark]");
@@ -220,7 +220,7 @@ async function expectRetainedPlan(
   }
   const point = await target.evaluate((element) => {
     const anchor = element.parentElement;
-    if (!anchor) throw new Error("The crewmate has no model-name anchor");
+    if (!anchor) throw new Error("The helper has no model-name anchor");
     const { x, y } = anchor.getBoundingClientRect();
     return { x, y: y + 6 };
   });
@@ -349,7 +349,7 @@ test("a held summary clears a growing prompt under reduced motion", async () => 
     const lower = (await stageAnchors(page))
       .filter((point) => point.y < middle)
       .sort((a, b) => b.y - a.y || a.x - b.x)[0];
-    if (!lower) throw new Error("No crewmate clear of the prompt");
+    if (!lower) throw new Error("No helper clear of the prompt");
     await page.mouse.move(lower.x, lower.y);
     const summary = page.locator(summarySelector);
     await expect(summary).toHaveAttribute("data-crew-summary", lower.id);

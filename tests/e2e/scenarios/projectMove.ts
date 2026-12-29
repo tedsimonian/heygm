@@ -21,7 +21,7 @@ export const projectMove =
           args: {
             action: "project-move",
             value: move,
-            evidence: `the captain asked to ${PROJECT_MOVE_MARKER}`,
+            evidence: `the user asked to ${PROJECT_MOVE_MARKER}`,
           },
         },
       ],

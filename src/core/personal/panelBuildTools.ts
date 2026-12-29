@@ -103,7 +103,7 @@ export class PanelBuildTools {
     // alone and the crewmate is told why its panel is nowhere to be seen.
     const off = this.host.enabled()
       ? []
-      : ["The captain's panels are turned off right now, so nothing here is compiled or mounted."];
+      : ["The user's panels are turned off right now, so nothing here is compiled or mounted."];
     if (ids.length === 0) {
       return [
         ...off,
@@ -155,7 +155,7 @@ export class PanelBuildTools {
         ok: false,
         id,
         reason:
-          "the captain's panels are turned off right now, so none is docked to capture; they go back on from Settings",
+          "the user's panels are turned off right now, so none is docked to capture; they go back on from Settings",
       };
     }
     const capture = this.host.options.capture;
@@ -208,7 +208,7 @@ export class PanelBuildTools {
         return {
           ok: false,
           id,
-          reason: `"${id}" could not be photographed: the capture found no HeyGM window open on this computer, and only an open window draws the panels; capture again once the captain's window is open`,
+          reason: `"${id}" could not be photographed: the capture found no HeyGM window open on this computer, and only an open window draws the panels; capture again once the user's window is open`,
         };
       }
       if (!shot) {
@@ -272,7 +272,7 @@ export class PanelBuildTools {
       return {
         ok: false,
         reason:
-          "the captain's panels are turned off right now, so no rail takes one; they go back on from Settings",
+          "the user's panels are turned off right now, so no rail takes one; they go back on from Settings",
       };
     }
     // A place usually follows a save by a moment: read what is on disk now.

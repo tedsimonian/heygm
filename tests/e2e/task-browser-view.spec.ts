@@ -4,6 +4,7 @@ import { createServer as createSecureServer } from "node:https";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
+import { helperName } from "@shared/helperNames";
 import type { TaskDetail } from "@shared/tasks";
 import { PAGE_UNANSWERED_OPENING } from "../../src/core/prompts/pageUnanswered";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
@@ -20,7 +21,6 @@ import {
   POINTED_AT,
   pointedAtLines,
 } from "../../src/shared/cardNotes";
-import { CREWMATE_TAB_LABEL } from "../../src/shared/crewTranscript";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
   ACTIVITY_TAB_LABEL,
@@ -30,7 +30,7 @@ import {
 } from "../../src/shared/taskBrowser";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewComposer, crewmateView, sentWords } from "./crewmateTab";
+import { crewComposer, crewmateView, RANDOM_HELPER, sentWords } from "./crewmateTab";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type Rect, resizeWindow, within } from "./layout";
@@ -209,7 +209,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
         INFO_TAB_LABEL,
         m.taskTabTimeline(),
         ACTIVITY_TAB_LABEL,
-        CREWMATE_TAB_LABEL,
+        RANDOM_HELPER,
         browserTabLabel("Sign up"),
       ]);
       await shoot(view(page, task.id), "tabs-browser-dark.png");
@@ -352,7 +352,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await browser.getByRole("button", { name: m.cardPageTake() }).click();
       await expect(browser).toHaveAttribute("data-browser-state", "captain");
       await expect(browser.locator("[data-browser-sharing]")).toContainText(
-        m.cardPageGiveNotice({ helper: m.helperNamePlain() }),
+        m.cardPageGiveNotice({ helper: helperName("random") }),
       );
       await pressWindowKey(app, "l", ["meta", "shift"]);
       await expect(field).toBeFocused();

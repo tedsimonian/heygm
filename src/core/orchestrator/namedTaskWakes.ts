@@ -37,7 +37,7 @@ const CHANGE_WORDS: Record<NamedTaskChange, string> = {
   started: "started",
   paused: "was paused: it went back to the backlog",
   queued: "was queued: it starts by itself when it is ready",
-  unqueued: "was moved to the backlog: it waits for the captain's Start",
+  unqueued: "was moved to the backlog: it waits for the user's Start",
   merged: "merged",
   done: "closed as done",
   dropped: "was dropped",
