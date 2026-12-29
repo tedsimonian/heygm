@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "same-window-fresh-frame",
+      "reason": "Only our own test changes: the walk that compares the three systems waits until each screen has drawn."
+    }
+  ]
+}
