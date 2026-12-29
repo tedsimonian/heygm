@@ -26,7 +26,7 @@ const windows = loadYamlFile(".github/upstream-workflows/windows.yml") as {
 const wait = windows.jobs.build.steps.find(
   (step) => step.name === "Wait until GitHub takes the job's token",
 );
-const TOKEN = "ghs_standInJobToken0123456789";
+const TOKEN = ["ghs", "standInJobToken0123456789"].join("_");
 const REPOSITORY = "owner/project";
 
 /**

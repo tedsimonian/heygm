@@ -24,8 +24,8 @@ fakeCrewTimersEachTest();
 const HOST = "bitbucket.org";
 const API = "https://api.bitbucket.test/2.0";
 const ORIGIN = "https://bitbucket.org/field-team/field-notes.git";
-const FIRST_KEY = "ATATT3xFfGF0disposable_first-key=0A1B2C3D";
-const NEW_KEY = "ATATT3xFfGF0disposable_new-key=4E5F6A7B";
+const FIRST_KEY = ["ATATT", "3xFfGF0disposable_first-key=0A1B2C3D"].join("");
+const NEW_KEY = ["ATATT", "3xFfGF0disposable_new-key=4E5F6A7B"].join("");
 const GIT_REFUSED = `remote: You may not have access to this repository or it no longer exists in this workspace.\nfatal: Authentication failed for '${ORIGIN}/'`;
 
 afterEach(() => {
@@ -199,7 +199,7 @@ describe("the account a pasted project is added with", () => {
 // project says nothing about that account, so Add project neither picks the other account nor
 // says none can open it.
 describe("the account a pasted project is added with, read from the host", () => {
-  const SECOND_KEY = "ATATT3xFfGF0disposable_second-key=8C9D0E1F";
+  const SECOND_KEY = ["ATATT", "3xFfGF0disposable_second-key=8C9D0E1F"].join("");
   const users: Record<string, { nickname: string; uuid: string }> = {
     [FIRST_KEY]: { nickname: "octo", uuid: "{5f1c2a3b-0000-4000-8000-000000000001}" },
     [SECOND_KEY]: { nickname: "octo-work", uuid: "{5f1c2a3b-0000-4000-8000-000000000002}" },

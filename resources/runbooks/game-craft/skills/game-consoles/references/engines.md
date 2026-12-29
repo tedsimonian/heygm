@@ -4,7 +4,7 @@ Read from each engine's own pages on 26 December 2026. In every case the console
 
 | Engine | Consoles | How the person gets it |
 |---|---|---|
-| Unity | Switch, PlayStation, Xbox | [Unity Pro](https://unity.com/en/solutions/console) or Enterprise, then the maker's yes. For PlayStation, [confirm it on Sony's partner site](https://support.unity.com/hc/en-us/articles/212064606-How-do-I-develop-to-PlayStation-platforms) |
+| Unity | Switch, PlayStation, Xbox | [Unity Pro](https://unity.com/en/solutions/console) or Enterprise, then the maker's yes. For PlayStation, [confirm it on Sony's DevNet](https://support.unity.com/hc/en-us/articles/212064606-How-do-I-develop-to-PlayStation-platforms) |
 | Unreal | Switch, Switch 2, PlayStation, Xbox | Ask Epic with its [form](https://dev.epicgames.com/documentation/unreal-engine/xbox-development-in-unreal-engine) and show the maker's yes |
 | Godot | Switch, PlayStation 5, Xbox Series | [Changing now](https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games): W4 Games gave its console tools to the Godot Foundation in December 2026. They will be free for accepted developers, during 2027. Until then, [ask the Foundation or a porting company](https://godotengine.org/consoles/index.html) |
 | GameMaker | Listed as "console" | The [Enterprise plan](https://gamemaker.io/en/get). Check there which consoles |

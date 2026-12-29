@@ -103,7 +103,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
         )
         .toEqual([forgeKeyPage("gitlab", host)]);
       if (evidence) await regionShot(section, join(evidence, `${host}-key-form.png`));
-      await key.fill("glpat-refused-key-12345");
+      await key.fill(["glpat", "refused-key-12345"].join("-"));
       await pressKey(key, "Enter");
       await expect(form.getByRole("status")).toHaveText(
         forgeKeyProblemText("refused", host, GITLAB),

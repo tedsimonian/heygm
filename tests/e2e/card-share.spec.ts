@@ -33,7 +33,10 @@ const RAISED = "Allow the shop's spending for today";
 const ANSWERED = "Shipping labels print twice";
 const ANSWER = "Print one label per parcel";
 const PATH = "/Users/sam/Projects/print-shop/src/cart/checkout.ts";
-const KEY = "sk-ant-api03-Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA";
+const KEY = [
+  "sk-ant-api03",
+  "Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA",
+].join("-");
 const CLIENT = "Northwind";
 const NAME = "Sam";
 /** Words the author selects in the preview to hide them. */

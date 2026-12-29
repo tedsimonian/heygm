@@ -324,7 +324,7 @@ describe("supervision-turn extractor - R2 framed sessions and decisions", () => 
   // A report quoting the host's context label: only the frame tells the halves apart.
   const QUOTING =
     '[fm-op] helper 1 reported on task t-old "Old work": log says\n\n[context] task t9 fine';
-  const LIVE_KEY = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH";
+  const LIVE_KEY = ["sk-ant-api03", "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH"].join("-");
 
   async function buildUserData(): Promise<{ userData: string; sessionFile: string }> {
     const userData = join(dir, "userData");

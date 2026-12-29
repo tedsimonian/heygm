@@ -26,6 +26,7 @@ import com.heygm.kit.PhonePushes
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailabilityLight
 import com.google.android.gms.tasks.Task
+import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -57,7 +58,7 @@ class CardAlerts(private val context: Context) {
             else -> PhonePushPermission.Off
         }
 
-        override fun available(): Boolean = standIn != null || !isolated &&
+        override fun available(): Boolean = standIn != null || !isolated && configured() &&
             GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS
 
         override suspend fun askPermission(): Boolean {
@@ -78,7 +79,7 @@ class CardAlerts(private val context: Context) {
         }
 
         override suspend fun dropToken() {
-            if (standIn != null || isolated) return
+            if (standIn != null || isolated || !configured()) return
             val messaging = FirebaseMessaging.getInstance()
             messaging.isAutoInitEnabled = false
             messaging.deleteToken().awaited()
@@ -107,6 +108,9 @@ class CardAlerts(private val context: Context) {
             NotificationChannel(CHANNEL, PhoneMessages.`phonePushChannel`(), NotificationManager.IMPORTANCE_HIGH),
         )
     }
+
+    /** Whether this build carries a Firebase config; HeyGM has none of its own yet (docs/android/firebase-config.md). */
+    private fun configured(): Boolean = FirebaseApp.getApps(context).isNotEmpty()
 
     private fun enabled(): Boolean =
         manager.areNotificationsEnabled() && manager.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE

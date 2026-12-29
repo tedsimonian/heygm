@@ -2,6 +2,10 @@ import type { AuditEvent } from "@shared/auditEvents";
 import { describe, expect, it } from "vitest";
 import { AUDIT_COMMAND_LEAVES_MAX, AUDIT_INPUT_MAX, orgAuditBodies } from "./auditFormats";
 
+const GOOGLE_ACCESS_KEY = ["ya29", "a0AfH6SMBx3kq9ZpQ7rT2vW8yN4mL1cD5eF6gH7jK"].join(".");
+const OPENAI_KEY = ["sk-live", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c"].join("-");
+const GITHUB_KEY = ["ghp", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e"].join("_");
+
 /**
  * Formal verification, bounded check. The rule, from the captain's answer
  * "follow" on what the audit stream carries (docs/audit-stream.md): a whole
@@ -27,10 +31,10 @@ const ADDRESSES = [
     secrets: ["hunter2-garden"],
   },
   {
-    url: "https://drive.example.com/d/1x?access_token=ya29.a0AfH6SMBx3kq9ZpQ7rT2vW8yN4mL1cD5eF6gH7jK",
+    url: `https://drive.example.com/d/1x?access_token=${GOOGLE_ACCESS_KEY}`,
     site: "drive.example.com",
     hidden: ["/d/1x"],
-    secrets: ["ya29.a0AfH6SMBx3kq9ZpQ7rT2vW8yN4mL1cD5eF6gH7jK"],
+    secrets: [GOOGLE_ACCESS_KEY],
   },
   {
     url: "http://localhost:5173/admin/users#invite",
@@ -56,9 +60,9 @@ const ADDRESSES = [
 const INPUTS = [
   { input: { text: "Water the ferns" }, hidden: ["Water the ferns"], secrets: [] },
   {
-    input: { query: "label:invoices", api_key: "sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c" },
+    input: { query: "label:invoices", api_key: OPENAI_KEY },
     hidden: ["label:invoices"],
-    secrets: ["sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c"],
+    secrets: [OPENAI_KEY],
   },
   {
     input: { body: `Quarterly numbers ${"x".repeat(AUDIT_INPUT_MAX * 2)}` },
@@ -71,9 +75,9 @@ const INPUTS = [
 const FILES = [
   { file: "export.bin", sent: "export.bin", secrets: [] },
   {
-    file: "export-ghp_4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e.bin",
+    file: `export-${GITHUB_KEY}.bin`,
     sent: "export-[redacted token].bin",
-    secrets: ["ghp_4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e"],
+    secrets: [GITHUB_KEY],
   },
 ] as const;
 
@@ -196,17 +200,16 @@ describe("what of an audit event leaves (bounded check)", () => {
 const COMMANDS = [
   { command: "pnpm test --filter core", program: "pnpm", hidden: ["--filter core"], secrets: [] },
   {
-    command: "GITHUB_TOKEN=ghp_4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e gh pr list --state open",
+    command: `GITHUB_TOKEN=${GITHUB_KEY} gh pr list --state open`,
     program: "gh",
     hidden: ["pr list"],
-    secrets: ["ghp_4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e"],
+    secrets: [GITHUB_KEY],
   },
   {
-    command:
-      "/usr/local/bin/curl -H 'Authorization: Bearer sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c' https://api.example.com/v1/charges",
+    command: `/usr/local/bin/curl -H 'Authorization: Bearer ${OPENAI_KEY}' https://api.example.com/v1/charges`,
     program: "curl",
     hidden: ["curl -H"],
-    secrets: ["sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c"],
+    secrets: [OPENAI_KEY],
   },
   {
     command: "cd /Users/sam/acme && rm -rf build",

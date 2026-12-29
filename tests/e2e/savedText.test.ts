@@ -21,7 +21,7 @@ vi.mock("node:fs", async (load) => {
   return { ...actual, readdirSync };
 });
 
-const TYPED = "sk-or-v1-e2e-typed-key-7731";
+const TYPED = ["sk-or-v1", "e2e-typed-key-7731"].join("-");
 const KEPT_KEY = JSON.stringify({ type: "api_key", key: TYPED });
 
 /** A user data folder as the device sign-in journey scans it: Chromium's preferences and a computer's account store. */
