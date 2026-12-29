@@ -108,7 +108,7 @@ Where there isn't, it ends on the best fact.
 
 | Reads flat | Reads like the page | What changed |
 | --- | --- | --- |
-| "Your game keeps its own notebook." | "Your whole crew stays in sync." | From how it works to what you get |
+| "Your game keeps its own notebook." | "Your whole studio stays in sync." | From how it works to what you get |
 | "Every decision is written down with its reason, where every helper can read it." | "Every decision keeps its reason, so nobody brings back the idea you dropped last week." | Someone does something, in a week you recognize |
 | "Tries your game on a bad connection before your players do." | "From couch co-op to ranked matches. Get the netcode right from the start, and find the lag before your players do." | A picture of the reader's game comes first, and the text speaks to "you" |
 | "Characters, places, scenes and choices, ready when you approve them." | "Build your characters, places, secrets and branching scenes. The studio works only from the pages you approve, so your world stays consistent." | A list became an action and a reason |

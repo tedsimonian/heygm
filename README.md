@@ -77,7 +77,7 @@ Describe your idea in one line. HeyGM asks a few short questions and draws the a
 
 ### It finds the bugs before you do
 
-HeyGM grabs the controls and plays every new version, and broken builds go straight back to the guy who made them. A second AI, the judge, compares each version with your vision and names the line it breaks. If something couldn't be tested properly, you'll be told. Whether it's fun is your call.
+HeyGM grabs the controls and plays every new version, and broken builds go straight back to the guy who made them. Then the judge, an AI outside the studio, compares it with your vision and points to any line that doesn't fit anymore. If something couldn't be tested properly, you'll be told. Whether it's fun is your call.
 
 <p align="center">
   <picture>
@@ -86,7 +86,7 @@ HeyGM grabs the controls and plays every new version, and broken builds go strai
   </picture>
 </p>
 
-### Your whole crew stays in sync
+### Your whole studio stays in sync
 
 Rename the villain or cut a drop rate in half, and the guys working on it know right away. Every decision keeps its reason, so nobody brings back the idea you dropped last week.
 
@@ -110,7 +110,7 @@ HeyGM builds editors around your game's own data: drop chances, loot tables, pow
 
 ### Your players, on one short list
 
-Connect Discord, Steam reviews, Sentry and other places where players talk and crashes land. HeyGM sorts what comes in, turns many reports of one crash into one note, and brings you what matters most once a day. Fix it, save it for the next round, or leave it.
+Connect Discord, Steam reviews, Sentry and other places where players talk and crashes land. HeyGM sorts what comes in, turns many reports of one issue into one note, and brings you what matters most once a day. Fix it, save it for the next round, or leave it.
 
 <p align="center">
   <picture>
