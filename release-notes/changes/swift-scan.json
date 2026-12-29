@@ -4,7 +4,7 @@
   "exclusions": [
     {
       "id": "swift-scan",
-      "reason": "Three type spellings in the iPhone app that Apple's current compiler refuses, so GitHub's code scan can build it. Nothing in the app changes."
+      "reason": "Two spellings in the iPhone app that Apple's current compiler refuses. Nothing in the app changes."
     }
   ]
 }
