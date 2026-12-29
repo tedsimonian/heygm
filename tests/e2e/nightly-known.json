@@ -1,1 +1,123 @@
-{}
+{
+  "tests/e2e/bedrock-provider.spec.ts": [
+    "a Bedrock account sent through the organization's own address names it on its row",
+    "a connected Bedrock account serves checked Claude models and shows a refused key (INF-3451)",
+    "a named Bedrock profile that cannot resolve offers recovery without claiming expiry (INF-3451)"
+  ],
+  "tests/e2e/card-annotations.spec.ts": [
+    "the crewmate receives marks made by pointer and by keys, one marked picture per picture"
+  ],
+  "tests/e2e/card-block-copy.spec.ts": [
+    "a card's block of text to take out copies whole with one press on its Copy"
+  ],
+  "tests/e2e/card-gesture-panel-focus.spec.ts": [
+    "Play and a picture on a card open on the first press after focus sat in the Tasks panel"
+  ],
+  "tests/e2e/card-leave.spec.ts": [
+    "each registered corner puts away without ending work; only Done receipts the answer"
+  ],
+  "tests/e2e/card-minimize.spec.ts": [
+    "a legacy minimized-note request retains the review's reading place"
+  ],
+  "tests/e2e/card-search-keys.spec.ts": [
+    "Enter leaves card search open when the selected card ends",
+    "search restores a put-aside card and the cards-only picker finds another project's card"
+  ],
+  "tests/e2e/card-width.spec.ts": [
+    "a wide card's table is reachable whole at the smallest window, and the rail tab gives the docks back"
+  ],
+  "tests/e2e/check-refresh.spec.ts": [
+    "empty check facts and their hold stay truthful without a separate crew verdict (INF-1555 F12/F14)",
+    "failed check facts and their hold stay truthful without a separate crew verdict (INF-1555 F12/F14)",
+    "unreadable check facts and their hold stay truthful without a separate crew verdict (INF-1555 F12/F14)"
+  ],
+  "tests/e2e/crash-mid-turn.spec.ts": [
+    "a crewmate turn the app stops under twice in a row is held with its message kept, and the first mate is told once"
+  ],
+  "tests/e2e/custom-context-compaction.spec.ts": [
+    "Firstmate compacts and keeps answering on a 48k custom model"
+  ],
+  "tests/e2e/declared-close.spec.ts": [
+    "a finishing card shown for one pull request merges that one once another is current, an unreadable one keeps the task open, and it closes once every one merged (INF-2546, INF-2746)",
+    "a task merges a continuing pull request, then finishes with its own, and closes only on the finishing merge"
+  ],
+  "tests/e2e/demo-recorder.spec.ts": [
+    "a fresh-launch gif demo keeps the drawn start view and paced keyboard states"
+  ],
+  "tests/e2e/dev-observe.spec.ts": [
+    "tells the main session and every crewmate apart, then opens the settled task's kept session"
+  ],
+  "tests/e2e/devices-ssh.spec.ts": [
+    "a Mac a command added that macOS holds on the local network: Devices says why, and Add it by its address, from the keyboard, brings it back over this Mac's own SSH"
+  ],
+  "tests/e2e/install-sources-policy.spec.ts": [
+    "adds runbooks and panels only from places the organization's policy allows, and blocks those added from elsewhere"
+  ],
+  "tests/e2e/integrations-game-tools.spec.ts": [
+    "the game tools' buttons open what each needs, and a paid action only ever asks"
+  ],
+  "tests/e2e/integrations-google.spec.ts": [
+    "Calendar shares the Google row and a calendar selected by keys fires Automation"
+  ],
+  "tests/e2e/mac-updates.spec.ts": [
+    "Check for updates finds a release published within the same four hours, by keys"
+  ],
+  "tests/e2e/managed-task-browser.spec.ts": [
+    "the enterprise controls plan hides the Browser tab and a previously saved browser door"
+  ],
+  "tests/e2e/mcp-loopback-policy.spec.ts": [
+    "restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses other local forms as they are added, and leaves an unmanaged computer as it was"
+  ],
+  "tests/e2e/merge-card-files.spec.ts": [
+    "a merge card offers the change's file and the files made from it, each marked with its version"
+  ],
+  "tests/e2e/now-collapse.spec.ts": [
+    "a task with parts collapses and expands by keys and by command, and stays collapsed after a restart"
+  ],
+  "tests/e2e/older-profile.spec.ts": [
+    "openai-completions: a custom-API-only profile an older release saved works after the upgrade",
+    "openai-responses: a custom-API-only profile an older release saved works after the upgrade"
+  ],
+  "tests/e2e/panel-header-alignment.spec.ts": [
+    "a collapsed panel's line shares one centre at 1x, at every Size",
+    "a collapsed panel's line shares one centre at 2x, at every Size"
+  ],
+  "tests/e2e/panel-kept-files.spec.ts": [
+    "a panel shows the PDF and video its server kept in the app's viewer, only on the captain's press"
+  ],
+  "tests/e2e/project-folder-follow.spec.ts": [
+    "a project follows its moved folder with its open tasks, one of them mid-turn"
+  ],
+  "tests/e2e/rail-overflow.spec.ts": [
+    "crowded rails fold, own expand pins, and a More pick survives relaunch on either rail",
+    "the first mate hears which panels a short rail folded for room and which it gathered into More"
+  ],
+  "tests/e2e/release-notes.spec.ts": [
+    "a change's hero pair, taken with heroShot from the view it changed, passes the ledger's picture check",
+    "a profile whose earlier version kept no record gets every change written for it once, on top",
+    "an upgrade puts one release note on top of the stack, a restart keeps it, and a closed one stays closed",
+    "the lead highlight shows its picture in your theme, opens it whole, and keeps it once the build's own copy is gone"
+  ],
+  "tests/e2e/secret-ask.spec.ts": ["a crewmate's ask is kept from HeyGM's own card by keys alone"],
+  "tests/e2e/secret-bring.spec.ts": [
+    "a bring from another tool keeps only the ticked secret, by keys alone"
+  ],
+  "tests/e2e/self-merge-note.spec.ts": [
+    "a merge card the app merges on its own shows once, after the merge, with its radar, facts and merged line (INF-2744)"
+  ],
+  "tests/e2e/settings-handover-cards.spec.ts": [
+    "the Inbox and Secrets cards and a panel's call open their own place in Settings, by keys",
+    "the phone and kept-job cards, a panel's calls and the asked lines point at their place, and refusals open nothing"
+  ],
+  "tests/e2e/source-update.spec.ts": [
+    "a copy run from source saves a crewmate's running work before it asks its starter",
+    "a copy run from source that is up to date refuses the update command, saying why",
+    "a copy run from source updates from the keyboard, handing the update to its starter"
+  ],
+  "tests/e2e/task-wait-reason.spec.ts": [
+    "a cardless wait opens its record with the reported reason, while a real choice opens its card"
+  ],
+  "tests/e2e/whats-new.spec.ts": [
+    "What's new brings the release note back from the Help menu, command search, Settings, Firstmate and a key of its own"
+  ]
+}
