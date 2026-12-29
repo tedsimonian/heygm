@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-epic-table",
+      "reason": "Docs website only: gives Epic's own number of days for its last check, with a link to Epic's table. The app does the same as before."
+    }
+  ]
+}
