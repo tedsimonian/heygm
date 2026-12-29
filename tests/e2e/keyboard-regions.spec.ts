@@ -299,7 +299,13 @@ test("Settings' tabs follow the arrow keys, and F6 moves between the tabs and th
     await expect(selected).toHaveText(first ?? "");
     await expect(selected).toBeFocused();
 
-    // The tabs are one Tab stop: Tab goes on into the section.
+    // The tabs are one Tab stop: Tab goes on through the links under them, as they stand, into the section.
+    const foot = page.locator("[data-settings-foot] button");
+    await expect(foot).not.toHaveCount(0);
+    for (const link of await foot.all()) {
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+    }
     await page.keyboard.press("Tab");
     expect(await focusedRegion(page)).toBe("settings-section");
     expect(await regionAfter(app, page, "settings-section", "F6", ["shift"])).toBe("settings-tabs");
