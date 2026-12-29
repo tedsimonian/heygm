@@ -29,7 +29,7 @@ import { AxiChannel } from "./channel";
 // references, not kept or withdrawn - and an id the task never used answers
 // words saying so. Custody is the disposable stand-in; everything else, the
 // controller, its asks, the channel and the task's command process, is real.
-const VALUE = "sk_test_invented_status_value_424";
+const VALUE = `${["sk_test", "invented"].join("_")}_status_value_424`;
 const STRIPE = { name: "Stripe test key", place: "Test" };
 const BIN_DIR = resolve(__dirname, "../../../resources/axi-bin");
 

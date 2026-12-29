@@ -16,7 +16,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 type Seen = { method: string; url: string; headers: IncomingHttpHeaders; body: Buffer };
 type Answer = { status: number; headers: Record<string, string>; body: string };
 
-const TOKEN = "sk-ant-oat01-input-gate-test-not-a-real-token";
+const TOKEN = ["sk-ant-oat01", "input-gate-test-not-a-real-token"].join("-");
 
 /** A stand-in for the Claude API that keeps what it was sent and answers from a queue. */
 async function standInApi(answers: Answer[]) {

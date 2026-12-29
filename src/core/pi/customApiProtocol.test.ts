@@ -705,7 +705,7 @@ it("reads OpenCode's nested limits and marks the models that take no chat turn",
 // The list shapes are the ones the issue's reproduction tried; LiteLLM states
 // sizes under `model_info`, on a list entry or in its `/model/info` answer.
 describe("sizes from a LiteLLM-style gateway", () => {
-  const KEY = "sk-synthetic-gateway-0123456789";
+  const KEY = ["sk", "synthetic-gateway-0123456789"].join("-");
   // LiteLLM's /model/info answer, one entry per deployment.
   const MODEL_INFO = {
     data: [

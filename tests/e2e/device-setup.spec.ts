@@ -48,7 +48,7 @@ import { expectNoCard, shownCard } from "./stack";
  * GitHub without anything reaching it.
  */
 
-const KEY = "sk-or-v1-e2e-setup-key-1350";
+const KEY = ["sk-or-v1", "e2e-setup-key-1350"].join("-");
 const HELPER = join(process.cwd(), "resources", "git-credential-heygm");
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });

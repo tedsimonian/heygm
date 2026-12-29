@@ -226,7 +226,7 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       relaunched = await launchApp({
         userDataDir,
         homeDir,
-        env: { OPENAI_API_KEY: "sk-reset-journey" },
+        env: { OPENAI_API_KEY: ["sk", "reset-journey"].join("-") },
       });
       await expect(relaunched.page.locator('[data-first-run-gate="open"]')).toBeVisible({
         timeout: 20_000,

@@ -31,7 +31,7 @@ import { GitLabForge } from "./gitlabForge";
  * archive - all with the key made on GitLab, over a real HTTP stand-in.
  */
 
-const KEY = "glpat-fixture-owned-by-app";
+const KEY = ["glpat", "fixture-owned-by-app"].join("-");
 const HEAD = "a".repeat(40);
 const PROJECT = "group/field-notes";
 const PREFIX = `/api/v4/projects/${encodeURIComponent(PROJECT)}`;

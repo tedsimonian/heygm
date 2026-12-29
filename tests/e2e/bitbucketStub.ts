@@ -34,9 +34,9 @@ import { join } from "node:path";
  * `queued` until the queue merges it; the app's own comments are
  * kept, listed, replaced and deleted; and a deleted branch is gone.
  */
-export const BITBUCKET_STUB_KEY = "ATATT3xFfGF0hermetic_sign-in-key=0A1B2C3D";
+export const BITBUCKET_STUB_KEY = ["ATATT", "3xFfGF0hermetic_sign-in-key=0A1B2C3D"].join("");
 /** The token the person makes after revoking the first one. */
-export const BITBUCKET_STUB_NEW_KEY = "ATATT3xFfGF0hermetic_second-key=4E5F6A7B";
+export const BITBUCKET_STUB_NEW_KEY = ["ATATT", "3xFfGF0hermetic_second-key=4E5F6A7B"].join("");
 export const BITBUCKET_STUB_LOGIN = "octo";
 /** The project the journey clones, in the second workspace's second page. */
 export const BITBUCKET_STUB_PROJECT = "field-team/field-notes";

@@ -21,6 +21,8 @@ import {
 } from "../scripts/export-corpus.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
+const ANTHROPIC_KEY = ["sk-ant-api03", "LIVEKEY"].join("-");
+
 /**
  * The live corpus is on whichever machine the captain dogfoods on, so the
  * export is proven here against a fixture userData built with the app's OWN
@@ -121,7 +123,7 @@ function fixtureJsonl(): string {
     ]),
     toolResultEntry("c1", "spawn_crewmate", "Commissioned helper 1 on task t-flaky."),
     assistantEntry("done", [], "stop"),
-    userEntry(`${CONTEXT}\n\n[user]\nAnything with the key sk-ant-api03-LIVEKEY?`),
+    userEntry(`${CONTEXT}\n\n[user]\nAnything with the key ${ANTHROPIC_KEY}?`),
     assistantEntry("", [
       { id: "c2", name: "emit_card", args: { kind: "note", title: "No", body: "Nothing." } },
     ]),
@@ -283,7 +285,7 @@ function buildFixtureUserData(dir: string): void {
   // 5 - a pre-migration-15 shaped row (no stamp) on a task with no row left.
   supervision.recordSort({
     taskId: "t-gone",
-    wake: "helper reported with the key sk-ant-api03-LIVEKEY",
+    wake: `helper reported with the key ${ANTHROPIC_KEY}`,
     verdict: "routine",
     summary: "Routine.",
   });

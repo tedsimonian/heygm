@@ -80,6 +80,7 @@ export function checkSteps({
     // Each writes its files, so a stale one is fixed rather than only named.
     ...generators.map((name) => node(name, `scripts/${name}.ts`)),
     node("pages that grow by files", "scripts/page-notes.ts"),
+    node("text shaped like a key", "scripts/key-shapes.ts"),
     node("words outside the catalog", "scripts/raw-words.ts"),
     node("phone words outside the catalog", "scripts/phone-raw-words.ts"),
     node("phone part owners", "scripts/phone-part-owners.ts"),

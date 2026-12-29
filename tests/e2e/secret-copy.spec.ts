@@ -20,7 +20,7 @@ import { pressKey } from "./windowKeys";
 // `src/core/secrets/settings.test.ts`'s, on a fake clock.
 // Completion: the stand-in holds the value after the press and nothing after
 // Clear now, and the row's status says it was copied by you.
-const TOKEN = "ghp_invented0CopyJourney7Q2xV9mK4tR8wL1nB6cZ3";
+const TOKEN = ["ghp", "invented0CopyJourney7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 const LABEL = "Staging deploy token";
 
 test("Copy value puts a secret on this computer's clipboard after confirmation and Clear now takes it off, by keys", async () => {

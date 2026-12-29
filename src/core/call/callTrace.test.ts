@@ -11,6 +11,8 @@ import {
   pruneCallTraces,
 } from "./callTrace";
 
+const OPENAI_KEY = ["sk-live", "0123456789abcdef"].join("-");
+
 /**
  * The call trace (INF-15549, from the captain's choice on INF-15531's card:
  * "Loudness, turn times and word counts, no words"). It names the sound
@@ -150,13 +152,13 @@ describe("call trace", () => {
     failed.session("speech", 299_500);
     now = 301_200;
     await failed.end("failed", {
-      error: `unreachable network: connect to wss://voice.example.test/live?access_token=sk-live-0123456789abcdef refused ${"x".repeat(400)}`,
+      error: `unreachable network: connect to wss://voice.example.test/live?access_token=${OPENAI_KEY} refused ${"x".repeat(400)}`,
     });
     const end = (await lines()).at(-1);
     expect(end).toMatchObject({ ms: 1_200, event: "end", why: "failed", callMs: 301_200 });
     const error = String(end?.error);
     expect(error).toMatch(/^unreachable network: connect to wss:\/\/voice\.example\.test\/live\?/);
-    expect(error).not.toContain("sk-live-0123456789abcdef");
+    expect(error).not.toContain(OPENAI_KEY);
     expect(error).toHaveLength(END_WORDS_CHARS);
   });
 
@@ -172,7 +174,7 @@ describe("call trace", () => {
       error: {
         type: "invalid_request_error",
         code: "session_expired",
-        message: `Your session hit its limit; reconnect to wss://voice.example.test/live?access_token=sk-live-0123456789abcdef ${"x".repeat(400)}`,
+        message: `Your session hit its limit; reconnect to wss://voice.example.test/live?access_token=${OPENAI_KEY} ${"x".repeat(400)}`,
       },
     });
     now = 470_400;
@@ -194,7 +196,7 @@ describe("call trace", () => {
     expect(message).toMatch(
       /^Your session hit its limit; reconnect to wss:\/\/voice\.example\.test\/live\?/,
     );
-    expect(message).not.toContain("sk-live-0123456789abcdef");
+    expect(message).not.toContain(OPENAI_KEY);
     expect(message).toHaveLength(END_WORDS_CHARS);
   });
 

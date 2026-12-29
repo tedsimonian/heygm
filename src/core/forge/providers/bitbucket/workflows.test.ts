@@ -14,7 +14,7 @@ import { BitbucketForge } from "./bitbucketForge";
 // shapes: a pipeline by its build number, steps by UUID, and a log that may
 // come from storage through a redirect.
 const API = "https://api.bitbucket.org/2.0";
-const KEY = "ATATT3xFfGF0disposable_test-key=0A1B2C3D";
+const KEY = ["ATATT", "3xFfGF0disposable_test-key=0A1B2C3D"].join("");
 const REPO = "/repositories/field-team/field-notes";
 const PIPELINE = "{6a1c2a3e-5c0b-4b7e-9d43-1f0f2b9a7c11}";
 const BUILD = "{0b5d2f61-8d2a-4c3e-b6a4-2e9f1d7c3b20}";

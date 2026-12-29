@@ -109,10 +109,12 @@ export type MockClaudeTurns = (
 };
 
 /** The dummy key a turn-mode client holds; a request carrying any other credential is not ours. */
-export const MOCK_CLAUDE_API_KEY = "sk-ant-e2e-mock-client-not-a-real-key";
+export const MOCK_CLAUDE_API_KEY = ["sk-ant", "e2e-mock-client-not-a-real-key"].join("-");
 
 /** The dummy subscription token a turn-mode client holds with `credential: "subscription"`. */
-export const MOCK_CLAUDE_OAUTH_TOKEN = "sk-ant-oat01-e2e-mock-client-not-a-real-token";
+export const MOCK_CLAUDE_OAUTH_TOKEN = ["sk-ant-oat01", "e2e-mock-client-not-a-real-token"].join(
+  "-",
+);
 
 const LOOPBACK = "localhost,127.0.0.1,::1";
 

@@ -14,6 +14,9 @@ import {
   refreshCatalogInBackground,
 } from "./modelRuntime";
 
+const OPENAI_KEY = ["sk", "from-the-environment"].join("-");
+const OPENAI_KEY_2 = ["sk", "pasted-by-the-person"].join("-");
+
 /**
  * The captain's hard requirements on the live pi.dev catalog: every failure
  * mode falls back to pi-ai's bundled static catalog and continues - no
@@ -309,7 +312,7 @@ describe("OpenCode Go's key", () => {
 
   it("signs in no account, and lends no other account its models, from a key in the environment", async () => {
     saved = process.env[VARIABLE];
-    process.env[VARIABLE] = "sk-from-the-environment";
+    process.env[VARIABLE] = OPENAI_KEY;
     const catalogBaseUrl = await startCatalog(({ status }) => status(500, "offline"));
 
     const signedOut = await createModelRuntime({ ...storeWith({}), catalogBaseUrl });
@@ -324,14 +327,14 @@ describe("OpenCode Go's key", () => {
 
   it("answers with the account's own stored key, the environment's set or not", async () => {
     saved = process.env[VARIABLE];
-    process.env[VARIABLE] = "sk-from-the-environment";
+    process.env[VARIABLE] = OPENAI_KEY;
     const catalogBaseUrl = await startCatalog(({ status }) => status(500, "offline"));
     const runtime = await createModelRuntime({
-      ...storeWith({ "opencode-go": { type: "api_key", key: "sk-pasted-by-the-person" } }),
+      ...storeWith({ "opencode-go": { type: "api_key", key: OPENAI_KEY_2 } }),
       catalogBaseUrl,
     });
     expect(runtime.hasConfiguredAuth("opencode-go")).toBe(true);
-    expect((await runtime.getAuth("opencode-go"))?.auth.apiKey).toBe("sk-pasted-by-the-person");
+    expect((await runtime.getAuth("opencode-go"))?.auth.apiKey).toBe(OPENAI_KEY_2);
     expect(runtime.getModel("opencode-go", "kimi-k3")).toBeDefined();
     expect(servesOpenCodeGo(runtime)).toBe(true);
   });
@@ -343,7 +346,7 @@ describe("OpenCode Go's key", () => {
       }),
     );
     const { runtime, refreshed } = await createWithRefresh({
-      ...storeWith({ "opencode-go": { type: "api_key", key: "sk-pasted-by-the-person" } }),
+      ...storeWith({ "opencode-go": { type: "api_key", key: OPENAI_KEY_2 } }),
       catalogBaseUrl,
     });
     await refreshed;

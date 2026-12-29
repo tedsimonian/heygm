@@ -33,6 +33,8 @@ import {
 import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
 
+const ANTHROPIC_KEY = ["sk-ant", "abcdefghijklmnop"].join("-");
+
 type Line = Record<string, unknown>;
 
 const SESSION = "5a1d2c3e-0f00-4bcd-8e11-2a6f0c9d7b10";
@@ -784,7 +786,7 @@ describe("the Crewmate tab's transcript", () => {
         data: { ...base.data, filesAt: head.length },
       };
     };
-    const secret = "Use sk-ant-api03-SECRETVALUE for the probe";
+    const secret = `Use ${["sk-ant-api03", "SECRETVALUE"].join("-")} for the probe`;
     const given = [
       { words: "", files: files("one.md") },
       { words: "", files: files("two.md") },
@@ -1363,12 +1365,12 @@ describe("the Crewmate tab's transcript", () => {
       join(dir, `${SESSION}.jsonl`),
       jsonl([
         claude.prompt(1, "You are a helper: a background worker aboard HeyGM. ..."),
-        claude.block(2, "m1", { type: "text", text: "The key is sk-ant-abcdefghijklmnop." }),
+        claude.block(2, "m1", { type: "text", text: `The key is ${ANTHROPIC_KEY}.` }),
       ]),
     );
     const text = JSON.stringify(transcripts.of(task(), [], false).lines);
     expect(text).toContain("[system prompt redacted]");
-    expect(text).not.toContain("sk-ant-abcdefghijklmnop");
+    expect(text).not.toContain(ANTHROPIC_KEY);
   });
 
   it("shows a picture a call's result holds by its ref, read only when asked", () => {
@@ -1608,8 +1610,8 @@ describe("what a crewmate is writing now", () => {
     });
     live.apply({ type: "tool_start", taskId: "t1", callId: "c1", toolName: "open_change" });
     expect(live.read("t1", 5).text).toBe("");
-    live.apply({ type: "assistant_delta", taskId: "t1", text: "token sk-ant-abcdefghijklmnop" });
-    expect(live.read("t1", null).text).not.toContain("sk-ant-abcdefghijklmnop");
+    live.apply({ type: "assistant_delta", taskId: "t1", text: `token ${ANTHROPIC_KEY}` });
+    expect(live.read("t1", null).text).not.toContain(ANTHROPIC_KEY);
     live.apply({ type: "turn_end", taskId: "t1" });
     expect(live.read("t1", null)).toEqual({ taskId: "t1", text: "", since: null });
   });

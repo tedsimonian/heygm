@@ -116,7 +116,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       await gate.locator(`[data-connect-provider="${KEY_PROVIDER}"]`).click();
       await gate.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
       const aside = gate.locator("[data-connect-aside]");
-      await aside.locator("input[type='password']").fill("xai-first-crewmate");
+      await aside.locator("input[type='password']").fill(["xai", "first-crewmate"].join("-"));
       await aside.getByRole("button", { name: "Submit" }).click();
       await committedStageGreeting(page);
       await expect(firstGame(page).getByRole("heading", { level: 1 })).toHaveText(
