@@ -57,6 +57,8 @@ function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
     const even = key
       .replace(/[⌃⌥⇧⌘]+[^\s,.]?|\b(?:(?:Ctrl|Alt|Shift)\+)+[^\s,.]+/g, "Key")
       .replace(/\S*heygm-e2e-\S+/g, "a folder")
+      // Each copy of HeyGM has an install ID of its own.
+      .replace(/\b[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "an install ID")
       .replace(/\d+ commands with no key/, "Commands with no key")
       // Who may read whose files is each system's own rule (`anotherUserHere`).
       .replace(/(Like every user here, it can read|Windows keeps your user folder).*$/, "")
@@ -239,6 +241,10 @@ for (const theme of ["dark", "light"] as const) {
       await page.keyboard.press("Escape");
       await topBar("Settings").click();
       for (const id of SETTINGS_PAGE_IDS) {
+        await settingsTab(page, id).click();
+        // Its rows, More options among them, arrive once the app knows this computer.
+        if (id === "devices")
+          await expect(page.locator("[data-settings-more-toggle]")).toBeVisible();
         await openSettingsPlace(page, id);
         await expect(settingsTab(page, id)).toHaveAttribute("aria-selected", "true");
         await read(`Settings ${id}`);
