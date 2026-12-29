@@ -397,6 +397,131 @@ const branch: Scene = {
 	say: (v) => (v.pick ? 'Pip trusts the forest, and finds what the owl was hiding.' : 'Pip takes the lamp, and gets home just before the moon goes down.'),
 };
 
+/** Forty chests in a row, by three ways of making luck. */
+function pulls(v: Values) {
+	const out: boolean[] = [];
+	let dry = 0;
+	for (let i = 0; i < 40; i++) {
+		const roll = noise(i + v.seed! * 61);
+		const bag = Math.floor(noise(Math.floor(i / 5) + v.seed! * 17 + 5) * 5);
+		const win = v.way === 2 ? i % 5 === bag : roll < 0.2 || (v.way === 1 && dry >= 6);
+		dry = win ? 0 : dry + 1;
+		out.push(win);
+	}
+	return out;
+}
+function longest(list: boolean[]) {
+	let most = 0;
+	let now = 0;
+	for (const win of list) {
+		now = win ? 0 : now + 1;
+		most = Math.max(most, now);
+	}
+	return most;
+}
+const luck: Scene = {
+	w: 192,
+	h: 52,
+	still: 9,
+	ends: 1.7,
+	draw(r, t, v) {
+		r(C.night, 0, 0, 192, 52);
+		pulls(v).forEach((win, i) => {
+			const x = 7 + (i % 20) * 9;
+			const y = 8 + Math.floor(i / 20) * 22;
+			if (t < i * 0.035) return r('#54427f', x, y + 3, 7, 7);
+			if (!win) return r('#7a68a6', x, y + 3, 7, 7);
+			r('#5a4a86', x - 1, y - 3, 9, 16);
+			sprite(r, LAMP, x + 1, y - (t < i * 0.035 + 0.15 ? 3 : 0));
+			r(C.yellow, x, y + 9, 7, 2);
+		});
+	},
+	say(v) {
+		const list = pulls(v);
+		const won = list.filter(Boolean).length;
+		const feel = ['Exciting, and sometimes cruel.', 'After six empty chests, the next one always pays.', 'One in every five, shuffled.'][v.way!];
+		return `${won} lamps in 40 chests, and ${longest(list)} empty ones in a row at worst. ${feel}`;
+	},
+};
+
+const walk: Scene = {
+	w: 128,
+	h: 72,
+	still: 1.6,
+	draw(r, t, v) {
+		const fix = v.fix!;
+		const long = [4.6, 2, 4.6, 2.6][fix]!;
+		const p = (t % long) / long;
+		r(C.night, 0, 0, 128, 72);
+		for (let i = 0; i < 24; i++) r(i % 3 ? C.star : C.paper, (i * 37) % 128, (i * 23) % 40, 1, 1);
+		r(C.paper, 98, 6 + (fix === 3 ? p * 34 : 0), 9, 9);
+		for (let x = 0; x < 128; x += 4) r(C.hill, x, 46 - Math.round(5 * Math.sin(x / 13)), 4, 20);
+		const end = fix === 1 ? 62 : 112;
+		r(C.earth, 0, 54, end, 18);
+		r(C.mint, 0, 54, end, 4);
+		if (fix === 1) {
+			r(C.earth, 88, 54, 40, 18);
+			r(C.mint, 88, 54, 40, 4);
+		}
+		let x = mix(4, end - 8, Math.min(1, p * 1.15));
+		let y = 0;
+		if (fix === 1) {
+			const jump = part(p, 0.45, 0.8);
+			x = p < 0.45 ? mix(4, 54, p / 0.45) : mix(54, 92, jump) + part(p, 0.8, 1) * 14;
+			y = -Math.sin(jump * Math.PI) * 14;
+		}
+		if (fix === 2)
+			for (let i = 0; i < 4; i++) {
+				const star = 24 + i * 24;
+				const near = Math.abs(x + 3 - star);
+				if (near < 8) y = -14 * (1 - (near / 8) ** 2);
+				if (x + 3 < star) sprite(r, COIN, star - 2, 32);
+			}
+		hero(r, 0, 0, 1, x, y);
+		if (fix === 0) for (let i = 0; i < 3; i++) if ((t * 1.5) % 4 > i + 1) r(C.paper, x + 1 + i * 3, 41, 2, 2);
+	},
+	say: (v) =>
+		[
+			'A long walk with nothing to do. This is where people get bored.',
+			'Half the walk, and the next jump comes twice as fast.',
+			'The same walk, with something to reach for.',
+			"The moon sinks while you're out there, and suddenly you hurry.",
+		][v.fix!]!,
+};
+
+/** What is left of the sales on itch.io, Steam and the Epic Games Store. */
+const KEEP = [
+	(sales: number) => sales * 0.9,
+	(sales: number) => sales * 0.7,
+	(sales: number) => Math.min(sales, 1e6) + Math.max(0, sales - 1e6) * 0.88,
+];
+const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')}`;
+const share: Scene = {
+	w: 192,
+	h: 66,
+	still: 9,
+	ends: 1,
+	draw(r, t, v) {
+		r(C.room, 0, 0, 192, 66);
+		const sales = v.copies! * 10;
+		const tall = 14 + 44 * Math.sqrt(v.copies! / 5000);
+		KEEP.forEach((keep, i) => {
+			const x = 17 + i * 64;
+			const all = Math.round(tall * ease(part(t, i * 0.12, 0.5 + i * 0.12)));
+			const mine = Math.round((all * keep(sales)) / sales);
+			r(C.stop, x, 62 - all, 30, all);
+			r(C.yellow, x, 62 - mine, 30, mine);
+			for (let y = 59; y >= 62 - all; y -= 4) r(y >= 62 - mine ? '#e0a92a' : '#c94a3a', x, y, 30, 1);
+		});
+		r(C.grey, 8, 62, 176, 1);
+	},
+	say(v) {
+		const sales = v.copies! * 10;
+		const [itch, steam, epic] = KEEP.map((keep) => money(keep(sales)));
+		return `${v.copies!.toLocaleString('en-US')} copies at $10 make ${money(sales)}. You keep ${itch} on itch.io at its usual 10%, ${steam} on Steam, or ${epic} on Epic, before card fees, refunds and taxes.`;
+	},
+};
+
 const ROAD = ['design', 'levels', 'story', 'code', 'tests', 'art', 'release', 'animation'];
 const road: Scene = {
 	w: 256,
@@ -434,5 +559,5 @@ const road: Scene = {
 		][v.step!]!,
 };
 
-export const SCENE = { jump, fleet, playtest, swap, loot, clash, ripple, net, crash, computers, budget, voice, stutter, branch, road };
+export const SCENE = { jump, fleet, playtest, swap, loot, clash, ripple, net, crash, computers, budget, voice, stutter, branch, road, luck, walk, share };
 export type SceneName = keyof typeof SCENE;

@@ -3,19 +3,23 @@ title: Eight kinds of fun
 description: '"Make it fun" is hard to build. "Make it tense" is a plan.'
 ---
 import Drawing from '../../../components/LessonDrawing.astro';
+import Pick from '../../../components/Pick.astro';
 
 Ask ten players why they love a game and you'll hear ten different answers. One loves the challenge, another loves the world, a third just likes hanging out with friends. Game designers Robin Hunicke, Marc LeBlanc and Robert Zubek sorted those answers into [eight kinds of fun](https://users.cs.northwestern.edu/~hunicke/MDA.pdf), and taught them at the Game Developers Conference for years. Riot Games [teaches them today](https://www.riotgames.com/en/urf-academy/the-curriculum). Once you know which ones your game is after, every other decision gets easier.
 
-| Kind | What the player loves | What you'll hear when it's missing |
-| --- | --- | --- |
-| **Sensation** | How it looks, sounds and moves | "It feels flat" |
-| **Fantasy** | Being someone else | "I don't feel like a pirate" |
-| **Narrative** | Finding out what happens next | "I skip the dialogue" |
-| **Challenge** | Getting better at something hard | "Too easy", or "why bother?" |
-| **Fellowship** | Playing together | "I may as well play alone" |
-| **Discovery** | Finding things | "There's nothing out there" |
-| **Expression** | Making it their own | "Everyone's build looks the same" |
-| **Submission** | Switching off and relaxing | "It feels like work" |
+<Pick
+	title="What do your players love?"
+	answers={[
+		{ pick: "Sensation", name: "How it looks, sounds and moves", text: 'When it is missing, you hear: <b>"It feels flat"</b>' },
+		{ pick: "Fantasy", name: "Being someone else", text: 'When it is missing, you hear: <b>"I don\'t feel like a pirate"</b>' },
+		{ pick: "Narrative", name: "Finding out what happens next", text: 'When it is missing, you hear: <b>"I skip the dialogue"</b>' },
+		{ pick: "Challenge", name: "Getting better at something hard", text: 'When it is missing, you hear: <b>"Too easy"</b>' },
+		{ pick: "Fellowship", name: "Playing together", text: 'When it is missing, you hear: <b>"I may as well play alone"</b>' },
+		{ pick: "Discovery", name: "Finding things", text: 'When it is missing, you hear: <b>"There\'s nothing out there"</b>' },
+		{ pick: "Expression", name: "Making it their own", text: 'When it is missing, you hear: <b>"Everyone\'s build looks the same"</b>' },
+		{ pick: "Submission", name: "Switching off and relaxing", text: 'When it is missing, you hear: <b>"It feels like work"</b>' },
+	]}
+/>
 
 ## Start from the feeling
 
@@ -33,4 +37,4 @@ You build rules, the rules create play, and the play creates a feeling. Your pla
 HeyGM asks how the player should feel when you start a game, and that answer settles the call when two options look equally good. Change your mind later? Tell the GM.
 :::
 
-**Source:** *MDA: A Formal Approach to Game Design and Game Research*, by Hunicke, LeBlanc and Zubek. The right-hand column of the table is HeyGM's own.
+**Source:** *MDA: A Formal Approach to Game Design and Game Research*, by Hunicke, LeBlanc and Zubek. The lines about what you hear are HeyGM's own.

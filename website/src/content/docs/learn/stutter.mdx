@@ -2,24 +2,32 @@
 title: Smooth or stuttering
 description: When it freezes tells you why it freezes.
 ---
-import Drawing from '../../../components/LessonDrawing.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
 
 A smooth game draws a new picture 60 times a second, which leaves about 17 thousandths of a second for each. When one picture takes longer than that, the player feels a hitch, usually at the worst possible moment.
 
-<Drawing name="stutter" labels={['One slow picture', 'Time for one picture']} alt="A row of short bars under a dotted line. One tall bar in the middle goes far over the line." />
+<Try
+	scene="stutter"
+	alt="A small hero runs past trees. Below, a row of bars shows how long each picture took. Tall red bars appear when the game hitches."
+	pick={{ key: 'bad', options: ['Smooth', 'With hitches'] }}
+/>
 
 The tempting fix is to make everything simpler. Ask *when* it happens first.
 
 ## Match the moment to a cause
 
-| When it happens | The usual suspect | Try first |
-| --- | --- | --- |
-| The first time an explosion or spell appears | The effect is still being prepared | Prepare it on the loading screen |
-| Walking into a new area | The whole area loads at once | Start loading before you arrive |
-| A big wave of enemies arrives | Too much gets created in one moment | Create a few at a time |
-| Short freezes, again and again | The game stops to clean up memory | Throw away less, reuse more |
-| Slower and slower the longer you play | Something piles up and never leaves | Find what keeps growing |
-| The phone closes the game | It uses too much memory | Let go of what's far away |
+<Pick
+	title="When does your game freeze?"
+	answers={[
+		{ pick: 'First explosion or spell', name: 'The effect is still being prepared', text: 'Prepare it on the loading screen.' },
+		{ pick: 'Entering a new area', name: 'The whole area loads at once', text: 'Start loading before you arrive.' },
+		{ pick: 'A big wave arrives', name: 'Too much gets created in one moment', text: 'Create a few at a time.' },
+		{ pick: 'Short freezes, again and again', name: 'The game stops to clean up memory', text: 'Throw away less, reuse more.' },
+		{ pick: 'Slower the longer I play', name: 'Something piles up and never leaves', text: 'Find what keeps growing.' },
+		{ pick: 'The phone closes it', name: 'It uses too much memory', text: "Let go of what's far away." },
+	]}
+/>
 
 One freeze can have two causes, so treat these as leads.
 

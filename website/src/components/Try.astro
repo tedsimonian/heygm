@@ -11,8 +11,10 @@ interface Props {
 	/** Buttons. The first one is pressed. */
 	pick?: { key: string; options: string[]; values?: number[] };
 	slide?: { key: string; label: string; from: number; to: number; at: number; low?: string; high?: string; unit?: string; before?: string };
+	/** Names under the picture, from left to right. */
+	under?: string[];
 }
-const { scene, title, alt, pick, slide } = Astro.props;
+const { scene, title, alt, pick, slide, under } = Astro.props;
 const { w, h, say } = SCENE[scene];
 const id = `${scene}-${Math.random().toString(36).slice(2, 7)}`;
 const first: Values = {};
@@ -27,6 +29,7 @@ if (slide) first[slide.key] = slide.at;
 		<canvas width={w * 2} height={h * 2} role="img" aria-label={alt}></canvas>
 		<button type="button" class="play-button" data-play hidden></button>
 	</div>
+	{under && <p class="try-under" style={`--n:${under.length}`}>{under.map((name) => <span>{name}</span>)}</p>}
 	{pick && (
 		<div class="try-picks" role="radiogroup" aria-label={title ?? alt}>
 			{pick.options.map((option, i) => (

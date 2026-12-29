@@ -204,6 +204,33 @@
 	outline: 3px solid var(--link);
 	outline-offset: 3px;
 }
+.try-under {
+	display: grid;
+	grid-template-columns: repeat(var(--n), 1fr);
+	margin: 0;
+	padding-top: 0.6rem;
+	color: var(--muted);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	text-align: center;
+}
+/* A button in another language: one drawn for English, one that grows */
+.word {
+	display: inline-block;
+	margin: 0.5rem 0.75rem 0 0;
+	padding: 0.5rem 1rem;
+	border-radius: var(--corner-button);
+	background: var(--accent);
+	color: var(--on-accent);
+	font-weight: 700;
+	white-space: nowrap;
+	vertical-align: top;
+}
+.word.tight {
+	box-sizing: border-box;
+	width: 6.1rem;
+	overflow: hidden;
+}
 .try-slide {
 	display: block;
 	padding: 1rem 1.25rem 0;

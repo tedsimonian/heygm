@@ -2,27 +2,29 @@
 title: Choose an engine
 description: Let the game decide. HeyGM works with all of them.
 ---
+import Pick from '../../../components/Pick.astro';
 
-Ask the internet which engine to use and you'll be reading for a week. The short answer is that it depends on your game, so start there.
+Ask the internet which engine to use and you'll be reading for a week. It depends on your game, so start there.
 
-HeyGM has no favorite. On the Prototype step it looks at your genre, your look, your features and the devices you're aiming for, and suggests two engines with its reasons. Price and licenses never influence that suggestion. Take one, pick another, or name an engine it has never heard of.
+<Pick
+	title="What are you making?"
+	answers={[
+		{ pick: 'A story with choices', name: "Ren'Py or Twine", text: "They're built for branching stories." },
+		{ pick: 'A 2D game', name: 'Godot or GameMaker', text: 'Strong 2D tools and quick to test. A good home for platformers, roguelikes and survival games.' },
+		{ pick: 'A browser game', name: 'Phaser or Godot', text: 'Phaser is made for the web, and Godot exports to it.' },
+		{ pick: '2D without code', name: 'GDevelop or Construct 3', text: 'You build with events and blocks.' },
+		{ pick: 'A classic RPG', name: 'RPG Maker MZ', text: 'Maps, battles and dialogue come built in.' },
+		{ pick: 'A small 3D game', name: 'Godot or Unity', text: 'A lighter start than a big 3D setup.' },
+		{ pick: 'Crowds of units', name: 'Unity or Unreal Engine', text: 'Both handle a lot of moving parts.' },
+		{ pick: 'A 3D world that looks real', name: 'Unreal Engine or Unity', text: 'The strongest graphics tools.' },
+	]}
+/>
+
+HeyGM has no favorite. On the Prototype step it looks at your genre, your look, your features and your devices, and suggests two engines with its reasons. Price and licenses never influence that. Take one, pick another, or name an engine it has never heard of.
 
 ## Do you need one at all?
 
 Often not. A small 2D game for the browser runs happily without an engine, and that's how your first prototype is made. A story made of text and choices can live in [Twine](https://twinery.org/). You can always move to an engine when the game asks for one.
-
-## Find your match
-
-| If you're making | Look at | Because |
-| --- | --- | --- |
-| A story with choices | Ren'Py, Twine | They're built for branching stories |
-| A 2D platformer, roguelike or survival game | Godot, GameMaker | Strong 2D tools and quick to test |
-| A 2D game for the browser | Phaser, Godot | Phaser is made for the web, and Godot exports to it |
-| A 2D game without code | GDevelop, Construct 3 | You build with events and blocks |
-| A classic role-playing game | RPG Maker MZ | Maps, battles and dialogue come built in |
-| A small 3D game | Godot, Unity | A lighter start than a big 3D setup |
-| A 3D strategy game with crowds of units | Unity, Unreal Engine | Both handle a lot of moving parts |
-| A 3D world that looks real | Unreal Engine, Unity | The strongest graphics tools |
 
 ## What engines cost
 

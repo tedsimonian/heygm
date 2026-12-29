@@ -2,13 +2,18 @@
 title: Systems that fit together
 description: Two good ideas can still ruin each other.
 ---
-import Drawing from '../../../components/LessonDrawing.astro';
+import Try from '../../../components/Try.astro';
 
-Your game has monsters. Fighting one is exciting and pays 3 coins. Now you add fishing, which is peaceful and pays 20.
+Your game has monsters. Fighting one is exciting and pays 10 coins. Now you add fishing, which is peaceful. What should a fish pay?
 
-<Drawing name="systems" labels={['Fish', 'Fight', '20', '3']} alt="Two bars. The bar for fishing is much taller than the bar for fighting." />
+<Try
+	scene="clash"
+	title="Set the price of a fish"
+	alt="A field between a pond and two monsters. A crowd of small heroes walks to whichever pays better."
+	slide={{ key: 'fish', label: 'Coins for a fish, when a fight pays 10', from: 2, to: 20, at: 18, low: 'Pocket change', high: 'A fortune' }}
+/>
 
-Both systems work. Both might even be fun. And from now on, your smartest players will fish all night and never see a monster.
+Both systems work. Both might even be fun. And at 18 coins, your smartest players will fish all night and never see a monster.
 
 It happens to the best. Diablo III shipped with an auction house where players could buy loot, and Blizzard later removed it because it ["undermines Diablo's core game play: kill monsters to get cool loot"](https://news.blizzard.com/en-us/article/10974978/diablo-iii-auction-house-update).
 

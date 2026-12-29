@@ -3,6 +3,7 @@ title: Balance
 description: Balanced doesn't mean equal. It means every choice is worth making.
 ---
 import Drawing from '../../../components/LessonDrawing.astro';
+import Pick from '../../../components/Pick.astro';
 
 If lettuce always earns the most, your farming game isn't about farming anymore. It's about lettuce.
 
@@ -12,7 +13,16 @@ Players don't do this to be difficult. As designer Soren Johnson put it, ["given
 
 <Drawing name="balance" labels={['Attack', 'Block', 'Throw']} alt="Three circles in a ring. Attack beats throw, throw beats block, and block beats attack." />
 
-Attack beats throw, throw beats block, block beats attack. No choice is always right, so you have to guess what the other player will do, and guessing is where the game lives. Designer David Sirlin calls these [counters](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), and a move without one is the worst balance problem you can have.
+<Pick
+	title="You're fighting someone who blocks a lot. What do you do?"
+	answers={[
+		{ pick: 'Attack', name: 'Blocked', text: 'They saw that coming. But now they know you like to attack.' },
+		{ pick: 'Block', name: 'You both stand there', text: 'Nothing happens, and somebody in the audience coughs.' },
+		{ pick: 'Throw', name: 'Got them', text: 'Throw beats block. Next time they\'ll be ready for it, so what will you do then?' },
+	]}
+/>
+
+No choice is always right, so you have to guess what the other player will do, and guessing is where the game lives. Designer David Sirlin calls these [counters](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), and a move without one is the worst balance problem you can have.
 
 ## Check your own game
 

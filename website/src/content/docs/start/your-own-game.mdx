@@ -1,0 +1,43 @@
+---
+title: Bring a game you've started
+description: Open the folder, say how far you are, and hand over the jobs you don't want.
+---
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+
+That project with three levels and no menu? The jam game people keep asking about? HeyGM can pick it up from where you left it.
+
+<Look
+	alt="Two windows of HeyGM: the start screen with a button for an existing game, and the Roadmap of a game that is already at the Build step."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Open it', text: 'Press <b>Start from an existing game</b> and pick its folder, or paste its address from GitHub or another code site.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Place it', text: 'HeyGM reads the project and tells you what it found, before it adds anything. Say how far along you are, and your game opens at that step.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Go on', text: 'Ask for the first thing on your list. The studio takes it from there.' },
+	]}
+/>
+
+## Hand over the right jobs
+
+Keep the parts you enjoy. Give away the ones that have been sitting on your list.
+
+<Pick
+	title="What's been bugging you?"
+	answers={[
+		{ pick: 'A missing piece', name: '"Add a pause menu that matches the rest of the UI."', text: 'The UI guy studies the menus you have, and makes one that looks like it was always there.' },
+		{ pick: 'A nasty bug', name: '"The save file breaks when I rename a level. Find out why."', text: 'The coding guy looks for the cause, fixes it, and the new version gets checked before it comes back to you.' },
+		{ pick: 'Balance', name: '"Tell me which weapon nobody would pick."', text: 'Hand over your balance spreadsheet, and the game design guy reads all of it. <a href="../../learn/balance/">More on balance</a>' },
+		{ pick: 'A tool', name: '"Build me an editor for the enemy waves."', text: 'You get one made for your own files, and you can shape every wave by hand. <a href="../../features/editors/">See the editors</a>' },
+	]}
+/>
+
+## Your project stays your project
+
+- **Your engine, your folders, your rules.** HeyGM works with what's there. Tell the GM once how you name things or what must never change.
+- **Your files are safe.** Each guy works in a separate copy until the work is ready to merge.
+- **Never used version control?** HeyGM starts a history for you, and leaves out anything that looks like a password or a key.
+
+## Next steps
+
+- [Connect your engine](../../features/game-tools/) so the studio can work inside your project
+- [Let HeyGM playtest it](../../features/playtesting/)
+- [See who does what](../../features/studio/) in the studio
