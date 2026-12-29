@@ -1,7 +1,6 @@
 ---
 title: The GM and the helpers
 description: You talk to one helper. The others work in the background.
-status: testing
 ---
 
 You talk to **one** helper: the GM. GM is short for Game Master. In a tabletop game, the Game Master listens to the players and runs the whole adventure. Here, the GM listens to you and runs the team that builds your game.

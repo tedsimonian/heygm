@@ -1,7 +1,6 @@
 ---
 title: "Part 2: Make the whole game"
 description: Plan, build, demo and polish. The game grows piece by piece, and people play it along the way.
-status: testing
 ---
 
 ## 3. Plan

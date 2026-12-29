@@ -2,7 +2,7 @@
 // Change `name` here and every page, tab title and footer follows.
 export const name = 'HeyGM';
 
-export const tagline = 'From first idea to a released game, one step at a time.';
+export const tagline = 'A software factory for making games, from the first idea to launch day.';
 
 // GitHub tells the build where the site lives (see .github/workflows/docs.yml), so
 // a new domain or a renamed repository needs no edit here, only a new run.

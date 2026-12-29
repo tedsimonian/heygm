@@ -1,7 +1,6 @@
 ---
 title: "Part 1: Try it small"
 description: Idea and prototype. You find out if the game is fun before you make all of it.
-status: testing
 ---
 
 ## 1. Idea

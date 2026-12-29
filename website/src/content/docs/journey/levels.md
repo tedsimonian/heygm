@@ -1,7 +1,6 @@
 ---
 title: Help for every level
 description: How the journey changes for beginners, learners, intermediate makers and pros.
-status: planned
 ---
 
 Everybody walks the same 8 steps. What changes is how much is explained and decided for you.

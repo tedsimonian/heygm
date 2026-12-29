@@ -1,7 +1,6 @@
 ---
 title: Install
 description: There is no download yet. If you know the command line, you can build the app from its code.
-status: testing
 ---
 
 There is **no download yet**. If you are a beginner, please wait a little. We will put easy steps here after we have followed them ourselves on a real Windows computer and a real Linux computer.

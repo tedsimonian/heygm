@@ -1,7 +1,6 @@
 ---
 title: Art, sound and voices
 description: How to get pictures, models, sounds and voices, with or without money.
-status: testing
 ---
 
 You don't need to draw or play music to make a game. There are three ways to get art and sound. Try them in this order.

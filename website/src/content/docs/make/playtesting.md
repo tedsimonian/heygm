@@ -1,7 +1,6 @@
 ---
 title: Playtesting
 description: How the app checks your game, and why real players still matter.
-status: testing
 ---
 
 There are two kinds of tests. You need both.

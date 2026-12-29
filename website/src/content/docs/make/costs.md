@@ -1,7 +1,6 @@
 ---
 title: What it costs
 description: The app is free. The AI you connect to it may not be.
-status: testing
 ---
 
 The app is free and open source. The AI that does the work is yours, so the cost depends on what you connect.

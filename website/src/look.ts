@@ -12,7 +12,7 @@ export const pictures = { after, before, gm, hero };
 
 /** Screens of the app, taken from the real window with an example game, in dark and light. */
 const app = import.meta.glob<ImageMetadata>('./look/app/*.webp', { eager: true, import: 'default' });
-const SCREENS = ['start', 'question', 'picked', 'cost', 'studio', 'runs', 'decisions', 'story', 'editor'] as const;
+const SCREENS = ['start', 'question', 'picked', 'cost', 'studio', 'runs', 'roadmap', 'story', 'editor'] as const;
 export type Screen = (typeof SCREENS)[number];
 const shot = (screen: string, theme: string) => app[`./look/app/${screen}-${theme}.webp`]!;
 export const screens = Object.fromEntries(
@@ -23,10 +23,16 @@ export const screens = Object.fromEntries(
 export const kit: { key: string; page?: string; rows: string[] }[] = [
 	{ key: 'story', rows: ['........', 'bwwwwwwb', 'bwyywyyb', 'bwwwwwwb', 'bwyywywb', 'bwwwwwwb', 'bbbbbbbb', '...rr...'] },
 	{ key: 'art', page: 'make/art-and-sound/', rows: ['..pppp..', '.prpppp.', 'pppppypp', 'pbpppppp', 'pppp..pp', 'pmppp.p.', '.ppppp..', '..ppp...'] },
+	{ key: 'sound', page: 'make/art-and-sound/', rows: ['...bbbbb', '...bbbbb', '...b...b', '...b...b', '...b...b', '.bbb.bbb', 'bbbbbbbb', '.bb..bb.'] },
+	{ key: 'systems', rows: ['yyy.....', 'ywy..mmm', 'yyyyymwm', '..y..mmm', '..y.....', '..yyyrrr', '.....rwr', '.....rrr'] },
+	{ key: 'balance', page: 'learn/balance/', rows: ['...yy...', 'yyyyyyyy', 'y..yy..y', 'y..yy..y', 'rrryybbb', '.r.yy.b.', '...yy...', '..yyyy..'] },
+	{ key: 'code', page: 'make/gm/', rows: ['........', '..m..m..', '.m....m.', 'm..ww..m', 'm..ww..m', '.m....m.', '..m..m..', '........'] },
 	{ key: 'engine', page: 'make/engines/', rows: ['...bb...', '.b.bb.b.', '..bbbb..', 'bbb..bbb', 'bbb..bbb', '..bbbb..', '.b.bb.b.', '...bb...'] },
-	{ key: 'tests', page: 'make/playtesting/', rows: ['........', '.mmmmmm.', 'mmwmmymm', 'mwwwmmrm', 'mmwmmmmm', 'mmmmmmmm', 'mm....mm', '........'] },
 	{ key: 'online', rows: ['yy....yy', 'yy....yy', '........', 'yyyrryyy', 'yyyrryyy', '........', 'yy....yy', 'yy....yy'] },
 	{ key: 'words', rows: ['rrrrr...', 'rwrwr...', 'rrrrr...', 'rwwrrbbb', 'rrrrrbwb', '.r..bbbb', '....bwwb', '....bbbb'] },
+	{ key: 'tests', page: 'make/playtesting/', rows: ['........', '.mmmmmm.', 'mmwmmymm', 'mwwwmmrm', 'mmwmmmmm', 'mmmmmmmm', 'mm....mm', '........'] },
+	{ key: 'players', page: 'learn/feedback/', rows: ['.pppppp.', 'pppppppp', 'ppwppwpp', 'pppppppp', 'ppwwwwpp', '.pppppp.', '..pp....', '..p.....'] },
+	{ key: 'release', page: 'release/stores/', rows: ['...rr...', '..rrrr..', '..rwwr..', '..rwwr..', '.rrrrrr.', 'rrrrrrrr', 'r..yy..r', '...yy...'] },
 ];
 
 /** The lessons on the home page: the question each one answers is in the words of the page. */
@@ -49,7 +55,6 @@ export const steps = [
 // Each page of the docs has its own small picture: a step of the map, or the GM.
 const tiles: Record<string, number> = {
 	'start/what-it-is': 1,
-	'start/what-works-today': 6,
 	'start/install': 10,
 	'start/words': 5,
 	'journey/levels': 8,
