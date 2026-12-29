@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { makeBoard } from './board';
 import { makeCircuit } from './circuit';
 import { cartridge, makeConsole } from './models';
-import { TRY, coin, effort, face, games, jump, party, stepFace, wake } from './pixels';
+import { TRY, coin, effort, face, games, jump, jumpGame, party, stepFace, wake } from './pixels';
 
 const UNIT = 100; // pixels of the page in one unit of the scene
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -154,6 +154,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	let lastIn = '';
 	let talkStart = -1;
 	let played = false; // the person chose Before or After
+	const mine = jumpGame();
+	let playing = false; // the person plays the jump themselves
 	let shown = 0;
 	let lastTold = 0;
 	let toldFor = 9; // seconds since the words of the steps changed
@@ -344,7 +346,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		else if (talkStart >= 0 && !heroOnly(rTalk)) {
 			if (after !== (shown === 1)) shown = after ? 1 : 0;
 			const since = after ? Math.max(0, lap - TRY * 2 - 1.5) : lap > TRY * 5 ? lap - TRY * 5 - 1.6 : lap;
-			jump(p, played ? t : since, after);
+			if (playing) mine.draw(p, dt, t, after);
+			else jump(p, played ? t : since, after);
 		} else if (inside >= 0) games[inside % games.length](p, t);
 		else if (paying) t % 6 < 4.6 ? (t % 3 < 1.7 ? coin(p, t) : face(p, t, 0, 0, 'asking')) : face(p, t, 0, 0, 'proud');
 		else if (mapOn && carried > 0.5) effort(p, t, 1);
@@ -354,9 +357,9 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		gm.texture.needsUpdate = true;
 
 		// Buttons go down while a game plays.
-		const playing = inside >= 0 || talkStart >= 0;
-		gm.buttons.forEach((b, i) => (b.position.z = playing && Math.sin(t * 7 + i * 2.1) > 0.75 ? -0.07 : 0));
-		gm.pad.position.z = playing && Math.sin(t * 5) > 0.6 ? -0.05 : 0;
+		const busy = inside >= 0 || talkStart >= 0;
+		gm.buttons.forEach((b, i) => (b.position.z = busy && Math.sin(t * 7 + i * 2.1) > 0.75 ? -0.07 : 0));
+		gm.pad.position.z = busy && Math.sin(t * 5) > 0.6 ? -0.05 : 0;
 
 		renderer.render(scene, camera);
 	}
@@ -396,7 +399,11 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		look.ty = clamp((e.clientY - h / 2 + gm.group.position.y * UNIT) / (h / 2), -1, 1);
 		look.seen = clock;
 	});
-	for (const s of shots) s.addEventListener('change', () => (played = true));
+	for (const s of shots) 
+		s.addEventListener('change', () => {
+			played = true;
+			mine.again();
+		});
 	new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 	repaint();
 	resize();
@@ -404,6 +411,11 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	run();
 
 	return {
+		/** The person holds the jump button, or lets it go. */
+		jump(down: boolean) {
+			playing = played = true;
+			mine.hold(down);
+		},
 		pause(yes: boolean) {
 			paused = yes;
 		},

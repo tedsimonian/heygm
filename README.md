@@ -24,7 +24,17 @@
   <a href="#contribute">Contribute</a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/studio-light.webp">
+    <img src="website/src/look/app/studio-dark.webp" alt="The studio in HeyGM: a red game console in the middle of a circuit board, with eight helpers at work as cartridges around it" width="820">
+  </picture>
+</p>
+
 HeyGM is a free, open source desktop app for making games. You bring the AI subscription you already have and describe the game you want. HeyGM guides you from the first idea to release.
+
+> [!NOTE]
+> This page shows what the first release will do. There is no download yet. [What works today](https://heygm.dev/start/what-works-today/) is the honest list. The pictures are real screens with an example game.
 
 ## Why I made this
 
@@ -36,30 +46,74 @@ So I made HeyGM. It's based on [Infinitary](https://github.com/infinitary-labs/i
 
 The only thing you should have to think about is your game: how it flows, how it's designed and how it feels to play. Let the harness take care of the rest.
 
-## Under the hood
+## What it does
 
-HeyGM takes all of these into account while it works on your game:
+### No guessing what comes next
 
-- Best practices
-- Code architecture
-- System design, and how your game's systems affect each other
-- Game design principles
-- Game pillars, the few promises your game has to keep
-- The eight kinds of fun, and game feel
-- Level design, controls and difficulty
-- Art and sound design
-- Story and lore
-- Multiplayer and balance
-- Performance, loading and stutter
-- Playtesting and automated testing
-- Translating your game into other languages
-- Licenses for every picture and sound you use
+Say your idea in one line. HeyGM asks a few short questions about your game and draws the answers, so you pick what looks right. After that, eight steps lead from the idea to release, and you always see where you are.
 
-If you already know these, you can direct HeyGM to follow your own style and ideas instead.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/picked-light.webp">
+    <img src="website/src/look/app/picked-dark.webp" alt="HeyGM asks how the hero should jump, with three drawings to pick from" width="820">
+  </picture>
+</p>
+
+### No broken builds to test
+
+HeyGM opens your game, presses the keys, takes pictures and looks for problems. A version that fails its checks goes back to the helper before you see it. If something could not be tested, it says so. You decide if it's fun.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/runs-light.webp">
+    <img src="website/src/look/app/runs-dark.webp" alt="HeyGM shows a picture of the example game and says that it runs, with a button to play it now" width="820">
+  </picture>
+</p>
+
+### No forgotten decisions
+
+Every decision about your game is written down with its reason, where every helper can read it. Change one, and the helpers working on that part are told. Your characters and scenes have their own pages, and helpers only use what you approved.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/decisions-light.webp">
+    <img src="website/src/look/app/decisions-dark.webp" alt="A list of decisions about the example game, each with who decided it, why, and a button to change it" width="820">
+  </picture>
+</p>
+
+### No digging through files
+
+HeyGM builds editors for your own game, such as its jumps, powers, drops or maps. Change a number, try it, and see what it does before you save it.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/editor-light.webp">
+    <img src="website/src/look/app/editor-dark.webp" alt="An editor for the jumps of the example game, with a test that compares before and after" width="820">
+  </picture>
+</p>
+
+### No surprise bills
+
+Before the first version starts, you see about what it will use and the amount where HeyGM stops and asks. Jobs that cost extra, like making a 3D model, ask first.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/cost-light.webp">
+    <img src="website/src/look/app/cost-dark.webp" alt="Before it starts, HeyGM says about what a first version costs and at which amount it stops to ask" width="820">
+  </picture>
+</p>
+
+## What it knows about making games
+
+HeyGM's guides cover balance, online play, saving, generated levels, luck, enemy brains, languages, art and sound. They link to the studios and studies they learned from, or say when a rule is my own judgment.
+
+Some things are better known by you than by an AI, so there are [nine short lessons](https://heygm.dev/learn/) too: pillars, the eight kinds of fun, judging an idea, what to leave out, listening to players, balance, parts that fit together, art direction and stutter. Each takes about two minutes and names its sources.
+
+If you already know all this, you can direct HeyGM to follow your own style and ideas instead.
 
 ## How it works
 
-You talk to one agent, the GM (game master). It plans the work and hands each task to the best agent for the job. You can always click on an agent to see exactly what it's doing, if you're interested.
+You talk to one agent, the GM (game master). It plans the work and hands each task to a helper. Every helper is a cartridge on the board, in the place where it works: design, story, levels, art, sound, code or tests. Click one to see exactly what it's doing, if you're interested.
 
 The work comes back to you as cards: a decision to make, or a result to see. A card shows you what changed and the proof that it works, such as pictures and test results.
 
@@ -94,7 +148,7 @@ Your work goes straight from your computer to the AI provider you chose, and to 
 
 ## Install
 
-Coming soon.
+Coming soon, for Windows, Mac and Linux. On a Mac, you will download each new version by hand for now, because HeyGM can't update itself there yet.
 
 ## Contribute
 

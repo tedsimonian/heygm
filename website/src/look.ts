@@ -10,6 +10,28 @@ const cut = (name: string) => Object.entries(cuts).find(([path]) => path.endsWit
 
 export const pictures = { after, before, gm, hero };
 
+/** Screens of the app, taken from the real window with an example game, in dark and light. */
+const app = import.meta.glob<ImageMetadata>('./look/app/*.webp', { eager: true, import: 'default' });
+const SCREENS = ['start', 'question', 'picked', 'cost', 'studio', 'runs', 'decisions', 'story', 'editor'] as const;
+export type Screen = (typeof SCREENS)[number];
+const shot = (screen: string, theme: string) => app[`./look/app/${screen}-${theme}.webp`]!;
+export const screens = Object.fromEntries(
+	SCREENS.map((name) => [name, { dark: shot(name, 'dark'), light: shot(name, 'light') }])
+) as Record<Screen, { dark: ImageMetadata; light: ImageMetadata }>;
+
+/** Small pixel pictures for what is in the studio. r red, y yellow, m mint, b blue, p pink, w paper. */
+export const kit: { key: string; page?: string; rows: string[] }[] = [
+	{ key: 'story', rows: ['........', 'bwwwwwwb', 'bwyywyyb', 'bwwwwwwb', 'bwyywywb', 'bwwwwwwb', 'bbbbbbbb', '...rr...'] },
+	{ key: 'art', page: 'make/art-and-sound/', rows: ['..pppp..', '.prpppp.', 'pppppypp', 'pbpppppp', 'pppp..pp', 'pmppp.p.', '.ppppp..', '..ppp...'] },
+	{ key: 'engine', page: 'make/engines/', rows: ['...bb...', '.b.bb.b.', '..bbbb..', 'bbb..bbb', 'bbb..bbb', '..bbbb..', '.b.bb.b.', '...bb...'] },
+	{ key: 'tests', page: 'make/playtesting/', rows: ['........', '.mmmmmm.', 'mmwmmymm', 'mwwwmmrm', 'mmwmmmmm', 'mmmmmmmm', 'mm....mm', '........'] },
+	{ key: 'online', rows: ['yy....yy', 'yy....yy', '........', 'yyyrryyy', 'yyyrryyy', '........', 'yy....yy', 'yy....yy'] },
+	{ key: 'words', rows: ['rrrrr...', 'rwrwr...', 'rrrrr...', 'rwwrrbbb', 'rrrrrbwb', '.r..bbbb', '....bwwb', '....bbbb'] },
+];
+
+/** The lessons on the home page: the question each one answers is in the words of the page. */
+export const lessons = ['pillars', 'kinds-of-fun', 'will-it-work', 'what-to-leave-out', 'feedback', 'balance', 'parts-together', 'art-direction', 'stutter'];
+
 /** The picture of each of the 8 steps: which cartridge of art/map.jpg it is, counted from 1. */
 const stepArt = [2, 6, 9, 10, 7, 11, 12, 8];
 /** The steps in order. `label` is the picture on the cartridge in src/stage/pixels.ts, counted from 0. */
