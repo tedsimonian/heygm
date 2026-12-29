@@ -47,7 +47,7 @@ describe("seeding the workspace skills", () => {
       expect(readFileSync(skillPath(dir, id, "SKILL.md"), "utf8")).toContain(`name: ${id}`);
     }
     expect(readFileSync(skillPath(dir, DESIGN_SKILL_ID, "readme.md"), "utf8")).toContain(
-      "HeyGM — Design System",
+      "# HeyGM's design system",
     );
     expect(readdirSync(skillPath(dir, DESIGN_SKILL_ID, "tokens")).sort()).toContain("colors.css");
   });

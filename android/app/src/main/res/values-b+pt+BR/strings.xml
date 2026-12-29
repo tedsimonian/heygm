@@ -7734,7 +7734,7 @@
     <string name="remoteLoginLeaveStays">O trabalho que nunca foi mesclado fica lá. Se esse GM ainda responder, nada muda.</string>
     <string name="remoteLoginLeftOther">%1$s deixou o outro GM para o qual rodava trabalho.</string>
     <string name="remoteLoginLeftOtherKept">%1$s deixou o outro GM para o qual rodava trabalho. O trabalho não mesclado dele fica lá.</string>
-    <string name="remoteLoginLeftOtherUnremoved">O HeyGM não conseguiu remover tudo o que configurou em %1$s para o outro imediato.</string>
+    <string name="remoteLoginLeftOtherUnremoved">O HeyGM não conseguiu remover tudo o que configurou em %1$s para o outro GM.</string>
     <string name="remoteLoginLettingIn">Fazendo %1$s aceitar a chave própria do HeyGM.</string>
     <string name="remoteLoginLettingInRow">Fazendo %1$s aceitar a chave própria do HeyGM…</string>
     <string name="remoteLoginNeedsTools">%1$s precisa de %2$s antes de poder rodar o trabalho do seu GM.</string>

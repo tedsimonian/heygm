@@ -7970,7 +7970,7 @@
     <string name="remoteLoginLeaveStays">Praca, której nigdy nie scalono, zostaje tam. Jeśli tamten GM nadal odpowiada, nic się nie zmienia.</string>
     <string name="remoteLoginLeftOther">Komputer %1$s odłączył się od innego GM, dla którego wykonywał pracę.</string>
     <string name="remoteLoginLeftOtherKept">Komputer %1$s odłączył się od innego GM, dla którego wykonywał pracę. Jego niescalona praca zostaje tam.</string>
-    <string name="remoteLoginLeftOtherUnremoved">Nie udało się usunąć wszystkiego, co HeyGM ma skonfigurowane na komputerze %1$s dla tamtego pierwszego oficera.</string>
+    <string name="remoteLoginLeftOtherUnremoved">Nie udało się usunąć wszystkiego, co HeyGM ma skonfigurowane na komputerze %1$s dla tamtego GM.</string>
     <string name="remoteLoginLettingIn">Wpuszczanie własnego klucza HeyGM pod adresem %1$s.</string>
     <string name="remoteLoginLettingInRow">Wpuszczanie własnego klucza HeyGM pod adresem %1$s…</string>
     <string name="remoteLoginNeedsTools">Zanim komputer %1$s będzie mógł wykonywać pracę twojego GM, potrzebuje: %2$s.</string>

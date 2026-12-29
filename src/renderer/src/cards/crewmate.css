@@ -1,5 +1,5 @@
 /* The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate tab";
-   the design skill's components/cards/TaskCrewmate): the crewmate's session
+   the design skill's components/cards/TaskHelper): the crewmate's session
    in Claude Code's shape - a mark column, mono calls with their results
    folded under them, its own words in the UI face - then a status line and
    a boxed > prompt pinned under the transcript. Tokens only. */

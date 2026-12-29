@@ -350,7 +350,14 @@ The files command’s closed places are refused on that computer, links and othe
 The card carries only the reference (`cardFileSchema`, `src/shared/cardFiles.ts`): the name, size, sha256 and where the copy is, and the home stamps `computer` with the computer the task runs on, never what the crewmate claimed.
 The bytes never ride the card: they move only when the captain clicks Save or View on a computer or presses Open on the iPhone or iPad.
 
-Each file draws one row of host chrome between the body and the buttons (`CardFiles`, `src/renderer/src/cards/CardFiles.tsx`; the design skill's ResponseCard, "Files for the captain"): its name, its size, View for a file the viewer shows (below) and Save, and on a merge card where the file came from.
+Each file draws one row of host chrome between the body and the buttons (`CardFiles`,
+`src/renderer/src/cards/CardFiles.tsx`;
+the design skill's ResponseCard,
+"Files for the person"):
+its name,
+its size,
+View for a file the viewer shows (below) and Save,
+and on a merge card where the file came from.
 Save is never a card action: it answers nothing, runs no effect, and the body's frame never sees it.
 The click asks the window's own process (`inf:cards:save-file`, a host channel), which asks the home for the file a piece of 1 MB at a time (`inf:cards:file`, a `views` read) and saves it into Downloads on the computer whose window was clicked (`saveIntoDownloads`, `src/core/files/downloadsSave.ts`).
 The pieces land in a hidden part file, checked against the card's size and sha256, and only then take a name.

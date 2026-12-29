@@ -330,7 +330,7 @@ The phone's `PhoneSceneRosterTests` compares each running part's place on the ri
 
 ## Tier solids
 
-Each crewmate's solid is the intelligence slot it is served on (captain's board verdict, 2026-09-23; rules in the design skill's `components/mate/Crewmate.prompt.md`):
+Each crewmate's solid is the intelligence slot it is served on (captain's board verdict, 2026-09-23; rules in the design skill's `components/gm/Helper.prompt.md`):
 
 | Slot | Solid | Corners | Wires |
 | --- | --- | ---: | ---: |

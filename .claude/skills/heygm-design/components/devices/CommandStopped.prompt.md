@@ -1,9 +1,9 @@
 # Command stopped
 
-The notice over a window that was opened while HeyGM started by a command ran this computer's first mate, once that command no longer runs (the app's `docs/run.md`, "When the command stops").
-The window joined that first mate and holds none of its own, so with the command gone it has nothing to show: it says so over the whole window, and never starts a first mate by itself.
+The notice over a window that was opened while HeyGM started by a command ran this computer's GM, once that command no longer runs (the app's `docs/run.md`, "When the command stops").
+The window joined that GM and holds none of its own, so with the command gone it has nothing to show: it says so over the whole window, and never starts a GM by itself.
 Beside a command the person set up, its words say "started by a command", never the command's own name.
-Beside the program the window started itself (`byWindow`), the person never ran a command, so the line speaks of their first mate instead, as in "Your first mate could not start."
+Beside the program the window started itself (`byWindow`), the person never ran a command, so the line speaks of their GM instead, as in "Your GM could not start."
 
 **The surface.**
 The modal-level surface command search, the picture viewer and the consent dialog use: `--bg-0` at 80% under `--blur-overlay`, over the whole window, the top bar included.
@@ -19,17 +19,17 @@ Once nothing will start it again, or nothing did in time, the line ends "Start i
 The line names how the command ended only as far as its own record says: stopped, ended for its update, could not start, or "stopped without saying why" when it left no record.
 A command that runs and does not answer says so, "running but not answering", and offers to wait for it or start it here, which stops that command first.
 Beside the program the window started, it also offers Restart it, which ends that program by force and starts it again, and the line says so; the notice then waits for it as for any start again.
-A command that ended to start its first mate again here, after a move to another computer failed or the person started it here again, reads as stopped: never as an update.
+A command that ended to start its GM again here, after a move to another computer failed or the person started it here again, reads as stopped: never as an update.
 
 **The buttons.**
 At the panel's foot, right-aligned: Quit (ghost), then Start it here (primary, the notice's one accent) once it is offered.
 Over the program the window started that runs and does not answer, Restart it comes last as the primary, and Start it here steps down to ghost, so the notice keeps one accent.
-Start it here starts HeyGM again in this window as this computer's own first mate, or, beside the program the window started, starts that program again and waits for it.
+Start it here starts HeyGM again in this window as this computer's own GM, or, beside the program the window started, starts that program again and waits for it.
 Quit closes this window's program and is always there, so the person is never held in front of a window that can do nothing.
 While the window waits for a stop or restart, Quit is the only button.
 
 **A slow start.**
-While the run reports progress, the title says the first mate is still starting.
+While the run reports progress, the title says the GM is still starting.
 Above the advice show the step number and name, then the time on the step and the total in `--font-mono` at `--text-xs`.
 Update them in place without taking focus.
 Until one step lasts 30 seconds or the start lasts three minutes, offer no recovery.
@@ -42,7 +42,7 @@ Above them explain that the copied log can contain private details and the publi
 Wrap buttons at the panel edge and scroll the panel when space runs out.
 
 **The keys.**
-Focus starts on Quit, the notice's first button, as the consent dialog starts on its first: Enter alone never starts a first mate here.
+Focus starts on Quit, the notice's first button, as the consent dialog starts on its first: Enter alone never starts a GM here.
 Tab and ⇧Tab move between the notice's own buttons and wrap at either end; nothing underneath is reached while it is up.
 Escape does nothing: the notice goes only when the command is running again, or by one of its buttons.
 Enter and Space press the focused button.

@@ -3,7 +3,7 @@
 This file is read by anyone who reads Polish and uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain Polish, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "ty", with "twój/twoja/twoje" in lowercase mid-sentence and "swój" where the reader is the subject; buttons, menu items and commands use the imperative, as macOS Polish does ("Otwórz", "Pokaż następną kartę"), and so do instructions in sentences ("Wybierz", "Kliknij").
-A sentence never puts the reader in a gendered past form: "zrobiłeś" and "wybrałaś" become an impersonal or noun form ("Wybrano", "Zapisano", "Twój wybór"); where grammar forces a gender on a role, the masculine default is used ("kapitan", "pierwszy oficer", "członek załogi", "autor"), a feed line about a task agrees with "zadanie" in the neuter ("Scalone", "Uruchomione"), and a line about a change agrees with "zmiana" in the feminine.
+A sentence never puts the reader in a gendered past form: "zrobiłeś" and "wybrałaś" become an impersonal or noun form ("Wybrano", "Zapisano", "Twój wybór"); where grammar forces a gender on a role, the masculine default is used ("pomocnik", "autor"), a feed line about a task agrees with "zadanie" in the neuter ("Scalone", "Uruchomione"), and a line about a change agrees with "zmiana" in the feminine.
 A filled value such as a name, a key or a count stays in its own form, so a sentence puts a noun before it that carries the case ("w projekcie {project}", "z komputerem {computer}"), never a case ending on the value itself.
 Quotation marks are „ ”, with « » inside them; a dash between clauses is a spaced en dash " – "; a menu item that opens a dialog ends in an ellipsis with no space ("Ustawienia…").
 Numbers use a decimal comma and a no-break space between thousands, and a no-break space sits between a number and its unit ("1,6 GB", "5 min", "2 godz."), while the percent sign follows the number with no space ("40%").
@@ -39,7 +39,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Ask first | Najpierw pytaj | a Helper actions mode |
 | Asks first | Najpierw pyta | |
 | Asks you (the other choice of that setting) | „Pyta ciebie” | |
-| audit log, audit event (sent to an organization's collector) | dziennik audytu, zdarzenie audytu | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
+| audit log, audit event (sent to an organization's collector) | dziennik audytu, zdarzenie audytu | What the helpers did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Automatyczna recenzja | a Helper actions mode |
 | Automation | Automatyzacja | The Settings section; one of them is "automatyzacja", feminine. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | profil AWS | |
@@ -59,10 +59,10 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | built in place | zbudowane bezpośrednio w folderze | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | oznaczenie pamięci podręcznej | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalendarz, Dysk, Dokumenty, Arkusze | Google's own Polish names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | połączenie | Neuter; kept apart from "wywołanie", one request an integration sends, and from "rozmowa", a conversation. |
+| call (a voice call with the GM) | połączenie | Neuter; kept apart from "wywołanie", one request an integration sends, and from "rozmowa", a conversation. |
 | call (one request an integration action sends) | wywołanie | Neuter; "{place} zatrzymało wywołanie" is avoided by putting the noun first: "wywołanie zatrzymane przez {place}". |
-| Can control your first mate (a computer's switch in Settings → Devices) | Może sterować twoim pierwszym oficerem | Quoted „Może sterować twoim pierwszym oficerem” mid-sentence; a computer it is off for "nie może sterować". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Może uruchamiać twojego pierwszego oficera; Uruchamia twojego pierwszego oficera | "Uruchamiać" for the capability and the switch; "działa na nim twój pierwszy oficer" in a sentence. |
+| Can control your GM (a computer's switch in Settings → Devices) | Może sterować twoim GM | Quoted „Może sterować twoim GM” mid-sentence; a computer it is off for "nie może sterować". |
+| Can run your GM, Runs your GM (a computer's switches) | Może uruchamiać twojego GM; Uruchamia twojego GM | "Uruchamiać" for the capability and the switch; "działa na nim twój GM" in a sentence. |
 | Can take work (a computer's switch in Settings → Devices) | Może przyjmować pracę | Quoted „Może przyjmować pracę” mid-sentence; "przyjmuje pracę" for a computer that takes work. |
 | Cancel move (a task's move that waits) | Anuluj przeniesienie | The record's button while the move waits. |
 | card | karta | Feminine; "karty", "kart". |
@@ -127,18 +127,18 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Full access | Pełny dostęp | a Helper actions mode |
 | gate (what work passes before it merges) | bramka | Kept apart from "kontrole" and "recenzja". |
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
 | Group Policy (Windows) | zasady grupy | Windows' own Polish word. |
 | guest (an anonymous viewer of a shared card) | gość | "Gość 3". |
 | guidance (words held for a helper) | wskazówka |  |
 | hand-over folder | folder przekazywania |  |
-| harness (the program the crew runs in, which enforces its rules) | środowisko uruchomieniowe | "HeyGM to własne środowisko uruchomieniowe". |
+| harness (the program the helpers run in, which enforces its rules) | środowisko uruchomieniowe | "HeyGM to własne środowisko uruchomieniowe". |
 | header (a request header) | nagłówek | In the custom API form, the usage reporting form and Settings → General's organization rows for the helpers' browser. |
 | heartbeat (a computer's regular report to the collector) | puls | As Azure Monitor's Polish names it. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | ciężkie uruchomienie | As in „kolejka ciężkich uruchomień”, the heavy-run line. |
 | held (a batch that stopped) | wstrzymany | "Pakiet wstrzymany", "Wstrzymany od {since}"; "pauza" stays for what a person pauses. |
-| held button (a card button held for the captain's click) | przycisk czekający na twoje kliknięcie | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | pomocnik | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | przycisk czekający na twoje kliknięcie | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | pomocnik | Each does one kind of work. |
 | Helper actions | Działania pomocników | Settings → General's setting |
 | helper labels (the words under each helper in the helper animation) | Podpisy pomocników | |
 | Helper use (a secret's label for Always allowed or Asks you) | Użycie przez pomocników | |
@@ -149,7 +149,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | hours (a computer's, for work the app sends it on its own) | godziny | "godziny, w których przyjmuje pracę, którą aplikacja sama mu wysyła"; never named by the routing's own name. |
 | How to get it (an ask for a secret) | Jak go zdobyć | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | hub | |
-| idle (a task or crewmate count) | bezczynne | Agrees with "zadanie"; "bezczynny" for a helper. |
+| idle (a task or helper count) | bezczynne | Agrees with "zadanie"; "bezczynny" for a helper. |
 | intake round (a docs site guide) | przegląd zgłoszeń | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Integracje | The Settings section; one of them is "integracja". |
 | Intelligence | Inteligencja | |
@@ -228,7 +228,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | project | projekt | |
 | project files (a repository's `.heygm` folder) | pliki projektu | The docs page and glossary entry for the folder. |
 | Projects (Settings section) | Projekty | |
-| prompt (an automation's words) | wiadomość | What the first mate gets; the plain word over "prompt". |
+| prompt (an automation's words) | wiadomość | What the GM gets; the plain word over "prompt". |
 | provider | dostawca | |
 | pull request | pull request | Masculine, kept in English as GitHub's Polish pages and Polish developers say it, declined on the second word ("pull requesta", "pull requesty"); "PR #N" stays in mono. |
 | purge (task data) | usunąć trwale | Says the removal cannot be undone. |
@@ -272,14 +272,14 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | saved reset (a provider's, refills the allowance) | zapisany reset | ChatGPT's saved resets for Codex; one is "wykorzystany" only when the person chooses it, through Codex. |
 | Secrets | Sekrety | As GitHub's Polish pages name secrets. |
 | Secrets approvals (the phone's Settings row) | Zatwierdzanie sekretów | Under This phone. |
-| send back (a change out of a batch) | odesłać | "Odeślij z wyjaśnieniem"; the change "wraca" to its crewmate. |
+| send back (a change out of a batch) | odesłać | "Odeślij z wyjaśnieniem"; the change "wraca" to its helper. |
 | server (a Discord server) | serwer | „na serwerze”, „do serwera”. |
 | session (a provider's allowance window, such as Claude's five hours) | sesja | "limit sesji"; never for a conversation, which is "rozmowa". |
 | Settings | Ustawienia | Plural, so "Ustawienia są otwarte". |
 | Sharing (Settings section) | Udostępnianie | As macOS Polish names Sharing. |
 | sign-in / sign in | logowanie / zalogować się | "zaloguj się ponownie". |
 | skills (an agent's) | umiejętności | |
-| spending budget (a pay-per-use account's own amount per day, week or month) | budżet wydatków | „Budżet” alone on the button, the row and the task's facts; the menu item says „Budżet wydatków” and the command „Ustaw budżet wydatków”; the crew "rozkłada pracę" (paces) within it. Kept apart from "limit" (a plan's allowance). |
+| spending budget (a pay-per-use account's own amount per day, week or month) | budżet wydatków | „Budżet” alone on the button, the row and the task's facts; the menu item says „Budżet wydatków” and the command „Ustaw budżet wydatków”; the helpers pace their work within it. Kept apart from "limit" (a plan's allowance). |
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | Stable, Alpha (the update channels) | Stabilny, Alfa | Quoted in a sentence, so the name keeps its form: w kanale „Stabilny”. |
 | standing reply (your words kept on a task, which pass its holds) | stała odpowiedź | |
@@ -297,11 +297,11 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | tablet | tablet | Masculine ("tablety"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Git's own word, as Polish developer tools say it; "tag osiągnięty" for work a tag holds. |
 | tag (a project's name for a kind of task) | etykieta | As GitHub's Polish pages name labels; a task "ma" its tags. |
-| Take over (become your first mate's computer) | Przejmij rolę | The button; "przejąć pracę" in a sentence. |
+| Take over (become your GM's computer) | Przejmij rolę | The button; "przejąć pracę" in a sentence. |
 | task | zadanie | Neuter: "1 zadanie", "2 zadania", "5 zadań". |
 | task board | tablica zadań | "Tablica" alone for the board itself. |
 | task key (a project's task numbering, "INF") | prefiks zadań | Kept apart from "klucz", which unlocks something. |
-| task key (a task's own, such as INF-12, on a crew label) | numer zadania | The project's numbering stays "prefiks zadań". |
+| task key (a task's own, such as MOTH-12, on a helper's label) | numer zadania | The project's numbering stays "prefiks zadań". |
 | Text size; Text Size, Control Center (iOS's own names) | Rozmiar tekstu; Wielkość tekstu, Centrum sterowania | iOS's own Polish names for the control. |
 | the branch work goes into | gałąź, do której trafia praca |  |
 | the checks | kontrole | Plural of "kontrola", as GitHub's Polish pages name checks. |
@@ -312,12 +312,12 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | the record (a task's record) | dziennik, dziennik zadania | A record of every task. |
 | Theme: Device / Dark / Light | Motyw: Jak na urządzeniu / Ciemny / Jasny | Kept apart from "Wygląd" (Appearance). |
 | this computer | ten komputer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Ten telefon; Ten iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Ten telefon; Ten iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's replies) | wątek | Kept apart from "gałąź", a branch. |
 | time zone | strefa czasowa | As Settings → Automation names it; "w strefie {zone}" for times in a zone. |
 | token (a Discord bot's) | token | „token bota”; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Only in the custom API form; "tokeny" also for counted model tokens. |
-| turn (a first mate's or crewmate's) | tura | "Krok" stays for a step. |
+| turn (a GM's or helper's) | tura | "Krok" stays for a step. |
 | unsafe data reader | czytnik niebezpiecznych danych | A helper that reads words anyone can write. |
 | Usage | Użycie | |
 | Use on (an account's projects) | „Używaj w” | The account menu item; its legend is „Gdzie używać konta {account}”. |

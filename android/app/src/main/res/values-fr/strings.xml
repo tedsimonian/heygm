@@ -7734,7 +7734,7 @@
     <string name="remoteLoginLeaveStays">Le travail jamais fusionné reste là-bas. Si ce GM répond encore, rien ne change.</string>
     <string name="remoteLoginLeftOther">%1$s a quitté l’autre GM pour lequel il travaillait.</string>
     <string name="remoteLoginLeftOtherKept">%1$s a quitté l’autre GM pour lequel il travaillait. Son travail non fusionné reste là-bas.</string>
-    <string name="remoteLoginLeftOtherUnremoved">HeyGM n’a pas pu retirer tout ce qu’il avait configuré sur %1$s pour l’autre second.</string>
+    <string name="remoteLoginLeftOtherUnremoved">HeyGM n’a pas pu retirer tout ce qu’il avait configuré sur %1$s pour l’autre GM.</string>
     <string name="remoteLoginLettingIn">Autorisation de la clé propre d’HeyGM sur %1$s.</string>
     <string name="remoteLoginLettingInRow">Autorisation de la clé propre d’HeyGM sur %1$s…</string>
     <string name="remoteLoginNeedsTools">%1$s a besoin de %2$s avant de pouvoir exécuter le travail de votre GM.</string>

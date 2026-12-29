@@ -3,7 +3,7 @@ The key style, the prefix and the switches stand on the page itself, and an Open
 Open Keyboard settings in command search, and Keyboard Settings… in the app menu, open it with the caret in its search.
 
 **The head.**
-No heading: the tab says its name.
+No heading: the page says its name.
 On the page the talk key comes first, then a `SettingRow` "Key style" with "A whole set of keys to start from.
 Each keeps the keys you change in it." and `GroupedPills` at its end: Standard, VS Code, Vim, Emacs and Tmux.
 The pills take Tab once and the arrows between them, and are disabled while a row records or saves.
@@ -12,8 +12,8 @@ While Tmux is chosen, the Prefix row follows: a `SettingRow` "Prefix" with "The 
 It works anywhere, while typing too.
 Changing it here moves every key that starts with it." and at its end the prefix as one `KeyCap`, a secondary `Button` sm "Record" and a ghost `Button` sm "Reset" (disabled while the prefix is ⌃B), named "Record a key for the prefix" and "Reset the prefix to its own key" for assistive technology.
 Record opens a recorder under the row's words, drawn as a row's recorder is: the key pressed so far, then "Press the key you want to start every Tmux key.", "Every Tmux key will start with it." at `--fg-2`, or why it cannot be the prefix at `--warn` ("A prefix holds ⌘ or ⌃, so typing never presses it"); "Enter saves · Esc cancels"; a primary "Save" and a ghost "Cancel".
-Under "Show an action’s key after I click it", a `SettingRow` with a `Switch` reads "Show key hint when input is out of focus".
-It controls the [Continue writing hint](./TypingMark.prompt.md) on this computer and turns on after the first single-letter shortcut unless the person already chose a setting.
+More options holds the rarer switches: "Show the key after I click" (`KeyReminder.prompt.md`), "Show how to get back to typing", and "Show cards over other apps" with its key and the key that mutes a call.
+"Show how to get back to typing" controls the [Continue writing hint](./TypingMark.prompt.md) on this computer and turns on after the first single-letter shortcut unless the person already chose a setting.
 The list's own page starts with one line: an `Input` "Search keys" taking the room, and at its end a ghost `Button` sm "Reset all keys", disabled while nothing is changed in the chosen preset, which puts every key back to that preset's.
 A first click arms it as a danger `Button` reading "Confirm reset"; the second resets, and leaving it disarms it.
 When saved keys could not be read, one line at `--text-sm` / `--warn` says so above the list.
@@ -26,7 +26,7 @@ Then its keys, one `KeyCap` each, a two-key shortcut's two caps side by side wit
 Then a secondary `Button` sm "Change key" and a `RowMenu` with the row's rarer controls: where its key works (below), Remove while it has a key and Reset while it is changed; the menu is absent when it would be empty.
 Both name their command for assistive technology ("Change key for Show the next card", "More for Show the next card").
 A command with no key and no change waits behind one ghost `Button` under the list, "Show 87 commands with no key", which opens them in place below it and then reads "Hide commands with no key".
-A search looks through every command, and a row a person is working on keeps its place while they stay on the tab.
+A search looks through every command, and a row a person is working on keeps its place while they stay on the page.
 A panel's own commands follow the app's in the same list, each saying its panel's title ("Reading list · anywhere in the window"); the search finds them by the panel's title too.
 The key a panel suggests is theirs only where no other command already uses it, and a key of a person's own is recorded on the row like any other.
 A search that matches nothing leaves "No command matches" in the panel.

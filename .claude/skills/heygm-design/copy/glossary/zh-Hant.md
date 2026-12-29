@@ -4,7 +4,7 @@ The reader is a person in Taiwan who has never opened a terminal, reading a calm
 The register is plain and warm, addressing the person as 你 (never 您), the way Taiwan's own consumer apps talk, with no exclamation marks, no 喔 or 唷, and no apology.
 Sentences use full-width punctuation (，。：；？「」『』…), and quotes are 「」 with 『』 nested inside.
 A half-width space separates Chinese from Latin words, product names and numbers (例如「已登入 GitHub」「剩餘 {percent}%」), except where a unit or a risk word fuses with the number in ordinary Chinese, such as「低風險」.
-The ship metaphor keeps its Chinese naval words: the person is 船長, the agent they talk to is 大副, and the helpers are 船員.
+The person is 你, the agent they talk to is GM, and the helpers are 助手.
 Words the person meets on GitHub follow what Taiwan's developers and Microsoft's Taiwan docs use, and "pull request" stays in English because GitHub shows it in English in Taiwan.
 
 ## Terms
@@ -28,7 +28,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | allowance reading (one measurement of an allowance) | 讀數 | 「沒有讀數」, as the spent-allowance card says. |
 | Always allow (secrets approval button) | 一律允許 | Sets the secrets its run names to Always allowed. |
 | Always allowed (a secret's or an integration action's setting) | 「一律允許」 | Quoted mid-sentence; the status line writes it bare. |
-| Always use | 一律使用 | The setting that sends all crew work to one model; quoted as「一律使用」in sentences. |
+| Always use | 一律使用 | The setting that sends all the helpers' work to one model; quoted as「一律使用」in sentences. |
 | Appearance | 外觀 | Standard. |
 | approval mode (`allowedApprovalModes`, what Helper actions picks) | 核准模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
 | Approves secret uses (switch) | 核准使用機密 | The computer's Settings → Devices should show the same words. |
@@ -51,9 +51,9 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | built in place | 就地建置 | Taiwan writes 建置 for build, not 構建. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | 快取標記 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 日曆、雲端硬碟、文件、試算表 | Google's own Taiwan names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | 通話 | Kept apart from 呼叫, one request an integration sends. |
+| call (a voice call with the GM) | 通話 | Kept apart from 呼叫, one request an integration sends. |
 | call (one request an integration action sends) | 呼叫 | 「停止了這次呼叫」. |
-| Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | 可以執行你的 GM; 執行你的 GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移動 | The record's button while the move waits. |
 | card | 卡片 | Counter 張. |
 | certificate | 憑證 | Taiwan's word; 證書 reads as mainland in this sense. |
@@ -106,7 +106,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | file picker (the computer's own) | 檔案選擇器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 發現 | Counter 項, as on cards. |
 | fingerprint (a computer's key) | 指紋 |  |
-| first-mate guide (a runbook's) | 大副指南 | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | 摺痕 | |
 | folder picker (the computer's own) | 資料夾選擇器 | What Work in a folder on my computer opens; as the file picker is 檔案選擇器. |
 | font (Settings → Appearance) | 字體 | |
@@ -115,18 +114,19 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | From your projects (Settings, Runbooks group) | 來自你的專案 | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
 | Full access | 完整存取 | a Helper actions mode |
 | gate (the checks work passes before it merges) | 把關 | As in 不經過把關; 閘門 and 關卡 are avoided. |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's) | GM 指南 | What a runbook tells the GM. |
 | Group Policy (Windows) | 群組原則 | Microsoft's own Taiwan name. |
 | guest (an anonymous viewer of a shared card) | 訪客 | 「訪客 3」. |
 | guidance (words held for a helper) | 引導訊息 |  |
 | hand-over folder | 交接資料夾 |  |
-| harness (what the first mate and crew run in) | 執行環境 | HeyGM itself, as against the programs it runs models through. |
+| harness (what the GM and its helpers run in) | 執行環境 | HeyGM itself, as against the programs it runs models through. |
 | header (an extra request header) | 標頭 | Microsoft Taiwan's word. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | 繁重執行 | As in 繁重執行的排隊, the heavy-run line. |
 | held (a batch that stopped) | 暫緩 | 暫停 stays for what a person pauses. |
-| held button (a card button held for the captain's click) | 等待你點按的按鈕 | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | 助手 | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | 等待你點按的按鈕 | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | 助手 | Each does one kind of work. |
 | Helper actions | 助手操作 | Settings → General's setting |
 | helper sections (a runbook's guidance for helpers) | 助手章節 | Listed among a runbook's changed parts. |
 | Helper use (a secret's label for Always allowed or Asks you) | 助手使用 | |
@@ -188,11 +188,11 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | out of reach | 連絡不上 | Avoids 離線 (offline) and 斷線 (disconnected). |
 | Override (a merge card's state where your words pass a hold) | 越過暫緩 | Names what your words do: pass a hold (暫緩). |
 | Overruled (the Wrapped number) | 推翻建議 | |
-| pace (the crew's work, to a budget) | 控制工作節奏 | 依你設定的金額控制工作節奏. |
+| pace (the helpers' work, to a budget) | 控制工作節奏 | 依你設定的金額控制工作節奏. |
 | panel | 面板 | Counter 個. |
 | part (of a task) | 部分 | 各個部分 for its parts. |
 | Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
-| personal context (Knowledge) | 個人背景 | What the person tells the first mate about themselves. |
+| personal context (Knowledge) | 個人背景 | What the person tells the GM about themselves. |
 | phone | 手機 | Standard. |
 | pin (a task) | 釘選 | Taiwan's word, as for a pinned model. |
 | place (a secret's, such as staging or production) | 用途場所 | Tells two secrets with the same name apart; the field is 用途場所（選填）. |
@@ -286,7 +286,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | tablet | 平板電腦 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 標籤 | Git's word in GitHub's Traditional Chinese; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 標籤 | The catalog's word, as in 新增標籤 and 依標籤; Taiwan's everyday word for a label. A tab stays 分頁. Counter 個. |
-| take over (another computer's first mate) | 接手 | The Devices button and its confirm say the same. |
+| take over (another computer's GM) | 接手 | The Devices button and its confirm say the same. |
 | task | 任務 | Counter 項, as in 另一項任務. |
 | task board | 任務看板 | 看板 alone for the Board view. |
 | task key | 任務編號前綴 | The letters tasks are numbered with, such as {key}-1; 鍵 alone would read as a keyboard key. |
@@ -301,7 +301,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | the record (a task's record) | 紀錄 / 任務紀錄 | Taiwan writes 紀錄 for a kept record, not 記錄. |
 | Theme: Device / Dark / Light | 主題：跟隨裝置 / 深色 / 淺色 |  |
 | this computer | 這台電腦 | Counter 台. Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | 這支手機; 這台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | 這支手機; 這台 iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's) | 討論串 | Taiwan's forum word for a thread. |
 | time zone | 時區 | As Settings → Automation names it. |
 | token (a collector's) | 權杖 | What a headers command prints for the collector. |

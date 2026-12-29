@@ -18,7 +18,7 @@ Choose an unused lowercase id with words joined by hyphens.
 Never overwrite an existing folder or identity.
 Create `runbooks/<id>/runbook.json` with a name, description, author and version.
 Only declare the sections or folders this request needs.
-For example, guidance for the GM and a skill available to every crewmate:
+For example, guidance for the GM and a skill available to every helper:
 
 ```json
 {

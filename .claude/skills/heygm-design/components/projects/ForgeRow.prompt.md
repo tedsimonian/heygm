@@ -1,6 +1,6 @@
-The shared host sign-in pieces Settings -> Integrations draws in the first mate's computer's group and in each other computer's group alike: the host chip, the code aside, the key aside and GitLab's browser aside (`src/renderer/src/settings/ForgeSection.tsx`, `ForgeBrowserAside.tsx`).
-The tab's intro, the "Where your projects live" box and its computer groups, each code-host row ("GitHub · octo" over "clones and pushes · 2 actions"), its Commits as row, the order of a group's foot chips and what shows before anything is connected are `components/integrations/IntegrationRow`'s; this page describes none of them.
-Another computer's own code step is `components/devices/SignInOnAMac`'s, and Settings -> Projects holds no sign-in.
+The shared host sign-in pieces Settings → Games and tools → Other connections draws in the GM's computer's group and in each other computer's group alike: the host chip, the code aside, the key aside and GitLab's browser aside (`src/renderer/src/settings/ForgeSection.tsx`, `ForgeBrowserAside.tsx`, `src/renderer/src/accounts/SignInStep.tsx`).
+The "Where your projects live" box and its computer groups, each code-host row ("GitHub · octo" over "clones and pushes · 2 actions"), its Commits as row, the order of a group's foot chips and what shows before anything is connected are `components/integrations/IntegrationRow`'s; this page describes none of them.
+Another computer's own code step is `components/devices/SignInOnAMac`'s, and Your games holds no sign-in.
 ```jsx
 <HostChip host={{host:"github.com",name:"GitHub"}} busy={false} onConnect={signIn}/>  // "+ GitHub"
 <HostChip host={{host:"",name:"GitHub Enterprise"}} busy={false} onConnect={openKeyForm}/>  // a kind of server, always offered
@@ -10,14 +10,15 @@ Another computer's own code step is `components/devices/SignInOnAMac`'s, and Set
 <KeyAside form={{host:"bitbucket.org",server:{kind:"bitbucket",name:"Bitbucket"}}} githubCli={false}/>  // Bitbucket's API token
 <ForgeBrowserAside address="gitlab.com" server={{kind:"gitlab",name:"GitLab",browser:true}} ended={null}/>  // GitLab before a code
 ```
-A host chip is the `ConnectChips` chip: a plus, or the service's own logo where its owner allows it (`core/ConnectChips.prompt.md`, "Logos"), and a name, "+ GitLab", "+ github.example.com" for a host on the person's own server the app knows from a project there, or one per kind of server, "GitHub Enterprise", "GitLab" and "Bitbucket".
+A host chip is a small pill, `.fm-connect-chip`: `--text-xs` `--fg-2` words, a 1px `--line-1` border at `--radius-pill`, padded 3 by 10, `--bg-3` and `--line-2` on hover, chips 6px apart.
+It leads with a plus, or the service's own logo where its owner allows it (`core/ConnectChips.prompt.md`, "Logos"), and a name, "+ GitLab", "+ github.example.com" for a host on the person's own server the app knows from a project there, or one per kind of server, "GitHub Enterprise", "GitLab" and "Bitbucket".
 A host's chip is hidden once that host is signed in; a kind of server's chip stays, so another server can be added.
 A host's chip reads "Connecting..." and is disabled while its code is asked for.
 Its accessible name is "Sign in to GitHub", or "Sign in to GitHub Enterprise on Mac mini" in another computer's group, whose chip words never name the computer.
 Never draw two chips with the same name: GitLab's public chip serves both gitlab.com and a GitLab server until gitlab.com is signed in, then the server chip adds another host.
 
-The code aside opens under what started it, under the group's chips for a host not signed in yet or under a row signing in again, flush in the box, in `ConnectChips`' device-code shape.
-It reads one `--text-sm` line "Enter this code on GitHub:" with the code in a mono `--bg-3` chip with wide tracking and a small secondary "Copy code" beside it; then the full address the code is entered at in `ConnectChips`' `.fm-sign-in-url` box; then a small primary "Copy code and open GitHub", which copies the code and opens that page, a small secondary "Copy address" with its inline "Address copied." status, and a ghost "Cancel"; then the `--text-sm --fg-3` line "Waiting for GitHub...".
+The code aside opens under what started it, under the group's chips for a host not signed in yet or under a row signing in again, flush in the box, in the device-code shape every sign-in shares (`core/ConnectChips.prompt.md`).
+It reads one `--text-sm` line "Enter this code on GitHub:" with the code in a mono `--bg-3` chip with wide tracking and a small secondary "Copy code" beside it; then the full address the code is entered at in the `.fm-sign-in-url` box; then a small primary "Copy code and open GitHub", which copies the code and opens that page, a small secondary "Copy address" with its inline "Address copied." status, and a ghost "Cancel"; then the `--text-sm --fg-3` line "Waiting for GitHub...".
 Copy code copies only the code on screen and reads "Copying..." while the clipboard answers; then a polite live status says "Code copied." or, in `--danger`, "Could not copy the code.
 Select it and copy it yourself."
 When the system opener fails, as it does under WSL with no browser hand-off, the `--danger` `role="alert"` line "No browser opened.

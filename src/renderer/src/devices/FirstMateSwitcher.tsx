@@ -25,7 +25,7 @@ import "./remoteControl.css";
 
 /**
  * The top line while this computer keeps more than one first mate (design
- * skill `components/devices/RemoteControl`, "Several first mates";
+ * skill `components/devices/RemoteControl`, "Several GMs";
  * docs/view.md): it names the one the window shows and is their switcher. A
  * press or its key opens a menu in place with each first mate, how it
  * answers from here and the shown one marked, then Add another first mate

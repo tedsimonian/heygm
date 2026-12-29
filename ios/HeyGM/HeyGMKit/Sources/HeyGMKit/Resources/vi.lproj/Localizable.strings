@@ -6551,7 +6551,7 @@
 "remoteLoginLeaveStays" = "Công việc chưa từng được gộp vẫn ở lại đó. Nếu GM đó vẫn phản hồi, sẽ không có gì thay đổi.";
 "remoteLoginLeftOther" = "%1$@ đã rời khỏi GM khác mà máy từng chạy công việc cho.";
 "remoteLoginLeftOtherKept" = "%1$@ đã rời khỏi GM khác mà máy từng chạy công việc cho. Công việc chưa gộp của máy vẫn ở lại đó.";
-"remoteLoginLeftOtherUnremoved" = "HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên %1$@ cho thuyền phó kia.";
+"remoteLoginLeftOtherUnremoved" = "HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên %1$@ cho GM kia.";
 "remoteLoginLettingIn" = "Đang cho khóa riêng của HeyGM vào %1$@.";
 "remoteLoginLettingInRow" = "Đang cho khóa riêng của HeyGM vào %1$@…";
 "remoteLoginNeedsTools" = "%1$@ cần %2$@ trước khi có thể chạy công việc của GM của bạn.";

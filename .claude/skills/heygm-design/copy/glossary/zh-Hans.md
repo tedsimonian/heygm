@@ -2,7 +2,7 @@
 
 The reader is a person in mainland China who uses a Mac or a desktop computer daily but has never opened a terminal.
 The register is calm, plain written Mandarin as in Apple's and GitHub's own Simplified Chinese interfaces, never cute, never salesy, with no exclamation marks.
-The person is addressed as 你, never 您, and is called 船长 where the English says captain.
+The person is addressed as 你, never 您.
 Sentences use full-width punctuation (，。：；？“”——……), and the "·" separator and "→" arrow stay as in English.
 A space sits between Chinese and Latin words, digits or filled placeholders (在 GitHub 上, 剩余 {percent}%, 由 {label} 修改), and no space sits beside full-width punctuation.
 Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡片), and units keep their usual symbols (1.6 GB, 45%).
@@ -28,14 +28,14 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | allowance reading (one measurement of an allowance) | 读数 | “没有读数”, as the spent-allowance card says. |
 | Always allow (secrets approval button) | 始终允许 | Sets the secrets its run names to Always allowed. |
 | Always allowed (a secret's or an integration action's setting) | “始终允许” | Quoted mid-sentence; the status line writes it bare. |
-| Always use | 始终使用 | The setting that sends all crew work to one model; quoted as “始终使用” in sentences. |
+| Always use | 始终使用 | The setting that sends all the helpers' work to one model; quoted as “始终使用” in sentences. |
 | Appearance | 外观 | |
 | approval mode (`allowedApprovalModes`, what Helper actions picks) | 审批模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
 | Approves secret uses (switch) | 批准机密使用 | The computer's Settings → Devices should show the same words. |
 | Ask first | 先询问 | a Helper actions mode |
 | Asks you (the other choice of that setting) | “询问你” | |
 | assessment (a repair's) | 评估 |  |
-| audit log / audit event (sent to an organization's collector) | 审计日志 / 审计事件 | What the crew did outside a person's projects, as the administrator guide names it. |
+| audit log / audit event (sent to an organization's collector) | 审计日志 / 审计事件 | What the helpers did outside a person's projects, as the administrator guide names it. |
 | Automatic review | 自动审查 | a Helper actions mode |
 | Automation / an automation | 自动化 | The Settings section and one scheduled prompt alike, counted with 项. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | AWS 配置文件 | As AWS's Simplified Chinese docs name it. |
@@ -51,9 +51,9 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | built in place | 就地构建 | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | 缓存标记 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 日历、云端硬盘、文档、表格 | Google's own Simplified Chinese names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | 通话 | Kept apart from 调用, one request an integration sends. |
+| call (a voice call with the GM) | 通话 | Kept apart from 调用, one request an integration sends. |
 | call (one request an integration action sends) | 调用 | “停止了这次调用”. |
-| Can run your first mate, Runs your first mate (a computer's switches) | 可以运行你的大副; 运行你的大副 | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | 可以运行你的 GM; 运行你的 GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移动 | The record's button while the move waits. |
 | card | 卡片 | Measure word 张. |
 | certificate | 证书 | Only where the person chooses an organization's CA certificate. |
@@ -108,7 +108,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | file picker (the computer's own) | 文件选择器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 发现 | Measure word 条, as on cards. |
 | fingerprint (a computer's key) | 指纹 |  |
-| first-mate guide (a runbook's) | 大副指南 | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | 折痕 | |
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
 | font (Settings → Appearance) | 字体 | |
@@ -117,18 +116,19 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
 | Full access | 完全访问 | a Helper actions mode |
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's) | GM 指南 | What a runbook tells the GM. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | guest (an anonymous viewer of a shared card) | 访客 | “访客 3”. |
 | guidance (words held for a helper) | 引导 |  |
 | hand-over folder | 交接文件夹 |  |
-| harness (what the first mate and crew run in) | 运行环境 | HeyGM itself, as against the programs it runs models through. |
+| harness (what the GM and its helpers run in) | 运行环境 | HeyGM itself, as against the programs it runs models through. |
 | header (an extra request header) | 请求头 | Short form of 请求标头, as Chinese developer docs say it. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | 繁重运行 | As in 繁重运行的排队, the heavy-run line. |
 | held (a batch that stopped) | 暂缓 | The same word as a merge a rule holds (暂缓了它); 暂停 stays for what a person pauses. |
-| held button (a card button held for the captain's click) | 等待你点击的按钮 | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | 助手 | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | 等待你点击的按钮 | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | 助手 | Each does one kind of work. |
 | Helper actions | 助手操作 | Settings → General's setting |
 | helper sections (a runbook's guidance for helpers) | 助手章节 | Listed among a runbook's changed parts. |
 | Helper use (a secret's label for Always allowed or Asks you) | 助手使用 | |
@@ -189,12 +189,12 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
 | Override (a merge card's state where your words pass a hold) | 越过暂缓 | Names what your words do: pass a hold (暂缓). |
 | Overruled (the Wrapped number) | 推翻建议 | |
-| pace (the crew's work, to a budget) | 控制工作节奏 | 按你设定的金额控制工作节奏. |
+| pace (the helpers' work, to a budget) | 控制工作节奏 | 按你设定的金额控制工作节奏. |
 | panel | 面板 | |
 | part (of a program or task) | 部分 / 组成部分 | |
 | passcode (iOS) | 密码 | iOS's word. |
 | Persistent (OpenAI's reasoning level, after Max) | Persistent | OpenAI's own name for the level, kept in English as Ultrafast and Fast are. |
-| personal context | 个人背景 | What the person tells the first mate about themselves, kept in Knowledge. |
+| personal context | 个人背景 | What the person tells the GM about themselves, kept in Knowledge. |
 | phone | 手机 | |
 | pin (a task) | 固定 | As for a pinned model. |
 | plan | 套餐 | A subscription plan, distinct from a task's 计划. |
@@ -213,7 +213,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | program (a script filing parts) | 程序 | |
 | project | 项目 | Mainland term. |
 | project files (the .heygm folder) | 项目文件 | A docs page title and glossary entry; the folder name stays `.heygm`. |
-| prompt (the words the first mate gets) | 提示 | As in 任务提示. |
+| prompt (the words the GM gets) | 提示 | As in 任务提示. |
 | provider | 服务商 | |
 | pull request | 拉取请求 | GitHub's own Simplified Chinese docs say 拉取请求. |
 | purge (task data) | 清除 | Settings → General's button and its confirm; distinct from 移除 for a device. |
@@ -279,7 +279,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | tablet | 平板电脑 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 标签 | Git's word in GitHub's Simplified Chinese; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 标签 | The app's own word in Settings → Projects and in Tasks, and GitHub's Simplified Chinese word for a label; counted with 个. A tab is written 标签页 to keep the two apart. |
-| take over (another computer's first mate) | 接手 | The app's own button. |
+| take over (another computer's GM) | 接手 | The app's own button. |
 | task | 任务 | |
 | task board | 任务看板 | 看板 alone for the Board view. |
 | task key | 任务编号前缀 | The letters tasks are numbered with, such as {key}-1; 键 alone would read as a keyboard key. |
@@ -293,7 +293,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | the task's lane (where its guidance waits) | 任务的队列 |  |
 | Theme: Device / Dark / Light | 主题：跟随设备 / 深色 / 浅色 |  |
 | this computer | 这台电脑 | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | 这台手机; 这台 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | 这台手机; 这台 iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (on a card) | 讨论 | Short and plain, used for a card's replies. |
 | time zone | 时区 | As Settings → Automation names it. |
 | token (a collector's) | 令牌 | What a headers command prints for the collector. |

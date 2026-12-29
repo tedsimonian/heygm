@@ -9,7 +9,7 @@ import { card, DECIDE, resetShell, settle } from "./storeTestKit";
 
 /**
  * Putting a card away and bringing it back (docs/composer.md and the design
- * skill's ResponseCard, "Minimize"), and a reply typed while changes to the
+ * skill's ResponseCard, "Put aside"), and a reply typed while changes to the
  * other computer are off (docs/view.md). Guardrails for INF-2625's renderer
  * piece, which moves this code out of store.ts: they hold what a person sees
  * before and after the move.

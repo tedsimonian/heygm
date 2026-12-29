@@ -57,7 +57,7 @@ import { useCrewmateFilesHome } from "./useAnnotationHome";
 
 /**
  * A task's Crewmate tab on the stage (docs/task-card-tabs.md, "The Crewmate
- * tab"; the design skill's components/cards/TaskCrewmate): the crewmate's
+ * tab"; the design skill's components/cards/TaskHelper): the crewmate's
  * own session read as a CLI agent's transcript in Claude Code's shape, a
  * status line, and a boxed prompt whose line is the captain's steer on the
  * crewmate's lane. A shell-held stack entry like the record and the browser

@@ -6551,7 +6551,7 @@
 "remoteLoginLeaveStays" = "Praca, której nigdy nie scalono, zostaje tam. Jeśli tamten GM nadal odpowiada, nic się nie zmienia.";
 "remoteLoginLeftOther" = "Komputer %1$@ odłączył się od innego GM, dla którego wykonywał pracę.";
 "remoteLoginLeftOtherKept" = "Komputer %1$@ odłączył się od innego GM, dla którego wykonywał pracę. Jego niescalona praca zostaje tam.";
-"remoteLoginLeftOtherUnremoved" = "Nie udało się usunąć wszystkiego, co HeyGM ma skonfigurowane na komputerze %1$@ dla tamtego pierwszego oficera.";
+"remoteLoginLeftOtherUnremoved" = "Nie udało się usunąć wszystkiego, co HeyGM ma skonfigurowane na komputerze %1$@ dla tamtego GM.";
 "remoteLoginLettingIn" = "Wpuszczanie własnego klucza HeyGM pod adresem %1$@.";
 "remoteLoginLettingInRow" = "Wpuszczanie własnego klucza HeyGM pod adresem %1$@…";
 "remoteLoginNeedsTools" = "Zanim komputer %1$@ będzie mógł wykonywać pracę twojego GM, potrzebuje: %2$@.";
