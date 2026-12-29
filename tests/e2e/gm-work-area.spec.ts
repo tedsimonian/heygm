@@ -8,6 +8,7 @@ import {
   forgottenArea,
   forgottenAreaCalls,
 } from "./scenarios/forgottenArea";
+import { heldHelper } from "./scenarios/heldHelper";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -17,7 +18,8 @@ import { pressKey, typeInto } from "./windowKeys";
  * - Promised result: "Ask your GM for Art" ends in a helper at Art called
  *   "Art guy", and nothing stands at Code.
  * - Data: a new game made in the running app; the scripted GM leaves the area
- *   out of its first call.
+ *   out of its first call, and the helper goes on working, since one that is
+ *   done rests in the tray.
  * - Completion signal: the row in Art's list.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
@@ -29,7 +31,7 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
   test.setTimeout(120_000);
   const { page, close } = await launchApp({
     withMockProvider: true,
-    scenarios: [forgottenArea],
+    scenarios: [forgottenArea, heldHelper],
     lists: "new-profile",
   });
   try {
