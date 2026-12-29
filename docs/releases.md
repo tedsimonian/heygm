@@ -28,7 +28,7 @@ The product page's download button must skip a release that holds no files, beca
 4. With installers on, GitHub's own machines build them, each from that same commit.
 5. A draft release takes the notes and every file, and only then becomes public (`scripts/release/`).
 6. With installers on, the update files on the `update-feed` branch name the new version, so installed copies find it.
-7. The version and the changelog come back to `main`.
+7. The version and the changelog come back to `main` when it takes them ("If main takes only pull requests").
 8. With installers on, the product page builds again, so its download button leads to the new files.
 
 The app shows the same notes after it updates, from the same change files (`docs/release-notes.md`).
@@ -94,9 +94,10 @@ Once there is a certificate, `"signed": true` and a signing step bring the Updat
 
 ## If main takes only pull requests
 
-The rule in `.github/rulesets/main.json` also stops the release job from writing the version to `main`.
+The rule in `.github/rulesets/main.json` is on, and it also stops the release job from writing the version to `main`.
 The release still goes out, the job shows a warning, and the next release starts from the last one's tag, so no version is used twice.
-`CHANGELOG.md` on `main` then stays behind.
+The version in `package.json` and `CHANGELOG.md` on `main` then stay behind; the newest tag holds the right ones.
+Any pull request may bring them to `main` by merging the newest version's tag into its branch.
 
 ## Before the installers
 
