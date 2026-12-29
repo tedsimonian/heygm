@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-factory-parts",
+      "reason": "Repo rule: the public website and the README describe more of HeyGM; nothing in the app changes."
+    }
+  ]
+}
