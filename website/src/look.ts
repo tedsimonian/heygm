@@ -12,7 +12,7 @@ export const pictures = { after, before, gm, hero };
 
 /** Screens of the app, taken from the real window with an example game, in dark and light. */
 const app = import.meta.glob<ImageMetadata>('./look/app/*.webp', { eager: true, import: 'default' });
-const SCREENS = ['start', 'question', 'picked', 'cost', 'studio', 'runs', 'roadmap', 'decisions', 'story', 'editor'] as const;
+const SCREENS = ['start', 'question', 'picked', 'cost', 'studio', 'runs', 'roadmap', 'decisions', 'story', 'editor', 'judge', 'failed', 'judge-switch', 'places', 'said', 'said-card', 'connections'] as const;
 export type Screen = (typeof SCREENS)[number];
 const shot = (screen: string, theme: string) => app[`./look/app/${screen}-${theme}.webp`]!;
 export const screens = Object.fromEntries(
@@ -59,6 +59,7 @@ const tiles: Record<string, number> = {
 	'start/first-game': 6,
 	'start/your-own-game': 8,
 	'features/questions': 5,
+	'features/keep-building': 9,
 	'features/story': 2,
 	'features/editors': 4,
 	'features/one-record': 9,

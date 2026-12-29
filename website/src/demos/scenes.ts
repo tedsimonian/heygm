@@ -559,5 +559,42 @@ const road: Scene = {
 		][v.step!]!,
 };
 
-export const SCENE = { jump, fleet, playtest, swap, loot, clash, ripple, net, crash, computers, budget, voice, stutter, branch, road, luck, walk, share };
+/** Six approved parts of a game: one at a time with the person, or one after another. */
+const keep: Scene = {
+	w: 192,
+	h: 84,
+	still: 4.6,
+	draw(r, t, v) {
+		r(C.board, 0, 0, 192, 84);
+		r(C.trace, 8, 46, 176, 1);
+		r(C.trace, 8, 49, 176, 1);
+		const alone = v.on === 1;
+		const each = alone ? 0.8 : 2.3;
+		const p = t % (alone ? 6.4 : 7.4);
+		const now = Math.min(6, Math.floor(p / each));
+		const since = p - now * each;
+		const asks = alone ? now === 6 : since > 0.8;
+		for (let i = 0; i < 6; i++) {
+			const x = 8 + i * 31;
+			r('#2f2423', x - 3, 47, 28, 6);
+			r(C.slot, x - 3, 45, 28, 6);
+			if (i > now) {
+				r(C.slot, x + 1, 20, 20, 24);
+				r(C.board, x + 2, 21, 18, 22);
+				continue;
+			}
+			const works = i === now && since < 0.8;
+			cartridge(r, ROAD[i]!, x, 19 - (works ? Math.round((1 - ease(part(since, 0, 0.35))) * 12) : 0), 2, works ? 1 : 0);
+			if (!works) sprite(r, TICK, x + 14, 12);
+		}
+		gm(r, 73, 56, 1, asks ? 'talk' : 'calm', t);
+		if (!asks) return;
+		r(C.paper, 126, 57, 26, 17);
+		r(C.paper, 122, 65, 4, 3);
+		for (let i = 0; i < 5; i++) r(C.stop, 135 + i * 2, 60 + i, 2, 11 - i * 2);
+	},
+	say: (v) => (v.on ? 'All six parts, one after another. You come back to a bigger game.' : 'One part, then you play it. The next one starts when you say so.'),
+};
+
+export const SCENE = { jump, fleet, playtest, swap, loot, clash, ripple, net, crash, computers, budget, voice, stutter, branch, road, luck, walk, share, keep };
 export type SceneName = keyof typeof SCENE;

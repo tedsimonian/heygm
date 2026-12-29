@@ -3,6 +3,7 @@ title: Connect your game tools
 description: Bring your engine, your art tools and your accounts. HeyGM works with them.
 ---
 import Pick from '../../../components/Pick.astro';
+import Shot from '../../../components/Shot.astro';
 
 Your studio doesn't start from zero. HeyGM connects to the tools game developers already use, so the right guy can open your Godot scene, clean up a model in Blender, or record a line of dialogue through your ElevenLabs account.
 
@@ -27,9 +28,31 @@ Your studio doesn't start from zero. HeyGM connects to the tools game developers
 2. Look under **Art and sound tools** for Blender and your art and sound accounts, or **Other connections** for engines.
 3. Press the tool you want. For tools on your own computer, HeyGM fills in the details and shows you what to have ready.
 
+## Hear from your players
+
+Your players are already talking about your game somewhere. Connect that place once, and HeyGM can [gather what they say](../after-launch/#hear-what-players-said) and sort it for you.
+
+<Pick
+	title="Where do your players talk?"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: 'Pick a channel, or a forum such as #bugs.' },
+		{ pick: 'Slack', name: 'Slack', text: 'The channel of your test group or your studio.' },
+		{ pick: 'Gmail', name: 'Gmail', text: 'The mail players send you. You choose which mail counts.' },
+		{ pick: 'Steam reviews', name: 'Steam reviews', text: "Paste the address of your store page, and that's it. No sign-in needed." },
+		{ pick: 'Sentry', name: 'Sentry', text: 'Crashes and errors of games on computers, phones and the web.' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Crashes of games made with engines such as Unity and Unreal.' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: 'Crashes of phone games that already use Firebase.' },
+		{ pick: 'Somewhere else', name: 'Another tool', text: 'Any tool with an MCP server, such as your own bug tracker.' },
+	]}
+/>
+
+<Shot screen="connections" alt="The connections in HeyGM's settings. A row named Player messages and crash reports has buttons for Discord, Slack, Gmail, Sentry, BugSplat, Firebase Crashlytics and Another tool." caption="Settings > Games and tools > Other connections" />
+
+Then pick the places for each game on the Roadmap, at **New Game+**.
+
 ## Where your code lives
 
-HeyGM works with GitHub, GitHub Enterprise, GitLab and Bitbucket, so your game's history, reviews and releases can stay where they are. You can also connect Slack, Discord, Google and more, and let the studio react when something happens there.
+HeyGM works with GitHub, GitHub Enterprise, GitLab and Bitbucket, so your game's history, reviews and releases can stay where they are. You can also connect Google, Notion, Linear and more, and let the studio react when something happens there.
 
 ## You control the spending
 
