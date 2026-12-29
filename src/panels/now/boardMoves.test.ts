@@ -76,7 +76,7 @@ const working = task({
   status: "active",
   activity: "running",
   startedAt: 5,
-  assignee: "crewmate 4",
+  assignee: "helper 4",
 });
 const interrupted = task({ ...working, activity: "interrupted" });
 const waiting = task({ ...working, activity: "idle", waitingCardId: "card-1" });

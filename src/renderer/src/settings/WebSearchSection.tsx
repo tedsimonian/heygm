@@ -9,14 +9,7 @@ import {
 } from "@shared/webSearch";
 import { useEffect, useId, useState } from "react";
 import { Button, SecretField, Switch } from "../design";
-import {
-  ROW_GAP,
-  SECTION_GAP,
-  SETTINGS_QUIET_TEXT,
-  SectionLabel,
-  SettingError,
-  SettingRow,
-} from "./settingRows";
+import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingError, SettingRow } from "./settingRows";
 import { useFocusAfter } from "./UsageConnectionRow";
 import "./usageConnection.css";
 import { useHereAs } from "../devices/useFirstMatePlace";
@@ -117,10 +110,8 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
       style={{
         display: "flex",
         flexDirection: "column",
-        marginBlock: `calc(${SECTION_GAP} - ${ROW_GAP})`,
       }}
     >
-      <SectionLabel>{m.settingsWebSearchHeading()}</SectionLabel>
       <p
         style={{
           margin: 0,

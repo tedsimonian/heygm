@@ -199,7 +199,7 @@ it("answers a browser whose return the first mate's computer did not take with w
   expect(back.status).toBe(502);
   const page = await back.text();
   expect(page).toContain("MacBook Pro &#60;is&#62; out of reach.");
-  expect(page).toContain("copy this page's address and paste it in Settings, Integrations");
+  expect(page).toContain("copy this page's address and paste it in Settings, Games and tools");
   expect(pro.asked).toEqual([
     {
       channel: "inf:integrations:sign-in-return",
@@ -303,7 +303,7 @@ it.each<{
   },
   {
     // docs/composer.md, "Files": only a home that takes a whole set reads a line longer than one frame.
-    what: "a Crewmate tab line longer than one frame of the link",
+    what: "a Helper tab line longer than one frame of the link",
     channel: "inf:task:steer",
     change: "message-picture-sets",
     args: ["t1", "a".repeat(64 * MB), {}],

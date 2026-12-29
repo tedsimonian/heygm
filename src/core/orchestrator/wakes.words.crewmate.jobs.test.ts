@@ -112,22 +112,22 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
     // #1318, INF-13176's plan part check-back-wakes-under-card: a check-back
     // due while a card waits on the captain says the card still waits.
     {
-      name: "under a card that waits on the captain",
+      name: "under a card that waits on the user",
       wake: {
         facts: {
           kind: "timed-wait-over",
-          reason: "the captain's see-it-later ask",
+          reason: "the user's see-it-later ask",
           captainCard: { title: "Run the Windows check on your runner?" },
         },
       },
       words:
-        'The time this task was waiting for has come (the captain\'s see-it-later ask). The card "Run the Windows check on your runner?" is still up and waits on the captain: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.',
+        'The time this task was waiting for has come (the user\'s see-it-later ask). The card "Run the Windows check on your runner?" is still up and waits on the user: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.',
     },
     {
-      name: "under an answer note the captain has not read",
+      name: "under an answer note the user has not read",
       wake: { facts: { kind: "timed-wait-over", captainCard: {} } },
       words:
-        "The time this task was waiting for has come. The task still waits on the captain: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.",
+        "The time this task was waiting for has come. The task still waits on the user: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.",
     },
   ],
   "check-back-ask": [
@@ -212,7 +212,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
   // for 2 and using 8".
   "heavy-run-over-ask": [
     {
-      name: "a Mac run whose crewmate waited on it",
+      name: "a Mac run whose helper waited on it",
       wake: {
         facts: {
           kind: "heavy-run-over-ask",
@@ -403,4 +403,4 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
   ],
 };
 
-pinWakeWords("every wake a crewmate hears, byte for byte", CASES);
+pinWakeWords("every wake a helper hears, byte for byte", CASES);

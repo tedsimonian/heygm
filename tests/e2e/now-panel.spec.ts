@@ -20,6 +20,8 @@ import {
   hideRecord,
   nowFrame,
   nowRow,
+  openAdvancedTab,
+  openRecordDetails,
   pressRow,
   recordBarButton,
   recordCard,
@@ -208,7 +210,9 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     await expectRecordTaskStatus(page);
     // The title line; the goal and your words under it quote it too (INF-2261).
     await expect(recordCard(page).getByText(STATUS_NOTE, { exact: true })).toBeVisible();
-    await expect(recordCard(page).getByText(statusKey, { exact: true })).toBeVisible();
+    await expect(
+      (await openRecordDetails(page)).getByText(statusKey, { exact: true }),
+    ).toBeVisible();
     const task = (await board(page)).tasks.find((task) => task.key === statusKey);
 
     const pane = recordCard(page);
@@ -229,11 +233,12 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     await expect(taskFact(pane, "now")).toHaveText(reportSummary(MOCK_COMPLETION_TEXT));
     // The goal shows whole and the captain's words fold under it (INF-2261);
     // the fold is a native disclosure, keyboard accessible.
-    const words = pane.locator('[data-record-section="words"] > summary');
-    await expect(pane.locator("[data-record-goal]")).toBeVisible();
+    const asked = await openAdvancedTab(page, "asked");
+    const words = asked.locator('[data-record-section="words"] > summary');
+    await expect(asked.locator("[data-record-goal]")).toBeVisible();
     await pressKey(words, "Enter");
-    await expect(pane.locator("[data-record-goal]")).toContainText(STATUS_NOTE);
-    await expect(pane.locator("[data-record-words]")).toHaveText(
+    await expect(asked.locator("[data-record-goal]")).toContainText(STATUS_NOTE);
+    await expect(asked.locator("[data-record-words]")).toHaveText(
       `${SPAWN_PROMPT_MARKER} ${STATUS_NOTE}`,
     );
     // The report's Activity line, on the Activity tab, opens to the whole report (FI3-901).
@@ -273,7 +278,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const taskId = (await board(page)).tasks.find((task) => task.key === statusKey)?.id as string;
     const record = recordFrame(page);
     // Reopening starts with the fold closed, and a live update preserves it once opened.
-    const fold = recordCard(page).locator('[data-record-section="words"]');
+    const fold = (await openAdvancedTab(page, "asked")).locator('[data-record-section="words"]');
     await expect(fold).not.toHaveAttribute("open", "");
     await pressKey(fold.locator("> summary"), "Enter");
     const input = promptInput(page);
@@ -295,7 +300,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
       .toContain(ASK);
     // The captain's words grew by the ask, live, while the card stayed open
     // with the fold the captain had opened.
-    await expect(recordCard(page).locator("[data-record-ask]")).toHaveText(
+    await expect(page.locator("[data-advanced-panel] [data-record-ask]")).toHaveText(
       new RegExp(escapeRegExp(ASK)),
       {
         timeout: 10_000,
@@ -382,7 +387,9 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
 
       // Unrelated work still opens its record without disturbing the choices.
       await pressRow(page, otherKey);
-      await expect(recordCard(page).getByText(otherKey, { exact: true })).toBeVisible();
+      await expect(
+        (await openRecordDetails(page)).getByText(otherKey, { exact: true }),
+      ).toBeVisible();
       await expect(pager(page, 4)).toBeVisible();
     } finally {
       await own.app.close();

@@ -5,7 +5,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER, placementHoursWait } from "../../src/shared/placement";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, selectDevice } from "./deviceFixtures";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -74,6 +74,7 @@ test("this computer's hours, set on its Devices row, hold new work the app place
   const evidence = process.env.HEYGM_WORK_HOURS_EVIDENCE;
   await resizeWindow(launched.app, page, { width: 1280, height: 860 });
   await openDevices(page);
+  await selectDevice(page, "this-mac");
   const line = page.locator('[data-device-work-hours="this"]');
   await expect(line.locator("[data-device-work-hours-line]")).toHaveText(
     m.settingsDevicesWorkHoursAny(),

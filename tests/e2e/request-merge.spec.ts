@@ -45,7 +45,15 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines, nowRow, putInLine, taskKey, taskLine } from "./rails";
+import {
+  expandDock,
+  noteLines,
+  nowRow,
+  openAdvancedTab,
+  putInLine,
+  taskKey,
+  taskLine,
+} from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
@@ -88,9 +96,9 @@ function seedRepo(userDataDir: string, taskId: string) {
   git("-C", repoDir, "commit", "--allow-empty", "-m", "init");
   git("-C", repoDir, "worktree", "add", "-b", branch, worktreeDir);
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-  writeFileSync(join(worktreeDir, "feature.txt"), "The crewmate's work.\n");
+  writeFileSync(join(worktreeDir, "feature.txt"), "The helper's work.\n");
   git("-C", worktreeDir, "add", "feature.txt");
-  git("-C", worktreeDir, "commit", "-m", "feat: the crewmate's work");
+  git("-C", worktreeDir, "commit", "-m", "feat: the helper's work");
   const headSha = git("-C", worktreeDir, "rev-parse", "HEAD").trim();
   return { repoDir, worktreeDir, branch, headSha };
 }
@@ -129,7 +137,7 @@ function seedReviewCard(
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body,
     status: "ready",
     createdAt: Date.now(),
@@ -155,8 +163,8 @@ test("a merge card that continues the task merges its own pull request and the t
   const github = await startGitHubStub();
   const change = {
     number: 55,
-    title: "feat: the crewmate's work",
-    body: "The crewmate's work, ready to go in.",
+    title: "feat: the helper's work",
+    body: "The helper's work, ready to go in.",
   };
   // GitHub answers the pull request by its number with the task's branch as
   // its head, which the click re-reads before it merges.
@@ -255,8 +263,8 @@ async function seedReviewedOffer(
   const github = await startGitHubStub();
   const change = {
     number: 56,
-    title: "feat: the crewmate's work",
-    body: "The crewmate's work, waiting on a review.",
+    title: "feat: the helper's work",
+    body: "The helper's work, waiting on a review.",
   };
   github.serveNumbered({
     ...change,
@@ -288,7 +296,7 @@ async function seedReviewedOffer(
     worktreeDir: repo.worktreeDir,
     branch: repo.branch,
   });
-  const title = "The crewmate's work is ready";
+  const title = "The helper's work is ready";
   const cardId = `card-${taskId}-ready`;
   const offerId = "offer-review";
   seedDelivery(tasks, taskId, {
@@ -324,7 +332,7 @@ async function seedReviewedOffer(
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: `<p>The checks passed. GitHub still asks for a review.</p>${SETTLE_FACTS_OPEN}</div>`,
     status: "ready",
     createdAt: Date.now(),
@@ -362,6 +370,7 @@ test("a review the host requires names its reviewers, the click waits for it, an
     await expect(card).toBeVisible();
     const button = page.getByRole("button", { name: MERGE_WORDS.onceApproved, exact: true });
     await expect(button).toBeVisible({ timeout: 30_000 });
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalWaitsOnSomeOwners({ who: REVIEWERS, owners: "@octo/web-owners" }),
     );
@@ -463,6 +472,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request on the c
     const button = page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true });
     await expect(button).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("button", { name: MERGE_WORDS.sendForReview })).toHaveCount(0);
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalDraftSignInMaySkip(),
     );
@@ -503,6 +513,7 @@ test("a changes request names its reviewer and tells the captain once about the 
     const { page } = launched;
     const card = shownCard(page, title);
     await expect(card).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalChangesBy({ who: "@bob" }),
       { timeout: 30_000 },
@@ -539,6 +550,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request, and its
     const { page } = launched;
     const card = shownCard(page, title);
     await expect(card).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalSignInMaySkip({ state: m.settleApprovalWaitsOn({ who: "@alice" }) }),
       { timeout: 30_000 },
@@ -798,7 +810,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
   const taskId = "twotask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
-  const own = { number: 55, title: "feat: the crewmate's work", body: "The crewmate's work." };
+  const own = { number: 55, title: "feat: the helper's work", body: "The helper's work." };
   github.serveNumbered({ ...own, branch: repo.branch, headSha: repo.headSha });
   github.serveNumbered({
     number: 151,
@@ -1194,6 +1206,7 @@ test("someone else's pull request reads like the captain's own, and Review first
     await expect(card).toBeVisible();
 
     // The strip reads as for a Careful change of the captain's own.
+    await openAdvancedTab(page, "ai");
     const strip = factsStrip(cardBody(page, CONTRIBUTOR_REVIEW_TITLE));
     await expect(strip.cell("review")).toHaveAttribute("data-review-source", "author");
     await expect(strip.cell("review")).toHaveAttribute("data-level", "ok");

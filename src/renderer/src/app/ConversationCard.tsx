@@ -374,11 +374,13 @@ function TurnView({
 function RoundView({
   round,
   working,
+  writing,
   onOpen,
 }: {
   round: ConversationRound;
   /** The first mate works on this message: its mark spins, and the working words stand in for a reply. */
   working: boolean;
+  writing: string | null;
   onOpen: (cardId: string) => void;
 }) {
   if (round.kind === "message") {
@@ -401,7 +403,7 @@ function RoundView({
             working={working}
           />
         ) : working ? (
-          <Mate words={null} working />
+          <Mate words={writing} working />
         ) : null}
       </>
     );
@@ -461,6 +463,7 @@ function Everything({
   shown,
   newestMessage,
   busy,
+  writing,
   onOpen,
   drawn,
   gap,
@@ -470,6 +473,8 @@ function Everything({
   shown: readonly Shown[];
   newestMessage: string | undefined;
   busy: boolean;
+  /** The answer to the newest message so far, while the first mate writes it. */
+  writing: string | null;
   onOpen: (cardId: string) => void;
   drawn: DrawnRounds;
   /** The list's gap between rounds, which a space standing for rounds takes beside it too. */
@@ -517,6 +522,7 @@ function Everything({
               <RoundView
                 round={round.round}
                 working={busy && round.id === newestMessage}
+                writing={round.id === newestMessage ? writing : null}
                 onOpen={onOpen}
               />
             ) : (
@@ -614,6 +620,7 @@ export function ConversationCard({
   onDrawn,
   shown = true,
   corner = true,
+  bare = false,
 }: {
   entry: ConversationEntry;
   width: number | string;
@@ -626,6 +633,8 @@ export function ConversationCard({
    * to hide it to.
    */
   corner?: boolean;
+  /** Only its rounds, with no card round them: the studio's side place draws its own head (./side). */
+  bare?: boolean;
 }) {
   // Coming back from a card opened from it, the visit so far stands: the
   // rounds read, and the place by `useCardReadingPlace`.
@@ -635,6 +644,7 @@ export function ConversationCard({
   const seq = useShellStore((s) => s.lastTurnSeq);
   const replySeq = useShellStore((s) => s.lastTurnReplySeq);
   const busy = useShellStore((s) => s.firstmateBusy);
+  const writing = useShellStore((s) => s.firstmateWriting);
   const cards = useShellStore((s) => s.cards);
   const [view, setView] = useState<ConversationView>(entry.view ?? "everything");
   // A visit read under another focus holds other rounds: read afresh.
@@ -905,6 +915,50 @@ export function ConversationCard({
     .filter((card) => card.ended === undefined && onStage(card) && !focusHoldsBack(card))
     .sort((a, b) => b.createdAt - a.createdAt);
 
+  const content = (
+    <div className="conversation" data-conversation={view}>
+      {loaded?.fallback && <p className="conversation-notice">{m.shellConversationPartial()}</p>}
+      {reading && view === "everything" && (
+        <p className="conversation-notice">{m.shellConversationReadingEarlier()}</p>
+      )}
+      {view === "everything" ? (
+        loaded && oldestFirst.length === 0 ? (
+          <p className="conversation-empty">{m.shellConversationEmpty()}</p>
+        ) : (
+          <Everything
+            shown={oldestFirst}
+            newestMessage={newestMessage && drawnUnder(oldestFirst, newestMessage)}
+            busy={busy}
+            writing={
+              bare && writing !== null && writing.askId === turn?.askId ? writing.text : null
+            }
+            onOpen={openCard}
+            drawn={windowed}
+            gap={gap}
+            listRef={list}
+          />
+        )
+      ) : (
+        <Cards rounds={rounds} waiting={waiting} onOpen={openCard} />
+      )}
+      {reading && view === "cards" && (
+        <p className="conversation-notice">{m.shellConversationReadingEarlier()}</p>
+      )}
+    </div>
+  );
+  if (bare)
+    return (
+      <div
+        ref={bodyRef}
+        className="fm-side-messages"
+        role="log"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroller the arrow keys read
+        tabIndex={0}
+        aria-label={conversationHeading()}
+      >
+        {content}
+      </div>
+    );
   return (
     <ResponseCard
       kindChip={false}
@@ -932,32 +986,7 @@ export function ConversationCard({
       bodyRef={bodyRef}
       corner={corner}
     >
-      <div className="conversation" data-conversation={view}>
-        {loaded?.fallback && <p className="conversation-notice">{m.shellConversationPartial()}</p>}
-        {reading && view === "everything" && (
-          <p className="conversation-notice">{m.shellConversationReadingEarlier()}</p>
-        )}
-        {view === "everything" ? (
-          loaded && oldestFirst.length === 0 ? (
-            <p className="conversation-empty">{m.shellConversationEmpty()}</p>
-          ) : (
-            <Everything
-              shown={oldestFirst}
-              newestMessage={newestMessage && drawnUnder(oldestFirst, newestMessage)}
-              busy={busy}
-              onOpen={openCard}
-              drawn={windowed}
-              gap={gap}
-              listRef={list}
-            />
-          )
-        ) : (
-          <Cards rounds={rounds} waiting={waiting} onOpen={openCard} />
-        )}
-        {reading && view === "cards" && (
-          <p className="conversation-notice">{m.shellConversationReadingEarlier()}</p>
-        )}
-      </div>
+      {content}
     </ResponseCard>
   );
 }

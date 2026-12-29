@@ -321,10 +321,10 @@ describe("a panel's background work reaches its integrations", () => {
               throw new Error("a panel's call never goes as a task's");
             },
             readAsSeat: async () => {
-              throw new Error("a panel's call never goes as the first mate's");
+              throw new Error("a panel's call never goes as the GM's");
             },
             writeAsSeat: async () => {
-              throw new Error("a panel's call never goes as the first mate's");
+              throw new Error("a panel's call never goes as the GM's");
             },
             readAsPanel: async (panel, input) => {
               sent.push({ panel, path: input.path });

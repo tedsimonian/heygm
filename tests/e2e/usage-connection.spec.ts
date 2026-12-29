@@ -23,6 +23,7 @@ import { promptInput } from "./prompt";
 import { reportLine, taskKey } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { openUsageNumbers, usageTab } from "./usage";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
@@ -85,9 +86,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
 
     await test.step("Add connection, filled and saved by keys", async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-      await focusOn(intelligence);
-      await pressKey(intelligence, "Enter");
+      await openSettingsPlace(page, "subscriptions", { item: "usage-connection", keys: true });
       await expect(row).toContainText(m.settingsUsageConnectionNone());
       await pressKey(row.getByRole("button", { name: m.settingsUsageConnectionAdd() }), "Enter");
       const form = row.locator("[data-usage-connection-form]");
@@ -138,7 +137,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
       await waitForFirstmateIdle(page);
     });
 
-    await test.step("Settings → Usage names where it goes", async () => {
+    await test.step("Settings → AI and spending names where it goes", async () => {
       await openUsageNumbers(app, page);
       await expect(usageTab(page).section.locator("[data-usage-reporting-connection]")).toHaveText(
         m.settingsUsageReportsConnectionTo({ host }),
@@ -287,9 +286,7 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
   });
   const openRow = async (opened: NonNullable<typeof launched>) => {
     await pressWindowKey(opened.app, ",", ["meta"]);
-    const intelligence = opened.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-    await focusOn(intelligence);
-    await pressKey(intelligence, "Enter");
+    await openSettingsPlace(opened.page, "subscriptions", { item: "usage-connection", keys: true });
     return settingRow(opened.page, "usage-connection");
   };
   const turn = async (opened: NonNullable<typeof launched>, words: string) => {

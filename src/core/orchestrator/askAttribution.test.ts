@@ -247,7 +247,7 @@ describe("a filing's one source", () => {
                 cases += 1;
                 const taskId = `case-${cases}`;
                 const message = capture.open({
-                  text: "where are we on supporting antigravity as first mate seat?",
+                  text: "where are we on supporting antigravity as GM seat?",
                 });
                 capture.select(messageRead ? message.id : undefined);
                 read = sources;

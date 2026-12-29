@@ -19,7 +19,7 @@ export const AUTONOMY_PROMPT_MARKER = "ship and wait to be merged";
  */
 export const AUTONOMY_ASKS_FIRST_MARKER = "ship, a direction asks first";
 export const MOCK_ASKS_FIRST_REASON =
-  "A standing direction says the captain merges every change to the meter.";
+  "A standing direction says the user merges every change to the meter.";
 export const MOCK_AUTONOMY_CARD_TITLE = (title: string) => `Ready to merge - ${title}`;
 /** The reading question's opening for d-meter, so the stand-in follows the served wording. */
 const METER_READING_INSTRUCTIONS = readingQuestion({ id: "d-meter" }).instructions;
@@ -72,7 +72,7 @@ function meterScenario(directed: boolean): Scenario {
         };
       }
       if (latestUserTail.includes(MOCK_AUTONOMY_REPORT)) return { text: "done" };
-      const title = latestUserTail.match(/commission a crewmate: ([^"\\]+)/)?.[1]?.trim();
+      const title = latestUserTail.match(/commission a helper: ([^"\\]+)/)?.[1]?.trim();
       return {
         calls: [
           {

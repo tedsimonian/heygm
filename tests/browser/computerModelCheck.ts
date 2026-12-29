@@ -9,6 +9,7 @@ import { page, userEvent } from "vitest/browser";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -86,7 +87,7 @@ export async function openComputer(device: DeviceSignIns) {
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   await userEvent.click(await shown(`[data-computer-tab="${device.deviceId}"]`));
   return bridge;
 }

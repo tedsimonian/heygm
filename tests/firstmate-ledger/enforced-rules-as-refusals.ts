@@ -4,9 +4,9 @@ export default [
   // INF-490: an enforced rule is said once, as its refusal; a rule a wake or
   // a tool already says leaves the core.
   {
-    rule: "a merge decision on a crewmate's task is its merge card",
-    home: { refusal: "a merge card its crewmate owes" },
-    says: "a crewmate's merge card is the one merge decision for each of its pull requests",
+    rule: "a merge decision on a helper's task is its merge card",
+    home: { refusal: "a merge card its helper owes" },
+    says: "a helper's merge card is the one merge decision for each of its pull requests",
   },
   {
     rule: "released needs independently verified delivery",
@@ -14,13 +14,13 @@ export default [
     says: "released (you independently verified its delivery through an external release; evidence names it)",
   },
   {
-    rule: "the captain's Start applies his directions, then starts",
-    home: { wake: "captain start" },
+    rule: "the user's Start applies his directions, then starts",
+    home: { wake: "user start" },
     says: "Apply every standing direction that bears on it with update_task (delivery, care, model, runs_on; merging when the merge decision use is off, or while it is on only from a heard direction naming this task's kind, with direction_item), passing direction with each direction's id, then update_task start_now.",
   },
   {
-    rule: "a task the captain queued gets its directions and no start",
-    home: { wake: "captain queue" },
+    rule: "a task the user queued gets its directions and no start",
+    home: { wake: "user queue" },
     says: "Do not start it: the host starts it when its wait ends.",
   },
   {

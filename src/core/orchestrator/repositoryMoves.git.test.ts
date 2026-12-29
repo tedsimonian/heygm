@@ -91,7 +91,7 @@ describe("a started task moves to another repository of its project", () => {
 
     expect(outcome).toEqual({
       ok: true,
-      text: `Moved ${first.key} to the harbor-relay repository: its crewmate stopped, its empty working copy was removed, and it starts again there with its key, brief and the captain's consents.`,
+      text: `Moved ${first.key} to the harbor-relay repository: its helper stopped, its empty working copy was removed, and it starts again there with its key, brief and the user's consents.`,
     });
     await realWorkspace?.deletionsSettled();
     expect(existsSync(first.worktreeDir)).toBe(false);
@@ -144,7 +144,7 @@ describe("a started task moves to another repository of its project", () => {
     expect(crewmate.dispose).toHaveBeenCalled();
     expect(outcome).toEqual({
       ok: false,
-      text: `${first.key}'s crewmate stopped, but ${first.key} has edits of its own, so it keeps its repository: only a task with none moves. A takeover in the harbor-relay repository carries its work.`,
+      text: `${first.key}'s helper stopped, but ${first.key} has edits of its own, so it keeps its repository: only a task with none moves. A takeover in the harbor-relay repository carries its work.`,
     });
     expect(existsSync(late)).toBe(true);
     expect(tasks.get(taskId)).toMatchObject({ repoId: appRepo.id, worktreeDir: first.worktreeDir });

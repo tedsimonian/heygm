@@ -47,6 +47,8 @@
   "wordProviderText": "الشركة التي يأتي منها الذكاء الاصطناعي، مثل Anthropic أو OpenAI أو Google.",
   "wordPullRequestForms": "طلب سحب|طلب السحب|طلبات السحب|طلبات سحب",
   "wordPullRequestText": "تغيير جاهز ينتظر أن يُضاف إلى لعبتك. يمكنك أن تراه أولًا.",
+  "wordRandomForms": "رجل المهام العشوائية",
+  "wordRandomText": "المساعد للمهام المتفرقة التي لا تناسب أي نوع آخر من العمل.",
   "wordReasoningForms": "الاستدلال|استدلال",
   "wordReasoningText": "مدة تفكير الذكاء الاصطناعي قبل أن يجيب. التفكير الأطول يفيد في العمل الصعب ويكلف أكثر.",
   "wordReleaseForms": "رجل الإصدار",

@@ -42,7 +42,7 @@ export const threadSignOff: Scenario = () => {
       };
     }
     if (!body.includes(SIGN_OFF_PROMPT_MARKER)) return undefined;
-    if (hasToolResults) return { text: "Waiting on the captain." };
+    if (hasToolResults) return { text: "Waiting on the user." };
     const cardId = body.match(/Card shown: [^(]*\((card-[\w-]+)\)/)?.[1] ?? "missing";
     if (latestUserTail.includes(SIGN_OFF_CAPTAIN_LINE)) {
       const named = answering(latestUserTail);

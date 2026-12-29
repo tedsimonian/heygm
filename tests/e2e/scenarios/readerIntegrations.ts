@@ -34,13 +34,13 @@ export const readerIntegrations: Scenario =
   ({ body, isFirstmate, wantsStream }) => {
     if (isFirstmate || !wantsStream || !body.includes(READER_INTEGRATIONS_MARKER)) return undefined;
     const { user, results, tail } = sinceLastUser(body);
-    if (calledTool(tail, "report")) return { text: "The calls wait on the captain." };
+    if (calledTool(tail, "report")) return { text: "The calls wait on the user." };
     if (user.includes(WRITE_ANSWERED_LEAD))
       return {
         calls: [
           {
             name: "report",
-            args: { text: `${READER_ANSWERED}${user}`, summary: "The captain answered." },
+            args: { text: `${READER_ANSWERED}${user}`, summary: "The user answered." },
           },
         ],
       };
@@ -85,7 +85,7 @@ export const readerIntegrations: Scenario =
           name: "report",
           args: {
             text: `${READER_LISTED}${results.join("\n---\n")}`,
-            summary: "Three calls wait on the captain's card.",
+            summary: "Three calls wait on the user's card.",
           },
         },
       ],

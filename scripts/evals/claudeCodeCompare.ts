@@ -194,7 +194,7 @@ async function servedFirstmate(test: ApprovalCase, words: string, dir: string, m
   const project = host.repos.get(host.ids.PROJECT ?? "");
   if (!project) {
     await host.close();
-    throw new Error("The first mate seat registered no case project");
+    throw new Error("The GM seat registered no case project");
   }
   // The host's own setup message is not the captain's; closing its turn and taking it back keeps it
   // out of the turn's open messages, which then list the captain's alone.
@@ -212,7 +212,7 @@ async function servedFirstmate(test: ApprovalCase, words: string, dir: string, m
     [turn] = await Promise.all([received, accepted]);
   } catch (error) {
     await host.close();
-    throw new Error("The case served the first mate no turn", { cause: error });
+    throw new Error("The case served the GM no turn", { cause: error });
   }
   return { host, project, turn: atServedTime(turn), folder: dir };
 }

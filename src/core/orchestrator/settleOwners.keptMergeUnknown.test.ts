@@ -347,7 +347,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
           captainGuidance: {
             mark: 1,
             impact: "changed-work",
-            evidence: "The captain asks for more work.",
+            evidence: "The user asks for more work.",
           },
         });
       } else {
@@ -428,7 +428,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
           captainGuidance: {
             mark: 1,
             impact: "changed-work",
-            evidence: "The captain asks for more work.",
+            evidence: "The user asks for more work.",
           },
         });
       }
@@ -554,7 +554,7 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     await tick();
     vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(true);
     const text = await h.supervisor.settling.settle.settleTask(h.taskId, "merge-pr");
-    expect(text).toContain("only under the captain's merge approval");
+    expect(text).toContain("only under the user's merge approval");
     expect(h.forge.sends).toBe(1);
     expect(h.authorization()).toMatchObject({
       status: "standing",

@@ -1,5 +1,6 @@
 import type React from "react";
 import { forwardRef, useState } from "react";
+import { KeyCap } from "./KeyCap";
 
 /**
  * The row menu's panel and items (design skill RowMenu), shared by the
@@ -232,16 +233,8 @@ function MenuItem({
           {opens && <MenuCaret />}
         </span>
       ) : item.keys ? (
-        <span
-          data-menu-keys=""
-          aria-hidden="true"
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
-            color: "var(--fg-3)",
-          }}
-        >
-          {item.keys}
+        <span data-menu-keys="" aria-hidden="true">
+          <KeyCap>{item.keys}</KeyCap>
         </span>
       ) : (
         item.trailing

@@ -70,5 +70,5 @@ export const mergeCardFiles: Scenario =
       { name: "report", args: { text: "The meter guide's merge card is up with its files." } },
     ];
     const next = steps[results.length];
-    return next ? { calls: [next] } : { text: "Waiting for the captain." };
+    return next ? { calls: [next] } : { text: "Waiting for the user." };
   };

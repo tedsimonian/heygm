@@ -72,7 +72,7 @@ describe("the stay-awake hold", () => {
     const hold = new AwakeHold(port);
     port.powerNow = "battery";
     hold.setWorking(true);
-    const direction = "Keep my laptop awake while the crew works, even on battery.";
+    const direction = "Keep my laptop awake while the helpers work, even on battery.";
     hold.setRule({ plugged: "keep", battery: "keep", direction });
     expect(port.holds).toBe(1);
     expect(hold.line()).toEqual({ keeps: true, power: "battery", can: true, direction });

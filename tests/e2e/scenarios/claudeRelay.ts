@@ -17,10 +17,9 @@ export const MOCK_CLAUDE_PLAN_ACTIONS = ["Approve and build", "Not now"] as cons
 export const MOCK_CLAUDE_PLAN_REPORT = "The plan to raise the rivet threshold is on its card.";
 export const CLAUDE_RELAY_APPROVAL =
   "for decision 5, raise the threshold from 8 to 32. now approve to build";
-export const MOCK_CLAUDE_RELAY_ANSWER =
-  "The first mate starts the builder next, with the threshold at 32.";
+export const MOCK_CLAUDE_RELAY_ANSWER = "The GM starts the builder next, with the threshold at 32.";
 export const MOCK_CLAUDE_RELAY_ASK = "start the builder on the approved plan, threshold 32";
-export const MOCK_CLAUDE_RELAY_REPORT = `The captain approved the plan by reply: "${CLAUDE_RELAY_APPROVAL}". The final plan keeps every decision, with the threshold at 32.`;
+export const MOCK_CLAUDE_RELAY_REPORT = `The user approved the plan by reply: "${CLAUDE_RELAY_APPROVAL}". The final plan keeps every decision, with the threshold at 32.`;
 
 export const claudeRelay: Scenario =
   () =>

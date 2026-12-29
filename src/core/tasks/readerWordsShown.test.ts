@@ -24,7 +24,7 @@ const WHY =
   "Issue 12's reporter shows the button staying grey after every sync.\nTheir log names a timeout in the export request.";
 const PROGRESS = "Read issue 12 and its three comments; the reporter attached a log.";
 const REPORT = "The reporter says the export button stays grey after every sync.";
-const ASK = "Ask the captain whether to reply on issue 12.";
+const ASK = "Ask the user whether to reply on issue 12.";
 
 /**
  * INF-6453: an unsafe data reader's report, progress note and follow-up
@@ -81,7 +81,7 @@ it("serves a reader's saved words to the person's screens without marks, and kee
     expect(shown.goal).toBe(GOAL);
     expect(shown.filing?.why).toBe(WHY);
     expect(shown.brief).toContain(`Goal: ${GOAL}`);
-    expect(shown.brief).toContain(`in that crewmate's words:\n${WHY}\n`);
+    expect(shown.brief).toContain(`in that helper's words:\n${WHY}\n`);
     // The filing line's summary is cut to its first line after the marks go, so it names why.
     const filed = `filed while working on "${READER}" (${reader.key}): ${WHY.split("\n")[0]}`;
     expect(shown.timeline?.map((reading) => reading.entry.summary)).toContain(filed);

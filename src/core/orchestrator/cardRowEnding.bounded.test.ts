@@ -52,7 +52,7 @@ const IDS = [
   SETTLED_BY_REPLY_ACTION_ID,
 ] as const;
 const ENDINGS = [
-  "captain picks",
+  "user picks",
   "app picks",
   "agent picks",
   "author signs off",
@@ -62,7 +62,7 @@ const ENDINGS = [
   "duplicate flag",
 ] as const;
 type Ending = (typeof ENDINGS)[number];
-const OWNERS = ["first mate card", "crewmate card"] as const;
+const OWNERS = ["GM card", "helper card"] as const;
 type Owner = (typeof OWNERS)[number];
 
 /** A first mate's card belongs to no task, so no task's close retires it. */
@@ -70,16 +70,16 @@ function* cases() {
   for (const owner of OWNERS)
     for (const id of IDS)
       for (const ending of ENDINGS)
-        if (owner === "crewmate card" || ending !== "task retires it naming the id")
+        if (owner === "helper card" || ending !== "task retires it naming the id")
           yield { owner, id, ending };
 }
 const CASES = [...cases()];
 
 /** The row's ending the rule gives `ending` by the card's author, `choice` the declared id. */
 function expectedEnding(ending: Ending, owner: Owner, choice: string): CardRowEnding {
-  const author: CardRowActor = owner === "first mate card" ? "firstmate" : "crewmate";
+  const author: CardRowActor = owner === "GM card" ? "firstmate" : "crewmate";
   switch (ending) {
-    case "captain picks":
+    case "user picks":
       return { how: "chose", by: "captain", choice };
     case "app picks":
       return { how: "chose", by: "host", choice };
@@ -123,7 +123,7 @@ fakeClockEachTest();
 
 describe("a card row's readers tell the captain's choice from every other ending", () => {
   it("reads every ending as the rule says, over every id, owner and ending", () => {
-    const crewCases = CASES.flatMap((c, n) => (c.owner === "crewmate card" ? [{ ...c, n }] : []));
+    const crewCases = CASES.flatMap((c, n) => (c.owner === "helper card" ? [{ ...c, n }] : []));
     const caseCard = (n: number, id: string): Card => ({
       ...crewCard(`card-t${n}-case`, `t${n}`, `Which export, case ${n}?`, "<p>CSV or JSON.</p>"),
       actions: [
@@ -163,7 +163,7 @@ describe("a card row's readers tell the captain's choice from every other ending
       const label = `Choice ${n}`;
       const taskId = `t${n}`;
       let cardId: string;
-      if (c.owner === "crewmate card") {
+      if (c.owner === "helper card") {
         const earlier = cards.shown(`card-t${n}-earlier`) as Card;
         cards.resolve(earlier, "csv", "csv");
         vi.advanceTimersByTime(1000);
@@ -183,12 +183,12 @@ describe("a card row's readers tell the captain's choice from every other ending
         card?.actions.map((action) => action.id),
         where,
       ).toContain(c.id);
-      const author = c.owner === "first mate card" ? "firstmate" : "crewmate";
+      const author = c.owner === "GM card" ? "firstmate" : "crewmate";
       const actor =
-        c.owner === "first mate card"
+        c.owner === "GM card"
           ? ({ kind: "firstmate" } as const)
           : ({ kind: "crewmate", taskId } as const);
-      if (c.ending === "captain picks") cards.resolve(card, c.id, c.id);
+      if (c.ending === "user picks") cards.resolve(card, c.id, c.id);
       else if (c.ending === "app picks") cards.resolve(card, c.id, c.id, undefined, "host");
       else if (c.ending === "agent picks") cards.resolve(card, c.id, c.id, undefined, author);
       else if (c.ending === "author signs off")
@@ -208,7 +208,7 @@ describe("a card row's readers tell the captain's choice from every other ending
       else cards.flagDuplicate({ cardId, duplicateOf: original, note: "same ask" });
       expect(cards.shown(cardId), where).toBeUndefined();
 
-      const byCaptain = c.ending === "captain picks";
+      const byCaptain = c.ending === "user picks";
       if (byCaptain) captainPicks += 1;
       const ending = expectedEnding(c.ending, c.owner, c.id);
       expect(store.ending(cardId), where).toEqual(ending);
@@ -225,7 +225,7 @@ describe("a card row's readers tell the captain's choice from every other ending
       expect(answeredWithOf(store.ending(cardId), card.actions), where).toEqual(
         byCaptain || c.ending === "app picks" ? { said: label } : {},
       );
-      if (c.owner === "crewmate card") {
+      if (c.owner === "helper card") {
         const resolution = cards.newestResolutionForTask(taskId, cardId);
         expect(resolution?.card.id, where).toBe(byCaptain ? cardId : undefined);
         expect(cards.newestResolutionForTask(taskId, cardId, true)?.card.id, where).toBe(

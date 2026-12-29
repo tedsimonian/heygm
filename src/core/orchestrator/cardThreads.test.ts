@@ -60,7 +60,7 @@ describe("CardService", () => {
     tasks.close("t1", { status: "done", reason: "merged", actor: "host" });
     const version = cards.addMessage(note, "captain", "and the version?");
     expect(cards.snapshot().find((card) => card.id === note)?.awaiting).toBe("answer");
-    expect(cards.recordFirstmateThreadAnswer(note, "I asked a crewmate to check.")).toBe(true);
+    expect(cards.recordFirstmateThreadAnswer(note, "I asked a helper to check.")).toBe(true);
     expect(cards.thread(note).messages.map((message) => message.who)).toEqual([
       "captain",
       "captain",
@@ -108,7 +108,7 @@ describe("CardService", () => {
       reply: "Yes, the same name is bright in a label and muted as a prefix.",
     };
     expect(() => cards.emitCrewmateCard("t1", answer, "m")).toThrow(
-      `Card refused: reply answers the captain's reply under card "The chip colors distinguish prefixes" (${first}), and id "models-chip-color" names a new card, so that answer would be lost.`,
+      `Card refused: reply answers the user's reply under card "The chip colors distinguish prefixes" (${first}), and id "models-chip-color" names a new card, so that answer would be lost.`,
     );
     expect(cards.threadsAwaitingAuthor("t1")).toEqual([
       { id: first, title: "The chip colors distinguish prefixes" },
@@ -119,7 +119,7 @@ describe("CardService", () => {
     // the captain cannot see the line yet, and closing it leaves that card named.
     const second = cards.emitCrewmateCard("t1", { ...answer, reply: undefined }, "m");
     expect(cards.replyFromCrewmate("t1", { cardId: second, text: "Muted means a prefix." })).toBe(
-      `Replied in the thread on "The chip uses separate colors" (${second}). The captain's reply under card "The chip colors distinguish prefixes" (${first}) still waits on your answer: answer it there with reply, or in that card's emit_card revision, naming their message in answers_message. The captain cannot see your line until the card shows on their stack.`,
+      `Replied in the thread on "The chip uses separate colors" (${second}). The user's reply under card "The chip colors distinguish prefixes" (${first}) still waits on your answer: answer it there with reply, or in that card's emit_card revision, naming their message in answers_message. The user cannot see your line until the card shows on their stack.`,
     );
     cards.close(second, { kind: "crewmate", taskId: "t1" }, "relayed");
     expect(cards.threadsAwaitingAuthor("t1").map((card) => card.id)).toEqual([first]);
@@ -179,7 +179,7 @@ describe("CardService", () => {
     tasks.readProjection(() => {
       expect(cards.threadFacts(["t1", "t2", "empty"])).toEqual(
         new Map([
-          ["t1", "thread: 2 messages, last from captain"],
+          ["t1", "thread: 2 messages, last from user"],
           ["t2", "thread: 1 message, last from host"],
         ]),
       );
@@ -191,7 +191,7 @@ describe("CardService", () => {
         text: "A saved answer arrived.",
         at: 1000,
       });
-      expect(cards.threadFact("t1")).toBe("thread: 3 messages, last from crewmate");
+      expect(cards.threadFact("t1")).toBe("thread: 3 messages, last from helper");
       cards.close(first, { kind: "crewmate", taskId: "t1" }, "answered elsewhere");
       expect(cards.threadFact("t1")).toBe("thread: 2 messages, last from host");
     });
@@ -210,7 +210,7 @@ describe("CardService", () => {
 
     // t1 has not closed out, so its card is still off the captain's stack.
     expect(cards.replyFromCrewmate("t2", { cardId: id, text: "Right is cheaper." })).toBe(
-      `Wrote on the thread of card "${decision.title}" (${id}) as the crewmate on ${other}. Your line is message 1, a comment; it ends no question. The captain cannot see your line until the card shows on their stack. The card itself is unchanged (title, body, choices).`,
+      `Wrote on the thread of card "${decision.title}" (${id}) as the helper on ${other}. Your line is message 1, a comment; it ends no question. The user cannot see your line until the card shows on their stack. The card itself is unchanged (title, body, choices).`,
     );
     expect(cards.replyFromCrewmate("t1", { cardId: id, text: "Left is safer." })).toMatch(
       /^Replied in the thread/,
@@ -221,12 +221,12 @@ describe("CardService", () => {
       [
         "crewmate",
         "Right is cheaper.",
-        { actor: "crewmate", taskId: "t2", label: `the crewmate on ${other}` },
+        { actor: "crewmate", taskId: "t2", label: `the helper on ${other}` },
       ],
       ["crewmate", "Left is safer.", undefined],
     ]);
     expect(cards.get(id)?.taskId).toBe("t1");
-    expect(cards.threadFact("t1")).toBe("thread: 2 messages, last from crewmate");
+    expect(cards.threadFact("t1")).toBe("thread: 2 messages, last from helper");
   });
 
   // INF-1273: an answer the first mate asks its task's crewmate for lands in
@@ -246,7 +246,7 @@ describe("CardService", () => {
       taskId: "build",
     });
     cards.addMessage(id, "captain", "Does it start on a machine without FUSE?");
-    cards.addMessage(id, "firstmate", "I asked crewmate 3 to answer here.");
+    cards.addMessage(id, "firstmate", "I asked helper 3 to answer here.");
     const pushed = threads.length;
     const before = cards.get(id);
     const taskBefore = tasks.get("build");
@@ -254,7 +254,7 @@ describe("CardService", () => {
     // INF-2214: another task's crewmate may write here too, as itself, and
     // ends no question it does not name.
     expect(cards.replyFromCrewmate("other", { cardId: id, text: "I have not tried it." })).toMatch(
-      /^Wrote on the thread of card .* as the crewmate on .*a comment; it ends no question\./,
+      /^Wrote on the thread of card .* as the helper on .*a comment; it ends no question\./,
     );
     expect(
       cards.replyFromCrewmate("build", {

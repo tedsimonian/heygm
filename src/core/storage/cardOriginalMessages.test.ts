@@ -40,7 +40,7 @@ describe("source-owner thread reads", () => {
     initOverflowDir(scratchDir("card-original-context-"));
     const caption = "For the next 3 reviews, keep the proposed scope unchanged.";
     const decorated = withPastedFiles(caption, [
-      { name: "example.txt", text: "This attached example is not the captain's instruction." },
+      { name: "example.txt", text: "This attached example is not the user's instruction." },
     ]);
     const legacy = cards.appendMessage({ cardId: "source-card", who: "captain", text: decorated });
     const known = cards.appendMessage({

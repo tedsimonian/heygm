@@ -61,7 +61,7 @@ export function answeredQuestionRefusal(
       const typed = anythingElseOf(past.answers);
       // i18n-exempt: a refusal served to the card's author, never shown to a person
       return [
-        `Card refused: the captain ${ANSWERED_QUESTION_WORDS} on card "${past.id}" ("${words(past.title)}") in a reply its author marked as settling it, closed at ${new Date(past.ending.at).toISOString()}.`,
+        `Card refused: the user ${ANSWERED_QUESTION_WORDS} on card "${past.id}" ("${words(past.title)}") in a reply its author marked as settling it, closed at ${new Date(past.ending.at).toISOString()}.`,
         questionLine,
         ...(typed !== undefined ? [`Their words: ${JSON.stringify(words(typed))}`] : []),
         `That reply settles the question: act on it and raise no card for it. If the facts it was settled on changed, emit again with asks_again {card: "${past.id}", why}, and open the card with their earlier reply and what changed. A different question that only shares this name takes a name of its own. Nothing was shown.`,
@@ -71,7 +71,7 @@ export function answeredQuestionRefusal(
       const typed = anythingElseOf(past.answers);
       // i18n-exempt: a refusal served to the card's author, never shown to a person
       return [
-        `Card refused: the captain declined every choice on card "${past.id}" ("${words(past.title)}"), closed at ${new Date(past.ending.at).toISOString()}.`,
+        `Card refused: the user declined every choice on card "${past.id}" ("${words(past.title)}"), closed at ${new Date(past.ending.at).toISOString()}.`,
         questionLine,
         ...(typed !== undefined ? [`Their words: ${JSON.stringify(typed)}`] : []),
         `That decline settles the question: act on it and raise no card for it. If the facts it was declined on changed, emit again with asks_again {card: "${past.id}", why}, and open the card with their earlier decline and what changed. A different question that only shares this name takes a name of its own. Nothing was shown.`,
@@ -82,7 +82,7 @@ export function answeredQuestionRefusal(
     const answers = cardAnswerLines(answersWithAuthorWordsMarked(past.answers, words));
     // i18n-exempt: a refusal served to the card's author, never shown to a person
     return [
-      `Card refused: the captain ${ANSWERED_QUESTION_WORDS} on card "${past.id}" ("${words(past.title)}"), closed at ${new Date(past.ending.at).toISOString()} by choosing "${choice}".`,
+      `Card refused: the user ${ANSWERED_QUESTION_WORDS} on card "${past.id}" ("${words(past.title)}"), closed at ${new Date(past.ending.at).toISOString()} by choosing "${choice}".`,
       questionLine,
       `Their answers:\n${answers.join("\n")}`,
       `That answer settles the question: act on it and raise no card for it. If the facts it was answered on changed, emit again with asks_again {card: "${past.id}", why}, and open the card with their earlier answer and what changed. A different question that only shares this name takes a name of its own. Nothing was shown.`,

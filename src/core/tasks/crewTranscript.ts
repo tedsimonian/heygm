@@ -944,7 +944,12 @@ function steerHead(steer: TaskEvent): string {
 
 /** The host's lead of a captain's message, before their words; undefined for any other prompt. */
 function captainLead(prompt: string): string | undefined {
-  const head = prompt.indexOf(CAPTAIN_WORDS_HEAD);
+  // Sessions saved before the words changed head them "The captain's words".
+  // i18n-exempt: read back from a session, never shown to a person
+  const head = Math.max(
+    prompt.indexOf(CAPTAIN_WORDS_HEAD),
+    prompt.indexOf(CAPTAIN_WORDS_HEAD.replace("The user's", "The captain's")),
+  );
   return head < 0 ? undefined : prompt.slice(0, head).trimEnd();
 }
 

@@ -107,7 +107,7 @@ const DOORS = [
   "plan card",
   "merge card",
   "step filed now",
-  "first mate card",
+  "GM card",
 ] as const;
 const WAITS = ["nothing", "an answer", "a step", "work"] as const;
 const ANSWERS = ["none", "merge", "tag", "event"] as const;
@@ -218,7 +218,7 @@ async function declare(h: Harness, door: Door, wait: Wait, answer: Answer, n: nu
     ...stepAnswer(h, answer),
   };
   try {
-    if (door === "first mate card") {
+    if (door === "GM card") {
       seedTask(h.tasks, { id: `source-${n}`, title: `Fix the meter ${n}`, status: "completed" });
       h.supervisor.addFirstmateCard({
         title: "Tell the reporter",
@@ -624,7 +624,7 @@ describe("a merge card's steps from a computer running an older build", () => {
     const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
     const emit = () =>
       emitCard.run({
-        required_actions: [{ ...TELL, whyOnlyYou: "The chat is the captain's own account." }],
+        required_actions: [{ ...TELL, whyOnlyYou: "The chat is the user's own account." }],
         title: "Ready to merge",
         body: completionBody("<p>The reading no longer goes negative.</p>"),
         actions: [{ id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE }],

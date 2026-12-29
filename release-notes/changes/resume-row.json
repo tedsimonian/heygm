@@ -1,0 +1,22 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "resume-row",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Resume your game, and see which step it is on",
+      "body": "The button under your studio board now says Resume and your game's name, with the step you are on as a small badge. Play is green and stands beside it. New Game stands apart on the right, so you do not press it by mistake.",
+      "picture": {
+        "dark": "resume-row-dark.webp",
+        "light": "resume-row-light.webp",
+        "alt": "The row under the studio board: Resume Moth Post with the badge Idea, a green Play button, Talk to your GM, and New Game apart on the right"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

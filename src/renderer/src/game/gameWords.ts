@@ -149,6 +149,17 @@ export const SIZE_WORDS: Words<One<"size">> = {
   medium: m.gameSizeMedium,
   large: m.gameSizeLarge,
 };
+export const DEVICE_WORDS: Words<One<"weakest">> = {
+  old: m.gameWeakestOld,
+  usual: m.gameWeakestUsual,
+  strong: m.gameWeakestStrong,
+};
+export const CROWD_WORDS: Words<One<"busiest">> = {
+  few: m.gameBusiestFew,
+  dozens: m.gameBusiestDozens,
+  hundreds: m.gameBusiestHundreds,
+  thousands: m.gameBusiestThousands,
+};
 export const LOOK_WORDS: Words<One<"look">> = {
   "2d": m.gameLook2d,
   "3d": m.gameLook3d,
@@ -174,6 +185,7 @@ export const ARTIST_WORDS: Words<One<"artist">> = {
   helpers: m.gameArtistHelpers,
   me: m.gameArtistMe,
   free: m.gameArtistFree,
+  have: m.gameArtistHave,
 };
 export const PLAYED_WORDS: Words<One<"roughGame">> = {
   yes: m.gamePlayedYes,
@@ -207,6 +219,7 @@ export const SAFE_WORDS = {
   crash: m.gameSafeCrash,
   feedback: m.gameSafeFeedback,
   version: m.gameSafeVersion,
+  rights: m.gameSafeRights,
 };
 export const WORK_WORDS: Words<One<"work">> = {
   agent: m.gameWorkAgent,
@@ -272,6 +285,7 @@ function listedWords(id: QuestionId, answers: PathAnswers): string | null {
       return null;
     case "pitch":
     case "retry":
+    case "promises":
       return answers[id] ?? null;
     case "genre":
       return answers.genre ? GENRE_WORDS[answers.genre]() : null;
@@ -279,6 +293,10 @@ function listedWords(id: QuestionId, answers: PathAnswers): string | null {
       return answers.look ? LOOK_WORDS[answers.look]() : null;
     case "size":
       return answers.size ? SIZE_WORDS[answers.size]() : null;
+    case "weakest":
+      return answers.weakest ? DEVICE_WORDS[answers.weakest]() : null;
+    case "busiest":
+      return answers.busiest ? CROWD_WORDS[answers.busiest]() : null;
     case "feelings":
       return answers.feelings
         ? formatList(answers.feelings.map((one) => FEELING_WORDS[one]()))
@@ -329,7 +347,10 @@ export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () =
   feelings: { title: m.gameFeelingsTitle, why: m.gameFeelingsWhy },
   features: { title: m.gameFeaturesTitle, why: m.gameFeaturesWhy },
   retry: { title: m.gameRetryTitle, why: m.gameRetryWhy },
+  promises: { title: m.gamePromisesTitle, why: m.gamePromisesWhy },
   size: { title: m.gameSizeTitle, why: m.gameSizeWhy },
+  weakest: { title: m.gameWeakestTitle, why: m.gameWeakestWhy },
+  busiest: { title: m.gameBusiestTitle, why: m.gameBusiestWhy },
   pictures: { title: m.gamePicturesTitle, why: m.gamePicturesWhy },
   look: { title: m.gameLookTitle, why: m.gameLookWhy },
   style: { title: m.gameStyleTitle, why: m.gameStyleWhy },
@@ -384,6 +405,8 @@ export function noteWords(note: EngineNote): string {
       return m.gameNoteExperimental({ place: targetWord(note.target) });
     case "wrapper":
       return m.gameNoteWrapper({ place: targetWord(note.target) });
+    case "no-editor":
+      return m.gameNoteNoEditor();
     case "heavy":
       return m.gameNoteHeavy();
     case "gdscript-web":
@@ -419,8 +442,8 @@ export const ASKS = {
 };
 
 /** The work after release, which the last step offers. */
+export const SORT_NOTES = { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen };
 export const LIVE_ASKS = [
-  { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen },
   { id: "crash", button: m.gameLiveCrash, draft: m.gameDraftCrash },
   { id: "update", button: m.gameLiveUpdate, draft: m.gameDraftUpdate },
 ] as const;

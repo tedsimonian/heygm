@@ -21,7 +21,7 @@ export const knowledgeRetire: Scenario =
               request_id: `retire-${match[1]}`,
               id: match[1],
               expected_revision: Number(match[2]),
-              reason: "the captain asked to retire it",
+              reason: "the user asked to retire it",
             },
           })),
         };

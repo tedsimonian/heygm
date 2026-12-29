@@ -37,6 +37,6 @@ pnpm build
 
 ## What you will need later
 
-- A Windows or Linux computer.
+- A Windows, Mac or Linux computer.
 - An AI to do the work. This can be a subscription you already pay for, or AI that runs on your own computer.
 - An idea is nice to have. You don't need one.

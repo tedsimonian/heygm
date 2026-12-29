@@ -266,7 +266,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     });
     const card = h.cardStore.get(String(cardId)) as Card;
     expect(card).toMatchObject({ status: "ready", taskId: h.taskId });
-    h.specs[0]?.onReport?.("Asked the captain which unit the meter shows.", undefined, {
+    h.specs[0]?.onReport?.("Asked the user which unit the meter shows.", undefined, {
       wait: { reason: "Which unit the meter shows", cardId: card.id },
     });
     h.supervisor.cards.addMessage(card.id, "captain", "Which one do the other meters show?");
@@ -442,7 +442,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     await h.specs[1]?.onReport?.("The code is clean.", undefined, {
       validation: typedReview(h.tasks, reviewId, {
         code: "clear",
-        coverageReason: "The scenario set covers the captain's words.",
+        coverageReason: "The scenario set covers the user's words.",
         verdict: "inconclusive",
         reason: "Proof runs after the code passes.",
         risk: { level: "low", why: "one line." },

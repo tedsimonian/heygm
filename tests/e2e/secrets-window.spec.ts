@@ -16,6 +16,7 @@ import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { feedLine } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -96,10 +97,10 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       const sites = section.locator("[data-website-sign-ins]");
       await expect(sites.locator(`[data-website-sign-in="${SITE}"]`)).toBeVisible();
       await expect(sites).toContainText(SECRETS_WORDS.signedInSites);
-      await pressKey(page.getByRole("tab", { name: "General", exact: true }), "Enter");
+      await openSettingsPlace(page, "basics", { keys: true });
       await expect(settingsSection(page, "general")).toBeVisible();
       await expect(page.locator("[data-website-sign-ins]")).toHaveCount(0);
-      await pressKey(page.getByRole("tab", { name: "Secrets", exact: true }), "Enter");
+      await openSettingsPlace(page, "keys-kept", { keys: true });
       await expect(rowOf(KEPT)).toBeVisible();
     });
 
@@ -236,8 +237,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
 
 async function openSecrets(page: Page): Promise<void> {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  const tab = page.getByRole("tablist").first().getByRole("tab", { name: "Secrets", exact: true });
-  await pressKey(tab, "Enter");
+  await openSettingsPlace(page, "keys-kept", { keys: true });
   await expect(
     settingsSection(page, "secrets").locator("li[data-secret-row]").first(),
   ).toBeVisible();

@@ -41,8 +41,8 @@
   "feedBatchHeldUnansweredHost": "{project}: 프로젝트 호스트가 병합을 확인하지 않았고 끌어오기 요청이 그곳에서 아직 열려 있어서 {label}이(가) 보류됐어요. 아무것도 다시 보내지 않았어요. 다시 시도하면 새 병합을 보내요.",
   "feedBatchHeldUnnamed": "{project}: 검사가 실패해서 {label}이(가) 보류됐어요. 그동안 승인된 변경은 이것을 기다려요.",
   "feedBatchLeftForWords": "{project}: 검사를 통과하고 30분이 지나도 도우미가 사용자님의 새 말에 답하지 않아 {task}이(가) {label}에서 빠졌어요. 다른 변경은 그대로 진행되고, {task}은(는) 도우미가 답하면 다시 줄에 들어가요.",
-  "feedBatchMergeRunning": "{project}: {place}이(가) {label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 프로젝트에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.",
-  "feedBatchMergeRunningHost": "{project}: 프로젝트 호스트가 {label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 프로젝트에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.",
+  "feedBatchMergeRunning": "{project}: {place}이(가) {label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 게임과 도구에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.",
+  "feedBatchMergeRunningHost": "{project}: 프로젝트 호스트가 {label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 게임과 도구에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.",
   "feedBatchMergedMany": {
     "plural": "count",
     "other": "{project}: {label}이(가) 변경 {count}개와 함께, 변경마다 커밋 하나씩 병합됐어요."
@@ -154,7 +154,7 @@
   "feedFailed": "실패: {problem}",
   "feedFileSettingsApplied": "프로젝트 {name} · 이제 {commit} 시점의 .heygm/settings.json 설정을 사용합니다.",
   "feedFileSettingsCleared": "프로젝트 {name} · {commit} 시점의 .heygm/settings.json이 아무것도 설정하지 않으므로 프로젝트에 저장된 설정이 다시 적용됩니다.",
-  "feedFileSettingsWaiting": "프로젝트 {name} · .heygm/settings.json이 병합하지 않은 변경의 {commit}에서 바뀌었습니다. 설정 → 프로젝트에서 적용하세요.",
+  "feedFileSettingsWaiting": "프로젝트 {name} · .heygm/settings.json이 병합하지 않은 변경의 {commit}에서 바뀌었습니다. 설정 → 게임과 도구에서 적용하세요.",
   "feedFinished": "끝남",
   "feedFirstMateMovedKeptConversation": "GM이 {provider} ({model})(으)로 옮겼어요. 대화는 그대로 이어져요.",
   "feedFirstMateMovedNewConversation": "GM이 {provider} ({model})(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.",

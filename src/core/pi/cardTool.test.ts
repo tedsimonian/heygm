@@ -693,7 +693,7 @@ describe("file-backed card bodies", () => {
     expect(firstmate.parameters.properties).not.toHaveProperty("body_file");
     await expect(
       firstmate.execute("bad", { title: "Answer", body_file: "answer.html" }),
-    ).rejects.toThrow(/the first mate's cards use inline/);
+    ).rejects.toThrow(/the GM's cards use inline/);
     expect(onCard).not.toHaveBeenCalled();
   });
 });
@@ -796,7 +796,7 @@ it('carries a crewmate\'s request that the captain take its browser over (docs/t
   // The final submission is the captain's, and the card is its review
   // (docs/task-browser.md, "A final submission"); what the review names is
   // the browser's to say, held in browserCommands.test.ts.
-  expect(description).toContain("is the captain's to make: prepare it up to its last step");
+  expect(description).toContain("is the user's to make: prepare it up to its last step");
   expect(description).toContain("your browser's home view says what a review names");
   expect(description.length).toBeLessThan(2048);
   await withBrowser.run(request);
@@ -819,8 +819,8 @@ it('carries a crewmate\'s request that the captain take its browser over (docs/t
   expect(
     lintFirstmateCard(
       {
-        title: "Sign in for the crewmate",
-        body: "<p>The crewmate needs your sign-in.</p>",
+        title: "Sign in for the helper",
+        body: "<p>The helper needs your sign-in.</p>",
         taskId: "t1",
         actions: [
           { id: "leave", label: "Leave it" },
@@ -834,7 +834,7 @@ it('carries a crewmate\'s request that the captain take its browser over (docs/t
       },
       { resolveCardId: (id) => id, taskExists: () => true },
     ),
-  ).toContain("only that task's crewmate may ask the captain to take over");
+  ).toContain("only that task's helper may ask the user to take over");
 });
 
 // docs/fleet.md, "A folder that is not there": the first mate's Choose folder button.
@@ -875,7 +875,7 @@ it("sends a card's GitHub sign-in named by its kind as github.com, and refuses o
   ) as unknown as AnyTool;
   const ask = (signIn: string) => ({
     title: "Sign in to GitHub",
-    body: "<p>The crew needs your GitHub sign-in to open pull requests.</p>",
+    body: "<p>The helpers need your GitHub sign-in to open pull requests.</p>",
     actions: [
       { id: "not-now", label: "Not now" },
       {

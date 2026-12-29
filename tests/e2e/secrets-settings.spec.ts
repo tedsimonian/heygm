@@ -20,6 +20,7 @@ import { promptInput } from "./prompt";
 import { LABEL, programTitle, TOKEN, TRUE } from "./secretsFixtures";
 import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { setThemeViaSettings } from "./theme";
 import {
@@ -532,8 +533,7 @@ test("a build without protected storage offers Secrets for signed-in sites alone
   try {
     expect(await page.evaluate(() => window.heygm.secrets.shown())).toEqual({ shown: false });
     await runFromSearch(app, page, "settings.open");
-    const tabs = page.getByRole("tablist", { name: "Settings sections" });
-    await tabs.getByRole("tab", { name: SECRETS_WORDS.title, exact: true }).click();
+    await openSettingsPlace(page, "keys-kept");
     const section = settingsSection(page, "secrets");
     await expect(section.locator("[data-secrets-sites-only]")).toBeVisible();
     await expect(section.locator("[data-website-sign-ins]")).toBeVisible();

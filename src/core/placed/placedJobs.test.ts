@@ -444,7 +444,7 @@ describe("a task that runs on a computer that runs work", () => {
       id: "review-once",
       scope: repo.id,
       text: "Do not re-review a task only because main moved.",
-      reason: "the captain said so",
+      reason: "the user said so",
     });
     const directions =
       renderDirections(

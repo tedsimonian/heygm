@@ -5,31 +5,32 @@ description: An honest list of what is ready, what is tested and what is only pl
 
 import Status from '../../../components/Status.astro';
 
-This project is very young. This page tells you the truth about each part, so you don't waste your time. Last checked: **26 December 2026**.
+This project is very young. This page tells you the truth about each part, so you don't waste your time. Last checked: **29 December 2026**.
 
 | Badge | What it means |
 | --- | --- |
 | <Status is="works" /> | You can use it now |
-| <Status is="testing" /> | A first piece runs in our own tests, but it is not in the app |
+| <Status is="testing" /> | It is built and runs in our own tests, but you can't download it yet |
 | <Status is="planned" /> | We have a design, but there is nothing to run yet |
 
 ## The list
 
 | Part | State | What we know |
 | --- | --- | --- |
-| The app opens on Linux | <Status is="testing" /> | We built it from its code on Linux, and it opens to its welcome screen. There is no download |
-| The GM and helpers doing real work | <Status is="planned" /> | The app we started from has a lead helper and background helpers. We have not connected an AI and tried a task in our version yet |
-| The app on Windows | <Status is="planned" /> | Not tried yet |
-| Game making skills | <Status is="testing" /> | A small set of our own, for things like game balance, online play and saving. We tested 19 borrowed skills too. They did not beat plain AI, so we left them out |
-| The game cartridge look inside the app | <Status is="planned" /> | You see it on this website, but not in the app yet |
-| The 8-step journey | <Status is="planned" /> | The design is written |
-| Engine suggestions | <Status is="testing" /> | The rules run as a small program and pass our sample ideas. The scores behind them are our own judgement |
-| Automatic play checks: Linux programs | <Status is="testing" /> | Ran against one small sample game |
-| Automatic play checks: web games | <Status is="testing" /> | Ran against one small sample game |
-| Automatic play checks: Windows and Android | <Status is="planned" /> | Not run yet |
-| Art, sound and voice help | <Status is="planned" /> | Tools are compared on paper. We have not tested their quality |
-| Store guides | <Status is="planned" /> | Overviews are on this site. The full step-by-step guides are being written |
-| Help with console games | <Status is="planned" /> | The guide is being researched. Nothing has been tried on a console yet |
+| The app on Linux | <Status is="testing" /> | Every change is tested in the real window with a scripted AI. There is no download |
+| The app on Windows | <Status is="testing" /> | Every change is built on Windows, and parts of it are tested there. The whole way with a real AI is not tested yet |
+| The app on a Mac | <Status is="testing" /> | It is built and opened on GitHub's Macs. Nobody has used it on their own Mac yet |
+| The GM and helpers doing real work | <Status is="testing" /> | A real AI made small first versions of games in our test runs. Nobody has taken a game through all eight steps yet |
+| The studio, with the game cartridge look | <Status is="testing" /> | The new screens are built, in dark and light |
+| The 8-step journey | <Status is="testing" /> | Every step opens and works with a scripted AI |
+| Questions with pictures | <Status is="testing" /> | In a small test with made-up players, asking first gave better games than not asking. No real people have tried it yet |
+| The notebook, the story pages and the editors | <Status is="testing" /> | Built, and tested with example games |
+| Guides for the AI | <Status is="testing" /> | Our own, for things like balance, online play and saving. We tested 19 borrowed ones and five about game design too. They did not beat plain AI, so we left them out |
+| Engine help | <Status is="testing" /> | It suggests an engine and shows how to install it. The scores behind it are our own judgement |
+| Automatic play checks | <Status is="testing" /> | For web, Linux, Windows and Android games, on small sample games |
+| Art, sound and voice help | <Status is="testing" /> | The folder, the license notes and the price question are built. We have not judged the quality of what the tools make |
+| Store guides | <Status is="testing" /> | The steps for each store are in the app. Nobody has released a game with them yet |
+| Help with console games | <Status is="planned" /> | Nothing has been tried on a console yet |
 | iPhone and iPad | Not in the first release | We have no Apple device to test on |
 
 :::note

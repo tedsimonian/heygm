@@ -232,7 +232,7 @@ const readBackSaid = (label: string) =>
         (live) =>
           live.kind === "words" &&
           live.who === "first-mate" &&
-          live.text.includes(`"${label}" on "Merge the footer fix?" needs the captain's yes`),
+          live.text.includes(`"${label}" on "Merge the footer fix?" needs the user's yes`),
       ),
     "the read-back",
   );
@@ -245,14 +245,14 @@ async function readBackAndYes(turn: string): Promise<void> {
     heard.filter((live) => live.kind === "words" && live.who === "captain").length;
   const before = yeses();
   standIn.hears("Yes, do it.", turn);
-  await until(() => yeses() > before, "the captain's yes");
+  await until(() => yeses() > before, "the user's yes");
 }
 
 describe("a call's voice pressing a button held for the captain's click", () => {
   it("only arms it on the first press, lit in the window, with the read-back asked for", async () => {
     await startOn("card-footer");
     expect(standIn.instructions()).toContain(
-      'monday "Ask me Monday" (needs the captain\'s yes); merge "Merge" (needs the captain\'s yes); settings "Open Settings" (stays the captain\'s click)',
+      'monday "Ask me Monday" (needs the user\'s yes); merge "Merge" (needs the user\'s yes); settings "Open Settings" (stays the user\'s click)',
     );
     expect(await pressOf("monday")).toBe(cardArmedResult("Ask me Monday", "Merge the footer fix?"));
     expect(pressed).toEqual([]);
@@ -409,7 +409,7 @@ describe("a call's voice pressing a button held for the captain's click", () => 
   it("on a phone's call, leaves to the computer what the phone's tap leaves there and still arms a held button", async () => {
     await startOn("card-footer", true, true);
     expect(standIn.instructions()).toContain(
-      'monday "Ask me Monday" (needs the captain\'s yes); merge "Merge" (needs the captain\'s yes); settings "Open Settings" (stays the captain\'s click); browser "Open browser and sign in" (stays the captain\'s click)',
+      'monday "Ask me Monday" (needs the user\'s yes); merge "Merge" (needs the user\'s yes); settings "Open Settings" (stays the user\'s click); browser "Open browser and sign in" (stays the user\'s click)',
     );
     expect(await pressOf("browser")).toBe(
       cardActRefusedResult(CARD_ACT_REFUSALS.onTheComputer("Open browser and sign in")),
@@ -490,7 +490,7 @@ describe("a call on a voice that names no turns", () => {
     const started = await noTurns.start({ cardId: "card-footer" }, listener(true));
     if (!started.started || !events) throw new Error("the call did not start");
 
-    expect(notes.at(-1)).toContain('monday "Ask me Monday" (stays the captain\'s click)');
+    expect(notes.at(-1)).toContain('monday "Ask me Monday" (stays the user\'s click)');
     events.press?.({ id: "press-1", move: "card.press", button: "monday", version: V1 });
     await until(() => results.get("press-1"), "the press's answer");
 

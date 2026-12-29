@@ -152,7 +152,7 @@ describe("a Windows PC whose work keeps its own copy", () => {
       () => Promise.reject(new Error("The release downloads could not be reached.")),
       m.devicesWindowsZipUnreachable({ version: HOME_APP }),
     ],
-  ])("refuses before its crew is paused when this version %s", async (_, download, first) => {
+  ])("refuses before its helpers are paused when this version %s", async (_, download, first) => {
     const at = await world({ fromAnotherMac: true, download });
     const pc = windowsBackground(at.dataDir);
     const running = at.start({ appVersion: "0.1.20", system: WINDOWS }, pc.context);

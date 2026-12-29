@@ -37,7 +37,7 @@ type Sent = Parameters<ModelRuntime["streamSimple"]>[2];
 /** The real runtime, with the options each request reached it with written down. */
 async function runtime(
   answer: (request: CodexRequest) => CodexAnswer = (request) => ({
-    text: request.summary ? "## Goal\nKeep the crew moving." : "Aye.",
+    text: request.summary ? "## Goal\nKeep the helpers moving." : "Aye.",
     stop: "complete",
   }),
 ): Promise<{ runtime: ModelRuntime; sent: Sent[]; model: Model<string> }> {
@@ -63,7 +63,7 @@ async function runtime(
 
 const context = {
   systemPrompt: "Summarize.",
-  messages: [{ role: "user" as const, content: "The crew read the status.", timestamp: 0 }],
+  messages: [{ role: "user" as const, content: "The helpers read the status.", timestamp: 0 }],
 };
 
 it("sends a summary with the model's own allowance and ten minutes of timeout, and a reply as it came", async () => {

@@ -11,6 +11,7 @@ import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey } from "./windowKeys";
@@ -21,7 +22,7 @@ const MAC = "MacBook Air";
 
 async function openSecrets(page: Page) {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  await pressKey(page.getByRole("tab", { name: "Secrets", exact: true }), "Enter");
+  await openSettingsPlace(page, "keys-kept", { keys: true });
   const section = settingsSection(page, "secrets");
   const row = section.locator("[data-secret-row]").filter({ hasText: LABEL });
   await expect(row).toBeVisible();

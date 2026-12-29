@@ -22,6 +22,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { holdCpuBusy, homeReading, replayedCpu } from "./placementCpu";
 import { replayedMemory, replayMemoryWithRoom } from "./placementMemory";
 import { openAddProject, projectSettings } from "./projects";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 
 /**
@@ -349,7 +350,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
   });
 
   await test.step("signed out, octo-work's project waits for octo-work and never goes out as octo", async () => {
-    await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title }).click();
+    await openSettingsPlace(page, "links");
     const workRow = rowOf(page, WORK.login);
     await workRow
       .getByRole("button", {

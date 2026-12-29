@@ -326,7 +326,7 @@ describe("the native gate on an affected request", () => {
     "package.json",
     "pnpm-lock.yaml",
     "scripts/generate-phone-theme.ts",
-  ])("honors the captain's narrower lane by skipping %s alone", (path) => {
+  ])("honors the user's narrower lane by skipping %s alone", (path) => {
     expect(eligible(phoneDecision([path]).run)).toBe("false");
   });
   // INF-496 (captain: "Skip it too: the phone still sees only a number"): the phone sees

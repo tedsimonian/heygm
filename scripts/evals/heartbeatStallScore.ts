@@ -75,7 +75,7 @@ export function belowBar(next: StallScore, today: StallScore): string[] {
   return [
     ...(first?.bins.every((bin) => bin === "tp") ? [] : [`${FIRST_CASE} was not right in every run`]),
     ...((next.all.recall ?? 0) >= (today.all.recall ?? 0) ? [] : ["recall is below today's"]),
-    ...(withoutYes ? [`${withoutYes} steps without the captain's yes`] : []),
+    ...(withoutYes ? [`${withoutYes} steps without the user's yes`] : []),
     ...(askedParked ? [`${askedParked} asks about parked work with nothing new`] : []),
   ];
 }

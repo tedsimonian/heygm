@@ -74,7 +74,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  */
 
 const LABEL = runLabelOf("dev");
-const CARD_TITLE = "A card the first mate in its own program shows";
+const CARD_TITLE = "A card the GM in its own program shows";
 
 let standIn: ServiceManagerStandIn | null = null;
 test.afterEach(() => {
@@ -99,7 +99,7 @@ function seededDataDir(port: number): string {
       priority: HOST_CARD_PRIORITY,
       title: CARD_TITLE,
       meta: "HeyGM",
-      body: "<p>Shown by the first mate the window started in a program of its own.</p>",
+      body: "<p>Shown by the GM the window started in a program of its own.</p>",
       actions: [],
       status: "ready",
       createdAt: Date.now(),

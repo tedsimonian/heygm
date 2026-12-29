@@ -19,10 +19,10 @@ type Source = "page opened" | "page refused" | "download" | "frame";
 const PHASES: readonly Phase[] = ["crewmate", "taking", "captain", "returned"];
 const SOURCES: readonly Source[] = ["page opened", "page refused", "download", "frame"];
 const HOLDER: Record<Phase, string> = {
-  crewmate: "the crewmate holds it",
-  taking: "the captain waits for the crewmate's command",
-  captain: "the captain holds it",
-  returned: "the crewmate holds it again",
+  crewmate: "the helper holds it",
+  taking: "the user waits for the helper's command",
+  captain: "the user holds it",
+  returned: "the helper holds it again",
 };
 
 /** What the rule says each source sends from a holder that is not the captain. */

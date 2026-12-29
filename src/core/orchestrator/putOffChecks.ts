@@ -67,7 +67,7 @@ export function checkPutOffUntil(
       if (ownTask !== undefined && awaited.id === ownTask)
         return {
           // i18n-exempt: a refusal served only to the author's model
-          refusal: `${subject} task ${awaited.key} is this card's own task, and a put-off is let go when its own task closes, so the card would never come back. Name another task, a time or the captain's word.`,
+          refusal: `${subject} task ${awaited.key} is this card's own task, and a put-off is let go when its own task closes, so the card would never come back. Name another task, a time or the user's word.`,
         };
       return { until: { kind: "close", task: awaited.id } };
     }

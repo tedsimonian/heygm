@@ -269,7 +269,7 @@ export function recordFallbackWords(
     fallback
       ? // i18n-exempt: served to the crewmate as a tool answer
         [
-          `The runbook's ${fallback.title} section cannot draw this change's ${fallback.what}, so its merge card and pull request show the app's own: ${fallback.problem} Report this to the first mate; the runbook's files need the fix.`,
+          `The runbook's ${fallback.title} section cannot draw this change's ${fallback.what}, so its merge card and pull request show the app's own: ${fallback.problem} Report this to the GM; the runbook's files need the fix.`,
         ]
       : [],
   );

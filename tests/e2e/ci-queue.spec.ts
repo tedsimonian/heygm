@@ -13,6 +13,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
+import { openAdvancedTab } from "./rails";
 import { factsStrip, showCard } from "./stack";
 
 // The approved plan for a CI that takes few runs at once: a change whose checks wait in its CI's
@@ -65,6 +66,7 @@ test("a merge card whose checks wait in its CI's queue says so in its Checks sta
   try {
     await resizeWindow(launched.app, launched.page, { width: 1280, height: 900 });
     await showCard(launched.page, "The meter fix is ready");
+    await openAdvancedTab(launched.page, "ai");
     const facts = factsStrip(cardBody(launched.page, "The meter fix is ready"));
     // Read 40 minutes after the runs were created, or 41 once the launch crossed a minute.
     await expect(facts.cell("checks")).toContainText(

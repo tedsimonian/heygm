@@ -29,7 +29,7 @@ test("Done counts the week's closed work before reading it, and lists it once op
   });
   const closed = [
     "Group the release notes by feature area",
-    "Fix the crew orbit's hover summary",
+    "Fix the helpers orbit's hover summary",
     "Measure the phone's catch-up read",
   ].map((title, index) => {
     const id = `closed-${index}`;

@@ -56,6 +56,19 @@ export type FakeBridge = {
 export function fakeBridge(answers: Answers = {}): FakeBridge {
   const table = new Map<string, unknown>(Object.entries(answers));
   const listeners = new Map<string, Set<Handler>>();
+  /** One file on the computer keeps the look and the language, so both reads give the same one. */
+  const sameLanguage = (preferences: unknown) => {
+    const look = table.get("inf:settings:appearance:get");
+    if (typeof look !== "object" || look === null) return;
+    const said = (preferences as { appearance?: { language?: string } } | undefined)?.appearance;
+    if (!said) return;
+    const { language: _, ...rest } = look as { language?: string };
+    table.set("inf:settings:appearance:get", {
+      ...rest,
+      ...(said.language === undefined ? {} : { language: said.language }),
+    });
+  };
+  sameLanguage(answers["inf:shell:preferences"]);
   const received = new Map<string, unknown[][]>();
   const unanswered: string[] = [];
   const ipc: BridgeIpc = {
@@ -119,6 +132,7 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
         throw new Error(
           `The test pushed ${channel} a payload the contract refuses: ${parsed.error}`,
         );
+      if (channel === "inf:shell:preferences") sameLanguage(payload);
       for (const handler of [...(listeners.get(channel) ?? [])])
         handler(undefined, structuredClone(payload));
     },

@@ -295,13 +295,13 @@ describe("a reader of the compact context after a fold gets the crew back (bound
       key: KEY,
       status: "idle",
       reported_at: TIMES[0] as string,
-      hold: "the captain's yes",
+      hold: "the user's yes",
     });
     states.push({
       key: KEY,
       status: "running",
       reported_at: TIMES[0] as string,
-      hold: "the captain's yes",
+      hold: "the user's yes",
     });
     let cases = 0;
     const failures: string[] = [];

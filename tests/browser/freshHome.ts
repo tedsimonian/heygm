@@ -4,6 +4,7 @@ import { DEFAULT_SAVED_KEYMAP } from "@shared/keymap";
 import { DEFAULT_KEY_REMINDERS } from "@shared/keyReminders";
 import { frameMountUrl } from "@shared/plugins/frameDocument";
 import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
+import { SETTINGS_INNERS, type SettingsInnerId } from "@shared/settingsLayout";
 import { afterAll, expect, inject } from "vitest";
 import { commands } from "vitest/browser";
 import "../helpers/browserProvided";
@@ -84,6 +85,14 @@ export function offeredSettingsSections(home: Answers) {
   );
 }
 
+/** The inner pages of Settings those sections fill (docs/settings.md). */
+export function offeredInners(home: Answers): SettingsInnerId[] {
+  const offered = new Set(offeredSettingsSections(home).map((section) => section.id));
+  return (Object.keys(SETTINGS_INNERS) as SettingsInnerId[]).filter((id) =>
+    offered.has(SETTINGS_INNERS[id].section),
+  );
+}
+
 /**
  * `home` once its person has connected a subscription: the first-run gate is
  * closed and the message box is open.
@@ -112,6 +121,7 @@ function listsOpen(saved: ShellPreferences = DEFAULT_SHELL_PREFERENCES): ShellPr
         ...saved.layout.hiddenPanels,
       },
       newsAsCards: true,
+      keepStudioOpen: true,
     },
   };
 }

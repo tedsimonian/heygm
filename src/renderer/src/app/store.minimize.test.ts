@@ -2,6 +2,7 @@ import type { Card } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { changesOffWords } from "../devices/viewWords";
+import { railStore } from "../plugins/railStore";
 import { conversationShown, shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, resetShell, settle } from "./storeTestKit";
@@ -47,6 +48,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   resetShell();
+  railStore.reset();
 });
 
 describe("putting a card away", () => {
@@ -94,6 +96,8 @@ describe("bringing back a card that was put away", () => {
 
   // As main kept it: a tile for a card put away leaves the conversation in front until the card is back.
   it("keeps the conversation in front while a tile's card put away comes back, then shows it", async () => {
+    // The conversation stands on the stage only in the studio that keeps everything open.
+    railStore.setKeepStudioOpen(true);
     stackThere = [WELCOME, FIX];
     state().openConversation();
 

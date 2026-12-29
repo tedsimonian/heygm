@@ -148,7 +148,7 @@ test("a connection limited to one project refuses another project's crewmate, na
     const report = await commission(page, `${MCP_NOTES_PROMPT_MARKER} in ${LEFT_OUT}`);
     console.info(`[use-on refused report]\n${report}`);
     expect(report).toContain(
-      "Not run: Notes's Use on leaves out this task's project, so no rule or approval lets this task reach it. The captain changes Use on in Settings → Integrations.",
+      "Not run: Notes's Use on leaves out this task's project, so no rule or approval lets this task reach it. The user changes Use on in Settings → Games and tools.",
     );
     for (const note of SAMPLE_NOTES) expect(report).not.toContain(note);
   });

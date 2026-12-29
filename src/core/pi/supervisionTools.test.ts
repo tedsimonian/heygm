@@ -47,7 +47,7 @@ function harness(options: { captainTurn?: boolean } = {}) {
 function routine(store: DecisionStore, taskId: string, summary: string): number {
   return store.recordSort({
     taskId,
-    wake: `[fm-op] crewmate 1 reported on task ${taskId}: ${summary}`,
+    wake: `[fm-op] helper 1 reported on task ${taskId}: ${summary}`,
     verdict: "routine",
     summary,
   });
@@ -64,13 +64,13 @@ describe("flag_duplicate (interaction P1 WI-14)", () => {
       author: "crewmate",
       priority: 30,
       title,
-      meta: "crewmate 1",
+      meta: "helper 1",
       body: `<p>${title}.</p>`,
       actions: [],
       status: "ready",
       createdAt,
     });
-    store.upsert(card("card-t1-1", "Delivered means the crewmate stopped", 1));
+    store.upsert(card("card-t1-1", "Delivered means the helper stopped", 1));
     store.upsert(card("card-t1-2", "What delivered means", 2));
     const tool = piToolOf(
       createFlagDuplicateTool({
@@ -177,7 +177,7 @@ describe("flag_missed_escalation", () => {
     const t = harness();
     const escalated = t.store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] crewmate 1 reported on task t1: needs a decision",
+      wake: "[fm-op] helper 1 reported on task t1: needs a decision",
       verdict: "captain",
       summary: "Land it?",
     });

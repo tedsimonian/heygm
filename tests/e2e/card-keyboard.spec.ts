@@ -76,7 +76,8 @@ function decisionCard(key: string): Card {
     title: TITLE,
     body:
       `<p>The checklist in ${key} is ready. Pick when the launch goes out.</p>` +
-      `<fieldset><legend>When should it launch?</legend>` +
+      // One part holds it all, so the card stays one long page to scroll and not tabs.
+      `<section><fieldset><legend>When should it launch?</legend>` +
       `<label><input type="radio" name="window" value="morning" required> Tomorrow morning</label>` +
       `<label><input type="radio" name="window" value="evening"> Tomorrow evening</label></fieldset>` +
       `<p><label>Note <textarea name="note"></textarea></label></p>` +
@@ -85,7 +86,8 @@ function decisionCard(key: string): Card {
         "",
       ) +
       `<figcaption>The launch board, before and after</figcaption></figure>` +
-      "<p>The rest of the plan follows, one step a line.</p>".repeat(16),
+      "<p>The rest of the plan follows, one step a line.</p>".repeat(16) +
+      "</section>",
     status: "ready",
     createdAt: Date.now(),
     actions: [

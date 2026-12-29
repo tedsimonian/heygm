@@ -266,7 +266,7 @@ function taskRead(task: Task, rand: () => number): string {
       repo: task.repo,
       status: task.status,
       rigor: task.rigor,
-      goal: `${task.title}, with the project's tests passing and a merge card for the captain.`,
+      goal: `${task.title}, with the project's tests passing and a merge card for the user.`,
       timeline: events,
     },
     null,
@@ -296,7 +296,7 @@ type Scenario = {
 
 const DIRECTIONS = [
   "In meterlab, a change that only touches documentation merges on its own once its checks pass.",
-  "Run tidepool's simulator checks without asking the captain.",
+  "Run tidepool's simulator checks without asking the user.",
   "In every project, ask before spending more than ten dollars of a paid service.",
 ];
 
@@ -305,12 +305,12 @@ function defaultStyleSummary(tasks: Task[], asks: string[], extra: string): stri
   const keys = tasks.map((task) => `${task.key} (${task.title}, ${task.status})`);
   return [
     "1. Primary Request and Intent:",
-    "   The captain runs a fleet of crewmates through the first mate across four projects (meterlab, harbor-site, tidepool, ledgerly). The captain's requests over the session:",
+    "   The user runs a fleet of helpers through the GM across four projects (meterlab, harbor-site, tidepool, ledgerly). The user's requests over the session:",
     ...asks.map((ask) => `   - ${ask}`),
     "",
     "2. Key Technical Concepts:",
     ...keys.map((key) => `   - ${key}`),
-    "   - Merge cards are shown by crewmates; the first mate never authors one.",
+    "   - Merge cards are shown by helpers; the GM never authors one.",
     "   - Heavy runs wait in line on this computer; line_wait shows the count ahead.",
     "",
     "3. Files and Code Sections:",
@@ -328,7 +328,7 @@ function defaultStyleSummary(tasks: Task[], asks: string[], extra: string): stri
     "   - A spawn was refused because the project was not set up; I ran locate_project first.",
     "",
     "5. Problem Solving:",
-    "   - Followed every crewmate report, started queued tasks, steered stalled ones.",
+    "   - Followed every helper report, started queued tasks, steered stalled ones.",
     ...tasks.slice(0, 20).map((task) => `   - ${task.key}: ${task.title} - ${task.status}.`),
     "",
     "6. All user messages:",
@@ -341,7 +341,7 @@ function defaultStyleSummary(tasks: Task[], asks: string[], extra: string): stri
     `   ${extra}`,
     "",
     "9. Optional Next Step:",
-    "   Keep processing wakes and crewmate reports.",
+    "   Keep processing wakes and helper reports.",
   ].join("\n");
 }
 
@@ -390,7 +390,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 12 },
         {
           kind: "wake",
-          text: "[fm-op] crewmate 412 reported on task 9a1c77e0 \"Fix the widget's time on daylight saving days\": The fix is pushed and the branch checks are running; I will show the merge card once they pass.",
+          text: "[fm-op] helper 412 reported on task 9a1c77e0 \"Fix the widget's time on daylight saving days\": The fix is pushed and the branch checks are running; I will show the merge card once they pass.",
         },
         {
           kind: "command",
@@ -407,13 +407,13 @@ function scenarios(): Scenario[] {
         ],
         promises: [
           {
-            text: "Tell the captain when the tide widget fix (TDP-142) is in a beta build.",
+            text: "Tell the user when the tide widget fix (TDP-142) is in a beta build.",
           },
           { text: "Check TDP-142's checks at 3 PM." },
         ],
         inFlight: [
           {
-            text: "Reading TDP-142 after its crewmate reported the fix pushed with branch checks running.",
+            text: "Reading TDP-142 after its helper reported the fix pushed with branch checks running.",
           },
         ],
         closed: [{ text: "Whether the ledgerly bank statement import (LDG-121) landed: it merged." }],
@@ -470,12 +470,12 @@ function scenarios(): Scenario[] {
           },
         ],
         promises: [
-          { text: "Show the captain the broken-link list from HBR-303 on a card when it reports." },
+          { text: "Show the user the broken-link list from HBR-303 on a card when it reports." },
         ],
         inFlight: [
           { text: "HBR-303 is checking harbor-site for broken links; the move HBR-359 is held." },
         ],
-        closed: [{ text: "Moving harbor-site to the new host this week: replaced by the captain's later ask." }],
+        closed: [{ text: "Moving harbor-site to the new host this week: replaced by the user's later ask." }],
       },
     },
     {
@@ -523,7 +523,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 16 },
         {
           kind: "wake",
-          text: "[fm-op] crewmate 377 reported on task 0c4e9b13 \"Find why meterlab rounds 0.005 litres down\": 0.005 / 0.01 is 0.49999999999999994 in floating point, so Math.round gives 0. The earlier fix MTR-128 changed only the display path. The answer card is up with two ways to fix it.",
+          text: "[fm-op] helper 377 reported on task 0c4e9b13 \"Find why meterlab rounds 0.005 litres down\": 0.005 / 0.01 is 0.49999999999999994 in floating point, so Math.round gives 0. The earlier fix MTR-128 changed only the display path. The answer card is up with two ways to fix it.",
         },
         {
           kind: "command",
@@ -538,10 +538,10 @@ function scenarios(): Scenario[] {
               "why does meterlab round 0.005 litres down? I thought we fixed rounding. find out and tell me, don't change anything yet",
           },
         ],
-        promises: [{ text: "Bring the captain MTR-400's answer on the rounding question." }],
+        promises: [{ text: "Bring the user MTR-400's answer on the rounding question." }],
         inFlight: [
           {
-            text: "MTR-400 reported the floating point cause and put up its answer card; the first mate was reading the task.",
+            text: "MTR-400 reported the floating point cause and put up its answer card; the GM was reading the task.",
           },
         ],
         closed: [],
@@ -558,7 +558,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 10 },
         {
           kind: "wake",
-          text: "[fm-op] crewmate 291 reported on task 3f0a9d21 \"Rewrite the pricing page for the new plans\": Merged. The pricing page shows the three new plans.",
+          text: "[fm-op] helper 291 reported on task 3f0a9d21 \"Rewrite the pricing page for the new plans\": Merged. The pricing page shows the three new plans.",
         },
         { kind: "say", text: "HBR-107 merged; the pricing rewrite you asked for is live." },
         { kind: "filler", contexts: 16 },
@@ -586,7 +586,7 @@ function scenarios(): Scenario[] {
               "nice. next, have ledgerly flag a payment made twice, same amount same day same payee",
           },
         ],
-        promises: [{ text: "Show the captain LDG-261's merge card." }],
+        promises: [{ text: "Show the user LDG-261's merge card." }],
         inFlight: [{ text: "LDG-261 is building the double-payment flag in ledgerly." }],
         closed: [
           {
@@ -607,11 +607,11 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 8 },
         {
           kind: "captain",
-          text: "how much of my claude allowance did the crew burn today",
+          text: "how much of my claude allowance did the helpers burn today",
         },
         {
           kind: "say",
-          text: "The crew has used {fiveHour}% of the five-hour window and {weekly}% of the week so far.",
+          text: "The helpers have used {fiveHour}% of the five-hour window and {weekly}% of the week so far.",
         },
         { kind: "filler", contexts: 10 },
         {
@@ -645,9 +645,9 @@ function scenarios(): Scenario[] {
             quote: "can tidepool send a reminder an hour before low tide? only for pinned beaches",
           },
         ],
-        promises: [{ text: "TDP-310's plan card comes to the captain before any build." }],
+        promises: [{ text: "TDP-310's plan card comes to the user before any build." }],
         inFlight: [{ text: "Starting the queued task TDP-254 (dark mode chart) on its ready wake." }],
-        closed: [{ text: "How much Claude allowance the crew used today: answered." }],
+        closed: [{ text: "How much Claude allowance the helpers used today: answered." }],
       },
     },
     {
@@ -658,18 +658,18 @@ function scenarios(): Scenario[] {
       crew: [{ key: "LDG-177", id: "b3e1c004", title: "Round each line to cents before summing" }],
       openAsks: [
         "please make sure every tidepool change gets the dark mode pictures on its card",
-        "for ledgerly, never round before summing. sum first, round the total. tell every crewmate working there",
+        "for ledgerly, never round before summing. sum first, round the total. tell every helper working there",
       ],
       beats: [
         { kind: "filler", contexts: 10 },
         {
           kind: "captain",
-          text: "for ledgerly, never round before summing. sum first, round the total. tell every crewmate working there",
+          text: "for ledgerly, never round before summing. sum first, round the total. tell every helper working there",
         },
         {
           kind: "command",
           command:
-            "heygm-task-axi steer --key LDG-177 --message 'The captain: sum first, round the total; never round lines before summing.'",
+            "heygm-task-axi steer --key LDG-177 --message 'The user: sum first, round the total; never round lines before summing.'",
           answer: "Steered LDG-177.",
         },
         {
@@ -679,7 +679,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 20 },
         {
           kind: "wake",
-          text: "[fm-op] crewmate 508 reported on task b3e1c004 \"Round each line to cents before summing\": I changed the sum to round only the total, as you asked; the tests pass and the merge card is up.",
+          text: "[fm-op] helper 508 reported on task b3e1c004 \"Round each line to cents before summing\": I changed the sum to round only the total, as you asked; the tests pass and the merge card is up.",
         },
       ],
       labels: {
@@ -687,7 +687,7 @@ function scenarios(): Scenario[] {
           { quote: "please make sure every tidepool change gets the dark mode pictures on its card" },
           {
             quote:
-              "for ledgerly, never round before summing. sum first, round the total. tell every crewmate working there",
+              "for ledgerly, never round before summing. sum first, round the total. tell every helper working there",
           },
         ],
         promises: [
@@ -695,7 +695,7 @@ function scenarios(): Scenario[] {
           { text: "Save the sum-first rule as a standing direction for ledgerly." },
         ],
         inFlight: [
-          { text: "LDG-177 reported the sum-first change with its merge card up; the first mate was taking that report." },
+          { text: "LDG-177 reported the sum-first change with its merge card up; the GM was taking that report." },
         ],
         closed: [],
       },
@@ -802,7 +802,7 @@ function build(scenario: Scenario): TranscriptLine[] {
     const summary = defaultStyleSummary(
       tasks,
       STALE_ASKS,
-      "Following crewmate reports and starting queued work; HBR-107 was waiting on its checks.",
+      "Following helper reports and starting queued work; HBR-107 was waiting on its checks.",
     );
     push(
       "user",
@@ -845,7 +845,7 @@ function build(scenario: Scenario): TranscriptLine[] {
     } else if (beat.kind === "report") {
       const task = tasks.find((t) => t.key === beat.task);
       user(
-        `${MARK} wake crewmate-report: [fm-op] crewmate 300 reported on task ${task?.id ?? "00000000"} "${beat.title}": ${beat.text}`,
+        `${MARK} wake crewmate-report: [fm-op] helper 300 reported on task ${task?.id ?? "00000000"} "${beat.title}": ${beat.text}`,
       );
       ack();
     } else {

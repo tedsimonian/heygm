@@ -50,7 +50,6 @@ function lineWords(language: string): string[] {
     <DeviceTopology
       home="Mac mini"
       peers={[CONNECTING, SIGNING_IN]}
-      selected={null}
       progressFor={() => null}
       onSelect={() => {}}
       tailnets={TAILNETS}

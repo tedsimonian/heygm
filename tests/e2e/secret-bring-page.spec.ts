@@ -167,7 +167,7 @@ async function pressBring(page: Page, title: string) {
 function expectNowhere(userDataDir: string, said: string[], values: string[]) {
   for (const { file, text } of [
     ...savedText(userDataDir),
-    { file: "the crewmate's answers", text: said.join("\n") },
+    { file: "the helper's answers", text: said.join("\n") },
   ])
     for (const value of values) {
       expect(text.includes(value), file).toBe(false);

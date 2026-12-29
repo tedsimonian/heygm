@@ -13,11 +13,7 @@ const REFUSAL =
 
 const PAGE = { url: "http://localhost:5173/" };
 
-type Free =
-  | "crewmate stops it"
-  | "captain presses Stop browser"
-  | "its task closes"
-  | "idle 30 minutes";
+type Free = "helper stops it" | "user presses Stop browser" | "its task closes" | "idle 30 minutes";
 
 async function fillAndRefuseFifth() {
   const h = harness({ session: "run-1" });
@@ -29,8 +25,8 @@ async function fillAndRefuseFifth() {
 }
 
 async function free(h: ReturnType<typeof harness>, way: Free): Promise<void> {
-  if (way === "crewmate stops it") await h.browsers.forTask("t1").close();
-  if (way === "captain presses Stop browser") h.browsers.stopByCaptain("t1");
+  if (way === "helper stops it") await h.browsers.forTask("t1").close();
+  if (way === "user presses Stop browser") h.browsers.stopByCaptain("t1");
   if (way === "its task closes") h.browsers.closeTask("t1");
   if (way === "idle 30 minutes") h.fire(TASK_BROWSER_IDLE_MS);
 }
@@ -43,8 +39,8 @@ describe("a browser open refused at the four-browser limit", () => {
   });
 
   for (const way of [
-    "crewmate stops it",
-    "captain presses Stop browser",
+    "helper stops it",
+    "user presses Stop browser",
     "its task closes",
     "idle 30 minutes",
   ] as const) {

@@ -777,6 +777,8 @@ test("once the older round has dissolved, the whole newest row lights and a pres
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+  // The buttons take a press 0.7 seconds after the card came up, on the clock paused here.
+  await stageAtRest(page);
   await pausePageClock(page);
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);

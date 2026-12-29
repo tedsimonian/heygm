@@ -337,7 +337,7 @@ describe("the card asking to move off Antigravity", () => {
     expect(raised[0]?.title).toBe("Antigravity is off for now");
     expect(raised[0]?.body).toBe(
       "<p>HeyGM has turned Antigravity off for now, so your Antigravity sign-in no longer runs your GM or helpers.</p>" +
-        "<p>Connect another subscription in Settings → Intelligence to keep working. Your Antigravity sign-in stays saved for when it comes back.</p>",
+        "<p>Connect another subscription in Settings → AI and spending to keep working. Your Antigravity sign-in stays saved for when it comes back.</p>",
     );
     expect(raised[0]?.actions).toEqual([
       {

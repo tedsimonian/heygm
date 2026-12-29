@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Tento počítač ho nemůže ovládat",
   "refuseFirstMateShownNow": "Už je zobrazený",
   "refuseHeyGMCouldNotConfirmHowThisCopy": "Nepodařilo se ověřit, jak byla tato kopie aplikace HeyGM nainstalována",
+  "refuseNoAdvancedInformation": "Tato karta nemá další podrobnosti",
   "refuseNoCallIsOn": "Neprobíhá žádný hovor",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",

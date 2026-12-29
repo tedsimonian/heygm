@@ -7,11 +7,12 @@ import type { ModelSlotsView, ReasoningPick, Slot } from "@shared/modelSlots";
 import { SLOTS } from "@shared/modelSlots";
 import type { RoutingSettings } from "@shared/quota";
 import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../design";
 import { DecisionsGroup } from "./DecisionsGroup";
-import { LiveVoiceGroup } from "./LiveVoiceGroup";
+import { useLiveVoiceKeyKept } from "./LiveVoiceGroup";
 import { ModelLevels } from "./ModelLevels";
+import { MissingModelNote } from "./modelGroups";
 import { MODELS_WORDS } from "./modelsWords";
 import { SECTION_GAP, SettingError } from "./settingRows";
 import { useFocusThroughSave } from "./useFocusThroughSave";
@@ -41,31 +42,11 @@ import { useFocusThroughSave } from "./useFocusThroughSave";
  * decision model, and its consent dialog are `DecisionsGroup`.
  */
 
-const chevron = (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
-
 export function ModelsSection({
   saving = false,
   slots,
   routing,
   decisions,
-  open,
-  onToggle,
-  focusAccountId,
-  onFocused,
   onSaveRouting,
   routingError,
   onSetSlotMembership,
@@ -88,11 +69,6 @@ export function ModelsSection({
   routing: RoutingSettings | null;
   /** The Decisions group's whole state; null until the first read lands. */
   decisions: DecisionsView | null;
-  open: boolean;
-  onToggle: () => void;
-  /** Kept so a kebab "Model slots" can open the board; no per-account card. */
-  focusAccountId: string | null;
-  onFocused: () => void;
   onSaveRouting: (settings: RoutingSettings) => void;
   routingError?: string | null;
   /**
@@ -115,26 +91,20 @@ export function ModelsSection({
   const byName = slots?.byName ?? [];
   const [resetArmed, setResetArmed] = useState(false);
   /** Read from Live voice's own view, so Decisions' Gemini row speaks of the key Live voice shows. */
-  const [liveVoiceGeminiKept, setLiveVoiceGeminiKept] = useState(false);
+  const liveVoiceGeminiKept = useLiveVoiceKeyKept(accountsKey);
   const resetButton = useRef<HTMLButtonElement>(null);
   const group = useFocusThroughSave(saving);
-  useEffect(() => {
-    if (!open || !focusAccountId) return;
-    document.getElementById("fm-subs-models-panel")?.scrollIntoView({ block: "nearest" });
-    onFocused();
-  }, [open, focusAccountId, onFocused]);
 
   const dormant = [
     ...new Map((routing?.dormantPins ?? []).map((pin) => [servedModelKey(pin), pin])).values(),
   ];
-  const decisionsGeminiKept =
-    decisions?.natives.some((native) => native.id === "gemini" && native.keyStored) ?? false;
-  // Live voice lists every provider even with nothing to place on the board; Decisions is not
-  // drawn then, so its error shows beside Live voice.
+  // Nothing to place on the board yet: Decisions is not drawn then, so its error shows here.
   if (models.length === 0 && dormant.length === 0)
     return (
       <>
-        <LiveVoiceGroup accountsKey={accountsKey} decisionsGeminiKept={decisionsGeminiKept} />
+        <p data-models-none="" style={{ margin: 0, color: "var(--fg-2)" }}>
+          {m.settingsModelsNone()}
+        </p>
         <SettingError error={decisionsError ?? null} surface="decisions" />
       </>
     );
@@ -186,35 +156,15 @@ export function ModelsSection({
         .join(" · ");
 
   const board = (
-    <section aria-label={m.settingsModelsHeading()} className="fm-subs-disclose">
-      <button
-        type="button"
-        className="fm-subs-disclose-head"
-        aria-expanded={open}
-        aria-controls="fm-subs-models-panel"
-        onClick={onToggle}
-      >
-        <span style={{ fontSize: "var(--text-base)", fontWeight: 500, color: "var(--fg-1)" }}>
-          {m.settingsModelsHeading()}
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
-            color: "var(--fg-3)",
-            minWidth: 0,
-            overflowWrap: "anywhere",
-          }}
-        >
+    <section
+      id="fm-subs-models-panel"
+      aria-label={m.settingsModelsHeading()}
+      style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}
+    >
+      <div data-crew-model-choice="" style={{ display: "grid", gap: "var(--space-2)" }}>
+        <p data-models-summary="" style={{ margin: 0, color: "var(--fg-1)", fontWeight: 500 }}>
           {summary}
-        </span>
-        <span className="fm-subs-chevron">{chevron}</span>
-      </button>
-      <div
-        className="fm-subs-disclose-body"
-        data-crew-model-choice=""
-        style={{ padding: "0 18px 12px" }}
-      >
+        </p>
         <p>{m.settingsModelsAutomaticChoice()}</p>
         {/* The board is disabled while a write is out, so it says why (INF-10279). */}
         <p
@@ -251,64 +201,52 @@ export function ModelsSection({
           <SettingError error={decisionsError ?? null} surface="decisions" />
         )}
       </div>
-      {open && (
-        <div
-          id="fm-subs-models-panel"
-          className="fm-subs-disclose-body"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-            padding: "0 18px 16px",
+      <MissingModelNote />
+      <ModelLevels
+        models={models}
+        byName={byName}
+        alwaysUse={alwaysUse}
+        isPinned={isPinned}
+        onTogglePin={togglePin}
+        onSetSlotMembership={onSetSlotMembership}
+        onSetReasoning={onSetReasoning}
+        onSetSpeed={onSetSpeed}
+      />
+      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <Button
+          ref={resetButton}
+          variant={resetArmed ? "danger" : "ghost"}
+          size="sm"
+          onClick={() => {
+            if (!resetArmed) {
+              setResetArmed(true);
+              return;
+            }
+            onResetSlots();
+            setResetArmed(false);
           }}
         >
-          <ModelLevels
-            models={models}
-            byName={byName}
-            alwaysUse={alwaysUse}
-            isPinned={isPinned}
-            onTogglePin={togglePin}
-            onSetSlotMembership={onSetSlotMembership}
-            onSetReasoning={onSetReasoning}
-            onSetSpeed={onSetSpeed}
-          />
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          {resetArmed ? m.settingsModelsResetConfirm() : m.settingsModelsReset()}
+        </Button>
+        {resetArmed && (
+          <>
+            {/* Cancel leaves the levels as they are and hands focus back to the reset. */}
             <Button
-              ref={resetButton}
-              variant={resetArmed ? "danger" : "ghost"}
+              variant="ghost"
               size="sm"
               onClick={() => {
-                if (!resetArmed) {
-                  setResetArmed(true);
-                  return;
-                }
-                onResetSlots();
                 setResetArmed(false);
+                resetButton.current?.focus();
               }}
             >
-              {resetArmed ? m.settingsModelsResetConfirm() : m.settingsModelsReset()}
+              {m.settingsModelsResetCancel()}
             </Button>
-            {resetArmed && (
-              <>
-                {/* Cancel leaves the levels as they are and hands focus back to the reset. */}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setResetArmed(false);
-                    resetButton.current?.focus();
-                  }}
-                >
-                  {m.settingsModelsResetCancel()}
-                </Button>
-                <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-                  {m.settingsModelsResetNote()}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-      )}
+            <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+              {m.settingsModelsResetNote()}
+            </span>
+          </>
+        )}
+      </div>
     </section>
   );
   return (
@@ -340,11 +278,6 @@ export function ModelsSection({
           onSetDecisionUse={onSetDecisionUse}
         />
       )}
-      <LiveVoiceGroup
-        accountsKey={accountsKey}
-        onGeminiKept={setLiveVoiceGeminiKept}
-        decisionsGeminiKept={decisionsGeminiKept}
-      />
     </fieldset>
   );
 }

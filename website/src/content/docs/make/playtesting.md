@@ -27,7 +27,7 @@ We ran a first version on Linux with two small sample games: one normal program 
 
 We learned something useful. One sample game used random numbers, so every run was different. With no special setup, it passed only 4 of 10 runs. So our design asks each game to have a **test mode**, where the random numbers are the same each time.
 
-We have not run it on Windows, on Android, or with Godot, Unity or Unreal games yet.
+It has also played small sample games for Windows and Android. We have not run it with Godot, Unity or Unreal games yet.
 
 ## How to test with a person
 

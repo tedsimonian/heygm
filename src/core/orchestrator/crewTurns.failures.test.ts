@@ -310,7 +310,7 @@ describe("CrewSupervisor", () => {
     const failedEvent = events.find((e) => e.type === "turn_failed");
     expect(failedEvent).toMatchObject({
       taskId,
-      crewmate: "crewmate 1",
+      crewmate: "helper 1",
       title: "Refactor auth",
       error: "Error Code null: Internal error during token generation",
     });
@@ -616,7 +616,7 @@ describe("CrewSupervisor", () => {
       expect(cards().find((card) => card.title === PROVIDER_SIGN_IN_TITLE)).toBeDefined(),
     );
     expect(cards().find((card) => card.title === PROVIDER_SIGN_IN_TITLE)?.body).toBe(
-      "The helper could not reach Operator gateway, your custom connection. In Settings → Intelligence, press Edit on it, then Save to check it again.",
+      "The helper could not reach Operator gateway, your custom connection. In Settings → AI and spending, press Edit on it, then Save to check it again.",
     );
   });
 

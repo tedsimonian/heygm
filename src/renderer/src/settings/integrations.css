@@ -443,17 +443,9 @@
 
 /* The HeyGM Inbox's own box, under the connections. */
 .fm-integrations-inbox {
-  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-}
-
-.fm-integrations-inbox-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-4);
-  align-items: start;
 }
 
 .fm-integrations-inbox-title {
@@ -574,6 +566,7 @@
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-private-sites-head + .fm-private-sites-foot {
+.fm-private-sites-head + .fm-private-sites-foot,
+.fm-private-sites-foot:first-child {
   border-top: 0;
 }

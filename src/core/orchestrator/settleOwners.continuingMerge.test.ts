@@ -71,7 +71,7 @@ async function continuingMerge(): Promise<Harness> {
 /** The pull request merged where the project lives: no merge card was clicked (INF-3799). */
 async function mergedByHand(): Promise<Harness> {
   const h = await approved({ checkWatch: true });
-  h.supervisor.cards.takeDown(h.card.id, "The crewmate withdrew it.");
+  h.supervisor.cards.takeDown(h.card.id, "The helper withdrew it.");
   h.forge.merged = true;
   await tick();
   return h;

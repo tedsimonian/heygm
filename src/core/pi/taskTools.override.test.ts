@@ -14,11 +14,11 @@ function toolset() {
     plan: vi.fn(() => ({ taskId: "ab12cd34", key: "SCR-3", text: "Planned SCR-3" })),
     update: vi.fn(() => ({ text: "Updated SCR-3: title", ok: true })),
     drop: vi.fn(() => "Dropped SCR-3"),
-    withdrawMerge: vi.fn(() => "Withdrew the captain's kept merge approval on SCR-3."),
+    withdrawMerge: vi.fn(() => "Withdrew the user's kept merge approval on SCR-3."),
     pin: vi.fn(() => "Pinned SCR-3 to the top of Tasks: Panel build."),
-    override: vi.fn(() => "Recorded the captain's override on SCR-3."),
-    withdrawOverride: vi.fn(() => "Took back the captain's override on SCR-3."),
-    withdrawAllowance: vi.fn(() => "Took back the captain's yes on SCR-3."),
+    override: vi.fn(() => "Recorded the user's override on SCR-3."),
+    withdrawOverride: vi.fn(() => "Took back the user's override on SCR-3."),
+    withdrawAllowance: vi.fn(() => "Took back the user's yes on SCR-3."),
     link: vi.fn(() => "Recorded: SCR-1 blocks SCR-3"),
     query: vi.fn(() => ({ rows: [], total: 0 })),
     startAgain: vi.fn(async () => "SCR-4 replaces SCR-3. Started SCR-4."),
@@ -89,7 +89,7 @@ describe("update_task override", () => {
       holds: ["waits", "checks"],
       until: "task",
     })) {
-      expect(text, runtime).toBe("Recorded the captain's override on SCR-3.");
+      expect(text, runtime).toBe("Recorded the user's override on SCR-3.");
       expect(delegate.override, runtime).toHaveBeenCalledWith({
         task: "SCR-3",
         holds: ["waits", "checks"],

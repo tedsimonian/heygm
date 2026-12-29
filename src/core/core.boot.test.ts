@@ -78,7 +78,7 @@ vi.mock("./devices/dnsSd", async (importOriginal) => ({
 
 describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   const LINE =
-    "Your GM is running on local-test at 127.0.0.1:9 for this dev checkout; crewmates route as usual.";
+    "Your GM is running on local-test at 127.0.0.1:9 for this dev checkout; helpers route as usual.";
   let core: Core | undefined;
   let userDataDir: string;
   let quotaDir: string;
@@ -839,7 +839,7 @@ describe("calls, offered by every build", () => {
   });
 
   it.each(["0.2.0", "0.2.0-alpha.1"])(
-    "an installed %s offers calls, to the window and in the keys its first mate reads",
+    "an installed %s offers calls, to the window and in the keys its GM reads",
     async (version) => {
       userDataDir = scratchDir("heygm-core-calls-");
       quotaFixture("heygm-core-calls-quota-");
@@ -1033,7 +1033,7 @@ describe("directions saved before heard marks", () => {
       id: "d:squash",
       expectedRevision: 1,
       text: "Squash-merge every pull request.",
-      reason: "The captain ticked it.",
+      reason: "The user ticked it.",
       heard: { from: "card", card: "card-confirm-directions" },
     });
     answered.close();

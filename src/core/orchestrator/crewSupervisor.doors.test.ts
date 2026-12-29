@@ -50,7 +50,7 @@ function savedNote(id: string, title: string): Card {
 
 function toolOf(tools: BoundTool[], name: string): BoundTool {
   const tool = tools.find((candidate) => candidate.name === name);
-  if (!tool) throw new Error(`the first mate has no ${name}`);
+  if (!tool) throw new Error(`the GM has no ${name}`);
   return tool;
 }
 
@@ -198,7 +198,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       },
       "m",
     );
-    const held = `the crewmate on ${key} reports`;
+    const held = `the helper on ${key} reports`;
     const row = (await said(openWork, { index: true }))
       .split("\n")
       .find((line) => line.includes(id));

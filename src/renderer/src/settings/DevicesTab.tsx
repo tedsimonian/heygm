@@ -36,13 +36,14 @@ import {
 import type { DeviceSignIns } from "@shared/signIns";
 import { PHONE_APPS_LISTED } from "@shared/sitePages";
 import type { DeviceTailscale, TailscaleStatus } from "@shared/tailscale";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
+import { ANOTHER_GM_ITEM } from "../devices/FirstMateSwitcher";
 import { isView, updateThereWords } from "../devices/viewWords";
 import { ControllingTab } from "./ControllingTab";
 import { canOf } from "./DevicesLinks";
-import { canEditAddress, DevicesTabView } from "./DevicesTabView";
+import { canEditAddress, type DevicesPlace, DevicesTabView } from "./DevicesTabView";
 import { FirstMatesSection } from "./FirstMatesSection";
 import "./devices.css";
 import {
@@ -60,7 +61,7 @@ import {
   useSetups,
 } from "./devicesState";
 import type { DevicePanelMake } from "./devicesWords";
-import { SECTION_GAP } from "./settingRows";
+import { PlaceHead } from "./pages/pageParts";
 import { useManagedPolicyRead } from "./useManagedPolicy";
 
 export { DevicesTabView } from "./DevicesTabView";
@@ -129,37 +130,52 @@ export function DevicesTab() {
   const thisMac = useShellStore((s) => s.thisMac);
   // Several first mates kept: Your first mates leads, with Leave on the shown row.
   const several = useShellStore((s) => switches(s.firstMates));
+  const [place, setPlace] = useState<DevicesPlace>("list");
+  // The switcher's own rows open another GM's place (`openFirstMatesSettings`).
+  const anotherGmAsked = useShellStore(
+    (s) => s.settingsItem?.section === "devices" && s.settingsItem.item === ANOTHER_GM_ITEM,
+  );
+  useLayoutEffect(() => {
+    if (!anotherGmAsked) return;
+    useShellStore.getState().clearSettingsItem();
+    setPlace("gm");
+  }, [anotherGmAsked]);
   if (remoteOff) return <HomeDevicesTab remoteOff />;
-  if (!isView(thisMac)) {
+  const controls = isView(thisMac);
+  // Another GM is reached as its window, a kind the list may leave out.
+  const takesAnother =
+    controls || (policy != null && (!remoteAllows || remoteAllows.includes("computer-windows")));
+  if (place === "gm")
     return (
-      <>
-        {/* Another first mate is reached as its window, a kind the list may leave out. */}
-        {policy && (!remoteAllows || remoteAllows.includes("computer-windows")) && (
-          <FirstMatesSection />
-        )}
-        <HomeDevicesTab
-          policyPending={!policy}
-          policyFailed={failed}
-          {...(remoteAllows ? { remoteAllows } : {})}
+      <div data-devices="gm">
+        <PlaceHead
+          page={m.settingsPageDevices()}
+          title={m.settingsDevicesAnotherGm()}
+          about={m.settingsDevicesAnotherGmAbout()}
+          onBack={() => setPlace("list")}
         />
-      </>
-    );
-  }
-  return (
-    <>
-      {several && <FirstMatesSection />}
-      <ControllingTab mac={thisMac} rowHidden={several} />
-      {!several && <FirstMatesSection addOnly />}
-      <div style={{ marginTop: SECTION_GAP }}>
-        {thisMac.devicesNeedUpdateThere ? (
-          <div className="fm-devices-say" data-devices-wait="">
-            {updateThereWords(thisMac)}
-          </div>
-        ) : (
-          <HomeDevicesTab />
-        )}
+        {takesAnother && <FirstMatesSection addOnly={controls && !several} />}
       </div>
-    </>
+    );
+  const controlling = controls ? <ControllingTab mac={thisMac} rowHidden={several} /> : undefined;
+  if (controls && thisMac.devicesNeedUpdateThere)
+    return (
+      <div data-settings-rows="">
+        {controlling}
+        <div className="fm-devices-say" data-devices-wait="">
+          {updateThereWords(thisMac)}
+        </div>
+      </div>
+    );
+  return (
+    <HomeDevicesTab
+      place={place}
+      onPlace={setPlace}
+      controlling={controlling}
+      policyPending={!controls && !policy}
+      policyFailed={!controls && failed}
+      {...(!controls && remoteAllows ? { remoteAllows } : {})}
+    />
   );
 }
 
@@ -186,11 +202,17 @@ function HomeDevicesTab({
   policyPending = false,
   policyFailed = false,
   remoteAllows,
+  place = "list",
+  onPlace,
+  controlling,
 }: {
   remoteOff?: boolean;
   policyPending?: boolean;
   policyFailed?: boolean;
   remoteAllows?: readonly RemoteKind[];
+  place?: DevicesPlace;
+  onPlace?: (place: DevicesPlace) => void;
+  controlling?: ReactNode;
 }) {
   const thisMac = useShellStore((s) => s.thisMac);
   const fromView = isView(thisMac);
@@ -737,6 +759,8 @@ function HomeDevicesTab({
             setWorkerConfirming(answer);
           } else {
             keepTyped(answer.address);
+            // Its answer adds the computer anew, so it is asked where computers are added.
+            setSelected(null);
             setConfirming(answer);
           }
           return;
@@ -934,6 +958,8 @@ function HomeDevicesTab({
     }
     if ("tailscale" in arrival) {
       if (takeArrival()) {
+        setSelected(null);
+        onPlace?.("network");
         const pushes = tailscalePushes.current;
         setTailscaleBusy(true);
         void window.heygm.devices
@@ -952,12 +978,16 @@ function HomeDevicesTab({
     }
     if ("add" in arrival) {
       if (!takeArrival()) return;
+      // Its row and its questions stand on the page that adds computers.
+      setSelected(null);
+      onPlace?.("add");
       setReveal(parseRemoteLoginAddress(arrival.add) ?? arrival.add);
       void addAt(arrival.add);
       return;
     }
     if ("addressForm" in arrival) {
       if (!takeArrival()) return;
+      setSelected(null);
       openAddressForm();
       // The first mate's card asked for a computer that only takes work or only controls.
       if (arrival.can) setAddAbilities(grantOf(arrival.can));
@@ -1032,6 +1062,7 @@ function HomeDevicesTab({
     update,
     updateDevices,
     packageUpdate,
+    onPlace,
   ]);
 
   // A computer a card or a panel named (`settingsItem`): its row is chosen,
@@ -1066,6 +1097,9 @@ function HomeDevicesTab({
       policyFailed={policyFailed}
       selection={selected}
       onSelect={setSelected}
+      place={place}
+      {...(onPlace ? { onPlace } : {})}
+      controlling={controlling}
       devices={devices}
       directions={directions}
       signIns={signIns}

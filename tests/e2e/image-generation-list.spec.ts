@@ -10,6 +10,7 @@ import {
 } from "./accountFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
@@ -90,10 +91,7 @@ function seedGrok(
 
 async function openIntelligence(app: LaunchedApp): Promise<void> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  const tab = app.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-  await focusOn(tab);
-  await pressKey(tab, "Enter");
-  await expect(app.page.locator("[data-intelligence-block='web-search']")).toBeVisible();
+  await openSettingsPlace(app.page, "paid", { keys: true });
 }
 
 const imageList = (app: LaunchedApp) =>
@@ -108,7 +106,7 @@ const grokSwitch = (list: Locator) =>
 const savedChoice = (userDataDir: string) =>
   readSavedData(userDataDir, (db) => new SettingsStore(db).getImageGeneration());
 
-test("the Image generation list shows a connected Codex plan after Web search, and its switch turned off by keyboard stays off", async () => {
+test("the Image generation list shows a connected Codex plan, and its switch turned off by keyboard stays off", async () => {
   const userDataDir = scratchDir("heygm-image-generation-list-");
   seedCodex(userDataDir);
   launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -116,11 +114,6 @@ test("the Image generation list shows a connected Codex plan after Web search, a
   await openIntelligence(launched);
   let list = imageList(launched);
   await expect(list).toBeVisible();
-  await expect(
-    launched.page.locator(
-      "[data-intelligence-block='web-search'] + [data-intelligence-block='image-generation']",
-    ),
-  ).toHaveCount(1);
   await expect(list).toContainText(m.settingsImageGenerationHeading());
   const rows = list.locator("[data-setting-row]");
   await expect(rows).toHaveCount(1);

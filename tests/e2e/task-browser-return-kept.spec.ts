@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
 import { RETURNED_NOTICE } from "../../src/core/browser/browserControl";
 import { BROWSER_RETURNED_OPENING } from "../../src/core/orchestrator/captainWakes";
-import { RETURN_CONTROL_LABEL, TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { browserShellMessages } from "./browserScript";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -90,7 +90,7 @@ test("a command kept while the captain took control looks afresh once he returns
     // The snapshot reaches the browser while Take control reopens the slow sign-in page.
     await view(page, task.id)
       .locator("[data-browser-chrome]")
-      .getByRole("button", { name: TAKE_CONTROL_LABEL })
+      .getByRole("button", { name: m.cardPageTake() })
       .click();
     mock.releaseThreadAnswer();
     await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
@@ -108,7 +108,7 @@ test("a command kept while the captain took control looks afresh once he returns
 
     await view(page, task.id)
       .locator("[data-browser-chrome]")
-      .getByRole("button", { name: RETURN_CONTROL_LABEL })
+      .getByRole("button", { name: m.cardPageGive() })
       .click();
     await expect
       .poll(async () => (await detail())?.outcome ?? "", { timeout: 120_000 })

@@ -7,6 +7,7 @@ import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { seedQuotaFixture } from "./quotaFixtures";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * CD-3=A: the terminal needs_reauth state is a card plus the Subscriptions
@@ -82,7 +83,7 @@ test("a locked store says so, offers Retry, and never asks for Always Allow", as
   try {
     await expectClaudeConnected(app.page, CLAUDE_PERSONAL);
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await app.page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(app.page, "accounts");
     const row = app.page.locator(`[data-account-row="${CLAUDE_PERSONAL}"]`);
     // The truth: locked, and Retry is what asks macOS to unlock it. No grant
     // dialog appears for a locked store, so no "Always Allow".

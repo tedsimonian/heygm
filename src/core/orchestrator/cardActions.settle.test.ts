@@ -452,7 +452,7 @@ describe("CrewSupervisor", () => {
     const id = supervisor.addFirstmateCard({
       taskId: "dirty",
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "discard", label: "Discard", default: true, effect: SETTLE_DISCARD }],
     });
     supervisor.cardActions.act(id, "discard");
@@ -495,7 +495,7 @@ describe("CrewSupervisor", () => {
       supervisor.addFirstmateCard({
         taskId: "busy",
         title: "Settle",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [{ id: "discard", label: "Discard", default: true, effect: SETTLE_DISCARD }],
       });
     const first = offer();
@@ -530,7 +530,7 @@ describe("CrewSupervisor", () => {
         requiredActions: [],
         taskId,
         title: "Settle",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [
           {
             id: action,
@@ -631,7 +631,7 @@ describe("CrewSupervisor", () => {
       tasks.graph.link("covers", "covered", "blocks", "firstmate");
       merge("covers");
       await vi.waitFor(() => expect(settleWakes(ops)).toHaveLength(1));
-      expect(settleWakes(ops)[0]).toContain(`the captain chose ${mode} for task covers "Covers"`);
+      expect(settleWakes(ops)[0]).toContain(`the user chose ${mode} for task covers "Covers"`);
       expect(tasks.get("covered")?.status).toBe("open");
     },
   );
@@ -725,7 +725,7 @@ describe("CrewSupervisor", () => {
       tasks.updateFields(
         "captain-action",
         {
-          goal: "Prepare HeyGM for the App Store; ask the captain before signing or submission.",
+          goal: "Prepare HeyGM for the App Store; ask the user before signing or submission.",
         },
         "host",
       );
@@ -733,7 +733,7 @@ describe("CrewSupervisor", () => {
       tasks.placement.setGate(
         "gated",
         { kind: "captain", ref: "later-choice" },
-        "An existing captain decision holds this task.",
+        "An existing user decision holds this task.",
       );
       tasks.starts.setQueued("backlog", "unqueue-task", { actor: "captain" });
       for (const status of ["idle", "cancelled"] as const) {
@@ -833,9 +833,7 @@ describe("CrewSupervisor", () => {
 
     const rows = inbox.allFor(FIRSTMATE_RECIPIENT);
     expect(rows.map((row) => row.ref)).toEqual(["shell"]);
-    expect(rows.map(renderWake)[0]).toContain(
-      'the captain chose discard for task shell "Leftover"',
-    );
+    expect(rows.map(renderWake)[0]).toContain('the user chose discard for task shell "Leftover"');
   });
 
   it("never wakes for the Firstmate's own settle_task refusal", async () => {
@@ -862,7 +860,7 @@ describe("CrewSupervisor", () => {
       requiredActions: [],
       taskId: "merge",
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "merge-pr", label: "Merge PR", default: true, effect: SETTLE_MERGE }],
     });
     supervisor.cardActions.act(id, "merge-pr");
@@ -898,7 +896,7 @@ describe("CrewSupervisor", () => {
       requiredActions: [],
       taskId: "land",
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "land", label: "Land", default: true, effect: SETTLE_MERGE }],
     });
     supervisor.cardActions.act(id, "land");
@@ -998,7 +996,7 @@ describe("CrewSupervisor: the card thread", () => {
       { who: "captain", text: output },
     ]);
     const answer =
-      "I have asked the crew to repair the setup files. Keep the rebuild unconfirmed until it succeeds.";
+      "I have asked the helpers to repair the setup files. Keep the rebuild unconfirmed until it succeeds.";
     // The step's card takes the first mate's answer as a reply alone, the
     // write emit_card makes with body left out (docs/required-actions.md).
     expect(
@@ -1103,7 +1101,7 @@ describe("CrewSupervisor: the card thread", () => {
       retryConverse: vi.fn(),
       converseAboutCard: converse,
     });
-    const words = "ok i'm letting the crew drive it. declining this card now";
+    const words = "ok i'm letting the helpers drive it. declining this card now";
     const answers = [{ name: "anything_else", values: [], changed: true, written: words }];
     h.supervisor.cardActions.act(card.id, DECLINE_ACTION_ID, "chrome", { answers });
     expect(h.supervisor.cards.snapshot().find((entry) => entry.id === card.id)).toBeUndefined();
@@ -1147,7 +1145,7 @@ describe("CrewSupervisor: the card thread", () => {
       retryConverse: vi.fn(),
       converseAboutCard: vi.fn(),
     });
-    const words = "skip this one, the crew is doing it";
+    const words = "skip this one, the helpers are doing it";
     const answers = [{ name: "anything_else", values: [], changed: true, written: words }];
     h.supervisor.cardActions.act(card.id, "defer", "chrome", { answers });
     expect(h.supervisor.cards.snapshot().find((entry) => entry.id === card.id)).toBeUndefined();
@@ -1203,12 +1201,12 @@ describe("CrewSupervisor: the card thread", () => {
     });
     const key = h.tasks.get(helper)?.key;
     expect(corrected).toContain(
-      `Revised card "Rebuild the setup" (${card.id}) as the crewmate on ${key}.`,
+      `Revised card "Rebuild the setup" (${card.id}) as the helper on ${key}.`,
     );
     expect(corrected).toContain("Its required action is at generation 2.");
     expect(
       spec?.onReply?.({ cardId: card.id, text: `It is at ${remover}.`, answersMessage: asked }),
-    ).toContain(`it answers the captain's message ${asked} and ends that question`);
+    ).toContain(`it answers the user's message ${asked} and ends that question`);
 
     const cards = h.supervisor.cards.snapshot();
     expect(cards.filter((entry) => entry.taskId === taskId)).toHaveLength(1);
@@ -1358,7 +1356,7 @@ describe("CrewSupervisor: the card thread", () => {
     // The thread shows his words alone; the builder reads the reply as its
     // author did, settings included (FI3-617).
     expect(crew.promptCalls.at(-1)).toContain(
-      `What was said under its card, newest last:\n- captain: tilt it more\n${REPLY_SETTINGS_HEAD}\n- look: {"tiltDeg":57} (JSON), changed`,
+      `What was said under its card, newest last:\n- user: tilt it more\n${REPLY_SETTINGS_HEAD}\n- look: {"tiltDeg":57} (JSON), changed`,
     );
   });
 
@@ -1561,7 +1559,7 @@ describe("CrewSupervisor: the card thread", () => {
     harness.supervisor.cardActions.replyToCard(card.id, "what about X?");
     await tick();
     expect(harness.supervisor.facts.crewStatus(taskId)[0]?.thread).toBe(
-      "thread: 1 message, last from captain",
+      "thread: 1 message, last from user",
     );
     expect(harness.supervisor.cards.threadActivitySince(0)).toMatchObject([
       {

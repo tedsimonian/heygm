@@ -19,7 +19,7 @@ import { sinceLastUser } from "../providerRequest";
  * Each crewmate first reads the commit its working copy holds, which every
  * record names.
  */
-export const FM_GAP_MARKER = "first mate gap card";
+export const FM_GAP_MARKER = "GM gap card";
 export const KEEP_GAP_MARKER = "gap card through a fix";
 export const REWORD_GAP_MARKER = "gap card through a reworded check";
 export const FM_GAP_CARD = "Accept the switch checks without a second computer";
@@ -27,7 +27,7 @@ export const FM_GAP_ACCEPT = { id: "accept", label: "Accept the checked gaps" };
 export const BUILDER_GAP_CARD = "The switch check cannot run without a second computer";
 export const BUILDER_GAP_ACCEPT = { id: "accept", label: "Accept the gap" };
 /** What the crewmate's report asks; the scripted first mate answers it. */
-export const GAPS_HANDED = "My two switch checks wait on the captain's answer";
+export const GAPS_HANDED = "My two switch checks wait on the user's answer";
 const MISSING = "A second paired computer";
 const WHY = "The wrap-up stops further live trials.";
 
@@ -168,7 +168,7 @@ export const firstmateGapCard: Scenario =
       // The wake's tail may end past its opening line, so the newest report
       // in the whole request names the task.
       const task = [...body.matchAll(/reported on task ([\w-]+)/g)].at(-1)?.[1];
-      if (!task) throw new Error("The scripted first mate needs the reporting task's id.");
+      if (!task) throw new Error("The scripted GM needs the reporting task's id.");
       return {
         calls: [
           {
@@ -199,14 +199,14 @@ export const firstmateGapCard: Scenario =
     if (!turn.results.length)
       return { calls: [{ name: "bash", args: { command: "git rev-parse HEAD" } }] };
     const head = turn.results[0]?.match(HEAD)?.[0];
-    if (!head) throw new Error("The scripted crewmate needs its working copy's commit.");
+    if (!head) throw new Error("The scripted helper needs its working copy's commit.");
     const steps = marker === FM_GAP_MARKER ? handedSteps(head) : keptSteps(head);
     const next = steps[turn.results.length - 1];
     if (next) return { calls: [next] };
     if (marker !== FM_GAP_MARKER && turn.results.length === steps.length + 1) {
       const fixHead = turn.results[steps.length]?.match(HEAD)?.[0];
-      if (!fixHead) throw new Error("The scripted crewmate needs its fix's commit.");
+      if (!fixHead) throw new Error("The scripted helper needs its fix's commit.");
       return { calls: [afterFix(fixHead, marker === REWORD_GAP_MARKER)] };
     }
-    return { text: "The switch checks wait on the captain's answer." };
+    return { text: "The switch checks wait on the user's answer." };
   };

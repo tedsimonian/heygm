@@ -104,7 +104,7 @@ export function closeCardToolDescription(mode?: AppToolWordsMode): string {
   return [
     `Withdraw a card of YOUR OWN that is no longer valid or necessary, by the id ${appTool("emit_card", mode)} returned.`,
     "Never withdraw a note emitted as this turn's answer.",
-    "Close a decision only when the choice no longer applies, as obsolete, never to answer for the captain.",
+    "Close a decision only when the choice no longer applies, as obsolete, never to answer for the user.",
     // Someone else's card is said by close_card's own refusal, which names
     // revising it or replying on it (docs/card-threads.md, "Shared cards").
   ].join(" ");
@@ -531,7 +531,7 @@ export const FIRSTMATE_TITLE_REFUSAL =
  */
 // i18n-exempt: a refusal served only to the model
 export const ANSWERS_MESSAGE_REFUSAL_HINT =
-  "answers_message takes only the number of the captain's line it answers, as a wake or the card's thread gives it, such as 5897, never a message's id. A message with no such number, such as one typed outside any card, takes none: leave answers_message out. Nothing was shown.";
+  "answers_message takes only the number of the user's line it answers, as a wake or the card's thread gives it, such as 5897, never a message's id. A message with no such number, such as one typed outside any card, takes none: leave answers_message out. Nothing was shown.";
 
 const EMIT_CARD_REFUSAL_HINTS = { answers_message: ANSWERS_MESSAGE_REFUSAL_HINT } as const;
 
@@ -703,10 +703,10 @@ function requiredActionsDescription(role: EmitCardRole): string {
   const crewmate = role === "crewmate";
   // i18n-exempt: a tool description served to the first mate and its crew
   const declaring = crewmate
-    ? `, ${STEP_TERMINAL_FIELD}, ${STEP_SITE_FIELD}, and on a plan card's step only, when? {question, values}. ${STEP_WAITS} Merge never performs them; only the captain can. ${STEP_OWN_CARD}`
-    : ". Merge never performs them; only the captain can.";
+    ? `, ${STEP_TERMINAL_FIELD}, ${STEP_SITE_FIELD}, and on a plan card's step only, when? {question, values}. ${STEP_WAITS} Merge never performs them; only the user can. ${STEP_OWN_CARD}`
+    : ". Merge never performs them; only the user can.";
   // i18n-exempt: a tool description served to the first mate and its crew
-  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the crew lacks), criterion, prerequisites (task keys${crewmate ? ", or a plan card's part or step ids" : ""}, [] when none), completion (manual with label, device-version with deviceId and minVersion, or terminal)${declaring}${crewmate ? ` ${STEP_CHECK_FIRST}` : ""} Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Crew work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.${crewmate ? " A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge; a crewmate's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval." : " The first mate may declare immediately required actions on a non-merge card."}`;
+  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the helpers lack), criterion, prerequisites (task keys${crewmate ? ", or a plan card's part or step ids" : ""}, [] when none), completion (manual with label, device-version with deviceId and minVersion, or terminal)${declaring}${crewmate ? ` ${STEP_CHECK_FIRST}` : ""} Declare only the user's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Helper work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For helper work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a user step another task also needs is still declared, with that step's sharedId.${crewmate ? " A plan card declares its steps only the user can give the same way, which wait for approval, not a merge; a helper's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval." : " The GM may declare immediately required actions on a non-merge card."}`;
 }
 
 /**
@@ -859,7 +859,7 @@ type EmitCardParams = Omit<Static<typeof crewmateCardParams>, "actions" | "risk"
  * Claude crewmate reads it whole.
  */
 export const ALLOWS_PARAM =
-  "Mark the yes action of a consent ask: action names an ordinary action with no effect, covers says what a yes allows, as the card asks it. The captain's own click on it is recorded and served as already allowed to later turns of this task, its reviewer, a stronger-model retry and a takeover of its work, so none asks again. gate, for a call the action gate stopped, names the action key its refusal gave: the app shows the captain that exact call and its yes lets it run once; a key the gate has not stopped on this task is refused.";
+  "Mark the yes action of a consent ask: action names an ordinary action with no effect, covers says what a yes allows, as the card asks it. The user's own click on it is recorded and served as already allowed to later turns of this task, its reviewer, a stronger-model retry and a takeover of its work, so none asks again. gate, for a call the action gate stopped, names the action key its refusal gave: the app shows the user that exact call and its yes lets it run once; a key the gate has not stopped on this task is refused.";
 
 /**
  * The standing yes beside a kept write's send (docs/forge.md, "A yes that
@@ -869,7 +869,7 @@ export const ALLOWS_PARAM =
  */
 export function standingParam(mode?: AppToolWordsMode): string {
   // i18n-exempt: a tool description served to a crewmate
-  return `Only on a card asking to send one write kept by ${appTool("github_write", mode)} on your project, with at most one other action: the host adds another button, Yes, and make it standing, beside its send. Offer it when the task record, the rule's notes or your Already allowed list show the captain approved this same kind of write before. covers is the standing direction in the captain's voice, naming the kind of write and where, such as: Post replies to reporters on this project's issues. That click sends this write and asks the first mate to keep covers as a project direction heard from this card, so later writes it covers go with no card, naming it as ${appTool("github_write", mode)} allowance.`;
+  return `Only on a card asking to send one write kept by ${appTool("github_write", mode)} on your project, with at most one other action: the host adds another button, Yes, and make it standing, beside its send. Offer it when the task record, the rule's notes or your Already allowed list show the user approved this same kind of write before. covers is the standing direction in the user's voice, naming the kind of write and where, such as: Post replies to reporters on this project's issues. That click sends this write and asks the GM to keep covers as a project direction heard from this card, so later writes it covers go with no card, naming it as ${appTool("github_write", mode)} allowance.`;
 }
 
 /**
@@ -879,7 +879,7 @@ export function standingParam(mode?: AppToolWordsMode): string {
  * the crewmate: no sections, length or required items.
  */
 export const SINCE_SEEN_PARAM =
-  "If the captain saw an earlier merge card, summarize changes since in your words. Only the captain reads it.";
+  "If the user saw an earlier merge card, summarize changes since in your words. Only the user reads it.";
 
 /**
  * The saved-story rule, said once (INF-416 piece J). A top-level parameter,
@@ -903,7 +903,7 @@ export const SAVED_STORY_RULE = savedStoryRule("tools");
  * for the captain"). A top-level parameter, so a Claude crewmate reads it whole.
  */
 export const CARD_FILES_PARAM = [
-  "Files for the captain to open, edit, attach or send (absolute or working-copy-relative paths, <=1 GB each).",
+  "Files for the user to open, edit, attach or send (absolute or working-copy-relative paths, <=1 GB each).",
   "Never give a path instead (least of all on another computer or in temp/evidence folders). A revision's list replaces the card's.",
   // i18n-exempt: a parameter description served only to the crewmate's model
   "A merge card's files go in its story's files instead.",
@@ -950,7 +950,7 @@ export function cardReadsOf(
  * missed it on every two-part card; emit_card refuses a careful question
  * written in the body all the same (`carefulAskRefusal`).
  */
-const PLAN_PARTS_DESCRIPTION = `Only on an answer task's plan card: the tasks its approval files, each {id (kebab-case), title (at most ${TASK_TITLE_MAX} characters), short_title (its name in at most ${SHORT_TITLE_WORDS} words and ${SHORT_TITLE_MAX} characters, in the title's language), goal (at most ${servedNumber(PLAN_PART_GOAL_MAX)} characters), repo? (project name, the plan's own when absent), kind (what it delivers: implement, fix or chore ships a change through its project's delivery; research, reproduce, retrieval or plan, a read-only plan of its own, finds something out, changes nothing and opens no pull request), area? (required in a game, as spawn_crewmate's area), when? {question, values}: filed only when the captain's answer holds one, review? (why you recommend a careful review of it), needs: [{on: a part id, step id or task key, moment: approved (default: it needs that work's code, files or output) or merged (only when something outside its working copy must see that work merged or released), why: what must see it, required with merged}], [] when none, waits_for?: {integration, event, filter?, why: a few words read after Waiting for, such as the runtime library's 1.8.0 release}: an outside event as an Automation rule names it, such as another project's release, which the part also waits for, moment?: tag with moment_tag?: a tag name expression, such as ^v[0-9], as update_task sets them: it starts only once a tag, matching moment_tag when given, holds the work it needs merged}. A step's prerequisites may name part ids. The app draws a careful review tick on each change part's row, one part included, ticked for a part with a review; an answer part takes no review and no merged need on it; the body asks no careful question.`;
+const PLAN_PARTS_DESCRIPTION = `Only on an answer task's plan card: the tasks its approval files, each {id (kebab-case), title (at most ${TASK_TITLE_MAX} characters), short_title (its name in at most ${SHORT_TITLE_WORDS} words and ${SHORT_TITLE_MAX} characters, in the title's language), goal (at most ${servedNumber(PLAN_PART_GOAL_MAX)} characters), repo? (project name, the plan's own when absent), kind (what it delivers: implement, fix or chore ships a change through its project's delivery; research, reproduce, retrieval or plan, a read-only plan of its own, finds something out, changes nothing and opens no pull request), area? (required in a game, as spawn_crewmate's area), when? {question, values}: filed only when the user's answer holds one, review? (why you recommend a careful review of it), needs: [{on: a part id, step id or task key, moment: approved (default: it needs that work's code, files or output) or merged (only when something outside its working copy must see that work merged or released), why: what must see it, required with merged}], [] when none, waits_for?: {integration, event, filter?, why: a few words read after Waiting for, such as the runtime library's 1.8.0 release}: an outside event as an Automation rule names it, such as another project's release, which the part also waits for, moment?: tag with moment_tag?: a tag name expression, such as ^v[0-9], as update_task sets them: it starts only once a tag, matching moment_tag when given, holds the work it needs merged}. A step's prerequisites may name part ids. The app draws a careful review tick on each change part's row, one part included, ticked for a part with a review; an answer part takes no review and no merged need on it; the body asks no careful question.`;
 
 function crewmateCardParamsFor(mode?: AppToolWordsMode) {
   return Type.Object({
@@ -1013,7 +1013,7 @@ function crewmateCardParamsFor(mode?: AppToolWordsMode) {
         },
         {
           description:
-            "Bind an approval action to a recorded validation request; only the captain's click grants it, never a merge.",
+            "Bind an approval action to a recorded validation request; only the user's click grants it, never a merge.",
         },
       ),
     ),
@@ -1028,7 +1028,7 @@ function crewmateCardParamsFor(mode?: AppToolWordsMode) {
     ),
     body_file: Type.Optional(
       Type.String({
-        description: `Write UTF-8 HTML card bodies in the task's card body folder outside the working copy (absolute or folder-relative path). Revise in place only what the captain's words changed, so the app can mark it; full rewrites are fine if shape changed (say so first). Call ${appTool("emit_card", mode)} with the same id, current title and actions. Give exactly one of body_file or body; read only on this call.`,
+        description: `Write UTF-8 HTML card bodies in the task's card body folder outside the working copy (absolute or folder-relative path). Revise in place only what the user's words changed, so the app can mark it; full rewrites are fine if shape changed (say so first). Call ${appTool("emit_card", mode)} with the same id, current title and actions. Give exactly one of body_file or body; read only on this call.`,
       }),
     ),
   });
@@ -1069,17 +1069,17 @@ export { BROWSER_PAY_STEP } from "@shared/taskBrowser";
  * ride the top-level description, which a Claude model reads.
  */
 const BROWSER_HANDOFF_DESCRIPTION = [
-  "Optional: ask the captain to take over this task's browser for what only a person should do - a sign-in, a code, a payment - never in a card reply.",
+  "Optional: ask the user to take over this task's browser for what only a person should do - a sign-in, a code, a payment - never in a card reply.",
   `Give site (host), reason (why) and after (next step), each <=${TASK_BROWSER_REQUEST_MAX} chars.`,
   `A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as ${BROWSER_SIGN_IN_STEP}, beside one such as Leave waiting.`,
   "The app pauses your browser until control returns (resuming you once, earlier refs gone); put steps and values to copy in the body.",
   // i18n-exempt: served to a crewmate; a link pasted in the address field is kept nowhere (docs/task-browser.md, "Typing an address").
-  "While the captain holds the browser they can type or paste an address there, so never ask for a link in a reply.",
+  "While the user holds the browser they can type or paste an address there, so never ask for a link in a reply.",
   `Returning control gives the signed-in site, never permission to buy, pay or submit something that matters; ${browserCommand("stop")} withdraws a waiting request.`,
   // What a purchase review names lives in the browser's home view and the
   // help of the commands that press (`BROWSER_RULES.review`), read when the
   // work reaches a purchase; this keeps who makes it (INF-6570's budget card).
-  "A purchase, booking or other submission that commits the captain is the captain's to make: prepare it up to its last step and ask here, with the card as its review; your browser's home view says what a review names.",
+  "A purchase, booking or other submission that commits the user is the user's to make: prepare it up to its last step and ask here, with the card as its review; your browser's home view says what a review names.",
 ].join(" ");
 
 /**
@@ -1089,8 +1089,8 @@ const BROWSER_HANDOFF_DESCRIPTION = [
  * rules ride its own top-level description, which a Claude model reads.
  */
 const BROWSER_SIGN_IN_DESCRIPTION = [
-  "Optional, only beside browser_handoff: true whenever the captain will sign in to the site or create an account there.",
-  "The captain's Take control then opens the site in this computer's kept browser profile, where the sign-in stays for later tasks under the captain's rule.",
+  "Optional, only beside browser_handoff: true whenever the user will sign in to the site or create an account there.",
+  "The user's Take control then opens the site in this computer's kept browser profile, where the sign-in stays for later tasks under the user's rule.",
   "Never for a code, a payment or a review alone.",
 ].join(" ");
 
@@ -1384,7 +1384,7 @@ async function emitCard(
     );
   }
   if (options.firstmate && params.body_file !== undefined) {
-    throw new Error("Card refused: the first mate's cards use inline body, not body_file.");
+    throw new Error("Card refused: the GM's cards use inline body, not body_file.");
   }
   const sourceBody =
     params.body_file !== undefined
@@ -1403,7 +1403,7 @@ async function emitCard(
   const keptOpen = (params.actions ?? []).find((action) => Object.hasOwn(action, "keeps_open"));
   if (keptOpen) {
     throw new Error(
-      `Card refused: action "${keptOpen.id}" passes keeps_open, which is retired. Every action closes the card, and the captain asks for changes by reply: drop keeps_open, and drop an action that only asked for a revision.`,
+      `Card refused: action "${keptOpen.id}" passes keeps_open, which is retired. Every action closes the card, and the user asks for changes by reply: drop keeps_open, and drop an action that only asked for a revision.`,
     );
   }
   const id = parseStableCardId(params.id);

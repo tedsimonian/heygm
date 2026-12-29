@@ -67,7 +67,7 @@ describe("clearing the answers interim lines kept", () => {
       text: "Watts.",
       answersMessage: first.id,
     });
-    expect(answer).toContain(`It answers the captain's message ${first.id}.`);
+    expect(answer).toContain(`It answers the user's message ${first.id}.`);
     const asked = cards.addMessage(id, "captain", "Plan the architecture first.");
     cards.replyFromCrewmate("t1", {
       cardId: id,
@@ -112,7 +112,7 @@ describe("clearing the answers interim lines kept", () => {
           text: "The plan is on the card, once more.",
           answersMessage: asked.id,
         }),
-      ).toContain(`It answers the captain's message ${asked.id}.`);
+      ).toContain(`It answers the user's message ${asked.id}.`);
       expect(restarted.threadAwaitingAuthor("t1")).toBe(false);
       restarted.dispose();
     } finally {

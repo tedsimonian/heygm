@@ -67,9 +67,9 @@ describe("the first mate's start of a change its crew stopped", () => {
     await wakeTurn(f);
     const text = await f.startNow();
     expect(text).toContain(
-      "if neither holds, leave it waiting, since its stop said someone outside the captain and crew ends the wait; when another task's close ends it, link it with link_tasks blocks from that task.",
+      "if neither holds, leave it waiting, since its stop said someone outside the user and the helpers ends the wait; when another task's close ends it, link it with link_tasks blocks from that task.",
     );
-    expect(text).not.toContain("ask the captain");
+    expect(text).not.toContain("ask the user");
   });
 
   // INF-15889's plan, part wait-owner: no one else ends a wait the first mate owns, so its refusal names the first mate's own move.
@@ -81,13 +81,13 @@ describe("the first mate's start of a change its crew stopped", () => {
       "if neither holds, its stop said you end the wait: do what it waits until, then start it with reason naming what you did.",
     );
     expect(text).not.toContain("leave it waiting");
-    expect(text).not.toContain("ask the captain");
+    expect(text).not.toContain("ask the user");
   });
 
   it("refuses with the captain's card when the stop said the captain ends the wait", async () => {
     const f = stopped("captain");
     await wakeTurn(f);
-    expect(await f.startNow()).toContain("if neither holds, ask the captain on one card.");
+    expect(await f.startNow()).toContain("if neither holds, ask the user on one card.");
   });
 
   it("starts it on the reason that cleared and names that reason on its line", async () => {

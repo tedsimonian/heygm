@@ -63,13 +63,13 @@ const left = endsAt ? Math.max(0, endsAt - now) : 0;
   `endsAt`; the panel derives everything else from it.
 - At zero the panel says so quietly: the title at `--fg-1`, the dot `warn`. It
   does not flash, it makes no sound, and it never raises a card - a card is
-  for a decision the captain must make, and a timer reaching zero is a fact on
+  for a decision the user must make, and a timer reaching zero is a fact on
   a panel he is looking at.
 - No pulsing and no spinner. A number counting down IS the motion.
 
 ## A scratchpad: the store, and nothing clever
 
-A few lines the captain types and finds again tomorrow.
+A few lines the user types and finds again tomorrow.
 
 - Local state while typing; write the store on blur (and on a debounce if he
   types for a long time). Never write the store on every keystroke.

@@ -782,9 +782,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, action %3$@, under its rule in Settings → Integrations.</string>
+      <string>%2$@, action %3$@, under its rule in Settings → Games and tools.</string>
       <key>other</key>
-      <string>%2$@, actions %3$@, under its rule in Settings → Integrations.</string>
+      <string>%2$@, actions %3$@, under its rule in Settings → Games and tools.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -3166,9 +3166,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Its files bring %1$ld panel, which arrives off; Settings, Panels turns it on.</string>
+      <string>Its files bring %1$ld panel, which arrives off; Settings → Look and sound turns it on.</string>
       <key>other</key>
-      <string>Its files bring %1$ld panels, which arrive off; Settings, Panels turns each on.</string>
+      <string>Its files bring %1$ld panels, which arrive off; Settings → Look and sound turns each on.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3182,9 +3182,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Its files bring %1$ld runbook, which arrives off; Settings, Runbooks turns it on.</string>
+      <string>Its files bring %1$ld runbook, which arrives off; Settings → GM and helpers turns it on.</string>
       <key>other</key>
-      <string>Its files bring %1$ld runbooks, which arrive off; Settings, Runbooks turns each on.</string>
+      <string>Its files bring %1$ld runbooks, which arrive off; Settings → GM and helpers turns each on.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3886,9 +3886,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>On your computer, repeats only this exact read, up to %1$ld time. You can stop it in Settings → Secrets.</string>
+      <string>On your computer, repeats only this exact read, up to %1$ld time. You can stop it in Settings → Privacy and data.</string>
       <key>other</key>
-      <string>On your computer, repeats only this exact read, up to %1$ld times. You can stop it in Settings → Secrets.</string>
+      <string>On your computer, repeats only this exact read, up to %1$ld times. You can stop it in Settings → Privacy and data.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

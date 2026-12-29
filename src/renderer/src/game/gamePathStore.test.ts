@@ -2,9 +2,12 @@ import * as m from "@shared/i18n/messages.generated";
 import { afterEach, expect, test, vi } from "vitest";
 import { useShellStore } from "../app/store";
 import {
+  askQuestions,
   justTalk,
+  openDecisions,
   openGame,
   openGamePath,
+  openGameStep,
   startAnother,
   startFromIdea,
   useGamePath,
@@ -57,6 +60,39 @@ test("a list read late opens no game once the person went to My games", async ()
   list.resolve(LISTED);
   await settled();
   expect(asked).not.toHaveBeenCalled();
+});
+
+test("a list read late leaves the person on the step they pressed, with the game's news", async () => {
+  const { list, open } = bridge();
+  useGamePath.setState({ game: { ...VIEW, kept: false } as never });
+  openGamePath();
+  openGameStep("demo");
+  list.resolve(LISTED);
+  open.resolve(VIEW);
+  await settled();
+  expect(useGamePath.getState()).toMatchObject({
+    game: VIEW,
+    place: { step: "demo", question: null },
+  });
+});
+
+test.each([
+  ["a step", () => openGameStep("demo"), { place: { step: "demo", question: null }, over: null }],
+  [
+    "a question",
+    () => askQuestions("idea", ["pitch"]),
+    { place: { step: "idea", question: "pitch" }, over: null },
+  ],
+  ["the decisions", () => openDecisions(), { over: "decisions" }],
+])("a game that opens late does not take the person from %s", async (_, move, there) => {
+  const { open } = bridge();
+  Object.assign(window.heygm.game, { notebook: () => new Promise(() => {}) });
+  useGamePath.setState({ game: { ...VIEW, kept: false } as never });
+  const opening = openGame("moth");
+  move();
+  open.resolve(VIEW);
+  await opening;
+  expect(useGamePath.getState()).toMatchObject({ game: VIEW, ...there });
 });
 
 test("the path opens the game to go on with when nobody moved on", async () => {

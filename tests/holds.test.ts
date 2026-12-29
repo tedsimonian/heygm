@@ -46,7 +46,7 @@ describe("the holds registry check", () => {
   it("refuses a hold's sentence written by hand", () => {
     const site = {
       path: "src/core/orchestrator/prCi.ts",
-      text: "return `Cannot merge yet. Soft hold quota: the captain's own words pass it.`;",
+      text: "return `Cannot merge yet. Soft hold quota: the user's own words pass it.`;",
     };
     expect(holdProblems(HOLDS, [...sites, site], docs)).toEqual([
       expect.stringContaining("src/core/orchestrator/prCi.ts:1: a hold's sentence written by hand"),
@@ -144,7 +144,7 @@ describe("an override naming the kept write", () => {
   // captain's click or a yes the write itself names, never an override.
   it("is refused whole, the refusal naming the hold's own way", () => {
     expect(overrideRefusal(["checks", "kept-write"])).toBe(
-      "Override refused: nothing was recorded. Soft hold kept-write: it passes when the captain clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's crew is served, heard from the captain, by its d: id, a card on the task's Already allowed list, or standing for the captain's standing override.",
+      "Override refused: nothing was recorded. Soft hold kept-write: it passes when the user clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's helpers are served, heard from the user, by its d: id, a card on the task's Already allowed list, or standing for the user's standing override.",
     );
   });
 });

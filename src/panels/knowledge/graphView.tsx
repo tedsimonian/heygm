@@ -3,7 +3,7 @@ import type {
   PanelKnowledgeEntryConnection,
   PanelKnowledgeGraph,
 } from "@heygm/contracts";
-import { Button, focusWithRing } from "@heygm/ui";
+import { Button, focusWithRing, KeyWords } from "@heygm/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
@@ -695,7 +695,7 @@ export function GraphView({
       <p id="fm-kg-keys" className="fm-kb-hint">
         {m.knowledgePanelPointerHint()}
         <br />
-        {m.knowledgePanelKeyHint()}
+        <KeyWords>{m.knowledgePanelKeyHint()}</KeyWords>
       </p>
       <section className="fm-kb-connections" data-knowledge-connections={node ?? ""}>
         <h4>

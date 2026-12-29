@@ -111,7 +111,7 @@ describe("a switch to another model asked mid-turn", () => {
     });
     expect(asked).toEqual({
       ok: true,
-      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" moves to GPT-6.1 Sol on Codex once its crewmate's turn ends.`,
+      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" moves to GPT-6.1 Sol on Codex once its helper's turn ends.`,
     });
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
       by: "captain",
@@ -456,7 +456,7 @@ describe("a change of effort asked mid-turn", () => {
     expect(servedNow(h)).toBe("xhigh");
     expect(askEffort(h.supervisor, h, "low")).toEqual({
       ok: true,
-      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" reopens at low effort once its crewmate's turn ends.`,
+      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" reopens at low effort once its helper's turn ends.`,
     });
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({
       override_reasoning: "low",
@@ -573,7 +573,7 @@ describe("a change of effort asked mid-turn", () => {
     await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(2));
     expect(askEffort(h.supervisor, h, "medium")).toEqual({
       ok: true,
-      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" reopens at medium effort once its crewmate's turn ends.`,
+      text: `${h.tasks.get(h.taskId)?.key} "Fix the header" reopens at medium effort once its helper's turn ends.`,
     });
     release();
     await vi.waitFor(() => expect(h.supervisor.moves.efforts.isRunning(h.taskId)).toBe(false));

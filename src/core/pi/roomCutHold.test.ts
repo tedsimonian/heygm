@@ -19,7 +19,7 @@ import { expect, it } from "vitest";
 import { cutShortTurn, holdingRecoverableAttempt, ROOM_CUT_TEXT } from "./failedTurns";
 import { type ObservedRequest, seatEventsFromPiEvent } from "./piEvents";
 
-const CUT_WORDS = "The crew reports three tasks waiting and one";
+const CUT_WORDS = "The helper reports three tasks waiting and one";
 const FULL_WORDS = "The full deploy report, cut at the model's whole allowance.";
 const STOP_WORDS = "Aye.";
 const TOOL_WORDS = "Reading the deploy log first.";

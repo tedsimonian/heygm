@@ -145,9 +145,9 @@ function offeredCalls(refusal: string): Call[] {
     const origins = /^origin set to (?:one of )?(.+)$/.exec(way)?.[1];
     if (origins)
       return origins.split(", ").map((name) => ({ origin: name.replace(/ \(".*"\)$/, "") }));
-    const messages = /^ask_id set to (?:one of )?(.+) for the captain's message$/.exec(way)?.[1];
+    const messages = /^ask_id set to (?:one of )?(.+) for the user's message$/.exec(way)?.[1];
     if (messages) return messages.split(", ").map((id) => ({ ask_id: id }));
-    if (way === `ask_id "" for work that answers none of the captain's messages`)
+    if (way === `ask_id "" for work that answers none of the user's messages`)
       return [{ ask_id: "" }];
     if (way === "origin left out") return [{}];
     return [{ origin: `unreadable way: ${way}` }];
@@ -195,15 +195,14 @@ const MIXES: Kind[][] = [
   ...KINDS.flatMap((first, at) => KINDS.slice(at + 1).map((second) => [first, second])),
 ];
 const CASES: [string, Kind[], boolean][] = [
-  ["the captain's message alone", [], true],
+  ["the user's message alone", [], true],
   ...MIXES.flatMap((kinds): [string, Kind[], boolean][] => [
     [kinds.join(" + "), kinds, false],
-    [`${kinds.join(" + ")}, with the captain's message`, kinds, true],
+    [`${kinds.join(" + ")}, with the user's message`, kinds, true],
   ]),
 ];
 
-const CAPTAINS_WORDS_ONLY =
-  "cost_limit is set only on the captain's words: ask them on a card first.";
+const CAPTAINS_WORDS_ONLY = "cost_limit is set only on the user's words: ask them on a card first.";
 
 describe("an origin the turn cannot name is refused with every source and the calls that pass", () => {
   // Bounded check: every mix of up to two of the seven wake kinds, with and

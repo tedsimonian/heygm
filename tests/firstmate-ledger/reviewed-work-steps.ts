@@ -6,9 +6,9 @@ export default [
   // makes the review an operation at any care, what each care asks the care
   // runbook's.
   {
-    rule: "a review is commissioned when the builder's report or the captain asks for one",
+    rule: "a review is commissioned when the builder's report or the user asks for one",
     home: { guide: "delivery" },
-    says: "when a builder's report or the captain asks for one, spawn_crewmate with review_of naming that task and the user's words",
+    says: "when a builder's report or the user asks for one, spawn_crewmate with review_of naming that task and the user's words",
   },
   {
     rule: "what each care asks is the care guidance's, never a hold of the host's",
@@ -16,14 +16,14 @@ export default [
     says: "what each care asks is the care guidance's, never a hold of the host's",
   },
   {
-    rule: "every fix and review steer carries the captain's latest decision",
+    rule: "every fix and review steer carries the user's latest decision",
     home: { guide: "delivery" },
-    says: "Carry the latest captain decision into every fix and review steer; a genuinely new, materially different problem is still reviewable.",
+    says: "Carry the latest user decision into every fix and review steer; a genuinely new, materially different problem is still reviewable.",
   },
   {
     rule: "every auto-fix finding reaches the builder verbatim, with the fixer preamble",
     home: { wake: "builder findings" },
-    says: "double-check each finding is legitimate before changing code, identify all sibling sites of the broken invariant, repair the whole defect class with one small correction rather than new machinery, retrace normal callers, never resolve a finding by reverting the author's intentional change, never implement a finding the captain declined or undo a fix the captain chose merely to satisfy an earlier goal, and verify each is resolved.",
+    says: "double-check each finding is legitimate before changing code, identify all sibling sites of the broken invariant, repair the whole defect class with one small correction rather than new machinery, retrace normal callers, never resolve a finding by reverting the author's intentional change, never implement a finding the user declined or undo a fix the user chose merely to satisfy an earlier goal, and verify each is resolved.",
   },
   {
     rule: "info findings never block",
@@ -32,9 +32,9 @@ export default [
   },
   {
     // INF-4338's direction D: the reviewer raises the card, the first mate none.
-    rule: "an ask-user finding is its reviewer's to put to the captain",
+    rule: "an ask-user finding is its reviewer's to put to the user",
     home: { wake: "findings" },
-    says: "An ask-user finding is its reviewer's to put to the captain on its own Review finding card, whose answer the host sends to the builder: raise no card for it.",
+    says: "An ask-user finding is its reviewer's to put to the user on its own Review finding card, whose answer the host sends to the builder: raise no card for it.",
   },
   {
     // INF-125 also binds a pending review to current proof/state, not just code.

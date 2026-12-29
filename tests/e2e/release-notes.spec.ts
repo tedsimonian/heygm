@@ -52,7 +52,7 @@ const ENTRIES = [
   }),
   entry("past-cards", "feature", "Read a closed card again", {
     highlight: 2,
-    body: "Ask your first mate for an earlier card and it comes forward as it was.",
+    body: "Ask your GM for an earlier card and it comes forward as it was.",
   }),
   entry("task-facts", "improvement", "Task status reads the same everywhere", {
     highlight: 3,
@@ -163,6 +163,7 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     ...settings.getLayout(),
     hiddenPanels: { activity: false, now: false, automation: false },
     newsAsCards: true,
+    keepStudioOpen: true,
   });
   new CardStore(db).upsert({
     id: "card-fm-open-decision",

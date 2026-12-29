@@ -33,7 +33,7 @@ export const WORDLESS_CLOSE_PROMPT_MARKER = "and close without words";
  */
 export const WRITING_PROMPT_MARKER = "and say it as you write it";
 
-export const WRITING_LEAD = "Reading the crew's work now.";
+export const WRITING_LEAD = "Reading the helpers' work now.";
 
 export const lastTurnWords: Scenario =
   () =>

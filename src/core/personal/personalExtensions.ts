@@ -913,7 +913,7 @@ export class PersonalExtensions {
         "commit",
         "-q",
         "-m",
-        `remove ${id} on the captain's word`,
+        `remove ${id} on the user's word`,
         "--only",
         "--",
         id,

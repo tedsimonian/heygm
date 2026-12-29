@@ -56,19 +56,19 @@ describe("what the record says of a task's start", () => {
   });
 
   it("says why a start could not begin in the bar and leaves the pill's reason empty", () => {
-    expect(
-      recordStartOf(task({ startNotice: { reason: "No crewmate could start." } }), NOW),
-    ).toEqual({
-      reason: "",
-      inFlight: false,
-      notice: "Could not start. No crewmate could start.",
-    });
+    expect(recordStartOf(task({ startNotice: { reason: "No helper could start." } }), NOW)).toEqual(
+      {
+        reason: "",
+        inFlight: false,
+        notice: "Could not start. No helper could start.",
+      },
+    );
   });
 
   // INF-13309's finding 3: a start that failed for want of room says, once, that it starts again by itself.
   it("says a start that failed for want of room starts again by itself", () => {
     const reason =
-      "This Mac has no subscription of its own that can take this task now. Sign it in to one in Settings → Intelligence.";
+      "This Mac has no subscription of its own that can take this task now. Sign it in to one in Settings → AI and spending.";
     expect(recordStartOf(task({ startNotice: { reason, retries: true } }), NOW).notice).toBe(
       `Could not start. ${reason} It starts again by itself once a subscription there has room.`,
     );

@@ -461,7 +461,7 @@ const CHANGES: {
 }[] = [
   { what: "nothing", same: true, make: () => undefined },
   {
-    what: "the captain takes the browser",
+    what: "the user takes the browser",
     same: true,
     make: (f) => f.browsers.takeControl(TASK, f.handle),
   },
@@ -568,7 +568,7 @@ describe("bringing a key a website shows", () => {
     expect(card?.body).toContain("Keys · Production app");
     expect(card?.body).toContain("Production app · API key secret · ••••••••");
     expect(card?.body).toContain("The deploy reads this key");
-    expect(card?.body).not.toContain("in the crewmate");
+    expect(card?.body).not.toContain("in the helper");
     expect(await f.press()).toEqual({ brought: true });
     expect(f.heard).toEqual([
       {
@@ -694,7 +694,7 @@ describe("bringing a key a website shows", () => {
     const answer = await f.ask(refBy(await f.look(), keyLine));
     expect(answer).toMatchObject({
       state: "unavailable",
-      help: expect.stringContaining("ask the captain on a card"),
+      help: expect.stringContaining("ask the user on a card"),
     });
     expect(f.cards).toEqual([]);
   });

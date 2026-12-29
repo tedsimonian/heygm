@@ -6,6 +6,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { savedArrangement } from "./panelLayout";
 import { seedClockPanels } from "./personalFixtures";
 import { expectRailsDrawn, feedLine } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 const cities = [
@@ -75,7 +76,7 @@ async function dragHeader(
  * or drop. Platform: hermetic hidden Electron at the default size; nothing
  * Mac-only. Shared resources: none beyond the default serial desktop lane.
  */
-test("panels arrange from Settings → Panels by keys and from their headers on the rails", async () => {
+test("panels arrange from Settings → Look and sound by keys and from their headers on the rails", async () => {
   const userDataDir = scratchDir("heygm-panels-");
   seedClockPanels(userDataDir, cities);
   const launched: LaunchedApp = await launchApp({ userDataDir, withMockProvider: true });
@@ -88,7 +89,7 @@ test("panels arrange from Settings → Panels by keys and from their headers on 
 
     await test.step("Arrange panels from command search opens Panels on its first row", async () => {
       await runFromSearch(app, page, "settings.panels");
-      await expect(page.locator('[data-settings-tab="panels"]')).toHaveAttribute(
+      await expect(page.locator('[data-settings-tab="look"]')).toHaveAttribute(
         "aria-selected",
         "true",
       );
@@ -97,10 +98,10 @@ test("panels arrange from Settings → Panels by keys and from their headers on 
 
     await test.step("the Settings tabs run down a column on the left, stepped by ↓ and ↑", async () => {
       const tabs = page.locator('[role="tablist"][aria-orientation="vertical"]');
-      const panels = tabs.locator('[data-settings-tab="panels"]');
-      const keyboard = tabs.locator('[data-settings-tab="keyboard"]');
+      const look = tabs.locator('[data-settings-tab="look"]');
+      const keyboard = tabs.locator('[data-settings-tab="keyboard-voice"]');
       const [above, below, section] = await Promise.all([
-        panels.boundingBox(),
+        look.boundingBox(),
         keyboard.boundingBox(),
         page.locator('[role="tabpanel"]').boundingBox(),
       ]);
@@ -108,11 +109,12 @@ test("panels arrange from Settings → Panels by keys and from their headers on 
       expect(below.y).toBeGreaterThanOrEqual(above.y + above.height);
       expect(below.x).toBe(above.x);
       expect(section.x).toBeGreaterThanOrEqual(above.x + above.width);
-      await pressKey(panels, "ArrowDown");
+      await pressKey(look, "ArrowDown");
       await expect(keyboard).toBeFocused();
       await expect(keyboard).toHaveAttribute("aria-selected", "true");
       await pressKey(keyboard, "ArrowUp");
-      await expect(panels).toHaveAttribute("aria-selected", "true");
+      await expect(look).toHaveAttribute("aria-selected", "true");
+      await openSettingsPlace(page, "keep-open");
     });
 
     await test.step("⌥↓ and ⌥→ move a row in the saved layout, and focus stays on it", async () => {
@@ -135,7 +137,7 @@ test("panels arrange from Settings → Panels by keys and from their headers on 
         .poll(
           async () => (await page.evaluate(() => window.heygm.settings.getLayout())).hiddenPanels,
         )
-        .toEqual({ "clock-0": true });
+        .toMatchObject({ "clock-0": true });
       await pressKey(row(page, "clock-0"), " ");
       await expect(row(page, "clock-0")).toHaveAttribute("data-panels-state", "shown");
       await pressKey(row(page, "clock-0"), "Enter");

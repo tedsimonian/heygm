@@ -169,7 +169,7 @@ test("search restores a put-aside card and the cards-only picker finds another p
     await expect(picker.field).toBeFocused();
     await expect(picker.field).toHaveValue("");
     await expect(picker.rows).toHaveText([
-      new RegExp(`${SHOWN}.*First mate`),
+      new RegExp(`${SHOWN}.*GM`),
       new RegExp(`${ASIDE}.*Desktop client.*Shown`),
       new RegExp(`${HELD}.*Website.*Other project`),
     ]);

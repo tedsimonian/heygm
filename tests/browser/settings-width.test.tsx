@@ -1,12 +1,14 @@
+import { SETTINGS_PAGE_IDS } from "@shared/settingsLayout";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { freshHome, offeredSettingsSections } from "./freshHome";
+import { freshHome, offeredInners } from "./freshHome";
 import { within } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openWindow } from "./window";
 
-test("at the smallest window every Settings section opens and none needs a sideways scroll", async () => {
+test("at the smallest window every Settings page and inner page opens and none needs a sideways scroll", async () => {
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const home = freshHome();
   const bridge = fakeBridge(home);
@@ -16,19 +18,14 @@ test("at the smallest window every Settings section opens and none needs a sidew
   await expect.element(tabs).toBeVisible();
   const screen = document.querySelector<HTMLElement>('[data-screen-label="Settings"]');
   if (!screen) throw new Error("Settings drew no screen");
-  // Every section the app declares that the home offers; Observe's gate is
-  // open in a run from source (docs/dev-observe.md), as the fresh home's
-  // answer says, and Secrets' is shut without protected storage.
-  const labels = offeredSettingsSections(home).map((section) => section.label);
-  for (const label of labels) {
-    const tab = tabs.getByRole("tab", { name: label, exact: true });
-    await userEvent.click(tab);
-    await expect.element(tab).toHaveAttribute("aria-selected", "true");
+  for (const id of [...SETTINGS_PAGE_IDS, ...offeredInners(home)]) {
+    await openSettingsPlace(id);
+    const tab = page.getByRole("tab", { selected: true });
     expect(
       within(tab.element().getBoundingClientRect(), screen.getBoundingClientRect()),
-      `${label}'s tab stays in the window`,
+      `${id}'s tab stays in the window`,
     ).toEqual([]);
-    expect(screen.scrollWidth - screen.clientWidth, `${label} has no horizontal scrolling`).toBe(0);
+    expect(screen.scrollWidth - screen.clientWidth, `${id} has no horizontal scrolling`).toBe(0);
   }
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

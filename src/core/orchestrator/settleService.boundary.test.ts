@@ -76,11 +76,11 @@ describe("the last look before a merge goes out", () => {
       "its policies changed; recheck the current requirements before trying again",
     ],
     [
-      "its crewmate started working",
+      "its helper started working",
       (world) => {
         world.live.runtime = "streaming";
       },
-      "its crewmate is still working",
+      "its helper is still working",
     ],
     [
       "its delivery stopped opening pull requests",
@@ -97,7 +97,7 @@ describe("the last look before a merge goes out", () => {
       '"Correct the meter" is not yours to do: autonomy is off for this task (Meter asks before merging).',
     ],
     [
-      "its crewmate asked the captain something",
+      "its helper asked the user something",
       (world) =>
         world.cards.put({
           id: "card-question",
@@ -179,7 +179,7 @@ describe("an app-approved merge with a reported check-back", () => {
   it("does not turn an ended approval into a waiting approval", async () => {
     const world = reminderWorld();
     const sent = lastLook(world, () =>
-      world.approvals.revokeMergeAuthorization(TASK, "the captain interrupted it"),
+      world.approvals.revokeMergeAuthorization(TASK, "the user interrupted it"),
     );
     await world.kept.runMergeAuthorization(TASK);
     expect(sent).toEqual([]);
@@ -224,13 +224,13 @@ describe("an app-approved merge with a reported check-back", () => {
       "scheduled continuation",
     ],
     [
-      "captain gate",
+      "user gate",
       (world) =>
         world.tasks.placement.setGate(TASK, {
           kind: "captain",
           ref: "card-plan",
         }),
-      "parked on the captain",
+      "parked on the user",
     ],
     [
       "reminder plus question",
@@ -253,13 +253,13 @@ describe("an app-approved merge with a reported check-back", () => {
       'open question "Which meter reads first?"',
     ],
     [
-      "reminder then captain wait",
+      "reminder then user wait",
       (world) =>
         world.tasks.turns.recordReport(TASK, {
           text: "Choose the meter order before merging.",
           declared: { wait: { reason: "Choose the meter order", cardId: "card-plan" } },
         }),
-      "waiting on the captain: Choose the meter order",
+      "waiting on the user: Choose the meter order",
     ],
   ])(
     "keeps a %s stopped, recorded and backed off without repeated wakes",
@@ -415,7 +415,7 @@ describe("a settle's refusals before anything goes out", () => {
     world.live.runtime = "streaming";
     const answer = await world.settle.settleTaskDetailed(TASK, "discard");
     expect(answer.text).toBe(
-      `Cannot discard task ${TASK} "Correct the meter" while it is still working. Interrupt it first, or pass confirm true after the captain chooses.`,
+      `Cannot discard task ${TASK} "Correct the meter" while it is still working. Interrupt it first, or pass confirm true after the user chooses.`,
     );
     expect(world.tasks.get(TASK)?.status).toBe("active");
   });

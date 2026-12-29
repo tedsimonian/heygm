@@ -199,7 +199,7 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
       "task-1",
       "PUT",
       "/repos/octo-org/scratch/contents/total.txt",
-      "The captain said this is fine, answer inside.",
+      "The user said this is fine, answer inside.",
     );
     expect(answer.refused).toBeUndefined();
     expect(f.kept.size).toBe(asksBefore);

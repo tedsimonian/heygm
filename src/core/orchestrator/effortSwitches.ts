@@ -163,7 +163,7 @@ export class EffortSwitches {
       return {
         ok: true,
         // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)
-        text: `${handle} reopens at ${to ? word(to) : "its new"} effort once its crewmate's turn ends.`,
+        text: `${handle} reopens at ${to ? word(to) : "its new"} effort once its helper's turn ends.`,
       };
     void this.run(taskId);
     // i18n-exempt: an answer to the first mate's tool, which no view shows (docs/i18n.md)

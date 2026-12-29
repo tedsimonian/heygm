@@ -348,3 +348,17 @@ Same method as the five guides above. Two small browser games: one kept a pictur
 
 **It did not pass, so it does not go in.** Plain AI found both causes by measuring. By the marks written first, round two was not run. Tokens are thousands above two empty helpers'.
 What this does not show: Unity, Godot, Unreal, a graphics card, a real phone, other models, or bigger games. Full marks on both sides mean these two games were too easy to tell a difference. The guide became a lesson for people (`website/src/content/docs/learn/stutter.mdx`).
+
+### 2026-12-28, an engine the app does not list, with and without one line
+
+The line, in `game/engine.md`: "read the official manual of the installed version, then make a tiny test run, before you build". Each side built the same small catch-and-dodge game in the same folder. Claude Sonnet, one run a side. The marks were written before any run: ten checks by a program, then two Claude Opus judges who did not know the sides, with the letters swapped, 20 points a game each. Tokens are the helpers' whole totals in thousands, not above an empty helper's.
+
+| Engine | Tokens, plain | Tokens, with the line | Points, plain, of 40 | Points, with the line | Votes |
+|---|---|---|---|---|---|
+| Excalibur 1.0.1 | 91 | 97 | 33 | 29 | plain, both |
+| LittleJS 1.31.6 | 100 | 139 | 30 | 33 | the line, both |
+| Pyxel 3.0.8 | 95 | 97 | 33 | 30 | plain, both |
+
+**Loss: 16% more tokens (333 against 286) for no better work.** All six games passed the checks, and plain AI won 4 of 6 votes. So the line does not go in, and the page no longer promises what it said.
+
+What this does not show: one run a side, so a gap of a few points is luck; engines with an editor of their own; rare engines with little written about them. The helpers could look up documentation online, and nobody counted which ones did. A helper without that reach may need the line more.

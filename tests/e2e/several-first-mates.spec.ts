@@ -8,7 +8,7 @@ import {
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { say } from "./claudeSeat";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, openDevicesPage } from "./deviceFixtures";
 import { launchApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import {
@@ -203,6 +203,7 @@ test("keeps its own first mate beside another computer's, switches by the top li
 
     await test.step("Leave acts on the shown first mate and shows its own again", async () => {
       await openDevices(page);
+      await openDevicesPage(page, "gm");
       const rows = page.locator("[data-first-mate-row]");
       await expect(rows).toHaveCount(2);
       await page
@@ -321,6 +322,7 @@ test("beside the first mate its window started, keeps the other first mate, swit
 
       await test.step("leaves the first mate it does not show from that one's row", async () => {
         await openDevices(page);
+        await openDevicesPage(page, "gm");
         await expect(page.locator("[data-first-mate-row]")).toHaveCount(2);
         await page
           .getByRole("button", { name: m.settingsControllingLeaveNamed({ name: "MacBook Pro" }) })

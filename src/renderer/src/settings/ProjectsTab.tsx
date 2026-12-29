@@ -10,7 +10,6 @@ import { focusWithRing } from "../design/focus";
 import { isView } from "../devices/viewWords";
 import { AddProject } from "./AddProject";
 import { FOLDER_THERE_WORDS } from "./addProjectWords";
-import { InfoMark } from "./InfoMark";
 import { ProjectPage, type ProjectPageActions } from "./ProjectPage";
 import {
   type GroupProject,
@@ -20,7 +19,7 @@ import {
 } from "./projectGroups";
 import { PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
 import { runsOnWhere, useWorkComputers } from "./RunsOn";
-import { LABEL_GAP, SettingError } from "./settingRows";
+import { SettingError } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 /**
@@ -447,22 +446,6 @@ export function ProjectsTab() {
 
   return (
     <div>
-      <div
-        style={{
-          fontSize: "var(--text-xs)",
-          fontWeight: 500,
-          letterSpacing: "var(--tracking-label)",
-          textTransform: "uppercase",
-          color: "var(--fg-3)",
-          marginBottom: LABEL_GAP,
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--space-2)",
-        }}
-      >
-        {m.settingsProjectsLabel()}
-        <InfoMark words={m.settingsProjectsIntro()} />
-      </div>
       <div
         ref={list}
         style={{

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { IMAGE_TYPES } from "../attachments";
 import {
   type AnswerId,
   GAME_WAYS,
@@ -14,6 +15,13 @@ import {
   ownChangeSchema,
   takesPlace,
 } from "./ownAnswers";
+import { playerNoteViewSchema, playersChangeSchema } from "./players";
+import {
+  changeStoreSteps,
+  nextRelease,
+  storeStepChangeSchema,
+  storeStepsSchema,
+} from "./storeGuides";
 
 /**
  * The path from a first idea to a released game and after (docs/game-path.md):
@@ -90,15 +98,16 @@ export type PastedFile = z.infer<typeof pastedFileSchema>;
 
 /**
  * Version 1 had no rounds, and Demo came before Plan. Version 2 never knew
- * whether anyone had played. Their steps and answers mean the same.
+ * whether anyone had played. Version 3 kept no steps done in the stores.
+ * Their steps and answers mean the same.
  */
-export const JOURNEY_VERSION = 3;
+export const JOURNEY_VERSION = 4;
 export const GAME_NAME_MAX = 80;
 export const gameNameSchema = z.string().trim().min(1).max(GAME_NAME_MAX);
 
 /** `game/journey.json`. The first mate's computer alone writes it. */
 export const journeySchema = z.strictObject({
-  version: z.union([z.literal(1), z.literal(2), z.literal(JOURNEY_VERSION)]),
+  version: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(JOURNEY_VERSION)]),
   name: gameNameSchema,
   startedAt: z.string().max(40),
   /** The step the person is on. */
@@ -111,6 +120,8 @@ export const journeySchema = z.strictObject({
   own: ownAnswersSchema.default({}),
   /** The steps whose game was played, in this round. */
   played: z.partialRecord(stepIdSchema, playedSchema).default({}),
+  /** The steps the person says they did in each store. */
+  storeSteps: storeStepsSchema.default({}),
   pictures: z.array(gamePictureSchema).max(GAME_PICTURES_MAX),
   /** Each page as last written, by digest: a page changed by hand since is left alone. */
   pages: z.record(z.string().max(40), z.string().max(80)),
@@ -135,6 +146,8 @@ export const gameViewSchema = z.object({
   kept: z.boolean(),
   /** There is something to play now; an older home sends none. */
   playable: z.boolean().optional(),
+  /** What players said, null when that file cannot be read; an older home sends none. */
+  players: z.array(playerNoteViewSchema).nullable().optional(),
 });
 export type GameView = z.infer<typeof gameViewSchema>;
 
@@ -162,6 +175,15 @@ export const foundGameSchema = z.object({
 });
 export type FoundGame = z.infer<typeof foundGameSchema>;
 
+/** What a folder of the person's own art holds, as one message to the GM carries it. */
+export const artFolderSchema = z.object({
+  names: z.array(z.string()),
+  /** Files there that `names` leaves out. */
+  more: z.number().int().nonnegative(),
+  pictures: z.array(z.object({ name: z.string(), type: z.enum(IMAGE_TYPES), data: z.string() })),
+});
+export type ArtFolder = z.infer<typeof artFolderSchema>;
+
 /** Answers to set, and answers to take away. */
 export const pathChangeSchema = z.strictObject({
   set: pathAnswersSchema.optional(),
@@ -176,8 +198,12 @@ export const pathChangeSchema = z.strictObject({
     .optional(),
   /** The step's game was played; `null` when it changes, so it is played again. */
   played: z.strictObject({ step: stepIdSchema, how: playedSchema.shape.how.nullable() }).optional(),
+  /** Ticks a step in a store, or takes the tick away. */
+  storeStep: storeStepChangeSchema.optional(),
   /** Takes a file out of the game, by its name in `game/art/`. */
   removePicture: z.string().min(1).max(200).optional(),
+  /** What players said, and what the person decides about one of their notes. */
+  players: playersChangeSchema.optional(),
   /** After a demo or a release: back to Build for the next part. */
   again: z.literal(true).optional(),
   /** The window left the path: what is written so far goes into the game's history. */
@@ -234,13 +260,14 @@ export function partsOf(step: OpenStepId, answers: PathAnswers): PathPart[] {
           "feelings",
           "features",
           "retry",
+          "promises",
         ],
       };
       return [
         { id: "you", questions: ["levels", "purpose", "hours", "platforms", "gameLanguages"] },
         // Someone who starts from a picture shows it first.
         ...(answers.way === "picture" ? [mood, idea] : [idea, mood]),
-        { id: "size", questions: ["size"] },
+        { id: "size", questions: ["size", "weakest", "busiest"] },
       ];
     }
     case "prototype":
@@ -377,7 +404,11 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
       }
     }
   }
+  let storeSteps = change.storeStep
+    ? changeStoreSteps(journey.storeSteps, change.storeStep)
+    : journey.storeSteps;
   if (change.again) {
+    storeSteps = nextRelease(storeSteps);
     // The next part is not built or shown yet, and what people said may change the plan.
     delete answers.gamePart;
     delete answers.demoGame;
@@ -402,6 +433,7 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
     answers,
     own,
     played,
+    storeSteps,
     pictures: journey.pictures.filter((picture) => picture.file !== change.removePicture),
   };
 }
@@ -514,6 +546,7 @@ export function newJourney({ name, at = "idea", ...said }: GameStart, now: strin
     answers: settleAnswers(said),
     own: {},
     played: {},
+    storeSteps: {},
     pictures: [],
     pages: {},
   };

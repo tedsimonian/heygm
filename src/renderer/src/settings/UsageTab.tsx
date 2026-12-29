@@ -27,7 +27,7 @@ import { Button, GroupedPills } from "../design";
 import { focusWithRing } from "../design/focus";
 import { isView } from "../devices/viewWords";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
-import { SectionLabel, SettingError } from "./settingRows";
+import { SettingError } from "./settingRows";
 import { CostPerTask } from "./UsageCostPerTask";
 import { UsageGlance } from "./UsageGlance";
 import { SpendLess, ToolsAndSkills, type ToolTask } from "./UsageTools";
@@ -180,7 +180,6 @@ export function UsageTab() {
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape from anywhere in the tab closes a model's details.
     <div ref={root} className="fm-usage" data-usage="" onKeyDown={onKeyDown}>
-      <SectionLabel>{m.settingsUsageTitle()}</SectionLabel>
       {wrapped ? (
         <UsageWrapped
           onClose={(by) => {

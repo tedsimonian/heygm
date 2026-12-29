@@ -1,4 +1,5 @@
-import { CREWMATE_WORDS } from "@shared/crewTranscript";
+import { helperName } from "@shared/helperNames";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
 import { CREWMATE_FILES_TASK as TASK_ID } from "../fixtures/crewmateTabFiles";
@@ -67,7 +68,7 @@ test("words a crewmate streams draw its tab again but not the tab's message box"
         kind: "brief",
         id: "u0",
         at: since - 120_000,
-        text: "Goal: add a Theme toggle to Settings, Appearance.",
+        text: "Goal: add a Theme toggle to Settings, Look and sound.",
       },
       { kind: "said", id: "u1", at: since - 60_000, text: "I will start from the Settings page." },
     ],
@@ -81,7 +82,11 @@ test("words a crewmate streams draw its tab again but not the tab's message box"
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openCrewmateView(TASK_ID);
-  await expect.element(page.getByRole("textbox", { name: CREWMATE_WORDS.field })).toBeVisible();
+  await expect
+    .element(
+      page.getByRole("textbox", { name: m.crewmateFieldNamed({ helper: helperName("random") }) }),
+    )
+    .toBeVisible();
   await stageAtRest();
   const session = cdp();
   await session.send("Profiler.enable");

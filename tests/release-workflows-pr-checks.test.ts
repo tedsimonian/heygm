@@ -1259,7 +1259,7 @@ process.exit(spawnSync(process.execPath, args, { stdio: "inherit" }).status ?? 1
   // The fix's exclusion as it passed its branch check at 518899ce2b9, and as
   // 484cd3ab4d1 shortened it once the batch's run had refused it.
   const REFUSED_REASON =
-    "Test-only: the carry-on move tests' stand-in model list answers whether Persistent reasoning is chosen, the GitHub agents' replay starts its agents inside a GitHub job, the freeze journey's timed places stop their first mate before closing its record, the crash file journey fills the heap as the app writes an answer's value, and the Android crew summary test measures Arabic end labels over every row of their letters; no app behavior changes.";
+    "Test-only: the carry-on move tests' stand-in model list answers whether Persistent reasoning is chosen, the GitHub agents' replay starts its agents inside a GitHub job, the freeze journey's timed places stop their GM before closing its record, the crash file journey fills the heap as the app writes an answer's value, and the Android crew summary test measures Arabic end labels over every row of their letters; no app behavior changes.";
   const SHORTENED_REASON =
     "Test-only: five checks catch up with the code around them (the carry-on move tests, the GitHub agents' replay, the crash file and freeze journeys, and the Android crew summary test in Arabic); no app behavior changes.";
 

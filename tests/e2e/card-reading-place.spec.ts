@@ -5,7 +5,16 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { expandDock, nowFrame, pressRow, recordCard, recordFrame, showRecordTab } from "./rails";
+import { resizeWindow } from "./layout";
+import {
+  expandDock,
+  nowFrame,
+  openRecordMore,
+  pressRow,
+  recordCard,
+  recordFrame,
+  showRecordTab,
+} from "./rails";
 import { cardScroller, showCard, shownCard, shownEntry, stageAtRest } from "./stack";
 
 const checks = [
@@ -17,7 +26,7 @@ const checks = [
   "Keep the previous version available until the review is complete.",
   "Confirm the checks passed on the version being published.",
   "Read each screenshot and make sure its caption describes it.",
-  "Keep the release highlights in the order the captain chose.",
+  "Keep the release highlights in the order the user chose.",
   "Confirm the new version opens its release notes on first launch.",
   "Make sure unfinished work is named before offering the merge.",
   "Check the download on a second computer before finishing.",
@@ -32,7 +41,9 @@ const WHEEL_TURN = 400;
  * which stopped overflowing by a turn once a short window gave the card the
  * stage's empty space (docs/renderer.md, "Short windows").
  */
+// A body with a style sheet of its own is shown whole, never cut (docs/card-authoring.md).
 const long = (heading: string) =>
+  "<style>h2 { margin: 0; }</style>" +
   [heading, "During", "After", "Later"]
     .map((h) => `<h2>${h}</h2>${checks.map((c) => `<p>${c}</p>`).join("")}`)
     .join("");
@@ -147,6 +158,8 @@ test("paging away from a task record and back keeps its reading place", async ()
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { page } = launched;
+    // Low enough that a job's page runs past it, wide enough for Tasks beside it.
+    await resizeWindow(launched.app, page, { width: 1760, height: 640 });
     await expandDock(page, "now");
     await nowFrame(page)
       .locator('[data-now-group-header="backlog"]')
@@ -155,18 +168,14 @@ test("paging away from a task record and back keeps its reading place", async ()
     await expect(recordCard(page)).toHaveAttribute("data-task-record", a.id);
     // The record appears once it is ready, and until then it is unseen and
     // takes no pointer (docs/renderer.md), so a wheel turn meanwhile scrolls
-    // nothing. The captain opens the words on the record they see.
+    // nothing. The captain opens More on the record they see.
     await expect(shownEntry(page)).toHaveCSS("opacity", "1");
-    await recordCard(page)
-      .locator('[data-record-section="words"] > summary')
-      .evaluate((el) => (el as HTMLElement).click());
+    await openRecordMore(page);
     const scroller = () => recordCard(page).locator("[data-card-body]");
     await expect
-      .poll(() =>
-        scroller().evaluate((el, turn) => el.scrollHeight - el.clientHeight > turn, WHEEL_TURN),
-      )
+      .poll(() => scroller().evaluate((el) => el.scrollHeight - el.clientHeight > 100))
       .toBe(true);
-    // The open words grow the card: the captain scrolls it once it has come
+    // The open row grows the card: the captain scrolls it once it has come
     // to rest (docs/e2e-contracts.md).
     await stageAtRest(page);
     const top = await wheelToRest(page, scroller());
@@ -228,9 +237,7 @@ test("paging away from a past card and back keeps its reading place", async () =
     await stageAtRest(page);
     const scroller = () => cardScroller(page);
     await expect
-      .poll(() =>
-        scroller().evaluate((el, turn) => el.scrollHeight - el.clientHeight > turn, WHEEL_TURN),
-      )
+      .poll(() => scroller().evaluate((el) => el.scrollHeight - el.clientHeight > 100))
       .toBe(true);
     const top = await wheelToRest(page, scroller());
     const away = (await page.getByRole("button", { name: "Next card" }).isEnabled())

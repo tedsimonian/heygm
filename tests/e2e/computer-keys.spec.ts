@@ -8,6 +8,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { openModelsBoard } from "./modelsBoard";
 import { regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * A key set on the computer signs no account in. Pi's key sign-in for Grok,
@@ -137,7 +138,7 @@ function seedAccounts(userDataDir: string) {
 
 async function openIntelligence(app: LaunchedApp) {
   await app.page.getByRole("button", { name: "Settings" }).click();
-  await app.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(app.page, "accounts");
 }
 
 function accountRow(app: LaunchedApp, accountId: string) {

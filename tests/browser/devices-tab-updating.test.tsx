@@ -3,7 +3,16 @@ import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { ADDRESSES, AIR, MINI, openDevices, STUDIO, shown, unansweredOf } from "./devicesTab";
+import {
+  ADDRESSES,
+  AIR,
+  MINI,
+  openDevices,
+  openDevicesPage,
+  STUDIO,
+  shown,
+  unansweredOf,
+} from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openWindow } from "./window";
 
@@ -25,6 +34,7 @@ test("the map reads a computer being updated as updating, and one out of reach a
   await page.viewport(1330, 940);
   await openWindow(bridge);
   await openDevices();
+  await openDevicesPage("network");
   const map = await shown('[data-layout="map"]');
   const mini = await shown(`[data-device-select="${MINI.id}"] .fm-topology-state`);
   expect(mini.getAttribute("data-contact")).toBe("trying");

@@ -18,6 +18,7 @@ import {
   LOFI_STYLE,
 } from "./scenarios/ambientOwn";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -51,8 +52,7 @@ const settings = (page: Page) =>
   page.getByRole("button", { name: m.shellTopBarSettings(), exact: true });
 // The sound button itself, never the style name in its rest pill.
 const sound = (page: Page) => page.locator("[data-ambient-control] > button");
-const appearance = (page: Page) =>
-  page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true });
+const musicSettings = (page: Page) => openSettingsPlace(page, "music");
 
 // INF-6406: the sound button joins the main screen's bar once its music has
 // played in this window, and stays there to turn it on again. It, ⌥⌘P (Ctrl+Alt+P elsewhere, INF-5053) and Settings' switch are
@@ -74,12 +74,14 @@ test("the sound button shows once its music has played and turns it on and off w
     await sound(page).click();
     await expect.poll(() => player(page)).toBe("playing");
 
+    // The volume stands behind the Look and sound page's Open button, the switch on the page itself.
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     const music = settingRow(page, "ambient-music").getByRole("switch");
     const volume = settingRow(page, "ambient-volume").getByRole("slider");
-    await expect(music).toHaveAttribute("aria-checked", "true");
     await expect(volume).toHaveValue(String(DEFAULT_AMBIENT_VOLUME));
+    await openSettingsPlace(page, "look");
+    await expect(music).toHaveAttribute("aria-checked", "true");
     await expect(sound(page)).toHaveCount(0);
     await pressWindowKey(app, "P", ["alt", "meta"]);
     await expect.poll(() => player(page)).toBe("off");
@@ -87,7 +89,7 @@ test("the sound button shows once its music has played and turns it on and off w
     await pressWindowKey(app, "P", ["alt", "meta"]);
     await expect.poll(() => player(page)).toBe("playing");
     await expect(music).toHaveAttribute("aria-checked", "true");
-    await pressKey(appearance(page), "Escape");
+    await page.keyboard.press("Escape");
     await focusOn(settings(page), { focusVisible: true });
     await pressKey(settings(page), "Shift+Tab");
     // Find stands between Settings and the sound button.
@@ -111,11 +113,11 @@ test("the sound button shows once its music has played and turns it on and off w
     await expect.poll(() => player(reopened)).toBe("playing");
     await expect.poll(() => savedSound(userDataDir)).toMatchObject({ on: true, paused: false });
     await settings(reopened).click();
-    await appearance(reopened).click();
+    await openSettingsPlace(reopened, "look");
     const reopenedMusic = settingRow(reopened, "ambient-music").getByRole("switch");
     await expect(reopenedMusic).toHaveAttribute("aria-checked", "true");
     await reopenedMusic.click();
-    await pressKey(appearance(reopened), "Escape");
+    await reopened.keyboard.press("Escape");
     await expect.poll(() => player(reopened)).toBe("off");
     await expect(sound(reopened)).toHaveAccessibleName(m.shellAmbientPlay());
   } finally {
@@ -207,7 +209,7 @@ test("the toolbar volume track shares its value with Settings", async () => {
     const trackCentre = { x: box.x + box.width / 2, y: centre.y };
     expect(await windowDragAt(page, [trackCentre])).toEqual([true]);
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     await expect(settingRow(page, "ambient-volume").getByRole("slider")).toHaveValue(
       String(dragged),
     );
@@ -234,7 +236,7 @@ test("the ambient music plays Cold sleep first and keeps the style picked in Set
   try {
     const { page } = launched;
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     const music = settingRow(page, "ambient-music").getByRole("switch");
     const style = settingRow(page, "ambient-style").getByRole("combobox", {
       name: m.settingsSoundStyle(),
@@ -243,13 +245,13 @@ test("the ambient music plays Cold sleep first and keeps the style picked in Set
     await expect(settingRow(page, "ambient-style")).toContainText(
       m.settingsSoundStyleColdSleepDescription(),
     );
+    // The switch stands on the Look and sound page, the styles behind its Open button.
+    await openSettingsPlace(page, "look");
     await music.click();
     await expect.poll(() => player(page)).toBe("playing");
     await expect.poll(() => playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
-
-    await focusOn(music, { focusVisible: true });
-    await pressKey(music, "Tab");
-    await expect(style).toBeFocused();
+    await musicSettings(page);
+    await focusOn(style, { focusVisible: true });
     await style.selectOption({ label: m.settingsSoundStyleHarborDawn() });
     await expect(settingRow(page, "ambient-style")).toContainText(
       m.settingsSoundStyleHarborDawnDescription(),
@@ -305,7 +307,7 @@ test("the first mate writes the person's own style, and Settings lists and remov
     await expect.poll(() => playingStyle(page), { timeout: 60_000 }).toBe(id);
 
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     const style = settingRow(page, "ambient-style").getByRole("combobox", {
       name: m.settingsSoundStyle(),
     });
@@ -446,7 +448,7 @@ test("the sound button's list picks the ambient music by pointer and keys", asyn
     await runFromSearch(app, page, "ambient.style");
     await expect(option("deep-drift")).toBeFocused();
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     await expect(
       settingRow(page, "ambient-style").getByRole("combobox", { name: m.settingsSoundStyle() }),
     ).toHaveValue("deep-drift");
@@ -509,7 +511,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     // A lock already on this computer's own screen, read at start, would keep the run away.
     await lockScreen(app, false);
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     await settingRow(page, "ambient-music").getByRole("switch").click();
     await expect.poll(() => player(page)).toBe("playing");
     const away = settingRow(page, "ambient-away").getByRole("switch", {
@@ -554,7 +556,7 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
     // A lock already on this computer's own screen, read at start, would keep the run away.
     await lockScreen(app, false);
     await settings(page).click();
-    await appearance(page).click();
+    await musicSettings(page);
     await settingRow(page, "ambient-music").getByRole("switch").click();
     await expect.poll(() => player(page)).toBe("playing");
 

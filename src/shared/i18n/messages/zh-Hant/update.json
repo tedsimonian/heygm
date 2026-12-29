@@ -103,7 +103,7 @@
   "updateUpToDate": "已是「{channel}」管道的最新版本。",
   "updateUpdatingButton": "正在更新…",
   "updateViewRelease": "查看版本",
-  "updateWindowsChannelNotPutBack": "HeyGM 無法還原先前使用的更新通道，請在 設定 → 一般 中檢查通道。",
+  "updateWindowsChannelNotPutBack": "HeyGM 無法還原先前使用的更新通道，請在 設定 → 版本和更新 中檢查通道。",
   "updateWindowsInstallFailed": "安裝程式在完成前停止，因此保留了這份副本。",
   "updateWindowsNoCopy": "HeyGM 更新後無法再次開啟。請從 {page} 下載安裝程式並執行；你的任務和設定都會保留。",
   "updateWindowsShutdownTimeout": "HeyGM 關閉花了超過五分鐘，因此更新已停止，未安裝任何內容。",

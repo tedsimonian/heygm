@@ -5,6 +5,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { type LaunchedApp, launchApp } from "./launch";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Reset HeyGM from a computer that controls the first mate
@@ -38,6 +39,7 @@ async function paired(opened: LaunchedApp[]) {
   );
   const marks = [home, studio].map((app) => `${app.userDataDir}${RESET_MARK_SUFFIX}`);
   await studio.page.getByRole("button", { name: "Settings" }).click();
+  await openSettingsPlace(studio.page, "general", { item: "reset-heygm" });
   const row = settingRow(studio.page, "reset-heygm");
   await expect(row).toContainText(m.settingsGeneralResetDescriptionBoth({ home: HOME }));
   const resetButton = () =>

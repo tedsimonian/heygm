@@ -321,7 +321,7 @@ describe("a card button carries what waits in the card's field", () => {
     }
     const brief = builder.promptCalls[0] ?? "";
     expect(brief).toMatch(
-      /\nbuild it\n\n[^\n]*outrank the goal and the plan card[^\n]*\n[\s\S]*?the captain wrote: "Use the wider column here"[\s\S]*?\nGoal: Keep the current settings layout\n/,
+      /\nbuild it\n\n[^\n]*outrank the goal and the plan card[^\n]*\n[\s\S]*?the user wrote: "Use the wider column here"[\s\S]*?\nGoal: Keep the current settings layout\n/,
     );
     expect(brief).toContain("panic: the window closed before it drew");
     expect(builder.promptImageCalls[0]).toEqual([expect.objectContaining({ data: PIXEL })]);

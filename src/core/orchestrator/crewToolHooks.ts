@@ -745,7 +745,7 @@ export class CrewToolHooks {
               },
               "agent",
             );
-            if (queued === undefined) throw new Error("The first mate inbox is not attached yet");
+            if (queued === undefined) throw new Error("The GM inbox is not attached yet");
           });
           return;
         }

@@ -168,7 +168,9 @@ async function currentInSight(page: Page, title: string): Promise<boolean> {
 
 async function foldedWordsInSight(page: Page): Promise<boolean> {
   const words = await cardBody(page, TITLE)
-    .locator("details p")
+    .locator("details")
+    .last()
+    .locator("p")
     .evaluate((p) => p.getBoundingClientRect().toJSON());
   const frame = await cardBodyElement(page, TITLE).boundingBox();
   const sight = await cardScroller(page).boundingBox();
@@ -228,7 +230,7 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
   try {
     await resizeWindow(app, page, { width: 1280, height: 640 });
     await showCard(page, TITLE);
-    await expect(cardBody(page, TITLE).locator("details")).not.toHaveAttribute("open", /.*/);
+    await expect(cardBody(page, TITLE).locator("details").last()).not.toHaveAttribute("open", /.*/);
     const reply = cardReply(page).field;
 
     await test.step("⌘F counts every match in reading order, the folded one included", async () => {
@@ -252,7 +254,7 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
       await expect(findCount(page)).toHaveText(m.uiCardFindCount({ current: "2", total: "4" }));
       await pressWindowKey(app, "g", ["meta"]);
       await expect(findCount(page)).toHaveText(m.uiCardFindCount({ current: "3", total: "4" }));
-      await expect(cardBody(page, TITLE).locator("details")).toHaveAttribute("open", "");
+      await expect(cardBody(page, TITLE).locator("details").last()).toHaveAttribute("open", "");
       await expect.poll(() => foldedWordsInSight(page)).toBe(true);
       if (evidence) await regionShot(cardSurface(page), join(evidence, "card-find-folded.png"));
       // Next goes on to the thread and round past the end; Previous comes back.
@@ -371,7 +373,7 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
 
     await test.step("an Esc in the card's body closes Find before anything else", async () => {
       await stageAtRest(page);
-      const summary = cardBody(page, TITLE).locator("summary");
+      const summary = cardBody(page, TITLE).locator("summary").first();
       await focusOn(summary);
       await page.keyboard.press("Escape");
       await expect(findField(page)).toHaveCount(0);

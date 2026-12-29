@@ -162,7 +162,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       // unsized shows up as a retry that overflows again.
       const allowed = Number(body.max_tokens ?? 0) * 4;
       const head =
-        "## Goal\nThe captain pasted server logs for review.\n\n## Progress\n- Firstmate acknowledged each part.\n\n## Critical Context\n";
+        "## Goal\nThe user pasted server logs for review.\n\n## Progress\n- GM acknowledged each part.\n\n## Critical Context\n";
       res.end(
         customChatText(
           `${head}${filler(0, Math.max(0, allowed - head.length))}`.slice(0, allowed || undefined),

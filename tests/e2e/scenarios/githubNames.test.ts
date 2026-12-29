@@ -180,7 +180,7 @@ for (const { slow, reads } of CASES) {
   test(`the GitHub-names crewmate waits for ${slow} past the shell's limit`, async () => {
     const answerer = githubNames();
     const messages: { role: string; content: unknown }[] = [
-      { role: "user", content: `commission a crewmate: ${GITHUB_NAMES_PROMPT}` },
+      { role: "user", content: `commission a helper: ${GITHUB_NAMES_PROMPT}` },
     ];
     const next = (): ScenarioAnswer | undefined => {
       const body = JSON.stringify({ messages });

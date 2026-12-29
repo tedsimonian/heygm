@@ -182,7 +182,7 @@ function heldCall(id: string, by?: IntegrationAsk["by"]): IntegrationAsk {
     label: "Add a note",
     description: "Adds a note to the end of the list.",
     effect: "changes",
-    reason: "The captain asked me to remember the library books.",
+    reason: "The user asked me to remember the library books.",
     signature: "add_note:changes",
     input: JSON.stringify({ text: "Return the library books by Friday" }),
     at: 1_000,
@@ -228,7 +228,7 @@ describe("a page from the project on a crewmate's card", () => {
     await expect(
       h.emitCard.run({ ...SIGN_IN, browser_button: "Play", browser_page: "game/index.html" }),
     ).rejects.toThrow(
-      "Card refused: browser_page opens a page for the captain to use, and browser_handoff asks for their help in the browser as it is: give one, on a card of its own.",
+      "Card refused: browser_page opens a page for the user to use, and browser_handoff asks for their help in the browser as it is: give one, on a card of its own.",
     );
     expect(browsers.requestHelp).not.toHaveBeenCalled();
     h.tasks.placement.setDevice(h.taskId, "mini");
@@ -421,7 +421,7 @@ describe("a crewmate's write on a card", () => {
     await expect(
       h.emitCard.run({ id: theirs, title: "Which level", body: "<p>The sea.</p>", actions: [] }),
     ).rejects.toThrow(
-      `Card refused: card ${theirs} is not this task's, and Mac mini runs an older HeyGM that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`,
+      `Card refused: card ${theirs} is not this task's, and Mac mini runs an older HeyGM that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the GM.`,
     );
     expect(h.supervisor.cards.cardRead(theirs)).toEqual(before);
   });
@@ -1267,7 +1267,7 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
   it("refuses it from an unsafe data reader, whose writes always wait for the captain's tick", async () => {
     const h = await onProject({ unsafe_data_reader: true });
     await expect(h.emitCard.run({ ...sendCard(h.ask.id), standing: STANDING })).rejects.toThrow(
-      "Card refused: an unsafe data reader's writes always wait for the captain's tick; leave standing out.",
+      "Card refused: an unsafe data reader's writes always wait for the user's tick; leave standing out.",
     );
     expect(h.own()).toEqual([]);
   });

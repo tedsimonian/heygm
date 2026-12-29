@@ -1,7 +1,7 @@
 ---
 title: Art, sound and voices
 description: How to get pictures, models, sounds and voices, with or without money.
-status: planned
+status: testing
 ---
 
 You don't need to draw or play music to make a game. There are three ways to get art and sound. Try them in this order.
@@ -25,7 +25,7 @@ For each picture, sound and song, write down four things:
 - the license
 - the date
 
-**Why?** Stores ask. Steam's [content survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) asks you to describe the AI content in your game, and [itch.io](https://itch.io/docs/creators/quality-guidelines) asks you to tag it. The app will keep this record for you.
+**Why?** Stores ask. Steam's [content survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) asks you to describe the AI content in your game, and [itch.io](https://itch.io/docs/creators/quality-guidelines) asks you to tag it. The app keeps this record for you, in one folder of your game.
 
 ## Three rules that keep you safe
 

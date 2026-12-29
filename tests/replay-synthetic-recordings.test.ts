@@ -380,13 +380,13 @@ describe("card-thread replies", () => {
         ),
         call(at(0, 4), "c2", "report", { text: "The plan card is up." }),
         result(at(0, 5), "c2", "report", "Reported."),
-        user(at(3, 1), "The captain replied in the thread on your card."),
+        user(at(3, 1), "The user replied in the thread on your card."),
         call(at(3, 2), "c3", "reply", {
           card_id: CARD,
           text: "The pictures came from the hidden test window; the plan stands.",
         }),
         result(at(3, 3), "c3", "reply", "Replied."),
-        call(at(3, 4), "c4", "report", { text: "Answered the captain in the thread." }),
+        call(at(3, 4), "c4", "report", { text: "Answered the user in the thread." }),
         result(at(3, 5), "c4", "report", "Reported."),
       ],
       {
@@ -456,13 +456,13 @@ describe("card-thread replies", () => {
         ),
         call(at(0, 6), "c3", "report", { text: "The plan card is up beside the measurement." }),
         result(at(0, 7), "c3", "report", "Reported."),
-        user(at(3, 1), "The captain replied in the thread on your card."),
+        user(at(3, 1), "The user replied in the thread on your card."),
         call(at(3, 2), "c4", "reply", {
           card_id: PLAN,
           text: "The pictures came from the hidden test window; the plan stands.",
         }),
         result(at(3, 3), "c4", "reply", "Replied."),
-        call(at(3, 4), "c5", "report", { text: "Answered the captain in the thread." }),
+        call(at(3, 4), "c5", "report", { text: "Answered the user in the thread." }),
         result(at(3, 5), "c5", "report", "Reported."),
       ],
       {
@@ -780,7 +780,7 @@ describe("the idle ladder on recorded time", () => {
 describe("the action catalog in a recording", () => {
   const TASK = "c0ffee03";
   const TITLE = "Check the light theme's contrast";
-  const EXCERPT = "Light passes contrast; switching to it is the captain's call.";
+  const EXCERPT = "Light passes contrast; switching to it is the user's call.";
   const CHANGE = {
     action: "theme",
     value: { theme: "light" },
@@ -812,7 +812,7 @@ describe("the action catalog in a recording", () => {
       { kind: "context", body: "[fm-op] context (not the user)\nrepos: []" },
       {
         kind: "wake",
-        body: `[fm-op] crewmate 1 reported on task ${TASK} "${TITLE}": ${EXCERPT}`,
+        body: `[fm-op] helper 1 reported on task ${TASK} "${TITLE}": ${EXCERPT}`,
         origin: "crewmate-report",
       },
     ]).text;
@@ -948,7 +948,7 @@ describe("the captain's labels and surfaces in a recording", () => {
           at(4, 3),
           "f5",
           "install_plugin",
-          '"Weather" by weather-panel 1.0.0 is fetched and checked. The captain is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.',
+          '"Weather" by weather-panel 1.0.0 is fetched and checked. The user is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.',
         ),
         said(at(4, 4), "Asked on its card."),
         user(at(5, 1), captain("Keep it known that releases leave on Thursdays.")),

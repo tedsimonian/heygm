@@ -24,13 +24,14 @@ import { useBoardProjects, useCrewBoard } from "../character/crew/useCrewBoard";
 import { requestStageClearedFidget } from "../character/emoteSignal";
 import { motionToken } from "../design/motion";
 import { RAIL_CONTENTS_SELECTOR } from "../plugins/railRoom";
+import { observeCrewSummaryRoom } from "./crewSummaryRoom";
 import { useCardUp } from "./LastTurn";
 import { useProjectFocus } from "./projectFocus";
+import { GmSays } from "./side/GmSays";
 import { STAGE_LIFT_EASE, STAGE_TOP } from "./stage/entryView";
 import { cardPresses, clearedByPress } from "./stageCleared";
 import { useShellStore } from "./store";
 import { useCase } from "./work/finishedCase";
-import { openTray, useStudio } from "./work/studio";
 
 /**
  * Where a crewmate's summary may sit: the mate is painted behind the rails'
@@ -51,7 +52,9 @@ function crewSummaryRoom(): SummaryRoom {
         (selector) => box(selector)?.top ?? window.innerHeight,
       ),
     ),
-    avoid: [...document.querySelectorAll(RAIL_CONTENTS_SELECTOR)].map((panel) => {
+    avoid: [
+      ...document.querySelectorAll(`${RAIL_CONTENTS_SELECTOR}, [data-side-place="open"]`),
+    ].map((panel) => {
       const { left, top, right, bottom } = panel.getBoundingClientRect();
       return { left, top, right, bottom };
     }),
@@ -60,52 +63,6 @@ function crewSummaryRoom(): SummaryRoom {
 
 /** Which side each computer plugs in at, kept while the app runs, so nobody finds them moved after Settings. */
 const PORTS_HELD = new Map<string, number>();
-
-/** Reduced motion supplies no later frame after rail folds or an intrinsic
- * panel resize, so the room follows its layout independently of stage time. */
-function observeCrewSummaryRoom(changed: () => void): () => void {
-  let watched = new Set<Element>();
-  const sizes = new ResizeObserver(changed);
-  const changes = new MutationObserver(() => {
-    watch();
-    changed();
-  });
-  const watch = () => {
-    const next = new Set(
-      document.querySelectorAll(
-        `${RAIL_CONTENTS_SELECTOR}, [data-rail], [data-topbar], [data-prompt-dock], [data-studio-facts], [data-last-turn]`,
-      ),
-    );
-    for (const element of watched) if (!next.has(element)) sizes.unobserve(element);
-    for (const element of next) if (!watched.has(element)) sizes.observe(element);
-    watched = next;
-    changes.disconnect();
-    for (const region of document.querySelectorAll(
-      "[data-rail], [data-topbar], [data-prompt-dock]",
-    )) {
-      changes.observe(region, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: [
-          "style",
-          "class",
-          "hidden",
-          "data-side-panel-collapsed",
-          "data-side-panel-folded",
-          "data-side-panel-placement-y",
-        ],
-      });
-    }
-    // Root attributes carry folding, text direction and prompt-lift variables.
-    changes.observe(document.documentElement, { attributes: true });
-  };
-  watch();
-  return () => {
-    sizes.disconnect();
-    changes.disconnect();
-  };
-}
 
 /**
  * Whether the first mate listens: a call is on, hold-to-talk is recording,
@@ -127,8 +84,6 @@ function askGmFor(place: string): void {
   state.setInputText(typed ? `${typed}\n\n${start}` : start);
   state.focusMainMessage();
 }
-
-const openFinished = () => openTray(useStudio.getState().tray === "finished" ? null : "finished");
 
 const openDevices = () => useShellStore.setState({ view: "settings", settingsSection: "devices" });
 
@@ -237,14 +192,15 @@ export const HomeMate = memo(function HomeMate() {
   );
   // The crew as cartridges, each at the place its task's own record names
   // (../character/cartridge/places.ts). Before anyone has worked, the stage
-  // greets and the console stands on its own.
+  // greets and the console stands on its own. It also does while the page asks
+  // for an AI (FirstRunGate.tsx), whose words take the room of the board's
+  // lower half.
   const firstRun = useShellStore((s) => s.firstRun);
+  const gateOpen = firstRun?.gateOpen === true;
   const alone =
-    roster.present().length === 0 &&
-    (firstRun?.gateOpen === true || showsStageGreeting(firstRun, showCards));
+    gateOpen || (roster.present().length === 0 && showsStageGreeting(firstRun, showCards));
   const asked = Object.values(facts).some((fact) => nowGroupOf(fact.task) === "waiting");
   const finished = useCase();
-  const looksIn = useStudio((s) => s.tray === "finished");
   const [table] = useState(
     () =>
       new CartridgeTable(
@@ -263,16 +219,15 @@ export const HomeMate = memo(function HomeMate() {
       },
     };
     table.finished = finished;
-    table.looksIn = looksIn;
     table.alone = alone;
     table.key = Object.entries(facts)
       .map(
         ([id, { task, modelName }]) =>
           `${id}=${jobPlaceOf(task)}${savedSteps(task)}${JSON.stringify(runsOf(task, modelName))}`,
       )
-      .concat(String(alone), String(looksIn), JSON.stringify(finished))
+      .concat(String(alone), JSON.stringify(finished))
       .join(" ");
-  }, [table, facts, alone, finished, looksIn]);
+  }, [table, facts, alone, finished]);
   const frameRef = useRef<HTMLDivElement>(null);
   // Before paint: the figures' first frame seen draws their pictures again
   // (character/motion.ts, releaseCanvas), so it runs ahead of the frame the
@@ -302,7 +257,8 @@ export const HomeMate = memo(function HomeMate() {
         inert={showCards}
         style={{
           position: "absolute",
-          left: "50%",
+          // The board finds its own middle beside the side place; the console alone stands with the words under it.
+          left: alone ? "calc(50% + var(--stage-shift, 0px))" : "50%",
           // A growing message lifts it, but never the board out under the top bar.
           top: `var(--crew-camera-top, max(${STAGE_TOP} - ${GO_ON_ROW / 2}px, var(--crew-top-least, 0px)))`,
           transform: "translate(-50%,-50%)",
@@ -319,12 +275,11 @@ export const HomeMate = memo(function HomeMate() {
           onOpen={openHelper}
           onAskGm={askGmFor}
           onDevices={openDevices}
-          onCase={openFinished}
           viewHost={viewHost}
           onNear={setNear}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
-          interactive={!showCards}
+          interactive={!showCards && !gateOpen}
           theme={theme}
           teach={teach}
           focus={crewFocus}
@@ -340,6 +295,7 @@ export const HomeMate = memo(function HomeMate() {
             submitSignal={submitted}
             near={near}
           />
+          <GmSays />
         </CrewStage>
       </div>
       <div ref={setViewHost} style={{ display: "contents" }} />

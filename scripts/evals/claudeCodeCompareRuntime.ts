@@ -85,7 +85,7 @@ export function comparisonMeter(ceiling: number, options: Options, upstream?: st
         finish: async (wallMs, keep, ended) => {
           const reason = ending();
           phase.wallMs += wallMs;
-          if (row.seat === "firstmate" && !ended) phase.blocked = reason ?? "first mate did not file the task";
+          if (row.seat === "firstmate" && !ended) phase.blocked = reason ?? "GM did not file the task";
           mkdirSync(keep, { recursive: true });
           const requests: readonly GateRequest[] = gate.requests().slice(offset);
           writeFileSync(join(keep, "meter.json"), JSON.stringify({ requests, totals: gate.totals(), trialMs: phase.wallMs }));

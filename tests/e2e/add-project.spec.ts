@@ -20,7 +20,8 @@ import { openAddProject, projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { assertReadableSettingsFeedback, assertSettingsFits } from "./settings";
-import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
+import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 // Optional task evidence export is outside the working copy, like the host's evidence folder.
 const evidence = process.env.HEYGM_TASK_EVIDENCE;
@@ -54,7 +55,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     const folder = realpathSync(scratchDir("heygm-settings-adopt-"));
     writeFileSync(join(folder, "notes.txt"), "keep this untracked\n");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const add = await openAddProject(page);
     await expect(add.getByRole("button", { name: "GitHub repo", exact: true })).toBeVisible();
     if (evidence) await page.screenshot({ path: join(evidence, "add-project-controls.png") });
@@ -195,7 +196,7 @@ test("lists and adds GitHub repos using the app sign-in, filters and marks added
   try {
     const { page } = launched;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const add = await openAddProject(page);
     await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
     await expect(add.getByText("Your GitHub repos", { exact: true })).toBeVisible();
@@ -269,7 +270,7 @@ test("clones a project from a GitHub Enterprise host the app is signed in to, as
   try {
     const { page } = launched;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const add = await openAddProject(page);
     await add.getByRole("button", { name: `${enterprise} repo`, exact: true }).click();
     await expect(add.getByText("octo/field-notes", { exact: false })).toBeVisible();
@@ -293,7 +294,7 @@ test("clones a project from a GitHub Enterprise host the app is signed in to, as
 
 /** The captain's words, answered by a Firstmate turn that makes `calls`; the tools' results. */
 async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!launched.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!launched.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(launched.page);
   const answer = launched.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -337,9 +338,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
     if (!walletProject) throw new Error("The wallet project was not listed");
 
     await pressWindowKey(app, ",", ["meta"]);
-    const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-    await focusOn(projectsTab);
-    await pressKey(projectsTab, "Enter");
+    await openSettingsPlace(page, "projects", { keys: true });
     await pressKey(projectLine(page, wallet.id).getByRole("button"), "Enter");
     await expect(page.locator("[data-project-back]")).toBeFocused();
 
@@ -396,7 +395,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
     await expect(line).toContainText("Wallet");
 
     await pressWindowKey(app, "Escape");
-    await expect(projectsTab).toHaveCount(0);
+    await expect(settingsTab(page, "projects")).toHaveCount(0);
     const [planned] = await ask(launched, "File the balance endpoint.", [
       {
         name: "create_task",

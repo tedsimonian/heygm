@@ -157,14 +157,6 @@ export function readSavedKeymap(
 }
 
 /**
- * Whether the Preset row offers Legacy: the profile is on it, or was - it
- * ran a version from before presets and has since picked another.
- */
-export function legacyOffered(saved: SavedKeymap): boolean {
-  return saved.preset === "legacy" || Object.hasOwn(saved.kept, "legacy");
-}
-
-/**
  * Another preset picked: the chosen one's changes are kept for when it is
  * picked again, and the new one's changes, kept from before, come back.
  */
@@ -226,10 +218,14 @@ export function withPrefix(saved: SavedKeymap, prefix: KeyChord): SavedKeymap {
  * takes over while typing as tmux does in a terminal, but no other key
  * the system or the app keeps, and never a key that answers a card.
  */
-export function prefixProblem(prefix: KeyChord, system: KeySystem = "mac"): string | null {
+export function prefixProblem(
+  prefix: KeyChord,
+  system: KeySystem = "mac",
+  named: NamedKey = asWritten,
+): string | null {
   if (!holdsCommandOrControl(prefix, system))
     return m.settingsKeyboardRefusalPrefixHolds({ keys: COMMAND_KEY_WORDS[system]() });
-  const problem = keyProblem(prefix, system, false, false, undefined, true);
+  const problem = keyProblem(prefix, system, false, false, undefined, true, named);
   if (problem) return problem;
   const answer = COMMAND_IDS.find(
     (id) =>
@@ -237,7 +233,7 @@ export function prefixProblem(prefix: KeyChord, system: KeySystem = "mac"): stri
       catalogKeys(id, system).some((key) => chordsOverlap(key, prefix)),
   );
   return answer
-    ? m.settingsKeyboardRefusalPrefixAnswers({ key: chordLabel(prefix, system) })
+    ? m.settingsKeyboardRefusalPrefixAnswers({ key: named(chordLabel(prefix, system)) })
     : null;
 }
 
@@ -540,6 +536,10 @@ function isTextMove(chord: KeyChord, id: AnyCommandId | undefined, system: KeySy
   );
 }
 
+/** How a sentence about keys writes each: as its label, or marked to be drawn (`markKey`). */
+type NamedKey = (label: string) => string;
+const asWritten: NamedKey = (label) => label;
+
 /** Whether a chord is one a keyboard can press as a shortcut at all, and if not, why. */
 function keyProblem(
   chord: KeyChord,
@@ -548,6 +548,7 @@ function keyProblem(
   second = false,
   id?: AnyCommandId,
   prefix = false,
+  named: NamedKey = asWritten,
 ): string | null {
   // Tab with Control never moves between controls, so it may be a shortcut.
   const controlTab = chord.key === "Tab" && chord.ctrl === true;
@@ -562,7 +563,7 @@ function keyProblem(
       ? m.settingsKeyboardRefusalAccent()
       : m.settingsKeyboardRefusalNotShortcut();
   if (system !== "mac" && chord.meta)
-    return m.settingsKeyboardRefusalDesktop({ key: chordLabel(chord, system) });
+    return m.settingsKeyboardRefusalDesktop({ key: named(chordLabel(chord, system)) });
   if (isTextMove(chord, id, system)) return null;
   // A prefix works while typing too, so it may take over only a Mac text field's
   // movement keys, as tmux's ⌃B does in a terminal; a Ctrl system's text-field
@@ -572,7 +573,7 @@ function keyProblem(
     (entry) =>
       chordsOverlap(entry.chord, chord) && !(entry.field && (notTyping || second || prefixFree)),
   );
-  return platform ? platform.job({ key: chordLabel(chord, system) }) : null;
+  return platform ? platform.job({ key: named(chordLabel(chord, system)) }) : null;
 }
 
 /** Whether a chord holds ⌘ or ⌃ - Ctrl on a Ctrl system - so typing never presses it. */
@@ -618,6 +619,7 @@ export function bindingProblem(
   panels: readonly PanelCommand[] = [],
   system: KeySystem = "mac",
   prefix?: KeyChord,
+  named: NamedKey = asWritten,
 ): string | null {
   const entry = commandEntry(id, panels, system);
   if (binding.when === "not-typing" && entry?.scope !== "window")
@@ -635,6 +637,7 @@ export function bindingProblem(
     false,
     id,
     startsWithPrefix,
+    named,
   );
   if (first) return first;
   if (
@@ -648,7 +651,7 @@ export function bindingProblem(
   if (entryOf(id, panels).scope !== "window") return m.settingsKeyboardRefusalTwoKeysWindow();
   if (binding.when !== "not-typing" && !holdsCommandOrControl(binding, system))
     return m.settingsKeyboardRefusalTwoKeysStart({ keys: COMMAND_KEY_WORDS[system]() });
-  return keyProblem(binding.second, system, false, true);
+  return keyProblem(binding.second, system, false, true, undefined, false, named);
 }
 
 /**
@@ -663,11 +666,12 @@ export function bindingWarning(
   panels: readonly PanelCommand[] = [],
   system: KeySystem = "mac",
   typed?: string,
+  named: NamedKey = asWritten,
 ): string | null {
   if (commandEntry(id, panels, system)?.risk === "close" && !holdsCommandOrControl(binding, system))
     return m.settingsKeyboardWarningClose();
   if (binding.when !== "not-typing" && !binding.second && holdsOptionAlone(binding, system)) {
-    const key = chordLabel(binding, system);
+    const key = named(chordLabel(binding, system));
     return typed &&
       [...typed].length === 1 &&
       typed.trim() !== "" &&
@@ -765,10 +769,11 @@ export function clashWords(
   clash: KeyClash,
   panels: readonly PanelCommand[] = [],
   system: KeySystem = "mac",
+  named: NamedKey = asWritten,
 ): string {
   const theirs = entryOf(clash.id, panels);
   const words = {
-    keys: bindingLabel(clash.binding, system),
+    keys: named(bindingLabel(clash.binding, system)),
     command: theirs.label,
     place: sharedPlace(entryOf(id, panels).scope, theirs.scope),
   };
@@ -1003,6 +1008,20 @@ export function withAllCatalogKeys(
     ...(prefix && saved.preset !== "tmux" ? { prefix } : {}),
     keys: Object.fromEntries(Object.entries(saved.keys).filter(([id]) => !isKnown(id, panels))),
   };
+}
+
+/** The characters one US key types without and with Shift, where a command lists both. */
+const SHIFTED: Readonly<Record<string, string>> = { "{": "[", "}": "]" };
+
+/**
+ * A command's keys as its row draws them: Ctrl+Shift+{ is the key that
+ * Ctrl+Shift+[ already shows, named by what it types, so it is drawn once.
+ */
+export function drawnOnce(keys: readonly KeyBinding[]): KeyBinding[] {
+  return keys.filter((binding) => {
+    const plain = SHIFTED[binding.key];
+    return !(plain && keys.some((other) => sameBinding(other, { ...binding, key: plain })));
+  });
 }
 
 /**

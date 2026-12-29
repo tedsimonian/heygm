@@ -370,10 +370,10 @@
   "storyWriteTitle": "把一切写在一处",
   "storyWriterAuto": "由 HeyGM 选择",
   "storyWriterAutoNow": "由 HeyGM 选择（当前为 {model}）",
-  "storyWriterDescription": "帮助你写故事并查找其中矛盾的 AI 模型。不同模型的文风不同，不妨多试几个。在你批准之前，它写的内容都只是建议。",
+  "storyWriterDescription": "它帮你写作并找出矛盾。在你批准之前，它写的只是建议。",
   "storyWriterGone": "{model}（未连接）",
   "storyWriterNow": "由 {model} 撰写。可在设置中更改。",
   "storyWriterSaveFailed": "无法保存模型。请再试一次。",
-  "storyWriterTitle": "故事写作模型",
+  "storyWriterTitle": "谁来写故事文本",
   "storyYes": "是"
 }

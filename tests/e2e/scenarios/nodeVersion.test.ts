@@ -47,7 +47,7 @@ for (const slow of [false, true]) {
   test(`the node-version crewmate reports node's own answer${slow ? " after its job outlasts the shell and the host asks" : ""}`, async () => {
     const answerer = nodeVersion();
     const messages: Record<string, unknown>[] = [
-      userMessage(`commission a crewmate: ${NODE_VERSION_PROMPT_MARKER}`),
+      userMessage(`commission a helper: ${NODE_VERSION_PROMPT_MARKER}`),
     ];
     // The request carries the crewmate's tools, whose words hold "not found".
     const tools = [

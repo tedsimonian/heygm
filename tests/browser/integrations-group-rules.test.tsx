@@ -8,6 +8,7 @@ import { page, userEvent } from "vitest/browser";
 import { RECORDS, toolName, toolTitle, VERBS } from "../helpers/trackerTools";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -88,7 +89,7 @@ async function settingsOn(row: IntegrationView) {
     });
     await openWindow(bridge);
     await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-    await userEvent.click(page.getByRole("tab", { name: "Integrations", exact: true }));
+    await openSettingsPlace("links");
     shared = {
       bridge,
       show: (next) => {

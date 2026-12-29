@@ -109,7 +109,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:retention:kept-files:remove": [
     "destructive",
-    "Deletes every kept working file for good, on the captain's Remove in Settings → General",
+    "Deletes every kept working file for good, on the captain's Remove in Settings → GM and helpers",
   ],
   "inf:settings:usage-connection:save": [
     "credential",
@@ -165,6 +165,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:game:small-change": [
     "not-a-setting",
     "The person asks for a small change to their game, which starts a task (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:fix-note": [
+    "not-a-setting",
+    "The person asks to fix what a player said about their game, which starts a task (docs/game-path.md), not an app setting",
   ],
   "inf:game:play": [
     "not-a-setting",
@@ -529,11 +533,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:settings:runbooks:add": [
     "consent",
-    "Settings → Runbooks checks what the captain typed and puts up its add card, whose click alone adds it; the first mate asks the same through install_plugin",
+    "Settings → GM and helpers checks what the captain typed and puts up its add card, whose click alone adds it; the first mate asks the same through install_plugin",
   ],
   "inf:settings:runbooks:remove": [
     "destructive",
-    "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",
+    "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → GM and helpers; the first mate removes one through the runbook installer's remove action",
   ],
   "inf:plugins:remove": [
     "destructive",
@@ -774,10 +778,14 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
     privateDetailsShown: [
       "consent",
-      "Whether the window draws emails, network addresses and keys in the open is the captain's own privacy choice, switched in Settings -> General, by command search or its key; the first mate never shows them",
+      "Whether the window draws emails, network addresses and keys in the open is the captain's own privacy choice, switched in Settings → Privacy and data, by command search or its key; the first mate never shows them",
     ],
   },
   "inf:settings:layout:set": {
+    keepStudioOpen: [
+      "window",
+      "Whether the message box and the panels always stand on the studio or open in its side place; it changes only what the window draws",
+    ],
     newsAsCards: [
       "window",
       "Whether finished news stands as cards on the stage or waits in Finished; it changes only what the window draws first",

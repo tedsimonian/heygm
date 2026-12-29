@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
-import { RETURN_CONTROL_LABEL, TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -144,7 +144,7 @@ test("a drag selects the page's words, a right click opens the window's menu, an
       await taskFact(recordCard(page), "browser").locator("[data-browser-open]").click();
       await view(page, opened.id)
         .locator("[data-browser-chrome]")
-        .getByRole("button", { name: TAKE_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageTake() })
         .click();
       await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "captain", {
         timeout: 30_000,
@@ -185,7 +185,7 @@ test("a drag selects the page's words, a right click opens the window's menu, an
     await test.step("Return control takes the site's clipboard writes and copy command back", async () => {
       await view(page, task.id)
         .locator("[data-browser-chrome]")
-        .getByRole("button", { name: RETURN_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageGive() })
         .click();
       await expect(view(page, task.id)).not.toHaveAttribute("data-browser-state", "captain");
       await expect.poll(() => writePermission(app, url)).not.toBe("granted");

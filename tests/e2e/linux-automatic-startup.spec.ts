@@ -6,9 +6,10 @@ import { expect, test } from "@playwright/test";
 import { automaticStartupWords } from "@shared/devices";
 import { sshConnectionWords } from "@shared/sshConnection";
 import { scratchDir } from "../helpers/scratchDirs";
-import { selectDevice } from "./deviceFixtures";
+import { addDevice, selectDevice } from "./deviceFixtures";
 import { type HelperRun, startHelper } from "./helperRun";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 
 // INF-1617, approved INF-1575: a command join without supported startup keeps
 // its grant, reports the fact before exiting, and explicit work can start/stop.
@@ -22,8 +23,8 @@ test("unsupported startup keeps the join while explicit work starts and stops in
   try {
     const { page } = app;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Devices", exact: true }).click();
-    await page.locator('[data-device-add="mac"]').click();
+    await openSettingsPlace(page, "devices");
+    await addDevice(page, "mac");
     await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
     const link = await page.locator('[data-panel-state="open"] [data-device-link]').textContent();
     const dataDir = scratchDir("heygm-unsupported-startup-");

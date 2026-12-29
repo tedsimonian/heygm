@@ -381,7 +381,7 @@ describe("task-level autonomy and the host's merge hold (contract v3.9)", () => 
   // not take back the app's approval of this one.
   it("merges the pull request whose card the app took while another pull request's card asks the captain first", async () => {
     const h = await twoPullRequests();
-    await h.emitNext("The captain decides label changes himself.");
+    await h.emitNext("The user decides label changes himself.");
     await editPolicies(h, { autonomy: true });
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
     h.crewmate.finishPrompt();
@@ -536,7 +536,7 @@ describe("task-level autonomy and the host's merge hold (contract v3.9)", () => 
     await h.supervisor.steer.steerCrewmate(h.taskId, "put both merge cards up again");
     h.repos.configure(repoId, { autonomy: true });
     await h.emit("Ready to merge again");
-    await h.emitNext("The captain decides label changes himself.");
+    await h.emitNext("The user decides label changes himself.");
     h.crewmate.finishPrompt();
     await tick();
     expect(h.authorization()).toMatchObject({
@@ -645,7 +645,7 @@ describe("task-level autonomy and the host's merge hold (contract v3.9)", () => 
     expect(h.cards().map((card) => card.id)).not.toContain(question);
     expect(h.forge.merges).toEqual([]);
     await h.declare({
-      captainGuidance: { mark: 1, impact: "none", evidence: "The captain kept the copy." },
+      captainGuidance: { mark: 1, impact: "none", evidence: "The user kept the copy." },
     });
     h.crewmate.finishPrompt();
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));

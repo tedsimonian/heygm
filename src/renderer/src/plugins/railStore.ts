@@ -97,6 +97,7 @@ function copyLayout(next: Layout): Layout {
     ...(next.morePick ? { morePick: next.morePick } : {}),
     ...(next.focusedProjectId ? { focusedProjectId: next.focusedProjectId } : {}),
     ...(next.newsAsCards ? { newsAsCards: true } : {}),
+    ...(next.keepStudioOpen ? { keepStudioOpen: true } : {}),
     ...(next.panelProjects
       ? {
           panelProjects: Object.fromEntries(
@@ -257,6 +258,16 @@ export const railStore = {
   setNewsAsCards(on: boolean): void {
     const { newsAsCards: _was, ...rest } = current();
     layout = on ? { ...rest, newsAsCards: true } : rest;
+    persist(layout);
+    notify();
+  },
+  /** Whether the message box and the panels always stand on the studio (Settings). */
+  keepsStudioOpen(): boolean {
+    return current().keepStudioOpen === true;
+  },
+  setKeepStudioOpen(on: boolean): void {
+    const { keepStudioOpen: _was, ...rest } = current();
+    layout = on ? { ...rest, keepStudioOpen: true } : rest;
     persist(layout);
     notify();
   },

@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@, hành động %3$@, theo quy tắc trong Cài đặt → Tích hợp.</string>
+      <string>%2$@, hành động %3$@, theo quy tắc trong Cài đặt → Trò chơi và công cụ.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -2772,7 +2772,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Các tệp của nó có %1$ld bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</string>
+      <string>Các tệp của nó có %1$ld bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Giao diện và âm thanh.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2786,7 +2786,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Các tệp của nó có %1$ld quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình.</string>
+      <string>Các tệp của nó có %1$ld quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → GM và trợ thủ.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3402,7 +3402,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa %1$ld lần. Bạn có thể dừng trong Cài đặt → Bí mật.</string>
+      <string>Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa %1$ld lần. Bạn có thể dừng trong Cài đặt → Quyền riêng tư và dữ liệu.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

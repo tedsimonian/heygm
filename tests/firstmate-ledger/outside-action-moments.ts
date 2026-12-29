@@ -4,14 +4,14 @@ export default [
   // The trim after the outside-action moments moved a task's named settings and what
   // move_task waits for and keeps into the task-settings guide.
   {
-    rule: "the captain's words moving started work to another model switch it in place, keeping its cards",
+    rule: "the user's words moving started work to another model switch it in place, keeping its cards",
     home: { guide: "task-settings" },
     says: "When their words keep started work going on another model, named or described (stronger, cheaper, another provider), override_model_id switches it in place, keeping its cards",
   },
   {
-    rule: "Decision cards set to choose act at once on the crewmate's default and recommended answers",
+    rule: "Decision cards set to choose act at once on the helper's default and recommended answers",
     home: { guide: "task-settings" },
-    says: "choose takes its crewmate's default action and recommended answers at once and shows a note",
+    says: "choose takes its helper's default action and recommended answers at once and shows a note",
   },
   {
     rule: "a moved task keeps its key, branch, uncommitted work, files and record",
@@ -36,6 +36,6 @@ export default [
   {
     rule: "a same-project repository move keeps the key and only restarts work with no commits of its own",
     home: { guide: "task-settings" },
-    says: "update_task repository without project moves it to that repository of its own project, key kept; started work moves only with no commits of its own, as its crewmate reports, and starts again there.",
+    says: "update_task repository without project moves it to that repository of its own project, key kept; started work moves only with no commits of its own, as its helper reports, and starts again there.",
   },
 ] satisfies LedgerEntry[];

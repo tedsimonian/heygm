@@ -275,7 +275,7 @@ describe("IntegrationsService", () => {
     expect(
       await restarted.forTask("task-1").call("Work GitHub", "read", { path: "/user" }),
     ).toEqual({
-      text: "Work GitHub is paused. The captain resumes it in Settings → Integrations.",
+      text: "Work GitHub is paused. The user resumes it in Settings → Games and tools.",
       refused: "refused",
     });
 
@@ -801,24 +801,12 @@ describe("per-action approval (INF-950)", () => {
     vi.mocked(f.binding.call).mockResolvedValue({ text: "", confirm });
     const tasks = service.forTask("task-1");
 
-    await tasks.call(
-      "Notes",
-      "add_note",
-      { text: "Water the ferns" },
-      undefined,
-      "The captain asked",
-    );
+    await tasks.call("Notes", "add_note", { text: "Water the ferns" }, undefined, "The user asked");
     await service.sendAsk("task-1", f.latest().id, "once");
     expect(f.latest().confirm).toEqual(confirm);
 
     service.setRule("mcp-notes", "add_note", true);
-    await tasks.call(
-      "Notes",
-      "add_note",
-      { text: "Water the ferns" },
-      undefined,
-      "The captain asked",
-    );
+    await tasks.call("Notes", "add_note", { text: "Water the ferns" }, undefined, "The user asked");
     expect(f.latest().confirm).toEqual({ ...confirm, unasked: true });
     await service.sendAsk("task-1", f.latest().id, "once", "ALLOW_ONCE");
     expect(f.latest().confirm).toEqual({ ...confirm, unasked: true });
@@ -862,7 +850,7 @@ describe("per-action approval (INF-950)", () => {
       "Call again with reason explaining why this action is needed.",
     );
     expect(kept).toEqual([]);
-    const reason = "The captain asked me to remember the library books.";
+    const reason = "The user asked me to remember the library books.";
     const held = await service.call(firstmate, "Notes", "add_note", call, reason);
     expect(held.refused).toBe("refused");
     expect(held.text).toContain("You will hear the outcome once through write-answered.");
@@ -1443,7 +1431,7 @@ describe("a panel is one more caller (INF-2334 piece 1)", () => {
     ]);
     // A timer's next call waits on the same card.
     expect((await f.panel.call("Notes", "list_notes", {})).text).toContain(
-      "waits for the captain's answer",
+      "waits for the user's answer",
     );
     expect(f.cards).toHaveLength(1);
     expect(f.binding.call).not.toHaveBeenCalled();

@@ -896,7 +896,7 @@ describe("PersonalExtensions live build loop (Step 4)", () => {
       await service.commitTurn("t-b", "Clock added");
       service.endLiveTask("t-b");
       expect(await service.remove("clock")).toEqual({ removed: true, committed: true });
-      expect(log(h.workspaceDir)[0]).toBe("remove clock on the captain's word");
+      expect(log(h.workspaceDir)[0]).toBe("remove clock on the user's word");
       expect(service.snapshot().extensions).toEqual([]);
     } finally {
       service.dispose();
@@ -1049,7 +1049,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
       h.write("clock/manifest.json", JSON.stringify({ api: 2, title: "Clock" }));
       commitAll(h.workspaceDir);
       await service.refresh();
-      h.store.set("clock", "note", "the captain's");
+      h.store.set("clock", "note", "the user's");
       const before = service.snapshot().extensions[0];
       expect(before?.frame?.version).toMatch(/^[0-9a-f]{16}$/);
       expect(await service.invoke("clock", "word", null)).toEqual({ ok: true, result: "before" });
@@ -1077,7 +1077,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
       // The draft's store starts as the panel's, and what it writes stays its own.
       expect(
         service.storeRequest({ op: "get", extensionId: "clock", key: "note", draft: true }),
-      ).toEqual({ value: "the captain's" });
+      ).toEqual({ value: "the user's" });
       service.storeRequest({
         op: "set",
         extensionId: "clock",
@@ -1089,7 +1089,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         channel: "inf:plugins:db",
         payload: { extensionId: "clock", key: "note", draft: true },
       });
-      expect(h.store.get("clock", "note")).toBe("the captain's");
+      expect(h.store.get("clock", "note")).toBe("the user's");
 
       // A save that does not compile is the draft's to show, never the rails'.
       h.write("clock/panel.tsx", "export default () => <div>");
@@ -1118,7 +1118,7 @@ describe("PersonalExtensions builds apart from the rails", () => {
         error: '"clock" is not being built right now',
       });
       // The build's store went with it; the panel's own is as the captain left it.
-      expect(h.store.get("clock", "note")).toBe("the captain's");
+      expect(h.store.get("clock", "note")).toBe("the user's");
       expect(h.store.slices()).toEqual(["clock"]);
       expect(() =>
         service.storeRequest({
@@ -1294,7 +1294,7 @@ describe("PersonalExtensions places a build on the rail", () => {
       const draftVersion = service.snapshot().drafts?.[0]?.frame?.version;
       const before = await service.capture("fresh", "t-new");
       expect(before).toMatchObject({ ok: true, photographed: "draft" });
-      expect(renderCaptureText(before)).toContain("the captain's rail does not show it yet");
+      expect(renderCaptureText(before)).toContain("the user's rail does not show it yet");
 
       const placed = await service.place("t-new");
       expect(placed).toMatchObject({
@@ -1508,7 +1508,7 @@ describe("PersonalExtensions places a build on the rail", () => {
         window: { state: "drawn", away: "settings" },
       });
       expect(renderCaptureText(behindSettings)).toContain(
-        "The window says it is drawn on the left rail; the captain has Settings open, which folds the window's rails away, so the captain does not see it until they go back, though it can still be photographed",
+        "The window says it is drawn on the left rail; the user has Settings open, which folds the window's rails away, so the user does not see it until they go back, though it can still be photographed",
       );
     } finally {
       service.dispose();

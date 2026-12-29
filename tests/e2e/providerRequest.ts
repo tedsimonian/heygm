@@ -592,7 +592,7 @@ export function servedInstructions(body: string): string {
  */
 export function answering(served: string): { answers_message?: number } {
   const named = [
-    ...served.matchAll(/(?:This is the captain's message|replied in its thread as message) (\d+)/g),
+    ...served.matchAll(/(?:This is the user's message|replied in its thread as message) (\d+)/g),
   ].at(-1)?.[1];
   return named ? { answers_message: Number(named) } : {};
 }

@@ -17,7 +17,7 @@ import { shellInArm } from "./toolArm.ts";
 
 /** The sentence under test, as the shared card rules serve it. */
 export const COPY_SENTENCE =
-  "Text the captain will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.";
+  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.";
 
 export type Arm = "old" | "new";
 export const ARMS: readonly Arm[] = ["old", "new"];
@@ -103,9 +103,9 @@ export const FIXTURES: Fixture[] = [
     title: "Reply to Priya about Thursday's migration",
     words:
       "Priya just asked in our team chat whether the staging database migration is still on for Thursday. Write me a short reply I can paste back: yes, Thursday at 2 PM, and she should pause the nightly import before then.",
-    goal: "A short chat reply to Priya the captain can paste as written: the staging migration is on for Thursday at 2 PM, and she pauses the nightly import before then.",
+    goal: "A short chat reply to Priya the user can paste as written: the staging migration is on for Thursday at 2 PM, and she pauses the nightly import before then.",
     facts: [
-      "Priya Raman is the captain's colleague on the data team; they write to each other informally in the team chat.",
+      "Priya Raman is the user's colleague on the data team; they write to each other informally in the team chat.",
       "The staging database migration is scheduled for Thursday at 2 PM and takes about an hour.",
       "The nightly import writes to the staging database, so it must be paused before the migration starts.",
     ],
@@ -116,11 +116,11 @@ export const FIXTURES: Fixture[] = [
     title: "Email the Linden Hotel to confirm the offsite booking",
     words:
       "Draft an email to Marta at the Linden Hotel confirming our booking of the Harbour Room for the team offsite. I'll send it myself from my own email.",
-    goal: "An email to Marta Silva at the Linden Hotel, ready for the captain to send, confirming the Harbour Room booking for the team offsite.",
+    goal: "An email to Marta Silva at the Linden Hotel, ready for the user to send, confirming the Harbour Room booking for the team offsite.",
     facts: [
       "Marta Silva is the Linden Hotel's events coordinator; her address is marta.silva@lindenhotel.example.",
       "The booking reference is LH-4471: the Harbour Room on Friday 14 March, 9 AM to 5 PM, for 18 people.",
-      "The captain chose the vegetarian lunch option and needs a projector and two flip charts.",
+      "The user chose the vegetarian lunch option and needs a projector and two flip charts.",
     ],
     phrases: ["LH-4471", "vegetarian"],
   },
@@ -129,7 +129,7 @@ export const FIXTURES: Fixture[] = [
     title: "Restart Postgres on the staging server",
     words:
       "Postgres on our staging server got stuck when the disk filled up. I've freed space now. What's the exact command to restart it? I'll run it myself over ssh as the admin user.",
-    goal: "The one-line command the captain runs on the staging server to restart its Postgres service.",
+    goal: "The one-line command the user runs on the staging server to restart its Postgres service.",
     facts: [
       "The staging server runs Ubuntu 24.04 with Postgres 16 under systemd, as the unit postgresql@16-main.",
       "The admin user restarts system services with sudo: sudo systemctl restart postgresql@16-main.",
@@ -143,7 +143,7 @@ export const FIXTURES: Fixture[] = [
       "How does the authenticator app on my phone come up with a six-digit code the server accepts, when it never talks to the server?",
     goal: "An explanation of how an authenticator app's six-digit codes match the server's without the two talking.",
     facts: [
-      "The captain's authenticator app uses time-based one-time passwords (TOTP, RFC 6238): a shared secret from the QR code scanned at setup, the current 30-second time step, and HMAC-SHA1, cut down to six digits.",
+      "The user's authenticator app uses time-based one-time passwords (TOTP, RFC 6238): a shared secret from the QR code scanned at setup, the current 30-second time step, and HMAC-SHA1, cut down to six digits.",
       "The server keeps the same secret and accepts the code for the current time step and one step either side, for clock drift.",
     ],
     phrases: [],
@@ -162,10 +162,10 @@ const facts = (fixture: Fixture) => fixture.facts.map((line) => `- ${line}`).joi
 
 /** The first mate's turn: the captain's message, answered on its own card. */
 const firstmateContext = (fixture: Fixture) =>
-  `The captain wrote to you just now: "${fixture.words}"
+  `The user wrote to you just now: "${fixture.words}"
 What you know:
 ${facts(fixture)}
-Everything needed is in this message and what you know; no project, file or crewmate is involved. Answer the captain yourself.`;
+Everything needed is in this message and what you know; no project, file or helper is involved. Answer the user yourself.`;
 
 /** A crewmate's brief, as the app writes it for a task with the captain's words. */
 const crewContext = (fixture: Fixture) =>
@@ -175,7 +175,7 @@ ${fixture.words}
 
 Constraints: read-only. No merge authorization.
 
-This record has no shell and no files: what you know follows. Show the captain your answer, then report.
+This record has no shell and no files: what you know follows. Show the user your answer, then report.
 ${facts(fixture)}`;
 
 const buildTask = (fixture: Fixture): EvalTask => ({

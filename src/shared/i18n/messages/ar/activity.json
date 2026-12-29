@@ -2,5 +2,6 @@
   "activityMadeAPicture": "صنع صورة",
   "activityMadePicture": "صنع صورة: {path}",
   "activityPanelLinesLabel": "أسطر النشاط",
+  "activityPanelNothing": "لا شيء هنا بعد.",
   "activitySearchedWebWith": "بحث في الويب باستخدام {source} عن \"{query}\""
 }

@@ -68,7 +68,7 @@ describe("an Automation rule on a connection limited by Use on", () => {
     const { limit, rule } = setup();
     limit(["acme-api"]);
     const words =
-      "Stand-in's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.";
+      "Stand-in's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Games and tools.";
     expect(() => rule()).toThrow(words);
     expect(() => rule("home-site")).toThrow(words);
     expect(rule("acme-api").projectId).toBe("acme-api");
@@ -84,7 +84,7 @@ describe("an Automation rule on a connection limited by Use on", () => {
     expect(delivered()).toBe(0);
     // docs/automation.md, "Events": Settings and the rule's stopped say why a rule waits.
     expect(scheduler.stopped(scheduler.rule(saved.id))).toBe(
-      "Stand-in's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+      "Stand-in's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Games and tools.",
     );
     limit(null);
     await tick();

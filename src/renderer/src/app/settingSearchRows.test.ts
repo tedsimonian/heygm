@@ -1,12 +1,8 @@
 import type { ThisMac } from "@shared/devices";
 import { inLanguage, setCurrentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
-import { SETTINGS_SECTION_NAMES } from "@shared/showActions";
 import { afterEach, expect, it } from "vitest";
 import { type SettingSearchFacts, settingSearchRows } from "./settingSearchRows";
-
-// The window's own section names, as Settings' tabs read them in English.
-const SECTIONS: Readonly<Record<string, string>> = SETTINGS_SECTION_NAMES;
 
 const HOME: ThisMac = { role: "home", left: null };
 const VIEW: ThisMac = {
@@ -27,36 +23,44 @@ function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
     grouping: true,
     presence: true,
     severalProjects: [],
-    sectionLabel: (id) => SECTIONS[id],
+    shows: () => true,
     ...over,
   };
 }
 
+/** The rows found; the pages found with them are `pages`. */
 const items = (query: string, given: SettingSearchFacts = facts()) =>
-  settingSearchRows(query, given).map((row) => row.setting.item);
+  settingSearchRows(query, given).flatMap((row) => row.setting.item ?? []);
+const pages = (query: string, given: SettingSearchFacts = facts()) =>
+  settingSearchRows(query, given).flatMap((row) =>
+    row.setting.item === undefined ? row.setting.section : [],
+  );
 
 afterEach(() => setCurrentLanguage("en"));
 
 // #385's plan, part 3: "inbox" finds the Inbox switch, which Settings titles
-// HeyGM command, with its section on a second line.
-it("finds a row by the extra words its title lacks, naming its section", () => {
+// HeyGM command, with its page on a second line.
+it("finds a row by the extra words its title lacks, naming its page", () => {
   expect(settingSearchRows("inbox", facts())).toEqual([
     {
       setting: { section: "integrations", item: "inbox" },
       label: "HeyGM command",
-      context: "Integrations",
+      context: "Games and tools",
       refusal: null,
     },
   ]);
-  expect(items("spending")).toEqual(["cost-limit", "paid-job-limit"]);
-  expect(items("voice")).toEqual(["dictation", "paid-job-limit"]);
+  // Rows found by their own words come before the rest of a page whose name holds the word.
+  expect(items("spending").slice(0, 2)).toEqual(["cost-limit", "paid-job-limit"]);
+  for (const words of ["limit", "cost limit", "money limit", "budget", "spending cap"])
+    expect(items(words)[0], words).toBe("cost-limit");
+  expect(items("voice").slice(0, 2)).toEqual(["dictation", "paid-job-limit"]);
   expect(items("quantum")).toEqual([]);
 });
 
-// #385's plan, part 3: found by its row's title and its section's name together.
-it("requires every typed word across the title and the section", () => {
-  expect(items("appearance theme")).toEqual(["theme"]);
-  expect(items("general theme")).toEqual([]);
+// #385's plan, part 3: found by its row's title and its page's name together.
+it("requires every typed word across the title and the page", () => {
+  expect(items("look theme")).toEqual(["theme"]);
+  expect(items("privacy theme")).toEqual([]);
 });
 
 // INF-17677, candidate 17: a project of several repositories keeps its name and tags in its Whole
@@ -67,7 +71,7 @@ it("finds a project's Whole project tab by the project's name, its tags or the t
     {
       setting: { section: "projects", item: "whole:p-wallet" },
       label: "Wallet, whole project",
-      context: "Projects",
+      context: "Games and tools, Your games",
       refusal: null,
     },
   ]);
@@ -90,8 +94,7 @@ it("lists only the rows this kind of window draws", () => {
   // Drawn only while something Settings reads holds, which no window knows before Settings draws.
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);
-  // Intelligence draws it, so it lands there.
-  expect(settingSearchRows("gm model", facts())[0]?.setting).toEqual({
+  expect(settingSearchRows("gm ai model", facts())[0]?.setting).toEqual({
     section: "subscriptions",
     item: "firstmate-model",
   });
@@ -110,7 +113,7 @@ it("lists only the rows this kind of window draws", () => {
 
 // #385's plan, part 3: offered only where its section shows.
 it("lists no row of a section the window does not show", () => {
-  const shown = facts({ sectionLabel: (id) => (id === "appearance" ? undefined : SECTIONS[id]) });
+  const shown = facts({ shows: (id) => id !== "appearance" });
   expect(items("theme", shown)).toEqual([]);
   expect(items("inbox", shown)).toEqual(["inbox"]);
 });
@@ -122,12 +125,18 @@ it("finds a row by its words in the window's language and by its English ones", 
   const german = inLanguage("de", () => m.settingsPlaceWordsInbox().split(",")[0]?.trim() ?? "");
   expect(german).not.toBe("inbox");
   for (const query of ["inbox", german]) {
-    const [row] = settingSearchRows(query, facts({ sectionLabel: () => "Integrationen" }));
+    const [row] = settingSearchRows(query, facts());
     expect(row?.setting.item).toBe("inbox");
     expect(row?.label).toBe(title);
-    expect(row?.context).toBe("Integrationen");
+    expect(row?.context).toBe(m.settingsPageTools());
   }
-  expect(items("integrations command", facts({ sectionLabel: () => "Integrationen" }))).toContain(
-    "inbox",
-  );
+  expect(items("games and tools command")).toContain("inbox");
+});
+
+// docs/settings.md: a subject whose rows depend on what is kept is found by its page.
+it("finds an inner page by its words, and lists none before a search", () => {
+  expect(pages("ai accounts")).toEqual(["accounts"]);
+  expect(pages("shared links")).toEqual(["shared"]);
+  expect(pages("")).toEqual([]);
+  expect(pages("shared links", facts({ shows: () => false }))).toEqual([]);
 });

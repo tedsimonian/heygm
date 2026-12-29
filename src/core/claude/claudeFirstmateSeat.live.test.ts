@@ -62,7 +62,7 @@ describe.runIf(LIVE)("the Claude seat on this machine's own login", () => {
     const events: SessionEvent[] = [];
     first.subscribe((event) => events.push(event));
     await first.prompt(
-      "Call crew_status once, then answer with one line saying how many crewmates there are.",
+      "Call crew_status once, then answer with one line saying how many helpers there are.",
     );
     expect(events.filter((event) => event.type === "turn_failed")).toEqual([]);
     expect(events).toContainEqual(

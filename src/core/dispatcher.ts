@@ -73,9 +73,10 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { lookAtArt } from "./game/artFolder";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
-import { smallChangeTask } from "./game/smallChange";
+import { playerNoteTask, smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -188,7 +189,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
-const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
+const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its GM.";
 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
@@ -561,6 +562,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
         repoId,
       });
+      // A game made with an engine has no page to take a picture of.
+      if ((journey.answers.engine ?? { kind: "none" }).kind === "none")
+        services.gameDiaries.expect(taskId, repoId);
       return { taskId };
     },
     "inf:game:small-change": async (repoId, words) => {
@@ -571,6 +575,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       });
       return { taskId };
     },
+    "inf:game:fix-note": (repoId, noteId) =>
+      services.gamePaths.fixNote(repoId, noteId, async (note) => {
+        const { taskId } = await services.supervisor.intake.commission({
+          ...playerNoteTask(note),
+          repoId,
+        });
+        return { taskId };
+      }),
     "inf:game:play": async (repoId, { step, taskId }) => {
       const repo = gameRepo(services, repoId);
       if (!repo) throw new Error(m.gameProjectGone());
@@ -588,7 +600,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:fresh-choices": async (repoId, ask) =>
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
     "inf:game:look": (path) => lookAtGame(path),
+    "inf:game:look-art": (path) => lookAtArt(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
+    "inf:game:diaries": () => services.gameDiaries.view(),
+    "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
     "inf:game:add-picture": (repoId, from, mine) =>
       services.gamePaths.addPicture(repoId, from, mine),
     // The editors of a game's own systems (docs/game-editors.md).
@@ -894,7 +909,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       }
       const record = services.tasks.get(page.taskId);
       const repo = record?.repoId ? services.repos.get(record.repoId) : undefined;
-      if (!repo) return { refusal: "This page's project is no longer in Settings → Projects." };
+      if (!repo)
+        return { refusal: "This page's project is no longer in Settings → Games and tools." };
       const found = projectPageFile(repo.path, page.path);
       if ("refusal" in found) return { refusal: found.refusal };
       if (services.browserDisabled?.(page.taskId)) return { refusal: browserPolicyResult().text };

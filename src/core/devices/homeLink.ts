@@ -1470,7 +1470,7 @@ function closeWords(
     case "hole":
       return "a push skipped a number";
     case "moved":
-      return "the first mate moved to another computer";
+      return "the GM moved to another computer";
     case "unpaired":
       return "the home said this device is no longer paired";
   }

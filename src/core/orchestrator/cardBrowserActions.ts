@@ -52,7 +52,7 @@ export class CardBrowserActions {
     | undefined {
     if (actions.some((action) => action.effect?.kind === "open" && action.effect.savedSignIn)) {
       throw new Error(
-        `Card refused: the saved sign-in choice is the host's to add, never a crewmate's. Declare only your own open-browser action; the host offers a saved sign-in beside it when ${HERE.this} has one for the site.`,
+        `Card refused: the saved sign-in choice is the host's to add, never a helper's. Declare only your own open-browser action; the host offers a saved sign-in beside it when ${HERE.this} has one for the site.`,
       );
     }
     const opens = actions.filter(
@@ -61,7 +61,7 @@ export class CardBrowserActions {
     if (declared === undefined) {
       if (opens.length > 0) {
         throw new Error(
-          "Card refused: an action that opens this task's browser for the captain needs browser_handoff - the site it is on, why you need the captain, and what you will do once control comes back.",
+          "Card refused: an action that opens this task's browser for the user needs browser_handoff - the site it is on, why you need the user, and what you will do once control comes back.",
         );
       }
       return undefined;
@@ -86,12 +86,12 @@ export class CardBrowserActions {
     }
     if (opens.length !== 1) {
       throw new Error(
-        'Card refused: a card with browser_handoff needs exactly one action whose effect is { kind: "open", target: "browser" }, labeled as the captain\'s step, such as Open browser and sign in.',
+        'Card refused: a card with browser_handoff needs exactly one action whose effect is { kind: "open", target: "browser" }, labeled as the user\'s step, such as Open browser and sign in.',
       );
     }
     if (actions.some((action) => settleEffectOf(action))) {
       throw new Error(
-        "Card refused: a request for the captain to take over your browser is a decision of its own, never a merge card.",
+        "Card refused: a request for the user to take over your browser is a decision of its own, never a merge card.",
       );
     }
     return {
@@ -240,7 +240,7 @@ export class CardBrowserActions {
   ): LiveAttachment {
     if (handoff) {
       throw new Error(
-        "Card refused: browser_page opens a page for the captain to use, and browser_handoff asks for their help in the browser as it is: give one, on a card of its own.",
+        "Card refused: browser_page opens a page for the user to use, and browser_handoff asks for their help in the browser as it is: give one, on a card of its own.",
       );
     }
     const words = (given ?? "").replace(/\s+/g, " ").trim();

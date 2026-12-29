@@ -56,7 +56,7 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     for (const write of [start, comment]) {
       const kept = (await reader.run(write)).text;
       expect(kept).toContain(
-        "Not sent: this task reads words strangers can write, so every write it makes, run starts included, waits for the captain",
+        "Not sent: this task reads words strangers can write, so every write it makes, run starts included, waits for the user",
       );
       expect(kept).toContain("Do not emit a card for it.");
     }
@@ -80,7 +80,7 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     const denied = await service.sendTaken("task-reader", take(startAsk ?? ""), "deny");
     expect(denied.outcome).toEqual({
       kind: "refused",
-      why: "The captain chose Not now. Nothing was sent.",
+      why: "The user chose Not now. Nothing was sent.",
     });
     const sent = await service.sendTaken("task-reader", take(commentAsk ?? ""), "once");
     expect(sent.ok).toBe(true);

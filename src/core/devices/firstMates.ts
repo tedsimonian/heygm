@@ -257,7 +257,7 @@ export class FirstMates {
       return listSchema.parse(JSON.parse(readFileSync(path, "utf8")));
     } catch {
       // i18n-exempt: a log line, never shown to a person
-      this.onProblem("The list of first mates cannot be read; it is read from home.json alone.");
+      this.onProblem("The list of GMs cannot be read; it is read from home.json alone.");
       return null;
     }
   }

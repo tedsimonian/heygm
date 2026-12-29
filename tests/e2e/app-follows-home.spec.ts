@@ -8,6 +8,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownCard } from "./stack";
 import { runFromSearch, someoneAtWindow } from "./windowKeys";
 
@@ -286,7 +287,7 @@ test("a computer's row in General moves from getting the version to the same ver
     ];
     for (const { app, page } of [home, other]) {
       await runFromSearch(app, page, "settings.open");
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "version");
     }
     const kept = evidence();
     const rowsSay = async (said: string) => {

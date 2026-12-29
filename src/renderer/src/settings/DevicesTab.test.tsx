@@ -11,6 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { nearbyStep } from "../devices/NearbyList";
 import { DevicesTabView } from "./DevicesTab";
+import type { DevicesPlace } from "./DevicesTabView";
 import {
   type DevicesTabViewProps,
   joinedNoticeClears,
@@ -97,10 +98,25 @@ function words(html: string) {
   return html.replace(/<[^>]*>/g, "");
 }
 
-function render(overrides: Partial<DevicesTabViewProps> & { selection?: string | null } = {}) {
+function render(
+  overrides: Partial<DevicesTabViewProps> & {
+    selection?: string | null;
+    place?: DevicesPlace;
+  } = {},
+) {
+  // Adding a computer has a page of its own; every other question stands on its computer's.
+  const adds = Boolean(
+    overrides.askingAddress ||
+      overrides.confirming ||
+      overrides.passwording ||
+      overrides.leaving ||
+      overrides.panel,
+  );
+  const place = overrides.place ?? (adds ? "add" : "list");
   return renderToStaticMarkup(
     <DevicesTabView
-      selection={(overrides.devices ?? [AIR])[0]?.id ?? null}
+      place={place}
+      selection={place === "list" ? ((overrides.devices ?? [AIR])[0]?.id ?? null) : null}
       devices={[AIR]}
       addresses={{
         addresses: [{ address: "192.168.1.20", network: "local" }],
@@ -166,18 +182,19 @@ describe("Settings -> Devices", () => {
     );
     expect(acts(html)).toEqual(["remove"]);
     expect(html).toContain('aria-label="MacBook Air actions"');
-    expect(html).toContain("A computer");
-    expect(html).toContain("Running as another user");
-    expect(html).not.toContain("data-panel-state");
-    expect(html).not.toContain("data-device-chooser");
+    const add = render({ place: "add" });
+    expect(add).toContain("A computer");
+    expect(add).toContain("Running as another user");
+    expect(add).not.toContain("data-panel-state");
+    expect(add).not.toContain("data-device-chooser");
   });
 
   // No store lists the phone app yet (`PHONE_APPS_LISTED`), so only a home a phone already joined offers one.
   it("offers a computer and another user, and a phone only once one has joined", () => {
-    const offered = render();
+    const offered = render({ place: "add" });
     for (const kind of ["mac", "user"]) expect(offered).toContain(`data-device-add="${kind}"`);
     expect(offered).not.toContain('data-device-add="phone"');
-    const withPhone = render({ devices: [{ ...AIR, system: "ios" }] });
+    const withPhone = render({ place: "add", devices: [{ ...AIR, system: "ios" }] });
     expect(withPhone).toContain('data-device-add="phone"');
     expect(withPhone).toContain("A phone");
   });
@@ -204,7 +221,7 @@ describe("Settings -> Devices", () => {
 
   it("says beside the way to add one that running as another user can read your home folder's files", () => {
     // macOS opens every home folder to every user on the Mac (FI3-862).
-    expect(render()).toContain(
+    expect(render({ place: "add" })).toContain(
       "Running as another user on this computer runs work, and your GM can move there. Like every user here, it can read files in your home folder.",
     );
   });
@@ -528,11 +545,15 @@ describe("Settings -> Devices", () => {
   });
 
   it("stands a Mac in the list while it is reached and set up, and says when one is updating", () => {
-    const reaching = render({ adding: [{ address: "sam@mini.local", stage: "reaching" }] });
+    const reaching = render({
+      selection: null,
+      adding: [{ address: "sam@mini.local", stage: "reaching" }],
+    });
     expect(reaching).toContain('data-device-adding="sam@mini.local"');
     expect(reaching).toContain("a computer · sam@mini.local");
     expect(reaching).toContain("Reaching sam@mini.local with your SSH key…");
     const settingUp = render({
+      selection: null,
       adding: [
         {
           address: "sam@mini.local",
@@ -545,6 +566,7 @@ describe("Settings -> Devices", () => {
     expect(settingUp).toContain(">Mac mini<");
     expect(settingUp).toContain(remoteLoginWords.settingUpRow("Mac mini"));
     const sending = render({
+      selection: null,
       adding: [
         {
           address: "sam@mini.local",
@@ -559,6 +581,7 @@ describe("Settings -> Devices", () => {
     expect(sending).toContain("40.3 MB sent");
     expect(words(sending)).not.toMatch(/\d+%/);
     const starting = render({
+      selection: null,
       adding: [
         {
           address: "sam@mini.local",
@@ -783,11 +806,13 @@ describe("Settings -> Devices", () => {
     }
     // Typed into + A Mac's address, it stands on its own row until the core names the computer.
     const typed = render({
+      selection: null,
       devices: [byAddress],
       adding: [{ address: "sam@mini.local", stage: "reaching" }],
     });
     expect(typed).toContain('data-device-adding="sam@mini.local"');
     const unlisted = render({
+      selection: null,
       devices: [],
       adding: [{ address: "sam@mini.local", stage: "finding", name: "Mac mini", deviceId: "mini" }],
     });
@@ -833,7 +858,10 @@ describe("Settings -> Devices", () => {
     expect(wrong).toContain(markup(todo));
     expect(wrong).toContain('value=""');
     // While it lets Firstmate's own key in, the row says so.
-    const letting = render({ adding: [{ address: "sam@mini.local", stage: "letting-in" }] });
+    const letting = render({
+      selection: null,
+      adding: [{ address: "sam@mini.local", stage: "letting-in" }],
+    });
     expect(letting).toContain(markup(remoteLoginWords.lettingInRow("sam@mini.local")));
   });
 
@@ -910,13 +938,13 @@ describe("Settings -> Devices", () => {
         },
       },
     ];
-    const home = render({ devices: [MINI, BUILDER], signIns, selection: null });
-    const peer = render({ devices: [MINI, BUILDER], signIns, selection: MINI.id });
+    // Another user on this Mac stands on this Mac's own page, never in the list of computers.
+    const list = render({ devices: [MINI, BUILDER], signIns, selection: null });
+    const order = [...list.matchAll(/data-setting="open-([^"]*)"/g)].map((row) => row[1]);
+    expect(order.slice(0, 3)).toEqual(["here", "mini", "add"]);
     const html =
-      home.slice(home.indexOf("data-device-inspector")) +
-      peer.slice(peer.indexOf("data-device-inspector"));
-    // Another user on this Mac sits right after This Mac.
-    expect(html.indexOf("Running as Builder")).toBeLessThan(html.indexOf("Mac mini"));
+      render({ devices: [MINI, BUILDER], signIns, place: "here" }) +
+      render({ devices: [MINI, BUILDER], signIns, selection: MINI.id });
     expect(html).toContain("Running as Builder");
     expect(words(html)).toContain(
       "another user on this computer · runs work only, while Builder is logged in",
@@ -932,7 +960,9 @@ describe("Settings -> Devices", () => {
 
   // Asked for: another user on this Mac reads in the window's own language, as its sign-ins do.
   it("names another user on this Mac in the window's own language", () => {
-    const html = inLanguage("de", () => render({ devices: [MINI, BUILDER], selection: null }));
+    const html = inLanguage("de", () =>
+      render({ devices: [MINI, BUILDER], selection: BUILDER.id }),
+    );
     const row = html.slice(html.indexOf('data-device-row="builder"'));
     expect(row).toContain('<span class="fm-devices-name">Läuft als Builder</span>');
     expect(html).not.toContain("Running as");
@@ -1389,7 +1419,7 @@ describe("Settings -> Devices", () => {
       ssh: { state: "stopped", reason: "other-home" },
     };
     expect(sshStoppedLine(left)).toBe(
-      "sam@mini.local runs work for another GM now. Remove Mac mini here. Nothing changes there for the other first mate.",
+      "sam@mini.local runs work for another GM now. Remove Mac mini here. Nothing changes there for the other GM.",
     );
     const row = render({ devices: [left] });
     expect(row).not.toContain("reaches a computer that is not");
@@ -1445,10 +1475,10 @@ describe("Settings -> Devices", () => {
     };
     const many = render({
       addresses: two,
-      selection: null,
+      place: "network",
       devices: [{ ...AIR, reachedOn: "local" }],
     });
-    expect(many).toContain("data-device-inspector");
+    expect(many).toContain("data-devices-network");
     expect(many.indexOf("Preferred address")).toBeLessThan(many.indexOf("Local address"));
     expect(many).toContain("1 computer");
     expect(many).toContain("Local address");
@@ -1461,14 +1491,14 @@ describe("Settings -> Devices", () => {
     expect(many).toContain("Copy a command");
     expect(many).not.toContain("<select");
 
-    const one = render({ selection: null });
+    const one = render({ place: "network" });
     expect(one).toContain("Local address");
     expect(one).toContain("Not on one.");
     expect(one).not.toContain("<select");
 
     const none = render({
       addresses: { addresses: [], chosen: null, current: null },
-      selection: null,
+      place: "network",
     });
     expect(none).toContain("this computer only");
     expect(none).toContain("a link works only on this computer");

@@ -68,9 +68,9 @@ describe("a close's read ahead", () => {
 
   it.each([
     { meanwhile: "nothing", ok: true, status: "done" },
-    { meanwhile: "a question to the captain", ok: false, status: "active" },
+    { meanwhile: "a question to the user", ok: false, status: "active" },
   ])(
-    "comes before the first mate's close looks at what holds it, with $meanwhile asked meanwhile",
+    "comes before the GM's close looks at what holds it, with $meanwhile asked meanwhile",
     async ({ ok, status }) => {
       const world = settleWorld();
       world.live.pull = {

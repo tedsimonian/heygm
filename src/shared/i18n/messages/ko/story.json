@@ -370,10 +370,10 @@
   "storyWriteTitle": "한곳에 모두 쓰기",
   "storyWriterAuto": "HeyGM이 선택",
   "storyWriterAutoNow": "HeyGM이 선택 (지금은 {model})",
-  "storyWriterDescription": "이야기 쓰기를 돕고 모순을 찾는 AI 모델이에요. 모델마다 말투가 다르니 몇 가지를 써 보세요. 모델이 쓴 글은 승인하기 전까지 제안일 뿐이에요.",
+  "storyWriterDescription": "글쓰기를 돕고 어긋나는 부분을 찾아요. 승인하기 전까지는 제안일 뿐이에요.",
   "storyWriterGone": "{model} (연결 안 됨)",
   "storyWriterNow": "글쓰기 모델: {model}. 설정에서 바꿀 수 있어요.",
   "storyWriterSaveFailed": "모델을 저장하지 못했어요. 다시 시도하세요.",
-  "storyWriterTitle": "이야기 쓰기 모델",
+  "storyWriterTitle": "스토리 글을 쓰는 모델",
   "storyYes": "예"
 }

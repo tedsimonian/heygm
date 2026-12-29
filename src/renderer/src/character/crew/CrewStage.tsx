@@ -122,8 +122,6 @@ export type CrewStageProps = {
   onAskGm?: (place: string) => void;
   /** Where a computer that is away can be looked after. */
   onDevices?: () => void;
-  /** Shows what lies in the case. */
-  onCase?: () => void;
   /** Where the view's own buttons are drawn: over the stage, not in the scene that moves. */
   viewHost?: HTMLElement | null | undefined;
   /** Whether the view comes closer than full size, or leaves it. */
@@ -191,7 +189,6 @@ export function CrewStage({
   onOpen,
   onAskGm,
   onDevices,
-  onCase,
   viewHost,
   onNear,
   summaryRoom,
@@ -966,7 +963,6 @@ export function CrewStage({
           dark: on < 0.5,
         })),
         piles: [...piles],
-        finished: table.shown().case.count,
       };
       const saidKey = JSON.stringify(saidNow);
       if (saidRef.current !== saidKey) {
@@ -1145,12 +1141,15 @@ export function CrewStage({
           aria-label={m.crewLabels()}
           data-crew-labels-mono={labelsInMono ? "" : undefined}
         >
+          {/* The console alone shows no cartridge, so none can be reached. */}
           {Object.entries(
-            computers
-              ? Object.fromEntries(
-                  model.present().map((id) => [id, names?.[id] ?? facts?.[id]?.task.title ?? id]),
-                )
-              : (names ?? {}),
+            table.alone
+              ? {}
+              : computers
+                ? Object.fromEntries(
+                    model.present().map((id) => [id, names?.[id] ?? facts?.[id]?.task.title ?? id]),
+                  )
+                : (names ?? {}),
           ).map(([id, name]) => (
             <div className="fm-crew-model-anchor" data-crew-model-anchor={id} key={id}>
               <button
@@ -1187,12 +1186,8 @@ export function CrewStage({
           clusters={clusters}
           homeNamed={byProject}
           open={openPlace}
-          caseOpen={table.looksIn}
           interactive={interactive}
-          onPress={(key) => {
-            setOpenPlace((now) => (now === key || key === "case" ? null : key));
-            if (key === "case") onCase?.();
-          }}
+          onPress={(key) => setOpenPlace((now) => (now === key ? null : key))}
           hold={(key, node) => {
             if (!node) {
               spotRefs.current.delete(key);

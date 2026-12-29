@@ -834,6 +834,7 @@
         "!src/core/game/gameHistory.integration.test.ts",
         "!src/core/game/gameNotebook.integration.test.ts",
         "!src/core/game/gamePaths.test.ts",
+        "!src/core/game/gamePlayers.test.ts",
         "!src/core/computers/copies.bounded.test.ts",
         "!src/core/orchestrator/reviewCopy.bounded.test.ts",
         "!src/core/orchestrator/joinedLater.git.test.ts",

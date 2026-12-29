@@ -18,6 +18,7 @@ import { feedLine, feedLineOf } from "./rails";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { ADD_RUNBOOK_PROMPT_MARKER, installRunbook } from "./scenarios/installRunbook";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -191,7 +192,7 @@ test("adds runbooks and panels only from places the organization's policy allows
       expect(newestInstructions()).toContain(runbookIndexEntry(workflows));
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const row = settingRow(page, `runbook-${studio.id}`);
       await expect(row.locator("[data-policy-locked-value]")).toHaveText(m.settingsPolicyBlocked());
       await expect(row.locator("[data-policy-line]")).toContainText(
@@ -208,7 +209,7 @@ test("adds runbooks and panels only from places the organization's policy allows
         test.info().outputPath("after-runbooks.png"),
       );
 
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "general", { item: "your-panels" });
       const panels = settingRow(page, "your-panels");
       const blocked = panels.locator('[data-off-panel="installed:token-meter"]');
       await expect(blocked.locator("[data-off-panel-blocked]")).toHaveText(
@@ -222,6 +223,7 @@ test("adds runbooks and panels only from places the organization's policy allows
         name: "install-sources-policy",
         dir: test.info().outputPath("hero"),
       });
+      await openSettingsPlace(page, "helpers");
       const sourcesRow = settingsSection(page, "general").locator(
         '[data-setting="policy-allowedInstallSources"]',
       );
@@ -247,7 +249,7 @@ test("adds runbooks and panels only from places the organization's policy allows
       await expect(blocked).toHaveCount(0);
       expect(existsSync(join(plugins, "token-meter"))).toBe(false);
 
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const row = settingRow(page, `runbook-${studio.id}`);
       const remove = row.getByRole("button", {
         name: m.settingsRunbooksRemoveNamed({ name: studio.name }),

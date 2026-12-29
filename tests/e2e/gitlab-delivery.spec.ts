@@ -31,7 +31,7 @@ import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { addedProjects } from "./projects";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines, putInLine, taskKey } from "./rails";
+import { expandDock, noteLines, openAdvancedTab, putInLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
@@ -209,7 +209,7 @@ for (const host of HOSTS) {
       const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
         (row) => row.title === title,
       );
-      if (!task) throw new Error("The crewmate's task is missing");
+      if (!task) throw new Error("The helper's task is missing");
       // The branch the app named, which the task's record keeps.
       const branch = task.repo?.branch ?? "";
       expect(branch).not.toBe("");
@@ -221,6 +221,7 @@ for (const host of HOSTS) {
         `GET /api/v4/projects/${GITLAB_STUB_PROJECT_ID}/pipelines/101/jobs`,
       );
       const webUrl = `https://${host}/${GITLAB_STUB_PROJECT}/-/merge_requests/1`;
+      await openAdvancedTab(page, "ai");
       const facts = factsStrip(cardBody(page, cardTitle));
       await expect(facts.change.locator(`a[href="${webUrl}"]`)).toHaveText("!1");
       // In the open the checks say their one state; the counts of the
@@ -570,8 +571,7 @@ for (const host of ["gitlab.com"] as const) {
               {
                 headSha,
                 verdict: refusal.crewVerdict,
-                evidence:
-                  "The scripted crew judged the arranged pipeline before the captain's click.",
+                evidence: "The scripted crew judged the arranged pipeline before the user's click.",
                 at: Date.now(),
               },
             ],
@@ -584,7 +584,7 @@ for (const host of ["gitlab.com"] as const) {
         author: "crewmate",
         priority: 30,
         title: READY_CARD_TITLE,
-        meta: "crewmate 1",
+        meta: "helper 1",
         body: "<p>The notes sync on time; the pipeline passed.</p>",
         status: "ready",
         createdAt: Date.now(),

@@ -77,7 +77,7 @@ export const githubAskAhead: Scenario =
   ({ body, isFirstmate, wantsStream }) => {
     if (isFirstmate || !wantsStream || !body.includes(GITHUB_AHEAD_MARKER)) return undefined;
     const current = sinceLastUser(body);
-    if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
+    if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
     const next = (): ScenarioAnswer => {
       const call = GITHUB_AHEAD_CALLS.find((one) => !issued(body, one));
       if (!call) return { calls: [{ name: "report", args: { text: "Every call ran or asked." } }] };
@@ -85,7 +85,7 @@ export const githubAskAhead: Scenario =
     };
     const answered =
       current.user.includes(WRITE_ANSWERED_LEAD) ||
-      current.user.startsWith("[fm-op] the captain's click on ask");
+      current.user.startsWith("[fm-op] the user's click on ask");
     if (answered && !calledTool(current.tail, "bash")) return next();
     if (!calledTool(body, "bash"))
       return { calls: [{ name: "bash", args: { command: AHEAD_COMMAND } }] };

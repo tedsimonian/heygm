@@ -1,12 +1,13 @@
 import { DIAGNOSTIC_EVENT_NAMES } from "@shared/diagnostics";
 import * as m from "@shared/i18n/messages.generated";
-import { DIAGNOSTICS_SUMMARY, type SharingPreview, type SharingView } from "@shared/sharing";
+import type { SharingPreview, SharingView } from "@shared/sharing";
 import { isPublished, PRIVACY_POLICY_PAGE } from "@shared/sitePages";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
   channelsAwaitingView,
   renderTerms,
+  SentPageView,
   SharingAskView,
   SharingSectionView,
   sharingRowDescription,
@@ -80,24 +81,16 @@ const PREVIEW: SharingPreview = {
 
 const noop = () => {};
 
-function render(
-  view: SharingView | null,
-  preview: SharingPreview | null,
-  viewerOpen = false,
-  termsOpen = false,
-  countsCopies?: boolean,
-) {
+function render(view: SharingView | null, preview: SharingPreview | null, viewerOpen = false) {
   return renderToStaticMarkup(
-    <SharingSectionView
-      view={view}
-      preview={preview}
-      viewerOpen={viewerOpen}
-      termsOpen={termsOpen}
-      countsCopies={countsCopies}
-      onSwitch={noop}
-      onViewer={noop}
-      onTerms={noop}
-    />,
+    <SharingSectionView view={view} preview={preview} viewerOpen={viewerOpen} onSwitch={noop} />,
+  );
+}
+
+/** The page What would be sent, from the values alone. */
+function sent(view: SharingView | null, preview: SharingPreview | null, countsCopies?: boolean) {
+  return renderToStaticMarkup(
+    <SentPageView view={view} preview={preview} countsCopies={countsCopies} />,
   );
 }
 
@@ -117,7 +110,7 @@ describe("SharingSectionView", () => {
     // The draft the build carries says no diagnostic leaves and the app sends
     // nothing; under the switch that is on, that would contradict the row.
     for (const view of [OFF, ON]) {
-      const unpublished = render(view, PREVIEW, true, true);
+      const unpublished = render(view, PREVIEW, true) + sent(view, PREVIEW);
       expect(unpublished).not.toContain("The terms");
       expect(unpublished).not.toContain("data-sharing-terms");
       expect(unpublished).not.toContain("draft-1");
@@ -126,7 +119,7 @@ describe("SharingSectionView", () => {
     }
     expect(render(ON, null)).toContain('aria-checked="true"');
 
-    const published = render({ ...ON, termsPublished: true }, null, false, true);
+    const published = sent({ ...ON, termsPublished: true }, null);
     expect(published).toContain("The terms");
     expect(published).toContain("data-sharing-terms");
     expect(published).toContain("The terms</h3>");
@@ -134,10 +127,10 @@ describe("SharingSectionView", () => {
 
   it("says what Diagnostics sends, the install ID and its reset, and where it goes - or that this build sends nowhere", () => {
     expect(sharingRowDescription(OFF, "diagnostics")).toBe(
-      `${DIAGNOSTICS_SUMMARY} Sent to a.example.com. Never a conversation, code or a card.`,
+      `${m.settingsSharingDiagnosticsShort()} Sent to a.example.com. Never a conversation, code or a card.`,
     );
     expect(sharingRowDescription({ ...OFF, diagnosticsDestination: null }, "diagnostics")).toBe(
-      `${DIAGNOSTICS_SUMMARY} This build has nowhere to send them, so nothing leaves either way.`,
+      `${m.settingsSharingDiagnosticsShort()} This build has nowhere to send them, so nothing leaves either way.`,
     );
     expect(render({ ...OFF, diagnosticsDestination: null }, null)).toContain("nothing leaves");
   });
@@ -146,33 +139,31 @@ describe("SharingSectionView", () => {
   // mark leaves whatever the switches say, so the section says so beside them.
   it("says the update check marks this computer's first check of a day and month, with Diagnostics on or off", () => {
     for (const view of [OFF, ON, null]) {
-      const html = render(view, null, false, false, true);
+      const html = sent(view, null, true);
       expect(html).toContain("data-sharing-update-check");
       expect(html).toContain(m.settingsSharingUpdateCheck().replaceAll("'", "&#x27;"));
     }
   });
 
   it("leaves that line out while updates come from GitHub, which counts nothing", () => {
-    expect(render(ON, null)).not.toContain("data-sharing-update-check");
+    expect(sent(ON, null)).not.toContain("data-sharing-update-check");
   });
 
   // HeyGM has no privacy page yet: its address ends in .invalid, so no button leads there.
   it("offers the privacy policy only once its page is published, with Diagnostics on or off", () => {
     expect(isPublished("https://heygm.dev/privacy/")).toBe(true);
     for (const view of [OFF, ON, null])
-      expect(render(view, null).includes("data-sharing-privacy")).toBe(
+      expect(sent(view, null).includes("data-sharing-privacy")).toBe(
         isPublished(PRIVACY_POLICY_PAGE),
       );
   });
 
   it("the viewer shows the install ID, every record in full, and every event and field that can leave", () => {
-    const html = render({ ...ON, termsPublished: true }, PREVIEW, true);
+    const html = sent({ ...ON, termsPublished: true }, PREVIEW);
     expect(html).toContain("data-sharing-viewer");
     expect(html).toContain("data-sharing-install-id");
     expect(html).toContain(`>${INSTALL_ID}</code>`);
-    expect(html).toContain(
-      "replaced with a new one whenever Diagnostics is turned off and back on",
-    );
+    expect(html).toContain("You get a new one each time you turn reports off and on again");
     expect(html).toContain('data-sharing-records="diagnostics-pending"');
     expect(html).toContain('data-sharing-records="diagnostics-sent"');
     expect(html).toContain('data-sharing-record="main_agent_turn_end"');
@@ -189,16 +180,16 @@ describe("SharingSectionView", () => {
     expect(html).toContain("newest 1 of 3");
     expect(html).toContain('data-sharing-record="d1"');
     // Unpublished terms: no decision records are listed, whatever the preview holds.
-    expect(render(OFF, PREVIEW, true)).not.toContain("contribution-pending");
+    expect(sent(OFF, PREVIEW)).not.toContain("contribution-pending");
   });
 
   it("says nothing is recorded while off, and when everything recorded has gone", () => {
     const drained = { ...PREVIEW, diagnostics: { ...PREVIEW.diagnostics, pending: [] } };
-    const off = render(OFF, drained, true);
-    expect(off).toContain("Nothing is recorded while Diagnostics is off.");
-    expect(off).toContain("none while Diagnostics is off");
-    expect(render(ON, PREVIEW, true)).toContain("Diagnostics waiting to send");
-    expect(render(ON, drained, true)).toContain("everything recorded has been sent");
+    const off = sent(OFF, drained);
+    expect(off).toContain("Nothing is recorded while reports are off.");
+    expect(off).toContain("none while reports are off");
+    expect(sent(ON, PREVIEW)).toContain("Reports waiting to send");
+    expect(sent(ON, drained)).toContain("everything recorded has been sent");
   });
 
   it("knows which switched-on channel still awaits its first view", () => {
@@ -221,7 +212,8 @@ describe("SharingSectionView", () => {
   });
 
   it("keeps the machinery's words off the surface", () => {
-    const html = render({ ...OFF, termsPublished: true }, PREVIEW, true).toLowerCase();
+    const shown = { ...OFF, termsPublished: true };
+    const html = (render(shown, PREVIEW, true) + sent(shown, PREVIEW)).toLowerCase();
     for (const word of ["telemetry", "analytics", "umami"]) {
       expect(html).not.toContain(word);
     }
@@ -259,10 +251,7 @@ describe("a refused change", () => {
         saving
         preview={null}
         viewerOpen={false}
-        termsOpen={false}
         onSwitch={noop}
-        onViewer={noop}
-        onTerms={noop}
       />,
     );
     const rows = html.split("data-setting=");

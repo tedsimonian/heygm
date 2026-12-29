@@ -83,12 +83,13 @@ import type { LaunchedApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { closeModelPanel, modelPill, openModelPanel, setLevelInPanel } from "./modelsBoard";
 import { refuseNext } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pickByTyping, pressKey } from "./windowKeys";
 
 async function open(app: LaunchedApp) {
   await resizeWindow(app.app, app.page, { width: 1280, height: 1000 });
   await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-  await app.page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+  await openSettingsPlace(app.page, "accounts");
   return openModelsBoard(app.page);
 }
 
@@ -221,7 +222,7 @@ test("new Quick crew conversations use the saved level while running conversatio
     const model = view.models.find(
       (row) => row.provider === "anthropic-claude" && row.id === starter.id,
     );
-    if (!model) throw new Error("The crew account did not offer its low starter");
+    if (!model) throw new Error("The helper account did not offer its low starter");
     const control = board.getByRole("combobox", {
       name: reasoningLabel(model, "low"),
       exact: true,

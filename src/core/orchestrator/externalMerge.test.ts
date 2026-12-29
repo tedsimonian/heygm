@@ -325,7 +325,7 @@ describe("external merge reconciliation", () => {
   // to put up. The wake names what declared the close, and the task closes
   // as merged once the turn ends, with nothing sent.
   it.each(["approval", "card"] as const)(
-    "wakes a working crewmate to put up no merge card when the %s already closes the task",
+    "wakes a working helper to put up no merge card when the %s already closes the task",
     async (closes) => {
       const h = fixture();
       if (closes === "approval") {

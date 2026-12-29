@@ -14,6 +14,7 @@ import { promptInput } from "./prompt";
 import {
   expandDock,
   nowFrame,
+  openRecordMore,
   pressRow,
   RECORD_CARD_SELECTOR,
   RECORD_FRAME_SELECTOR,
@@ -65,10 +66,7 @@ test("the task record stops resizing on both sides of a classic scrollbar thresh
     const frame = recordFrame(page);
     const scroller = page.locator(RECORD_SCROLLER);
     await expect(pane).toHaveCSS("opacity", "1");
-    await pane
-      .locator('[data-record-section="words"] > summary')
-      .evaluate((el) => (el as HTMLElement).click());
-    await expect(pane.locator("[data-record-goal]")).toHaveText(goal);
+    await openRecordMore(page);
     await frame.locator("body").evaluate(() => document.fonts.ready);
     // INF-1605 adds a dated wait above this goal. Establish the real content's fit,
     // rather than assuming the old fixture height still fits, before crossing its threshold.
@@ -81,10 +79,16 @@ test("the task record stops resizing on both sides of a classic scrollbar thresh
     }
     await expect.poll(() => scroller.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
     const natural = await settled(page, () =>
-      pane.evaluate((el) => ({
-        height: el.getBoundingClientRect().height,
-        margin: window.innerHeight - parseFloat(getComputedStyle(el).maxHeight),
-      })),
+      pane.evaluate((el) => {
+        // With Advanced information beside it, the card around both holds the cap.
+        let capped: Element | null = el;
+        while (capped && getComputedStyle(capped).maxHeight === "none")
+          capped = capped.parentElement;
+        return {
+          height: el.getBoundingClientRect().height,
+          margin: window.innerHeight - parseFloat(capped ? getComputedStyle(capped).maxHeight : ""),
+        };
+      }),
     );
     // Read the actual content/cap, then move the window just either side of it.
     // Do not replace production flex sizing, clipping, placement or the height setter.
@@ -111,20 +115,19 @@ test("the task record stops resizing on both sides of a classic scrollbar thresh
       expect(within(box, windowBox)).toEqual([]);
     }
     await resizeWindow(app, page, { width: 1200, height: boundary - 100 });
-    const goalText = pane.locator("[data-record-words]");
     await expect
       .poll(async () => {
         await scroller.evaluate((el) => {
           el.scrollTop = el.scrollHeight;
         });
-        const [shown, view] = await Promise.all([goalText.boundingBox(), scroller.boundingBox()]);
+        const [shown, view] = await Promise.all([iframe.boundingBox(), scroller.boundingBox()]);
         if (!shown || !view) return ["unmeasured"];
         return within({ ...shown, y: shown.y + shown.height - 1, height: 1 }, view);
       })
       .toEqual([]);
     await page.screenshot({ path: testInfo.outputPath("record-scrolled.png") });
-    await pane
-      .locator('[data-record-section="words"] > summary')
+    await frame
+      .locator('[data-record-section="details"] > summary')
       .evaluate((el) => (el as HTMLElement).click());
     const short = await expectFrameSettles(
       page,

@@ -87,7 +87,7 @@ describe("Clean UI's reach", () => {
     ["an Android app", "app/src/main/AndroidManifest.xml"],
     ["a Flutter app", "pubspec.yaml"],
     ["a Unity game", "Assets/UI/Menu.uxml"],
-  ])("offers %s's crewmates the skill and adds no words to their prompt", (_shape, screen) => {
+  ])("offers %s's helpers the skill and adds no words to their prompt", (_shape, screen) => {
     expect(skills(bundled, [...service, screen])).toContain(SKILL);
     expect(bundled.crew({ ...task, projectFiles: [...service, screen] }).text).toBe(
       bundled.crew({ ...task, projectFiles: service }).text,

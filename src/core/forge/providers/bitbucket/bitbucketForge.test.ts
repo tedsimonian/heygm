@@ -534,7 +534,7 @@ describe("a Bitbucket Cloud pull request", () => {
     const outcome = await forge
       .putIn(change, HEAD, "squash", () => {
         order.push(`check after ${sent.length} read(s)`);
-        throw new ForgeError("refused", "the captain's merge approval ended", true);
+        throw new ForgeError("refused", "the user's merge approval ended", true);
       })
       .catch((error: unknown) => error);
     expect(order).toEqual(["check after 1 read(s)"]);

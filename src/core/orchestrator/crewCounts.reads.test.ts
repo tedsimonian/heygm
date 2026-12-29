@@ -38,12 +38,12 @@ it("reads a finished blocker's edge once and never its record when it counts the
         backend: "pi",
         controlProfile: PI_CONTROL_PROFILE,
         open: async () => {
-          throw new Error("No conversation opens while the crew is counted.");
+          throw new Error("No conversation opens while the helpers are counted.");
         },
       },
     },
     bind: async () => {
-      throw new Error("No conversation binds while the crew is counted.");
+      throw new Error("No conversation binds while the helpers are counted.");
     },
     broadcastEvent: () => {},
     broadcastCards: () => {},

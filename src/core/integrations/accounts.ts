@@ -68,7 +68,7 @@ export function sharedServiceRefusal(
     // i18n-exempt: words served to the agents, which stay English
     text:
       reached.length === named.length
-        ? `"${wanted.trim()}" names a service with ${named.length} connections, and the app never picks one: ${listed}. Call again with the connection of the one you mean. When the captain's words leave which account open, ask them before anything is sent or changed.`
+        ? `"${wanted.trim()}" names a service with ${named.length} connections, and the app never picks one: ${listed}. Call again with the connection of the one you mean. When the user's words leave which account open, ask them before anything is sent or changed.`
         : `"${wanted.trim()}" names a service, and the app never picks a connection by it. This work may use ${listed}. Call again with that connection when you mean it.`,
     refused: "invalid",
   };
@@ -88,4 +88,4 @@ export function accountLine(row: IntegrationRow, name: string): string {
  */
 export const SEVERAL_WORDS =
   // i18n-exempt: words served to the agents, which stay English
-  "Another connection reaches the same service under another account. Name this one by its connection, say which account you used, and ask the captain before anything is sent or changed when their words leave which account open.";
+  "Another connection reaches the same service under another account. Name this one by its connection, say which account you used, and ask the user before anything is sent or changed when their words leave which account open.";

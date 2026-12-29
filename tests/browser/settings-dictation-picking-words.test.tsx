@@ -5,6 +5,7 @@ import { inLanguage } from "../../src/shared/i18n/current";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // While Settings, General waits for a new dictation key, its button and the
@@ -25,20 +26,25 @@ test("Settings' dictation key, while it waits for a key, speaks German", async (
   await openWindow(bridge);
   const de = <T,>(words: () => T): T => inLanguage("de", words);
   await userEvent.click(page.getByRole("button", { name: de(m.shellTopBarSettings), exact: true }));
-  const button = page.getByRole("button", { name: de(m.settingsGeneralDictationKey), exact: true });
+  await openSettingsPlace("keyboard-voice");
+  const button = page.getByRole("button", { name: de(m.settingsGeneralDictationKey) });
   await expect.element(button).toBeEnabled();
   await userEvent.click(button);
 
   await expect.element(button).toHaveTextContent(de(m.settingsGeneralDictationPickingKey));
-  const row = () => document.querySelector<HTMLElement>('[data-setting="dictation"]')?.innerText;
-  await expect
-    .poll(row)
-    .toContain(
-      de(() =>
-        m.settingsGeneralDictationPicking({ first: "⌥", second: "⌘", third: "⌃", key: "⌥" }),
-      ),
-    );
-  expect(row()).toContain("Drück rechte ⌥, rechte ⌘ oder rechte ⌃");
+  const row = () => document.querySelector<HTMLElement>('[data-setting="dictation"]')?.textContent;
+  await expect.poll(row).toContain(
+    de(() =>
+      m.settingsGeneralDictationPicking({
+        first: "⌥",
+        second: "⌃",
+        third: "⇧",
+        fourth: "⌘",
+        key: "⌥",
+      }),
+    ),
+  );
+  expect(row()).toContain("Drück rechte ⌥, rechte ⌃, rechte ⇧ oder rechte ⌘");
   for (const english of ["right", "press a key", "or"])
     expect(row()).not.toMatch(new RegExp(`\\b${english}\\b`));
   expect([...new Set(bridge.unanswered)]).toEqual([]);

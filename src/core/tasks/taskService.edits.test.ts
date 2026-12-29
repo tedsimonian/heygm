@@ -49,7 +49,7 @@ describe("editing an unstarted task's shape", () => {
       "computer requirements updated",
       "result shape set",
       "marked an internal step",
-      "crew speed fast",
+      "helper speed fast",
       "reasoning high",
       "model claude-opus-5-5",
       "Runs on: This Mac",
@@ -90,7 +90,7 @@ describe("editing an unstarted task's shape", () => {
       [{ placementRequirements: null }, "placement_requirements", "computer requirements updated"],
       [{ resultSchema: null }, "result_schema", "result shape cleared"],
       [{ internalStep: false }, "internal_step", "internal step cleared"],
-      [{ speed: null }, "override_speed", "crew speed follows the model default"],
+      [{ speed: null }, "override_speed", "helper speed follows the model default"],
       [{ reasoning: null }, "override_reasoning", "reasoning follows Models"],
       [{ model: "" }, "override_model_id", "model cleared"],
       [
@@ -118,7 +118,7 @@ describe("editing an unstarted task's shape", () => {
 
     expect(
       tasks.updateFields("build", { speed: "ultrafast", direction: "d:d-fast" }, "firstmate"),
-    ).toEqual(["crew speed ultrafast, from d:d-fast"]);
+    ).toEqual(["helper speed ultrafast, from d:d-fast"]);
   });
 
   it("writes nothing when an edit matches what is there", () => {
@@ -202,7 +202,7 @@ describe("editing a started task's shape", () => {
     ],
     [
       { model: "claude-opus-5-5" },
-      "A model can only be named on open work that no crewmate has taken.",
+      "A model can only be named on open work that no helper has taken.",
     ],
     [
       { runsOn: { ask: "this-mac", words: "This Mac" } },
@@ -225,7 +225,9 @@ describe("editing a started task's shape", () => {
     const { tasks } = setup();
     started(tasks);
 
-    expect(tasks.updateFields("build", { speed: "fast" }, "captain")).toEqual(["crew speed fast"]);
+    expect(tasks.updateFields("build", { speed: "fast" }, "captain")).toEqual([
+      "helper speed fast",
+    ]);
     expect(tasks.get("build")?.shape?.override_speed).toBe("fast");
   });
 
@@ -312,7 +314,7 @@ describe("editing a started task's shape", () => {
     tasks.close("build", { status: "done", reason: "settled", actor: "host" });
 
     expect(() => tasks.updateFields("build", { speed: "fast" }, "captain")).toThrow(
-      "Crew speed can only change on unfinished work.",
+      "Helper speed can only change on unfinished work.",
     );
   });
 });

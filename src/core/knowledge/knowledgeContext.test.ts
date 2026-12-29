@@ -33,8 +33,8 @@ describe("saved knowledge as counts", () => {
       requestId: "home",
       kind: "concept",
       lane: "personal",
-      title: "Where the captain lives",
-      explanation: "The captain lives in Lisbon.",
+      title: "Where the user lives",
+      explanation: "The user lives in Lisbon.",
     });
     const article = await knowledge.record(crew, {
       action: "publish",

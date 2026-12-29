@@ -25,6 +25,7 @@
   "commandCallToggleWords": "voice, talk, phone, speak, hang up",
   "commandCancel": "Close or go back",
   "commandCancelWords": "cancel, escape, esc",
+  "commandCardsAdvancedWords": "details, model, cost, files, risk",
   "commandCardsChoice1": "Press the recommended choice",
   "commandCardsChoice1Words": "card, button, default, first",
   "commandCardsChoice2": "Press the second choice",

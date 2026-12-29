@@ -84,8 +84,7 @@ export function lastingYes(
 
 /** Why Always allow kept nothing: the card it was clicked on offered no lasting yes for this call. */
 // i18n-exempt: words served to the crew, which stay English
-export const NO_LASTING_YES =
-  "The captain's card offered no lasting yes for this call. Nothing ran.";
+export const NO_LASTING_YES = "The user's card offered no lasting yes for this call. Nothing ran.";
 /** Why Always allow here kept nothing: its place is longer than a kept place may be (`PLACE_TEXT_MAX`). */
 // i18n-exempt: words served to the crew, which stay English
 export const PLACE_TOO_LONG =

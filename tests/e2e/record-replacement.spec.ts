@@ -8,7 +8,7 @@ import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { expandDock, openGroup, pressRow, recordCard, recordFrame } from "./rails";
+import { expandDock, expectRecordBody, openGroup, pressRow, recordCard } from "./rails";
 import { WRITING_CREW_MARKER, writingCrew } from "./scenarios/writingCrew";
 import { stageAtRest } from "./stack";
 
@@ -49,7 +49,7 @@ test("a working record draws before it replaces a shorter record from Tasks", as
     const working = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((task) =>
       task.title.includes(WRITING_CREW_MARKER),
     );
-    if (!working) throw new Error("The writing crewmate is missing");
+    if (!working) throw new Error("The writing helper is missing");
     await expect
       .poll(async () =>
         (await page.evaluate((id) => window.heygm.tasks.detail(id), working.id)).events.some(
@@ -90,9 +90,7 @@ test("a working record draws before it replaces a shorter record from Tasks", as
           0,
         );
         expect(drawn, "body drawing precedes reveal").toBeLessThan(visible);
-        await expect(
-          recordFrame(page).locator('[data-record-section="details"] > summary'),
-        ).toBeVisible();
+        await expectRecordBody(page);
       }
     }
   } finally {

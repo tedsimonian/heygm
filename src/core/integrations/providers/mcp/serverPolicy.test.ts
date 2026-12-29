@@ -320,7 +320,7 @@ describe("a tool the administrator's policy denies", () => {
   it("refuses an ask that was waiting when the policy came to deny its tool", async () => {
     const setup = await policySetup();
     await setup.add({ name: "Notes", runs: setup.runs });
-    const reason = "The captain asked me to remember the library books.";
+    const reason = "The user asked me to remember the library books.";
     const held = await setup.service.call(
       firstmate,
       "Notes",
