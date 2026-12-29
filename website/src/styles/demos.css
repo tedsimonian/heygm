@@ -192,8 +192,12 @@
 	line-height: 1.4;
 	cursor: pointer;
 }
+.try-picks label {
+	position: relative;
+}
 .try-picks input {
 	position: absolute;
+	inset: 0;
 	opacity: 0;
 }
 .try-picks :is(input:checked + span, button[aria-pressed='true']) {
