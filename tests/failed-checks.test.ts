@@ -965,14 +965,9 @@ describe("failed-checks.yml", () => {
     expect(workflow.on.workflow_run.workflows.toSorted()).toEqual([...WORKFLOWS].toSorted());
     expect(workflow.on.workflow_run.types).toEqual(["completed"]);
     // workflow_run matches a workflow by its name: line, not its file.
-    for (const [file, name] of [
-      ["ci.yml", "ci"],
-      ["contributors.yml", "contributors"],
-      ["docs-site.yml", "docs-site"],
-    ])
-      expect((loadYamlFile(`.github/upstream-workflows/${file}`) as { name: string }).name).toBe(
-        name,
-      );
+    expect(
+      (loadYamlFile(".github/upstream-workflows/docs-site.yml") as { name: string }).name,
+    ).toBe("docs-site");
   });
 
   it("checks out only its scripts from the default branch, on GitHub's machines", () => {

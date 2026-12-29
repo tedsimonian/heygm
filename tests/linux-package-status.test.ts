@@ -193,34 +193,7 @@ describe("the Linux package status's jobs (ci.yml, linux-packages.yml)", () => {
     steps: WorkflowStep[];
   };
   const jobs = (file: string) => (loadYamlFile(file) as { jobs: Record<string, Job> }).jobs;
-  const ci = jobs(".github/upstream-workflows/ci.yml");
   const running = { success: false, failure: false, always: true, cancelled: false };
-
-  it("reads the change in journeys-list, a held batch's fix included", () => {
-    const step = ci["journeys-list"]?.steps.find((each) => each.id === "packages");
-    expect(step?.run).toBe('node scripts/linux-package-status.ts --base "$CHANGE_BASE"');
-    expect(step?.if).toBeUndefined();
-  });
-
-  it("holds the branch only once its other checks passed", () => {
-    const hold = ci["hold-for-packages"];
-    const holds = (packages: string, build: string) =>
-      workflowValue(
-        hold?.if ?? "",
-        {
-          needs: {
-            "journeys-list": { result: "success", outputs: { packages } },
-            build: { result: build },
-          },
-        },
-        running,
-      );
-    expect(holds("Request linux-packages.yml", "success")).toBe(true);
-    expect(holds("", "success")).toBe(false);
-    expect(holds("Request linux-packages.yml", "failure")).toBe(false);
-    expect(hold?.needs).toEqual(ci["hold-for-journeys"]?.needs);
-    expect(hold?.permissions).toEqual({ statuses: "write" });
-  });
 
   it("marks a version passed only for a request whose every check passed on the version it ran on", () => {
     const mark = jobs(".github/upstream-workflows/linux-packages.yml")["mark-the-change-proved"];

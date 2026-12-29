@@ -20,10 +20,10 @@ import { scratchDir } from "./helpers/scratchDirs";
  */
 
 type Step = { name?: string; env?: Record<string, string>; run?: string };
-const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
-  jobs: { sort: { steps: Step[] } };
+const windows = loadYamlFile(".github/upstream-workflows/windows.yml") as {
+  jobs: { build: { steps: Step[] } };
 };
-const wait = main.jobs.sort.steps.find(
+const wait = windows.jobs.build.steps.find(
   (step) => step.name === "Wait until GitHub takes the job's token",
 );
 const TOKEN = "ghs_standInJobToken0123456789";
@@ -140,7 +140,7 @@ describe("the wait after a refused checkout", () => {
     expect(readFileSync(curlArgs, "utf8")).not.toContain(TOKEN);
   }
 
-  it("is the step every checkout of main's check and a release waits with", () => {
+  it("is the step every checkout of the installer builds waits with", () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the workflow's own expression, matched literally.
     expect(wait?.env).toEqual({ TOKEN: "${{ github.token }}" });
   });

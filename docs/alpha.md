@@ -1,5 +1,7 @@
 # Alpha, stable and public downloads
 
+This page also describes jobs of the original project that HeyGM does not run; `FORK.md` ("Automatic GitHub jobs") says which are removed.
+
 Stable and Alpha support both Homebrew Casks and signed, notarized drag-to-Applications disk images.
 Homebrew copies update through Homebrew; direct copies update inside HeyGM without Homebrew.
 Both channels keep one app, one bundle identity and the same saved work.
@@ -464,9 +466,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   the Windows installer,
   the desktop checks and the signed installer check,
   and with them the upload and the publication,
-  with nothing failed (`tests/release-workflows-alpha-cut.test.ts` reads the whole workflow this way,
-  and the job order stand-ins ask GitHub itself,
-  `docs/testing/job-order.md`).
+  with nothing failed.
   The last job, `<trigger> · Fail a release that skipped its publication`, starts when the gate did not skip the run, nobody cancelled it, no job failed and the publication did not pass, and fails naming the publication's result, so such a run shows as a failed release rather than a green one with no release.
   It needs every other job of the run, the watch included, and reads their results itself rather than through `failure()`: in the alpha cut of main run 249 a Linux package check failed and the watch stopped the cut, yet `failure()` read false and the last job ran, saying no job failed.
   A cut the watch stopped therefore never starts it, since the watch fails once it stops the cut, and the watch never stops the cut for the last job.

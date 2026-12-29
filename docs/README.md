@@ -181,7 +181,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## Tests, checks and releases
 
 - `testing.md`: the green gate, what a change runs and where, the swept batch, the size check, the prompt budget, the size check on `AGENTS.md`, and pictures of a change.
-- `test-cohorts.md`: the vitest cohorts and probes.
+- `test-cohorts.md`: the vitest cohorts and probes, with some removed original jobs still named.
 - `e2e-contracts.md`: how a journey reads frames, keys, saved data and words through their owners.
 - `replay-harness.md`: the replay harness and the interaction eval gate.
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
