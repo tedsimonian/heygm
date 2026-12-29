@@ -182,7 +182,7 @@ describe("details hidden on screen", () => {
     ]);
   });
 
-  /** One made-up sample in each key format the app knows, each joined from parts (docs/testing.md, "A made-up key"); the record's type fails the typecheck for a format added without one. */
+  /** One made-up sample in each key format the app knows, each joined from parts (docs/testing/made-up-keys.md); the record's type fails the typecheck for a format added without one. */
   const KEY_SAMPLES: Record<keyof typeof KEY_FORMATS, string> = {
     anthropic: ANTHROPIC_KEY,
     openai: ["sk-proj", "Hd72kLq9Wm3xT5vB"].join("-"),

@@ -1,6 +1,6 @@
 /**
  * The check that no file HeyGM keeps holds text shaped like a service's key
- * (docs/testing.md, "A made-up key"). The repository is public: a real key in
+ * (docs/testing/made-up-keys.md). The repository is public: a real key in
  * it is anyone's the moment it is pushed, and a made-up one that reads as real
  * sets off GitHub's secret alerts and hides the real one among them.
  *
@@ -87,7 +87,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   for (const { path, line, format } of found) console.error(`${path}:${line}: text shaped like a key (${format})`);
   if (found.length) {
     console.error(
-      'A real key: take it out and switch it off where it was made, since a push cannot be taken back. A made-up one: join it from parts (docs/testing.md, "A made-up key").',
+      'A real key: take it out and switch it off where it was made, since a push cannot be taken back. A made-up one: join it from parts (docs/testing/made-up-keys.md).',
     );
     process.exitCode = 1;
   }

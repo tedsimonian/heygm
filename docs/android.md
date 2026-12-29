@@ -558,11 +558,8 @@ While the computer saves work, the line counts the running tasks it waits for, a
 
 A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed end to end as the iPhone's card pushes are (`docs/phone-push.md`, "An Android phone"; `docs/ios.md`, "Card pushes").
 The app carries `firebase-messaging` alone, with no Analytics, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
+HeyGM has no Firebase config of its own yet, so alerts stay off (`docs/android/firebase-config.md`).
 
-- **No Firebase config yet.**
-  The original project's config, with its Google API key, is removed, and the alerts' relay has no address either (`PHONE_PUSH_RELAY`), so `CardAlerts` finds no Firebase app and says alerts are not available: the app runs, never asks about alerts and starts no FCM.
-  Turning alerts on takes HeyGM's own relay and its own Firebase project, whose config the release build writes into `res/values/firebase.xml` from GitHub's secrets, never a file in the repository ("A made-up key" in `docs/testing.md` says why).
-  That project's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
 - **The ask.**
   The first welcome from a computer that takes alerts shows three sentences: that computer sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and HeyGM contributors and Google can tell one arrived but never what it says; Turn on then asks Android's own question on Android 13 and later, once.
   It calls the phone this phone, never its Settings name, which a translation cannot fit into its grammar (`CardAlertAskTest`).

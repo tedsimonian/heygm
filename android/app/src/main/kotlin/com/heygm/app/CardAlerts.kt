@@ -109,7 +109,7 @@ class CardAlerts(private val context: Context) {
         )
     }
 
-    /** Whether this build carries a Firebase config; HeyGM has none of its own yet (docs/android.md, "Card alerts"). */
+    /** Whether this build carries a Firebase config; HeyGM has none of its own yet (docs/android/firebase-config.md). */
     private fun configured(): Boolean = FirebaseApp.getApps(context).isNotEmpty()
 
     private fun enabled(): Boolean =

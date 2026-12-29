@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import { keyShapesIn, SHORTEST_KEY, STARTS } from "../scripts/key-shapes";
 
 /**
- * The check that keeps key-shaped text out of the repository (docs/testing.md,
- * "A made-up key"). `pnpm check` runs it over the tree; here, what it finds.
+ * The check that keeps key-shaped text out of the repository (docs/testing/made-up-keys.md). `pnpm check` runs it over the tree; here, what it finds.
  */
 const BODY = "Ab1Cd2Ef3Gh4Ij5Kl6Mn7Op8Qr9St0Uv1Wx";
 const HEX = "0a1b2c3d4e5f60718293a4b5";
