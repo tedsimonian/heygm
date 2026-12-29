@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.22 (2026-12-29)
+
+### Fixed
+
+- **A stopped job no longer says it is being worked on**: When a job stops, for example because the app closed twice while a helper was busy, its current step now says that nobody is working on it.
+
 ## 0.2.0-beta.21 (2026-12-29)
 
 Small work behind the scenes. Nothing you use looks or works differently.
