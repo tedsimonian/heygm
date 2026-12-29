@@ -51,6 +51,11 @@ const stepIs = (page: Page, step: string, state: string) =>
 async function choiceInSight(app: ElectronApplication, page: Page): Promise<void> {
   const before = await resizeWindow(app, page, SMALLEST_WINDOW);
   const box = page.locator("[data-game-now]").first();
+  // The press before this may have scrolled the page to reach its answer; the step opens at its top.
+  await box.evaluate((step) => {
+    for (let around = step.parentElement; around; around = around.parentElement)
+      around.scrollTop = 0;
+  });
   await expect(box.getByRole("heading").first()).toBeInViewport({ ratio: 1 });
   await expect(box.locator('[data-button="primary"]')).toBeInViewport({ ratio: 1 });
   await resizeWindow(app, page, before);
