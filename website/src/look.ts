@@ -23,10 +23,16 @@ export const screens = Object.fromEntries(
 export const kit: { key: string; page?: string; rows: string[] }[] = [
 	{ key: 'story', page: 'features/story/', rows: ['........', 'bwwwwwwb', 'bwyywyyb', 'bwwwwwwb', 'bwyywywb', 'bwwwwwwb', 'bbbbbbbb', '...rr...'] },
 	{ key: 'art', page: 'features/art-and-sound/', rows: ['..pppp..', '.prpppp.', 'pppppypp', 'pbpppppp', 'pppp..pp', 'pmppp.p.', '.ppppp..', '..ppp...'] },
+	{ key: 'sound', page: 'features/art-and-sound/', rows: ['...bbbbb', '...bbbbb', '...b...b', '...b...b', '...b...b', '.bbb.bbb', 'bbbbbbbb', '.bb..bb.'] },
+	{ key: 'systems', page: 'features/editors/', rows: ['yyy.....', 'ywy..mmm', 'yyyyymwm', '..y..mmm', '..y.....', '..yyyrrr', '.....rwr', '.....rrr'] },
+	{ key: 'balance', page: 'learn/balance/', rows: ['...yy...', 'yyyyyyyy', 'y..yy..y', 'y..yy..y', 'rrryybbb', '.r.yy.b.', '...yy...', '..yyyy..'] },
+	{ key: 'code', page: 'features/studio/', rows: ['........', '..m..m..', '.m....m.', 'm..ww..m', 'm..ww..m', '.m....m.', '..m..m..', '........'] },
 	{ key: 'engine', page: 'guides/engines/', rows: ['...bb...', '.b.bb.b.', '..bbbb..', 'bbb..bbb', 'bbb..bbb', '..bbbb..', '.b.bb.b.', '...bb...'] },
-	{ key: 'tests', page: 'features/playtesting/', rows: ['........', '.mmmmmm.', 'mmwmmymm', 'mwwwmmrm', 'mmwmmmmm', 'mmmmmmmm', 'mm....mm', '........'] },
 	{ key: 'online', page: 'guides/online-play/', rows: ['yy....yy', 'yy....yy', '........', 'yyyrryyy', 'yyyrryyy', '........', 'yy....yy', 'yy....yy'] },
 	{ key: 'words', page: 'guides/languages/', rows: ['rrrrr...', 'rwrwr...', 'rrrrr...', 'rwwrrbbb', 'rrrrrbwb', '.r..bbbb', '....bwwb', '....bbbb'] },
+	{ key: 'tests', page: 'features/playtesting/', rows: ['........', '.mmmmmm.', 'mmwmmymm', 'mwwwmmrm', 'mmwmmmmm', 'mmmmmmmm', 'mm....mm', '........'] },
+	{ key: 'players', page: 'learn/feedback/', rows: ['.pppppp.', 'pppppppp', 'ppwppwpp', 'pppppppp', 'ppwwwwpp', '.pppppp.', '..pp....', '..p.....'] },
+	{ key: 'release', page: 'guides/stores/', rows: ['...rr...', '..rrrr..', '..rwwr..', '..rwwr..', '.rrrrrr.', 'rrrrrrrr', 'r..yy..r', '...yy...'] },
 ];
 
 /** The lessons on the home page: the question each one answers is in the words of the page. */
