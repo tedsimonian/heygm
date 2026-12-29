@@ -21,7 +21,7 @@ import { carriedWithChoiceWords } from "../../src/shared/choiceCarried";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "../../src/shared/plugins/bridge";
 import { scratchDir } from "../helpers/scratchDirs";
-import { bodyIn, cardBody, cardBodyElement } from "./frames";
+import { bodyIn, cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -1029,8 +1029,6 @@ const PREVIEW_SCRIPT = `<script>
   });
 </script>`;
 
-const PLUGIN_PLAN_APPROVE = "Approve and build";
-
 function seedPluginPlan(userDataDir: string, title: string, body: string) {
   const db = openDatabase(userDataDir);
   try {
@@ -1045,7 +1043,7 @@ function seedPluginPlan(userDataDir: string, title: string, body: string) {
       body,
       actions: [
         { id: "abandon", label: "Abandon", variant: "secondary" },
-        { id: "build", label: PLUGIN_PLAN_APPROVE, default: true, variant: "primary" },
+        { id: "build", label: "Approve and build", default: true, variant: "primary" },
       ],
     });
   } finally {
@@ -1105,7 +1103,7 @@ for (const { shape, decoration, folded } of [
       await pressWindowKey(app, "J", ["meta"]);
       await untilFocused(recommended);
       await expect(part("ask")).toHaveAttribute("aria-selected", "true");
-      await expect(approve).toContainText(PLUGIN_PLAN_APPROVE);
+      await expect(approve).not.toContainText(m.cardPartToAsk());
       if (folded) {
         await expect(frame.locator("details")).toHaveAttribute("open", "");
         await frame
