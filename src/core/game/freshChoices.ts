@@ -1,17 +1,9 @@
-import { mkdir } from "node:fs/promises";
 import { type FreshAsk, type FreshChoice, freshChoiceSchema } from "@shared/game/ownAnswers";
 import type { Journey } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
-import type { AppPaths } from "../paths";
-import type { AccountVault } from "../pi/accountVault";
-import type { ModelRuntime } from "../pi/types";
-import {
-  QuestionTurns,
-  type QuestionTurnsOptions,
-  type QuestionUsage,
-} from "../session/questionTurns";
-import type { SettingsStore } from "../storage/settingsStore";
+import { type HomeQuestionOptions, homeQuestionTurns } from "../session/homeQuestionTurns";
+import type { QuestionTurns, QuestionUsage } from "../session/questionTurns";
 import { jsonIn } from "../story/storyWriter";
 import { gamePages } from "./gamePages";
 
@@ -88,32 +80,14 @@ export class FreshChoices {
   }
 }
 
-export function startFreshChoices(options: {
-  paths: Pick<AppPaths, "firstmateHomeDir">;
-  settings: Pick<SettingsStore, "getFirstmateAccount">;
-  vault: Pick<AccountVault, "runtimeFor">;
-  baseRuntime: ModelRuntime;
-  models: Pick<
-    QuestionTurnsOptions,
-    "availableModels" | "capabilityFor" | "quotaModels" | "sessions" | "noteCutOff"
-  >;
-  selectAccount: QuestionTurnsOptions["selectAccount"];
-  recordUsage: ConstructorParameters<typeof FreshChoices>[0]["recordUsage"];
-}): FreshChoices {
-  const { paths, settings, vault, models } = options;
+export function startFreshChoices(
+  options: HomeQuestionOptions & {
+    recordUsage: ConstructorParameters<typeof FreshChoices>[0]["recordUsage"];
+  },
+): FreshChoices {
   return new FreshChoices({
-    turns: new QuestionTurns({
-      homeDir: paths.firstmateHomeDir,
-      ...models,
-      selectAccount: options.selectAccount,
-      flagshipAccountId: () => settings.getFirstmateAccount(),
-      runtimeFor: (accountId) => vault.runtimeFor(accountId),
-      baseRuntime: options.baseRuntime,
-      prepareHome: async () => {
-        await mkdir(paths.firstmateHomeDir, { recursive: true });
-      },
-    }),
-    slotted: models.availableModels,
+    turns: homeQuestionTurns(options),
+    slotted: options.models.availableModels,
     recordUsage: options.recordUsage,
   });
 }

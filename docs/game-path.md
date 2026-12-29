@@ -276,7 +276,7 @@ The last is words only: what would annoy them, and what the pictures got wrong.
 It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
 The crewmate commits the answers beside the game as `game/vision.md`, a line for each question in the person's own words, because the card and the task are closed to later helpers.
 Every later crewmate reads it first (`crew.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
-The app does not write or check this page.
+The app never writes this page; once it is in the game, a second AI reads each later version against it (`docs/game-judge.md`).
 Change the page it is given only with a new race.
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
 What a card or a game skill teaches comes from people who made such games, the maker of the engine, store or console, or published research; what HeyGM adds itself is marked **Ours**.

@@ -6455,6 +6455,8 @@
     <string name="playtestHow">Como instalar</string>
     <string name="playtestHowLabel">%1$s: como instalar</string>
     <string name="playtestInstalled">Instalado</string>
+    <string name="playtestJudge">Julgar cada versão pela minha visão</string>
+    <string name="playtestJudgeNote">Uma segunda IA lê cada versão pronta de um jogo que tem página de visão. Ela diz uma vez ao ajudante o que vai contra as suas linhas, e o cartão mostra o que sobrou. Ela nunca impede você e usa um pouco do seu plano de IA.</string>
     <string name="playtestLatest">Últimos testes</string>
     <string name="playtestLook">Procurar motores de jogo</string>
     <string name="playtestLookAgain">Procurar de novo</string>
@@ -11800,6 +11802,25 @@
     <string name="settleHoldStoryNotReady">a história dela ainda não corresponde à versão a mesclar - o ajudante dela precisa atualizá-la</string>
     <string name="settleHoldUnpushed">o branch dela tem commits mais recentes que não receberam push</string>
     <string name="settleIntoBranch">para %1$s</string>
+    <string name="settleJudgeBreak">O juiz duvida da sua linha “%1$s”: %2$s</string>
+    <string name="settleJudgeBreakAlone">O juiz duvida da sua linha “%1$s”.</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="one">%1$s linha para olhar</item>
+        <item quantity="many">%1$s linhas para olhar</item>
+        <item quantity="other">%1$s linhas para olhar</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">não deu para saber</string>
+    <string name="settleJudgeEarlier">leu uma versão anterior</string>
+    <string name="settleJudgeEditsVision">Esta versão também muda a sua página de visão.</string>
+    <string name="settleJudgeHolds">não achou nada</string>
+    <string name="settleJudgeLabel">Juiz</string>
+    <string name="settleJudgeLineBreaks">“%1$s”: talvez não valha mais.</string>
+    <string name="settleJudgeLineCannotTell">“%1$s”: não deu para saber.</string>
+    <string name="settleJudgeLineHolds">“%1$s”: continua valendo.</string>
+    <string name="settleJudgeNoAnswer">não conseguiu julgar</string>
+    <string name="settleJudgeNoAnswerRest">A segunda IA não deu uma resposta útil, então nada foi comparado com a sua visão.</string>
+    <string name="settleJudgeRest">Uma segunda IA, que não fez esta versão, comparou as mudanças com a sua visão. Ela só aconselha: quem decide é você.</string>
+    <string name="settleJudgeTouchesNone">Esta mudança não toca em nenhuma das linhas.</string>
     <string name="settleLinesGenerated">%1$s geradas</string>
     <string name="settleLinesGeneratedRest">%1$s em arquivos gerados</string>
     <string name="settleLinesRest">+%1$s adicionadas · −%2$s excluídas</string>

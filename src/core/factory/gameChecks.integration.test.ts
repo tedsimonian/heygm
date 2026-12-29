@@ -2,7 +2,6 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { GameCheck } from "@shared/factory/gameCheck";
 import { GAME_MAP_FILE, type GameMap } from "@shared/factory/gameMap";
 import type { PlaytestReport, PlaytestResult } from "@shared/playtest";
 import { afterEach, describe, expect, it, vi } from "vitest";

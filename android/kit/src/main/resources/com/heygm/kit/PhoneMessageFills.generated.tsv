@@ -5731,6 +5731,8 @@ playtestGetLabel	engine
 playtestHow		
 playtestHowLabel	engine	
 playtestInstalled		
+playtestJudge		
+playtestJudgeNote		
 playtestLatest		
 playtestLook		
 playtestLookAgain		
@@ -10484,6 +10486,21 @@ settleHoldSettingsChanged
 settleHoldStoryNotReady		
 settleHoldUnpushed		
 settleIntoBranch	branch	
+settleJudgeBreak	line,shows	
+settleJudgeBreakAlone	line	
+settleJudgeBreaks	count	count
+settleJudgeCannotTell		
+settleJudgeEarlier		
+settleJudgeEditsVision		
+settleJudgeHolds		
+settleJudgeLabel		
+settleJudgeLineBreaks	line	
+settleJudgeLineCannotTell	line	
+settleJudgeLineHolds	line	
+settleJudgeNoAnswer		
+settleJudgeNoAnswerRest		
+settleJudgeRest		
+settleJudgeTouchesNone		
 settleLinesGenerated	lines	
 settleLinesGeneratedRest	lines	
 settleLinesRest	added,deleted	

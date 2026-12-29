@@ -12,7 +12,7 @@ The design skill's `components/core/SettingsTabs.prompt.md` draws them, and `src
 | Look and sound (`look`) | How HeyGM looks and what you hear. | Themes, Keep a list open, Music style and volume (More options) |
 | Keyboard and voice (`keyboard-voice`) | Type faster, or talk instead. | Keyboard shortcuts |
 | AI and spending (`ai`) | Which AI does the work, and what it may cost. | AI accounts, What you used, Models for jobs (More options), Paid art and sound (More options), Live voice (More options), Web search (More options), Send usage to another tool (More options) |
-| GM and helpers (`helpers`) | How your GM and its helpers work. | Guides, Automatic jobs, Observe (More options) |
+| GM and helpers (`helpers`) | How your GM and its helpers work, and whether a second AI judges each version of a game. | Guides, Automatic jobs, Observe (More options) |
 | Games and tools (`tools`) | Your games, and the tools they use. | Your games, Game engines, Art and sound tools, Other connections, Private sites (More options) |
 | Devices (`devices`) | Your other computers. | one page for each computer, This computer, Add, Where your GM lives, How they connect |
 | Privacy and data (`privacy`) | What is kept, shared or deleted. | Shared links, Keys and sign-ins, What would be sent (More options) |

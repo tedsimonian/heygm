@@ -479,32 +479,6 @@ describe("a merge card's other states in the reader's language", () => {
     expect(drawn("en", older)).toContain("Game check ran on an earlier version");
   });
 
-  // A look is never read as a tested game, and a game nobody opened never as a pass.
-  it.each([
-    [
-      "ran",
-      ["passed", "passed"],
-      "ok",
-      "Game check opens and runs",
-      "without pressing any key. It opens and stays open: passed. It reports no errors: passed.",
-    ],
-    ["ran", ["passed", "failed"], "problem", "Game check failed", "It reports no errors: failed."],
-    ["no-page", ["not-tested"], "warn", "Game check not checked", "found none in this version."],
-  ] as const)("says what the basic check saw: %s %s", (basic, results, level, open, rest) => {
-    const rows = results.map((result, at) => ({
-      id: ["opens", "clean-log"][at] ?? "",
-      kind: "look" as const,
-      what: "served to the helper",
-      result,
-    }));
-    const html = strip({ gameCheck: { head: HEAD, at: now, basic, rows } });
-    expect(html).toContain(`data-fact="game-check" data-level="${level}"`);
-    const words = drawn("en", html);
-    expect(words).toContain(open);
-    expect(words).toContain(rest);
-    expect(words).not.toContain("served to the helper");
-  });
-
   it("words the line under a check main fails too in German and Japanese", () => {
     const html = strip();
     expect(drawn("de", html)).toContain(

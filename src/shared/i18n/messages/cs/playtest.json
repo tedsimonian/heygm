@@ -26,6 +26,8 @@
   "playtestHow": "Jak ho nainstalovat",
   "playtestHowLabel": "{engine}: jak ho nainstalovat",
   "playtestInstalled": "Nainstalováno",
+  "playtestJudge": "Posoudit každou verzi podle mé vize",
+  "playtestJudgeNote": "Druhá AI čte každou hotovou verzi hry, která má stránku s vizí. Jednou řekne pomocníkovi, co jde proti tvým řádkům, a karta ti ukáže, co zbylo. Nikdy tě nezastaví a využije trochu tvého tarifu AI.",
   "playtestLatest": "Poslední testy",
   "playtestLook": "Hledat herní enginy",
   "playtestLookAgain": "Hledat znovu",

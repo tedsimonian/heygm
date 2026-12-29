@@ -803,6 +803,7 @@ describe("ipc contract", () => {
       "inf:playtest:answer",
       "inf:playtest:forget",
       "inf:playtest:get",
+      "inf:playtest:judge",
       "inf:playtest:look",
       "inf:playtest:place",
       // INF-6295: a phone draws the app's own panels the computer shows.

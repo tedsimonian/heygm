@@ -6095,6 +6095,8 @@
     <string name="playtestHow">如何安裝</string>
     <string name="playtestHowLabel">%1$s：如何安裝</string>
     <string name="playtestInstalled">已安裝</string>
+    <string name="playtestJudge">對照我的願景評審每個版本</string>
+    <string name="playtestJudgeNote">另一個 AI 會查看有願景頁面的遊戲的每個完成版本。它會把違背你要求的地方告訴助手一次，剩下的寫在卡片上。它不會攔住你，只用一點你的 AI 額度。</string>
     <string name="playtestLatest">最近的測試</string>
     <string name="playtestLook">尋找遊戲引擎</string>
     <string name="playtestLookAgain">重新尋找</string>
@@ -11144,6 +11146,23 @@
     <string name="settleHoldStoryNotReady">它的變更說明還沒對上要合併的版本，負責的助手需要更新</string>
     <string name="settleHoldUnpushed">它的分支上有尚未推送的較新提交</string>
     <string name="settleIntoBranch">合入 %1$s</string>
+    <string name="settleJudgeBreak">評審認為這一行可能沒做到：「%1$s」。%2$s</string>
+    <string name="settleJudgeBreakAlone">評審認為這一行可能沒做到：「%1$s」。</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="other">%1$s 行需要看看</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">無法判斷</string>
+    <string name="settleJudgeEarlier">看的是較早版本</string>
+    <string name="settleJudgeEditsVision">這個版本還改動了你的願景頁面。</string>
+    <string name="settleJudgeHolds">未發現問題</string>
+    <string name="settleJudgeLabel">評審</string>
+    <string name="settleJudgeLineBreaks">「%1$s」：可能沒做到。</string>
+    <string name="settleJudgeLineCannotTell">「%1$s」：無法判斷。</string>
+    <string name="settleJudgeLineHolds">「%1$s」：做到了。</string>
+    <string name="settleJudgeNoAnswer">未能評審</string>
+    <string name="settleJudgeNoAnswerRest">另一個 AI 沒有給出可用的回答，所以這裡沒有對照你的願景。</string>
+    <string name="settleJudgeRest">另一個沒有參與製作這個版本的 AI 對照你的願景看了改動。它只提建議，由你決定。</string>
+    <string name="settleJudgeTouchesNone">這次改動沒有涉及其中任何一行。</string>
     <string name="settleLinesGenerated">產生的檔案 %1$s</string>
     <string name="settleLinesGeneratedRest">產生的檔案中 %1$s</string>
     <string name="settleLinesRest">新增 +%1$s 行 · 刪除 −%2$s 行</string>

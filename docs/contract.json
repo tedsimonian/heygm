@@ -87434,6 +87434,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -87750,6 +87753,330 @@
         "type": "object",
         "properties": {
           "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows",
+                    "android"
+                  ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "holdsMs"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows",
+                    "android"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "system",
+          "linuxScreen",
+          "android",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:judge": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
             "type": "boolean"
           },
           "engines": {
@@ -88100,6 +88427,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -88428,6 +88758,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -88746,6 +89079,9 @@
         "type": "object",
         "properties": {
           "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
             "type": "boolean"
           },
           "engines": {
@@ -212949,6 +213285,9 @@
         "type": "object",
         "properties": {
           "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
             "type": "boolean"
           },
           "engines": {

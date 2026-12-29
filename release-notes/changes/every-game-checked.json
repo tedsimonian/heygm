@@ -11,7 +11,11 @@
       "provenance": {
         "origin": "change"
       },
-      "noPicture": "The new words stand on the merge card's own panel, whose look does not change."
+      "picture": {
+        "dark": "every-game-checked-dark.webp",
+        "light": "every-game-checked-light.webp",
+        "alt": "A finished version's card with its Advanced information open, where Game check says opens and runs"
+      }
     }
   ],
   "exclusions": []

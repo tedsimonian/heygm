@@ -33,6 +33,7 @@ import { homeDeviceServices, startHomeDevices } from "./devices/homeDevices";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
+import { homeJudgeAsker } from "./factory/gameJudge";
 import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
@@ -663,6 +664,7 @@ async function buildServices(
       await gameNotebook.look([repoId]);
       return gameNotebook.isGame(repoId);
     },
+    judge: () => judgeAsker,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -794,15 +796,17 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
-  const freshChoices = startFreshChoices({
+  const homeQuestions = {
     paths,
     settings,
     vault,
     baseRuntime: auth.modelRuntime,
     models: questionModels,
-    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
+    selectAccount: homeRouting.accounts.selectForSpawn.bind(homeRouting.accounts),
     recordUsage,
-  });
+  };
+  const freshChoices = startFreshChoices(homeQuestions);
+  const judgeAsker = homeJudgeAsker(homeQuestions, () => playtests.judges());
   const gameNotebook = homeGameNotebook({
     db,
     repos,
@@ -1631,6 +1635,7 @@ async function buildServices(
     jobs,
     stopGameChecks: () => {
       changeDelivery.games.dispose();
+      changeDelivery.judge.dispose();
       gameDiaries.dispose();
     },
     shellGroups,

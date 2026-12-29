@@ -39,6 +39,8 @@ import { longestPlay, windowsGames } from "./windowsGame";
 const keptSchema = z.object({
   version: z.literal(1),
   mayLook: z.boolean(),
+  /** Off only once the person turned it off (docs/game-judge.md). */
+  judge: z.boolean().default(true),
   games: z.array(z.object({ id: z.string(), name: z.string() })),
   places: z.partialRecord(engineIdSchema, z.string()),
 });
@@ -106,7 +108,7 @@ type Ask = {
 
 export class Playtests {
   // Nothing is allowed until the person's kept answers are read.
-  private kept: Kept = { version: 1, mayLook: false, games: [], places: {} };
+  private kept: Kept = { version: 1, mayLook: false, judge: true, games: [], places: {} };
   private readonly loaded: Promise<void>;
   private saved: Promise<void> = Promise.resolve();
   private linuxScreen: PlaytestView["linuxScreen"] = null;
@@ -134,6 +136,7 @@ export class Playtests {
   view(): PlaytestView {
     return {
       mayLook: this.kept.mayLook,
+      judge: this.kept.judge,
       engines: this.engines,
       system: this.system(),
       linuxScreen: this.linuxScreen,
@@ -179,6 +182,18 @@ export class Playtests {
     await this.keep({ places: folder === null ? others : { ...others, [engine]: folder } });
     // Pointing to an engine is the person's yes to looking for it.
     return this.look(true);
+  }
+
+  /** Whether a second AI holds each version of a game against the person's vision. */
+  async judges(): Promise<boolean> {
+    await this.loaded;
+    return this.kept.judge;
+  }
+
+  async setJudge(on: boolean): Promise<PlaytestView> {
+    await this.loaded;
+    await this.keep({ judge: on });
+    return this.tell();
   }
 
   answer(ask: string, answer: PlaytestAnswer): PlaytestView {

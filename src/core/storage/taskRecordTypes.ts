@@ -653,6 +653,13 @@ export type TaskDelivery = {
    * (docs/game-map.md); saved with the change evidence, so no migration adds it.
    */
   gameCheck?: import("@shared/factory/gameCheck").GameCheck;
+  /** What a second AI said of the game's newest judged version (docs/game-judge.md). */
+  gameJudgement?: import("@shared/factory/gameJudgement").GameJudgement;
+  /**
+   * Every version of the game this task offered and how it fared, oldest
+   * first (docs/game-judge.md, "What is kept").
+   */
+  gameVersions?: import("@shared/factory/gameVersions").GameVersion[];
   /** This task's helper was told once to add a game map (docs/game-map.md, "A game with no map"). */
   gameMapAsked?: true;
   /** This row is a first-mate step a merge filed; saved with the change evidence, so no migration adds it. */

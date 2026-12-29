@@ -6275,6 +6275,8 @@
     <string name="playtestHow">How to install it</string>
     <string name="playtestHowLabel">%1$s: how to install it</string>
     <string name="playtestInstalled">Installed</string>
+    <string name="playtestJudge">Judge each version against my vision</string>
+    <string name="playtestJudgeNote">A second AI reads each finished version of a game that has a vision page. It tells the helper once what goes against your lines, and the card tells you what is left. It never stops you, and uses a little of your AI plan.</string>
     <string name="playtestLatest">Latest tests</string>
     <string name="playtestLook">Look for game engines</string>
     <string name="playtestLookAgain">Look again</string>
@@ -11472,6 +11474,24 @@
     <string name="settleHoldStoryNotReady">its story does not match the version to merge yet - its helper needs to update it</string>
     <string name="settleHoldUnpushed">its branch has newer commits that were not pushed</string>
     <string name="settleIntoBranch">into %1$s</string>
+    <string name="settleJudgeBreak">The judge doubts your line “%1$s”: %2$s</string>
+    <string name="settleJudgeBreakAlone">The judge doubts your line “%1$s”.</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="one">%1$s line to look at</item>
+        <item quantity="other">%1$s lines to look at</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">could not tell</string>
+    <string name="settleJudgeEarlier">read an earlier version</string>
+    <string name="settleJudgeEditsVision">This version also changes your vision page.</string>
+    <string name="settleJudgeHolds">found nothing</string>
+    <string name="settleJudgeLabel">Judge</string>
+    <string name="settleJudgeLineBreaks">“%1$s”: may be broken.</string>
+    <string name="settleJudgeLineCannotTell">“%1$s”: could not tell.</string>
+    <string name="settleJudgeLineHolds">“%1$s”: holds.</string>
+    <string name="settleJudgeNoAnswer">could not judge</string>
+    <string name="settleJudgeNoAnswerRest">The second AI gave no answer it could use, so nothing here was compared with your vision.</string>
+    <string name="settleJudgeRest">A second AI, which did not build this version, read what changed against your vision. It only advises: you decide.</string>
+    <string name="settleJudgeTouchesNone">This change touches none of its lines.</string>
     <string name="settleLinesGenerated">%1$s generated</string>
     <string name="settleLinesGeneratedRest">%1$s in generated files</string>
     <string name="settleLinesRest">+%1$s added · −%2$s deleted</string>

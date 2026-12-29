@@ -6563,6 +6563,26 @@
       <string>%1$ld мин</string>
     </dict>
   </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>посмотрите %1$ld строку</string>
+      <key>few</key>
+      <string>посмотрите %1$ld строки</string>
+      <key>many</key>
+      <string>посмотрите %1$ld строк</string>
+      <key>other</key>
+      <string>посмотрите %1$ld строки</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

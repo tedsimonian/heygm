@@ -1,4 +1,7 @@
+import { branchWorkGoesInto } from "@shared/workingBranch";
 import { GameChecks } from "../factory/gameChecks";
+import { GameJudge } from "../factory/gameJudge";
+import { landingBranch } from "../workspace/localLand";
 import { ChangeChecks } from "./changeChecks";
 import { ChangeContext, type ChangeDeliveryOptions } from "./changeContext";
 import { ChangeMerge } from "./changeMerge";
@@ -29,6 +32,8 @@ export type ChangeDelivery = {
   mergeCard: MergeCardSteps;
   /** HeyGM's own checks of a game (docs/game-map.md). */
   games: GameChecks;
+  /** The second AI that reads a version of a game against the person's vision (docs/game-judge.md). */
+  judge: GameJudge;
   /** New comments on a task's or a batch's pull request (docs/forge.md, "Comments on a pull request"). */
   comments: PullComments;
 };
@@ -56,8 +61,26 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     ...options.games,
     now: options.now ?? Date.now,
   });
+  const judge = new GameJudge(
+    {
+      tasks: options.tasks,
+      projectDir: (record) => context.projectDir(record.repoId, record.repoDir),
+      // Where work merges on this computer, the branch it goes into holds the newest page.
+      baseRef: async (record) => {
+        if (!publication.localStoryDestination(record.id)) return undefined;
+        const repo = record.repoId ? options.repos.get(record.repoId) : undefined;
+        const dir = context.projectDir(record.repoId, record.repoDir);
+        const into = await landingBranch(dir, branchWorkGoesInto(record, repo));
+        return into && `refs/heads/${into}`;
+      },
+      steer: options.steer,
+      now: options.now ?? Date.now,
+    },
+    () => options.judge?.(),
+  );
   return {
     games,
+    judge,
     checks,
     merges,
     reviews,
@@ -69,7 +92,7 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     },
     checkTool: new CheckChangeTool(context, checks, reviews),
     publication,
-    mergeCard: new MergeCardSteps(context, publication, games),
+    mergeCard: new MergeCardSteps(context, publication, games, judge),
     comments: new PullComments(context, () => options.commentsWatched?.() === true),
   };
 }

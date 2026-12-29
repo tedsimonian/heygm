@@ -5737,6 +5737,8 @@ public enum PhoneMessages {
     public static func `playtestHow`() -> String { PhoneWords.format("playtestHow", []) }
     public static func `playtestHowLabel`(`engine`: String) -> String { PhoneWords.format("playtestHowLabel", [`engine`]) }
     public static func `playtestInstalled`() -> String { PhoneWords.format("playtestInstalled", []) }
+    public static func `playtestJudge`() -> String { PhoneWords.format("playtestJudge", []) }
+    public static func `playtestJudgeNote`() -> String { PhoneWords.format("playtestJudgeNote", []) }
     public static func `playtestLatest`() -> String { PhoneWords.format("playtestLatest", []) }
     public static func `playtestLook`() -> String { PhoneWords.format("playtestLook", []) }
     public static func `playtestLookAgain`() -> String { PhoneWords.format("playtestLookAgain", []) }
@@ -10490,6 +10492,21 @@ public enum PhoneMessages {
     public static func `settleHoldStoryNotReady`() -> String { PhoneWords.format("settleHoldStoryNotReady", []) }
     public static func `settleHoldUnpushed`() -> String { PhoneWords.format("settleHoldUnpushed", []) }
     public static func `settleIntoBranch`(`branch`: String) -> String { PhoneWords.format("settleIntoBranch", [`branch`]) }
+    public static func `settleJudgeBreak`(`line`: String, `shows`: String) -> String { PhoneWords.format("settleJudgeBreak", [`line`, `shows`]) }
+    public static func `settleJudgeBreakAlone`(`line`: String) -> String { PhoneWords.format("settleJudgeBreakAlone", [`line`]) }
+    public static func `settleJudgeBreaks`(`count`: Int) -> String { PhoneWords.format("settleJudgeBreaks", [`count`]) }
+    public static func `settleJudgeCannotTell`() -> String { PhoneWords.format("settleJudgeCannotTell", []) }
+    public static func `settleJudgeEarlier`() -> String { PhoneWords.format("settleJudgeEarlier", []) }
+    public static func `settleJudgeEditsVision`() -> String { PhoneWords.format("settleJudgeEditsVision", []) }
+    public static func `settleJudgeHolds`() -> String { PhoneWords.format("settleJudgeHolds", []) }
+    public static func `settleJudgeLabel`() -> String { PhoneWords.format("settleJudgeLabel", []) }
+    public static func `settleJudgeLineBreaks`(`line`: String) -> String { PhoneWords.format("settleJudgeLineBreaks", [`line`]) }
+    public static func `settleJudgeLineCannotTell`(`line`: String) -> String { PhoneWords.format("settleJudgeLineCannotTell", [`line`]) }
+    public static func `settleJudgeLineHolds`(`line`: String) -> String { PhoneWords.format("settleJudgeLineHolds", [`line`]) }
+    public static func `settleJudgeNoAnswer`() -> String { PhoneWords.format("settleJudgeNoAnswer", []) }
+    public static func `settleJudgeNoAnswerRest`() -> String { PhoneWords.format("settleJudgeNoAnswerRest", []) }
+    public static func `settleJudgeRest`() -> String { PhoneWords.format("settleJudgeRest", []) }
+    public static func `settleJudgeTouchesNone`() -> String { PhoneWords.format("settleJudgeTouchesNone", []) }
     public static func `settleLinesGenerated`(`lines`: String) -> String { PhoneWords.format("settleLinesGenerated", [`lines`]) }
     public static func `settleLinesGeneratedRest`(`lines`: String) -> String { PhoneWords.format("settleLinesGeneratedRest", [`lines`]) }
     public static func `settleLinesRest`(`added`: String, `deleted`: String) -> String { PhoneWords.format("settleLinesRest", [`added`, `deleted`]) }
@@ -17783,6 +17800,8 @@ extension PhoneWords {
         "playtestHow": [],
         "playtestHowLabel": ["engine"],
         "playtestInstalled": [],
+        "playtestJudge": [],
+        "playtestJudgeNote": [],
         "playtestLatest": [],
         "playtestLook": [],
         "playtestLookAgain": [],
@@ -22536,6 +22555,21 @@ extension PhoneWords {
         "settleHoldStoryNotReady": [],
         "settleHoldUnpushed": [],
         "settleIntoBranch": ["branch"],
+        "settleJudgeBreak": ["line", "shows"],
+        "settleJudgeBreakAlone": ["line"],
+        "settleJudgeBreaks": ["count"],
+        "settleJudgeCannotTell": [],
+        "settleJudgeEarlier": [],
+        "settleJudgeEditsVision": [],
+        "settleJudgeHolds": [],
+        "settleJudgeLabel": [],
+        "settleJudgeLineBreaks": ["line"],
+        "settleJudgeLineCannotTell": ["line"],
+        "settleJudgeLineHolds": ["line"],
+        "settleJudgeNoAnswer": [],
+        "settleJudgeNoAnswerRest": [],
+        "settleJudgeRest": [],
+        "settleJudgeTouchesNone": [],
         "settleLinesGenerated": ["lines"],
         "settleLinesGeneratedRest": ["lines"],
         "settleLinesRest": ["added", "deleted"],
@@ -24423,6 +24457,7 @@ extension PhoneWords {
         "settleBatchSentBackTimes": "count",
         "settleDurationHours": "count",
         "settleDurationMinutes": "count",
+        "settleJudgeBreaks": "count",
         "shareNotesCount": "count",
         "shareNotesTab": "count",
         "shareVotesClosed": "count",

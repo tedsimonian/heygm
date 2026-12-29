@@ -70,7 +70,7 @@ or drew with WebGL on a computer without a graphics card,
 an error or an empty picture reads as could not tell,
 because the hidden page may be the reason.
 
-A game HeyGM cannot open reads **not checked** on the card, with the reason (`BasicOutcome`), and holds nothing:
+A game HeyGM cannot open reads **not checked** on the card, with the reason in the open (`BasicOutcome`), and holds nothing:
 
 - no committed page to open, as for a game made with an engine, or a page git ignores, which was built nobody knows when;
 - its files are on another computer;
@@ -106,6 +106,11 @@ while that exact version has no result or a failed one (`gameCheckRefusal`,
 `src/core/factory/gameCheckWords.ts`).
 The user's own words pass it, as they pass the other soft holds.
 "Could not tell" and "not tested" hold nothing: the card's fact strip shows them as a warning, with each check on rest, and the person decides.
+
+## After the checks
+
+A version of a game with a vision page is then read by the judge (`docs/game-judge.md`), which holds nothing.
+The task keeps how each version it offered fared in `delivery.gameVersions`.
 
 ## Not covered
 

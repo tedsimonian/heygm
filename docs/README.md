@@ -46,6 +46,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
 - `game-notebook.md`: what was decided about a game, where it is kept, how helpers read and write it, and who hears of a change.
+- `game-judge.md`: the second AI that reads each version of a game against the person's vision, and what a task keeps of its versions.
 - `game-map.md`: how HeyGM checks a game before a merge card, with its own checks or the basic one, and the four answers a check gives.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.

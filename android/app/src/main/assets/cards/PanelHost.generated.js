@@ -169455,6 +169455,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Installed`;
   }
+  function playtestJudge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احكم على كل إصدار وفق رؤيتي`;
+      case "cs":
+        return `Posoudit každou verzi podle mé vize`;
+      case "de":
+        return `Jede Version an meiner Vision messen`;
+      case "es":
+        return `Juzgar cada versión según mi visión`;
+      case "fr":
+        return `Juger chaque version selon ma vision`;
+      case "ja":
+        return `各バージョンを自分のビジョンと照らし合わせる`;
+      case "ko":
+        return `버전마다 내 비전과 비교해 심사하기`;
+      case "pl":
+        return `Oceniaj każdą wersję według mojej wizji`;
+      case "pt-BR":
+        return `Julgar cada versão pela minha visão`;
+      case "ru":
+        return `Сверять каждую версию с моим видением`;
+      case "vi":
+        return `Chấm mỗi phiên bản theo tầm nhìn của tôi`;
+      case "zh-Hans":
+        return `对照我的愿景评审每个版本`;
+      case "zh-Hant":
+        return `對照我的願景評審每個版本`;
+      case "en-XA":
+        return `[Ĵûðĝé éáçĥ ṽéŕšîöñ áĝáîñšţ ɱý ṽîšîöñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Judge each version against my vision‬`;
+    }
+    return `Judge each version against my vision`;
+  }
+  function playtestJudgeNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقرأ ذكاء اصطناعي ثانٍ كل إصدار مكتمل من لعبة لها صفحة رؤية. يخبر المساعد مرة واحدة بما يخالف سطورك، وتعرض البطاقة ما بقي. لا يوقفك أبدًا، ويستخدم قليلًا من خطة الذكاء الاصطناعي لديك.`;
+      case "cs":
+        return `Druhá AI čte každou hotovou verzi hry, která má stránku s vizí. Jednou řekne pomocníkovi, co jde proti tvým řádkům, a karta ti ukáže, co zbylo. Nikdy tě nezastaví a využije trochu tvého tarifu AI.`;
+      case "de":
+        return `Eine zweite KI liest jede fertige Version eines Spiels mit Visionsseite. Sie sagt dem Helfer einmal, was gegen deine Zeilen geht, und die Karte sagt dir, was bleibt. Sie hält dich nie auf und braucht ein wenig von deinem KI-Tarif.`;
+      case "es":
+        return `Otra IA lee cada versión terminada de un juego con página de visión. Le dice una vez al ayudante qué va contra tus líneas, y la tarjeta te cuenta lo que queda. Nunca te frena y usa un poco de tu plan de IA.`;
+      case "fr":
+        return `Une autre IA lit chaque version finie d’un jeu qui a une page de vision. Elle dit une fois à l’assistant ce qui va contre tes lignes, et la carte te dit ce qui reste. Elle ne t’arrête jamais et utilise un peu de ton forfait IA.`;
+      case "ja":
+        return `ビジョンのページがあるゲームの完成バージョンごとに、別のAIが確認します。あなたの行に反する点をヘルパーに一度伝え、残りはカードに表示します。あなたを止めることはなく、AIプランを少し使います。`;
+      case "ko":
+        return `비전 페이지가 있는 게임의 완성된 버전마다 다른 AI가 살펴봅니다. 당신의 줄에 어긋나는 점을 도우미에게 한 번 알리고, 남은 것은 카드에 보여 줍니다. 당신을 막지 않으며 AI 요금제를 조금 씁니다.`;
+      case "pl":
+        return `Druga AI czyta każdą gotową wersję gry, która ma stronę wizji. Raz mówi pomocnikowi, co jest sprzeczne z twoimi liniami, a karta pokazuje, co zostało. Nigdy cię nie zatrzymuje i zużywa trochę twojego planu AI.`;
+      case "pt-BR":
+        return `Uma segunda IA lê cada versão pronta de um jogo que tem página de visão. Ela diz uma vez ao ajudante o que vai contra as suas linhas, e o cartão mostra o que sobrou. Ela nunca impede você e usa um pouco do seu plano de IA.`;
+      case "ru":
+        return `Другой ИИ читает каждую готовую версию игры, у которой есть страница видения. Он один раз говорит помощнику, что противоречит вашим строкам, а карточка показывает, что осталось. Он никогда вас не останавливает и тратит немного вашего тарифа ИИ.`;
+      case "vi":
+        return `Một AI khác đọc mỗi phiên bản hoàn thành của trò chơi có trang tầm nhìn. Nó báo cho trợ thủ một lần điều gì trái với các dòng của bạn, và thẻ cho bạn biết phần còn lại. Nó không bao giờ cản bạn và dùng một ít gói AI của bạn.`;
+      case "zh-Hans":
+        return `另一个 AI 会查看有愿景页面的游戏的每个完成版本。它会把违背你要求的地方告诉助手一次，剩下的写在卡片上。它不会拦住你，只用一点你的 AI 额度。`;
+      case "zh-Hant":
+        return `另一個 AI 會查看有願景頁面的遊戲的每個完成版本。它會把違背你要求的地方告訴助手一次，剩下的寫在卡片上。它不會攔住你，只用一點你的 AI 額度。`;
+      case "en-XA":
+        return `[Å šéçöñð ÅÎ ŕéáðš éáçĥ ƒîñîšĥéð ṽéŕšîöñ öƒ á ĝáɱé ţĥáţ ĥáš á ṽîšîöñ þáĝé. Îţ ţéļļš ţĥé ĥéļþéŕ öñçé ŵĥáţ ĝöéš áĝáîñšţ ýöûŕ ļîñéš, áñð ţĥé çáŕð ţéļļš ýöû ŵĥáţ îš ļéƒţ. Îţ ñéṽéŕ šţöþš ýöû, áñð ûšéš á ļîţţļé öƒ ýöûŕ ÅÎ þļáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A second AI reads each finished version of a game that has a vision page. It tells the helper once what goes against your lines, and the card tells you what is left. It never stops you, and uses a little of your AI plan.‬`;
+    }
+    return `A second AI reads each finished version of a game that has a vision page. It tells the helper once what goes against your lines, and the card tells you what is left. It never stops you, and uses a little of your AI plan.`;
+  }
   function playtestLatest() {
     switch (currentLanguage()) {
       case "ar":
@@ -352326,6 +352396,634 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `into ${branch}`;
   }
+  function settleJudgeBreak(input2) {
+    const line2 = input2.line;
+    const shows = input2.shows;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشكّ الحَكَم في سطرك «${line2}»: ${shows}`;
+      case "cs":
+        return `Porota pochybuje o tvém řádku „${line2}“: ${shows}`;
+      case "de":
+        return `Die Jury zweifelt an deiner Zeile „${line2}“: ${shows}`;
+      case "es":
+        return `El juez duda de tu línea «${line2}»: ${shows}`;
+      case "fr":
+        return `Le juge doute de ta ligne « ${line2} » : ${shows}`;
+      case "ja":
+        return `ジャッジが気になった行：「${line2}」 ${shows}`;
+      case "ko":
+        return `심사가 의심하는 줄: “${line2}” ${shows}`;
+      case "pl":
+        return `Sędzia ma wątpliwość co do twojej linii „${line2}”: ${shows}`;
+      case "pt-BR":
+        return `O juiz duvida da sua linha “${line2}”: ${shows}`;
+      case "ru":
+        return `Судья сомневается в вашей строке «${line2}»: ${shows}`;
+      case "vi":
+        return `Giám khảo nghi ngờ dòng “${line2}” của bạn: ${shows}`;
+      case "zh-Hans":
+        return `评审认为这一行可能没做到：“${line2}”。${shows}`;
+      case "zh-Hant":
+        return `評審認為這一行可能沒做到：「${line2}」。${shows}`;
+      case "en-XA":
+        return `[Ţĥé ĵûðĝé ðöûƀţš ýöûŕ ļîñé “${line2}”: ${shows} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The judge doubts your line “‬${line2}‮”: ‬${shows}`;
+    }
+    return `The judge doubts your line “${line2}”: ${shows}`;
+  }
+  function settleJudgeBreakAlone(input2) {
+    const line2 = input2.line;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشكّ الحَكَم في سطرك «${line2}».`;
+      case "cs":
+        return `Porota pochybuje o tvém řádku „${line2}“.`;
+      case "de":
+        return `Die Jury zweifelt an deiner Zeile „${line2}“.`;
+      case "es":
+        return `El juez duda de tu línea «${line2}».`;
+      case "fr":
+        return `Le juge doute de ta ligne « ${line2} ».`;
+      case "ja":
+        return `ジャッジが気になった行：「${line2}」`;
+      case "ko":
+        return `심사가 의심하는 줄: “${line2}”`;
+      case "pl":
+        return `Sędzia ma wątpliwość co do twojej linii „${line2}”.`;
+      case "pt-BR":
+        return `O juiz duvida da sua linha “${line2}”.`;
+      case "ru":
+        return `Судья сомневается в вашей строке «${line2}».`;
+      case "vi":
+        return `Giám khảo nghi ngờ dòng “${line2}” của bạn.`;
+      case "zh-Hans":
+        return `评审认为这一行可能没做到：“${line2}”。`;
+      case "zh-Hant":
+        return `評審認為這一行可能沒做到：「${line2}」。`;
+      case "en-XA":
+        return `[Ţĥé ĵûðĝé ðöûƀţš ýöûŕ ļîñé “${line2}”. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The judge doubts your line “‬${line2}‮”.‬`;
+    }
+    return `The judge doubts your line “${line2}”.`;
+  }
+  function settleJudgeBreaks(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} سطر للنظر فيه`;
+          case "one":
+            return `سطر واحد للنظر فيه (${count})`;
+          case "two":
+            return `سطران للنظر فيهما (${count})`;
+          case "few":
+            return `${count} أسطر للنظر فيها`;
+          case "many":
+            return `${count} سطرًا للنظر فيه`;
+          default:
+            return `${count} سطر للنظر فيه`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} řádek k prohlédnutí`;
+          case "few":
+            return `${count} řádky k prohlédnutí`;
+          case "many":
+            return `${count} řádku k prohlédnutí`;
+          default:
+            return `${count} řádků k prohlédnutí`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Zeile zum Ansehen`;
+          default:
+            return `${count} Zeilen zum Ansehen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} línea por revisar`;
+          case "many":
+            return `${count} líneas por revisar`;
+          default:
+            return `${count} líneas por revisar`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} ligne à regarder`;
+          case "many":
+            return `${count} lignes à regarder`;
+          default:
+            return `${count} lignes à regarder`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `確認が必要な行：${count}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `살펴볼 줄 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} linia do obejrzenia`;
+          case "few":
+            return `${count} linie do obejrzenia`;
+          case "many":
+            return `${count} linii do obejrzenia`;
+          default:
+            return `${count} linii do obejrzenia`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} linha para olhar`;
+          case "many":
+            return `${count} linhas para olhar`;
+          default:
+            return `${count} linhas para olhar`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `посмотрите ${count} строку`;
+          case "few":
+            return `посмотрите ${count} строки`;
+          case "many":
+            return `посмотрите ${count} строк`;
+          default:
+            return `посмотрите ${count} строки`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} dòng cần xem`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 行需要看看`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 行需要看看`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ļîñé ţö ļööķ áţ ~~~~~~]`;
+          default:
+            return `[${count} ļîñéš ţö ļööķ áţ ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ line to look at‬`;
+          default:
+            return `${count}‮ lines to look at‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} line to look at`;
+      default:
+        return `${count} lines to look at`;
+    }
+  }
+  function settleJudgeCannotTell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الحكم`;
+      case "cs":
+        return `nelze určit`;
+      case "de":
+        return `unklar`;
+      case "es":
+        return `sin resultado claro`;
+      case "fr":
+        return `résultat incertain`;
+      case "ja":
+        return `判定できず`;
+      case "ko":
+        return `판단할 수 없음`;
+      case "pl":
+        return `nie wiadomo`;
+      case "pt-BR":
+        return `não deu para saber`;
+      case "ru":
+        return `не смог понять`;
+      case "vi":
+        return `không kết luận được`;
+      case "zh-Hans":
+        return `无法判断`;
+      case "zh-Hant":
+        return `無法判斷`;
+      case "en-XA":
+        return `[çöûļð ñöţ ţéļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮could not tell‬`;
+    }
+    return `could not tell`;
+  }
+  function settleJudgeEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرأ إصدارًا سابقًا`;
+      case "cs":
+        return `četla starší verzi`;
+      case "de":
+        return `las eine frühere Version`;
+      case "es":
+        return `leyó una versión anterior`;
+      case "fr":
+        return `a lu une version précédente`;
+      case "ja":
+        return `以前のバージョンを確認`;
+      case "ko":
+        return `이전 버전을 봄`;
+      case "pl":
+        return `czytał wcześniejszą wersję`;
+      case "pt-BR":
+        return `leu uma versão anterior`;
+      case "ru":
+        return `смотрел более раннюю версию`;
+      case "vi":
+        return `đã đọc phiên bản cũ hơn`;
+      case "zh-Hans":
+        return `看的是较早版本`;
+      case "zh-Hant":
+        return `看的是較早版本`;
+      case "en-XA":
+        return `[ŕéáð áñ éáŕļîéŕ ṽéŕšîöñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮read an earlier version‬`;
+    }
+    return `read an earlier version`;
+  }
+  function settleJudgeEditsVision() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يغيّر هذا الإصدار صفحة رؤيتك أيضًا.`;
+      case "cs":
+        return `Tato verze mění i tvou stránku s vizí.`;
+      case "de":
+        return `Diese Version ändert auch deine Visionsseite.`;
+      case "es":
+        return `Esta versión también cambia tu página de visión.`;
+      case "fr":
+        return `Cette version change aussi ta page de vision.`;
+      case "ja":
+        return `このバージョンはビジョンのページも変更しています。`;
+      case "ko":
+        return `이 버전은 당신의 비전 페이지도 바꿉니다.`;
+      case "pl":
+        return `Ta wersja zmienia też twoją stronę wizji.`;
+      case "pt-BR":
+        return `Esta versão também muda a sua página de visão.`;
+      case "ru":
+        return `Эта версия меняет и вашу страницу видения.`;
+      case "vi":
+        return `Phiên bản này cũng thay đổi trang tầm nhìn của bạn.`;
+      case "zh-Hans":
+        return `这个版本还改动了你的愿景页面。`;
+      case "zh-Hant":
+        return `這個版本還改動了你的願景頁面。`;
+      case "en-XA":
+        return `[Ţĥîš ṽéŕšîöñ áļšö çĥáñĝéš ýöûŕ ṽîšîöñ þáĝé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This version also changes your vision page.‬`;
+    }
+    return `This version also changes your vision page.`;
+  }
+  function settleJudgeHolds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يجد شيئًا`;
+      case "cs":
+        return `nic nenašla`;
+      case "de":
+        return `nichts gefunden`;
+      case "es":
+        return `no encontró nada`;
+      case "fr":
+        return `rien trouvé`;
+      case "ja":
+        return `問題なし`;
+      case "ko":
+        return `문제 없음`;
+      case "pl":
+        return `nic nie znalazł`;
+      case "pt-BR":
+        return `não achou nada`;
+      case "ru":
+        return `ничего не нашёл`;
+      case "vi":
+        return `không thấy gì`;
+      case "zh-Hans":
+        return `未发现问题`;
+      case "zh-Hant":
+        return `未發現問題`;
+      case "en-XA":
+        return `[ƒöûñð ñöţĥîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮found nothing‬`;
+    }
+    return `found nothing`;
+  }
+  function settleJudgeLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحَكَم`;
+      case "cs":
+        return `Porota`;
+      case "de":
+        return `Jury`;
+      case "es":
+        return `Juez`;
+      case "fr":
+        return `Juge`;
+      case "ja":
+        return `ジャッジ`;
+      case "ko":
+        return `심사`;
+      case "pl":
+        return `Sędzia`;
+      case "pt-BR":
+        return `Juiz`;
+      case "ru":
+        return `Судья`;
+      case "vi":
+        return `Giám khảo`;
+      case "zh-Hans":
+        return `评审`;
+      case "zh-Hant":
+        return `評審`;
+      case "en-XA":
+        return `[Ĵûðĝé ~~]`;
+      case "ar-XB":
+        return `‮Judge‬`;
+    }
+    return `Judge`;
+  }
+  function settleJudgeLineBreaks(input2) {
+    const line2 = input2.line;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${line2}»: ربما لم يعد صحيحًا.`;
+      case "cs":
+        return `„${line2}“: možná už neplatí.`;
+      case "de":
+        return `„${line2}“: gilt vielleicht nicht mehr.`;
+      case "es":
+        return `«${line2}»: quizá no se cumple.`;
+      case "fr":
+        return `« ${line2} » : peut-être plus respectée.`;
+      case "ja":
+        return `「${line2}」：守られていない可能性があります。`;
+      case "ko":
+        return `“${line2}”: 어긋났을 수 있음.`;
+      case "pl":
+        return `„${line2}”: być może złamana.`;
+      case "pt-BR":
+        return `“${line2}”: talvez não valha mais.`;
+      case "ru":
+        return `«${line2}»: возможно, нарушена.`;
+      case "vi":
+        return `“${line2}”: có thể không còn đúng.`;
+      case "zh-Hans":
+        return `“${line2}”：可能没做到。`;
+      case "zh-Hant":
+        return `「${line2}」：可能沒做到。`;
+      case "en-XA":
+        return `[“${line2}”: ɱáý ƀé ƀŕöķéñ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${line2}‮”: may be broken.‬`;
+    }
+    return `“${line2}”: may be broken.`;
+  }
+  function settleJudgeLineCannotTell(input2) {
+    const line2 = input2.line;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${line2}»: تعذّر الحكم.`;
+      case "cs":
+        return `„${line2}“: nelze určit.`;
+      case "de":
+        return `„${line2}“: unklar.`;
+      case "es":
+        return `«${line2}»: sin resultado claro.`;
+      case "fr":
+        return `« ${line2} » : résultat incertain.`;
+      case "ja":
+        return `「${line2}」：判定できず。`;
+      case "ko":
+        return `“${line2}”: 판단할 수 없음.`;
+      case "pl":
+        return `„${line2}”: nie wiadomo.`;
+      case "pt-BR":
+        return `“${line2}”: não deu para saber.`;
+      case "ru":
+        return `«${line2}»: не удалось понять.`;
+      case "vi":
+        return `“${line2}”: không kết luận được.`;
+      case "zh-Hans":
+        return `“${line2}”：无法判断。`;
+      case "zh-Hant":
+        return `「${line2}」：無法判斷。`;
+      case "en-XA":
+        return `[“${line2}”: çöûļð ñöţ ţéļļ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${line2}‮”: could not tell.‬`;
+    }
+    return `“${line2}”: could not tell.`;
+  }
+  function settleJudgeLineHolds(input2) {
+    const line2 = input2.line;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${line2}»: ما زال صحيحًا.`;
+      case "cs":
+        return `„${line2}“: platí dál.`;
+      case "de":
+        return `„${line2}“: gilt weiter.`;
+      case "es":
+        return `«${line2}»: se cumple.`;
+      case "fr":
+        return `« ${line2} » : respectée.`;
+      case "ja":
+        return `「${line2}」：守られています。`;
+      case "ko":
+        return `“${line2}”: 지켜짐.`;
+      case "pl":
+        return `„${line2}”: zachowana.`;
+      case "pt-BR":
+        return `“${line2}”: continua valendo.`;
+      case "ru":
+        return `«${line2}»: соблюдается.`;
+      case "vi":
+        return `“${line2}”: vẫn đúng.`;
+      case "zh-Hans":
+        return `“${line2}”：做到了。`;
+      case "zh-Hant":
+        return `「${line2}」：做到了。`;
+      case "en-XA":
+        return `[“${line2}”: ĥöļðš. ~~~~]`;
+      case "ar-XB":
+        return `‮“‬${line2}‮”: holds.‬`;
+    }
+    return `“${line2}”: holds.`;
+  }
+  function settleJudgeNoAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن من الحكم`;
+      case "cs":
+        return `nemohla posoudit`;
+      case "de":
+        return `konnte nicht urteilen`;
+      case "es":
+        return `no pudo juzgar`;
+      case "fr":
+        return `n’a pas pu juger`;
+      case "ja":
+        return `判定できませんでした`;
+      case "ko":
+        return `심사하지 못함`;
+      case "pl":
+        return `nie mógł ocenić`;
+      case "pt-BR":
+        return `não conseguiu julgar`;
+      case "ru":
+        return `не смог оценить`;
+      case "vi":
+        return `không chấm được`;
+      case "zh-Hans":
+        return `未能评审`;
+      case "zh-Hant":
+        return `未能評審`;
+      case "en-XA":
+        return `[çöûļð ñöţ ĵûðĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮could not judge‬`;
+    }
+    return `could not judge`;
+  }
+  function settleJudgeNoAnswerRest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقدّم الذكاء الاصطناعي الثاني إجابة صالحة، لذا لم يُقارن شيء برؤيتك.`;
+      case "cs":
+        return `Druhá AI nedala použitelnou odpověď, takže se s tvou vizí nic neporovnalo.`;
+      case "de":
+        return `Die zweite KI gab keine brauchbare Antwort, darum wurde nichts mit deiner Vision verglichen.`;
+      case "es":
+        return `La otra IA no dio una respuesta útil, así que nada se comparó con tu visión.`;
+      case "fr":
+        return `L’autre IA n’a pas donné de réponse utilisable, rien n’a donc été comparé à ta vision.`;
+      case "ja":
+        return `別のAIから使える答えが得られなかったため、ビジョンとの照合はしていません。`;
+      case "ko":
+        return `다른 AI가 쓸 수 있는 답을 주지 않아, 당신의 비전과 비교하지 못했습니다.`;
+      case "pl":
+        return `Druga AI nie dała przydatnej odpowiedzi, więc niczego nie porównano z twoją wizją.`;
+      case "pt-BR":
+        return `A segunda IA não deu uma resposta útil, então nada foi comparado com a sua visão.`;
+      case "ru":
+        return `Другой ИИ не дал пригодного ответа, поэтому с вашим видением ничего не сверено.`;
+      case "vi":
+        return `AI kia không đưa ra câu trả lời dùng được, nên chưa có gì được đối chiếu với tầm nhìn của bạn.`;
+      case "zh-Hans":
+        return `另一个 AI 没有给出可用的回答，所以这里没有对照你的愿景。`;
+      case "zh-Hant":
+        return `另一個 AI 沒有給出可用的回答，所以這裡沒有對照你的願景。`;
+      case "en-XA":
+        return `[Ţĥé šéçöñð ÅÎ ĝáṽé ñö áñšŵéŕ îţ çöûļð ûšé, šö ñöţĥîñĝ ĥéŕé ŵáš çöɱþáŕéð ŵîţĥ ýöûŕ ṽîšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The second AI gave no answer it could use, so nothing here was compared with your vision.‬`;
+    }
+    return `The second AI gave no answer it could use, so nothing here was compared with your vision.`;
+  }
+  function settleJudgeRest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قارن ذكاء اصطناعي ثانٍ، لم يصنع هذا الإصدار، ما تغيّر برؤيتك. إنه ينصح فقط: القرار لك.`;
+      case "cs":
+        return `Druhá AI, která tuto verzi nedělala, porovnala změny s tvou vizí. Jen radí: rozhoduješ ty.`;
+      case "de":
+        return `Eine zweite KI, die diese Version nicht gebaut hat, hat die Änderungen mit deiner Vision verglichen. Sie rät nur: Du entscheidest.`;
+      case "es":
+        return `Otra IA, que no hizo esta versión, comparó los cambios con tu visión. Solo aconseja: decides tú.`;
+      case "fr":
+        return `Une autre IA, qui n’a pas fait cette version, a comparé les changements à ta vision. Elle ne fait que conseiller : c’est toi qui décides.`;
+      case "ja":
+        return `このバージョンを作っていない別のAIが、変更点をあなたのビジョンと照らし合わせました。助言だけで、決めるのはあなたです。`;
+      case "ko":
+        return `이 버전을 만들지 않은 다른 AI가 바뀐 내용을 당신의 비전과 비교했습니다. 조언만 할 뿐, 결정은 당신이 합니다.`;
+      case "pl":
+        return `Druga AI, która nie tworzyła tej wersji, porównała zmiany z twoją wizją. Tylko doradza: decydujesz ty.`;
+      case "pt-BR":
+        return `Uma segunda IA, que não fez esta versão, comparou as mudanças com a sua visão. Ela só aconselha: quem decide é você.`;
+      case "ru":
+        return `Другой ИИ, который не делал эту версию, сверил изменения с вашим видением. Он только советует: решаете вы.`;
+      case "vi":
+        return `Một AI khác, không làm ra phiên bản này, đã đối chiếu phần thay đổi với tầm nhìn của bạn. Nó chỉ góp ý: bạn quyết định.`;
+      case "zh-Hans":
+        return `另一个没有参与制作这个版本的 AI 对照你的愿景看了改动。它只提建议，由你决定。`;
+      case "zh-Hant":
+        return `另一個沒有參與製作這個版本的 AI 對照你的願景看了改動。它只提建議，由你決定。`;
+      case "en-XA":
+        return `[Å šéçöñð ÅÎ, ŵĥîçĥ ðîð ñöţ ƀûîļð ţĥîš ṽéŕšîöñ, ŕéáð ŵĥáţ çĥáñĝéð áĝáîñšţ ýöûŕ ṽîšîöñ. Îţ öñļý áðṽîšéš: ýöû ðéçîðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A second AI, which did not build this version, read what changed against your vision. It only advises: you decide.‬`;
+    }
+    return `A second AI, which did not build this version, read what changed against your vision. It only advises: you decide.`;
+  }
+  function settleJudgeTouchesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا التغيير لا يمسّ أيًا من سطورها.`;
+      case "cs":
+        return `Tato změna se netýká žádného řádku.`;
+      case "de":
+        return `Diese Änderung betrifft keine ihrer Zeilen.`;
+      case "es":
+        return `Este cambio no toca ninguna de sus líneas.`;
+      case "fr":
+        return `Ce changement ne touche aucune de ses lignes.`;
+      case "ja":
+        return `この変更はどの行にも関わりません。`;
+      case "ko":
+        return `이 변경은 어떤 줄에도 해당하지 않습니다.`;
+      case "pl":
+        return `Ta zmiana nie dotyczy żadnej z linii.`;
+      case "pt-BR":
+        return `Esta mudança não toca em nenhuma das linhas.`;
+      case "ru":
+        return `Это изменение не касается ни одной строки.`;
+      case "vi":
+        return `Thay đổi này không đụng đến dòng nào.`;
+      case "zh-Hans":
+        return `这次改动没有涉及其中任何一行。`;
+      case "zh-Hant":
+        return `這次改動沒有涉及其中任何一行。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé ţöûçĥéš ñöñé öƒ îţš ļîñéš. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change touches none of its lines.‬`;
+    }
+    return `This change touches none of its lines.`;
+  }
   function settleLinesGenerated(input2) {
     const lines = input2.lines;
     switch (currentLanguage()) {
@@ -416061,6 +416759,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     playtestHow,
     playtestHowLabel,
     playtestInstalled,
+    playtestJudge,
+    playtestJudgeNote,
     playtestLatest,
     playtestLook,
     playtestLookAgain,
@@ -420814,6 +421514,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleHoldStoryNotReady,
     settleHoldUnpushed,
     settleIntoBranch,
+    settleJudgeBreak,
+    settleJudgeBreakAlone,
+    settleJudgeBreaks,
+    settleJudgeCannotTell,
+    settleJudgeEarlier,
+    settleJudgeEditsVision,
+    settleJudgeHolds,
+    settleJudgeLabel,
+    settleJudgeLineBreaks,
+    settleJudgeLineCannotTell,
+    settleJudgeLineHolds,
+    settleJudgeNoAnswer,
+    settleJudgeNoAnswerRest,
+    settleJudgeRest,
+    settleJudgeTouchesNone,
     settleLinesGenerated,
     settleLinesGeneratedRest,
     settleLinesRest,
@@ -426691,6 +427406,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "playtestHow": [],
     "playtestHowLabel": ["engine"],
     "playtestInstalled": [],
+    "playtestJudge": [],
+    "playtestJudgeNote": [],
     "playtestLatest": [],
     "playtestLook": [],
     "playtestLookAgain": [],
@@ -431444,6 +432161,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleHoldStoryNotReady": [],
     "settleHoldUnpushed": [],
     "settleIntoBranch": ["branch"],
+    "settleJudgeBreak": ["line", "shows"],
+    "settleJudgeBreakAlone": ["line"],
+    "settleJudgeBreaks": ["count"],
+    "settleJudgeCannotTell": [],
+    "settleJudgeEarlier": [],
+    "settleJudgeEditsVision": [],
+    "settleJudgeHolds": [],
+    "settleJudgeLabel": [],
+    "settleJudgeLineBreaks": ["line"],
+    "settleJudgeLineCannotTell": ["line"],
+    "settleJudgeLineHolds": ["line"],
+    "settleJudgeNoAnswer": [],
+    "settleJudgeNoAnswerRest": [],
+    "settleJudgeRest": [],
+    "settleJudgeTouchesNone": [],
     "settleLinesGenerated": ["lines"],
     "settleLinesGeneratedRest": ["lines"],
     "settleLinesRest": ["added", "deleted"],

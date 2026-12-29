@@ -6635,6 +6635,8 @@
     <string name="playtestHow">Jak ho nainstalovat</string>
     <string name="playtestHowLabel">%1$s: jak ho nainstalovat</string>
     <string name="playtestInstalled">Nainstalováno</string>
+    <string name="playtestJudge">Posoudit každou verzi podle mé vize</string>
+    <string name="playtestJudgeNote">Druhá AI čte každou hotovou verzi hry, která má stránku s vizí. Jednou řekne pomocníkovi, co jde proti tvým řádkům, a karta ti ukáže, co zbylo. Nikdy tě nezastaví a využije trochu tvého tarifu AI.</string>
     <string name="playtestLatest">Poslední testy</string>
     <string name="playtestLook">Hledat herní enginy</string>
     <string name="playtestLookAgain">Hledat znovu</string>
@@ -12128,6 +12130,26 @@
     <string name="settleHoldStoryNotReady">její příběh zatím neodpovídá verzi ke sloučení – její pomocník ho musí aktualizovat</string>
     <string name="settleHoldUnpushed">její větev má novější commity, které nebyly pushnuty</string>
     <string name="settleIntoBranch">do větve %1$s</string>
+    <string name="settleJudgeBreak">Porota pochybuje o tvém řádku „%1$s“: %2$s</string>
+    <string name="settleJudgeBreakAlone">Porota pochybuje o tvém řádku „%1$s“.</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="one">%1$s řádek k prohlédnutí</item>
+        <item quantity="few">%1$s řádky k prohlédnutí</item>
+        <item quantity="many">%1$s řádku k prohlédnutí</item>
+        <item quantity="other">%1$s řádků k prohlédnutí</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">nelze určit</string>
+    <string name="settleJudgeEarlier">četla starší verzi</string>
+    <string name="settleJudgeEditsVision">Tato verze mění i tvou stránku s vizí.</string>
+    <string name="settleJudgeHolds">nic nenašla</string>
+    <string name="settleJudgeLabel">Porota</string>
+    <string name="settleJudgeLineBreaks">„%1$s“: možná už neplatí.</string>
+    <string name="settleJudgeLineCannotTell">„%1$s“: nelze určit.</string>
+    <string name="settleJudgeLineHolds">„%1$s“: platí dál.</string>
+    <string name="settleJudgeNoAnswer">nemohla posoudit</string>
+    <string name="settleJudgeNoAnswerRest">Druhá AI nedala použitelnou odpověď, takže se s tvou vizí nic neporovnalo.</string>
+    <string name="settleJudgeRest">Druhá AI, která tuto verzi nedělala, porovnala změny s tvou vizí. Jen radí: rozhoduješ ty.</string>
+    <string name="settleJudgeTouchesNone">Tato změna se netýká žádného řádku.</string>
     <string name="settleLinesGenerated">generované: %1$s</string>
     <string name="settleLinesGeneratedRest">%1$s v generovaných souborech</string>
     <string name="settleLinesRest">přidáno +%1$s · smazáno −%2$s</string>

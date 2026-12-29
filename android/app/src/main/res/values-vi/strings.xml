@@ -6095,6 +6095,8 @@
     <string name="playtestHow">Cách cài đặt</string>
     <string name="playtestHowLabel">%1$s: cách cài đặt</string>
     <string name="playtestInstalled">Đã cài đặt</string>
+    <string name="playtestJudge">Chấm mỗi phiên bản theo tầm nhìn của tôi</string>
+    <string name="playtestJudgeNote">Một AI khác đọc mỗi phiên bản hoàn thành của trò chơi có trang tầm nhìn. Nó báo cho trợ thủ một lần điều gì trái với các dòng của bạn, và thẻ cho bạn biết phần còn lại. Nó không bao giờ cản bạn và dùng một ít gói AI của bạn.</string>
     <string name="playtestLatest">Lần kiểm tra gần đây</string>
     <string name="playtestLook">Tìm công cụ làm game</string>
     <string name="playtestLookAgain">Tìm lại</string>
@@ -11144,6 +11146,23 @@
     <string name="settleHoldStoryNotReady">bản mô tả của nó chưa khớp với phiên bản cần gộp - trợ thủ của nó cần cập nhật</string>
     <string name="settleHoldUnpushed">nhánh của nó có các commit mới hơn chưa được đẩy lên</string>
     <string name="settleIntoBranch">vào %1$s</string>
+    <string name="settleJudgeBreak">Giám khảo nghi ngờ dòng “%1$s” của bạn: %2$s</string>
+    <string name="settleJudgeBreakAlone">Giám khảo nghi ngờ dòng “%1$s” của bạn.</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="other">%1$s dòng cần xem</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">không kết luận được</string>
+    <string name="settleJudgeEarlier">đã đọc phiên bản cũ hơn</string>
+    <string name="settleJudgeEditsVision">Phiên bản này cũng thay đổi trang tầm nhìn của bạn.</string>
+    <string name="settleJudgeHolds">không thấy gì</string>
+    <string name="settleJudgeLabel">Giám khảo</string>
+    <string name="settleJudgeLineBreaks">“%1$s”: có thể không còn đúng.</string>
+    <string name="settleJudgeLineCannotTell">“%1$s”: không kết luận được.</string>
+    <string name="settleJudgeLineHolds">“%1$s”: vẫn đúng.</string>
+    <string name="settleJudgeNoAnswer">không chấm được</string>
+    <string name="settleJudgeNoAnswerRest">AI kia không đưa ra câu trả lời dùng được, nên chưa có gì được đối chiếu với tầm nhìn của bạn.</string>
+    <string name="settleJudgeRest">Một AI khác, không làm ra phiên bản này, đã đối chiếu phần thay đổi với tầm nhìn của bạn. Nó chỉ góp ý: bạn quyết định.</string>
+    <string name="settleJudgeTouchesNone">Thay đổi này không đụng đến dòng nào.</string>
     <string name="settleLinesGenerated">%1$s được tạo tự động</string>
     <string name="settleLinesGeneratedRest">%1$s trong tệp được tạo tự động</string>
     <string name="settleLinesRest">thêm +%1$s dòng · xóa −%2$s dòng</string>

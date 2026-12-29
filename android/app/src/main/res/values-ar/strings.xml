@@ -6995,6 +6995,8 @@
     <string name="playtestHow">طريقة التثبيت</string>
     <string name="playtestHowLabel">%1$s: طريقة التثبيت</string>
     <string name="playtestInstalled">مثبّت</string>
+    <string name="playtestJudge">احكم على كل إصدار وفق رؤيتي</string>
+    <string name="playtestJudgeNote">يقرأ ذكاء اصطناعي ثانٍ كل إصدار مكتمل من لعبة لها صفحة رؤية. يخبر المساعد مرة واحدة بما يخالف سطورك، وتعرض البطاقة ما بقي. لا يوقفك أبدًا، ويستخدم قليلًا من خطة الذكاء الاصطناعي لديك.</string>
     <string name="playtestLatest">أحدث الاختبارات</string>
     <string name="playtestLook">البحث عن محركات الألعاب</string>
     <string name="playtestLookAgain">البحث مجددًا</string>
@@ -12784,6 +12786,28 @@
     <string name="settleHoldStoryNotReady">قصتها لا تطابق بعد النسخة المراد دمجها - على المساعد الخاص بها أن يحدّثها</string>
     <string name="settleHoldUnpushed">في فرعها إيداعات أحدث لم تُدفع</string>
     <string name="settleIntoBranch">إلى الفرع %1$s</string>
+    <string name="settleJudgeBreak">يشكّ الحَكَم في سطرك «%1$s»: %2$s</string>
+    <string name="settleJudgeBreakAlone">يشكّ الحَكَم في سطرك «%1$s».</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="zero">%1$s سطر للنظر فيه</item>
+        <item quantity="one">سطر واحد للنظر فيه (%1$s)</item>
+        <item quantity="two">سطران للنظر فيهما (%1$s)</item>
+        <item quantity="few">%1$s أسطر للنظر فيها</item>
+        <item quantity="many">%1$s سطرًا للنظر فيه</item>
+        <item quantity="other">%1$s سطر للنظر فيه</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">تعذّر الحكم</string>
+    <string name="settleJudgeEarlier">قرأ إصدارًا سابقًا</string>
+    <string name="settleJudgeEditsVision">يغيّر هذا الإصدار صفحة رؤيتك أيضًا.</string>
+    <string name="settleJudgeHolds">لم يجد شيئًا</string>
+    <string name="settleJudgeLabel">الحَكَم</string>
+    <string name="settleJudgeLineBreaks">«%1$s»: ربما لم يعد صحيحًا.</string>
+    <string name="settleJudgeLineCannotTell">«%1$s»: تعذّر الحكم.</string>
+    <string name="settleJudgeLineHolds">«%1$s»: ما زال صحيحًا.</string>
+    <string name="settleJudgeNoAnswer">لم يتمكن من الحكم</string>
+    <string name="settleJudgeNoAnswerRest">لم يقدّم الذكاء الاصطناعي الثاني إجابة صالحة، لذا لم يُقارن شيء برؤيتك.</string>
+    <string name="settleJudgeRest">قارن ذكاء اصطناعي ثانٍ، لم يصنع هذا الإصدار، ما تغيّر برؤيتك. إنه ينصح فقط: القرار لك.</string>
+    <string name="settleJudgeTouchesNone">هذا التغيير لا يمسّ أيًا من سطورها.</string>
     <string name="settleLinesGenerated">%1$s مولّدة</string>
     <string name="settleLinesGeneratedRest">%1$s في ملفات مولّدة</string>
     <string name="settleLinesRest">+%1$s مضافة · −%2$s محذوفة</string>

@@ -64,6 +64,13 @@ describe("permission to play a game", () => {
     expect(start).toHaveBeenCalledTimes(1);
   });
 
+  it("lets a second AI judge until the person turns it off, across restarts", async () => {
+    const { playtests, options } = setUp();
+    expect(await playtests.judges()).toBe(true);
+    expect((await playtests.setJudge(false)).judge).toBe(false);
+    expect(await new Playtests(options).judges()).toBe(false);
+  });
+
   it("watches a page without a question, even after a no to playing, and lists no result", async () => {
     const { playtests, views, start, run, asked, gameDir } = setUp();
     const refused = run();

@@ -6095,6 +6095,8 @@
     <string name="playtestHow">インストール方法</string>
     <string name="playtestHowLabel">%1$s：インストール方法</string>
     <string name="playtestInstalled">インストール済み</string>
+    <string name="playtestJudge">各バージョンを自分のビジョンと照らし合わせる</string>
+    <string name="playtestJudgeNote">ビジョンのページがあるゲームの完成バージョンごとに、別のAIが確認します。あなたの行に反する点をヘルパーに一度伝え、残りはカードに表示します。あなたを止めることはなく、AIプランを少し使います。</string>
     <string name="playtestLatest">最近のテスト</string>
     <string name="playtestLook">ゲームエンジンを探す</string>
     <string name="playtestLookAgain">もう一度探す</string>
@@ -11144,6 +11146,23 @@
     <string name="settleHoldStoryNotReady">ストーリーがまだマージするバージョンと合っていません - 担当のヘルパーが更新する必要があります</string>
     <string name="settleHoldUnpushed">ブランチに、まだプッシュされていない新しいコミットがあります</string>
     <string name="settleIntoBranch">%1$s へ</string>
+    <string name="settleJudgeBreak">ジャッジが気になった行：「%1$s」 %2$s</string>
+    <string name="settleJudgeBreakAlone">ジャッジが気になった行：「%1$s」</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="other">確認が必要な行：%1$s</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">判定できず</string>
+    <string name="settleJudgeEarlier">以前のバージョンを確認</string>
+    <string name="settleJudgeEditsVision">このバージョンはビジョンのページも変更しています。</string>
+    <string name="settleJudgeHolds">問題なし</string>
+    <string name="settleJudgeLabel">ジャッジ</string>
+    <string name="settleJudgeLineBreaks">「%1$s」：守られていない可能性があります。</string>
+    <string name="settleJudgeLineCannotTell">「%1$s」：判定できず。</string>
+    <string name="settleJudgeLineHolds">「%1$s」：守られています。</string>
+    <string name="settleJudgeNoAnswer">判定できませんでした</string>
+    <string name="settleJudgeNoAnswerRest">別のAIから使える答えが得られなかったため、ビジョンとの照合はしていません。</string>
+    <string name="settleJudgeRest">このバージョンを作っていない別のAIが、変更点をあなたのビジョンと照らし合わせました。助言だけで、決めるのはあなたです。</string>
+    <string name="settleJudgeTouchesNone">この変更はどの行にも関わりません。</string>
     <string name="settleLinesGenerated">生成ファイル %1$s</string>
     <string name="settleLinesGeneratedRest">生成ファイルで %1$s</string>
     <string name="settleLinesRest">+%1$s 行追加 · −%2$s 行削除</string>

@@ -16,24 +16,23 @@ import {
   gameMapSchema,
   orderedChecks,
 } from "@shared/factory/gameMap";
+import { withVersion } from "@shared/factory/gameVersions";
 import { overridePasses } from "@shared/holds";
 import type { PlaytestReport } from "@shared/playtest";
 import { zodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
 import { isFirstVersion } from "../game/firstVersion";
 import { type BoundedOutcome, runBoundedCommand } from "../jobs/boundedCommand";
-import { crewmateJobEndWake } from "../jobs/jobManager";
 import type { TypedWake } from "../orchestrator/wakes";
 import { hostPlatform } from "../platform";
 import { RUNS_FOLDER } from "../playtest/gameFiles";
 import type { Playtests } from "../playtest/playtests";
-import type { TaskRecord } from "../storage/taskRecords";
+import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
 import { basicRows, notOpened, pageAt } from "./basicCheck";
 import { gameCheckRefusal, gameCheckWords } from "./gameCheckWords";
+import { VersionRuns } from "./versionRuns";
 
-/** How long the crewmate's call waits before the check goes on without it. */
-export const GAME_CHECK_WAIT_MS = 20_000;
 /** What is kept of a command's last output. */
 const OUTPUT_KEPT = 1_500;
 /** The exit codes a shell gives for a program it cannot find: POSIX, then cmd.exe. */
@@ -45,7 +44,7 @@ export type GameChecksHost = {
     delivery: {
       recordChangeEvidence(
         taskId: string,
-        facts: { gameCheck: GameCheck } | { gameMapAsked: true },
+        facts: Pick<TaskDelivery, "gameCheck" | "gameVersions" | "gameMapAsked">,
       ): void;
     };
   };
@@ -78,7 +77,6 @@ export type GameCheckAsk = {
 };
 
 type Found = Pick<GameCheckRow, "result" | "why" | "output">;
-type Run = { head: string; abort: AbortController; done: Promise<GameCheck>; told: boolean };
 
 /**
  * Checks a game (docs/game-map.md) on the version a crewmate offers: with
@@ -88,10 +86,22 @@ type Run = { head: string; abort: AbortController; done: Promise<GameCheck>; tol
  * check that plays opens a window and presses keys.
  */
 export class GameChecks {
-  private readonly runs = new Map<string, Run>();
+  private readonly runs: VersionRuns<GameCheck>;
   private line: Promise<unknown> = Promise.resolve();
 
-  constructor(private readonly host: GameChecksHost) {}
+  constructor(private readonly host: GameChecksHost) {
+    this.runs = new VersionRuns({
+      // i18n-exempt: served to the crewmate in its wake
+      name: "HeyGM's check of your game",
+      ended: (check) => ({
+        failed: gameCheckVerdict(check) === "failed",
+        words: gameCheckWords(check),
+      }),
+      steer: host.steer,
+      now: host.now,
+      waitMs: host.waitMs,
+    });
+  }
 
   /** Whether HeyGM checks the task's project: it has a game map, or it is a game. */
   async applies(taskId: string): Promise<boolean> {
@@ -113,15 +123,15 @@ export class GameChecks {
   }
 
   running(taskId: string): boolean {
-    return this.runs.has(taskId);
+    return this.runs.running(taskId);
   }
 
   stop(taskId: string): void {
-    this.runs.get(taskId)?.abort.abort();
+    this.runs.stop(taskId);
   }
 
   dispose(): void {
-    for (const run of this.runs.values()) run.abort.abort();
+    this.runs.dispose();
   }
 
   /** Checks version `head`, or answers from the check it already had. */
@@ -167,33 +177,23 @@ export class GameChecks {
     const taskId = record.id;
     const read = way === "map" ? await this.mapAt(record, head) : { map: undefined };
     if ("missing" in read) return { missing: read.missing, by: "crewmate" };
-    let run = this.runs.get(taskId);
-    if (run && run.head !== head) {
-      run.abort.abort();
-      await run.done.catch(() => {});
-      run = undefined;
-    }
-    run ??= this.start(taskId, head, (signal) =>
-      read.map ? this.check(taskId, head, read.map, signal) : this.basicCheck(taskId, head, signal),
-    );
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const waited = new Promise<undefined>((resolve) => {
-      if (!plain)
-        timer = setTimeout(() => resolve(undefined), this.host.waitMs ?? GAME_CHECK_WAIT_MS);
-    });
+    const work = async (signal: AbortSignal) => {
+      const { map } = read;
+      const turn = this.line.then(() =>
+        map ? this.check(taskId, head, map, signal) : this.basicCheck(taskId, head, signal),
+      );
+      this.line = turn.catch(() => {});
+      return turn;
+    };
     let check: GameCheck | undefined;
     try {
-      check = await Promise.race([run.done, waited]);
+      check = await this.runs.result(taskId, head, work, { whole: plain });
     } catch (caught) {
       return { missing: caught instanceof Error ? caught.message : String(caught), by: "crewmate" };
-    } finally {
-      clearTimeout(timer);
     }
-    if (!check) {
-      run.told = true;
+    if (!check)
       // i18n-exempt: served to the crewmate as a tool answer
       return { missing: "HeyGM is still checking the game at this version.", by: "checks" };
-    }
     const refused = gameCheckRefusal(this.host.tasks.get(taskId), head, "crewmate");
     if (refused) return { missing: refused, by: "crewmate" };
     // i18n-exempt: served to the crewmate as a tool answer
@@ -228,45 +228,6 @@ export class GameChecks {
           // i18n-exempt: served to the crewmate as a tool answer
           missing: `${GAME_MAP_FILE}: ${zodRefusal(parsed.error, { input: value, root: "the map" })}`,
         };
-  }
-
-  private start(
-    taskId: string,
-    head: string,
-    work: (signal: AbortSignal) => Promise<GameCheck>,
-  ): Run {
-    const abort = new AbortController();
-    const startedAt = this.host.now();
-    const run: Run = {
-      head,
-      abort,
-      told: false,
-      done: this.line.then(() => work(abort.signal)),
-    };
-    this.line = run.done.catch(() => {});
-    this.runs.set(taskId, run);
-    const ended = (exitCode: number | null, tail: string) => {
-      if (this.runs.get(taskId) === run) this.runs.delete(taskId);
-      if (!run.told || abort.signal.aborted) return;
-      this.host.steer?.(
-        taskId,
-        crewmateJobEndWake({
-          jobId: randomBytes(4).toString("hex"),
-          ownerId: taskId,
-          // i18n-exempt: served to the crewmate in its wake
-          command: "HeyGM's check of your game",
-          exitCode,
-          durationMs: this.host.now() - startedAt,
-          // i18n-exempt: served to the crewmate in its wake
-          tail: `${tail} Call ${appTool("show_merge_card")} again.`,
-        }),
-      );
-    };
-    void run.done.then(
-      (check) => ended(gameCheckVerdict(check) === "failed" ? 1 : 0, gameCheckWords(check)),
-      (caught) => ended(1, caught instanceof Error ? caught.message : String(caught)),
-    );
-    return run;
   }
 
   private async check(
@@ -367,7 +328,18 @@ export class GameChecks {
 
   private keep(taskId: string, found: Omit<GameCheck, "at">): GameCheck {
     const check = { ...found, at: this.host.now() };
-    this.host.tasks.delivery.recordChangeEvidence(taskId, { gameCheck: check });
+    const verdict = gameCheckVerdict(check);
+    this.host.tasks.delivery.recordChangeEvidence(taskId, {
+      gameCheck: check,
+      gameVersions: withVersion(this.host.tasks.get(taskId)?.delivery?.gameVersions, {
+        head: check.head,
+        at: check.at,
+        check: verdict,
+        ...(check.basic ? { basic: check.basic } : {}),
+        // A failure goes back to the helper, whoever reads it first.
+        ...(verdict === "failed" ? { sentBack: "check" } : {}),
+      }),
+    });
     return check;
   }
 

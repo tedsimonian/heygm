@@ -20,6 +20,13 @@ export const playtestChannels = {
     request: z.tuple([z.boolean()]),
     response: playtestViewSchema,
   },
+  "inf:playtest:judge": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: playtestViewSchema,
+  },
   "inf:playtest:place": {
     effect: "change",
     surface: "core",

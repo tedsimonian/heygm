@@ -39,15 +39,6 @@ import {
   runningForSaid,
 } from "@shared/checksSpan";
 import { type FactDotState, factDotSvg } from "@shared/factDot";
-import {
-  type BasicCheckId,
-  type BasicOutcome,
-  type GameCheck,
-  type GameCheckResult,
-  gameCheckVerdict,
-  gameNotPlayed,
-  NOT_PLAYED_ROW,
-} from "@shared/factory/gameCheck";
 import { sameRequestLink } from "@shared/forge";
 import { changePageUrl } from "@shared/forgeKinds";
 import { overrideCellSaid, overrideRestSaid, standingOverride } from "@shared/holds";
@@ -112,6 +103,7 @@ import { escapeCardText } from "./cardText";
 import { checkVerdicts } from "./checkVerdicts";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { currentHandoff } from "./draftHandoff";
+import { gameFacts } from "./gameFacts";
 import { ownChangeLines } from "./ownChangeLines";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { reviewCoversHead, reviewPassesUnpushed, reviewSameFilesAt } from "./reviewCarry";
@@ -594,8 +586,9 @@ export class SettleFacts {
       rest?: string | SaidSentence,
       /** More attributes for the state, such as which section it counts. */
       attributes = "",
+      /** How much it needs the person, where its mark alone says more than it should. */
+      level: SettleLevel = LEVEL_OF_DOT[dot],
     ) => {
-      const level = LEVEL_OF_DOT[dot];
       const stop = rest && !value.includes("<a ") ? ' tabindex="0"' : "";
       const restAttributes = `class="inf-foot-rest" data-rest="${fact}" aria-hidden="true"`;
       const [title, restLine] = !rest
@@ -820,17 +813,12 @@ export class SettleFacts {
     // HeyGM's own checks of a game (docs/game-map.md): the weakest
     // answer in the open and each check on rest, so a part nobody tested is
     // never read as a pass.
-    const game = scoped ? undefined : factsDelivery?.gameCheck;
-    if (game) {
-      const older = offered !== undefined && game.head !== offered;
-      const verdict = gameCheckVerdict(game);
-      state(
-        "game-check",
-        older ? "warn" : GAME_CHECK_DOT[verdict],
-        said("settleGameCheckLabel"),
-        saidMark(older ? said("settleGameCheckEarlier") : gameCheckSaid(game, verdict)),
-        gameCheckRest(game),
-      );
+    // Then what a second AI said of it against the person's vision (docs/game-judge.md).
+    for (const { fact, dot, level, label, value, rest, needed } of scoped
+      ? []
+      : gameFacts(factsDelivery, offered)) {
+      state(fact, dot, label, saidMark(value), rest, "", level);
+      needs.push(...needed.map((words) => why(fact, saidMark(words))));
     }
     // A review the host requires of the pull request on offer (docs/forge.md,
     // "A review the host requires"): who it waits on or who asked for
@@ -1593,64 +1581,6 @@ const LEVEL_OF_DOT: Record<FactDotState, SettleLevel> = {
 };
 
 const CHECKS_LABEL_SAID = said("settleChecksLabel");
-const GAME_CHECK_DOT = {
-  passed: "ok",
-  failed: "failed",
-  "could-not-tell": "warn",
-  "not-tested": "warn",
-} as const satisfies Record<GameCheckResult, FactDotState>;
-const GAME_CHECK_SAID = {
-  passed: said("settleGameCheckPassed"),
-  failed: said("settleGameCheckFailed"),
-  "could-not-tell": said("settleGameCheckCouldNotTell"),
-  "not-tested": said("settleGameCheckPartlyTested"),
-} as const satisfies Record<GameCheckResult, Said>;
-/** One check on rest, with the game's own words for what it proves. */
-const GAME_CHECK_ROW_SAID = {
-  passed: (what: SaidPart | string) => said("settleGameCheckRowPassed", { what }),
-  failed: (what: SaidPart | string) => said("settleGameCheckRowFailed", { what }),
-  "could-not-tell": (what: SaidPart | string) => said("settleGameCheckRowCouldNotTell", { what }),
-  "not-tested": (what: SaidPart | string) => said("settleGameCheckRowNotTested", { what }),
-} as const satisfies Record<GameCheckResult, (what: SaidPart | string) => Said>;
-/** A basic check in the open says what it saw, so its pass never reads as a tested game. */
-function gameCheckSaid(game: GameCheck, verdict: GameCheckResult): Said {
-  if (!game.basic) return GAME_CHECK_SAID[verdict];
-  if (game.basic !== "ran") return said("settleGameCheckNotChecked");
-  return verdict === "passed" ? said("settleGameCheckRuns") : GAME_CHECK_SAID[verdict];
-}
-/** How the basic check looked at the game, or why it did not. */
-const BASIC_CHECK_SAID = {
-  ran: said("settleGameCheckBasic"),
-  "no-page": said("settleGameCheckNoPage"),
-  elsewhere: said("settleGameCheckElsewhere"),
-  "not-opened": said("settleGameCheckNotOpened"),
-} as const satisfies Record<BasicOutcome, Said>;
-/** What the basic check looks for, which the app words, as no game map does. */
-const BASIC_ROW_SAID = {
-  opens: saidPart("settleGameCheckBasicOpens"),
-  answers: saidPart("settleGameCheckBasicAnswers"),
-  shows: saidPart("settleGameCheckBasicShows"),
-  "clean-log": saidPart("settleGameCheckBasicCleanLog"),
-  "own-files": saidPart("settleGameCheckBasicOwnFiles"),
-} as const satisfies Record<BasicCheckId, SaidPart>;
-
-/** Each check on rest, led by the plain fact that nobody played it when nothing did. */
-function gameCheckRest(game: GameCheck): SaidSentence | undefined {
-  if (game.basic)
-    return [
-      BASIC_CHECK_SAID[game.basic],
-      ...(game.basic === "ran" ? game.rows : []).map((row) =>
-        GAME_CHECK_ROW_SAID[row.result](BASIC_ROW_SAID[row.id as BasicCheckId] ?? row.what),
-      ),
-    ];
-  const [first, ...more] = [
-    ...(gameNotPlayed(game) ? [said("settleGameCheckNotPlayed")] : []),
-    ...game.rows
-      .filter((row) => row.id !== NOT_PLAYED_ROW)
-      .map((row) => GAME_CHECK_ROW_SAID[row.result](row.what)),
-  ];
-  return first ? [first, ...more] : undefined;
-}
 const OVERRIDE_LABEL_SAID = said("settleOverrideLabel");
 
 const RISK_SAID = {

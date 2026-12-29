@@ -6563,6 +6563,26 @@
       <string>%1$ld min</string>
     </dict>
   </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld linia do obejrzenia</string>
+      <key>few</key>
+      <string>%1$ld linie do obejrzenia</string>
+      <key>many</key>
+      <string>%1$ld linii do obejrzenia</string>
+      <key>other</key>
+      <string>%1$ld linii do obejrzenia</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

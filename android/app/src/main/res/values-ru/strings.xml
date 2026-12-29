@@ -6635,6 +6635,8 @@
     <string name="playtestHow">Как установить</string>
     <string name="playtestHowLabel">%1$s: как установить</string>
     <string name="playtestInstalled">Установлен</string>
+    <string name="playtestJudge">Сверять каждую версию с моим видением</string>
+    <string name="playtestJudgeNote">Другой ИИ читает каждую готовую версию игры, у которой есть страница видения. Он один раз говорит помощнику, что противоречит вашим строкам, а карточка показывает, что осталось. Он никогда вас не останавливает и тратит немного вашего тарифа ИИ.</string>
     <string name="playtestLatest">Последние проверки</string>
     <string name="playtestLook">Искать игровые движки</string>
     <string name="playtestLookAgain">Искать снова</string>
@@ -12128,6 +12130,26 @@
     <string name="settleHoldStoryNotReady">её история пока не совпадает с версией для слияния — её помощник должен её обновить</string>
     <string name="settleHoldUnpushed">в её ветке есть более новые коммиты, которые не отправлены</string>
     <string name="settleIntoBranch">в %1$s</string>
+    <string name="settleJudgeBreak">Судья сомневается в вашей строке «%1$s»: %2$s</string>
+    <string name="settleJudgeBreakAlone">Судья сомневается в вашей строке «%1$s».</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="one">посмотрите %1$s строку</item>
+        <item quantity="few">посмотрите %1$s строки</item>
+        <item quantity="many">посмотрите %1$s строк</item>
+        <item quantity="other">посмотрите %1$s строки</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">не смог понять</string>
+    <string name="settleJudgeEarlier">смотрел более раннюю версию</string>
+    <string name="settleJudgeEditsVision">Эта версия меняет и вашу страницу видения.</string>
+    <string name="settleJudgeHolds">ничего не нашёл</string>
+    <string name="settleJudgeLabel">Судья</string>
+    <string name="settleJudgeLineBreaks">«%1$s»: возможно, нарушена.</string>
+    <string name="settleJudgeLineCannotTell">«%1$s»: не удалось понять.</string>
+    <string name="settleJudgeLineHolds">«%1$s»: соблюдается.</string>
+    <string name="settleJudgeNoAnswer">не смог оценить</string>
+    <string name="settleJudgeNoAnswerRest">Другой ИИ не дал пригодного ответа, поэтому с вашим видением ничего не сверено.</string>
+    <string name="settleJudgeRest">Другой ИИ, который не делал эту версию, сверил изменения с вашим видением. Он только советует: решаете вы.</string>
+    <string name="settleJudgeTouchesNone">Это изменение не касается ни одной строки.</string>
     <string name="settleLinesGenerated">сгенерировано %1$s</string>
     <string name="settleLinesGeneratedRest">%1$s в сгенерированных файлах</string>
     <string name="settleLinesRest">+%1$s добавлено · −%2$s удалено</string>

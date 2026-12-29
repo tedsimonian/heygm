@@ -26,6 +26,8 @@
   "playtestHow": "Jak zainstalować",
   "playtestHowLabel": "{engine}: jak zainstalować",
   "playtestInstalled": "Zainstalowany",
+  "playtestJudge": "Oceniaj każdą wersję według mojej wizji",
+  "playtestJudgeNote": "Druga AI czyta każdą gotową wersję gry, która ma stronę wizji. Raz mówi pomocnikowi, co jest sprzeczne z twoimi liniami, a karta pokazuje, co zostało. Nigdy cię nie zatrzymuje i zużywa trochę twojego planu AI.",
   "playtestLatest": "Ostatnie testy",
   "playtestLook": "Szukaj silników gier",
   "playtestLookAgain": "Szukaj ponownie",

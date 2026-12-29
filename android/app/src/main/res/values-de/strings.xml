@@ -6275,6 +6275,8 @@
     <string name="playtestHow">So installieren Sie es</string>
     <string name="playtestHowLabel">%1$s: so installieren Sie es</string>
     <string name="playtestInstalled">Installiert</string>
+    <string name="playtestJudge">Jede Version an meiner Vision messen</string>
+    <string name="playtestJudgeNote">Eine zweite KI liest jede fertige Version eines Spiels mit Visionsseite. Sie sagt dem Helfer einmal, was gegen deine Zeilen geht, und die Karte sagt dir, was bleibt. Sie hält dich nie auf und braucht ein wenig von deinem KI-Tarif.</string>
     <string name="playtestLatest">Letzte Tests</string>
     <string name="playtestLook">Nach Spiel-Engines suchen</string>
     <string name="playtestLookAgain">Erneut suchen</string>
@@ -11472,6 +11474,24 @@
     <string name="settleHoldStoryNotReady">ihre Geschichte passt noch nicht zur Version, die zusammengeführt wird – ihr Helfer muss sie aktualisieren</string>
     <string name="settleHoldUnpushed">ihr Branch hat neuere Commits, die nicht gepusht wurden</string>
     <string name="settleIntoBranch">in %1$s</string>
+    <string name="settleJudgeBreak">Die Jury zweifelt an deiner Zeile „%1$s“: %2$s</string>
+    <string name="settleJudgeBreakAlone">Die Jury zweifelt an deiner Zeile „%1$s“.</string>
+    <plurals name="settleJudgeBreaks">
+        <item quantity="one">%1$s Zeile zum Ansehen</item>
+        <item quantity="other">%1$s Zeilen zum Ansehen</item>
+    </plurals>
+    <string name="settleJudgeCannotTell">unklar</string>
+    <string name="settleJudgeEarlier">las eine frühere Version</string>
+    <string name="settleJudgeEditsVision">Diese Version ändert auch deine Visionsseite.</string>
+    <string name="settleJudgeHolds">nichts gefunden</string>
+    <string name="settleJudgeLabel">Jury</string>
+    <string name="settleJudgeLineBreaks">„%1$s“: gilt vielleicht nicht mehr.</string>
+    <string name="settleJudgeLineCannotTell">„%1$s“: unklar.</string>
+    <string name="settleJudgeLineHolds">„%1$s“: gilt weiter.</string>
+    <string name="settleJudgeNoAnswer">konnte nicht urteilen</string>
+    <string name="settleJudgeNoAnswerRest">Die zweite KI gab keine brauchbare Antwort, darum wurde nichts mit deiner Vision verglichen.</string>
+    <string name="settleJudgeRest">Eine zweite KI, die diese Version nicht gebaut hat, hat die Änderungen mit deiner Vision verglichen. Sie rät nur: Du entscheidest.</string>
+    <string name="settleJudgeTouchesNone">Diese Änderung betrifft keine ihrer Zeilen.</string>
     <string name="settleLinesGenerated">%1$s generiert</string>
     <string name="settleLinesGeneratedRest">%1$s in generierten Dateien</string>
     <string name="settleLinesRest">+%1$s hinzugefügt · −%2$s gelöscht</string>

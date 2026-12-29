@@ -1,16 +1,11 @@
-import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { openDatabase } from "../../src/core/storage/db";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { scratchDir } from "../helpers/scratchDirs";
-import { baseEnv } from "../helpers/standInGh";
 import { cardBody } from "./frames";
+import { seedGames } from "./gameProjects";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { openAdvancedTab } from "./rails";
 import {
@@ -33,44 +28,6 @@ import {
   WEB_GAME,
 } from "./scenarios/gameOpens";
 import { factsStrip, shownCard, stageAtRest } from "./stack";
-
-/** Local projects with these files committed, each known to the app under its folder's name. */
-function seedGames<Name extends string>(games: Record<Name, Readonly<Record<string, string>>>) {
-  const userDataDir = scratchDir("heygm-game-check-");
-  const git = (...args: string[]) =>
-    execFileSync("git", args, { env: baseEnv(userDataDir), stdio: "pipe" });
-  const dirs = {} as Record<Name, string>;
-  const db = openDatabase(userDataDir);
-  for (const name of Object.keys(games) as Name[]) {
-    const dir = join(userDataDir, name);
-    dirs[name] = dir;
-    git("init", "--initial-branch=main", dir);
-    git("-C", dir, "config", "user.name", "Test");
-    git("-C", dir, "config", "user.email", "test@localhost");
-    for (const [file, text] of Object.entries(games[name])) {
-      // e2e-fixture: input -- Author the real game files these journeys check and merge.
-      mkdirSync(dirname(join(dir, file)), { recursive: true });
-      // e2e-fixture: input -- The same game files, written into their folders.
-      writeFileSync(join(dir, file), text);
-    }
-    git("-C", dir, "add", "-A");
-    git("-C", dir, "commit", "-m", "chore: seed the game");
-    seedProject(db, {
-      id: `repo-${name}`,
-      path: dir,
-      name,
-      setupKind: "init",
-      origin: null,
-      runsOn: null,
-      delivery: "local-only",
-      autonomy: false,
-      rigor: "quick",
-      addedAt: 1,
-    });
-  }
-  db.close();
-  return { userDataDir, git, dirs };
-}
 
 /** A project is a game once its path is there (docs/game-map.md, "A game with no map"). */
 const PATH = { "game/vision.md": "The lamp is the only light.\n" };
@@ -151,12 +108,12 @@ test("a game with no map is opened by HeyGM itself before its card", async () =>
       ).toHaveCount(0);
       await openAdvancedTab(page, "ai");
       const facts = factsStrip(cardBody(page, title));
-      await facts.cell("game-check").hover();
       return { card, facts };
     };
 
     const web = await ask("lamp", GAME_OPENS_MARKER, GAME_OPENS_TITLE);
     await expect(web.facts["game-check"]).toHaveText(m.settleGameCheckRuns());
+    await web.facts.cell("game-check").hover();
     await expect(web.facts.rest("game-check")).toContainText(m.settleGameCheckBasic());
     // The broken version went back with the error, and with the one word about a map.
     expect(gameOpensAnswers.web[1]).toContain("lampPost is not defined");
@@ -173,7 +130,7 @@ test("a game with no map is opened by HeyGM itself before its card", async () =>
 
     const engine = await ask("engine", ENGINE_GAME_MARKER, ENGINE_GAME_TITLE);
     await expect(engine.facts["game-check"]).toHaveText(m.settleGameCheckNotChecked());
-    await expect(engine.facts.rest("game-check")).toContainText(m.settleGameCheckNoPage());
+    await expect(engine.facts.why("game-check")).toContainText(m.settleGameCheckNoPage());
     expect(gameOpensAnswers.engine[1]).toContain("game-map skill");
     expect(gameOpensAnswers.engine[2]).toContain("Showed the merge card");
     // A game HeyGM could not open holds nothing.

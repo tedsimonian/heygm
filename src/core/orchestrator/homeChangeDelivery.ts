@@ -57,10 +57,12 @@ export function startHomeChangeDelivery({
   boardRows,
   playtests,
   isGame,
+  judge,
 }: {
   /** The playtester HeyGM's checks of a game run through (docs/game-map.md). */
   playtests?: ChangeDeliveryOptions["playtests"];
   isGame: (repoId: string) => Promise<boolean>;
+  judge: ChangeDeliveryOptions["judge"];
   tasks: TaskService;
   repos: RepoRegistry;
   forgeFor: ConstructorParameters<typeof WorkflowEvidenceService>[0]["forgeFor"];
@@ -151,6 +153,7 @@ export function startHomeChangeDelivery({
     step,
     playtests,
     games: { isGame, teachesMaps: () => runbooks.isOn("game-craft") },
+    judge,
     holdUpdates,
     tasks,
     repos,

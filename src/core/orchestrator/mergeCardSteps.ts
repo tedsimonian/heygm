@@ -6,6 +6,7 @@ import { localPresentation } from "@shared/presentationDestination";
 import { deliveryForRecord } from "@shared/repos";
 import { appTool } from "../axi/appToolWords";
 import type { GameCheckAsk, GameChecks } from "../factory/gameChecks";
+import type { GameJudge } from "../factory/gameJudge";
 import {
   type Forge,
   type ForgeChange,
@@ -25,7 +26,8 @@ import { carryTakenOverReview } from "./takeoverCarry";
 /**
  * The steps show_merge_card walks, in their fixed order (INF-3717 piece 2):
  * the crewmate's commit, story words and push, the review and live proof at
- * this version, HeyGM's own checks of a game (docs/game-map.md), the pull request open and its story published and read
+ * this version, HeyGM's own checks of a game (docs/game-map.md) and its judge
+ * (docs/game-judge.md), the pull request open and its story published and read
  * back, the checks passed, no open work the task waits on, then the card.
  * `sign-in` stands wherever a read of where the project lives needs the
  * captain's sign-in.
@@ -113,6 +115,7 @@ export class MergeCardSteps {
     private readonly context: ChangeContext,
     private readonly publication: ChangePublication,
     private readonly games?: Pick<GameChecks, "step">,
+    private readonly judge?: Pick<GameJudge, "step">,
   ) {}
 
   async walk(
@@ -461,6 +464,10 @@ export class MergeCardSteps {
     const game = await this.games?.step(taskId, head, ask);
     if (game && "missing" in game) return stop("game", game.missing, game.by);
     if (game?.did) did.push(game.did);
+    // Then a second AI holds the version against the person's vision (docs/game-judge.md).
+    const judged = await this.judge?.step(taskId, head, newest.base, ask);
+    if (judged && "missing" in judged) return stop("game", judged.missing, judged.by);
+    if (judged?.did) did.push(judged.did);
     const title = newest.title;
     if (local || !forge || !branch) return { did, ready: { revision: shown, title, head } };
 

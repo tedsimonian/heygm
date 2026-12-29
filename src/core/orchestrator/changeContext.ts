@@ -21,6 +21,7 @@ import type { Batches } from "../batches/batches";
 import { fixBase } from "../batches/combine";
 import { declarationOf, heldVersions } from "../batches/line";
 import type { GameChecksHost } from "../factory/gameChecks";
+import type { JudgeAsker } from "../factory/gameJudge";
 import {
   type Forge,
   ForgeBranchMissing,
@@ -134,6 +135,8 @@ export type ChangeDeliveryOptions = {
   playtests?: Pick<Playtests, "run" | "watch"> | undefined;
   /** What the checks of a game know of the project and its helpers. */
   games?: Pick<GameChecksHost, "isGame" | "teachesMaps">;
+  /** Who judges a version of a game against the person's vision; read late, since the models come after. */
+  judge?: () => JudgeAsker | undefined;
   /**
    * Whether an enabled runbook asks for the comment wake (docs/forge.md,
    * "Comments on a pull request"), read at each use. Absent or false, no

@@ -7875,6 +7875,30 @@
       <string>%1$ld د</string>
     </dict>
   </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld سطر للنظر فيه</string>
+      <key>one</key>
+      <string>سطر واحد للنظر فيه (%1$ld)</string>
+      <key>two</key>
+      <string>سطران للنظر فيهما (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld أسطر للنظر فيها</string>
+      <key>many</key>
+      <string>%1$ld سطرًا للنظر فيه</string>
+      <key>other</key>
+      <string>%1$ld سطر للنظر فيه</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
