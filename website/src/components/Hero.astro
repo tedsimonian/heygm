@@ -77,7 +77,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 			<p>{t('studio.text')}</p>
 			<ul class="chips">{places.map((p) => <li>{p}</li>)}</ul>
 			<p>{t('studio.press')}</p>
-			<a class="more" href={to('make/gm/')}>{t('talk.more')}</a>
+			<a class="more" href={to('features/studio/')}>{t('talk.more')}</a>
 		</div>
 		<Screens name="studio" side="left" turn={0.2} show={[{ screen: 'studio', label: '', alt: t('studio.alt') }]} />
 	</section>
@@ -87,7 +87,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 			<p class="kicker">{t('plays.kicker')}</p>
 			<h2>{t('plays.title')}</h2>
 			<p>{t('plays.text')}</p>
-			<a class="more" href={to('make/playtesting/')}>{t('plays.more')}</a>
+			<a class="more" href={to('features/playtesting/')}>{t('plays.more')}</a>
 		</div>
 		<Screens name="plays" side="left" turn={0.18} show={[{ screen: 'runs', label: '', alt: t('plays.alt') }]} />
 	</section>
@@ -229,7 +229,7 @@ const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f'
 	<section class="split">
 		<div>
 			<h2>{t('who.title')}</h2>
-			<a class="more" href={to('journey/levels/')}>{t('who.more')}</a>
+			<a class="more" href={to('features/roadmap/#as-much-help-as-you-want')}>{t('who.more')}</a>
 			<div class="place small" data-console="0.34"></div>
 		</div>
 		<dl class="people">

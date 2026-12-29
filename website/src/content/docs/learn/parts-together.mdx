@@ -1,37 +1,42 @@
 ---
-title: Parts that work together
-description: Two good ideas can still spoil each other.
+title: Systems that fit together
+description: Two good ideas can still ruin each other.
 ---
-import Drawing from '../../../components/LessonDrawing.astro';
+import Try from '../../../components/Try.astro';
 
-Your game has monsters. A fight is exciting and pays 3 coins. Now you add fishing, which is calm and pays 20 coins.
+Your game has monsters. Fighting one is exciting and pays 10 coins. Now you add fishing, which is peaceful. What should a fish pay?
 
-<Drawing name="systems" labels={['Fish', 'Fight', '20', '3']} alt="Two bars. The bar for fishing is much taller than the bar for fighting." />
+<Try
+	scene="clash"
+	title="Set the price of a fish"
+	alt="A field between a pond and two monsters. A crowd of small heroes walks to whichever pays better."
+	slide={{ key: 'fish', label: 'Coins for a fish, when a fight pays 10', from: 2, to: 20, at: 18, low: 'Pocket change', high: 'A fortune' }}
+/>
 
-Both parts work. But now the smart player fishes all night and never sees a monster.
+Both systems work. Both might even be fun. And at 18 coins, your smartest players will fish all night and never see a monster.
 
-This happened in a big game. Diablo III had an auction house where players could buy loot. Blizzard took it out because it ["undermines Diablo's core game play: kill monsters to get cool loot"](https://news.blizzard.com/en-us/article/10974978/diablo-iii-auction-house-update).
+It happens to the best. Diablo III shipped with an auction house where players could buy loot, and Blizzard later removed it because it ["undermines Diablo's core game play: kill monsters to get cool loot"](https://news.blizzard.com/en-us/article/10974978/diablo-iii-auction-house-update).
 
-## Five questions before you add a part
+## Five questions before you add a system
 
-| Ask | If yes, try |
+| Ask | If the answer is yes |
 | --- | --- |
-| Does it give the same prize, but easier? | A different prize. Fish could heal you |
-| Does a dull way pay best? | Pay less each time, or pay for the fun way |
-| Do both want all your attention? | Put them at different moments |
+| Does it give the same reward for less effort? | Give it a different reward. Fish could heal you |
+| Does the dull way pay best? | Pay less each time, or pay for the fun way |
+| Do both want all your attention at once? | Put them at different moments |
 | Does one spoil the mood of the other? | Move them apart, or make the clash the point |
 | Would nobody notice if it were gone? | Connect it to something players care about, or leave it out |
 
-The third question comes from Sid Meier. He said his mistake in Covert Action was ["having two games competing with each other"](https://www.designer-notes.com/?p=119).
+The third one is Sid Meier's. Looking back at Covert Action, he said the mistake was ["having two games competing with each other"](https://www.designer-notes.com/?p=119).
 
-## Prizes can spoil things too
+## Rewards can backfire
 
-Klei, who made Don't Starve, once added quests to help new players. Players did only the quests and stopped exploring. The quests made it ["feel like a list of chores"](https://support.klei.com/hc/en-us/articles/360035456011-Intrinsic-vs-Extrinsic-rewards), so Klei took them out.
+Klei once added quests to Don't Starve to help new players along. People did the quests, stopped exploring, and quit when the list was empty. It made the game ["feel like a list of chores"](https://support.klei.com/hc/en-us/articles/360035456011-Intrinsic-vs-Extrinsic-rewards), so Klei took them out again.
 
 ## Connect before you add
 
-Want more depth? Let two parts you already have touch each other. Rain could make fish bite and put out your torch. That is one rule, and it changes both.
+Want more depth? Let two systems you already have touch each other. Rain could make the fish bite and put out your torch. That's one small rule, and it changes both.
 
 :::tip[Try it]
-Write the parts of your game on small papers. Draw a line between two when one changes the other. A paper with no lines is worth a second look.
+Open [How it connects](../../features/editors/#see-how-everything-connects) in your editors. Anything standing on its own is worth a second look.
 :::

@@ -1,0 +1,42 @@
+---
+title: Connect your game tools
+description: Bring your engine, your art tools and your accounts. HeyGM works with them.
+---
+import Pick from '../../../components/Pick.astro';
+
+Your studio doesn't start from zero. HeyGM connects to the tools game developers already use, so the right guy can open your Godot scene, clean up a model in Blender, or record a line of dialogue through your ElevenLabs account.
+
+<Pick
+	title="Which tool do you use?"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: "The guys work inside your project through Unity's own tools. You'll need Unity 6 or newer." },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: "They work with the project you have open in the editor. You'll need Unreal Engine 5.8 or newer." },
+		{ pick: 'Godot', name: 'Godot', text: "They build and change scenes, nodes and scripts. You'll need Godot 4.7 or newer." },
+		{ pick: 'Blender', name: 'Blender', text: "They build and edit 3D scenes and models. You'll need Blender 5.1 or newer." },
+		{ pick: 'PixelLab', name: 'PixelLab', text: 'Pixel art and sprites. Paste the key from your account.' },
+		{ pick: 'Tripo', name: 'Tripo', text: 'Turns words or pictures into 3D models. Sign in through your browser.' },
+		{ pick: 'Meshy', name: 'Meshy', text: '3D models and textures. Sign in through your browser.' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: 'Voices, sound effects and music. Paste the key from your account.' },
+		{ pick: 'Something else', name: 'Anything that speaks MCP', text: 'Paste its address or command. You can also add <a href="../../setup/plugins/">skills and plugins</a> made for other AI tools.' },
+	]}
+/>
+
+## Connect one
+
+1. Open **Settings > Games and tools**.
+2. Look under **Art and sound tools** for Blender and your art and sound accounts, or **Other connections** for engines.
+3. Press the tool you want. For tools on your own computer, HeyGM fills in the details and shows you what to have ready.
+
+## Where your code lives
+
+HeyGM works with GitHub, GitHub Enterprise, GitLab and Bitbucket, so your game's history, reviews and releases can stay where they are. You can also connect Slack, Discord, Google and more, and let the studio react when something happens there.
+
+## You control the spending
+
+These are your own accounts, so HeyGM is careful with them. A small job can go ahead under your limit, which starts at $1. Anything above it, or with a price HeyGM can't know, waits for your yes. Some actions start switched off, such as cloning a voice, until you decide otherwise.
+
+## Next steps
+
+- [Install your engine](../engine-setup/), if you don't have it yet
+- [Keep every asset and its license](../art-and-sound/) in one library
+- [Set your limits](../../setup/costs/)

@@ -1,0 +1,51 @@
+---
+title: Fix a game that isn't fun
+description: Say what you felt. HeyGM helps you find out why.
+---
+import Try from '../../../components/Try.astro';
+import Pick from '../../../components/Pick.astro';
+
+"It's boring" is one of the most useful things anyone can say about a game, and one of the hardest to act on. HeyGM takes what you felt, looks for the likely cause, and gives you concrete changes to choose from.
+
+Say you wrote: **"I waited a long time and nothing happened."**
+
+<Try
+	scene="walk"
+	title="Same moment, three fixes"
+	alt="A small hero walks along a long, empty path at night. Each fix changes the walk: it gets shorter, stars appear, or the moon sinks."
+	pick={{ key: 'fix', options: ['As it is', 'Shorten the walk', 'Add something to find', 'Make it a race'] }}
+/>
+
+## 1. Say what happened
+
+When you come back from playing, HeyGM asks **Was it fun?** Choose **No, it bored me** and describe the moment in your own words. If you can't put your finger on it, press **I cannot say why**, and the GM starts from the game itself.
+
+## 2. Choose a fix
+
+The GM names the most likely cause and shows you two or three ways to fix it, along with what each would look like. Pick one, describe your own, or turn them all down. Nothing in your game changes until you choose.
+
+## 3. Play the difference
+
+The right guy makes the change, HeyGM checks the new version, and you play it. Keep it, ask for another pass, or throw it out.
+
+## What did you feel?
+
+<Pick
+	title="Find a place to start"
+	answers={[
+		{ pick: 'Bored', name: 'Nothing to decide', text: 'Look for long stretches without a choice, a surprise or a risk. <a href="../../learn/kinds-of-fun/">Which kind of fun is missing?</a>' },
+		{ pick: 'Frustrated', name: 'I died, and I don\'t know why', text: 'Often the player couldn\'t see the danger. <a href="../../learn/art-direction/">Make it easier to read</a>' },
+		{ pick: 'Always the same', name: 'One choice is simply better', text: 'Then the others might as well not exist. <a href="../../learn/balance/">Give every choice a reason</a>' },
+		{ pick: 'Someone told me', name: 'Somebody else said it', text: 'Believe the feeling, question the fix. <a href="../../learn/feedback/">Listening to players</a>' },
+	]}
+/>
+
+:::tip[Describe the moment, not the solution]
+"I stopped caring at the second cave" gives HeyGM more to work with than "make the cave smaller".
+:::
+
+## Next steps
+
+- [Eight kinds of fun](../../learn/kinds-of-fun/), to name the feeling you're after
+- [Try it before it's built](../../features/try-first/), for choices you have to feel
+- [System editors](../../features/editors/), for tuning the numbers yourself
