@@ -329,11 +329,60 @@ Each line they write or paste is one note, on the Demo page and on New Game+; th
 - **Next round** puts the note away until the next round of Build and Demo begins.
 - **Leave it** puts it away for good, and **Bring it back** undoes either one.
 
-No model reads, sorts or counts the notes, so they cost nothing until the person presses a button; **Sort what players say** asks the GM for its view.
+No model reads, sorts or counts what the person wrote, so those notes cost nothing until the person presses a button; **Sort what players say** asks the GM for its view.
 A note keeps the id of its work and never how far it is: the row reads that from the task board, and says "In your game" only when a change was joined to the game.
 Work that only answered added nothing, so its row says that and opens the answer.
 The board lets go of closed work after a week, so the page also gets how the work ended from the task itself (`noteEnd`); work nobody can find is never called stopped.
 Pressing twice starts one helper, and a note whose work could not start stays open.
+
+### Player messages
+
+On New Game+ HeyGM can also gather what players say by itself (`PlayerMail`, `src/core/game/playerMail.ts`; the page's part is `PlayerMail.tsx`, its setup `PlayerMailSetup.tsx`).
+It is off for every game until the person sets it up there.
+
+The setup lists the places in two groups.
+Players talk in Discord, Slack, Gmail and Steam's reviews; crashes come from Sentry, BugSplat, Firebase Crashlytics or any other MCP server with a tool that only reads.
+Each place names the part this game is in: a channel or forum, Gmail search words, a store page, a project, a database or an app ID (`PLACE_FIELDS`, `src/shared/game/playerPlaces.ts`).
+A place that is not connected yet connects inside the setup, in the same forms Settings uses; Google's own setup is longer, so its button opens Settings.
+The person also picks how often: once a day, twice a day or once a week, and the time.
+
+Saving makes one automation for the game and gathers at once (`docs/automation.md`, "A rule that gathers player messages").
+A gathering does this:
+
+1. It reads each place from where it stopped, or the last seven days the first time (`docs/integrations.md`, "Reading words for a game").
+   A place that cannot be read never holds up the others.
+2. It takes personal details out of the words: emails, addresses, phone numbers, mentions, links, home folders and keys (`withoutPrivate`, `src/core/game/playerSort.ts`).
+3. One turn without tools on a middle model of the person's own sorts them.
+   The words reach it between `player-data` marks as data from outside, and it can only answer which messages belong together, of what kind, and with what title.
+4. The host does the rest from the messages themselves:
+   it counts different players,
+   takes the newest link,
+   checks a crash tool's number and link against the tool's own list,
+   and cleans every line it keeps.
+
+A gathered note has a kind (crash, bug, question, wish or praise), a title, one sentence about it, and how many players said it in each place.
+A later message about the same thing joins its note, by the sorter's word, the same title or the same crash call; a player who writes again is counted once.
+A crash tool lists its totals each time, so its newest number takes the old one's place.
+A note whose work is in the game is finished, so the same trouble after that is a new note.
+A message that says nothing about the game is dropped.
+
+The rows are the same notes as above, the person's own first, then crashes, bugs, questions, wishes and praise, and in each the most players first.
+A wish has **Build it** in place of **Fix it**, and praise has only **Leave it**.
+Either button hands the note to its helper between data marks, never as the person's own words (`gatheredNoteTask`).
+
+When something came in,
+the GM puts up one card for the game (`playerMailCard.ts`):
+how many messages it read,
+the one or two notes that matter most,
+and a button that starts work on each (the host operation `fix-player-note`).
+The next card takes the place of the last one, and a day with nothing new has none.
+Nothing in the game changes without a press.
+
+The page says how each place stands: read, needing a sign-in, paused, disconnected, or with the words it failed with.
+Gmail asks the person itself before an app reads other people's mail, so its question and its own choices show under the place, and the press goes back to Gmail.
+HeyGM writes nothing in any of these places and never answers a player.
+
+What each place was read to, and which players were counted, stay on the person's computer in `player-messages.json`, the players only as keyed hashes; no message's words are kept anywhere.
 
 ## Is the engine here?
 
@@ -354,6 +403,8 @@ The page links to the download page, and the GM can teach the setup.
 - `setup.md`, `concept.md`, `look.md`, `engine.md` and `release.md` say the same for helpers, in English, and are written once their step ends.
   `engine.md`, `look.md` and `release.md` are also written as soon as the engine, the style or what helps more people play is chosen, because the GM builds from them before the step ends.
 - `players.json` holds what players said and what the person decided about each note, up to 300; the file is made with the first note.
+  Version 1 held only what the person wrote; it opens as it is and is saved as version 2, which adds what a gathered note carries.
+  When the list is full, a gathered note makes room, never one the person wrote.
   It is a file of its own because an older HeyGM refuses a `journey.json` with parts it does not know.
 - `art/` holds copies of the pictures the person added.
 

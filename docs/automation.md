@@ -71,6 +71,19 @@ The captain's click saves it turned on, with `card` naming the card (`schedules.
 When it runs, its run raises that card through the put-offs (`raise` on the Scheduler) instead of waking the first mate, and is handled at once naming the card; the rule is then `completed` and leaves Automation on the next tick, whether it was a one-time or an event rule.
 Raising the card early on the captain's word, or the close of the card's own task, deletes the rule; a rule whose card was raised already runs and raises nothing.
 
+## A rule that gathers player messages
+
+A game's player messages (`docs/game-path.md`,
+"Player messages") run through one rule for each game,
+whose `card` is the game's own card,
+`card-players-<folder id>` (`playerCardId`,
+`src/core/game/playerMailCard.ts`).
+Saving the places on New Game+ makes it, turned on, since that press is the person's own direction; saving them again changes its times and turns a paused one on, and Stop gathering deletes it.
+It runs every day at one time, at two times twelve hours apart, or on Mondays, in this computer's time zone.
+When it runs, its run gathers instead of waking the first mate (`PlayerMail.ran`), so it costs no first mate turn; the sorting is one turn of a middle model, and none when nothing new came.
+Unlike a put-off card's rule it stays turned on after a run (`runsOnce` in the Scheduler).
+Automation lists it like any rule, with its history, Pause and Delete; the game's page says when it is paused or gone, and keeps the places.
+
 ## A rule that ends a hold
 
 A started task's hold (`docs/report-sort.md`, "Holding a started task until a time") can end sooner on an event: the first mate's `update_task` `hold` with `on_event` makes one event rule tied to the task (`HoldRules` in `src/core/orchestrator/holdRules.ts`).

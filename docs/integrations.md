@@ -512,6 +512,49 @@ A server the person added by hand is the same tool when its address or a package
 An entry's `startsOff` tools are switched off once, when the server is added: PixelLab's deletions, ElevenLabs' phone calls and voice copying, and the Godot tool that edits other AI apps' settings.
 The person switches them on in the row.
 
+## Player messages and crash reports
+
+Settings has one more row of buttons under that heading, for the places a game's player messages come from (`docs/game-path.md`, "Player messages").
+Discord, Slack and Gmail open the same setups as their own buttons above.
+The three crash tools are MCP servers in the shape of a game tool (`PLAYER_TOOLS`, `src/shared/gameTools.ts`), read from their makers' own pages on 2026-12-29:
+
+| Tool | What it runs | Sign-in | What a gathering reads |
+| --- | --- | --- | --- |
+| [Sentry](https://github.com/getsentry/toolkit) | `https://mcp.sentry.dev/mcp` | in the browser | `search_issues`: open issues of the last 7 days, most players first |
+| [BugSplat](https://docs.bugsplat.com/api-reference/mcp-server) | `https://api.bugsplat.com/mcp` | in the browser | `list-groups`: open crash groups, most players first |
+| [Firebase Crashlytics](https://firebase.google.com/docs/crashlytics/ai-assistance-mcp) | `firebase-tools` with `mcp --only crashlytics`, version pinned | the Firebase command line's own | `crashlytics_get_report`: the `topIssues` report |
+
+HeyGM only reads there, so each tool that writes in one starts switched off (`startsOff`), and the person switches one on in the row.
+BugSplat's own package, `bugsplat-mcp`, which reads one database with a client ID and secret, is known as the same tool when the person adds it by hand.
+**Another tool** opens the ordinary MCP form: any server with a read-only tool can be a place, through the read and input of its "Its answer changes" event ("A watch").
+
+### Reading words for a game
+
+`IntegrationsService.gather` is the one read that answers what people wrote, whole, and it answers the host, never an agent.
+Off, Paused, Use on and the administrator's limits hold as for any look, and the connection must still be the one the person picked; no rule asks, because the person's setup named the place.
+A binding's `look` answers the words when it is asked to (`IntegrationTell`):
+Discord's messages or a forum's new posts,
+a Slack conversation's messages,
+and Gmail's new conversations,
+each read as `read_message` reads it,
+so that action's switch holds too.
+Any other server's read is answered whole, as a watch's first answer.
+When Gmail asks the person before it lets a mail be read, the look stops there with Gmail's question, and the person's choice goes back with the next one.
+
+### Steam reviews
+
+Steam's reviews are open to anyone,
+so the app reads them itself,
+with no key (`steamReviewsSince`,
+`src/core/game/steamReviews.ts`):
+`GetAppReviews` of [`IUserReviewsService`](https://partner.steamgames.com/doc/webapi/IUserReviewsService),
+every language,
+newest first,
+up to ten pages of 100.
+The person pastes the store page or the app's number.
+A review's own address names the player, so a note links to the game's list of reviews instead.
+Steam answers a busy address with 429, and the next gathering reads on from the same place.
+
 ## Paid actions
 
 A call that may charge the person's account is a paid action (`paid` on the action).
