@@ -333,7 +333,7 @@ test("a slow start shows the current step until the window connects", async () =
       }),
     );
     await expect.poll(() => existsSync(`${first}.reached`), { timeout: 30_000 }).toBe(true);
-    const opened = await launchApp({ userDataDir });
+    const opened = await launchApp({ userDataDir, lists: "new-profile" });
     try {
       const over = noticeOver(opened.page);
       await expect(over).toContainText(m.commandNoticeStepLaunch(), { timeout: 30_000 });
@@ -378,6 +378,7 @@ test("a window opened beside a command that does not answer draws under a notice
     ran.child.kill("SIGSTOP");
     const opened = await launchApp({
       userDataDir,
+      lists: "new-profile",
       env: { HEYGM_RUN_ANSWER_WAIT_MS: "1000" },
     });
     try {
@@ -450,7 +451,7 @@ test("a window opened between two starts of a command waits for the next one, un
     await second.started();
     second.child.kill("SIGKILL");
     await second.exited;
-    const opened = await launchApp({ userDataDir, env });
+    const opened = await launchApp({ userDataDir, env, lists: "new-profile" });
     try {
       const { page } = opened;
       await expectNotice(page, { state: "waiting", ending: "crashed" });

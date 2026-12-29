@@ -147,7 +147,7 @@ It hangs 12 points under the pager, or under the card where no pager shows, cent
 With no card it stands alone, centred in the panel, and the hide button sits above its corner; a card made large hides it.
 It is the window's own main message, typed only - no dictation - with its chips, Up to recall the last message and its replacing mark, and its hint is the window's (`inputPlaceholder`, `src/renderer/src/app/HomePrompt.tsx`), such as "message your first mate", or "press i to write a message" under Vim's keys while the box does not hold focus.
 
-One message lives in two places, in memory only, as the window's composer does.
+One message lives in two places: the window keeps its own across a close (`docs/composer.md`, "Kept across a close"), and what passes between them is in memory only.
 As the panel opens, `inf:overlay:start` asks the main window for its unsent message (`inf:composer:lend-ask`, answered on `inf:composer:lent`) and waits at most `LEND_LIMIT_MS` for it, so the box opens with the window's words.
 As the panel goes, the page hands the message back once, to the window that lent it (`inf:overlay:hand-back`, then `inf:composer:hand-back`); the window takes it only while its own box still holds what it lent, so words typed in the window meanwhile are never replaced.
 When the window's box changed meanwhile, such as words typed there as the panel goes, and the overlay's words differ from what it lent, the window gives the overlay's words back to the main process to be kept (`inf:composer:keep`), without the recall it already took, so neither message is lost.

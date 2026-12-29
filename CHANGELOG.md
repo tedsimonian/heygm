@@ -2,6 +2,40 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.9 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.8 (2026-12-29)
+
+### New
+
+- **See your game while it is being built**: While HeyGM builds the first version of a game that runs in a browser, the studio shows pictures of the real game: the first one as soon as it runs, then a new one when it gets better. Press Play it now to try it before the work is done. HeyGM takes the pictures itself, so they use none of your AI plan.
+- **Short cards, and a quest list for every job**: A card now shows a picture and a few words, and every other detail waits in Advanced information, a panel beside the card with its own tabs. A change that could break something wears a clear warning and asks you once more before it goes into your game. A job's page is a list of steps beside its newest picture: press a step to see what happened in it.
+- **Your steps in each store, one tick at a time**: In the Release step, pick where people will get your game. itch.io, Steam, the Epic Games Store, Google Play and your own website each have a short list: what to do, what it costs, how long you wait and what the store keeps. A button opens the store's own page. You press publish yourself.
+- **Turn what players say into fixes**: Write down what people said about your demo, one thing on each line. Each one gets its own row: press Fix it to start a helper on just that, Next round to be asked again later, or Leave it. A row says it is in your game only when it really is. When a helper finds nothing to change, the row says so. The list also waits for you while you build the next round, and in New Game+, after release.
+
+### Better
+
+- **See what a new game may cost before it starts**: Start from an idea now asks first. It shows your idea, about how much AI a small first version uses, and the amount where HeyGM stops and asks you. Nothing runs until you press yes. You can change that amount from the same place.
+- **Know more before you pick an engine**: When you choose an engine for your game, HeyGM now says if its editor does not run on your computer. If you are new to code and want realistic 3D, it suggests one small level first. You can still pick any engine.
+- **See every AI model you connected, sorted by company**: The lists for your GM and for story text now show the models of every account you connected, each under its company's name, older models too. If a model is missing, a button under the list opens the page where you connect its account.
+- **A tidier top bar**: Studio, Roadmap, Story and Editors now stand in the middle of the window. Find is a magnifying glass and Settings is a gear, which makes more room. Rest the pointer on one to see its name and its key. A new version's button now stands on the left, beside your game.
+- **Keys look like keys, and you can change them all**: Every key HeyGM names is now drawn as a key, like in a game, so you can spot it at once. Settings, Keyboard and voice, Keyboard shortcuts lists every shortcut in groups. Press Change key to pick your own, and the drawn keys follow. Right Shift can be your talk key too. With Ctrl or ⌘ shortcuts, you can type at any time on Home, and the words go into the message box. If you never chose a key style, you now start with Ctrl or ⌘ shortcuts; the single-letter ones are still there as Vim.
+- **Resume your game, and see which step it is on**: The button under your studio board now says Resume and your game's name, with the step you are on as a small badge. Play is green and stands beside it. New Game stands apart on the right, so you do not press it by mistake.
+- **Settings you can find your way in**: Settings now has eight pages instead of fourteen. Each one shows the few options most people change; More options opens the rest, and nothing is gone. The search box finds an option by its new name or its old one.
+- **Say what must stay true, and use art you already have**: Three new questions wait under “Answer more questions”: what must always stay true in your game, the weakest computer or phone it must run on, and how many things move at once. You can also show the GM a folder of art you already have: HeyGM reads it, so a look costs little. After your first demo you can ask the GM if the game is worth making.
+- **A quiet studio, with chat and panels one press away**: Your studio shows the board and a few buttons. Press Talk to your GM to open the chat, or Panels for Activity, Tasks and more; they open on the right, one at a time or two together. Your GM says in a few words what it is doing. To keep the message box and the panels open all the time, switch on Keep everything open on the studio in Settings, Appearance.
+
+### Fixed
+
+- **Big text boxes use their whole width**: In the big text boxes of the game steps, your words now start at the left edge. The paperclip and the microphone stand in a row under them.
+- **The page that asks for your AI is easy to read again**: When no AI was connected and helpers were already on your board, the words "Let's connect your AI" lay over the names on the board. Now the board makes room for them, and it comes back as soon as an AI is connected. Open side panels no longer cover that page. In a small window, your game's button keeps its number and arrow, the panels you open show over a large question, and Panels stays marked while the panels are open.
+- **Clearer words for an engine HeyGM does not list**: When you use an engine that is not on the list, HeyGM says that it has no guide for it yet and will check more as it goes. Before, it promised to read the manual and make a tiny test first, which nothing made sure of.
+- **Saving an editor never overwrites a helper by accident**: If a helper changed the same number while your save was still finishing, your next save could replace it without asking. Now HeyGM shows both numbers and you pick. A change also stays with the right power or item when a helper adds a new one above it.
+- **A job you discard leaves nothing in your game's notebook**: What a helper writes down about your game now waits until you add its work to the game. Discard the job, and your game's notebook stays as it was.
+- **The Roadmap stays on the step you press**: When you opened the Roadmap and quickly pressed a step, the page could jump back to the step your game was in. Now it stays where you went. The same goes for a question or the list of decisions.
+
 ## 0.2.0-beta.7 (2026-12-29)
 
 ### New

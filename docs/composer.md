@@ -403,7 +403,12 @@ The task prompt, a card's reply row (both layouts) and a task's Crewmate tab box
   Every file is bound to its input by key (`main`, the card's id, or a Crewmate tab box's page queue) when it is given, not to whichever input is on screen when it finishes; a result for an input that no longer takes files (its card closed, its reply sending) is dropped.
   Other drafts are never touched.
 - **Where bytes live.**
-  Preparation is local and in renderer memory: nothing is copied before the captain sends, so there is no staging to clean, and drafts (words, paths, chips, recall) stay session-only.
+  Preparation is local and in renderer memory:
+  nothing reaches the first mate's record before the captain sends,
+  so there is no staging to clean;
+  what waits in the box is kept beside it on this computer ("Kept across a close",
+  below),
+  and only recall stays session-only.
   On acceptance the core gives the message its own copies of its pictures (`src/core/attachments.ts`: `<userData>/attachments/<message id>/`, 0700 folders, 0600 files, digest and type recorded, written through a temporary file) and its inbox row names them, so a parked, queued or retried message still has its bytes after a restart (`docs/inbox.md`).
   Its ask row names them too, so they stay with every task the message attaches to and reach the crewmate that takes it (`docs/task-capture.md`, "Pictures stay with the task").
   Originals are never edited, moved or deleted.
@@ -545,6 +550,38 @@ Esc drops the mark and keeps the draft, so Enter sends it as a new message; a se
 The mark stays while the draft is edited, even once the minute ends, and goes with a send or an emptied field; Up marks nothing past the minute, for a send the core refused, or on a view whose changes are off.
 A send the core did not take puts everything back in an empty composer; if the captain has started a new draft, that draft is never overwritten, and the unsent turn waits in `lastSent` for Up.
 
+## Kept across a close
+
+What is typed and not sent outlives the window.
+Closing it (Ctrl+W, ⌘W, its own button), quitting (Ctrl+Q, ⌘Q, the icon's menu), and an update's restart all leave the words where they were typed, and the next window shows them there.
+Nothing asks before the window closes, because there is nothing to lose.
+
+| Piece | Where |
+| --- | --- |
+| Words by the box they were typed in: `typedIn`, `keepTyped`, and `useTyped` for a box that nothing else saves | `src/renderer/src/app/typedWords.ts`, in the window's own storage on this computer (`heygm.typed.<box>`) |
+| Long pastes, files and pictures by the same boxes, at any size a message may carry | `src/renderer/src/app/keptChips.ts`, in the window's own database (`heygm.keptChips`) |
+| The main message, one for each first mate | `src/renderer/src/app/firstMateWords.ts` |
+| A card's reply and a line to a helper | `src/renderer/src/app/keptReplies.ts` |
+
+- **When it is saved.**
+  Words are saved at every change, before the next key, so a close needs no last save and waits for nothing.
+- **When it goes.**
+  Sending, saving, cancelling or emptying a box lets its words go, a reply also goes with its card, and a message goes with a first mate this computer leaves.
+- **Letters typed while the window starts** go on after the kept words, on a line of their own.
+- **A card's words** are also kept at the first mate's computer for every window ("Unsent picks follow you", `docs/card-authoring.md`).
+  The copy here holds the last ones, which that computer may not have heard yet; words another window wrote are never copied here, so an older copy cannot replace them.
+- **The game path, the story, the editors and a job's page** keep the words of each long box under the game, page, decision or job they are about.
+- **Not kept:**
+  a note still being written on a card or a picture,
+  notes queued for a helper on its running page,
+  files waiting beside a new game's idea,
+  one-line names and addresses,
+  a settings page's text before its Save,
+  and words left in the card overlay while no window is open,
+  which wait in memory for the next window (`docs/card-overlay.md`).
+
+A new box that takes more than a line uses `useTyped`, and lets its words go once they are sent or saved.
+
 ## At launch
 
 The window opens with the main message enabled and focused in its first frame, unless a card is in front (`docs/keyboard.md`, "Where focus lands"), so a person can type at once, in every preset.
@@ -579,6 +616,14 @@ Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps
 
 ## Tests
 
+- Kept across a close:
+  `firstMateWords.test.ts`,
+  `keptReplies.test.ts` and `settings/automationUnsaved.test.ts` (what is kept,
+  and when it goes),
+  `tests/browser/kept-chips.test.ts` (chips at a message's own size),
+  and `tests/e2e/keep-words.spec.ts` (each way of closing,
+  and each kind of box,
+  in the real window).
 - Files: `src/shared/attachments.test.ts` (classes, paths), `src/core/attachments.test.ts` (copies, picker import, symlinks), `attachments/intake.test.ts` (drops, batches, cancel, late results), and `tests/e2e/file-drop.spec.ts` (real disk-backed Files through the preload bridge, the picker handler, a card reply).
 - The last turn: `src/core/orchestrator/replyLine.test.ts` (the closing words first, a words-only turn's words included, the typed fallbacks, no line when the turn closed with no words and nothing took effect), `firstmateAgent.reply.test.ts` ("FirstmateAgent reply line": the closing words of the turn's last request, never ones written before the newest message was read, an own card's thread answer on the line too, a words-only turn's words with the answer check still retrying, sent before busy falls, kept beside the message, a failure's words, an operational wake leaves it alone), `settingsMigrations.test.ts` (migration 68), `store.test.ts` ("the last turn above the input", an undo line beside the message it names), `LastTurn.test.tsx` (what each bubble says, the revert icon with no words, a taken-back message's marks), `firstmateAgent.takeBack.test.ts` (the undo turn's line on the message taken back), `conversationRead.test.ts` (a taken-back message and a replacement's earlier words), `composer.test.ts` ("replacing the last message": Up inside the minute marks the draft, Enter sends the replacement, Esc keeps the words, no mark past the minute or for a refused send), `tests/e2e/take-back.spec.ts` (the revert icon, Up then Enter, the command and the conversation's marks, with a scripted first mate), `tests/browser/last-turn-whole-words.test.tsx` (at every width from the default window down to a third of it, both lines end on a whole word with the bubble hugging its words), `tests/browser/last-turn-leave.test.tsx` (the round a new message pushes out is gone once its leave has run, a card coming up during the leave included), and `tests/e2e/last-turn.spec.ts` (renderer lane: your message at once, the working bubble, the reply in its place, the input never moving, the keyboard reaching the reply, the closing words as the reply, a card's title, `Started:` and `Filed` when a turn closes with no words, the pair back after a relaunch, a whole turn under reduced motion with the character standing still, a mid-turn message receiving its own reply, and both bubbles reachable below a tallest card at the minimum window).
 - Unit: `composerKeys.test.ts` (the whole Enter table, composing with every modifier; the shell keys, their ranges and joined kills; fence edge cases; the undo keys), `composerHistory.test.ts` (runs, lines, steps, redo, the smallest change), `src/shared/composer.test.ts` (trim, chip boundaries, line endings, the limit band at both limits, words, the hint form that fits), `dictation.test.ts` (each hint's forms), `voiceInput.test.ts` (transcript at the caret; chips inside the shell), `composer.test.ts` ("the multi-line composer") and `stackActions.test.ts` (a reply's lines and its limit), `CardThread.test.tsx` (a message keeps its line breaks), `promptGeometry.test.ts`.

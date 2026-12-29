@@ -58,6 +58,7 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
     await resizeWindow(app.app, page, { width: 1280, height: 1000 });
     await pressWindowKey(app.app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
+    await openSettingsPlace(page, "helpers");
     const addressRow = settingRow(page, "policy-address");
 
     await test.step("the signed policy turns task browsers off, from the address", async () => {

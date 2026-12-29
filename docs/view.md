@@ -209,7 +209,13 @@ Every first mate not shown does the same through its link in the background: its
 While more than one is kept, each notification names its first mate as the subtitle, by the name its computer gives itself.
 
 **Words in the message box.**
-Words typed in the message box stay with the first mate they were typed for, for the run: the window's session storage keeps each one's unsent words by its id across the start over a switch makes, and puts them back when that first mate is shown again (`src/renderer/src/app/firstMateWords.ts`).
+Words typed in the message box stay with the first mate they were typed for:
+the window's own storage on this computer keeps each one's unsent message by its id,
+across the start over a switch makes and across a close,
+and puts it back when that first mate is shown again (`src/renderer/src/app/firstMateWords.ts`;
+`docs/composer.md`,
+"Kept across a close").
+Leaving a first mate lets its unsent message go.
 
 **Leave and removal.**
 Each acts on one first mate, and every other kept one's grant stays as it was.

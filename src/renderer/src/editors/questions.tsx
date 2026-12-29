@@ -4,6 +4,7 @@ import type { Editor, EditorData } from "@shared/editors/editor";
 import * as m from "@shared/i18n/messages.generated";
 import { useId, useState } from "react";
 import { useShellStore } from "../app/store";
+import { keepTyped, useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import { QuestionSheet } from "../design/core/QuestionSheet";
 import { fits, TextBox, useTalking } from "../game/TextBox";
@@ -23,12 +24,15 @@ export async function tellGm(words: string): Promise<boolean> {
 
 /** What the GM should make or change, typed or spoken, without leaving the editor. */
 export function AskGm({
+  about,
   title,
   hint,
   worded,
   onSent,
   onBack,
 }: {
+  /** What the words are about, whose box keeps them until they are sent. */
+  about: string;
   title: string;
   hint: string;
   /** The person's words as the GM gets them, with what they are about. */
@@ -36,7 +40,8 @@ export function AskGm({
   onSent: () => void;
   onBack: () => void;
 }) {
-  const [words, setWords] = useState("");
+  const box = `editor-ask:${about}`;
+  const [words, setWords] = useTyped(box);
   const [state, setState] = useState<"writing" | "sending" | "failed">("writing");
   const talking = useTalking();
   const field = useId();
@@ -44,8 +49,9 @@ export function AskGm({
   const send = async () => {
     if (!ready) return;
     setState("sending");
-    if (await tellGm(worded(words.trim()))) onSent();
-    else setState("failed");
+    if (!(await tellGm(worded(words.trim())))) return setState("failed");
+    keepTyped(box, "");
+    onSent();
   };
   return (
     <QuestionSheet title={title} onBack={onBack}>

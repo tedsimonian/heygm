@@ -282,6 +282,7 @@ export function EditorsScreen() {
       )}
       {asking && (
         <AskGm
+          about="all"
           title={m.editorsAskTitle()}
           hint={m.editorsAskHint()}
           worded={(words) => m.editorsAskWords({ words })}
@@ -608,6 +609,7 @@ function OpenEditor({
       )}
       {asking && (
         <AskGm
+          about={keyOf(listing)}
           title={m.editorAskTitle({ editor: editor.title })}
           hint={m.editorAskHint()}
           worded={(words) => m.editorAskWords({ editor: listing.title, game: listing.game, words })}
