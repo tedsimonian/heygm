@@ -76,7 +76,8 @@ function decisionCard(): Card {
       "<fieldset><legend>When should it launch?</legend>" +
       '<label><input type="radio" name="window" value="morning" required> Tomorrow morning</label>' +
       '<label><input type="radio" name="window" value="evening"> Tomorrow evening</label></fieldset>' +
-      "<p>The rest of the plan follows, one step a line.</p>".repeat(16),
+      // Tall, and of few words: a card of many words folds or goes into tabs, and has no long body to scroll.
+      '<p style="height: 600px">The plan follows.</p>',
     status: "ready",
     createdAt: Date.now(),
     actions: [
