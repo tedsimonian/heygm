@@ -12,6 +12,12 @@
   -webkit-app-region: drag;
 }
 
+/* With no name a person gave in it, the start holds only the app's own short words: they stay
+   whole in every language, and the middle moves over where they need more than their half. */
+[data-topbar]:not(:has([data-pf-focused], [data-remote-control], [data-work-setup-line])) {
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+}
+
 [data-topbar-start],
 [data-topbar-nav],
 [data-topbar-actions] {
@@ -65,11 +71,13 @@
 }
 
 .fm-bar-word:hover {
-  background: var(--bg-3);
+  background: var(--bg-2);
   color: var(--fg-1);
 }
 
-.fm-bar-word[aria-current] {
+/* Where the person is, and Panels while they show: one step above a word the mouse only rests on. */
+.fm-bar-word[aria-current],
+.fm-bar-word[aria-expanded="true"] {
   background: var(--bg-3);
   color: var(--fg-1);
 }
@@ -88,8 +96,21 @@
   min-width: 0;
   max-width: 100%;
 }
-[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+/* The words after it give up their room first, and its name only when the button has all of it;
+   what waits and the arrow stay whole. */
+[data-topbar] [data-project-focus="closed"] .fm-pf-tail {
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-topbar] [data-project-focus="closed"] > .fm-pf-pill,
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill > :not(.fm-pf-name),
+[data-topbar] [data-project-focus="closed"] > [data-project-focus-clear] {
+  flex: none;
+}
+/* Beside the button that shows every game again: its 22 pixels and the gap. */
+[data-topbar] [data-project-focus="closed"]:has(> [data-project-focus-clear]) > .fm-pf-pill {
+  max-width: calc(100% - 28px);
 }
 
 /* The open row of games lies over the bar's words and what stands beside it. */

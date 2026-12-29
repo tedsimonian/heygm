@@ -22,7 +22,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-width: thin;
   scrollbar-gutter: stable both-edges;
   display: flex;
   padding: var(--space-4) var(--space-5) var(--space-6);

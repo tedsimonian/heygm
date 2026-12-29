@@ -5,9 +5,10 @@
 .fm-gate {
   /* A window overlay like the card layer: the character and the input are
      window-centred, so the caption must be too - never the stage's centre,
-     which an unpaired rail shifts. The width still follows the stage. */
+     which an unpaired rail shifts. Beside an open side place all of them stand
+     in the middle of what is left. The width still follows the stage. */
   position: fixed;
-  left: 50%; /* physical: centred on the window, which mirrors to itself */
+  left: calc(50% + var(--stage-shift, 0px)); /* physical: the side place is on the right */
   /* A refused notice can lift the input's foot. Keep setup above it, with at
      least one scrollable band even in the smallest window. */
   top: min(
@@ -33,7 +34,6 @@
   /* The band is bounded: content that does not fit scrolls inside it and
      never reaches what stands below. */
   overflow-y: auto;
-  scrollbar-width: thin;
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
@@ -144,6 +144,11 @@
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
+/* An open side place keeps its tabs and its close button to itself. */
+html:has([data-side-place]) .fm-gate-corner:dir(ltr) {
+  inset-inline-end: calc(var(--occupied-rail-right) + 16px);
+}
+
 .fm-gate-corner[data-open="false"] {
   opacity: 0;
   pointer-events: none;
@@ -183,7 +188,7 @@
   display: none;
 }
 
-/* Nobody is at the table yet, so the console stands high and the page under
+/* The board is away while the gate asks, so the console stands high and the page under
    it has the room its longest list needs. */
 html:has(.fm-gate[data-first-run-gate="open"]):has(.fm-cartridge-gm[data-alone="true"]) {
   --gate-console: clamp(140px, 27vh, 250px);

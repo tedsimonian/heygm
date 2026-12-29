@@ -74,6 +74,8 @@ An add whose first step has not come within a minute (`FIRST_STEP_MS`, `src/rend
 `tests/browser/first-launch-connecting.test.tsx` drives both Cancels against a home that never answers, and `signInFlight.test.ts` the limit.
 While the gate is up the input is hidden, since nobody can type yet, and the band takes its room, so every line of a step shows (INF-17677).
 The input comes back when the gate closes, with any words already in it.
+The board is away too while the gate is up, also with crewmates on it, so the words never lie over its names; the GM's console stands alone above them, and the board comes back when the gate closes.
+An open side place keeps its own room: the console, the words and Use another computer stand in what is left.
 A card takes the stage from the gate, so the input then shows, disabled, and its own line ("connect a subscription first") says why nobody can type.
 The last turn of a gate that reopens over a conversation comes down to the hidden input's foot (`--last-turn-foot`), and the band ends above it.
 While a sign-in step is up (`data-sign-in-step`), it sits at the band's foot, and a window under 720 pixels tall hides the heading, so a code step fits the smallest window without scrolling (INF-842).

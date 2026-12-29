@@ -323,7 +323,17 @@
           "en-XA home/usage-cost-filters",
           "en-XA home/fact-labels",
           "pl home/fact-labels",
-          "ar-XB home/fact-labels"
+          "ar-XB home/fact-labels",
+          "ar-XB home/project-focus-still-click",
+          "en-XA home/project-focus-still-click",
+          "pl home/project-focus-tail-language",
+          "pl home/project-focus-still-click",
+          "ar-XB home/project-focus-tail-language",
+          "en-XA home/project-focus-tail-language",
+          "ar-XB home/crew-remote-away",
+          "ar-XB home/top-bar-pill-whole",
+          "en-XA home/top-bar-pill-whole",
+          "pl home/top-bar-pill-whole"
         ],
         "issues": [
           "span vertical overflow"
@@ -880,30 +890,6 @@
           "data-card-file-line text: 2.7 MB",
           "data-card-file-line text: 53 KB",
           "data-card-files-count-line text: 10.2 MB"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/project-focus-still-click",
-          "en-XA home/project-focus-still-click",
-          "pl home/project-focus-tail-language",
-          "pl home/project-focus-still-click",
-          "ar-XB home/project-focus-tail-language",
-          "en-XA home/project-focus-tail-language"
-        ],
-        "issues": [
-          "data-pf-count vertical overflow",
-          "data-pf-count vertical overflow",
-          "span vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/crew-remote-away"
-        ],
-        "issues": [
-          "data-character-frame horizontal overflow",
-          "span vertical overflow"
         ]
       },
       {
