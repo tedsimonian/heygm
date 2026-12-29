@@ -12,12 +12,13 @@ const design = join(root, ".claude/skills/heygm-design");
 app.whenReady().then(async () => {
 const window = new BrowserWindow({ show: false, width: 1200, height: 720, useContentSize: true, webPreferences: { offscreen: true, sandbox: true } });
 try {
-  const font = readFileSync(join(design, "assets/fonts/spacegrotesk-latin.woff2")).toString("base64");
+  const face = (family, file, weights) => `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${readFileSync(join(design, "assets/fonts", file)).toString("base64")}) format('woff2');font-weight:${weights}}`;
+  const faces = face("Pixelify Sans", "pixelifysans-latin.woff2", "400 700") + face("Onest", "onest-latin.woff2", "300 800");
   const svg = readFileSync(join(root, "packaging/build/dmg-background.svg"), "utf8");
   for (const [scale, name] of [[1, "dmg-background.png"], [2, "dmg-background@2x.png"]]) {
     const [width, height] = [600 * scale, 360 * scale];
-    const html = `<html><style>@font-face{font-family:'Space Grotesk';src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:300 700}body{margin:0;overflow:hidden}svg{display:block;width:${width}px;height:${height}px}</style><body>${svg}</body></html>`;
-    await window.loadURL(`data:text/html;base64,${Buffer.from(html).toString("base64")}`);
+    const html = `<html><style>${faces}body{margin:0;overflow:hidden}svg{display:block;width:${width}px;height:${height}px}</style><body>${svg}</body></html>`;
+    await window.loadURL(`data:text/html;charset=utf-8;base64,${Buffer.from(html).toString("base64")}`);
     await window.webContents.executeJavaScript("document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))");
     const image = await window.webContents.capturePage({ x: 0, y: 0, width, height });
     writeFileSync(join(root, "packaging/build", name), image.resize({ width, height }).toPNG());

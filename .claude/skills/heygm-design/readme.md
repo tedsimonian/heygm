@@ -329,14 +329,14 @@ What differs is decided by the system, never by the person's choice of desktop: 
 
 ## Disk-image installation
 
-The Mac installer window is First light: a sunrise over a planet's edge, the feeling of a ship getting ready for takeoff.
+The Mac installer window is a cartridge going into the console: the app lies on a yellow cartridge's label, and Applications is on the screen of the GM's red console.
 The window is 600 by 360 points; Finder centres the app at (140, 190) and the Applications shortcut at (460, 190), 96 pt icons with 13 pt names.
-The headline "Ready for takeoff" sits in the starry sky in Space Grotesk 500, with the app icon's hexagon drawn as a faint constellation at the upper left.
-Finder draws icon names in black over a background picture and never swaps the picture in dark mode, so the icons, their names, the drag line and the foot line all sit on the bright ground below the horizon.
-One accent-blue arc runs from the app to Applications over "Drag to Applications"; the foot line says to open the installed copy and eject the image.
+The headline "Let’s make a game" is in Pixelify Sans 600, and the other words are in Onest.
+Finder draws icon names in black over a background picture and never swaps the picture in dark mode, so the label and the screen are both light and hold the icon with its name.
+One arrow of pixel blocks runs from the cartridge to the console over "Drag HeyGM to Applications"; the foot line says to open the installed copy and eject the image.
 The window has no wizard, license dialog or motion, and its title is just "HeyGM".
-The artwork source is `packaging/build/dmg-background.svg`, with literal colors because the sky and sunrise are not theme colors.
-`scripts/render-dmg-background.mjs` renders it with the skill's Space Grotesk to `dmg-background.png` and `dmg-background@2x.png`, which the disk image joins into one Retina picture.
+The artwork source is `packaging/build/dmg-background.svg`, with the look's light colors written out because the picture is the same in every theme.
+`scripts/render-dmg-background.mjs` renders it with the skill's own fonts to `dmg-background.png` and `dmg-background@2x.png`, which the disk image joins into one Retina picture.
 
 ## ICONOGRAPHY
 - **Icon set:** [Lucide](https://lucide.dev) via CDN (`lucide` UMD), stroke 1.5, sized 14–18px, colored `currentColor`.

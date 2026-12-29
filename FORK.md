@@ -16,7 +16,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Releases.** Our own (`docs/releases.md`): a change file in each pull request, beta versions, and installers and updates from this project's GitHub. It is off until the maintainer turns it on. The original published to its own servers.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Words and links.** The agents that work for the GM are called helpers wherever a person reads about them. Settings, Community shows our GitHub page; its Discord and X rows are kept in the code and appear once `src/shared/releaseTracking.ts` has an address for them.
-- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes.
+- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes. The logo, the app icon and the picture behind the Mac installer are our own drawings.
 - **Game craft.** Added a runbook with our own game skills and a guide for the GM. Parts of the guide are adapted from gamedev-craft.
 - **Game notebook.** Added a notebook for each game, kept in the game's own folder. Helpers read the newest version, and a change is told only to those at work on that part (`docs/game-notebook.md`).
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
@@ -34,7 +34,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 ## Not changed yet
 
-- The pictures in `docs-site/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
+- The pictures in `docs-site/` and the phone apps' icons are still the original ones. They must be replaced before any public download.
 - The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "helper" and "you", in every language.
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 

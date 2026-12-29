@@ -101,13 +101,13 @@ The release still goes out, the job shows a warning, and the next release starts
 ## Before the installers
 
 Do these in order.
-No installer is public before step 5.
+No installer is public before step 4.
 
 1. Build two betas for Windows and Linux without publishing them, install the first and press Update to get the second.
    `scripts/windows-update-source.ts` and the `update` job in `.github/upstream-workflows/windows.yml` do this for Windows.
-2. On a Mac, open the installer, start HeyGM, then install a newer build over it and check that games and settings stay.
-3. Replace the original project's picture behind the Mac installer (`FORK.md`, "Not changed yet").
-4. Show the owner the version number and the notes (`node scripts/release-version.ts next`), and wait for a yes.
-5. Set the repository variable `MAKE_INSTALLERS` to `on`.
+2. On a Mac, open the installer and check that both icons and their names sit inside the picture's label and screen.
+   Start HeyGM, then install a newer build over it and check that games and settings stay.
+3. Show the owner the version number and the notes (`node scripts/release-version.ts next`), and wait for a yes.
+4. Set the repository variable `MAKE_INSTALLERS` to `on`.
    The next merge into `main` makes the first release with files.
-6. Download each file from the product page and open it.
+5. Download each file from the product page and open it.
