@@ -27,7 +27,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/studio-light.webp">
-    <img src="website/src/look/app/studio-dark.webp" alt="The studio in HeyGM: a red game console in the middle of a circuit board, with eight helpers at work as cartridges around it" width="820">
+    <img src="website/src/look/app/studio-dark.webp" alt="The studio in HeyGM: a red game console in the middle of a circuit board, with helpers at work as cartridges around it" width="820">
   </picture>
 </p>
 
