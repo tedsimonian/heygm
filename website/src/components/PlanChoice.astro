@@ -1,0 +1,85 @@
+---
+// The question HeyGM asks when a plan is approved, drawn for this page. Press one to see what it does.
+import Moves from './Moves.astro';
+
+const ways = [
+	{ name: 'Play each part with me', tag: "The GM's pick", text: 'HeyGM stops after every part so you can play it and change your mind.' },
+	{ name: 'Keep building', text: 'Parts follow each other. You get pictures as they land, and it stops when something needs you. About $14 for all 6.' },
+];
+---
+
+<Moves />
+<fieldset class="play plan-choice not-content">
+	<legend>How do you want to build these 6 parts?</legend>
+	{ways.map((way, i) => (
+		<label>
+			<input type="radio" name="plan-choice" checked={i === 0} />
+			<span class="way">
+				<strong>{way.name}</strong>
+				{way.tag && <em>{way.tag}</em>}
+				<span>{way.text}</span>
+			</span>
+		</label>
+	))}
+</fieldset>
+
+<style>
+	.plan-choice {
+		min-width: 0;
+		padding: 0 1.25rem 1.25rem;
+		border: 0;
+	}
+	legend {
+		float: left;
+		width: 100%;
+		padding: 1rem 0 0.9rem;
+		color: var(--ink);
+		font: var(--display-weight) calc(1.25rem * var(--type-scale)) / 1.3 var(--display);
+	}
+	label {
+		position: relative;
+		display: block;
+		clear: both;
+		cursor: pointer;
+	}
+	label + label {
+		margin-top: 0.6rem;
+	}
+	input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+	.way {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.2rem 1rem;
+		padding: 0.85rem 1rem 0.95rem;
+		border: 2px solid transparent;
+		border-radius: var(--corner-small);
+		background: var(--box);
+		color: var(--muted);
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+	}
+	.way > span {
+		grid-column: 1 / -1;
+	}
+	strong {
+		color: var(--ink);
+		font-size: var(--sl-text-base);
+	}
+	em {
+		align-self: center;
+		font-style: normal;
+		font-weight: 600;
+	}
+	input:checked + .way {
+		border-color: var(--accent);
+	}
+	input:focus-visible + .way {
+		outline: 3px solid var(--link);
+		outline-offset: 3px;
+	}
+</style>
