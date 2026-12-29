@@ -77,7 +77,7 @@ Describe your idea in one line. HeyGM asks a few short questions and draws the a
 
 ### It finds the bugs before you do
 
-HeyGM grabs the controls and plays every new version, and broken builds go straight back to the guy who made them. Then the judge, a second AI, compares it with your vision and points to any line it breaks. If something couldn't be tested properly, you'll be told. Whether it's fun is your call.
+HeyGM grabs the controls and plays every new version, and broken builds go straight back to the guy who made them. Then the judge, an AI outside the studio, compares it with your vision and points to any line that doesn't fit anymore. If something couldn't be tested properly, you'll be told. Whether it's fun is your call.
 
 <p align="center">
   <picture>
