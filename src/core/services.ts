@@ -40,7 +40,6 @@ import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { GameEditors } from "./game/gameEditors";
-import { GameMemories } from "./game/gameMemories";
 import { startHomeGames } from "./game/homeGames";
 import { startHomePlayerMail } from "./game/homePlayerMail";
 import { startHomeAccounts } from "./homeAccountStartup";
@@ -791,6 +790,7 @@ async function buildServices(
   });
   const games = startHomeGames({
     host,
+    paths,
     db,
     tasks,
     repos,
@@ -798,6 +798,8 @@ async function buildServices(
     now: ticker.now,
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     judges: () => playtests.judges(),
+    crew: () => supervisor,
+    note: (line) => broadcastEvent({ type: "firstmate_note", ...line }),
     questions: {
       paths,
       settings,
@@ -980,6 +982,7 @@ async function buildServices(
     knowledge,
     story,
     gameNotebook,
+    keepBuilding: games.keepBuilding,
     gamePlanApproved: (id) => void gamePaths.planApproved(id).catch(() => {}),
     inbox,
     router,
@@ -1569,6 +1572,7 @@ async function buildServices(
   reconcileFirstRun = () => firstLaunch.reconcile();
   onCardsChanged = () => {
     firstLaunch.cardsChanged();
+    games.keepBuilding.soon();
     // A revision of the card in front reaches a call's voice with its new version.
     calls.cardsChanged();
   };
@@ -1717,7 +1721,7 @@ async function buildServices(
     gameDiaries,
     freshChoices: games.freshChoices,
     playerMail,
-    gameMemories: new GameMemories(paths.gameMemoryFile),
+    gameMemories: games.gameMemories,
     gameNotebook,
     projectSetups,
     projectContributions,

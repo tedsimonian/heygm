@@ -23,6 +23,7 @@ import type { startHomeFiles } from "../files/homeFiles";
 import { projectCommitNames } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
 import type { GameNotebook } from "../game/gameNotebook";
+import type { KeepBuilding } from "../game/keepBuilding";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
 import type { IntegrationsService } from "../integrations/service";
@@ -129,6 +130,7 @@ export function startHomeCrew({
   knowledge,
   story,
   gameNotebook,
+  keepBuilding,
   gamePlanApproved,
   inbox,
   router,
@@ -214,6 +216,7 @@ export function startHomeCrew({
   knowledge: KnowledgeService;
   story: StoryService;
   gameNotebook: GameNotebook;
+  keepBuilding: KeepBuilding;
   gamePlanApproved: (repoId: string) => void;
   agentSql: AgentSql;
   inbox: InboxStore;
@@ -434,6 +437,7 @@ export function startHomeCrew({
     knowledge,
     story,
     gameNotebook,
+    keepBuilding,
     gamePlanApproved,
     agentSql,
     inbox,

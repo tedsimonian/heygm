@@ -282,6 +282,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:mail-gather", () =>
           invoke("inf:game:mail-gather", repoId, answer ?? null),
         ),
+      onBuilding: (listener) => subscribe("inf:game:building-changed", listener),
       onMail: (listener) => subscribe("inf:game:mail-changed", listener),
       play: (repoId, of) =>
         readableRequest("inf:game:play", () => invoke("inf:game:play", repoId, of)),

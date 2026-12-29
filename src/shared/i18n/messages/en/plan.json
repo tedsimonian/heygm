@@ -12,6 +12,15 @@
   "planNeedTaskMerged": "{key} “{title}” merges",
   "planNeedTaskMergedFor": "{key} “{title}” merges, for {why}",
   "planNeedYourYes": "you play it and say yes",
+  "planPaceAsk": {
+    "plural": "count",
+    "one": "How do you want to build this part?",
+    "other": "How do you want to build these {count} parts?"
+  },
+  "planPaceKeep": "Keep building",
+  "planPaceKeepWhy": "Parts follow each other. You get pictures as they land, and it stops when something needs you.",
+  "planPaceWithMe": "Play each part with me",
+  "planPaceWithMeWhy": "HeyGM stops after every part so you can play it and change your mind.",
   "planPartAnswers": "Finds the answer and changes nothing",
   "planPartCareful": "Build part {part} with a careful review",
   "planPartOnlyIf": "Only if you choose “{choice}”",

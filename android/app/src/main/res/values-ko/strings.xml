@@ -3429,7 +3429,19 @@
     <string name="gameIdeaTold">내 아이디어</string>
     <string name="gameIdeasMore">아이디어 세 개 더</string>
     <string name="gameIdeasTitle">어떤 것이 궁금한가요?</string>
+    <string name="gameKeepDefault">새 게임에서 계속 만들기</string>
+    <string name="gameKeepDefaultNote">계획을 받을 때 “계속 만들기”가 이미 골라져 있어 부분들이 차례로 이어져요. 계획과 제작 페이지에서 바꿀 수 있어요.</string>
     <string name="gameKeepGoing">만들던 게임 계속하기</string>
+    <string name="gameKeepLine">HeyGM이 검사한 부분은 게임에 들어가고, 다음 부분이 시작돼요.</string>
+    <string name="gameKeepNext">저절로 시작해요</string>
+    <string name="gameKeepNote">계획의 부분들이 차례로 이어져요. 당신이 필요하면 멈출게요.</string>
+    <string name="gameKeepStopBuilt">계획의 모든 부분을 만들었어요. 이제 게임을 플레이해 보세요.</string>
+    <string name="gameKeepStopCheck">“%1$s”의 검사가 두 번 실패해서, 살펴보시도록 멈췄어요.</string>
+    <string name="gameKeepStopCost">“%1$s”가 비용 한도에 닿아서, 결정하시도록 멈췄어요.</string>
+    <string name="gameKeepStopJudge">“%1$s”에서 비전에 어긋나는 점이 나와서, 살펴보시도록 멈췄어요.</string>
+    <string name="gameKeepStopNow">이 부분까지만 하고 멈추기</string>
+    <string name="gameKeepStopQuestion">“%1$s”에 답이 필요해서 멈췄어요.</string>
+    <string name="gameKeepStopUnchecked">“%1$s”를 다 검사하지 못해서, 살펴보시도록 멈췄어요.</string>
     <string name="gameLanguageNone">아니요, 아직은요</string>
     <string name="gameLanguageTitle">아는 프로그래밍 언어가 있나요?</string>
     <string name="gameLanguageWhy">두 엔진이 똑같이 잘 맞을 때만 참고해요.</string>
@@ -6137,6 +6149,13 @@
     <string name="planNeedTaskMerged">%1$s ‘%2$s’이(가) 병합되면</string>
     <string name="planNeedTaskMergedFor">%1$s ‘%2$s’이(가) 병합되면 (%3$s을(를) 위해)</string>
     <string name="planNeedYourYes">직접 플레이하고 좋다고 하면</string>
+    <plurals name="planPaceAsk">
+        <item quantity="other">이 %1$s개 부분을 어떻게 만들까요?</item>
+    </plurals>
+    <string name="planPaceKeep">계속 만들기</string>
+    <string name="planPaceKeepWhy">부분들이 차례로 이어져요. 완성될 때마다 그림을 보여 주고, 당신이 필요하면 멈춰요.</string>
+    <string name="planPaceWithMe">부분마다 함께 플레이하기</string>
+    <string name="planPaceWithMeWhy">HeyGM이 부분마다 멈춰서, 직접 플레이하고 생각을 바꿀 수 있어요.</string>
     <string name="planPartAnswers">답을 찾고, 아무것도 바꾸지 않아요</string>
     <string name="planPartCareful">%1$s번 부분을 신중한 검토를 거쳐 만들기</string>
     <string name="planPartOnlyIf">‘%1$s’을(를) 고른 경우에만</string>

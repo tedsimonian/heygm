@@ -3429,7 +3429,19 @@
     <string name="gameIdeaTold">あなたのアイデア</string>
     <string name="gameIdeasMore">ほかのアイデアを 3 つ見る</string>
     <string name="gameIdeasTitle">どれが気になりますか？</string>
+    <string name="gameKeepDefault">新しいゲームで続けて作る</string>
+    <string name="gameKeepDefaultNote">計画が届いたとき「続けて作る」が選ばれていて、パートが次々に進みます。計画と「制作」のページで変更できます。</string>
     <string name="gameKeepGoing">ゲームの続きをする</string>
+    <string name="gameKeepLine">HeyGMがチェックしたパートはゲームに入り、次のパートが始まります。</string>
+    <string name="gameKeepNext">自動で始まります</string>
+    <string name="gameKeepNote">計画のパートが次々に進みます。あなたが必要なときは止まります。</string>
+    <string name="gameKeepStopBuilt">計画のパートがすべてできました。ゲームで遊んでみましょう。</string>
+    <string name="gameKeepStopCheck">「%1$s」のチェックが2回失敗したので、見てもらうために止まりました。</string>
+    <string name="gameKeepStopCost">「%1$s」が費用の上限に達したので、決めてもらうために止まりました。</string>
+    <string name="gameKeepStopJudge">「%1$s」にあなたのビジョンに反する点が見つかったので、見てもらうために止まりました。</string>
+    <string name="gameKeepStopNow">このパートで止める</string>
+    <string name="gameKeepStopQuestion">「%1$s」があなたの答えを待っているので、止まりました。</string>
+    <string name="gameKeepStopUnchecked">「%1$s」を十分にチェックできなかったので、見てもらうために止まりました。</string>
     <string name="gameLanguageNone">いいえ、またはまだ</string>
     <string name="gameLanguageTitle">使えるプログラミング言語はありますか？</string>
     <string name="gameLanguageWhy">2 つのエンジンが同じくらい合うときだけ参考にします。</string>
@@ -6137,6 +6149,13 @@
     <string name="planNeedTaskMerged">%1$s「%2$s」がマージされる</string>
     <string name="planNeedTaskMergedFor">%1$s「%2$s」がマージされる（%3$sのため）</string>
     <string name="planNeedYourYes">遊んでみて「はい」と答える</string>
+    <plurals name="planPaceAsk">
+        <item quantity="other">この %1$s 個のパートをどう作りますか？</item>
+    </plurals>
+    <string name="planPaceKeep">続けて作る</string>
+    <string name="planPaceKeepWhy">パートが次々に進みます。できあがるたびに画像が届き、あなたが必要なときは止まります。</string>
+    <string name="planPaceWithMe">パートごとに一緒に遊ぶ</string>
+    <string name="planPaceWithMeWhy">HeyGMはパートが終わるたびに止まります。遊んでみて、考えを変えることもできます。</string>
     <string name="planPartAnswers">答えを見つけ、何も変更しません</string>
     <string name="planPartCareful">パート%1$sを慎重なレビュー付きで作る</string>
     <string name="planPartOnlyIf">「%1$s」を選んだ場合のみ</string>

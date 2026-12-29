@@ -381,6 +381,7 @@ export const pushContract = {
   // The playtester's whole view: a game waiting for a yes, one being played, or an engine found.
   "inf:playtest:changed": { payload: playtestViewSchema, surface: "core" },
   // A picture of a game being built was taken, or its job closed: every diary, without the pictures.
+  "inf:game:building-changed": { payload: z.string(), surface: "core" },
   "inf:game:mail-changed": { payload: playerMailViewSchema, surface: "core" },
   "inf:game:diaries-changed": { payload: z.array(gameDiarySchema), surface: "core" },
   // The captain clicked a card's notification: the window takes which card

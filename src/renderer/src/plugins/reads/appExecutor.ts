@@ -99,6 +99,7 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // The playtester: its question and its Settings section subscribe directly.
   "inf:playtest:changed": (_channel, listener) => window.heygm.playtest.onChanged(listener),
   // A game's player messages: its New Game+ page subscribes directly.
+  "inf:game:building-changed": (_channel, listener) => window.heygm.game.onBuilding(listener),
   "inf:game:mail-changed": (_channel, listener) => window.heygm.game.onMail(listener),
   // The pictures of a game being built: the Studio's facts line subscribes directly.
   "inf:game:diaries-changed": (_channel, listener) => window.heygm.game.onDiaries(listener),

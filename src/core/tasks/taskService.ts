@@ -1224,11 +1224,21 @@ export class TaskService {
   /** A task's policies now, read with its project's settings; none for a missing record. */
   policiesOf(record: TaskRecord | undefined): EffectiveTaskPolicies | null {
     if (!record) return null;
-    return effectiveTaskPolicies(
+    const policies = effectiveTaskPolicies(
       record,
       record.repoId ? this.options.repos?.get(record.repoId) : undefined,
     );
+    // Only over a project that asks first: a task's own ask stands, whoever said it.
+    return policies?.autonomy.source === "project" &&
+      !policies.autonomy.value &&
+      !TaskService.isClosed(record) &&
+      this.landsByItself?.(record)
+      ? { ...policies, autonomy: { value: true, source: "task" } }
+      : policies;
   }
+
+  /** Whether the person's game builds on by itself through this task (`src/core/game/keepBuilding.ts`). */
+  landsByItself?: (record: TaskRecord) => boolean;
 
   /** Edit the plain fields of a record; one `note` event lists what changed (taskFieldEdits.ts). */
   updateFields(id: string, patch: UpdateTaskPatch, actor: TaskEventActor): string[] {

@@ -3623,6 +3623,26 @@
       <string>%1$ld w toku</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jak chcesz zbudować tę część?</string>
+      <key>few</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+      <key>many</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+      <key>other</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

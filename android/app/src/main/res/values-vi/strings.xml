@@ -3429,7 +3429,19 @@
     <string name="gameIdeaTold">Ý tưởng của bạn</string>
     <string name="gameIdeasMore">Ba ý tưởng nữa</string>
     <string name="gameIdeasTitle">Cái nào làm bạn tò mò?</string>
+    <string name="gameKeepDefault">Làm tiếp liên tục trong trò chơi mới</string>
+    <string name="gameKeepDefaultNote">Khi bạn nhận kế hoạch, “Làm tiếp liên tục” đã được chọn sẵn và các phần nối tiếp nhau. Bạn có thể đổi trên kế hoạch và ở trang Xây dựng.</string>
     <string name="gameKeepGoing">Làm tiếp một trò chơi</string>
+    <string name="gameKeepLine">Mỗi phần vào trò chơi của bạn sau khi HeyGM kiểm tra, rồi phần tiếp theo bắt đầu.</string>
+    <string name="gameKeepNext">Tự bắt đầu</string>
+    <string name="gameKeepNote">Các phần trong kế hoạch nối tiếp nhau. Tôi dừng khi cần bạn.</string>
+    <string name="gameKeepStopBuilt">Mọi phần của kế hoạch đã làm xong. Đến lúc chơi trò chơi của bạn.</string>
+    <string name="gameKeepStopCheck">Lần kiểm tra “%1$s” thất bại hai lần, nên tôi dừng để bạn xem.</string>
+    <string name="gameKeepStopCost">“%1$s” đã chạm giới hạn chi phí của bạn, nên tôi dừng để bạn quyết định.</string>
+    <string name="gameKeepStopJudge">Giám khảo thấy trong “%1$s” có điều trái với tầm nhìn của bạn, nên tôi dừng để bạn xem.</string>
+    <string name="gameKeepStopNow">Dừng sau phần này</string>
+    <string name="gameKeepStopQuestion">“%1$s” đang chờ bạn trả lời, nên tôi dừng.</string>
+    <string name="gameKeepStopUnchecked">Tôi chưa kiểm tra được đầy đủ “%1$s”, nên tôi dừng để bạn xem.</string>
     <string name="gameLanguageNone">Không, hoặc chưa</string>
     <string name="gameLanguageTitle">Bạn có biết ngôn ngữ lập trình nào không?</string>
     <string name="gameLanguageWhy">Điều này chỉ quan trọng khi hai engine hợp như nhau.</string>
@@ -6137,6 +6149,13 @@
     <string name="planNeedTaskMerged">%1$s “%2$s” được gộp</string>
     <string name="planNeedTaskMergedFor">%1$s “%2$s” được gộp, để %3$s</string>
     <string name="planNeedYourYes">bạn chơi thử và đồng ý</string>
+    <plurals name="planPaceAsk">
+        <item quantity="other">Bạn muốn làm %1$s phần này thế nào?</item>
+    </plurals>
+    <string name="planPaceKeep">Làm tiếp liên tục</string>
+    <string name="planPaceKeepWhy">Các phần nối tiếp nhau. Bạn nhận hình ảnh khi từng phần xong, và nó dừng khi cần bạn.</string>
+    <string name="planPaceWithMe">Chơi từng phần cùng tôi</string>
+    <string name="planPaceWithMeWhy">HeyGM dừng sau mỗi phần để bạn chơi thử và có thể đổi ý.</string>
     <string name="planPartAnswers">Tìm câu trả lời và không thay đổi gì</string>
     <string name="planPartCareful">Xây dựng phần %1$s kèm lượt rà soát cẩn thận</string>
     <string name="planPartOnlyIf">Chỉ khi bạn chọn “%1$s”</string>

@@ -3207,7 +3207,19 @@ public enum PhoneMessages {
     public static func `gameIdeaTold`() -> String { PhoneWords.format("gameIdeaTold", []) }
     public static func `gameIdeasMore`() -> String { PhoneWords.format("gameIdeasMore", []) }
     public static func `gameIdeasTitle`() -> String { PhoneWords.format("gameIdeasTitle", []) }
+    public static func `gameKeepDefault`() -> String { PhoneWords.format("gameKeepDefault", []) }
+    public static func `gameKeepDefaultNote`() -> String { PhoneWords.format("gameKeepDefaultNote", []) }
     public static func `gameKeepGoing`() -> String { PhoneWords.format("gameKeepGoing", []) }
+    public static func `gameKeepLine`() -> String { PhoneWords.format("gameKeepLine", []) }
+    public static func `gameKeepNext`() -> String { PhoneWords.format("gameKeepNext", []) }
+    public static func `gameKeepNote`() -> String { PhoneWords.format("gameKeepNote", []) }
+    public static func `gameKeepStopBuilt`() -> String { PhoneWords.format("gameKeepStopBuilt", []) }
+    public static func `gameKeepStopCheck`(`part`: String) -> String { PhoneWords.format("gameKeepStopCheck", [`part`]) }
+    public static func `gameKeepStopCost`(`part`: String) -> String { PhoneWords.format("gameKeepStopCost", [`part`]) }
+    public static func `gameKeepStopJudge`(`part`: String) -> String { PhoneWords.format("gameKeepStopJudge", [`part`]) }
+    public static func `gameKeepStopNow`() -> String { PhoneWords.format("gameKeepStopNow", []) }
+    public static func `gameKeepStopQuestion`(`title`: String) -> String { PhoneWords.format("gameKeepStopQuestion", [`title`]) }
+    public static func `gameKeepStopUnchecked`(`part`: String) -> String { PhoneWords.format("gameKeepStopUnchecked", [`part`]) }
     public static func `gameLanguageNone`() -> String { PhoneWords.format("gameLanguageNone", []) }
     public static func `gameLanguageTitle`() -> String { PhoneWords.format("gameLanguageTitle", []) }
     public static func `gameLanguageWhy`() -> String { PhoneWords.format("gameLanguageWhy", []) }
@@ -5777,6 +5789,11 @@ public enum PhoneMessages {
     public static func `planNeedTaskMerged`(`key`: String, `title`: String) -> String { PhoneWords.format("planNeedTaskMerged", [`key`, `title`]) }
     public static func `planNeedTaskMergedFor`(`key`: String, `title`: String, `why`: String) -> String { PhoneWords.format("planNeedTaskMergedFor", [`key`, `title`, `why`]) }
     public static func `planNeedYourYes`() -> String { PhoneWords.format("planNeedYourYes", []) }
+    public static func `planPaceAsk`(`count`: Int) -> String { PhoneWords.format("planPaceAsk", [`count`]) }
+    public static func `planPaceKeep`() -> String { PhoneWords.format("planPaceKeep", []) }
+    public static func `planPaceKeepWhy`() -> String { PhoneWords.format("planPaceKeepWhy", []) }
+    public static func `planPaceWithMe`() -> String { PhoneWords.format("planPaceWithMe", []) }
+    public static func `planPaceWithMeWhy`() -> String { PhoneWords.format("planPaceWithMeWhy", []) }
     public static func `planPartAnswers`() -> String { PhoneWords.format("planPartAnswers", []) }
     public static func `planPartCareful`(`part`: String) -> String { PhoneWords.format("planPartCareful", [`part`]) }
     public static func `planPartOnlyIf`(`choice`: String) -> String { PhoneWords.format("planPartOnlyIf", [`choice`]) }
@@ -15366,7 +15383,19 @@ extension PhoneWords {
         "gameIdeaTold": [],
         "gameIdeasMore": [],
         "gameIdeasTitle": [],
+        "gameKeepDefault": [],
+        "gameKeepDefaultNote": [],
         "gameKeepGoing": [],
+        "gameKeepLine": [],
+        "gameKeepNext": [],
+        "gameKeepNote": [],
+        "gameKeepStopBuilt": [],
+        "gameKeepStopCheck": ["part"],
+        "gameKeepStopCost": ["part"],
+        "gameKeepStopJudge": ["part"],
+        "gameKeepStopNow": [],
+        "gameKeepStopQuestion": ["title"],
+        "gameKeepStopUnchecked": ["part"],
         "gameLanguageNone": [],
         "gameLanguageTitle": [],
         "gameLanguageWhy": [],
@@ -17936,6 +17965,11 @@ extension PhoneWords {
         "planNeedTaskMerged": ["key", "title"],
         "planNeedTaskMergedFor": ["key", "title", "why"],
         "planNeedYourYes": [],
+        "planPaceAsk": ["count"],
+        "planPaceKeep": [],
+        "planPaceKeepWhy": [],
+        "planPaceWithMe": [],
+        "planPaceWithMeWhy": [],
         "planPartAnswers": [],
         "planPartCareful": ["part"],
         "planPartOnlyIf": ["choice"],
@@ -24502,6 +24536,7 @@ extension PhoneWords {
         "phoneTaskFactsWaitingOnTasks": "count",
         "phoneWidgetMore": "count",
         "phoneWidgetWorking": "count",
+        "planPaceAsk": "count",
         "projectFilesFaultLongKey": "limit",
         "projectSummaryIdle": "count",
         "projectSummaryWaiting": "count",

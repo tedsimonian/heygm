@@ -32,6 +32,7 @@ import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import { keepWholeGame } from "./gameHistory";
 import { gamePages } from "./gamePages";
+import type { KeepBuilding } from "./keepBuilding";
 
 const GAME_FOLDER = "game";
 const JOURNEY_FILE = "journey.json";
@@ -72,6 +73,8 @@ export class GamePaths {
       written?: (repoId: string) => Promise<void>;
       /** How the work on a player's note ended, from its task; nothing while it goes on. */
       ended?: (taskId: string) => PlayerNoteView["ended"];
+      /** Whether the plan's parts follow each other, which stays with this computer. */
+      keepBuilding?: Pick<KeepBuilding, "view" | "choose">;
     },
   ) {}
 
@@ -120,6 +123,8 @@ export class GamePaths {
     return this.inTurn(repoId, async (repo) => {
       const before = this.journeyOf(await this.read(repo));
       const after = applyChange(before, change, this.now());
+      if (change.keepBuilding !== undefined)
+        this.deps.keepBuilding?.choose(repoId, change.keepBuilding);
       // First, so notes that cannot be kept leave the answers as they were.
       await this.changePlayers(repo, change, before.round);
       const gone = before.pictures.find((picture) => picture.file === change.removePicture);
@@ -398,6 +403,7 @@ export class GamePaths {
         () => null,
       ),
       ...(await this.playable(repo)),
+      ...(this.deps.keepBuilding ? { keepBuilding: this.deps.keepBuilding.view(repo.id) } : {}),
     };
   }
 

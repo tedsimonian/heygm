@@ -3201,7 +3201,19 @@ gameIdeaName9
 gameIdeaTold		
 gameIdeasMore		
 gameIdeasTitle		
+gameKeepDefault		
+gameKeepDefaultNote		
 gameKeepGoing		
+gameKeepLine		
+gameKeepNext		
+gameKeepNote		
+gameKeepStopBuilt		
+gameKeepStopCheck	part	
+gameKeepStopCost	part	
+gameKeepStopJudge	part	
+gameKeepStopNow		
+gameKeepStopQuestion	title	
+gameKeepStopUnchecked	part	
 gameLanguageNone		
 gameLanguageTitle		
 gameLanguageWhy		
@@ -5771,6 +5783,11 @@ planNeedTaskDone	key,title
 planNeedTaskMerged	key,title	
 planNeedTaskMergedFor	key,title,why	
 planNeedYourYes		
+planPaceAsk	count	count
+planPaceKeep		
+planPaceKeepWhy		
+planPaceWithMe		
+planPaceWithMeWhy		
 planPartAnswers		
 planPartCareful	part	
 planPartOnlyIf	choice	

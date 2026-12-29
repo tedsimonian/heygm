@@ -84,12 +84,44 @@ What can be pressed is a button with an edge and a word; what only tells somethi
 
 ## Rounds
 
-Each round builds one part of the game and ends with the person playing it, and a round is paid work, so no round starts by itself.
+Each round builds one part of the game and ends with the person playing it, and a round is paid work, so no round starts by itself unless the person chose "Keep building".
 
 - When a plan is approved, the first parts start and the Plan step ends (`GamePaths.planApproved`), whichever screen the yes was given on.
 - A part that is built on another part's change is filed for later (`waitsForRound`, `src/core/game/gameRounds.ts`; `docs/task-graph.md`, "An approved plan's chain").
   The plan card says so on that part's row, and the GM is told to start it only on the person's word.
 - The Build page lists the parts still to come, and its yellow button starts the next one once the work under it is in the game.
+
+## Keep building
+
+A plan card with two or more parts that change a game asks **How do you want to build these parts?** under its rows (`paceQuestion`, `src/core/orchestrator/planPartsStrip.ts`).
+**Play each part with me** keeps the rounds above.
+**Keep building** lets the parts follow each other: a finished part goes into the game with no click, and the part built on it starts (`src/core/game/keepBuilding.ts`).
+The app draws the question itself and refuses a card whose own words use its name.
+
+- **Whose choice.**
+  Only the person's press makes it: their answer on the card they approved, or the switch on the Build page.
+  Each approved plan takes the answer on its own card, and a plan filed without one builds with the person.
+  A card that answers itself ("Decision cards") never turns it on.
+- **Where it is kept.**
+  In `keep-building.json` with the app's own data on this computer (`GamePaths` reads and writes it), never in the game's folder, where a helper's change or a game from someone else could bring it.
+- **What it changes.**
+  The merge of that plan's parts reads as the person's own yes (`TaskService.policiesOf`; `docs/delivery-rigor.md`, "The autonomy hold"), and only for a version that HeyGM's check passed.
+  The project's own setting stays as it is, and a review, a care level and every other hold still count.
+- **When it stops.**
+  The Build page and the GM's chat say why in one line, and nothing more starts or goes in:
+  - a check failed twice in a row on a part;
+  - the judge found a broken line, or the change edits the vision page (`docs/game-judge.md`);
+  - a part could not be checked, or not all of it;
+  - the cost limit is reached;
+  - a card about the game waits for an answer, such as a story or style choice, a paid job (`docs/game-assets.md`) or a merge that is held, or the GM has a question that names no work;
+  - every part of the plan is built.
+
+  The first three stay for that part, whatever its later versions show, until the person settles it.
+  After that it goes on by itself.
+- **Stopping it.**
+  "Stop after this part" and the switch turn it off at once: running work finishes, and its version waits for the person as in any round.
+- **New games.**
+  Settings, GM and helpers, "Keep building in new games" picks the answer the card opens with; it is off (`GameMemory.keepBuilding`).
 
 ## Playing
 

@@ -119,6 +119,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "general", item: "playtest", title: m.playtestLook },
   { section: "general", item: "game-judge", title: m.playtestJudge },
+  { section: "general", item: "keep-building", title: m.gameKeepDefault },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {

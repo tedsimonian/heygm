@@ -3429,7 +3429,19 @@
     <string name="gameIdeaTold">你的想法</string>
     <string name="gameIdeasMore">再來三個點子</string>
     <string name="gameIdeasTitle">哪個讓你好奇？</string>
+    <string name="gameKeepDefault">新遊戲預設繼續製作</string>
+    <string name="gameKeepDefaultNote">拿到計畫時，「繼續製作」已經選好，各部分會一個接一個地做。你可以在計畫上和「製作」頁面裡變更。</string>
     <string name="gameKeepGoing">繼續做一個遊戲</string>
+    <string name="gameKeepLine">HeyGM 檢查過的部分會放進你的遊戲，然後開始下一個。</string>
+    <string name="gameKeepNext">自動開始</string>
+    <string name="gameKeepNote">計畫裡的各部分一個接一個地做。需要你時我會停下來。</string>
+    <string name="gameKeepStopBuilt">計畫裡的每個部分都做好了。來玩你的遊戲吧。</string>
+    <string name="gameKeepStopCheck">「%1$s」的檢查失敗了兩次，所以我停下來等你看看。</string>
+    <string name="gameKeepStopCost">「%1$s」達到了你的花費上限，所以我停下來等你決定。</string>
+    <string name="gameKeepStopJudge">評審發現「%1$s」裡有違背你願景的地方，所以我停下來等你看看。</string>
+    <string name="gameKeepStopNow">做完這部分就停</string>
+    <string name="gameKeepStopQuestion">「%1$s」在等你回答，所以我停下來了。</string>
+    <string name="gameKeepStopUnchecked">我沒能完整檢查「%1$s」，所以我停下來等你看看。</string>
     <string name="gameLanguageNone">不會，或暫時不會</string>
     <string name="gameLanguageTitle">你會程式語言嗎？</string>
     <string name="gameLanguageWhy">只有當兩個引擎同樣適合時，這才有影響。</string>
@@ -6137,6 +6149,13 @@
     <string name="planNeedTaskMerged">%1$s「%2$s」合併</string>
     <string name="planNeedTaskMergedFor">%1$s「%2$s」合併（為了%3$s）</string>
     <string name="planNeedYourYes">你玩過並同意</string>
+    <plurals name="planPaceAsk">
+        <item quantity="other">這 %1$s 個部分，你想怎麼做？</item>
+    </plurals>
+    <string name="planPaceKeep">繼續製作</string>
+    <string name="planPaceKeepWhy">各部分一個接一個地做。每完成一個你都會看到圖片，需要你時它會停下來。</string>
+    <string name="planPaceWithMe">每個部分都和我一起玩</string>
+    <string name="planPaceWithMeWhy">每做完一個部分，HeyGM 就停下來，讓你試玩，也可以改主意。</string>
     <string name="planPartAnswers">找出答案，不做任何變更</string>
     <string name="planPartCareful">以謹慎審查建置第 %1$s 部分</string>
     <string name="planPartOnlyIf">只有在你選擇「%1$s」時</string>

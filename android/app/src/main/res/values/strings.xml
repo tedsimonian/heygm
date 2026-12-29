@@ -3541,7 +3541,19 @@
     <string name="gameIdeaTold">Your idea</string>
     <string name="gameIdeasMore">Three more ideas</string>
     <string name="gameIdeasTitle">Which one makes you curious?</string>
+    <string name="gameKeepDefault">Keep building in new games</string>
+    <string name="gameKeepDefaultNote">When you get a plan, Keep building is already picked, so its parts follow each other. You can change it on the plan and on the Build page.</string>
     <string name="gameKeepGoing">Keep going with a game</string>
+    <string name="gameKeepLine">Each part goes into your game once HeyGM has checked it, and the next one starts.</string>
+    <string name="gameKeepNext">Starts by itself</string>
+    <string name="gameKeepNote">The parts of your plan follow each other. I stop when something needs you.</string>
+    <string name="gameKeepStopBuilt">Every part of the plan is built. Time to play your game.</string>
+    <string name="gameKeepStopCheck">The check failed twice on “%1$s”, so I stopped for you to look.</string>
+    <string name="gameKeepStopCost">“%1$s” reached your cost limit, so I stopped for you to decide.</string>
+    <string name="gameKeepStopJudge">The judge found something in “%1$s” that goes against your vision, so I stopped for you to look.</string>
+    <string name="gameKeepStopNow">Stop after this part</string>
+    <string name="gameKeepStopQuestion">“%1$s” waits for your answer, so I stopped.</string>
+    <string name="gameKeepStopUnchecked">I could not check “%1$s” fully, so I stopped for you to look.</string>
     <string name="gameLanguageNone">No, or not yet</string>
     <string name="gameLanguageTitle">Do you know a coding language?</string>
     <string name="gameLanguageWhy">This only matters when two engines fit equally well.</string>
@@ -6318,6 +6330,14 @@
     <string name="planNeedTaskMerged">%1$s “%2$s” merges</string>
     <string name="planNeedTaskMergedFor">%1$s “%2$s” merges, for %3$s</string>
     <string name="planNeedYourYes">you play it and say yes</string>
+    <plurals name="planPaceAsk">
+        <item quantity="one">How do you want to build this part?</item>
+        <item quantity="other">How do you want to build these %1$s parts?</item>
+    </plurals>
+    <string name="planPaceKeep">Keep building</string>
+    <string name="planPaceKeepWhy">Parts follow each other. You get pictures as they land, and it stops when something needs you.</string>
+    <string name="planPaceWithMe">Play each part with me</string>
+    <string name="planPaceWithMeWhy">HeyGM stops after every part so you can play it and change your mind.</string>
     <string name="planPartAnswers">Finds the answer and changes nothing</string>
     <string name="planPartCareful">Build part %1$s with a careful review</string>
     <string name="planPartOnlyIf">Only if you choose “%1$s”</string>

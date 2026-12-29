@@ -3623,6 +3623,26 @@
       <string>%1$ld в работе</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Как вы хотите делать эту %1$ld часть?</string>
+      <key>few</key>
+      <string>Как вы хотите делать эти %1$ld части?</string>
+      <key>many</key>
+      <string>Как вы хотите делать эти %1$ld частей?</string>
+      <key>other</key>
+      <string>Как вы хотите делать эти %1$ld части?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -40,6 +40,8 @@ export type GameApi = {
   saveMail: (repoId: string, setup: PlayerMailSetup | null) => Promise<PlayerMailView>;
   /** Reads the places now; `answer` is the person's answer to a question a place asked. */
   gatherMail: (repoId: string, answer?: PlaceAnswer) => Promise<PlayerMailView>;
+  /** A game whose plan parts went on by themselves, or began to wait. */
+  onBuilding: (listener: (repoId: string) => void) => () => void;
   onMail: (listener: (mail: PlayerMailView) => void) => () => void;
   /**
    * Opens the game on the computer HeyGM runs on: one task's build, or the

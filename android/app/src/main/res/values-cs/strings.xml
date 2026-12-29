@@ -3765,7 +3765,19 @@
     <string name="gameIdeaTold">Váš nápad</string>
     <string name="gameIdeasMore">Další tři nápady</string>
     <string name="gameIdeasTitle">Co vás zajímá?</string>
+    <string name="gameKeepDefault">Stavět dál v nových hrách</string>
+    <string name="gameKeepDefaultNote">Když dostanete plán, „Stavět dál“ už je vybráno a jeho části jdou jedna za druhou. Můžete to změnit v plánu i na stránce „Stavba“.</string>
     <string name="gameKeepGoing">Pokračovat ve hře</string>
+    <string name="gameKeepLine">Každá část přijde do vaší hry, jakmile ji HeyGM zkontroluje, a začne další.</string>
+    <string name="gameKeepNext">Začne sama</string>
+    <string name="gameKeepNote">Části vašeho plánu jdou jedna za druhou. Zastavím se, když vás budu potřebovat.</string>
+    <string name="gameKeepStopBuilt">Všechny části plánu jsou postavené. Je čas zahrát si vaši hru.</string>
+    <string name="gameKeepStopCheck">Kontrola části „%1$s“ dvakrát selhala, proto čekám, až se podíváte.</string>
+    <string name="gameKeepStopCost">Část „%1$s“ dosáhla vašeho limitu nákladů, proto čekám na vaše rozhodnutí.</string>
+    <string name="gameKeepStopJudge">Porotce našel v části „%1$s“ něco, co jde proti vaší vizi, proto čekám, až se podíváte.</string>
+    <string name="gameKeepStopNow">Zastavit po této části</string>
+    <string name="gameKeepStopQuestion">„%1$s“ čeká na vaši odpověď, proto práce stojí.</string>
+    <string name="gameKeepStopUnchecked">Část „%1$s“ se nepodařilo úplně zkontrolovat, proto čekám, až se podíváte.</string>
     <string name="gameLanguageNone">Ne, nebo zatím ne</string>
     <string name="gameLanguageTitle">Znáte nějaký programovací jazyk?</string>
     <string name="gameLanguageWhy">Záleží na tom, jen když se dva enginy hodí stejně.</string>
@@ -6680,6 +6692,16 @@
     <string name="planNeedTaskMerged">úkol %1$s „%2$s“ bude sloučen</string>
     <string name="planNeedTaskMergedFor">úkol %1$s „%2$s“ bude sloučen (důvod: %3$s)</string>
     <string name="planNeedYourYes">si to zahrajete a řeknete ano</string>
+    <plurals name="planPaceAsk">
+        <item quantity="one">Jak chcete postavit tuto část?</item>
+        <item quantity="few">Jak chcete postavit tyto %1$s části?</item>
+        <item quantity="many">Jak chcete postavit tyto %1$s části?</item>
+        <item quantity="other">Jak chcete postavit těchto %1$s částí?</item>
+    </plurals>
+    <string name="planPaceKeep">Stavět dál</string>
+    <string name="planPaceKeepWhy">Části jdou jedna za druhou. Dostanete obrázky, když jsou hotové, a vše se zastaví, když vás něco potřebuje.</string>
+    <string name="planPaceWithMe">Hrát každou část se mnou</string>
+    <string name="planPaceWithMeWhy">HeyGM se zastaví po každé části, abyste si ji mohli zahrát a změnit názor.</string>
     <string name="planPartAnswers">Najde odpověď a nic nemění</string>
     <string name="planPartCareful">Vytvořit část %1$s s pečlivým posouzením</string>
     <string name="planPartOnlyIf">Jen pokud zvolíte „%1$s“</string>

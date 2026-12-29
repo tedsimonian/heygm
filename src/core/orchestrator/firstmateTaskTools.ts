@@ -707,6 +707,10 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         if (!started.again)
           tookEffect(record.id, `Filed the approved plan ${record.key}: ${record.title}`);
         const careful = new Set(started.careful);
+        const pace = ({ repoId }: TaskRecord) =>
+          repoId && started.keepsBuilding?.includes(repoId)
+            ? ". The user chose Keep building, so the app starts it once that is in the game and nothing waits for them"
+            : ", then for the user's yes: they play each round of a game before the next one. Start it only on their word";
         const lines = started.filed.map(({ id, task, kind, waits, event }) => {
           const closed = TaskService.isClosed(task) ? `closed ${task.status}` : undefined;
           // A watch that could not be made lifted the gate.
@@ -729,7 +733,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 ? `its card shows when ${shows.join(" and ")}`
                 : "its card shows when your turn ends"
               : all.length
-                ? `waits for ${all.join(", ")}${!closed && kind === "part" && task.startPolicy === "on-request" ? ", then for the user's yes: they play each round of a game before the next one. Start it only on their word" : ""}`
+                ? `waits for ${all.join(", ")}${!closed && kind === "part" && task.startPolicy === "on-request" ? pace(task) : ""}`
                 : "starts now");
           return `${task.key} (${id}): ${task.title} - ${when}${careful.has(id) ? ", Careful" : ""}`;
         });

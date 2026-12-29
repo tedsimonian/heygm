@@ -37,6 +37,7 @@ import {
 } from "../GeneralTab";
 import { HooksRow } from "../HooksRow";
 import { IntegrationsTab } from "../IntegrationsTab";
+import { KeepBuildingRow } from "../KeepBuildingRow";
 import { KeepListRows } from "../KeepListRows";
 import { KeptFilesRow } from "../KeptFilesRow";
 import { KeyboardTab } from "../KeyboardTab";
@@ -148,6 +149,7 @@ function GmAndHelpers() {
       <OpenRow inner="jobs" />
       <From section="general">
         <GameJudgeRow />
+        <KeepBuildingRow />
         <KeptFilesRow remote={remote} />
       </From>
       <MoreOptions>

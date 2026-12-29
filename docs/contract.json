@@ -179725,6 +179725,43 @@
                 "type": "null"
               }
             ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
+            ]
           }
         },
         "required": [
@@ -180651,6 +180688,43 @@
                 "type": "null"
               }
             ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
+            ]
           }
         },
         "required": [
@@ -181313,6 +181387,9 @@
               "again": {
                 "type": "boolean",
                 "const": true
+              },
+              "keepBuilding": {
+                "type": "boolean"
               },
               "leave": {
                 "type": "boolean",
@@ -182108,6 +182185,43 @@
                 "type": "null"
               }
             ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
+            ]
           }
         },
         "required": [
@@ -182307,6 +182421,9 @@
                 }
               }
             }
+          },
+          "keepBuilding": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -182520,6 +182637,9 @@
                     "stores"
                   ]
                 }
+              },
+              "keepBuilding": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -182709,6 +182829,9 @@
                 }
               }
             }
+          },
+          "keepBuilding": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -183849,6 +183972,43 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
             ]
           }
         },
@@ -185598,6 +185758,43 @@
                     "type": "null"
                   }
                 ]
+              },
+              "keepBuilding": {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "stop": {
+                    "type": "object",
+                    "properties": {
+                      "why": {
+                        "type": "string",
+                        "enum": [
+                          "cost",
+                          "check",
+                          "judge",
+                          "unchecked",
+                          "question",
+                          "built"
+                        ]
+                      },
+                      "about": {
+                        "type": "string"
+                      },
+                      "taskId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "why",
+                      "about"
+                    ]
+                  }
+                },
+                "required": [
+                  "on"
+                ]
               }
             },
             "required": [
@@ -186807,6 +187004,43 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
             ]
           }
         },
@@ -214841,6 +215075,11 @@
           "playing",
           "runs"
         ]
+      }
+    },
+    "inf:game:building-changed": {
+      "payload": {
+        "type": "string"
       }
     },
     "inf:game:mail-changed": {

@@ -4347,6 +4347,30 @@
       <string>%1$ld قيد العمل</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>كيف تريد بناء هذه الأجزاء؟</string>
+      <key>one</key>
+      <string>كيف تريد بناء هذا الجزء؟</string>
+      <key>two</key>
+      <string>كيف تريد بناء هذين الجزأين؟</string>
+      <key>few</key>
+      <string>كيف تريد بناء هذه الأجزاء الـ%1$ld؟</string>
+      <key>many</key>
+      <string>كيف تريد بناء هذه الأجزاء الـ%1$ld؟</string>
+      <key>other</key>
+      <string>كيف تريد بناء هذه الأجزاء الـ%1$ld؟</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

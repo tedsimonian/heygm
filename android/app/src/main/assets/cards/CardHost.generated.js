@@ -122453,6 +122453,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which one makes you curious?`;
   }
+  function gameKeepDefault() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `واصل البناء في الألعاب الجديدة`;
+      case "cs":
+        return `Stavět dál v nových hrách`;
+      case "de":
+        return `In neuen Spielen weiterbauen`;
+      case "es":
+        return `Seguir construyendo en juegos nuevos`;
+      case "fr":
+        return `Continuer à construire dans les nouveaux jeux`;
+      case "ja":
+        return `新しいゲームで続けて作る`;
+      case "ko":
+        return `새 게임에서 계속 만들기`;
+      case "pl":
+        return `Buduj dalej w nowych grach`;
+      case "pt-BR":
+        return `Continuar construindo em jogos novos`;
+      case "ru":
+        return `Строить дальше в новых играх`;
+      case "vi":
+        return `Làm tiếp liên tục trong trò chơi mới`;
+      case "zh-Hans":
+        return `新游戏默认继续制作`;
+      case "zh-Hant":
+        return `新遊戲預設繼續製作`;
+      case "en-XA":
+        return `[Ķééþ ƀûîļðîñĝ îñ ñéŵ ĝáɱéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep building in new games‬`;
+    }
+    return `Keep building in new games`;
+  }
+  function gameKeepDefaultNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عندما تصلك خطة، يكون «واصل البناء» مختارًا مسبقًا وتتوالى أجزاؤها. يمكنك تغييره في الخطة وفي صفحة البناء.`;
+      case "cs":
+        return `Když dostanete plán, „Stavět dál“ už je vybráno a jeho části jdou jedna za druhou. Můžete to změnit v plánu i na stránce „Stavba“.`;
+      case "de":
+        return `Wenn du einen Plan bekommst, ist „Weiterbauen“ schon ausgewählt, und seine Teile folgen aufeinander. Du kannst es am Plan und auf der Bauen-Seite ändern.`;
+      case "es":
+        return `Cuando recibes un plan, «Seguir construyendo» ya está elegido y sus partes van una tras otra. Puedes cambiarlo en el plan y en la página Construir.`;
+      case "fr":
+        return `Quand tu reçois un plan, « Continuer à construire » est déjà choisi et ses parties se suivent. Tu peux le changer sur le plan et sur la page Construction.`;
+      case "ja":
+        return `計画が届いたとき「続けて作る」が選ばれていて、パートが次々に進みます。計画と「制作」のページで変更できます。`;
+      case "ko":
+        return `계획을 받을 때 “계속 만들기”가 이미 골라져 있어 부분들이 차례로 이어져요. 계획과 제작 페이지에서 바꿀 수 있어요.`;
+      case "pl":
+        return `Gdy dostajesz plan, „Buduj dalej” jest już wybrane i jego części idą jedna po drugiej. Możesz to zmienić w planie i na stronie „Budowa”.`;
+      case "pt-BR":
+        return `Quando você recebe um plano, “Continuar construindo” já está escolhido e as partes vêm uma atrás da outra. Você pode mudar isso no plano e na página Construção.`;
+      case "ru":
+        return `Когда вы получаете план, «Строить дальше» уже выбрано, и его части идут одна за другой. Это можно изменить в плане и на странице «Сборка».`;
+      case "vi":
+        return `Khi bạn nhận kế hoạch, “Làm tiếp liên tục” đã được chọn sẵn và các phần nối tiếp nhau. Bạn có thể đổi trên kế hoạch và ở trang Xây dựng.`;
+      case "zh-Hans":
+        return `拿到计划时，“继续制作”已经选好，各部分会一个接一个地做。你可以在计划上和“制作”页面里更改。`;
+      case "zh-Hant":
+        return `拿到計畫時，「繼續製作」已經選好，各部分會一個接一個地做。你可以在計畫上和「製作」頁面裡變更。`;
+      case "en-XA":
+        return `[Ŵĥéñ ýöû ĝéţ á þļáñ, Ķééþ ƀûîļðîñĝ îš áļŕéáðý þîçķéð, šö îţš þáŕţš ƒöļļöŵ éáçĥ öţĥéŕ. Ýöû çáñ çĥáñĝé îţ öñ ţĥé þļáñ áñð öñ ţĥé Ɓûîļð þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When you get a plan, Keep building is already picked, so its parts follow each other. You can change it on the plan and on the Build page.‬`;
+    }
+    return `When you get a plan, Keep building is already picked, so its parts follow each other. You can change it on the plan and on the Build page.`;
+  }
   function gameKeepGoing() {
     switch (currentLanguage()) {
       case "ar":
@@ -122487,6 +122557,361 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Keep going with a game‬`;
     }
     return `Keep going with a game`;
+  }
+  function gameKeepLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يدخل كل جزء لعبتك بعد أن يفحصه HeyGM، ثم يبدأ الجزء التالي.`;
+      case "cs":
+        return `Každá část přijde do vaší hry, jakmile ji HeyGM zkontroluje, a začne další.`;
+      case "de":
+        return `Jeder Teil kommt in dein Spiel, sobald HeyGM ihn geprüft hat, und der nächste startet.`;
+      case "es":
+        return `Cada parte entra en tu juego cuando HeyGM la ha comprobado, y empieza la siguiente.`;
+      case "fr":
+        return `Chaque partie entre dans ton jeu une fois vérifiée par HeyGM, puis la suivante commence.`;
+      case "ja":
+        return `HeyGMがチェックしたパートはゲームに入り、次のパートが始まります。`;
+      case "ko":
+        return `HeyGM이 검사한 부분은 게임에 들어가고, 다음 부분이 시작돼요.`;
+      case "pl":
+        return `Każda część trafia do twojej gry, gdy HeyGM ją sprawdzi, i zaczyna się następna.`;
+      case "pt-BR":
+        return `Cada parte entra no seu jogo depois que o HeyGM a verifica, e a próxima começa.`;
+      case "ru":
+        return `Каждая часть попадает в вашу игру после проверки HeyGM, и начинается следующая.`;
+      case "vi":
+        return `Mỗi phần vào trò chơi của bạn sau khi HeyGM kiểm tra, rồi phần tiếp theo bắt đầu.`;
+      case "zh-Hans":
+        return `HeyGM 检查过的部分会放进你的游戏，然后开始下一个。`;
+      case "zh-Hant":
+        return `HeyGM 檢查過的部分會放進你的遊戲，然後開始下一個。`;
+      case "en-XA":
+        return `[Éáçĥ þáŕţ ĝöéš îñţö ýöûŕ ĝáɱé öñçé ĤéýĜṀ ĥáš çĥéçķéð îţ, áñð ţĥé ñéẋţ öñé šţáŕţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each part goes into your game once HeyGM has checked it, and the next one starts.‬`;
+    }
+    return `Each part goes into your game once HeyGM has checked it, and the next one starts.`;
+  }
+  function gameKeepNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ من تلقاء نفسه`;
+      case "cs":
+        return `Začne sama`;
+      case "de":
+        return `Startet von selbst`;
+      case "es":
+        return `Empieza sola`;
+      case "fr":
+        return `Commence toute seule`;
+      case "ja":
+        return `自動で始まります`;
+      case "ko":
+        return `저절로 시작해요`;
+      case "pl":
+        return `Zacznie się sama`;
+      case "pt-BR":
+        return `Começa sozinha`;
+      case "ru":
+        return `Начнётся сама`;
+      case "vi":
+        return `Tự bắt đầu`;
+      case "zh-Hans":
+        return `自动开始`;
+      case "zh-Hant":
+        return `自動開始`;
+      case "en-XA":
+        return `[Šţáŕţš ƀý îţšéļƒ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Starts by itself‬`;
+    }
+    return `Starts by itself`;
+  }
+  function gameKeepNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتوالى أجزاء خطتك. أتوقف عندما أحتاج إليك.`;
+      case "cs":
+        return `Části vašeho plánu jdou jedna za druhou. Zastavím se, když vás budu potřebovat.`;
+      case "de":
+        return `Die Teile deines Plans folgen aufeinander. Ich halte an, wenn ich dich brauche.`;
+      case "es":
+        return `Las partes de tu plan van una tras otra. Me detengo cuando te necesito.`;
+      case "fr":
+        return `Les parties de ton plan se suivent. Je m’arrête quand j’ai besoin de toi.`;
+      case "ja":
+        return `計画のパートが次々に進みます。あなたが必要なときは止まります。`;
+      case "ko":
+        return `계획의 부분들이 차례로 이어져요. 당신이 필요하면 멈출게요.`;
+      case "pl":
+        return `Części twojego planu idą jedna po drugiej. Zatrzymam się, gdy coś będzie cię potrzebować.`;
+      case "pt-BR":
+        return `As partes do seu plano vêm uma atrás da outra. Eu paro quando preciso de você.`;
+      case "ru":
+        return `Части вашего плана идут одна за другой. Я остановлюсь, когда вы понадобитесь.`;
+      case "vi":
+        return `Các phần trong kế hoạch nối tiếp nhau. Tôi dừng khi cần bạn.`;
+      case "zh-Hans":
+        return `计划里的各部分一个接一个地做。需要你时我会停下来。`;
+      case "zh-Hant":
+        return `計畫裡的各部分一個接一個地做。需要你時我會停下來。`;
+      case "en-XA":
+        return `[Ţĥé þáŕţš öƒ ýöûŕ þļáñ ƒöļļöŵ éáçĥ öţĥéŕ. Î šţöþ ŵĥéñ šöɱéţĥîñĝ ñééðš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The parts of your plan follow each other. I stop when something needs you.‬`;
+    }
+    return `The parts of your plan follow each other. I stop when something needs you.`;
+  }
+  function gameKeepStopBuilt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل بناء كل أجزاء الخطة. حان وقت لعب لعبتك.`;
+      case "cs":
+        return `Všechny části plánu jsou postavené. Je čas zahrát si vaši hru.`;
+      case "de":
+        return `Alle Teile des Plans sind gebaut. Zeit, dein Spiel zu spielen.`;
+      case "es":
+        return `Todas las partes del plan están construidas. Es hora de jugar tu juego.`;
+      case "fr":
+        return `Toutes les parties du plan sont construites. À toi de jouer à ton jeu.`;
+      case "ja":
+        return `計画のパートがすべてできました。ゲームで遊んでみましょう。`;
+      case "ko":
+        return `계획의 모든 부분을 만들었어요. 이제 게임을 플레이해 보세요.`;
+      case "pl":
+        return `Wszystkie części planu są zbudowane. Czas zagrać w twoją grę.`;
+      case "pt-BR":
+        return `Todas as partes do plano estão construídas. Hora de jogar o seu jogo.`;
+      case "ru":
+        return `Все части плана готовы. Пора сыграть в вашу игру.`;
+      case "vi":
+        return `Mọi phần của kế hoạch đã làm xong. Đến lúc chơi trò chơi của bạn.`;
+      case "zh-Hans":
+        return `计划里的每个部分都做好了。来玩你的游戏吧。`;
+      case "zh-Hant":
+        return `計畫裡的每個部分都做好了。來玩你的遊戲吧。`;
+      case "en-XA":
+        return `[Éṽéŕý þáŕţ öƒ ţĥé þļáñ îš ƀûîļţ. Ţîɱé ţö þļáý ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every part of the plan is built. Time to play your game.‬`;
+    }
+    return `Every part of the plan is built. Time to play your game.`;
+  }
+  function gameKeepStopCheck(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل فحص «${part}» مرتين، فتوقفت لتلقي نظرة.`;
+      case "cs":
+        return `Kontrola části „${part}“ dvakrát selhala, proto čekám, až se podíváte.`;
+      case "de":
+        return `Die Prüfung von „${part}“ ist zweimal fehlgeschlagen, deshalb habe ich angehalten, damit du es dir ansiehst.`;
+      case "es":
+        return `La comprobación de «${part}» falló dos veces, así que me detuve para que lo mires.`;
+      case "fr":
+        return `La vérification de « ${part} » a échoué deux fois, je me suis donc arrêté pour que tu regardes.`;
+      case "ja":
+        return `「${part}」のチェックが2回失敗したので、見てもらうために止まりました。`;
+      case "ko":
+        return `“${part}”의 검사가 두 번 실패해서, 살펴보시도록 멈췄어요.`;
+      case "pl":
+        return `Sprawdzenie „${part}” nie powiodło się dwa razy, więc czekam, aż spojrzysz.`;
+      case "pt-BR":
+        return `A verificação de “${part}” falhou duas vezes, então parei para você olhar.`;
+      case "ru":
+        return `Проверка «${part}» не прошла два раза, поэтому я жду, пока вы посмотрите.`;
+      case "vi":
+        return `Lần kiểm tra “${part}” thất bại hai lần, nên tôi dừng để bạn xem.`;
+      case "zh-Hans":
+        return `“${part}”的检查失败了两次，所以我停下来等你看看。`;
+      case "zh-Hant":
+        return `「${part}」的檢查失敗了兩次，所以我停下來等你看看。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķ ƒáîļéð ţŵîçé öñ “${part}”, šö Î šţöþþéð ƒöŕ ýöû ţö ļööķ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The check failed twice on “‬${part}‮”, so I stopped for you to look.‬`;
+    }
+    return `The check failed twice on “${part}”, so I stopped for you to look.`;
+  }
+  function gameKeepStopCost(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلغ «${part}» حد التكلفة لديك، فتوقفت لتقرر.`;
+      case "cs":
+        return `Část „${part}“ dosáhla vašeho limitu nákladů, proto čekám na vaše rozhodnutí.`;
+      case "de":
+        return `„${part}“ hat dein Kostenlimit erreicht, deshalb habe ich angehalten, damit du entscheidest.`;
+      case "es":
+        return `«${part}» llegó a tu límite de gasto, así que me detuve para que decidas.`;
+      case "fr":
+        return `« ${part} » a atteint ta limite de coût, je me suis donc arrêté pour que tu décides.`;
+      case "ja":
+        return `「${part}」が費用の上限に達したので、決めてもらうために止まりました。`;
+      case "ko":
+        return `“${part}”가 비용 한도에 닿아서, 결정하시도록 멈췄어요.`;
+      case "pl":
+        return `„${part}” osiągnęła twój limit kosztów, więc czekam na twoją decyzję.`;
+      case "pt-BR":
+        return `“${part}” chegou ao seu limite de custo, então parei para você decidir.`;
+      case "ru":
+        return `«${part}» достигла вашего лимита расходов, поэтому я жду вашего решения.`;
+      case "vi":
+        return `“${part}” đã chạm giới hạn chi phí của bạn, nên tôi dừng để bạn quyết định.`;
+      case "zh-Hans":
+        return `“${part}”达到了你的花费上限，所以我停下来等你决定。`;
+      case "zh-Hant":
+        return `「${part}」達到了你的花費上限，所以我停下來等你決定。`;
+      case "en-XA":
+        return `[“${part}” ŕéáçĥéð ýöûŕ çöšţ ļîɱîţ, šö Î šţöþþéð ƒöŕ ýöû ţö ðéçîðé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${part}‮” reached your cost limit, so I stopped for you to decide.‬`;
+    }
+    return `“${part}” reached your cost limit, so I stopped for you to decide.`;
+  }
+  function gameKeepStopJudge(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وجد الحكم في «${part}» ما يخالف رؤيتك، فتوقفت لتلقي نظرة.`;
+      case "cs":
+        return `Porotce našel v části „${part}“ něco, co jde proti vaší vizi, proto čekám, až se podíváte.`;
+      case "de":
+        return `Der Juror hat in „${part}“ etwas gefunden, das gegen deine Vision geht, deshalb habe ich angehalten, damit du es dir ansiehst.`;
+      case "es":
+        return `El juez encontró en «${part}» algo que va contra tu visión, así que me detuve para que lo mires.`;
+      case "fr":
+        return `Le juge a trouvé dans « ${part} » quelque chose qui va contre ta vision, je me suis donc arrêté pour que tu regardes.`;
+      case "ja":
+        return `「${part}」にあなたのビジョンに反する点が見つかったので、見てもらうために止まりました。`;
+      case "ko":
+        return `“${part}”에서 비전에 어긋나는 점이 나와서, 살펴보시도록 멈췄어요.`;
+      case "pl":
+        return `Sędzia znalazł w „${part}” coś sprzecznego z twoją wizją, więc czekam, aż spojrzysz.`;
+      case "pt-BR":
+        return `O juiz achou em “${part}” algo que vai contra a sua visão, então parei para você olhar.`;
+      case "ru":
+        return `Судья нашёл в «${part}» то, что противоречит вашему видению, поэтому я жду, пока вы посмотрите.`;
+      case "vi":
+        return `Giám khảo thấy trong “${part}” có điều trái với tầm nhìn của bạn, nên tôi dừng để bạn xem.`;
+      case "zh-Hans":
+        return `评审发现“${part}”里有违背你愿景的地方，所以我停下来等你看看。`;
+      case "zh-Hant":
+        return `評審發現「${part}」裡有違背你願景的地方，所以我停下來等你看看。`;
+      case "en-XA":
+        return `[Ţĥé ĵûðĝé ƒöûñð šöɱéţĥîñĝ îñ “${part}” ţĥáţ ĝöéš áĝáîñšţ ýöûŕ ṽîšîöñ, šö Î šţöþþéð ƒöŕ ýöû ţö ļööķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The judge found something in “‬${part}‮” that goes against your vision, so I stopped for you to look.‬`;
+    }
+    return `The judge found something in “${part}” that goes against your vision, so I stopped for you to look.`;
+  }
+  function gameKeepStopNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف بعد هذا الجزء`;
+      case "cs":
+        return `Zastavit po této části`;
+      case "de":
+        return `Nach diesem Teil anhalten`;
+      case "es":
+        return `Parar después de esta parte`;
+      case "fr":
+        return `Arrêter après cette partie`;
+      case "ja":
+        return `このパートで止める`;
+      case "ko":
+        return `이 부분까지만 하고 멈추기`;
+      case "pl":
+        return `Zatrzymaj po tej części`;
+      case "pt-BR":
+        return `Parar depois desta parte`;
+      case "ru":
+        return `Остановиться после этой части`;
+      case "vi":
+        return `Dừng sau phần này`;
+      case "zh-Hans":
+        return `做完这部分就停`;
+      case "zh-Hant":
+        return `做完這部分就停`;
+      case "en-XA":
+        return `[Šţöþ áƒţéŕ ţĥîš þáŕţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stop after this part‬`;
+    }
+    return `Stop after this part`;
+  }
+  function gameKeepStopQuestion(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${title}» ينتظر جوابك، فتوقفت.`;
+      case "cs":
+        return `„${title}“ čeká na vaši odpověď, proto práce stojí.`;
+      case "de":
+        return `„${title}“ wartet auf deine Antwort, deshalb habe ich angehalten.`;
+      case "es":
+        return `«${title}» espera tu respuesta, así que me detuve.`;
+      case "fr":
+        return `« ${title} » attend ta réponse, je me suis donc arrêté.`;
+      case "ja":
+        return `「${title}」があなたの答えを待っているので、止まりました。`;
+      case "ko":
+        return `“${title}”에 답이 필요해서 멈췄어요.`;
+      case "pl":
+        return `„${title}” czeka na twoją odpowiedź, więc praca stoi.`;
+      case "pt-BR":
+        return `“${title}” espera a sua resposta, então parei.`;
+      case "ru":
+        return `«${title}» ждёт вашего ответа, поэтому работа остановлена.`;
+      case "vi":
+        return `“${title}” đang chờ bạn trả lời, nên tôi dừng.`;
+      case "zh-Hans":
+        return `“${title}”在等你回答，所以我停下来了。`;
+      case "zh-Hant":
+        return `「${title}」在等你回答，所以我停下來了。`;
+      case "en-XA":
+        return `[“${title}” ŵáîţš ƒöŕ ýöûŕ áñšŵéŕ, šö Î šţöþþéð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${title}‮” waits for your answer, so I stopped.‬`;
+    }
+    return `“${title}” waits for your answer, so I stopped.`;
+  }
+  function gameKeepStopUnchecked(input2) {
+    const part = input2.part;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أستطع فحص «${part}» بالكامل، فتوقفت لتلقي نظرة.`;
+      case "cs":
+        return `Část „${part}“ se nepodařilo úplně zkontrolovat, proto čekám, až se podíváte.`;
+      case "de":
+        return `Ich konnte „${part}“ nicht vollständig prüfen, deshalb habe ich angehalten, damit du es dir ansiehst.`;
+      case "es":
+        return `No pude comprobar del todo «${part}», así que me detuve para que lo mires.`;
+      case "fr":
+        return `Je n’ai pas pu tout vérifier dans « ${part} », je me suis donc arrêté pour que tu regardes.`;
+      case "ja":
+        return `「${part}」を十分にチェックできなかったので、見てもらうために止まりました。`;
+      case "ko":
+        return `“${part}”를 다 검사하지 못해서, 살펴보시도록 멈췄어요.`;
+      case "pl":
+        return `Nie udało się w pełni sprawdzić „${part}”, więc czekam, aż spojrzysz.`;
+      case "pt-BR":
+        return `Não consegui verificar “${part}” por completo, então parei para você olhar.`;
+      case "ru":
+        return `Проверить «${part}» полностью не удалось, поэтому я жду, пока вы посмотрите.`;
+      case "vi":
+        return `Tôi chưa kiểm tra được đầy đủ “${part}”, nên tôi dừng để bạn xem.`;
+      case "zh-Hans":
+        return `我没能完整检查“${part}”，所以我停下来等你看看。`;
+      case "zh-Hant":
+        return `我沒能完整檢查「${part}」，所以我停下來等你看看。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ çĥéçķ “${part}” ƒûļļý, šö Î šţöþþéð ƒöŕ ýöû ţö ļööķ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not check “‬${part}‮” fully, so I stopped for you to look.‬`;
+    }
+    return `I could not check “${part}” fully, so I stopped for you to look.`;
   }
   function gameLanguageNone() {
     switch (currentLanguage()) {
@@ -170688,6 +171113,278 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮you play it and say yes‬`;
     }
     return `you play it and say yes`;
+  }
+  function planPaceAsk(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `كيف تريد بناء هذه الأجزاء؟`;
+          case "one":
+            return `كيف تريد بناء هذا الجزء؟`;
+          case "two":
+            return `كيف تريد بناء هذين الجزأين؟`;
+          case "few":
+            return `كيف تريد بناء هذه الأجزاء الـ${count}؟`;
+          case "many":
+            return `كيف تريد بناء هذه الأجزاء الـ${count}؟`;
+          default:
+            return `كيف تريد بناء هذه الأجزاء الـ${count}؟`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Jak chcete postavit tuto část?`;
+          case "few":
+            return `Jak chcete postavit tyto ${count} části?`;
+          case "many":
+            return `Jak chcete postavit tyto ${count} části?`;
+          default:
+            return `Jak chcete postavit těchto ${count} částí?`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wie möchtest du diesen Teil bauen?`;
+          default:
+            return `Wie möchtest du diese ${count} Teile bauen?`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `¿Cómo quieres construir esta parte?`;
+          case "many":
+            return `¿Cómo quieres construir estas ${count} de partes?`;
+          default:
+            return `¿Cómo quieres construir estas ${count} partes?`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Comment veux-tu construire cette partie ?`;
+          case "many":
+            return `Comment veux-tu construire ces ${count} de parties ?`;
+          default:
+            return `Comment veux-tu construire ces ${count} parties ?`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `この ${count} 個のパートをどう作りますか？`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `이 ${count}개 부분을 어떻게 만들까요?`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Jak chcesz zbudować tę część?`;
+          case "few":
+            return `Jak chcesz zbudować te ${count} części?`;
+          case "many":
+            return `Jak chcesz zbudować te ${count} części?`;
+          default:
+            return `Jak chcesz zbudować te ${count} części?`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Como você quer construir esta parte?`;
+          case "many":
+            return `Como você quer construir estas ${count} de partes?`;
+          default:
+            return `Como você quer construir estas ${count} partes?`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Как вы хотите делать эту ${count} часть?`;
+          case "few":
+            return `Как вы хотите делать эти ${count} части?`;
+          case "many":
+            return `Как вы хотите делать эти ${count} частей?`;
+          default:
+            return `Как вы хотите делать эти ${count} части?`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Bạn muốn làm ${count} phần này thế nào?`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `这 ${count} 个部分，你想怎么做？`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `這 ${count} 個部分，你想怎麼做？`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ĥöŵ ðö ýöû ŵáñţ ţö ƀûîļð ţĥîš þáŕţ? ~~~~~~~~~~~~]`;
+          default:
+            return `[Ĥöŵ ðö ýöû ŵáñţ ţö ƀûîļð ţĥéšé ${count} þáŕţš? ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮How do you want to build this part?‬`;
+          default:
+            return `‮How do you want to build these ‬${count}‮ parts?‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `How do you want to build this part?`;
+      default:
+        return `How do you want to build these ${count} parts?`;
+    }
+  }
+  function planPaceKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `واصل البناء`;
+      case "cs":
+        return `Stavět dál`;
+      case "de":
+        return `Weiterbauen`;
+      case "es":
+        return `Seguir construyendo`;
+      case "fr":
+        return `Continuer à construire`;
+      case "ja":
+        return `続けて作る`;
+      case "ko":
+        return `계속 만들기`;
+      case "pl":
+        return `Buduj dalej`;
+      case "pt-BR":
+        return `Continuar construindo`;
+      case "ru":
+        return `Строить дальше`;
+      case "vi":
+        return `Làm tiếp liên tục`;
+      case "zh-Hans":
+        return `继续制作`;
+      case "zh-Hant":
+        return `繼續製作`;
+      case "en-XA":
+        return `[Ķééþ ƀûîļðîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮Keep building‬`;
+    }
+    return `Keep building`;
+  }
+  function planPaceKeepWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتوالى الأجزاء. تصلك صور عند اكتمالها، ويتوقف العمل عندما يحتاج شيء إليك.`;
+      case "cs":
+        return `Části jdou jedna za druhou. Dostanete obrázky, když jsou hotové, a vše se zastaví, když vás něco potřebuje.`;
+      case "de":
+        return `Die Teile folgen aufeinander. Du bekommst Bilder, wenn sie fertig sind, und es hält an, wenn du gebraucht wirst.`;
+      case "es":
+        return `Las partes van una tras otra. Recibes imágenes cuando se terminan, y se detiene cuando te necesita.`;
+      case "fr":
+        return `Les parties se suivent. Tu reçois des images quand elles sont prêtes, et tout s’arrête quand on a besoin de toi.`;
+      case "ja":
+        return `パートが次々に進みます。できあがるたびに画像が届き、あなたが必要なときは止まります。`;
+      case "ko":
+        return `부분들이 차례로 이어져요. 완성될 때마다 그림을 보여 주고, 당신이 필요하면 멈춰요.`;
+      case "pl":
+        return `Części idą jedna po drugiej. Dostajesz obrazki, gdy są gotowe, a wszystko staje, gdy coś cię potrzebuje.`;
+      case "pt-BR":
+        return `As partes vêm uma atrás da outra. Você recebe imagens quando ficam prontas, e tudo para quando algo precisa de você.`;
+      case "ru":
+        return `Части идут одна за другой. Вы получаете картинки, когда они готовы, и всё останавливается, когда нужны вы.`;
+      case "vi":
+        return `Các phần nối tiếp nhau. Bạn nhận hình ảnh khi từng phần xong, và nó dừng khi cần bạn.`;
+      case "zh-Hans":
+        return `各部分一个接一个地做。每完成一个你都会看到图片，需要你时它会停下来。`;
+      case "zh-Hant":
+        return `各部分一個接一個地做。每完成一個你都會看到圖片，需要你時它會停下來。`;
+      case "en-XA":
+        return `[Þáŕţš ƒöļļöŵ éáçĥ öţĥéŕ. Ýöû ĝéţ þîçţûŕéš áš ţĥéý ļáñð, áñð îţ šţöþš ŵĥéñ šöɱéţĥîñĝ ñééðš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Parts follow each other. You get pictures as they land, and it stops when something needs you.‬`;
+    }
+    return `Parts follow each other. You get pictures as they land, and it stops when something needs you.`;
+  }
+  function planPaceWithMe() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب كل جزء معي`;
+      case "cs":
+        return `Hrát každou část se mnou`;
+      case "de":
+        return `Jeden Teil mit mir spielen`;
+      case "es":
+        return `Jugar cada parte conmigo`;
+      case "fr":
+        return `Jouer chaque partie avec moi`;
+      case "ja":
+        return `パートごとに一緒に遊ぶ`;
+      case "ko":
+        return `부분마다 함께 플레이하기`;
+      case "pl":
+        return `Graj ze mną w każdą część`;
+      case "pt-BR":
+        return `Jogar cada parte comigo`;
+      case "ru":
+        return `Играть в каждую часть со мной`;
+      case "vi":
+        return `Chơi từng phần cùng tôi`;
+      case "zh-Hans":
+        return `每个部分都和我一起玩`;
+      case "zh-Hant":
+        return `每個部分都和我一起玩`;
+      case "en-XA":
+        return `[Þļáý éáçĥ þáŕţ ŵîţĥ ɱé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Play each part with me‬`;
+    }
+    return `Play each part with me`;
+  }
+  function planPaceWithMeWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتوقف HeyGM بعد كل جزء لتلعبه وتغيّر رأيك إن شئت.`;
+      case "cs":
+        return `HeyGM se zastaví po každé části, abyste si ji mohli zahrát a změnit názor.`;
+      case "de":
+        return `HeyGM hält nach jedem Teil an, damit du ihn spielen und dich umentscheiden kannst.`;
+      case "es":
+        return `HeyGM se detiene después de cada parte para que la juegues y puedas cambiar de idea.`;
+      case "fr":
+        return `HeyGM s’arrête après chaque partie pour que tu y joues et puisses changer d’avis.`;
+      case "ja":
+        return `HeyGMはパートが終わるたびに止まります。遊んでみて、考えを変えることもできます。`;
+      case "ko":
+        return `HeyGM이 부분마다 멈춰서, 직접 플레이하고 생각을 바꿀 수 있어요.`;
+      case "pl":
+        return `HeyGM zatrzymuje się po każdej części, żeby można było zagrać i zmienić zdanie.`;
+      case "pt-BR":
+        return `O HeyGM para depois de cada parte para você jogar e poder mudar de ideia.`;
+      case "ru":
+        return `HeyGM останавливается после каждой части, чтобы вы сыграли и могли передумать.`;
+      case "vi":
+        return `HeyGM dừng sau mỗi phần để bạn chơi thử và có thể đổi ý.`;
+      case "zh-Hans":
+        return `每做完一个部分，HeyGM 就停下来，让你试玩，也可以改主意。`;
+      case "zh-Hant":
+        return `每做完一個部分，HeyGM 就停下來，讓你試玩，也可以改主意。`;
+      case "en-XA":
+        return `[ĤéýĜṀ šţöþš áƒţéŕ éṽéŕý þáŕţ šö ýöû çáñ þļáý îţ áñð çĥáñĝé ýöûŕ ɱîñð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM stops after every part so you can play it and change your mind.‬`;
+    }
+    return `HeyGM stops after every part so you can play it and change your mind.`;
   }
   function planPartAnswers() {
     switch (currentLanguage()) {
@@ -418665,7 +419362,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdeaTold,
     gameIdeasMore,
     gameIdeasTitle,
+    gameKeepDefault,
+    gameKeepDefaultNote,
     gameKeepGoing,
+    gameKeepLine,
+    gameKeepNext,
+    gameKeepNote,
+    gameKeepStopBuilt,
+    gameKeepStopCheck,
+    gameKeepStopCost,
+    gameKeepStopJudge,
+    gameKeepStopNow,
+    gameKeepStopQuestion,
+    gameKeepStopUnchecked,
     gameLanguageNone,
     gameLanguageTitle,
     gameLanguageWhy,
@@ -420003,6 +420712,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planNeedTaskMerged,
     planNeedTaskMergedFor,
     planNeedYourYes,
+    planPaceAsk,
+    planPaceKeep,
+    planPaceKeepWhy,
+    planPaceWithMe,
+    planPaceWithMeWhy,
     planPartAnswers,
     planPartCareful,
     planPartOnlyIf,
@@ -429408,7 +430122,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdeaTold": [],
     "gameIdeasMore": [],
     "gameIdeasTitle": [],
+    "gameKeepDefault": [],
+    "gameKeepDefaultNote": [],
     "gameKeepGoing": [],
+    "gameKeepLine": [],
+    "gameKeepNext": [],
+    "gameKeepNote": [],
+    "gameKeepStopBuilt": [],
+    "gameKeepStopCheck": ["part"],
+    "gameKeepStopCost": ["part"],
+    "gameKeepStopJudge": ["part"],
+    "gameKeepStopNow": [],
+    "gameKeepStopQuestion": ["title"],
+    "gameKeepStopUnchecked": ["part"],
     "gameLanguageNone": [],
     "gameLanguageTitle": [],
     "gameLanguageWhy": [],
@@ -430746,6 +431472,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planNeedTaskMerged": ["key", "title"],
     "planNeedTaskMergedFor": ["key", "title", "why"],
     "planNeedYourYes": [],
+    "planPaceAsk": ["count"],
+    "planPaceKeep": [],
+    "planPaceKeepWhy": [],
+    "planPaceWithMe": [],
+    "planPaceWithMeWhy": [],
     "planPartAnswers": [],
     "planPartCareful": ["part"],
     "planPartOnlyIf": ["choice"],

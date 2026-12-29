@@ -3653,7 +3653,19 @@
     <string name="gameIdeaTold">Tu idea</string>
     <string name="gameIdeasMore">Tres ideas más</string>
     <string name="gameIdeasTitle">¿Cuál te da curiosidad?</string>
+    <string name="gameKeepDefault">Seguir construyendo en juegos nuevos</string>
+    <string name="gameKeepDefaultNote">Cuando recibes un plan, «Seguir construyendo» ya está elegido y sus partes van una tras otra. Puedes cambiarlo en el plan y en la página Construir.</string>
     <string name="gameKeepGoing">Seguir con un juego</string>
+    <string name="gameKeepLine">Cada parte entra en tu juego cuando HeyGM la ha comprobado, y empieza la siguiente.</string>
+    <string name="gameKeepNext">Empieza sola</string>
+    <string name="gameKeepNote">Las partes de tu plan van una tras otra. Me detengo cuando te necesito.</string>
+    <string name="gameKeepStopBuilt">Todas las partes del plan están construidas. Es hora de jugar tu juego.</string>
+    <string name="gameKeepStopCheck">La comprobación de «%1$s» falló dos veces, así que me detuve para que lo mires.</string>
+    <string name="gameKeepStopCost">«%1$s» llegó a tu límite de gasto, así que me detuve para que decidas.</string>
+    <string name="gameKeepStopJudge">El juez encontró en «%1$s» algo que va contra tu visión, así que me detuve para que lo mires.</string>
+    <string name="gameKeepStopNow">Parar después de esta parte</string>
+    <string name="gameKeepStopQuestion">«%1$s» espera tu respuesta, así que me detuve.</string>
+    <string name="gameKeepStopUnchecked">No pude comprobar del todo «%1$s», así que me detuve para que lo mires.</string>
     <string name="gameLanguageNone">No, o todavía no</string>
     <string name="gameLanguageTitle">¿Conoces algún lenguaje de programación?</string>
     <string name="gameLanguageWhy">Solo importa cuando dos motores encajan igual de bien.</string>
@@ -6499,6 +6511,15 @@
     <string name="planNeedTaskMerged">%1$s «%2$s» se fusione</string>
     <string name="planNeedTaskMergedFor">%1$s «%2$s» se fusione (para %3$s)</string>
     <string name="planNeedYourYes">lo juegues y digas que sí</string>
+    <plurals name="planPaceAsk">
+        <item quantity="one">¿Cómo quieres construir esta parte?</item>
+        <item quantity="many">¿Cómo quieres construir estas %1$s de partes?</item>
+        <item quantity="other">¿Cómo quieres construir estas %1$s partes?</item>
+    </plurals>
+    <string name="planPaceKeep">Seguir construyendo</string>
+    <string name="planPaceKeepWhy">Las partes van una tras otra. Recibes imágenes cuando se terminan, y se detiene cuando te necesita.</string>
+    <string name="planPaceWithMe">Jugar cada parte conmigo</string>
+    <string name="planPaceWithMeWhy">HeyGM se detiene después de cada parte para que la juegues y puedas cambiar de idea.</string>
     <string name="planPartAnswers">Encuentra la respuesta y no cambia nada</string>
     <string name="planPartCareful">Construir la parte %1$s con una revisión cuidadosa</string>
     <string name="planPartOnlyIf">Solo si eliges «%1$s»</string>

@@ -1,4 +1,5 @@
 import { COMFORTS, GAME_PITCH_MAX, type PathAnswers, SAFE, STORES } from "@shared/game/answers";
+import { type KeepBuildingView, stopSaid } from "@shared/game/keepBuilding";
 import {
   GAME_NAME_MAX,
   type GameView,
@@ -13,6 +14,7 @@ import {
 } from "@shared/game/path";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { saidLine, wordedLine } from "@shared/i18n/said";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
 import { keepTyped, useTyped } from "../app/typedWords";
@@ -106,6 +108,13 @@ export function StepPage({
   useEffect(() => {
     if (news !== undefined) void readGameAgain();
   }, [news]);
+  useEffect(
+    () =>
+      window.heygm.game.onBuilding((repoId) => {
+        if (repoId === game.repoId) void readGameAgain();
+      }),
+    [game.repoId],
+  );
   const work = (all ?? []).filter(
     (one) =>
       one.state === "you" ||
@@ -122,7 +131,9 @@ export function StepPage({
           <h1 ref={heading} tabIndex={-1} className="fm-game-title">
             {STEP_WORDS[step]()}
           </h1>
-          <p className="fm-game-why">{LINES[step]()}</p>
+          <p className="fm-game-why">
+            {step === "build" && game.keepBuilding?.on ? m.gameKeepLine() : LINES[step]()}
+          </p>
         </div>
         <GmPicture face={work.some(({ state }) => state === "working") ? "work" : "rest"} small />
       </header>
@@ -337,8 +348,19 @@ const STATE_WORDS = {
   next: m.gameWorkNext,
 };
 
-/** The real work on the game, each piece opened by its own button. `wait` says what a running one does. */
-function WorkRows({ work, wait }: { work: readonly GameWork[]; wait?: string }) {
+/**
+ * The real work on the game, each piece opened by its own button. `wait` says what a running one
+ * does, and `next` what a part does that waits for no yes.
+ */
+function WorkRows({
+  work,
+  wait,
+  next,
+}: {
+  work: readonly GameWork[];
+  wait?: string;
+  next?: string;
+}) {
   return work.map(({ task, state, apart }) => (
     <li
       key={task.id}
@@ -360,7 +382,7 @@ function WorkRows({ work, wait }: { work: readonly GameWork[]; wait?: string }) 
             ? m.shellWorkLeftOut()
             : apart
               ? m.shellWorkNotJoined()
-              : STATE_WORDS[state]()}
+              : (state === "next" && next) || STATE_WORDS[state]()}
         </Mark>
         <Button
           variant="secondary"
@@ -896,12 +918,43 @@ function PlanPage({ game, work }: PageProps) {
   );
 }
 
+/** Whether the plan's parts follow each other, and why they wait now (docs/game-path.md, "Keep building"). */
+function KeepBuilding({ view: { on, stop } }: { view: KeepBuildingView }) {
+  const busy = useGamePath((s) => s.busy);
+  const name = useId();
+  const why = stop && wordedLine(saidLine(stopSaid(stop)));
+  return (
+    <ul className="fm-game-list">
+      <Row
+        name="keep-building"
+        icon={why ? "arrow" : "brick"}
+        tone={why ? "need" : on ? "work" : "off"}
+        title={<span id={name}>{m.planPaceKeep()}</span>}
+        sub={
+          <span role="status" data-game-keep-why={stop?.why}>
+            {why ?? m.gameKeepNote()}
+          </span>
+        }
+        end={
+          <Switch
+            checked={on}
+            disabled={busy}
+            aria-labelledby={name}
+            onChange={(keepBuilding) => void changeGame({ keepBuilding })}
+          />
+        }
+      />
+    </ul>
+  );
+}
+
 function BuildPage({ game, work, all }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   const play = usePlay("build", game, work);
   const waiting = waitingOne(work);
   const working = work.some(isWorking);
   const asked = work.some(({ state }) => state !== "next");
+  const keeps = game.keepBuilding?.on === true;
   // The approved plan's next part, once the work it is built on is in the game.
   const next = work.find(({ state, task }) => state === "next" && task.blockedBy.length === 0);
   const round = next && (
@@ -915,17 +968,24 @@ function BuildPage({ game, work, all }: PageProps) {
     </Button>
   );
   // A game that was playable before the round is played after its part is built.
-  const at = play.played
-    ? "show"
-    : asked && play.can
-      ? "play"
-      : waiting
-        ? "waiting"
-        : working
-          ? "helpers"
-          : asked && !round
-            ? "nothing"
-            : "part";
+  // While the parts follow each other nothing asks for the person, until one of them does.
+  const stop = game.keepBuilding?.stop;
+  const at =
+    keeps && stop && waiting
+      ? "waiting"
+      : keeps && (working || (next && !stop))
+        ? "helpers"
+        : play.played
+          ? "show"
+          : asked && play.can
+            ? "play"
+            : waiting
+              ? "waiting"
+              : working
+                ? "helpers"
+                : asked && !round
+                  ? "nothing"
+                  : "part";
   return (
     <>
       {at === "show" && (
@@ -954,7 +1014,27 @@ function BuildPage({ game, work, all }: PageProps) {
       )}
       {at === "play" && play.now}
       {at === "waiting" && waiting && <Waiting work={waiting} foot={play.elsewhere} />}
-      {at === "helpers" && <Helpers work={work} foot={play.elsewhere} />}
+      {at === "helpers" && (
+        <Helpers
+          work={work}
+          foot={
+            <>
+              {keeps && (
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  pending={busy}
+                  data-game-keep-stop=""
+                  onClick={() => void changeGame({ keepBuilding: false })}
+                >
+                  {m.gameKeepStopNow()}
+                </Button>
+              )}
+              {keeps ? play.play(false) : play.elsewhere}
+            </>
+          }
+        />
+      )}
       {at === "part" && (
         <Now
           icon="brick"
@@ -973,6 +1053,10 @@ function BuildPage({ game, work, all }: PageProps) {
           {round && <CostNote repoId={game.repoId} />}
         </Now>
       )}
+      {/* Only a plan's parts follow each other, and they stand under their plan. */}
+      {game.keepBuilding && (keeps || work.some(({ task }) => task.parentId !== null)) && (
+        <KeepBuilding view={game.keepBuilding} />
+      )}
       {/* What was put off for this round is asked where the round is built. */}
       <PlayerNotes game={game} work={all} adding="none" onOpen={open} />
       <ul className="fm-game-list">
@@ -980,6 +1064,7 @@ function BuildPage({ game, work, all }: PageProps) {
           work={besideNotes(work, game).filter((one) =>
             at === "helpers" ? !isWorking(one) : at !== "waiting" || one !== waiting,
           )}
+          next={keeps && !game.keepBuilding?.stop ? m.gameKeepNext() : undefined}
         />
         {at !== "play" && play.row}
       </ul>

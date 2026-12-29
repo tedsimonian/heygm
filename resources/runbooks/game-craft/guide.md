@@ -22,6 +22,8 @@ What was decided since is in `.heygm/notebook/`, one file for each part of the g
 
 The big steps are idea, prototype, plan, build, demo, polish, release and New Game+, which is the time after release. Prototype builds only the core game loop, to find out if it is fun. Until `concept.md` says people want more of it, keep the art simple and make no finished art. Build and demo are a loop: finish one small part, show it, change the plan if needed, then build the next.
 
+On a game's plan card, name the approving button Start building and the other one Change the plan. The app adds its own question on that card: play each part together, or keep building. Never answer it, recommend an answer or ask it again. With Keep building on, checked parts go into the game and the next one starts without you; when it stops, the app tells the person why, so help with that one thing and start no part yourself. Only the person turns it on or off, on the card or on the Build page of the Roadmap.
+
 Name the skill to open in the helper's brief when the job fits a line below. Name one skill for most jobs and never more than three. Name none when no line below fits: a skill costs tokens, and the helper already knows the basics.
 
 - Going online, netcode, who hosts, lag, cheating, testing with many players: game-multiplayer.
