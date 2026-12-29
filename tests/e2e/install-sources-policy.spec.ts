@@ -238,6 +238,7 @@ test("adds runbooks and panels only from places the organization's policy allows
     });
 
     await test.step("Remove takes each away from the keyboard", async () => {
+      await openSettingsPlace(page, "general", { item: "your-panels", keys: true });
       const panels = settingRow(page, "your-panels");
       const blocked = panels.locator('[data-off-panel="installed:token-meter"]');
       const removePanel = blocked.locator("[data-panels-remove]");

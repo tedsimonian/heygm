@@ -554,7 +554,10 @@ export function AccountGroup({
                       variant="ghost"
                       data-add-ai-cancel=""
                       data-step-back=""
-                      onClick={closeList}
+                      onClick={() => {
+                        landing.end();
+                        closeList();
+                      }}
                     >
                       {m.accountsConnectCancel()}
                     </Button>
@@ -622,6 +625,8 @@ function useLanding({
   marked: boolean;
   ref: React.RefObject<HTMLDivElement | null>;
   line: React.ReactNode;
+  /** Lets the landing go: the person closed what it opened. */
+  end: () => void;
 } {
   const arrival = useShellStore((s) => s.accountArrival);
   const [landed, setLanded] = useState<{
@@ -730,6 +735,10 @@ function useLanding({
     provider: landed?.provider?.id,
     marked,
     ref,
+    end: () => {
+      setMarked(false);
+      setLanded(null);
+    },
     line:
       landed && phase === "kept" && reach !== "in-reach" ? (
         <ArrivalWait

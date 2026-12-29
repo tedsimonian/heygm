@@ -1,4 +1,4 @@
-import { type Card, cardModelWords } from "@shared/cards";
+import { type Card, cardModelWords, cardTakesReplies } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import { RISK_DIMENSIONS, RISK_LABELS, type RiskAssessment, riskStep } from "@shared/risk";
@@ -200,6 +200,7 @@ export function AdvancedPanel({
             {chosen === "more" && card && (
               <HtmlCardBody
                 key={card.id}
+                cardId={cardTakesReplies(card) ? card.id : undefined}
                 linkCardId={card.id}
                 body={story}
                 folds

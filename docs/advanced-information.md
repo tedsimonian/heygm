@@ -9,6 +9,7 @@ Nothing is lost: each fact a card or page leaves out has one place in the panel.
 `cutBody` (`src/renderer/src/cards/bodyFold.ts`) reads a card's body and keeps its picture, its questions and its first words, up to 30 words, and says whether it held anything back.
 The card's body is told which part to draw (`part` on `HtmlCardBody`), so the card and the panel draw one document and no word is ever changed or dropped.
 Whatever a yes lets through stays on the card too: the exact call, the steps after a merge, and a demo to play.
+So does text the person takes out of the app (`data-inf-copy`), with its Copy button and the words that say what it is.
 A card that hands over a web page to sign in or pay on stays whole, and so does a short one.
 A long body with something to try, or with several questions, has tabs instead ([Card body authoring contract](card-authoring.md), "Tabs in a long card").
 The model, the reasoning, the checks, the cost, the branch and the files never stand on the card.
@@ -26,6 +27,7 @@ and the tab last read stays chosen for the next card.
 Its tabs show only where they hold something:
 
 - The long version: the part of the body the card held back.
+  Its pictures and words take notes as the card's own do, and a press on such a note opens the panel there (`revealNote`, `src/renderer/src/cards/annotationBridge.ts`).
 - What it did: the job's latest lines, each with its time.
 - What you asked: the job's goal, the person's own words, its game, its tags and its pull requests (`RecordAsked`).
 - What can go wrong: every risk rating with its reason.

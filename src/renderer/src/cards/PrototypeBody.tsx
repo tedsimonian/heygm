@@ -1148,6 +1148,7 @@ function SrcdocCardBody(props: SrcdocProps) {
     props.admit,
     props.revisionStart,
     markedOpener(props, frameRef),
+    props.part,
   );
   // A page without a script holds only its animations, so its held drawing
   // is the one the card shows.
@@ -1319,6 +1320,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     props.admit,
     props.revisionStart,
     markedOpener(props, frameRef),
+    props.part,
   );
   useActivation(controllerRef, active);
 

@@ -1088,14 +1088,22 @@ for (const { shape, decoration, folded } of [
       const frame = cardBody(page, PLUGIN_PLAN_TITLE);
       const entry = shownEntry(page);
       const recommended = frame.locator('input[value="own-files"]');
-      const approve = entry.getByRole("button", { name: "Approve and build", exact: true });
+      const approve = entry.locator('[data-card-press="build"]');
+      const part = (name: string) => entry.locator(`[data-card-part="${name}"]`);
       await expect(entry.locator("[data-card-question-step]")).toHaveCount(2);
       await expect(frame.locator("input:checked")).toHaveCount(0);
       await expect(frame.locator("[data-inf-default-label]")).toHaveCount(2);
       await expect(answersLine(page)).toHaveText(pickedLine(0, 2, 0, { defaults: 2 }));
+      // The plan opens on its picture, and nobody agrees to a question they never saw: the
+      // default button leads to the questions until a step has opened their tab.
+      await expect(part("try")).toHaveAttribute("aria-selected", "true");
+      await expect(recommended).toBeHidden();
+      await expect(approve).toContainText(m.cardPartToAsk());
       await focusOn(approve);
       await pressWindowKey(app, "J", ["meta"]);
       await untilFocused(recommended);
+      await expect(part("ask")).toHaveAttribute("aria-selected", "true");
+      await expect(approve).toContainText("Approve and build");
       if (folded) {
         await expect(frame.locator("details")).toHaveAttribute("open", "");
         await frame
@@ -1107,15 +1115,23 @@ for (const { shape, decoration, folded } of [
       await untilFocused(recommended);
       if (shape === "script outside a figure") {
         const zoom = frame.getByRole("button", { name: "Increase preview size" });
+        // The preview's own controls stand under Try it; a step from them opens the questions.
+        // By key, since a step is still scrolling its question into view as its focus lands.
+        const openPreview = async () => {
+          await pressKey(part("try"), "Enter");
+          await expect(part("try")).toHaveAttribute("aria-selected", "true");
+        };
         await focusOn(approve);
         await pressWindowKey(app, "J", ["meta", "shift"]);
         await untilFocused(frame.locator('input[value="claude-code"]'));
+        await openPreview();
         await pressKey(zoom, "=");
         await expect(frame.locator("#preview-size")).toHaveText("125%");
         await frameHoldsWindowFocus(zoom);
         await pressWindowKey(app, "{", ["shift"]);
         await pressKey(zoom, "Shift+BracketLeft");
         await untilFocused(recommended);
+        await openPreview();
         await focusOn(zoom);
         await pressWindowKey(app, "}", ["shift"]);
         await pressKey(zoom, "Shift+BracketRight");
@@ -1123,6 +1139,7 @@ for (const { shape, decoration, folded } of [
         await pressWindowKey(app, "J", ["meta", "shift"]);
         await untilFocused(recommended);
         const sources = frame.getByRole("button", { name: "Show or hide the source question" });
+        await openPreview();
         await pressKey(sources, "Enter");
         await expect(entry.locator("[data-card-question-step]")).toHaveCount(0);
         // Every question left has its answer, so the count is only heard.

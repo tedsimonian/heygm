@@ -11,9 +11,11 @@ import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
 import {
+  closeAdvanced,
   expandDock,
   expectRecordTaskStatus,
   nowFrame,
+  openRecordDetails,
   pressRow,
   recordCard,
   reportLine,
@@ -186,8 +188,12 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
   ).toBeVisible({ timeout: 30_000 });
   await pressRow(page, row.key);
   const pane = recordCard(page);
-  await expect(pane.getByText(row.key, { exact: true })).toBeVisible();
+  await expect(pane).toHaveAttribute("data-task-record", row.id);
   await expectRecordTaskStatus(page);
+  // The number people quote for a task stands in Advanced information.
+  const facts = await openRecordDetails(page);
+  await expect(facts.locator("[data-record-key]")).toContainText(row.key);
+  await closeAdvanced(page);
   // The record pane sizes to its content and only then clamps into the
   // window (`paneGeometry.ts`: a row near the bottom of a tall panel must
   // not push the pane off the window). Wait for that measurement to settle,

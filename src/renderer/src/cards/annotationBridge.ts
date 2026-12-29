@@ -1,31 +1,56 @@
+import { cardBodyMarkup } from "@shared/cardBodyMarkup";
 import { type CardNote, placeKey } from "@shared/cardNotes";
 import { notePartIn, noteTarget, pickedNote, sameNoteTarget } from "@shared/cardNoteTargets";
 import { cardNavigationParts } from "@shared/cardParts";
 import { CARD_REPLY_MAX_CHARS } from "@shared/cards";
 import type { FrameAnnotationTarget, FramePicture } from "@shared/plugins/bridge";
 import { useLayoutEffect, useMemo, useRef } from "react";
+import { chooseAdvancedTab, setAdvancedOpen } from "../app/advancedOpen";
 import { useShellStore } from "../app/store";
 import type { FrameController } from "../plugins/frames/frameController";
 import { whenFrameHeld } from "../plugins/frames/frameFocus";
+import { cutBody, cutsCard } from "./bodyFold";
 import { startCardCursorAtWordsEnd } from "./cardVisual";
-import { cardBodyHtml } from "./prototypeSrcdoc";
+import { type BodyPart, cardBodyHtml } from "./prototypeSrcdoc";
 import { revealInCard } from "./RevisionNavigation";
 import { useAnnotationHome } from "./useAnnotationHome";
 
 export type NoteReveal = "revealed" | "missing" | "unavailable";
 
-const bridges = new Map<
-  string,
-  {
-    sync: (clear?: boolean) => void;
-    reveal: (note: CardNote, edit: boolean, mark?: number) => Promise<NoteReveal>;
-    partNote: (picked: FrameAnnotationTarget) => CardNote | undefined;
-    partOf: (note: CardNote) => number | undefined;
-    focusWords: () => void;
-  }
->();
+/** How long a press on a note waits for a body to draw: one drawn again, or the held-back words it opened. */
+const BODY_DRAWS_WITHIN_MS = 1_000;
+const REST_DRAWS_WITHIN_MS = 5_000;
+const ASK_EVERY_MS = 100;
+
+type Bridge = {
+  /** It draws the words the card holds back, in Advanced information. */
+  rest: boolean;
+  sync: (clear?: boolean) => void;
+  reveal: (note: CardNote, edit: boolean, mark?: number) => Promise<NoteReveal>;
+  partNote: (picked: FrameAnnotationTarget) => CardNote | undefined;
+  partOf: (note: CardNote) => number | undefined;
+  /** The card leaves the note's part to Advanced information. */
+  holdsBack: (note: CardNote) => boolean;
+  focusWords: () => void;
+};
+/** Each card's drawn bodies: its own first, then the rest beside it while Advanced information shows it. */
+const bridges = new Map<string, Bridge[]>();
+const bodiesOf = (cardId: string): readonly Bridge[] => bridges.get(cardId) ?? [];
+
+function bindBridge(cardId: string, bridge: Bridge): () => void {
+  bridges.set(
+    cardId,
+    [...bodiesOf(cardId), bridge].sort((a, b) => Number(a.rest) - Number(b.rest)),
+  );
+  return () => {
+    const left = bodiesOf(cardId).filter((each) => each !== bridge);
+    if (left.length > 0) bridges.set(cardId, left);
+    else bridges.delete(cardId);
+  };
+}
+
 export function syncAnnotation(cardId?: string): void {
-  if (cardId) bridges.get(cardId)?.sync();
+  if (cardId) for (const bridge of bodiesOf(cardId)) bridge.sync();
 }
 
 /** One note, by what it points at: two places marked in one picture are two notes. */
@@ -45,7 +70,7 @@ export function sameNote(a: CardNote, b: CardNote): boolean {
  * on at once (docs/keyboard.md, "Selecting words by keys").
  */
 export function focusPointAt(cardId: string, words = false): void {
-  const bridge = bridges.get(cardId);
+  const [bridge] = bodiesOf(cardId);
   if (words && bridge) {
     requestAnimationFrame(() => bridge.focusWords());
     return;
@@ -69,12 +94,12 @@ export function offersPointAt(cardId: string): boolean {
 
 /** The note a part of the card's body takes, keyed as a pick in the frame keys it; undefined for no such part. */
 export function partNote(cardId: string, picked: FrameAnnotationTarget): CardNote | undefined {
-  return bridges.get(cardId)?.partNote(picked);
+  return bodiesOf(cardId)[0]?.partNote(picked);
 }
 
 /** Where a note's part starts in the body drawn now; undefined once a revision took the part away. */
 export function notePartOf(cardId: string, note: CardNote): number | undefined {
-  return bridges.get(cardId)?.partOf(note);
+  return bodiesOf(cardId)[0]?.partOf(note);
 }
 
 /** Queue (or replace) a note and close its editor; the frame's selection clears with it. */
@@ -91,7 +116,7 @@ export function queueNote(cardId: string, note: CardNote): void {
       annotationPick: null,
     };
   });
-  bridges.get(cardId)?.sync(true);
+  for (const bridge of bodiesOf(cardId)) bridge.sync(true);
 }
 
 export function removeNote(cardId: string, note: CardNote): void {
@@ -169,13 +194,36 @@ export function dismissEmptyAnnotation(cardId: string | undefined): boolean {
  * picture, the picture viewer opened at its mark (`mark` is the number it is drawn with).
  * `edit` also opens the note's editor there.
  */
-export function revealNote(
+export async function revealNote(
   cardId: string,
   note: CardNote,
   edit = false,
   mark?: number,
 ): Promise<NoteReveal> {
-  return bridges.get(cardId)?.reveal(note, edit, mark) ?? Promise.resolve("unavailable");
+  const ask = async (): Promise<NoteReveal> => {
+    for (const bridge of bodiesOf(cardId)) {
+      const shown = await bridge.reveal(note, edit, mark);
+      if (shown !== "unavailable") return shown;
+    }
+    return "unavailable";
+  };
+  const [own] = bodiesOf(cardId);
+  const first = await ask();
+  if (!own || first !== "unavailable") return first;
+  const held = own.holdsBack(note);
+  if (held) {
+    // The card leaves the part to Advanced information, so that opens on it.
+    chooseAdvancedTab("more");
+    setAdvancedOpen("card", true);
+  }
+  // A body drawn again, as at a new width, answers once it is up.
+  const until = performance.now() + (held ? REST_DRAWS_WITHIN_MS : BODY_DRAWS_WITHIN_MS);
+  while (performance.now() < until && bodiesOf(cardId).length > 0) {
+    await new Promise((resolve) => setTimeout(resolve, ASK_EVERY_MS));
+    const shown = await ask();
+    if (shown !== "unavailable") return shown;
+  }
+  return "unavailable";
 }
 
 /** The note whose mark the viewer opens at: the number it is drawn with, and whether its editor opens too. */
@@ -197,6 +245,8 @@ export function useAnnotationBridge(
   originalToRendered?: (start: number) => number,
   /** Opens the picture viewer at a note's mark; false when the pictures are none it shows. */
   openMarked?: OpenMarked,
+  /** Which half of a long body it draws; absent, the whole. */
+  part?: BodyPart,
 ): void {
   const supported = useAnnotationHome();
   const parts = useMemo(() => (supported ? cardNavigationParts(body) : []), [body, supported]);
@@ -218,10 +268,12 @@ export function useAnnotationBridge(
         return t ? [t] : [];
       });
       controller.current?.annotate(mode, queued, current, mode && !previousMode, clear);
-      if (mode && !previousMode) frame.current?.focus();
+      // The keyboard goes to the card's own words; the rest beside it takes marks too.
+      if (mode && !previousMode && part !== "rest") frame.current?.focus();
       previousMode = mode;
     };
-    const bridge = {
+    const bridge: Bridge = {
+      rest: part === "rest",
       sync,
       partNote: (picked: FrameAnnotationTarget) =>
         pickedNote({
@@ -238,6 +290,13 @@ export function useAnnotationBridge(
         }),
       partOf: (note: CardNote) =>
         notePartIn(latest.current.parts, note, latest.current.originalToRendered),
+      holdsBack: (note: CardNote) => {
+        const start = target(note)?.start;
+        const card = useShellStore.getState().cards.find((each) => each.id === cardId);
+        if (start === undefined || (card && !cutsCard(card, latest.current.body))) return false;
+        const { html } = cardBodyMarkup(latest.current.body);
+        return cutBody(html)?.rest.includes(`data-inf-target="${start}"`) === true;
+      },
       focusWords: () => {
         if (!startCardCursorAtWordsEnd(frame.current)) frame.current?.focus();
       },
@@ -274,7 +333,7 @@ export function useAnnotationBridge(
         return "revealed";
       },
     };
-    bridges.set(cardId, bridge);
+    const unbind = bindBridge(cardId, bridge);
     controller.current?.update({
       onAnnotation: (picked, box, focusComment, keys) => {
         if (latest.current.admit?.() === false || useShellStore.getState().sendingReplies[cardId])
@@ -354,13 +413,13 @@ export function useAnnotationBridge(
     });
     return () => {
       unsubscribe();
-      if (bridges.get(cardId) === bridge) bridges.delete(cardId);
+      unbind();
       if (useShellStore.getState().annotationPick?.cardId === cardId)
         useShellStore.setState({ annotationPick: null });
       if (useShellStore.getState().annotationOffer?.cardId === cardId)
         useShellStore.setState({ annotationOffer: null });
     };
-  }, [cardId, controller, frame, supported]);
+  }, [cardId, controller, frame, part, supported]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a revised body remaps every kept target
   useLayoutEffect(() => {
     syncAnnotation(cardId);

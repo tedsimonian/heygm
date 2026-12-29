@@ -18,7 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { cardBody } from "./frames";
 import { launchApp, SHORT_TICK } from "./launch";
-import { taskKey, taskKeyLinks } from "./rails";
+import { closeAdvanced, openCardRest, taskKey } from "./rails";
 import {
   STUCK_ALERT_ANSWER,
   STUCK_ALERT_QUESTION,
@@ -105,15 +105,17 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
     const { page } = launched;
     const title = await stallTitle(page, "stuck-task", TASK_TITLE, idleSince);
     await expect(shownCard(page, title)).toBeVisible();
-    // Its head names the task once, by the key that leads it as on every
-    // card about a task (INF-418: it read "SCR-1 · SCR-1").
+    // Its head names the task once, by its title, a button that opens the
+    // task as on every card about one (INF-418: it read "SCR-1 · SCR-1").
     const key = await taskKey(page, TASK_TITLE);
     const head = shownCard(page, title).locator("[data-card-head]");
-    await expect(taskKeyLinks(head.locator("[data-card-key]"))).toHaveText([key]);
-    expect((await head.innerText()).split(key)).toHaveLength(2);
+    await expect(head.locator("[data-card-task]")).toHaveText([TASK_TITLE]);
+    await expect(head.locator("[data-card-task]")).toHaveAttribute("data-card-task", key);
+    expect((await head.innerText()).split(TASK_TITLE)).toHaveLength(2);
     const body = cardBody(page, title);
     await expect(body.getByText("What it last said: I updated the index.")).toBeVisible();
-    await expect(body.getByText("For anything else, reply here.")).toBeVisible();
+    const rest = await openCardRest(page);
+    await expect(rest.getByText("For anything else, reply here.")).toBeVisible();
     const entry = shownEntry(page);
     for (const label of ["Nudge", "Back to backlog", "Discard"]) {
       await expect(entry.getByRole("button", { name: label, exact: true })).toBeVisible();
@@ -125,10 +127,15 @@ test("a crewmate stuck past every nudge and wake is the app's own card, which ta
     expect(
       cards.filter((card) => card.taskId === "stuck-task").map((card) => [card.id, card.author]),
     ).toEqual([[stallCardId("stuck-task"), "host"]]);
-    await expect(body.getByText(/ladder|wake|steer|supervis|harness|inbox|rung/i)).toHaveCount(0);
+    for (const words of [body, rest])
+      await expect(words.getByText(/ladder|wake|steer|supervis|harness|inbox|rung/i)).toHaveCount(
+        0,
+      );
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: test.info().outputPath("idle-ladder-stall-card.png") });
 
+    // Beside the card there is room for one: Advanced information, or its thread.
+    await closeAdvanced(page);
     const reply = cardReply(page);
     await expect(reply.field).toBeVisible();
     await reply.field.click();
@@ -431,7 +438,7 @@ test("a standing task's card comes only after the first mate let two wakes go, a
     const title = nextMoveCardTitle("Tidy the export");
     await expect(shownCard(page, title)).toBeVisible();
     await expect(
-      cardBody(page, title).getByText("Your GM was told twice and did not answer."),
+      (await openCardRest(page)).getByText("Your GM was told twice and did not answer."),
     ).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: test.info().outputPath("idle-ladder-net-card.png") });

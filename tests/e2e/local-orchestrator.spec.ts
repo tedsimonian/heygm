@@ -6,7 +6,8 @@ import {
   localOrchestratorLine,
 } from "../../src/core/orchestrator/localOrchestrator";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
-import { firstRunHintOnThisComputer, hintOnThisComputer } from "./dictation";
+import { hintOnThisComputer } from "./dictation";
+import { firstGameBox, justTalkFromStart } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, mockProviderOverrideModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
@@ -143,16 +144,14 @@ test.describe
           problem: null,
         });
         await expect(section.getByText(seated)).toBeVisible();
-        await page.getByRole("button", { name: "Back" }).click();
+        await page.getByRole("button", { name: "Back", exact: true }).click();
         await expect(gate).toHaveCount(0);
         await expect(feedLine(page, seatLine(controlUrl))).toBeVisible({ timeout: 20_000 });
         // The gate went open -> closed for the first time, so this is the
-        // app's first launch as far as the input knows: the first-run hint,
-        // not the standard one, until the captain's first turn.
-        const input = page.getByPlaceholder(firstRunHintOnThisComputer());
-        await expect(input).toBeEnabled({ timeout: 20_000 });
-        await input.fill("hello from the settings seat");
-        await input.press("Enter");
+        // app's first launch as far as Home knows: the captain's first words
+        // go through the first game's start, not the message box.
+        await expect(firstGameBox(page)).toBeEnabled({ timeout: 20_000 });
+        await justTalkFromStart(page, "hello from the settings seat");
         await expect
           .poll(
             () =>
@@ -178,7 +177,7 @@ test.describe
           "aria-checked",
           "false",
         );
-        await page.getByRole("button", { name: "Back" }).click();
+        await page.getByRole("button", { name: "Back", exact: true }).click();
         // The stage is showing the cards the seat's turns produced, so the
         // gate's caption stays under them; the input is where the gate is
         // felt: disabled, with the gated line.

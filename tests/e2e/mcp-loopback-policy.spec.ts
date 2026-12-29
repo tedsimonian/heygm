@@ -10,6 +10,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
@@ -155,6 +156,7 @@ test("restrictLoopbackMcp holds a saved server on ::1 with its reason, refuses o
       await expect(tab).toHaveCount(0);
       await pressWindowKey(app, ",", ["meta"]);
       await expect(settingsSection(page, "general")).toBeVisible();
+      await openSettingsPlace(page, "helpers", { keys: true });
       const policyRow = settingRow(page, "policy-restrictLoopbackMcp");
       await expect(policyRow).toContainText(m.settingsPolicyLoopbackMcp());
       await expect(policyRow).toContainText(m.settingsPolicyLoopbackMcpLimited());

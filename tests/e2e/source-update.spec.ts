@@ -53,6 +53,12 @@ function sourceCopy(behind: number) {
   return { copy, from, to, starter };
 }
 
+/** The starter's folder, and none of the made-up version other journeys are offered (`hermeticEnv`), which would win. */
+const fromSource = (starter: string) => ({
+  HEYGM_DEV_STARTER: starter,
+  HEYGM_SIMULATE_UPDATE: "0",
+});
+
 // INF-5635's approved plan, piece 2: an app pnpm dev's starter started offers
 // Update and restart when main has newer commits, reached by keys, and hands
 // the update to the starter: it leaves its request naming both commits and ends.
@@ -64,7 +70,7 @@ test("a copy run from source updates from the keyboard, handing the update to it
   const { copy, from, to, starter } = sourceCopy(1);
   const launched = await launchApp({
     withMockProvider: true,
-    env: { HEYGM_DEV_STARTER: starter },
+    env: fromSource(starter),
   });
   const { app, page } = launched;
   try {
@@ -100,7 +106,7 @@ test("a copy run from source that is up to date refuses the update command, sayi
   const { starter } = sourceCopy(0);
   const launched = await launchApp({
     withMockProvider: true,
-    env: { HEYGM_DEV_STARTER: starter },
+    env: fromSource(starter),
   });
   const { app, page } = launched;
   try {
@@ -131,7 +137,7 @@ test("a copy run from source saves a crewmate's running work before it asks its 
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [updateResume(1)],
-    env: { HEYGM_DEV_STARTER: starter },
+    env: fromSource(starter),
   });
   const { app, page } = launched;
   try {

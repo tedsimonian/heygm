@@ -160,8 +160,8 @@ test.describe
       await test.step("the one switch takes it back with the captain's own panels, and brings it back", async () => {
         const panel = page.locator('[data-side-panel="token-meter"]');
         await page.getByRole("button", { name: "Settings", exact: true }).click();
-        await expect(settingRow(page, "your-panels").getByText(YOUR_PANELS_WORDS.on)).toBeVisible();
         await openSettingsPlace(page, "general", { item: "your-panels" });
+        await expect(settingRow(page, "your-panels").getByText(YOUR_PANELS_WORDS.on)).toBeVisible();
         await panelsSwitch(page).click();
         await expect(panelsSwitch(page)).toHaveAttribute("aria-checked", "false");
         await expect.poll(async () => (await snapshot(page)).extensions).toEqual([]);

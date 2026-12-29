@@ -18,13 +18,13 @@ import { MOCK_CLOSING_SENTENCES, MOCK_RISK, SPAWN_PROMPT_MARKER } from "./mockPr
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { openAdvancedTab, taskFact } from "./rails";
+import { openAdvancedTab } from "./rails";
 import {
   MOCK_SELF_MERGE_CHANGE_TITLE,
   SELF_MERGE_NOTE_PROMPT_MARKER,
   selfMergeNote,
 } from "./scenarios/selfMergeNote";
-import { riskRatings, shownCard } from "./stack";
+import { factsStrip, riskRatings, shownCard } from "./stack";
 
 /**
  * INF-1219, the captain's words: "this card UI in heygm needs an UX
@@ -161,8 +161,8 @@ test("a merge card the app merges on its own shows once, after the merge, with i
         "data-risk-level",
         rating.level,
       );
-    const facts = await openAdvancedTab(page, "ai");
-    await expect(taskFact(facts, "change").locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
+    await openAdvancedTab(page, "ai");
+    await expect(factsStrip(frame).change.locator("a")).toHaveAttribute("href", /\/pull\/\d+$/);
     // One note: no closing note of the first mate's beside it.
     expect(
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
