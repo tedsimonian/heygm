@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-keep-building",
+      "reason": "Repo rule: the public docs explain keep building, the judge, game checks and player messages; nothing in the app changes."
+    }
+  ]
+}

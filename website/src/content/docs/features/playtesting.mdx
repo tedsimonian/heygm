@@ -1,7 +1,8 @@
 ---
 title: Playtesting
-description: HeyGM plays your game before you do.
+description: HeyGM opens, plays and judges every version before it reaches you.
 ---
+import Look from '../../../components/Look.astro';
 import Shot from '../../../components/Shot.astro';
 import Pick from '../../../components/Pick.astro';
 import Try from '../../../components/Try.astro';
@@ -15,18 +16,38 @@ An AI that says "done" hasn't told you much. Does the game open? Does the jump s
 	pick={{ key: 'step', options: ['The first build', 'After the fix'] }}
 />
 
-## What happens in a playtest
+## Every version gets checked
 
-1. **HeyGM opens the build** and presses the keys a player would press.
-2. **It takes pictures** and looks for crashes, frozen frames, blank screens, slow frame rates and memory that keeps growing.
-3. **It checks what matters in your game,** like whether the hero really moves when you press right.
-4. **A build that fails goes back** to the guy who made it, with the pictures.
+There's nothing to set up. From the first version on, this happens before you hear about it:
 
-Ask your GM to set up the checks as soon as your game opens. From then on, every new version goes through them before it reaches you.
+1. **HeyGM opens your game** and watches for a crash, a freeze, a blank screen or an error. This check costs you no AI at all.
+2. **It plays by your game's own rules.** Bigger jobs bring their own checks, like "the hero can cross the river". HeyGM presses the keys to find out, and keeps an eye on slow frames and memory that keeps growing.
+3. **A version that fails goes back** to the guy who made it, with the pictures.
+4. **The judge reads every version that passes** and compares it with your vision.
 
-<Shot screen="runs" alt="HeyGM shows a picture of the example game and says: Your game runs. A button says: Play it now." caption="It runs, and here's the picture to show for it." />
+## The judge
+
+You ask for scarier falls. You get them, and now every fall sends the player back to the start. Nothing crashed, but on day one you wrote "Falling never sends you far back".
+
+**The judge** remembers that line. It's a second AI that didn't build the version, and it reads each one next to [your vision](../one-record/). When a line breaks, the guy gets one chance to mend it. Whatever is left shows up on your card, with your own words beside it.
+
+<Look
+	alt="The card for a finished version of the example game. It says what changed, that the game opens and runs, and that the judge has one line to look at."
+	stops={[
+		{ screen: 'judge-card', area: '18 11 64 67', name: 'The card', text: "Every finished version comes to you like this: why it was made, what changed, and what the checks found." },
+		{ screen: 'judge-card', area: '19 54 62 12', name: 'The judge', text: 'It names the line from your vision and what goes against it: "A fall now starts the whole level again."' },
+		{ screen: 'judge-failed', area: '19 54 62 12', name: 'A failed check', text: 'If something still fails, the card tells you what. Nothing gets hidden behind a green light.' },
+		{ screen: 'judge-card', area: '35 62 47 14', name: 'Your call', text: 'Press <b>Play</b> and see for yourself. Then add it to the game, ask for a review, or throw it out.' },
+	]}
+/>
+
+The judge only advises. Maybe the new fall is better and the old line has to go, and that's for you to say. Would you rather judge alone? There's a switch.
+
+<Shot screen="judge-switch" alt="The settings page GM and helpers, with a switch named Judge each version against my vision." caption="Settings > GM and helpers" />
 
 ## The games it can play
+
+Web games are checked from the very first version. For the others, ask your GM to set up checks as soon as the game opens.
 
 <Pick
 	title="What are you making?"
@@ -38,13 +59,11 @@ Ask your GM to set up the checks as soon as your game opens. From then on, every
 	]}
 />
 
-Whatever it can't check, it tells you, so a green light always means something was really tried.
+Whatever it couldn't open or test, it tells you on the card, along with the reason.
 
 ## A second pair of eyes
 
 It's hard to see your own mistakes, and AI is no different. A risky change goes to a guy who didn't make it, on a different company's model when you have one connected.
-
-There's also a reviewer that looks past the bugs. It holds each new build up against [the vision you wrote](../one-record/) and tells you where the game has started to wander away from it.
 
 ## You're still the one who knows if it's fun
 
@@ -58,6 +77,7 @@ Paste what they said into HeyGM, and each note becomes a fix, a plan for the nex
 
 ## Next steps
 
+- [Let the studio keep building](../keep-building/), now that every version gets checked
 - [Listen to your players](../../learn/feedback/) and hear what they mean
 - [Fix a game that isn't fun](../../guides/not-fun/)
 - [Smooth out a stuttering game](../../learn/stutter/)

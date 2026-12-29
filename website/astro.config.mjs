@@ -79,6 +79,7 @@ export default defineConfig({
 						'features/studio',
 						'features/questions',
 						'features/roadmap',
+						'features/keep-building',
 						'features/story',
 						'features/editors',
 						'features/one-record',

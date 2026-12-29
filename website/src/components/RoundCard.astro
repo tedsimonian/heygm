@@ -1,0 +1,99 @@
+---
+// The card HeyGM brings at the end of a round, drawn for this page. Press an answer to see what comes of it.
+import { Image } from 'astro:assets';
+import { pictures } from '../look';
+import Moves from './Moves.astro';
+
+const numbers = [
+	{ big: '5 of 6', text: 'passed the first time' },
+	{ big: '1', text: 'sent back by the judge' },
+	{ big: '$2.10', text: 'for each finished part, down from $2.60' },
+];
+---
+
+<Moves />
+<div class="play round-card not-content">
+	<div class="head">
+		<Image src={pictures.gm} alt="" width={144} />
+		<p class="title">Round 2 is done</p>
+	</div>
+	<ul>
+		{numbers.map((one) => <li><b>{one.big}</b> {one.text}</li>)}
+	</ul>
+	<p class="fix"><strong>One thing to fix</strong> Trees were drawn at the wrong size twice. I can add a check that measures every new picture.</p>
+	<div class="try-picks" role="radiogroup" aria-label="Add the check?">
+		<label><input type="radio" name="round-card" value="add" /><span>Add the check</span></label>
+		<label><input type="radio" name="round-card" value="later" /><span>Not now</span></label>
+	</div>
+	<p class="answer" data-for="none">What would you say?</p>
+	<p class="answer" data-for="add">From now on, a tree at the wrong size goes back before you see it.</p>
+	<p class="answer" data-for="later">Fine. Your next round builds the way this one did.</p>
+</div>
+
+<style>
+	.round-card {
+		padding: 1.1rem 1.25rem 1.25rem;
+	}
+	p,
+	ul {
+		margin: 0;
+		padding: 0;
+	}
+	.head {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+	.head :global(img) {
+		width: 3.5rem;
+		height: auto;
+	}
+	.title {
+		color: var(--ink);
+		font: var(--display-weight) calc(1.4rem * var(--type-scale)) / 1.3 var(--display);
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		gap: 0.6rem;
+		margin-top: 1rem;
+		list-style: none;
+	}
+	li,
+	.fix {
+		padding: 0.8rem 1rem 0.9rem;
+		border-radius: var(--corner-small);
+		background: var(--box);
+		color: var(--muted);
+		font-size: var(--sl-text-sm);
+		line-height: 1.45;
+	}
+	b {
+		display: block;
+		color: var(--ink);
+		font-size: 1.7rem;
+		line-height: 1.2;
+	}
+	.fix {
+		margin-top: 0.6rem;
+	}
+	.fix strong {
+		display: block;
+		color: var(--ink);
+		font-size: var(--sl-text-base);
+	}
+	.try-picks {
+		padding: 1rem 0 0;
+	}
+	.answer {
+		margin-top: 0.8rem;
+	}
+	.answer:not([data-for='none']),
+	.round-card:has(input:checked) [data-for='none'] {
+		display: none;
+	}
+	.round-card:has([value='add']:checked) [data-for='add'],
+	.round-card:has([value='later']:checked) [data-for='later'] {
+		display: block;
+	}
+</style>
