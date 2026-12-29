@@ -87,4 +87,16 @@ describe("the sources of HeyGM's game advice", () => {
     });
     expect(replaced).toEqual([]);
   });
+
+  it("hold for what the GM and its helpers look up themselves", () => {
+    for (const page of ["guide.md", "crew.md"]) {
+      const served = readFileSync(join(skills, "..", page), "utf8");
+      for (const trusted of [
+        "people who shipped such games",
+        "the maker of the engine or store",
+        "published research",
+      ])
+        expect(served, page).toContain(trusted);
+    }
+  });
 });
