@@ -31,9 +31,9 @@ Two windows on one computer have a perfect connection. Your players won't. HeyGM
 | **Good** | In the same house |
 | **Home** | On normal home internet |
 | **Phone** | On a phone, on a train |
-| **Bad** | On hotel Wi-Fi, with a cut halfway through |
+| **Bad** | On hotel Wi-Fi |
 
-It should be fun on **Home** and fair on **Phone**. On **Bad**, nobody should lose their items.
+It should be fun on **Home** and fair on **Phone**. On **Bad**, nobody should lose their items. HeyGM can also cut the connection for a few seconds, to see if your game comes back.
 
 ## 4. Build it like it will be cheated
 

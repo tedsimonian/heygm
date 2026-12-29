@@ -18,11 +18,11 @@ Your studio doesn't start from zero. HeyGM connects to the tools game developers
 
 ## Connect one
 
-Open **Settings > Games and tools > Art and sound tools** for your art and sound accounts, or **Other connections** for an engine. Press the tool you want:
+Open **Settings > Games and tools**. Blender and your art and sound accounts are under **Art and sound tools**, and engines are under **Other connections**. Press the tool you want:
 
 - **Tripo and Meshy** sign you in through your browser.
 - **PixelLab and ElevenLabs** ask for the key from your account.
-- **Unity, Unreal Engine, Godot and Blender** run on your own computer. HeyGM fills in the details and shows you what to have ready.
+- **Unity, Unreal Engine, Godot and Blender** run on your own computer. HeyGM fills in the details and shows you what to have ready. You'll need Unity 6, Unreal Engine 5.8, Godot 4.7 or Blender 5.1, or anything newer.
 
 Don't see your tool? Anything that speaks MCP can be connected the same way, and you can add [skills and plugins](../../setup/plugins/) made for other AI tools too.
 
@@ -32,7 +32,7 @@ HeyGM works with GitHub, GitHub Enterprise, GitLab and Bitbucket, so your game's
 
 ## You control the spending
 
-These are your own accounts, so HeyGM is careful with them. When a job uses credits, it asks before it starts. Set a limit you're comfortable with, and smaller jobs under it can go ahead on their own. Some actions start switched off, such as deleting your PixelLab work or cloning a voice, until you decide otherwise.
+These are your own accounts, so HeyGM is careful with them. A small job can go ahead under your limit, which starts at $1. Anything above it, or with a price HeyGM can't know, waits for your yes. Some actions start switched off, such as deleting your PixelLab work or cloning a voice, until you decide otherwise.
 
 ## Next steps
 

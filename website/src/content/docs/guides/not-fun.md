@@ -27,7 +27,7 @@ Pick one, describe your own, or turn them all down. Nothing in your game changes
 
 ## 3. Play the difference
 
-The right guy makes the change, HeyGM checks the new version, and you get the result with pictures from before and after. Play it, then keep it, ask for another pass, or throw it out.
+The right guy makes the change, HeyGM checks the new version, and you get the result, with pictures when there's something to see. Play it, then keep it, ask for another pass, or throw it out.
 
 :::tip[Get better answers]
 **Describe the moment, not the solution.** "I stopped caring at the second cave" gives HeyGM more to work with than "make the cave smaller".

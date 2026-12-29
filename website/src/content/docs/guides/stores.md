@@ -31,7 +31,7 @@ Sell 1,000 copies at $10 and you've made $10,000. If the store keeps 30%, you ha
 
 ## HeyGM has the checklist
 
-Choose your stores on the Release step and HeyGM shows what each one wants from you, in order: the account, the fee, the forms, the page, the age rating, the upload and the final check. Every step links to the store's own page, and you press the publish button yourself.
+Choose your stores on the Release step and HeyGM shows what each one wants from you, in order: the account, the fee, the forms, the page, the age rating, the upload and the final check. The steps link straight to the store's own pages, and you press the publish button yourself.
 
 [Get ready to launch](../../features/launch/)
 

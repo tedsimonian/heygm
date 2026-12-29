@@ -22,7 +22,7 @@ HeyGM can line your characters up as plain silhouettes, so you'll notice when tw
 
 ## Checked before it goes in
 
-Every file is measured on its way in: the right size, the right palette, a sprite sheet that divides evenly, a model that isn't too heavy, a sound that isn't clipped. Then it's placed where your engine expects to find it.
+Every file is checked on its way in: the right size, the right palette, a sprite sheet that divides evenly, a model that isn't too heavy, a sound that isn't clipped. Then it goes where your engine expects to find it. For Unreal Engine, GameMaker, Construct 3 and GDevelop, HeyGM lays the files ready and tells you what to do in the editor.
 
 ## Licenses, sorted
 
@@ -30,7 +30,7 @@ Each asset carries a record of who made it, which tool or shop it came from and 
 
 ## Paid jobs wait for you
 
-Some tools charge per job. HeyGM asks before it goes over the amount you've set, and before every new 3D model until you tell it not to. [Set your limits](../../setup/costs/)
+Some tools charge per job. HeyGM asks before a job goes over the amount you've set, and before every new 3D model until you tell it not to. [Set your limits](../../setup/costs/)
 
 ## Next steps
 

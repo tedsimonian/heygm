@@ -7,13 +7,13 @@ Installing a game engine for the first time can take longer than making somethin
 
 ## Find what you already have
 
-Press **Look for it** and HeyGM checks your computer for your engine. If it's there, you're done. If it's somewhere unusual, point HeyGM at the folder.
+Press **Look for it** and HeyGM checks your computer for your engine. If it's there, you're done. If it's somewhere HeyGM didn't look, press **Choose folder** and point it there.
 
 ## Install what you're missing
 
-For anything you don't have, HeyGM shows the steps for your engine on your system: the maker's download page, the file to choose, the options that matter and the ones to leave alone. When you've finished, press **Look again** to see that it worked.
+On Windows and Linux, HeyGM shows the steps for your engine right there: the maker's download page, the file to choose, the options that matter and the ones to leave alone. When you've finished, press **Look again** to see that it worked.
 
-You do the installing, so nothing lands on your computer without you. If you get stuck, press **I am stuck, help me** and tell the GM what's on your screen.
+You do the installing, so nothing lands on your computer without you. If you get stuck, press **I am stuck, help me** and tell the GM what's on your screen. On a Mac, press **Show me how to install it** and your GM takes you through it.
 
 ## Engines HeyGM knows
 

@@ -14,9 +14,9 @@ Your GM lives on one computer, and the others connect to it. Choose one that sta
 Each computer you add can do one or both of these:
 
 - **Control the studio.** Open HeyGM there and you'll see the same game, the same board and the same GM.
-- **Take work.** Builds, tests and jobs run on that machine, so your main one stays fast.
+- **Take work.** Jobs run on that machine, so your main one stays fast.
 
-A game can stay on one computer, or HeyGM can choose the best one for each job. That's handy when a Windows build has to be played on Windows.
+A game can stay on one computer, or HeyGM can choose the best one for each job. Game tests run where your GM lives, so if you're making a Windows game, a Windows PC is a good home for it.
 
 ## Add a computer
 

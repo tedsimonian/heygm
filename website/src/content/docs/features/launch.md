@@ -7,7 +7,7 @@ Finishing a game and releasing a game are two different jobs. The second one has
 
 ## A checklist for your store
 
-Pick where people will get your game and HeyGM shows that store's own steps in order, with a link to the right page for each one. It covers itch.io, Steam, the Epic Games Store, Google Play and your own website. Tick things off as you go, and start early: some stores make you wait a month.
+Pick where people will get your game and HeyGM shows that store's own steps in order, with links to the right pages. It covers itch.io, Steam, the Epic Games Store, Google Play and your own website. Tick things off as you go, and start early: some stores make you wait a month.
 
 [Compare the stores](../../guides/stores/)
 
@@ -16,7 +16,7 @@ Pick where people will get your game and HeyGM shows that store's own steps in o
 Your GM knows your game better than any copywriter you could hire, because it has the whole record. Ask it for:
 
 - **A store description** that says what the game is in its first line
-- **Store pictures** in every size your store asks for
+- **Store pictures** that match your game, in the sizes on your store's own page
 - **Screenshots** that show the game at its best, and a shot list for your trailer
 - **A press text and launch posts** you can send out under your own name
 
@@ -37,7 +37,7 @@ The release guy sets them up with you.
 
 Before the big day, HeyGM [plays the final build](../playtesting/), goes through your asset licenses, writes your credits and lists what was made with AI for the stores that ask. After that, download your own game the way a player would, and play it.
 
-Then press **Release** yourself. That moment belongs to you.
+Then press the store's publish button yourself. That moment belongs to you.
 
 ## Next steps
 

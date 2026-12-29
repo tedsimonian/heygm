@@ -9,11 +9,12 @@ HeyGM doesn't sell you another subscription. Connect the one you have, and your 
 
 | | |
 | --- | --- |
-| **Subscriptions** | Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenCode Go, Antigravity |
+| **Subscriptions** | Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenCode Go |
+| **For the guys only** | Antigravity. Your GM needs one of the others |
 | **Pay as you go** | OpenRouter, Amazon Bedrock |
 | **Your own** | Any server that speaks a common AI API, including models on your own computer |
 
-Connect more than one and HeyGM uses them together. When one runs out of allowance, it offers to move the waiting work to another.
+Connect more than one and HeyGM uses them together. When one runs out of allowance, it moves the waiting work to another or asks you first.
 
 Open **Settings > AI and spending > AI accounts** to add, pause or remove an account.
 
@@ -26,7 +27,7 @@ Renaming a button doesn't need the same brain as writing netcode. HeyGM sorts mo
 | **Simple** | Small text and number changes |
 | **Normal** | Most features and fixes |
 | **Hard** | Big systems, tricky bugs and careful reviews |
-| **On demand** | Your most powerful model, only when you ask for it |
+| **On demand** | Your most powerful model. The guys use it only when you ask |
 
 Drag a model to another level under **Models for jobs**, or just say which one you want: "Let Opus write this scene."
 

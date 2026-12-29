@@ -5,7 +5,7 @@ description: Let the game decide. HeyGM works with all of them.
 
 Ask the internet which engine to use and you'll be reading for a week. The short answer is that it depends on your game, so start there.
 
-HeyGM has no favorite. When your prototype is fun, it looks at your genre, your look, your features and the devices you're aiming for, and suggests two engines with its reasons. Price and licenses never influence that suggestion. Take one, pick another, or name an engine it has never heard of.
+HeyGM has no favorite. On the Prototype step it looks at your genre, your look, your features and the devices you're aiming for, and suggests two engines with its reasons. Price and licenses never influence that suggestion. Take one, pick another, or name an engine it has never heard of.
 
 ## Do you need one at all?
 

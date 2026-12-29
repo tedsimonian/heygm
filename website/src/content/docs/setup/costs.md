@@ -16,11 +16,11 @@ HeyGM is free and open source. There's no HeyGM subscription, no credits to buy 
 
 ## You see it coming
 
-The start of a new game shows which account will do the work and what a first version usually costs. While a job runs, you can open it and see what it has spent so far.
+The start of a new game shows what a first version usually costs on your AI account. While a job runs, you can open it and see what it has spent so far.
 
 ## Two limits, both yours
 
-**The cost limit** is the most one job may spend before HeyGM stops at a safe point and asks you. It starts at $50. Raise it, lower it, turn it off, or set a different one for each game.
+**The cost limit** is where a job stops at a safe point and asks you before it spends more. It starts at $50. Raise it, lower it, turn it off, or set a different one for each game.
 
 **The limit for paid art and sound** covers tools that charge your account, like a voice or a 3D model. It starts at $1, and small jobs add up toward it. New 3D models always ask first until you change that.
 

@@ -9,7 +9,7 @@ HeyGM arrives knowing a lot about making games. You can still teach it more.
 
 The studio follows a set of guides, and each one covers a craft: balance, online play, saving, level building, luck, enemies, clean code, languages, consoles, art and sound. Guides link to the sources they were written from. [See where our advice comes from](../../about/sources/)
 
-Switch any of them on or off in **Settings > GM and helpers > Guides**, or ask your GM to change one until it fits how you work.
+They come in two sets, **Game craft** and **Game art and sound**. Switch either one on or off in **Settings > GM and helpers > Guides**, or ask your GM for a copy of your own and change it until it fits how you work.
 
 ## Add a skill or plugin
 

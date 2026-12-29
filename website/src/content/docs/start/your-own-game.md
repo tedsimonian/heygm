@@ -7,7 +7,7 @@ That project with three levels and no menu? The jam game people keep asking abou
 
 ## Open your project
 
-Choose **Start from an existing game** and pick its folder. HeyGM reads it first and tells you what it found, before it adds anything. If your game lives on the web, paste its address and HeyGM copies it to your computer.
+Choose **Start from an existing game** and pick its folder. HeyGM reads it first and tells you what it found, before it adds anything. If your project is on GitHub or another code site, paste its address and HeyGM copies it to your computer.
 
 Then say how far along you are. Your game opens at that step of the [Roadmap](../../features/roadmap/), and everything before it counts as done because you said so.
 
