@@ -242,7 +242,8 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
             if (!probe) throw new Error("No calendar proof was prepared.");
             probe.deliveries += 1;
             probe.credentialMatched &&=
-              new Headers(options?.headers).get("authorization") === `Bearer ${CHANGED}`;
+              new Headers(options?.headers).get("authorization") ===
+              `Bearer ${["ya29", "invented-standby-calendar-changed"].join(".")}`;
             return new Response(JSON.stringify({ items: [] }));
           },
         }),
