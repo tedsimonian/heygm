@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-header-styles",
+      "reason": "Repo rule: the public docs keep their own colors, logo and links in the header; nothing in the app changes."
+    }
+  ]
+}
