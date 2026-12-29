@@ -1571,6 +1571,20 @@
       <string>파일 경로 %1$ld개를 텍스트로 추가했어요</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>플레이어 %1$ld명</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2521,6 +2535,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld개 작업 중</string>
+    </dict>
+  </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>이 %1$ld개 부분을 어떻게 만들까요?</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -4565,6 +4593,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld분</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>살펴볼 줄 %1$ld개</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

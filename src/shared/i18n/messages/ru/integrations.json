@@ -120,6 +120,8 @@
   "integrationsForgeSignInUseResult": "Токен, который хранится только в памяти HeyGM",
   "integrationsForgeSignedIn": "Вход в {name} выполнен.",
   "integrationsGameBlender": "Нужны Blender 5.1 или новее с дополнением MCP от Blender Lab и программа uv. Укажите папку mcp из вашей копии сервера вместо <mcp folder>. Он может выполнять код в Blender, поэтому работайте с копией файла.",
+  "integrationsGameBugSplat": "Войдите в браузере в свой аккаунт BugSplat. GM только читает там ваши сбои.",
+  "integrationsGameCrashlytics": "Нужны Node.js 22 или новее и игра, которая уже отправляет сбои в Firebase. Сначала войдите один раз: выполните «npx firebase-tools login» в терминале.",
   "integrationsGameElevenLabs": "Нужна программа uv. Созданные звуки сохраняются на рабочем столе, если задача не указывает другую папку.",
   "integrationsGameGodot": "Нужны Godot 4.7 или новее, программа uv и дополнение Godot AI 4.6.4, включённое в вашем проекте. Откройте проект, затем подключите.",
   "integrationsGameUnity": "Нужны Unity 6 или новее, Unity CLI и пакет Pipeline в вашем проекте. Укажите папку проекта вместо <project folder>.",

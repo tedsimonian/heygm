@@ -1795,6 +1795,22 @@
       <string>%1$ld Dateipfade als Text hinzugefügt</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Spieler</string>
+      <key>other</key>
+      <string>%1$ld Spieler</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2881,6 +2897,22 @@
       <string>%1$ld arbeitet</string>
       <key>other</key>
       <string>%1$ld arbeiten</string>
+    </dict>
+  </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Wie möchtest du diesen Teil bauen?</string>
+      <key>other</key>
+      <string>Wie möchtest du diese %1$ld Teile bauen?</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -5249,6 +5281,22 @@
       <string>%1$ld Min.</string>
       <key>other</key>
       <string>%1$ld Min.</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Zeile zum Ansehen</string>
+      <key>other</key>
+      <string>%1$ld Zeilen zum Ansehen</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

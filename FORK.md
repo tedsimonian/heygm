@@ -22,7 +22,9 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
 - **Game code.** Added our own skill, `game-code`, a page of facts for choosing a coding language.
 - **Game techniques.** Added our own skill, `game-techniques`, on choosing how saving, storage, levels, luck and enemies work, with a script that draws what each choice gives the player, and when a small playable demo is worth making.
-- **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
+- **Game checks.** HeyGM checks every version of a game before it asks the person to accept it: it builds, tests and plays a game with a map, and opens and watches a web game without one (`docs/game-map.md`).
+- **The judge.** A second AI of the person's own reads each version of a game against their vision page, sends a broken line back once and then only advises (`docs/game-judge.md`).
+- **Keep building.** The person can let the parts of a game's plan follow each other; it stops and says why when something needs them (`docs/game-path.md`, "Keep building").
 - **The GM.** The agent the person talks to is called the GM in every language.
 - **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
@@ -31,6 +33,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.
 - **Plugins from other AI tools.** Settings → Runbooks takes the address of a skill or plugin made for another AI tool, shows what it brings and what it costs in tokens, and adds it after a yes (`docs/runbooks.md`, "Skills and plugins from other tools").
 - **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money ask first, unless a listed price fits the person's limit for paid jobs (`docs/integrations.md`, "Game tools" and "Paid actions").
+- **Player messages.** On New Game+ a game can gather what players say in Discord, Slack, Gmail, Steam's reviews and crash tools, sorted into notes with a daily card from the GM (`docs/game-path.md`, "Player messages"). Settings → Integrations has buttons for Sentry, BugSplat and Firebase Crashlytics.
 
 ## Not changed yet
 

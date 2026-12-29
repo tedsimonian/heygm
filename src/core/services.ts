@@ -2,7 +2,6 @@ import { join } from "node:path";
 import { deviceLabel } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
-import { noteEnd } from "@shared/game/players";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
@@ -40,12 +39,9 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
-import { startFreshChoices } from "./game/freshChoices";
 import { GameEditors } from "./game/gameEditors";
-import { GameMemories } from "./game/gameMemories";
-import { GamePaths } from "./game/gamePaths";
-import { homeGameNotebook } from "./game/homeGameNotebook";
 import { startHomeGames } from "./game/homeGames";
+import { startHomePlayerMail } from "./game/homePlayerMail";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -659,6 +655,8 @@ async function buildServices(
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     playtests,
+    isGame: (repoId) => gameNotebook.lookAt(repoId),
+    judge: () => games.judgeAsker,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -790,29 +788,29 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
-  const freshChoices = startFreshChoices({
+  const games = startHomeGames({
+    host,
     paths,
-    settings,
-    vault,
-    baseRuntime: auth.modelRuntime,
-    models: questionModels,
-    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
-    recordUsage,
-  });
-  const gameNotebook = homeGameNotebook({
     db,
-    repos,
     tasks,
-    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
-    now: ticker.now,
-  });
-  const { gamePlay, gameDiaries } = startHomeGames({ host, tasks, repos, emit });
-  const gamePaths = new GamePaths({
     repos,
-    playable: async (repo) => (await gamePlay.find(repo)) !== null,
-    written: (id) => gameNotebook.look([id]),
-    ended: (id) => noteEnd(tasks.get(id)),
+    emit,
+    now: ticker.now,
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    judges: () => playtests.judges(),
+    crew: () => supervisor,
+    note: (line) => broadcastEvent({ type: "firstmate_note", ...line }),
+    questions: {
+      paths,
+      settings,
+      vault,
+      baseRuntime: auth.modelRuntime,
+      models: questionModels,
+      selectAccount: homeRouting.accounts.selectForSpawn.bind(homeRouting.accounts),
+      recordUsage,
+    },
   });
+  const { gameNotebook, gamePlay, gameDiaries, gamePaths, gameTurns } = games;
   workspace.bindBeforeLanding((repoDir) => gamePaths.keepBeforeLanding(repoDir));
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
@@ -984,6 +982,7 @@ async function buildServices(
     knowledge,
     story,
     gameNotebook,
+    keepBuilding: games.keepBuilding,
     gamePlanApproved: (id) => void gamePaths.planApproved(id).catch(() => {}),
     inbox,
     router,
@@ -1217,6 +1216,19 @@ async function buildServices(
   supervisor.hostOps.setDeclineOffer((arg) => {
     offerAnswers.recordFromArg(arg);
   });
+  const playerMail = startHomePlayerMail({
+    paths,
+    gamePaths,
+    integrations,
+    supervisor,
+    gameTurns,
+    scheduler: () => automationScheduler,
+    repos,
+    ...(standIns.steamUrl ? { steam: standIns.steamUrl } : {}),
+    emit,
+    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    now: ticker.now,
+  });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
     db,
     decisions,
@@ -1234,6 +1246,7 @@ async function buildServices(
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
+    gathersPlayers: (cardId) => playerMail.ran(cardId),
   });
   automationScheduler = scheduler;
   // Restored cards drew their project-files lines before the rules had names.
@@ -1559,6 +1572,7 @@ async function buildServices(
   reconcileFirstRun = () => firstLaunch.reconcile();
   onCardsChanged = () => {
     firstLaunch.cardsChanged();
+    games.keepBuilding.soon();
     // A revision of the card in front reaches a call's voice with its new version.
     calls.cardsChanged();
   };
@@ -1627,6 +1641,7 @@ async function buildServices(
     jobs,
     stopGameChecks: () => {
       changeDelivery.games.dispose();
+      changeDelivery.judge.dispose();
       gameDiaries.dispose();
     },
     shellGroups,
@@ -1704,8 +1719,9 @@ async function buildServices(
     gamePaths,
     gamePlay,
     gameDiaries,
-    freshChoices,
-    gameMemories: new GameMemories(paths.gameMemoryFile),
+    freshChoices: games.freshChoices,
+    playerMail,
+    gameMemories: games.gameMemories,
     gameNotebook,
     projectSetups,
     projectContributions,

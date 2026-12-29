@@ -3207,7 +3207,19 @@ public enum PhoneMessages {
     public static func `gameIdeaTold`() -> String { PhoneWords.format("gameIdeaTold", []) }
     public static func `gameIdeasMore`() -> String { PhoneWords.format("gameIdeasMore", []) }
     public static func `gameIdeasTitle`() -> String { PhoneWords.format("gameIdeasTitle", []) }
+    public static func `gameKeepDefault`() -> String { PhoneWords.format("gameKeepDefault", []) }
+    public static func `gameKeepDefaultNote`() -> String { PhoneWords.format("gameKeepDefaultNote", []) }
     public static func `gameKeepGoing`() -> String { PhoneWords.format("gameKeepGoing", []) }
+    public static func `gameKeepLine`() -> String { PhoneWords.format("gameKeepLine", []) }
+    public static func `gameKeepNext`() -> String { PhoneWords.format("gameKeepNext", []) }
+    public static func `gameKeepNote`() -> String { PhoneWords.format("gameKeepNote", []) }
+    public static func `gameKeepStopBuilt`() -> String { PhoneWords.format("gameKeepStopBuilt", []) }
+    public static func `gameKeepStopCheck`(`part`: String) -> String { PhoneWords.format("gameKeepStopCheck", [`part`]) }
+    public static func `gameKeepStopCost`(`part`: String) -> String { PhoneWords.format("gameKeepStopCost", [`part`]) }
+    public static func `gameKeepStopJudge`(`part`: String) -> String { PhoneWords.format("gameKeepStopJudge", [`part`]) }
+    public static func `gameKeepStopNow`() -> String { PhoneWords.format("gameKeepStopNow", []) }
+    public static func `gameKeepStopQuestion`(`title`: String) -> String { PhoneWords.format("gameKeepStopQuestion", [`title`]) }
+    public static func `gameKeepStopUnchecked`(`part`: String) -> String { PhoneWords.format("gameKeepStopUnchecked", [`part`]) }
     public static func `gameLanguageNone`() -> String { PhoneWords.format("gameLanguageNone", []) }
     public static func `gameLanguageTitle`() -> String { PhoneWords.format("gameLanguageTitle", []) }
     public static func `gameLanguageWhy`() -> String { PhoneWords.format("gameLanguageWhy", []) }
@@ -3240,6 +3252,94 @@ public enum PhoneMessages {
     public static func `gameLookRealistic`() -> String { PhoneWords.format("gameLookRealistic", []) }
     public static func `gameLookTitle`() -> String { PhoneWords.format("gameLookTitle", []) }
     public static func `gameLookWhy`() -> String { PhoneWords.format("gameLookWhy", []) }
+    public static func `gameMailAboutBugSplat`() -> String { PhoneWords.format("gameMailAboutBugSplat", []) }
+    public static func `gameMailAboutCrashlytics`() -> String { PhoneWords.format("gameMailAboutCrashlytics", []) }
+    public static func `gameMailAboutDiscord`() -> String { PhoneWords.format("gameMailAboutDiscord", []) }
+    public static func `gameMailAboutGmail`() -> String { PhoneWords.format("gameMailAboutGmail", []) }
+    public static func `gameMailAboutSentry`() -> String { PhoneWords.format("gameMailAboutSentry", []) }
+    public static func `gameMailAboutSlack`() -> String { PhoneWords.format("gameMailAboutSlack", []) }
+    public static func `gameMailAboutSteam`() -> String { PhoneWords.format("gameMailAboutSteam", []) }
+    public static func `gameMailAboutTool`() -> String { PhoneWords.format("gameMailAboutTool", []) }
+    public static func `gameMailAccount`() -> String { PhoneWords.format("gameMailAccount", []) }
+    public static func `gameMailAdd`() -> String { PhoneWords.format("gameMailAdd", []) }
+    public static func `gameMailAddFor`(`place`: String) -> String { PhoneWords.format("gameMailAddFor", [`place`]) }
+    public static func `gameMailAsks`() -> String { PhoneWords.format("gameMailAsks", []) }
+    public static func `gameMailCancel`() -> String { PhoneWords.format("gameMailCancel", []) }
+    public static func `gameMailCardCalm`() -> String { PhoneWords.format("gameMailCardCalm", []) }
+    public static func `gameMailCardCame`(`fresh`: String, `messages`: String, `more`: String) -> String { PhoneWords.format("gameMailCardCame", [`fresh`, `messages`, `more`]) }
+    public static func `gameMailCardLater`() -> String { PhoneWords.format("gameMailCardLater", []) }
+    public static func `gameMailCardMeta`() -> String { PhoneWords.format("gameMailCardMeta", []) }
+    public static func `gameMailCardSignIn`(`place`: String) -> String { PhoneWords.format("gameMailCardSignIn", [`place`]) }
+    public static func `gameMailCardStart`(`note`: String) -> String { PhoneWords.format("gameMailCardStart", [`note`]) }
+    public static func `gameMailCardTitle`() -> String { PhoneWords.format("gameMailCardTitle", []) }
+    public static func `gameMailCardTop`() -> String { PhoneWords.format("gameMailCardTop", []) }
+    public static func `gameMailCardWhere`() -> String { PhoneWords.format("gameMailCardWhere", []) }
+    public static func `gameMailChange`() -> String { PhoneWords.format("gameMailChange", []) }
+    public static func `gameMailConnect`() -> String { PhoneWords.format("gameMailConnect", []) }
+    public static func `gameMailConnectFor`(`place`: String) -> String { PhoneWords.format("gameMailConnectFor", [`place`]) }
+    public static func `gameMailCost`() -> String { PhoneWords.format("gameMailCost", []) }
+    public static func `gameMailCounts`() -> String { PhoneWords.format("gameMailCounts", []) }
+    public static func `gameMailCrashes`() -> String { PhoneWords.format("gameMailCrashes", []) }
+    public static func `gameMailDaily`() -> String { PhoneWords.format("gameMailDaily", []) }
+    public static func `gameMailEmpty`() -> String { PhoneWords.format("gameMailEmpty", []) }
+    public static func `gameMailFieldDatabase`() -> String { PhoneWords.format("gameMailFieldDatabase", []) }
+    public static func `gameMailFieldDiscord`() -> String { PhoneWords.format("gameMailFieldDiscord", []) }
+    public static func `gameMailFieldFirebase`() -> String { PhoneWords.format("gameMailFieldFirebase", []) }
+    public static func `gameMailFieldGmail`() -> String { PhoneWords.format("gameMailFieldGmail", []) }
+    public static func `gameMailFieldInput`() -> String { PhoneWords.format("gameMailFieldInput", []) }
+    public static func `gameMailFieldOrganization`() -> String { PhoneWords.format("gameMailFieldOrganization", []) }
+    public static func `gameMailFieldProject`() -> String { PhoneWords.format("gameMailFieldProject", []) }
+    public static func `gameMailFieldRead`() -> String { PhoneWords.format("gameMailFieldRead", []) }
+    public static func `gameMailFieldSlack`() -> String { PhoneWords.format("gameMailFieldSlack", []) }
+    public static func `gameMailFieldSteam`() -> String { PhoneWords.format("gameMailFieldSteam", []) }
+    public static func `gameMailGathered`(`when`: String) -> String { PhoneWords.format("gameMailGathered", [`when`]) }
+    public static func `gameMailGathering`() -> String { PhoneWords.format("gameMailGathering", []) }
+    public static func `gameMailHour`() -> String { PhoneWords.format("gameMailHour", []) }
+    public static func `gameMailKindBug`() -> String { PhoneWords.format("gameMailKindBug", []) }
+    public static func `gameMailKindCrash`() -> String { PhoneWords.format("gameMailKindCrash", []) }
+    public static func `gameMailKindPraise`() -> String { PhoneWords.format("gameMailKindPraise", []) }
+    public static func `gameMailKindQuestion`() -> String { PhoneWords.format("gameMailKindQuestion", []) }
+    public static func `gameMailKindWish`() -> String { PhoneWords.format("gameMailKindWish", []) }
+    public static func `gameMailNewText`() -> String { PhoneWords.format("gameMailNewText", []) }
+    public static func `gameMailNewTitle`() -> String { PhoneWords.format("gameMailNewTitle", []) }
+    public static func `gameMailNext`(`when`: String) -> String { PhoneWords.format("gameMailNext", [`when`]) }
+    public static func `gameMailNoModel`() -> String { PhoneWords.format("gameMailNoModel", []) }
+    public static func `gameMailNotYet`() -> String { PhoneWords.format("gameMailNotYet", []) }
+    public static func `gameMailNow`() -> String { PhoneWords.format("gameMailNow", []) }
+    public static func `gameMailOff`() -> String { PhoneWords.format("gameMailOff", []) }
+    public static func `gameMailOften`() -> String { PhoneWords.format("gameMailOften", []) }
+    public static func `gameMailOpenSettings`() -> String { PhoneWords.format("gameMailOpenSettings", []) }
+    public static func `gameMailOpenSettingsFor`(`place`: String) -> String { PhoneWords.format("gameMailOpenSettingsFor", [`place`]) }
+    public static func `gameMailOptional`() -> String { PhoneWords.format("gameMailOptional", []) }
+    public static func `gameMailPickRead`() -> String { PhoneWords.format("gameMailPickRead", []) }
+    public static func `gameMailPlaceGone`(`place`: String) -> String { PhoneWords.format("gameMailPlaceGone", [`place`]) }
+    public static func `gameMailPlaceOff`() -> String { PhoneWords.format("gameMailPlaceOff", []) }
+    public static func `gameMailPlaceWrong`(`place`: String) -> String { PhoneWords.format("gameMailPlaceWrong", [`place`]) }
+    public static func `gameMailPlaces`() -> String { PhoneWords.format("gameMailPlaces", []) }
+    public static func `gameMailPlayers`(`count`: Int) -> String { PhoneWords.format("gameMailPlayers", [`count`]) }
+    public static func `gameMailProblem`(`problem`: String) -> String { PhoneWords.format("gameMailProblem", [`problem`]) }
+    public static func `gameMailPromise`() -> String { PhoneWords.format("gameMailPromise", []) }
+    public static func `gameMailRemove`() -> String { PhoneWords.format("gameMailRemove", []) }
+    public static func `gameMailRemoveFor`(`place`: String) -> String { PhoneWords.format("gameMailRemoveFor", [`place`]) }
+    public static func `gameMailRule`(`game`: String) -> String { PhoneWords.format("gameMailRule", [`game`]) }
+    public static func `gameMailSave`() -> String { PhoneWords.format("gameMailSave", []) }
+    public static func `gameMailSetUp`() -> String { PhoneWords.format("gameMailSetUp", []) }
+    public static func `gameMailSheetTitle`() -> String { PhoneWords.format("gameMailSheetTitle", []) }
+    public static func `gameMailSortFailed`() -> String { PhoneWords.format("gameMailSortFailed", []) }
+    public static func `gameMailStateAsks`() -> String { PhoneWords.format("gameMailStateAsks", []) }
+    public static func `gameMailStateFailed`() -> String { PhoneWords.format("gameMailStateFailed", []) }
+    public static func `gameMailStateGone`() -> String { PhoneWords.format("gameMailStateGone", []) }
+    public static func `gameMailStateNew`() -> String { PhoneWords.format("gameMailStateNew", []) }
+    public static func `gameMailStateOk`() -> String { PhoneWords.format("gameMailStateOk", []) }
+    public static func `gameMailStatePaused`() -> String { PhoneWords.format("gameMailStatePaused", []) }
+    public static func `gameMailStateSignIn`() -> String { PhoneWords.format("gameMailStateSignIn", []) }
+    public static func `gameMailSteam`() -> String { PhoneWords.format("gameMailSteam", []) }
+    public static func `gameMailSteamRefused`(`status`: String) -> String { PhoneWords.format("gameMailSteamRefused", [`status`]) }
+    public static func `gameMailStop`() -> String { PhoneWords.format("gameMailStop", []) }
+    public static func `gameMailTalk`() -> String { PhoneWords.format("gameMailTalk", []) }
+    public static func `gameMailTwice`() -> String { PhoneWords.format("gameMailTwice", []) }
+    public static func `gameMailUnreadable`() -> String { PhoneWords.format("gameMailUnreadable", []) }
+    public static func `gameMailWeekly`() -> String { PhoneWords.format("gameMailWeekly", []) }
     public static func `gameMemoryEmpty`() -> String { PhoneWords.format("gameMemoryEmpty", []) }
     public static func `gameMemoryForgetLabel`(`question`: String) -> String { PhoneWords.format("gameMemoryForgetLabel", [`question`]) }
     public static func `gameMemorySuggest`() -> String { PhoneWords.format("gameMemorySuggest", []) }
@@ -3263,6 +3363,7 @@ public enum PhoneMessages {
     public static func `gameNotKept`() -> String { PhoneWords.format("gameNotKept", []) }
     public static func `gameNotSure`() -> String { PhoneWords.format("gameNotSure", []) }
     public static func `gameNoteBack`() -> String { PhoneWords.format("gameNoteBack", []) }
+    public static func `gameNoteBuild`() -> String { PhoneWords.format("gameNoteBuild", []) }
     public static func `gameNoteConsole`() -> String { PhoneWords.format("gameNoteConsole", []) }
     public static func `gameNoteExperimental`(`place`: String) -> String { PhoneWords.format("gameNoteExperimental", [`place`]) }
     public static func `gameNoteFix`() -> String { PhoneWords.format("gameNoteFix", []) }
@@ -3280,6 +3381,8 @@ public enum PhoneMessages {
     public static func `gameNoteNoEditor`() -> String { PhoneWords.format("gameNoteNoEditor", []) }
     public static func `gameNoteNoTarget`(`place`: String) -> String { PhoneWords.format("gameNoteNoTarget", [`place`]) }
     public static func `gameNoteNothing`() -> String { PhoneWords.format("gameNoteNothing", []) }
+    public static func `gameNoteOpen`() -> String { PhoneWords.format("gameNoteOpen", []) }
+    public static func `gameNoteOpenAt`(`place`: String) -> String { PhoneWords.format("gameNoteOpenAt", [`place`]) }
     public static func `gameNoteStopped`() -> String { PhoneWords.format("gameNoteStopped", []) }
     public static func `gameNoteTask`(`note`: String) -> String { PhoneWords.format("gameNoteTask", [`note`]) }
     public static func `gameNoteUsed`() -> String { PhoneWords.format("gameNoteUsed", []) }
@@ -3735,6 +3838,8 @@ public enum PhoneMessages {
     public static func `integrationsForgeSignInUseResult`() -> String { PhoneWords.format("integrationsForgeSignInUseResult", []) }
     public static func `integrationsForgeSignedIn`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignedIn", [`name`]) }
     public static func `integrationsGameBlender`() -> String { PhoneWords.format("integrationsGameBlender", []) }
+    public static func `integrationsGameBugSplat`() -> String { PhoneWords.format("integrationsGameBugSplat", []) }
+    public static func `integrationsGameCrashlytics`() -> String { PhoneWords.format("integrationsGameCrashlytics", []) }
     public static func `integrationsGameElevenLabs`() -> String { PhoneWords.format("integrationsGameElevenLabs", []) }
     public static func `integrationsGameGodot`() -> String { PhoneWords.format("integrationsGameGodot", []) }
     public static func `integrationsGameUnity`() -> String { PhoneWords.format("integrationsGameUnity", []) }
@@ -5684,6 +5789,11 @@ public enum PhoneMessages {
     public static func `planNeedTaskMerged`(`key`: String, `title`: String) -> String { PhoneWords.format("planNeedTaskMerged", [`key`, `title`]) }
     public static func `planNeedTaskMergedFor`(`key`: String, `title`: String, `why`: String) -> String { PhoneWords.format("planNeedTaskMergedFor", [`key`, `title`, `why`]) }
     public static func `planNeedYourYes`() -> String { PhoneWords.format("planNeedYourYes", []) }
+    public static func `planPaceAsk`(`count`: Int) -> String { PhoneWords.format("planPaceAsk", [`count`]) }
+    public static func `planPaceKeep`() -> String { PhoneWords.format("planPaceKeep", []) }
+    public static func `planPaceKeepWhy`() -> String { PhoneWords.format("planPaceKeepWhy", []) }
+    public static func `planPaceWithMe`() -> String { PhoneWords.format("planPaceWithMe", []) }
+    public static func `planPaceWithMeWhy`() -> String { PhoneWords.format("planPaceWithMeWhy", []) }
     public static func `planPartAnswers`() -> String { PhoneWords.format("planPartAnswers", []) }
     public static func `planPartCareful`(`part`: String) -> String { PhoneWords.format("planPartCareful", [`part`]) }
     public static func `planPartOnlyIf`(`choice`: String) -> String { PhoneWords.format("planPartOnlyIf", [`choice`]) }
@@ -5737,6 +5847,8 @@ public enum PhoneMessages {
     public static func `playtestHow`() -> String { PhoneWords.format("playtestHow", []) }
     public static func `playtestHowLabel`(`engine`: String) -> String { PhoneWords.format("playtestHowLabel", [`engine`]) }
     public static func `playtestInstalled`() -> String { PhoneWords.format("playtestInstalled", []) }
+    public static func `playtestJudge`() -> String { PhoneWords.format("playtestJudge", []) }
+    public static func `playtestJudgeNote`() -> String { PhoneWords.format("playtestJudgeNote", []) }
     public static func `playtestLatest`() -> String { PhoneWords.format("playtestLatest", []) }
     public static func `playtestLook`() -> String { PhoneWords.format("playtestLook", []) }
     public static func `playtestLookAgain`() -> String { PhoneWords.format("playtestLookAgain", []) }
@@ -9075,6 +9187,9 @@ public enum PhoneMessages {
     public static func `settingsPlaceWordsStopCommand`() -> String { PhoneWords.format("settingsPlaceWordsStopCommand", []) }
     public static func `settingsPlaceWordsTheme`() -> String { PhoneWords.format("settingsPlaceWordsTheme", []) }
     public static func `settingsPlaceWordsUpdateChannel`() -> String { PhoneWords.format("settingsPlaceWordsUpdateChannel", []) }
+    public static func `settingsPlayerPlacesLead`() -> String { PhoneWords.format("settingsPlayerPlacesLead", []) }
+    public static func `settingsPlayerPlacesOther`() -> String { PhoneWords.format("settingsPlayerPlacesOther", []) }
+    public static func `settingsPlayerPlacesTitle`() -> String { PhoneWords.format("settingsPlayerPlacesTitle", []) }
     public static func `settingsPluginsAdd`() -> String { PhoneWords.format("settingsPluginsAdd", []) }
     public static func `settingsPluginsAddButton`() -> String { PhoneWords.format("settingsPluginsAddButton", []) }
     public static func `settingsPluginsAddField`() -> String { PhoneWords.format("settingsPluginsAddField", []) }
@@ -10416,10 +10531,20 @@ public enum PhoneMessages {
     public static func `settleFollowupDeferred`() -> String { PhoneWords.format("settleFollowupDeferred", []) }
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
+    public static func `settleGameCheckBasic`() -> String { PhoneWords.format("settleGameCheckBasic", []) }
+    public static func `settleGameCheckBasicAnswers`() -> String { PhoneWords.format("settleGameCheckBasicAnswers", []) }
+    public static func `settleGameCheckBasicCleanLog`() -> String { PhoneWords.format("settleGameCheckBasicCleanLog", []) }
+    public static func `settleGameCheckBasicOpens`() -> String { PhoneWords.format("settleGameCheckBasicOpens", []) }
+    public static func `settleGameCheckBasicOwnFiles`() -> String { PhoneWords.format("settleGameCheckBasicOwnFiles", []) }
+    public static func `settleGameCheckBasicShows`() -> String { PhoneWords.format("settleGameCheckBasicShows", []) }
     public static func `settleGameCheckCouldNotTell`() -> String { PhoneWords.format("settleGameCheckCouldNotTell", []) }
     public static func `settleGameCheckEarlier`() -> String { PhoneWords.format("settleGameCheckEarlier", []) }
+    public static func `settleGameCheckElsewhere`() -> String { PhoneWords.format("settleGameCheckElsewhere", []) }
     public static func `settleGameCheckFailed`() -> String { PhoneWords.format("settleGameCheckFailed", []) }
     public static func `settleGameCheckLabel`() -> String { PhoneWords.format("settleGameCheckLabel", []) }
+    public static func `settleGameCheckNoPage`() -> String { PhoneWords.format("settleGameCheckNoPage", []) }
+    public static func `settleGameCheckNotChecked`() -> String { PhoneWords.format("settleGameCheckNotChecked", []) }
+    public static func `settleGameCheckNotOpened`() -> String { PhoneWords.format("settleGameCheckNotOpened", []) }
     public static func `settleGameCheckNotPlayed`() -> String { PhoneWords.format("settleGameCheckNotPlayed", []) }
     public static func `settleGameCheckPartlyTested`() -> String { PhoneWords.format("settleGameCheckPartlyTested", []) }
     public static func `settleGameCheckPassed`() -> String { PhoneWords.format("settleGameCheckPassed", []) }
@@ -10427,6 +10552,7 @@ public enum PhoneMessages {
     public static func `settleGameCheckRowFailed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowFailed", [`what`]) }
     public static func `settleGameCheckRowNotTested`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowNotTested", [`what`]) }
     public static func `settleGameCheckRowPassed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowPassed", [`what`]) }
+    public static func `settleGameCheckRuns`() -> String { PhoneWords.format("settleGameCheckRuns", []) }
     public static func `settleHoldAllowance`() -> String { PhoneWords.format("settleHoldAllowance", []) }
     public static func `settleHoldAlreadyMerged`() -> String { PhoneWords.format("settleHoldAlreadyMerged", []) }
     public static func `settleHoldAnswerTask`() -> String { PhoneWords.format("settleHoldAnswerTask", []) }
@@ -10479,6 +10605,21 @@ public enum PhoneMessages {
     public static func `settleHoldStoryNotReady`() -> String { PhoneWords.format("settleHoldStoryNotReady", []) }
     public static func `settleHoldUnpushed`() -> String { PhoneWords.format("settleHoldUnpushed", []) }
     public static func `settleIntoBranch`(`branch`: String) -> String { PhoneWords.format("settleIntoBranch", [`branch`]) }
+    public static func `settleJudgeBreak`(`line`: String, `shows`: String) -> String { PhoneWords.format("settleJudgeBreak", [`line`, `shows`]) }
+    public static func `settleJudgeBreakAlone`(`line`: String) -> String { PhoneWords.format("settleJudgeBreakAlone", [`line`]) }
+    public static func `settleJudgeBreaks`(`count`: Int) -> String { PhoneWords.format("settleJudgeBreaks", [`count`]) }
+    public static func `settleJudgeCannotTell`() -> String { PhoneWords.format("settleJudgeCannotTell", []) }
+    public static func `settleJudgeEarlier`() -> String { PhoneWords.format("settleJudgeEarlier", []) }
+    public static func `settleJudgeEditsVision`() -> String { PhoneWords.format("settleJudgeEditsVision", []) }
+    public static func `settleJudgeHolds`() -> String { PhoneWords.format("settleJudgeHolds", []) }
+    public static func `settleJudgeLabel`() -> String { PhoneWords.format("settleJudgeLabel", []) }
+    public static func `settleJudgeLineBreaks`(`line`: String) -> String { PhoneWords.format("settleJudgeLineBreaks", [`line`]) }
+    public static func `settleJudgeLineCannotTell`(`line`: String) -> String { PhoneWords.format("settleJudgeLineCannotTell", [`line`]) }
+    public static func `settleJudgeLineHolds`(`line`: String) -> String { PhoneWords.format("settleJudgeLineHolds", [`line`]) }
+    public static func `settleJudgeNoAnswer`() -> String { PhoneWords.format("settleJudgeNoAnswer", []) }
+    public static func `settleJudgeNoAnswerRest`() -> String { PhoneWords.format("settleJudgeNoAnswerRest", []) }
+    public static func `settleJudgeRest`() -> String { PhoneWords.format("settleJudgeRest", []) }
+    public static func `settleJudgeTouchesNone`() -> String { PhoneWords.format("settleJudgeTouchesNone", []) }
     public static func `settleLinesGenerated`(`lines`: String) -> String { PhoneWords.format("settleLinesGenerated", [`lines`]) }
     public static func `settleLinesGeneratedRest`(`lines`: String) -> String { PhoneWords.format("settleLinesGeneratedRest", [`lines`]) }
     public static func `settleLinesRest`(`added`: String, `deleted`: String) -> String { PhoneWords.format("settleLinesRest", [`added`, `deleted`]) }
@@ -15242,7 +15383,19 @@ extension PhoneWords {
         "gameIdeaTold": [],
         "gameIdeasMore": [],
         "gameIdeasTitle": [],
+        "gameKeepDefault": [],
+        "gameKeepDefaultNote": [],
         "gameKeepGoing": [],
+        "gameKeepLine": [],
+        "gameKeepNext": [],
+        "gameKeepNote": [],
+        "gameKeepStopBuilt": [],
+        "gameKeepStopCheck": ["part"],
+        "gameKeepStopCost": ["part"],
+        "gameKeepStopJudge": ["part"],
+        "gameKeepStopNow": [],
+        "gameKeepStopQuestion": ["title"],
+        "gameKeepStopUnchecked": ["part"],
         "gameLanguageNone": [],
         "gameLanguageTitle": [],
         "gameLanguageWhy": [],
@@ -15275,6 +15428,94 @@ extension PhoneWords {
         "gameLookRealistic": [],
         "gameLookTitle": [],
         "gameLookWhy": [],
+        "gameMailAboutBugSplat": [],
+        "gameMailAboutCrashlytics": [],
+        "gameMailAboutDiscord": [],
+        "gameMailAboutGmail": [],
+        "gameMailAboutSentry": [],
+        "gameMailAboutSlack": [],
+        "gameMailAboutSteam": [],
+        "gameMailAboutTool": [],
+        "gameMailAccount": [],
+        "gameMailAdd": [],
+        "gameMailAddFor": ["place"],
+        "gameMailAsks": [],
+        "gameMailCancel": [],
+        "gameMailCardCalm": [],
+        "gameMailCardCame": ["fresh", "messages", "more"],
+        "gameMailCardLater": [],
+        "gameMailCardMeta": [],
+        "gameMailCardSignIn": ["place"],
+        "gameMailCardStart": ["note"],
+        "gameMailCardTitle": [],
+        "gameMailCardTop": [],
+        "gameMailCardWhere": [],
+        "gameMailChange": [],
+        "gameMailConnect": [],
+        "gameMailConnectFor": ["place"],
+        "gameMailCost": [],
+        "gameMailCounts": [],
+        "gameMailCrashes": [],
+        "gameMailDaily": [],
+        "gameMailEmpty": [],
+        "gameMailFieldDatabase": [],
+        "gameMailFieldDiscord": [],
+        "gameMailFieldFirebase": [],
+        "gameMailFieldGmail": [],
+        "gameMailFieldInput": [],
+        "gameMailFieldOrganization": [],
+        "gameMailFieldProject": [],
+        "gameMailFieldRead": [],
+        "gameMailFieldSlack": [],
+        "gameMailFieldSteam": [],
+        "gameMailGathered": ["when"],
+        "gameMailGathering": [],
+        "gameMailHour": [],
+        "gameMailKindBug": [],
+        "gameMailKindCrash": [],
+        "gameMailKindPraise": [],
+        "gameMailKindQuestion": [],
+        "gameMailKindWish": [],
+        "gameMailNewText": [],
+        "gameMailNewTitle": [],
+        "gameMailNext": ["when"],
+        "gameMailNoModel": [],
+        "gameMailNotYet": [],
+        "gameMailNow": [],
+        "gameMailOff": [],
+        "gameMailOften": [],
+        "gameMailOpenSettings": [],
+        "gameMailOpenSettingsFor": ["place"],
+        "gameMailOptional": [],
+        "gameMailPickRead": [],
+        "gameMailPlaceGone": ["place"],
+        "gameMailPlaceOff": [],
+        "gameMailPlaceWrong": ["place"],
+        "gameMailPlaces": [],
+        "gameMailPlayers": ["count"],
+        "gameMailProblem": ["problem"],
+        "gameMailPromise": [],
+        "gameMailRemove": [],
+        "gameMailRemoveFor": ["place"],
+        "gameMailRule": ["game"],
+        "gameMailSave": [],
+        "gameMailSetUp": [],
+        "gameMailSheetTitle": [],
+        "gameMailSortFailed": [],
+        "gameMailStateAsks": [],
+        "gameMailStateFailed": [],
+        "gameMailStateGone": [],
+        "gameMailStateNew": [],
+        "gameMailStateOk": [],
+        "gameMailStatePaused": [],
+        "gameMailStateSignIn": [],
+        "gameMailSteam": [],
+        "gameMailSteamRefused": ["status"],
+        "gameMailStop": [],
+        "gameMailTalk": [],
+        "gameMailTwice": [],
+        "gameMailUnreadable": [],
+        "gameMailWeekly": [],
         "gameMemoryEmpty": [],
         "gameMemoryForgetLabel": ["question"],
         "gameMemorySuggest": [],
@@ -15298,6 +15539,7 @@ extension PhoneWords {
         "gameNotKept": [],
         "gameNotSure": [],
         "gameNoteBack": [],
+        "gameNoteBuild": [],
         "gameNoteConsole": [],
         "gameNoteExperimental": ["place"],
         "gameNoteFix": [],
@@ -15315,6 +15557,8 @@ extension PhoneWords {
         "gameNoteNoEditor": [],
         "gameNoteNoTarget": ["place"],
         "gameNoteNothing": [],
+        "gameNoteOpen": [],
+        "gameNoteOpenAt": ["place"],
         "gameNoteStopped": [],
         "gameNoteTask": ["note"],
         "gameNoteUsed": [],
@@ -15770,6 +16014,8 @@ extension PhoneWords {
         "integrationsForgeSignInUseResult": [],
         "integrationsForgeSignedIn": ["name"],
         "integrationsGameBlender": [],
+        "integrationsGameBugSplat": [],
+        "integrationsGameCrashlytics": [],
         "integrationsGameElevenLabs": [],
         "integrationsGameGodot": [],
         "integrationsGameUnity": [],
@@ -17719,6 +17965,11 @@ extension PhoneWords {
         "planNeedTaskMerged": ["key", "title"],
         "planNeedTaskMergedFor": ["key", "title", "why"],
         "planNeedYourYes": [],
+        "planPaceAsk": ["count"],
+        "planPaceKeep": [],
+        "planPaceKeepWhy": [],
+        "planPaceWithMe": [],
+        "planPaceWithMeWhy": [],
         "planPartAnswers": [],
         "planPartCareful": ["part"],
         "planPartOnlyIf": ["choice"],
@@ -17772,6 +18023,8 @@ extension PhoneWords {
         "playtestHow": [],
         "playtestHowLabel": ["engine"],
         "playtestInstalled": [],
+        "playtestJudge": [],
+        "playtestJudgeNote": [],
         "playtestLatest": [],
         "playtestLook": [],
         "playtestLookAgain": [],
@@ -21110,6 +21363,9 @@ extension PhoneWords {
         "settingsPlaceWordsStopCommand": [],
         "settingsPlaceWordsTheme": [],
         "settingsPlaceWordsUpdateChannel": [],
+        "settingsPlayerPlacesLead": [],
+        "settingsPlayerPlacesOther": [],
+        "settingsPlayerPlacesTitle": [],
         "settingsPluginsAdd": [],
         "settingsPluginsAddButton": [],
         "settingsPluginsAddField": [],
@@ -22451,10 +22707,20 @@ extension PhoneWords {
         "settleFollowupDeferred": [],
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
+        "settleGameCheckBasic": [],
+        "settleGameCheckBasicAnswers": [],
+        "settleGameCheckBasicCleanLog": [],
+        "settleGameCheckBasicOpens": [],
+        "settleGameCheckBasicOwnFiles": [],
+        "settleGameCheckBasicShows": [],
         "settleGameCheckCouldNotTell": [],
         "settleGameCheckEarlier": [],
+        "settleGameCheckElsewhere": [],
         "settleGameCheckFailed": [],
         "settleGameCheckLabel": [],
+        "settleGameCheckNoPage": [],
+        "settleGameCheckNotChecked": [],
+        "settleGameCheckNotOpened": [],
         "settleGameCheckNotPlayed": [],
         "settleGameCheckPartlyTested": [],
         "settleGameCheckPassed": [],
@@ -22462,6 +22728,7 @@ extension PhoneWords {
         "settleGameCheckRowFailed": ["what"],
         "settleGameCheckRowNotTested": ["what"],
         "settleGameCheckRowPassed": ["what"],
+        "settleGameCheckRuns": [],
         "settleHoldAllowance": [],
         "settleHoldAlreadyMerged": [],
         "settleHoldAnswerTask": [],
@@ -22514,6 +22781,21 @@ extension PhoneWords {
         "settleHoldStoryNotReady": [],
         "settleHoldUnpushed": [],
         "settleIntoBranch": ["branch"],
+        "settleJudgeBreak": ["line", "shows"],
+        "settleJudgeBreakAlone": ["line"],
+        "settleJudgeBreaks": ["count"],
+        "settleJudgeCannotTell": [],
+        "settleJudgeEarlier": [],
+        "settleJudgeEditsVision": [],
+        "settleJudgeHolds": [],
+        "settleJudgeLabel": [],
+        "settleJudgeLineBreaks": ["line"],
+        "settleJudgeLineCannotTell": ["line"],
+        "settleJudgeLineHolds": ["line"],
+        "settleJudgeNoAnswer": [],
+        "settleJudgeNoAnswerRest": [],
+        "settleJudgeRest": [],
+        "settleJudgeTouchesNone": [],
         "settleLinesGenerated": ["lines"],
         "settleLinesGeneratedRest": ["lines"],
         "settleLinesRest": ["added", "deleted"],
@@ -24185,6 +24467,7 @@ extension PhoneWords {
         "feedTagCheckFinished": "count",
         "feedTagCheckFinishedMissed": "count",
         "filePathsAnnounce": "count",
+        "gameMailPlayers": "count",
         "integrationsGoogleNotOnYet": "count",
         "integrationsGoogleServiceOffDetail": "count",
         "integrationsGoogleServiceWorks": "count",
@@ -24253,6 +24536,7 @@ extension PhoneWords {
         "phoneTaskFactsWaitingOnTasks": "count",
         "phoneWidgetMore": "count",
         "phoneWidgetWorking": "count",
+        "planPaceAsk": "count",
         "projectFilesFaultLongKey": "limit",
         "projectSummaryIdle": "count",
         "projectSummaryWaiting": "count",
@@ -24401,6 +24685,7 @@ extension PhoneWords {
         "settleBatchSentBackTimes": "count",
         "settleDurationHours": "count",
         "settleDurationMinutes": "count",
+        "settleJudgeBreaks": "count",
         "shareNotesCount": "count",
         "shareNotesTab": "count",
         "shareVotesClosed": "count",

@@ -846,6 +846,11 @@ The five report headings remain the report's; the review and live validation are
 **The autonomy hold.**
 Autonomy - who merges a task's green work - now has the shape delivery and rigor have (contract v3.9, captain ruling F7 A of 2026-09-20: "this should actually be the same - repo default, per-task ask allowed").
 The repository's `autonomy` column is the default, the first mate relays the captain's own words for one task as `autonomy_ask` on `spawn_crewmate`, or a heard direction naming the task's kind while the merge decision use is on ("Merging set at start from a direction"), and `autonomyFor` (`src/shared/repos.ts`, beside `deliveryFor`) is the one derivation: the ask, then the repository.
+In a game the person lets build on by itself,
+a checked part of its approved plan merges as on their own ask,
+where neither the task nor the repository says otherwise (`TaskService.policiesOf`;
+`docs/game-path.md`,
+"Keep building").
 The ask is read by PRESENCE, so `autonomy_ask: false` - "ask me before merging this one" on an autonomous repository - is an ask, not a silence.
 The mint stamps the effective value on `WorkShape.autonomy` the quiet way rigor is stamped, as provenance; every reader that decides anything derives it live from the record instead, so turning a repository autonomous reaches work already in flight.
 
@@ -1191,7 +1196,7 @@ The last column names exceptions, not the normal owner.
 | `parts` | soft | record | close, merge | crewmate | a close while the task's planned parts are open | `proceed_with_open`, the override, or the captain's words on the close |
 | `checks` | soft | record | merge | outside | a merge card or merge while the checks failed or are running | Merge anyway on the merge card, or the override |
 | `proof` | soft | record | close, merge | crewmate | the first mate's own close as done while its crewmate has not reported, its own pull request is open, or its unmerged work goes nowhere the close names; and the merge card while the live proof at its version is not accepted | the override, or the captain's words on the close |
-| `game-check` | soft | record | merge | crewmate | a merge card, or a merge, of a game with a map (docs/game-map.md) while HeyGM has not checked that exact version, or a check of it failed | the override |
+| `game-check` | soft | record | merge | crewmate | a merge card, or a merge, of a game (docs/game-map.md) while HeyGM has not checked that exact version, or a check of it failed; and once for each helper, the merge card of a game with no map until it has heard to add one | the override |
 | `story` | soft | consent | publish, merge | crewmate | a GitHub or GitLab pull request opened, or merged, without its current published story | the override |
 | `escalation` | soft | made-up number | escalate | captain | a stronger model past the ladder's top | the captain names the model |
 | `program-bound` | soft | consent | file | firstmate, crewmate | a program's task() call past its bound | on the captain's words the crewmate that started it raises the bound with `start_program`, or the first mate with `update_task program_bound` |

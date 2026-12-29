@@ -2243,6 +2243,26 @@
       <string>Добавлено %1$ld пути к файлам в виде текста</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld игрок</string>
+      <key>few</key>
+      <string>%1$ld игрока</string>
+      <key>many</key>
+      <string>%1$ld игроков</string>
+      <key>other</key>
+      <string>%1$ld игрока</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3601,6 +3621,26 @@
       <string>%1$ld в работе</string>
       <key>other</key>
       <string>%1$ld в работе</string>
+    </dict>
+  </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Как вы хотите делать эту %1$ld часть?</string>
+      <key>few</key>
+      <string>Как вы хотите делать эти %1$ld части?</string>
+      <key>many</key>
+      <string>Как вы хотите делать эти %1$ld частей?</string>
+      <key>other</key>
+      <string>Как вы хотите делать эти %1$ld части?</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -6561,6 +6601,26 @@
       <string>%1$ld мин</string>
       <key>other</key>
       <string>%1$ld мин</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>посмотрите %1$ld строку</string>
+      <key>few</key>
+      <string>посмотрите %1$ld строки</string>
+      <key>many</key>
+      <string>посмотрите %1$ld строк</string>
+      <key>other</key>
+      <string>посмотрите %1$ld строки</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

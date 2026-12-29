@@ -117,6 +117,8 @@ const ITEM_SPOTS: Readonly<Record<string, SettingsSpot>> = {
   "general/purge-task-data": { page: "privacy", more: true },
   "general/reset-heygm": { page: "privacy", more: true },
   "general/playtest": { page: "tools", inner: "engines" },
+  "general/game-judge": { page: "helpers" },
+  "general/keep-building": { page: "helpers" },
   "general/hooks": { page: "helpers", more: true },
   "general/kept-working-files": { page: "helpers" },
   "general/claude-policy-crew": { page: "helpers", more: true },

@@ -18,6 +18,7 @@ import type {
   IntegrationConnection,
   IntegrationEventSpec,
   IntegrationLook,
+  IntegrationTell,
 } from "../../binding";
 import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
 import { REDACTED } from "../../secrets";
@@ -35,7 +36,9 @@ import {
   GMAIL_MESSAGE_EVENT,
   type GmailFiles,
   lookForMail,
+  mailSince,
   runGmailAction,
+  tellMail,
 } from "./gmail";
 import type { GoogleIntegrationOptions } from "./googleIntegration";
 import { GoogleKeptCalls } from "./keptCalls";
@@ -1046,6 +1049,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       event: string,
       cursor: string | null,
       filter?: Record<string, string>,
+      tell?: IntegrationTell,
     ): Promise<IntegrationLook> => {
       const record = store.read();
       if (!record) throw new Error(SIGN_IN_AGAIN);
@@ -1056,6 +1060,13 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
           cursor,
           filter,
         );
+      if (tell && event === GMAIL_MESSAGE_EVENT.name) {
+        const from = cursor ?? mailSince(record.account, tell.since);
+        const found = await lookForMail(gmail.tools(), record.account, from, options.now, filter);
+        return tellMail(found, tell, (thread, confirmed) =>
+          self.call("read_message", { thread }, { kind: "firstmate" }, confirmed),
+        );
+      }
       return event === CALENDAR_CHANGED_EVENT.name
         ? lookForCalendar(calendar.tools(), record.account, cursor, options.now, filter)
         : lookForMail(gmail.tools(), record.account, cursor, options.now, filter);

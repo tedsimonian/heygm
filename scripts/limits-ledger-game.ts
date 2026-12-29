@@ -89,6 +89,45 @@ export const GAME_LIMITS: Record<string, Record<string, LimitEntry>> = {
     PLAYER_NOTES_MAX: physical(
       "the 301st note is refused in words and none of that paste is added, since the notes cross to the window whole; the person adds fewer, or hands the rest to the GM",
     ),
+    NOTE_ABOUT_MAX: physical(
+      "a gathered note's few words end with an ellipsis; its links open the players' own words",
+    ),
+    NOTE_PLACES_MAX: physical(
+      "a game reads 12 places at most, so a note seldom meets it; players from a 13th are counted with the last place",
+    ),
+  },
+  "src/shared/game/playerPlaces.ts": {
+    PLAYER_PLACES_MAX: physical(
+      "Add stops at the 12th place, since one gathering reads them all in turn; the person removes one first",
+    ),
+  },
+  "src/core/game/playerMail.ts": {
+    COUNTED_MAX: physical(
+      "past 500 remembered players on one note the oldest is let go, so one who writes again may count twice; the file on disk stays small",
+    ),
+    PASSED_MAX: physical(
+      "past 5,000 handled items of one place the oldest is let go; its cursor has moved on by then, so nothing is read again",
+    ),
+    PROBLEM_MAX: physical(
+      "the reason a place gave ends with an ellipsis on the page; the person presses Gather now to meet it again",
+    ),
+  },
+  "src/core/game/playerSort.ts": {
+    WORDS_MAX: physical(
+      "the model reads the first 1,500 characters of one message, so one player cannot fill the turn; the note's link opens the whole message",
+    ),
+    LIST_MAX: physical(
+      "the model reads the first 24,000 characters of a crash tool's list, so it fits one turn; crashes further down stay in the crash tool itself, where the person opens them",
+    ),
+    TITLE_MAX: physical("a note's title ends with an ellipsis; its links open the players' own words"),
+    FRAME_MAX: physical(
+      "a crash's code line is kept to 100 characters, enough to tell two crashes apart; the crash tool holds the whole trace",
+    ),
+  },
+  "src/core/factory/gameJudge.ts": {
+    SHOWS_MAX: physical(
+      "what shows a broken line is cut to 300 characters on the card; the version's own changes hold the rest",
+    ),
   },
   "src/shared/game/path.ts": {
     GAME_FILE_MAX_BYTES: physical(

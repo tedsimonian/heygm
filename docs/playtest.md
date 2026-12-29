@@ -2,11 +2,16 @@
 
 HeyGM plays a built game on the person's own computer, checks what it saw and saves the proof beside the game.
 A game map's play plan starts a run before a merge card goes up (`docs/game-map.md`, "A play plan"); `Playtests.run` is the door.
+A game with no map is only watched there (`Playtests.watch`; `docs/game-map.md`, "A game with no map").
 `src/core/playtest/playtests.ts` owns every run, `src/shared/playtest.ts` the plan and the report, and `src/core/engines/findEngines.ts` the engine check.
 
 ## Permission
 
-Nothing is looked for and no game is started before the person says yes.
+Nothing is looked for and no game is played before the person says yes.
+Two things open a web game's page without that question: the picture diary (`docs/game-path.md`, "The picture diary") and the basic check of a game with no map (`Playtests.watch`).
+Both use the hidden page, which is silent, takes no window, keyboard or mouse from the person and reaches only the game's own files, and the basic check presses no key.
+A question for each version of each small job would teach the person to press yes without reading.
+Settings lists no result of the basic check, since the merge card shows it.
 Looking for engines is one switch, off at first, in Settings → General → Game tests.
 The same yes looks for the person's Android emulator.
 Playing a game asks at the window each time: Not now, Test, or Test with "Don't ask again for this game".

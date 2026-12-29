@@ -261,6 +261,8 @@ export const playtestReportSchema = z.strictObject({
     peakMemoryMb: z.number().optional(),
     memoryGrowthMbPerSecond: z.number().optional(),
   }),
+  /** The addresses outside its own files that a web game asked for; none were opened. */
+  outside: z.array(z.string().max(300)).max(20).optional(),
   /** File names in the run's folder. */
   pictures: z.array(z.string().max(60)).max(201),
   log: z.string().max(60).nullable(),
@@ -291,6 +293,8 @@ const gameSchema = z.strictObject({ id: z.string().max(4_096), name: z.string().
 export const playtestViewSchema = z.strictObject({
   /** The person let the app look for engines here. */
   mayLook: z.boolean(),
+  /** A second AI holds each version of a game against the person's vision (docs/game-judge.md); absent from an older home. */
+  judge: z.boolean().optional(),
   engines: z.array(engineHereSchema),
   /** The computer's system, which says how to install an engine; null where the app has no guide. */
   system: z.enum(["windows", "linux"]).nullable(),
@@ -331,6 +335,8 @@ export type PlaytestApi = {
   get: () => Promise<PlaytestView>;
   /** The person's yes or no to looking for engines; yes looks again. */
   look: (may: boolean) => Promise<PlaytestView>;
+  /** Whether a second AI reads each version of a game against the person's vision. */
+  judge: (on: boolean) => Promise<PlaytestView>;
   /** The folder an engine is in; null forgets it. */
   place: (engine: EngineId, folder: string | null) => Promise<PlaytestView>;
   answer: (ask: string, answer: PlaytestAnswer) => Promise<PlaytestView>;

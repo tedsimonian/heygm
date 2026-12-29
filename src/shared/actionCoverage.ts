@@ -47,6 +47,12 @@ const PLAYTEST_CONSENT: ActionException = [
 ];
 
 // i18n-exempt: an inventory reason the channel parity test reads, never shown
+const GAME_JUDGE: ActionException = [
+  "consent",
+  "The person's own choice to spend a little of their AI on a second opinion (docs/game-judge.md)",
+];
+
+// i18n-exempt: an inventory reason the channel parity test reads, never shown
 const STORY_WORDS: ActionException = [
   "window",
   "The person's own words on the Story screen; an agent changes a story only by suggesting through the story tool",
@@ -170,6 +176,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person asks to fix what a player said about their game, which starts a task (docs/game-path.md), not an app setting",
   ],
+  "inf:game:mail-save": [
+    "not-a-setting",
+    "The person chooses where their own game's player messages come from (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:mail-gather": [
+    "not-a-setting",
+    "The person gathers what players say about their game (docs/game-path.md), not an app setting",
+  ],
   "inf:game:play": [
     "not-a-setting",
     "The person opens their own game to play it (docs/game-path.md), not an app setting",
@@ -205,6 +219,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:cards:reply": ["not-a-setting", "Conversation, not an app setting"],
   // The captain's unsent picks, words and notes on a card, kept for every window until a press or reply sends them.
   "inf:cards:draft": CARD_CLICKS,
+  "inf:playtest:judge": GAME_JUDGE,
   "inf:playtest:look": PLAYTEST_CONSENT,
   "inf:playtest:place": PLAYTEST_CONSENT,
   "inf:playtest:answer": PLAYTEST_CONSENT,

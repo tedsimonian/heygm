@@ -120,6 +120,8 @@
   "integrationsForgeSignInUseResult": "Token przechowywany tylko w pamięci HeyGM",
   "integrationsForgeSignedIn": "Zalogowano do {name}.",
   "integrationsGameBlender": "Wymaga Blendera 5.1 lub nowszego z dodatkiem MCP od Blender Lab oraz programu uv. Wpisz folder mcp ze swojej kopii serwera w miejsce <mcp folder>. Może uruchamiać kod w Blenderze, więc pracuj na kopii pliku.",
+  "integrationsGameBugSplat": "Zaloguj się w przeglądarce na swoje konto BugSplat. GM tylko czyta tam twoje awarie.",
+  "integrationsGameCrashlytics": "Wymaga Node.js 22 lub nowszego i gry, która już wysyła awarie do Firebase. Najpierw zaloguj się raz: uruchom „npx firebase-tools login” w terminalu.",
   "integrationsGameElevenLabs": "Wymaga programu uv. Utworzone dźwięki są zapisywane na pulpicie, chyba że zadanie wskaże inny folder.",
   "integrationsGameGodot": "Wymaga Godota 4.7 lub nowszego, programu uv i dodatku Godot AI 4.6.4 włączonego w projekcie. Otwórz projekt, a potem połącz.",
   "integrationsGameUnity": "Wymaga Unity 6 lub nowszego, Unity CLI i pakietu Pipeline w projekcie. Wpisz folder projektu w miejsce <project folder>.",

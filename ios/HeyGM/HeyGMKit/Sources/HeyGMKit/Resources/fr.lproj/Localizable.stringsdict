@@ -2019,6 +2019,24 @@
       <string>%1$ld chemins de fichier ajoutés comme texte</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld joueur</string>
+      <key>many</key>
+      <string>%1$ld de joueurs</string>
+      <key>other</key>
+      <string>%1$ld joueurs</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3241,6 +3259,24 @@
       <string>%1$ld au travail</string>
       <key>other</key>
       <string>%1$ld au travail</string>
+    </dict>
+  </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Comment veux-tu construire cette partie ?</string>
+      <key>many</key>
+      <string>Comment veux-tu construire ces %1$ld de parties ?</string>
+      <key>other</key>
+      <string>Comment veux-tu construire ces %1$ld parties ?</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -5905,6 +5941,24 @@
       <string>%1$ld min</string>
       <key>other</key>
       <string>%1$ld min</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ligne à regarder</string>
+      <key>many</key>
+      <string>%1$ld lignes à regarder</string>
+      <key>other</key>
+      <string>%1$ld lignes à regarder</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

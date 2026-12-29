@@ -2243,6 +2243,26 @@
       <string>Přidáno %1$ld cest k souborům jako text</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld hráč</string>
+      <key>few</key>
+      <string>%1$ld hráči</string>
+      <key>many</key>
+      <string>%1$ld hráče</string>
+      <key>other</key>
+      <string>%1$ld hráčů</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3601,6 +3621,26 @@
       <string>%1$ld v práci</string>
       <key>other</key>
       <string>%1$ld v práci</string>
+    </dict>
+  </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jak chcete postavit tuto část?</string>
+      <key>few</key>
+      <string>Jak chcete postavit tyto %1$ld části?</string>
+      <key>many</key>
+      <string>Jak chcete postavit tyto %1$ld části?</string>
+      <key>other</key>
+      <string>Jak chcete postavit těchto %1$ld částí?</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -6561,6 +6601,26 @@
       <string>%1$ld min</string>
       <key>other</key>
       <string>%1$ld min</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld řádek k prohlédnutí</string>
+      <key>few</key>
+      <string>%1$ld řádky k prohlédnutí</string>
+      <key>many</key>
+      <string>%1$ld řádku k prohlédnutí</string>
+      <key>other</key>
+      <string>%1$ld řádků k prohlédnutí</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

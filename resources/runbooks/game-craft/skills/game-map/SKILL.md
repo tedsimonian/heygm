@@ -74,5 +74,6 @@ For a web page, a Linux or Windows program on a computer of that kind, or an And
 - A web game that takes a seed reads `?seed=`; `Math.random` is seeded for it. A program reads `HEYGM_SEED`; an Android game reads the text extra of that name from its launch intent.
 - A game that stands still between moves needs `"animated": false`.
 
+A map takes the place of the basic look HeyGM gives a game without one, so have at least one check that opens the game.
 With no `play` check, the card says nobody has played this version. That is better than a check that pretends.
 The person's feeling is never a check. Fun, taste and comfort need them to play.

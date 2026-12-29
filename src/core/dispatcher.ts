@@ -76,7 +76,8 @@ import {
 import { lookAtArt } from "./game/artFolder";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
-import { playerNoteTask, smallChangeTask } from "./game/smallChange";
+import { fixPlayerNote } from "./game/homePlayerMail";
+import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -575,14 +576,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       });
       return { taskId };
     },
-    "inf:game:fix-note": (repoId, noteId) =>
-      services.gamePaths.fixNote(repoId, noteId, async (note) => {
-        const { taskId } = await services.supervisor.intake.commission({
-          ...playerNoteTask(note),
-          repoId,
-        });
-        return { taskId };
-      }),
+    "inf:game:fix-note": (repoId, noteId) => fixPlayerNote(services, repoId, noteId),
+    // What players said, gathered from the places the person chose.
+    "inf:game:mail": (repoId) => services.playerMail.view(repoId),
+    "inf:game:mail-save": (repoId, setup) => services.playerMail.save(repoId, setup),
+    "inf:game:mail-gather": (repoId, answer) =>
+      services.playerMail.gather(repoId, answer ?? undefined),
     "inf:game:play": async (repoId, { step, taskId }) => {
       const repo = gameRepo(services, repoId);
       if (!repo) throw new Error(m.gameProjectGone());

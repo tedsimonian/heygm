@@ -2243,6 +2243,26 @@
       <string>Dodano %1$ld ścieżki pliku jako tekst</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld gracz</string>
+      <key>few</key>
+      <string>%1$ld graczy</string>
+      <key>many</key>
+      <string>%1$ld graczy</string>
+      <key>other</key>
+      <string>%1$ld gracza</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3601,6 +3621,26 @@
       <string>%1$ld w toku</string>
       <key>other</key>
       <string>%1$ld w toku</string>
+    </dict>
+  </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jak chcesz zbudować tę część?</string>
+      <key>few</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+      <key>many</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
+      <key>other</key>
+      <string>Jak chcesz zbudować te %1$ld części?</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -6561,6 +6601,26 @@
       <string>%1$ld min</string>
       <key>other</key>
       <string>%1$ld min</string>
+    </dict>
+  </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld linia do obejrzenia</string>
+      <key>few</key>
+      <string>%1$ld linie do obejrzenia</string>
+      <key>many</key>
+      <string>%1$ld linii do obejrzenia</string>
+      <key>other</key>
+      <string>%1$ld linii do obejrzenia</string>
     </dict>
   </dict>
   <key>shareNotesCount</key>

@@ -75,6 +75,12 @@ export class GameNotebook {
     return this.games.has(repoId);
   }
 
+  /** Whether a project is a game right now. */
+  async lookAt(repoId: string): Promise<boolean> {
+    await this.look([repoId]);
+    return this.isGame(repoId);
+  }
+
   /** Looks whether each project is a game: it has a path, a first version or a notebook. */
   async look(repoIds: readonly string[]): Promise<void> {
     await Promise.all(

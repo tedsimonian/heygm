@@ -8,6 +8,7 @@ import {
   pickedAgainSchema,
   SAFE,
 } from "./answers";
+import { keepBuildingViewSchema } from "./keepBuilding";
 import {
   isOwnAnswer,
   type OwnAnswerId,
@@ -148,6 +149,8 @@ export const gameViewSchema = z.object({
   playable: z.boolean().optional(),
   /** What players said, null when that file cannot be read; an older home sends none. */
   players: z.array(playerNoteViewSchema).nullable().optional(),
+  /** Whether the plan's parts follow each other, and why they wait now; an older home sends none. */
+  keepBuilding: keepBuildingViewSchema.optional(),
 });
 export type GameView = z.infer<typeof gameViewSchema>;
 
@@ -206,6 +209,8 @@ export const pathChangeSchema = z.strictObject({
   players: playersChangeSchema.optional(),
   /** After a demo or a release: back to Build for the next part. */
   again: z.literal(true).optional(),
+  /** The plan's parts follow each other, or wait for the person (`src/core/game/keepBuilding.ts`). */
+  keepBuilding: z.boolean().optional(),
   /** The window left the path: what is written so far goes into the game's history. */
   leave: z.literal(true).optional(),
 });

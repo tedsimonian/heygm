@@ -13,6 +13,8 @@ export const gameMemorySchema = z.object({
   version: z.literal(1),
   suggest: z.boolean(),
   remembered: pickedAgainSchema,
+  /** What a new game's plan suggests: its parts follow each other (docs/game-path.md, "Keep building"). */
+  keepBuilding: z.boolean().optional(),
 });
 export type GameMemory = z.infer<typeof gameMemorySchema>;
 export const newGameMemory = (): GameMemory => ({ version: 1, suggest: true, remembered: {} });
@@ -21,13 +23,19 @@ export const gameMemoryChangeSchema = z.strictObject({
   suggest: z.boolean().optional(),
   remember: pickedAgainSchema.optional(),
   forget: z.array(z.enum(PICKED_AGAIN)).optional(),
+  keepBuilding: z.boolean().optional(),
 });
 export type GameMemoryChange = z.infer<typeof gameMemoryChangeSchema>;
 
 export function changeMemory(memory: GameMemory, change: GameMemoryChange): GameMemory {
   const remembered = { ...memory.remembered, ...change.remember };
   for (const id of change.forget ?? []) delete remembered[id];
-  return { ...memory, suggest: change.suggest ?? memory.suggest, remembered };
+  return {
+    ...memory,
+    suggest: change.suggest ?? memory.suggest,
+    remembered,
+    ...(change.keepBuilding === undefined ? {} : { keepBuilding: change.keepBuilding }),
+  };
 }
 
 export const samePick = (a: unknown, b: unknown): boolean =>

@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "keep-building",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Let the parts of your plan follow each other",
+      "body": "When you approve a game's plan, HeyGM asks how you want to build it. Play each part with me stops after every part. Keep building puts each checked part in the game and starts the next one, with no click from you. It stops and says why when a check fails twice, the judge finds something against your vision, a question or a cost limit needs you, or the plan is built. Turn it on or off for each game on the Build page. Settings, GM and helpers, has the choice for new games.",
+      "picture": {
+        "dark": "keep-building-dark.webp",
+        "light": "keep-building-light.webp",
+        "alt": "The Build page with Keep building on, one part being built and the next one marked Starts by itself"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

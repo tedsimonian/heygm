@@ -12,6 +12,17 @@
   "planNeedTaskMerged": "{key} «{title}» слита",
   "planNeedTaskMergedFor": "{key} «{title}» слита — для: {why}",
   "planNeedYourYes": "вы сыграете и скажете «да»",
+  "planPaceAsk": {
+    "plural": "count",
+    "one": "Как вы хотите делать эту {count} часть?",
+    "few": "Как вы хотите делать эти {count} части?",
+    "many": "Как вы хотите делать эти {count} частей?",
+    "other": "Как вы хотите делать эти {count} части?"
+  },
+  "planPaceKeep": "Строить дальше",
+  "planPaceKeepWhy": "Части идут одна за другой. Вы получаете картинки, когда они готовы, и всё останавливается, когда нужны вы.",
+  "planPaceWithMe": "Играть в каждую часть со мной",
+  "planPaceWithMeWhy": "HeyGM останавливается после каждой части, чтобы вы сыграли и могли передумать.",
   "planPartAnswers": "Находит ответ и ничего не меняет",
   "planPartCareful": "Сделать часть {part} с тщательным ревью",
   "planPartOnlyIf": "Только если вы выберете «{choice}»",

@@ -41584,6 +41584,7 @@
                               "secrets-decision",
                               "secrets-keep",
                               "turn-on-event-screen",
+                              "fix-player-note",
                               "secrets-bring",
                               "change-setting",
                               "answer-run-card",
@@ -43713,6 +43714,7 @@
                                 "secrets-decision",
                                 "secrets-keep",
                                 "turn-on-event-screen",
+                                "fix-player-note",
                                 "secrets-bring",
                                 "change-setting",
                                 "answer-run-card",
@@ -50964,6 +50966,7 @@
                                   "secrets-decision",
                                   "secrets-keep",
                                   "turn-on-event-screen",
+                                  "fix-player-note",
                                   "secrets-bring",
                                   "change-setting",
                                   "answer-run-card",
@@ -87434,6 +87437,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -87750,6 +87756,330 @@
         "type": "object",
         "properties": {
           "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
+            "type": "boolean"
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "godot",
+                    "unity",
+                    "unreal",
+                    "gamemaker",
+                    "defold",
+                    "gdevelop",
+                    "construct",
+                    "rpgmaker",
+                    "renpy",
+                    "twine",
+                    "phaser",
+                    "babylonjs",
+                    "playcanvas",
+                    "monogame",
+                    "love",
+                    "bevy"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "found",
+                    "missing",
+                    "browser",
+                    "not-checked"
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "page": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "pointed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "state",
+                "path",
+                "version",
+                "page",
+                "pointed"
+              ]
+            }
+          },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "linuxScreen": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows",
+                    "android"
+                  ]
+                },
+                "holdsMs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "holdsMs"
+              ]
+            }
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "playing": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "game": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "linux",
+                    "windows",
+                    "android"
+                  ]
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "could-not-tell",
+                    "not-tested"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "endedAt": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "required": [
+                "id",
+                "game",
+                "target",
+                "result",
+                "reason",
+                "endedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mayLook",
+          "engines",
+          "system",
+          "linuxScreen",
+          "android",
+          "asks",
+          "games",
+          "playing",
+          "runs"
+        ]
+      }
+    },
+    "inf:playtest:judge": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
             "type": "boolean"
           },
           "engines": {
@@ -88100,6 +88430,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -88428,6 +88761,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -88746,6 +89082,9 @@
         "type": "object",
         "properties": {
           "mayLook": {
+            "type": "boolean"
+          },
+          "judge": {
             "type": "boolean"
           },
           "engines": {
@@ -179308,6 +179647,62 @@
                       "type": "string",
                       "maxLength": 64
                     },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "bug",
+                        "question",
+                        "wish",
+                        "praise"
+                      ]
+                    },
+                    "about": {
+                      "type": "string",
+                      "maxLength": 240
+                    },
+                    "frame": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "from": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "place": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "players": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "link": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "pattern": "^https:\\/\\/"
+                          }
+                        },
+                        "required": [
+                          "place",
+                          "name",
+                          "players"
+                        ]
+                      }
+                    },
+                    "newest": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
                     "ended": {
                       "type": "string",
                       "enum": [
@@ -179329,6 +179724,43 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
             ]
           }
         },
@@ -180178,6 +180610,62 @@
                       "type": "string",
                       "maxLength": 64
                     },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "bug",
+                        "question",
+                        "wish",
+                        "praise"
+                      ]
+                    },
+                    "about": {
+                      "type": "string",
+                      "maxLength": 240
+                    },
+                    "frame": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "from": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "place": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "players": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "link": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "pattern": "^https:\\/\\/"
+                          }
+                        },
+                        "required": [
+                          "place",
+                          "name",
+                          "players"
+                        ]
+                      }
+                    },
+                    "newest": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
                     "ended": {
                       "type": "string",
                       "enum": [
@@ -180199,6 +180687,43 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
             ]
           }
         },
@@ -180862,6 +181387,9 @@
               "again": {
                 "type": "boolean",
                 "const": true
+              },
+              "keepBuilding": {
+                "type": "boolean"
               },
               "leave": {
                 "type": "boolean",
@@ -181579,6 +182107,62 @@
                       "type": "string",
                       "maxLength": 64
                     },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "bug",
+                        "question",
+                        "wish",
+                        "praise"
+                      ]
+                    },
+                    "about": {
+                      "type": "string",
+                      "maxLength": 240
+                    },
+                    "frame": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "from": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "place": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "players": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "link": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "pattern": "^https:\\/\\/"
+                          }
+                        },
+                        "required": [
+                          "place",
+                          "name",
+                          "players"
+                        ]
+                      }
+                    },
+                    "newest": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
                     "ended": {
                       "type": "string",
                       "enum": [
@@ -181600,6 +182184,43 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
             ]
           }
         },
@@ -181800,6 +182421,9 @@
                 }
               }
             }
+          },
+          "keepBuilding": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -182013,6 +182637,9 @@
                     "stores"
                   ]
                 }
+              },
+              "keepBuilding": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -182202,6 +182829,9 @@
                 }
               }
             }
+          },
+          "keepBuilding": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -183265,6 +183895,62 @@
                       "type": "string",
                       "maxLength": 64
                     },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "bug",
+                        "question",
+                        "wish",
+                        "praise"
+                      ]
+                    },
+                    "about": {
+                      "type": "string",
+                      "maxLength": 240
+                    },
+                    "frame": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "from": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "place": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "players": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "link": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "pattern": "^https:\\/\\/"
+                          }
+                        },
+                        "required": [
+                          "place",
+                          "name",
+                          "players"
+                        ]
+                      }
+                    },
+                    "newest": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
                     "ended": {
                       "type": "string",
                       "enum": [
@@ -183287,6 +183973,43 @@
                 "type": "null"
               }
             ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
+            ]
           }
         },
         "required": [
@@ -183295,6 +184018,920 @@
           "journey",
           "ownPages",
           "kept"
+        ]
+      }
+    },
+    "inf:game:mail": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "setup": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "places": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "discord",
+                            "slack",
+                            "gmail",
+                            "steam",
+                            "sentry",
+                            "bugsplat",
+                            "crashlytics",
+                            "tool"
+                          ]
+                        },
+                        "integration": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "where": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 20
+                          },
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 2000
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "where"
+                      ]
+                    }
+                  },
+                  "often": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "twice",
+                      "weekly"
+                    ]
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23
+                  }
+                },
+                "required": [
+                  "places",
+                  "often",
+                  "hour"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "discord",
+                    "slack",
+                    "gmail",
+                    "steam",
+                    "sentry",
+                    "bugsplat",
+                    "crashlytics",
+                    "tool"
+                  ]
+                },
+                "integration": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "where": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "ok",
+                    "sign-in",
+                    "gone",
+                    "paused",
+                    "asks",
+                    "failed"
+                  ]
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "asks": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "options": {
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ]
+                      }
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 100000
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "options",
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "where",
+                "name",
+                "state"
+              ]
+            }
+          },
+          "gathering": {
+            "type": "boolean"
+          },
+          "gatheredAt": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "last": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "notes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "kinds": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "crash",
+                    "bug",
+                    "question",
+                    "wish",
+                    "praise"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "messages",
+              "notes",
+              "kinds"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "repoId",
+          "setup",
+          "on",
+          "places",
+          "gathering"
+        ]
+      }
+    },
+    "inf:game:mail-save": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "places": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "discord",
+                            "slack",
+                            "gmail",
+                            "steam",
+                            "sentry",
+                            "bugsplat",
+                            "crashlytics",
+                            "tool"
+                          ]
+                        },
+                        "integration": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "where": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 20
+                          },
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 2000
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "where"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "often": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "twice",
+                      "weekly"
+                    ]
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23
+                  }
+                },
+                "required": [
+                  "places",
+                  "often",
+                  "hour"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "setup": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "places": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "discord",
+                            "slack",
+                            "gmail",
+                            "steam",
+                            "sentry",
+                            "bugsplat",
+                            "crashlytics",
+                            "tool"
+                          ]
+                        },
+                        "integration": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "where": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 20
+                          },
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 2000
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "where"
+                      ]
+                    }
+                  },
+                  "often": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "twice",
+                      "weekly"
+                    ]
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23
+                  }
+                },
+                "required": [
+                  "places",
+                  "often",
+                  "hour"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "discord",
+                    "slack",
+                    "gmail",
+                    "steam",
+                    "sentry",
+                    "bugsplat",
+                    "crashlytics",
+                    "tool"
+                  ]
+                },
+                "integration": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "where": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "ok",
+                    "sign-in",
+                    "gone",
+                    "paused",
+                    "asks",
+                    "failed"
+                  ]
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "asks": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "options": {
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ]
+                      }
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 100000
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "options",
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "where",
+                "name",
+                "state"
+              ]
+            }
+          },
+          "gathering": {
+            "type": "boolean"
+          },
+          "gatheredAt": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "last": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "notes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "kinds": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "crash",
+                    "bug",
+                    "question",
+                    "wish",
+                    "praise"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "messages",
+              "notes",
+              "kinds"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "repoId",
+          "setup",
+          "on",
+          "places",
+          "gathering"
+        ]
+      }
+    },
+    "inf:game:mail-gather": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "place": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "state": {
+                    "type": "string",
+                    "maxLength": 100000
+                  },
+                  "choice": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "place",
+                  "state",
+                  "choice"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "setup": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "places": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "discord",
+                            "slack",
+                            "gmail",
+                            "steam",
+                            "sentry",
+                            "bugsplat",
+                            "crashlytics",
+                            "tool"
+                          ]
+                        },
+                        "integration": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "where": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 20
+                          },
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 2000
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "where"
+                      ]
+                    }
+                  },
+                  "often": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "twice",
+                      "weekly"
+                    ]
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23
+                  }
+                },
+                "required": [
+                  "places",
+                  "often",
+                  "hour"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "discord",
+                    "slack",
+                    "gmail",
+                    "steam",
+                    "sentry",
+                    "bugsplat",
+                    "crashlytics",
+                    "tool"
+                  ]
+                },
+                "integration": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "where": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "ok",
+                    "sign-in",
+                    "gone",
+                    "paused",
+                    "asks",
+                    "failed"
+                  ]
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "asks": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "options": {
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ]
+                      }
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 100000
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "options",
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "where",
+                "name",
+                "state"
+              ]
+            }
+          },
+          "gathering": {
+            "type": "boolean"
+          },
+          "gatheredAt": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "last": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "notes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "kinds": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "crash",
+                    "bug",
+                    "question",
+                    "wish",
+                    "praise"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "messages",
+              "notes",
+              "kinds"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "repoId",
+          "setup",
+          "on",
+          "places",
+          "gathering"
         ]
       }
     },
@@ -184043,6 +185680,62 @@
                           "type": "string",
                           "maxLength": 64
                         },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "crash",
+                            "bug",
+                            "question",
+                            "wish",
+                            "praise"
+                          ]
+                        },
+                        "about": {
+                          "type": "string",
+                          "maxLength": 240
+                        },
+                        "frame": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "from": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "place": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 40
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120
+                              },
+                              "players": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              "link": {
+                                "type": "string",
+                                "maxLength": 500,
+                                "pattern": "^https:\\/\\/"
+                              }
+                            },
+                            "required": [
+                              "place",
+                              "name",
+                              "players"
+                            ]
+                          }
+                        },
+                        "newest": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
                         "ended": {
                           "type": "string",
                           "enum": [
@@ -184064,6 +185757,43 @@
                   {
                     "type": "null"
                   }
+                ]
+              },
+              "keepBuilding": {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  },
+                  "stop": {
+                    "type": "object",
+                    "properties": {
+                      "why": {
+                        "type": "string",
+                        "enum": [
+                          "cost",
+                          "check",
+                          "judge",
+                          "unchecked",
+                          "question",
+                          "built"
+                        ]
+                      },
+                      "about": {
+                        "type": "string"
+                      },
+                      "taskId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "why",
+                      "about"
+                    ]
+                  }
+                },
+                "required": [
+                  "on"
                 ]
               }
             },
@@ -185197,6 +186927,62 @@
                       "type": "string",
                       "maxLength": 64
                     },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "crash",
+                        "bug",
+                        "question",
+                        "wish",
+                        "praise"
+                      ]
+                    },
+                    "about": {
+                      "type": "string",
+                      "maxLength": 240
+                    },
+                    "frame": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "from": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "place": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "players": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "link": {
+                            "type": "string",
+                            "maxLength": 500,
+                            "pattern": "^https:\\/\\/"
+                          }
+                        },
+                        "required": [
+                          "place",
+                          "name",
+                          "players"
+                        ]
+                      }
+                    },
+                    "newest": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
                     "ended": {
                       "type": "string",
                       "enum": [
@@ -185218,6 +187004,43 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "keepBuilding": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "object",
+                "properties": {
+                  "why": {
+                    "type": "string",
+                    "enum": [
+                      "cost",
+                      "check",
+                      "judge",
+                      "unchecked",
+                      "question",
+                      "built"
+                    ]
+                  },
+                  "about": {
+                    "type": "string"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "why",
+                  "about"
+                ]
+              }
+            },
+            "required": [
+              "on"
             ]
           }
         },
@@ -186084,6 +187907,7 @@
                                     "secrets-decision",
                                     "secrets-keep",
                                     "turn-on-event-screen",
+                                    "fix-player-note",
                                     "secrets-bring",
                                     "change-setting",
                                     "answer-run-card",
@@ -210698,6 +212522,7 @@
                               "secrets-decision",
                               "secrets-keep",
                               "turn-on-event-screen",
+                              "fix-player-note",
                               "secrets-bring",
                               "change-setting",
                               "answer-run-card",
@@ -212951,6 +214776,9 @@
           "mayLook": {
             "type": "boolean"
           },
+          "judge": {
+            "type": "boolean"
+          },
           "engines": {
             "type": "array",
             "items": {
@@ -213246,6 +215074,264 @@
           "games",
           "playing",
           "runs"
+        ]
+      }
+    },
+    "inf:game:building-changed": {
+      "payload": {
+        "type": "string"
+      }
+    },
+    "inf:game:mail-changed": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "setup": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "places": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "discord",
+                            "slack",
+                            "gmail",
+                            "steam",
+                            "sentry",
+                            "bugsplat",
+                            "crashlytics",
+                            "tool"
+                          ]
+                        },
+                        "integration": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "where": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "maxLength": 20
+                          },
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 2000
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "where"
+                      ]
+                    }
+                  },
+                  "often": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "twice",
+                      "weekly"
+                    ]
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23
+                  }
+                },
+                "required": [
+                  "places",
+                  "often",
+                  "hour"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "discord",
+                    "slack",
+                    "gmail",
+                    "steam",
+                    "sentry",
+                    "bugsplat",
+                    "crashlytics",
+                    "tool"
+                  ]
+                },
+                "integration": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "where": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "ok",
+                    "sign-in",
+                    "gone",
+                    "paused",
+                    "asks",
+                    "failed"
+                  ]
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "asks": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "options": {
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ]
+                      }
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 100000
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "options",
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "where",
+                "name",
+                "state"
+              ]
+            }
+          },
+          "gathering": {
+            "type": "boolean"
+          },
+          "gatheredAt": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "last": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "notes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "kinds": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "crash",
+                    "bug",
+                    "question",
+                    "wish",
+                    "praise"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "messages",
+              "notes",
+              "kinds"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "repoId",
+          "setup",
+          "on",
+          "places",
+          "gathering"
         ]
       }
     },

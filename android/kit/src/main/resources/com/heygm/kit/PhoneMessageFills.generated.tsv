@@ -3201,7 +3201,19 @@ gameIdeaName9
 gameIdeaTold		
 gameIdeasMore		
 gameIdeasTitle		
+gameKeepDefault		
+gameKeepDefaultNote		
 gameKeepGoing		
+gameKeepLine		
+gameKeepNext		
+gameKeepNote		
+gameKeepStopBuilt		
+gameKeepStopCheck	part	
+gameKeepStopCost	part	
+gameKeepStopJudge	part	
+gameKeepStopNow		
+gameKeepStopQuestion	title	
+gameKeepStopUnchecked	part	
 gameLanguageNone		
 gameLanguageTitle		
 gameLanguageWhy		
@@ -3234,6 +3246,94 @@ gameLookFailed
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
+gameMailAboutBugSplat		
+gameMailAboutCrashlytics		
+gameMailAboutDiscord		
+gameMailAboutGmail		
+gameMailAboutSentry		
+gameMailAboutSlack		
+gameMailAboutSteam		
+gameMailAboutTool		
+gameMailAccount		
+gameMailAdd		
+gameMailAddFor	place	
+gameMailAsks		
+gameMailCancel		
+gameMailCardCalm		
+gameMailCardCame	fresh,messages,more	
+gameMailCardLater		
+gameMailCardMeta		
+gameMailCardSignIn	place	
+gameMailCardStart	note	
+gameMailCardTitle		
+gameMailCardTop		
+gameMailCardWhere		
+gameMailChange		
+gameMailConnect		
+gameMailConnectFor	place	
+gameMailCost		
+gameMailCounts		
+gameMailCrashes		
+gameMailDaily		
+gameMailEmpty		
+gameMailFieldDatabase		
+gameMailFieldDiscord		
+gameMailFieldFirebase		
+gameMailFieldGmail		
+gameMailFieldInput		
+gameMailFieldOrganization		
+gameMailFieldProject		
+gameMailFieldRead		
+gameMailFieldSlack		
+gameMailFieldSteam		
+gameMailGathered	when	
+gameMailGathering		
+gameMailHour		
+gameMailKindBug		
+gameMailKindCrash		
+gameMailKindPraise		
+gameMailKindQuestion		
+gameMailKindWish		
+gameMailNewText		
+gameMailNewTitle		
+gameMailNext	when	
+gameMailNoModel		
+gameMailNotYet		
+gameMailNow		
+gameMailOff		
+gameMailOften		
+gameMailOpenSettings		
+gameMailOpenSettingsFor	place	
+gameMailOptional		
+gameMailPickRead		
+gameMailPlaceGone	place	
+gameMailPlaceOff		
+gameMailPlaceWrong	place	
+gameMailPlaces		
+gameMailPlayers	count	count
+gameMailProblem	problem	
+gameMailPromise		
+gameMailRemove		
+gameMailRemoveFor	place	
+gameMailRule	game	
+gameMailSave		
+gameMailSetUp		
+gameMailSheetTitle		
+gameMailSortFailed		
+gameMailStateAsks		
+gameMailStateFailed		
+gameMailStateGone		
+gameMailStateNew		
+gameMailStateOk		
+gameMailStatePaused		
+gameMailStateSignIn		
+gameMailSteam		
+gameMailSteamRefused	status	
+gameMailStop		
+gameMailTalk		
+gameMailTwice		
+gameMailUnreadable		
+gameMailWeekly		
 gameMemoryEmpty		
 gameMemoryForgetLabel	question	
 gameMemorySuggest		
@@ -3257,6 +3357,7 @@ gameNotFunNothing
 gameNotKept		
 gameNotSure		
 gameNoteBack		
+gameNoteBuild		
 gameNoteConsole		
 gameNoteExperimental	place	
 gameNoteFix		
@@ -3274,6 +3375,8 @@ gameNoteLook
 gameNoteNoEditor		
 gameNoteNoTarget	place	
 gameNoteNothing		
+gameNoteOpen		
+gameNoteOpenAt	place	
 gameNoteStopped		
 gameNoteTask	note	
 gameNoteUsed		
@@ -3729,6 +3832,8 @@ integrationsForgeSignInUseReason	name
 integrationsForgeSignInUseResult		
 integrationsForgeSignedIn	name	
 integrationsGameBlender		
+integrationsGameBugSplat		
+integrationsGameCrashlytics		
 integrationsGameElevenLabs		
 integrationsGameGodot		
 integrationsGameUnity		
@@ -5678,6 +5783,11 @@ planNeedTaskDone	key,title
 planNeedTaskMerged	key,title	
 planNeedTaskMergedFor	key,title,why	
 planNeedYourYes		
+planPaceAsk	count	count
+planPaceKeep		
+planPaceKeepWhy		
+planPaceWithMe		
+planPaceWithMeWhy		
 planPartAnswers		
 planPartCareful	part	
 planPartOnlyIf	choice	
@@ -5731,6 +5841,8 @@ playtestGetLabel	engine
 playtestHow		
 playtestHowLabel	engine	
 playtestInstalled		
+playtestJudge		
+playtestJudgeNote		
 playtestLatest		
 playtestLook		
 playtestLookAgain		
@@ -9069,6 +9181,9 @@ settingsPlaceWordsStartAtLogin
 settingsPlaceWordsStopCommand		
 settingsPlaceWordsTheme		
 settingsPlaceWordsUpdateChannel		
+settingsPlayerPlacesLead		
+settingsPlayerPlacesOther		
+settingsPlayerPlacesTitle		
 settingsPluginsAdd		
 settingsPluginsAddButton		
 settingsPluginsAddField		
@@ -10410,10 +10525,20 @@ settleDurationUnderMinute
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleGameCheckBasic		
+settleGameCheckBasicAnswers		
+settleGameCheckBasicCleanLog		
+settleGameCheckBasicOpens		
+settleGameCheckBasicOwnFiles		
+settleGameCheckBasicShows		
 settleGameCheckCouldNotTell		
 settleGameCheckEarlier		
+settleGameCheckElsewhere		
 settleGameCheckFailed		
 settleGameCheckLabel		
+settleGameCheckNoPage		
+settleGameCheckNotChecked		
+settleGameCheckNotOpened		
 settleGameCheckNotPlayed		
 settleGameCheckPartlyTested		
 settleGameCheckPassed		
@@ -10421,6 +10546,7 @@ settleGameCheckRowCouldNotTell	what
 settleGameCheckRowFailed	what	
 settleGameCheckRowNotTested	what	
 settleGameCheckRowPassed	what	
+settleGameCheckRuns		
 settleHoldAllowance		
 settleHoldAlreadyMerged		
 settleHoldAnswerTask		
@@ -10473,6 +10599,21 @@ settleHoldSettingsChanged
 settleHoldStoryNotReady		
 settleHoldUnpushed		
 settleIntoBranch	branch	
+settleJudgeBreak	line,shows	
+settleJudgeBreakAlone	line	
+settleJudgeBreaks	count	count
+settleJudgeCannotTell		
+settleJudgeEarlier		
+settleJudgeEditsVision		
+settleJudgeHolds		
+settleJudgeLabel		
+settleJudgeLineBreaks	line	
+settleJudgeLineCannotTell	line	
+settleJudgeLineHolds	line	
+settleJudgeNoAnswer		
+settleJudgeNoAnswerRest		
+settleJudgeRest		
+settleJudgeTouchesNone		
 settleLinesGenerated	lines	
 settleLinesGeneratedRest	lines	
 settleLinesRest	added,deleted	

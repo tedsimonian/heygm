@@ -39,18 +39,20 @@ import {
 } from "../yeses/integrationYeses";
 import { coverReviewed, MODE_WORDS, modeKeepOf } from "../yeses/outsideYeses";
 import { markShared, SEVERAL_WORDS, sharedServiceRefusal } from "./accounts";
-import { ANSWER_CHANGED } from "./answerWatch";
+import { ANSWER_CHANGED, NO_ANSWER_CURSOR } from "./answerWatch";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
 import {
   type IntegrationActionSpec,
   type IntegrationAnswer,
+  type IntegrationBinding,
   type IntegrationCaller,
   type IntegrationConfirmed,
   type IntegrationKeyGiven,
   type IntegrationLook,
   IntegrationOutcomeUnknown,
+  type IntegrationTell,
   type PanelCaller,
   requiredInputs,
 } from "./binding";
@@ -1370,6 +1372,48 @@ Do not repeat this call; read ${name} to check what happened first.`
     /** Unfenced, for words that reach no model: Settings' Preview of a watch. */
     raw = false,
   ): Promise<IntegrationLook> {
+    const { row, look } = await this.lookable(id, event, filter, connection, reader, project, rows);
+    const found = await look(row.connection.id, event, cursor, filter);
+    return raw ? found : fenceLook(this.options, row, event, found, reader);
+  }
+
+  /**
+   * A look that answers the words too, for a game's player messages
+   * (docs/game-path.md, "Player messages"): the person's setup named this
+   * place, so no rule asks, while Off, Paused, Use on and the
+   * administrator's limits hold as for any look. The words come back
+   * unfenced and to the host alone, which hands them, fenced, to one turn
+   * without tools. A connection with no words of its own to tell is read
+   * whole, as a watch's first answer.
+   */
+  async gather(
+    place: { id: string; event: string; filter: Record<string, string>; connection?: string },
+    cursor: string | null,
+    tell: IntegrationTell,
+    project: string | null,
+  ): Promise<IntegrationLook> {
+    const { id, event, filter, connection } = place;
+    const reader = { kind: "firstmate" } as const;
+    const { row, look } = await this.lookable(id, event, filter, connection, reader, project);
+    // Reading a mail's words is read_message's, so its switch holds here.
+    if (row.binding.kind === "google" && row.settings.off?.includes("read_message"))
+      throw new IntegrationRefusal(m.gameMailPlaceOff());
+    if (event !== ANSWER_CHANGED) return look(row.connection.id, event, cursor, filter, tell);
+    const answer = await look(row.connection.id, event, NO_ANSWER_CURSOR, filter);
+    const words = this.redact(answer.items.map(({ summary }) => summary).join("\n"));
+    return { cursor: answer.cursor, items: [], told: words ? [{ id: answer.cursor, words }] : [] };
+  }
+
+  /** The row a look goes through and its binding's look, once everything that may refuse it was asked. */
+  private async lookable(
+    id: string,
+    event: string,
+    filter: Record<string, string> | undefined,
+    connection: string | undefined,
+    reader: IntegrationCaller,
+    project: string | null,
+    rows?: Row[],
+  ): Promise<{ row: Row; look: NonNullable<IntegrationBinding["look"]> }> {
     if (!(await this.keysReady())) throw new IntegrationRefusal(KEYS_NOT_READY_WORDS);
     const row = this.byId(id, rows);
     const view = this.viewOf(row);
@@ -1396,8 +1440,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       throw new IntegrationRefusal("This event does not declare that filter.");
     const consent = event === ANSWER_CHANGED && this.watchConsent(row, event, filter);
     if (typeof consent === "object") throw new IntegrationRefusal(consent.off);
-    const look = await row.binding.look(row.connection.id, event, cursor, filter);
-    return raw ? look : fenceLook(this.options, row, event, look, reader);
+    return { row, look: row.binding.look };
   }
 
   /** A fresh fence for words anyone can write (`freshFence`). */

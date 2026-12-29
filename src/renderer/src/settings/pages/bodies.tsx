@@ -24,6 +24,7 @@ import { CostLimitRow } from "../CostLimitRow";
 import { CrewActionsRow } from "../CrewActionsRow";
 import { DevicesTab } from "../DevicesTab";
 import { FontRows } from "../FontRows";
+import { GameJudgeRow } from "../GameJudgeRow";
 import {
   DictationRow,
   NotificationsRow,
@@ -36,6 +37,7 @@ import {
 } from "../GeneralTab";
 import { HooksRow } from "../HooksRow";
 import { IntegrationsTab } from "../IntegrationsTab";
+import { KeepBuildingRow } from "../KeepBuildingRow";
 import { KeepListRows } from "../KeepListRows";
 import { KeptFilesRow } from "../KeptFilesRow";
 import { KeyboardTab } from "../KeyboardTab";
@@ -146,6 +148,8 @@ function GmAndHelpers() {
       <OpenRow inner="guides" />
       <OpenRow inner="jobs" />
       <From section="general">
+        <GameJudgeRow />
+        <KeepBuildingRow />
         <KeptFilesRow remote={remote} />
       </From>
       <MoreOptions>
