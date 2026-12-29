@@ -2019,6 +2019,24 @@
       <string>Se agregaron %1$ld rutas de archivo como texto</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld jugador</string>
+      <key>many</key>
+      <string>%1$ld de jugadores</string>
+      <key>other</key>
+      <string>%1$ld jugadores</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

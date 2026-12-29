@@ -123879,6 +123879,3199 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Flat games are quicker to draw. Games with depth need models.`;
   }
+  function gameMailAboutBugSplat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطال الألعاب المصنوعة بمحركات مثل Unity وUnreal`;
+      case "cs":
+        return `Pády her z enginů, jako jsou Unity a Unreal`;
+      case "de":
+        return `Abstürze von Spielen aus Engines wie Unity und Unreal`;
+      case "es":
+        return `Fallos de juegos hechos con motores como Unity y Unreal`;
+      case "fr":
+        return `Plantages de jeux faits avec des moteurs comme Unity et Unreal`;
+      case "ja":
+        return `Unity や Unreal などのエンジンで作ったゲームのクラッシュ`;
+      case "ko":
+        return `Unity, Unreal 같은 엔진으로 만든 게임의 충돌`;
+      case "pl":
+        return `Awarie gier z silników takich jak Unity i Unreal`;
+      case "pt-BR":
+        return `Travamentos de jogos feitos com motores como Unity e Unreal`;
+      case "ru":
+        return `Сбои игр на движках вроде Unity и Unreal`;
+      case "vi":
+        return `Lỗi sập của game làm bằng engine như Unity và Unreal`;
+      case "zh-Hans":
+        return `用 Unity、Unreal 等引擎制作的游戏的崩溃`;
+      case "zh-Hant":
+        return `用 Unity、Unreal 等引擎製作的遊戲的當機`;
+      case "en-XA":
+        return `[Çŕášĥéš öƒ ĝáɱéš ɱáðé ŵîţĥ éñĝîñéš šûçĥ áš Ûñîţý áñð Ûñŕéáļ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crashes of games made with engines such as Unity and Unreal‬`;
+    }
+    return `Crashes of games made with engines such as Unity and Unreal`;
+  }
+  function gameMailAboutCrashlytics() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطال ألعاب الهاتف التي تستخدم Firebase`;
+      case "cs":
+        return `Pády telefonních her, které už používají Firebase`;
+      case "de":
+        return `Abstürze von Handyspielen, die schon Firebase nutzen`;
+      case "es":
+        return `Fallos de juegos de móvil que ya usan Firebase`;
+      case "fr":
+        return `Plantages de jeux sur téléphone qui utilisent déjà Firebase`;
+      case "ja":
+        return `すでに Firebase を使っているスマホゲームのクラッシュ`;
+      case "ko":
+        return `이미 Firebase를 쓰는 휴대폰 게임의 충돌`;
+      case "pl":
+        return `Awarie gier na telefon, które już używają Firebase`;
+      case "pt-BR":
+        return `Travamentos de jogos de celular que já usam o Firebase`;
+      case "ru":
+        return `Сбои мобильных игр, которые уже используют Firebase`;
+      case "vi":
+        return `Lỗi sập của game điện thoại đã dùng Firebase`;
+      case "zh-Hans":
+        return `已经使用 Firebase 的手机游戏的崩溃`;
+      case "zh-Hant":
+        return `已經使用 Firebase 的手機遊戲的當機`;
+      case "en-XA":
+        return `[Çŕášĥéš öƒ þĥöñé ĝáɱéš ţĥáţ áļŕéáðý ûšé Ƒîŕéƀášé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crashes of phone games that already use Firebase‬`;
+    }
+    return `Crashes of phone games that already use Firebase`;
+  }
+  function gameMailAboutDiscord() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قناة أو منتدى مثل ‎#bugs`;
+      case "cs":
+        return `Kanál nebo fórum, třeba #bugs`;
+      case "de":
+        return `Ein Kanal oder ein Forum wie #bugs`;
+      case "es":
+        return `Un canal o un foro, como #bugs`;
+      case "fr":
+        return `Un salon ou un forum, comme #bugs`;
+      case "ja":
+        return `#bugs のようなチャンネルやフォーラム`;
+      case "ko":
+        return `#bugs 같은 채널이나 포럼`;
+      case "pl":
+        return `Kanał albo forum, na przykład #bugs`;
+      case "pt-BR":
+        return `Um canal ou um fórum, como #bugs`;
+      case "ru":
+        return `Канал или форум, например #bugs`;
+      case "vi":
+        return `Một kênh hoặc diễn đàn như #bugs`;
+      case "zh-Hans":
+        return `频道，或者像 #bugs 这样的论坛`;
+      case "zh-Hant":
+        return `頻道，或者像 #bugs 這樣的論壇`;
+      case "en-XA":
+        return `[Å çĥáññéļ, öŕ á ƒöŕûɱ šûçĥ áš #ƀûĝš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A channel, or a forum such as #bugs‬`;
+    }
+    return `A channel, or a forum such as #bugs`;
+  }
+  function gameMailAboutGmail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البريد الذي يرسله اللاعبون إليك`;
+      case "cs":
+        return `E-maily, které ti hráči posílají`;
+      case "de":
+        return `E-Mails, die Spieler dir schicken`;
+      case "es":
+        return `Correos que te envían los jugadores`;
+      case "fr":
+        return `Les e-mails que les joueurs t’envoient`;
+      case "ja":
+        return `プレイヤーから届くメール`;
+      case "ko":
+        return `플레이어가 보내는 메일`;
+      case "pl":
+        return `Listy, które przysyłają ci gracze`;
+      case "pt-BR":
+        return `E-mails que os jogadores enviam a você`;
+      case "ru":
+        return `Письма, которые присылают игроки`;
+      case "vi":
+        return `Thư người chơi gửi cho bạn`;
+      case "zh-Hans":
+        return `玩家发给你的邮件`;
+      case "zh-Hant":
+        return `玩家寄給你的郵件`;
+      case "en-XA":
+        return `[Ṁáîļ ţĥáţ þļáýéŕš šéñð ýöû ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mail that players send you‬`;
+    }
+    return `Mail that players send you`;
+  }
+  function gameMailAboutSentry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطال وأخطاء ألعاب الحاسوب والهاتف والويب`;
+      case "cs":
+        return `Pády a chyby her na počítačích, telefonech a webu`;
+      case "de":
+        return `Abstürze und Fehler von Spielen auf Computern, Handys und im Web`;
+      case "es":
+        return `Fallos y errores de juegos en ordenadores, móviles y web`;
+      case "fr":
+        return `Plantages et erreurs des jeux sur ordinateur, téléphone et web`;
+      case "ja":
+        return `パソコン、スマホ、ウェブのゲームのクラッシュとエラー`;
+      case "ko":
+        return `컴퓨터, 휴대폰, 웹 게임의 충돌과 오류`;
+      case "pl":
+        return `Awarie i błędy gier na komputerach, telefonach i w sieci`;
+      case "pt-BR":
+        return `Travamentos e erros de jogos em computadores, celulares e na web`;
+      case "ru":
+        return `Сбои и ошибки игр на компьютерах, телефонах и в браузере`;
+      case "vi":
+        return `Lỗi sập và lỗi của game trên máy tính, điện thoại và web`;
+      case "zh-Hans":
+        return `电脑、手机和网页游戏的崩溃与错误`;
+      case "zh-Hant":
+        return `電腦、手機和網頁遊戲的當機與錯誤`;
+      case "en-XA":
+        return `[Çŕášĥéš áñð éŕŕöŕš öƒ ĝáɱéš öñ çöɱþûţéŕš, þĥöñéš áñð ţĥé ŵéƀ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crashes and errors of games on computers, phones and the web‬`;
+    }
+    return `Crashes and errors of games on computers, phones and the web`;
+  }
+  function gameMailAboutSlack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قناة لمجموعة الاختبار أو الاستوديو`;
+      case "cs":
+        return `Kanál testovací skupiny nebo studia`;
+      case "de":
+        return `Ein Kanal deiner Testgruppe oder deines Studios`;
+      case "es":
+        return `Un canal de tu grupo de pruebas o estudio`;
+      case "fr":
+        return `Un salon de ton groupe de test ou studio`;
+      case "ja":
+        return `テストグループやスタジオのチャンネル`;
+      case "ko":
+        return `테스트 그룹이나 스튜디오의 채널`;
+      case "pl":
+        return `Kanał grupy testowej albo studia`;
+      case "pt-BR":
+        return `Um canal do seu grupo de teste ou estúdio`;
+      case "ru":
+        return `Канал тестовой группы или студии`;
+      case "vi":
+        return `Một kênh của nhóm chơi thử hoặc studio`;
+      case "zh-Hans":
+        return `测试小组或工作室的频道`;
+      case "zh-Hant":
+        return `測試小組或工作室的頻道`;
+      case "en-XA":
+        return `[Å çĥáññéļ öƒ ýöûŕ ţéšţ ĝŕöûþ öŕ šţûðîö ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A channel of your test group or studio‬`;
+    }
+    return `A channel of your test group or studio`;
+  }
+  function gameMailAboutSteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل مراجعة للعبتك المنشورة. لا حاجة لتسجيل الدخول`;
+      case "cs":
+        return `Všechny recenze tvé vydané hry. Bez přihlášení`;
+      case "de":
+        return `Jede Rezension deines veröffentlichten Spiels. Ohne Anmeldung`;
+      case "es":
+        return `Todas las reseñas de tu juego publicado. Sin iniciar sesión`;
+      case "fr":
+        return `Tous les avis sur ton jeu sorti. Sans connexion`;
+      case "ja":
+        return `公開したゲームのすべてのレビュー。サインインは不要です`;
+      case "ko":
+        return `출시한 게임의 모든 평가. 로그인이 필요 없습니다`;
+      case "pl":
+        return `Każda recenzja twojej wydanej gry. Bez logowania`;
+      case "pt-BR":
+        return `Todas as análises do seu jogo lançado. Sem precisar entrar`;
+      case "ru":
+        return `Все отзывы о вышедшей игре. Вход не нужен`;
+      case "vi":
+        return `Mọi đánh giá về trò chơi đã phát hành. Không cần đăng nhập`;
+      case "zh-Hans":
+        return `已发布游戏的所有评测，不需要登录`;
+      case "zh-Hant":
+        return `已發行遊戲的所有評論，不需要登入`;
+      case "en-XA":
+        return `[Åļļ ŕéṽîéŵš öƒ ýöûŕ ŕéļéášéð ĝáɱé. Ñö šîĝñ-îñ ñééðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮All reviews of your released game. No sign-in needed‬`;
+    }
+    return `All reviews of your released game. No sign-in needed`;
+  }
+  function gameMailAboutTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي أداة لها خادم MCP، مثل متتبع الأخطاء الخاص بك`;
+      case "cs":
+        return `Jakýkoli nástroj s MCP serverem, třeba tvůj vlastní seznam chyb`;
+      case "de":
+        return `Jedes Werkzeug mit einem MCP-Server, etwa deine eigene Fehlerliste`;
+      case "es":
+        return `Cualquier herramienta con un servidor MCP, como tu propia lista de errores`;
+      case "fr":
+        return `Tout outil avec un serveur MCP, comme ta propre liste de bugs`;
+      case "ja":
+        return `MCP サーバーのあるツール。自分の不具合リストなど`;
+      case "ko":
+        return `MCP 서버가 있는 도구. 직접 쓰는 버그 목록 등`;
+      case "pl":
+        return `Dowolne narzędzie z serwerem MCP, na przykład twoja lista błędów`;
+      case "pt-BR":
+        return `Qualquer ferramenta com um servidor MCP, como sua própria lista de bugs`;
+      case "ru":
+        return `Любой инструмент с сервером MCP, например твой список ошибок`;
+      case "vi":
+        return `Bất kỳ công cụ nào có máy chủ MCP, như danh sách lỗi của bạn`;
+      case "zh-Hans":
+        return `任何带 MCP 服务器的工具，比如你自己的问题列表`;
+      case "zh-Hant":
+        return `任何帶 MCP 伺服器的工具，比如你自己的問題清單`;
+      case "en-XA":
+        return `[Åñý ţööļ ŵîţĥ áñ ṀÇÞ šéŕṽéŕ, šûçĥ áš ýöûŕ öŵñ ƀûĝ ţŕáçķéŕ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Any tool with an MCP server, such as your own bug tracker‬`;
+    }
+    return `Any tool with an MCP server, such as your own bug tracker`;
+  }
+  function gameMailAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحساب`;
+      case "cs":
+        return `Účet`;
+      case "de":
+        return `Konto`;
+      case "es":
+        return `Cuenta`;
+      case "fr":
+        return `Compte`;
+      case "ja":
+        return `アカウント`;
+      case "ko":
+        return `계정`;
+      case "pl":
+        return `Konto`;
+      case "pt-BR":
+        return `Conta`;
+      case "ru":
+        return `Аккаунт`;
+      case "vi":
+        return `Tài khoản`;
+      case "zh-Hans":
+        return `账号`;
+      case "zh-Hant":
+        return `帳號`;
+      case "en-XA":
+        return `[Åççöûñţ ~~~]`;
+      case "ar-XB":
+        return `‮Account‬`;
+    }
+    return `Account`;
+  }
+  function gameMailAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف`;
+      case "cs":
+        return `Přidat`;
+      case "de":
+        return `Hinzufügen`;
+      case "es":
+        return `Añadir`;
+      case "fr":
+        return `Ajouter`;
+      case "ja":
+        return `追加`;
+      case "ko":
+        return `추가`;
+      case "pl":
+        return `Dodaj`;
+      case "pt-BR":
+        return `Adicionar`;
+      case "ru":
+        return `Добавить`;
+      case "vi":
+        return `Thêm`;
+      case "zh-Hans":
+        return `添加`;
+      case "zh-Hant":
+        return `新增`;
+      case "en-XA":
+        return `[Åðð ~]`;
+      case "ar-XB":
+        return `‮Add‬`;
+    }
+    return `Add`;
+  }
+  function gameMailAddFor(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف ${place2}`;
+      case "cs":
+        return `Přidat ${place2}`;
+      case "de":
+        return `${place2} hinzufügen`;
+      case "es":
+        return `Añadir ${place2}`;
+      case "fr":
+        return `Ajouter ${place2}`;
+      case "ja":
+        return `${place2} を追加`;
+      case "ko":
+        return `${place2} 추가`;
+      case "pl":
+        return `Dodaj: ${place2}`;
+      case "pt-BR":
+        return `Adicionar ${place2}`;
+      case "ru":
+        return `Добавить: ${place2}`;
+      case "vi":
+        return `Thêm ${place2}`;
+      case "zh-Hans":
+        return `添加 ${place2}`;
+      case "zh-Hant":
+        return `新增 ${place2}`;
+      case "en-XA":
+        return `[Åðð ${place2} ~~]`;
+      case "ar-XB":
+        return `‮Add ‬${place2}`;
+    }
+    return `Add ${place2}`;
+  }
+  function gameMailAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسأل هذا المكان قبل أن يقرأ HeyGM. بكلماته:`;
+      case "cs":
+        return `Toto místo se ptá, než HeyGM smí číst. Jeho vlastní slova:`;
+      case "de":
+        return `Dieser Ort fragt, bevor HeyGM lesen darf. In seinen eigenen Worten:`;
+      case "es":
+        return `Este sitio pregunta antes de que HeyGM pueda leer. Con sus propias palabras:`;
+      case "fr":
+        return `Cet endroit demande avant que HeyGM puisse lire. Dans ses propres mots :`;
+      case "ja":
+        return `HeyGM が読む前に、この場所が確認しています。その内容：`;
+      case "ko":
+        return `HeyGM이 읽기 전에 이 장소가 묻습니다. 원래 문구:`;
+      case "pl":
+        return `To miejsce pyta, zanim HeyGM będzie mógł czytać. Jego słowa:`;
+      case "pt-BR":
+        return `Este lugar pergunta antes de o HeyGM poder ler. Nas palavras dele:`;
+      case "ru":
+        return `Это место спрашивает, можно ли HeyGM читать. Его слова:`;
+      case "vi":
+        return `Nơi này hỏi trước khi HeyGM được đọc. Nguyên văn:`;
+      case "zh-Hans":
+        return `这个地方在 HeyGM 读取前要先问你。原文如下：`;
+      case "zh-Hant":
+        return `這個地方在 HeyGM 讀取前要先問你。原文如下：`;
+      case "en-XA":
+        return `[Ţĥîš þļáçé ášķš ƀéƒöŕé ĤéýĜṀ ɱáý ŕéáð. Îţš öŵñ ŵöŕðš: ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This place asks before HeyGM may read. Its own words:‬`;
+    }
+    return `This place asks before HeyGM may read. Its own words:`;
+  }
+  function gameMailCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "cs":
+        return `Zrušit`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pl":
+        return `Anuluj`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отмена`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function gameMailCardCalm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء هنا يحتاج إلى إصلاح الآن.`;
+      case "cs":
+        return `Nic z toho teď není potřeba opravovat.`;
+      case "de":
+        return `Nichts davon muss jetzt behoben werden.`;
+      case "es":
+        return `Nada de esto necesita un arreglo ahora.`;
+      case "fr":
+        return `Rien ici ne demande une correction pour le moment.`;
+      case "ja":
+        return `今すぐ直すものはありません。`;
+      case "ko":
+        return `지금 고칠 것은 없습니다.`;
+      case "pl":
+        return `Nic z tego nie wymaga teraz naprawy.`;
+      case "pt-BR":
+        return `Nada aqui precisa de correção agora.`;
+      case "ru":
+        return `Сейчас здесь нечего исправлять.`;
+      case "vi":
+        return `Hiện không có gì cần sửa.`;
+      case "zh-Hans":
+        return `现在没有需要修的。`;
+      case "zh-Hant":
+        return `現在沒有需要修的。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥéŕé ñééðš á ƒîẋ ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing here needs a fix right now.‬`;
+    }
+    return `Nothing here needs a fix right now.`;
+  }
+  function gameMailCardCame(input2) {
+    const fresh = input2.fresh;
+    const messages = input2.messages;
+    const more = input2.more;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرسائل المقروءة: ${messages}. ملاحظات جديدة: ${fresh}. ملاحظات أقدم زاد لاعبوها: ${more}.`;
+      case "cs":
+        return `Přečtené zprávy: ${messages}. Nové poznámky: ${fresh}. Starší poznámky s dalšími hráči: ${more}.`;
+      case "de":
+        return `Gelesene Nachrichten: ${messages}. Neue Notizen: ${fresh}. Ältere Notizen mit mehr Spielern: ${more}.`;
+      case "es":
+        return `Mensajes leídos: ${messages}. Notas nuevas: ${fresh}. Notas anteriores con más jugadores: ${more}.`;
+      case "fr":
+        return `Messages lus : ${messages}. Nouvelles notes : ${fresh}. Anciennes notes avec plus de joueurs : ${more}.`;
+      case "ja":
+        return `読んだメッセージ：${messages}。新しいメモ：${fresh}。人数が増えた前のメモ：${more}。`;
+      case "ko":
+        return `읽은 메시지: ${messages}. 새 메모: ${fresh}. 플레이어가 늘어난 이전 메모: ${more}.`;
+      case "pl":
+        return `Przeczytane wiadomości: ${messages}. Nowe notatki: ${fresh}. Starsze notatki z większą liczbą graczy: ${more}.`;
+      case "pt-BR":
+        return `Mensagens lidas: ${messages}. Notas novas: ${fresh}. Notas antigas com mais jogadores: ${more}.`;
+      case "ru":
+        return `Прочитано сообщений: ${messages}. Новых заметок: ${fresh}. Прежних заметок, где игроков стало больше: ${more}.`;
+      case "vi":
+        return `Tin nhắn đã đọc: ${messages}. Ghi chú mới: ${fresh}. Ghi chú cũ có thêm người chơi: ${more}.`;
+      case "zh-Hans":
+        return `已读消息：${messages}。新笔记：${fresh}。有更多玩家提到的旧笔记：${more}。`;
+      case "zh-Hant":
+        return `已讀訊息：${messages}。新筆記：${fresh}。有更多玩家提到的舊筆記：${more}。`;
+      case "en-XA":
+        return `[Ṁéššáĝéš ŕéáð: ${messages}. Ñéŵ ñöţéš: ${fresh}. Öļðéŕ ñöţéš ŵîţĥ ɱöŕé þļáýéŕš: ${more}. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Messages read: ‬${messages}‮. New notes: ‬${fresh}‮. Older notes with more players: ‬${more}‮.‬`;
+    }
+    return `Messages read: ${messages}. New notes: ${fresh}. Older notes with more players: ${more}.`;
+  }
+  function gameMailCardLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس الآن`;
+      case "cs":
+        return `Teď ne`;
+      case "de":
+        return `Nicht jetzt`;
+      case "es":
+        return `Ahora no`;
+      case "fr":
+        return `Pas maintenant`;
+      case "ja":
+        return `あとで`;
+      case "ko":
+        return `나중에`;
+      case "pl":
+        return `Nie teraz`;
+      case "pt-BR":
+        return `Agora não`;
+      case "ru":
+        return `Не сейчас`;
+      case "vi":
+        return `Để sau`;
+      case "zh-Hans":
+        return `以后再说`;
+      case "zh-Hant":
+        return `以後再說`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function gameMailCardMeta() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسائل اللاعبين`;
+      case "cs":
+        return `Zprávy hráčů`;
+      case "de":
+        return `Spielernachrichten`;
+      case "es":
+        return `Mensajes de jugadores`;
+      case "fr":
+        return `Messages des joueurs`;
+      case "ja":
+        return `プレイヤーの声`;
+      case "ko":
+        return `플레이어 메시지`;
+      case "pl":
+        return `Wiadomości graczy`;
+      case "pt-BR":
+        return `Mensagens de jogadores`;
+      case "ru":
+        return `Сообщения игроков`;
+      case "vi":
+        return `Tin nhắn người chơi`;
+      case "zh-Hans":
+        return `玩家消息`;
+      case "zh-Hant":
+        return `玩家訊息`;
+      case "en-XA":
+        return `[Þļáýéŕ ɱéššáĝéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Player messages‬`;
+    }
+    return `Player messages`;
+  }
+  function gameMailCardSignIn(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ${place2}: سجّل الدخول إليه مرة أخرى في الإعدادات.`;
+      case "cs":
+        return `${place2} se nepodařilo přečíst: přihlas se znovu v Nastavení.`;
+      case "de":
+        return `${place2} ließ sich nicht lesen: Melde dich in den Einstellungen wieder an.`;
+      case "es":
+        return `No se pudo leer ${place2}: inicia sesión de nuevo en Ajustes.`;
+      case "fr":
+        return `${place2} n’a pas pu être lu : reconnecte-toi dans les réglages.`;
+      case "ja":
+        return `${place2} を読めませんでした。設定でもう一度サインインしてください。`;
+      case "ko":
+        return `${place2}을(를) 읽지 못했습니다. 설정에서 다시 로그인하세요.`;
+      case "pl":
+        return `Nie udało się odczytać: ${place2}. Zaloguj się ponownie w Ustawieniach.`;
+      case "pt-BR":
+        return `Não foi possível ler ${place2}: entre de novo nos Ajustes.`;
+      case "ru":
+        return `Не удалось прочитать ${place2}: войди снова в настройках.`;
+      case "vi":
+        return `Không đọc được ${place2}: hãy đăng nhập lại trong Cài đặt.`;
+      case "zh-Hans":
+        return `无法读取 ${place2}：请在设置中重新登录。`;
+      case "zh-Hant":
+        return `無法讀取 ${place2}：請在設定中重新登入。`;
+      case "en-XA":
+        return `[${place2} çöûļð ñöţ ƀé ŕéáð: šîĝñ îñ ţö îţ áĝáîñ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place2}‮ could not be read: sign in to it again in Settings.‬`;
+    }
+    return `${place2} could not be read: sign in to it again in Settings.`;
+  }
+  function gameMailCardStart(input2) {
+    const note = input2.note;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ بـ: ${note}`;
+      case "cs":
+        return `Začít s: ${note}`;
+      case "de":
+        return `Anfangen mit: ${note}`;
+      case "es":
+        return `Empezar con: ${note}`;
+      case "fr":
+        return `Commencer par : ${note}`;
+      case "ja":
+        return `始める：${note}`;
+      case "ko":
+        return `시작하기: ${note}`;
+      case "pl":
+        return `Zacznij od: ${note}`;
+      case "pt-BR":
+        return `Começar por: ${note}`;
+      case "ru":
+        return `Начать с: ${note}`;
+      case "vi":
+        return `Bắt đầu với: ${note}`;
+      case "zh-Hans":
+        return `开始处理：${note}`;
+      case "zh-Hant":
+        return `開始處理：${note}`;
+      case "en-XA":
+        return `[Šţáŕţ öñ: ${note} ~~~~]`;
+      case "ar-XB":
+        return `‮Start on: ‬${note}`;
+    }
+    return `Start on: ${note}`;
+  }
+  function gameMailCardTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما قاله اللاعبون اليوم`;
+      case "cs":
+        return `Co dnes řekli hráči`;
+      case "de":
+        return `Was Spieler heute sagten`;
+      case "es":
+        return `Lo que dijeron hoy los jugadores`;
+      case "fr":
+        return `Ce que les joueurs ont dit aujourd’hui`;
+      case "ja":
+        return `今日のプレイヤーの声`;
+      case "ko":
+        return `오늘 플레이어들이 한 말`;
+      case "pl":
+        return `Co powiedzieli dziś gracze`;
+      case "pt-BR":
+        return `O que os jogadores disseram hoje`;
+      case "ru":
+        return `Что игроки сказали сегодня`;
+      case "vi":
+        return `Hôm nay người chơi nói gì`;
+      case "zh-Hans":
+        return `今天玩家说了什么`;
+      case "zh-Hant":
+        return `今天玩家說了什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ þļáýéŕš šáîð ţöðáý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What players said today‬`;
+    }
+    return `What players said today`;
+  }
+  function gameMailCardTop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا هو الأهم:`;
+      case "cs":
+        return `Tohle je nejdůležitější:`;
+      case "de":
+        return `Das ist am wichtigsten:`;
+      case "es":
+        return `Esto es lo más importante:`;
+      case "fr":
+        return `Voici le plus important :`;
+      case "ja":
+        return `いちばん大事なのはこれです。`;
+      case "ko":
+        return `가장 중요한 것:`;
+      case "pl":
+        return `To jest najważniejsze:`;
+      case "pt-BR":
+        return `Isto é o mais importante:`;
+      case "ru":
+        return `Вот самое важное:`;
+      case "vi":
+        return `Điều quan trọng nhất:`;
+      case "zh-Hans":
+        return `最重要的是：`;
+      case "zh-Hant":
+        return `最重要的是：`;
+      case "en-XA":
+        return `[Ţĥîš ɱáţţéŕš ɱöšţ: ~~~~~~]`;
+      case "ar-XB":
+        return `‮This matters most:‬`;
+    }
+    return `This matters most:`;
+  }
+  function gameMailCardWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل الملاحظات في خارطة الطريق، عند New Game+.`;
+      case "cs":
+        return `Všechny poznámky najdeš v Plánu cesty u New Game+.`;
+      case "de":
+        return `Alle Notizen stehen auf der Roadmap bei New Game+.`;
+      case "es":
+        return `Todas las notas están en la hoja de ruta, en New Game+.`;
+      case "fr":
+        return `Toutes les notes sont sur la feuille de route, à New Game+.`;
+      case "ja":
+        return `すべてのメモは、ロードマップの New Game+ にあります。`;
+      case "ko":
+        return `모든 메모는 로드맵의 New Game+에 있습니다.`;
+      case "pl":
+        return `Wszystkie notatki są na mapie drogi, przy New Game+.`;
+      case "pt-BR":
+        return `Todas as notas estão no roteiro, em New Game+.`;
+      case "ru":
+        return `Все заметки — на дорожной карте, на шаге New Game+.`;
+      case "vi":
+        return `Mọi ghi chú đều ở Lộ trình, mục New Game+.`;
+      case "zh-Hans":
+        return `所有笔记都在路线图的 New Game+ 里。`;
+      case "zh-Hant":
+        return `所有筆記都在路線圖的 New Game+ 裡。`;
+      case "en-XA":
+        return `[Åļļ ñöţéš áŕé öñ ţĥé Ŕöáðɱáþ, áţ Ñéŵ Ĝáɱé+. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮All notes are on the Roadmap, at New Game+.‬`;
+    }
+    return `All notes are on the Roadmap, at New Game+.`;
+  }
+  function gameMailChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر الأماكن`;
+      case "cs":
+        return `Změnit místa`;
+      case "de":
+        return `Orte ändern`;
+      case "es":
+        return `Cambiar los sitios`;
+      case "fr":
+        return `Changer les endroits`;
+      case "ja":
+        return `場所を変える`;
+      case "ko":
+        return `장소 바꾸기`;
+      case "pl":
+        return `Zmień miejsca`;
+      case "pt-BR":
+        return `Mudar os lugares`;
+      case "ru":
+        return `Изменить места`;
+      case "vi":
+        return `Đổi nơi`;
+      case "zh-Hans":
+        return `更改地方`;
+      case "zh-Hant":
+        return `更改地方`;
+      case "en-XA":
+        return `[Çĥáñĝé þļáçéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Change places‬`;
+    }
+    return `Change places`;
+  }
+  function gameMailConnect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربط`;
+      case "cs":
+        return `Připojit`;
+      case "de":
+        return `Verbinden`;
+      case "es":
+        return `Conectar`;
+      case "fr":
+        return `Connecter`;
+      case "ja":
+        return `接続`;
+      case "ko":
+        return `연결`;
+      case "pl":
+        return `Połącz`;
+      case "pt-BR":
+        return `Conectar`;
+      case "ru":
+        return `Подключить`;
+      case "vi":
+        return `Kết nối`;
+      case "zh-Hans":
+        return `连接`;
+      case "zh-Hant":
+        return `連接`;
+      case "en-XA":
+        return `[Çöññéçţ ~~~]`;
+      case "ar-XB":
+        return `‮Connect‬`;
+    }
+    return `Connect`;
+  }
+  function gameMailConnectFor(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربط ${place2}`;
+      case "cs":
+        return `Připojit ${place2}`;
+      case "de":
+        return `${place2} verbinden`;
+      case "es":
+        return `Conectar ${place2}`;
+      case "fr":
+        return `Connecter ${place2}`;
+      case "ja":
+        return `${place2} を接続`;
+      case "ko":
+        return `${place2} 연결`;
+      case "pl":
+        return `Połącz: ${place2}`;
+      case "pt-BR":
+        return `Conectar ${place2}`;
+      case "ru":
+        return `Подключить: ${place2}`;
+      case "vi":
+        return `Kết nối ${place2}`;
+      case "zh-Hans":
+        return `连接 ${place2}`;
+      case "zh-Hant":
+        return `連接 ${place2}`;
+      case "en-XA":
+        return `[Çöññéçţ ${place2} ~~~]`;
+      case "ar-XB":
+        return `‮Connect ‬${place2}`;
+    }
+    return `Connect ${place2}`;
+  }
+  function gameMailCost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب أن يكون HeyGM يعمل في ذلك الوقت، وإلا لحق بالأمر عند تشغيله. يستهلك الفرز القليل من خطة الذكاء الاصطناعي، ولا شيء إن لم يكتب أحد.`;
+      case "cs":
+        return `HeyGM musí v tu dobu běžet, jinak to dožene při příštím spuštění. Třídění spotřebuje trochu tvého AI plánu, a když nikdo nic nenapsal, tak nic.`;
+      case "de":
+        return `HeyGM muss dann laufen, sonst holt es das beim nächsten Start nach. Das Sortieren verbraucht ein wenig deines KI-Abos, und nichts, wenn niemand geschrieben hat.`;
+      case "es":
+        return `HeyGM debe estar abierto a esa hora; si no, se pone al día al abrirse. Ordenar gasta un poco de tu plan de IA, y nada si nadie escribió.`;
+      case "fr":
+        return `HeyGM doit être ouvert à cette heure, sinon il se rattrape au prochain démarrage. Le tri utilise un peu de ton forfait IA, et rien si personne n’a écrit.`;
+      case "ja":
+        return `その時刻に HeyGM が動いている必要があります。動いていなければ、次の起動時に集めます。整理には AI プランを少し使い、誰も書いていなければ何も使いません。`;
+      case "ko":
+        return `그 시간에 HeyGM이 켜져 있어야 하며, 꺼져 있었다면 다음에 켤 때 모읍니다. 정리에는 AI 요금제를 조금 쓰고, 아무도 쓰지 않았다면 전혀 쓰지 않습니다.`;
+      case "pl":
+        return `HeyGM musi wtedy działać, w przeciwnym razie nadrobi to przy następnym uruchomieniu. Sortowanie zużywa trochę twojego planu AI, a gdy nikt nie napisał, nic.`;
+      case "pt-BR":
+        return `O HeyGM precisa estar aberto nesse horário; se não, ele compensa na próxima abertura. Organizar usa um pouco do seu plano de IA, e nada se ninguém escreveu.`;
+      case "ru":
+        return `HeyGM должен быть запущен в это время, иначе он наверстает при следующем запуске. Разбор тратит немного твоего тарифа ИИ, а если никто не писал — ничего.`;
+      case "vi":
+        return `HeyGM phải đang chạy vào giờ đó, nếu không nó sẽ làm bù ở lần mở sau. Việc sắp xếp dùng một chút gói AI của bạn, và không tốn gì nếu không ai viết.`;
+      case "zh-Hans":
+        return `那时 HeyGM 需要正在运行，否则会在下次启动时补上。整理会用掉一点你的 AI 套餐；没人写消息就不会用。`;
+      case "zh-Hant":
+        return `那時 HeyGM 需要正在執行，否則會在下次啟動時補上。整理會用掉一點你的 AI 方案；沒人寫訊息就不會用。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ɱûšţ ƀé ŕûññîñĝ áţ ţĥáţ ţîɱé, öŕ îţ çáţçĥéš ûþ áţ ţĥé ñéẋţ šţáŕţ. Šöŕţîñĝ ûšéš á ļîţţļé öƒ ýöûŕ ÅÎ þļáñ, áñð ñöţĥîñĝ ŵĥéñ ñö öñé ŵŕöţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM must be running at that time, or it catches up at the next start. Sorting uses a little of your AI plan, and nothing when no one wrote.‬`;
+    }
+    return `HeyGM must be running at that time, or it catches up at the next start. Sorting uses a little of your AI plan, and nothing when no one wrote.`;
+  }
+  function gameMailCounts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملاحظات المفتوحة حسب النوع`;
+      case "cs":
+        return `Otevřené poznámky podle druhu`;
+      case "de":
+        return `Offene Notizen nach Art`;
+      case "es":
+        return `Notas abiertas por tipo`;
+      case "fr":
+        return `Notes ouvertes par type`;
+      case "ja":
+        return `種類ごとの未対応メモ`;
+      case "ko":
+        return `종류별 열린 메모`;
+      case "pl":
+        return `Otwarte notatki według rodzaju`;
+      case "pt-BR":
+        return `Notas abertas por tipo`;
+      case "ru":
+        return `Открытые заметки по видам`;
+      case "vi":
+        return `Ghi chú đang mở theo loại`;
+      case "zh-Hans":
+        return `按类型统计的待处理笔记`;
+      case "zh-Hant":
+        return `按類型統計的待處理筆記`;
+      case "en-XA":
+        return `[Öþéñ ñöţéš ƀý ķîñð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open notes by kind‬`;
+    }
+    return `Open notes by kind`;
+  }
+  function gameMailCrashes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقارير الأعطال`;
+      case "cs":
+        return `Hlášení o pádech`;
+      case "de":
+        return `Absturzberichte`;
+      case "es":
+        return `Informes de fallos`;
+      case "fr":
+        return `Rapports de plantage`;
+      case "ja":
+        return `クラッシュ報告`;
+      case "ko":
+        return `충돌 보고서`;
+      case "pl":
+        return `Raporty o awariach`;
+      case "pt-BR":
+        return `Relatórios de travamento`;
+      case "ru":
+        return `Отчёты о сбоях`;
+      case "vi":
+        return `Báo cáo lỗi sập`;
+      case "zh-Hans":
+        return `崩溃报告`;
+      case "zh-Hant":
+        return `當機報告`;
+      case "en-XA":
+        return `[Çŕášĥ ŕéþöŕţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Crash reports‬`;
+    }
+    return `Crash reports`;
+  }
+  function gameMailDaily() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرة في اليوم`;
+      case "cs":
+        return `Jednou denně`;
+      case "de":
+        return `Einmal am Tag`;
+      case "es":
+        return `Una vez al día`;
+      case "fr":
+        return `Une fois par jour`;
+      case "ja":
+        return `1日1回`;
+      case "ko":
+        return `하루에 한 번`;
+      case "pl":
+        return `Raz dziennie`;
+      case "pt-BR":
+        return `Uma vez por dia`;
+      case "ru":
+        return `Раз в день`;
+      case "vi":
+        return `Mỗi ngày một lần`;
+      case "zh-Hans":
+        return `每天一次`;
+      case "zh-Hant":
+        return `每天一次`;
+      case "en-XA":
+        return `[Öñçé á ðáý ~~~~]`;
+      case "ar-XB":
+        return `‮Once a day‬`;
+    }
+    return `Once a day`;
+  }
+  function gameMailEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء لتنظر فيه. تظهر الرسائل الجديدة هنا عندما يكتب اللاعبون.`;
+      case "cs":
+        return `Teď tu nic není. Nové zprávy se tu objeví, jakmile hráči něco napíšou.`;
+      case "de":
+        return `Gerade gibt es nichts anzusehen. Neue Nachrichten erscheinen hier, sobald Spieler schreiben.`;
+      case "es":
+        return `No hay nada que mirar. Los mensajes nuevos aparecerán aquí cuando los jugadores escriban.`;
+      case "fr":
+        return `Rien à voir pour l’instant. Les nouveaux messages apparaîtront ici dès que des joueurs écriront.`;
+      case "ja":
+        return `今は見るものがありません。プレイヤーが書くと、新しい声がここに出ます。`;
+      case "ko":
+        return `지금은 볼 것이 없습니다. 플레이어가 글을 쓰면 여기에 나타납니다.`;
+      case "pl":
+        return `Nie ma nic do obejrzenia. Nowe wiadomości pojawią się tu, gdy gracze coś napiszą.`;
+      case "pt-BR":
+        return `Nada para ver agora. As mensagens novas aparecem aqui quando os jogadores escreverem.`;
+      case "ru":
+        return `Пока смотреть нечего. Новые сообщения появятся здесь, когда игроки что-то напишут.`;
+      case "vi":
+        return `Chưa có gì để xem. Tin nhắn mới sẽ hiện ở đây khi người chơi viết.`;
+      case "zh-Hans":
+        return `现在没有要看的。玩家写了新消息后会显示在这里。`;
+      case "zh-Hant":
+        return `現在沒有要看的。玩家寫了新訊息後會顯示在這裡。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö ļööķ áţ. Ñéŵ ɱéššáĝéš šĥöŵ ûþ ĥéŕé öñçé þļáýéŕš ŵŕîţé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to look at. New messages show up here once players write.‬`;
+    }
+    return `Nothing to look at. New messages show up here once players write.`;
+  }
+  function gameMailFieldDatabase() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة بيانات هذه اللعبة في BugSplat`;
+      case "cs":
+        return `Databáze této hry v BugSplatu`;
+      case "de":
+        return `Die Datenbank dieses Spiels in BugSplat`;
+      case "es":
+        return `La base de datos de este juego en BugSplat`;
+      case "fr":
+        return `La base de données de ce jeu dans BugSplat`;
+      case "ja":
+        return `このゲームの BugSplat データベース`;
+      case "ko":
+        return `이 게임의 BugSplat 데이터베이스`;
+      case "pl":
+        return `Baza danych tej gry w BugSplat`;
+      case "pt-BR":
+        return `O banco de dados deste jogo no BugSplat`;
+      case "ru":
+        return `База данных этой игры в BugSplat`;
+      case "vi":
+        return `Cơ sở dữ liệu của trò chơi này trong BugSplat`;
+      case "zh-Hans":
+        return `这个游戏在 BugSplat 中的数据库`;
+      case "zh-Hant":
+        return `這個遊戲在 BugSplat 中的資料庫`;
+      case "en-XA":
+        return `[Ţĥîš ĝáɱé'š ðáţáƀášé îñ ƁûĝŠþļáţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This game's database in BugSplat‬`;
+    }
+    return `This game's database in BugSplat`;
+  }
+  function gameMailFieldDiscord() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القناة (الصق رابطها)`;
+      case "cs":
+        return `Kanál (vlož jeho odkaz)`;
+      case "de":
+        return `Kanal (füg den Link ein)`;
+      case "es":
+        return `Canal (pega su enlace)`;
+      case "fr":
+        return `Salon (colle son lien)`;
+      case "ja":
+        return `チャンネル（リンクを貼り付け）`;
+      case "ko":
+        return `채널(링크 붙여넣기)`;
+      case "pl":
+        return `Kanał (wklej link)`;
+      case "pt-BR":
+        return `Canal (cole o link)`;
+      case "ru":
+        return `Канал (вставь ссылку)`;
+      case "vi":
+        return `Kênh (dán liên kết)`;
+      case "zh-Hans":
+        return `频道（粘贴链接）`;
+      case "zh-Hant":
+        return `頻道（貼上連結）`;
+      case "en-XA":
+        return `[Çĥáññéļ (þášţé îţš ļîñķ) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Channel (paste its link)‬`;
+    }
+    return `Channel (paste its link)`;
+  }
+  function gameMailFieldFirebase() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معرّف تطبيق هذه اللعبة في Firebase`;
+      case "cs":
+        return `ID aplikace této hry ve Firebase`;
+      case "de":
+        return `Die App-ID dieses Spiels in Firebase`;
+      case "es":
+        return `El ID de aplicación de este juego en Firebase`;
+      case "fr":
+        return `L’identifiant d’application de ce jeu dans Firebase`;
+      case "ja":
+        return `このゲームの Firebase アプリ ID`;
+      case "ko":
+        return `이 게임의 Firebase 앱 ID`;
+      case "pl":
+        return `ID aplikacji tej gry w Firebase`;
+      case "pt-BR":
+        return `O ID do app deste jogo no Firebase`;
+      case "ru":
+        return `ID приложения этой игры в Firebase`;
+      case "vi":
+        return `ID ứng dụng của trò chơi này trong Firebase`;
+      case "zh-Hans":
+        return `这个游戏在 Firebase 中的应用 ID`;
+      case "zh-Hant":
+        return `這個遊戲在 Firebase 中的應用程式 ID`;
+      case "en-XA":
+        return `[Ţĥîš ĝáɱé'š áþþ ÎÐ îñ Ƒîŕéƀášé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This game's app ID in Firebase‬`;
+    }
+    return `This game's app ID in Firebase`;
+  }
+  function gameMailFieldGmail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي بريد (كلمات بحث Gmail)`;
+      case "cs":
+        return `Které e-maily (hledaná slova Gmailu)`;
+      case "de":
+        return `Welche E-Mails (Gmail-Suchwörter)`;
+      case "es":
+        return `Qué correos (palabras de búsqueda de Gmail)`;
+      case "fr":
+        return `Quels e-mails (mots de recherche Gmail)`;
+      case "ja":
+        return `どのメール（Gmail の検索語）`;
+      case "ko":
+        return `어떤 메일(Gmail 검색어)`;
+      case "pl":
+        return `Które listy (słowa wyszukiwania Gmaila)`;
+      case "pt-BR":
+        return `Quais e-mails (palavras de busca do Gmail)`;
+      case "ru":
+        return `Какие письма (слова поиска Gmail)`;
+      case "vi":
+        return `Thư nào (từ tìm kiếm Gmail)`;
+      case "zh-Hans":
+        return `哪些邮件（Gmail 搜索词）`;
+      case "zh-Hant":
+        return `哪些郵件（Gmail 搜尋詞）`;
+      case "en-XA":
+        return `[Ŵĥîçĥ ɱáîļ (Ĝɱáîļ šéáŕçĥ ŵöŕðš) ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which mail (Gmail search words)‬`;
+    }
+    return `Which mail (Gmail search words)`;
+  }
+  function gameMailFieldInput() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدخلاته بصيغة JSON`;
+      case "cs":
+        return `Jeho vstup jako JSON`;
+      case "de":
+        return `Die Eingabe dafür als JSON`;
+      case "es":
+        return `Su entrada en JSON`;
+      case "fr":
+        return `Son entrée en JSON`;
+      case "ja":
+        return `その入力（JSON）`;
+      case "ko":
+        return `입력값(JSON)`;
+      case "pl":
+        return `Dane wejściowe jako JSON`;
+      case "pt-BR":
+        return `A entrada em JSON`;
+      case "ru":
+        return `Входные данные в JSON`;
+      case "vi":
+        return `Dữ liệu vào dạng JSON`;
+      case "zh-Hans":
+        return `输入内容（JSON）`;
+      case "zh-Hant":
+        return `輸入內容（JSON）`;
+      case "en-XA":
+        return `[Îţš îñþûţ áš ĴŠÖÑ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Its input as JSON‬`;
+    }
+    return `Its input as JSON`;
+  }
+  function gameMailFieldOrganization() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مؤسستك في Sentry (اسمها القصير)`;
+      case "cs":
+        return `Tvoje organizace v Sentry (krátký název)`;
+      case "de":
+        return `Deine Organisation in Sentry (Kurzname)`;
+      case "es":
+        return `Tu organización en Sentry (su nombre corto)`;
+      case "fr":
+        return `Ton organisation dans Sentry (son nom court)`;
+      case "ja":
+        return `Sentry の組織（短い名前）`;
+      case "ko":
+        return `Sentry의 조직(짧은 이름)`;
+      case "pl":
+        return `Twoja organizacja w Sentry (krótka nazwa)`;
+      case "pt-BR":
+        return `Sua organização no Sentry (nome curto)`;
+      case "ru":
+        return `Организация в Sentry (короткое имя)`;
+      case "vi":
+        return `Tổ chức của bạn trong Sentry (tên ngắn)`;
+      case "zh-Hans":
+        return `Sentry 中的组织（短名称）`;
+      case "zh-Hant":
+        return `Sentry 中的組織（短名稱）`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ îñ Šéñţŕý (îţš šĥöŕţ ñáɱé) ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization in Sentry (its short name)‬`;
+    }
+    return `Your organization in Sentry (its short name)`;
+  }
+  function gameMailFieldProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشروع هذه اللعبة في Sentry`;
+      case "cs":
+        return `Projekt této hry v Sentry`;
+      case "de":
+        return `Das Projekt dieses Spiels in Sentry`;
+      case "es":
+        return `El proyecto de este juego en Sentry`;
+      case "fr":
+        return `Le projet de ce jeu dans Sentry`;
+      case "ja":
+        return `このゲームの Sentry プロジェクト`;
+      case "ko":
+        return `이 게임의 Sentry 프로젝트`;
+      case "pl":
+        return `Projekt tej gry w Sentry`;
+      case "pt-BR":
+        return `O projeto deste jogo no Sentry`;
+      case "ru":
+        return `Проект этой игры в Sentry`;
+      case "vi":
+        return `Dự án của trò chơi này trong Sentry`;
+      case "zh-Hans":
+        return `这个游戏在 Sentry 中的项目`;
+      case "zh-Hant":
+        return `這個遊戲在 Sentry 中的專案`;
+      case "en-XA":
+        return `[Ţĥîš ĝáɱé'š þŕöĵéçţ îñ Šéñţŕý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This game's project in Sentry‬`;
+    }
+    return `This game's project in Sentry`;
+  }
+  function gameMailFieldRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يقرؤه HeyGM هناك`;
+      case "cs":
+        return `Co tam HeyGM čte`;
+      case "de":
+        return `Was HeyGM dort liest`;
+      case "es":
+        return `Qué lee HeyGM allí`;
+      case "fr":
+        return `Ce que HeyGM y lit`;
+      case "ja":
+        return `HeyGM がそこで読むもの`;
+      case "ko":
+        return `HeyGM이 거기서 읽는 것`;
+      case "pl":
+        return `Co HeyGM tam czyta`;
+      case "pt-BR":
+        return `O que o HeyGM lê lá`;
+      case "ru":
+        return `Что HeyGM там читает`;
+      case "vi":
+        return `HeyGM đọc gì ở đó`;
+      case "zh-Hans":
+        return `HeyGM 在那里读取什么`;
+      case "zh-Hant":
+        return `HeyGM 在那裡讀取什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ ĤéýĜṀ ŕéáðš ţĥéŕé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What HeyGM reads there‬`;
+    }
+    return `What HeyGM reads there`;
+  }
+  function gameMailFieldSlack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القناة (معرّفها أو رابطها)`;
+      case "cs":
+        return `Kanál (jeho ID nebo odkaz)`;
+      case "de":
+        return `Kanal (ID oder Link)`;
+      case "es":
+        return `Canal (su ID o enlace)`;
+      case "fr":
+        return `Salon (son identifiant ou son lien)`;
+      case "ja":
+        return `チャンネル（ID またはリンク）`;
+      case "ko":
+        return `채널(ID 또는 링크)`;
+      case "pl":
+        return `Kanał (ID albo link)`;
+      case "pt-BR":
+        return `Canal (ID ou link)`;
+      case "ru":
+        return `Канал (ID или ссылка)`;
+      case "vi":
+        return `Kênh (ID hoặc liên kết)`;
+      case "zh-Hans":
+        return `频道（ID 或链接）`;
+      case "zh-Hant":
+        return `頻道（ID 或連結）`;
+      case "en-XA":
+        return `[Çĥáññéļ (îţš ÎÐ öŕ ļîñķ) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Channel (its ID or link)‬`;
+    }
+    return `Channel (its ID or link)`;
+  }
+  function gameMailFieldSteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة لعبتك في المتجر (الصق عنوانها)`;
+      case "cs":
+        return `Stránka hry v obchodě (vlož její adresu)`;
+      case "de":
+        return `Shopseite deines Spiels (füg die Adresse ein)`;
+      case "es":
+        return `Página de tu juego en la tienda (pega su dirección)`;
+      case "fr":
+        return `Page de ton jeu dans la boutique (colle son adresse)`;
+      case "ja":
+        return `ゲームのストアページ（アドレスを貼り付け）`;
+      case "ko":
+        return `게임의 상점 페이지(주소 붙여넣기)`;
+      case "pl":
+        return `Strona gry w sklepie (wklej adres)`;
+      case "pt-BR":
+        return `Página do seu jogo na loja (cole o endereço)`;
+      case "ru":
+        return `Страница игры в магазине (вставь адрес)`;
+      case "vi":
+        return `Trang cửa hàng của trò chơi (dán địa chỉ)`;
+      case "zh-Hans":
+        return `游戏的商店页面（粘贴地址）`;
+      case "zh-Hant":
+        return `遊戲的商店頁面（貼上網址）`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé'š šţöŕé þáĝé (þášţé îţš áððŕéšš) ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game's store page (paste its address)‬`;
+    }
+    return `Your game's store page (paste its address)`;
+  }
+  function gameMailGathered(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر جمع: ${when}.`;
+      case "cs":
+        return `Naposledy sebráno ${when}.`;
+      case "de":
+        return `Zuletzt gesammelt: ${when}.`;
+      case "es":
+        return `Última recogida: ${when}.`;
+      case "fr":
+        return `Dernière collecte : ${when}.`;
+      case "ja":
+        return `前回：${when}。`;
+      case "ko":
+        return `마지막으로 모은 시간: ${when}.`;
+      case "pl":
+        return `Ostatnio zebrano: ${when}.`;
+      case "pt-BR":
+        return `Última coleta: ${when}.`;
+      case "ru":
+        return `Последний сбор: ${when}.`;
+      case "vi":
+        return `Lần thu thập gần nhất: ${when}.`;
+      case "zh-Hans":
+        return `上次收集：${when}。`;
+      case "zh-Hant":
+        return `上次收集：${when}。`;
+      case "en-XA":
+        return `[Ļášţ ĝáţĥéŕéð ${when}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Last gathered ‬${when}‮.‬`;
+    }
+    return `Last gathered ${when}.`;
+  }
+  function gameMailGathering() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقرأ ما قاله اللاعبون ويفرزه. قد يستغرق ذلك بضع دقائق.`;
+      case "cs":
+        return `Čtu a třídím, co hráči řekli. Může to trvat pár minut.`;
+      case "de":
+        return `Liest und sortiert, was Spieler sagten. Das kann ein paar Minuten dauern.`;
+      case "es":
+        return `Leyendo y ordenando lo que dijeron los jugadores. Puede tardar unos minutos.`;
+      case "fr":
+        return `Lecture et tri de ce que les joueurs ont dit. Cela peut prendre quelques minutes.`;
+      case "ja":
+        return `プレイヤーの声を読んで整理しています。数分かかることがあります。`;
+      case "ko":
+        return `플레이어의 말을 읽고 정리하는 중입니다. 몇 분 걸릴 수 있습니다.`;
+      case "pl":
+        return `Czytanie i sortowanie słów graczy. Może to potrwać kilka minut.`;
+      case "pt-BR":
+        return `Lendo e organizando o que os jogadores disseram. Pode levar alguns minutos.`;
+      case "ru":
+        return `Читаю и разбираю, что сказали игроки. Это может занять несколько минут.`;
+      case "vi":
+        return `Đang đọc và sắp xếp lời người chơi. Việc này có thể mất vài phút.`;
+      case "zh-Hans":
+        return `正在读取和整理玩家说的话，可能需要几分钟。`;
+      case "zh-Hant":
+        return `正在讀取和整理玩家說的話，可能需要幾分鐘。`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ áñð šöŕţîñĝ ŵĥáţ þļáýéŕš šáîð. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading and sorting what players said. This can take a few minutes.‬`;
+    }
+    return `Reading and sorting what players said. This can take a few minutes.`;
+  }
+  function gameMailHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوقت`;
+      case "cs":
+        return `Čas`;
+      case "de":
+        return `Uhrzeit`;
+      case "es":
+        return `Hora`;
+      case "fr":
+        return `Heure`;
+      case "ja":
+        return `時刻`;
+      case "ko":
+        return `시간`;
+      case "pl":
+        return `Godzina`;
+      case "pt-BR":
+        return `Horário`;
+      case "ru":
+        return `Время`;
+      case "vi":
+        return `Giờ`;
+      case "zh-Hans":
+        return `时间`;
+      case "zh-Hant":
+        return `時間`;
+      case "en-XA":
+        return `[Ţîɱé ~~]`;
+      case "ar-XB":
+        return `‮Time‬`;
+    }
+    return `Time`;
+  }
+  function gameMailKindBug() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخطاء`;
+      case "cs":
+        return `Chyby`;
+      case "de":
+        return `Fehler`;
+      case "es":
+        return `Errores`;
+      case "fr":
+        return `Bugs`;
+      case "ja":
+        return `不具合`;
+      case "ko":
+        return `버그`;
+      case "pl":
+        return `Błędy`;
+      case "pt-BR":
+        return `Bugs`;
+      case "ru":
+        return `Ошибки`;
+      case "vi":
+        return `Lỗi`;
+      case "zh-Hans":
+        return `问题`;
+      case "zh-Hant":
+        return `問題`;
+      case "en-XA":
+        return `[Ɓûĝš ~~]`;
+      case "ar-XB":
+        return `‮Bugs‬`;
+    }
+    return `Bugs`;
+  }
+  function gameMailKindCrash() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطال`;
+      case "cs":
+        return `Pády`;
+      case "de":
+        return `Abstürze`;
+      case "es":
+        return `Fallos`;
+      case "fr":
+        return `Plantages`;
+      case "ja":
+        return `クラッシュ`;
+      case "ko":
+        return `충돌`;
+      case "pl":
+        return `Awarie`;
+      case "pt-BR":
+        return `Travamentos`;
+      case "ru":
+        return `Сбои`;
+      case "vi":
+        return `Lỗi sập`;
+      case "zh-Hans":
+        return `崩溃`;
+      case "zh-Hant":
+        return `當機`;
+      case "en-XA":
+        return `[Çŕášĥéš ~~~]`;
+      case "ar-XB":
+        return `‮Crashes‬`;
+    }
+    return `Crashes`;
+  }
+  function gameMailKindPraise() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدح`;
+      case "cs":
+        return `Pochvaly`;
+      case "de":
+        return `Lob`;
+      case "es":
+        return `Elogios`;
+      case "fr":
+        return `Compliments`;
+      case "ja":
+        return `ほめ言葉`;
+      case "ko":
+        return `칭찬`;
+      case "pl":
+        return `Pochwały`;
+      case "pt-BR":
+        return `Elogios`;
+      case "ru":
+        return `Похвала`;
+      case "vi":
+        return `Lời khen`;
+      case "zh-Hans":
+        return `好评`;
+      case "zh-Hant":
+        return `好評`;
+      case "en-XA":
+        return `[Þŕáîšé ~~]`;
+      case "ar-XB":
+        return `‮Praise‬`;
+    }
+    return `Praise`;
+  }
+  function gameMailKindQuestion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسئلة`;
+      case "cs":
+        return `Otázky`;
+      case "de":
+        return `Fragen`;
+      case "es":
+        return `Preguntas`;
+      case "fr":
+        return `Questions`;
+      case "ja":
+        return `質問`;
+      case "ko":
+        return `질문`;
+      case "pl":
+        return `Pytania`;
+      case "pt-BR":
+        return `Perguntas`;
+      case "ru":
+        return `Вопросы`;
+      case "vi":
+        return `Câu hỏi`;
+      case "zh-Hans":
+        return `疑问`;
+      case "zh-Hant":
+        return `疑問`;
+      case "en-XA":
+        return `[Ǫûéšţîöñš ~~~]`;
+      case "ar-XB":
+        return `‮Questions‬`;
+    }
+    return `Questions`;
+  }
+  function gameMailKindWish() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أمنيات`;
+      case "cs":
+        return `Přání`;
+      case "de":
+        return `Wünsche`;
+      case "es":
+        return `Deseos`;
+      case "fr":
+        return `Souhaits`;
+      case "ja":
+        return `要望`;
+      case "ko":
+        return `바라는 점`;
+      case "pl":
+        return `Życzenia`;
+      case "pt-BR":
+        return `Pedidos`;
+      case "ru":
+        return `Пожелания`;
+      case "vi":
+        return `Mong muốn`;
+      case "zh-Hans":
+        return `愿望`;
+      case "zh-Hant":
+        return `願望`;
+      case "en-XA":
+        return `[Ŵîšĥéš ~~]`;
+      case "ar-XB":
+        return `‮Wishes‬`;
+    }
+    return `Wishes`;
+  }
+  function gameMailNewText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرة في اليوم يقرأ Discord ومراجعات Steam وتقارير الأعطال أو أماكن أخرى. تصبح المشكلة نفسها ملاحظة واحدة مهما كان عدد من واجهوها.`;
+      case "cs":
+        return `Jednou denně přečte tvůj Discord, recenze na Steamu, hlášení o pádech nebo jiná místa. Ze stejného problému je jedna poznámka, ať ho potkalo kolik hráčů chce.`;
+      case "de":
+        return `Einmal am Tag liest es dein Discord, Steam-Rezensionen, Absturzberichte oder andere Orte. Aus demselben Problem wird eine Notiz, egal wie viele Spieler es trafen.`;
+      case "es":
+        return `Una vez al día lee tu Discord, las reseñas de Steam, los informes de fallos u otros sitios. Un mismo problema se vuelve una sola nota, lo encuentren cuantos jugadores sean.`;
+      case "fr":
+        return `Une fois par jour, il lit ton Discord, les avis Steam, les rapports de plantage ou d’autres endroits. Un même problème devient une seule note, quel que soit le nombre de joueurs touchés.`;
+      case "ja":
+        return `1日に1回、Discord、Steam のレビュー、クラッシュ報告などを読みます。同じ問題は、何人が出会っても1つのメモにまとまります。`;
+      case "ko":
+        return `하루에 한 번 Discord, Steam 평가, 충돌 보고서 등을 읽습니다. 같은 문제는 몇 명이 겪었든 메모 하나가 됩니다.`;
+      case "pl":
+        return `Raz dziennie czyta twój Discord, recenzje ze Steama, raporty o awariach lub inne miejsca. Ten sam problem staje się jedną notatką, bez względu na liczbę graczy.`;
+      case "pt-BR":
+        return `Uma vez por dia, ele lê seu Discord, as análises da Steam, os relatórios de travamento ou outros lugares. O mesmo problema vira uma só nota, não importa quantos jogadores o encontraram.`;
+      case "ru":
+        return `Раз в день он читает твой Discord, отзывы Steam, отчёты о сбоях и другие места. Одна и та же проблема становится одной заметкой, сколько бы игроков её ни встретили.`;
+      case "vi":
+        return `Mỗi ngày một lần, nó đọc Discord, đánh giá trên Steam, báo cáo lỗi sập hoặc nơi khác. Cùng một vấn đề sẽ thành một ghi chú, dù bao nhiêu người gặp phải.`;
+      case "zh-Hans":
+        return `它每天读一次你的 Discord、Steam 评测、崩溃报告或其他地方。同一个问题只会变成一条笔记，不管多少玩家遇到。`;
+      case "zh-Hant":
+        return `它每天讀一次你的 Discord、Steam 評論、當機報告或其他地方。同一個問題只會變成一則筆記，不管多少玩家遇到。`;
+      case "en-XA":
+        return `[Öñçé á ðáý îţ ŕéáðš ýöûŕ Ðîšçöŕð, Šţéáɱ ŕéṽîéŵš, çŕášĥ ŕéþöŕţš öŕ öţĥéŕ þļáçéš. Ţĥé šáɱé þŕöƀļéɱ ƀéçöɱéš öñé ñöţé, ĥöŵéṽéŕ ɱáñý þļáýéŕš ɱéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Once a day it reads your Discord, Steam reviews, crash reports or other places. The same problem becomes one note, however many players met it.‬`;
+    }
+    return `Once a day it reads your Discord, Steam reviews, crash reports or other places. The same problem becomes one note, however many players met it.`;
+  }
+  function gameMailNewTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دع HeyGM يجمع ما يقوله اللاعبون`;
+      case "cs":
+        return `Nech HeyGM sbírat, co hráči říkají`;
+      case "de":
+        return `Lass HeyGM sammeln, was Spieler sagen`;
+      case "es":
+        return `Deja que HeyGM recoja lo que dicen los jugadores`;
+      case "fr":
+        return `Laisse HeyGM recueillir ce que disent les joueurs`;
+      case "ja":
+        return `プレイヤーの声を HeyGM に集めてもらう`;
+      case "ko":
+        return `플레이어의 말을 HeyGM이 모으게 하세요`;
+      case "pl":
+        return `Niech HeyGM zbiera to, co mówią gracze`;
+      case "pt-BR":
+        return `Deixe o HeyGM reunir o que os jogadores dizem`;
+      case "ru":
+        return `Пусть HeyGM собирает, что говорят игроки`;
+      case "vi":
+        return `Để HeyGM thu thập lời người chơi`;
+      case "zh-Hans":
+        return `让 HeyGM 收集玩家说的话`;
+      case "zh-Hant":
+        return `讓 HeyGM 收集玩家說的話`;
+      case "en-XA":
+        return `[Ļéţ ĤéýĜṀ ĝáţĥéŕ ŵĥáţ þļáýéŕš šáý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let HeyGM gather what players say‬`;
+    }
+    return `Let HeyGM gather what players say`;
+  }
+  function gameMailNext(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي: ${when}.`;
+      case "cs":
+        return `Příště: ${when}.`;
+      case "de":
+        return `Nächstes Mal: ${when}.`;
+      case "es":
+        return `Próxima: ${when}.`;
+      case "fr":
+        return `Prochaine : ${when}.`;
+      case "ja":
+        return `次回：${when}。`;
+      case "ko":
+        return `다음: ${when}.`;
+      case "pl":
+        return `Następne: ${when}.`;
+      case "pt-BR":
+        return `Próxima: ${when}.`;
+      case "ru":
+        return `Следующий: ${when}.`;
+      case "vi":
+        return `Lần sau: ${when}.`;
+      case "zh-Hans":
+        return `下次：${when}。`;
+      case "zh-Hant":
+        return `下次：${when}。`;
+      case "en-XA":
+        return `[Ñéẋţ: ${when}. ~~~]`;
+      case "ar-XB":
+        return `‮Next: ‬${when}‮.‬`;
+    }
+    return `Next: ${when}.`;
+  }
+  function gameMailNoModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرز الرسائل يحتاج إلى ذكاء اصطناعي. اربط واحدًا في الإعدادات ثم اجمع مرة أخرى.`;
+      case "cs":
+        return `Třídění zpráv potřebuje AI. Připoj ji v Nastavení a pak sbírej znovu.`;
+      case "de":
+        return `Zum Sortieren braucht es eine KI. Verbinde eine in den Einstellungen und sammle dann noch einmal.`;
+      case "es":
+        return `Para ordenar mensajes hace falta una IA. Conecta una en Ajustes y recoge otra vez.`;
+      case "fr":
+        return `Trier les messages demande une IA. Connectes-en une dans les réglages, puis relance la collecte.`;
+      case "ja":
+        return `メッセージの整理には AI が必要です。設定で接続してから、もう一度集めてください。`;
+      case "ko":
+        return `메시지를 정리하려면 AI가 필요합니다. 설정에서 연결한 뒤 다시 모으세요.`;
+      case "pl":
+        return `Sortowanie wiadomości wymaga AI. Połącz ją w Ustawieniach i zbierz ponownie.`;
+      case "pt-BR":
+        return `Organizar mensagens precisa de uma IA. Conecte uma nos Ajustes e colete de novo.`;
+      case "ru":
+        return `Чтобы разобрать сообщения, нужен ИИ. Подключи его в настройках и собери снова.`;
+      case "vi":
+        return `Cần có AI để sắp xếp tin nhắn. Hãy kết nối một AI trong Cài đặt rồi thu thập lại.`;
+      case "zh-Hans":
+        return `整理消息需要 AI。请在设置中连接一个，然后再收集。`;
+      case "zh-Hant":
+        return `整理訊息需要 AI。請在設定中連接一個，然後再收集。`;
+      case "en-XA":
+        return `[Šöŕţîñĝ ɱéššáĝéš ñééðš áñ ÅÎ. Çöññéçţ öñé îñ Šéţţîñĝš, ţĥéñ ĝáţĥéŕ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sorting messages needs an AI. Connect one in Settings, then gather again.‬`;
+    }
+    return `Sorting messages needs an AI. Connect one in Settings, then gather again.`;
+  }
+  function gameMailNotYet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجمع شيء بعد. اضغط «اجمع الآن» أو انتظر المرة التالية.`;
+      case "cs":
+        return `Zatím se nic nesebralo. Stiskni Sebrat teď, nebo počkej na příště.`;
+      case "de":
+        return `Es wurde noch nichts gesammelt. Drück auf Jetzt sammeln oder warte auf das nächste Mal.`;
+      case "es":
+        return `Aún no se ha recogido nada. Pulsa Recoger ahora o espera a la próxima vez.`;
+      case "fr":
+        return `Rien n’a encore été recueilli. Appuie sur Recueillir maintenant ou attends la prochaine fois.`;
+      case "ja":
+        return `まだ何も集めていません。「今すぐ集める」を押すか、次の回をお待ちください。`;
+      case "ko":
+        return `아직 모은 것이 없습니다. ‘지금 모으기’를 누르거나 다음 시간을 기다리세요.`;
+      case "pl":
+        return `Nic jeszcze nie zebrano. Naciśnij Zbierz teraz albo poczekaj do następnego razu.`;
+      case "pt-BR":
+        return `Nada foi coletado ainda. Aperte Coletar agora ou espere a próxima vez.`;
+      case "ru":
+        return `Пока ничего не собрано. Нажми «Собрать сейчас» или подожди следующего раза.`;
+      case "vi":
+        return `Chưa thu thập gì. Hãy bấm Thu thập ngay hoặc chờ lần sau.`;
+      case "zh-Hans":
+        return `还没有收集过。请按“立即收集”，或等下一次。`;
+      case "zh-Hant":
+        return `還沒有收集過。請按「立即收集」，或等下一次。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáš ĝáţĥéŕéð ýéţ. Þŕéšš Ĝáţĥéŕ ñöŵ, öŕ ŵáîţ ƒöŕ ţĥé ñéẋţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing was gathered yet. Press Gather now, or wait for the next time.‬`;
+    }
+    return `Nothing was gathered yet. Press Gather now, or wait for the next time.`;
+  }
+  function gameMailNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجمع الآن`;
+      case "cs":
+        return `Sebrat teď`;
+      case "de":
+        return `Jetzt sammeln`;
+      case "es":
+        return `Recoger ahora`;
+      case "fr":
+        return `Recueillir maintenant`;
+      case "ja":
+        return `今すぐ集める`;
+      case "ko":
+        return `지금 모으기`;
+      case "pl":
+        return `Zbierz teraz`;
+      case "pt-BR":
+        return `Coletar agora`;
+      case "ru":
+        return `Собрать сейчас`;
+      case "vi":
+        return `Thu thập ngay`;
+      case "zh-Hans":
+        return `立即收集`;
+      case "zh-Hant":
+        return `立即收集`;
+      case "en-XA":
+        return `[Ĝáţĥéŕ ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Gather now‬`;
+    }
+    return `Gather now`;
+  }
+  function gameMailOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يجمع وحده الآن لأن أتمتته متوقفة أو أُزيلت. احفظ الأماكن من جديد لتبدأ.`;
+      case "cs":
+        return `Teď nesbírá sám, protože jeho automatizace je pozastavená nebo smazaná. Znovu spustíš uložením míst.`;
+      case "de":
+        return `Es sammelt gerade nicht von selbst, weil seine Automation pausiert ist oder entfernt wurde. Speichere die Orte noch einmal, um sie zu starten.`;
+      case "es":
+        return `Ahora no recoge por sí solo, porque su automatización está en pausa o se eliminó. Guarda los sitios otra vez para iniciarla.`;
+      case "fr":
+        return `Il ne recueille plus tout seul, car son automatisation est en pause ou supprimée. Enregistre à nouveau les endroits pour la relancer.`;
+      case "ja":
+        return `オートメーションが一時停止か削除されているため、今は自動で集めません。場所をもう一度保存すると始まります。`;
+      case "ko":
+        return `자동화가 일시 중지되었거나 삭제되어 지금은 스스로 모으지 않습니다. 장소를 다시 저장하면 시작합니다.`;
+      case "pl":
+        return `Teraz nie zbiera samo, bo jego automatyzacja jest wstrzymana lub usunięta. Zapisz miejsca ponownie, aby ją uruchomić.`;
+      case "pt-BR":
+        return `Ele não coleta sozinho agora, porque a automação está pausada ou foi removida. Salve os lugares de novo para iniciá-la.`;
+      case "ru":
+        return `Сейчас сам не собирает: автоматизация на паузе или удалена. Сохрани места ещё раз, чтобы запустить её.`;
+      case "vi":
+        return `Hiện nó không tự thu thập vì tự động hóa đang tạm dừng hoặc đã bị xóa. Lưu lại các nơi để bật.`;
+      case "zh-Hans":
+        return `自动化已暂停或被删除，所以现在不会自动收集。重新保存这些地方即可启动。`;
+      case "zh-Hant":
+        return `自動化已暫停或被刪除，所以現在不會自動收集。重新儲存這些地方即可啟動。`;
+      case "en-XA":
+        return `[Îţ ðöéš ñöţ ĝáţĥéŕ ƀý îţšéļƒ ñöŵ, ƀéçáûšé îţš áûţöɱáţîöñ îš þáûšéð öŕ ŵáš ŕéɱöṽéð. Šáṽé ţĥé þļáçéš áĝáîñ ţö šţáŕţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It does not gather by itself now, because its automation is paused or was removed. Save the places again to start it.‬`;
+    }
+    return `It does not gather by itself now, because its automation is paused or was removed. Save the places again to start it.`;
+  }
+  function gameMailOften() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كم مرة`;
+      case "cs":
+        return `Jak často`;
+      case "de":
+        return `Wie oft`;
+      case "es":
+        return `Con qué frecuencia`;
+      case "fr":
+        return `À quelle fréquence`;
+      case "ja":
+        return `頻度`;
+      case "ko":
+        return `얼마나 자주`;
+      case "pl":
+        return `Jak często`;
+      case "pt-BR":
+        return `Com que frequência`;
+      case "ru":
+        return `Как часто`;
+      case "vi":
+        return `Bao lâu một lần`;
+      case "zh-Hans":
+        return `多久一次`;
+      case "zh-Hant":
+        return `多久一次`;
+      case "en-XA":
+        return `[Ĥöŵ öƒţéñ ~~~]`;
+      case "ar-XB":
+        return `‮How often‬`;
+    }
+    return `How often`;
+  }
+  function gameMailOpenSettings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الإعدادات`;
+      case "cs":
+        return `Otevřít Nastavení`;
+      case "de":
+        return `Einstellungen öffnen`;
+      case "es":
+        return `Abrir Ajustes`;
+      case "fr":
+        return `Ouvrir les réglages`;
+      case "ja":
+        return `設定を開く`;
+      case "ko":
+        return `설정 열기`;
+      case "pl":
+        return `Otwórz Ustawienia`;
+      case "pt-BR":
+        return `Abrir Ajustes`;
+      case "ru":
+        return `Открыть настройки`;
+      case "vi":
+        return `Mở Cài đặt`;
+      case "zh-Hans":
+        return `打开设置`;
+      case "zh-Hant":
+        return `開啟設定`;
+      case "en-XA":
+        return `[Öþéñ Šéţţîñĝš ~~~~~]`;
+      case "ar-XB":
+        return `‮Open Settings‬`;
+    }
+    return `Open Settings`;
+  }
+  function gameMailOpenSettingsFor(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح إعدادات ${place2}`;
+      case "cs":
+        return `Otevřít Nastavení pro ${place2}`;
+      case "de":
+        return `Einstellungen für ${place2} öffnen`;
+      case "es":
+        return `Abrir Ajustes de ${place2}`;
+      case "fr":
+        return `Ouvrir les réglages de ${place2}`;
+      case "ja":
+        return `${place2} の設定を開く`;
+      case "ko":
+        return `${place2} 설정 열기`;
+      case "pl":
+        return `Otwórz Ustawienia: ${place2}`;
+      case "pt-BR":
+        return `Abrir Ajustes de ${place2}`;
+      case "ru":
+        return `Открыть настройки: ${place2}`;
+      case "vi":
+        return `Mở Cài đặt cho ${place2}`;
+      case "zh-Hans":
+        return `打开 ${place2} 的设置`;
+      case "zh-Hant":
+        return `開啟 ${place2} 的設定`;
+      case "en-XA":
+        return `[Öþéñ Šéţţîñĝš ƒöŕ ${place2} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Settings for ‬${place2}`;
+    }
+    return `Open Settings for ${place2}`;
+  }
+  function gameMailOptional() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `(يمكن تركه فارغًا)`;
+      case "cs":
+        return `(může zůstat prázdné)`;
+      case "de":
+        return `(kann leer bleiben)`;
+      case "es":
+        return `(puede quedar vacío)`;
+      case "fr":
+        return `(peut rester vide)`;
+      case "ja":
+        return `（空でもかまいません）`;
+      case "ko":
+        return `(비워 두어도 됨)`;
+      case "pl":
+        return `(może zostać puste)`;
+      case "pt-BR":
+        return `(pode ficar vazio)`;
+      case "ru":
+        return `(можно оставить пустым)`;
+      case "vi":
+        return `(có thể để trống)`;
+      case "zh-Hans":
+        return `（可以留空）`;
+      case "zh-Hant":
+        return `（可以留空）`;
+      case "en-XA":
+        return `[(çáñ šţáý éɱþţý) ~~~~~~]`;
+      case "ar-XB":
+        return `‮(can stay empty)‬`;
+    }
+    return `(can stay empty)`;
+  }
+  function gameMailPickRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر واحدًا`;
+      case "cs":
+        return `Vyber jednu možnost`;
+      case "de":
+        return `Wähl eins aus`;
+      case "es":
+        return `Elige una opción`;
+      case "fr":
+        return `Choisis-en un`;
+      case "ja":
+        return `1つ選んでください`;
+      case "ko":
+        return `하나 고르기`;
+      case "pl":
+        return `Wybierz jedno`;
+      case "pt-BR":
+        return `Escolha uma opção`;
+      case "ru":
+        return `Выбери одно`;
+      case "vi":
+        return `Chọn một mục`;
+      case "zh-Hans":
+        return `选择一项`;
+      case "zh-Hant":
+        return `選擇一項`;
+      case "en-XA":
+        return `[Çĥööšé öñé ~~~~]`;
+      case "ar-XB":
+        return `‮Choose one‬`;
+    }
+    return `Choose one`;
+  }
+  function gameMailPlaceGone(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${place2} غير مربوط أو لا يزال يبدأ. تحقّق منه في الإعدادات ثم احفظ مرة أخرى.`;
+      case "cs":
+        return `${place2} není připojen nebo se ještě spouští. Zkontroluj ho v Nastavení a ulož znovu.`;
+      case "de":
+        return `${place2} ist nicht verbunden oder startet noch. Prüf es in den Einstellungen und speichere dann noch einmal.`;
+      case "es":
+        return `${place2} no está conectado o aún se está iniciando. Revísalo en Ajustes y guarda otra vez.`;
+      case "fr":
+        return `${place2} n’est pas connecté ou démarre encore. Vérifie dans les réglages, puis enregistre à nouveau.`;
+      case "ja":
+        return `${place2} が接続されていないか、まだ起動中です。設定で確認してから、もう一度保存してください。`;
+      case "ko":
+        return `${place2}이(가) 연결되지 않았거나 아직 시작 중입니다. 설정에서 확인한 뒤 다시 저장하세요.`;
+      case "pl":
+        return `${place2} nie jest połączone albo jeszcze się uruchamia. Sprawdź w Ustawieniach i zapisz ponownie.`;
+      case "pt-BR":
+        return `${place2} não está conectado ou ainda está iniciando. Confira nos Ajustes e salve de novo.`;
+      case "ru":
+        return `${place2} не подключён или ещё запускается. Проверь в настройках и сохрани ещё раз.`;
+      case "vi":
+        return `${place2} chưa được kết nối hoặc vẫn đang khởi động. Hãy kiểm tra trong Cài đặt rồi lưu lại.`;
+      case "zh-Hans":
+        return `${place2} 没有连接，或者还在启动。请在设置中检查，然后再保存。`;
+      case "zh-Hant":
+        return `${place2} 沒有連接，或者還在啟動。請在設定中檢查，然後再儲存。`;
+      case "en-XA":
+        return `[${place2} îš ñöţ çöññéçţéð, öŕ îţ îš šţîļļ šţáŕţîñĝ. Çĥéçķ îţ îñ Šéţţîñĝš, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place2}‮ is not connected, or it is still starting. Check it in Settings, then save again.‬`;
+    }
+    return `${place2} is not connected, or it is still starting. Check it in Settings, then save again.`;
+  }
+  function gameMailPlaceOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة الرسائل في Gmail متوقفة في الإعدادات.`;
+      case "cs":
+        return `Čtení zpráv v Gmailu je v Nastavení vypnuté.`;
+      case "de":
+        return `Das Lesen von Nachrichten in Gmail ist in den Einstellungen ausgeschaltet.`;
+      case "es":
+        return `Leer mensajes en Gmail está desactivado en Ajustes.`;
+      case "fr":
+        return `La lecture des messages dans Gmail est désactivée dans les réglages.`;
+      case "ja":
+        return `Gmail のメールを読む操作は設定でオフになっています。`;
+      case "ko":
+        return `Gmail 메일 읽기가 설정에서 꺼져 있습니다.`;
+      case "pl":
+        return `Czytanie wiadomości w Gmailu jest wyłączone w Ustawieniach.`;
+      case "pt-BR":
+        return `A leitura de mensagens no Gmail está desativada nos Ajustes.`;
+      case "ru":
+        return `Чтение писем в Gmail выключено в настройках.`;
+      case "vi":
+        return `Việc đọc thư trong Gmail đang tắt trong Cài đặt.`;
+      case "zh-Hans":
+        return `设置中关闭了读取 Gmail 邮件。`;
+      case "zh-Hant":
+        return `設定中關閉了讀取 Gmail 郵件。`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ á ɱéššáĝé îñ Ĝɱáîļ îš šŵîţçĥéð öƒƒ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading a message in Gmail is switched off in Settings.‬`;
+    }
+    return `Reading a message in Gmail is switched off in Settings.`;
+  }
+  function gameMailPlaceWrong(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعرف ${place2} ما كتبته. تحقّق منه واحفظ مرة أخرى.`;
+      case "cs":
+        return `${place2} nezná to, co je napsané. Zkontroluj to a ulož znovu.`;
+      case "de":
+        return `${place2} kennt nicht, was du eingegeben hast. Prüf es und speichere noch einmal.`;
+      case "es":
+        return `${place2} no reconoce lo que escribiste. Revísalo y guarda otra vez.`;
+      case "fr":
+        return `${place2} ne reconnaît pas ce que tu as saisi. Vérifie puis enregistre à nouveau.`;
+      case "ja":
+        return `入力された内容を ${place2} で見つけられません。確認してからもう一度保存してください。`;
+      case "ko":
+        return `${place2}에서 입력한 내용을 찾을 수 없습니다. 확인하고 다시 저장하세요.`;
+      case "pl":
+        return `${place2} nie rozpoznaje tego, co wpisano. Sprawdź i zapisz ponownie.`;
+      case "pt-BR":
+        return `${place2} não reconhece o que você digitou. Confira e salve de novo.`;
+      case "ru":
+        return `${place2} не понимает введённое. Проверь и сохрани ещё раз.`;
+      case "vi":
+        return `${place2} không nhận ra điều bạn đã nhập. Hãy kiểm tra rồi lưu lại.`;
+      case "zh-Hans":
+        return `${place2} 不认识你输入的内容。请检查后再保存。`;
+      case "zh-Hant":
+        return `${place2} 不認得你輸入的內容。請檢查後再儲存。`;
+      case "en-XA":
+        return `[${place2} ðöéš ñöţ ķñöŵ ŵĥáţ ýöû ţýþéð. Çĥéçķ îţ áñð šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place2}‮ does not know what you typed. Check it and save again.‬`;
+    }
+    return `${place2} does not know what you typed. Check it and save again.`;
+  }
+  function gameMailPlaces() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأماكن التي يقرؤها HeyGM`;
+      case "cs":
+        return `Místa, která HeyGM čte`;
+      case "de":
+        return `Orte, die HeyGM liest`;
+      case "es":
+        return `Sitios que lee HeyGM`;
+      case "fr":
+        return `Endroits que HeyGM lit`;
+      case "ja":
+        return `HeyGM が読む場所`;
+      case "ko":
+        return `HeyGM이 읽는 장소`;
+      case "pl":
+        return `Miejsca, które czyta HeyGM`;
+      case "pt-BR":
+        return `Lugares que o HeyGM lê`;
+      case "ru":
+        return `Места, которые читает HeyGM`;
+      case "vi":
+        return `Những nơi HeyGM đọc`;
+      case "zh-Hans":
+        return `HeyGM 读取的地方`;
+      case "zh-Hant":
+        return `HeyGM 讀取的地方`;
+      case "en-XA":
+        return `[Þļáçéš ĤéýĜṀ ŕéáðš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Places HeyGM reads‬`;
+    }
+    return `Places HeyGM reads`;
+  }
+  function gameMailPlayers(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا لاعبين`;
+          case "one":
+            return `لاعب واحد`;
+          case "two":
+            return `لاعبان`;
+          case "few":
+            return `${count} لاعبين`;
+          case "many":
+            return `${count} لاعبًا`;
+          default:
+            return `${count} لاعب`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} hráč`;
+          case "few":
+            return `${count} hráči`;
+          case "many":
+            return `${count} hráče`;
+          default:
+            return `${count} hráčů`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Spieler`;
+          default:
+            return `${count} Spieler`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} jugador`;
+          case "many":
+            return `${count} de jugadores`;
+          default:
+            return `${count} jugadores`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} joueur`;
+          case "many":
+            return `${count} de joueurs`;
+          default:
+            return `${count} joueurs`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `プレイヤー ${count} 人`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `플레이어 ${count}명`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} gracz`;
+          case "few":
+            return `${count} graczy`;
+          case "many":
+            return `${count} graczy`;
+          default:
+            return `${count} gracza`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} jogador`;
+          case "many":
+            return `${count} de jogadores`;
+          default:
+            return `${count} jogadores`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} игрок`;
+          case "few":
+            return `${count} игрока`;
+          case "many":
+            return `${count} игроков`;
+          default:
+            return `${count} игрока`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} người chơi`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 位玩家`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 位玩家`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} þļáýéŕ ~~~]`;
+          default:
+            return `[${count} þļáýéŕš ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ player‬`;
+          default:
+            return `${count}‮ players‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} player`;
+      default:
+        return `${count} players`;
+    }
+  }
+  function gameMailProblem(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يكتمل الجمع الأخير. ${problem}`;
+      case "cs":
+        return `Poslední sběr se nedokončil. ${problem}`;
+      case "de":
+        return `Das letzte Sammeln wurde nicht fertig. ${problem}`;
+      case "es":
+        return `La última recogida no terminó. ${problem}`;
+      case "fr":
+        return `La dernière collecte n’est pas allée au bout. ${problem}`;
+      case "ja":
+        return `前回の収集は最後まで終わりませんでした。${problem}`;
+      case "ko":
+        return `지난번 모으기가 끝나지 않았습니다. ${problem}`;
+      case "pl":
+        return `Ostatnie zbieranie nie zostało ukończone. ${problem}`;
+      case "pt-BR":
+        return `A última coleta não terminou. ${problem}`;
+      case "ru":
+        return `Последний сбор не завершился. ${problem}`;
+      case "vi":
+        return `Lần thu thập trước chưa xong. ${problem}`;
+      case "zh-Hans":
+        return `上次收集没有完成。${problem}`;
+      case "zh-Hant":
+        return `上次收集沒有完成。${problem}`;
+      case "en-XA":
+        return `[Ţĥé ļášţ ĝáţĥéŕîñĝ ðîð ñöţ ƒîñîšĥ. ${problem} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The last gathering did not finish. ‬${problem}`;
+    }
+    return `The last gathering did not finish. ${problem}`;
+  }
+  function gameMailPromise() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقرأ HeyGM هناك فقط. لا يرد على أي لاعب ولا يكتب شيئًا. وتبقى الأسماء والعناوين والتفاصيل الخاصة خارج ملاحظاتك.`;
+      case "cs":
+        return `HeyGM tam jen čte. Nikdy hráči neodpoví a nic nenapíše. Jména, adresy a jiné soukromé údaje se do poznámek nedostanou.`;
+      case "de":
+        return `HeyGM liest dort nur. Es antwortet nie einem Spieler und schreibt nichts. Namen, Adressen und andere private Angaben bleiben aus deinen Notizen heraus.`;
+      case "es":
+        return `HeyGM solo lee allí. Nunca responde a un jugador ni escribe nada. Los nombres, las direcciones y otros datos privados quedan fuera de tus notas.`;
+      case "fr":
+        return `HeyGM y lit seulement. Il ne répond jamais à un joueur et n’écrit rien. Les noms, adresses et autres détails privés restent hors de tes notes.`;
+      case "ja":
+        return `HeyGM はそこを読むだけです。プレイヤーに返事をしたり、何かを書いたりしません。名前や住所などの個人情報はメモに入りません。`;
+      case "ko":
+        return `HeyGM은 그곳을 읽기만 합니다. 플레이어에게 답하거나 글을 쓰지 않습니다. 이름, 주소 같은 개인 정보는 메모에 들어가지 않습니다.`;
+      case "pl":
+        return `HeyGM tylko tam czyta. Nigdy nie odpowiada graczom i niczego nie pisze. Imiona, adresy i inne prywatne dane nie trafiają do notatek.`;
+      case "pt-BR":
+        return `O HeyGM só lê lá. Ele nunca responde a um jogador e não escreve nada. Nomes, endereços e outros dados pessoais ficam fora das suas notas.`;
+      case "ru":
+        return `HeyGM там только читает. Он никогда не отвечает игрокам и ничего не пишет. Имена, адреса и другие личные данные в заметки не попадают.`;
+      case "vi":
+        return `HeyGM chỉ đọc ở đó. Nó không bao giờ trả lời người chơi và không viết gì. Tên, địa chỉ và thông tin riêng không vào ghi chú của bạn.`;
+      case "zh-Hans":
+        return `HeyGM 只在那里读取，从不回复玩家，也不写任何东西。姓名、地址等私人信息不会进入你的笔记。`;
+      case "zh-Hant":
+        return `HeyGM 只在那裡讀取，從不回覆玩家，也不寫任何東西。姓名、地址等私人資訊不會進入你的筆記。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öñļý ŕéáðš ţĥéŕé. Îţ ñéṽéŕ áñšŵéŕš á þļáýéŕ áñð ŵŕîţéš ñöţĥîñĝ. Ñáɱéš, áððŕéššéš áñð öţĥéŕ þŕîṽáţé ðéţáîļš šţáý öûţ öƒ ýöûŕ ñöţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM only reads there. It never answers a player and writes nothing. Names, addresses and other private details stay out of your notes.‬`;
+    }
+    return `HeyGM only reads there. It never answers a player and writes nothing. Names, addresses and other private details stay out of your notes.`;
+  }
+  function gameMailRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أزل`;
+      case "cs":
+        return `Odebrat`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `外す`;
+      case "ko":
+        return `빼기`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Убрать`;
+      case "vi":
+        return `Bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function gameMailRemoveFor(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أزل ${place2}`;
+      case "cs":
+        return `Odebrat ${place2}`;
+      case "de":
+        return `${place2} entfernen`;
+      case "es":
+        return `Quitar ${place2}`;
+      case "fr":
+        return `Retirer ${place2}`;
+      case "ja":
+        return `${place2} を外す`;
+      case "ko":
+        return `${place2} 빼기`;
+      case "pl":
+        return `Usuń: ${place2}`;
+      case "pt-BR":
+        return `Remover ${place2}`;
+      case "ru":
+        return `Убрать: ${place2}`;
+      case "vi":
+        return `Bỏ ${place2}`;
+      case "zh-Hans":
+        return `移除 ${place2}`;
+      case "zh-Hant":
+        return `移除 ${place2}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${place2} ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${place2}`;
+    }
+    return `Remove ${place2}`;
+  }
+  function gameMailRule(input2) {
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسائل اللاعبين: ${game}`;
+      case "cs":
+        return `Zprávy hráčů: ${game}`;
+      case "de":
+        return `Spielernachrichten: ${game}`;
+      case "es":
+        return `Mensajes de jugadores: ${game}`;
+      case "fr":
+        return `Messages des joueurs : ${game}`;
+      case "ja":
+        return `プレイヤーの声：${game}`;
+      case "ko":
+        return `플레이어 메시지: ${game}`;
+      case "pl":
+        return `Wiadomości graczy: ${game}`;
+      case "pt-BR":
+        return `Mensagens de jogadores: ${game}`;
+      case "ru":
+        return `Сообщения игроков: ${game}`;
+      case "vi":
+        return `Tin nhắn người chơi: ${game}`;
+      case "zh-Hans":
+        return `玩家消息：${game}`;
+      case "zh-Hant":
+        return `玩家訊息：${game}`;
+      case "en-XA":
+        return `[Þļáýéŕ ɱéššáĝéš: ${game} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Player messages: ‬${game}`;
+    }
+    return `Player messages: ${game}`;
+  }
+  function gameMailSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احفظ واجمع الآن`;
+      case "cs":
+        return `Uložit a sebrat teď`;
+      case "de":
+        return `Speichern und jetzt sammeln`;
+      case "es":
+        return `Guardar y recoger ahora`;
+      case "fr":
+        return `Enregistrer et recueillir maintenant`;
+      case "ja":
+        return `保存して今すぐ集める`;
+      case "ko":
+        return `저장하고 지금 모으기`;
+      case "pl":
+        return `Zapisz i zbierz teraz`;
+      case "pt-BR":
+        return `Salvar e coletar agora`;
+      case "ru":
+        return `Сохранить и собрать сейчас`;
+      case "vi":
+        return `Lưu và thu thập ngay`;
+      case "zh-Hans":
+        return `保存并立即收集`;
+      case "zh-Hant":
+        return `儲存並立即收集`;
+      case "en-XA":
+        return `[Šáṽé áñð ĝáţĥéŕ ñöŵ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Save and gather now‬`;
+    }
+    return `Save and gather now`;
+  }
+  function gameMailSetUp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر الأماكن`;
+      case "cs":
+        return `Vybrat místa`;
+      case "de":
+        return `Orte auswählen`;
+      case "es":
+        return `Elegir los sitios`;
+      case "fr":
+        return `Choisir les endroits`;
+      case "ja":
+        return `場所を選ぶ`;
+      case "ko":
+        return `장소 고르기`;
+      case "pl":
+        return `Wybierz miejsca`;
+      case "pt-BR":
+        return `Escolher os lugares`;
+      case "ru":
+        return `Выбрать места`;
+      case "vi":
+        return `Chọn nơi`;
+      case "zh-Hans":
+        return `选择地方`;
+      case "zh-Hant":
+        return `選擇地方`;
+      case "en-XA":
+        return `[Çĥööšé ţĥé þļáçéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Choose the places‬`;
+    }
+    return `Choose the places`;
+  }
+  function gameMailSheetTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين يتحدث إليك اللاعبون؟`;
+      case "cs":
+        return `Kde s tebou hráči mluví?`;
+      case "de":
+        return `Wo sprechen Spieler mit dir?`;
+      case "es":
+        return `¿Dónde te hablan los jugadores?`;
+      case "fr":
+        return `Où les joueurs te parlent-ils ?`;
+      case "ja":
+        return `プレイヤーはどこで話してくれますか？`;
+      case "ko":
+        return `플레이어들은 어디서 이야기하나요?`;
+      case "pl":
+        return `Gdzie gracze do ciebie piszą?`;
+      case "pt-BR":
+        return `Onde os jogadores falam com você?`;
+      case "ru":
+        return `Где игроки говорят с тобой?`;
+      case "vi":
+        return `Người chơi nói chuyện với bạn ở đâu?`;
+      case "zh-Hans":
+        return `玩家在哪里跟你说话？`;
+      case "zh-Hant":
+        return `玩家在哪裡跟你說話？`;
+      case "en-XA":
+        return `[Ŵĥéŕé ðö þļáýéŕš ţáļķ ţö ýöû? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where do players talk to you?‬`;
+    }
+    return `Where do players talk to you?`;
+  }
+  function gameMailSortFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر فرز الرسائل. تبقى في أماكنها ويأخذها الجمع التالي من جديد.`;
+      case "cs":
+        return `Zprávy se nepodařilo roztřídit. Zůstávají na svém místě a příští sběr je vezme znovu.`;
+      case "de":
+        return `Die Nachrichten ließen sich nicht sortieren. Sie bleiben, wo sie sind, und das nächste Sammeln nimmt sie wieder.`;
+      case "es":
+        return `No se pudieron ordenar los mensajes. Siguen donde están y la próxima recogida los toma otra vez.`;
+      case "fr":
+        return `Les messages n’ont pas pu être triés. Ils restent où ils sont et la prochaine collecte les reprendra.`;
+      case "ja":
+        return `メッセージを整理できませんでした。元の場所に残っているので、次に集めるときにもう一度読みます。`;
+      case "ko":
+        return `메시지를 정리하지 못했습니다. 원래 자리에 그대로 있으니 다음에 다시 가져옵니다.`;
+      case "pl":
+        return `Nie udało się posortować wiadomości. Zostają na miejscu i następne zbieranie weźmie je ponownie.`;
+      case "pt-BR":
+        return `Não foi possível organizar as mensagens. Elas ficam onde estão, e a próxima coleta as pega de novo.`;
+      case "ru":
+        return `Сообщения не удалось разобрать. Они остаются на месте, и следующий сбор возьмёт их снова.`;
+      case "vi":
+        return `Không sắp xếp được tin nhắn. Chúng vẫn ở nguyên chỗ cũ và lần thu thập sau sẽ lấy lại.`;
+      case "zh-Hans":
+        return `无法整理这些消息。它们仍在原处，下次收集时会再读一次。`;
+      case "zh-Hant":
+        return `無法整理這些訊息。它們仍在原處，下次收集時會再讀一次。`;
+      case "en-XA":
+        return `[Ţĥé ɱéššáĝéš çöûļð ñöţ ƀé šöŕţéð. Ţĥéý šţáý ŵĥéŕé ţĥéý áŕé, áñð ţĥé ñéẋţ ĝáţĥéŕîñĝ ţáķéš ţĥéɱ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The messages could not be sorted. They stay where they are, and the next gathering takes them again.‬`;
+    }
+    return `The messages could not be sorted. They stay where they are, and the next gathering takes them again.`;
+  }
+  function gameMailStateAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديه سؤال لك`;
+      case "cs":
+        return `Na něco se ptá`;
+      case "de":
+        return `Fragt dich etwas`;
+      case "es":
+        return `Te pregunta algo`;
+      case "fr":
+        return `Te pose une question`;
+      case "ja":
+        return `確認が必要です`;
+      case "ko":
+        return `물어볼 것이 있습니다`;
+      case "pl":
+        return `Ma do ciebie pytanie`;
+      case "pt-BR":
+        return `Tem uma pergunta para você`;
+      case "ru":
+        return `Есть вопрос к тебе`;
+      case "vi":
+        return `Có điều cần hỏi bạn`;
+      case "zh-Hans":
+        return `有问题要问你`;
+      case "zh-Hant":
+        return `有問題要問你`;
+      case "en-XA":
+        return `[Åšķš ýöû šöɱéţĥîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Asks you something‬`;
+    }
+    return `Asks you something`;
+  }
+  function gameMailStateFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت القراءة`;
+      case "cs":
+        return `Nepodařilo se přečíst`;
+      case "de":
+        return `Ließ sich nicht lesen`;
+      case "es":
+        return `No se pudo leer`;
+      case "fr":
+        return `Lecture impossible`;
+      case "ja":
+        return `読めませんでした`;
+      case "ko":
+        return `읽지 못했습니다`;
+      case "pl":
+        return `Nie udało się odczytać`;
+      case "pt-BR":
+        return `Não foi possível ler`;
+      case "ru":
+        return `Не удалось прочитать`;
+      case "vi":
+        return `Không đọc được`;
+      case "zh-Hans":
+        return `无法读取`;
+      case "zh-Hant":
+        return `無法讀取`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ƀé ŕéáð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not be read‬`;
+    }
+    return `Could not be read`;
+  }
+  function gameMailStateGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد مربوطًا. اختره من جديد`;
+      case "cs":
+        return `Už není připojeno. Vyber ho znovu`;
+      case "de":
+        return `Nicht mehr verbunden. Wähl es neu aus`;
+      case "es":
+        return `Ya no está conectado. Elígelo otra vez`;
+      case "fr":
+        return `Plus connecté. Choisis-le à nouveau`;
+      case "ja":
+        return `接続が切れています。選び直してください`;
+      case "ko":
+        return `더 이상 연결되어 있지 않습니다. 다시 고르세요`;
+      case "pl":
+        return `Nie jest już połączone. Wybierz ponownie`;
+      case "pt-BR":
+        return `Não está mais conectado. Escolha de novo`;
+      case "ru":
+        return `Больше не подключено. Выбери снова`;
+      case "vi":
+        return `Không còn kết nối. Hãy chọn lại`;
+      case "zh-Hans":
+        return `已断开连接，请重新选择`;
+      case "zh-Hant":
+        return `已中斷連接，請重新選擇`;
+      case "en-XA":
+        return `[Ñö ļöñĝéŕ çöññéçţéð. Þîçķ îţ áĝáîñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No longer connected. Pick it again‬`;
+    }
+    return `No longer connected. Pick it again`;
+  }
+  function gameMailStateNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُقرأ بعد`;
+      case "cs":
+        return `Ještě nepřečteno`;
+      case "de":
+        return `Noch nicht gelesen`;
+      case "es":
+        return `Aún sin leer`;
+      case "fr":
+        return `Pas encore lu`;
+      case "ja":
+        return `まだ読んでいません`;
+      case "ko":
+        return `아직 읽지 않음`;
+      case "pl":
+        return `Jeszcze nieodczytane`;
+      case "pt-BR":
+        return `Ainda não lido`;
+      case "ru":
+        return `Ещё не прочитано`;
+      case "vi":
+        return `Chưa đọc`;
+      case "zh-Hans":
+        return `还没读`;
+      case "zh-Hant":
+        return `還沒讀`;
+      case "en-XA":
+        return `[Ñöţ ŕéáð ýéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Not read yet‬`;
+    }
+    return `Not read yet`;
+  }
+  function gameMailStateOk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقروء`;
+      case "cs":
+        return `Přečteno`;
+      case "de":
+        return `Gelesen`;
+      case "es":
+        return `Leído`;
+      case "fr":
+        return `Lu`;
+      case "ja":
+        return `読みました`;
+      case "ko":
+        return `읽음`;
+      case "pl":
+        return `Odczytane`;
+      case "pt-BR":
+        return `Lido`;
+      case "ru":
+        return `Прочитано`;
+      case "vi":
+        return `Đã đọc`;
+      case "zh-Hans":
+        return `已读`;
+      case "zh-Hant":
+        return `已讀`;
+      case "en-XA":
+        return `[Ŕéáð ~~]`;
+      case "ar-XB":
+        return `‮Read‬`;
+    }
+    return `Read`;
+  }
+  function gameMailStatePaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف مؤقتًا`;
+      case "cs":
+        return `Pozastaveno`;
+      case "de":
+        return `Pausiert`;
+      case "es":
+        return `En pausa`;
+      case "fr":
+        return `En pause`;
+      case "ja":
+        return `一時停止中`;
+      case "ko":
+        return `일시 중지됨`;
+      case "pl":
+        return `Wstrzymane`;
+      case "pt-BR":
+        return `Pausado`;
+      case "ru":
+        return `На паузе`;
+      case "vi":
+        return `Đã tạm dừng`;
+      case "zh-Hans":
+        return `已暂停`;
+      case "zh-Hant":
+        return `已暫停`;
+      case "en-XA":
+        return `[Þáûšéð ~~]`;
+      case "ar-XB":
+        return `‮Paused‬`;
+    }
+    return `Paused`;
+  }
+  function gameMailStateSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى تسجيل دخولك مجددًا`;
+      case "cs":
+        return `Je potřeba se znovu přihlásit`;
+      case "de":
+        return `Du musst dich wieder anmelden`;
+      case "es":
+        return `Tienes que iniciar sesión otra vez`;
+      case "fr":
+        return `Tu dois te reconnecter`;
+      case "ja":
+        return `もう一度サインインが必要です`;
+      case "ko":
+        return `다시 로그인해야 합니다`;
+      case "pl":
+        return `Trzeba zalogować się ponownie`;
+      case "pt-BR":
+        return `Você precisa entrar de novo`;
+      case "ru":
+        return `Нужно войти снова`;
+      case "vi":
+        return `Cần đăng nhập lại`;
+      case "zh-Hans":
+        return `需要你重新登录`;
+      case "zh-Hant":
+        return `需要你重新登入`;
+      case "en-XA":
+        return `[Ñééðš ýöû ţö šîĝñ îñ áĝáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs you to sign in again‬`;
+    }
+    return `Needs you to sign in again`;
+  }
+  function gameMailSteam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مراجعات Steam`;
+      case "cs":
+        return `Recenze na Steamu`;
+      case "de":
+        return `Steam-Rezensionen`;
+      case "es":
+        return `Reseñas de Steam`;
+      case "fr":
+        return `Avis Steam`;
+      case "ja":
+        return `Steam のレビュー`;
+      case "ko":
+        return `Steam 평가`;
+      case "pl":
+        return `Recenzje ze Steama`;
+      case "pt-BR":
+        return `Análises da Steam`;
+      case "ru":
+        return `Отзывы Steam`;
+      case "vi":
+        return `Đánh giá trên Steam`;
+      case "zh-Hans":
+        return `Steam 评测`;
+      case "zh-Hant":
+        return `Steam 評論`;
+      case "en-XA":
+        return `[Šţéáɱ ŕéṽîéŵš ~~~~~]`;
+      case "ar-XB":
+        return `‮Steam reviews‬`;
+    }
+    return `Steam reviews`;
+  }
+  function gameMailSteamRefused(input2) {
+    const status = input2.status;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُجب Steam (الرمز ${status}). سيحاول HeyGM مرة أخرى في الجمع التالي.`;
+      case "cs":
+        return `Steam neodpověděl (kód ${status}). HeyGM to zkusí znovu při příštím sběru.`;
+      case "de":
+        return `Steam hat nicht geantwortet (Code ${status}). HeyGM versucht es beim nächsten Sammeln wieder.`;
+      case "es":
+        return `Steam no respondió (código ${status}). HeyGM lo intentará de nuevo en la próxima recogida.`;
+      case "fr":
+        return `Steam n’a pas répondu (code ${status}). HeyGM réessaiera à la prochaine collecte.`;
+      case "ja":
+        return `Steam から返事がありませんでした（コード ${status}）。次に集めるときに、もう一度試します。`;
+      case "ko":
+        return `Steam이 응답하지 않았습니다(코드 ${status}). 다음에 모을 때 HeyGM이 다시 시도합니다.`;
+      case "pl":
+        return `Steam nie odpowiedział (kod ${status}). HeyGM spróbuje ponownie przy następnym zbieraniu.`;
+      case "pt-BR":
+        return `A Steam não respondeu (código ${status}). O HeyGM tenta de novo na próxima coleta.`;
+      case "ru":
+        return `Steam не ответил (код ${status}). HeyGM попробует снова при следующем сборе.`;
+      case "vi":
+        return `Steam không trả lời (mã ${status}). HeyGM sẽ thử lại ở lần thu thập sau.`;
+      case "zh-Hans":
+        return `Steam 没有回应（代码 ${status}）。HeyGM 会在下次收集时再试。`;
+      case "zh-Hant":
+        return `Steam 沒有回應（代碼 ${status}）。HeyGM 會在下次收集時再試。`;
+      case "en-XA":
+        return `[Šţéáɱ ðîð ñöţ áñšŵéŕ (çöðé ${status}). ĤéýĜṀ ţŕîéš áĝáîñ áţ ţĥé ñéẋţ ĝáţĥéŕîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Steam did not answer (code ‬${status}‮). HeyGM tries again at the next gathering.‬`;
+    }
+    return `Steam did not answer (code ${status}). HeyGM tries again at the next gathering.`;
+  }
+  function gameMailStop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف الجمع`;
+      case "cs":
+        return `Přestat sbírat`;
+      case "de":
+        return `Nicht mehr sammeln`;
+      case "es":
+        return `Dejar de recoger`;
+      case "fr":
+        return `Arrêter la collecte`;
+      case "ja":
+        return `集めるのをやめる`;
+      case "ko":
+        return `그만 모으기`;
+      case "pl":
+        return `Przestań zbierać`;
+      case "pt-BR":
+        return `Parar de coletar`;
+      case "ru":
+        return `Перестать собирать`;
+      case "vi":
+        return `Ngừng thu thập`;
+      case "zh-Hans":
+        return `停止收集`;
+      case "zh-Hant":
+        return `停止收集`;
+      case "en-XA":
+        return `[Šţöþ ĝáţĥéŕîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮Stop gathering‬`;
+    }
+    return `Stop gathering`;
+  }
+  function gameMailTalk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حيث يتحدث اللاعبون`;
+      case "cs":
+        return `Kde hráči mluví`;
+      case "de":
+        return `Wo Spieler reden`;
+      case "es":
+        return `Donde hablan los jugadores`;
+      case "fr":
+        return `Là où les joueurs parlent`;
+      case "ja":
+        return `プレイヤーが話す場所`;
+      case "ko":
+        return `플레이어가 이야기하는 곳`;
+      case "pl":
+        return `Gdzie rozmawiają gracze`;
+      case "pt-BR":
+        return `Onde os jogadores conversam`;
+      case "ru":
+        return `Где говорят игроки`;
+      case "vi":
+        return `Nơi người chơi trò chuyện`;
+      case "zh-Hans":
+        return `玩家聊天的地方`;
+      case "zh-Hant":
+        return `玩家聊天的地方`;
+      case "en-XA":
+        return `[Ŵĥéŕé þļáýéŕš ţáļķ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Where players talk‬`;
+    }
+    return `Where players talk`;
+  }
+  function gameMailTwice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرتين في اليوم`;
+      case "cs":
+        return `Dvakrát denně`;
+      case "de":
+        return `Zweimal am Tag`;
+      case "es":
+        return `Dos veces al día`;
+      case "fr":
+        return `Deux fois par jour`;
+      case "ja":
+        return `1日2回`;
+      case "ko":
+        return `하루에 두 번`;
+      case "pl":
+        return `Dwa razy dziennie`;
+      case "pt-BR":
+        return `Duas vezes por dia`;
+      case "ru":
+        return `Два раза в день`;
+      case "vi":
+        return `Mỗi ngày hai lần`;
+      case "zh-Hans":
+        return `每天两次`;
+      case "zh-Hant":
+        return `每天兩次`;
+      case "en-XA":
+        return `[Ţŵîçé á ðáý ~~~~]`;
+      case "ar-XB":
+        return `‮Twice a day‬`;
+    }
+    return `Twice a day`;
+  }
+  function gameMailUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ملف رسائل لاعبي هذه اللعبة، لذلك لم يتغيّر شيء.`;
+      case "cs":
+        return `Soubor se zprávami hráčů této hry se nepodařilo přečíst, takže se nic nezměnilo.`;
+      case "de":
+        return `Die Datei mit den Spielernachrichten dieses Spiels ließ sich nicht lesen, darum wurde nichts geändert.`;
+      case "es":
+        return `No se pudo leer el archivo con los mensajes de los jugadores de este juego, así que no se cambió nada.`;
+      case "fr":
+        return `Impossible de lire le fichier des messages des joueurs de ce jeu, rien n’a donc été modifié.`;
+      case "ja":
+        return `このゲームのプレイヤーの声のファイルを読めなかったため、何も変更していません。`;
+      case "ko":
+        return `이 게임의 플레이어 메시지 파일을 읽을 수 없어 아무것도 바꾸지 않았습니다.`;
+      case "pl":
+        return `Nie udało się odczytać pliku z wiadomościami graczy tej gry, więc nic nie zostało zmienione.`;
+      case "pt-BR":
+        return `Não foi possível ler o arquivo com as mensagens dos jogadores deste jogo, então nada foi alterado.`;
+      case "ru":
+        return `Не удалось прочитать файл с сообщениями игроков этой игры, поэтому ничего не изменено.`;
+      case "vi":
+        return `Không đọc được tệp tin nhắn người chơi của trò chơi này nên không có gì thay đổi.`;
+      case "zh-Hans":
+        return `无法读取这个游戏的玩家消息文件，所以没有做任何改动。`;
+      case "zh-Hant":
+        return `無法讀取這個遊戲的玩家訊息檔案，所以沒有做任何更動。`;
+      case "en-XA":
+        return `[Ţĥé ƒîļé ŵîţĥ ţĥîš ĝáɱé'š þļáýéŕ ɱéššáĝéš çöûļð ñöţ ƀé ŕéáð, šö ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The file with this game's player messages could not be read, so nothing was changed.‬`;
+    }
+    return `The file with this game's player messages could not be read, so nothing was changed.`;
+  }
+  function gameMailWeekly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرة في الأسبوع، يوم الاثنين`;
+      case "cs":
+        return `Jednou týdně, v pondělí`;
+      case "de":
+        return `Einmal pro Woche, am Montag`;
+      case "es":
+        return `Una vez a la semana, el lunes`;
+      case "fr":
+        return `Une fois par semaine, le lundi`;
+      case "ja":
+        return `週1回、月曜日`;
+      case "ko":
+        return `일주일에 한 번, 월요일`;
+      case "pl":
+        return `Raz w tygodniu, w poniedziałek`;
+      case "pt-BR":
+        return `Uma vez por semana, na segunda-feira`;
+      case "ru":
+        return `Раз в неделю, в понедельник`;
+      case "vi":
+        return `Mỗi tuần một lần, vào thứ Hai`;
+      case "zh-Hans":
+        return `每周一次，星期一`;
+      case "zh-Hant":
+        return `每週一次，星期一`;
+      case "en-XA":
+        return `[Öñçé á ŵééķ, öñ Ṁöñðáý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Once a week, on Monday‬`;
+    }
+    return `Once a week, on Monday`;
+  }
   function gameMemoryEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -124686,6 +127879,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Bring it back`;
   }
+  function gameNoteBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابنِه`;
+      case "cs":
+        return `Vytvořit`;
+      case "de":
+        return `Bauen`;
+      case "es":
+        return `Crearlo`;
+      case "fr":
+        return `Le créer`;
+      case "ja":
+        return `作る`;
+      case "ko":
+        return `만들기`;
+      case "pl":
+        return `Zbuduj`;
+      case "pt-BR":
+        return `Criar`;
+      case "ru":
+        return `Сделать`;
+      case "vi":
+        return `Làm điều này`;
+      case "zh-Hans":
+        return `做出来`;
+      case "zh-Hant":
+        return `做出來`;
+      case "en-XA":
+        return `[Ɓûîļð îţ ~~~]`;
+      case "ar-XB":
+        return `‮Build it‬`;
+    }
+    return `Build it`;
+  }
   function gameNoteConsole() {
     switch (currentLanguage()) {
       case "ar":
@@ -125284,6 +128512,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Nothing was added to your game.‬`;
     }
     return `Nothing was added to your game.`;
+  }
+  function gameNoteOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function gameNoteOpenAt(input2) {
+    const place2 = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح أحدث رسالة في ${place2}`;
+      case "cs":
+        return `Otevřít nejnovější zprávu v ${place2}`;
+      case "de":
+        return `Neueste Nachricht in ${place2} öffnen`;
+      case "es":
+        return `Abrir el mensaje más reciente en ${place2}`;
+      case "fr":
+        return `Ouvrir le message le plus récent dans ${place2}`;
+      case "ja":
+        return `${place2} の最新メッセージを開く`;
+      case "ko":
+        return `${place2}의 가장 새 메시지 열기`;
+      case "pl":
+        return `Otwórz najnowszą wiadomość: ${place2}`;
+      case "pt-BR":
+        return `Abrir a mensagem mais recente em ${place2}`;
+      case "ru":
+        return `Открыть новейшее сообщение: ${place2}`;
+      case "vi":
+        return `Mở tin nhắn mới nhất trong ${place2}`;
+      case "zh-Hans":
+        return `打开 ${place2} 中最新的消息`;
+      case "zh-Hant":
+        return `開啟 ${place2} 中最新的訊息`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ñéŵéšţ ɱéššáĝé îñ ${place2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the newest message in ‬${place2}`;
+    }
+    return `Open the newest message in ${place2}`;
   }
   function gameNoteStopped() {
     switch (currentLanguage()) {
@@ -141302,6 +144601,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Needs Blender 5.1 or newer with Blender Lab’s MCP add-on, and the uv program. Put the mcp folder of your copy of its server in place of <mcp folder>. It can run code in Blender, so work on a copy of your file.‬`;
     }
     return `Needs Blender 5.1 or newer with Blender Lab’s MCP add-on, and the uv program. Put the mcp folder of your copy of its server in place of <mcp folder>. It can run code in Blender, so work on a copy of your file.`;
+  }
+  function integrationsGameBugSplat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّل الدخول بحسابك في BugSplat من المتصفح. GM يقرأ الأعطال هناك فقط.`;
+      case "cs":
+        return `Přihlas se v prohlížeči svým účtem BugSplat. GM tam tvoje pády jen čte.`;
+      case "de":
+        return `Melde dich im Browser mit deinem BugSplat-Konto an. Der GM liest dort nur deine Abstürze.`;
+      case "es":
+        return `Inicia sesión en el navegador con tu cuenta de BugSplat. El GM solo lee allí tus fallos.`;
+      case "fr":
+        return `Connecte-toi dans le navigateur avec ton compte BugSplat. Le GM y lit seulement tes plantages.`;
+      case "ja":
+        return `ブラウザーで BugSplat のアカウントにサインインしてください。GM はそこのクラッシュを読むだけです。`;
+      case "ko":
+        return `브라우저에서 BugSplat 계정으로 로그인하세요. GM은 그곳의 충돌 기록을 읽기만 합니다.`;
+      case "pl":
+        return `Zaloguj się w przeglądarce na swoje konto BugSplat. GM tylko czyta tam twoje awarie.`;
+      case "pt-BR":
+        return `Entre no navegador com sua conta BugSplat. O GM só lê os travamentos lá.`;
+      case "ru":
+        return `Войдите в браузере в свой аккаунт BugSplat. GM только читает там ваши сбои.`;
+      case "vi":
+        return `Đăng nhập tài khoản BugSplat trong trình duyệt. GM chỉ đọc các lỗi sập ở đó.`;
+      case "zh-Hans":
+        return `在浏览器中登录你的 BugSplat 账号。GM 只会读取那里的崩溃记录。`;
+      case "zh-Hant":
+        return `在瀏覽器中登入你的 BugSplat 帳號。GM 只會讀取那裡的當機紀錄。`;
+      case "en-XA":
+        return `[Šîĝñ îñ ŵîţĥ ýöûŕ ƁûĝŠþļáţ áççöûñţ îñ ţĥé ƀŕöŵšéŕ. Ţĥé ĜṀ öñļý ŕéáðš ýöûŕ çŕášĥéš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign in with your BugSplat account in the browser. The GM only reads your crashes there.‬`;
+    }
+    return `Sign in with your BugSplat account in the browser. The GM only reads your crashes there.`;
+  }
+  function integrationsGameCrashlytics() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى Node.js 22 أو أحدث ولعبة ترسل أعطالها إلى Firebase بالفعل. سجّل الدخول مرة أولًا: شغّل “npx firebase-tools login” في نافذة الأوامر.`;
+      case "cs":
+        return `Potřebuje Node.js 22 nebo novější a hru, která už své pády posílá do Firebase. Nejdřív se jednou přihlas: v terminálu spusť „npx firebase-tools login“.`;
+      case "de":
+        return `Braucht Node.js 22 oder neuer und ein Spiel, das seine Abstürze schon an Firebase schickt. Melde dich vorher einmal an: Führe „npx firebase-tools login“ in einem Terminal aus.`;
+      case "es":
+        return `Necesita Node.js 22 o posterior y un juego que ya envíe sus fallos a Firebase. Inicia sesión una vez antes: ejecuta «npx firebase-tools login» en una terminal.`;
+      case "fr":
+        return `Demande Node.js 22 ou plus récent et un jeu qui envoie déjà ses plantages à Firebase. Connecte-toi une fois avant : lance « npx firebase-tools login » dans un terminal.`;
+      case "ja":
+        return `Node.js 22 以降と、すでに Firebase へクラッシュを送っているゲームが必要です。先に一度サインインしてください。ターミナルで「npx firebase-tools login」を実行します。`;
+      case "ko":
+        return `Node.js 22 이상과 이미 Firebase로 충돌을 보내는 게임이 필요합니다. 먼저 한 번 로그인하세요. 터미널에서 “npx firebase-tools login”을 실행하면 됩니다.`;
+      case "pl":
+        return `Wymaga Node.js 22 lub nowszego i gry, która już wysyła awarie do Firebase. Najpierw zaloguj się raz: uruchom „npx firebase-tools login” w terminalu.`;
+      case "pt-BR":
+        return `Precisa do Node.js 22 ou mais novo e de um jogo que já envie seus travamentos ao Firebase. Entre uma vez antes: rode “npx firebase-tools login” em um terminal.`;
+      case "ru":
+        return `Нужны Node.js 22 или новее и игра, которая уже отправляет сбои в Firebase. Сначала войдите один раз: выполните «npx firebase-tools login» в терминале.`;
+      case "vi":
+        return `Cần Node.js 22 trở lên và một game đã gửi lỗi sập đến Firebase. Hãy đăng nhập một lần trước: chạy “npx firebase-tools login” trong cửa sổ dòng lệnh.`;
+      case "zh-Hans":
+        return `需要 Node.js 22 或更新版本，以及已经把崩溃发送到 Firebase 的游戏。请先登录一次：在终端中运行“npx firebase-tools login”。`;
+      case "zh-Hant":
+        return `需要 Node.js 22 或更新版本，以及已經把當機紀錄傳送到 Firebase 的遊戲。請先登入一次：在終端機執行「npx firebase-tools login」。`;
+      case "en-XA":
+        return `[Ñééðš Ñöðé.ĵš 22 öŕ ñéŵéŕ áñð á ĝáɱé ţĥáţ áļŕéáðý šéñðš îţš çŕášĥéš ţö Ƒîŕéƀášé. Šîĝñ îñ öñçé ƒîŕšţ: ŕûñ “ñþẋ ƒîŕéƀášé-ţööļš ļöĝîñ” îñ á ţéŕɱîñáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs Node.js 22 or newer and a game that already sends its crashes to Firebase. Sign in once first: run “npx firebase-tools login” in a terminal.‬`;
+    }
+    return `Needs Node.js 22 or newer and a game that already sends its crashes to Firebase. Sign in once first: run “npx firebase-tools login” in a terminal.`;
   }
   function integrationsGameElevenLabs() {
     switch (currentLanguage()) {
@@ -299061,6 +302430,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `alpha, stable, beta, updates`;
   }
+  function settingsPlayerPlacesLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربط المكان هنا مرة واحدة. ثم تختار كل لعبة أماكنها في خارطة الطريق، عند New Game+. مراجعات Steam لا تحتاج إلى ربط.`;
+      case "cs":
+        return `Místo tu připojíš jednou. Každá hra si pak vybere svá místa v Plánu cesty u New Game+. Recenze na Steamu připojení nepotřebují.`;
+      case "de":
+        return `Verbinde einen Ort hier einmal. Danach wählt jedes Spiel seine Orte auf der Roadmap bei New Game+. Steam-Rezensionen brauchen keine Verbindung.`;
+      case "es":
+        return `Conecta aquí un sitio una sola vez. Después, cada juego elige sus sitios en la hoja de ruta, en New Game+. Las reseñas de Steam no necesitan conexión.`;
+      case "fr":
+        return `Connecte un endroit ici une seule fois. Ensuite, chaque jeu choisit ses endroits sur la feuille de route, à New Game+. Les avis Steam ne demandent aucune connexion.`;
+      case "ja":
+        return `場所はここで一度つなげば大丈夫です。あとはゲームごとに、ロードマップの New Game+ で使う場所を選びます。Steam のレビューは接続なしで読めます。`;
+      case "ko":
+        return `장소는 여기서 한 번만 연결하면 됩니다. 그다음 게임마다 로드맵의 New Game+에서 쓸 장소를 고릅니다. Steam 평가는 연결이 필요 없습니다.`;
+      case "pl":
+        return `Miejsce łączysz tu raz. Potem każda gra wybiera swoje miejsca na mapie drogi, przy New Game+. Recenzje ze Steama nie wymagają połączenia.`;
+      case "pt-BR":
+        return `Conecte um lugar aqui uma vez. Depois, cada jogo escolhe seus lugares no roteiro, em New Game+. As análises da Steam não precisam de conexão.`;
+      case "ru":
+        return `Подключите место здесь один раз. Потом каждая игра выбирает свои места на дорожной карте, на шаге New Game+. Для отзывов Steam подключение не нужно.`;
+      case "vi":
+        return `Chỉ cần kết nối một nơi ở đây một lần. Sau đó mỗi game chọn nơi của mình trên Lộ trình, ở New Game+. Đánh giá trên Steam không cần kết nối.`;
+      case "zh-Hans":
+        return `每个地方在这里连接一次即可。之后每个游戏在路线图的 New Game+ 里选择自己要用的地方。Steam 评测不需要连接。`;
+      case "zh-Hant":
+        return `每個地方在這裡連接一次即可。之後每個遊戲在路線圖的 New Game+ 裡選擇自己要用的地方。Steam 評論不需要連接。`;
+      case "en-XA":
+        return `[Çöññéçţ á þļáçé ĥéŕé öñçé. Ţĥéñ éáçĥ ĝáɱé þîçķš îţš þļáçéš öñ ţĥé Ŕöáðɱáþ, áţ Ñéŵ Ĝáɱé+. Šţéáɱ ŕéṽîéŵš ñééð ñö çöññéçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect a place here once. Then each game picks its places on the Roadmap, at New Game+. Steam reviews need no connection.‬`;
+    }
+    return `Connect a place here once. Then each game picks its places on the Roadmap, at New Game+. Steam reviews need no connection.`;
+  }
+  function settingsPlayerPlacesOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداة أخرى`;
+      case "cs":
+        return `Jiný nástroj`;
+      case "de":
+        return `Ein anderes Werkzeug`;
+      case "es":
+        return `Otra herramienta`;
+      case "fr":
+        return `Un autre outil`;
+      case "ja":
+        return `ほかのツール`;
+      case "ko":
+        return `다른 도구`;
+      case "pl":
+        return `Inne narzędzie`;
+      case "pt-BR":
+        return `Outra ferramenta`;
+      case "ru":
+        return `Другой инструмент`;
+      case "vi":
+        return `Công cụ khác`;
+      case "zh-Hans":
+        return `其他工具`;
+      case "zh-Hant":
+        return `其他工具`;
+      case "en-XA":
+        return `[Åñöţĥéŕ ţööļ ~~~~]`;
+      case "ar-XB":
+        return `‮Another tool‬`;
+    }
+    return `Another tool`;
+  }
+  function settingsPlayerPlacesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسائل اللاعبين وتقارير الأعطال`;
+      case "cs":
+        return `Zprávy hráčů a hlášení o pádech`;
+      case "de":
+        return `Nachrichten von Spielern und Absturzberichte`;
+      case "es":
+        return `Mensajes de jugadores e informes de fallos`;
+      case "fr":
+        return `Messages des joueurs et rapports de plantage`;
+      case "ja":
+        return `プレイヤーの声とクラッシュ報告`;
+      case "ko":
+        return `플레이어 메시지와 충돌 보고서`;
+      case "pl":
+        return `Wiadomości graczy i raporty o awariach`;
+      case "pt-BR":
+        return `Mensagens de jogadores e relatórios de travamento`;
+      case "ru":
+        return `Сообщения игроков и отчёты о сбоях`;
+      case "vi":
+        return `Tin nhắn của người chơi và báo cáo lỗi sập`;
+      case "zh-Hans":
+        return `玩家消息和崩溃报告`;
+      case "zh-Hant":
+        return `玩家訊息和當機報告`;
+      case "en-XA":
+        return `[Þļáýéŕ ɱéššáĝéš áñð çŕášĥ ŕéþöŕţš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Player messages and crash reports‬`;
+    }
+    return `Player messages and crash reports`;
+  }
   function settingsPluginsAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -414411,6 +417885,94 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLookRealistic,
     gameLookTitle,
     gameLookWhy,
+    gameMailAboutBugSplat,
+    gameMailAboutCrashlytics,
+    gameMailAboutDiscord,
+    gameMailAboutGmail,
+    gameMailAboutSentry,
+    gameMailAboutSlack,
+    gameMailAboutSteam,
+    gameMailAboutTool,
+    gameMailAccount,
+    gameMailAdd,
+    gameMailAddFor,
+    gameMailAsks,
+    gameMailCancel,
+    gameMailCardCalm,
+    gameMailCardCame,
+    gameMailCardLater,
+    gameMailCardMeta,
+    gameMailCardSignIn,
+    gameMailCardStart,
+    gameMailCardTitle,
+    gameMailCardTop,
+    gameMailCardWhere,
+    gameMailChange,
+    gameMailConnect,
+    gameMailConnectFor,
+    gameMailCost,
+    gameMailCounts,
+    gameMailCrashes,
+    gameMailDaily,
+    gameMailEmpty,
+    gameMailFieldDatabase,
+    gameMailFieldDiscord,
+    gameMailFieldFirebase,
+    gameMailFieldGmail,
+    gameMailFieldInput,
+    gameMailFieldOrganization,
+    gameMailFieldProject,
+    gameMailFieldRead,
+    gameMailFieldSlack,
+    gameMailFieldSteam,
+    gameMailGathered,
+    gameMailGathering,
+    gameMailHour,
+    gameMailKindBug,
+    gameMailKindCrash,
+    gameMailKindPraise,
+    gameMailKindQuestion,
+    gameMailKindWish,
+    gameMailNewText,
+    gameMailNewTitle,
+    gameMailNext,
+    gameMailNoModel,
+    gameMailNotYet,
+    gameMailNow,
+    gameMailOff,
+    gameMailOften,
+    gameMailOpenSettings,
+    gameMailOpenSettingsFor,
+    gameMailOptional,
+    gameMailPickRead,
+    gameMailPlaceGone,
+    gameMailPlaceOff,
+    gameMailPlaceWrong,
+    gameMailPlaces,
+    gameMailPlayers,
+    gameMailProblem,
+    gameMailPromise,
+    gameMailRemove,
+    gameMailRemoveFor,
+    gameMailRule,
+    gameMailSave,
+    gameMailSetUp,
+    gameMailSheetTitle,
+    gameMailSortFailed,
+    gameMailStateAsks,
+    gameMailStateFailed,
+    gameMailStateGone,
+    gameMailStateNew,
+    gameMailStateOk,
+    gameMailStatePaused,
+    gameMailStateSignIn,
+    gameMailSteam,
+    gameMailSteamRefused,
+    gameMailStop,
+    gameMailTalk,
+    gameMailTwice,
+    gameMailUnreadable,
+    gameMailWeekly,
     gameMemoryEmpty,
     gameMemoryForgetLabel,
     gameMemorySuggest,
@@ -414434,6 +417996,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNotKept,
     gameNotSure,
     gameNoteBack,
+    gameNoteBuild,
     gameNoteConsole,
     gameNoteExperimental,
     gameNoteFix,
@@ -414451,6 +418014,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNoteNoEditor,
     gameNoteNoTarget,
     gameNoteNothing,
+    gameNoteOpen,
+    gameNoteOpenAt,
     gameNoteStopped,
     gameNoteTask,
     gameNoteUsed,
@@ -414906,6 +418471,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsForgeSignInUseResult,
     integrationsForgeSignedIn,
     integrationsGameBlender,
+    integrationsGameBugSplat,
+    integrationsGameCrashlytics,
     integrationsGameElevenLabs,
     integrationsGameGodot,
     integrationsGameUnity,
@@ -419014,6 +422581,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceWordsStopCommand,
     settingsPlaceWordsTheme,
     settingsPlaceWordsUpdateChannel,
+    settingsPlayerPlacesLead,
+    settingsPlayerPlacesOther,
+    settingsPlayerPlacesTitle,
     settingsPluginsAdd,
     settingsPluginsAddButton,
     settingsPluginsAddField,
@@ -425030,6 +428600,94 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLookRealistic": [],
     "gameLookTitle": [],
     "gameLookWhy": [],
+    "gameMailAboutBugSplat": [],
+    "gameMailAboutCrashlytics": [],
+    "gameMailAboutDiscord": [],
+    "gameMailAboutGmail": [],
+    "gameMailAboutSentry": [],
+    "gameMailAboutSlack": [],
+    "gameMailAboutSteam": [],
+    "gameMailAboutTool": [],
+    "gameMailAccount": [],
+    "gameMailAdd": [],
+    "gameMailAddFor": ["place"],
+    "gameMailAsks": [],
+    "gameMailCancel": [],
+    "gameMailCardCalm": [],
+    "gameMailCardCame": ["fresh", "messages", "more"],
+    "gameMailCardLater": [],
+    "gameMailCardMeta": [],
+    "gameMailCardSignIn": ["place"],
+    "gameMailCardStart": ["note"],
+    "gameMailCardTitle": [],
+    "gameMailCardTop": [],
+    "gameMailCardWhere": [],
+    "gameMailChange": [],
+    "gameMailConnect": [],
+    "gameMailConnectFor": ["place"],
+    "gameMailCost": [],
+    "gameMailCounts": [],
+    "gameMailCrashes": [],
+    "gameMailDaily": [],
+    "gameMailEmpty": [],
+    "gameMailFieldDatabase": [],
+    "gameMailFieldDiscord": [],
+    "gameMailFieldFirebase": [],
+    "gameMailFieldGmail": [],
+    "gameMailFieldInput": [],
+    "gameMailFieldOrganization": [],
+    "gameMailFieldProject": [],
+    "gameMailFieldRead": [],
+    "gameMailFieldSlack": [],
+    "gameMailFieldSteam": [],
+    "gameMailGathered": ["when"],
+    "gameMailGathering": [],
+    "gameMailHour": [],
+    "gameMailKindBug": [],
+    "gameMailKindCrash": [],
+    "gameMailKindPraise": [],
+    "gameMailKindQuestion": [],
+    "gameMailKindWish": [],
+    "gameMailNewText": [],
+    "gameMailNewTitle": [],
+    "gameMailNext": ["when"],
+    "gameMailNoModel": [],
+    "gameMailNotYet": [],
+    "gameMailNow": [],
+    "gameMailOff": [],
+    "gameMailOften": [],
+    "gameMailOpenSettings": [],
+    "gameMailOpenSettingsFor": ["place"],
+    "gameMailOptional": [],
+    "gameMailPickRead": [],
+    "gameMailPlaceGone": ["place"],
+    "gameMailPlaceOff": [],
+    "gameMailPlaceWrong": ["place"],
+    "gameMailPlaces": [],
+    "gameMailPlayers": ["count"],
+    "gameMailProblem": ["problem"],
+    "gameMailPromise": [],
+    "gameMailRemove": [],
+    "gameMailRemoveFor": ["place"],
+    "gameMailRule": ["game"],
+    "gameMailSave": [],
+    "gameMailSetUp": [],
+    "gameMailSheetTitle": [],
+    "gameMailSortFailed": [],
+    "gameMailStateAsks": [],
+    "gameMailStateFailed": [],
+    "gameMailStateGone": [],
+    "gameMailStateNew": [],
+    "gameMailStateOk": [],
+    "gameMailStatePaused": [],
+    "gameMailStateSignIn": [],
+    "gameMailSteam": [],
+    "gameMailSteamRefused": ["status"],
+    "gameMailStop": [],
+    "gameMailTalk": [],
+    "gameMailTwice": [],
+    "gameMailUnreadable": [],
+    "gameMailWeekly": [],
     "gameMemoryEmpty": [],
     "gameMemoryForgetLabel": ["question"],
     "gameMemorySuggest": [],
@@ -425053,6 +428711,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNotKept": [],
     "gameNotSure": [],
     "gameNoteBack": [],
+    "gameNoteBuild": [],
     "gameNoteConsole": [],
     "gameNoteExperimental": ["place"],
     "gameNoteFix": [],
@@ -425070,6 +428729,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNoteNoEditor": [],
     "gameNoteNoTarget": ["place"],
     "gameNoteNothing": [],
+    "gameNoteOpen": [],
+    "gameNoteOpenAt": ["place"],
     "gameNoteStopped": [],
     "gameNoteTask": ["note"],
     "gameNoteUsed": [],
@@ -425525,6 +429186,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsForgeSignInUseResult": [],
     "integrationsForgeSignedIn": ["name"],
     "integrationsGameBlender": [],
+    "integrationsGameBugSplat": [],
+    "integrationsGameCrashlytics": [],
     "integrationsGameElevenLabs": [],
     "integrationsGameGodot": [],
     "integrationsGameUnity": [],
@@ -429633,6 +433296,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceWordsStopCommand": [],
     "settingsPlaceWordsTheme": [],
     "settingsPlaceWordsUpdateChannel": [],
+    "settingsPlayerPlacesLead": [],
+    "settingsPlayerPlacesOther": [],
+    "settingsPlayerPlacesTitle": [],
     "settingsPluginsAdd": [],
     "settingsPluginsAddButton": [],
     "settingsPluginsAddField": [],
@@ -435450,6 +439116,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     strictObject({ ok: literal(false), refused: abilityRefusalSchema })
   ]);
   const deviceMakeSchema = _enum(["link", "command", "user-command"]);
+  const FIX_PLAYER_NOTE_OP = "fix-player-note";
   const SETTING_PRESS_ACTIONS = [
     "device-ability",
     "device-scheduler",
@@ -435631,6 +439298,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secrets-decision",
     "secrets-keep",
     "turn-on-event-screen",
+    // Starts the work on one of a game's player notes (`arg` = the game's folder id and the note's, joined by a colon).
+    FIX_PLAYER_NOTE_OP,
     "secrets-bring",
     CHANGE_SETTING_OP,
     "answer-run-card",

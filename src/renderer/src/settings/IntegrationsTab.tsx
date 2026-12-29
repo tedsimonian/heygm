@@ -3,7 +3,14 @@ import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
 import type { ForgeSignInView, ForgesView } from "@shared/forges";
-import { GAME_TOOLS, isArtConnection, isArtTool } from "@shared/gameTools";
+import { PLAYER_PLACE_NAMES } from "@shared/game/playerPlaces";
+import {
+  GAME_TOOLS,
+  type GameTool,
+  isArtConnection,
+  isArtTool,
+  PLAYER_TOOLS,
+} from "@shared/gameTools";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -1059,7 +1066,47 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
       entry.kind !== "github" &&
       entry.kind !== "discord",
   );
+  /** A game tool's chip: it connects at once, or opens its form filled in. */
+  const toolChip = (tool: GameTool) => (
+    <button
+      key={tool.id}
+      type="button"
+      className="fm-connect-chip"
+      data-integration-game-tool={tool.id}
+      aria-label={m.integrationsMcpAdd({ name: tool.name })}
+      onClick={(event) => {
+        gameChip.current = event.currentTarget;
+        // Another account, or another project, asks for its own name first.
+        const again = view.integrations.some((row) => row.name === tool.name);
+        openMcpForm({
+          server: { name: again ? "" : tool.name, runs: tool.runs },
+          go: tool.setup === "connect" && !again,
+          tool,
+        });
+      }}
+    >
+      <ChipLead name={tool.name} plus={plusIcon} />
+      <span>{tool.name}</span>
+    </button>
+  );
   const discordAddable = part === "links" && view.addable.some((entry) => entry.kind === "discord");
+  const googleOffered = connectionKinds.some(({ kind }) => kind === "google");
+  /** Where players talk: the same openers as the connections' own chips. */
+  const playerChips = [
+    { id: "discord", name: DISCORD_NAME, open: openDiscordSetup, offered: discordAddable },
+    {
+      id: "slack",
+      name: SLACK_NAME,
+      open: () => openSlackSetup({}),
+      offered: !isView(thisMac) || thisMac.mcpOwnApps === true,
+    },
+    {
+      id: "gmail",
+      name: PLAYER_PLACE_NAMES.gmail,
+      open: () => beginSignIn("google", googleAdd()),
+      offered: googleOffered,
+    },
+  ].filter(({ offered }) => offered);
   const mcpAddable = view.addable.some((entry) => entry.kind === "mcp");
   const xOffered = !isView(thisMac) || thisMac.xIntegration === true;
   const connectionsFootOpen =
@@ -1327,28 +1374,35 @@ export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
                       tool.keyVariable !== undefined ||
                       !isView(thisMac) ||
                       thisMac.mcpWebKeys === true),
-                ).map((tool) => (
+                ).map(toolChip)}
+              </div>
+            )}
+            {mcpAddable && part === "links" && (
+              <div className="fm-connect-chips" data-connect-chips="player-places">
+                <span className="fm-connect-chips-name">{m.settingsPlayerPlacesTitle()}</span>
+                {playerChips.map(({ id, name, open }) => (
                   <button
-                    key={tool.id}
+                    key={id}
                     type="button"
                     className="fm-connect-chip"
-                    data-integration-game-tool={tool.id}
-                    aria-label={m.integrationsMcpAdd({ name: tool.name })}
-                    onClick={(event) => {
-                      gameChip.current = event.currentTarget;
-                      // Another account, or another project, asks for its own name first.
-                      const again = view.integrations.some((row) => row.name === tool.name);
-                      openMcpForm({
-                        server: { name: again ? "" : tool.name, runs: tool.runs },
-                        go: tool.setup === "connect" && !again,
-                        tool,
-                      });
-                    }}
+                    data-player-place={id}
+                    onClick={open}
                   >
-                    <ChipLead name={tool.name} plus={plusIcon} />
-                    <span>{tool.name}</span>
+                    <ChipLead name={name} plus={plusIcon} />
+                    <span>{name}</span>
                   </button>
                 ))}
+                {PLAYER_TOOLS.map(toolChip)}
+                <button
+                  type="button"
+                  className="fm-connect-chip"
+                  data-player-place="other"
+                  onClick={() => openMcpForm(null)}
+                >
+                  {plusIcon}
+                  <span>{m.settingsPlayerPlacesOther()}</span>
+                </button>
+                <p className="fm-connect-chips-lead">{m.settingsPlayerPlacesLead()}</p>
               </div>
             )}
             {adding && slackSetup && (

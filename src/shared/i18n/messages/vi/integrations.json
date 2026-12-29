@@ -120,6 +120,8 @@
   "integrationsForgeSignInUseResult": "Một token chỉ được giữ trong bộ nhớ của HeyGM",
   "integrationsForgeSignedIn": "Đã đăng nhập vào {name}.",
   "integrationsGameBlender": "Cần Blender 5.1 trở lên có tiện ích MCP của Blender Lab, và chương trình uv. Hãy thay <mcp folder> bằng thư mục mcp trong bản sao máy chủ của bạn. Nó có thể chạy mã trong Blender, nên hãy làm việc trên bản sao của tệp.",
+  "integrationsGameBugSplat": "Đăng nhập tài khoản BugSplat trong trình duyệt. GM chỉ đọc các lỗi sập ở đó.",
+  "integrationsGameCrashlytics": "Cần Node.js 22 trở lên và một game đã gửi lỗi sập đến Firebase. Hãy đăng nhập một lần trước: chạy “npx firebase-tools login” trong cửa sổ dòng lệnh.",
   "integrationsGameElevenLabs": "Cần chương trình uv. Âm thanh tạo ra được lưu trên màn hình nền, trừ khi tác vụ chỉ định thư mục khác.",
   "integrationsGameGodot": "Cần Godot 4.7 trở lên, chương trình uv và tiện ích Godot AI 4.6.4 đã bật trong dự án của bạn. Hãy mở dự án rồi kết nối.",
   "integrationsGameUnity": "Cần Unity 6 trở lên, Unity CLI và gói Pipeline trong dự án của bạn. Hãy thay <project folder> bằng thư mục dự án của bạn.",

@@ -489,9 +489,9 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       if (!spec) return { text: `Discord has no action ${action}.`, refused: "invalid" };
       return spec.run(context(bot), input as never);
     },
-    look: async (id, event, cursor, filter) => {
+    look: async (id, event, cursor, filter, tell) => {
       await loaded;
-      return looks(id, context(byId(id)), event, cursor, filter);
+      return looks(id, context(byId(id)), event, cursor, filter, tell);
     },
     replaceToken: async (id, token) => {
       await loaded;

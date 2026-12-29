@@ -120,6 +120,8 @@
   "integrationsForgeSignInUseResult": "Um token guardado só na memória do HeyGM",
   "integrationsForgeSignedIn": "Login feito no {name}.",
   "integrationsGameBlender": "Precisa do Blender 5.1 ou mais novo com o complemento MCP do Blender Lab, e do programa uv. Coloque a pasta mcp da sua cópia do servidor no lugar de <mcp folder>. Ele pode executar código no Blender, então trabalhe em uma cópia do seu arquivo.",
+  "integrationsGameBugSplat": "Entre no navegador com sua conta BugSplat. O GM só lê os travamentos lá.",
+  "integrationsGameCrashlytics": "Precisa do Node.js 22 ou mais novo e de um jogo que já envie seus travamentos ao Firebase. Entre uma vez antes: rode “npx firebase-tools login” em um terminal.",
   "integrationsGameElevenLabs": "Precisa do programa uv. Os sons criados são salvos na sua área de trabalho, a menos que uma tarefa indique outra pasta.",
   "integrationsGameGodot": "Precisa do Godot 4.7 ou mais novo, do programa uv e do complemento Godot AI 4.6.4 ativado no seu projeto. Abra seu projeto e depois conecte.",
   "integrationsGameUnity": "Precisa do Unity 6 ou mais novo, da Unity CLI e do pacote Pipeline no seu projeto. Coloque a pasta do seu projeto no lugar de <project folder>.",

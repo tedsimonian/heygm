@@ -120,6 +120,8 @@
   "integrationsForgeSignInUseResult": "Token uložený jen v paměti aplikace HeyGM",
   "integrationsForgeSignedIn": "Přihlášeno ke službě {name}.",
   "integrationsGameBlender": "Vyžaduje Blender 5.1 nebo novější s doplňkem MCP od Blender Lab a program uv. Místo <mcp folder> zadejte složku mcp ze své kopie jeho serveru. Může v Blenderu spouštět kód, proto pracujte s kopií souboru.",
+  "integrationsGameBugSplat": "Přihlas se v prohlížeči svým účtem BugSplat. GM tam tvoje pády jen čte.",
+  "integrationsGameCrashlytics": "Potřebuje Node.js 22 nebo novější a hru, která už své pády posílá do Firebase. Nejdřív se jednou přihlas: v terminálu spusť „npx firebase-tools login“.",
   "integrationsGameElevenLabs": "Vyžaduje program uv. Vytvořené zvuky se ukládají na plochu, pokud úkol neurčí jinou složku.",
   "integrationsGameGodot": "Vyžaduje Godot 4.7 nebo novější, program uv a doplněk Godot AI 4.6.4 zapnutý ve vašem projektu. Otevřete projekt a pak se připojte.",
   "integrationsGameUnity": "Vyžaduje Unity 6 nebo novější, Unity CLI a jeho balíček Pipeline ve vašem projektu. Místo <project folder> zadejte složku svého projektu.",

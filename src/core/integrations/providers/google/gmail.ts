@@ -3,9 +3,12 @@ import { z } from "zod";
 import type {
   IntegrationActionSpec,
   IntegrationAnswer,
+  IntegrationConfirmed,
   IntegrationEventItem,
   IntegrationEventSpec,
   IntegrationLook,
+  IntegrationTell,
+  ToldMessage,
 } from "../../binding";
 import { recipientsScope } from "../../scopes";
 import type { GoogleTool } from "./mcp";
@@ -639,4 +642,51 @@ export async function lookForMail(
     // More pages than one look reads: the oldest of the window were not read.
     ...(page !== undefined ? { resynced: true } : {}),
   };
+}
+
+/** A look's place at a moment, for one that goes back rather than starting from now. */
+export const mailSince = (account: string, ms: number): string =>
+  JSON.stringify({ account, since: Math.floor(ms / 1000) } satisfies MailCursor);
+
+/** How many conversations one look reads the words of; the next look reads on. */
+const TOLD_A_LOOK = 60;
+
+/**
+ * The words of the conversations a look found (`IntegrationTell`), each read
+ * as `read_message` reads it. Google may ask the person before the first one:
+ * the look stops there with Google's question, keeping what it read.
+ */
+export async function tellMail(
+  found: IntegrationLook,
+  tell: IntegrationTell,
+  read: (thread: string, confirmed?: IntegrationConfirmed) => Promise<IntegrationAnswer>,
+): Promise<IntegrationLook> {
+  const told: ToldMessage[] = [];
+  const looked = { ...found, items: [], told };
+  let { confirmed } = tell;
+  for (const { id, summary } of found.items) {
+    if (tell.passed?.has(id)) continue;
+    const thread = summary.slice(gmailNewMail("").length);
+    const answer = await read(thread, confirmed);
+    confirmed = undefined;
+    if (answer.confirm) return { ...looked, confirm: answer.confirm };
+    // One mail Gmail holds back costs only itself.
+    if (answer.refused) continue;
+    const mail = JSON.parse(answer.text) as {
+      from?: string;
+      subject?: string;
+      date?: string;
+      text?: string;
+    };
+    const at = Date.parse(mail.date ?? "");
+    told.push({
+      id,
+      words: [mail.subject, mail.text].filter(Boolean).join("\n"),
+      ...(mail.from ? { who: mail.from } : {}),
+      ...(Number.isNaN(at) ? {} : { at }),
+      link: `https://mail.google.com/mail/u/0/#all/${thread}`,
+    });
+    if (told.length === TOLD_A_LOOK) return { ...looked, more: true };
+  }
+  return looked;
 }

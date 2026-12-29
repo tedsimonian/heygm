@@ -3234,6 +3234,94 @@ gameLookFailed
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
+gameMailAboutBugSplat		
+gameMailAboutCrashlytics		
+gameMailAboutDiscord		
+gameMailAboutGmail		
+gameMailAboutSentry		
+gameMailAboutSlack		
+gameMailAboutSteam		
+gameMailAboutTool		
+gameMailAccount		
+gameMailAdd		
+gameMailAddFor	place	
+gameMailAsks		
+gameMailCancel		
+gameMailCardCalm		
+gameMailCardCame	fresh,messages,more	
+gameMailCardLater		
+gameMailCardMeta		
+gameMailCardSignIn	place	
+gameMailCardStart	note	
+gameMailCardTitle		
+gameMailCardTop		
+gameMailCardWhere		
+gameMailChange		
+gameMailConnect		
+gameMailConnectFor	place	
+gameMailCost		
+gameMailCounts		
+gameMailCrashes		
+gameMailDaily		
+gameMailEmpty		
+gameMailFieldDatabase		
+gameMailFieldDiscord		
+gameMailFieldFirebase		
+gameMailFieldGmail		
+gameMailFieldInput		
+gameMailFieldOrganization		
+gameMailFieldProject		
+gameMailFieldRead		
+gameMailFieldSlack		
+gameMailFieldSteam		
+gameMailGathered	when	
+gameMailGathering		
+gameMailHour		
+gameMailKindBug		
+gameMailKindCrash		
+gameMailKindPraise		
+gameMailKindQuestion		
+gameMailKindWish		
+gameMailNewText		
+gameMailNewTitle		
+gameMailNext	when	
+gameMailNoModel		
+gameMailNotYet		
+gameMailNow		
+gameMailOff		
+gameMailOften		
+gameMailOpenSettings		
+gameMailOpenSettingsFor	place	
+gameMailOptional		
+gameMailPickRead		
+gameMailPlaceGone	place	
+gameMailPlaceOff		
+gameMailPlaceWrong	place	
+gameMailPlaces		
+gameMailPlayers	count	count
+gameMailProblem	problem	
+gameMailPromise		
+gameMailRemove		
+gameMailRemoveFor	place	
+gameMailRule	game	
+gameMailSave		
+gameMailSetUp		
+gameMailSheetTitle		
+gameMailSortFailed		
+gameMailStateAsks		
+gameMailStateFailed		
+gameMailStateGone		
+gameMailStateNew		
+gameMailStateOk		
+gameMailStatePaused		
+gameMailStateSignIn		
+gameMailSteam		
+gameMailSteamRefused	status	
+gameMailStop		
+gameMailTalk		
+gameMailTwice		
+gameMailUnreadable		
+gameMailWeekly		
 gameMemoryEmpty		
 gameMemoryForgetLabel	question	
 gameMemorySuggest		
@@ -3257,6 +3345,7 @@ gameNotFunNothing
 gameNotKept		
 gameNotSure		
 gameNoteBack		
+gameNoteBuild		
 gameNoteConsole		
 gameNoteExperimental	place	
 gameNoteFix		
@@ -3274,6 +3363,8 @@ gameNoteLook
 gameNoteNoEditor		
 gameNoteNoTarget	place	
 gameNoteNothing		
+gameNoteOpen		
+gameNoteOpenAt	place	
 gameNoteStopped		
 gameNoteTask	note	
 gameNoteUsed		
@@ -3729,6 +3820,8 @@ integrationsForgeSignInUseReason	name
 integrationsForgeSignInUseResult		
 integrationsForgeSignedIn	name	
 integrationsGameBlender		
+integrationsGameBugSplat		
+integrationsGameCrashlytics		
 integrationsGameElevenLabs		
 integrationsGameGodot		
 integrationsGameUnity		
@@ -9069,6 +9162,9 @@ settingsPlaceWordsStartAtLogin
 settingsPlaceWordsStopCommand		
 settingsPlaceWordsTheme		
 settingsPlaceWordsUpdateChannel		
+settingsPlayerPlacesLead		
+settingsPlayerPlacesOther		
+settingsPlayerPlacesTitle		
 settingsPluginsAdd		
 settingsPluginsAddButton		
 settingsPluginsAddField		

@@ -215,6 +215,36 @@ export type IntegrationLook = {
   resynced?: boolean;
   /** What the host said of its limits beside a watch's answer (`HostReading`). */
   reading?: HostReading;
+  /** Only on a look asked for the words (`IntegrationTell`): each message, whole, oldest first. */
+  told?: ToldMessage[];
+  /** What the place calls where it looked, such as `#bugs`, on a look asked for the words. */
+  where?: string;
+  /** More was found than one look tells: the next look from the same place, with these passed, tells on. */
+  more?: true;
+  /** The place's own question before it lets the words be read; nothing after `told` was. */
+  confirm?: IntegrationConfirm;
+};
+
+/** One message with its words, for a reader that is no agent (`IntegrationsService.gather`). */
+export type ToldMessage = {
+  id: string;
+  words: string;
+  /** The place's own id of who wrote it. */
+  who?: string;
+  /** When it was written, in milliseconds. */
+  at?: number;
+  link?: string;
+};
+
+/**
+ * A look that also answers the messages' words (docs/game-path.md, "Player
+ * messages"): with no cursor it goes back to `since`, and it leaves out what
+ * was told before (`passed`), where reading one costs a question.
+ */
+export type IntegrationTell = {
+  since: number;
+  passed?: ReadonlySet<string>;
+  confirmed?: IntegrationConfirmed;
 };
 
 /** One connection of a kind that exists now: a sign-in there, or a server it runs. */
@@ -615,6 +645,8 @@ export type IntegrationBinding = {
     event: string,
     cursor: string | null,
     filter?: Record<string, string>,
+    /** Answer the words too, as `told`; a kind that cannot leaves it out. */
+    tell?: IntegrationTell,
   ) => Promise<IntegrationLook>;
   /** Stop whatever the binding started (an MCP server's program) as the app quits. */
   close?: () => Promise<void>;

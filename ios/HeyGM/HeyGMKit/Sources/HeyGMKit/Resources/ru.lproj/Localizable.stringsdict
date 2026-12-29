@@ -2243,6 +2243,26 @@
       <string>Добавлено %1$ld пути к файлам в виде текста</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld игрок</string>
+      <key>few</key>
+      <string>%1$ld игрока</string>
+      <key>many</key>
+      <string>%1$ld игроков</string>
+      <key>other</key>
+      <string>%1$ld игрока</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

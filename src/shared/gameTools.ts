@@ -152,6 +152,43 @@ export const GAME_TOOLS: readonly GameTool[] = [
   },
 ];
 
+/**
+ * The crash tools a game's player messages can be gathered from
+ * (docs/integrations.md, "Player messages and crash reports"), each an MCP
+ * server like the game tools above. HeyGM only reads there, so every action
+ * that writes starts switched off.
+ */
+// i18n-exempt: product names, what they run and their tools' own names
+export const PLAYER_TOOLS: readonly GameTool[] = [
+  {
+    id: "sentry",
+    name: "Sentry",
+    runs: "https://mcp.sentry.dev/mcp",
+    setup: "connect",
+    hosts: ["mcp.sentry.dev"],
+    startsOff: ["create_*", "update_*", "add_*", "delete_*"],
+  },
+  {
+    id: "bugsplat",
+    name: "BugSplat",
+    runs: "https://api.bugsplat.com/mcp",
+    setup: "connect",
+    hint: () => m.integrationsGameBugSplat(),
+    hosts: ["api.bugsplat.com"],
+    packages: ["bugsplat-mcp"],
+    startsOff: ["create-*", "add-*", "remove-*", "set-*", "post-*", "reprocess-*"],
+  },
+  {
+    id: "crashlytics",
+    name: "Firebase Crashlytics",
+    runs: "npx -y firebase-tools@16.0.1 mcp --only crashlytics",
+    setup: "form",
+    hint: () => m.integrationsGameCrashlytics(),
+    packages: ["firebase-tools"],
+    startsOff: ["crashlytics_create_*", "crashlytics_update_*", "crashlytics_delete_*"],
+  },
+];
+
 /** The game tool a server is, by the address it reaches or a package its program line names. */
 export function gameToolOf(server: McpServerFacts | undefined): GameTool | undefined {
   if (!server) return undefined;
@@ -159,7 +196,7 @@ export function gameToolOf(server: McpServerFacts | undefined): GameTool | undef
   // A program may only pass requests on to the address its line names.
   const hosts = new Set(words.flatMap((word) => hostOf(word) ?? []));
   const packages = new Set("url" in server ? [] : words.map(packageOf));
-  return GAME_TOOLS.find(
+  return [...GAME_TOOLS, ...PLAYER_TOOLS].find(
     (tool) =>
       tool.hosts?.some((host) => hosts.has(host)) ||
       tool.packages?.some((name) => packages.has(name)),

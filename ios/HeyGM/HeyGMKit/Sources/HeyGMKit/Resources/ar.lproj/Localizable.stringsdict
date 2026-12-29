@@ -2691,6 +2691,30 @@
       <string>أُضيف %1$ld مسار ملف كنص</string>
     </dict>
   </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا لاعبين</string>
+      <key>one</key>
+      <string>لاعب واحد</string>
+      <key>two</key>
+      <string>لاعبان</string>
+      <key>few</key>
+      <string>%1$ld لاعبين</string>
+      <key>many</key>
+      <string>%1$ld لاعبًا</string>
+      <key>other</key>
+      <string>%1$ld لاعب</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -1122,7 +1122,7 @@ export function mcpIntegration(
         : toolAnswer(result, tool.tool);
     },
 
-    look: async (id, event, cursor, filter): Promise<IntegrationLook> => {
+    look: async (id, event, cursor, filter, tell): Promise<IntegrationLook> => {
       const server = serverOf(id);
       if (event === ANSWER_CHANGED)
         return lookAtAction(
@@ -1131,7 +1131,7 @@ export function mcpIntegration(
           cursor,
           filter,
         );
-      const told = serviceLook(server, id, event, cursor, filter);
+      const told = serviceLook(server, id, event, cursor, filter, tell);
       if (told) return told;
       if (event !== MCP_RESOURCE_EVENT || !server.subscribe || server.resources.length === 0)
         throw new McpConnectError(`${server.name} tells of nothing called ${event}.`);
