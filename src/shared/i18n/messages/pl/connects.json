@@ -1,0 +1,24 @@
+{
+  "connectsAlone": "{name} nie łączy się jeszcze z niczym.",
+  "connectsFewer": "Pokaż mniej",
+  "connectsFine": "Niczego nie brakuje.",
+  "connectsHint": "Kliknij coś, aby zobaczyć, na co wpływa.",
+  "connectsLook": {
+    "plural": "count",
+    "one": "{count} rzecz do sprawdzenia",
+    "few": "{count} rzeczy do sprawdzenia",
+    "many": "{count} rzeczy do sprawdzenia",
+    "other": "{count} rzeczy do sprawdzenia"
+  },
+  "connectsMore": "Jeszcze {count}",
+  "connectsOpen": "Otwórz: {name}",
+  "connectsTitle": "Jak to się łączy",
+  "connectsTouches": {
+    "plural": "count",
+    "one": "Zmiana {name} wpływa na {count} inną rzecz.",
+    "few": "Zmiana {name} wpływa na {count} inne rzeczy.",
+    "many": "Zmiana {name} wpływa na {count} innych rzeczy.",
+    "other": "Zmiana {name} wpływa na {count} innej rzeczy."
+  },
+  "connectsUnreached": "Nic nie prowadzi do: {name}."
+}

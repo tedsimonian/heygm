@@ -70768,6 +70768,555 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Only words can go until HeyGM is updated. Remove the pictures and files to send this.`;
   }
+  function connectsAlone(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} غير مرتبط بأي شيء بعد.`;
+      case "cs":
+        return `${name} zatím s ničím nesouvisí.`;
+      case "de":
+        return `${name} ist noch mit nichts verbunden.`;
+      case "es":
+        return `${name} aún no está conectado con nada.`;
+      case "fr":
+        return `${name} n’est encore relié à rien.`;
+      case "ja":
+        return `${name} はまだ何ともつながっていません。`;
+      case "ko":
+        return `${name}은(는) 아직 아무것과도 연결되지 않았어요.`;
+      case "pl":
+        return `${name} nie łączy się jeszcze z niczym.`;
+      case "pt-BR":
+        return `${name} ainda não está conectado a nada.`;
+      case "ru":
+        return `${name} пока ни с чем не связано.`;
+      case "vi":
+        return `${name} chưa liên kết với thứ gì.`;
+      case "zh-Hans":
+        return `${name} 还没有和任何东西关联。`;
+      case "zh-Hant":
+        return `${name} 還沒有和任何東西關聯。`;
+      case "en-XA":
+        return `[${name} îš ñöţ çöññéçţéð ţö áñýţĥîñĝ ýéţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is not connected to anything yet.‬`;
+    }
+    return `${name} is not connected to anything yet.`;
+  }
+  function connectsFewer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أقل`;
+      case "cs":
+        return `Zobrazit méně`;
+      case "de":
+        return `Weniger zeigen`;
+      case "es":
+        return `Mostrar menos`;
+      case "fr":
+        return `En montrer moins`;
+      case "ja":
+        return `少なく表示`;
+      case "ko":
+        return `적게 보기`;
+      case "pl":
+        return `Pokaż mniej`;
+      case "pt-BR":
+        return `Mostrar menos`;
+      case "ru":
+        return `Показать меньше`;
+      case "vi":
+        return `Hiện ít hơn`;
+      case "zh-Hans":
+        return `收起`;
+      case "zh-Hant":
+        return `收合`;
+      case "en-XA":
+        return `[Šĥöŵ ƒéŵéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Show fewer‬`;
+    }
+    return `Show fewer`;
+  }
+  function connectsFine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا ينقص شيء.`;
+      case "cs":
+        return `Nic nechybí.`;
+      case "de":
+        return `Nichts fehlt.`;
+      case "es":
+        return `No falta nada.`;
+      case "fr":
+        return `Il ne manque rien.`;
+      case "ja":
+        return `足りないものはありません。`;
+      case "ko":
+        return `빠진 것이 없어요.`;
+      case "pl":
+        return `Niczego nie brakuje.`;
+      case "pt-BR":
+        return `Não falta nada.`;
+      case "ru":
+        return `Всё на месте.`;
+      case "vi":
+        return `Không thiếu gì cả.`;
+      case "zh-Hans":
+        return `什么都不缺。`;
+      case "zh-Hant":
+        return `什麼都不缺。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ îš ɱîššîñĝ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing is missing.‬`;
+    }
+    return `Nothing is missing.`;
+  }
+  function connectsHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على شيء لترى ما الذي يؤثّر فيه.`;
+      case "cs":
+        return `Klikni na něco a uvidíš, čeho se to týká.`;
+      case "de":
+        return `Klick etwas an, um zu sehen, was davon abhängt.`;
+      case "es":
+        return `Pulsa una cosa para ver a qué afecta.`;
+      case "fr":
+        return `Clique sur un élément pour voir ce qu’il touche.`;
+      case "ja":
+        return `選ぶと、何に影響するかがわかります。`;
+      case "ko":
+        return `하나를 누르면 무엇에 영향을 주는지 볼 수 있어요.`;
+      case "pl":
+        return `Kliknij coś, aby zobaczyć, na co wpływa.`;
+      case "pt-BR":
+        return `Clique em um para ver o que ele afeta.`;
+      case "ru":
+        return `Нажмите на что-нибудь, чтобы увидеть, что оно затрагивает.`;
+      case "vi":
+        return `Bấm vào một thứ để xem nó ảnh hưởng đến đâu.`;
+      case "zh-Hans":
+        return `点一个，看看它会影响什么。`;
+      case "zh-Hant":
+        return `點一個，看看它會影響什麼。`;
+      case "en-XA":
+        return `[Þŕéšš öñé ţö šéé ŵĥáţ îţ ţöûçĥéš. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press one to see what it touches.‬`;
+    }
+    return `Press one to see what it touches.`;
+  }
+  function connectsLook(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا شيء يحتاج إلى نظرة`;
+          case "one":
+            return `شيء واحد يحتاج إلى نظرة`;
+          case "two":
+            return `شيئان يحتاجان إلى نظرة`;
+          case "few":
+            return `${count} أشياء تحتاج إلى نظرة`;
+          case "many":
+            return `${count} شيئًا يحتاج إلى نظرة`;
+          default:
+            return `${count} شيء يحتاج إلى نظرة`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} věc k prohlédnutí`;
+          case "few":
+            return `${count} věci k prohlédnutí`;
+          case "many":
+            return `${count} věci k prohlédnutí`;
+          default:
+            return `${count} věcí k prohlédnutí`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Sache zum Ansehen`;
+          default:
+            return `${count} Sachen zum Ansehen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} cosa que mirar`;
+          case "many":
+            return `${count} cosas que mirar`;
+          default:
+            return `${count} cosas que mirar`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} chose à regarder`;
+          case "many":
+            return `${count} choses à regarder`;
+          default:
+            return `${count} choses à regarder`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `確認したいもの ${count} 件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `살펴볼 것 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} rzecz do sprawdzenia`;
+          case "few":
+            return `${count} rzeczy do sprawdzenia`;
+          case "many":
+            return `${count} rzeczy do sprawdzenia`;
+          default:
+            return `${count} rzeczy do sprawdzenia`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} coisa para olhar`;
+          case "many":
+            return `${count} coisas para olhar`;
+          default:
+            return `${count} coisas para olhar`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} место стоит проверить`;
+          case "few":
+            return `${count} места стоит проверить`;
+          case "many":
+            return `${count} мест стоит проверить`;
+          default:
+            return `${count} места стоит проверить`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} chỗ cần xem`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `有 ${count} 处需要看看`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `有 ${count} 處需要看看`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ţĥîñĝ ţö ļööķ áţ ~~~~~~]`;
+          default:
+            return `[${count} ţĥîñĝš ţö ļööķ áţ ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ thing to look at‬`;
+          default:
+            return `${count}‮ things to look at‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} thing to look at`;
+      default:
+        return `${count} things to look at`;
+    }
+  }
+  function connectsMore(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${count} أخرى`;
+      case "cs":
+        return `Další: ${count}`;
+      case "de":
+        return `${count} weitere`;
+      case "es":
+        return `${count} más`;
+      case "fr":
+        return `${count} de plus`;
+      case "ja":
+        return `ほか ${count} 件`;
+      case "ko":
+        return `${count}개 더`;
+      case "pl":
+        return `Jeszcze ${count}`;
+      case "pt-BR":
+        return `Mais ${count}`;
+      case "ru":
+        return `Ещё ${count}`;
+      case "vi":
+        return `Thêm ${count}`;
+      case "zh-Hans":
+        return `还有 ${count} 个`;
+      case "zh-Hant":
+        return `還有 ${count} 個`;
+      case "en-XA":
+        return `[${count} ɱöŕé ~~]`;
+      case "ar-XB":
+        return `${count}‮ more‬`;
+    }
+    return `${count} more`;
+  }
+  function connectsOpen(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح ${name}`;
+      case "cs":
+        return `Otevřít ${name}`;
+      case "de":
+        return `${name} öffnen`;
+      case "es":
+        return `Abrir ${name}`;
+      case "fr":
+        return `Ouvrir ${name}`;
+      case "ja":
+        return `${name} を開く`;
+      case "ko":
+        return `${name} 열기`;
+      case "pl":
+        return `Otwórz: ${name}`;
+      case "pt-BR":
+        return `Abrir ${name}`;
+      case "ru":
+        return `Открыть: ${name}`;
+      case "vi":
+        return `Mở ${name}`;
+      case "zh-Hans":
+        return `打开 ${name}`;
+      case "zh-Hant":
+        return `開啟 ${name}`;
+      case "en-XA":
+        return `[Öþéñ ${name} ~~]`;
+      case "ar-XB":
+        return `‮Open ‬${name}`;
+    }
+    return `Open ${name}`;
+  }
+  function connectsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف تترابط الأشياء`;
+      case "cs":
+        return `Jak to souvisí`;
+      case "de":
+        return `Wie alles zusammenhängt`;
+      case "es":
+        return `Cómo se conecta`;
+      case "fr":
+        return `Comment tout se relie`;
+      case "ja":
+        return `つながり`;
+      case "ko":
+        return `연결 관계`;
+      case "pl":
+        return `Jak to się łączy`;
+      case "pt-BR":
+        return `Como tudo se conecta`;
+      case "ru":
+        return `Как всё связано`;
+      case "vi":
+        return `Mọi thứ liên kết ra sao`;
+      case "zh-Hans":
+        return `关联图`;
+      case "zh-Hant":
+        return `關聯圖`;
+      case "en-XA":
+        return `[Ĥöŵ îţ çöññéçţš ~~~~~]`;
+      case "ar-XB":
+        return `‮How it connects‬`;
+    }
+    return `How it connects`;
+  }
+  function connectsTouches(input2) {
+    const count = formatNumber(input2.count);
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `تغيير ${name} لا يمسّ شيئًا آخر.`;
+          case "one":
+            return `تغيير ${name} يمسّ شيئًا آخر واحدًا.`;
+          case "two":
+            return `تغيير ${name} يمسّ شيئين آخرين.`;
+          case "few":
+            return `تغيير ${name} يمسّ ${count} أشياء أخرى.`;
+          case "many":
+            return `تغيير ${name} يمسّ ${count} شيئًا آخر.`;
+          default:
+            return `تغيير ${name} يمسّ ${count} شيء آخر.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Změna ${name} se dotkne ${count} další věci.`;
+          case "few":
+            return `Změna ${name} se dotkne ${count} dalších věcí.`;
+          case "many":
+            return `Změna ${name} se dotkne ${count} další věci.`;
+          default:
+            return `Změna ${name} se dotkne ${count} dalších věcí.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Änderst du ${name}, betrifft das ${count} andere Sache.`;
+          default:
+            return `Änderst du ${name}, betrifft das ${count} andere Sachen.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Si cambias ${name}, afecta a ${count} cosa más.`;
+          case "many":
+            return `Si cambias ${name}, afecta a ${count} cosas más.`;
+          default:
+            return `Si cambias ${name}, afecta a ${count} cosas más.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Changer ${name} touche ${count} autre chose.`;
+          case "many":
+            return `Changer ${name} touche ${count} autres choses.`;
+          default:
+            return `Changer ${name} touche ${count} autres choses.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${name} を変えると、ほかの ${count} 件に影響します。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${name}을(를) 바꾸면 다른 ${count}개에 영향을 줘요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Zmiana ${name} wpływa na ${count} inną rzecz.`;
+          case "few":
+            return `Zmiana ${name} wpływa na ${count} inne rzeczy.`;
+          case "many":
+            return `Zmiana ${name} wpływa na ${count} innych rzeczy.`;
+          default:
+            return `Zmiana ${name} wpływa na ${count} innej rzeczy.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Mudar ${name} afeta ${count} outra coisa.`;
+          case "many":
+            return `Mudar ${name} afeta ${count} outras coisas.`;
+          default:
+            return `Mudar ${name} afeta ${count} outras coisas.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Изменение ${name} затронет ещё ${count} вещь.`;
+          case "few":
+            return `Изменение ${name} затронет ещё ${count} вещи.`;
+          case "many":
+            return `Изменение ${name} затронет ещё ${count} вещей.`;
+          default:
+            return `Изменение ${name} затронет ещё ${count} вещи.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Thay đổi ${name} sẽ ảnh hưởng đến ${count} thứ khác.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `改动 ${name} 会影响另外 ${count} 个。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `改動 ${name} 會影響另外 ${count} 個。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Çĥáñĝé ${name}, áñð îţ ţöûçĥéš ${count} öţĥéŕ ţĥîñĝ. ~~~~~~~~~~~~~]`;
+          default:
+            return `[Çĥáñĝé ${name}, áñð îţ ţöûçĥéš ${count} öţĥéŕ ţĥîñĝš. ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Change ‬${name}‮, and it touches ‬${count}‮ other thing.‬`;
+          default:
+            return `‮Change ‬${name}‮, and it touches ‬${count}‮ other things.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Change ${name}, and it touches ${count} other thing.`;
+      default:
+        return `Change ${name}, and it touches ${count} other things.`;
+    }
+  }
+  function connectsUnreached(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء يقود إلى ${name}.`;
+      case "cs":
+        return `K tomuto nic nevede: ${name}.`;
+      case "de":
+        return `Nichts führt zu ${name}.`;
+      case "es":
+        return `Nada lleva a ${name}.`;
+      case "fr":
+        return `Rien ne mène à ${name}.`;
+      case "ja":
+        return `${name} につながるものがありません。`;
+      case "ko":
+        return `${name}(으)로 이어지는 것이 없어요.`;
+      case "pl":
+        return `Nic nie prowadzi do: ${name}.`;
+      case "pt-BR":
+        return `Nada leva a ${name}.`;
+      case "ru":
+        return `К этому ничего не ведёт: ${name}.`;
+      case "vi":
+        return `Không có gì dẫn đến ${name}.`;
+      case "zh-Hans":
+        return `没有任何东西通向 ${name}。`;
+      case "zh-Hant":
+        return `沒有任何東西通往 ${name}。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ļéáðš ţö ${name}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing leads to ‬${name}‮.‬`;
+    }
+    return `Nothing leads to ${name}.`;
+  }
   function correctionEndedNoProject() {
     switch (currentLanguage()) {
       case "ar":
@@ -412306,6 +412855,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerTooLargeForHome,
     composerTooLongShorten,
     composerWordsOnly,
+    connectsAlone,
+    connectsFewer,
+    connectsFine,
+    connectsHint,
+    connectsLook,
+    connectsMore,
+    connectsOpen,
+    connectsTitle,
+    connectsTouches,
+    connectsUnreached,
     correctionEndedNoProject,
     correctionEndedNotNeeded,
     correctionEndedNotSaved,
@@ -422911,6 +423470,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerTooLargeForHome": [],
     "composerTooLongShorten": [],
     "composerWordsOnly": [],
+    "connectsAlone": ["name"],
+    "connectsFewer": [],
+    "connectsFine": [],
+    "connectsHint": [],
+    "connectsLook": ["count"],
+    "connectsMore": ["count"],
+    "connectsOpen": ["name"],
+    "connectsTitle": [],
+    "connectsTouches": ["count", "name"],
+    "connectsUnreached": ["name"],
     "correctionEndedNoProject": [],
     "correctionEndedNotNeeded": [],
     "correctionEndedNotSaved": [],
@@ -448173,6 +448742,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const fields = array(fieldSchema).min(1).max(40);
   const children = array(id$2).min(1).max(60);
   const about = (text) => ({ description: text });
+  const unreached = words$3.optional();
   ({
     Column: strictObject({ children }).meta(about("Its children, one under another.")),
     Row: strictObject({ children }).meta(about("Its children, side by side; they wrap.")),
@@ -448213,10 +448783,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       name: key,
       fields,
       picture: key.optional(),
-      group: key.optional()
+      group: key.optional(),
+      unreached
     }).meta(
       about(
-        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity."
+        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity. unreached is what a player notices when nothing leads to a record, see step 4."
       )
     ),
     Record: strictObject({ value: bound, fields }).meta(
@@ -448224,7 +448795,11 @@ ${FRAME_KEYBOARD_SCRIPT}
         "The fields of one thing that is in no list of its kind: the player, the rules of a game."
       )
     ),
-    Table: strictObject({ items: bound, name: key, fields }).meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
+    Table: strictObject({ items: bound, name: key, fields, unreached }).meta(
+      about(
+        "Many of one kind as a sheet, to compare and edit numbers side by side. unreached as in Collection."
+      )
+    ),
     SkillTree: strictObject({
       nodes: bound,
       name: key,

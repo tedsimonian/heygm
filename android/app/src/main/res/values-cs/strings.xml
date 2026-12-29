@@ -2243,6 +2243,26 @@
     <string name="composerTooLargeForHome">Tato zpráva je příliš dlouhá na to, aby šla na druhý počítač odeslat najednou. Přiložte méně obrázků nebo kratší soubory, nebo tam aplikaci HeyGM aktualizujte.</string>
     <string name="composerTooLongShorten">Příliš dlouhé na odeslání. Nejdřív text zkraťte.</string>
     <string name="composerWordsOnly">Dokud se aplikace HeyGM neaktualizuje, lze posílat jen text. Pro odeslání odeberte obrázky a soubory.</string>
+    <string name="connectsAlone">%1$s zatím s ničím nesouvisí.</string>
+    <string name="connectsFewer">Zobrazit méně</string>
+    <string name="connectsFine">Nic nechybí.</string>
+    <string name="connectsHint">Klikni na něco a uvidíš, čeho se to týká.</string>
+    <plurals name="connectsLook">
+        <item quantity="one">%1$s věc k prohlédnutí</item>
+        <item quantity="few">%1$s věci k prohlédnutí</item>
+        <item quantity="many">%1$s věci k prohlédnutí</item>
+        <item quantity="other">%1$s věcí k prohlédnutí</item>
+    </plurals>
+    <string name="connectsMore">Další: %1$s</string>
+    <string name="connectsOpen">Otevřít %1$s</string>
+    <string name="connectsTitle">Jak to souvisí</string>
+    <plurals name="connectsTouches">
+        <item quantity="one">Změna %2$s se dotkne %1$s další věci.</item>
+        <item quantity="few">Změna %2$s se dotkne %1$s dalších věcí.</item>
+        <item quantity="many">Změna %2$s se dotkne %1$s další věci.</item>
+        <item quantity="other">Změna %2$s se dotkne %1$s dalších věcí.</item>
+    </plurals>
+    <string name="connectsUnreached">K tomuto nic nevede: %1$s.</string>
     <string name="correctionEndedNoProject">Uvedený projekt už není k dispozici.</string>
     <string name="correctionEndedNotNeeded">Tato oprava nevyžaduje žádný nový trvalý pokyn.</string>
     <string name="correctionEndedNotSaved">Vybraný pokyn se nepodařilo uložit.</string>

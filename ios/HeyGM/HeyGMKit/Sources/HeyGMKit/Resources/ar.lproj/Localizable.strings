@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "هذه الرسالة أطول من أن تُرسل إلى الحاسوب الآخر دفعة واحدة. أرسل معها صورًا أقل أو ملفات أقصر، أو حدّث HeyGM هناك.";
 "composerTooLongShorten" = "النص أطول من أن يُرسل. اختصره أولًا.";
 "composerWordsOnly" = "يمكن إرسال الكلمات فقط حتى يتم تحديث HeyGM. أزل الصور والملفات لإرسال هذه الرسالة.";
+"connectsAlone" = "%1$@ غير مرتبط بأي شيء بعد.";
+"connectsFewer" = "عرض أقل";
+"connectsFine" = "لا ينقص شيء.";
+"connectsHint" = "اضغط على شيء لترى ما الذي يؤثّر فيه.";
+"connectsMore" = "%1$@ أخرى";
+"connectsOpen" = "فتح %1$@";
+"connectsTitle" = "كيف تترابط الأشياء";
+"connectsUnreached" = "لا شيء يقود إلى %1$@.";
 "correctionEndedNoProject" = "المشروع المذكور لم يعد متاحًا.";
 "correctionEndedNotNeeded" = "هذا التصحيح لا يحتاج إلى تعليمة دائمة جديدة.";
 "correctionEndedNotSaved" = "تعذّر حفظ التعليمة المختارة.";

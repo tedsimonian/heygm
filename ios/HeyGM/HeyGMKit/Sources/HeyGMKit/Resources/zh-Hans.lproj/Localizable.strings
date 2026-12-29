@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "这条消息太长，无法一次发送到另一台电脑。请少附一些图片或缩短文件，或者更新那边的 HeyGM。";
 "composerTooLongShorten" = "太长了，无法发送。请先缩短。";
 "composerWordsOnly" = "在 HeyGM 更新之前只能发送文字。请移除图片和文件后再发送。";
+"connectsAlone" = "%1$@ 还没有和任何东西关联。";
+"connectsFewer" = "收起";
+"connectsFine" = "什么都不缺。";
+"connectsHint" = "点一个，看看它会影响什么。";
+"connectsMore" = "还有 %1$@ 个";
+"connectsOpen" = "打开 %1$@";
+"connectsTitle" = "关联图";
+"connectsUnreached" = "没有任何东西通向 %1$@。";
 "correctionEndedNoProject" = "所指的项目已不可用。";
 "correctionEndedNotNeeded" = "这次更正不需要新的常设指示。";
 "correctionEndedNotSaved" = "无法保存所选的指示。";

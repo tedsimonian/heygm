@@ -2159,6 +2159,24 @@
     <string name="composerTooLargeForHome">Esta mensagem é longa demais para ir de uma vez ao outro computador. Envie menos imagens ou arquivos mais curtos com ela, ou atualize o HeyGM lá.</string>
     <string name="composerTooLongShorten">Longo demais para enviar. Encurte primeiro.</string>
     <string name="composerWordsOnly">Só palavras podem ir até o HeyGM ser atualizado. Remova as imagens e os arquivos para enviar isto.</string>
+    <string name="connectsAlone">%1$s ainda não está conectado a nada.</string>
+    <string name="connectsFewer">Mostrar menos</string>
+    <string name="connectsFine">Não falta nada.</string>
+    <string name="connectsHint">Clique em um para ver o que ele afeta.</string>
+    <plurals name="connectsLook">
+        <item quantity="one">%1$s coisa para olhar</item>
+        <item quantity="many">%1$s coisas para olhar</item>
+        <item quantity="other">%1$s coisas para olhar</item>
+    </plurals>
+    <string name="connectsMore">Mais %1$s</string>
+    <string name="connectsOpen">Abrir %1$s</string>
+    <string name="connectsTitle">Como tudo se conecta</string>
+    <plurals name="connectsTouches">
+        <item quantity="one">Mudar %2$s afeta %1$s outra coisa.</item>
+        <item quantity="many">Mudar %2$s afeta %1$s outras coisas.</item>
+        <item quantity="other">Mudar %2$s afeta %1$s outras coisas.</item>
+    </plurals>
+    <string name="connectsUnreached">Nada leva a %1$s.</string>
     <string name="correctionEndedNoProject">O projeto indicado não está mais disponível.</string>
     <string name="correctionEndedNotNeeded">Esta correção não precisa de uma nova instrução permanente.</string>
     <string name="correctionEndedNotSaved">Não foi possível salvar a instrução escolhida.</string>

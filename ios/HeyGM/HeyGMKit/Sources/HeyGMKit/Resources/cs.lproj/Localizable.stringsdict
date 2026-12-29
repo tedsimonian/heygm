@@ -1683,6 +1683,46 @@
       <string>%1$ld řádků</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld věc k prohlédnutí</string>
+      <key>few</key>
+      <string>%1$ld věci k prohlédnutí</string>
+      <key>many</key>
+      <string>%1$ld věci k prohlédnutí</string>
+      <key>other</key>
+      <string>%1$ld věcí k prohlédnutí</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Změna %2$@ se dotkne %1$ld další věci.</string>
+      <key>few</key>
+      <string>Změna %2$@ se dotkne %1$ld dalších věcí.</string>
+      <key>many</key>
+      <string>Změna %2$@ se dotkne %1$ld další věci.</string>
+      <key>other</key>
+      <string>Změna %2$@ se dotkne %1$ld dalších věcí.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

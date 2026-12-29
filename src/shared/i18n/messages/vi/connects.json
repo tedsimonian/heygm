@@ -1,0 +1,18 @@
+{
+  "connectsAlone": "{name} chưa liên kết với thứ gì.",
+  "connectsFewer": "Hiện ít hơn",
+  "connectsFine": "Không thiếu gì cả.",
+  "connectsHint": "Bấm vào một thứ để xem nó ảnh hưởng đến đâu.",
+  "connectsLook": {
+    "plural": "count",
+    "other": "{count} chỗ cần xem"
+  },
+  "connectsMore": "Thêm {count}",
+  "connectsOpen": "Mở {name}",
+  "connectsTitle": "Mọi thứ liên kết ra sao",
+  "connectsTouches": {
+    "plural": "count",
+    "other": "Thay đổi {name} sẽ ảnh hưởng đến {count} thứ khác."
+  },
+  "connectsUnreached": "Không có gì dẫn đến {name}."
+}

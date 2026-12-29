@@ -1683,6 +1683,46 @@
       <string>%1$ld wiersza</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld rzecz do sprawdzenia</string>
+      <key>few</key>
+      <string>%1$ld rzeczy do sprawdzenia</string>
+      <key>many</key>
+      <string>%1$ld rzeczy do sprawdzenia</string>
+      <key>other</key>
+      <string>%1$ld rzeczy do sprawdzenia</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zmiana %2$@ wpływa na %1$ld inną rzecz.</string>
+      <key>few</key>
+      <string>Zmiana %2$@ wpływa na %1$ld inne rzeczy.</string>
+      <key>many</key>
+      <string>Zmiana %2$@ wpływa na %1$ld innych rzeczy.</string>
+      <key>other</key>
+      <string>Zmiana %2$@ wpływa na %1$ld innej rzeczy.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

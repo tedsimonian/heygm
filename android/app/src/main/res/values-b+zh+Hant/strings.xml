@@ -1991,6 +1991,20 @@
     <string name="composerTooLargeForHome">這則訊息太長，無法一次傳送到另一台電腦。請少附一些圖片或縮短檔案，或者更新那邊的 HeyGM。</string>
     <string name="composerTooLongShorten">太長了，無法傳送。請先縮短。</string>
     <string name="composerWordsOnly">在 HeyGM 更新之前只能傳送文字。請移除圖片和檔案後再傳送。</string>
+    <string name="connectsAlone">%1$s 還沒有和任何東西關聯。</string>
+    <string name="connectsFewer">收合</string>
+    <string name="connectsFine">什麼都不缺。</string>
+    <string name="connectsHint">點一個，看看它會影響什麼。</string>
+    <plurals name="connectsLook">
+        <item quantity="other">有 %1$s 處需要看看</item>
+    </plurals>
+    <string name="connectsMore">還有 %1$s 個</string>
+    <string name="connectsOpen">開啟 %1$s</string>
+    <string name="connectsTitle">關聯圖</string>
+    <plurals name="connectsTouches">
+        <item quantity="other">改動 %2$s 會影響另外 %1$s 個。</item>
+    </plurals>
+    <string name="connectsUnreached">沒有任何東西通往 %1$s。</string>
     <string name="correctionEndedNoProject">所指的專案已無法使用。</string>
     <string name="correctionEndedNotNeeded">這次更正不需要新的常設指示。</string>
     <string name="correctionEndedNotSaved">無法保存所選的指示。</string>

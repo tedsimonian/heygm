@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "이 메시지는 너무 길어서 다른 컴퓨터에 한 번에 보낼 수 없어요. 함께 보내는 사진을 줄이거나 파일을 짧게 하거나, 그쪽의 HeyGM를 업데이트해 주세요.";
 "composerTooLongShorten" = "너무 길어서 보낼 수 없어요. 먼저 줄여 주세요.";
 "composerWordsOnly" = "HeyGM가 업데이트될 때까지는 글만 보낼 수 있어요. 보내려면 사진과 파일을 빼 주세요.";
+"connectsAlone" = "%1$@은(는) 아직 아무것과도 연결되지 않았어요.";
+"connectsFewer" = "적게 보기";
+"connectsFine" = "빠진 것이 없어요.";
+"connectsHint" = "하나를 누르면 무엇에 영향을 주는지 볼 수 있어요.";
+"connectsMore" = "%1$@개 더";
+"connectsOpen" = "%1$@ 열기";
+"connectsTitle" = "연결 관계";
+"connectsUnreached" = "%1$@(으)로 이어지는 것이 없어요.";
 "correctionEndedNoProject" = "지정한 프로젝트를 더 이상 사용할 수 없습니다.";
 "correctionEndedNotNeeded" = "이 정정에는 새 상시 지시가 필요하지 않습니다.";
 "correctionEndedNotSaved" = "선택한 지시를 저장하지 못했습니다.";

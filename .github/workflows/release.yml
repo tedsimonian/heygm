@@ -181,19 +181,27 @@ jobs:
           compression-level: 0
           retention-days: 3
 
-  # The Mac build joins here once its workflow is on main (docs/releases.md,
-  # "Before the installers"). Until then a release with installers stops at the
-  # missing Mac file.
+  # The Mac build's own workflow, which also opens the finished app
+  # (docs/mac-app.md). It takes the notes from the version job.
+  mac:
+    name: Build for Mac
+    needs: version
+    if: needs.version.outputs.version && needs.version.outputs.installers == 'true'
+    uses: ./.github/workflows/mac-app.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      ref: ${{ needs.version.outputs.commit }}
 
   publish:
     name: Publish the release
-    needs: [version, windows, linux]
+    needs: [version, windows, linux, mac]
     # With installers off the builds are skipped. With them on, all must succeed.
     if: >-
       !cancelled()
       && needs.version.outputs.version
       && (needs.version.outputs.installers != 'true'
-        || (needs.windows.result == 'success' && needs.linux.result == 'success'))
+        || (needs.windows.result == 'success' && needs.linux.result == 'success'
+          && needs.mac.result == 'success'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

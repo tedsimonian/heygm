@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの HeyGM を更新してください。";
 "composerTooLongShorten" = "長すぎて送信できません。先に短くしてください。";
 "composerWordsOnly" = "HeyGM が更新されるまで、送れるのは文字だけです。送るには画像とファイルを取り除いてください。";
+"connectsAlone" = "%1$@ はまだ何ともつながっていません。";
+"connectsFewer" = "少なく表示";
+"connectsFine" = "足りないものはありません。";
+"connectsHint" = "選ぶと、何に影響するかがわかります。";
+"connectsMore" = "ほか %1$@ 件";
+"connectsOpen" = "%1$@ を開く";
+"connectsTitle" = "つながり";
+"connectsUnreached" = "%1$@ につながるものがありません。";
 "correctionEndedNoProject" = "指定されたプロジェクトはもう利用できません。";
 "correctionEndedNotNeeded" = "この訂正には新しい常設の指示は必要ありません。";
 "correctionEndedNotSaved" = "選んだ指示を保存できませんでした。";

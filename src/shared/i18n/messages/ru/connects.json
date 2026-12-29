@@ -1,0 +1,24 @@
+{
+  "connectsAlone": "{name} пока ни с чем не связано.",
+  "connectsFewer": "Показать меньше",
+  "connectsFine": "Всё на месте.",
+  "connectsHint": "Нажмите на что-нибудь, чтобы увидеть, что оно затрагивает.",
+  "connectsLook": {
+    "plural": "count",
+    "one": "{count} место стоит проверить",
+    "few": "{count} места стоит проверить",
+    "many": "{count} мест стоит проверить",
+    "other": "{count} места стоит проверить"
+  },
+  "connectsMore": "Ещё {count}",
+  "connectsOpen": "Открыть: {name}",
+  "connectsTitle": "Как всё связано",
+  "connectsTouches": {
+    "plural": "count",
+    "one": "Изменение {name} затронет ещё {count} вещь.",
+    "few": "Изменение {name} затронет ещё {count} вещи.",
+    "many": "Изменение {name} затронет ещё {count} вещей.",
+    "other": "Изменение {name} затронет ещё {count} вещи."
+  },
+  "connectsUnreached": "К этому ничего не ведёт: {name}."
+}

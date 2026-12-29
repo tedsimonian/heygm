@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "Ta wiadomość jest za długa, aby wysłać ją na drugi komputer w całości. Wyślij z nią mniej obrazów lub krótsze pliki albo zaktualizuj tam HeyGM.";
 "composerTooLongShorten" = "Za długa, aby ją wysłać. Najpierw ją skróć.";
 "composerWordsOnly" = "Do czasu aktualizacji HeyGM można wysyłać tylko słowa. Usuń obrazy i pliki, aby to wysłać.";
+"connectsAlone" = "%1$@ nie łączy się jeszcze z niczym.";
+"connectsFewer" = "Pokaż mniej";
+"connectsFine" = "Niczego nie brakuje.";
+"connectsHint" = "Kliknij coś, aby zobaczyć, na co wpływa.";
+"connectsMore" = "Jeszcze %1$@";
+"connectsOpen" = "Otwórz: %1$@";
+"connectsTitle" = "Jak to się łączy";
+"connectsUnreached" = "Nic nie prowadzi do: %1$@.";
 "correctionEndedNoProject" = "Wskazany projekt nie jest już dostępny.";
 "correctionEndedNotNeeded" = "Ta poprawka nie wymaga nowego stałego polecenia.";
 "correctionEndedNotSaved" = "Nie udało się zapisać wybranego polecenia.";
