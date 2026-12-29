@@ -33,7 +33,7 @@
   "studio.kicker": "One conversation.",
   "studio.title": "You talk to the GM. The studio does the work.",
   "studio.text": "The GM, short for game master, runs your studio. Tell it what you want, and it hands the job to the right “guy”: the art guy, the coding guy, the sound guy. Each one is a cartridge, plugged into the board where it works.",
-  "studio.alt": "The studio: a red game console in the middle of a circuit board, with eight cartridges at work in the places for design, story, levels, sound, art, animation, code and tests.",
+  "studio.alt": "The studio: a red game console in the middle of a circuit board, with cartridges at work in the places for design, story, levels, sound, art, animation, code and tests.",
   "studio.places": "Game design · Story · Levels · UI · Sound · Art · Animation · Code · Tests · Release",
   "studio.press": "Press a cartridge to see what it’s working on.",
   "plays.kicker": "Bug hunting included.",
