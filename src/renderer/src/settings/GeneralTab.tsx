@@ -1,4 +1,3 @@
-import { isCustomApiProvider } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
 import type { ThisMac } from "@shared/devices";
 import {
@@ -10,7 +9,7 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { markKey } from "@shared/keyCaps";
 import { modelDisplayName } from "@shared/modelDisplayName";
-import { catalogEntry, catalogServesRole } from "@shared/providers";
+import { catalogServesRole } from "@shared/providers";
 import type { PiModelRefView } from "@shared/quota";
 import type { PresenceSettings } from "@shared/update";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
@@ -21,6 +20,7 @@ import { isView } from "../devices/viewWords";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { InfoMark } from "./InfoMark";
+import { MissingModelNote, ModelGroups, modelProviderName, modelsByProvider } from "./modelGroups";
 import { OffPanelList } from "./OffPanelList";
 import { SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
@@ -135,9 +135,7 @@ export function firstmateModelOptionLabel(
   names?: ReadonlyMap<string, string>,
 ): string {
   const label = names?.get(firstmateModelKey(model));
-  const name = isCustomApiProvider(model.provider)
-    ? m.settingsGeneralCustomApi()
-    : (catalogEntry(model.provider)?.name ?? model.provider);
+  const name = modelProviderName(model.provider);
   // "Claude Opus 5.5" names its provider already.
   if (label?.startsWith(`${name} `)) return label;
   return `${name} · ${label ?? model.id}`;
@@ -180,6 +178,13 @@ export const FIRSTMATE_SELECT_STYLE = {
 /** The select's value for "Another model by name…" - never a model key. */
 const BY_NAME_VALUE = "\u0000by-name";
 
+/**
+ * How many older models one account may add to the list itself. An account
+ * with more, such as OpenRouter's hundreds, keeps them behind the by-name
+ * field, which finds them by typing.
+ */
+const OLDER_IN_LIST = 30;
+
 /** An unlisted model a subscription serves, as the by-name field offers it. */
 export type ByNameModel = PiModelRefView & { label: string };
 
@@ -210,7 +215,8 @@ export function FirstmateModelSelect({
   available: readonly PiModelRefView[] | null;
   /**
    * What the subscriptions serve beyond the listed models (docs/model-lists
-   * .md): reachable by name, never an option of its own.
+   * .md): options under their account's listed models, or by name alone for
+   * an account that serves too many (`OLDER_IN_LIST`).
    */
   byName?: readonly ByNameModel[];
   /** Each model's own name by its key, once its Settings row is read. */
@@ -221,8 +227,17 @@ export function FirstmateModelSelect({
 }) {
   const [naming, setNaming] = useState(false);
   const [draft, setDraft] = useState("");
-  const choices = firstmateModelChoices(available ?? []);
-  const nameable = byName.filter((model) => catalogServesRole(model.provider, "firstmate"));
+  const newest = firstmateModelChoices(available ?? []);
+  const older = modelsByProvider(
+    byName.filter((model) => catalogServesRole(model.provider, "firstmate")),
+  );
+  const choices: PiModelRefView[] = [
+    ...newest,
+    ...older.flatMap(({ models }) =>
+      models.length > OLDER_IN_LIST ? [] : models.map(({ provider, id }) => ({ provider, id })),
+    ),
+  ];
+  const nameable = older.flatMap(({ models }) => (models.length > OLDER_IN_LIST ? models : []));
   // "Cannot run Firstmate" is a verdict, not a loading state: until the
   // list arrives the pin renders plainly rather than flashing the label.
   const stranded = available !== null && chosen !== null && !firstmatePinIsOffered(chosen, choices);
@@ -311,11 +326,13 @@ export function FirstmateModelSelect({
           {firstmateModelOptionLabel(chosen, names)}
         </option>
       ) : null}
-      {choices.map((model) => (
-        <option key={firstmateModelKey(model)} value={firstmateModelKey(model)}>
-          {firstmateModelOptionLabel(model, names)}
-        </option>
-      ))}
+      <ModelGroups models={choices}>
+        {(model) => (
+          <option key={firstmateModelKey(model)} value={firstmateModelKey(model)}>
+            {firstmateModelOptionLabel(model, names)}
+          </option>
+        )}
+      </ModelGroups>
       {nameable.length > 0 ? (
         <option value={BY_NAME_VALUE}>{m.settingsGeneralModelByName()}</option>
       ) : null}
@@ -414,6 +431,7 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
       title={account ? m.settingsGeneralFirstMateModelAccount() : m.settingsGeneralFirstMateModel()}
       description={firstmateSeatDescription(account?.providerName)}
       error={error || null}
+      below={<MissingModelNote />}
       control={
         account ? (
           // Side by side at every window width; the words beside them wrap.

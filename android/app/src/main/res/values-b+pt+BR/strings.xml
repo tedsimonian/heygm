@@ -4873,6 +4873,8 @@
     <string name="modelChoiceReviewAway">A revisão foi para um provedor diferente do de quem construiu a mudança, deixando de lado %1$s, que tinha mais franquia sobrando.</string>
     <string name="modelChoiceReviewKept">%2$s, o modelo do outro provedor neste nível, tinha %1$s%% ou menos restante, então a revisão ficou no provedor de quem construiu a mudança.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, o modelo do outro provedor neste nível, tinha esgotado a franquia e gastaria créditos, então a revisão ficou no provedor de quem construiu a mudança.</string>
+    <string name="modelMissing">Não encontrou seu modelo?</string>
+    <string name="modelMissingConnect">Conecte a conta dele</string>
     <string name="modelReasonReviewKept">Revisando %1$s no provedor de quem construiu a mudança</string>
     <string name="modelReasonReviewKeptUnnamed">Revisando no provedor de quem construiu a mudança</string>
     <string name="modelWhyKindBuild">Implementação</string>

@@ -5269,6 +5269,8 @@
     <string name="modelChoiceReviewAway">ذهبت المراجعة إلى مزوّد غير مزوّد من بنى التغيير، وتُرك %1$s مع أن رصيده المتبقي كان أكبر.</string>
     <string name="modelChoiceReviewKept">لم يبقَ لـ %2$s، نموذج المزوّد الآخر في هذا المستوى، إلا %1$s%% أو أقل، لذا بقيت المراجعة لدى مزوّد من بنى التغيير.</string>
     <string name="modelChoiceReviewKeptCredits">استنفد %1$s، نموذج المزوّد الآخر في هذا المستوى، رصيده وكان سيستهلك الاعتمادات، لذا بقيت المراجعة لدى مزوّد من بنى التغيير.</string>
+    <string name="modelMissing">ألا ترى نموذجك؟</string>
+    <string name="modelMissingConnect">اربط حسابه</string>
     <string name="modelReasonReviewKept">مراجعة %1$s لدى مزوّد من بنى التغيير</string>
     <string name="modelReasonReviewKeptUnnamed">المراجعة لدى مزوّد من بنى التغيير</string>
     <string name="modelWhyKindBuild">تنفيذ</string>

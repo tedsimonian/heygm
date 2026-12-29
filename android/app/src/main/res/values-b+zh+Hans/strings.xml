@@ -4609,6 +4609,8 @@
     <string name="modelChoiceReviewAway">审查交给了构建者以外的服务商，没有选 %1$s，尽管它的剩余额度更多。</string>
     <string name="modelChoiceReviewKept">%2$s 是这个级别上另一家服务商的模型，剩余额度只有 %1$s%% 或更少，所以审查留在了构建者的服务商。</string>
     <string name="modelChoiceReviewKeptCredits">%1$s 是这个级别上另一家服务商的模型，额度已用完，会消耗点数，所以审查留在了构建者的服务商。</string>
+    <string name="modelMissing">没看到你的模型？</string>
+    <string name="modelMissingConnect">连接它的账号</string>
     <string name="modelReasonReviewKept">在构建者的服务商上审查 %1$s</string>
     <string name="modelReasonReviewKeptUnnamed">在构建者的服务商上审查</string>
     <string name="modelWhyKindBuild">实现</string>

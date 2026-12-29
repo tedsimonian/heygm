@@ -116,18 +116,42 @@ describe("the Firstmate picker's by-name path (docs/model-lists.md)", () => {
     { provider: "cursor", id: "composer-2", label: "cursor · composer-2" },
   ];
 
-  it("offers another model by name only when a Firstmate-capable one is unlisted", () => {
+  /** One account that serves hundreds, as OpenRouter does. */
+  const hundreds = Array.from({ length: 200 }, (_, index) => ({
+    provider: "openrouter",
+    id: `vendor/model-${index}`,
+    label: `OpenRouter · Model ${index}`,
+  }));
+
+  it("lists every connected account's models under its company, older ones too", () => {
     const html = renderToStaticMarkup(
       <FirstmateModelSelect
         chosen={null}
-        available={[listed]}
+        available={[{ provider: "anthropic-claude", id: "claude-opus-5-5" }, listed]}
         byName={unlisted}
         onChange={() => {}}
       />,
     );
+    const groups = html.split("<optgroup").slice(1);
+    expect(groups.map((group) => /label="([^"]*)"/.exec(group)?.[1])).toEqual(["Claude", "Codex"]);
+    expect(groups[1]).toContain('value="openai-codex/gpt-6-sol"');
+    expect(groups[1]).toContain('value="openai-codex/gpt-5.6-sol"');
+    // Nothing is left to find by name, and a retired provider runs no GM.
+    expect(html).not.toContain("Another model by name…");
+    expect(html).not.toContain("composer-2");
+  });
+
+  it("offers another model by name only when a Firstmate-capable account serves too many", () => {
+    const html = renderToStaticMarkup(
+      <FirstmateModelSelect
+        chosen={null}
+        available={[listed]}
+        byName={hundreds}
+        onChange={() => {}}
+      />,
+    );
     expect(html).toContain("Another model by name…");
-    // Unlisted models are never options of their own.
-    expect(html).not.toContain("gpt-5.6-sol");
+    expect(html).not.toContain("vendor/model-7");
     const retired = renderToStaticMarkup(
       <FirstmateModelSelect
         chosen={null}

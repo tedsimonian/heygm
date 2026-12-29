@@ -8,6 +8,7 @@ import {
   type SwitchOptions,
 } from "@shared/modelSwitch";
 import { useCallback, useRef, useState } from "react";
+import { useShellStore } from "../app/store";
 import { type CascadeItem, MenuCascade } from "../design/core/MenuCascade";
 import type { RowMenuItem } from "../design/core/MenuPanel";
 import { SlotBadge, SlotBars, slotWords } from "../design/quota/SlotBadge";
@@ -96,6 +97,23 @@ export function modelMenuItems(
       },
     };
   });
+}
+
+/**
+ * A model menu's last item: what to do when a model is missing. The menu
+ * holds what connected accounts serve, so it opens the AI accounts page.
+ */
+export function missingModelItems(): CascadeItem[] {
+  return [
+    { separator: true },
+    {
+      id: "missing",
+      label: m.modelMissing(),
+      detail: m.modelMissingConnect(),
+      onSelect: () =>
+        useShellStore.setState({ view: "settings", settingsSection: "subscriptions" }),
+    },
+  ];
 }
 
 /**
@@ -194,17 +212,20 @@ export function RecordModelValue({
     options === null
       ? [{ id: "reading", label: m.recordModelMenuReading(), disabled: true }]
       : options.ok
-        ? modelMenuItems(
-            options.levels,
-            { level: options.chosen.level ?? tier, model: options.chosen.model },
-            pick,
-            {
-              tag: (each) =>
-                options.running === each.key
-                  ? { kind: "running", words: m.recordModelMenuRunning() }
-                  : undefined,
-            },
-          )
+        ? [
+            ...modelMenuItems(
+              options.levels,
+              { level: options.chosen.level ?? tier, model: options.chosen.model },
+              pick,
+              {
+                tag: (each) =>
+                  options.running === each.key
+                    ? { kind: "running", words: m.recordModelMenuRunning() }
+                    : undefined,
+              },
+            ),
+            ...missingModelItems(),
+          ]
         : [
             {
               id: "unread",

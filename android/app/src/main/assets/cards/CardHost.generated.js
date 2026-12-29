@@ -154803,6 +154803,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model}, the other provider's model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder's provider.`;
   }
+  function modelMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألا ترى نموذجك؟`;
+      case "cs":
+        return `Nevidíte svůj model?`;
+      case "de":
+        return `Fehlt dein Modell?`;
+      case "es":
+        return `¿No ves tu modelo?`;
+      case "fr":
+        return `Votre modèle n’apparaît pas ?`;
+      case "ja":
+        return `使いたいモデルがありませんか？`;
+      case "ko":
+        return `원하는 모델이 없나요?`;
+      case "pl":
+        return `Nie widzisz swojego modelu?`;
+      case "pt-BR":
+        return `Não encontrou seu modelo?`;
+      case "ru":
+        return `Не видите свою модель?`;
+      case "vi":
+        return `Không thấy mô hình của bạn?`;
+      case "zh-Hans":
+        return `没看到你的模型？`;
+      case "zh-Hant":
+        return `沒看到你的模型？`;
+      case "en-XA":
+        return `[Ðöñ’ţ šéé ýöûŕ ɱöðéļ? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Don’t see your model?‬`;
+    }
+    return `Don’t see your model?`;
+  }
+  function modelMissingConnect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربط حسابه`;
+      case "cs":
+        return `Připojit jeho účet`;
+      case "de":
+        return `Sein Konto verbinden`;
+      case "es":
+        return `Conecta su cuenta`;
+      case "fr":
+        return `Connecter son compte`;
+      case "ja":
+        return `そのアカウントを接続`;
+      case "ko":
+        return `해당 계정 연결`;
+      case "pl":
+        return `Połącz jego konto`;
+      case "pt-BR":
+        return `Conecte a conta dele`;
+      case "ru":
+        return `Подключить её аккаунт`;
+      case "vi":
+        return `Kết nối tài khoản của nó`;
+      case "zh-Hans":
+        return `连接它的账号`;
+      case "zh-Hant":
+        return `連接它的帳號`;
+      case "en-XA":
+        return `[Çöññéçţ îţš áççöûñţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect its account‬`;
+    }
+    return `Connect its account`;
+  }
   function modelReasonReviewKept(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
@@ -414254,6 +414324,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     modelChoiceReviewAway,
     modelChoiceReviewKept,
     modelChoiceReviewKeptCredits,
+    modelMissing,
+    modelMissingConnect,
     modelReasonReviewKept,
     modelReasonReviewKeptUnnamed,
     modelWhyKindBuild,
@@ -424857,6 +424929,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "modelChoiceReviewAway": ["model"],
     "modelChoiceReviewKept": ["floor", "model"],
     "modelChoiceReviewKeptCredits": ["model"],
+    "modelMissing": [],
+    "modelMissingConnect": [],
     "modelReasonReviewKept": ["task"],
     "modelReasonReviewKeptUnnamed": [],
     "modelWhyKindBuild": [],

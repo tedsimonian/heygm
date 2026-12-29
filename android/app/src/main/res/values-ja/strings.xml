@@ -4609,6 +4609,8 @@
     <string name="modelChoiceReviewAway">レビューはビルダーとは別のプロバイダーに回しました。利用枠に余裕のある %1$s は選んでいません。</string>
     <string name="modelChoiceReviewKept">このレベルにあるもう一方のプロバイダーのモデル %2$s は残りが %1$s%% 以下だったため、レビューはビルダーのプロバイダーのままにしました。</string>
     <string name="modelChoiceReviewKeptCredits">このレベルにあるもう一方のプロバイダーのモデル %1$s は利用枠を使い切っていてクレジットを消費するため、レビューはビルダーのプロバイダーのままにしました。</string>
+    <string name="modelMissing">使いたいモデルがありませんか？</string>
+    <string name="modelMissingConnect">そのアカウントを接続</string>
     <string name="modelReasonReviewKept">ビルダーのプロバイダーで %1$s をレビュー</string>
     <string name="modelReasonReviewKeptUnnamed">ビルダーのプロバイダーでレビュー</string>
     <string name="modelWhyKindBuild">実装</string>

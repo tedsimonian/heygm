@@ -4347,6 +4347,8 @@ object PhoneMessages {
     fun `modelChoiceReviewAway`(`model`: String): String = PhoneWords.format("modelChoiceReviewAway", listOf(`model`))
     fun `modelChoiceReviewKept`(`floor`: String, `model`: String): String = PhoneWords.format("modelChoiceReviewKept", listOf(`floor`, `model`))
     fun `modelChoiceReviewKeptCredits`(`model`: String): String = PhoneWords.format("modelChoiceReviewKeptCredits", listOf(`model`))
+    fun `modelMissing`(): String = PhoneWords.format("modelMissing", listOf())
+    fun `modelMissingConnect`(): String = PhoneWords.format("modelMissingConnect", listOf())
     fun `modelReasonReviewKept`(`task`: String): String = PhoneWords.format("modelReasonReviewKept", listOf(`task`))
     fun `modelReasonReviewKeptUnnamed`(): String = PhoneWords.format("modelReasonReviewKeptUnnamed", listOf())
     fun `modelWhyKindBuild`(): String = PhoneWords.format("modelWhyKindBuild", listOf())

@@ -4741,6 +4741,8 @@
     <string name="modelChoiceReviewAway">The review went to a provider other than the builder\'s, passing over %1$s, which had more allowance to spare.</string>
     <string name="modelChoiceReviewKept">%2$s, the other provider\'s model at this level, had %1$s%% or less left, so the review stayed on the builder\'s provider.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, the other provider\'s model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder\'s provider.</string>
+    <string name="modelMissing">Don’t see your model?</string>
+    <string name="modelMissingConnect">Connect its account</string>
     <string name="modelReasonReviewKept">Reviewing %1$s on the builder\'s provider</string>
     <string name="modelReasonReviewKeptUnnamed">Reviewing on the builder\'s provider</string>
     <string name="modelWhyKindBuild">Build</string>

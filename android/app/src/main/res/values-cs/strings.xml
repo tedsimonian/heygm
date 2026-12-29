@@ -5005,6 +5005,8 @@
     <string name="modelChoiceReviewAway">Posouzení připadlo jinému poskytovateli než poskytovateli autora změny; přeskočen byl model %1$s, kterému zbývalo víc limitu.</string>
     <string name="modelChoiceReviewKept">Model %2$s, model druhého poskytovatele na této úrovni, měl už jen %1$s %% limitu nebo méně, takže posouzení zůstalo u poskytovatele autora změny.</string>
     <string name="modelChoiceReviewKeptCredits">Model %1$s, model druhého poskytovatele na této úrovni, už vyčerpal svůj limit a čerpal by kredity, takže posouzení zůstalo u poskytovatele autora změny.</string>
+    <string name="modelMissing">Nevidíte svůj model?</string>
+    <string name="modelMissingConnect">Připojit jeho účet</string>
     <string name="modelReasonReviewKept">Posouzení úkolu %1$s u poskytovatele autora změny</string>
     <string name="modelReasonReviewKeptUnnamed">Posouzení u poskytovatele autora změny</string>
     <string name="modelWhyKindBuild">Implementace</string>

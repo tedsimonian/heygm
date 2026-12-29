@@ -4210,6 +4210,8 @@
 "modelChoiceReviewAway" = "レビューはビルダーとは別のプロバイダーに回しました。利用枠に余裕のある %1$@ は選んでいません。";
 "modelChoiceReviewKept" = "このレベルにあるもう一方のプロバイダーのモデル %2$@ は残りが %1$@%% 以下だったため、レビューはビルダーのプロバイダーのままにしました。";
 "modelChoiceReviewKeptCredits" = "このレベルにあるもう一方のプロバイダーのモデル %1$@ は利用枠を使い切っていてクレジットを消費するため、レビューはビルダーのプロバイダーのままにしました。";
+"modelMissing" = "使いたいモデルがありませんか？";
+"modelMissingConnect" = "そのアカウントを接続";
 "modelReasonReviewKept" = "ビルダーのプロバイダーで %1$@ をレビュー";
 "modelReasonReviewKeptUnnamed" = "ビルダーのプロバイダーでレビュー";
 "modelWhyKindBuild" = "実装";

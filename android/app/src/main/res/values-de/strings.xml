@@ -4741,6 +4741,8 @@
     <string name="modelChoiceReviewAway">Das Review ging an einen anderen Anbieter als den des Erstellers; %1$s wurde übergangen, obwohl es mehr Kontingent übrig hatte.</string>
     <string name="modelChoiceReviewKept">%2$s, das Modell des anderen Anbieters auf dieser Stufe, hatte noch %1$s %% oder weniger, deshalb blieb das Review beim Anbieter des Erstellers.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, das Modell des anderen Anbieters auf dieser Stufe, hatte sein Kontingent aufgebraucht und hätte Guthaben verbraucht, deshalb blieb das Review beim Anbieter des Erstellers.</string>
+    <string name="modelMissing">Fehlt dein Modell?</string>
+    <string name="modelMissingConnect">Sein Konto verbinden</string>
     <string name="modelReasonReviewKept">Review von %1$s beim Anbieter des Erstellers</string>
     <string name="modelReasonReviewKeptUnnamed">Review beim Anbieter des Erstellers</string>
     <string name="modelWhyKindBuild">Umsetzung</string>
