@@ -7,12 +7,15 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { FIRSTMATE_CARD_META } from "../../src/shared/cards";
-import { refuseNoCardsAreOpen } from "../../src/shared/i18n/messages.generated";
+import {
+  refuseNoCardsAreOpen,
+  refuseNoOtherCardIsNew,
+} from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { shownCard, shownEntry } from "./stack";
+import { showCard, shownCard, shownEntry } from "./stack";
 import { commandSearch, focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 const SHOWN = "Review the release checklist";
@@ -126,7 +129,8 @@ test("search restores a put-aside card and the cards-only picker finds another p
   const key = seedDecisions(userDataDir);
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
-    await expect(shownCard(page, SHOWN)).toBeVisible();
+    // The window opens on the decision; the checklist is news, which joins the stack beside it.
+    await showCard(page, SHOWN);
     const pill = page.locator("[data-project-focus-pill]");
     await pressKey(pill, "Enter");
     await pressKey(page.locator('[data-project-focus-option="APP"]'), "Enter");
@@ -137,9 +141,11 @@ test("search restores a put-aside card and the cards-only picker finds another p
     await expect(search.field).toBeFocused();
     await expect(search.dialog.locator("[data-command-card]")).toHaveCount(0);
     await search.field.fill("jump");
-    await expect(search.rows.first()).toHaveAttribute("data-command", "cards.next-new");
+    // What can run now leads; the rest follow, each with the reason it cannot.
+    await expect(search.rows.first()).toHaveAttribute("data-command", "cards.go-to");
     await expect(search.rows.first()).toHaveAttribute("aria-selected", "true");
-    await expect(search.row("cards.go-to")).toBeVisible();
+    await expect(search.row("cards.next-new")).toHaveAttribute("aria-disabled", "true");
+    await expect(search.row("cards.next-new")).toContainText(refuseNoOtherCardIsNew());
 
     await search.field.fill("release");
     await expect(search.rows.first()).toHaveAttribute("data-command", /^.+$/);
@@ -192,7 +198,8 @@ test("Enter leaves card search open when the selected card ends", async () => {
   seedDecisions(userDataDir);
   const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
-    await expect(shownCard(page, SHOWN)).toBeVisible();
+    // The window opens on the decision; the checklist is news, which joins the stack beside it.
+    await showCard(page, SHOWN);
     await runFromSearch(app, page, "cards.go-to");
     const picker = cardPicker(page);
     await expect(picker.field).toBeFocused();

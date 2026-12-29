@@ -130,8 +130,8 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       const frame = cardBody(app.page, STALE_CHECKS_CARD);
       // Passed checks need nothing from the person, so the card leaves them to Advanced information.
       await expect(factsStrip(frame).checks).toHaveCount(0);
-      const quiet = await openRecordDetails(app.page);
-      await expect(taskCheckWords(quiet)).toContainText(CHECK_WORDS.green);
+      await openRecordDetails(app.page);
+      await expect(factsStrip(frame).checks).toContainText(CHECK_WORDS.green);
       await closeAdvanced(app.page);
       // The merge names what a click does (INF-23): on passed checks it merges.
       const merge = (words: string) =>

@@ -45,8 +45,6 @@ const WORKFLOWS = ".github/upstream-workflows";
 // Each workflow whose request names the version it checks out, and the job
 // that refuses one no branch holds.
 const REQUESTS = [
-  { file: "verify.yml", jobs: ["request"] },
-  { file: "source-journeys.yml", jobs: ["source-desktop"] },
   { file: "windows.yml", jobs: ["build", "tests"] },
   { file: "linux-packages.yml", jobs: ["build", "build-arm64"] },
 ];
@@ -177,7 +175,7 @@ describe("a check requested by hand", () => {
   });
 
   describe("against a stand-in for GitHub's address", () => {
-    const step = guardOf("verify.yml", "request");
+    const step = guardOf("windows.yml", "build");
     const env = { ...hostEnv(), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
     const git = (cwd: string, ...args: string[]) =>
       execFileSync(

@@ -389,6 +389,11 @@ test.describe("the surface", () => {
       await focusOn(cancel);
       await pressKey(cancel, "Enter");
       await expect(choice).toHaveCount(0);
+      // The list of AIs is still open under it, and the first Escape closes that alone.
+      const list = page.locator("[data-arrived] [data-connect-chips]");
+      await expect(list).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.locator("[data-connect-chips]")).toHaveCount(0);
     });
     await closeSettings(page);
   });

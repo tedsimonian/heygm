@@ -1487,13 +1487,6 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       /^src\/core\/pi\/[a-zA-Z]+Tools?\.ts$/.test(path),
     readers: ["src/core/orchestrator/firstmateAgent.capture.test.ts"],
   },
-  // The release handoff test runs the publication scripts as child processes
-  // with a storage stand-in preloaded: uploading every download file at once
-  // failed merge batch #658 (INF-9681).
-  {
-    owns: (path) => path === "scripts/publish-downloads.ts" || path === "scripts/release-storage.mjs",
-    readers: ["tests/release-workflows-handoff.test.ts"],
-  },
   // The secret task folder and ask status tests build the command process into one bundle and
   // forks it, so every file the bundle inlines is read at run time: a change that
   // pulled SQLite into the bundle failed merge batch #338 (INF-8265, repaired by INF-8390).

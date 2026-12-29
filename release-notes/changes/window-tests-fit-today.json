@@ -1,0 +1,26 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "card-copy-and-marks",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Text to copy stays on the card",
+      "body": "When a helper writes something for you to copy, such as a reply to send, it now always stands on the card with its Copy button. You can also point at pictures in Advanced information and leave a note on them, and a press on that note brings the picture back.",
+      "noPicture": "Nothing new is drawn: text and buttons that were in Advanced information stand on the card again.",
+      "noDocsSite": "No page describes text to copy on a card or notes on its pictures.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "settings-questions-in-sight",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Settings show their questions where you can answer them",
+      "body": "When you add a computer by its address, HeyGM's next question now shows up right away. Cancel and Escape close the list of AIs, and removing a runbook asks in a line you can read.",
+      "noPicture": "The questions themselves look the same; they only show where they were missing or squeezed.",
+      "noDocsSite": "The pages about computers and AIs describe these steps as they now work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

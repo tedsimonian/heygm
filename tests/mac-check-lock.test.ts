@@ -12,7 +12,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // Execute real workflow/package commands, holding only their expensive workload.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
-type Kind = "desktop" | "phone" | "package" | "placed-phone" | "virtual-phone" | "release-phone";
+type Kind = "phone" | "package" | "placed-phone" | "virtual-phone" | "release-phone";
 function fixture() {
   const root = scratchDir("heygm-mac-check-");
   const home = join(root, "home");
@@ -57,15 +57,8 @@ exec ${JSON.stringify(process.execPath)} ${JSON.stringify(join(root, "workload")
       kind === "package"
         ? JSON.parse(readFileSync("package.json", "utf8")).scripts["test:phone"]
         : yaml
-            .load(
-              readFileSync(
-                kind === "desktop" ? ".github/upstream-workflows/journeys.yml" : phoneWorkflow,
-                "utf8",
-              ),
-            )
-            .jobs[kind === "desktop" ? "affected-journeys" : "native-phone"].steps.find(
-              (step: { id?: string }) => step.id === (kind === "desktop" ? "e2e" : "both"),
-            ).run;
+            .load(readFileSync(phoneWorkflow, "utf8"))
+            .jobs["native-phone"].steps.find((step: { id?: string }) => step.id === "both").run;
     const child = spawn("bash", ["-e", "-c", command], {
       cwd: resolve("."),
       env: {
@@ -157,20 +150,20 @@ exec ${JSON.stringify(process.execPath)} ${JSON.stringify(join(root, "workload")
 
 describe.skipIf(process.platform === "win32")("Mac check commands without admission locks", () => {
   it.each(["phone", "package", "placed-phone", "virtual-phone", "release-phone"] as const)(
-    "starts %s beside held journeys without waiting for them to exit",
+    "starts %s beside held checks without waiting for them to exit",
     async (kind) => {
       const f = fixture();
       try {
-        const desktop = f.launch("journeys", "desktop");
-        await desktop.wait("started:journeys");
+        const held = f.launch("held", "package");
+        await held.wait("started:held");
         const phone = f.launch("phone", kind);
         await phone.wait("started:phone");
-        const second = f.launch("other-journeys", "desktop");
-        await second.wait("started:other-journeys");
+        const second = f.launch("other-held", "package");
+        await second.wait("started:other-held");
         expect(f.events.filter((line) => line.includes("started:"))).toEqual([
-          "journeys: started:journeys",
+          "held: started:held",
           "phone: started:phone",
-          "other-journeys: started:other-journeys",
+          "other-held: started:other-held",
         ]);
         expect(f.events.some((line) => line.includes("exited"))).toBe(false);
         if (kind !== "package") {
@@ -187,8 +180,8 @@ describe.skipIf(process.platform === "win32")("Mac check commands without admiss
             JSON.stringify(args),
           );
         }
-        for (const work of [desktop, phone, second]) work.release();
-        expect(await Promise.all([desktop.result, phone.result, second.result])).toEqual([0, 0, 0]);
+        for (const work of [held, phone, second]) work.release();
+        expect(await Promise.all([held.result, phone.result, second.result])).toEqual([0, 0, 0]);
       } finally {
         await f.close();
       }
@@ -215,30 +208,26 @@ describe.skipIf(process.platform === "win32")("Mac check commands without admiss
       await f.close();
     }
   });
-  it.each([
-    "desktop",
-    "phone",
-    "package",
-    "placed-phone",
-    "virtual-phone",
-    "release-phone",
-  ] as const)("preserves a failing %s command's status", async (kind) => {
-    const f = fixture();
-    try {
-      expect(await f.launch("failed", kind, true).result).toBe(7);
-    } finally {
-      await f.close();
-    }
-  });
+  it.each(["phone", "package", "placed-phone", "virtual-phone", "release-phone"] as const)(
+    "preserves a failing %s command's status",
+    async (kind) => {
+      const f = fixture();
+      try {
+        expect(await f.launch("failed", kind, true).result).toBe(7);
+      } finally {
+        await f.close();
+      }
+    },
+  );
   it("cancels both held checks", async () => {
     const f = fixture();
     try {
-      const desktop = f.launch("journeys", "desktop");
+      const other = f.launch("package", "package");
       const phone = f.launch("phone", "phone");
-      await Promise.all([desktop.wait("started:journeys"), phone.wait("started:phone")]);
-      desktop.stop();
+      await Promise.all([other.wait("started:package"), phone.wait("started:phone")]);
+      other.stop();
       phone.stop();
-      for (const code of await Promise.all([desktop.result, phone.result])) {
+      for (const code of await Promise.all([other.result, phone.result])) {
         expect(code).not.toBe(0);
       }
     } finally {

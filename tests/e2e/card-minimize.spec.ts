@@ -24,7 +24,6 @@ import {
   cardLeave,
   cardReply,
   clickInBody,
-  closeQuestion,
   minimizeForLegacyView,
   noteDone,
   showCard,
@@ -323,7 +322,9 @@ test("a legacy minimized-note request retains the review's reading place", async
     title: "Read the launch review",
     author: "firstmate",
     meta: "firstmate",
-    body: `<h2>Before publishing</h2>${checks.map((check) => `<p>${check}</p>`).join("")}<h2>After publishing</h2>${checks.map((check) => `<p>${check}</p>`).join("")}`,
+    // One list, which a card keeps whole however long it is, where loose paragraphs would wait
+    // in Advanced information (docs/advanced-information.md).
+    body: `<h2>Before and after publishing</h2><ol>${[...checks, ...checks].map((check) => `<li>${check}</li>`).join("")}</ol>`,
     actions: [],
     status: "ready",
     priority: 20,

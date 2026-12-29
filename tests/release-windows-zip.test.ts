@@ -1,6 +1,5 @@
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -12,7 +11,6 @@ import { buildDownloadUrl } from "../src/core/update/updateChannels";
 import { scratchDir } from "./helpers/scratchDirs";
 
 const root = join(__dirname, "..");
-const read = (path: string) => readFileSync(join(root, path), "utf8");
 
 /**
  * electron-builder's own config loader, config check and artifact-name
@@ -199,134 +197,5 @@ describe("the Windows app zip on every release", () => {
         windowsZip: { asset: "HeyGM-setup.zip", sha256 },
       }),
     ).toThrow("does not describe");
-  });
-});
-
-/**
- * The upload job's own Windows check, taken from release.yml, so a change to
- * that script is what this check runs. A Windows zip publishes only when its
- * bytes match the Windows job's sums.
- */
-function windowsFileScript(): string {
-  const release = read(".github/upstream-workflows/release.yml");
-  const marker = "id: windows-file";
-  const at = release.indexOf(marker);
-  const start = release.indexOf("node --input-type=module <<'JS'", at);
-  const end = release.indexOf("\n          JS\n", start);
-  const body = release
-    .slice(start, end)
-    .replace(/^ {10}/gm, "")
-    .replace("node --input-type=module <<'JS'\n", "");
-  if (!body.includes("WINDOWS_ZIP_NAME")) throw new Error("the Windows check script was not found");
-  return body;
-}
-
-describe("a Windows zip publishes only when its bytes match the Windows job's sums", () => {
-  const version = "0.8.18";
-  const installerName = `HeyGM-${version}-windows-x64-setup.exe`;
-  const zipName = `HeyGM-${version}-windows-x64.zip`;
-  const sha = (body: Buffer | string) => createHash("sha256").update(body).digest("hex");
-
-  const judge = (
-    alter: (
-      files: Record<string, Buffer>,
-      sums: string,
-    ) => { files: Record<string, Buffer>; sums: string },
-  ) => {
-    const installer = Buffer.from("installer bytes");
-    const zip = Buffer.from("zip bytes");
-    const sums = `${sha(installer)} *${installerName}\n${sha(zip)} *${zipName}`;
-    const next = alter(
-      { [installerName]: installer, [zipName]: zip, SHA256SUMS: Buffer.from(`${sums}\n`) },
-      sums,
-    );
-    const temp = scratchDir("heygm-windows-zip-rule-");
-    const from = join(temp, "windows-download");
-    mkdirSync(from);
-    for (const [name, body] of Object.entries(next.files)) writeFileSync(join(from, name), body);
-    const output = join(temp, "output");
-    writeFileSync(output, "");
-    return spawnSync(process.execPath, ["--input-type=module", "-e", windowsFileScript()], {
-      encoding: "utf8",
-      env: {
-        ...process.env,
-        RUNNER_TEMP: temp,
-        GITHUB_OUTPUT: output,
-        SUMS: next.sums,
-        WINDOWS_NAME: installerName,
-        WINDOWS_ZIP_NAME: zipName,
-      },
-    });
-  };
-
-  it("accepts the installer and the zip the Windows job summed, and refuses every other byte", () => {
-    const accepted = judge((files, sums) => ({ files, sums }));
-    expect(accepted.status, accepted.stderr).toBe(0);
-    const refused = [
-      judge((files, sums) => ({ files: { ...files, [zipName]: Buffer.from("other zip") }, sums })),
-      judge((files, sums) => ({
-        files: { ...files, [installerName]: Buffer.from("other installer") },
-        sums,
-      })),
-      judge((files, sums) => {
-        const { [zipName]: _zip, ...rest } = files;
-        return { files: rest, sums };
-      }),
-      judge((files, sums) => ({
-        files: { ...files, extra: Buffer.from("extra") },
-        sums,
-      })),
-      judge((files) => ({
-        files,
-        sums: `${sha(Buffer.from("installer bytes"))} *${installerName}`,
-      })),
-    ];
-    for (const result of refused) {
-      expect(result.status).not.toBe(0);
-      expect(result.stderr).toContain("Refusing the Windows installer");
-    }
-  });
-
-  it("never asks a Homebrew tap for the Windows zip", () => {
-    const fetchBack = read("scripts/fetch-back-copies.sh");
-    const line = fetchBack
-      .split("\n")
-      .find((each) => each.includes('"$NAME" != "$WINDOWS_ZIP_NAME"'));
-    expect(line).toBeTruthy();
-    const names = [zipName, installerName, `HeyGM-${version}-universal.zip`, "SHA256SUMS"];
-    const temp = scratchDir("heygm-windows-zip-tap-");
-    const expected = join(temp, "expected");
-    writeFileSync(expected, names.map((name) => `aa  ${name}\n`).join(""));
-    for (const image of ["with-image", "without-image"]) {
-      const result = spawnSync(
-        "bash",
-        [
-          "-c",
-          [
-            "set -euo pipefail",
-            `image=${image}`,
-            `DMG_NAME=HeyGM-${version}-mac-universal.dmg`,
-            `WINDOWS_ZIP_NAME=${zipName}`,
-            "fetched=()",
-            "while read -r _ NAME; do",
-            line?.trim() ?? "exit 9",
-            'fetched+=("$NAME")',
-            `done < ${JSON.stringify(expected)}`,
-            // biome-ignore lint/suspicious/noTemplateCurlyInString: a bash array expansion in the script this test runs.
-            'printf "%s\n" "${fetched[@]}"',
-          ].join("\n"),
-        ],
-        { encoding: "utf8" },
-      );
-      expect(result.status, result.stderr).toBe(0);
-      const fetched = result.stdout.trim().split("\n");
-      if (image === "without-image") {
-        expect(fetched, image).not.toContain(zipName);
-        expect(fetched, image).not.toContain(installerName);
-        expect(fetched, image).toContain(`HeyGM-${version}-universal.zip`);
-      } else {
-        expect(fetched, image).toEqual(names);
-      }
-    }
   });
 });

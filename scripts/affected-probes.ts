@@ -37,7 +37,6 @@ export const LANE = [
   "vitest.config.ts",
   "package.json",
   "pnpm-lock.yaml",
-  ".github/upstream-workflows/ci.yml",
   ".github/workflows/checks.yml",
   "tests/helpers/vitestGlobalSetup.ts",
   "tests/helpers/scratchDirs.ts",
@@ -109,17 +108,13 @@ export const PROBES = [
     ],
   },
   {
-    why: "release rehearsals: the tap and release-asset publication, Homebrew's cask readers and the release-notes gate",
+    why: "release rehearsals: Homebrew's cask readers and the release-notes gate",
     files: [
       "tests/cask-consumers.test.ts",
       "tests/release-notes.test.ts",
-      "tests/release-publication.test.ts",
     ],
     paths: [
-      ".github/upstream-workflows/release.yml",
       "packaging/",
-      "scripts/publish-release-asset.sh",
-      "scripts/publish-tap.sh",
       "scripts/mark-mac-installation.mjs",
       "scripts/release-notes.ts",
       "scripts/tap-publication.ts",
@@ -129,7 +124,6 @@ export const PROBES = [
       "src/shared/update.ts",
       "src/shared/updateChannel.ts",
       "tests/helpers/olderCask.ts",
-      "tests/helpers/standInGh.ts",
     ],
   },
   {

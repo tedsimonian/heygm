@@ -464,6 +464,9 @@ function encodeGif(encoder: string, input: DemoInput, fallback?: string): DemoFi
   const manifest = join(dir, `${name}.json`);
   const crop = videoCrop(mark, window);
   let scale: number = GIF_SCALES[0];
+  // `stats_mode=diff` counts a frame's colors when the next one changes them, so
+  // a view that stays to the end would get none: `tpad` gives it a next frame,
+  // for the palette alone.
   for (scale of GIF_SCALES) {
     const width = Math.round(GIF_DEMO_TARGET.width * scale);
     const height = Math.round(GIF_DEMO_TARGET.height * scale);
@@ -472,7 +475,7 @@ function encodeGif(encoder: string, input: DemoInput, fallback?: string): DemoFi
       ...frameInput(capture, mark),
       ...[
         "-vf",
-        `crop=${crop.width}:${crop.height}:${crop.x}:${crop.y},${fit},fps=${GIF_DEMO_TARGET.fps},split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`,
+        `crop=${crop.width}:${crop.height}:${crop.x}:${crop.y},${fit},fps=${GIF_DEMO_TARGET.fps},split[a][b];[a]tpad=stop=1,palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`,
       ],
       ...["-loop", "-1", recording],
     ]);

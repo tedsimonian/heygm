@@ -171,6 +171,21 @@ describe("cutBody", () => {
     expect(cut?.rest).toContain("古いセーブ");
   });
 
+  it("keeps text to copy on the card, with the words that say what it is", () => {
+    const copy = `<div data-inf-copy=""><p>${words(40)}</p></div>`;
+    const cut = cutBody(`<p>${words(28)}</p><p>Found it.</p><p>Send this:</p>${copy}${long(40)}`);
+    expect(cut?.first).toContain(copy);
+    expect(cut?.first).toContain("Send this:");
+    expect(cut?.rest).not.toContain("data-inf-copy");
+  });
+
+  it("puts the offer's stamp in both halves, so a link from the thread finds its part in either", () => {
+    const stamp = '<i hidden data-inf-revision-offer="offer-1"></i>';
+    const cut = cutBody(`${long(20)}${long(60)}${stamp}`);
+    expect(cut?.first).toContain(stamp);
+    expect(cut?.rest).toContain(stamp);
+  });
+
   it("loses no word", () => {
     const body = `<div><p>One.</p><h3>Two</h3>${long(50)}<ul><li>Three</li></ul>${long(20)}</div>`;
     const cut = cutBody(body);
