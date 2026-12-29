@@ -1,0 +1,38 @@
+---
+// A real window of the app with a camera that moves to the part each text is about.
+import { Image } from 'astro:assets';
+import { screens, type Screen } from '../look';
+import Moves from './Moves.astro';
+
+interface Props {
+	alt: string;
+	/** `area` is the part of the window to show: left, top, width and height, each out of 100. */
+	stops: { screen: Screen; area?: string; name: string; text: string }[];
+}
+const { alt, stops } = Astro.props;
+const used = [...new Set(stops.map((stop) => stop.screen))];
+const sizes = '(max-width: 50rem) 190vw, 92rem';
+---
+
+<Moves />
+<look-closer class="play look not-content" data-auto="8">
+	<div class="play-stage window">
+		<div class="camera">
+			{used.map((screen, i) => (
+				<div data-screen={screen} data-on={i === 0 || undefined}>
+					{(['dark', 'light'] as const).map((theme) => (
+						<Image src={screens[screen][theme]} alt={i === 0 ? alt : ''} widths={[960, 1472, 2240]} sizes={sizes} class={theme} />
+					))}
+				</div>
+			))}
+			<span class="mark"></span>
+		</div>
+		<button type="button" class="play-button" data-play hidden></button>
+	</div>
+	<div class="play-steps">
+		{stops.map((stop, i) => <button type="button" data-step data-on={stop.screen} data-area={stop.area ?? '0 0 100 100'}><i>{i + 1}</i><span>{stop.name}</span></button>)}
+	</div>
+	<div class="play-texts">
+		{stops.map((stop) => <p data-text><strong>{stop.name}</strong> <Fragment set:html={stop.text} /></p>)}
+	</div>
+</look-closer>

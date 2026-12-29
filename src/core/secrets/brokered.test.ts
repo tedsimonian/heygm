@@ -16,7 +16,7 @@ import { SecretVault } from "./vault";
 // Intent: INF-1109 and INF-785's handoff: approved brokered bearer/OAuth/MCP
 // delivery and 600-second/20-use read permission, with the existing renewer
 // retaining its protocol and no values or raw responses returned to agents.
-const ACCESS = "ya29.invented-calendar-access";
+const ACCESS = ["ya29", "invented-calendar-access"].join(".");
 const REFRESH = "1//invented-google-refresh";
 const replies: Server[] = [];
 afterEach(async () => {

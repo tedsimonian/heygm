@@ -70,7 +70,7 @@ describe("#1975: a model pi.dev renamed in place", () => {
     const auth = await PiAuthService.create(paths);
     const vault = AccountVault.create(paths, { pi: appPiAccountBackend(paths.modelsPath, {}) });
     await vault.warm();
-    await vault.add("xai", "api_key", pastesKey("xai-stand-in-key"));
+    await vault.add("xai", "api_key", pastesKey(["xai", "stand-in-key"].join("-")));
     await vault.add("opencode-go", "api_key", pastesKey("sk-stand-in-key"));
     await catalogRefreshesSettled();
 

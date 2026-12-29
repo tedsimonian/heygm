@@ -1,0 +1,26 @@
+---
+// The film "From one line to a game", with a chapter for each scene.
+import { H, W } from '../demos/story';
+import Moves from './Moves.astro';
+
+interface Props {
+	/** Said to people who can't see the film. */
+	alt: string;
+	scenes: { name: string; text: string }[];
+}
+const { alt, scenes } = Astro.props;
+---
+
+<Moves />
+<factory-film class="play not-content" data-auto data-film>
+	<div class="play-stage">
+		<canvas width={W * 2} height={H * 2} role="img" aria-label={alt}></canvas>
+		<button type="button" class="play-button" data-play hidden></button>
+	</div>
+	<div class="play-steps">
+		{scenes.map((scene, i) => <button type="button" data-step><i>{i + 1}</i><span>{scene.name}</span></button>)}
+	</div>
+	<div class="play-texts">
+		{scenes.map((scene) => <p data-text><strong>{scene.name}</strong> {scene.text}</p>)}
+	</div>
+</factory-film>

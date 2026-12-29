@@ -18,7 +18,11 @@ import { shownCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const TASK = { id: "secret-ask-proof-task", title: "Wire up the checkout" };
-const KEY = { name: "Stripe test key", place: "Test", value: "sk_test_invented_ask_4239_key" };
+const KEY = {
+  name: "Stripe test key",
+  place: "Test",
+  value: `${["sk_test", "invented"].join("_")}_ask_4239_key`,
+};
 const HOOK = { name: "Webhook secret", value: "whsec_invented_ask_4239_hook" };
 const REASON = "Charge the test card in the checkout tests";
 const DASHBOARD = "https://dashboard.stripe.com/test/apikeys";

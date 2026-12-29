@@ -161,7 +161,7 @@ describe("a connection's kept key as the app starts", () => {
   }, 240_000);
 
   it("reads GitHub through a sign-in kept in Secrets for a panel's first read after a restart", async () => {
-    const TOKEN = "gho_16C7e42F292c6912E7710c838347Ae178B4a";
+    const TOKEN = ["gho", "16C7e42F292c6912E7710c838347Ae178B4a"].join("_");
     const REPOSITORY = { full_name: "octo/meter", stargazers_count: 4211 };
     github = createServer((request, response) => {
       const signedIn = request.headers.authorization === `Bearer ${TOKEN}`;

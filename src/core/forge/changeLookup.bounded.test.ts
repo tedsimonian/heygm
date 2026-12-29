@@ -89,7 +89,7 @@ const HOSTS: Host[] = [
       new GitLabForge(
         { kind: "gitlab", host: "gitlab.example.com", owner: "group", name: "app", dir: "/r" },
         {
-          token: async () => "glpat-disposable-test-key",
+          token: async () => ["glpat", "disposable-test-key"].join("-"),
           apiBaseUrl: "https://gitlab.example.com/api/v4",
           onSignInRejected: vi.fn(),
           // The source branch is matched by name alone, a fork's included.

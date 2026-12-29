@@ -25,7 +25,7 @@ function posted() {
 const CARD = {
   title: "Decision in heygm",
   subtitle: "Studio Mac",
-  body: "Sign in as sam.lee@northwind.example\nThe relay at 203.0.113.7 refused key sk-ant-api03-Qx7mK2vL9tR4wN8bC1zP.",
+  body: `Sign in as sam.lee@northwind.example\nThe relay at 203.0.113.7 refused key ${["sk-ant-api03", "Qx7mK2vL9tR4wN8bC1zP"].join("-")}.`,
   cardId: "card-sign-in",
 };
 

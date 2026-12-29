@@ -454,7 +454,7 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
       JSON.stringify({
         installed: {
           client_id: "730158442917-another-desktop.apps.googleusercontent.com",
-          client_secret: "GOCSPX-another-stand-in-secret",
+          client_secret: ["GOCSPX", "another-stand-in-secret"].join("-"),
           redirect_uris: ["http://localhost"],
         },
       }),

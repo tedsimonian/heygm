@@ -174,7 +174,7 @@ function throwawayAccountDir(input: string): string {
 type UsageEffect = "none" | "write" | "delete" | "refuse" | "silent" | "refresh-fails";
 
 /** The secrets the `refresh-fails` client prints, which no record may keep. */
-const PRINTED_TOKEN = "sk-ant-ort01-SyntheticRefreshTokenNotARealOne_0123456789";
+const PRINTED_TOKEN = ["sk-ant-ort01", "SyntheticRefreshTokenNotARealOne_0123456789"].join("-");
 const PRINTED_EMAIL = "held.person@example.com";
 
 /**

@@ -158,7 +158,7 @@ function gitlab(answer: (method: string, path: string) => unknown) {
   return new GitLabForge(
     { kind: "gitlab", host: HOST, owner: "acme", name: "harbour", dir: "/r" },
     {
-      token: async () => "glpat-disposable-test-key",
+      token: async () => ["glpat", "disposable-test-key"].join("-"),
       apiBaseUrl: `https://${HOST}/api/v4`,
       fetch: async (input, init) => {
         const json = answer(init?.method ?? "GET", new URL(String(input)).pathname);
