@@ -2,40 +2,54 @@
 title: Storyboard your game
 description: Write the story, lay out the scenes, and have the whole studio build from it.
 ---
-import Shot from '../../../components/Shot.astro';
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
 
-Stories in games have a way of drifting. The hero's name changes spelling, a character knows a secret two chapters early, and a cutscene still mentions the sword you took out in spring. HeyGM keeps your story in one place, and everyone who builds the game reads it from there.
+Stories in games drift. A name changes spelling, a character knows a secret two chapters early, and a cutscene still mentions the sword you took out in spring. HeyGM keeps your story in one place, and everyone who builds the game reads it from there.
 
-<Shot screen="story" alt="The Story screen: four scene cards in two chapters named Lost and The way back. Two are marked Approved and two Waits for you." caption="The storyboard: each scene in order, and whether you've approved it." />
+<Try
+	scene="branch"
+	title="The owl makes Pip an offer"
+	alt="A small story map. The path lights up from the owl to Pip, then to a lamp and home, or to the forest and a chest."
+	pick={{ key: 'pick', options: ['Take the lamp', 'Trust the forest'] }}
+/>
 
-## See the whole story at a glance
+## The whole story at a glance
 
-Open **Story** and your game is laid out scene by scene, chapter by chapter. Every card shows its opening line, the choice that leads to it, and whether it's ready to build. Add a scene, move it where it belongs, or open it to write the script, the branches and what changes once it's been played.
+<Look
+	alt="The Story screen: four scene cards in two chapters named Lost and The way back. Two are marked Approved and two Waits for you."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Scenes', text: 'Your game scene by scene, chapter by chapter. Move a card, or open it to write the script and the branches.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Approved', text: 'The studio only builds from pages you\'ve approved, so an idea you\'re still turning over never sneaks into the game.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'Waiting', text: 'Drafts are yours to play with. If you change an approved page, HeyGM shows you which finished work was based on the old one.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Write and World', text: 'Write is for the words. World holds your characters, places, items and secrets, a page for each.' },
+	]}
+/>
 
-## Build a world that remembers itself
+## A world that remembers itself
 
-Characters, places, groups, items, lore and secrets each get a page. Mention one anywhere in your writing and HeyGM underlines it, so a glance tells you who that is, where they first appear and what they're connected to. Misspell a name and it catches that too.
+Mention a character anywhere, and HeyGM underlines the name. One glance tells you who that is, where they first appear and what they're connected to. Misspell it, and it catches that too.
 
-## Get help without losing your voice
+It also looks for clashes, such as a character who dies in chapter two and opens a shop in chapter four, and shows you both lines side by side.
 
-Ask for a suggestion on any page, then use it, change it or ignore it. You choose which AI does the writing. If you can't decide, try the blind test: give a few models the same moment, read what they write with the names hidden, and pick the one that sounds like your game.
+## Help, without losing your voice
 
-HeyGM also looks for clashes, such as a character who dies in chapter two and opens a shop in chapter four, and shows you both lines side by side.
-
-## Only approved pages reach the game
-
-Drafts are yours to play with. The studio only works from pages you've approved, so an idea you're still turning over never sneaks into the game. If you change an approved page, HeyGM shows you which finished work was based on the old one.
+Ask for a suggestion on any page, then use it, change it or ignore it. Can't decide which AI should write? **Try the blind test:** give a few models the same moment, read them with the names hidden, and pick the one that sounds like your game.
 
 ## For every kind of game
 
-A story game can use all of it. A platformer might need four scenes and a hero. Turn on the tools that suit yours:
+<Pick
+	title="What does your story need?"
+	answers={[
+		{ pick: 'Scenes', name: 'Scenes', text: 'Chapters, cutscenes, choices and branches.' },
+		{ pick: 'Things to find', name: 'Things to find', text: 'Notes, clues and secrets that players piece together.' },
+		{ pick: 'Lines', name: 'Lines', text: 'Dialogue that changes with what the player has done.' },
+		{ pick: 'Made-up people', name: 'Made-up people', text: 'Crowds, customers and villagers, created from rules you set.' },
+	]}
+/>
 
-| Tool | Use it for |
-| --- | --- |
-| **Scenes** | Chapters, cutscenes, choices and branches |
-| **Things to find** | Notes, clues and secrets that players piece together |
-| **Lines** | Dialogue that changes with what the player has done |
-| **Made-up people** | Crowds, customers and villagers, created from rules you set |
+A story game can use all of it. A platformer might need four scenes and a hero.
 
 ## Next steps
 

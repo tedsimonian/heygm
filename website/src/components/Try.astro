@@ -1,0 +1,45 @@
+---
+// A small picture to play with: buttons or a slider change it, and a line says what happened.
+import { SCENE, type SceneName, type Values } from '../demos/scenes';
+import Moves from './Moves.astro';
+
+interface Props {
+	scene: SceneName;
+	/** What to do, in a few words. */
+	title?: string;
+	alt: string;
+	/** Buttons. The first one is pressed. */
+	pick?: { key: string; options: string[]; values?: number[] };
+	slide?: { key: string; label: string; from: number; to: number; at: number; low?: string; high?: string; unit?: string; before?: string };
+}
+const { scene, title, alt, pick, slide } = Astro.props;
+const { w, h, say } = SCENE[scene];
+const id = `${scene}-${Math.random().toString(36).slice(2, 7)}`;
+const first: Values = {};
+if (pick) first[pick.key] = pick.values?.[0] ?? 0;
+if (slide) first[slide.key] = slide.at;
+---
+
+<Moves />
+<pixel-scene class="play try not-content" data-scene={scene}>
+	{title && <p class="try-title">{title}</p>}
+	<div class="play-stage">
+		<canvas width={w * 2} height={h * 2} role="img" aria-label={alt}></canvas>
+		<button type="button" class="play-button" data-play hidden></button>
+	</div>
+	{pick && (
+		<div class="try-picks" role="radiogroup" aria-label={title ?? alt}>
+			{pick.options.map((option, i) => (
+				<label><input type="radio" name={id} data-key={pick.key} value={pick.values?.[i] ?? i} checked={i === 0} /><span>{option}</span></label>
+			))}
+		</div>
+	)}
+	{slide && (
+		<label class="try-slide">
+			<span>{slide.label}</span>
+			<input type="range" data-key={slide.key} data-keep={scene === 'swap' ? '' : undefined} min={slide.from} max={slide.to} value={slide.at} />
+			{slide.low && <span class="ends"><small>{slide.low}</small><small>{slide.high}</small></span>}
+		</label>
+	)}
+	{say && <p class="try-say" data-say aria-live="polite">{say(first)}</p>}
+</pixel-scene>

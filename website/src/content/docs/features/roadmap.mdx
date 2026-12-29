@@ -2,23 +2,39 @@
 title: The Roadmap
 description: Eight steps from a first idea to a game people play, and everything after.
 ---
-import Shot from '../../../components/Shot.astro';
+import Look from '../../../components/Look.astro';
+import Try from '../../../components/Try.astro';
 
-Every game reaches a point where you have forty things to do and no idea which one matters. The Roadmap is for that moment. It shows where your game is, what comes next, and the one decision that's waiting for you.
+Every game reaches a point where you have forty things to do and no idea which one matters. The Roadmap shows where your game is, what comes next, and the one decision that's waiting for you.
 
-<Shot screen="roadmap" alt="The Roadmap in HeyGM: eight steps drawn as cartridges along a lit wire, with a dotted line from Demo back to Build." caption="Your game's road, from Idea to New Game+." />
+<Try
+	scene="road"
+	title="Eight steps"
+	alt="Eight cartridges along a wire. The one you press rises out of its slot, and the wire lights up to it."
+	pick={{ key: 'step', options: ['Idea', 'Prototype', 'Plan', 'Build', 'Demo', 'Polish', 'Release', 'New Game+'] }}
+/>
+
+<Look
+	alt="The Roadmap in HeyGM: eight steps drawn as cartridges along a lit wire, with a dotted line from Demo back to Build."
+	stops={[
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Your road', text: 'Finished steps are lit. The GM stands on the one you\'re at.' },
+		{ screen: 'roadmap', area: '7 34 30 27', name: 'The loop', text: 'Build and Demo go around as often as your game needs. This one is on round 2.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Right now', text: 'Who is working on what. You can leave, and the GM calls you when it\'s your turn.' },
+		{ screen: 'roadmap', area: '45 61 54 38', name: 'What waits', text: 'The next parts of your game, in an order that makes sense. They start when you say so.' },
+	]}
+/>
 
 ## 1. Idea
 
-Describe your game and shape it with the GM. By the end you have the idea in a sentence, the feeling you're after, a mood, a size you can finish, and the few things that must stay true whatever happens.
+Shape your game with the GM until you have it in a sentence, with the feeling you're after and a size you can finish.
 
 ## 2. Prototype
 
-Build the core loop and nothing else. It's the thing players do over and over, made with plain shapes, and you play it before anyone spends an hour on art. Your first version runs in any browser, and this is also where you [pick an engine](../../guides/engines/), if your game wants one. If the loop isn't fun yet, you've found out at the cheapest possible moment.
+Build the core loop with plain shapes, and play it before anyone spends an hour on art. This is also where you [pick an engine](../../guides/engines/), if your game wants one.
 
 ## 3. Plan
 
-Now decide how big the game really is. You settle the size, the look and the list of parts, and HeyGM turns them into a plan with an order that makes sense. For an online game, connecting two players comes first.
+Settle the size, the look and the parts. HeyGM turns them into a plan. For an online game, connecting two players comes first.
 
 ## 4. Build
 
@@ -26,29 +42,27 @@ Make one part at a time, finished enough to be proud of, and play each one the m
 
 ## 5. Demo
 
-Put a full slice of the game in front of people. Write down what they did and said, and turn each note into a fix, something for the next round, or a polite no. Then go back to Build for the next part.
-
-**Build and Demo are a loop.** You go around as often as your game needs, and every round leaves you with something better and playable.
+Put a full slice of the game in front of people. Turn each note into a fix, something for the next round, or a polite no. Then go back to Build for the next part.
 
 ## 6. Polish
 
-The big pieces are in. This step is for bugs, balance, difficulty, readability and the hundred small touches that make a game feel finished. New features wait.
+Bugs, balance, difficulty, readability and the hundred small touches that make a game feel finished.
 
 ## 7. Release
 
-Choose your stores and follow a checklist for each one. HeyGM also goes over the things that are hard to add later, like crash reports, version numbers and a place for feedback. When everything's ready, you press the button. [Get ready to launch](../launch/)
+Choose your stores and follow a checklist for each one. HeyGM also covers what's hard to add later, like crash reports and version numbers. [Get ready to launch](../launch/)
 
 ## 8. New Game+
 
-In games, New Game+ means you play again, but stronger. Now your game does the same. Listen to your players, fix what hurts, and make each update better than the last. [After launch](../after-launch/)
+You play again, but stronger. Listen to your players, fix what hurts, and make each update better than the last. [After launch](../after-launch/)
 
 ## A guide, never a gate
 
-Skip a step, jump ahead or go back to an old one. HeyGM keeps every answer, and if changing one affects a later step, that step gets a mark so you can take another look. You can ignore the Roadmap completely and just talk to the GM.
+Skip a step, jump ahead or go back. HeyGM keeps every answer, and marks the later steps a change affects. You can also ignore the Roadmap and just talk to the GM.
 
 ## As much help as you want
 
-Tell HeyGM how much you know about game design, code, art and releasing a game. You can be a professional artist who has never written a line of code, and get help to match: short questions about art, and plenty of explaining about code. Change it whenever you like.
+Tell HeyGM how much you know about game design, code, art and releasing. An artist who has never written code gets short questions about art and plenty of explaining about code. Change it whenever you like.
 
 ## Next steps
 

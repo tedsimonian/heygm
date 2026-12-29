@@ -2,37 +2,50 @@
 title: One source of truth
 description: Every decision about your game in one place, read by everyone who builds it.
 ---
-import Shot from '../../../components/Shot.astro';
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
 
-Ask an AI to build a game over a few weeks and sooner or later it forgets something. The double jump you removed comes back. The merchant changes his prices. The third boss has never heard of the first two.
+Ask an AI to build a game over a few weeks, and sooner or later it forgets something. The double jump you removed comes back. The third boss has never heard of the first two.
 
-HeyGM keeps a record of your game that outlasts any conversation. It holds what was decided, who decided it and why, and the whole studio works from it.
+HeyGM keeps a record of your game that outlasts any conversation. Change one line of it, and watch where it goes:
 
-<Shot screen="decisions" alt="A list of decisions about the example game, such as: The hero has one long jump. Each one says who decided it and why, and has a Change button." caption="Every decision, with its reason." />
+<Try
+	scene="ripple"
+	title="How long should the jump be?"
+	alt="A notebook in the middle sends a change along wires to four cartridges: levels, story, code and tests. Each one gets a tick."
+	slide={{ key: 'long', label: 'Jump length, in blocks', from: 3, to: 12, at: 6, low: 'A hop', high: 'A leap' }}
+/>
+
+## Every decision, with its reason
+
+<Look
+	alt="A list of decisions about the example game. Each one says who decided it and why, and has a Change button."
+	stops={[
+		{ screen: 'decisions', area: '1 44 62 30', name: 'What', text: 'Every decision in plain words. "A fall costs three seconds, never a life."' },
+		{ screen: 'decisions', area: '1 44 40 10', name: 'Who and why', text: 'You see whether you or a guy decided it, and the reason. Six months from now, that reason saves you an afternoon.' },
+		{ screen: 'decisions', area: '60 44 39 30', name: 'Change it', text: 'Press <b>Change</b> and say it your way. Everyone on that part of the game hears what it was, what it is now and why. A guy who finished an hour ago hears it too.' },
+	]}
+/>
+
+What you decide stays decided. The guys write down what they learn while building, and changing one of your lines takes your word.
 
 ## What it remembers
 
-| Part | What's in it |
-| --- | --- |
-| **The vision** | What your game is and how it should feel, in your own words |
-| **Decisions** | "The sword does 14 damage, because fights felt slow" |
-| **The story** | Every approved scene, character, place and secret |
-| **Your systems** | Loot, skills, levels and the rest, straight from your game's files |
-| **Art and sound** | Your style rules, and where each file came from |
-
-## Change your mind, and the studio hears about it
-
-Open the decisions, press **Change** and say it your way. Everyone who is working on that part of the game gets told what it was, what it is now and why. A guy who finished an hour ago hears it too, in case the work needs another look.
-
-What you decide stays decided until you say otherwise. The guys write down what they learn while building, and changing one of your lines takes your word.
-
-## Why the reasons matter
-
-Six months from now you'll look at a jump height of 3.2 and wonder where on earth that came from. "Because 3.5 let players skip the second cave" saves you an afternoon.
+<Pick
+	title="What's in the record?"
+	answers={[
+		{ pick: 'The vision', name: 'The vision', text: 'What your game is and how it should feel, in your own words.' },
+		{ pick: 'Decisions', name: 'Decisions', text: '"The sword does 14 damage, because fights felt slow."' },
+		{ pick: 'The story', name: 'The story', text: 'Every approved scene, character, place and secret. <a href="../story/">See the storyboard</a>' },
+		{ pick: 'Your systems', name: 'Your systems', text: 'Loot, skills, levels and the rest, straight from your game\'s files. <a href="../editors/">See the editors</a>' },
+		{ pick: 'Art and sound', name: 'Art and sound', text: 'Your style rules, and where each file came from. <a href="../art-and-sound/">See the library</a>' },
+	]}
+/>
 
 ## It lives with your game
 
-Your decisions, your answers and your art records sit inside your game's own folder, in plain files. Commit them with your project, and the reasons behind your game go wherever it goes. Your story is kept safe in HeyGM itself.
+Your decisions, answers and art records sit inside your game's own folder, in plain files. Commit them with your project, and the reasons behind your game go wherever it goes. Your story is kept safe in HeyGM itself.
 
 ## Next steps
 

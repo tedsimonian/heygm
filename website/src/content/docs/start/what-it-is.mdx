@@ -2,57 +2,60 @@
 title: What is HeyGM?
 description: A software factory for designing and building games, running on your desktop.
 ---
-import Shot from '../../../components/Shot.astro';
+import Film from '../../../components/Film.astro';
+import Look from '../../../components/Look.astro';
+import Tiles from '../../../components/Tiles.astro';
 
-Making a game takes a whole studio. Someone shapes the idea and someone else writes the story. Then there are levels to build, characters to draw and animate, code, sound, netcode, testing, and a release to plan. Doing all of that alone is where most game ideas stall.
+You bring the idea. HeyGM brings the studio: AI agents that design, draw, code and test your game, led by one you can talk to, the GM (short for game master).
 
-HeyGM puts that studio on your desktop. It's a free, open source software factory made specifically for game design and development. You describe what you want, AI agents design, draw, code and test it, and a new version of your game comes back ready to play. You run the whole thing by talking to one lead: the GM, short for game master.
+It's a free, open source desktop app, made for game design and development and nothing else.
 
-<Shot screen="studio" alt="The studio in HeyGM: a red handheld console in the middle of a circuit board, with cartridges at work in places named Game design, Story, Levels, UI, Sound, Art, Animation, Code, Tests and Release." caption="The studio: the GM in the middle, with every guy at work in its own place." />
+<Film
+	alt="An animated story in six scenes. A small idea goes to the GM, the GM hands out the work, agents fill the whole board, a level turns from grey shapes into a night valley, a test run falls into a gap that gets fixed, and the finished game plays on a handheld."
+	scenes={[
+		{ name: 'Say it', text: '"A small hero has to get home before the moon goes down." One line is enough.' },
+		{ name: 'Split it', text: 'Your GM turns the idea into jobs and hands each one to the right guy.' },
+		{ name: 'Scale it', text: 'Two guys for a small fix, a whole floor of them for a new world. There is no set team size.' },
+		{ name: 'Build it', text: 'Levels, art, animation and code all happen at the same time, from the same story and the same rules.' },
+		{ name: 'Play it', text: "HeyGM plays the new version first. If the hero can't make the jump, it goes back to be fixed." },
+		{ name: 'Keep it', text: 'You get a game you can pick up and play. Then you say what to change.' },
+	]}
+/>
 
 ## A factory built for games
 
-A coding agent on its own gives you one worker and a chat window. A software factory gives you the whole production line: work gets planned, split up, handed out, built, checked and put together, with many agents on it at the same time.
+A coding agent gives you one worker and a chat window. **A software factory gives you the whole production line**, with many agents planning, building and checking at once.
 
-HeyGM is the harness that runs that line, and every part of it is made for games. The agents know about core loops, level pacing and boss fights. They work from your story and your rules, use the engine and art tools you like, and check their work by playing it. There's no set team size, so your GM brings in as many as the job calls for. [Step inside the studio](../../features/studio/)
+HeyGM is the harness that runs that line. Its agents know about core loops, level pacing and boss fights, and they check their work by playing it.
 
-## What you can do with HeyGM
+<Look
+	alt="The studio in HeyGM: a red handheld console in the middle of a circuit board, with cartridges at work around it."
+	stops={[
+		{ screen: 'studio', name: 'The studio', text: 'This is HeyGM at work. Every cartridge is an agent busy with one part of your game.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Your GM', text: 'The one you talk to. It plans the work, hands it out and calls you when it needs a decision.' },
+		{ screen: 'studio', area: '10 6 82 20', name: 'The guys', text: 'Game design, story, levels, UI and sound sit along the top. Art, animation, code, tests and release are below. <a href="../../features/studio/">Meet them all</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: 'You', text: 'Press <b>Talk to your GM</b> and say what you want next. That is the whole job.' },
+	]}
+/>
 
-### Start a game from one line
+## What you can do with it
 
-"A small hero has to get home before the moon goes down" is all it takes. HeyGM asks a few questions about that exact game, draws the answers so you can pick what looks right, and builds a first version you can play in your browser. [Make your first game](../first-game/)
-
-### Turn a feeling into a fix
-
-Tell the GM "the first jump is too hard" or "I got bored halfway". It looks for the cause, shows you a few ways to change it, and puts the right guy on the one you choose. [Fix a game that isn't fun](../../guides/not-fun/)
-
-### Storyboard the whole thing
-
-Lay out your scenes, write your characters and branch the story, all in one place. The studio builds only from the pages you've approved. [See the storyboard](../../features/story/)
-
-### Shape every system by hand
-
-HeyGM builds editors around your own game: drop rates, loot tables, passive trees, skills, levels, or whatever else it runs on. Change a value, try it, save it, and your game's files update to match. [Open the editors](../../features/editors/)
-
-### Play builds that have already been played
-
-Once your game has its checks, HeyGM opens each new version, presses the keys, takes pictures and looks for problems before it reaches you. A build that fails goes back to the guy who made it. [How playtesting works](../../features/playtesting/)
-
-### Keep the whole game in sync
-
-Your story, rules, numbers and the reasons behind them live in one record that the whole studio works from. When you change a decision, everyone working on that part of the game hears about it. [One source of truth](../../features/one-record/)
-
-### Use the tools you already love
-
-HeyGM works with Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, Meshy and ElevenLabs, and helps you install an engine if you don't have one. [Connect your tools](../../features/game-tools/)
-
-### Go all the way to release
-
-Eight steps lead from the first idea to a released game and the updates after it, with a checklist for the store you choose. If you already know the way, skip ahead. [Follow the Roadmap](../../features/roadmap/)
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: 'Start from one line', text: 'Get a first version you can play in your browser.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: 'Point at what you mean', text: 'HeyGM draws the answers, and you pick the one that looks right.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: 'Storyboard it', text: 'Scenes, characters and choices, in one place.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: 'Tune every system', text: 'Editors made for your loot, skills, levels and more.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: 'Keep it in sync', text: 'Change one decision, and the whole studio hears it.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: 'Use your own tools', text: 'Unity, Unreal, Godot, Blender, ElevenLabs and others.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: 'Follow it to release', text: 'Eight steps, with a checklist for your store.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: "Fix what isn't fun", text: 'Say "I got bored halfway" and get to the cause.' },
+	]}
+/>
 
 ## You run the studio
 
-The final say is yours. Unless you tell it otherwise, HeyGM asks before it merges a change, and it asks before any paid job that goes over your limit. Your game sits in a folder on your own computer, and when it's time to release, you're the one who presses the button.
+HeyGM asks before it merges a change, and before a paid job goes over your limit. Your game sits in a folder on your own computer, and you're the one who presses release.
 
 | | |
 | --- | --- |
@@ -66,4 +69,3 @@ The final say is yours. Unless you tell it otherwise, HeyGM asks before it merge
 
 - [Install HeyGM](../install/) and connect your AI
 - [Make your first game](../first-game/), from one line to something you can play
-- [Meet the GM and the guys](../../features/studio/) who do the work
