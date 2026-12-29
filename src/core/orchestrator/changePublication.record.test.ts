@@ -28,7 +28,7 @@ describe("the review record at the end of a published story", () => {
     ["reviewed", false, undefined, false],
     ["reviewed", false, true, true],
   ] as const)(
-    "INF-1793: a %s story, checks naming the record %s and a crewmate's ask %s, carries no-mistakes' attestation: %s",
+    "INF-1793: a %s story, checks naming the record %s and a helper's ask %s, carries no-mistakes' attestation: %s",
     async (rigor, checksRead, record, carried) => {
       const at = await saved();
       at.tasks.placement.setDevice("ab12cd34", null);

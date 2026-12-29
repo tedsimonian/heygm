@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -21,7 +22,7 @@ const WORDS = "Walk the moth along the harbor wall and list each spot where it g
 
 async function openJobs(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Automatic jobs", exact: true }).click();
+  await openSettingsPlace(page, "jobs");
   return settingsSection(page, "automation");
 }
 

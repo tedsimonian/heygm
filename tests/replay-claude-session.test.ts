@@ -70,7 +70,7 @@ const MODEL = "claude-opus-5-5";
 /** The captain's words, in the order the session hears them. */
 const CAPTAIN = {
   fix: "Can you fix the flaky sign-in test? It fails about one run in five.",
-  status: "How is the crew doing?",
+  status: "How is the helpers doing?",
   steer: "Also have someone fix the typo on the settings page.",
   ask: "Should we ship the release tonight, or wait for the sign-in fix?",
 };
@@ -80,7 +80,7 @@ const CAPTAIN = {
  * docs/task-capture.md "How a message ends"), so the status turn shows one.
  */
 const STATUS_CARD = {
-  title: "Crewmate 1 is on the flaky sign-in test",
+  title: "Helper 1 is on the flaky sign-in test",
   body: "<p>Crewmate 1 is fixing the sign-in test that fails about one run in five.</p>",
   answering: true,
   standalone: true,
@@ -277,7 +277,7 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
           goal: "The sign-in test passes on every run.",
           user_words: CAPTAIN.fix,
         }),
-      (request, res) => answerText(request, res, "Crewmate 1 is on the flaky sign-in test."),
+      (request, res) => answerText(request, res, "Helper 1 is on the flaky sign-in test."),
       (request, res) => {
         statusArrived();
         void statusHeld.then(() => answerTool(request, res, "emit_card", STATUS_CARD));
@@ -292,7 +292,7 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
         answerText(
           request,
           res,
-          "Crewmate 1 is still on the sign-in test; crewmate 2 is fixing the settings typo.",
+          "Helper 1 is still on the sign-in test; helper 2 is fixing the settings typo.",
         ),
       (request, res) => answerTool(request, res, "emit_card", CARD),
       (request, res) => answerText(request, res, "The choice is on the card."),
@@ -362,7 +362,7 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
         user: CAPTAIN.fix,
         ops: [],
         names: ["spawn_crewmate"],
-        closing: "Crewmate 1 is on the flaky sign-in test.",
+        closing: "Helper 1 is on the flaky sign-in test.",
       },
       { kind: "user", user: CAPTAIN.status, ops: [], names: ["emit_card"], closing: "" },
       // The steer the client folded into the running turn is a turn of its
@@ -372,7 +372,7 @@ describe("a Claude-served Firstmate session, recorded and replayed (W1 S11)", ()
         user: CAPTAIN.steer,
         ops: [],
         names: ["spawn_crewmate"],
-        closing: "Crewmate 1 is still on the sign-in test; crewmate 2 is fixing the settings typo.",
+        closing: "Helper 1 is still on the sign-in test; helper 2 is fixing the settings typo.",
       },
       {
         kind: "user",

@@ -39,7 +39,7 @@ export type TaskHoldWords = { title: string; text: string };
 const SOONER = "Ask your GM to start it sooner on another model.";
 
 /** Where the captain places a model at a level. */
-const MODELS_PLACE = "Settings → Intelligence → Models";
+const MODELS_PLACE = "Settings → AI and spending → Models";
 
 /**
  * What a level the work asked for lacks when no reset can end its wait, and

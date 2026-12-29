@@ -271,7 +271,7 @@ describe("no card asks the captain about a wait another owner holds (property, I
         found.push(`${label}: told ${run.wakes} time(s) about a wait it owns`);
       if (owner === "none" && !c.paused && !run.card)
         found.push(`${label}: no card after ${run.wakes} unanswered wake(s)`);
-      if (c.paused && run.card) found.push(`${label}: card while the first mate held its wake`);
+      if (c.paused && run.card) found.push(`${label}: card while the GM held its wake`);
     }
     expect(found).toEqual([]);
   });

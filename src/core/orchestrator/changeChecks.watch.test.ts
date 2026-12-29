@@ -37,7 +37,7 @@ describe('the check watch\'s side of a reading (docs/forge.md, "The check watch"
     expect(said).not.toContain("End your turn now and wait");
     const told = (await service.checks.run("ab12cd34")).text;
     expect(told).toContain("absentChecks");
-    expect(told).not.toContain("will wake the crewmate when the first check fails");
+    expect(told).not.toContain("will wake the helper when the first check fails");
     // Still pending and watched, in case checks are about to start.
     expect(service.checks.reading("ab12cd34")?.overall).toBe("pending");
     expect(tasks.get("ab12cd34")?.delivery?.ciWatch?.head).toBe("feedbeef");
@@ -311,7 +311,7 @@ ${said}`);
         outcome: "passed",
         check: replacement,
         evidence:
-          "The crew verified the preserved repair through the renamed affected-journey job and local prompt journey.",
+          "The helpers verified the preserved repair through the renamed affected-journey job and local prompt journey.",
       },
     });
     const delivery = tasks.get(task.id)!.delivery!;
@@ -743,7 +743,7 @@ ${said}`);
       const refused = await service.checks.readWatched("ab12cd34");
       expect(refused).toMatchObject({ kind: "failed", transient: false, signIn: true });
       expect(refused.kind === "failed" && refused.problem).toContain(
-        "Report this as a blocker: the captain signs in to GitHub in the app's Settings.",
+        "Report this as a blocker: the user signs in to GitHub in the app's Settings.",
       );
     });
   });

@@ -103,7 +103,7 @@ describe("the priority notice (docs/report-sort.md)", () => {
     expect(before.gate?.kind).toBe("at-time");
 
     expect(await h.update({ priority: 0 })).toBe(
-      `Updated ${h.record()?.key}: priority 0. The app tells its crewmate the new priority.`,
+      `Updated ${h.record()?.key}: priority 0. The app tells its helper the new priority.`,
     );
     expect(h.told()).toEqual(["normal (P2) -> urgent (P0)"]);
     await endTurn(h.crewmate, h.taskId, "Noted; nothing needs asking again.");
@@ -132,9 +132,7 @@ describe("the priority notice (docs/report-sort.md)", () => {
     const prompts = h.crewmate.promptCalls.length;
     expect(await h.update({ title: "Release 1.4" })).toContain('title "Release 1.4".');
     expect(await h.update({ priority: 2 })).toBe(`${h.record()?.key} is unchanged.`);
-    expect(await h.update({ title: "Release 1.5", priority: 2 })).not.toContain(
-      "tells its crewmate",
-    );
+    expect(await h.update({ title: "Release 1.5", priority: 2 })).not.toContain("tells its helper");
     expect(h.crewmate.promptCalls).toHaveLength(prompts);
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
   });
@@ -155,7 +153,7 @@ describe("the priority notice (docs/report-sort.md)", () => {
   it("sends nothing for a change back before the crewmate read the first", async () => {
     const h = await working();
     await h.update({ priority: 0 });
-    expect(await h.update({ priority: 2 })).not.toContain("tells its crewmate");
+    expect(await h.update({ priority: 2 })).not.toContain("tells its helper");
     await endTurn(h.crewmate, h.taskId, "The build is ready.");
     expect(h.told()).toEqual([]);
     expect(h.inbox.allFor(h.taskId)).toEqual([]);
@@ -190,7 +188,7 @@ describe("the priority notice (docs/report-sort.md)", () => {
     await h.update({ priority: 1 });
     readPrompt(h.crewmate);
     await failTurn(h.crewmate, h.taskId, "upstream 529");
-    expect(await h.update({ priority: edit.to })).toContain("tells its crewmate the new priority");
+    expect(await h.update({ priority: edit.to })).toContain("tells its helper the new priority");
     if (h.told().length === 1) await sweepWhenDue(h, h.taskId);
     expect(h.told()).toEqual(["normal (P2) -> high (P1)", edit.told]);
     readPrompt(h.crewmate);

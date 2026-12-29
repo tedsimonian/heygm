@@ -181,7 +181,7 @@ export function keptMessageWords(
     client: `Your GM answers it once ${provider} can run on ${HERE.this}`,
     unavailable: "Your GM answers it once an account can run it",
   };
-  return `Your message is saved. ${sentence} ${wayBack[pause]}, or choose another model for your GM in Settings, under Intelligence.`;
+  return `Your message is saved. ${sentence} ${wayBack[pause]}, or choose another model for your GM in Settings, under AI and spending.`;
 }
 
 /** A lost sign-in, in `Flagship.pauseSentence`'s words: the account by its label. */

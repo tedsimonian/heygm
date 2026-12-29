@@ -34,6 +34,7 @@ import {
 } from "./personalFixtures";
 import { feedLineOf } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -96,6 +97,7 @@ test.describe
       expect(await panelsPreference(launched)).toEqual({ enabled: true, offReason: null });
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await openSettingsPlace(page, "general", { item: "your-panels" });
       await expect(
         settingRow(page, "your-panels").getByText(YOUR_PANELS_WORDS.title),
       ).toBeVisible();
@@ -125,6 +127,7 @@ test.describe
       await page.evaluate(() => window.heygm.settings.setPanels(false));
       await expect.poll(() => mountedIds(launched)).toEqual([]);
       await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await openSettingsPlace(page, "general", { item: "your-panels" });
       await expect(panelsSwitch(page)).toHaveAttribute("aria-checked", "false");
       await panelsSwitch(page).click();
       await expect
@@ -211,6 +214,7 @@ test.describe
           ).toBeVisible({ timeout: 30_000 });
           // And Settings says why rather than reading as a switch they forgot.
           await safe.page.getByRole("button", { name: "Settings", exact: true }).click();
+          await openSettingsPlace(safe.page, "general", { item: "your-panels" });
           await expect(
             settingRow(safe.page, "your-panels").getByText(YOUR_PANELS_WORDS.safeMode),
           ).toBeVisible();
@@ -259,6 +263,7 @@ test.describe
           // but the crash count started over, so this is an ordinary launch.
           expect(await panelsPreference(next)).toEqual({ enabled: false, offReason: "safe-mode" });
           await next.page.getByRole("button", { name: "Settings", exact: true }).click();
+          await openSettingsPlace(next.page, "general", { item: "your-panels" });
           await panelsSwitch(next.page).click();
           await expect
             .poll(() => panelsPreference(next))

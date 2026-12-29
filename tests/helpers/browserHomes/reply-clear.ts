@@ -23,7 +23,7 @@ export default function seed(userDataDir: string, { cardId, title }: Input): voi
       title: "Fix the flaky test",
       status: "idle",
       worktreeDir,
-      outcome: "The card is up and I am holding for the captain.",
+      outcome: "The card is up and I am holding for the user.",
     });
     new CardStore(db).upsert({
       id: cardId,

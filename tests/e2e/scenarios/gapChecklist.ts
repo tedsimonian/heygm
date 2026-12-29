@@ -111,7 +111,7 @@ export const gapChecklist: Scenario =
     if (!turn.results.length)
       return { calls: [{ name: "bash", args: { command: "git rev-parse HEAD" } }] };
     const head = turn.results[0]?.match(/[0-9a-f]{40}/)?.[0];
-    if (!head) throw new Error("The scripted crewmate needs its working copy's commit.");
+    if (!head) throw new Error("The scripted helper needs its working copy's commit.");
     const next = steps(head)[turn.results.length - 1];
     return next ? { calls: [next] } : { text: "The four gaps wait on your answer." };
   };

@@ -2,7 +2,7 @@
 
 Automic Vault keeps secrets in the macOS Keychain and never prints one.
 It hands secrets only to a program it starts (`av inject +NAME ... -- <program>`), after its own approval window names the asking and receiving programs.
-A bring makes HeyGM start `av inject` with `/usr/bin/env -0` as the receiving program and read what it prints, so the captain presses twice: once on HeyGM's card and once in Automic Vault's window.
+A bring makes HeyGM start `av inject` with `/usr/bin/env -0` as the receiving program and read what it prints, so the user presses twice: once on HeyGM's card and once in Automic Vault's window.
 One name can hold a value used everywhere (Automic Vault's Global Value) and a value for each project folder (a Project Value); Automic Vault picks the nearest project folder at or above the folder the command runs in, and the global value when none matches.
 
 This recipe follows Automic Vault's published documents; it has not been tried against the app yet, so say in your report what happened at each step.
@@ -19,7 +19,7 @@ This recipe follows Automic Vault's published documents; it has not been tried a
    Keep the names whose `source` is `project`: they are that project's values.
    A `projectDirectory` above the project's folder is a value several folders share; it is still the value this project uses, so bring it with this project's place.
 
-Each `av list` may raise Automic Vault's own approval window on this Mac; the captain approves it there.
+Each `av list` may raise Automic Vault's own approval window on this Mac; the user approves it there.
 Automic Vault never hands out its hardened sign-ins, SSH keys or GPG keys: they are out of scope.
 
 ## Bring
@@ -27,7 +27,7 @@ Automic Vault never hands out its hardened sign-ins, SSH keys or GPG keys: they 
 One bring for the value used everywhere, run in `/`, with no place:
 
 ```sh
-heygm-secrets-axi bring --id av-global --reason 'Move the secrets the captain keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--allow-missing-keys","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
+heygm-secrets-axi bring --id av-global --reason 'Move the secrets the user keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","--allow-missing-keys","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
 ```
 
 One bring per project with project values, run in that project's folder, each secret with the project's name as its place:
@@ -52,7 +52,7 @@ heygm-secrets-axi bring --id av-global-tmpdir --reason 'Move the Automic Vault s
 
 Descriptor mode needs a fresh approval in Automic Vault each time, accepts no `--allow-missing-keys`, and each value must fit a pipe's buffer.
 A bring that ends `failed` carries only its exit code, which cannot tell values too large for the environment from a refused name or a declined approval in Automic Vault's window.
-Report the exit code and ask the captain once on a card before splitting its names across smaller brings, since each smaller bring raises one more card and approval.
+Report the exit code and ask the user once on a card before splitting its names across smaller brings, since each smaller bring raises one more card and approval.
 A single value too large for both the environment and a pipe fits no bring: report its name instead.
 
 ## An older Automic Vault
@@ -61,10 +61,10 @@ An older version (such as 2.7) keeps only values used everywhere, so there are n
 Its `av list` prints the saved names; bring them all in one bring with no place, run in `/`, as the value used everywhere:
 
 ```sh
-heygm-secrets-axi bring --id av-global --reason 'Move the secrets the captain keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
+heygm-secrets-axi bring --id av-global --reason 'Move the secrets the user keeps in Automic Vault into Secrets' --from '{"tool":"Automic Vault","source":{"run":["av","inject","+API_TOKEN","+DATABASE_URL","--","/usr/bin/env","-0"],"folder":"/"},"reads":"env0","secrets":[{"name":"API_TOKEN"},{"name":"DATABASE_URL"}]}'
 ```
 
 Leave out `--allow-missing-keys`: the names come straight from `av list`, and this recipe has not confirmed an older version takes the flag.
-If the bring ends `failed`, report its exit code and ask the captain once on a card before bringing the names one per bring to find the one that fails, since each raises one more card and approval.
+If the bring ends `failed`, report its exit code and ask the user once on a card before bringing the names one per bring to find the one that fails, since each raises one more card and approval.
 It has no descriptor mode, so a secret named like one of the receiving program's own variables cannot be brought: report its name.
-Say in your report that project values need a newer Automic Vault, which the captain can install to move them.
+Say in your report that project values need a newer Automic Vault, which the user can install to move them.

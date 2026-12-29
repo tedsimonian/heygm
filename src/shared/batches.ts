@@ -1198,7 +1198,7 @@ export const BATCH_STATUS_WORDS = {
   /** Its batch passed and waits for a member whose crewmate owes an answer to the captain's words. */
   // i18n-exempt: a batch check's status words are served to models, which read English.
   waitsFor: (task: string) =>
-    `In a batch whose checks passed; it waits for ${task}, whose crewmate has not yet answered the captain's newer words`,
+    `In a batch whose checks passed; it waits for ${task}, whose helper has not yet answered the user's newer words`,
 } as const;
 
 const TIME_OF_DAY: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };

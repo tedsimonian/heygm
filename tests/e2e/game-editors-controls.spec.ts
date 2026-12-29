@@ -132,6 +132,7 @@ test("every control of the editors does what it says", async () => {
     await page.emulateMedia({ colorScheme: theme });
     await page.evaluate(async (t) => {
       await window.heygm.repos.setup({ kind: "init", name: "all" });
+      await window.heygm.repos.setup({ kind: "init", name: "none-yet" });
       document.documentElement.dataset.theme = t;
     }, theme);
     const folder = await page.evaluate(
@@ -178,12 +179,16 @@ test("every control of the editors does what it says", async () => {
 
     // All editors: each opens by its card, and one names what will not open.
     await expect(page.locator("[data-editors-card]")).toHaveCount(6);
+    // With a second game that has none, it says whose these are.
+    await expect(page.locator("[data-editors-list] h3")).toHaveText("all");
     await expect(
       page.locator('[data-editors-card="f-broken"]').getByText(m.editorWontOpen()),
     ).toBeVisible();
     await shot("all");
     await btn(m.editorsAskOne()).click();
     await expect(inSheet(m.editorAskSend())).toBeDisabled();
+    // The person may type at once.
+    await expect(sheet.getByRole("textbox")).toBeFocused();
     await sheet.getByRole("textbox").fill("The shops and their prices");
     await shot("ask-one");
     await inSheet(m.editorAskSend()).click();

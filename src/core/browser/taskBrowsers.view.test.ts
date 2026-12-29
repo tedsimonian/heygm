@@ -103,7 +103,7 @@ describe("the captain's view of a task's browser", () => {
       stopped: "captain",
     });
     expect((await browser.inspect({})).text).toContain(
-      "This task's browser was stopped by the captain.",
+      "This task's browser was stopped by the user.",
     );
   });
 
@@ -124,7 +124,7 @@ describe("the captain's view of a task's browser", () => {
     expect(browsers.fact("t1")).toMatchObject({ state: "open", site: "localhost:5173" });
     const told = (await browser.inspect({})).text;
     expect(told).toContain(
-      "Your earlier browser was stopped by the captain. The captain opened this task's browser again at http://localhost:5173/signup: a fresh one, with nothing signed in.",
+      "Your earlier browser was stopped by the user. The user opened this task's browser again at http://localhost:5173/signup: a fresh one, with nothing signed in.",
     );
     expect((await browser.inspect({})).text).not.toContain("opened this task's browser again");
     // Open again on an open browser changes nothing.

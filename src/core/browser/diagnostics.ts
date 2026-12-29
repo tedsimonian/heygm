@@ -113,7 +113,7 @@ export class PageDiagnostics {
       const counts = [...this.counts].map(([level, count]) => `${level}: ${count}`).join(", ");
       const head = `Console: ${total} messages${counts ? ` (${counts})` : ""}.`;
       if (hidden)
-        return `${head}\nOn a page that may show the captain's account, only counts are passed on.`;
+        return `${head}\nOn a page that may show the user's account, only counts are passed on.`;
       const omitted = total - this.console.length;
       return [
         head,

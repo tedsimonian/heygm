@@ -437,7 +437,7 @@ export class CrewStarts {
       throw new Error(`The repository for task ${taskId} is no longer registered.`);
     }
     if (this.core.tasks.has(taskId)) {
-      throw new Error(`Task ${taskId} already has a running crewmate.`);
+      throw new Error(`Task ${taskId} already has a running helper.`);
     }
     const crewmate = this.core.sessions.nameCrewmate();
     const record = this.core.options.tasks.get(taskId);
@@ -706,7 +706,7 @@ export class CrewStarts {
         this.core.options.accountlessServes?.(routedModel) !== true
       ) {
         throw new Error(
-          "No eligible account can serve the selected model now. Check your accounts and their allowance in Settings → Intelligence.",
+          "No eligible account can serve the selected model now. Check your accounts and their allowance in Settings → AI and spending.",
         );
       }
       if (accountId) task.accountId = accountId;

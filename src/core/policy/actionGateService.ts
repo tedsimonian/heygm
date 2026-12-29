@@ -82,16 +82,16 @@ export function verdictLine(record: GateRecord): string {
     admin: "an administrator's rule refuses it",
     hook:
       record.hook?.answer === "ask"
-        ? `the hook ${record.hook.name} holds it for the captain's yes`
+        ? `the hook ${record.hook.name} holds it for the user's yes`
         : record.hook?.answer === "fail-result"
           ? `the hook ${record.hook.name} failed its result after it ran`
-          : `the hook ${record.hook?.name ?? "of the captain's"} refuses it`,
+          : `the hook ${record.hook?.name ?? "of the user's"} refuses it`,
     full: "Full access",
     "runtime-review": "the model's own reviewer decides",
     reviewer: record.cut
       ? "too long for the reviewer to read"
       : `the reviewer answered ${record.review ?? "failed"}`,
-    consent: "the captain's yes for this exact call",
+    consent: "the user's yes for this exact call",
     ask: "Ask first, with no yes for this call",
     held: "its program held it, with no yes for this call",
   };
@@ -110,7 +110,7 @@ export function writeReviewLine(record: GateRecord): string {
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
   const read = record.cut ? cut : `the reviewer answered ${record.review ?? "failed"}`;
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
-  const goes = "it goes on to the captain's yeses";
+  const goes = "it goes on to the user's yeses";
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
   const next = record.run ? goes : "it does not go without a click";
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data

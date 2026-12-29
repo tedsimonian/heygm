@@ -92,7 +92,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
     await run(other, "commit", "--allow-empty", "-m", "feat: the merged change (#2)");
     await run(other, "push", "origin", "main");
     merged = await git(other, ["rev-parse", "HEAD"]);
-    writeFileSync(join(folder, "draft.txt"), "the captain's draft\n");
+    writeFileSync(join(folder, "draft.txt"), "the user's draft\n");
     const ship = (id: string, title: string) =>
       seedTask(harness.tasks, {
         id,
@@ -164,7 +164,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(h.tasks.get(repair.id)?.status).toBe("active");
 
-    await run(h.folder, "stash", "push", "-u", "-m", `${repair.key}: the captain's draft`);
+    await run(h.folder, "stash", "push", "-u", "-m", `${repair.key}: the user's draft`);
     await run(h.folder, "pull", "--ff-only", "origin", "main");
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(h.tasks.get(repair.id)).toMatchObject({ status: "done", closedReason: "finished" });
@@ -328,7 +328,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   // had no origin, closes once its crewmate has fixed the folder, like any
   // other folder repair.
   it.each(["no-default-branch", "no-origin"] as const)(
-    "a repair filed for %s has its crewmate name origin's default branch, and closes once it is named and the folder is current",
+    "a repair filed for %s has its helper name origin's default branch, and closes once it is named and the folder is current",
     async (cause) => {
       const h = await behindAfterMerge();
       rmSync(join(h.folder, "draft.txt"));
@@ -474,7 +474,7 @@ describe("a project kept only on this computer (#1854, #1978, real git)", {
     h.crewmate.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(repair.id)?.activity).toBe("idle"), REAL_GIT_WAIT);
 
-    writeFileSync(join(h.folder, "draft.md"), "the captain's draft\n");
+    writeFileSync(join(h.folder, "draft.md"), "the user's draft\n");
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(h.tasks.get(repair.id)?.status).toBe("active");
 
@@ -524,7 +524,7 @@ describe("a project kept only on this computer (#1854, #1978, real git)", {
     expect(h.tasks.get(repair.id)?.status).toBe("active");
 
     // The drive is connected again, with a stray edit in the folder.
-    writeFileSync(join(away, "draft.md"), "the captain's draft\n");
+    writeFileSync(join(away, "draft.md"), "the user's draft\n");
     renameSync(away, h.folder);
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(h.tasks.get(repair.id)?.status).toBe("active");
@@ -625,7 +625,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     expect(brief).toContain(`Goal: bring back the folder of shop at ${h.folder}`);
     expect(brief).toContain(`your working directory is ${parent}`);
     expect(brief).toContain(`clone it again from there into exactly ${h.folder}`);
-    expect(brief).toContain("In every other case change nothing and ask the captain on a card");
+    expect(brief).toContain("In every other case change nothing and ask the user on a card");
     expect(brief).toContain(`Where the project lives: ${h.remote}`);
     h.crewmate.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(repair.id)?.activity).toBe("idle"), REAL_GIT_WAIT);
@@ -761,9 +761,9 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     const parent = dirname(h.folder);
     const blog = join(parent, "blog");
     mkdirSync(blog);
-    writeFileSync(join(blog, "post.md"), "# The captain's draft\n");
+    writeFileSync(join(blog, "post.md"), "# The user's draft\n");
     const untouched = () =>
-      expect(readFileSync(join(blog, "post.md"), "utf8")).toBe("# The captain's draft\n");
+      expect(readFileSync(join(blog, "post.md"), "utf8")).toBe("# The user's draft\n");
     seedTask(h.tasks, {
       id: "header01",
       title: "Fix the header",
@@ -877,7 +877,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
     expect(h.repairs()).toEqual([]);
 
     await run(h.folder, "checkout", "main");
-    writeFileSync(join(h.folder, "draft.txt"), "the captain's draft\n");
+    writeFileSync(join(h.folder, "draft.txt"), "the user's draft\n");
     await h.supervisor.inPlaceWork.checkFoldersAtStart();
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
@@ -905,7 +905,7 @@ describe("a project folder that is missing or behind (INF-572, real git)", {
   it("files a repair the captain closed again only once where the project lives has moved on", async () => {
     const h = await project();
     await h.mergeOnWebsite("feat: merged on the website (#3)");
-    await run(h.folder, "commit", "--allow-empty", "-m", "chore: the captain's own commit");
+    await run(h.folder, "commit", "--allow-empty", "-m", "chore: the user's own commit");
     await h.supervisor.inPlaceWork.checkFoldersAtStart();
     const [closed] = h.repairs();
     if (!closed) throw new Error("no repair task was filed");
@@ -980,7 +980,7 @@ describe("a discard that leaves its pull request open (INF-549's sibling)", () =
     const { repo } = await harness.repos.setup({ kind: "init", name: "shop" });
     harness.repos.configure(repo.id, { delivery: "direct-pr" });
     const { taskId } = await harness.supervisor.intake.commission({
-      title: "An idea the captain dropped",
+      title: "An idea the user dropped",
       intent: intentOf("try the new meter"),
       repoId: repo.id,
     });
@@ -1171,7 +1171,7 @@ describe("work the first mate declares in a project's folder (INF-567, real git)
     expect(h.specs.at(-1)?.computers).toEqual({ workers: [{ name: "Kun's Mac mini" }] });
     // Its first turn carries them, outside its stamped prompt.
     expect(brief).toContain(crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] }));
-    expect(h.sessionSpecs.at(-1)?.instructions.base).not.toContain("The captain's computers");
+    expect(h.sessionSpecs.at(-1)?.instructions.base).not.toContain("The user's computers");
     // The first mate reads each task's computer (INF-992), the one the
     // queued task waits for and this one for the folder work.
     expect(h.supervisor.facts.crewStatus(ordinary.taskId)[0]?.computer).toBe("Kun's Mac mini");

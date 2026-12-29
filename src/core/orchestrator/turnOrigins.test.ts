@@ -72,7 +72,7 @@ describe("the origin a served wake offers", () => {
       kind: "report",
       task: { id: "t-3106", title: "Plan the keyboard trap fix" },
       crewmate: "crewmate",
-      excerpt: "Passed on the captain's request about the stale picture.",
+      excerpt: "Passed on the user's request about the stale picture.",
       filed: [],
       cards: [],
     } as unknown as WakeFacts;

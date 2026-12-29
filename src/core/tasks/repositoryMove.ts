@@ -57,7 +57,7 @@ export function moveWithinProject(
   // i18n-exempt: a tool answer served to the first mate, not shown to a person
   if (record.status !== "open" || record.worktreeDir || record.placement)
     throw new TaskGraphRefusal(
-      `Refused: ${keyOrId(record)} has started, so it moves to the ${target.name} repository only while it has no commits of its own: its crewmate stops and it starts again there.`,
+      `Refused: ${keyOrId(record)} has started, so it moves to the ${target.name} repository only while it has no commits of its own: its helper stops and it starts again there.`,
     );
   const descendants = graph.descendants(record.id);
   // i18n-exempt: a tool answer served to the first mate, not shown to a person

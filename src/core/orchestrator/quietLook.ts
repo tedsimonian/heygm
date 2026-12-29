@@ -194,7 +194,7 @@ function lookFills(facts: QuietLookFactsKind): { what: string; when: string } {
       };
     case "hold":
       return {
-        what: `the first mate's hold${wait.reason ? `: "${wait.reason}"` : ""}`,
+        what: `the GM's hold${wait.reason ? `: "${wait.reason}"` : ""}`,
         when: `in about ${minutes} minutes, when the hold ends`,
       };
   }

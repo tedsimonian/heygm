@@ -1126,7 +1126,7 @@ describe("the company's Claude Code setup as a destination", () => {
     expect(received).toEqual([]);
   });
 
-  it("names in Settings → Usage where the report sends, over any protocol the setup names", async () => {
+  it("names in Settings → AI and spending where the report sends, over any protocol the setup names", async () => {
     const { url } = await collector();
     const sourceWith = (
       managed: Awaited<ReturnType<typeof readManagedReporting>>,

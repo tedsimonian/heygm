@@ -54,6 +54,7 @@ import {
 import { type ReportEntry, reportEntryOf } from "./reportEntry";
 import { savedSaid } from "./taskFeed";
 import type { TaskService } from "./taskService";
+import { areaOfRecord } from "./taskView";
 import { threadLineSummary } from "./threadLineSummary";
 
 /**
@@ -565,6 +566,7 @@ export class TaskTimeline {
         concerned: others.map((event) => ({ ...event, text: tasks.capture.eventReceipt(event) })),
         keyOf,
         actions,
+        area: task && areaOfRecord(tasks, task),
       },
     )) {
       for (const action of row.actions ?? []) {

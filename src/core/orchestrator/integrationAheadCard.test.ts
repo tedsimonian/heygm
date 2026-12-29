@@ -278,7 +278,7 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     };
     h.tasks.delivery.keepWriteAsk(taskId, call);
     expect(h.supervisor.integrationAsks.askIntegration(taskId, call)).toBe(false);
-    await endTurn(crewmate, taskId, "The job's calls wait on the captain's card.");
+    await endTurn(crewmate, taskId, "The job's calls wait on the user's card.");
     const cardId = `integration-ask-${asks[0]?.id}`;
     const card = h.supervisor.cards.get(cardId);
     expect(card?.title).toBe("Allow this task to use GitHub?");
@@ -314,7 +314,7 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     const heard = crewmate.promptCalls.slice(prompts);
     expect(heard).toHaveLength(1);
     expect(heard[0]).toContain(
-      `ask ${asks[0]?.id} (write) on GitHub, asked ahead: the captain chose ${INTEGRATION_APPROVAL_WORDS.task} for adds and changes in octo/meterlab. Nothing ran.`,
+      `ask ${asks[0]?.id} (write) on GitHub, asked ahead: the user chose ${INTEGRATION_APPROVAL_WORDS.task} for adds and changes in octo/meterlab. Nothing ran.`,
     );
     expect(heard[0]).toContain(`ask ${asks[2]?.id}`);
     expect(heard[0]).toContain(NOT_ALLOWED_WHY);

@@ -59,7 +59,7 @@ export default function seed(userDataDir: string, { peers }: Input): void {
           worktreeDir,
           deviceId,
           sessionFile: deviceId ? `placed-${id}.jsonl` : undefined,
-          outcome: "Waiting for the captain.",
+          outcome: "Waiting for the user.",
           createdAt: Date.now() + computer * TITLES.length + i,
         });
       }

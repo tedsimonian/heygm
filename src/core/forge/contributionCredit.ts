@@ -55,5 +55,5 @@ export function uncreditedCommitWords(credit: ContributionCredit): string {
       : // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
         `${credit.uncredited} of this contribution's commits credit`;
   // i18n-exempt: served to the crewmate in open_change's answer, never shown to a person
-  return `${commits} nobody. The author or committer address that links to no person: ${who}. The pull request opened anyway, and its card names the count. Say so in your report: a name and address set in Settings, Integrations, Commits as credits later commits.`;
+  return `${commits} nobody. The author or committer address that links to no person: ${who}. The pull request opened anyway, and its card names the count. Say so in your report: a name and address set in Settings, Games and tools, Commits as credits later commits.`;
 }

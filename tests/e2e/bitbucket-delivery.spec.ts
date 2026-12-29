@@ -134,7 +134,7 @@ async function openedOnBitbucket() {
     const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (row) => row.title === title,
     );
-    if (!task) throw new Error("The crewmate's task is missing");
+    if (!task) throw new Error("The helper's task is missing");
     const branch = task.repo?.branch ?? "";
     expect(branch).not.toBe("");
     const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
@@ -338,7 +338,7 @@ async function seededMerge(
     author: "crewmate",
     priority: 30,
     title: READY_CARD_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The notes sync on time; the build passed.</p>",
     status: "ready",
     createdAt: Date.now(),

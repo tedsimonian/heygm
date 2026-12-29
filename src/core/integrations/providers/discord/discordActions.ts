@@ -680,7 +680,7 @@ const saveAttachment: DiscordAction = {
     if (typeof file.size === "number" && file.size > ATTACHMENT_MAX)
       return refuse(
         // i18n-exempt: words served to the crew, which stay English
-        `${text(file.filename)} is ${Math.ceil(file.size / 1024 / 1024)} MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the captain to download it from Discord.`,
+        `${text(file.filename)} is ${Math.ceil(file.size / 1024 / 1024)} MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the user to download it from Discord.`,
       );
     const url = text(file.url) ?? "";
     const fetched = await context.attachment(url);
@@ -704,7 +704,7 @@ const contentField = z.string().min(1).max(DISCORD_MESSAGE_MAX);
 /** Why nothing reaches or names the person: their team owns the bot, and they have not said which member they are. */
 // i18n-exempt: words served to the crew, which stay English
 export const DISCORD_WHO_IS_YOU =
-  "This bot's application belongs to a Discord team: choose which member is the person on the Discord row in Settings → Integrations first.";
+  "This bot's application belongs to a Discord team: choose which member is the person on the Discord row in Settings → Games and tools first.";
 
 /** The person's direct messages with the bot: Discord opens the channel on the first call and answers the same one after. */
 export async function directChannel(

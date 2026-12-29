@@ -11,5 +11,5 @@
   "startHelp": "Đưa tác vụ vào kho chờ và khởi chạy ngay khi bạn duyệt thẻ này.",
   "laterHelp": "Đưa tác vụ vào kho chờ mà chưa khởi chạy.",
   "skipHelp": "Không đưa gì vào kho chờ.",
-  "welcomeHelp": "Không đưa gì vào kho chờ; thủy thủ sẽ đề nghị trả lời theo cách của dự án rằng pull request luôn được chào đón."
+  "welcomeHelp": "Không đưa gì vào kho chờ; trợ thủ sẽ đề nghị trả lời theo cách của dự án rằng pull request luôn được chào đón."
 }

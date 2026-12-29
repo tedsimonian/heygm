@@ -19,7 +19,7 @@ import { catalogFor, ENTRIES, RELEASES } from "./testCatalog";
  * recorded with it.
  */
 
-const RELEASE_TITLE = /^What’s new in |^Your app is updated$|^Your alpha is now stable$/;
+const RELEASE_TITLE = /^What’s new in |^Your app is updated$|^HeyGM is out of beta$/;
 
 function setup(profile: "fresh" | "legacy" = "legacy") {
   const db = openInMemoryDatabase();
@@ -232,7 +232,7 @@ describe("an upgrade", () => {
     const f = setup();
     f.seed("0.1.28-alpha.2");
     expect(f.launch("0.1.28-alpha.10")).toBe("delivered");
-    expect(f.top()?.title).toBe("What’s new in alpha 0.1.28-alpha.10");
+    expect(f.top()?.title).toBe("What’s new in 0.1.28-alpha.10");
     expect(f.launch("0.1.28-alpha.2")).toBe("downgraded");
   });
 
@@ -240,7 +240,7 @@ describe("an upgrade", () => {
     const f = setup();
     f.seed("0.1.27-alpha.20");
     expect(f.launch("0.1.27")).toBe("delivered");
-    expect(f.top()?.title).toBe("Your alpha is now stable");
+    expect(f.top()?.title).toBe("HeyGM is out of beta");
     expect(f.tracking().deliveries["0.1.27"]).toMatchObject({ entryIds: [], coverage: "complete" });
   });
 });

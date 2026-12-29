@@ -302,7 +302,7 @@ class World {
     if (JSON.stringify(answer) !== JSON.stringify(template.arrival))
       this.broken.push(`rule 2: answered ${JSON.stringify(answer)}`);
     if (!(await service.incoming.firstMateRunning()))
-      this.broken.push("rule 2: answered with no first mate answering here");
+      this.broken.push("rule 2: answered with no GM answering here");
     if (event === "ask, answer lost") {
       this.unlink();
       return;

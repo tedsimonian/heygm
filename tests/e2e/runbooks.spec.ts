@@ -14,6 +14,7 @@ import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { servedInstructions } from "./providerRequest";
 import { feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 // Intent: INF-1177's accepted six runbooks, individually switchable through Settings or the first mate.
@@ -35,7 +36,7 @@ if (!programs) throw new Error("The built-in programs runbook is missing.");
  * when that guide's moment comes (INF-10098).
  */
 function guideLine(book: (typeof books)[number]): string {
-  if (!book.firstmate) throw new Error(`The ${book.id} runbook has no first mate guide.`);
+  if (!book.firstmate) throw new Error(`The ${book.id} runbook has no GM guide.`);
   return runbookIndexEntry(book);
 }
 
@@ -44,7 +45,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
   const { userDataDir, homeDir } = at;
   try {
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await at.page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(at.page, "guides");
     for (const book of books)
       await expect(
         settingRow(at.page, `runbook-${book.id}`).getByRole("switch", {
@@ -109,7 +110,7 @@ test("runbook switches persist and the first mate uses the same named switch", a
     ).toBe(true);
 
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await at.page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(at.page, "guides");
     await expect(
       settingRow(at.page, `runbook-${workflows.id}`).getByRole("switch"),
     ).toHaveAttribute("aria-checked", "true");
@@ -128,7 +129,7 @@ test("an update that brings an experiment keeps earlier switches and leaves the 
   const at = await launchApp({ withMockProvider: true, userDataDir });
   try {
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await at.page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(at.page, "guides");
     for (const book of books)
       await expect(
         settingRow(at.page, `runbook-${book.id}`).getByRole("switch", {
@@ -166,10 +167,7 @@ test("open Runbooks and its folders by keyboard without exposing built-ins for e
     const unfinished = join(at.userDataDir, "fleet/personal/runbooks/unfinished");
     mkdirSync(unfinished, { recursive: true });
     await runFromSearch(at.app, at.page, "settings.runbooks");
-    await expect(at.page.getByRole("tab", { name: "Runbooks", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(at.page, "guides")).toHaveAttribute("aria-selected", "true");
     const unreadable = (await at.page.evaluate(() => window.heygm.settings.getRunbooks())).find(
       (book) => book.path === unfinished,
     );

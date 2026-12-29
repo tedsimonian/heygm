@@ -20,6 +20,7 @@ import type { ThisMac } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_MAJORS_BEHIND, PROTOCOL_VERSION } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, presetKeymap } from "@shared/keymap";
+import { NEW_PROFILE_PRESET } from "@shared/keyPresets";
 import type { PersonalExtensionView } from "@shared/personal/manifest";
 import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
@@ -151,8 +152,8 @@ describe("the app as a view of another Mac", () => {
     expect(pro.asked).toContain("inf:plugins:files");
     await air.until(() => air.shell.preferences.get().panels.enabled);
     // Its keys are this Mac's own here too: a new profile's preset to start, kept in its own look.
-    expect(air.shell.keymap.current().saved).toEqual(presetKeymap("vim"));
-    const here = { ...presetKeymap("vim"), keys: { "settings.open": [] } };
+    expect(air.shell.keymap.current().saved).toEqual(presetKeymap(NEW_PROFILE_PRESET));
+    const here = { ...presetKeymap(NEW_PROFILE_PRESET), keys: { "settings.open": [] } };
     air.shell.keymap.save(here);
     expect(air.joined.look()?.keyboard).toEqual(here);
     expect(air.own.core.services.preferences.keymap().saved).toEqual(own);

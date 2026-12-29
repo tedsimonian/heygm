@@ -65,7 +65,7 @@ describe("card search pages", () => {
           author: "crewmate",
           priority: 30,
           title: titleOf(rng),
-          meta: "crewmate 1",
+          meta: "helper 1",
           body: "<p>One question.</p>",
           actions: [{ id: "yes", label: "Yes", default: true }],
           status: "ready",

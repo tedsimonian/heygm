@@ -4,7 +4,7 @@ import type { InjectAnswer, UseCheck, UseCheckProblem, UseFailure, UseReceipt } 
 /** The one command name, shared by its launcher, help and a granted task's instructions. */
 export const SECRETS_COMMAND = "heygm-secrets-axi";
 
-const SECRETS_USE_START = `Your task can request protected secret access: run \`${SECRETS_COMMAND}\` to list the secrets the captain added, and its help for exact requests, status and cancellation. Before asking, \`check\` the exact run: it says which check fails, or whether asking raises the captain's card. Values and raw recipient output never return to you. HeyGM raises its own approval card; never ask for a value in a card or conversation. `;
+const SECRETS_USE_START = `Your task can request protected secret access: run \`${SECRETS_COMMAND}\` to list the secrets the user added, and its help for exact requests, status and cancellation. Before asking, \`check\` the exact run: it says which check fails, or whether asking raises the user's card. Values and raw recipient output never return to you. HeyGM raises its own approval card; never ask for a value in a card or conversation. `;
 /**
  * What a protected run leaves out (docs/secrets.md, "The recipient"), said
  * before the crew writes one: it is not the crewmate's shell, so a task
@@ -19,11 +19,11 @@ function secretsUseRun(loadWords: boolean): string {
     ? "A protected run starts outside your shell, from private copies with only a few variables, so never put `heygm-load-axi` or another HeyGM command inside it; run a heavy one without the load wrapper. "
     : "A protected run starts outside your shell, from private copies with only a few variables, so never put an HeyGM command inside it. ";
 }
-const SECRETS_USE_END = `A waiting request releases your shell: end the turn, and its result resumes this task through its inbox. After an app restart, read its status before continuing; never repeat an unknown outcome. Listing or naming a reference grants no access, and approval to use a secret authorizes no external action; only the captain's Allow on a use's card also covers the check its request's reason named.`;
+const SECRETS_USE_END = `A waiting request releases your shell: end the turn, and its result resumes this task through its inbox. After an app restart, read its status before continuing; never repeat an unknown outcome. Listing or naming a reference grants no access, and approval to use a secret authorizes no external action; only the user's Allow on a use's card also covers the check its request's reason named.`;
 
 /** Served only with the closed command facade, never because a task names a project or secret. */
 export function crewmateSecretsLine(loadWords = true): string {
-  return `${SECRETS_USE_START}${secretsUseRun(loadWords)}When the work needs a secret the captain has not kept, or one that stopped working, run \`${SECRETS_COMMAND} ask --help\`. ${SECRETS_USE_END}`;
+  return `${SECRETS_USE_START}${secretsUseRun(loadWords)}When the work needs a secret the user has not kept, or one that stopped working, run \`${SECRETS_COMMAND} ask --help\`. ${SECRETS_USE_END}`;
 }
 export const CREWMATE_SECRETS_LINE = crewmateSecretsLine();
 
@@ -34,7 +34,7 @@ export const CREWMATE_SECRETS_LINE = crewmateSecretsLine();
  * offer. One whose app takes asks too reads `CREWMATE_SECRETS_LINE`.
  */
 export function crewmateSecretsThereLine(loadWords = true): string {
-  return `${SECRETS_USE_START}${secretsUseRun(loadWords)}This task runs on another computer, where asking the captain to keep a new secret is not offered: when the work needs one the captain has not kept, name it and its place in your report so the first mate can ask for it. ${SECRETS_USE_END}`;
+  return `${SECRETS_USE_START}${secretsUseRun(loadWords)}This task runs on another computer, where asking the user to keep a new secret is not offered: when the work needs one the user has not kept, name it and its place in your report so the GM can ask for it. ${SECRETS_USE_END}`;
 }
 export const CREWMATE_SECRETS_THERE_LINE = crewmateSecretsThereLine();
 
@@ -42,7 +42,7 @@ export const CREWMATE_SECRETS_THERE_LINE = crewmateSecretsThereLine();
  * Served instead to a task on another computer, whose command lists the
  * home's catalog and has no use (docs/secrets.md, "Current command seam").
  */
-export const CREWMATE_SECRETS_CATALOG_LINE = `Your task can list the secrets the captain added: run \`${SECRETS_COMMAND}\` to list them, or its \`show <reference>\` for one, by name, environment, reference and version, never a value. This task runs on another computer, so it cannot request a use; when the work needs one, say so in your report. Never ask for a value in a card or conversation, and listing or naming a reference grants no access.`;
+export const CREWMATE_SECRETS_CATALOG_LINE = `Your task can list the secrets the user added: run \`${SECRETS_COMMAND}\` to list them, or its \`show <reference>\` for one, by name, environment, reference and version, never a value. This task runs on another computer, so it cannot request a use; when the work needs one, say so in your report. Never ask for a value in a card or conversation, and listing or naming a reference grants no access.`;
 
 /** What a use asked from a task on another computer answers beside `unavailable`. */
 export const SECRETS_ELSEWHERE_HELP =
@@ -55,7 +55,7 @@ export const SECRETS_ELSEWHERE_HELP =
  */
 // i18n-exempt: served to the asking agent, which reads English
 const CANNOT_CONFIRM =
-  "the computer that keeps Secrets cannot confirm the captain, and no phone, Mac or Windows PC approves secret uses";
+  "the computer that keeps Secrets cannot confirm the user, and no phone, Mac or Windows PC approves secret uses";
 // i18n-exempt: served to the asking agent, which reads English
 const REPORT_IT =
   "Say in your report that the work needs it and that this computer cannot allow its use.";
@@ -67,7 +67,7 @@ const REPORT_IT =
  */
 export const SECRETS_CHECK_WORDS = {
   problem: {
-    secret: `A secret this names is not one your task can use. Run \`${SECRETS_COMMAND}\` to list the secrets the captain added.`,
+    secret: `A secret this names is not one your task can use. Run \`${SECRETS_COMMAND}\` to list the secrets the user added.`,
     folder: "The working folder could not be checked. Run the command from a folder that exists.",
     variable:
       "A variable this names cannot carry a secret: the program keeps it from this computer. Choose another variable name.",
@@ -84,7 +84,7 @@ export const SECRETS_CHECK_WORDS = {
     confirmation: `This run passed every check, but ${CANNOT_CONFIRM}, so it cannot be allowed and inject raises no card. Nothing was asked. ${REPORT_IT}`,
   } satisfies Record<UseCheckProblem, string>,
   decision: {
-    ask: "This run passed every check. Inject it with its reason to raise the captain's approval card; nothing has been asked yet.",
+    ask: "This run passed every check. Inject it with its reason to raise the user's approval card; nothing has been asked yet.",
     allow:
       "This run passed every check, and a saved decision already allows it: inject runs it without a card.",
     never:
@@ -97,7 +97,7 @@ export const SECRETS_CHECK_WORDS = {
    */
   // i18n-exempt: served to the asking agent, which reads English
   allowedBySetting:
-    "This run passed every check, and the captain set every secret it names to Always allowed: inject runs it without a card, where it is. That setting is the captain's yes to using these keys and spending on them; a send, deploy, publish, real data or anything others can see still needs its own consent.",
+    "This run passed every check, and the user set every secret it names to Always allowed: inject runs it without a card, where it is. That setting is the user's yes to using these keys and spending on them; a send, deploy, publish, real data or anything others can see still needs its own consent.",
   /**
    * Instead of `decision.allow` when the asking task's allowance covers the
    * run (docs/secrets.md, "Allow for this task"): the same yes as the
@@ -105,7 +105,7 @@ export const SECRETS_CHECK_WORDS = {
    */
   // i18n-exempt: served to the asking agent, which reads English
   allowedByTask:
-    "This run passed every check, and the captain pressed Allow for this task for every secret it names: inject runs it without a card, where it is. That allowance is the captain's yes to using these keys and spending on them inside this task; a send, deploy, publish, real data or anything others can see still needs its own consent.",
+    "This run passed every check, and the user pressed Allow for this task for every secret it names: inject runs it without a card, where it is. That allowance is the user's yes to using these keys and spending on them inside this task; a send, deploy, publish, real data or anything others can see still needs its own consent.",
   /** Beside an inject that answered unavailable because no allow can be carried out here. */
   // i18n-exempt: served to the asking agent, which reads English
   cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so this run cannot be allowed. ${REPORT_IT}`,
@@ -124,7 +124,7 @@ export const SECRETS_CHECK_WORDS = {
    */
   // i18n-exempt: served to the asking agent, which reads English
   refused:
-    "The captain refused this use, so this --id answers with that refusal again: it raised no card and allows nothing. Once the captain asks you to run it, inject it again with a new --id to raise a new approval card.",
+    "The user refused this use, so this --id answers with that refusal again: it raised no card and allows nothing. Once the user asks you to run it, inject it again with a new --id to raise a new approval card.",
 } as const;
 
 /**
@@ -180,7 +180,7 @@ export const SECRETS_COPY_WORDS = {
     "Only the search path, home folder, user name, language, time zone, temporary folder, terminal and the app's git folder reach the run, with Windows' own folders on a Windows PC; your shell's other variables never do.",
   // i18n-exempt: served to the asking agent, which reads English
   firstInPlace:
-    "If the captain presses Allow for this task on its card, this run and the task's later runs with these secrets, of any program, start where they are, beside their files.",
+    "If the user presses Allow for this task on its card, this run and the task's later runs with these secrets, of any program, start where they are, beside their files.",
 } as const;
 
 export function checkWords(check: UseCheck): string {
@@ -227,7 +227,7 @@ export const SECRETS_FAILURE_WORDS = {
     "Its error output holds the lines one of HeyGM's own task commands prints when it has no channel to its task: the run called one, and it never reaches its task from a protected run. Run that command from your own shell instead, before or after the protected run.",
   // i18n-exempt: served to the asking agent, which reads English
   "missing-beside":
-    "Its error output names a file beside its private copy that is not there: the program or script needs files beside it, which its copy leaves out. If the captain presses Allow for this task on its card, the task's runs of it start where they are, beside their files.",
+    "Its error output names a file beside its private copy that is not there: the program or script needs files beside it, which its copy leaves out. If the user presses Allow for this task on its card, the task's runs of it start where they are, beside their files.",
   // i18n-exempt: served to the asking agent, which reads English
   "read-only-copy":
     "It exited 126 and its error output names a file argument's read-only copy: the run tried to run that file as a program, which a read-only copy cannot do. Name that file as the program instead.",
@@ -280,7 +280,7 @@ export function receiptWords(receipt: InjectAnswer | UseReceipt): string | undef
  */
 // i18n-exempt: served to the asking agent, which reads English
 const SECRETS_SETTING_WORDS =
-  "It ran with no card: the captain set every secret it names to Always allowed. That setting covers using these keys and spending on them, never a send, deploy, publish, real data or anything others can see.";
+  "It ran with no card: the user set every secret it names to Always allowed. That setting covers using these keys and spending on them, never a send, deploy, publish, real data or anything others can see.";
 
 function stateWords(receipt: InjectAnswer | UseReceipt): string | undefined {
   const failed = failureWords(receipt);
@@ -301,23 +301,23 @@ function stateWords(receipt: InjectAnswer | UseReceipt): string | undefined {
  */
 export const SECRET_ASK_WORDS = {
   waiting:
-    "HeyGM's own card asks the captain to type it. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
+    "HeyGM's own card asks the user to type it. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
   /** The home is on an older version that takes no how-to (no `secret-ask-how`): the card went up without it. */
   // i18n-exempt: served to the asking agent, which reads English
   waitingWithoutHow:
-    "HeyGM's own card asks the captain to type it, without your how-to: the computer that keeps Secrets is on an older version that does not draw one. If the captain must make or find the secret, say how in your report. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
+    "HeyGM's own card asks the user to type it, without your how-to: the computer that keeps Secrets is on an older version that does not draw one. If the user must make or find the secret, say how in your report. End the turn: whether it was kept, and its reference, reach this task once through its inbox.",
   kept: "Already kept under that name and place: use its reference. Nothing was asked.",
   notOffered:
     "Secrets is not offered on this computer, so nothing was asked. Say so in your report.",
   /** No crewmate could use a secret kept here (docs/secrets.md, "On a computer that cannot confirm you"). */
   // i18n-exempt: served to the asking agent, which reads English
-  cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so no crewmate could use a secret kept there. ${REPORT_IT}`,
+  cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so no helper could use a secret kept there. ${REPORT_IT}`,
   /** A task on a computer that runs work whose command takes uses but no ask (no `secret-asks-elsewhere`). */
   notHere:
-    "Asking to keep a secret is not offered on this computer, so nothing was asked. Name the secret and its place in your report so the first mate can ask for it.",
+    "Asking to keep a secret is not offered on this computer, so nothing was asked. Name the secret and its place in your report so the GM can ask for it.",
   cannotRead:
     "Secrets storage cannot be read now, so the secret this replaces could not be named. Nothing was asked; ask again later.",
-  noSuchSecret: "That reference names no secret the captain added. List them, then ask again.",
+  noSuchSecret: "That reference names no secret the user added. List them, then ask again.",
   cancelled: "The asker withdrew it.",
   closed: "The task that asked has closed.",
 } as const;
@@ -326,17 +326,17 @@ export const SECRET_ASK_WORDS = {
 export const SECRET_GIVE_COMMAND_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
   waiting:
-    "HeyGM's own card asks the captain to allow it. End the turn: whether the connection got it reaches this task once through its inbox. You never receive the value.",
+    "HeyGM's own card asks the user to allow it. End the turn: whether the connection got it reaches this task once through its inbox. You never receive the value.",
   // i18n-exempt: served to the asking agent, which reads English
   waitingFirstMate:
-    "HeyGM's own card asks the captain to allow it; emit none. You hear once whether the connection got it, never the value.",
+    "HeyGM's own card asks the user to allow it; emit none. You hear once whether the connection got it, never the value.",
   /** A computer that runs work whose app or home carries no give (no `secret-gives-elsewhere`). */
   // i18n-exempt: served to the asking agent, which reads English
   notHere:
-    "Giving a kept secret to a connection is not offered from this computer: an HeyGM here or on the computer that keeps Secrets is on an older version. Nothing was asked. Name the secret, the connection and the variable in your report so the first mate can ask.",
+    "Giving a kept secret to a connection is not offered from this computer: an HeyGM here or on the computer that keeps Secrets is on an older version. Nothing was asked. Name the secret, the connection and the variable in your report so the GM can ask.",
   // i18n-exempt: served to the asking agent, which reads English
   refused: {
-    secret: `That reference names no secret the captain added. Run \`${SECRETS_COMMAND}\` to list them, then ask with a new id.`,
+    secret: `That reference names no secret the user added. Run \`${SECRETS_COMMAND}\` to list them, then ask with a new id.`,
     connection:
       "No connection by that name can be used here, so nothing was asked. Name one from the integrations list, by its reference when two share a name, then ask with a new id.",
     "not-a-program":
@@ -390,19 +390,19 @@ export const SECRET_BRING_FLAGS = {
  */
 export const SECRET_BRING_WORDS = {
   waiting:
-    "HeyGM's own card asks the captain to bring them. End the turn: what was kept, by name and reference, reaches this task once through its inbox. You never receive a value.",
+    "HeyGM's own card asks the user to bring them. End the turn: what was kept, by name and reference, reaches this task once through its inbox. You never receive a value.",
   notOffered:
     "Secrets is not offered on this computer, so nothing was asked. Say so in your report.",
   /** No crewmate could use what a bring keeps (docs/secrets.md, "On a computer that cannot confirm you"). */
   // i18n-exempt: served to the asking agent, which reads English
-  cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so no crewmate could use what a bring keeps. ${REPORT_IT}`,
+  cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so no helper could use what a bring keeps. ${REPORT_IT}`,
   /** A task on a computer that runs work whose app or home cannot carry a bring (no `secret-brings-elsewhere`). */
   notHere:
-    "Bringing secrets is offered only to a task on the computer that keeps them, so nothing was asked. Name the tool and the secrets in your report so the first mate can start a task there.",
+    "Bringing secrets is offered only to a task on the computer that keeps them, so nothing was asked. Name the tool and the secrets in your report so the GM can start a task there.",
   cannotRead:
     "Secrets storage cannot be read now, so nothing was asked. Say so in your report, or ask again later.",
   noSuchSecret:
-    "A reference this replaces names no secret the captain added. List them, then ask again.",
+    "A reference this replaces names no secret the user added. List them, then ask again.",
   refused: {
     folder:
       "The folder could not be found. Name an absolute folder that exists, then ask with a new --id.",
@@ -419,7 +419,7 @@ export const SECRET_BRING_WORDS = {
   /** A page's key on a computer that runs work whose home does not list `secret-bring-pages`. */
   // i18n-exempt: served to the asking agent, which reads English
   pagesNotThere:
-    "The computer that keeps Secrets runs an older HeyGM that cannot take a key a page shows from this computer, so nothing was asked. Name the site and the key in your report, or ask the captain on a card to keep it.",
+    "The computer that keeps Secrets runs an older HeyGM that cannot take a key a page shows from this computer, so nothing was asked. Name the site and the key in your report, or ask the user on a card to keep it.",
   // i18n-exempt: served to the asking agent, which reads English
   pageUnread:
     "The page could not be read, so nothing was asked. Take a fresh look, then ask again.",
@@ -439,7 +439,7 @@ export const SECRET_BRING_WORDS = {
   /** A bring with kept keys from a computer that runs work whose home does not list `secret-bring-uses-elsewhere`. */
   // i18n-exempt: served to the asking agent, which reads English
   usesNotThere:
-    "The computer that keeps Secrets runs an older HeyGM that cannot hand unlock keys (uses) to a program on this computer, so nothing was asked. Bring without uses, or name the tool and the secrets in your report so the first mate can start a task on the computer that keeps Secrets.",
+    "The computer that keeps Secrets runs an older HeyGM that cannot hand unlock keys (uses) to a program on this computer, so nothing was asked. Bring without uses, or name the tool and the secrets in your report so the GM can start a task on the computer that keeps Secrets.",
   /** The computer that runs work did not run the source and send what it read within the bring's lifetime. */
   // i18n-exempt: served to the asking agent, which reads English
   unreached:

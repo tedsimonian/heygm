@@ -157,7 +157,7 @@ describe("a task's markers", () => {
     const { tools, tasks } = await firstmateSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
-      if (!found) throw new Error(`the first mate serves no ${name}`);
+      if (!found) throw new Error(`the GM serves no ${name}`);
       return found;
     };
     const created = await tool("create_task").run({
@@ -216,7 +216,7 @@ describe("a task's markers", () => {
     } as never);
     const first = tasks.list().find((row) => row.title === "Count the meter's long presses");
     const update = tools.find((candidate) => candidate.name === "update_task");
-    if (!update) throw new Error("the first mate serves no update_task");
+    if (!update) throw new Error("the GM serves no update_task");
     const { text } = (await update.run({
       task: first?.key || first?.id,
       markers: [`item:${"9".repeat(64)}`],

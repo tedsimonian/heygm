@@ -200,7 +200,7 @@ export class CardReplies {
     if (taskId) {
       // The card stays shown with its thread while its author answers;
       // this one line is the send's record in the feed (the captain's Q2 A).
-      const crewmate = this.core.tasks.get(taskId)?.crewmate ?? "the crewmate";
+      const crewmate = this.core.tasks.get(taskId)?.crewmate ?? "the helper";
       this.core.options.broadcastEvent({
         type: "firstmate_note",
         text: askedUnderCardLine(crewmate, card.title),

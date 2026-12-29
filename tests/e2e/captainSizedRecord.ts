@@ -140,7 +140,7 @@ export const WRITES_PER_TURN = 1_000;
 const aTurn = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 const WORDS =
-  "the change keeps each check honest and reads only the rows it needs while the board stays current for the captain who reviews every story before a merge and the crew records what it verified with pictures logs and the steps it took to show the work end to end".split(
+  "the change keeps each check honest and reads only the rows it needs while the board stays current for the user who reviews every story before a merge and the helpers record what it verified with pictures logs and the steps it took to show the work end to end".split(
     " ",
   );
 
@@ -922,7 +922,7 @@ export async function seedCaptainSizedRecord(
     );
     if (off.length > 0)
       throw new Error(
-        `The seeded record differs from the captain's: ${off
+        `The seeded record differs from the user's: ${off
           .map(([name, value]) => `${counts[name as keyof typeof counts]} ${name}, not ${value}`)
           .join("; ")}.`,
       );

@@ -88,7 +88,7 @@ describe("Common workflows replaces the workspace's second guide", () => {
     await git(dir, ["add", "--", SEQUENCES_SKILL_RELATIVE_PATH, "notes.md"]);
     await git(dir, [
       "-c",
-      "user.name=Previous Firstmate",
+      "user.name=Previous GM",
       "-c",
       "user.email=previous@localhost",
       "commit",

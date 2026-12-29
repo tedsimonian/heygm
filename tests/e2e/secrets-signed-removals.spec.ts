@@ -12,6 +12,7 @@ import {
 import type { LaunchedApp } from "./launch";
 import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey } from "./windowKeys";
@@ -294,8 +295,5 @@ for (const fromHome of [false, true])
 
 async function openSecrets(page: Page) {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  await pressKey(
-    page.getByRole("tablist").first().getByRole("tab", { name: "Secrets", exact: true }),
-    "Enter",
-  );
+  await openSettingsPlace(page, "keys-kept", { keys: true });
 }

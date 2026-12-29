@@ -1680,10 +1680,10 @@ class Replay {
   }
 }
 
-/** The newest captain message a refusal for leaving the source to the turn lists. */
+/** The newest user message a refusal for leaving the source to the turn lists. */
 function refusedMessage(text: string): string | undefined {
   if (!text.includes("name the one this action answers")) return undefined;
-  return [...text.matchAll(/the captain's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
+  return [...text.matchAll(/the user's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
 }
 
 /**

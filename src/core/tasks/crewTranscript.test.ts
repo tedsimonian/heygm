@@ -1027,7 +1027,7 @@ describe("the Crewmate tab's transcript", () => {
           authority: "instruction",
           revision: 1,
           updatedAt: T0,
-          text: `When asked, ${later}. Cite a captain's message by its opening, "${opening}".`,
+          text: `When asked, ${later}. Cite a user's message by its opening, "${opening}".`,
         } as KnowledgeDirectionRow,
       ]) ?? "";
     expect(directions).toContain(later);
@@ -1362,7 +1362,7 @@ describe("the Crewmate tab's transcript", () => {
     writeFileSync(
       join(dir, `${SESSION}.jsonl`),
       jsonl([
-        claude.prompt(1, "You are a crewmate: a background worker aboard Firstmate 3000. ..."),
+        claude.prompt(1, "You are a helper: a background worker aboard HeyGM. ..."),
         claude.block(2, "m1", { type: "text", text: "The key is sk-ant-abcdefghijklmnop." }),
       ]),
     );

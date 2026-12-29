@@ -12,6 +12,7 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { readSavedData } from "./savedData";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -71,7 +72,7 @@ test("batched pull requests appear in a project's settings only once their runbo
         .getByRole("radiogroup", { name: "Where changes go" })
         .getByRole("radio");
     const openProject = async () => {
-      await page.getByRole("tab", { name: "Projects", exact: true }).click();
+      await openSettingsPlace(page, "games");
       const line = projectLine(page, "repo-meterlab").getByRole("button");
       await expect(line).toBeVisible();
       await pressKey(line, "Enter");
@@ -105,7 +106,7 @@ test("batched pull requests appear in a project's settings only once their runbo
       await expect(page.locator('[data-side-panel="activity"]')).toHaveCount(1);
       await expect(panel).toHaveCount(count);
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       await focusOn(batches);
     };
     const turn = async (on: boolean) => {
@@ -138,7 +139,7 @@ test("batched pull requests appear in a project's settings only once their runbo
     await expect.poll(delivery).toBe("queue-pr");
 
     // While the project uses them, the runbook cannot be turned off; Settings says which project.
-    await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(page, "guides");
     const again = settingRow(page, "runbook-batches").getByRole("switch");
     await focusOn(again);
     await pressKey(again, "Space");

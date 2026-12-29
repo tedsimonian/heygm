@@ -187,7 +187,7 @@ it.each(["pi", "claude"] as const)(
 // INF-3674's approved plan: anything written to the captain is in the
 // captain's language, the language the app speaks on this Mac.
 it.each(["pi", "claude"] as const)(
-  "a %s session names the captain's language for its language rule",
+  "a %s session names the user's language for its language rule",
   (backend) => {
     const root = scratchDir("crew-language-");
     const open = () =>
@@ -196,17 +196,17 @@ it.each(["pi", "claude"] as const)(
         { machineId: LOCAL_MACHINE_ID, taskId: "task-1", cwd: root },
         backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
       ).instructions.base;
-    expect(open()).toContain("The captain's language is English (en).");
+    expect(open()).toContain("The user's language is English (en).");
     setCurrentLanguage("ja");
     try {
       // The catalog has Japanese, so the merge card's headings are offered in it, in order.
       const prompt = open();
-      expect(prompt).toContain("The captain's language is Japanese (ja).");
+      expect(prompt).toContain("The user's language is Japanese (ja).");
       expect(languageCompletionHeadings()).not.toContain("Why");
       expect(prompt).toContain(languageCompletionHeadings().join(", "));
       // A pseudo-language is a test's window, so the crew still writes English.
       setCurrentLanguage("en-XA");
-      expect(open()).toContain("The captain's language is English (en).");
+      expect(open()).toContain("The user's language is English (en).");
     } finally {
       setCurrentLanguage(SOURCE_LANGUAGE);
     }
@@ -445,7 +445,7 @@ const priceSteps: [
   ],
 ];
 it.each(priceSteps)(
-  "a crewmate's real Pi session %s",
+  "a helper's real Pi session %s",
   async (_name, { provider, limits, below, past }) => {
     const root = scratchDir("crew-price-step-");
     const reads = 30;
@@ -461,7 +461,7 @@ it.each(priceSteps)(
       readings.push({ tokens, summary });
       beginAnthropicStream(res, tokens, request.n);
       if (summary)
-        writeAnthropicText(res, 0, "The crewmate is reading build.log for the failing test.");
+        writeAnthropicText(res, 0, "The helper is reading build.log for the failing test.");
       else if (read < reads)
         writeAnthropicToolUse(res, 0, {
           id: `read-${read}`,
@@ -643,7 +643,7 @@ const BROWSE_ONLY_TO_USE =
 // search engine at a check, and works from addresses it knows without a browser.
 it.each([
   {
-    who: "a Claude crewmate",
+    who: "a Claude helper",
     binding: { backend: "claude" as const, accountId: "test-account" },
     model: undefined,
     words:
@@ -653,7 +653,7 @@ it.each([
       BROWSE_ONLY_TO_USE,
   },
   {
-    who: "an Antigravity crewmate",
+    who: "an Antigravity helper",
     binding: { backend: "antigravity" as const, accountId: "test-account" },
     model: undefined,
     words:
@@ -664,7 +664,7 @@ it.each([
   },
   // Part 2: Codex's own web search, as the app's `web_search` tool.
   {
-    who: "a Codex crewmate",
+    who: "a Codex helper",
     binding: fakeBinding("test-account"),
     model: { provider: "openai-codex", id: "gpt-5.5" },
     words:
@@ -675,7 +675,7 @@ it.each([
   },
   // A computer built before part 2 has no `web_search` (`codex-web-search.md`).
   {
-    who: "a Codex crewmate on a computer without the app's search",
+    who: "a Codex helper on a computer without the app's search",
     binding: fakeBinding("test-account"),
     model: { provider: "openai-codex", id: "gpt-5.5" },
     noAppSearch: true as const,
@@ -685,7 +685,7 @@ it.each([
       "You have no web search tool: to find pages on the web, search with a search engine in this task's browser, and read the pages you find from your shell. When a search engine asks whether you are a person, try another search engine; when none answers, use addresses you know and say in your report what you could not find.",
   },
   {
-    who: "a Grok crewmate",
+    who: "a Grok helper",
     binding: fakeBinding("test-account"),
     model: { provider: "xai", id: "grok-4" },
     words:

@@ -66,10 +66,10 @@ export function refusalUnderUseOn(
   return {
     // i18n-exempt: words served to the first mate and the crew, which stay English
     text: unread
-      ? `Not run: the app could not read which projects may use ${name}, so it serves no work until the captain sets its Use on again in Settings → Integrations.`
+      ? `Not run: the app could not read which projects may use ${name}, so it serves no work until the user sets its Use on again in Settings → Games and tools.`
       : caller === null
-        ? `Not run: ${name}'s Use on lists only some projects, and work tied to no project, such as the first mate's own chat or a task with no project, reaches only connections on All projects. The captain changes Use on in Settings → Integrations.`
-        : `Not run: ${name}'s Use on leaves out this task's project, so no rule or approval lets this task reach it. The captain changes Use on in Settings → Integrations.`,
+        ? `Not run: ${name}'s Use on lists only some projects, and work tied to no project, such as the GM's own chat or a task with no project, reaches only connections on All projects. The user changes Use on in Settings → Games and tools.`
+        : `Not run: ${name}'s Use on leaves out this task's project, so no rule or approval lets this task reach it. The user changes Use on in Settings → Games and tools.`,
     refused: "refused",
   };
 }
@@ -81,7 +81,7 @@ export function refusalUnderUseOn(
  */
 export const USE_ON_ROSTER_WORDS =
   // i18n-exempt: words served to the first mate and the crew, which stay English
-  "A connection limited by Use on lists only some projects: work in one of them reaches it, and other work, the first mate's own chat and a rule with no project included, is refused.";
+  "A connection limited by Use on lists only some projects: work in one of them reaches it, and other work, the GM's own chat and a rule with no project included, is refused.";
 
 /**
  * Use on as the integrations service reads and saves it, one connection at a

@@ -10,7 +10,7 @@ import { fakeClockEachTest, setup, toolsOf } from "../../../tests/helpers/firstm
 fakeClockEachTest();
 
 const REQUESTS = [
-  "First request: start the address bar design task the captain asked for under the audit card, with his written answer as its brief. ",
+  "First request: start the address bar design task the user asked for under the audit card, with his written answer as its brief. ",
   "Second request: file the reproduce step for the outside issue about the paused browser, naming the reporter's handle and the build they ran. ",
 ];
 const THIRD = "Third request: move this task to the app's own repository, key kept.";
@@ -20,7 +20,7 @@ describe("a report's ask longer than its delivered copy", () => {
     const { session, supervisor, crewSpecs, crewSessions, tasks } = setup({});
     const { taskId } = await supervisor.intake.commission({
       title: "Relay three requests",
-      intent: { goal: "relay the captain's requests", userWords: "relay them" },
+      intent: { goal: "relay the user's requests", userWords: "relay them" },
     });
     await vi.waitFor(() => expect(crewSpecs).toHaveLength(1));
     let ask = "";
@@ -29,8 +29,8 @@ describe("a report's ask longer than its delivered copy", () => {
     const key = tasks.get(taskId)?.key ?? "";
     const tools = toolsOf(crewSpecs);
     const receipt = await tools.get("report")?.execute("call-1", {
-      text: "Three requests for the first mate.",
-      summary: "Three requests for the first mate.",
+      text: "Three requests for the GM.",
+      summary: "Three requests for the GM.",
       needs_firstmate: ask,
     });
     const answer = receipt?.content[0]?.text ?? "";

@@ -37,9 +37,9 @@ export function reviewFirstWords(
       ? // i18n-exempt: served to the crewmate, never shown to a person
         `Review ${outcome.review} reads it now: report under the five headings without pushing, and its findings and verdict reach you.`
       : // i18n-exempt: served to the crewmate, never shown to a person
-        `The app could not start that review: ${outcome.undone} Report with needs_firstmate so the first mate starts it.`;
+        `The app could not start that review: ${outcome.undone} Report with needs_firstmate so the GM starts it.`;
   // i18n-exempt: a refusal served to the crewmate, never shown to a person
-  return `you rated this change high on ${rated}, so an independent review passes it before the captain is asked to merge. ${next} Keep the rating as it is. The merge card goes up after the pass, or once the captain asks for a lower care on this task.`;
+  return `you rated this change high on ${rated}, so an independent review passes it before the user is asked to merge. ${next} Keep the rating as it is. The merge card goes up after the pass, or once the user asks for a lower care on this task.`;
 }
 
 /**

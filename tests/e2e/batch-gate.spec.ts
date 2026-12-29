@@ -96,7 +96,7 @@ function fixture(): string {
     author: "firstmate" as const,
     title: "The work is paused",
     meta: "firstmate",
-    body: "<p>The crewmate stopped.</p>",
+    body: "<p>The helper stopped.</p>",
     actions: [],
     priority: 0,
     status: "ready" as const,

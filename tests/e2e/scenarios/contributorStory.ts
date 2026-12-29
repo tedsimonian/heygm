@@ -67,7 +67,7 @@ export function contributorStory(
                   effect: {
                     kind: "merge",
                     after,
-                    asks_first: "The captain decides whether reviewed contributor code merges.",
+                    asks_first: "The user decides whether reviewed contributor code merges.",
                   },
                 },
               ],

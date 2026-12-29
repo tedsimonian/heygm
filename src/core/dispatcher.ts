@@ -73,6 +73,7 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { lookAtArt } from "./game/artFolder";
 import { firstVersionTask } from "./game/firstVersion";
 import { lookAtGame } from "./game/gamePlay";
 import { playerNoteTask, smallChangeTask } from "./game/smallChange";
@@ -188,7 +189,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
-const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
+const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its GM.";
 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
@@ -599,6 +600,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:fresh-choices": async (repoId, ask) =>
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
     "inf:game:look": (path) => lookAtGame(path),
+    "inf:game:look-art": (path) => lookAtArt(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
     "inf:game:diaries": () => services.gameDiaries.view(),
     "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
@@ -907,7 +909,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       }
       const record = services.tasks.get(page.taskId);
       const repo = record?.repoId ? services.repos.get(record.repoId) : undefined;
-      if (!repo) return { refusal: "This page's project is no longer in Settings → Projects." };
+      if (!repo)
+        return { refusal: "This page's project is no longer in Settings → Games and tools." };
       const found = projectPageFile(repo.path, page.path);
       if ("refusal" in found) return { refusal: found.refusal };
       if (services.browserDisabled?.(page.taskId)) return { refusal: browserPolicyResult().text };

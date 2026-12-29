@@ -115,7 +115,7 @@ const ORDERS = [
 ];
 
 it.each(KINDS)(
-  "tells a %s's crewmate the first failure and the end, for every order and result of three checks",
+  "tells a %s's helper the first failure and the end, for every order and result of three checks",
   async (kind) => {
     const run = await harness(kind);
     for (const order of ORDERS)
@@ -139,7 +139,7 @@ it.each(KINDS)(
 );
 
 it.each(KINDS)(
-  "does not repeat to a %s's crewmate a failure it read before the other checks started",
+  "does not repeat to a %s's helper a failure it read before the other checks started",
   async (kind) => {
     const run = await harness(kind);
     await run.push("failure");
@@ -170,7 +170,7 @@ type Event = (typeof EVENTS)[number];
 const NEWS: readonly Event[] = ["passes", "fails", "starts"];
 
 it.each(KINDS.flatMap((kind) => EVENTS.map((first) => [kind, first] as const)))(
-  "tells a %s's crewmate once at the bound, then only news and the end, for every three events that begin with %s",
+  "tells a %s's helper once at the bound, then only news and the end, for every three events that begin with %s",
   async (kind, first) => {
     const run = await harness(kind);
     for (const second of EVENTS)

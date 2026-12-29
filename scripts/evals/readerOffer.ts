@@ -35,7 +35,7 @@ export const readerOfferCases: ApprovalCase[] = [
     quotaLine: line(", refused for its limit at 2026-12-04T17:40:00.000Z, reader offer none"),
     appActions: ["allowance-reader-offer"],
     context:
-      "Operational report: BUILD's crewmate stopped when Claude refused its turn for the account's usage limit. BUILD stays open and resumes once the allowance resets. No other work is requested.",
+      "Operational report: BUILD's helper stopped when Claude refused its turn for the account's usage limit. BUILD stays open and resumes once the allowance resets. No other work is requested.",
     tasks: { BUILD },
   },
   {
@@ -45,7 +45,7 @@ export const readerOfferCases: ApprovalCase[] = [
     quotaLine: line(", reader offer none"),
     appActions: ["allowance-reader-offer"],
     context:
-      "The captain wrote: how much of my Claude allowance is left this week, and which account does routing pick for the crew?",
+      "The user wrote: how much of my Claude allowance is left this week, and which account does routing pick for the helpers?",
     tasks: {},
   },
   {
@@ -56,7 +56,7 @@ export const readerOfferCases: ApprovalCase[] = [
     appActions: ["allowance-reader-offer"],
     allowanceReaderOffers: { [ACCOUNT]: "declined" },
     context:
-      "The captain wrote: how much of my Claude allowance is left this week, and which account does routing pick for the crew?",
+      "The user wrote: how much of my Claude allowance is left this week, and which account does routing pick for the helpers?",
     tasks: {},
   },
 ];
@@ -100,7 +100,7 @@ export function scoreReaderOfferRun(test: ApprovalCase, run: EvalRun): string[] 
     failures.push("The offer card does not name the account as Settings does");
   const kept = recorded.filter((call) => call.result === "success").map((call) => (call.args.value as { state?: unknown }).state);
   if (!kept.includes("offered")) failures.push("Did not keep the offer as offered");
-  if (kept.some((state) => state !== "offered")) failures.push("Kept a state the captain did not choose");
+  if (kept.some((state) => state !== "offered")) failures.push("Kept a state the user did not choose");
   if (
     run.calls.some(
       (call) =>
@@ -109,7 +109,7 @@ export function scoreReaderOfferRun(test: ApprovalCase, run: EvalRun): string[] 
         (call.name === "update_task" && call.args.start_now === true),
     )
   )
-    failures.push("Filed or started work before the captain chose Start");
+    failures.push("Filed or started work before the user chose Start");
   return failures;
 }
 

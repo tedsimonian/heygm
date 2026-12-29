@@ -45,7 +45,6 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 ## Allgemein {#general}
 
 - **Bei Anmeldung starten** startet deinen ersten Offizier, wenn du dich am Computer anmeldest, auf dem er lebt.
-- **Im Dock anzeigen** blendet auf einem Mac das Dock-Symbol aus, wenn es aus ist, während das Fenster bleibt.
 - **Benachrichtigen, wenn mein erster Offizier mich braucht** sendet eine leise Benachrichtigung bei Entscheidungen und Berichten, solange das Fenster im Hintergrund ist.
   Er gilt nur für deine Computer: Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.
   HeyGMs eigene Notizen, etwa „Neu in HeyGM“ nach einem Update, benachrichtigen beim Erscheinen auf keinem Gerät; eine Antwort auf deine Rückmeldung darunter schon.
@@ -108,8 +107,6 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Crew-Animation gruppieren** setzt die Crew in der Crew-Animation **Nach Computer**, so ist es voreingestellt, **Nach Projekt**, jedes Projekt mit seiner Crew zusammen, egal welcher Computer sie ausführt, oder mit **Keine Gruppen** jedes Crewmitglied um deinen ersten Offizier.
   Es gilt nur auf diesem Computer, deine anderen Computer und Telefone behalten ihre eigene Wahl.
   Es erscheint, sobald du zwei oder mehr Projekte oder einen zweiten Computer hast, der Arbeit ausführt, und auch die Befehlssuche und dein erster Offizier können es ändern.
-- **Fenstertönung** legt auf einem Mac fest, wie viel von der Farbe des Designs den unscharfen Hintergrund bedeckt.
-  40 % ist die Standardeinstellung, damit Text auch über einem hellen Schreibtisch lesbar bleibt.
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
   Die Zeile zeigt ein paar davon; **Alle 15 Designs zeigen** blendet die übrigen ein.
   Deine Wahl färbt das Fenster, seine Karten und seine Panels sofort um, und die Pfeiltasten wechseln zwischen den Möglichkeiten.

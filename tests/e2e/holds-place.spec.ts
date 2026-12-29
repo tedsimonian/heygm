@@ -100,7 +100,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
 // new card came in and took the stage and the keys. A marked card is the only
 // arrival that takes the stage, so it waits as new while the captain types.
 test("a declared continuity card waits as new while the captain types in the shown card", async () => {
-  const typing = "Where should the crew meet";
+  const typing = "Where should the helpers meet";
   const userDataDir = scratchDir("heygm-continuity-typing-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
@@ -109,7 +109,7 @@ test("a declared continuity card waits as new while the captain types in the sho
     priority: 25,
     title: typing,
     meta: "firstmate",
-    body: '<p>Tell the crew where to meet before the tide turns.</p><label for="meet">Meeting place</label><input id="meet" name="meet">',
+    body: '<p>Tell the helpers where to meet before the tide turns.</p><label for="meet">Meeting place</label><input id="meet" name="meet">',
     actions: [
       { id: "send", label: "Send it", default: true },
       { id: "later", label: "Not now" },

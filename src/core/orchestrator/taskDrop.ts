@@ -116,7 +116,7 @@ export class TaskDrop {
     if (this.locks.working(taskId) && !input.confirm)
       return {
         ok: false,
-        text: `Cannot discard task ${taskId} "${record.title}" while it is still working. Interrupt it first, or pass confirm true after the captain chooses.`,
+        text: `Cannot discard task ${taskId} "${record.title}" while it is still working. Interrupt it first, or pass confirm true after the user chooses.`,
       };
     return undefined;
   }

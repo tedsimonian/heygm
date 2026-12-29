@@ -346,11 +346,11 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
       .filter((event) => event.kind === "note")
       .map((event) => event.text);
     expect(notes.join("\n")).toContain(
-      `the task's branch holds 1 commit past ${A}, the version the captain approved, up to ${B}, that were never pushed`,
+      `the task's branch holds 1 commit past ${A}, the version the user approved, up to ${B}, that were never pushed`,
     );
     // The first mate's note on that wait names the push, not only a moved pull request.
     expect(notes.join("\n")).toContain(
-      `The pull request is past the version the approval covers (${A}), or the task's branch holds commits past it that were never pushed. Steer the crewmate to push any such commits`,
+      `The pull request is past the version the approval covers (${A}), or the task's branch holds commits past it that were never pushed. Steer the helper to push any such commits`,
     );
     await removeOnceGitEnds(project.dir);
   });

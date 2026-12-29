@@ -88,13 +88,13 @@ describe("the one session reader (W1 S11)", () => {
   it("maps a Claude-served session into the Pi dialect's turns, tools and results", () => {
     const path = claudeSession(
       [
-        claude({ type: "queue-operation", operation: "enqueue", content: "how is the crew?" }),
+        claude({ type: "queue-operation", operation: "enqueue", content: "how is the helpers?" }),
         claude({
           type: "user",
           uuid: "u1",
           parentUuid: null,
           timestamp: "2026-09-26T10:00:00.000Z",
-          message: { role: "user", content: "how is the crew?" },
+          message: { role: "user", content: "how is the helpers?" },
         }),
         claude({
           type: "attachment",
@@ -168,11 +168,11 @@ describe("the one session reader (W1 S11)", () => {
             id: "msg_2",
             role: "assistant",
             model: "claude-opus-5-5",
-            content: [{ type: "text", text: "The crew is idle." }],
+            content: [{ type: "text", text: "The helpers are idle." }],
             stop_reason: "end_turn",
           },
         }),
-        claude({ type: "last-prompt", lastPrompt: "how is the crew?", leafUuid: "x3" }),
+        claude({ type: "last-prompt", lastPrompt: "how is the helpers?", leafUuid: "x3" }),
       ],
       [contract(0, "4.13")],
     );
@@ -185,7 +185,7 @@ describe("the one session reader (W1 S11)", () => {
     });
     expect(messages(path)).toEqual([
       { contract: "4.13" },
-      { role: "user", content: "how is the crew?" },
+      { role: "user", content: "how is the helpers?" },
       {
         role: "assistant",
         content: [
@@ -205,7 +205,7 @@ describe("the one session reader (W1 S11)", () => {
       },
       {
         role: "assistant",
-        content: [{ type: "text", text: "The crew is idle." }],
+        content: [{ type: "text", text: "The helpers are idle." }],
         provider: CLAUDE_PROVIDER_ID,
         model: "claude-opus-5-5",
         stopReason: "stop",
@@ -632,7 +632,7 @@ describe("a session's lines between two moments", () => {
       });
     const path = claudeSession(
       [
-        user(1, "u1", "how is the crew?"),
+        user(1, "u1", "how is the helpers?"),
         assistant(2, "x1", "msg_1", [{ type: "text", text: "All idle." }]),
         user(10, "u2", "start the fix"),
         assistant(11, "x2", "msg_2", [

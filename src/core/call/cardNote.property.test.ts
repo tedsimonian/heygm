@@ -41,7 +41,7 @@ const TITLES = [
   "Review of the export change: what should large teams get?",
   "Voice call cut-off: not reproduced; a call-start trace would catch it",
   "Release 1.4 is ready: sign and publish it?",
-  "Sign in to GitHub so the crew can open the pull request",
+  "Sign in to GitHub so the helpers can open the pull request",
   "导出变更已就绪：合并吗？",
   "The quota page now shows each account's weekly use 📊",
 ];
@@ -68,7 +68,7 @@ const SENTENCES = [
   "Is a progress bar enough, or should the file arrive by email?",
   "The fix lives in src/core/call/cardNote.ts and its test beside it.",
   "Read https://example.com/docs/live-voice#the-card-in-front for the whole rule.",
-  "Tests pass 🧪🧪 on every run, and the crew 👩‍💻 is done 👍🏽.",
+  "Tests pass 🧪🧪 on every run, and the helpers 👩‍💻 is done 👍🏽.",
   "Mr. Smith's team didn't notice; Dr. Lee's did.",
   "Press Esc to leave the card list.",
   "导出需要四分钟。两次运行失败了。",

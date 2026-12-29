@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useCardVisual } from "../cards/cardVisual";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
-import { KeyCap } from "../design/core/KeyCap";
+import { KeyCap, KeyWords } from "../design/core/KeyCap";
 import { useCommandKeys } from "./keyHints";
 
 /**
@@ -42,7 +42,7 @@ export function NextKeysHint() {
         </span>
       ))}
       <span style={{ marginInlineStart: "auto", fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-        {m.shellNextKeysHint()}
+        <KeyWords>{m.shellNextKeysHint()}</KeyWords>
       </span>
     </Strip>
   );

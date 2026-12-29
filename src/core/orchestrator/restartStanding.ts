@@ -70,7 +70,7 @@ export function restartStandingWords(standing: RestartStanding, brief: string | 
     : "";
   if (!allowed && !policies) return "";
   // i18n-exempt: served to the crewmate, never shown to a person
-  const lead = `What the captain already allowed and your task's policies, as they stand now: they replace any Already allowed list or task policies ${brief ? "in the brief above" : "you read before"}.`;
+  const lead = `What the user already allowed and your task's policies, as they stand now: they replace any Already allowed list or task policies ${brief ? "in the brief above" : "you read before"}.`;
   return [lead, allowed, policies].filter(Boolean).join("\n\n");
 }
 

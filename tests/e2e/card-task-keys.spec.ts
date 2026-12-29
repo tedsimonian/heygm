@@ -119,7 +119,7 @@ function seed(userDataDir: string): Seeded {
       author: "crewmate",
       priority: 20,
       title: DECISION_CARD,
-      meta: "crewmate 2",
+      meta: "helper 2",
       body: "<p>The ledger can be written as CSV or JSON.</p>",
       status: "ready",
       createdAt: Date.now() - 60_000,
@@ -134,7 +134,7 @@ function seed(userDataDir: string): Seeded {
       author: "crewmate",
       priority: 30,
       title: SUMMARY_CARD,
-      meta: "crewmate 1",
+      meta: "helper 1",
       body:
         // A body with its own style sheet stands whole on its card, every key in it.
         "<style>p { margin: 0 0 8px; }</style>" +
@@ -592,7 +592,7 @@ function seedNamedWork(userDataDir: string) {
       author: "crewmate",
       priority: 30,
       title: namedCardTitle(format.key, audit.key),
-      meta: "crewmate 1",
+      meta: "helper 1",
       body: "<p>The ledger cannot start yet.</p>",
       status: "ready",
       createdAt: Date.now(),
@@ -1060,7 +1060,7 @@ function seedChoices(userDataDir: string): {
       author: "crewmate",
       priority: 20,
       title: CHOICE_CARD,
-      meta: "crewmate 1",
+      meta: "helper 1",
       body:
         "<p>Two pieces of ledger work are ready.</p>" +
         `<fieldset><legend>Ledger work</legend><label><input type="checkbox" name="start" value="ledger"> Start <span class="inf-mono">${ledger.key}</span> now, before the format is chosen</label></fieldset>` +

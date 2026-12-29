@@ -74,7 +74,7 @@ test("the reviewed builder reads its checks once its slow save point has exited"
     calls: [{ name: "report", args: { validation: { kind: "plan" } } }],
   });
   results(
-    "Validation plan recorded at evidence revision 0. This records facts, not a finished-work report or permission. Continue the task; report when the first mate must act.",
+    "Validation plan recorded at evidence revision 0. This records facts, not a finished-work report or permission. Continue the task; report when the GM must act.",
   );
   const command = `git commit --allow-empty -m "${MOCK_REVIEWED_CHANGE.title}"`;
   expect(next()).toEqual({ calls: [{ name: "bash", args: { command } }] });

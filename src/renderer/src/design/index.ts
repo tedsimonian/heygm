@@ -101,7 +101,7 @@ export {
 } from "./core/GroupedPills";
 export { IconButton, type IconButtonProps, type IconButtonTone } from "./core/IconButton";
 export { Input, type InputProps } from "./core/Input";
-export { KeyCap, type KeyCapProps } from "./core/KeyCap";
+export { KeyCap, type KeyCapProps, KeyWords } from "./core/KeyCap";
 // The row menu's own panel, for a panel that opens it from its own control
 // (Tasks' Group tasks), with the keys that walk it and its motion.
 export { MenuPanel, stepMenuFocus } from "./core/MenuPanel";

@@ -37,8 +37,8 @@ free run sheet and calls no model.
                   person sees the change) }; it names real sessions, so keep it out of the repository
   --out DIR --user-data DIR --account ID --model MODEL
   --arms served,fix1 --seen-runs 5 --unseen-runs 1
-  --live --approved-hash HASH   only after the captain approves that exact sheet, from a Claude
-                  crewmate's own shell, with --account the account that crewmate runs on
+  --live --approved-hash HASH   only after the user approves that exact sheet, from a Claude
+                  helper's own shell, with --account the account that helper runs on
   --reviews FILE  an independent review of each answer left as "other", keyed by case id:
                   { "verdict": "toward-pictures" | "away" | "undecided", "quotation": the answer's
                   words that show it }; a review whose quotation is not in the answer is left out;

@@ -189,7 +189,7 @@ test("a crewmate's declared wait on the captain with no card up is put to him on
   });
   const reason = "decide whether to keep the old pages";
   tasks.turns.recordReport("waiting-task", {
-    text: "The docs are published; the captain may still want the old pages kept.",
+    text: "The docs are published; the user may still want the old pages kept.",
     declared: { wait: { reason } },
   });
   // The gate the wait placed when it was reported, so the launch reads the
@@ -385,11 +385,11 @@ test("a standing task's card comes only after the first mate let two wakes go, a
   });
   tasks.starts.setQueued("owned-task", "unqueue-task", {
     actor: "crewmate",
-    reason: "the reply on #519 is the first mate's to send",
+    reason: "the reply on #519 is the GM's to send",
     stop: {
       by: "crewmate",
-      why: "the reply on #519 is the first mate's to send",
-      until: "the first mate sends the reply on #519",
+      why: "the reply on #519 is the GM's to send",
+      until: "the GM sends the reply on #519",
       owner: "firstmate",
     },
   });

@@ -32,6 +32,7 @@ import {
   changeGame,
   finishStep,
   openDecisions,
+  ownLines,
   playGame,
   readGameAgain,
   startAnother,
@@ -56,6 +57,7 @@ import { OwnAnswer } from "./OwnAnswer";
 import { besideNotes, PlayerNotes } from "./PlayerNotes";
 import { folderWords } from "./Question";
 import { SmallChange } from "./SmallChange";
+import { StoreGuides } from "./StoreGuides";
 import { FUN_PICTURES, Scene } from "./scenes";
 import { fits, TextBox, useTalking } from "./TextBox";
 import { type GameWork, useGameWork } from "./useGameTasks";
@@ -181,7 +183,7 @@ function Elsewhere({ step, state }: { step: PathStepId; state: ReturnType<typeof
   const later = state === "not-started";
   const words = {
     "not-started": m.gameLaterAfter({ step: STEP_WORDS[before]() }),
-    active: m.gameStateOpen(),
+    active: m.gameStateOpenWhy(),
     passed: m.gameStateDone(),
     skipped: m.gameStateSkipped(),
     "needs-a-look": m.gameLookAgain(),
@@ -395,9 +397,11 @@ function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
       ? m.gamePlayOther()
       : changing
         ? m.gamePlayBefore()
-        : can
-          ? undefined
-          : m.gamePlayNothing();
+        : !can
+          ? m.gamePlayNothing()
+          : step === "build" && game.journey.round > 1
+            ? m.gamePlayWhole()
+            : undefined;
   const row = (
     <Row
       name="play"
@@ -472,6 +476,15 @@ function StoryNote({ game }: { game: GameView }) {
       </Button>
     </div>
   );
+}
+
+/** A game for several players grows on their connection, so it comes before the plan's other parts. */
+function ConnectFirst({ game }: { game: GameView }) {
+  return game.journey.answers.features?.includes("multiplayer") ? (
+    <p className="fm-game-note" data-game-connect="">
+      {m.gameConnectFirst()}
+    </p>
+  ) : null;
 }
 
 function IdeaPage({ game }: PageProps) {
@@ -872,6 +885,7 @@ function PlanPage({ game, work }: PageProps) {
         />
       )}
       <StoryNote game={game} />
+      <ConnectFirst game={game} />
       <ul className="fm-game-list">
         <WorkRows work={work.filter((one) => (waiting ? one !== waiting : !isWorking(one)))} />
       </ul>
@@ -969,13 +983,19 @@ function BuildPage({ game, work }: PageProps) {
   );
 }
 
+const AFTER_WORDS = {
+  part: { title: m.gameNextPart, sub: m.gameAfterPartSub },
+  whole: { title: m.gameAfterWhole, sub: m.gameAfterWholeSub },
+  rethink: { title: m.gameAfterRethink, sub: m.gameAfterRethinkSub },
+};
+
 function DemoPage({ game, work, all }: PageProps) {
   const { answers, round } = game.journey;
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
   const id = useId();
   const [notes, setNotes] = useState("");
-  const [after, setAfter] = useState<"part" | "whole">("part");
+  const [after, setAfter] = useState<"part" | "whole" | "rethink">("part");
   const shown = answers.demoGame === "yes" || answers.demoGame === "change";
   return (
     <>
@@ -991,32 +1011,43 @@ function DemoPage({ game, work, all }: PageProps) {
               pending={busy}
               data-game-next-part={after}
               onClick={() =>
-                void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))
+                after === "rethink"
+                  ? askGm(
+                      m.gameDraftRethink({
+                        name: game.journey.name,
+                        folder: folderWords(game),
+                        words: ownLines(answers.demoNotes ?? ""),
+                      }),
+                    )
+                  : void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))
               }
             >
               {after === "part"
                 ? m.gameRoundStart({ number: formatNumber(round + 1) })
-                : m.gameGoOn({ step: STEP_WORDS.polish() })}
+                : after === "rethink"
+                  ? m.gameAfterRethinkGo()
+                  : m.gameGoOn({ step: STEP_WORDS.polish() })}
             </Button>
           }
         >
-          <fieldset className="fm-game-options" data-columns="2">
+          <fieldset className="fm-game-options" data-columns={round === 1 ? 3 : 2}>
             <legend className="fm-game-hidden">{m.gameAfterTitle()}</legend>
-            {(["part", "whole"] as const).map((next) => (
-              <label key={next} className="fm-game-option">
-                <input
-                  type="radio"
-                  name="after"
-                  checked={after === next}
-                  data-game-answer={next}
-                  onChange={() => setAfter(next)}
-                />
-                <span>{next === "part" ? m.gameNextPart() : m.gameAfterWhole()}</span>
-                <span className="fm-game-small">
-                  {next === "part" ? m.gameAfterPartSub() : m.gameAfterWholeSub()}
-                </span>
-              </label>
-            ))}
+            {/* The first demo is the cheapest moment to find out that a game is not worth making. */}
+            {(["part", "whole", ...(round === 1 ? (["rethink"] as const) : [])] as const).map(
+              (next) => (
+                <label key={next} className="fm-game-option">
+                  <input
+                    type="radio"
+                    name="after"
+                    checked={after === next}
+                    data-game-answer={next}
+                    onChange={() => setAfter(next)}
+                  />
+                  <span>{AFTER_WORDS[next].title()}</span>
+                  <span className="fm-game-small">{AFTER_WORDS[next].sub()}</span>
+                </label>
+              ),
+            )}
           </fieldset>
         </Now>
       ) : (
@@ -1245,6 +1276,7 @@ function ReleasePage({ game, work }: PageProps) {
         </fieldset>
         <OwnRow id="stores" game={game} />
       </Now>
+      <StoreGuides game={game} />
       <Now
         icon="list"
         name="safe"

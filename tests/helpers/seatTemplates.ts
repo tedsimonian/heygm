@@ -18,10 +18,10 @@ export async function seatTemplates(): Promise<{ text: string; drops: TemplateDr
   const drops: TemplateDrop[] = [];
   const crew = splitAppCommands(crewmateToolsFor("commands")).commands;
   const sections = [
-    ["crewmate, every runtime, commands in its shell", appCommandLines(crew, true, drops)],
-    ["crewmate reader, every runtime, commands through a tool", appCommandLines(crew, false, [])],
+    ["helper, every runtime, commands in its shell", appCommandLines(crew, true, drops)],
+    ["helper reader, every runtime, commands through a tool", appCommandLines(crew, false, [])],
     [
-      "first mate, every runtime, commands through its command tool",
+      "GM, every runtime, commands through its command tool",
       seatCommandsNote(await firstmateTools(), drops).split("\n"),
     ],
   ] as const;

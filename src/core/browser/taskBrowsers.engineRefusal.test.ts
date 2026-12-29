@@ -32,7 +32,7 @@ describe("a browser under the organization's installed-browser policy", () => {
     expect(pages).toHaveLength(0);
     expect(answer.refused).toBe("refused");
     expect(answer.text).toBe(
-      "No browser opened: your organization lets this task's browser open only in an installed Chrome or Edge (its managed policy disableBuiltInBrowserEngine), and the computer that runs this task has neither installed. Only the organization's administrator can change this; tell the captain if the task needs a browser.",
+      "No browser opened: your organization lets this task's browser open only in an installed Chrome or Edge (its managed policy disableBuiltInBrowserEngine), and the computer that runs this task has neither installed. Only the organization's administrator can change this; tell the user if the task needs a browser.",
     );
   });
 

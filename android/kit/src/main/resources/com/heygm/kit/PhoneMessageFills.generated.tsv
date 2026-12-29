@@ -1918,6 +1918,7 @@ crewmateEffortReopenFailed	message
 crewmateEmpty		
 crewmateFailed		
 crewmateField		
+crewmateFieldNamed	helper	
 crewmateFirstmate		
 crewmateFold		
 crewmateIdle		
@@ -1975,7 +1976,9 @@ crewmatePictureLarger
 crewmatePictureSmaller		
 crewmatePicturesMissing	count,crewmate	count
 crewmatePlaceholderIdle		
+crewmatePlaceholderIdleNamed	helper	
 crewmatePlaceholderWorking		
+crewmatePlaceholderWorkingNamed	helper	
 crewmatePlan		
 crewmateProgress		
 crewmateQueued		
@@ -1983,6 +1986,7 @@ crewmateReport
 crewmateRoutedAgain	left,model	
 crewmateRunning		
 crewmateSendsTo		
+crewmateSendsToNamed	helper	
 crewmateShowCard		
 crewmateSpentCredits	provider,time	
 crewmateSpentLimit	limit,provider,time	
@@ -2589,6 +2593,15 @@ editorTreePoints	count
 editorTreeStart		
 editorTreeTry		
 editorTreeTryHint		
+editorTry		
+editorTryBefore		
+editorTryCopy		
+editorTryGame		
+editorTryHint		
+editorTryNever		
+editorTryNow		
+editorTryWhich		
+editorTryWrong		
 editorUndo		
 editorUnreadable		
 editorUnsaved	count	count
@@ -2926,6 +2939,9 @@ fseventsdTurnedOffTitle	computer
 fseventsdTurningOff		
 fseventsdUnconfirmed		
 gameAfterPartSub		
+gameAfterRethink		
+gameAfterRethinkGo		
+gameAfterRethinkSub		
 gameAfterTitle		
 gameAfterWhole		
 gameAfterWholeSub		
@@ -2934,6 +2950,11 @@ gameAnother
 gameAnswersMore	count	
 gameAnswersTitle		
 gameArtistFree		
+gameArtistHave		
+gameArtistHaveEmpty		
+gameArtistHaveFolder		
+gameArtistHaveOther		
+gameArtistHaveWhy		
 gameArtistHelpers		
 gameArtistMe		
 gameArtistTitle		
@@ -2945,6 +2966,12 @@ gameBack
 gameBuildPart		
 gameBuildTitle		
 gameBuildWhy		
+gameBusiestDozens		
+gameBusiestFew		
+gameBusiestHundreds		
+gameBusiestThousands		
+gameBusiestTitle		
+gameBusiestWhy		
 gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2970,6 +2997,7 @@ gameComfortNone
 gameComfortText		
 gameComfortTitle		
 gameComfortWhy		
+gameConnectFirst		
 gameConsoleNote		
 gameContinue		
 gameCostChange		
@@ -2977,6 +3005,11 @@ gameCostFirst	high,low
 gameCostLimit	limit	
 gameCostNoLimit		
 gameCostUses		
+gameCutEpic		
+gameCutGooglePlay		
+gameCutItch		
+gameCutSteam		
+gameCutWebsite		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -3014,6 +3047,7 @@ gameDiaryPlayNote
 gameDiaryRuns		
 gameDiaryWait		
 gameDoneMissing		
+gameDraftArtFolder	files,name,path	
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
@@ -3024,6 +3058,7 @@ gameDraftNotFun	folder,name,words
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
+gameDraftRethink	folder,name,words	
 gameDraftSafe	folder,name	
 gameDraftTalk	words	
 gameDraftUpdate	folder,name	
@@ -3118,6 +3153,14 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
+gameGuideChecked	date	
+gameGuideConsole		
+gameGuideCut		
+gameGuideDone	done,total	
+gameGuideOpen		
+gameGuideOpenNews		
+gameGuideOwn		
+gameGuideTitle		
 gameHelpersBusy		
 gameHelpersBusyWhy		
 gameHoursFew		
@@ -3304,6 +3347,7 @@ gamePlayNothing
 gamePlayOther		
 gamePlayRow		
 gamePlayShort		
+gamePlayWhole		
 gamePlayedChange		
 gamePlayedElsewhere		
 gamePlayedHere		
@@ -3317,6 +3361,9 @@ gamePolishWhy
 gameProblemNewer		
 gameProblemUnreadable		
 gameProjectGone		
+gamePromisesHint		
+gamePromisesTitle		
+gamePromisesWhy		
 gamePurposeFun		
 gamePurposeLearn		
 gamePurposeSell		
@@ -3364,6 +3411,7 @@ gameSafeAsk
 gameSafeCrash		
 gameSafeFeedback		
 gameSafeLeft	count	
+gameSafeRights		
 gameSafeTitle		
 gameSafeVersion		
 gameSafeWhy		
@@ -3405,6 +3453,7 @@ gameStateLook
 gameStateNext		
 gameStateNotYet		
 gameStateOpen		
+gameStateOpenWhy		
 gameStateSaid		
 gameStateSkipped		
 gameStepBuild		
@@ -3414,7 +3463,38 @@ gameStepPlan
 gameStepPolish		
 gameStepPrototype		
 gameStepRelease		
+gameStoreCheckEpic		
 gameStoreConsole		
+gameStoreFeeEpic		
+gameStoreFeeGooglePlay		
+gameStoreFeeSteam		
+gameStoreFormsEpic		
+gameStoreFormsGooglePlay		
+gameStoreFormsItch		
+gameStoreFormsSteam		
+gameStoreFormsTax		
+gameStorePageGooglePlay		
+gameStorePageItch		
+gameStorePageSteam		
+gameStoreQuestionsEpic		
+gameStoreQuestionsGooglePlay		
+gameStoreQuestionsItch		
+gameStoreQuestionsSteam		
+gameStoreSoonSteam		
+gameStoreStepAccount		
+gameStoreStepCheck		
+gameStoreStepDownload		
+gameStoreStepDownloadWhy		
+gameStoreStepFee		
+gameStoreStepForms		
+gameStoreStepPage		
+gameStoreStepPublish		
+gameStoreStepQuestions		
+gameStoreStepSoon		
+gameStoreStepTesters		
+gameStoreStepUpload		
+gameStoreTestersGooglePlay		
+gameStoreUploadItch		
 gameStoreWebsite		
 gameStoresTitle		
 gameStoresWhy		
@@ -3439,6 +3519,11 @@ gameTooLong
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
+gameWeakestOld		
+gameWeakestStrong		
+gameWeakestTitle		
+gameWeakestUsual		
+gameWeakestWhy		
 gameWebFailed		
 gameWebGet		
 gameWebTitle		
@@ -3503,6 +3588,7 @@ helperNameCode
 helperNameDesign		
 helperNameLevels		
 helperNamePlain		
+helperNameRandom		
 helperNameRelease		
 helperNameSound		
 helperNameStory		
@@ -4160,7 +4246,7 @@ mergeButtonSendForReview
 mergeButtonSkippingRules		
 mergeButtonWhenChecksPass		
 mergeContinues		
-mergeDirectionAsk	id	
+mergeDirectionAsk		
 mergeDirectionAtVersion	answer,head	
 mergeDirectionInvalidated		
 mergeDirectionNone		
@@ -5969,8 +6055,8 @@ recordComparedComputers
 recordContinue		
 recordCreated	title	
 recordCrewmateOnModel	crewmate,model	
-recordCrewmateReplied	title,words	
-recordCrewmateRepliedUntitled	words	
+recordCrewmateRepliedNamed	helper,title,words	
+recordCrewmateRepliedUntitledNamed	helper,words	
 recordDeliveredAnswerCarriesOn	key,title	
 recordDeliveredAnswerNone		
 recordDeliveredAnswerReported		
@@ -6513,8 +6599,8 @@ recordSourceGone
 recordStart		
 recordStartAgain		
 recordStarted	who	
-recordStartedCrewmate		
-recordStartedCrewmateOn	model	
+recordStartedCrewmateNamed	helper	
+recordStartedCrewmateOnNamed	helper,model	
 recordStartedOn	model,who	
 recordStarting		
 recordStatusCardWaitLifted	event	
@@ -6535,7 +6621,9 @@ recordTagsEdit
 recordTagsFailed		
 recordTagsNone		
 recordToldCrewmate	words	
+recordToldCrewmateNamed	helper,words	
 recordToldCrewmateSomething		
+recordToldCrewmateSomethingNamed	helper	
 recordTryAgain		
 recordUndated	summary	
 recordUnlinkedBlockedBy	title	
@@ -7361,6 +7449,7 @@ settingsAutomationWritePrompt
 settingsAutomationZoneNote		
 settingsAutomationZoneNoteThere	where	
 settingsAutomationZoneThisComputer	zone	
+settingsBackTo	page	
 settingsBudgetAllFree		
 settingsBudgetAmount		
 settingsBudgetAmountWrong		
@@ -7657,6 +7746,7 @@ settingsDevicesAbilityWorkLine
 settingsDevicesAbilityWorkNamed	device	
 settingsDevicesAbilityWorkNamedHere		
 settingsDevicesAdd		
+settingsDevicesAddAbout		
 settingsDevicesAddByAddress		
 settingsDevicesAddByAddressNamed	device	
 settingsDevicesAddByCommand		
@@ -7669,6 +7759,7 @@ settingsDevicesAddFailed
 settingsDevicesAddIt		
 settingsDevicesAddOtherWays		
 settingsDevicesAddPhone		
+settingsDevicesAddTitle		
 settingsDevicesAddUser		
 settingsDevicesAddWays		
 settingsDevicesAddedBy	device,when	
@@ -7689,6 +7780,8 @@ settingsDevicesAddressOnly	place
 settingsDevicesAddressOnlyHere		
 settingsDevicesAddressSay	sshOn	
 settingsDevicesAddressTitle		
+settingsDevicesAnotherGm		
+settingsDevicesAnotherGmAbout		
 settingsDevicesAnotherUserHere		
 settingsDevicesAwakeBattery		
 settingsDevicesAwakeCannot		
@@ -7745,6 +7838,7 @@ settingsDevicesFirewallRunOnce
 settingsDevicesFixIt		
 settingsDevicesFixItNamed	device	
 settingsDevicesHeldLine	device	
+settingsDevicesHereAbout		
 settingsDevicesIdle		
 settingsDevicesIntroHere	reads	
 settingsDevicesIntroThere	reads	
@@ -7835,6 +7929,8 @@ settingsDevicesMoveStartedSecretsStay	device
 settingsDevicesMoveSwitchesOn	device	
 settingsDevicesMoveTo	device	
 settingsDevicesMoveWhereAsk		
+settingsDevicesNetwork		
+settingsDevicesNetworkAbout		
 settingsDevicesNoNewWork		
 settingsDevicesNoSignIns		
 settingsDevicesOtherAddress		
@@ -8152,14 +8248,18 @@ settingsForgeStarting
 settingsForgeThisMacRole		
 settingsForgeTryAgain		
 settingsForgeUnreachable	host	
+settingsFound	count	
+settingsFoundNone		
+settingsFoundNoneHint	words	
 settingsGeneralCustomApi		
 settingsGeneralDictation		
 settingsGeneralDictationDescription	place	
 settingsGeneralDictationKey		
 settingsGeneralDictationOnView		
-settingsGeneralDictationPicking	first,key,second,third	
+settingsGeneralDictationPicking	first,fourth,key,second,third	
 settingsGeneralDictationPickingKey		
 settingsGeneralDictationRight		
+settingsGeneralDictationShiftWindows		
 settingsGeneralFirstMateModel		
 settingsGeneralFirstMateModelAccount		
 settingsGeneralHeading		
@@ -8338,6 +8438,52 @@ settingsImageGenerationGrokWhere
 settingsImageGenerationHeading		
 settingsImageGenerationIntro		
 settingsImageGenerationSaveFailed		
+settingsInnerAccounts		
+settingsInnerAccountsAbout		
+settingsInnerArt		
+settingsInnerArtAbout		
+settingsInnerEngines		
+settingsInnerEnginesAbout		
+settingsInnerGames		
+settingsInnerGamesAbout		
+settingsInnerGuides		
+settingsInnerGuidesAbout		
+settingsInnerJobs		
+settingsInnerJobsAbout		
+settingsInnerKeepOpen		
+settingsInnerKeepOpenAbout		
+settingsInnerKeys		
+settingsInnerKeysAbout		
+settingsInnerLinks		
+settingsInnerLinksAbout		
+settingsInnerModels		
+settingsInnerModelsAbout		
+settingsInnerMusic		
+settingsInnerMusicAbout		
+settingsInnerObserve		
+settingsInnerObserveAbout		
+settingsInnerPaid		
+settingsInnerPaidAbout		
+settingsInnerReport		
+settingsInnerReportAbout		
+settingsInnerSearch		
+settingsInnerSearchAbout		
+settingsInnerSecrets		
+settingsInnerSecretsAbout		
+settingsInnerSent		
+settingsInnerSentAbout		
+settingsInnerShared		
+settingsInnerSharedAbout		
+settingsInnerSites		
+settingsInnerSitesAbout		
+settingsInnerThemes		
+settingsInnerThemesAbout		
+settingsInnerUsed		
+settingsInnerUsedAbout		
+settingsInnerVersion		
+settingsInnerVersionAbout		
+settingsInnerVoice		
+settingsInnerVoiceAbout		
 settingsIntegrationsAccountProjects	account,projects	
 settingsIntegrationsAccountRemoval	account	
 settingsIntegrationsActionCount	count	count
@@ -8353,7 +8499,6 @@ settingsIntegrationsCommandTitle
 settingsIntegrationsConnectionsLead		
 settingsIntegrationsConnectionsTitle		
 settingsIntegrationsCopying		
-settingsIntegrationsData		
 settingsIntegrationsDestructive		
 settingsIntegrationsDirectionYesCount	count	count
 settingsIntegrationsDirectionYesEverywhere		
@@ -8380,7 +8525,6 @@ settingsIntegrationsGroupRuleLabel	group,rule
 settingsIntegrationsGroupSends		
 settingsIntegrationsHomeLine	count,hosts	count
 settingsIntegrationsHomeLineNone		
-settingsIntegrationsIntro		
 settingsIntegrationsKeepAccount		
 settingsIntegrationsLeaveProjectsWaiting		
 settingsIntegrationsMcpAdd		
@@ -8414,7 +8558,6 @@ settingsIntegrationsTaskYes	action,place
 settingsIntegrationsTaskYeses		
 settingsIntegrationsTaskYesesNote		
 settingsIntegrationsThroughCli		
-settingsIntegrationsTitle		
 settingsIntegrationsUnreachable		
 settingsIntegrationsUseOnUnread		
 settingsKeepHomeBoth	home,other	
@@ -8424,6 +8567,11 @@ settingsKeepHomeLabel
 settingsKeepHomeOther	other	
 settingsKeepHomeSay	other	
 settingsKeepHomeWaits		
+settingsKeepOpenActivity		
+settingsKeepOpenActivityAbout		
+settingsKeepOpenCards		
+settingsKeepOpenCardsAbout		
+settingsKeepOpenWorkAbout		
 settingsKeyboardAddBeside		
 settingsKeyboardCallMute		
 settingsKeyboardCallMuteChangeLabel		
@@ -8462,6 +8610,12 @@ settingsKeyboardClashPlaceWindow
 settingsKeyboardClashSame	command,keys,place	
 settingsKeyboardClashStarts	command,keys,place	
 settingsKeyboardFree		
+settingsKeyboardGiveBack		
+settingsKeyboardGroupCards		
+settingsKeyboardGroupLook		
+settingsKeyboardGroupMove		
+settingsKeyboardGroupOpen		
+settingsKeyboardGroupWrite		
 settingsKeyboardJobChangesInputSource	key	
 settingsKeyboardJobCharacterBack	key	
 settingsKeyboardJobCharacterForward	key	
@@ -8535,6 +8689,7 @@ settingsKeyboardPrefixSave
 settingsKeyboardPrefixSaving		
 settingsKeyboardPreset		
 settingsKeyboardPresetDescription		
+settingsKeyboardPresetStandard		
 settingsKeyboardPress		
 settingsKeyboardRecord		
 settingsKeyboardRecordLabel	command	
@@ -8576,6 +8731,7 @@ settingsKeyboardUnreadable
 settingsKeyboardWarningClose		
 settingsKeyboardWarningOption	key	
 settingsKeyboardWarningOptionTypes	character,key	
+settingsKeyboardWithoutKey	command	
 settingsLanguage		
 settingsLanguageDefault	language	
 settingsLanguageDescription		
@@ -8762,10 +8918,13 @@ settingsLocalSeatModelLabel
 settingsLocalSeatOff		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
+settingsLook		
+settingsLookAbout		
 settingsMenuPaused		
 settingsModelsAutomaticChoice		
 settingsModelsDormantPins		
 settingsModelsHeading		
+settingsModelsNone		
 settingsModelsNotInUse		
 settingsModelsReset		
 settingsModelsResetCancel		
@@ -8777,12 +8936,30 @@ settingsModelsStartingLevelsSummary
 settingsModelsSummaryAlwaysUse	count	
 settingsModelsSummaryNew	count	
 settingsModelsSummaryNotInUse	count	
+settingsMoreOptions		
 settingsOffPanelFromProject	project	
+settingsOpenNamed	name	
 settingsOutsideDataDelete	what	
 settingsOutsideDataDeleteButton		
 settingsOutsideDataDescription	computer,days,what	
 settingsOutsideDataGoogleContent		
 settingsOutsideDataXContent		
+settingsPageAi		
+settingsPageAiAbout		
+settingsPageBasics		
+settingsPageBasicsAbout		
+settingsPageDevices		
+settingsPageDevicesAbout		
+settingsPageHelpers		
+settingsPageHelpersAbout		
+settingsPageKeyboard		
+settingsPageKeyboardAbout		
+settingsPageLook		
+settingsPageLookAbout		
+settingsPagePrivacy		
+settingsPagePrivacyAbout		
+settingsPageTools		
+settingsPageToolsAbout		
 settingsPaidJobLimitAmountLabel		
 settingsPaidJobLimitDescription	limit	
 settingsPaidJobLimitDescriptionOff		
@@ -9517,6 +9694,7 @@ settingsSharingDiagnosticsLocked
 settingsSharingDiagnosticsNowhere	summary	
 settingsSharingDiagnosticsSent	destination,summary	
 settingsSharingDiagnosticsSentTitle		
+settingsSharingDiagnosticsShort		
 settingsSharingDiagnosticsWaiting		
 settingsSharingEventCardLinkCreated		
 settingsSharingEventIosSceneLevel		
@@ -9597,6 +9775,8 @@ settingsSpendNoCounts	count	count
 settingsSpendNoEstimate		
 settingsSpendNoPrice	count	count
 settingsSpendNothing		
+settingsSpotPath	inner,page	
+settingsStartAtLoginAbout		
 settingsSteppedDownKept		
 settingsSteppedDownLabel		
 settingsSteppedDownNothing	name	
@@ -10025,7 +10205,6 @@ settingsUsageTaskNoTokens
 settingsUsageTaskTokensPartial		
 settingsUsageTaskToolsLabel	task	
 settingsUsageTaskUnpriced		
-settingsUsageTitle		
 settingsUsageToday		
 settingsUsageTodaySoFar		
 settingsUsageTokensRecorded	tokens	
@@ -11086,6 +11265,7 @@ taskBacklogStartedOnWords	words
 taskBacklogStartedOnWordsHeld	words	
 taskBrowserDriverCaptain		
 taskBrowserDriverCrewmate		
+taskBrowserDriverNamed	helper	
 taskBrowserDriverNobody		
 taskBrowserDriverTaking		
 taskBrowserDriverWaiting		
@@ -11516,6 +11696,7 @@ updateAndRestart
 updateAppImageMissing		
 updateAppImageNotReplaced	target	
 updateAvailable	version	
+updateByHandMac		
 updateCaskFailed	command	
 updateChannelAlpha		
 updateChannelFailed		
@@ -11537,6 +11718,7 @@ updateDownloadUnreachable
 updateDownloading	version	
 updateDownloadingButton		
 updateFromTerminal		
+updateGetNewVersion		
 updateInstallAsksPassword		
 updateInstallReplaces		
 updateInstallerNoStart		
@@ -11752,6 +11934,8 @@ wordProviderForms
 wordProviderText		
 wordPullRequestForms		
 wordPullRequestText		
+wordRandomForms		
+wordRandomText		
 wordReasoningForms		
 wordReasoningText		
 wordReleaseForms		

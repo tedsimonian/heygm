@@ -16,6 +16,7 @@ import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow } from "./layout";
 import { windowShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -249,7 +250,7 @@ test("signing in again to a GitHub Enterprise Copilot account asks nothing it al
     const { page } = launched;
     await standInGitHub(launched);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const list = page.locator("[data-subscriptions-list]");
     const row = list.locator(`[data-account-row="${accountId}"]`);
     await pressKey(row.getByRole("button", { name: "Sign in", exact: true }), "Enter");

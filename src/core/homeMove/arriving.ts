@@ -1334,7 +1334,7 @@ export class IncomingHomeMove {
     } catch (caught) {
       this.options.log(`could not start the first mate here: ${String(caught)}`);
     }
-    if (!started) throw new Error("This computer could not start the first mate.");
+    if (!started) throw new Error("This computer could not start the GM.");
   }
 
   /** Where a project lands here: the same place under this home folder or data folder, else beside the others. */

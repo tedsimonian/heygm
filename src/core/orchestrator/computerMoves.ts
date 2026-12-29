@@ -280,7 +280,7 @@ export class ComputerMoves {
     if (away && !leaveBehind)
       return {
         ok: false,
-        text: `${handle} did not move: ${moveOutOfReach(fromName)} ${away.line.text} Move it to ${toName} leaving that behind only on the captain's yes, or wait for ${fromName} to be back and it moves with everything.`,
+        text: `${handle} did not move: ${moveOutOfReach(fromName)} ${away.line.text} Move it to ${toName} leaving that behind only on the user's yes, or wait for ${fromName} to be back and it moves with everything.`,
       };
     if (away && kept.length)
       return {
@@ -380,7 +380,7 @@ export class ComputerMoves {
     const held = home
       ? `${HERE.This} holds its commit ${home.sha.slice(0, 7)}, brought here ${agoWords(home.at, this.host.now())}.`
       : `${HERE.This} has no record of which of its commits it holds.`;
-    return `${moveOutOfReach(name)} ${held} On the captain's yes, ${seatTool("move_task")} with leave_behind continues it on another computer from what ${HERE.this} holds, leaving behind what only ${name} holds; without leave_behind, ${seatTool("move_task")} says what that is and moves nothing.${waiting ? " Its move asked earlier waits for that computer meanwhile." : ""}`;
+    return `${moveOutOfReach(name)} ${held} On the user's yes, ${seatTool("move_task")} with leave_behind continues it on another computer from what ${HERE.this} holds, leaving behind what only ${name} holds; without leave_behind, ${seatTool("move_task")} says what that is and moves nothing.${waiting ? " Its move asked earlier waits for that computer meanwhile." : ""}`;
   }
 
   /** A move waits on the computer it leaves, which is out of reach now, and leaves nothing behind yet. */

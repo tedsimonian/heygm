@@ -59,7 +59,7 @@ describe("Google's refusal of a sign-in in the built-in engine", () => {
     expect(look).toContain(
       "This page is Google's refusal of the sign-in: Google refuses browsers built into apps",
     );
-    expect(look).toContain("Asking the captain to sign in again in this browser cannot help.");
+    expect(look).toContain("Asking the user to sign in again in this browser cannot help.");
     expect(look).toContain("installing or updating Google Chrome");
   });
 

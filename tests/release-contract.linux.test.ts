@@ -143,7 +143,7 @@ describe("the Linux packages", () => {
       return renderRecipes({ version, debName, sha256, url: tapUrl(version, debName) });
     };
     const alpha = render("0.4.0-alpha.3");
-    expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-alpha-bin$/m);
+    expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-beta-bin$/m);
     expect(alpha.pkgbuild).toMatch(/^pkgver=0\.4\.0_alpha\.3$/m);
     expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-bin'\)$/m);
     expect(alpha.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-alpha-bin'\)$/m);
@@ -155,13 +155,13 @@ describe("the Linux packages", () => {
       ),
     );
     expect(alpha.pkgbuild).toContain(`sha256sums=('${sha256}')`);
-    expect(alpha.nix).toContain('pname = "heygm-alpha";');
+    expect(alpha.nix).toContain('pname = "heygm-beta";');
     expect(alpha.nix).toContain(
       `hash = "sha256-${Buffer.from(sha256, "hex").toString("base64")}";`,
     );
     const stable = render("0.4.0");
     expect(stable.pkgbuild).toMatch(/^pkgname=heygm-bin$/m);
-    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-alpha-bin'\)$/m);
+    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-beta-bin'\)$/m);
     expect(stable.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-bin'\)$/m);
     expect(stable.nix).toContain('pname = "heygm";');
     const arm64 = renderRecipes({
@@ -241,10 +241,10 @@ describe("the Linux packages", () => {
         `heygm-${version}.nix`,
         `heygm-bin-${version}-arm64.PKGBUILD`,
         `heygm-${version}-arm64.nix`,
-        `heygm-alpha-bin-${version}.PKGBUILD`,
-        `heygm-alpha-${version}.nix`,
-        `heygm-alpha-bin-${version}-arm64.PKGBUILD`,
-        `heygm-alpha-${version}-arm64.nix`,
+        `heygm-beta-bin-${version}.PKGBUILD`,
+        `heygm-beta-${version}.nix`,
+        `heygm-beta-bin-${version}-arm64.PKGBUILD`,
+        `heygm-beta-${version}-arm64.nix`,
         "SHA256SUMS",
       ]),
     );
@@ -254,8 +254,8 @@ describe("the Linux packages", () => {
     >;
     const sums = readFileSync(join(out, "SHA256SUMS"), "utf8");
     for (const channel of ["stable", "alpha"] as const) {
-      const archPkg = channel === "alpha" ? "heygm-alpha-bin" : "heygm-bin";
-      const nixPkg = channel === "alpha" ? "heygm-alpha" : "heygm";
+      const archPkg = channel === "alpha" ? "heygm-beta-bin" : "heygm-bin";
+      const nixPkg = channel === "alpha" ? "heygm-beta" : "heygm";
       expect(Object.keys(manifest[channel]?.x64 ?? {}).sort()).toEqual([
         "appimage",
         "arch",

@@ -113,7 +113,7 @@ function seed(userDataDir: string): void {
       op: "add",
       id: "squash",
       text: DIRECTION,
-      reason: "The captain set this direction.",
+      reason: "The user set this direction.",
     });
   } finally {
     knowledge.close();

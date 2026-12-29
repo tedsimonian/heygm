@@ -30,7 +30,7 @@ const SHAPES: Shape[] = [
   { name: "a parked decision", gate: { kind: "captain", ref: "card-meter-plan" }, ends: "captain" },
   // `IdleLadder.syncCaptainGate` from a crewmate's wait on the captain with no card.
   {
-    name: "a wait on the captain with no card",
+    name: "a wait on the user with no card",
     gate: { kind: "captain", reason: "which meter vendor to keep" },
     ends: "captain",
   },
@@ -91,7 +91,7 @@ type Case = { status: (typeof STATUSES)[number]; shape: Shape };
 function expectedWords({ status, shape }: Case): string | undefined {
   switch (shape.ends) {
     case "captain":
-      return "the task is parked on the captain";
+      return "the task is parked on the user";
     case "app":
       return "the task is waiting for its scheduled continuation";
     case "allowance":

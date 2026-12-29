@@ -71,7 +71,7 @@ async function firstmateLinks(
   remove: boolean,
   { from, to }: { from: string; to: string } = { from: "owner", to: "waiter" },
 ): Promise<void> {
-  if (!app.mockProvider) throw new Error("This journey scripts the first mate's link");
+  if (!app.mockProvider) throw new Error("This journey scripts the GM's link");
   const turn = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
     [

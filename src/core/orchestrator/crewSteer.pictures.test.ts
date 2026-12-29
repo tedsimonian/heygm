@@ -257,7 +257,7 @@ describe("a first mate steer's pictures past the riding count", () => {
     expect(asked.lastIndexOf("Response requested:")).toBeGreaterThan(
       asked.indexOf("does this flow work?"),
     );
-    expect(texts[1]).toContain(`The first mate cancelled response requests ${open.request.id}.`);
+    expect(texts[1]).toContain(`The GM cancelled response requests ${open.request.id}.`);
   });
 
   it("refuses a hand-over of files whose task was placed on a computer that cannot take the pictures while they were prepared", async () => {

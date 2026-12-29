@@ -44,7 +44,7 @@ const PLAN = {
   scenarios: [
     {
       id: "count-press",
-      source: "the captain's words",
+      source: "the user's words",
       importance: "required" as const,
       action: "Press the meter eight times",
       expected: "The meter reads 8",
@@ -74,7 +74,7 @@ async function builder() {
   });
   await tick();
   const spec = h.specs.at(-1);
-  if (!spec?.onReport || !spec.onFollowup) throw new Error("the crewmate's tools are not bound");
+  if (!spec?.onReport || !spec.onFollowup) throw new Error("the helper's tools are not bound");
   const reportEvent = () => h.tasks.timeline(taskId).findLast((event) => event.kind === "report");
   return {
     ...h,
@@ -144,11 +144,11 @@ const CASES: Record<Field, Case> = {
     kept: (env) => expect(env.reportEvent()?.data?.recoveryWays).toEqual([RECOVERY_WAY]),
   },
   wait: {
-    text: "Planned the count check; the captain chooses the press count first.",
-    declare: async () => ({ wait: { reason: "The captain chooses how many presses to count." } }),
+    text: "Planned the count check; the user chooses the press count first.",
+    declare: async () => ({ wait: { reason: "The user chooses how many presses to count." } }),
     kept: (env) =>
       expect(env.reportEvent()?.data?.waitingOnCaptain).toEqual({
-        reason: "The captain chooses how many presses to count.",
+        reason: "The user chooses how many presses to count.",
       }),
   },
   finished: {
@@ -167,7 +167,7 @@ const CASES: Record<Field, Case> = {
       ),
   },
   captainWordsFrom: {
-    text: "Planned the count check the captain asked for in the Crewmate tab.",
+    text: "Planned the count check the user asked for in the Helper tab.",
     declare: async (env) => {
       await env.supervisor.steer.steerFromCrewmateTab(env.taskId, "count eight presses, not ten");
       return { captainWordsFrom: CREWMATE_TAB_VIA };
@@ -226,7 +226,7 @@ const CASES: Record<Field, Case> = {
     declare: async () => ({
       stop: {
         why: "The project's instructions say to ask before a device check.",
-        until: "The captain's start.",
+        until: "The user's start.",
       },
     }),
     kept: (env) =>
@@ -235,7 +235,7 @@ const CASES: Record<Field, Case> = {
       ).toEqual({
         by: "crewmate",
         why: "The project's instructions say to ask before a device check.",
-        until: "The captain's start.",
+        until: "The user's start.",
       }),
   },
 };

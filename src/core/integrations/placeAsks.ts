@@ -55,7 +55,7 @@ export function reasonRefusal(
   if (typeof reason === "string" && reason.trim()) return undefined;
   return {
     // i18n-exempt: words served to the crew, which stay English
-    text: `Not run: ${name} may ask the captain about ${action} itself, and its question shows your reason. Call again with ${caller === "task" ? "--reason" : "reason"} explaining why this action is needed.`,
+    text: `Not run: ${name} may ask the user about ${action} itself, and its question shows your reason. Call again with ${caller === "task" ? "--reason" : "reason"} explaining why this action is needed.`,
     refused: "invalid",
   };
 }
@@ -63,7 +63,7 @@ export function reasonRefusal(
 /** What a connection whose place asks itself tells the crew beside its actions. */
 export function placeAsksWords(place: string): string {
   // i18n-exempt: words served to the crew, which stay English
-  return `${place} asks the captain itself before reading or changing what others own or see. An action at allow has no card of the app's, yet ${place}'s own question may still hold a call for the captain's click. Every call here needs a reason, which that question shows.`;
+  return `${place} asks the user itself before reading or changing what others own or see. An action at allow has no card of the app's, yet ${place}'s own question may still hold a call for the user's click. Every call here needs a reason, which that question shows.`;
 }
 
 /** Keep or drop the person's own Asks you on several actions of one connection in one write, as a group press sets them. */

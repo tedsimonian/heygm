@@ -57,9 +57,9 @@ describe("a wait a step's thread reveals", () => {
     );
     await drained(f.session, 1);
     const about = decodeContext(f.session.prompts[0] as string).about;
-    expect(about).toContain(`required captain action task_id ${step.id}`);
+    expect(about).toContain(`required user action task_id ${step.id}`);
     expect(about).toContain(
-      "When its thread shows the step must wait for something first, or the captain puts it off until something happens, record that wait this turn",
+      "When its thread shows the step must wait for something first, or the user puts it off until something happens, record that wait this turn",
     );
     // INF-14081, part step-way-back: the tag wait comes first, with the link it needs, and
     // its tag pattern comes from the person's words or the project's own tags, never a kind of release.
@@ -72,7 +72,7 @@ describe("a wait a step's thread reveals", () => {
     // A run event never hears a run already going or a re-run (lookForRuns'
     // cursor starts at its first look), so such a wait goes through a link.
     expect(about).toContain(
-      "for a run not yet started; a run already going or to be re-run takes the link from a crew task watching it",
+      "for a run not yet started; a run already going or to be re-run takes the link from a helper task watching it",
     );
     expect(about).toContain("name it in the step's words with update_task revise_required_action");
     await closeFixture(f);

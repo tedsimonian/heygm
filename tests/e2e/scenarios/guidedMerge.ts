@@ -37,7 +37,7 @@ export const GUIDED_MERGE_QUESTION = "Rename the guided file?";
 export const GUIDED_MERGE_ASK = `${GUIDED_MERGE_MARKER}: ask whether to rename the file`;
 export const GUIDED_MERGE_ANSWER = `${GUIDED_MERGE_MARKER}: keep its name`;
 // e2e-typed-words: the mock Firstmate's own steer, relaying the captain's ask
-export const GUIDED_MERGE_STEER = `${GUIDED_MERGE_MARKER} - the captain asks whether the file should be renamed`;
+export const GUIDED_MERGE_STEER = `${GUIDED_MERGE_MARKER} - the user asks whether the file should be renamed`;
 
 /**
  * The question card's id, as the app names it in the steer that carries the
@@ -77,7 +77,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
                 name: "spawn_crewmate",
                 args: {
                   title,
-                  goal: "Hold a kept merge for the captain's guidance",
+                  goal: "Hold a kept merge for the user's guidance",
                   user_words: GUIDED_MERGE_MARKER,
                   repo_id: contextRepos(body).find(([name]) => name === "meterlab")?.[1],
                   shape: {
@@ -91,14 +91,14 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
           };
     if (user.includes(GUIDED_MERGE_ASK))
       return results.length
-        ? { text: "Asked the crewmate." }
+        ? { text: "Asked the helper." }
         : {
             calls: [
               { name: "steer_crewmate", args: { task_id: taskId, message: GUIDED_MERGE_STEER } },
             ],
           };
     // The kept click's settle wake and the crewmate's reports: nothing to steer.
-    return { text: "Noted; nothing for the captain." };
+    return { text: "Noted; nothing for the user." };
   }
   if (user.includes(GUIDED_MERGE_ANSWER)) {
     const mark = Number(
@@ -124,7 +124,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
             name: "close_card",
             args: {
               card_id: questionCardId(user),
-              reason: "The captain answered it in the thread: the file keeps its name.",
+              reason: "The user answered it in the thread: the file keeps its name.",
             },
           },
         ],
@@ -138,8 +138,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
               captainGuidance: {
                 mark,
                 impact: "none",
-                evidence:
-                  "The captain kept the file's name, so the change stays as he approved it.",
+                evidence: "The user kept the file's name, so the change stays as he approved it.",
               },
             },
           },
@@ -151,7 +150,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
           {
             name: "report",
             args: {
-              text: `${GUIDED_MERGE_MARKER}: the captain kept the name; declared that his guidance leaves the approved change as it was.`,
+              text: `${GUIDED_MERGE_MARKER}: the user kept the name; declared that his guidance leaves the approved change as it was.`,
             },
           },
         ],
@@ -217,7 +216,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
           {
             name: "report",
             args: {
-              text: `${GUIDED_MERGE_MARKER}: brought up to date; the captain decides whether the file gets a new name.`,
+              text: `${GUIDED_MERGE_MARKER}: brought up to date; the user decides whether the file gets a new name.`,
               waiting_on_captain: { reason: "Whether the guided file gets a new name" },
             },
           },
@@ -232,7 +231,7 @@ function guidedMergeMove(body: string, firstmate: boolean): ScenarioAnswer | und
     ),
     prepareMockStory(GUIDED_MERGE_CARD, results[0], {
       ...MOCK_GITHUB_STORY,
-      why: ["A kept merge should wait for the captain's newest words."],
+      why: ["A kept merge should wait for the user's newest words."],
       whatChanged: ["Added the guided file."],
       before: ["A reply did not hold the merge."],
     }),

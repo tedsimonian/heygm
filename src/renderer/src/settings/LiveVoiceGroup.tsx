@@ -190,14 +190,31 @@ export function catalogOf(view: LiveVoiceView): LiveVoiceCatalog[] {
  * one back. The list is read again when the accounts change (`accountsKey`),
  * when the key changes and when an unlock step closes.
  */
+/**
+ * Whether Live voice keeps a Gemini key, for what stands apart from its page:
+ * Decisions' Google row, and the page's own Open button where calls are off.
+ */
+export function useLiveVoiceKeyKept(accountsKey = ""): boolean {
+  const [kept, setKept] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a change of accounts is the reason to read again
+  useEffect(() => {
+    let live = true;
+    void Promise.resolve()
+      .then(() => modelsApi().liveVoice())
+      .then((view) => live && setKept(view.geminiKey === "kept" || view.geminiKey === "rejected"))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [accountsKey]);
+  return kept;
+}
+
 export function LiveVoiceGroup({
   accountsKey = "",
-  onGeminiKept,
   decisionsGeminiKept = false,
 }: {
   accountsKey?: string;
-  /** Hears whether a Gemini key is kept here, each time the view is read. */
-  onGeminiKept?: (kept: boolean) => void;
   /**
    * Whether Decisions keeps a Gemini key. The two keys stay apart, each spent
    * only through its own broker in Secrets, so a locked Google row says so
@@ -235,9 +252,6 @@ export function LiveVoiceGroup({
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of accounts is the reason to read again
   useEffect(read, [read, accountsKey]);
   const geminiKept = view?.geminiKey === "kept" || view?.geminiKey === "rejected";
-  useEffect(() => {
-    if (view) onGeminiKept?.(geminiKept);
-  }, [view, geminiKept, onGeminiKept]);
 
   if (!view) return null;
   // Secrets sends a person here to remove a key kept on an alpha, whatever build runs now.
@@ -256,11 +270,7 @@ export function LiveVoiceGroup({
   );
 
   const shell = (children: React.ReactNode) => (
-    <ChoiceSection
-      group="live-voice"
-      heading={m.settingsLiveVoiceHeading()}
-      intro={m.settingsLiveVoiceSubtitle()}
-    >
+    <ChoiceSection group="live-voice" heading={m.settingsLiveVoiceHeading()}>
       {children}
     </ChoiceSection>
   );
@@ -306,6 +316,8 @@ export function LiveVoiceGroup({
     else if (source === "openai") setDialog({ kind: "openai" });
     else
       useShellStore.setState({
+        // The accounts stand on a page of their own.
+        settingsSection: "subscriptions",
         accountArrival: arrivalOf({
           target: "subscriptions",
           addAccount: SIGN_IN_PROVIDER[source],

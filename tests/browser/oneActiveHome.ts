@@ -3,6 +3,7 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { severalAntigravityAccounts } from "./severalAntigravity";
 import { APP_WINDOW, openWindow } from "./window";
 
@@ -48,7 +49,7 @@ export async function openIntelligence(listed: AccountView[], refusePin = false)
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   const pinElsewhere = (id: string) => {
     accounts = accounts.map((row) => ({ ...row, pinned: row.id === id }));
   };

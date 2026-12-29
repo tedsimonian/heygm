@@ -123,12 +123,12 @@ export function resolveEscalation(
   const handle = previous.key || previous.id;
   if (previous.kind !== "work") {
     throw new Error(
-      `${handle} is not crewmate work, so there is no attempt to escalate. Name the task whose result the captain rejected.`,
+      `${handle} is not helper work, so there is no attempt to escalate. Name the task whose result the user rejected.`,
     );
   }
   if (!previous.startedAt && !previous.outcome) {
     throw new Error(
-      `${handle} has never run, so there is no result to reject. Escalation is for an attempt the captain has seen; start it, or spawn the work plainly.`,
+      `${handle} has never run, so there is no result to reject. Escalation is for an attempt the user has seen; start it, or spawn the work plainly.`,
     );
   }
   const attempt = (previous.shape?.escalation?.attempt ?? 0) + 1;
@@ -138,7 +138,7 @@ export function resolveEscalation(
   const floor = escalationFloor(previous.difficulty ?? "medium", attempt);
   if ("refused" in floor) {
     throw new Error(
-      `Cannot escalate ${handle}: ${floor.refused}. Ask the captain which model to try instead and pass it as override_model_id. ${seatWords(softHoldWords("escalation", "firstmate"))}`,
+      `Cannot escalate ${handle}: ${floor.refused}. Ask the user which model to try instead and pass it as override_model_id. ${seatWords(softHoldWords("escalation", "firstmate"))}`,
     );
   }
   // R1a outranks R1b: the captain's premium click still spends a bounded
@@ -443,7 +443,7 @@ export function withDeliverable(shape: WorkShape, intent: SpawnIntent | undefine
 /** Why an unsafe data reader in the personal workspace is refused before it starts. */
 export const UNSAFE_DATA_READER_PROJECT =
   // i18n-exempt: a refusal served to the first mate
-  "An unsafe data reader never runs in the personal workspace, whose files are the captain's own: name another project as repo_id, or none for an empty folder of its own.";
+  "An unsafe data reader never runs in the personal workspace, whose files are the user's own: name another project as repo_id, or none for an empty folder of its own.";
 
 /** Why an unsafe data reader that would deliver anything but an answer is refused before it starts. */
 export const UNSAFE_DATA_READER_ANSWERS_RULE =
@@ -651,7 +651,7 @@ export function branchFromSource(
           ? `its branch ${source.branch}, if it pushed it,`
           : "the version it pushed";
     return {
-      refused: `branch_from ${key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name ${change} in the brief for the new crewmate to start from. Or call again with branch_from once ${key}'s work is home and saved.`,
+      refused: `branch_from ${key}'s working copy is on another computer, so nothing here can branch from it yet. What works now: leave branch_from out and name ${change} in the brief for the new helper to start from. Or call again with branch_from once ${key}'s work is home and saved.`,
     };
   }
   return {

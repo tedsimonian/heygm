@@ -60,13 +60,13 @@ export const skipRules: Scenario =
               name: "report",
               args: {
                 text: results.join("\n"),
-                summary: "The release merge past the rules is on a card for the captain.",
+                summary: "The release merge past the rules is on a card for the user.",
               },
             },
           ],
         };
       }
-      return { text: "The release merge is waiting on the captain." };
+      return { text: "The release merge is waiting on the user." };
     }
     if (latestUserTail.includes(SKIP_RULES_MERGED_WAKE)) {
       const { results } = sinceLastUser(body);

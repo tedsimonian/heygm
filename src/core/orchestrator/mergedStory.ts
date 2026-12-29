@@ -63,7 +63,7 @@ export function mergedStoryOf(
     return undefined;
   const label = numberLabel(forge, pull.number);
   const report =
-    "A merged pull request takes no new story, so it has no merge card: report the merge and any remaining work, and the first mate closes the task.";
+    "A merged pull request takes no new story, so it has no merge card: report the merge and any remaining work, and the GM closes the task.";
   if (newest.revision !== published.revision)
     return {
       refused: `${label} was merged outside the app carrying story revision ${published.revision}, and story revision ${newest.revision} was prepared after it and never published. ${report}`,

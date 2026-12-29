@@ -40,7 +40,7 @@ async function harbor() {
       id,
       scope: repo.id,
       text,
-      reason: "The captain said so.",
+      reason: "The user said so.",
       ...(heard ? { heard: { from: "turn" as const } } : {}),
     });
   add("d-harbor-fixes", FIXES, true);
@@ -94,7 +94,7 @@ it("refuses a started task and a direction the captain was not heard for, changi
   const docs = before("docs");
   expect(
     await run("update_task", { task: "docs", autonomy: "on", direction: "d:d-harbor-guess" }),
-  ).toContain("was not heard from the captain");
+  ).toContain("was not heard from the user");
   expect(before("docs")).toEqual(docs);
   const spawn = {
     title: "Fix the docs links",
@@ -103,7 +103,7 @@ it("refuses a started task and a direction the captain was not heard for, changi
     shape: { autonomy_ask: true },
     direction: "d:d-harbor-guess",
   };
-  expect(await run("spawn_crewmate", spawn)).toContain("was not heard from the captain");
+  expect(await run("spawn_crewmate", spawn)).toContain("was not heard from the user");
   expect(h.tasks.list().map((t) => t.title)).not.toContain(spawn.title);
 });
 
@@ -126,7 +126,7 @@ it("starts a crewmate merging by itself under the cited item, and tells it to as
   });
   await vi.waitFor(() =>
     expect(h.crewSessions[0]?.prompts[0]?.text).toContain(
-      "Your task merges by itself under the captain's standing direction d:d-harbor-fixes item 1, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it.",
+      "Your task merges by itself under the user's standing direction d:d-harbor-fixes item 1, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it.",
     ),
   );
 });
@@ -167,7 +167,7 @@ it("refuses a change spawned with its merging unset in a project that asks first
   expect(h.tasks.policiesOf(task)?.rigor).toMatchObject({ value: "reviewed", source: "task" });
   await vi.waitFor(() =>
     expect(h.crewSessions[0]?.prompts[0]?.text).toContain(
-      "Your task merges by itself under the captain's standing direction d:d-harbor-fixes item 1, set as it started.",
+      "Your task merges by itself under the user's standing direction d:d-harbor-fixes item 1, set as it started.",
     ),
   );
   const wakes = new InboxStore(h.db)

@@ -129,7 +129,7 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       (_, n) => `INF-${10_000 + n} open p2 Check the keel bolts on deck ${n} after the refit`,
     ).join("\n");
     const tasks = CREWMATE_TOOLS.find((spec) => spec.name === "tasks");
-    if (!tasks) throw new Error("the crew's tools hold no tasks read");
+    if (!tasks) throw new Error("the helpers' tools hold no tasks read");
     const granted = channel.grantAppTools("long-task", [
       { ...tasks, label: tasks.name, run: async () => ({ text: backlog }) },
     ]);

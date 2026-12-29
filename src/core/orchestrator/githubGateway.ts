@@ -130,7 +130,7 @@ function seatNarrow(api: ForgeApi, fields?: readonly string[]): string {
     fields
       ? `Name fewer fields, or ask for fewer items with ${pageParam}.`
       : "Read it again with fields, the dot paths of the facts you need, such as jobs.name."
-  } A single value this long needs a crewmate.`;
+  } A single value this long needs a helper.`;
 }
 const READER_READ_REFUSAL =
   // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
@@ -847,7 +847,7 @@ export class GithubGatewayService {
     };
     if (choice === "deny")
       // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-      return done({ kind: "refused", why: "The captain chose Not now. Nothing was sent." });
+      return done({ kind: "refused", why: "The user chose Not now. Nothing was sent." });
     if (choice !== "once")
       return done({
         kind: "refused",
@@ -1296,9 +1296,9 @@ export class GithubGatewayService {
         // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
         `Not sent: ${why}. Kept as ask ${kept.id}: ${ask.method} ${ask.path} on ${ask.place}.${replaced}`,
         // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-        "The app put it on its own approval card for the captain, joined with this task's other waiting writes. Do not emit a card for it.",
+        "The app put it on its own approval card for the user, joined with this task's other waiting writes. Do not emit a card for it.",
         // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-        `Only the captain's click sends it, once, and you then hear what came of it (write-answered). Never send it another way.`,
+        `Only the user's click sends it, once, and you then hear what came of it (write-answered). Never send it another way.`,
       ].join("\n");
     }
     const dialect = apiDialectAt(ask.kind, ask.host);
@@ -1309,11 +1309,11 @@ export class GithubGatewayService {
         : "";
     return [
       `Not sent: ${why}. Kept as ask ${ask.id}: ${ask.method} ${ask.path} on ${ask.place}.${byNumber}`,
-      `To ask, ${appTool("emit_card")} with one action whose effect is {"kind":"request_write","ask":"${ask.id}"} and no label - the app adds the exact call and names the button - beside your own Not now, and say in the body what it does and why, for a captain who has forgotten the task, naming any choice of theirs it changes.`,
+      `To ask, ${appTool("emit_card")} with one action whose effect is {"kind":"request_write","ask":"${ask.id}"} and no label - the app adds the exact call and names the button - beside your own Not now, and say in the body what it does and why, for a user who has forgotten the task, naming any choice of theirs it changes.`,
       // i18n-exempt: served to the crewmate as a tool answer
       keep.soft
-        ? `The captain's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate", appTool("github_write"))}`
-        : `Only the captain's click sends it, once, and you then hear ${ask.place}'s answer. Never send it another way.`,
+        ? `The user's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate", appTool("github_write"))}`
+        : `Only the user's click sends it, once, and you then hear ${ask.place}'s answer. Never send it another way.`,
     ].join("\n");
   }
 

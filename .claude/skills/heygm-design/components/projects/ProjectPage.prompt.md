@@ -38,7 +38,7 @@ With several repositories, or while a second is being added, the panel's top edg
 After the repositories comes Whole project, in the UI font, and after the tabs Add a repository, drawn the same way with a plus; it is pressed in while its form is open.
 A project of one has no strip, since it has nothing to switch between.
 A strip too long for one line wraps onto a second, so no name is cut short.
-The strip stays at the top of the Settings view while the page scrolls, on a solid fill also where the boxes are see-through, so the chosen repository is named beside whichever setting is being changed.
+The strip stays at the top of the Settings view while the page scrolls, on a solid fill, so the chosen repository is named beside whichever setting is being changed.
 The strip of tabs is one Tab stop, the chosen tab: ← and → move between tabs, wrapping round, Home and End go to the ends, and Enter or Space chooses one; Tab goes on to Add a repository.
 Find a setting lists each project of several as “{project}, whole project”, found by the project's name, its name row or its tags, and opens that tab with focus on it.
 

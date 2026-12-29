@@ -242,7 +242,7 @@ const PRIORITY = Type.Optional(
 const START_POLICY_VALUES = ["when-ready", "on-request"] as const;
 
 const START_POLICY = stringEnum(START_POLICY_VALUES, {
-  description: `when-ready starts when blocks/holds clear. on-request (the default): no crewmate starts on it until update_task start_now. Leave a parent on request: its children do its work. For captain-requested waits (e.g. file for later), captain_stop true silences alarms until start; on a task with blocked_by, until those all close, when you hear it. ${CAPTAIN_WAIT_WORDS}`,
+  description: `when-ready starts when blocks/holds clear. on-request (the default): no helper starts on it until update_task start_now. Leave a parent on request: its children do its work. For user-requested waits (e.g. file for later), captain_stop true silences alarms until start; on a task with blocked_by, until those all close, when you hear it. ${CAPTAIN_WAIT_WORDS}`,
 });
 
 function undeclaredPrerequisites(verb: "filed" | "changed") {
@@ -263,7 +263,7 @@ function described<T extends TSchema>(schema: T, description: string) {
 
 const TAGS_PARAM = Type.Array(Type.String(), {
   description:
-    "Its project's tag names (project-tags): exactly these, an empty list none. Set only as the captain asks.",
+    "Its project's tag names (project-tags): exactly these, an empty list none. Set only as the user asks.",
 });
 
 /** A short title's room, which a call template shows where the whole description does not fit. */
@@ -329,7 +329,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       doer: Type.Optional(
         stringEnum(["firstmate"], {
           description:
-            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start hands it to you and no crewmate starts on it. Omit for crew work.",
+            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start hands it to you and no helper starts on it. Omit for helper work.",
         }),
       ),
       // Their rule is said once, in the served sequences guide (INF-799).
@@ -475,7 +475,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       "Only captain-requested start_again replaces dropped work, keeping saved work/waits and returning a new key.",
       "Drop with drop true and reason; confirm true also supersedes open children. Use replaced_by for replacement, including a required action another task already does; settle_task for started work.",
       "start_now applies edits first, stops on refusals, and starts queued work on an available model despite allowance waits.",
-      "Explicit captain requests alone authorize delivery/autonomy/rigor/decision_cards edits; don't re-ask. Project resets overrides, omission keeps them. Policy edits never start/restart work.",
+      "Explicit user requests alone authorize delivery/autonomy/rigor/decision_cards edits; don't re-ask. Project resets overrides, omission keeps them. Policy edits never start/restart work.",
       "Local Careful = Default; keep request. No silent PR close or fallback without access. Ask only unclear task/scope/consent; refusals name blockers.",
     ].join(" "),
     parameters: Type.Object({
@@ -495,13 +495,13 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       start_policy: Type.Optional(
         stringEnum(START_POLICY_VALUES, {
           description:
-            "As create_task's start_policy. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a captain-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
+            "As create_task's start_policy. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a user-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
         }),
       ),
       captain_part: Type.Optional(
         stringEnum(CAPTAIN_GIVES, {
           description:
-            "On standing work you were woken about: what only the captain gives, recorded once a decision card asks them, as its wake says.",
+            "On standing work you were woken about: what only the user gives, recorded once a decision card asks them, as its wake says.",
         }),
       ),
       // What it records is said on start_policy, so it is served bare.
@@ -570,7 +570,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       program_bound: Type.Optional(Type.Integer()),
       crew_speed: Type.Optional(
         Type.Union([stringEnum(["standard", "fast", "ultrafast"]), Type.Null()], {
-          description: "Captain-only crew/summary speed next request; null inherits Models.",
+          description: "User-only helper/summary speed next request; null inherits Models.",
         }),
       ),
       override_model_id: Type.Optional(
@@ -594,27 +594,27 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       reasoning: Type.Optional(
         Type.Union([stringEnum(reasoningPickSchema.options), Type.Null()], {
           description:
-            "Captain-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
+            "User-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
         }),
       ),
       delivery: Type.Optional(
         stringEnum(["direct-pr", "local-only", "project"], {
-          description: "The captain's requested delivery",
+          description: "The user's requested delivery",
         }),
       ),
       autonomy: Type.Optional(
         stringEnum(["on", "off", "project"], {
-          description: "on: the captain permits self-merging; off: asks first",
+          description: "on: the user permits self-merging; off: asks first",
         }),
       ),
       decision_cards: Type.Optional(
         stringEnum(["ask", "recommend", "choose", "project"], {
-          description: "The captain's Decision cards for this task alone.",
+          description: "The user's Decision cards for this task alone.",
         }),
       ),
       rigor: Type.Optional(
         stringEnum(["quick", "standard", "reviewed", "project"], {
-          description: "The captain's requested care",
+          description: "The user's requested care",
         }),
       ),
       placement_requirements: Type.Optional(
@@ -625,12 +625,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       runs_on: Type.Optional(
         Type.String({
           description:
-            "Before start, for task and parts: computer name/id, this-mac, automatic, or project to reset. Name a computer only when the captain names one for this task or crew reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on. Never pin for a computer's hours: set its device-hours.",
+            "Before start, for task and parts: computer name/id, this-mac, automatic, or project to reset. Name a computer only when the user names one for this task or a helper reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on. Never pin for a computer's hours: set its device-hours.",
         }),
       ),
       direction: Type.Optional(
         Type.String({
-          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, from a direction heard from the captain that lets this task's kind merge on its own, such as a held batch's fix. A kind only the finished change shows, such as tests only, is the merge offer's. ${START_DIRECTION_HOLDS}`,
+          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, from a direction heard from the user that lets this task's kind merge on its own, such as a held batch's fix. A kind only the finished change shows, such as tests only, is the merge offer's. ${START_DIRECTION_HOLDS}`,
         }),
       ),
       direction_item: Type.Optional(
@@ -645,7 +645,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       from: Type.Optional(
         Type.String({
           description:
-            "With autonomy or start_now on a task its crew stopped: where the captain's words for this edit or start are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
+            "With autonomy or start_now on a task its helpers stopped: where the user's words for this edit or start are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
         }),
       ),
       // The description says how to drop a task (drop true with reason), and the
@@ -654,7 +654,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       correct_required_action: Type.Optional(
         Type.Boolean({
           description:
-            "Captain reports a mistaken confirmation: reopen its operation. Cancel unneeded actions with drop and reason; never confirm them.",
+            "User reports a mistaken confirmation: reopen its operation. Cancel unneeded actions with drop and reason; never confirm them.",
         }),
       ),
       // The prompt's GUIDES line has the start-plan guide read before any start_plan, and the guide
@@ -694,7 +694,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       cost_limit: Type.Optional(
         Type.String({
-          description: "Captain's words only.",
+          description: "User's words only.",
         }),
       ),
       // The captain's pin (INF-3127), served bare: the name says it, and the
@@ -708,12 +708,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       withdraw_merge: Type.Optional(
         Type.Boolean({
-          description: "Only on the captain's words: withdraw their merge click; keep work.",
+          description: "Only on the user's words: withdraw their merge click; keep work.",
         }),
       ),
       raise_put_off: Type.Optional(
         Type.Boolean({
-          description: "Captain's words: raise the put-off card now.",
+          description: "User's words: raise the put-off card now.",
         }),
       ),
       // The delivery guide spells the object's fields and the run below refuses
@@ -727,7 +727,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       take_back_yes: Type.Optional(
         Type.String({
-          description: "Captain's words: card id of an allowed yes",
+          description: "User's words: card id of an allowed yes",
         }),
       ),
       override: Type.Optional(
@@ -741,19 +741,19 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           },
           {
             description:
-              "Captain's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
+              "User's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
           },
         ),
       ),
       reason: Type.Optional(
         Type.String({
           description:
-            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or, when policies end the captain's merge click on a card, why, written in that card's thread as your line.",
+            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or, when policies end the user's merge click on a card, why, written in that card's thread as your line.",
         }),
       ),
       confirm: Type.Optional(
         Type.Boolean({
-          description: "After the captain chooses, required to drop a parent with open children",
+          description: "After the user chooses, required to drop a parent with open children",
         }),
       ),
       replaced_by: Type.Optional(
@@ -764,7 +764,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       verdict: Type.Optional(
         Type.String({
           description:
-            "One line for a filing left for the captain's Start: why it waits for their Start and what waiting costs. The captain reads it on its Backlog row. Empty clears.",
+            "One line for a filing left for the user's Start: why it waits for their Start and what waiting costs. The user reads it on its Backlog row. Empty clears.",
         }),
       ),
     }),

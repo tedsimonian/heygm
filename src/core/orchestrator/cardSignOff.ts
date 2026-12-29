@@ -24,7 +24,7 @@ export type SignOffFacts = {
 export function signOffRefusal(facts: SignOffFacts): string | undefined {
   const { card, record } = facts;
   if (facts.answersMessage === undefined) {
-    return "signs_off needs answers_message, naming the captain's message that says they are done.";
+    return "signs_off needs answers_message, naming the user's message that says they are done.";
   }
   if (facts.interim) return "signs_off ends the answer, so it is never an interim line.";
   if (!card || card.taskId !== facts.taskId || cardEmitter(card.id, facts.taskId) !== "crewmate") {
@@ -45,10 +45,10 @@ function sharedRefusal(
   facts: Pick<SignOffFacts, "answersMessage" | "waitingOn">,
 ): string | undefined {
   if (card.asking === true || card.continues === true) {
-    return "this card still asks or continues, so the captain's choice on it comes first; write the line without signs_off.";
+    return "this card still asks or continues, so the user's choice on it comes first; write the line without signs_off.";
   }
   if (sendsOnClick(card, false)) {
-    return "this card carries something only the captain's click sends, so write the line without signs_off.";
+    return "this card carries something only the user's click sends, so write the line without signs_off.";
   }
   return waitRefusal("signs_off", facts);
 }
@@ -83,8 +83,8 @@ function waitRefusal(
   if (facts.waitingOn !== facts.answersMessage) {
     // i18n-exempt: a refusal served only to the author's model
     return facts.waitingOn === undefined
-      ? `no message of the captain's waits on this card, so there is nothing to ${mark === "signs_off" ? "sign off" : "settle"}.`
-      : `${mark} answers only the captain's message this card waits on (${facts.waitingOn}).`;
+      ? `no message of the user's waits on this card, so there is nothing to ${mark === "signs_off" ? "sign off" : "settle"}.`
+      : `${mark} answers only the user's message this card waits on (${facts.waitingOn}).`;
   }
   return undefined;
 }
@@ -120,11 +120,10 @@ function settleRefusal(facts: SettleFacts): string | undefined {
   // i18n-exempt: a refusal served only to the author's model
   if (facts.signsOff) return "settles and signs_off are two endings; pass only one.";
   // i18n-exempt: a refusal served only to the author's model
-  if (!facts.reason.trim())
-    return "settles names what the captain's reply decided, in a few words.";
+  if (!facts.reason.trim()) return "settles names what the user's reply decided, in a few words.";
   if (facts.answersMessage === undefined) {
     // i18n-exempt: a refusal served only to the author's model
-    return "settles needs answers_message, naming the captain's message that settled the card.";
+    return "settles needs answers_message, naming the user's message that settled the card.";
   }
   // i18n-exempt: a refusal served only to the author's model
   if (facts.interim) return "settles ends the card, so it is never an interim line.";
@@ -139,7 +138,7 @@ function settleCardRefusal(card: Card, facts: SettleFacts): string | undefined {
   }
   if (sendsOnClick(card, facts.consent)) {
     // i18n-exempt: a refusal served only to the author's model
-    return "this card carries something only the captain's click sends or allows, so its choices stay; write the line without settles.";
+    return "this card carries something only the user's click sends or allows, so its choices stay; write the line without settles.";
   }
   return waitRefusal("settles", facts);
 }
@@ -189,7 +188,7 @@ export function firstmateSignOffRefusal(facts: FirstmateSignOffFacts): string | 
   const { card } = facts;
   if (facts.answersMessage === undefined) {
     // i18n-exempt: a refusal served only to the first mate's model
-    return "signs_off needs answers_message, naming the captain's message that says they are done.";
+    return "signs_off needs answers_message, naming the user's message that says they are done.";
   }
   if (!card || !card.id.startsWith(FIRSTMATE_CARD_PREFIX)) {
     // i18n-exempt: a refusal served only to the first mate's model

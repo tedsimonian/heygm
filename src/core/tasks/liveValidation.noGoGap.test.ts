@@ -13,7 +13,7 @@ const head = "a".repeat(40);
 const ctx = { head, deviceId: null, at: 1 };
 const scenario: ValidationScenario = {
   id: "replay-voices",
-  source: "The captain asked a call's voice to press the view switch.",
+  source: "The user asked a call's voice to press the view switch.",
   importance: "required",
   action: "Replay the spoken requests through each press-capable voice.",
   expected: "Each voice presses the requested view and passes the accuracy bar.",
@@ -61,14 +61,14 @@ describe("a gap beside a failed check", () => {
       {
         kind: "plan",
         previousRevision: 0,
-        reason: "The captain asked a voice to press the view switch.",
+        reason: "The user asked a voice to press the view switch.",
         scenarios: [voices, nova],
       },
       ctx,
     );
     const novaGap = {
       missingCapability: "A Bedrock account for the Nova Sonic voices",
-      reason: "No Bedrock account is signed in on any of the captain's computers.",
+      reason: "No Bedrock account is signed in on any of the user's computers.",
     };
     const replay = (verdict: ValidationRun["verdict"], id: string): KeptValidationInput => ({
       kind: "run",

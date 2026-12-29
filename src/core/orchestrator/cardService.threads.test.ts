@@ -53,10 +53,10 @@ describe("card threads", () => {
     );
     const asked = cards.addMessage(id, "captain", "Why not kilowatts?");
     expect(cards.replyFromCrewmate("t1", { cardId: id, text: "Checking.", interim: true })).toBe(
-      `Posted in the thread on "${title}" (${id}); the captain's message ${asked.id} still waits for your answer when the work is done, in a line naming it in answers_message.`,
+      `Posted in the thread on "${title}" (${id}); the user's message ${asked.id} still waits for your answer when the work is done, in a line naming it in answers_message.`,
     );
     expect(cards.replyFromCrewmate("t1", { cardId: id, text: "The panel is small." })).toBe(
-      `Replied in the thread on "${title}" (${id}). The captain's message ${asked.id} still waits: a line answers it only by naming it in answers_message.`,
+      `Replied in the thread on "${title}" (${id}). The user's message ${asked.id} still waits: a line answers it only by naming it in answers_message.`,
     );
     expect(
       cards.replyFromCrewmate("t1", {
@@ -65,7 +65,7 @@ describe("card threads", () => {
         answersMessage: asked.id,
       }),
     ).toBe(
-      `Replied in the thread on "${title}" (${id}). It answers the captain's message ${asked.id}.`,
+      `Replied in the thread on "${title}" (${id}). It answers the user's message ${asked.id}.`,
     );
     cards.dispose();
   });
@@ -86,7 +86,7 @@ describe("card threads", () => {
         answersMessage: asked.id,
       }),
     ).toBe(
-      `Posted in the thread on "${title}" (${id}); the captain's message ${asked.id} still waits for your answer when the work is done, in a line naming it in answers_message.`,
+      `Posted in the thread on "${title}" (${id}); the user's message ${asked.id} still waits for your answer when the work is done, in a line naming it in answers_message.`,
     );
     expect(cards.threadAwaitingAuthor("t1")).toBe(true);
     expect(
@@ -96,7 +96,7 @@ describe("card threads", () => {
         answersMessage: asked.id,
       }),
     ).toBe(
-      `Replied in the thread on "${title}" (${id}). It answers the captain's message ${asked.id}.`,
+      `Replied in the thread on "${title}" (${id}). It answers the user's message ${asked.id}.`,
     );
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
     expect(cards.messages(id).map((line) => [line.who, line.text, line.answersMessage])).toEqual([
@@ -191,7 +191,7 @@ describe("card threads", () => {
       `a reply is at most ${CARD_REPLY_MAX_CHARS} characters; say it shorter, or revise the card.`,
     );
     expect(refusal(cards.replyAs(firstmate, { cardId: id, text: "Done.", response }))).toBe(
-      "only a crewmate's line carries a response.",
+      "only a helper's line carries a response.",
     );
     expect(refusal(cards.replyAs(crewmate, { cardId: id, text: "Done.", response }))).toBe(
       "this home cannot save a response with a card line.",
@@ -240,7 +240,7 @@ describe("card threads", () => {
       cards.replyAs(crewmate, { cardId: id, text: "Watts fit.", answersMessage: earlier.id }),
     ).toMatchObject({
       effect: "refused",
-      refusal: `the card is closed, and message ${earlier.id} is not the captain's newest message on its latest showing, so a line on it answers no question; drop answers_message to add a dated clarification.`,
+      refusal: `the card is closed, and message ${earlier.id} is not the user's newest message on its latest showing, so a line on it answers no question; drop answers_message to add a dated clarification.`,
     });
     expect(cards.replyAs(crewmate, { cardId: id, text: "Watts fit the panel." }).effect).toBe(
       "reply-only",
@@ -315,7 +315,7 @@ describe("card threads", () => {
     const asked = cards.addMessage(id, "captain", "Why watts?");
     cards.addMessage(fm, "captain", "Is it tested?");
     cards.replyFromCrewmate("t1", { cardId: id, text: "Watts fit.", answersMessage: asked.id });
-    expect(cards.threadFact("t1")).toContain("last from crewmate");
+    expect(cards.threadFact("t1")).toContain("last from helper");
     expect(
       cards.observeThreads("t1").map(({ cardId, title, messages }) => ({
         cardId,
@@ -355,10 +355,10 @@ describe("card threads", () => {
     cards.addMessage(fm, "captain", "Is it tested?");
     expect(cards.recordFirstmateThreadAnswer(fm, "   ")).toBe(false);
     expect(cards.messages(fm).map((line) => line.who)).toEqual(["captain"]);
-    expect(cards.recordFirstmateThreadAnswer(fm, "  I asked the crewmate.  ")).toBe(true);
+    expect(cards.recordFirstmateThreadAnswer(fm, "  I asked the helper.  ")).toBe(true);
     expect(cards.messages(fm).map((line) => [line.who, line.text])).toEqual([
       ["captain", "Is it tested?"],
-      ["firstmate", "I asked the crewmate."],
+      ["firstmate", "I asked the helper."],
     ]);
     cards.dispose();
   });

@@ -127,15 +127,15 @@ describe("a message with pictures for a first mate whose model reads words only"
   it("leaves messages without pictures answered on the same model while it waits", async () => {
     const t = install({ firstmate: TEXT_ONLY });
     await t.agent.converse({ text: "what does this dialog say?", images: [pngImage] });
-    await t.agent.converse("what is the crew doing?");
+    await t.agent.converse("what is the helpers doing?");
     await tick();
 
     const seat = t.sessions[0] as FakeSession;
     expect(seat.prompts).toHaveLength(1);
-    expect(seat.prompts[0]).toContain("what is the crew doing?");
+    expect(seat.prompts[0]).toContain("what is the helpers doing?");
     expect(seat.prompts[0]).not.toContain("what does this dialog say?");
     expect(seat.promptImages[0]).toBeUndefined();
-    seat.emitTurnEnd("The crew is idle.");
+    seat.emitTurnEnd("The helpers are idle.");
     seat.resolveNextPrompt();
     await tick();
 
@@ -147,7 +147,7 @@ describe("a message with pictures for a first mate whose model reads words only"
 
   it("waits rather than riding a running turn as a steer", async () => {
     const t = install({ firstmate: TEXT_ONLY });
-    await t.agent.converse("what is the crew doing?");
+    await t.agent.converse("what is the helpers doing?");
     const seat = t.sessions[0] as FakeSession;
     expect(seat.isStreaming()).toBe(true);
 
@@ -156,7 +156,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     expect(seat.steers).toEqual([]);
     expect(t.card(FIRSTMATE_PICTURES_CARD_ID)).toBeDefined();
 
-    seat.emitTurnEnd("The crew is idle.");
+    seat.emitTurnEnd("The helpers are idle.");
     seat.resolveNextPrompt();
     await tick();
     expect(seat.prompts).toHaveLength(1);

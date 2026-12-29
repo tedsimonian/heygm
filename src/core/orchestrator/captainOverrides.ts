@@ -48,7 +48,7 @@ export function captainWordsIn(
     if (!citesKeptWords(turn))
       return {
         ok: false,
-        text: `${OVERRIDE_REFUSED} A scheduled check cites no card, Crewmate tab line or standing words, since none of the captain's words arrived with it; the one standing still applies.${scheduledElse ? ` ${scheduledElse}` : ""}`,
+        text: `${OVERRIDE_REFUSED} A scheduled check cites no card, Helper tab line or standing words, since none of the user's words arrived with it; the one standing still applies.${scheduledElse ? ` ${scheduledElse}` : ""}`,
       };
     return cite(from);
   }
@@ -57,7 +57,7 @@ export function captainWordsIn(
     ? { ok: true, words }
     : {
         ok: false,
-        text: `${OVERRIDE_REFUSED} Only the captain's own words declare one: this turn's, or their reply or click on a card of the task or line in its Crewmate tab, cited with from.`,
+        text: `${OVERRIDE_REFUSED} Only the user's own words declare one: this turn's, or their reply or click on a card of the task or line in its Helper tab, cited with from.`,
       };
 }
 
@@ -68,19 +68,19 @@ type CitedDirection = NonNullable<HoldOverride["direction"]>;
 // i18n-exempt: refusals served to the first mate, never shown to a person
 const CITED_DIRECTION_WHY = {
   noKnowledge:
-    "The standing directions cannot be read here, so no direction can be cited; cite the captain's own words.",
+    "The standing directions cannot be read here, so no direction can be cited; cite the user's own words.",
   unreadable: (reason: string) =>
-    `The standing directions cannot be read now (${reason}); cite the captain's own words.`,
+    `The standing directions cannot be read now (${reason}); cite the user's own words.`,
   notProject: (id: string, handle: string) =>
-    `d:${id} is not a direction ${handle}'s crew reads: a First mate only one, or one of another project, passes no hold here. Cite a current direction of its project or everywhere, or the captain's own words.`,
+    `d:${id} is not a direction ${handle}'s helpers read: a GM only one, or one of another project, passes no hold here. Cite a current direction of its project or everywhere, or the user's own words.`,
   missing: (id: string) =>
-    `There is no current direction d:${id}: it is unknown or retired. Read your standing directions again, or cite the captain's own words.`,
+    `There is no current direction d:${id}: it is unknown or retired. Read your standing directions again, or cite the user's own words.`,
   unheard: (id: string) =>
-    `d:${id}'s current revision was not heard from the captain, so it is no yes and passes no hold. Cite the captain's own words; a revision saved from their words is heard.`,
+    `d:${id}'s current revision was not heard from the user, so it is no yes and passes no hold. Cite the user's own words; a revision saved from their words is heard.`,
   captainStands: (handle: string, words: string) =>
-    `The captain's own words already stand on ${handle} ("${words}"), and an override citing a direction never replaces them. To name more holds with their words, cite from standing.`,
+    `The user's own words already stand on ${handle} ("${words}"), and an override citing a direction never replaces them. To name more holds with their words, cite from standing.`,
   changed: (id: string, revision: number) =>
-    `d:${id} is no longer at revision ${revision}, the one these words are: it was revised or retired since. Cite it again by its d: id, or the captain's own words.`,
+    `d:${id} is no longer at revision ${revision}, the one these words are: it was revised or retired since. Cite it again by its d: id, or the user's own words.`,
 };
 
 /** What else a scheduled check may cite for an override, after its refusal of the captain's words. */
@@ -92,7 +92,7 @@ export const SCHEDULED_CITES_DIRECTION =
 // i18n-exempt: a refusal served to the first mate, never shown to a person
 export const DIRECTION_REFUSED = "Direction refused: nothing was saved.";
 // i18n-exempt: a refusal served to the first mate, never shown to a person
-const DIRECTION_CITES = `Cite turn for words the captain typed this turn, a card's id for the captain's reply or click there, or ${CREWMATE_TAB_VIA} or ${STANDING_WORDS_FROM} with task naming the task; or leave from out to save it on your own judgment, not heard.`;
+const DIRECTION_CITES = `Cite turn for words the user typed this turn, a card's id for the user's reply or click there, or ${CREWMATE_TAB_VIA} or ${STANDING_WORDS_FROM} with task naming the task; or leave from out to save it on your own judgment, not heard.`;
 /** Refusal when `app_change` `direction` receives the read-side `heard` field instead of `from`. */
 // i18n-exempt: a refusal served to the first mate, never shown to a person
 export const DIRECTION_HEARD_FIELD_REFUSAL = `${DIRECTION_REFUSED} value has unrecognized field heard (the host sets heard from your citation). Pass from instead. ${DIRECTION_CITES}`;
@@ -101,38 +101,38 @@ export const DIRECTION_HEARD_FIELD_REFUSAL = `${DIRECTION_REFUSED} value has unr
 // i18n-exempt: refusals served to the first mate, never shown to a person
 const DIRECTION_WHY = {
   taskAlone: `task names a task only beside from. ${DIRECTION_CITES}`,
-  noTurnWords: `This turn carries no words of the captain's. ${DIRECTION_CITES}`,
+  noTurnWords: `This turn carries no words of the user's. ${DIRECTION_CITES}`,
   choiceOnly:
-    "This turn carries the captain's choice on a card, not words they typed: cite that card's id as from, so its check reads what they picked.",
+    "This turn carries the user's choice on a card, not words they typed: cite that card's id as from, so its check reads what they picked.",
   spoken:
-    "This turn's words were spoken on a call, not typed: save the change on your own judgment by leaving from out, or ask the captain on a card and cite that card's id.",
+    "This turn's words were spoken on a call, not typed: save the change on your own judgment by leaving from out, or ask the user on a card and cite that card's id.",
   scheduled:
-    "A scheduled wake carries no words of the captain's, so it cites none; leave from out to save it on your own judgment, not heard.",
+    "A scheduled wake carries no words of the user's, so it cites none; leave from out to save it on your own judgment, not heard.",
   mergeClick:
-    "The captain's click on a merge is consent to that merge, never words about a direction.",
+    "The user's click on a merge is consent to that merge, never words about a direction.",
   taskNeeded: (cited: string) => `${cited} names a task's words: give task as its key.`,
   noTask: (ref: string) => `There is no task "${ref}".`,
   noTabWords: (handle: string) =>
-    `The record holds no words the captain typed in ${handle}'s Crewmate tab.`,
-  noStanding: (handle: string) => `No standing reply of the captain's stands on ${handle}.`,
+    `The record holds no words the user typed in ${handle}'s Helper tab.`,
+  noStanding: (handle: string) => `No standing reply of the user's stands on ${handle}.`,
   standingDirection: (handle: string, id: string) =>
-    `The override standing on ${handle} cites direction d:${id}, not words the captain gave on that task; cite where their own words were heard.`,
+    `The override standing on ${handle} cites direction d:${id}, not words the user gave on that task; cite where their own words were heard.`,
   noCard: (cited: string) =>
-    `There is no card "${cited}"; pass from as the id of the card the captain replied under or clicked.`,
+    `There is no card "${cited}"; pass from as the id of the card the user replied under or clicked.`,
   silentCard: (title: string) =>
-    `The record holds no words of the captain's on card "${title}": no reply in its thread and no click on its buttons.`,
+    `The record holds no words of the user's on card "${title}": no reply in its thread and no click on its buttons.`,
   unticked: (title: string, named: string[], id: string | undefined) =>
     named.length > 0
-      ? `The captain's click on card "${title}" named ${named.join(", ")}${id ? `, not d:${id}` : ""}; it heard only those.`
-      : `The captain's click on card "${title}" ticked no direction, so it heard none.`,
+      ? `The user's click on card "${title}" named ${named.join(", ")}${id ? `, not d:${id}` : ""}; it heard only those.`
+      : `The user's click on card "${title}" ticked no direction, so it heard none.`,
   standingClick: (title: string, label: string) =>
-    `Card "${title}" offers a standing yes, so it hears a direction only from the captain's click on ${label}, and the captain did not choose it.`,
+    `Card "${title}" offers a standing yes, so it hears a direction only from the user's click on ${label}, and the user did not choose it.`,
   keepReach: (title: string, reach: string | null, scope: string | undefined) =>
     reach === null
-      ? `The captain's click on card "${title}" kept no instruction, so it heard none.`
-      : `The captain's Keep on card "${title}" kept the instruction at scope ${reach}, not ${scope ?? "(none)"}: save it with scope ${reach}, or offer that reach again.`,
+      ? `The user's click on card "${title}" kept no instruction, so it heard none.`
+      : `The user's Keep on card "${title}" kept the instruction at scope ${reach}, not ${scope ?? "(none)"}: save it with scope ${reach}, or offer that reach again.`,
   standingWords: (title: string, covers: string, scope: string | undefined) =>
-    `The captain's standing yes on card "${title}" heard only "${covers}" for project ${scope ?? "(none)"}: save those words as text, with that project as scope.`,
+    `The user's standing yes on card "${title}" heard only "${covers}" for project ${scope ?? "(none)"}: save those words as text, with that project as scope.`,
 };
 
 /** A card control whose value is a direction's `d:` id: an offer to tick it. */
@@ -240,7 +240,7 @@ export class CaptainOverrides {
       return { ok: false, text: `${handle} is closed, so no hold is left to pass.` };
     const holds = [...new Set(input.holds)];
     if (holds.length === 0)
-      return { ok: false, text: "Name at least one soft hold the captain's words pass." };
+      return { ok: false, text: "Name at least one soft hold the user's words pass." };
     if (input.mergeClick) return { ok: false, text: mergeClickRefusal(input.words) };
     const head = record.delivery?.headSha;
     const standing = standingOverride(record.delivery, head);
@@ -310,11 +310,11 @@ export class CaptainOverrides {
       return {
         ok: true,
         // i18n-exempt: an answer served to the first mate, never shown to a person
-        text: `Recorded an override on ${handle} from the captain's direction d:${input.direction.id} (revision ${input.direction.revision}): it passes ${holdNames(holds)} ${overrideSpan(override)} while that revision stands; the host ends it when the direction is revised or retired. The captain's own words stand over it: words of theirs you record replace it, and it never replaces theirs. Every soft hold named reads it; go on as the direction asks. override with empty holds takes it back.`,
+        text: `Recorded an override on ${handle} from the user's direction d:${input.direction.id} (revision ${input.direction.revision}): it passes ${holdNames(holds)} ${overrideSpan(override)} while that revision stands; the host ends it when the direction is revised or retired. The user's own words stand over it: words of theirs you record replace it, and it never replaces theirs. Every soft hold named reads it; go on as the direction asks. override with empty holds takes it back.`,
       };
     return {
       ok: true,
-      text: `Recorded the captain's override on ${handle}: their words pass ${holdNames(holds)} ${overrideSpan(override)}. Every soft hold named reads it, their merge click included; go on as their words asked. override with empty holds takes it back.`,
+      text: `Recorded the user's override on ${handle}: their words pass ${holdNames(holds)} ${overrideSpan(override)}. Every soft hold named reads it, their merge click included; go on as their words asked. override with empty holds takes it back.`,
     };
   }
 
@@ -492,7 +492,7 @@ export class CaptainOverrides {
     this.host.syncCaptainGate(taskId, this.host.now());
     return {
       ok: true,
-      text: `Took back the captain's override on ${handle}: ${holdNames(override.holds)} hold again.`,
+      text: `Took back the user's override on ${handle}: ${holdNames(override.holds)} hold again.`,
     };
   }
 
@@ -584,12 +584,12 @@ export class CaptainOverrides {
     if (!holder || !taken)
       return {
         ok: false,
-        text: `${handle} has no yes recorded from card "${card.trim()}". Its crew facts list each yes with the card it was given on.`,
+        text: `${handle} has no yes recorded from card "${card.trim()}". Its helper facts list each yes with the card it was given on.`,
       };
     this.allowedNoticed(holder.id, taken);
     return {
       ok: true,
-      text: `Took back the captain's yes on ${handle}: "${taken.words}". Its crewmate asks again before anything it covered.`,
+      text: `Took back the user's yes on ${handle}: "${taken.words}". Its helper asks again before anything it covered.`,
     };
   }
 
@@ -643,7 +643,7 @@ export class CaptainOverrides {
           }
         : {
             ok: false,
-            text: `Override refused: nothing was recorded. No override stands on ${handle} at this version, so there are no recorded words of the captain's to name more holds with.`,
+            text: `Override refused: nothing was recorded. No override stands on ${handle} at this version, so there are no recorded words of the user's to name more holds with.`,
           };
     }
     let found = this.typedWords(taskId, cited);
@@ -664,22 +664,22 @@ export class CaptainOverrides {
       case "tab":
         return {
           ok: false,
-          text: `Override refused: nothing was recorded. The record holds no words the captain typed in ${handle}'s Crewmate tab.`,
+          text: `Override refused: nothing was recorded. The record holds no words the user typed in ${handle}'s Helper tab.`,
         };
       case "card":
         return {
           ok: false,
-          text: `Override refused: nothing was recorded. There is no card "${cited}"; pass from as the id of the card the captain replied under or clicked, ${CREWMATE_TAB_VIA}, or ${STANDING_WORDS_FROM}.`,
+          text: `Override refused: nothing was recorded. There is no card "${cited}"; pass from as the id of the card the user replied under or clicked, ${CREWMATE_TAB_VIA}, or ${STANDING_WORDS_FROM}.`,
         };
       case "elsewhere":
         return {
           ok: false,
-          text: `Override refused: nothing was recorded. Card "${found.card}" is not on ${handle}, so the captain's words there pass nothing on it.`,
+          text: `Override refused: nothing was recorded. Card "${found.card}" is not on ${handle}, so the user's words there pass nothing on it.`,
         };
       case "silent":
         return {
           ok: false,
-          text: `Override refused: nothing was recorded. The record holds no words of the captain's on card "${found.card}": no reply in its thread and no click on its buttons.`,
+          text: `Override refused: nothing was recorded. The record holds no words of the user's on card "${found.card}": no reply in its thread and no click on its buttons.`,
         };
     }
   }
@@ -806,12 +806,12 @@ export class CaptainOverrides {
         ...(found.line !== undefined ? { line: found.line } : {}),
       };
     const available = captainWordsCards(handle, this.cardsWithCaptainWords(taskId));
-    const fix = `name the id of your own card the captain replied under or clicked, or ${CREWMATE_TAB_VIA} for a line they typed in your Crewmate tab, or leave captain_words_from out.`;
+    const fix = `name the id of your own card the user replied under or clicked, or ${CREWMATE_TAB_VIA} for a line they typed in your Helper tab, or leave captain_words_from out.`;
     switch (found.missing) {
       case "tab":
         return {
           ok: false,
-          text: `Report refused: captain_words_from names ${CREWMATE_TAB_VIA}, but the record holds no words the captain typed in ${handle}'s Crewmate tab; ${fix}${available}`,
+          text: `Report refused: captain_words_from names ${CREWMATE_TAB_VIA}, but the record holds no words the user typed in ${handle}'s Helper tab; ${fix}${available}`,
         };
       case "card":
         return {
@@ -826,7 +826,7 @@ export class CaptainOverrides {
       case "silent":
         return {
           ok: false,
-          text: `Report refused: the record holds no words of the captain's on card "${found.card}" for captain_words_from: no reply in its thread and no click on its buttons; ${fix}${available}`,
+          text: `Report refused: the record holds no words of the user's on card "${found.card}" for captain_words_from: no reply in its thread and no click on its buttons; ${fix}${available}`,
         };
     }
   }
@@ -932,11 +932,11 @@ export class CaptainOverrides {
 export function captainWordsCards(handle: string, cardIds: readonly string[]): string {
   return cardIds.length > 0
     ? // i18n-exempt: refusal served to a crewmate, never shown to a person
-      ` Cards on ${handle} holding the captain's words: ${formatRefusalList(
+      ` Cards on ${handle} holding the user's words: ${formatRefusalList(
         cardIds.map((id) => `"${id}"`),
         // i18n-exempt: refusal served to a crewmate, never shown to a person
         `read ${handle} with ${appTool("tasks")} for the rest`,
       )}.`
     : // i18n-exempt: refusal served to a crewmate, never shown to a person
-      ` No card on ${handle} holds the captain's words.`;
+      ` No card on ${handle} holds the user's words.`;
 }

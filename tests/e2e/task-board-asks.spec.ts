@@ -37,7 +37,7 @@ import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /** The newest message's words, as the seed sends them. */
 const ANYWHERE_WORDS =
-  "Audit every feature that only works on the first mate's computer, and make all of them work from any computer's window.";
+  "Audit every feature that only works on the GM's computer, and make all of them work from any computer's window.";
 
 /**
  * A project whose history holds the commit the app runs, three of your

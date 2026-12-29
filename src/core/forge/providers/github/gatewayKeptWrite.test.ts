@@ -31,7 +31,7 @@ const REPLY = {
 
 /** The sentence every kept-write answer ends with, as the crewmate reads it. */
 const KEPT_WRITE_WAY =
-  "Soft hold kept-write: it passes when the captain clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's crew is served, heard from the captain, by its d: id, a card on the task's Already allowed list, or standing for the captain's standing override.";
+  "Soft hold kept-write: it passes when the user clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's helpers are served, heard from the user, by its d: id, a card on the task's Already allowed list, or standing for the user's standing override.";
 
 async function gateway() {
   const knowledge = new KnowledgeService({
@@ -52,7 +52,7 @@ describe("a kept write passed by a yes that still stands", () => {
       id: "intake-replies",
       scope: METER.id,
       text: INTAKE_RULE,
-      reason: "The captain said so in their own words.",
+      reason: "The user said so in their own words.",
       heard: { from: "turn" },
     });
     const answer = (
@@ -92,7 +92,7 @@ describe("a kept write passed by a yes that still stands", () => {
       id: "intake-replies",
       scope: METER.id,
       text: INTAKE_RULE,
-      reason: "The captain said so in their own words.",
+      reason: "The user said so in their own words.",
       heard: { from: "turn" },
     });
     const answer = writeAs("task-3");
@@ -110,7 +110,7 @@ describe("a kept write passed by a yes that still stands", () => {
       })
     ).text;
     expect(elsewhere).toContain(
-      "Not sent: this task only answers, so every write it makes but a run start or rerun on its own project asks the captain",
+      "Not sent: this task only answers, so every write it makes but a run start or rerun on its own project asks the user",
     );
     expect(elsewhere).toContain(
       "The allowance d:intake-replies passed nothing: a named yes passes only a write this task would keep on its own project or through the github.com sign-in",
@@ -135,21 +135,21 @@ describe("a kept write passed by a yes that still stands", () => {
       id: "own-reading",
       scope: METER.id,
       text: INTAKE_RULE,
-      reason: "The first mate's reading of an earlier choice.",
+      reason: "The GM's reading of an earlier choice.",
     });
     knowledge.directions.change({
       op: "add",
       id: "old-replies",
       scope: METER.id,
       text: "Post plain replies on outside issues without asking.",
-      reason: "The captain said so in their own words.",
+      reason: "The user said so in their own words.",
       heard: { from: "turn" },
     });
     knowledge.directions.change({
       op: "retire",
       id: "d:old-replies",
       expectedRevision: 1,
-      reason: "The captain no longer wants replies sent unseen.",
+      reason: "The user no longer wants replies sent unseen.",
     });
     for (const allowance of ["d:own-reading", "d:old-replies"]) {
       const answer = (await writeAs("task-side-effect").run({ ...REPLY, allowance })).text;
@@ -211,7 +211,7 @@ describe("a kept write passed by a yes that still stands", () => {
     const { writeAs, asks, sent } = await gateway();
     const answer = (await writeAs("task-side-effect").run(REPLY)).text;
     expect(answer).toContain(
-      "Not sent: this task does an outside action, so every write it makes but a run start or rerun on its own project asks the captain",
+      "Not sent: this task does an outside action, so every write it makes but a run start or rerun on its own project asks the user",
     );
     expect(answer).toContain(KEPT_WRITE_WAY);
     expect(asks("task-side-effect")).toEqual([
@@ -229,7 +229,7 @@ describe("a kept write passed by a yes that still stands", () => {
       id: "intake-replies",
       scope: METER.id,
       text: INTAKE_RULE,
-      reason: "The captain said so in their own words.",
+      reason: "The user said so in their own words.",
       heard: { from: "turn" },
     });
     const allowance = "d:intake-replies";
@@ -237,7 +237,7 @@ describe("a kept write passed by a yes that still stands", () => {
 
     const reader = (await writeAs("task-reader").run({ ...REPLY, allowance })).text;
     expect(reader).toContain(
-      "Not sent: this task reads words strangers can write, so every write it makes, run starts included, waits for the captain",
+      "Not sent: this task reads words strangers can write, so every write it makes, run starts included, waits for the user",
     );
     expect(reader).toContain(passedNothing);
     expect(presentReaderAsk).toHaveBeenCalledTimes(1);
@@ -264,7 +264,7 @@ describe("a kept write passed by a yes that still stands", () => {
       id: "intake-replies",
       scope: METER.id,
       text: INTAKE_RULE,
-      reason: "The captain said so in their own words.",
+      reason: "The user said so in their own words.",
       heard: { from: "turn" },
     });
     const answer = (

@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { hideRecord } from "./rails";
+import { settingsTab } from "./settingsPlaces";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -129,7 +130,7 @@ test("the studio shows one question, then the facts, and each opens what it says
       for (const title of STUDIO.working) await expect(section("working")).toContainText(title);
       await expect(section("waiting")).toContainText(STUDIO.waiting);
       await expect(section("working")).toContainText("Art guy");
-      await expect(section("waiting")).toContainText("Helper");
+      await expect(section("waiting")).toContainText("Random guy");
       await expect(section("later")).toContainText(STUDIO.later);
       const row = section("later").getByRole("button").first();
       await row.click();
@@ -176,7 +177,7 @@ test("the studio shows one question, then the facts, and each opens what it says
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.keyboard.press("Escape");
       await button(page, "Settings").click();
-      await expect(page.getByRole("tab", { name: "General" })).toBeVisible();
+      await expect(settingsTab(page, "basics")).toBeVisible();
       await button(page, "Back").click();
       await expect(page.locator("[data-talk-to-gm]")).toBeVisible();
     });

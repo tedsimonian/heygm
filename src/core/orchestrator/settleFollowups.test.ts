@@ -57,7 +57,7 @@ describe("the follow-up rows on a merge card", () => {
       requiredActions: [],
       taskId,
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "land", label: "Land locally", default: true, effect: SETTLE_MERGE }],
     });
     await tick();
@@ -97,7 +97,7 @@ describe("the follow-up rows on a merge card", () => {
     supervisor.addFirstmateCard({
       taskId,
       title: "Something else",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "keep-going", label: "Keep going", default: true }],
     });
     await tick();
@@ -131,7 +131,7 @@ describe("the follow-up rows on a merge card", () => {
         requiredActions: [],
         taskId,
         title: "Settle",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [{ id: "land", label: "Land locally", default: true, effect: SETTLE_MERGE }],
       });
       await tick();

@@ -35,7 +35,6 @@ import {
   topLine as topLineWords,
   type ViewMac,
 } from "../../src/renderer/src/devices/viewWords";
-import { builtinManifest } from "../../src/renderer/src/plugins/builtin/manifest";
 import type { Card } from "../../src/shared/cards";
 import { needsReauthCopy } from "../../src/shared/credentialHealth";
 import { deviceJoinedLine } from "../../src/shared/deviceJoined";
@@ -61,6 +60,7 @@ import {
   TASK_BROWSER_CARD_MARKER,
   taskBrowserJourneys,
 } from "./scenarios/taskBrowserJourneys";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardReply, expectNoCard, SHOWN_ENTRY, showCard, shownCard } from "./stack";
 import {
   browserView,
@@ -96,12 +96,6 @@ const INVITE_CARD = "Connect your iMac";
 const SIGN_IN_CARD = needsReauthCopy("Claude", "Work");
 /** Settings sections that stay on the Mac where Firstmate lives, by id. */
 const HOME_ONLY_SECTIONS = ["observe"] as const;
-
-function sectionLabel(id: string): string {
-  const section = builtinManifest.contributes.settingsSections.find((entry) => entry.id === id);
-  if (!section) throw new Error(`No Settings section ${id}`);
-  return section.label;
-}
 
 function seedCard(
   store: CardStore,
@@ -178,7 +172,7 @@ function seedHome(dir: string) {
     priority: 90,
     meta: "Claude",
     title: SIGN_IN_CARD,
-    body: "<p>Your GM and its crewmates cannot use this account until you sign in.</p>",
+    body: "<p>Your GM and its helpers cannot use this account until you sign in.</p>",
     actions: [
       {
         id: "sign-in",
@@ -498,15 +492,14 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       const { page } = air as LaunchedApp;
       await page.getByRole("button", { name: "Settings" }).click();
       // The other Mac's own settings stay there (docs/view.md, "Settings on a view").
+      await openSettingsPlace(page, "helpers");
       for (const id of HOME_ONLY_SECTIONS)
-        await expect(page.getByRole("tab", { name: sectionLabel(id), exact: true })).toHaveCount(0);
+        await expect(page.locator(`[data-settings-open="${id}"]`)).toHaveCount(0);
       // Secrets is that Mac's, offered here as there: it keeps no protected storage in this
       // run but keeps task browsers, so its Signed-in sites alone (docs/secrets.md, "A build
       // without protected storage").
-      await expect(
-        page.getByRole("tab", { name: sectionLabel("secrets"), exact: true }),
-      ).toHaveCount(1);
-      await page.getByRole("tab", { name: sectionLabel("devices"), exact: true }).click();
+      await openSettingsPlace(page, "secrets");
+      await openSettingsPlace(page, "devices");
       await page.getByRole("button", { name: "Leave MacBook Pro" }).click();
       await page.getByRole("button", { name: "Leave", exact: true }).click();
       await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible({ timeout: 30_000 });
@@ -752,7 +745,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
         runsWork: true,
       });
       await page.getByRole("button", { name: "Settings" }).click();
-      await page.getByRole("tab", { name: "Devices", exact: true }).click();
+      await openSettingsPlace(page, "devices");
       await page.getByRole("button", { name: "Leave MacBook Pro" }).click();
       await expect(page.locator("[data-leaving]")).toBeVisible();
     });

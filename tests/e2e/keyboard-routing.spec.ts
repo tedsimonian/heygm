@@ -15,6 +15,7 @@ import {
   KEYBOARD_CARDS_PROMPT_MARKER,
   keyboardCards,
 } from "./scenarios/keyboardCards";
+import { settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   closeQuestion,
@@ -128,7 +129,7 @@ test("Cmd+L brings focus back to the main message from wherever it is, words and
 
   await test.step("from Settings, which it leaves for home", async () => {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toBeVisible();
+    await expect(settingsTab(page, "basics")).toBeVisible();
     await pressWindowKey(app, "l", ["meta"]);
     await expect(prompt).toBeFocused();
     await expect(prompt).toHaveValue(DRAFT);
@@ -309,7 +310,7 @@ test("the window's keys go to the reply, page the cards, find a task and open Se
   await test.step("Cmd+, opens Settings, and Cmd+L comes back home", async () => {
     await focusOn(note());
     await pressWindowKey(app, ",", ["meta"]);
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toBeVisible();
+    await expect(settingsTab(page, "basics")).toBeVisible();
     await expect(page.getByRole("button", { name: "Back", exact: true })).toBeFocused();
     await pressWindowKey(app, "l", ["meta"]);
     await expect(prompt).toBeFocused();

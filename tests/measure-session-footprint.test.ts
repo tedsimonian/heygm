@@ -60,7 +60,7 @@ function crewmateSession(): string {
       timestamp: "2026-08-01T10:00:01.000Z",
       message: {
         role: "user",
-        content: "You are a crewmate. Fix the flaky meter test.",
+        content: "You are a helper. Fix the flaky meter test.",
         timestamp: 1,
       },
     },
@@ -130,7 +130,7 @@ function claudeFrame(uuid: string): Record<string, unknown> {
 const STEER = "Also check the meter's label.";
 const SIGNATURE = "S".repeat(600);
 const OUTPUT = "x".repeat(2_000);
-const SNAPSHOT = { type: "prompt_snapshot", systemPrompt: "You are a crewmate.", tools: ["Read"] };
+const SNAPSHOT = { type: "prompt_snapshot", systemPrompt: "You are a helper.", tools: ["Read"] };
 const REMINDER = { type: "total_tokens_reminder", text: "<total_tokens>9000 left</total_tokens>" };
 const RENDERED = [{ content: "<system-reminder>9000 tokens left</system-reminder>" }];
 const READ_INPUT = { file_path: "/w/meter.png" };
@@ -164,7 +164,7 @@ function claudeSessionLines(): string[] {
       ...claudeFrame("u1"),
       type: "user",
       promptId: "p1",
-      message: { role: "user", content: "You are a crewmate. Fix the flaky meter test." },
+      message: { role: "user", content: "You are a helper. Fix the flaky meter test." },
     },
     { ...claudeFrame("at1"), type: "attachment", attachment: SNAPSHOT },
     {
@@ -350,7 +350,7 @@ describe("measure-session-footprint (task-system P5)", () => {
     const [queued, brief, snapshot, reminder, thinking, read, image, bash, output, steer] = classes;
     const [said, meta, compacted, lastPrompt, title] = classes.slice(10);
     expect(queued?.userText).toBe(bytes(STEER));
-    expect(brief?.userText).toBe(bytes("You are a crewmate. Fix the flaky meter test."));
+    expect(brief?.userText).toBe(bytes("You are a helper. Fix the flaky meter test."));
     expect(snapshot?.attachments).toBe(bytes(SNAPSHOT));
     expect(reminder?.attachments).toBe(bytes(REMINDER) + bytes(RENDERED));
     expect(thinking?.thinking).toBe(SIGNATURE.length);
@@ -449,7 +449,7 @@ describe("measure-session-footprint (task-system P5)", () => {
   });
 
   it.each([false, true])(
-    "counts Firstmate Claude copies and sidecars without changing files (other sessions: %s)",
+    "counts GM Claude copies and sidecars without changing files (other sessions: %s)",
     async (withOtherSessions) => {
       const dir = withOtherSessions ? fixture() : scratchDir("heygm-footprint-claude-");
       root = dir;

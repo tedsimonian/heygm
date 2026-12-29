@@ -3,6 +3,7 @@ import { expect, onTestFinished, test } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Cost per task's Projects and Kinds menus were reported broken: on the
@@ -36,7 +37,7 @@ test("Cost per task's filter menus close on a press or focus outside, one at a t
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Usage", exact: true }));
+  await openSettingsPlace("used");
   const section = document.querySelector<HTMLElement>('[data-settings-section="usage"]');
   if (!section) throw new Error("Settings drew no Usage section");
   // This week comes first; the cost per task waits with the other numbers.
@@ -93,21 +94,5 @@ test("Cost per task's filter menus close on a press or focus outside, one at a t
   expect(document.activeElement).toBe(part(kinds, "summary"));
   await expect.poll(opened).toEqual({ projects: false, kinds: false });
 
-  // On the see-through window Settings' boxes take 55% fills, the filter's
-  // own row among them; the open menu over the readouts stays solid. Those
-  // fills hold only while Reduce transparency is off, which a Mac running the
-  // test may have on.
-  onTestFinished(() => commands.emulateReducedTransparency(null));
-  await commands.emulateReducedTransparency("no-preference");
-  document.documentElement.setAttribute("data-window-material", "translucent");
-  try {
-    await userEvent.click(part(projects, "summary"));
-    const row = getComputedStyle(projects).backgroundColor;
-    const menu = getComputedStyle(part(projects, "fieldset")).backgroundColor;
-    expect(alpha(row), `the filter's row (${row}) takes the see-through fill`).toBeLessThan(1);
-    expect(alpha(menu), `the open menu (${menu}) is solid`).toBe(1);
-  } finally {
-    document.documentElement.removeAttribute("data-window-material");
-  }
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

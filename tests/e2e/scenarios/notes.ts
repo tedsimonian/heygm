@@ -19,7 +19,7 @@ export const notes: Scenario =
             args: {
               action: "direction",
               value: { op: "add", id: MOCK_NOTE.id, text: MOCK_NOTE.content },
-              evidence: "captain said always squash-merge",
+              evidence: "user said always squash-merge",
             },
           },
         ],
@@ -33,7 +33,7 @@ export const notes: Scenario =
             args: {
               action: "direction",
               value: { op: "retire", id: `d:${MOCK_NOTE.id}`, expectedRevision: 1 },
-              evidence: "captain said to forget it",
+              evidence: "user said to forget it",
             },
           },
         ],

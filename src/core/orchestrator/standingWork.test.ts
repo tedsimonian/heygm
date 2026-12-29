@@ -178,7 +178,7 @@ describe("the standing list", () => {
     });
     f.at(1 * HOUR);
     const until = Date.UTC(2026, 11, 31, 17, 0);
-    const reason = "waiting for the captain's word before promoting a stable that lists Windows";
+    const reason = "waiting for the user's word before promoting a stable that lists Windows";
     expect(f.tasks.turns.hold("windows", { until, reason }).ok).toBe(true);
 
     f.at(2 * HOUR);
@@ -625,7 +625,7 @@ describe("the standing list", () => {
       ["a job running inside its bound", { hasRunningJobs: () => true }],
       ["watched checks", { checksWatched: () => true }],
       [
-        "a card for the captain",
+        "a card for the user",
         {
           openCards: () => [
             {
@@ -1733,7 +1733,7 @@ describe("the standing list", () => {
       for (let part = 1; part <= parts; part++) {
         seedTask(f.tasks, {
           id: `fm${part}`,
-          title: `First mate ${part}`,
+          title: `GM ${part}`,
           shape: { kind: "unclear", doer: "firstmate" },
           status: "queued",
           startPolicy: "on-request",

@@ -18,6 +18,7 @@ const viewOf = (power: Json): EditorView => ({
   file: {},
   data: { powers: [{ id: "fire", power }] },
   problems: [],
+  tries: {},
 });
 
 test("a helper's change that lands while a save finishes is asked about, never written over", async () => {

@@ -105,8 +105,8 @@ async function framed(under: Doc, stale: number, covered = false) {
 
 type Page = ReturnType<typeof protocolCommands>;
 const PRESSES: Record<string, (page: Page, point: { x: number; y: number }) => void> = {
-  "a crewmate's click": (page, point) => void page.click(point),
-  "the captain's press": (page, point) => {
+  "a helper's click": (page, point) => void page.click(point),
+  "the user's press": (page, point) => {
     for (const type of ["move", "down", "up"] as const)
       void page.input({
         kind: "pointer",

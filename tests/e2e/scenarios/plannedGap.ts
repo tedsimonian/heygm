@@ -162,7 +162,7 @@ export const plannedGap: Scenario =
     const head = turn.results[0]?.match(/[0-9a-f]{40}/)?.[0];
     const evidence = JSON.stringify(body).match(EVIDENCE)?.[1];
     if (!head || !evidence)
-      throw new Error("The scripted crewmate needs its commit and its evidence folder.");
+      throw new Error("The scripted helper needs its commit and its evidence folder.");
     const all = steps(head, evidence);
     const next = all[turn.results.length - 1];
     if (next) return { calls: [next] };
@@ -279,7 +279,7 @@ export const plannedGapFail: Scenario =
     const head = turn.results[0]?.match(/[0-9a-f]{40}/)?.[0];
     const evidence = JSON.stringify(body).match(EVIDENCE)?.[1];
     if (!head || !evidence)
-      throw new Error("The scripted crewmate needs its commit and its evidence folder.");
+      throw new Error("The scripted helper needs its commit and its evidence folder.");
     const next = failSteps(head, evidence)[turn.results.length - 1];
     if (next) return { calls: [next] };
     return { text: "The device check failed; the gap question still waits." };

@@ -228,7 +228,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
       const sent = await f.service.sendAsk("task-1", ask.id, "always");
       expect(sent.outcome).toEqual({
         kind: "refused",
-        why: "The captain's card offered no lasting yes for this call. Nothing ran.",
+        why: "The user's card offered no lasting yes for this call. Nothing ran.",
       });
     }
     expect(f.writes).toEqual([]);
@@ -266,7 +266,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     });
     expect(f.latest()).toMatchObject({ by: "panel", always: "none" });
     const firstmateAsk = [...f.kept.values()].find((ask) => ask.by === "firstmate");
-    if (!firstmateAsk) throw new Error("the first mate's call kept no ask");
+    if (!firstmateAsk) throw new Error("the GM's call kept no ask");
     await f.service.sendAsk("firstmate", firstmateAsk.id, "always");
     expect(
       await f.write("task-9", "PUT", "/repos/octo/meterlab/contents/b.csv"),

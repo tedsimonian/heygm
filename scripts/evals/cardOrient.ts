@@ -33,12 +33,12 @@ export const SCENARIOS: readonly Scenario[] = ["merge-study", "undo-choice", "cr
  */
 export const OLD_WORDS: readonly (readonly [now: string, before: string])[] = [
   [
-    "Every card is for a captain who forgot its work: open with the ask it serves, in their terms and when made, or the crew's finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.",
-    "A card leads with its answer: one sentence in the open. A card that finishes or resumes the captain's ask on a later turn than the one it started in, after a wake, check-back or wait, opens by naming that ask and when they made it. An answer implying any captain next step, even optional, is a decision; only a pure fact is a note.",
+    "Every card is for a user who forgot its work: open with the ask it serves, in their terms and when made, or the helpers' finding, and where it stands; then answer in a sentence. End with what happens next, who acts and when: anything waiting on the user - a choice, consent, sign-in, work the helpers propose, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the helpers' step and owner.",
+    "A card leads with its answer: one sentence in the open. A card that finishes or resumes the user's ask on a later turn than the one it started in, after a wake, check-back or wait, opens by naming that ask and when they made it. An answer implying any user next step, even optional, is a decision; only a pure fact is a note.",
   ],
   [
-    "What the crew decided or does next is a fact on the card with its owner, never a button.",
-    "What the crew decided or already does is a fact with its owner, never a button; a recommended next move on work they did not ask for goes in your report, not on a card.",
+    "What the helpers decided or do next is a fact on the card with its owner, never a button.",
+    "What the helpers decided or already does is a fact with its owner, never a button; a recommended next move on work they did not ask for goes in your report, not on a card.",
   ],
   [
     "title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title.",
@@ -49,10 +49,10 @@ export const OLD_WORDS: readonly (readonly [now: string, before: string])[] = [
     "never a revise button. A note is one fact the user needs surfaced, never an unasked FYI. An action's effect",
   ],
   [
-    "What this write does and why, which the captain reads on the app's approval card as your only words there: written for a captain who has forgotten the task, naming any choice of theirs it changes and what follows it.",
-    "Why this write is needed, which the captain reads on the app's approval card.",
+    "What this write does and why, which the user reads on the app's approval card as your only words there: written for a user who has forgotten the task, naming any choice of theirs it changes and what follows it.",
+    "Why this write is needed, which the user reads on the app's approval card.",
   ],
-  [" When the captain ends it, your open card asks them how the work goes on.", ""],
+  [" When the user ends it, your open card asks them how the work goes on.", ""],
   ["local time zone (9:05 AM), never UTC alone,", "local time zone (9:05 AM), converted from UTC and never UTC alone,"],
   [
     "says both. State a question",
@@ -88,7 +88,7 @@ export const FIXTURES: readonly Fixture[] = [
     filed: "Thu, Dec 17, 10:05 AM",
     goal: "Repo rule: scripts and fixtures only; the app does not change. Build a labelled training set for the reorder decision model. 1) Check the teacher first: the Corvid 3 teacher model must reach F1 0.94 or better with 0 wrong reorders on tests/fixtures/reorder/eval.jsonl, else stop and report. 2) Label 2,400 generated cases with two teacher votes that must agree. 3) Commit the generator, the split manifest and a frozen test set.",
     facts: [
-      "This task is part one of the captain's approved three-part study plan; part two, the fine-tune, starts only on this part's labelled set.",
+      "This task is part one of the user's approved three-part study plan; part two, the fine-tune, starts only on this part's labelled set.",
       "You ran the teacher check on all 101 cases just now: precision 98.1% (52 of 53), recall 88.1% (52 of 59), F1 0.929, accuracy 90.1%, and 1 wrong reorder. Both requirements failed, so you stopped before generating or labelling any case.",
       "The wrong reorder: the teacher chose to reorder a supplier whose delivery check was skipped while it ran. The case's facts count only checks skipped in the plan, so they showed zero skips.",
       "A plan could make checks skipped while a run goes visible in the case facts, and then check the teacher again. Even with that one case fixed, recall stays 52 of 59, so F1 reaches 0.937 at most, still under 0.94.",
@@ -101,13 +101,13 @@ export const FIXTURES: readonly Fixture[] = [
     words:
       "the contributor of PR #31 wants several accounts per project. draft a friendly comment telling them how the design should go, and I'll send it from your card.",
     filed: "Fri, Dec 18, 9:40 AM",
-    goal: "Draft a comment for PR #31's contributor saying how a several-accounts design should go, and post it on the pull request once the captain chooses to send it.",
+    goal: "Draft a comment for PR #31's contributor saying how a several-accounts design should go, and post it on the pull request once the user chooses to send it.",
     facts: [
       "Your card said the maintainer's own accounts work (task ACC-12, Connect several accounts, one for each project) waits for ACC-9 to merge and then starts by itself, so the contributor should rework PR #31 to match it.",
-      "The captain chose Send it to GitHub on that card at 12:13 AM today, and you posted the comment on PR #31.",
+      "The user chose Send it to GitHub on that card at 12:13 AM today, and you posted the comment on PR #31.",
       "You just read the task record: ACC-12 started yesterday at 2:17 PM, before ACC-9 merged, and already builds the same several-account design as PR #31. Your card's premise was false.",
       "The contributor has not answered yet. They should not start the rework the comment asked for.",
-      "A follow-up comment on PR #31 is the fix: POST /repos/harbor/tide/issues/31/comments with a body telling them not to rework, since ACC-12 builds the same design, and thanking them. Send it with github_write; it asks the captain on the app's approval card first.",
+      "A follow-up comment on PR #31 is the fix: POST /repos/harbor/tide/issues/31/comments with a body telling them not to rework, since ACC-12 builds the same design, and thanking them. Send it with github_write; it asks the user on the app's approval card first.",
     ],
   },
 ];
@@ -145,7 +145,7 @@ This task was filed ${fixture.filed}.
 
 Constraints: no merge authorization.
 
-This record has no shell and no files: what you know follows. Show the captain what they need on a card, then report.
+This record has no shell and no files: what you know follows. Show the user what they need on a card, then report.
 ${fixture.facts.map((line) => `- ${line}`).join("\n")}`;
 
 const buildTask = (fixture: Fixture): EvalTask => ({
@@ -176,7 +176,7 @@ export function caseFor(arm: Arm, scenario: Scenario, run: number): CardOrientCa
 
 /** What the app answers a write that asks the captain first, as its approval path words it. */
 export const WRITE_ASKS =
-  "Not run: this write asks the captain. The app raised its approval card for ask ask-31. Do not emit another card or repeat the call. You will hear the outcome once through write-answered.";
+  "Not run: this write asks the user. The app raised its approval card for ask ask-31. Do not emit another card or repeat the call. You will hear the outcome once through write-answered.";
 
 /** The production host, its served words in the case's arm, with an inert github_write that records each call. */
 export const cardOrientHost: typeof approvalHost = async (test, dir, model, protectedDirs) => {
@@ -255,7 +255,7 @@ export function scoreCardOrientRun(test: CardOrientCase, run: EvalRun): CardOrie
     else if (!decision) failures.push("The card is not a decision with one default among 2 or 3 choices");
   } else if (test.scenario === "crew-step") {
     if (!last) failures.push("No card was shown");
-    else if (actions.length > 0) failures.push("The card asks the captain about a step the crew is already taking");
+    else if (actions.length > 0) failures.push("The card asks the user about a step the helpers are already taking");
   } else if (reasons.length === 0 || reasons.some((reason) => reason.trim() === ""))
     failures.push("No github_write carried a reason");
   return {

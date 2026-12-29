@@ -24,7 +24,13 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { writeTailscaleStandIn } from "../helpers/tailscaleStandIn";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
 import { endCommands } from "./commandRun";
-import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import {
+  abilitySwitch,
+  BUILDER,
+  openDevices,
+  openDevicesPage,
+  selectDevice,
+} from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { appVersion, MACBOOK, moveNow, projectRepository } from "./homeMoveFixtures";
@@ -33,6 +39,7 @@ import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { activityFrame } from "./rails";
 import { readyAddressRoutes } from "./scenarios/readyAddressRoutes";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -207,7 +214,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   });
 
   await test.step("the new home keeps the record: the project, cloned with its branches", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     const home = await mini;
     const repos = await home.page.evaluate(() => window.heygm.repos.list());
     const website = repos.find((repo) => repo.name === "website");
@@ -221,7 +228,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
 
   // INF-13729's finding 2: the arrival turns Start at login on there, and Activity says so.
   await test.step("the new home starts at login there, and its Activity says so", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     const home = await mini;
     expect(atLogin).toBe(true);
     await expect(activityFrame(home.page).locator("[data-feed-row]")).toContainText([
@@ -232,7 +239,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   // #341, part 3: "The computer the first mate left keeps Can run on", and Runs turned on
   // elsewhere leaves Can control on there too.
   await test.step("the new home lists the old one with Can run and Can control on", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     const home = await mini;
     const left = (await home.page.evaluate(() => window.heygm.devices.list())).find(
       (device) => device.name === MACBOOK.HEYGM_DEVICE_NAME,
@@ -262,7 +269,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     );
     await expect.poll(() => ended, { timeout: 90_000 }).toBe("stopped");
     await openDevices(window.page);
-    await expect(window.page.locator('[data-device-row="this-mac"]')).toContainText(
+    await expect(await selectDevice(window.page, "this-mac")).toContainText(
       m.settingsDevicesLivesThere(),
     );
   });
@@ -424,7 +431,7 @@ test("a computer that answers at none of the addresses it would give your device
       { timeout: 90_000 },
     );
     await openDevices(window.page);
-    await expect(window.page.locator('[data-device-row="this-mac"]')).toContainText(
+    await expect(await selectDevice(window.page, "this-mac")).toContainText(
       m.settingsDevicesLivesThere(),
     );
   });
@@ -540,7 +547,7 @@ test("the Ready list checks another address and the move gives it to devices fir
       .poll(() => notices.map(({ addresses }) => addresses))
       .toEqual([[given, `127.0.0.1:${miniPort}`, fixtureUnreachable]]);
     const home = await destination();
-    if (!home) throw new Error("The work mode never started the first mate.");
+    if (!home) throw new Error("The work mode never started the GM.");
     const oldWindow = await launchApp({ userDataDir: proDir, env: MACBOOK });
     apps.push(oldWindow);
     await expect(oldWindow.page.locator("[data-remote-control]")).toHaveAttribute(
@@ -634,7 +641,7 @@ test("a window a move left out of reach reaches the new first mate at an address
   await exited;
   const kept = new JoinedHome(join(proDir, "joined"), () => {});
   expect(kept.read()?.grant.at).toBe(staleAddress);
-  if (!destination.mini) throw new Error("The work mode never started the first mate.");
+  if (!destination.mini) throw new Error("The work mode never started the GM.");
   const home = await destination.mini;
 
   const stranded = await launchApp({ userDataDir: proDir, env: MACBOOK });
@@ -649,7 +656,7 @@ test("a window a move left out of reach reaches the new first mate at an address
   const reach = stranded.page.locator("[data-reach-another]");
   await test.step("Reach Mac mini at another address takes the address by keys", async () => {
     await stranded.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await stranded.page.getByRole("tab", { name: "Devices", exact: true }).click();
+    await openSettingsPlace(stranded.page, "devices");
     const open = reach.getByRole("button", {
       name: m.settingsControllingReachOpen({ name: "Mac mini" }),
     });
@@ -725,6 +732,7 @@ test("a window a move left out of reach reaches the new first mate at an address
       )
       .toEqual([given]);
     await openDevices(home.page);
+    await openDevicesPage(home.page, "network");
     const listed = home.page.locator(`[data-added-address="${given}"]`);
     await expect(listed).toBeVisible();
     // Who gave it, by the name the home shows for that window.
@@ -891,7 +899,7 @@ test("a computer reached only over its built-in Tailscale: the Ready list says i
     });
     // The test ends only once Mac mini's app is up: a launch still under way
     // when the apps close fails outside any test and fails the run.
-    if (!miniHome) throw new Error("The work mode never started the first mate.");
+    if (!miniHome) throw new Error("The work mode never started the GM.");
     await miniHome;
   });
 });
@@ -1006,9 +1014,9 @@ test("a destination that drops out part way through the copy: the move waits for
 
   await test.step("Devices opened again while it waits: the panel shows where the move stands", async () => {
     const share = await panel.getByRole("progressbar").getAttribute("aria-valuenow");
-    await pro.page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(pro.page, "games");
     await expect(panel).toHaveCount(0);
-    await pro.page.getByRole("tab", { name: "Devices", exact: true }).click();
+    await openSettingsPlace(pro.page, "devices");
     await selectDevice(pro.page, joined.grant.deviceId);
     await expect(copy).toHaveAttribute("data-state", "waiting");
     expect(
@@ -1029,7 +1037,7 @@ test("a destination that drops out part way through the copy: the move waits for
       ).toBe(sha256);
     // The test ends only once Mac mini's app is up: a launch still under way
     // when the apps close fails outside any test and fails the run.
-    if (!miniHome) throw new Error("The work mode never started the first mate.");
+    if (!miniHome) throw new Error("The work mode never started the GM.");
     await miniHome;
   });
 });

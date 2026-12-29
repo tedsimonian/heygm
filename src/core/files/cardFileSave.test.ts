@@ -197,12 +197,12 @@ describe("files for the captain on a card", () => {
       router: workComputer().router,
     });
     const downloads = scratchDir("card-files-downloads-");
-    writeFileSync(join(downloads, "letter to the landlord.txt"), "The captain's own letter.");
+    writeFileSync(join(downloads, "letter to the landlord.txt"), "The user's own letter.");
     const read = (offset: number) => reads.piece(card.id, files[0]?.id ?? "", offset);
     const first = await saveIntoDownloads({ folder: downloads, read });
     expect(first.savedAs).toBe("letter to the landlord (2).txt");
     expect(readFileSync(join(downloads, "letter to the landlord.txt"), "utf8")).toBe(
-      "The captain's own letter.",
+      "The user's own letter.",
     );
     expect(sha256(readFileSync(first.path))).toBe(sha256(data));
     const second = await saveIntoDownloads({ folder: downloads, read });

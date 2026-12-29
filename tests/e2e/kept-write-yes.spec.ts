@@ -151,8 +151,8 @@ function arrange(prefix: string, direction?: "heard" | "unheard"): string {
         scope: METERLAB.id,
         text: INTAKE_DIRECTION.text,
         ...(direction === "heard"
-          ? { reason: "The captain said it in their own words.", heard: { from: "turn" } }
-          : { reason: "The first mate saved it on its own judgment." }),
+          ? { reason: "The user said it in their own words.", heard: { from: "turn" } }
+          : { reason: "The GM saved it on its own judgment." }),
       });
     } finally {
       knowledge.close();
@@ -529,7 +529,7 @@ test("after the captain's click sends one reply, the next reply's approval card'
       () =>
         firstmateHeard(
           // The request body is JSON, so the words' quotes reach it escaped.
-          `The captain's click sent the task's write and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
+          `The user's click sent the task's write and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
         ),
       { timeout: 45_000 },
     )

@@ -455,7 +455,7 @@ jobs:
             if (active !== process.env.GITHUB_REPOSITORY || c.repository !== active) throw new Error('Only the configured source repository can publish a release.');
           }
           const base = new URL(c.downloadBase);
-          if (base.protocol !== 'https:' || base.username || base.password || base.pathname !== '/' || base.search || base.hash) throw new Error('Invalid download origin');
+          if (base.protocol !== 'https:' || base.username || base.password || !base.pathname.endsWith('/') || base.search || base.hash) throw new Error('Invalid download origin');
           appendFileSync(process.env.GITHUB_OUTPUT, `repository=${c.repository}\ndownload_base=${base.href}\n`);
           JS
 

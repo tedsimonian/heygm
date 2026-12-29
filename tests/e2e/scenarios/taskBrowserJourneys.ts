@@ -329,7 +329,7 @@ function taskBrowserWatchStep(body: string): ScriptedCall[] | undefined {
 export const TASK_BROWSER_CARD_MARKER = "show the sign-up page at ";
 export const MOCK_BROWSER_CARD_TITLE = "The sign-up page thanks the name after Send";
 export const MOCK_BROWSER_BUTTON = "Try it";
-export const MOCK_BROWSER_CARD_REPORT = "I left the sign-up page open for the captain to try.";
+export const MOCK_BROWSER_CARD_REPORT = "I left the sign-up page open for the user to try.";
 /** The sign-up card's default choice. */
 export const MOCK_BROWSER_CARD_DEFAULT = "Looks right";
 /** The sign-up card's checklist, what the captain reads beside the page. */
@@ -428,15 +428,15 @@ export const MOCK_HANDOFF_CARD_TITLE = "Sign in to the account page to continue"
 /** Why the crewmate asks the captain to take its browser: its card's words and its request's reason. */
 export const MOCK_HANDOFF_REASON = "The account page needs your sign-in";
 export const MOCK_HANDOFF_ACTION = BROWSER_SIGN_IN_STEP;
-export const MOCK_HANDOFF_ASKED_REPORT = "I asked the captain to sign in.";
-export const MOCK_HANDOFF_RETURNED_REPORT = "The captain returned my browser.";
+export const MOCK_HANDOFF_ASKED_REPORT = "I asked the user to sign in.";
+export const MOCK_HANDOFF_RETURNED_REPORT = "The user returned my browser.";
 export const TASK_BROWSER_HANDOFF_READY_WORDS = "Ready to go on";
 /** The words the handoff and take-over reports put before each answer they quote. */
 export const MOCK_BROWSER_SAID = {
   before: "My browser then said:",
   freshLook: "The fresh look said",
   page: "the page said",
-  keptNothing: "nothing from the captain's time",
+  keptNothing: "nothing from the user's time",
   noReason: "A picture without a reason:",
   withReason: "With one:",
   commandBefore: "The command before it answered",
@@ -600,7 +600,7 @@ function taskBrowserHandoffStep(body: string): ScriptedCall[] | undefined {
  */
 export const TASK_BROWSER_LOCAL_RETURN_MARKER = "sign in for a program at ";
 export const MOCK_LOCAL_RETURN_CARD_TITLE = "Sign in so the program can finish its sign-in";
-export const MOCK_LOCAL_RETURN_ASKED_REPORT = "I asked the captain to sign in for the program.";
+export const MOCK_LOCAL_RETURN_ASKED_REPORT = "I asked the user to sign in for the program.";
 export const MOCK_LOCAL_RETURN_REPORT = "The sign-in came back to the program.";
 /** The words the report puts before each answer it quotes. */
 export const MOCK_LOCAL_RETURN_SAID = "The program's page said";
@@ -677,7 +677,7 @@ function taskBrowserLocalReturnStep(body: string): ScriptedCall[] | undefined {
 export const TASK_BROWSER_SAVED_MARKER = "use the club page at ";
 export const MOCK_SAVED_CARD_TITLE = "Sign in to the club page to continue";
 export const MOCK_SAVED_ACTION = BROWSER_SIGN_IN_STEP;
-export const MOCK_SAVED_ASKED_REPORT = "I asked the captain to sign in to the club page.";
+export const MOCK_SAVED_ASKED_REPORT = "I asked the user to sign in to the club page.";
 export const MOCK_SAVED_REPORT_PREFIX = "The club page said";
 /** The words the saved sign-in report puts before the wake it quotes. */
 export const MOCK_SAVED_WAKE_SAID = "The wake said";
@@ -685,7 +685,7 @@ export const MOCK_SAVED_FAILED_CARD_TITLE = "Sign in to the club page again";
 export const MOCK_SAVED_FAILED_REPORT = "The saved sign-in left the club page signed out.";
 const SAVED_WAKES = [
   BROWSER_RETURNED_OPENING,
-  `The captain let this task use the sign-in kept on ${HERE.this}`,
+  `The user let this task use the sign-in kept on ${HERE.this}`,
 ];
 
 function taskBrowserSavedStep(body: string): ScriptedCall[] | undefined {
@@ -938,8 +938,8 @@ function taskBrowserStartStep(body: string): ScriptedCall[] | undefined {
  * and reports what the page says, read off the tool results.
  */
 export const TASK_BROWSER_TAKE_MARKER = "keep the account page at ";
-export const MOCK_TAKE_REFUSED_REPORT = "The captain took my browser while I waited on the page.";
-export const MOCK_TAKE_RETURNED_REPORT = "The captain handed my browser back.";
+export const MOCK_TAKE_REFUSED_REPORT = "The user took my browser while I waited on the page.";
+export const MOCK_TAKE_RETURNED_REPORT = "The user handed my browser back.";
 
 function taskBrowserTakeStep(body: string): ScriptedCall[] | undefined {
   const ask = body.match(/keep the account page at (http:\/\/127\.0\.0\.1:\d+\/) open/);
@@ -955,7 +955,7 @@ function taskBrowserTakeStep(body: string): ScriptedCall[] | undefined {
   if (wake === -1) {
     if (answers.length === 0) return [browser("open", url)];
     const refused = answers.findIndex((text) =>
-      text.startsWith("The captain has control of this task's browser"),
+      text.startsWith("The user has control of this task's browser"),
     );
     if (refused === -1) {
       return [browser("wait", TASK_BROWSER_HANDOFF_READY_WORDS)];

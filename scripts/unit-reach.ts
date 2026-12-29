@@ -18,7 +18,7 @@ import { CONTRACT_DEPENDENCIES } from "./unit-reach-links.ts";
 export const TWO_HOP_IMPORTER_CAP = 25;
 
 /** How many importers up an owner's reach follows: a split owner inside a split owner is still one chain. */
-const OWNER_DEPTH = 3;
+const OWNER_DEPTH = 4;
 
 /** The last part of an import path, without its extension or query. */
 const lastSegment = (specifier: string): string =>

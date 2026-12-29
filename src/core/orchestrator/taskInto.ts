@@ -105,5 +105,5 @@ export function intoChecker(deps: {
  */
 export function renderIntoLine(input: { into: string; alone: boolean }): string {
   // i18n-exempt: served to the crewmate in its brief, stays English
-  return `Your work goes into \`${input.into}\`, the branch set for this task: your working copy started there, bring your branch up to date with it, and offer your change onto it, never onto the project's own branch.${input.alone ? " Your change opens its own pull request onto it and merges alone at the captain's click, never in a batch." : ""}`;
+  return `Your work goes into \`${input.into}\`, the branch set for this task: your working copy started there, bring your branch up to date with it, and offer your change onto it, never onto the project's own branch.${input.alone ? " Your change opens its own pull request onto it and merges alone at the user's click, never in a batch." : ""}`;
 }

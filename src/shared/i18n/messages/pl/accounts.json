@@ -175,7 +175,7 @@
   "accountsCustomApiContextFor": "Tokeny kontekstu dla modelu {name}",
   "accountsCustomApiCrewUse": "Użycie tych modeli przez pomocników ustawia się na Tablicy modeli, niżej w sekcji Inteligencja.",
   "accountsCustomApiCrewUseRemote": "Użycie tych modeli przez pomocników ustawia się na Tablicy modeli, niżej w sekcji Inteligencja. Model stąd działa tylko na {who}.",
-  "accountsCustomApiCrewUseSettings": "Użycie tych modeli przez pomocników ustawia się na Tablicy modeli w Ustawieniach, w sekcji Inteligencja.",
+  "accountsCustomApiCrewUseSettings": "Użycie tych modeli przez pomocników ustawia się na Tablicy modeli w Ustawieniach, w sekcji AI i wydatki.",
   "accountsCustomApiDestinationMixed": "HeyGM nie może wysyłać pod ten adres. Odpowiedź DNS: {answered}. Te adresy wskazują na więcej niż jeden rodzaj sieci.",
   "accountsCustomApiDestinationMixedNever": "HeyGM nie może wysyłać pod ten adres. Odpowiedź DNS: {answered}. Te adresy wskazują na więcej niż jeden rodzaj sieci. HeyGM nie robi wyjątku dla odpowiedzi, która wskazuje na {here}, adres link-local lub adres metadanych chmury.",
   "accountsCustomApiDestinationRefused": "HeyGM nie może wysyłać pod ten adres: wskazuje on na adres zarezerwowany albo na więcej niż jeden rodzaj sieci.",

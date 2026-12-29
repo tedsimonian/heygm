@@ -41,7 +41,7 @@ const PICTURE = resolve(
 const SOUND = resolve(__dirname, "../../../../../tests/fixtures/sound/tone.wav");
 const TASK = "task-capture";
 const crewmate = { kind: "task", taskId: TASK } as const;
-const REASON = "Look at the page the captain named.";
+const REASON = "Look at the page the user named.";
 
 const opened: IntegrationsService[] = [];
 afterEach(async () => {
@@ -158,7 +158,7 @@ describe("an MCP answer's media for a caller that cannot keep it", () => {
     const answer = await service.call({ kind: "firstmate" }, "Pictures", CAPTURE_TOOL, {}, REASON);
 
     expect(answer.text).toContain(
-      "[image image/png, not shown; a crewmate's call saves it into its hand-over folder]",
+      "[image image/png, not shown; a helper's call saves it into its hand-over folder]",
     );
     expect(saved()).toEqual([]);
   });

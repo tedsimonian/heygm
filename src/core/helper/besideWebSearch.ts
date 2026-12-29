@@ -93,7 +93,7 @@ export function besideWebSearch(
           return {
             searched: false,
             sources: [],
-            failure: "the first mate's computer did not answer",
+            failure: "the GM's computer did not answer",
           };
         }
       };

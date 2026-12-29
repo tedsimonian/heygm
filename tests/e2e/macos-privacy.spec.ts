@@ -39,7 +39,7 @@ test("a crewmate's search that macOS asks about shows the task waiting on macOS,
     const { page } = app;
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((row) => row.id === "privacy-crew-0");
-    if (!task) throw new Error("The seeded crewmate's task is missing");
+    if (!task) throw new Error("The seeded helper's task is missing");
     await expandDock(page, "now");
 
     await test.step("macOS asks: the task waits on macOS", async () => {

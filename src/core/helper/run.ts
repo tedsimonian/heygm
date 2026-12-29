@@ -166,7 +166,7 @@ const MANAGED_POLICY = contractChange("managed-policy");
  */
 const HAND_OVER_SAVE_MS = 2 * 60 * 1000;
 // i18n-exempt: refused to the old home, which logs it
-const HANDED_OVER_WORDS = "This computer's work went to the first mate that runs on it now.";
+const HANDED_OVER_WORDS = "This computer's work went to the GM that runs on it now.";
 /**
  * What runs work for a home on another Mac, or as another user on the home's
  * own Mac, entire (docs/helper.md): the composition the app's work mode

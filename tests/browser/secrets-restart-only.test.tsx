@@ -4,6 +4,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRET_APPROVAL_CARD_WORDS, type SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Intent: after a protected write whose outcome is unknown stopped Secrets
@@ -22,7 +23,7 @@ test("Secrets stopped by an unconfirmed save names only the restart", async () =
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   const notice = () => document.querySelector("[data-secrets-restart]")?.textContent ?? "";
   const unlock = () => page.getByRole("button", { name: m.settingsSecretsUnlockAgain() });
 

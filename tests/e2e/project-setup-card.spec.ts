@@ -33,6 +33,7 @@ import {
   PROPOSE_PROJECT_PROMPT_MARKER,
   projectProposal,
 } from "./scenarios/projectProposal";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -208,7 +209,7 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
 
   await test.step("its row in Settings shows the choices", async () => {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const row = projectLine(page, repo.id);
     const where = devicePlace([{ id: deviceId, name: MINI.name }], deviceId).where;
     await expect(row.getByText(PROJECT_ROW_WORDS.runs(where), { exact: true })).toBeVisible();
@@ -410,7 +411,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
           .filter(
             (message) =>
               message.role === "user" &&
-              message.text.includes("[fm-op] the captain answered the batch setup card:"),
+              message.text.includes("[fm-op] the user answered the batch setup card:"),
           )
           .map((message) => message.text),
       ) ?? [];

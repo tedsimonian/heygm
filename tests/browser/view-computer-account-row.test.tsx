@@ -9,6 +9,7 @@ import { SUBSCRIPTIONS_WORDS } from "../../src/renderer/src/settings/subscriptio
 import { fakeBridge } from "./bridge";
 import { shown, unansweredOf } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -76,7 +77,7 @@ test("on a view, a work computer's own account row names that computer and the f
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
 
   const own = await shown(`[data-account-row="${OWN.id}"]`);
   // The work computer's rows sit on its own tab (docs/subscriptions-tab.md, "One computer at a time").

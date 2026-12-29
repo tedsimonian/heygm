@@ -120,7 +120,7 @@ export function scoreCase(file: CaseFile): CaseScore {
     }
     case "reply-answers-message": {
       const asked = state.followUps.find((entry) => entry.kind === "reply")?.messageId;
-      if (asked === undefined) return verdict(false, "no crewmate card took the captain's message");
+      if (asked === undefined) return verdict(false, "no helper card took the user's message");
       // The host keeps a thread line's answers_message only from a reply that ran.
       const called = succeeded(calls, "reply");
       const line = state.threadLines.some((entry) => entry.answersMessage === asked);

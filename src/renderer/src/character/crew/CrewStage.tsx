@@ -1,8 +1,8 @@
 import type { CrewWord } from "@shared/firstRun";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
 import type { Theme } from "@shared/preferences";
+import { TOP_BAR_HEIGHT } from "@shared/topBar";
 import type React from "react";
 import {
   useCallback,

@@ -4,6 +4,7 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DICTATION_KEY, dictationCap, hintOnThisComputer } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Phase 6 (docs/architecture.md §17): the first-use consent path (real
@@ -88,8 +89,9 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     let page = app.page;
     await expect(page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoiceShort))).toBeVisible();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await openSettingsPlace(page, "general", { item: "dictation" });
     const row = page.locator('[data-setting="dictation"]');
-    const sw = row.getByRole("switch", { name: "Dictation", exact: true });
+    const sw = row.getByRole("switch", { name: m.settingsGeneralDictation(), exact: true });
     await expect(sw).toHaveAttribute("aria-checked", "true");
     await row.scrollIntoViewIfNeeded();
     await screenshot("dictation-on.png");
@@ -119,6 +121,7 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     await expect(downloadOffer(page)).toBeVisible();
     await screenshot("dictation-new-key-offer.png");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await openSettingsPlace(page, "general", { item: "dictation" });
     await sw.click();
     await expect(sw).toHaveAttribute("aria-checked", "false");
     await expect(row.getByRole("button", { name: "Dictation key" })).toBeDisabled();
@@ -165,7 +168,8 @@ test("the one-row off switch releases the key and mic, and saves the chosen key 
     await page.keyboard.press("MetaRight");
     await expect(downloadOffer(page)).toHaveCount(0);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("switch", { name: "Dictation", exact: true }).click();
+    await openSettingsPlace(page, "general", { item: "dictation" });
+    await page.getByRole("switch", { name: m.settingsGeneralDictation(), exact: true }).click();
     await page.keyboard.press("Escape");
     await expect(
       page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoiceShort, "MetaRight")),
@@ -214,7 +218,8 @@ test("turning dictation off drops an active recording without losing typed text"
     await page.keyboard.down(DICTATION_KEY);
     await expect(page.getByRole("button", { name: "Abandon", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("switch", { name: "Dictation", exact: true }).click();
+    await openSettingsPlace(page, "general", { item: "dictation" });
+    await page.getByRole("switch", { name: m.settingsGeneralDictation(), exact: true }).click();
     await expect
       .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))
       .toMatchObject({ enabled: false });

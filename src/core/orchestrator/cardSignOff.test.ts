@@ -111,7 +111,7 @@ describe("signing an answer off from its thread (INF-2845)", () => {
       answersMessage: said,
       signsOff: true,
     });
-    expect(text).toContain(`It answers the captain's message ${said} and signs the answer off`);
+    expect(text).toContain(`It answers the user's message ${said} and signs the answer off`);
     expect(f.cards.get(card.id)).toBeUndefined();
     expect(f.cardStore.listOpen().map((open) => open.id)).not.toContain(card.id);
     expect(f.tasks.get("overlap")).toMatchObject({ status: "done", closedReason: "answered" });

@@ -5,6 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { provideSpeech, waitForSpeechCapture } from "./speech";
 
 // #1686: a voice pass that never ended kept the message box on "transcribing what you said",
@@ -55,7 +56,11 @@ test("Dictation off ends a voice helper stuck on a recording, and the next hold 
     expect(running(stuckHelper)).toBe(true);
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    const dictation = page.getByRole("switch", { name: "Dictation", exact: true });
+    await openSettingsPlace(page, "general", { item: "dictation" });
+    const dictation = page.getByRole("switch", {
+      name: m.settingsGeneralDictation(),
+      exact: true,
+    });
     await dictation.click();
     await expect
       .poll(() => page.evaluate(() => window.heygm.settings.getDictation()))

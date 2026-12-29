@@ -203,7 +203,7 @@ async function run(c: Case): Promise<string[]> {
     broken.push(`it never started (${status})`);
   if (c.origin === "captain-queue" && status !== "active")
     broken.push(`queued work never started (${status})`);
-  if (exempt && ready) broken.push("an exempt start waited for the first mate");
+  if (exempt && ready) broken.push("an exempt start waited for the GM");
   if (asks > 1) broken.push(`asked ${asks} times`);
   await supervisor.disposeAll();
   return broken;

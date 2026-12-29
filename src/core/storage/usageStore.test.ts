@@ -513,7 +513,7 @@ describe("UsageStore, served models", () => {
   });
 });
 
-describe("UsageStore.summary, Settings → Usage", () => {
+describe("UsageStore.summary, Settings → AI and spending", () => {
   const NOW = new Date(2026, 9, 5, 15, 0).getTime();
   const HOUR = 3_600_000;
   const DAY = 24 * HOUR;
@@ -1075,7 +1075,7 @@ describe("token category coverage", () => {
   });
 });
 
-describe("UsageStore.taskCosts, Settings → Usage → Cost per task", () => {
+describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task", () => {
   const NOW = new Date(2026, 9, 5, 15, 0).getTime();
   const HOUR = 3_600_000;
   const DAY = 24 * HOUR;

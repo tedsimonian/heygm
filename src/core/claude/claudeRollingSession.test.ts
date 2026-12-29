@@ -526,7 +526,7 @@ describe("a steer whose turn closed before the client took it", () => {
       });
     const state = (value: "running" | "idle") =>
       harness().emit({ type: "system", subtype: "session_state_changed", state: value });
-    const prompt = session.prompt("Report on the crew.");
+    const prompt = session.prompt("Report on the helpers.");
     await vi.waitFor(() => expect(inputs).toHaveLength(1));
     state("running");
     took(0);

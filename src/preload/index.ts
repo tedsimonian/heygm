@@ -13,7 +13,6 @@ import {
   PLATFORM_ATTRIBUTE,
   platformFromArgv,
 } from "@shared/platform";
-import { WINDOW_MATERIAL_ATTRIBUTE, windowMaterialFromArgv } from "@shared/windowMaterial";
 import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 import { createApi } from "./api";
 
@@ -64,20 +63,18 @@ const frozen = deepFreeze(api);
 contextBridge.exposeInMainWorld("heygm", frozen);
 contextBridge.exposeInMainWorld("firstmate", frozen);
 
-// What the window is made of, on the document before the app's first
-// render (docs/translucent-window.md): a translucent window's body paints
-// the material tint; every other window paints the opaque void.
-// The preload runs before the document element is born, so the mark set
+// What the page knows of its window, on the document before the app's
+// first render.
+// The preload runs before the document element is born, so a mark set
 // here is lost with it. The marks land again when the document turns
 // interactive, which is before the page's module script runs (the card
 // overlay's page reads its mark there, src/renderer/src/main.tsx), and once
 // more at DOMContentLoaded.
-// Which desktop the window is on, the same way: its keys, window controls
-// and Settings rows follow it (src/shared/platform.ts). No mark is a Mac's.
+// Which desktop the window is on: its keys follow it
+// (src/shared/platform.ts). No mark is a Mac's.
 // A Mac's macOS major version too, for the pages Apple moves settings between.
 // The window's language and the way its text runs, the same way: the page
 // reads its language from `lang` (docs/i18n.md, "The language fact").
-const windowMaterial = windowMaterialFromArgv(process.argv);
 const platform = platformFromArgv(process.argv);
 const macVersion = macVersionFromArgv(process.argv);
 const language = languageFromArgv(process.argv);
@@ -89,8 +86,7 @@ const computerLanguages = computerLanguagesFromArgv(process.argv);
 const cardOverlay = isCardOverlayArgv(process.argv);
 // The call's chip over other apps draws the chip alone (docs/live-voice/chip-over-other-apps.md).
 const callChip = isCallChipArgv(process.argv);
-const markWindowMaterial = () => {
-  document.documentElement?.setAttribute(WINDOW_MATERIAL_ATTRIBUTE, windowMaterial);
+const markWindow = () => {
   if (platform) document.documentElement?.setAttribute(PLATFORM_ATTRIBUTE, platform);
   if (macVersion !== null)
     document.documentElement?.setAttribute(MAC_VERSION_ATTRIBUTE, String(macVersion));
@@ -106,6 +102,6 @@ const markWindowMaterial = () => {
       computerLanguages.join(","),
     );
 };
-markWindowMaterial();
-document.addEventListener("readystatechange", markWindowMaterial, { once: true });
-document.addEventListener("DOMContentLoaded", markWindowMaterial, { once: true });
+markWindow();
+document.addEventListener("readystatechange", markWindow, { once: true });
+document.addEventListener("DOMContentLoaded", markWindow, { once: true });

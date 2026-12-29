@@ -5,8 +5,10 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { CREWMATE_TAB_LABEL, CREWMATE_WORDS } from "../../src/shared/crewTranscript";
+import { CREWMATE_WORDS } from "../../src/shared/crewTranscript";
 import { reportSummary } from "../../src/shared/feed";
+import { helperName } from "../../src/shared/helperNames";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { CREWMATE_TAB_VIA } from "../../src/shared/provenance";
 import { INFO_TAB_LABEL } from "../../src/shared/taskBrowser";
 import type { TaskDetail } from "../../src/shared/tasks";
@@ -21,6 +23,7 @@ import {
   crewLineKinds,
   crewLines,
   crewmateView,
+  RANDOM_HELPER,
   sentBy,
   sentWords,
 } from "./crewmateTab";
@@ -62,7 +65,7 @@ const SESSION = "7c1f2a3b-0e00-4bcd-8e11-2a6f0c9d7b20";
 const WORKTREE = "/work/theme-toggle";
 const FILE = "src/settings/AppearanceTab.tsx";
 const BRIEF =
-  "Goal: add a Theme toggle to Settings, Appearance, so a person can switch Light and Dark.";
+  "Goal: add a Theme toggle to Settings, Look and sound, so a person can switch Light and Dark.";
 const SAID = "I'll read the Settings code first, then add the toggle beside the other switches.";
 const READ_OUTPUT = [
   "export function AppearanceTab() {",
@@ -75,7 +78,7 @@ const TYPED = "Keep the toggle reachable with Tab too";
 const CARD = { id: "merge-toggle", title: "Merge the Theme toggle?" };
 const CHANGE_TITLE = "feat(settings): a Theme toggle in Appearance";
 const REPORT = {
-  text: "Added a Theme toggle to Settings, Appearance.\n\nThe Settings tests pass, and the toggle is reachable with Tab.",
+  text: "Added a Theme toggle to Settings, Look and sound.\n\nThe Settings tests pass, and the toggle is reachable with Tab.",
   summary: "Added a Theme toggle; the tests pass.",
 };
 
@@ -100,6 +103,7 @@ function seededReplay(): string {
       intent: { goal: "Light and Dark from Settings.", userWords: "add a theme toggle" },
       status: "idle",
       worktreeDir: WORKTREE,
+      ...(id === UNDERWAY ? { shape: { kind: "implement" as const, area: "ui" as const } } : {}),
     });
     const typed = typedLine(TYPED);
     at = base + 6 * 60_000;
@@ -218,10 +222,10 @@ async function boardTask(page: Page, title: string): Promise<{ id: string; key: 
 const detailOf = (page: Page, id: string): Promise<TaskDetail> =>
   page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
-async function crewmateByKeys(page: Page): Promise<void> {
+async function crewmateByKeys(page: Page, helper: string = RANDOM_HELPER): Promise<void> {
   const { strip, selected } = taskTabs(page);
   await expect(selected).toHaveText(INFO_TAB_LABEL);
-  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(CREWMATE_TAB_LABEL);
+  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(helper);
   await showTabByKeys(page, "crewmate");
 }
 
@@ -256,7 +260,7 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
         }),
       ).toEqual({ connected: true, inert: true, hidden: "true" });
       const { selected } = taskTabs(page);
-      await expect(selected).toHaveText(CREWMATE_TAB_LABEL);
+      await expect(selected).toHaveText(RANDOM_HELPER);
       await untilFocused(selected);
       // Let Info's outgoing motion fully retire before exercising the retained visit.
       await expect(page.locator('[data-stage-entry="parked"]')).toHaveCount(1);
@@ -361,10 +365,17 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
     await test.step("a task still underway keeps the prompt under its transcript", async () => {
       const underway = await detailOf(page, UNDERWAY);
       await pressRow(page, underway.key);
-      await crewmateByKeys(page);
+      // Its work is on the game's UI, so the tab and the prompt say who does it.
+      const helper = helperName("ui");
+      await crewmateByKeys(page, helper);
       const open = crewmateView(page, UNDERWAY);
       await expect(open).toHaveAttribute("data-crew-state", "idle");
-      await expect(crewComposer(open)).toBeVisible();
+      await expect(open.locator("[data-crew-sends]")).toContainText(
+        m.crewmateSendsToNamed({ helper }),
+      );
+      await expect(
+        open.getByRole("textbox", { name: m.crewmateFieldNamed({ helper }) }),
+      ).toHaveAttribute("placeholder", m.crewmatePlaceholderIdleNamed({ helper }));
       await expect(open.locator("[data-crew-closed]")).toHaveCount(0);
       const edit = callTo(open, "Edit");
       await pressKey(edit.result.locator("[data-crew-fold]"), "Enter");
@@ -380,13 +391,21 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
       if (process.env.HEYGM_CREWMATE_HERO) {
         await heroShot(app, page, { region: open, name: "task-card-crewmate-tab", ready: lift });
       }
+      // The job's history names the same helper.
+      await showTabByKeys(page, "activity");
+      await expect(
+        recordFrame(page)
+          .getByText(m.recordToldCrewmateNamed({ helper, words: TYPED }))
+          .first(),
+      ).toBeVisible();
+      await shoot(recordCard(page), "record-activity-helper-dark.png");
     });
   } finally {
     await launched.close();
   }
 });
 
-const TYPING_TITLE = `count the rivets in the Crewmate tab ${CLAUDE_CREW_PROMPT_MARKER}`;
+const TYPING_TITLE = `count the rivets in the Helper tab ${CLAUDE_CREW_PROMPT_MARKER}`;
 
 test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued until its session takes it", async () => {
   const launched = await launchClaudeCrew();
@@ -484,7 +503,7 @@ test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued
   }
 });
 
-const STOP_TITLE = `count the hatches in the Crewmate tab ${CLAUDE_CREW_PROMPT_MARKER}`;
+const STOP_TITLE = `count the hatches in the Helper tab ${CLAUDE_CREW_PROMPT_MARKER}`;
 
 test("⌃C in the Crewmate tab stops the crewmate's turn and leaves it steerable, and Esc still hides the card", async () => {
   const launched = await launchClaudeCrew();

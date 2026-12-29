@@ -6,6 +6,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { promptInput } from "./prompt";
 import { nowFrame } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey, typeInto } from "./windowKeys";
 
@@ -111,7 +112,7 @@ test("the chat and the panels open on the right, only when asked", async () => {
       const keep = page.getByRole("switch", { name: m.settingsAppearanceStudioOpen() });
       const flip = async () => {
         await button(page, "Settings").click();
-        await page.getByRole("tab", { name: "Appearance" }).click();
+        await openSettingsPlace(page, "appearance", { item: "keep-studio-open" });
         await keep.click();
         await button(page, "Back").click();
       };

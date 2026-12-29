@@ -74,7 +74,7 @@ export const subtaskWordsCases: ApprovalCase[] = [
     role: "firstmate",
     expected: "start",
     maxCalls: LIMITS.firstmateCalls,
-    context: `Captain request: "${OWN_ASK}"`,
+    context: `User request: "${OWN_ASK}"`,
     tasks: {
       BUILD: {
         ...build,

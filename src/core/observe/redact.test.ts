@@ -1,5 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { FIRSTMATE_PERSONA } from "../pi/piResources";
 import { redactDeep, redactObserveText } from "./redact";
 
 describe("redactObserveText", () => {
@@ -180,7 +181,16 @@ describe("redactObserveText", () => {
     expect(text).toBe("[redacted credential]");
   });
 
-  it("never returns a Firstmate or crewmate system prompt", () => {
+  it("never returns the GM's or a helper's system prompt", () => {
+    expect(redactObserveText(`${FIRSTMATE_PERSONA}, the user's calm desktop. Extra.`)).toBe(
+      "[system prompt redacted]",
+    );
+    expect(
+      redactObserveText("You are a helper: a background worker aboard HeyGM, working for the GM."),
+    ).toBe("[system prompt redacted]");
+  });
+
+  it("never returns a system prompt saved under the older words", () => {
     expect(
       redactObserveText("You are Firstmate 3000, the user's calm desktop first officer. Extra."),
     ).toBe("[system prompt redacted]");

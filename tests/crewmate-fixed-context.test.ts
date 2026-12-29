@@ -179,7 +179,7 @@ function standingText(): string {
   return [...prompts, ...descriptions, ...parameters, ...briefs].join("\n");
 }
 
-const SIGNED_IN_RULE = "the captain signs in, never you";
+const SIGNED_IN_RULE = "the user signs in, never you";
 
 type Home = "prompt" | { command: string; verb: string; flag?: string };
 
@@ -237,7 +237,7 @@ async function loadVerbHelp(command: string, verb: string): Promise<DecodedVerbH
  */
 const LEDGER: { rule: string; home: Home; says: string }[] = [
   {
-    rule: "counts in the delivery guidance are the crew's judgment, never a host allowance",
+    rule: "counts in the delivery guidance are the helpers' judgment, never a host allowance",
     home: { command: CHANGE_AXI_COMMAND, verb: "check" },
     says: "Judge readiness, flakes, settlement and when to stop from your delivery guidance, not a host count.",
   },
@@ -247,19 +247,19 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     says: "Do no unrelated work on the side.",
   },
   {
-    rule: "another model for the same work is the first mate's to arrange, and the card stays up through the switch",
+    rule: "another model for the same work is the GM's to arrange, and the card stays up through the switch",
     home: "prompt",
-    says: "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_firstmate, naming the card's id, and leave the card up: a model switch keeps the task's cards and the captain's unsent picks.",
+    says: "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_firstmate, naming the card's id, and leave the card up: a model switch keeps the task's cards and the user's unsent picks.",
   },
   {
-    rule: "a fresh try after a rejected result is the first mate's to arrange, never the crewmate's own switch",
+    rule: "a fresh try after a rejected result is the GM's to arrange, never the helper's own switch",
     home: "prompt",
-    says: "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the captain's words verbatim with needs_firstmate, naming the card's id; the first mate acts.",
+    says: "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the user's words verbatim with needs_firstmate, naming the card's id; the GM acts.",
   },
   {
-    rule: "a blocker names the decision or access only the captain can give",
+    rule: "a blocker names the decision or access only the user can give",
     home: "prompt",
-    says: "report a sign-in or access only the captain can give as a blocker",
+    says: "report a sign-in or access only the user can give as a blocker",
   },
   // INF-1876 trimmed the delivery judgment to what only it says: these two
   // rules it dropped are in the help of the commands whose use they govern.
@@ -270,7 +270,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     says: "Work needing your merge first goes in your story's afterMerge instead.",
   },
   {
-    rule: "no intermediate card of the crewmate's merges the pull request; only a merge card can",
+    rule: "no intermediate card of the helper's merges the pull request; only a merge card can",
     home: { command: CARD_AXI_COMMAND, verb: "emit" },
     says: "No merge or settle effects on intermediate questions; reuse an open merge card's id.",
   },
@@ -285,7 +285,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   {
     rule: "a note is never an unasked FYI",
     home: "prompt",
-    says: "2. the captain cannot move forward without seeing that fact.",
+    says: "2. the user cannot move forward without seeing that fact.",
   },
   {
     rule: "an option that gets nothing the recommended one does not is left out",
@@ -294,14 +294,14 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   },
   // INF-17052's trim of fields a neighbouring served text already says.
   {
-    rule: "a decision its captain's words settled loses its choices, and their message is its answer",
+    rule: "a decision its user's words settled loses its choices, and their message is its answer",
     home: "prompt",
     says: "its choices go and their message is its answer",
   },
   {
     rule: "a stop names what says to pause or ask",
     home: { command: TASK_AXI_COMMAND, verb: "report", flag: "--stop" },
-    says: "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask",
+    says: "When the project's instructions, a check that asks for a person or the user's words say to pause or ask",
   },
   {
     rule: "a conflict repair's evidence compares the approved behavior",
@@ -309,7 +309,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     says: "Few lines or only conflicted files is not proof: compare behavior.",
   },
   {
-    rule: "captain guidance's evidence says why its impact is none or changed-work",
+    rule: "user guidance's evidence says why its impact is none or changed-work",
     home: { command: CHANGE_AXI_COMMAND, verb: "check", flag: "--captain-guidance" },
     says: "changed-work ends approval: do the work and show a new merge card. evidence says why.",
   },
@@ -352,10 +352,10 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   // INF-14952 part C: "moving a task should not break continuity of anything. it should be
   // almost not perceivable by the user".
   {
-    intent: "what reaches the captain",
-    rule: "a move to another computer never reaches the captain from a crewmate",
+    intent: "what reaches the user",
+    rule: "a move to another computer never reaches the user from a helper",
     home: "prompt",
-    says: "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the captain reads as your outcome, and never ask anyone to clear or cancel it.",
+    says: "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the user reads as your outcome, and never ask anyone to clear or cancel it.",
   },
   {
     intent: "consent",
@@ -365,9 +365,9 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "consent",
-    rule: "sensitive or costly validation asks the captain first",
+    rule: "sensitive or costly validation asks the user first",
     home: "prompt",
-    says: "Before anything sensitive or costly - the captain's sign-ins or accounts, plan allowance or money, real data or production, keychain or signing access, credential access, or anything others can see - ask for consent on a card unless a served captain-origin direction's words or the served Already allowed list cover it.",
+    says: "Before anything sensitive or costly - the user's sign-ins or accounts, plan allowance or money, real data or production, keychain or signing access, credential access, or anything others can see - ask for consent on a card unless a served user-origin direction's words or the served Already allowed list cover it.",
   },
   {
     intent: "consent",
@@ -377,50 +377,50 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "consent",
-    rule: "the captain's own words naming an effect, never a goal standing in, cover its steps, and the sensitive ones still ask (INF-9858)",
+    rule: "the user's own words naming an effect, never a goal standing in, cover its steps, and the sensitive ones still ask (INF-9858)",
     home: "prompt",
-    says: "The captain's own words naming an effect, never a goal standing in for them, are their yes to every step that effect needs, including steps the project's own instructions say to ask them before: ask again only for what goes beyond it, and for keychain or signing access, payments, writes outside the project and browser handoffs, which keep their consent rules.",
+    says: "The user's own words naming an effect, never a goal standing in for them, are their yes to every step that effect needs, including steps the project's own instructions say to ask them before: ask again only for what goes beyond it, and for keychain or signing access, payments, writes outside the project and browser handoffs, which keep their consent rules.",
   },
   {
     intent: "consent",
-    rule: "the captain signs in, and a crewmate looks for no other way in",
+    rule: "the user signs in, and a helper looks for no other way in",
     home: "prompt",
-    says: "if a tool or a push answers that the app is not signed in, report that as a blocker and stop - the captain signs in, never you, and never look for another way in.",
+    says: "if a tool or a push answers that the app is not signed in, report that as a blocker and stop - the user signs in, never you, and never look for another way in.",
   },
   {
     intent: "consent",
-    rule: "a kept write goes without the captain's click only on a yes still standing whose words cover it",
+    rule: "a kept write goes without the user's click only on a yes still standing whose words cover it",
     home: { command: FORGE_AXI_COMMAND, verb: "write", flag: "--allowance" },
     says: "Only for a write your task would keep, on your own project or through the github.com sign-in: a yes still standing whose words cover it - a heard direction's d: id, an Already allowed card, or standing.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a card only for a captain decision or a fact the captain needs",
+    intent: "what reaches the user",
+    rule: "a card only for a user decision or a fact the user needs",
     home: "prompt",
-    says: "A card is only allowed when: 1. work cannot move forward without a captain decision, or 2. the captain cannot move forward without seeing that fact.",
+    says: "A card is only allowed when: 1. work cannot move forward without a user decision, or 2. the user cannot move forward without seeing that fact.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "the captain is left only what the fleet cannot do",
+    intent: "what reaches the user",
+    rule: "the user is left only what the fleet cannot do",
     home: "prompt",
-    says: "Whatever reaches the captain - a question, option or step - leaves them only what the fleet cannot do: choose what they want, give consent the app holds for their click, sign in, enter a password, approval or signing material, or reach a device the fleet cannot.",
+    says: "Whatever reaches the user - a question, option or step - leaves them only what the fleet cannot do: choose what they want, give consent the app holds for their click, sign in, enter a password, approval or signing material, or reach a device the fleet cannot.",
   },
   // INF-17631: "the user should only need to grant permissions, never doing manual mechanical steps themselves."
   {
-    intent: "what reaches the captain",
-    rule: "a mechanical step is never handed to the captain, whose part is the permission",
+    intent: "what reaches the user",
+    rule: "a mechanical step is never handed to the user, whose part is the permission",
     home: "prompt",
     says: "Never hand them a mechanical step, such as copying, pasting or retyping a value, walking through settings, or sending words already settled: their part is the permission.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a missing way is named as a gap and costs the captain only the smallest step",
+    intent: "what reaches the user",
+    rule: "a missing way is named as a gap and costs the user only the smallest step",
     home: "prompt",
     says: "Where the app gives you no way to do it on their yes, name that gap in your report and ask only for the smallest step.",
   },
   {
     intent: "merges",
-    rule: "a crewmate never merges or pushes to a default branch from its shell",
+    rule: "a helper never merges or pushes to a default branch from its shell",
     home: "prompt",
     says: "Never merge a pull request or push to a default branch from your shell, even when your goal names that merge: a merge goes only through your merge card",
   },
@@ -450,9 +450,9 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "tests",
-    rule: "deleting a test that was there before the change asks the captain",
+    rule: "deleting a test that was there before the change asks the user",
     home: "prompt",
-    says: "deleting a test that was there before your change still asks for the captain's approval.",
+    says: "deleting a test that was there before your change still asks for the user's approval.",
   },
   {
     intent: "tests",
@@ -485,22 +485,22 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     says: "settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits",
   },
   {
-    intent: "what reaches the captain",
-    rule: "a merge card declares only the captain's own part as a step",
+    intent: "what reaches the user",
+    rule: "a merge card declares only the user's own part as a step",
     home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
-    says: "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.",
+    says: "Declare only the user's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.",
   },
   {
-    intent: "what reaches the captain",
+    intent: "what reaches the user",
     rule: "browser work's sign-in rides with that task's hand-over, never a declared step",
     home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
     says: "that task's browser asks for the sign-in it needs, so the sign-in is never declared.",
   },
   {
-    intent: "what reaches the captain",
-    rule: "work another task does goes undeclared only when it is crew work; a shared captain step is still declared",
+    intent: "what reaches the user",
+    rule: "work another task does goes undeclared only when it is helper work; a shared user step is still declared",
     home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
-    says: "For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.",
+    says: "For helper work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a user step another task also needs is still declared, with that step's sharedId.",
   },
 ];
 
@@ -605,9 +605,9 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
       `Your evidence folder is ${TASK_EVIDENCE_DIR}`,
       `Your temporary folder is ${TASK_TEMP_DIR}`,
       `Your card body folder is ${TASK_CARD_BODIES_DIR}`,
-      `The captain's local time zone is ${TASK_TIME_ZONE}.`,
-      `The captain's language is ${TASK_LANGUAGE.name}.`,
-      "The captain's computers:",
+      `The user's local time zone is ${TASK_TIME_ZONE}.`,
+      `The user's language is ${TASK_LANGUAGE.name}.`,
+      "The user's computers:",
       "This task has its own browser:",
       "Integrations reach places outside your projects",
       "heygm-load-axi",
@@ -751,7 +751,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
         for (const { home, rule, says } of LEDGER) {
           if (!(await textOf(home, runtime, kind)).includes(says)) missing.push(rule);
         }
-        expect(missing, `a rule the crewmate (${label(runtime, kind)}) is no longer told`).toEqual(
+        expect(missing, `a rule the helper (${label(runtime, kind)}) is no longer told`).toEqual(
           [],
         );
       }
@@ -771,7 +771,7 @@ describe("the crewmate's protected sentences (INF-6559 part 4)", () => {
         }
         expect(
           missing,
-          `a protected sentence the crewmate (${label(runtime, kind)}) is no longer told`,
+          `a protected sentence the helper (${label(runtime, kind)}) is no longer told`,
         ).toEqual([]);
       }
     }

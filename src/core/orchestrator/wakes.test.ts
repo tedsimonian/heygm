@@ -47,7 +47,7 @@ describe("renderWake", () => {
     const facts: Extract<WakeFacts, { kind: "report" }> = {
       kind: "report",
       task: { id: "t1", title: "Recover the branch" },
-      crewmate: "crewmate 1",
+      crewmate: "helper 1",
       excerpt: "The host record still blocks the same step.",
       filed: [],
       cards: [],
@@ -83,7 +83,7 @@ describe("renderWake", () => {
       facts: {
         kind: "report",
         task: { id: "t1", title: "Recover the branch" },
-        crewmate: "crewmate 1",
+        crewmate: "helper 1",
         excerpt: "The host record refused the delivery step again.",
         filed: [],
         cards: [],
@@ -209,7 +209,7 @@ describe("renderWake", () => {
       facts: {
         kind: "idle-stall",
         task: { id: "t1", title: "Release 0.1.30" },
-        crewmate: "crewmate 1",
+        crewmate: "helper 1",
         key: "FI3-7",
         idleMs: 25 * 60_000,
         thread: false,
@@ -222,7 +222,7 @@ describe("renderWake", () => {
     // The stall's whole words are the first mate words table's.
     const first = text.split("\n")[0];
     expect(first).toContain(
-      'only the note "Released 0.1.30" (card-t1-out) up, which asks the captain nothing',
+      'only the note "Released 0.1.30" (card-t1-out) up, which asks the user nothing',
     );
     expect(first).toContain("never to post it again.");
     expect(text).not.toContain("no card up");
@@ -234,7 +234,7 @@ describe("renderWake", () => {
         facts: {
           kind: "report",
           task: { id: "t1", title: "Fix the meter" },
-          crewmate: "crewmate 1",
+          crewmate: "helper 1",
           excerpt: "Blocked by a baseline failure.",
           filed: [{ key: "SCR-3", title: "Unblock", blocks: true }],
           ...(waits ? { waits } : {}),
@@ -265,7 +265,7 @@ describe("renderWake", () => {
         facts: {
           kind: "report",
           task: { id: "438d43ea", title: "Prove the shared Mac image" },
-          crewmate: "crewmate 9",
+          crewmate: "helper 9",
           // INF-621's report at 2:54 PM (event 91322), its closing sentence.
           excerpt:
             "PR #184's verdict remains the captured native readiness race and a controlled rerun, not an Escape-code rewrite.",
@@ -307,7 +307,7 @@ describe("renderWake", () => {
         facts: {
           kind: "report",
           task: { id: "t1", title: "Fix the meter" },
-          crewmate: "crewmate 1",
+          crewmate: "helper 1",
           excerpt: "Opened the pull request.",
           filed: [],
           cards: [],
@@ -341,7 +341,7 @@ describe("renderWake", () => {
       ways: idleStallWays("t1"),
     });
     const first = text.split("\n")[0] ?? "";
-    expect(first.startsWith('[fm-op] the crewmate on FI3-7 on task t1 "Fix the pin"')).toBe(true);
+    expect(first.startsWith('[fm-op] the helper on FI3-7 on task t1 "Fix the pin"')).toBe(true);
     expect(first).toContain("has been idle for 1h 5m");
     expect(first).not.toContain("nudge");
     expect(first).not.toContain("Its last");
@@ -374,17 +374,17 @@ describe("renderWake", () => {
     ];
     // The whole words are the first mate words table's; this case owns each class's end.
     const paused =
-      'so the crewmates on it are paused: task t1 "Fix the pin", task t2 "Tidy the docs".';
+      'so the helpers on it are paused: task t1 "Fix the pin", task t2 "Tidy the docs".';
     const refused = renderWake(providerCutOffWake(account, { class: "refused", since: 5 }, tasks));
     expect(refused).toContain(paused);
     expect(refused).toContain(
-      "until a different Claude account is signed in, its app is updated, or the captain asks to try again;",
+      "until a different Claude account is signed in, its app is updated, or the user asks to try again;",
     );
     const signedOut = renderWake(
       providerCutOffWake(account, { class: "signed_out", since: 5 }, tasks),
     );
     expect(signedOut).toContain(paused);
-    expect(signedOut).toContain("until the captain signs in again;");
+    expect(signedOut).toContain("until the user signs in again;");
     const spent = providerCutOffWake(
       account,
       { class: "no_headroom", since: 5, resetsAt: Date.parse("2026-09-27T18:00:00Z") },
@@ -404,9 +404,9 @@ describe("renderWake", () => {
     // The whole words are the first mate words table's.
     expect(
       renderWake(providerBackWake(account, 5, [{ id: "t1", title: "Fix the pin" }])),
-    ).toContain('so the crewmates paused on it go on: task t1 "Fix the pin".');
+    ).toContain('so the helpers paused on it go on: task t1 "Fix the pin".');
     expect(renderWake(providerBackWake(account, 5, []))).toContain(
-      "no crewmate is left waiting on it.",
+      "no helper is left waiting on it.",
     );
     const cutOff = providerCutOffWake(account, { class: "refused", since: 5 }, []);
     expect(cutOff.once).toBe(
@@ -457,7 +457,7 @@ describe("renderWake", () => {
                   kind: "review-verdict",
                   task: { id: "r1", title: "Review" },
                   builder: task,
-                  crewmate: "crewmate 2",
+                  crewmate: "helper 2",
                   verdict: "findings",
                   excerpt: "F1 racy",
                   cards: [],
@@ -472,7 +472,7 @@ describe("renderWake", () => {
     expect(body).toContain(task.id);
     expect(body).toContain("count holds are retired");
     expect(body).toContain("grants no authorization");
-    expect(body).not.toContain("until the captain answers");
+    expect(body).not.toContain("until the user answers");
     expect(body).not.toContain('"held":');
     if (kind === "review-cap" || kind === "delegated-review-cap") expect(body).toContain("F1 racy");
   });
@@ -486,7 +486,7 @@ describe("renderWake", () => {
           kind: "review-verdict",
           task: review,
           builder: task,
-          crewmate: "crewmate 2",
+          crewmate: "helper 2",
           verdict: extra.verdict ?? "findings",
           excerpt: "verdict: findings F1 racy - auto-fix F2 copy - ask-user",
           cards: [],
@@ -501,7 +501,7 @@ describe("renderWake", () => {
       `with verdict findings: verdict: findings F1 racy - auto-fix F2 copy - ask-user ${reviewFindingsNext()}`,
     );
     expect(reviewFindingsNext()).toContain(
-      "An ask-user finding is its reviewer's to put to the captain on its own Review finding card",
+      "An ask-user finding is its reviewer's to put to the user on its own Review finding card",
     );
     expect(reviewFindingsNext().endsWith(REVIEWER_IDLE_NEXT)).toBe(true);
     // The typed findings ride the wake as lines after the excerpt (INF-1875).
@@ -511,7 +511,7 @@ describe("renderWake", () => {
           kind: "review-verdict",
           task: review,
           builder: task,
-          crewmate: "crewmate 2",
+          crewmate: "helper 2",
           verdict: "findings",
           excerpt: "Two findings.",
           findings: [
@@ -538,7 +538,7 @@ describe("renderWake", () => {
         facts: {
           kind: "report",
           task,
-          crewmate: "crewmate 1",
+          crewmate: "helper 1",
           excerpt: "Fixed F1; committed 89abcde.",
           filed: [],
           cards: [],
@@ -570,12 +570,12 @@ describe("renderWake", () => {
           from: "FI3-8",
           head: "0123456789ab",
           stage: "card",
-          excerpt: "Your review holds a finding for the captain.",
+          excerpt: "Your review holds a finding for the user.",
           findings: ["F1 warning src/x.ts:12 the builder disputes this - ask-user"],
         },
       }),
     ).toContain(
-      "Never settle that way a finding the builder's answer at the same version disputes, or says it cannot make: it stays on the card for the captain.",
+      "Never settle that way a finding the builder's answer at the same version disputes, or says it cannot make: it stays on the card for the user.",
     );
     expect(report({ key: "FI3-9", verdict: "blocked" })).toContain(
       "Its open review FI3-9 last returned blocked at an unrecorded head.",
@@ -589,7 +589,7 @@ describe("renderWake", () => {
           kind: "review-unstated",
           task: review,
           builder: task,
-          crewmate: "crewmate 2",
+          crewmate: "helper 2",
           excerpt: "Standing by.",
         },
       }),
@@ -618,16 +618,16 @@ describe("renderWake", () => {
     // answer returns to no reviewer, so the builder restates it after the
     // captain's answer instead of trusting the reviewer read it.
     expect(REVIEW_HANDOFF_NEXT.fix).toContain(
-      "it returns to no reviewer, so restate that answer in your report after the captain answers.",
+      "it returns to no reviewer, so restate that answer in your report after the user answers.",
     );
     expect(SETTLED_FINDINGS_RULES).toContain(
-      "except while the captain decides, when you restate it after their answer;",
+      "except while the user decides, when you restate it after their answer;",
     );
     // Batch #805's send-back: the merge click already decided, with the
     // merge card down, and the captain chose that only it, the card or a
     // closed task stops the return, never an override.
     expect(REVIEW_HANDOFF_NEXT.fix).toContain(
-      "Once the captain's merge click came after that verdict, it returns to no reviewer either.",
+      "Once the user's merge click came after that verdict, it returns to no reviewer either.",
     );
   });
 
@@ -649,14 +649,14 @@ describe("renderWake", () => {
         rounds: 3,
         cap: 2,
         report:
-          '[fm-op] crewmate 2 reported on review task r1 "Review: Fix": verdict: findings F1 racy',
+          '[fm-op] helper 2 reported on review task r1 "Review: Fix": verdict: findings F1 racy',
       },
       ways: [],
     });
     const body = drainWakes(rows)[0]?.body;
     expect(body).toContain("count holds are retired");
     expect(body).toContain(
-      '[fm-op] crewmate 2 reported on review task r1 "Review: Fix": verdict: findings F1 racy',
+      '[fm-op] helper 2 reported on review task r1 "Review: Fix": verdict: findings F1 racy',
     );
     expect(body).not.toContain("no more re-reviews go out");
   });
@@ -725,7 +725,7 @@ describe("renderWake", () => {
         },
       }),
     ).toContain(
-      "You said that next you would: fill in the passenger details. If you asked the captain to pay",
+      "You said that next you would: fill in the passenger details. If you asked the user to pay",
     );
   });
 
@@ -736,7 +736,7 @@ describe("renderWake", () => {
     // The whole words are the crewmate words table's.
     expect(words).toContain("use the sign-in kept on this computer for aurora.example");
     expect(words).toContain(
-      "If the site still asks for a sign-in, the kept one has ended: ask the captain again on a card with browser_handoff carrying saved_failed true and browser_sign_in true",
+      "If the site still asks for a sign-in, the kept one has ended: ask the user again on a card with browser_handoff carrying saved_failed true and browser_sign_in true",
     );
   });
 
@@ -751,7 +751,7 @@ describe("renderWake", () => {
     const quit = renderWake({ facts: { ...facts, browserGone: "quit" } });
     // The whole words are the crewmate words table's.
     expect(quit).toContain(
-      'your card "The payment on aurora.example is unknown", but the browser that card named stopped when HeyGM quit, so the captain got no page',
+      'your card "The payment on aurora.example is unknown", but the browser that card named stopped when HeyGM quit, so the user got no page',
     );
     expect(quit).toContain(
       "open the site again with `heygm-browser-axi open <url>` and ask again on a new card with browser_handoff.",
@@ -760,7 +760,7 @@ describe("renderWake", () => {
     expect(quit.startsWith(BROWSER_GONE_OPENING)).toBe(true);
     expect(quit).not.toContain("aurora.example sign-in");
     expect(renderWake({ facts: { ...facts, browserGone: "stopped" } })).toContain(
-      "but the browser that card named had stopped, so the captain got no page",
+      "but the browser that card named had stopped, so the user got no page",
     );
     expect(
       renderWake({
@@ -925,7 +925,7 @@ describe("the answer-delivery wake", () => {
     // Shared cards (INF-2214): the retry names the card that owns the work. A
     // message typed in the main input is not answered by a line on it (#505).
     expect(text).toContain(
-      "the crewmate's card card-t58-1 is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
+      "the helper's card card-t58-1 is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
     );
     expect(text).toContain("refused this turn");
   });

@@ -388,7 +388,7 @@ describe("heygm-axi", () => {
       expect((await placeOf("on_stack")).map((row) => row.id)).not.toContain(cardId);
       const shown = answer((await run(["card", "show", cardId])).stdout);
       expect(shown.place).toBe(
-        "aside: put aside by the captain, so it is off their stack until they bring it back or its author answers on it",
+        "aside: put aside by the user, so it is off their stack until they bring it back or its author answers on it",
       );
     } finally {
       cards.setMinimized(cardId, false);
@@ -580,7 +580,7 @@ describe("heygm-axi", () => {
     // A task's shell is the crew's: the launcher refuses it, and so does the door.
     const shell = await run(["allowance"], { HEYGM_AXI_KEY: "/nowhere" });
     expect(shell.exitCode).toBe(1);
-    expect(shell.stdout).toContain("never for the crew");
+    expect(shell.stdout).toContain("never for the helpers");
     const [host, port] = door.address.split(":");
     const crew = await new Promise<string>((done, fail) => {
       const request = httpsRequest(
@@ -612,7 +612,7 @@ describe("heygm-axi", () => {
     try {
       const off = await run(["allowance"]);
       expect(off.exitCode).toBe(1);
-      expect(off.stdout).toContain(`${HEYGM_COMMAND} is off in Settings → Integrations`);
+      expect(off.stdout).toContain(`${HEYGM_COMMAND} is off in Settings → Games and tools`);
       // Turned on before, its notes are kept, and the refusal says so (the captain's answer on F17).
       expect(off.stdout).toContain("your saved notes stay");
       await core.dispatch("inf:cards:act", ["card-stall-axi-off", "discard", "chrome"], {
@@ -795,7 +795,7 @@ describe("heygm-axi", () => {
     try {
       const deleted = await run(["allowance"]);
       expect(deleted.exitCode).toBe(1);
-      expect(deleted.stdout).toContain(`${HEYGM_COMMAND} is off in Settings → Integrations`);
+      expect(deleted.stdout).toContain(`${HEYGM_COMMAND} is off in Settings → Games and tools`);
       expect(deleted.stdout).not.toContain("notes");
     } finally {
       await core.services.integrations.signIn(INBOX_ID);

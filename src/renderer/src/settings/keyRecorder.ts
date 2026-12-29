@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
 import {
   type AnyCommandId,
+  allCommandIds,
   type Bindings,
   chordLabel,
   commandEntry,
@@ -10,14 +11,18 @@ import {
   keysOf,
   type PanelCommand,
 } from "@shared/keyboard";
+import { markKey } from "@shared/keyCaps";
 import {
   bindingProblem,
   chordOfPress,
   clashesWith,
   clashWords,
+  isChanged,
   type KeyClash,
+  resolveBindings,
   type SavedKeymap,
   sameBinding,
+  withCatalogKeys,
   withKeyMoved,
 } from "@shared/keymap";
 import { sameChord } from "@shared/keyPresets";
@@ -71,6 +76,27 @@ export function keysAfterPress(
     : binding;
 }
 
+/**
+ * `keysAfterPress`, but two keys that could never be saved, as when the
+ * first already runs another command alone, start over with the new key: a
+ * person who tries a taken key and then another one means the other one.
+ */
+export function keysTried(
+  id: AnyCommandId,
+  current: KeyBinding | null,
+  key: RecordedKey,
+  bindings: Bindings,
+  panels: readonly PanelCommand[] = [],
+  system: KeySystem = "mac",
+  prefix?: KeyChord,
+): KeyBinding {
+  const next = keysAfterPress(id, current, key, panels, system, prefix);
+  return next.second &&
+    recorderVerdict(id, next, bindings, panels, system, prefix).kind === "refused"
+    ? keysAfterPress(id, null, key, panels, system, prefix)
+    : next;
+}
+
 export function takesSecondKey(
   id: AnyCommandId,
   keys: KeyBinding | null,
@@ -96,7 +122,7 @@ function isPrefixAlone(keys: KeyBinding, prefix: KeyChord | undefined): boolean 
   );
 }
 
-/** What saving the recorded keys would do, in the words Keyboard settings shows. */
+/** What saving the recorded keys would do, in the words Keyboard settings shows, their keys marked to be drawn. */
 export type RecorderVerdict =
   | { kind: "empty" }
   | { kind: "refused"; reason: string }
@@ -116,20 +142,20 @@ export function recorderVerdict(
   if (isPrefixAlone(keys, prefix) && commandEntry(id, panels)?.scope === "window")
     return {
       kind: "refused",
-      reason: m.settingsKeyboardPrefixAlone({ key: chordLabel(keys, system) }),
+      reason: m.settingsKeyboardPrefixAlone({ key: markKey(chordLabel(keys, system)) }),
     };
-  const problem = bindingProblem(keys, id, panels, system, prefix);
+  const problem = bindingProblem(keys, id, panels, system, prefix, markKey);
   if (problem) return { kind: "refused", reason: problem };
   if (keysOf(bindings, id).some((own) => sameBinding(own, keys))) return { kind: "own" };
   const clashes = clashesWith(bindings, id, keys, panels);
   const starts = clashes.find((clash) => clash.kind === "prefix");
-  if (starts) return { kind: "refused", reason: clashWords(id, starts, panels, system) };
+  if (starts) return { kind: "refused", reason: clashWords(id, starts, panels, system, markKey) };
   if (clashes.length === 0) return { kind: "free" };
   const words = clashes
     .map((clash) => {
       const left = keysOf(bindings, clash.id).filter((kept) => !sameBinding(kept, clash.binding));
       const label = commandEntry(clash.id, panels)?.label ?? clash.id;
-      const words = { clash: clashWords(id, clash, panels, system), command: label };
+      const words = { clash: clashWords(id, clash, panels, system, markKey), command: label };
       return left.length === 0
         ? m.settingsKeyboardClashMovesNoKey(words)
         : m.settingsKeyboardClashMovesKeeps(words);
@@ -152,4 +178,25 @@ export function savedAfterRecording(
   if (!keys || verdict.kind === "empty" || verdict.kind === "refused") return null;
   if (verdict.kind === "own" && mode === "add") return null;
   return withKeyMoved(saved, bindings, id, keys, mode, panels, system);
+}
+
+/**
+ * The commands that gave `id` a key and still have none once `id` went back
+ * to its own keys: saving a taken key moves it, and a reset of the command
+ * that took it gives nothing back by itself.
+ */
+export function leftWithoutKey(
+  before: SavedKeymap,
+  after: SavedKeymap,
+  id: AnyCommandId,
+  panels: readonly PanelCommand[] = [],
+  system: KeySystem = "mac",
+): AnyCommandId[] {
+  const gone = keysOf(resolveBindings(before, panels, system), id);
+  const now = resolveBindings(after, panels, system);
+  return allCommandIds(panels).filter((other) => {
+    if (other === id || !isChanged(after, other) || keysOf(now, other).length > 0) return false;
+    const own = keysOf(resolveBindings(withCatalogKeys(after, other), panels, system), other);
+    return own.some((key) => gone.some((had) => sameBinding(had, key)));
+  });
 }

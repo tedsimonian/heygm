@@ -76,7 +76,7 @@ describe("INF-1763 journey placement", () => {
     expect(all.toSorted()).toEqual([...reasons.keys()].toSorted());
     expect(new Set(all).size).toBe(all.length);
     expect(result.mac).toEqual([...reasons.keys()].filter(tagged).toSorted());
-    expect(result.mac).toContain("tests/e2e/window-wash.spec.ts");
+    expect(result.mac).toContain("tests/e2e/mic-access.spec.ts");
     expect(result.mac).not.toContain("tests/e2e/task-browser.spec.ts");
     // INF-1720: every journey overflows far past five six-minute groups, and
     // still runs as one job per PC place, each lane in at least one.
@@ -104,13 +104,13 @@ describe("INF-1763 journey placement", () => {
     expect(shared.mac).toEqual([]);
     expect(linuxFiles(shared)).toEqual(["tests/e2e/task-browser.spec.ts"]);
     // A tagged test is never sent to Linux alone: its file runs on the Mac too.
-    const wash = budget(
-      new Map([["tests/e2e/window-wash.spec.ts", ["the change edits this journey"]]]),
+    const mic = budget(
+      new Map([["tests/e2e/mic-access.spec.ts", ["the change edits this journey"]]]),
       times,
       tagged,
     );
-    expect(wash.mac).toEqual(["tests/e2e/window-wash.spec.ts"]);
-    expect(linuxFiles(wash)).toEqual(["tests/e2e/window-wash.spec.ts"]);
+    expect(mic.mac).toEqual(["tests/e2e/mic-access.spec.ts"]);
+    expect(linuxFiles(mic)).toEqual(["tests/e2e/mic-access.spec.ts"]);
     expect(budget(new Map(), times, tagged)).toMatchObject({ mac: [], linux: [] });
   });
 
@@ -118,7 +118,7 @@ describe("INF-1763 journey placement", () => {
   // defects: the Mac round is silently skipped on a Linux-only request": a
   // request with platforms=linux and mac_once passed with no Mac job.
   it("keeps the Mac round a request asks for when it names only Linux", () => {
-    const files = ["tests/e2e/activity-updates.spec.ts", "tests/e2e/window-wash.spec.ts"];
+    const files = ["tests/e2e/activity-updates.spec.ts", "tests/e2e/mic-access.spec.ts"];
     const asked = new Map(files.map((file) => [file, ["the request names this journey"]]));
     const result = budget(asked, times, tagged, true, [], false, "linux");
     expect(result.mac).toEqual(files);
@@ -126,7 +126,7 @@ describe("INF-1763 journey placement", () => {
   });
 
   it("puts every chosen file on the Mac as well when a request asks", () => {
-    const files = ["tests/e2e/activity-updates.spec.ts", "tests/e2e/window-wash.spec.ts"];
+    const files = ["tests/e2e/activity-updates.spec.ts", "tests/e2e/mic-access.spec.ts"];
     const asked = new Map(files.map((file) => [file, ["the request names this journey"]]));
     const result = budget(asked, times, tagged, true);
     expect(result.mac).toEqual(files);
@@ -148,8 +148,8 @@ describe("INF-1763 journey placement", () => {
         false,
         "both",
       ).mac;
-    expect(placed("tests/e2e/window-wash.spec.ts")).toEqual(["tests/e2e/window-wash.spec.ts"]);
-    expect(onProjectMac(placed("tests/e2e/window-wash.spec.ts"))).toBe(false);
+    expect(placed("tests/e2e/mic-access.spec.ts")).toEqual(["tests/e2e/mic-access.spec.ts"]);
+    expect(onProjectMac(placed("tests/e2e/mic-access.spec.ts"))).toBe(false);
     expect(placed("tests/e2e/ambient-music.spec.ts")).toEqual(["tests/e2e/ambient-music.spec.ts"]);
     expect(onProjectMac(placed("tests/e2e/ambient-music.spec.ts"))).toBe(true);
     // mac_once and mac_all place an untagged file on the Mac too.

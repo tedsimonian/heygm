@@ -29,7 +29,7 @@ describe("original composer input", () => {
     const h = setup();
     initOverflowDir(scratchDir("composer-caption-overflow-"));
     const caption = "For the next four reviews here, show the wording before keeping it.";
-    const attached = "An attached example is not a captain instruction.";
+    const attached = "An attached example is not a user instruction.";
     const turn = prepareComposerTurn({
       text: caption,
       files: [{ name: "example.txt", text: attached }],

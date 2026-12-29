@@ -8,10 +8,10 @@
  */
 
 export const STEP_TERMINAL_FIELD =
-  "optional terminal {command: the exact text to run, newlines allowed; on: ids of the computers where it may open, this-mac for the first mate's own; folder?: absolute; version?: the full commit the folder must be at}, which the card shows whole with Copy, Run in Terminal and I ran it myself, which completes the step on the captain's word, as exit status 0 also does for completion terminal";
+  "optional terminal {command: the exact text to run, newlines allowed; on: ids of the computers where it may open, this-mac for the GM's own; folder?: absolute; version?: the full commit the folder must be at}, which the card shows whole with Copy, Run in Terminal and I ran it myself, which completes the step on the user's word, as exit status 0 also does for completion terminal";
 
 export const STEP_SITE_FIELD =
-  "optional site (the host of the website a step is done on, such as example.com, so the captain can hand it to a task's browser)";
+  "optional site (the host of the website a step is done on, such as example.com, so the user can hand it to a task's browser)";
 
 export const STEP_WAITS =
   "A step that waits on work, its card's merge or a prerequisite that ships, says when it can be done: at_merge true once that work merges; moment tag, with moment_tag? as a part's, once one of the project's tags holds it; or waits_for {integration, event, filter?, why} naming an outside event, such as a deploy run. Follow a standing direction that says which, else how the project ships.";

@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { severalAntigravityAccounts } from "./severalAntigravity";
 import { APP_WINDOW, openWindow } from "./window";
 
@@ -86,7 +87,7 @@ test("Antigravity rows show own-folder vs terminal login and updated Sign in wit
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
 
   const ownRow = await shown(`[data-account-row="${ownFolderAccount.id}"]`);
   expect(ownRow.innerText).toContain("signed in for HeyGM only");

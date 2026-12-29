@@ -250,7 +250,7 @@ describe("a crewmate's session, as CrewSessions holds it", () => {
     const cancelling = h.supervisor.sessions.interruptCrewmate(taskId, "cancel");
 
     await expect(h.supervisor.sessions.resumeTask(taskId, "lane-resume")).rejects.toThrow(
-      "already has a crewmate that is stopping",
+      "already has a helper that is stopping",
     );
     await tick();
     expect(h.sessionSpecs).toHaveLength(1);

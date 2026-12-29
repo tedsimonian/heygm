@@ -59,7 +59,7 @@ describe("a yes on a plan", () => {
       expect(
         alreadyAllowedWords(alreadyAllowed(h.tasks, record), "crewmate", "github_write"),
       ).toContain(
-        `- The captain's yes on ${planKey} "Plan the Gemini sign-in", whose approved plan filed this task (${CARD}): "${WORDS}". What it covers, as its card said it: "${COVERS}".`,
+        `- The user's yes on ${planKey} "Plan the Gemini sign-in", whose approved plan filed this task (${CARD}): "${WORDS}". What it covers, as its card said it: "${COVERS}".`,
       );
       expect(keptYeses(h.tasks, record).map((yes) => yes.card)).toContain(CARD);
     }

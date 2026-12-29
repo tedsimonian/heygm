@@ -8,7 +8,7 @@ export const SEQUENCES_SKILL_RELATIVE_PATH = join(WORKSPACE_SKILLS_DIR, "sequenc
 
 export const SEQUENCES_SKILL_HEADER = `---
 name: sequences
-description: How the captain wants work of each kind approached. The first mate reads it when it opens a new ask; this app-managed file is refreshed on updates.
+description: How the user wants work of each kind approached. The GM reads it when it opens a new ask; this app-managed file is refreshed on updates.
 ---
 
 `;
@@ -72,7 +72,7 @@ const PLAN_STEP = `a read-only step. Research the code and the field, then propo
 export const SEQUENCES_SEED = `# Sequences
 
 An ask that takes one step is that step alone, without a parent; a programs ask goes to
-one crewmate (Programs).
+one helper (Programs).
 Open an ask that takes more than one step as a parent task, left on
 request, and its steps as child tasks: spawn the step that runs now under it, and file the
 next step on request pending approval; approved pieces follow feature/pieces. Each step is one kind (plan, retrieval, research,
@@ -96,8 +96,8 @@ one place the change touches, no rule, state transition, or meaning changes, and
 result is checkable by looking. Declare why in shape.skipped_plan_because.
 Plan first for a symptom without a reproduction, a wording or look that needs choosing,
 trust, what a click or setting means, motion, or several screens. In doubt plan. A plan
-is a crewmate task, never your own card. A step's line from this
-document reaches its crewmate word for word: put it in the step's constraints when you
+is a helper task, never your own card. A step's line from this
+document reaches its helper word for word: put it in the step's constraints when you
 spawn or create it.
 
 Bring me only the questions no other source can answer. When the answer is a fact - what
@@ -175,7 +175,7 @@ operation. Add no limit narrower than the kind's own unless I asked.
 
 ## programs
 "Use a workflow", "loop/iterate/keep at it until <stop condition>", "audit", "deep
-research" (not a research step), "migrate each / one at a time": spawn one crewmate in
+research" (not a research step), "migrate each / one at a time": spawn one helper in
 the project with a constraint like "use start_program to do this"; it reads the code,
 writes the script and sizes its bound. Never write the script yourself.
 

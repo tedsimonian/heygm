@@ -365,7 +365,7 @@ describe("CardService", () => {
   // raised the answer note the captain had just closed under its same id.
   it("refuses every emit under the id of a note the captain closed, and shows nothing", () => {
     const { tasks, cardStore, db } = setup();
-    seedTask(tasks, { id: "t1", title: "Find the orange crewmate", status: "idle" });
+    seedTask(tasks, { id: "t1", title: "Find the orange helper", status: "idle" });
     const cards = new CardService({
       now: () => 1000,
       tasks,
@@ -381,7 +381,7 @@ describe("CardService", () => {
       broadcastCards: () => {},
     });
     const answer = {
-      title: "The orange crewmate is a stale drawing",
+      title: "The orange helper is a stale drawing",
       body: "<p>The glyph points at a task the app cannot read.</p>",
       actions: [],
       answering: true,
@@ -395,7 +395,7 @@ describe("CardService", () => {
       { ...decision, id },
     ]) {
       expect(() => cards.emitCrewmateCard("t1", again, "m")).toThrow(
-        /the captain closed your note .* so it stays closed and nothing was shown/,
+        /the user closed your note .* so it stays closed and nothing was shown/,
       );
     }
     cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");

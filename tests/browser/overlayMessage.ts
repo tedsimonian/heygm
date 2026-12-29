@@ -18,7 +18,7 @@ import { openWindow } from "./window";
 export const TITLES = ["Merge the login fix", "Turn on nightly backups"];
 /** The panel's width (`OVERLAY_WIDTH`, src/shared/cardOverlay.ts) and a laptop display's work area. */
 const PANEL = { width: 592, height: 945 };
-export const HALF_TYPED = "Tell the crew about the";
+export const HALF_TYPED = "Tell the helpers about the";
 
 export const draft = (text: string): MainDraft => ({
   text,

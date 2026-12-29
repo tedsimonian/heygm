@@ -288,7 +288,7 @@ if (turns !== null && runsTurns) {
   }
   const tmp = join(home, ".claude-client-tmp");
   // The client's own scratch: the folder the app names when it lies inside
-  // the run's HOME, as a crewmate's task's temporary folder does, else the box's.
+  // the run's HOME, as a helper's task's temporary folder does, else the box's.
   const named = process.env.CLAUDE_CODE_TMPDIR ?? "";
   const scratchWithin = relative(home, named);
   const scratch =

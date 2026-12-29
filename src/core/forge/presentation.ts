@@ -399,7 +399,7 @@ export function replacePresentationRegion(
   const bounds = presentationBounds(body, taskId, written);
   const old = bounds ? body.slice(bounds.first, bounds.end) : body;
   if (old !== previous)
-    throw new Error(`Someone edited the generated story. Show the captain the saved story and this current ${bounds ? "region" : "whole description"} on a card; only after a deliberate republish choice pass this exact text as recovery.replaceRegion.${bounds ? "" : " The story can no longer be told from the words around it: republishing keeps all existing text, removes only the hidden story lines an older story carried and appends the story again."}
+    throw new Error(`Someone edited the generated story. Show the user the saved story and this current ${bounds ? "region" : "whole description"} on a card; only after a deliberate republish choice pass this exact text as recovery.replaceRegion.${bounds ? "" : " The story can no longer be told from the words around it: republishing keeps all existing text, removes only the hidden story lines an older story carried and appends the story again."}
 ${old}`);
   if (bounds) return body.slice(0, bounds.first) + next + body.slice(bounds.end);
   // With no story found, no prose is ours to delete: keep every word, even

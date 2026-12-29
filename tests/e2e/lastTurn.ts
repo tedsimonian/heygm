@@ -150,7 +150,7 @@ export async function askFirstmate(page: Page, text: string, timeout = 30_000): 
         const reply = turn < 0 ? -1 : heard.indexOf("reply", turn);
         return reply >= 0 && heard.indexOf("idle", reply) >= 0 ? "answered" : heard.join(" > ");
       },
-      { timeout, message: `the Firstmate answers "${text}"` },
+      { timeout, message: `the GM answers "${text}"` },
     )
     .toBe("answered");
   const app = appOf(page);

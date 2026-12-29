@@ -250,7 +250,7 @@ export function checkBackPastBound(
 
 /** The sort's reason for the check-back bound's wake. */
 // i18n-exempt: a decision ledger summary, never shown to a person
-export const CHECK_BACK_BOUND = "its crewmate's own check-back stood past the bound a job has.";
+export const CHECK_BACK_BOUND = "its helper's own check-back stood past the bound a job has.";
 
 /** The name the check-back bound's wake goes out once for: the check-back. */
 export function checkBackBoundOnce(taskId: string, back: { at: number }): string {
@@ -417,7 +417,7 @@ export const JOB_WORDS: KindWords<JobFacts> = {
       : `[fm-op] task ${facts.task.id} "${facts.task.title}" has had a background job running for ${Math.round((facts.runMs / 3_600_000) * 10) / 10} hours: "${facts.command}". It no longer counts as the task moving, so the idle ladder now watches the task; the job itself keeps running.`,
   // i18n-exempt: a wake served to the first mate, never shown to a person
   "check-back-bound": (facts) =>
-    `[fm-op] task ${facts.task.id} "${facts.task.title}" has waited ${Math.round((facts.setMs / 3_600_000) * 10) / 10} hours on its crewmate's own check-back, with nothing of its running: "${facts.waitingFor}", due in ${formatDurationShort(facts.dueMs)}. It no longer counts as the task moving, so the idle ladder now watches the task.`,
+    `[fm-op] task ${facts.task.id} "${facts.task.title}" has waited ${Math.round((facts.setMs / 3_600_000) * 10) / 10} hours on its helper's own check-back, with nothing of its running: "${facts.waitingFor}", due in ${formatDurationShort(facts.dueMs)}. It no longer counts as the task moving, so the idle ladder now watches the task.`,
   "timed-wait-over": (facts) =>
     // i18n-exempt: a wake served to the crewmate's model, never shown to a person
     facts.event !== undefined
@@ -439,8 +439,8 @@ export const JOB_WORDS: KindWords<JobFacts> = {
 function captainCardWords(card: { title?: string }): string {
   // i18n-exempt: a wake served to the crewmate's model, never shown to a person
   const waits = card.title
-    ? `The card "${card.title}" is still up and waits on the captain`
-    : "The task still waits on the captain";
+    ? `The card "${card.title}" is still up and waits on the user`
+    : "The task still waits on the user";
   // i18n-exempt: a wake served to the crewmate's model, never shown to a person
   return `${waits}: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits.`;
 }

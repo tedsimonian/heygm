@@ -36,6 +36,10 @@ export const UPDATE_WORDS = {
   get releasesPage() {
     return m.updateReleasesPage();
   },
+  /** The next step on a copy a person updates by hand (`UpdateStatus.byHand`). */
+  get getNewVersion() {
+    return m.updateGetNewVersion();
+  },
   get copy() {
     return m.settingsDevicesPanelCopyCommand();
   },
@@ -191,6 +195,10 @@ export const UPDATE_STEP_WORDS = {
   },
   get asksPassword() {
     return m.updateInstallAsksPassword();
+  },
+  /** Beside every line on a copy a person updates by hand (`UpdateStatus.byHand`). */
+  get byHand() {
+    return m.updateByHandMac();
   },
   get replaces() {
     return m.updateInstallReplaces();

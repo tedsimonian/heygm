@@ -20,7 +20,7 @@ export async function saveDeliveredFile(
   file: NonNullable<IntegrationAnswer["file"]>,
 ): Promise<string> {
   const files = options.files;
-  if (caller.kind !== "task" || !files) throw new Error("only a task's crewmate can save a file.");
+  if (caller.kind !== "task" || !files) throw new Error("only a task's helper can save a file.");
   const saved = await files.save(caller.taskId, file.name, file.bytes);
   const label = row.connection.fence ?? row.binding.fence;
   if (label && !row.connection.fence)
@@ -41,7 +41,7 @@ const MB = 1024 * 1024;
 /** What a media item reads in an answer that did not save it, after what it is. */
 const UNSAVED = {
   // i18n-exempt: served only to the first mate's model.
-  firstmate: "not shown; a crewmate's call saves it into its hand-over folder",
+  firstmate: "not shown; a helper's call saves it into its hand-over folder",
   // i18n-exempt: served only to a model.
   shown: "not shown",
   // i18n-exempt: served only to a crewmate's model.

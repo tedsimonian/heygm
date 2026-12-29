@@ -49,7 +49,7 @@ type Sent = { taskId: string; decision: Card; note: Card; h: ReturnType<typeof s
 /** Each way a message with nine pictures reaches a crewmate, sent and left running. */
 const KINDS: [string, (sent: Sent) => void][] = [
   [
-    "a Crewmate tab line",
+    "a Helper tab line",
     ({ h, taskId }) =>
       void h.supervisor.steer.steerFromCrewmateTab(taskId, WORDS, { images: nine }),
   ],
@@ -74,7 +74,7 @@ const KINDS: [string, (sent: Sent) => void][] = [
       }),
   ],
   [
-    "a first mate steer awaiting an answer",
+    "a GM steer awaiting an answer",
     ({ h, taskId }) => {
       const kept = keepImages(randomUUID(), nine);
       h.tasks.capture.openAsk({ id: "ask-layout", text: WORDS, attachments: kept });
@@ -103,7 +103,7 @@ const KINDS: [string, (sent: Sent) => void][] = [
  */
 function expectEveryPicture(crewmate: FakeCrewmate) {
   const read = heard(crewmate).find((request) => request.text.includes(WORDS));
-  if (!read) throw new Error("The crewmate never read the steer.");
+  if (!read) throw new Error("The helper never read the steer.");
   expect(read.images?.map((image) => image.data)).toEqual(nine.slice(0, 4).map((p) => p.data));
   expect(read.text).toContain("This message carries 5 more pictures than ride with it.");
   expect(read.text).not.toContain("did not reach your hand-over folder");
@@ -123,7 +123,7 @@ describe("a quit while a steer's other pictures cross to a task on this computer
     stopPoints(nine.slice(4)).map(({ index }) => [kind, index, send] as const),
   );
   it.each(cases)(
-    "%s cut off after %i of five copies: the next launch copies them again before the crewmate reads it",
+    "%s cut off after %i of five copies: the next launch copies them again before the helper reads it",
     async (_kind, arrived, send) => {
       await restartDuringCopies(arrived, nine.length - 4, WORDS, send, expectEveryPicture);
     },

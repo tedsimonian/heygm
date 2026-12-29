@@ -632,7 +632,7 @@ export class TaskBrowsers {
       return { ok: false, text: "This task's browser is not running." };
     }
     this.stop(taskId, "captain");
-    this.stopped.set(taskId, "was stopped by the captain");
+    this.stopped.set(taskId, "was stopped by the user");
     this.options.note?.(taskId, said("recordNoteHostBrowserStopped"));
     return { ok: true };
   }
@@ -1646,7 +1646,7 @@ export class TaskBrowsers {
     if (server) browser.server = server;
     if (check.origin) browser.origins.add(check.origin);
     // i18n-exempt: the crewmate's tool answer, served only to a model
-    browser.notices.notice = `${why ? `Your earlier browser ${why}. ` : ""}The captain opened this task's browser again at ${check.url.href}: a fresh one, ${browser.saved.size > 0 ? "where the captain's sign-ins this task may use stay" : "with nothing signed in"}.`;
+    browser.notices.notice = `${why ? `Your earlier browser ${why}. ` : ""}The user opened this task's browser again at ${check.url.href}: a fresh one, ${browser.saved.size > 0 ? "where the user's sign-ins this task may use stay" : "with nothing signed in"}.`;
     this.touch(taskId, browser);
     const entry = browser.current;
     const outcome = await loadWithinBound(this.timer, entry, entry.page.load(check.url.href));

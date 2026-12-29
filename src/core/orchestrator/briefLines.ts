@@ -23,7 +23,7 @@ export function deliveryText(delivery: RepoDelivery): string {
     case "direct-pr":
       return `direct-pr - finished work is pushed and opened as a pull request where the project lives (git push, then ${appTool("show_merge_card")}, or ${appTool("open_change")} where ${appTool("show_merge_card")} is not served). ${AFTER_MERGE_DELIVERY_RULE}`;
     case "queue-pr":
-      return `queue-pr - finished work is pushed to its branch where the project lives and its story confirmed (git push, then ${appTool("open_change")}), with no pull request of its own. The captain's merge click puts the approved version in line: the app combines the captain's approved changes into one batch pull request, one commit for each change, and merges it once its checks pass. ${AFTER_MERGE_DELIVERY_RULE}`;
+      return `queue-pr - finished work is pushed to its branch where the project lives and its story confirmed (git push, then ${appTool("open_change")}), with no pull request of its own. The user's merge click puts the approved version in line: the app combines the user's approved changes into one batch pull request, one commit for each change, and merges it once its checks pass. ${AFTER_MERGE_DELIVERY_RULE}`;
     case "local-only":
       return "local-only - work merges on a local branch and never leaves the machine";
   }

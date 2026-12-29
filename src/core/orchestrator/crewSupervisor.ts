@@ -1418,7 +1418,7 @@ export class CrewSupervisor {
         if (card.taskId !== taskId || !isRoutineMergeCard(card)) continue;
         this.cards.takeDown(
           card.id,
-          `The captain made this task ${RIGOR_WORDS[policies.rigor.value]}.`,
+          `The user made this task ${RIGOR_WORDS[policies.rigor.value]}.`,
         );
         if (record.delivery?.captainWait?.cardId === card.id)
           this.options.tasks.delivery.clearCaptainWait(taskId);
@@ -1480,7 +1480,7 @@ export class CrewSupervisor {
     return ended
       ? {
           ok: true,
-          text: `Withdrew ${approvalOwner(standingAuthorization(record.delivery)?.issuer)} kept merge approval on ${handle}. Its work stays; only the captain's new merge click merges it.`,
+          text: `Withdrew ${approvalOwner(standingAuthorization(record.delivery)?.issuer)} kept merge approval on ${handle}. Its work stays; only the user's new merge click merges it.`,
         }
       : { ok: false, text: `${handle} has no kept merge approval to withdraw.` };
   }

@@ -75,7 +75,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     const said = declareMergeGuidance(
       at.tasks,
       PARSER.id,
-      { mark, impact, evidence: "read the captain's words" },
+      { mark, impact, evidence: "read the user's words" },
       30_000,
     );
     expect(said.read).toBe(true);

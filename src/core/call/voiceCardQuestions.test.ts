@@ -36,7 +36,7 @@ describe("a question about the card in front that its note does not answer", () 
     expect(note.chars).toBeGreaterThan(CARD_NOTE_CHARS);
     expect(note.text).not.toContain("a write to the repository's security settings");
     expect(note.text).toContain(
-      "(The card goes on past here; you were not given the rest. For a question these words do not answer, call work with the captain's words.)",
+      "(The card goes on past here; you were not given the rest. For a question these words do not answer, call work with the user's words.)",
     );
   });
 

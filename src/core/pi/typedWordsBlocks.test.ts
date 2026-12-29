@@ -6,8 +6,7 @@ import { describe, expect, it } from "vitest";
 import { userMessage } from "../claude/claudeQueryCore";
 import { typedWordsBlocks } from "./typedWordsBlocks";
 
-const LEAD =
-  "The captain typed this to you in your task's Crewmate tab.\nThe captain's words, verbatim:\n";
+const LEAD = "The user typed this to you in your task's Helper tab.\nThe user's words, verbatim:\n";
 
 describe("a Pi request's user text", () => {
   it("carries the typed words as their own text block, before the message's pictures", () => {

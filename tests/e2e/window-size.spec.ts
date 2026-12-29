@@ -35,6 +35,7 @@ import {
   MOCK_CHOICE_DEFAULT_LABEL,
   MOCK_LONG_ACTION_LABEL,
 } from "./scenarios/everyCardKind";
+import { openSettingsPlace } from "./settingsPlaces";
 import {
   cardLeave,
   cardReply,
@@ -87,7 +88,7 @@ for (const size of UI_SIZES) {
       const { page, app } = launched;
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      await openSettingsPlace(page, "basics");
       await page.getByRole("radio", { name: `${size}%`, exact: true }).check();
       await expect.poll(() => zoomFactor(app)).toBe(size / 100);
       await expect(page.getByRole("radio", { name: `${size}%`, exact: true })).toBeChecked();
@@ -262,7 +263,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
       .toBe(0);
     await capture(launched, "character-live-125.png");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "basics");
     await expect(page.getByRole("radio", { name: "125%", exact: true })).toBeChecked();
     await page.getByRole("radio", { name: "150%", exact: true }).check();
     await expect.poll(() => zoomFactor(app)).toBe(1.5);
@@ -316,7 +317,7 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
       ),
     ).toHaveLength(1);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "basics");
     await expect(page.getByRole("radio", { name: "125%", exact: true })).toBeChecked();
   } finally {
     await launched.close();
@@ -325,7 +326,7 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
 
 async function chooseSize(page: Page, size: UiSize) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "basics");
   await page.getByRole("radio", { name: `${size}%`, exact: true }).check();
   await page.keyboard.press("Escape");
 }
@@ -906,7 +907,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
     // The input's width, and so its lines, follow what the rails ask for.
     await resizeWindow(app, page, { width: 1000, height: 980 });
     await input.fill(
-      "A longer message for the first mate that wraps onto a second line and then a third line, as a person types a fuller request into the message box.",
+      "A longer message for the GM that wraps onto a second line and then a third line, as a person types a fuller request into the message box.",
     );
     await expectFoldedAndStill();
     await capture(launched, "full-rail-long-message.png");
@@ -988,7 +989,7 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     // A slash command's hint, then a message past one line.
     for (const [name, words] of [
       ["slash", "/feedback "],
-      ["two-lines", "A longer message for the first mate that wraps onto a second line."],
+      ["two-lines", "A longer message for the GM that wraps onto a second line."],
     ] as const) {
       await promptInput(page).fill(words);
       if (name === "slash")

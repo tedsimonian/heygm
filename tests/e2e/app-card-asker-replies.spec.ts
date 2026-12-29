@@ -123,7 +123,7 @@ test("the asker hears a reply on its secret card, and Chat opens the thread ther
         (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) => {
           const cards = services.supervisor.cards;
           const question = cards.messages(cardId).findLast((line) => line.who === "captain");
-          if (!question) throw new Error("The captain's message is not in the thread.");
+          if (!question) throw new Error("The user's message is not in the thread.");
           const said = cards.replyFromCrewmate(taskId, {
             cardId,
             text: answer,
@@ -206,7 +206,7 @@ test("the asker hears a reply on its integration approval card", async () => {
       place: "GitHub",
       action: "write",
       label: "Change something on GitHub",
-      description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+      description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
       effect: "changes",
       reason: "Open the proof pull request the task asks for.",
       signature: '["POST, PATCH, PUT or DELETE one path","changes"]',

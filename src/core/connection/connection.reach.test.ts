@@ -229,7 +229,7 @@ describe("the home's connection", () => {
 
   // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): Settings ->
   // Secrets answers a computer's window that lists the change; a phone keeps only its approvals.
-  it("answers Settings -> Secrets to a computer's window that lists the change, never to a phone or an older window", async () => {
+  it("answers Settings -> Privacy and data to a computer's window that lists the change, never to a phone or an older window", async () => {
     const at = await home();
     const grant = await at.join("view");
     const phoneGrant = await at.join("view");
@@ -314,7 +314,7 @@ describe("the home's connection", () => {
       for (const channel of secretsChannels)
         await expect(client.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
       await expect(client.invoke("inf:home-reset:start", [])).rejects.toThrow(
-        "Only a computer that controls this first mate can reset it.",
+        "Only a computer that controls this GM can reset it.",
       );
       await client.close();
     }
@@ -338,7 +338,7 @@ describe("the home's connection", () => {
     for (const channel of secretsChannels)
       await expect(spoofed.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
     await expect(spoofed.invoke("inf:home-reset:start", [])).rejects.toThrow(
-      "Only a computer that controls this first mate can reset it.",
+      "Only a computer that controls this GM can reset it.",
     );
     await spoofed.close();
     expect(resets).toBe(0);

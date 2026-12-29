@@ -30,7 +30,7 @@ async function gateway() {
     id: "intake-replies",
     scope: METER.id,
     text: "Outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for my click.",
-    reason: "The captain said so in their own words.",
+    reason: "The user said so in their own words.",
     heard: { from: "turn" },
   });
   const harness = await fixture({ directions: knowledge.directions });

@@ -120,7 +120,7 @@ describe("adding by a listing", () => {
       expect(await ask()).toContain("allows adding runbooks and panels only from");
       expect(h.state.fetched).toEqual([]);
       policy = installSources(["git:github.com/ana-r"]);
-      expect(await ask()).toContain("The captain is asked on a card");
+      expect(await ask()).toContain("The user is asked on a card");
     } finally {
       h.personal.dispose();
     }
@@ -167,7 +167,7 @@ describe("adding by a listing", () => {
       expect(await ask(`tokyo-clock#${commit}`)).toContain("Name a listing by its id alone");
       // A reading past its day may miss a withdrawal, so it adds nothing.
       h.list(listed("panel", "tokyo-clock", [["1.0.0", commit]]));
-      expect(await ask("tokyo-clock")).toContain("The captain is asked on a card");
+      expect(await ask("tokyo-clock")).toContain("The user is asked on a card");
       h.state.index = null;
       h.state.now += 24 * 60 * 60 * 1000;
       expect(await ask("tokyo-clock")).toContain("could not be read");

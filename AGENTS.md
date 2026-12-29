@@ -12,6 +12,7 @@ Where the rules below differ from these lines, these lines win:
 - Windows and Linux come first; iPhone and iPad work is out of this release, so a change need not edit the phone apps.
 - The original GitHub jobs are in `.github/upstream-workflows/` and do not run, so there are no batches; `.github/workflows/checks.yml` checks each pull request (`docs/contributions.md`), and before pushing you run `pnpm check:quick` and the tests near your change and say what you ran.
 - Before calling anything a person sees done, press every choice on it in the real window and check that it does what its words promise (`docs/testing/before-done.md`).
+- Every change works on Windows, Mac and Linux and brings a change file with its `bump`; a large feature gets its own branch, every merge into main makes a release page, and its installers stay off until the maintainer says "Create the installers" (`docs/releases.md`).
 - Keep `LICENSE`, the whole `NOTICE` and each game skill's license text.
 
 ## What this project is
@@ -82,7 +83,7 @@ Find subsystem owners in `docs/README.md` and reusable contracts in `primitives/
 | The prompt, the first mate agent, card lint, whose-turn sort, routing, `src/renderer/src/cards/` | `docs/replay-harness.md` (run the replay gate before pushing) |
 | Accounts, sign-ins, quota, the Claude client | `docs/quota.md`, `docs/claude-client.md`, `docs/architecture.md` §16 |
 | Where the project lives, pull requests, batches | `docs/forge.md` |
-| A release, an alpha, signing, packaging | `docs/alpha.md`, `docs/local-code-signing.md`, `tests/release-contract.test.ts` |
+| A release, an alpha, signing, packaging | `docs/releases.md` first; the original's: `docs/alpha.md`, `docs/local-code-signing.md`, `tests/release-contract.test.ts` |
 | A failing main or a held batch | `docs/testing.md`, "A main repair's priority label" and "A held batch's repair" |
 | The iPhone, iPad and Android apps | `docs/ios.md`, `docs/android.md` |
 | Saved data and where state lives | `docs/saved-data-compatibility.md` |

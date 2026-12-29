@@ -8,3 +8,11 @@ A game that has a first mate or a captain of its own keeps the word.
 
 The rule's home is the shared card rules.
 The fixed context grows by about 90 tokens.
+
+The rest of what the agents are told changed with it: prompts, tool descriptions, wakes, command help and the bundled skills now say user, GM and helper where they said captain, first mate and crewmate.
+A model repeats the words it reads, so one rule against them in the middle of thousands of uses did not hold.
+Names a program reads stayed as they were: tool parameters such as `captain_words`, values such as scope `captain` and owner `firstmate`, saved record columns and the `crewmates/` folder.
+Sessions saved with the old words are still read (`src/core/orchestrator/oldWords.test.ts`).
+
+Ted added on 2026-12-28 that work of no named kind goes to the "random guy", where the rule and the app had said helper.
+The card rules, the refusal of old names and the window all read that name from the same list.

@@ -97,24 +97,24 @@ async function hoverThenPress(side: Side): Promise<void> {
         under = crewmateUnderRail(side);
         return under !== null && JSON.stringify(under) === before;
       },
-      { message: `no crewmate is drawn under the ${side} rail's empty space`, timeout: 30_000 },
+      { message: `no helper is drawn under the ${side} rail's empty space`, timeout: 30_000 },
     )
     .toBe(true);
-  if (!under) throw new Error(`lost the crewmate under the ${side} rail`);
+  if (!under) throw new Error(`lost the helper under the ${side} rail`);
   const { id, x, y } = under;
 
   await userEvent.hover(document.documentElement, { position: { x, y }, force: true });
   await nextFrame();
-  expect(inspecting(), `hovering reads the crewmate under the ${side} rail`).toBe(id);
+  expect(inspecting(), `hovering reads the helper under the ${side} rail`).toBe(id);
   await expect
     .poll(() => crewSummary()?.getAttribute("data-crew-summary") ?? null, {
-      message: `the summary of the crewmate under the ${side} rail never opened`,
+      message: `the summary of the helper under the ${side} rail never opened`,
     })
     .toBe(id);
 
   await userEvent.click(document.documentElement, { position: { x, y }, force: true });
   await expect
-    .poll(record, { message: `a press on the crewmate under the ${side} rail never opened it` })
+    .poll(record, { message: `a press on the helper under the ${side} rail never opened it` })
     .toBe(id);
 }
 

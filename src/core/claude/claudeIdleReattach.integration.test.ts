@@ -41,7 +41,7 @@ vi.mock("../platform", async (importOriginal) => ({
 vi.setConfig({ testTimeout: 15_000 });
 
 const MODEL = "claude-haiku-4-5";
-const INSTRUCTION = "You are a crewmate counting rivets for the reattach checks.";
+const INSTRUCTION = "You are a helper counting rivets for the reattach checks.";
 
 let api: StubApi;
 const stores: SessionRecordStore[] = [];

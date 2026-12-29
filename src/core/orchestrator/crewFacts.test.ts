@@ -223,7 +223,7 @@ describe("the task record (task-system P0)", () => {
       activity: "idle",
       outcome: "Green now. Two files changed.",
       outcomeSummary: "Green now.",
-      assignee: "crewmate 1",
+      assignee: "helper 1",
       model: "fm-mock/mock-1",
     });
     expect(rebooted.timeline(taskId).map((event) => event.kind)).toEqual([

@@ -27,7 +27,7 @@ const RETIRED_COUNT_HOLD =
 /** The ways a saved count hold carried, which its words no longer name. */
 const SAVED_WAYS = [
   {
-    label: "Retry with the captain's guidance",
+    label: "Retry with the user's guidance",
     tool: "steer_crewmate",
     args: { task_id: TASK.id },
   },
@@ -58,7 +58,7 @@ describe("saved rows of wakes the host no longer queues", () => {
             kind: "review-verdict",
             task: { id: "b9299a73", title: "Review: Restructure the wakes file" },
             builder: TASK,
-            crewmate: "crewmate 62",
+            crewmate: "helper 62",
             verdict: "findings",
             excerpt: "One wake kind lost its trailing sentence.",
             findings: [
@@ -70,7 +70,7 @@ describe("saved rows of wakes the host no longer queues", () => {
         ways: SAVED_WAYS,
       }),
     ).toBe(
-      `${RETIRED_COUNT_HOLD} [fm-op] crewmate 62 reported on review task b9299a73 "Review: Restructure the wakes file" - the review of task 479823ee "Restructure the wakes file" - with verdict findings: One wake kind lost its trailing sentence.\nFindings:\n- F1 error src/core/orchestrator/wakes.ts:2147 the outage words lost a clause Its card on the captain's screen: card-r (decision) "Review of INF-2696".`,
+      `${RETIRED_COUNT_HOLD} [fm-op] helper 62 reported on review task b9299a73 "Review: Restructure the wakes file" - the review of task 479823ee "Restructure the wakes file" - with verdict findings: One wake kind lost its trailing sentence.\nFindings:\n- F1 error src/core/orchestrator/wakes.ts:2147 the outage words lost a clause Its card on the user's screen: card-r (decision) "Review of INF-2696".`,
     );
   });
 

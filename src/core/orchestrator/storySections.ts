@@ -70,7 +70,7 @@ export function filledSections(
     if (drawn)
       throw new Error(
         // i18n-exempt: served to the crewmate as a tool answer
-        `Refused: the ${saved.title} section's card template draws what a merge card cannot hold: ${drawn} Report this to the first mate; the runbook's files need the fix. ${NOT_SAVED}`,
+        `Refused: the ${saved.title} section's card template draws what a merge card cannot hold: ${drawn} Report this to the GM; the runbook's files need the fix. ${NOT_SAVED}`,
       );
     return { saved, rank: definition.rank, id: section.id, index };
   });

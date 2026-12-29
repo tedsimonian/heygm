@@ -62,7 +62,7 @@ export const OPEN_CHANGE_AROUND_DESCRIPTION = [
 
 export const CHECK_CHANGE_TOOL_DESCRIPTION = [
   "Read the latest PR's checks, runs, workflows, events, mergeability and version changes. facts.main: failed check's latest default-branch run (evidence of cause, never a merge input).",
-  "The merge card signals readiness; checks hold merges and the captain authorizes them separately. Declare only flake, settled or answered (with headSha and evidence); settle at repair's headSha with repairId and outcome, explaining renamed jobs.",
+  "The merge card signals readiness; checks hold merges and the user authorizes them separately. Declare only flake, settled or answered (with headSha and evidence); settle at repair's headSha with repairId and outcome, explaining renamed jobs.",
   "Judge readiness, flakes, settlement and when to stop from your delivery guidance, not a host count. Raw readings never settle a repair.",
   "Empty or all-skipped hosted readings stay pending. absentChecks records positive no-CI evidence from trusted default-branch policy and local gate (with pull or on your PR; time, history or missing workflows prove nothing).",
   "The app wakes you on first failure and completion of watched checks; end your turn (no watchable checks means no wake).",
@@ -91,7 +91,7 @@ export const BATCH_DECLARATION_DESCRIPTION =
 export const REMOVAL_ANSWER_DESCRIPTION = [
   "verdict answered: the host's merge queue removed headSha, your pull request's current version, without merging it, and you judged nothing is left to change there.",
   "Say in evidence what the queue said and why it is answered.",
-  "Under the captain's kept merge approval the host sends that version to the queue once more; put up no merge card.",
+  "Under the user's kept merge approval the host sends that version to the queue once more; put up no merge card.",
   "A version with something left to fix gets the fix, never an answer.",
 ].join(" ");
 
@@ -99,13 +99,13 @@ export const REMOVAL_ANSWER_DESCRIPTION = [
 export const CONFLICT_REPAIR_DESCRIPTION = [
   "After a refused merge click, declare the repair before another review. Kept merge approval and Careful approval history are separate; history alone lets you declare a same-change repair but never merges it.",
   "fromHead is the approved head or last accepted repair; toHead the pushed head (or committed head for local work); newBase the target branch commit (or, when built on another task's approved version, its newest approved version).",
-  "none keeps approval: after checks pass the host republishes the unchanged story at the repaired version, then merges; end your turn without a card. changed-work ends approval: show a new merge card. unknown holds merge; after your turn an independent crewmate assesses the repair and its verdict decides. Do not declare it again.",
+  "none keeps approval: after checks pass the host republishes the unchanged story at the repaired version, then merges; end your turn without a card. changed-work ends approval: show a new merge card. unknown holds merge; after your turn an independent helper assesses the repair and its verdict decides. Do not declare it again.",
   "changedPaths lists every path differing from the approved change. Few lines or only conflicted files is not proof: compare behavior.",
 ].join(" ");
 
 /** The captainGuidance parameter's own words: the rule a Claude crewmate must see is here. */
 export const CAPTAIN_GUIDANCE_DESCRIPTION = [
-  "New captain words while merge approval is kept hold the merge until you declare their impact.",
+  "New user words while merge approval is kept hold the merge until you declare their impact.",
   "mark is the newest message number you read; unread marks stay held.",
   "none keeps the approved work and merge; changed-work ends approval: do the work and show a new merge card.",
   "evidence says why.",
@@ -115,7 +115,7 @@ export const CAPTAIN_GUIDANCE_DESCRIPTION = [
 export const SKIP_RULES_DESCRIPTION = [
   "With pull, prepare a GitHub merge past branch rules your sign-in may skip, failed checks included: headSha is the version read; method squash.",
   "It needs your exact-version judgment; the host verifies what it would skip.",
-  "The review and merge card name each rule and failed check; only the captain's click sends it, once, at that version.",
+  "The review and merge card name each rule and failed check; only the user's click sends it, once, at that version.",
 ].join(" ");
 
 /**
@@ -130,7 +130,7 @@ export const SKIP_RULES_DESCRIPTION = [
  * a crewmate writes them; the card draws them, so no prose repeats them.
  */
 export const AFTER_MERGE_STORY_RULE =
-  "Optional afterMerge: work started once this merges, not repeated in prose; task: an unstarted task's key; doer firstmate for a change in the app itself (Automation, settings, directions): it files a task assigned to the first mate, which may name blockedBy. When shipping a slice, holds names tasks waiting on yours (tasks key, blocked tasks) that still need the step's work: they wait for the step, not this merge. uses names what a step needs the captain's yes to use (resource, check, possible cost or change): their merge click allows it, so the step does not ask again; a merge the app makes alone allows nothing.";
+  "Optional afterMerge: work started once this merges, not repeated in prose; task: an unstarted task's key; doer firstmate for a change in the app itself (Automation, settings, directions): it files a task assigned to the GM, which may name blockedBy. When shipping a slice, holds names tasks waiting on yours (tasks key, blocked tasks) that still need the step's work: they wait for the step, not this merge. uses names what a step needs the user's yes to use (resource, check, possible cost or change): their merge click allows it, so the step does not ask again; a merge the app makes alone allows nothing.";
 
 /**
  * INF-3749's free-form part, as the captain amended it: "a freeform
@@ -153,7 +153,7 @@ export function prepareChangeStoryDescription(mode?: AppToolWordsMode): string {
     "Optional sections (up to 8): {id, data} matching a runbook schema, or {title, place why|what-changed|before-after|checked|how-it-was-checked|heading, order?, body, text} (body HTML file like whatChangedPart; text 1-20 PR lines).",
     WHAT_CHANGED_PART_RULE,
     STORY_FILES_RULE,
-    `requiredActions entries follow ${appTool("emit_card", mode)}'s required_actions rules; keep crew work in afterMerge.`,
+    `requiredActions entries follow ${appTool("emit_card", mode)}'s required_actions rules; keep helper work in afterMerge.`,
     "base, head and captureHead are full 40-char git rev-parse commit ids; later revisions keep the first base and kept Before media.",
     "Before media name base, After media head; another version needs applicability and is kept, not displayed. Kind new has no Before.",
     "layout adjacent needs 2 media per state.",
@@ -222,7 +222,7 @@ export function openChangeToolFor(mode?: AppToolWordsMode) {
       branch: Type.Optional(
         Type.String({
           description:
-            "An existing pushed branch the captain asked to open the change from instead of your task's own: it opens unchanged and becomes your current change. A project that merges in batches refuses it unless base makes it a stacked change.",
+            "An existing pushed branch the user asked to open the change from instead of your task's own: it opens unchanged and becomes your current change. A project that merges in batches refuses it unless base makes it a stacked change.",
         }),
       ),
       body: Type.Optional(
@@ -240,7 +240,7 @@ export function openChangeToolFor(mode?: AppToolWordsMode) {
       recovery: Type.Optional(
         zodParameter<PresentationRecovery>(presentationRecoverySchema, {
           description:
-            "Deliberate recovery only, never an automatic retry: retryOpening after the earlier uncertain opening was read and no open PR exists; retryUploads names the exact uncertain digests after a card disclosed possible orphan uploads and the captain chose another attempt; replaceRegion is the exact edited region shown with the saved story on a card, after the captain chose to republish. For a squash reconciliation, read the current PR and story, then pass squash: {reading, subject, body} alone with the reading named in the refusal. This changes no public text.",
+            "Deliberate recovery only, never an automatic retry: retryOpening after the earlier uncertain opening was read and no open PR exists; retryUploads names the exact uncertain digests after a card disclosed possible orphan uploads and the user chose another attempt; replaceRegion is the exact edited region shown with the saved story on a card, after the user chose to republish. For a squash reconciliation, read the current PR and story, then pass squash: {reading, subject, body} alone with the reading named in the refusal. This changes no public text.",
         }),
       ),
       around: Type.Optional(
@@ -278,7 +278,7 @@ export function showMergeCardToolDescription(mode?: AppToolWordsMode): string {
     "Show your merge card in one call after committing. Pass story for new/changed words; omit to use the newest.",
     "The app prepares, publishes and opens the PR, stopping at the first missing commit, push, review, proof, passing checks or closed waits. Accepted proof refreshes it; unchanged words add no revision.",
     "The answer names actions, missing item and owner; act or end your turn, then call again.",
-    "The app builds the saved-story card and merge action (give no body, risk, required actions or actions). Reuse id to revise an open card; after the captain answers, the app uses a new id.",
+    "The app builds the saved-story card and merge action (give no body, risk, required actions or actions). Reuse id to revise an open card; after the user answers, the app uses a new id.",
     `Use ${appTool("prepare_change", mode)}, ${appTool("open_change", mode)} and ${appTool("emit_card", mode)} only for surrounding text, uncertain writes, another project, a stacked change, an upstream contribution or a fork review.`,
   ].join(" ");
 }
@@ -310,7 +310,7 @@ export function showMergeCardToolFor(mode?: AppToolWordsMode) {
       ),
       reply: Type.Optional(
         Type.String({
-          description: `As ${appTool("emit_card", mode)}'s reply, when the card answers the captain's words.`,
+          description: `As ${appTool("emit_card", mode)}'s reply, when the card answers the user's words.`,
         }),
       ),
       interim: Type.Optional(
@@ -322,7 +322,7 @@ export function showMergeCardToolFor(mode?: AppToolWordsMode) {
         Type.Integer({
           minimum: 1,
           description:
-            "The number of the captain's message under this card that reply answers; a reply that answers it names it.",
+            "The number of the user's message under this card that reply answers; a reply that answers it names it.",
         }),
       ),
       after: Type.Optional(
@@ -628,7 +628,7 @@ const BITBUCKET_READ_SCOPE =
   "Bitbucket API after /2.0: /repositories/{workspace}/{repo_slug}/..., with page size pagelen. Bitbucket Data Center: the path after the server's address, /rest/api/latest/projects/{KEY}/repos/{slug}/..., and build statuses under /rest/build-status/latest/commits/{commit}.";
 
 function githubWriteScope(mode?: AppToolWordsMode): string {
-  return `Your project's paths are ${appTool("github_read", mode)}'s. A shipping task sends writes at once, including workflows, other branches, settings and permissions; an answer task sends only run starts and reruns. Merges and default-branch moves or deletion are refused: use ${appTool("check_change", mode)} pull and your merge card. Other writes (another project, account, organization, or a task without a project API) ask the captain on the app's approval card with your reason, under the same yeses as an integration's write: give reason, emit no card of your own, and hear the answer once. A yes named in allowance where that parameter allows it sends it once with no card. A write the answer says was kept with an ask id waits on an ${appTool("emit_card", mode)} action with {kind: request_write, ask}, beside Not now.`;
+  return `Your project's paths are ${appTool("github_read", mode)}'s. A shipping task sends writes at once, including workflows, other branches, settings and permissions; an answer task sends only run starts and reruns. Merges and default-branch moves or deletion are refused: use ${appTool("check_change", mode)} pull and your merge card. Other writes (another project, account, organization, or a task without a project API) ask the user on the app's approval card with your reason, under the same yeses as an integration's write: give reason, emit no card of your own, and hear the answer once. A yes named in allowance where that parameter allows it sends it once with no card. A write the answer says was kept with an ask id waits on an ${appTool("emit_card", mode)} action with {kind: request_write, ask}, beside Not now.`;
 }
 
 export const GITHUB_READ_TOOL = crewmateTool({
@@ -684,13 +684,13 @@ export function githubWriteToolFor(mode?: AppToolWordsMode) {
       standing: Type.Optional(
         Type.String({
           description:
-            "Words in the captain's voice for a project direction that would cover writes like this one: the approval card then offers Yes, and make it standing, which also keeps them. Only for a write on your own project or through the github.com sign-in, on a task with a project. Offer it only when the task record, the rule's notes or your Already allowed list show the captain approved this same kind of write before.",
+            "Words in the user's voice for a project direction that would cover writes like this one: the approval card then offers Yes, and make it standing, which also keeps them. Only for a write on your own project or through the github.com sign-in, on a task with a project. Offer it only when the task record, the rule's notes or your Already allowed list show the user approved this same kind of write before.",
         }),
       ),
       replaces: Type.Optional(
         Type.String({
           description:
-            "Unsafe data reader only: the id of your write waiting on the app's approval card that this one rewords, when the captain asked to change it. Same method and path; the new write takes its row and the old one is never sent. No allowance or file.",
+            "Unsafe data reader only: the id of your write waiting on the app's approval card that this one rewords, when the user asked to change it. Same method and path; the new write takes its row and the old one is never sent. No allowance or file.",
         }),
       ),
       file: Type.Optional(

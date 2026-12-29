@@ -79,7 +79,7 @@ describe("a start that began no crewmate", () => {
         facts: {
           kind: "queued-start-failed",
           task: { id: taskId, title: "Queued" },
-          error: `Could not commission a crewmate: ${BRANCH_TAKEN}`,
+          error: `Could not commission a helper: ${BRANCH_TAKEN}`,
         },
       }),
     );

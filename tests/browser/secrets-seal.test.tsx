@@ -4,6 +4,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRETS_KEYRING_WORDS, type SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
@@ -48,7 +49,7 @@ test("the restart card and Settings warn about lost approvals before confirming 
   bridge.push("inf:secrets:changed", {});
   await expect.element(card).not.toBeInTheDocument();
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   await send();
   const recovery = [{ kind: "unlock", password: { value: attempt, create: false, recover: true } }];
   await expect.poll(() => bridge.requests("inf:secrets:action")).toEqual([recovery, recovery]);

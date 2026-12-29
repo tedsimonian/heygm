@@ -49,7 +49,7 @@ test("a working record draws before it replaces a shorter record from Tasks", as
     const working = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((task) =>
       task.title.includes(WRITING_CREW_MARKER),
     );
-    if (!working) throw new Error("The writing crewmate is missing");
+    if (!working) throw new Error("The writing helper is missing");
     await expect
       .poll(async () =>
         (await page.evaluate((id) => window.heygm.tasks.detail(id), working.id)).events.some(

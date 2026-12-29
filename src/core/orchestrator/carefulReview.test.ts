@@ -271,7 +271,7 @@ describe("Careful work committed with no review open", () => {
   it.each([
     ["with commits of its own the pass carried to", true],
     ["with no commits of its own, at the version its validation names", false],
-  ])("wakes the first mate for an exact effect asked at its version %s", async (_, own) => {
+  ])("wakes the GM for an exact effect asked at its version %s", async (_, own) => {
     const b = await builder();
     if (own) b.commit();
     else vi.mocked(b.h.workspace.branchHead).mockResolvedValue(HEAD);

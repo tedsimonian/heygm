@@ -220,7 +220,7 @@ export class CostLimits {
           : "the limit set for the work above it"
         : source === "project"
           ? "the limit set for its project"
-          : "the limit in Settings → Intelligence";
+          : "the limit in Settings → AI and spending";
     const hasParts = this.options.tasks.graph.children(record.id).length > 0;
     const counted = hasParts ? "This task and the work under it have" : "This task has";
     const stopped = record.assignee
@@ -252,7 +252,7 @@ export class CostLimits {
       body: [
         ...passed,
         `<p>Allow ${formatUsd(step)} more lets it go on until ${formatUsd(next)}. No limit for this task lets it finish without asking again. Stop here moves it to Backlog with its work kept, and Start picks it up again. To set another amount, reply here.</p>`,
-        `<p class="inf-muted">The amount is the estimate Settings → Usage shows, at the models' listed prices, not your bill. Some models report their cost only when a turn ends, so a task can pass its limit by up to one turn.${unpriced > 0 ? ` ${unpriced === 1 ? "One response" : `${unpriced} responses`} could not be priced and ${unpriced === 1 ? "adds" : "add"} nothing here.` : ""}</p>`,
+        `<p class="inf-muted">The amount is the estimate Settings → AI and spending shows, at the models' listed prices, not your bill. Some models report their cost only when a turn ends, so a task can pass its limit by up to one turn.${unpriced > 0 ? ` ${unpriced === 1 ? "One response" : `${unpriced} responses`} could not be priced and ${unpriced === 1 ? "adds" : "add"} nothing here.` : ""}</p>`,
       ].join(""),
       // A reply goes to the first mate, which can set another amount or
       // record the captain's words as the override (as on the stall card).

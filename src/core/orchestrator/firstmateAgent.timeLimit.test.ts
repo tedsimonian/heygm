@@ -12,7 +12,7 @@ fakeClockEachTest();
 // turn, it read the client's "[Request interrupted by user]" notice, and it
 // told the captain five times that they had stopped it. The next turn opens
 // with the app's own line saying its limit stopped the turn.
-const NOT_THE_CAPTAIN = "the captain did not stop it";
+const NOT_THE_CAPTAIN = "the user did not stop it";
 
 describe("the first mate's turn after the app's time limit cut it", () => {
   it("opens with the app's line, ahead of other updates, once", async () => {
@@ -21,7 +21,7 @@ describe("the first mate's turn after the app's time limit cut it", () => {
     session.emitTurnFailed("Turn timed out after 20 minutes");
     session.resolveNextPrompt();
     await tick();
-    notifyProse(db, agent, "[fm-op] crewmate 1 reported on task ab12: done", "crewmate-report");
+    notifyProse(db, agent, "[fm-op] helper 1 reported on task ab12: done", "crewmate-report");
     await tick();
 
     expect(session.prompts).toHaveLength(2);
@@ -29,7 +29,7 @@ describe("the first mate's turn after the app's time limit cut it", () => {
     expect(served).toContain(
       `[fm-op] The app stopped your last turn when it ran past its limit of 20 minutes for one turn; ${NOT_THE_CAPTAIN}.`,
     );
-    expect(served.indexOf(NOT_THE_CAPTAIN)).toBeLessThan(served.indexOf("crewmate 1 reported"));
+    expect(served.indexOf(NOT_THE_CAPTAIN)).toBeLessThan(served.indexOf("helper 1 reported"));
 
     session.emitTurnEnd("The app's time limit stopped it.");
     session.resolveNextPrompt();

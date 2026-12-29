@@ -82,7 +82,7 @@ for (const rail of ["left", "right"] as const) {
         expect(answers, answers.join("\n\n")).toHaveLength(2);
         // The draft first, drawn out of sight, then the version place put on the rail.
         expect(answers[0]).toContain("drawn out of sight");
-        expect(answers[1]).toContain("docked on the captain's rail");
+        expect(answers[1]).toContain("docked on the user's rail");
 
         // The docked capture wrote both themes under the crewmate's own folder.
         const crewmates = join(userDataDir, "crewmates");

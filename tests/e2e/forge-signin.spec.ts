@@ -116,7 +116,7 @@ test.afterEach(async () => {
 
 const healthLines = () => healthLinesIn(userDataDir);
 
-test("Settings -> Integrations offers the GitHub sign-in as optional, and each way a code can end", async () => {
+test("Settings -> Games and tools offers the GitHub sign-in as optional, and each way a code can end", async () => {
   await arrange({ signedIn: false });
   const { page } = launched;
   // GitHub's sign-in is only in Integrations; that Projects holds none is

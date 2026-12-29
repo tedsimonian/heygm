@@ -20,10 +20,7 @@ describe("words the system draws outside the window", () => {
       "Kun’s MacBook Pro answered on 192.168.1.24 and fe80::1c2b:3a4d.",
       `Kun’s MacBook Pro answered on ${ADDRESS} and ${ADDRESS}.`,
     ],
-    [
-      "Run your first mate here instead of on Studio Mac.",
-      "Run your first mate here instead of on Studio Mac.",
-    ],
+    ["Run your GM here instead of on Studio Mac.", "Run your GM here instead of on Studio Mac."],
     [
       "Copy GitHub token ghp_x7Q2mK9vL4tR8wN1bC6zP3sD5fH0jY2uE8aG for ~/Projects/studio-site",
       `Copy GitHub token ${KEY} for ~/Projects/studio-site`,

@@ -5,7 +5,7 @@
 pkgname=@PKGNAME@
 pkgver=@PKGVER@
 pkgrel=1
-pkgdesc="Your own AI studio: a first mate and crew that work for you"
+pkgdesc="Your own AI studio: a GM and helpers that work for you"
 arch=('@ARCH@')
 url="https://heygm.invalid/"
 license=('MIT')

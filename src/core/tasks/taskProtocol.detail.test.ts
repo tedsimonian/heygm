@@ -842,7 +842,7 @@ describe("the task protocol (task-system P3)", () => {
         branch: "fm/a",
       },
       accountId: null,
-      assignee: "crewmate 21",
+      assignee: "helper 21",
       model: { provider: "openai", id: "gpt-6-sol" },
     });
     tick();
@@ -884,7 +884,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.outcomeSummary).toBe("the popup reads plainly.");
     expect(detail.activityLog.map((row) => [row.kind, row.text])).toEqual([
       ["created", expect.any(String)],
-      ["dispatched", "A helper started on GPT-6 Sol."],
+      ["dispatched", "The random guy started on GPT-6 Sol."],
       ["progress", "Opened the change; waiting on the checks."],
       ["pr_opened", "Opened pull request #422."],
       ["ci", "The checks are running on pull request #422."],
@@ -1026,7 +1026,7 @@ describe("the task protocol (task-system P3)", () => {
         branch: "fm/a",
       },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     tick();
     tasks.noteProgress("a", "halfway");

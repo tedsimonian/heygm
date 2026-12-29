@@ -13,6 +13,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { pastePictures } from "./prompt";
 import { feedLineOf, taskKey } from "./rails";
+import { settingsTab } from "./settingsPlaces";
 import { cardReply, expectNoCard, expectUpdateSeen, shownCard } from "./stack";
 import { withoutReadClock } from "./taskDetailReads";
 
@@ -253,7 +254,7 @@ test("a refused choice on a closed task leaves its open card on screen and runs 
     expect(before.waitingCardId).toBeNull();
     await page.getByRole("button", { name: "Open settings", exact: true }).click();
     await expect(page.getByRole("alert")).toBeVisible();
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toBeHidden();
+    await expect(settingsTab(page, "basics")).toBeHidden();
     await expect(shownCard(page, CLOSED_CHOICE_TITLE)).toBeVisible();
     await expect(page.getByRole("button", { name: "Open settings", exact: true })).toBeEnabled();
     expect(await page.evaluate(() => window.heygm.tasks.detail("closed"))).toEqual(before);
@@ -407,7 +408,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     author: "crewmate",
     priority: 30,
     title: ANSWER_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The setting is available in Settings.</p><p>Your answer stays here until you choose.</p>",
     status: "ready",
     createdAt: Date.now(),
@@ -494,7 +495,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     await expect(page.getByRole("alert")).toBeVisible();
     await expect(title).toBeVisible();
     await expect(open).toBeEnabled();
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toBeHidden();
+    await expect(settingsTab(page, "basics")).toBeHidden();
     expect(withoutReadClock(after.task)).toEqual(withoutReadClock(before.task));
     expect(after.cards).toEqual(before.cards);
     expect(existsSync(worktreeDir)).toBe(true);
@@ -506,7 +507,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
       withoutReadClock(await page.evaluate(() => window.heygm.tasks.detail("undeclared-answer"))),
     ).toEqual(withoutReadClock(before.task));
     await open.click();
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toBeVisible();
+    await expect(settingsTab(page, "basics")).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => window.heygm.tasks.detail("undeclared-answer")))
       .toMatchObject({ status: "done", closedReason: "answered", waitingCardId: null });

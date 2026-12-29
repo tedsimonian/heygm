@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { englishOf, said } from "../../src/shared/i18n/said";
 import { scratchDir } from "../helpers/scratchDirs";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, openDevicesPage } from "./deviceFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { pressKey } from "./windowKeys";
 
@@ -37,6 +37,7 @@ test.describe("the System resource scheduler on this computer's row", () => {
 
     await test.step("the row shows the switch off, with its line, under While it works", async () => {
       await openDevices(page);
+      await openDevicesPage(page, "here");
       await expect(group(page).locator("legend")).toHaveText(m.settingsDevicesWhileItWorks());
       await expect(group(page)).toContainText(m.settingsDevicesSchedulerLine({ device: name }));
       await expect(toggle(page)).toHaveAttribute("aria-checked", "false");
@@ -57,6 +58,7 @@ test.describe("the System resource scheduler on this computer's row", () => {
       await launched?.close();
       launched = await launchApp({ userDataDir, withMockProvider: true });
       await openDevices(launched.page);
+      await openDevicesPage(launched.page, "here");
       await expect(toggle(launched.page)).toHaveAttribute("aria-checked", "true");
     });
   });

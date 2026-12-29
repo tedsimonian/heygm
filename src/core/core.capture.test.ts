@@ -241,7 +241,7 @@ describe("capture: every captain ask lands in a task", () => {
       },
     );
 
-    await section("settle: landing an idle crewmate lands on the task it names", async () => {
+    await section("settle: landing an idle helper lands on the task it names", async () => {
       expect(await crewIdle(title)).toBe(taskId);
       const ask = await turn(`${FINISH_PROMPT_MARKER}${title}`);
       expect(ask.attachedVia).toBe("tool:settle_task");
@@ -319,7 +319,7 @@ describe("capture: every captain ask lands in a task", () => {
             kind: "work",
             status: "done",
             closedReason: "landed",
-            assignee: "crewmate 1",
+            assignee: "helper 1",
             flags: { blocked: false, held: false, needsYou: false, ready: false },
           });
           expect(fresh.projects.map((project) => project.id)).toEqual([

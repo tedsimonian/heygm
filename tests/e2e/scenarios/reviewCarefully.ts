@@ -67,7 +67,7 @@ export const reviewCarefully: Scenario =
       return hasToolResults ? { text: "done" } : { calls: card(MOCK_CAREFUL_REVIEWED_CARD_TITLE) };
     }
     if (
-      latestUserTail.includes("the user chose") &&
+      latestUserTail.includes('the user chose \\"') &&
       latestUserTail.includes(REVIEW_CAREFULLY_WORDS)
     ) {
       // Its plan and proof at this version are on the record from before

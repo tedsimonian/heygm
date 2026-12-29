@@ -25,7 +25,6 @@ import {
   isChanged,
   keymapRefusal,
   keymapSnapshot,
-  legacyOffered,
   prefixOf,
   prefixProblem,
   presetKeymap,
@@ -60,8 +59,11 @@ const saved = (keys: SavedKeymap["keys"]): SavedKeymap => ({ ...DEFAULT_SAVED_KE
 
 describe("reading what is saved", () => {
   it("reads nothing saved as a new profile's preset, and an unreadable value as Legacy's keys, said so", () => {
-    // INF-3547's accepted plan: new profiles start on Vim.
-    expect(readSavedKeymap(undefined)).toEqual({ saved: presetKeymap("vim"), unreadable: false });
+    // A new profile starts on Standard, the keys most apps have.
+    expect(readSavedKeymap(undefined)).toEqual({
+      saved: presetKeymap("legacy"),
+      unreadable: false,
+    });
     expect(readSavedKeymap({ version: 2, keys: {} })).toEqual({
       saved: DEFAULT_SAVED_KEYMAP,
       unreadable: true,
@@ -657,7 +659,6 @@ describe("presets", () => {
     expect(unreadable).toBe(false);
     expect(saved.preset).toBe("legacy");
     expect(saved.keys).toEqual(BEFORE_PRESETS.keys);
-    expect(legacyOffered(saved)).toBe(true);
     const bindings = resolveBindings(saved);
     expect(bindings["commands.search"]).toEqual([{ key: "p", meta: true }]);
     expect(bindings["focus.main-message"]).toEqual(DEFAULT_BINDINGS["focus.main-message"]);
@@ -667,7 +668,6 @@ describe("presets", () => {
     const legacy = readSavedKeymap(BEFORE_PRESETS).saved;
     const vim = withPreset(legacy, "vim");
     expect(vim.keys).toEqual({});
-    expect(legacyOffered(vim)).toBe(true);
     expect(keymapRefusal(vim, legacy)).toBeNull();
     expect(resolveBindings(vim)["move.down"]).toContainEqual({ key: "j", when: "not-typing" });
     const vimChanged = withKeys(vim, "move.down", [{ key: "n", when: "not-typing" }]);
@@ -697,9 +697,14 @@ describe("presets", () => {
     ).toEqual({ "focus.main-message": DEFAULT_BINDINGS["focus.main-message"] });
   });
 
-  it("offers Legacy only to a profile that had it", () => {
-    expect(legacyOffered(presetKeymap("vim"))).toBe(false);
-    expect(legacyOffered(withPreset(presetKeymap("vim"), "emacs"))).toBe(false);
+  it("starts a new profile on Standard: no key alone runs a command", () => {
+    const bindings = resolveBindings(readSavedKeymap(undefined).saved);
+    expect(bindings["focus.main-message"]).toEqual(DEFAULT_BINDINGS["focus.main-message"]);
+    expect(
+      Object.values(bindings)
+        .flat()
+        .filter((key) => key?.when === "not-typing"),
+    ).toEqual([]);
   });
 });
 

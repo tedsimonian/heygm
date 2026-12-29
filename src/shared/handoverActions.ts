@@ -53,7 +53,7 @@ function workComputer(current: unknown, deviceId: unknown): { device: DeviceView
   if (!device) throw new Error("No device with that id is on the list. Look with app_state.");
   const label = deviceWords.label(device);
   if (!deviceRunsWork(device.kind))
-    throw new Error(`${label} controls the first mate and runs no work, so this does not apply.`);
+    throw new Error(`${label} controls the GM and runs no work, so this does not apply.`);
   if (device.removal) throw new Error(`${label} is being removed.`);
   if (runsForAnotherFirstmate(device.ssh))
     throw new Error(`${label} runs work for another GM now, so only Remove applies.`);
@@ -113,7 +113,7 @@ export const handoverLines = {
     change: null,
     current: "inf:devices:list",
     value: deviceIdSchema,
-    line: `Offer to change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the captain asks: app_change offers the captain one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. Name it by its id from app_state.`,
+    line: `Offer to change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the user asks: app_change offers the user one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. Name it by its id from app_state.`,
     alwaysTrail: true,
     toRequest: () => [],
     readValue: devicesValue,
@@ -137,7 +137,7 @@ export const handoverLines = {
     change: null,
     current: "inf:devices:list",
     value: deviceIdSchema,
-    line: `Offer to move you, the first mate, with your whole record, to a ${COMPUTER.one} that runs work when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your GM shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
+    line: `Offer to move you, the GM, with your whole record, to a ${COMPUTER.one} that runs work when the user asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your GM shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
     alwaysTrail: true,
     toRequest: () => [],
     readValue: devicesValue,
@@ -169,7 +169,7 @@ export const handoverLines = {
     change: "inf:standby:name",
     current: "inf:devices:list",
     value: deviceIdSchema,
-    line: `Offer to keep a live copy of your record on a ${COMPUTER.one} that runs work, so it can take over if ${HERE.this} is lost, when the captain asks: app_change puts up one card, and only the captain's press on it, or on that ${COMPUTER.one}'s Can run your GM in Settings → Devices, starts it. copy-stop stops one. Name it by its id from app_state.`,
+    line: `Offer to keep a live copy of your record on a ${COMPUTER.one} that runs work, so it can take over if ${HERE.this} is lost, when the user asks: app_change puts up one card, and only the user's press on it, or on that ${COMPUTER.one}'s Can run your GM in Settings → Devices, starts it. copy-stop stops one. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId, true],
     readValue: devicesValue,
     // Stopping a copy is copy-stop's own line.
@@ -187,7 +187,7 @@ export const handoverLines = {
     change: null,
     current: "inf:devices:sign-ins",
     value: deviceIdSchema,
-    line: `Sign a ${COMPUTER.one} that runs work in to GitHub with a sign-in of its own when the captain asks: app_change offers one card whose button opens Settings → Integrations with that ${COMPUTER.one}'s GitHub sign-in started under its row. Name it by its deviceId from app_state. Nothing from ${HERE.this}'s sign-in goes there, and you never see the code.`,
+    line: `Sign a ${COMPUTER.one} that runs work in to GitHub with a sign-in of its own when the user asks: app_change offers one card whose button opens Settings → Games and tools with that ${COMPUTER.one}'s GitHub sign-in started under its row. Name it by its deviceId from app_state. Nothing from ${HERE.this}'s sign-in goes there, and you never see the code.`,
     alwaysTrail: true,
     toRequest: () => [],
     readValue: (c) => ({
@@ -227,7 +227,7 @@ export const handoverLines = {
         title: `Sign in to GitHub ${place.where}`,
         paragraphs: [
           `${place.who} signs in to GitHub with a sign-in of its own, so its tasks can clone and open pull requests. Nothing from ${HERE.this}'s sign-in goes there.`,
-          `Sign in opens Settings → Integrations, where the code to enter on GitHub shows under ${place.label}.`,
+          `Sign in opens Settings → Games and tools, where the code to enter on GitHub shows under ${place.label}.`,
         ],
         label: "Sign in",
         decline: "Not now",
@@ -242,7 +242,7 @@ export const handoverLines = {
     change: null,
     current: "inf:standby:list",
     value: z.strictObject({}),
-    line: `When two first mates answer with one number, as after a takeover whose old home came back, offer the captain the card that keeps one: app_change opens Settings → Devices, where only their Keep this one or Keep the other chooses. Until then, acts that cannot be undone wait. app_state says twoHomes when it happens.`,
+    line: `When two GMs answer with one number, as after a takeover whose old home came back, offer the user the card that keeps one: app_change opens Settings → Devices, where only their Keep this one or Keep the other chooses. Until then, acts that cannot be undone wait. app_state says twoHomes when it happens.`,
     alwaysTrail: true,
     toRequest: () => [],
     readValue: (c) => {
@@ -273,7 +273,7 @@ export const handoverLines = {
     change: "inf:automation:kept-forget",
     current: "inf:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
-    line: "Offer to forget a job kept running past its task's close whose remove did not finish, by id, when the captain asks: app_change puts up one card, and only the captain's press on it takes the job off the list. Forget runs nothing, so the job may still run on its computer; try kept-job-remove first.",
+    line: "Offer to forget a job kept running past its task's close whose remove did not finish, by id, when the user asks: app_change puts up one card, and only the user's press on it takes the job off the list. Forget runs nothing, so the job may still run on its computer; try kept-job-remove first.",
     toRequest: (v) => [v.id],
     readValue: (current) => ({
       jobs: (current as KeptJobsView).jobs.map((job) => ({
@@ -301,7 +301,7 @@ export const handoverLines = {
       .refine((v) => (v.page === undefined) !== (v.secret === undefined), {
         message: "secrets-page takes a page or a secret",
       }),
-    line: `Open a page of Secrets, or one secret's row, for the captain when they ask to see or manage it: app_change offers one card whose button opens it in Settings → Secrets. page: ${SECRETS_AREAS.map((area) => `${area.value} (${area.label})`).join(", ")}. Or secret: the secret's name as the captain calls it, when they ask to read a saved value back; its row's Copy value puts the value on that computer's clipboard after the computer confirms them, and clears it ${SECRET_COPY_SECONDS} seconds later. Every act there, such as Export history or Copy value, stays their click, and no value ever reaches you.`,
+    line: `Open a page of Secrets, or one secret's row, for the user when they ask to see or manage it: app_change offers one card whose button opens it in Settings → Privacy and data. page: ${SECRETS_AREAS.map((area) => `${area.value} (${area.label})`).join(", ")}. Or secret: the secret's name as the user calls it, when they ask to read a saved value back; its row's Copy value puts the value on that computer's clipboard after the computer confirms them, and clears it ${SECRET_COPY_SECONDS} seconds later. Every act there, such as Export history or Copy value, stays their click, and no value ever reaches you.`,
     alwaysTrail: true,
     toRequest: () => [],
     readValue: () => ({}),
@@ -318,7 +318,7 @@ export const handoverLines = {
           ? [m.settingsSecretsRowOfferSays({ seconds: String(SECRET_COPY_SECONDS) })]
           : [
               SECRETS_PAGE_SAYS[page as (typeof SECRETS_PAGES)[number]],
-              `It opens in Settings → Secrets, under ${inLanguage(SOURCE_LANGUAGE, () => SECRETS_WORDS.management)}. What you do there stays yours.`,
+              `It opens in Settings → Privacy and data, under ${inLanguage(SOURCE_LANGUAGE, () => SECRETS_WORDS.management)}. What you do there stays yours.`,
             ],
         label: "Open Secrets",
         decline: "Not now",

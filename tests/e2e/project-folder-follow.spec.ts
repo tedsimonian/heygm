@@ -31,6 +31,7 @@ import {
   WHERE_FILE,
 } from "./scenarios/movedFolder";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
 const git = (folder: string, ...args: string[]) =>
@@ -112,7 +113,7 @@ test("a project follows its moved folder with its open tasks, one of them mid-tu
     const nameFolder = async (path: string): Promise<void> => {
       if (!(await field.isVisible())) {
         await pressWindowKey(app, ",", ["meta"]);
-        await pressKey(page.locator('[role="tab"][id$="-tab-projects"]'), "Enter");
+        await openSettingsPlace(page, "projects", { keys: true });
         await settings.getByRole("button", { name: repo.name }).click();
       }
       await field.fill(path);
