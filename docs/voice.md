@@ -106,7 +106,7 @@ Write about what HeyGM does for the person who is reading, in the present tense:
 Three subjects have their own places, so they stay out of the page, the docs, the README and the app's screens:
 
 - **HeyGM's versions** are in the changelog and the release notes.
-  A game's own releases are a fine subject: "what the first release will look like" is about the reader's game.
+  A game's own releases are a fine subject: "what players get on launch day" is about the reader's game.
 - **How HeyGM itself is checked** is in `docs/` and in pull requests.
   How HeyGM checks the reader's game is a feature, so show it off.
 - **Team size as a number** has no place, because the studio grows with the job.

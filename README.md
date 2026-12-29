@@ -55,7 +55,7 @@ Eight steps take you from idea to release:
 
 1. **Idea.** Describe your game and shape it together.
 2. **Prototype.** Build the part that makes it unique, and find out if it's fun.
-3. **Plan.** Decide what the whole game and its first release look like.
+3. **Plan.** Decide what goes in, what stays out, and what players get on launch day.
 4. **Build.** Make one part at a time, and play each one.
 5. **Demo.** Put it in front of players, then go back and build the next part.
 6. **Polish.** Fix, balance and test.
