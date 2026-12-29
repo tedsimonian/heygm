@@ -21,6 +21,11 @@ import {
   pastedFileSchema,
   pathChangeSchema,
 } from "../game/path";
+import {
+  placeAnswerSchema,
+  playerMailSetupSchema,
+  playerMailViewSchema,
+} from "../game/playerPlaces";
 import type { ChannelDeclaration } from "./common";
 
 const repoId = z.string().min(1).max(64);
@@ -104,6 +109,28 @@ export const gameChannels = {
     reach: "views",
     request: z.tuple([repoId, z.string().min(1).max(40)]),
     response: gameViewSchema,
+  },
+  // What players said, gathered on the first mate's computer from the places the person chose.
+  "inf:game:mail": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId]),
+    response: playerMailViewSchema,
+  },
+  "inf:game:mail-save": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, playerMailSetupSchema.nullable()]),
+    response: playerMailViewSchema,
+  },
+  "inf:game:mail-gather": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, placeAnswerSchema.nullable()]),
+    response: playerMailViewSchema,
   },
   // The game opens on the first mate's own computer, so only its own window asks.
   // A game is named by its folder's id, or by the project id a task carries.

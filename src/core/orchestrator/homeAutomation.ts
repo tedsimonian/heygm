@@ -47,6 +47,7 @@ export function startHomeAutomation({
   repos,
   defaultBranchHead,
   offerAnswers,
+  gathersPlayers,
 }: {
   db: AppDatabase;
   decisions: DecisionModels;
@@ -76,6 +77,8 @@ export function startHomeAutomation({
   /** A repository folder's default-branch commit, fetched first when asked. */
   defaultBranchHead: (repoDir: string, fetch: boolean) => Promise<string>;
   offerAnswers?: Pick<OfferAnswers, "isDeclined">;
+  /** Gathers a game's player messages when the card is theirs (`PlayerMail.ran`). */
+  gathersPlayers?: (cardId: string) => boolean;
 }) {
   const scheduleStore = new ScheduleStore(db);
   // A reader over the usage ledger, whose one writer is `homeUsage`'s store.
@@ -97,7 +100,10 @@ export function startHomeAutomation({
     broadcastEvent,
     now,
     events: withTaskEvents(tasks, integrationEvents(integrations), supervisor.inPlaceWork.tagWaits),
-    raise: (cardId) => void supervisor.cards.putOffs.raiseCard(cardId),
+    // A game's card is about what players said since, so its run gathers that first (docs/automation.md).
+    raise: (cardId) => {
+      if (!gathersPlayers?.(cardId)) supervisor.cards.putOffs.raiseCard(cardId);
+    },
     // A hold's event rule ends its task's hold (docs/automation.md, "A rule that ends a hold").
     endHold: (taskId, ruleId, events) => supervisor.holdRules.ran(taskId, ruleId, events),
     removed: (rule) => supervisor.holdRules.ruleGone(rule),

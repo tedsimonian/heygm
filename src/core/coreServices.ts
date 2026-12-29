@@ -65,6 +65,7 @@ import type { GameMemories } from "./game/gameMemories";
 import type { GameNotebook } from "./game/gameNotebook";
 import type { GamePaths } from "./game/gamePaths";
 import type { GamePlay } from "./game/gamePlay";
+import type { PlayerMail } from "./game/playerMail";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
@@ -312,6 +313,7 @@ export type CoreServices = {
   gameDiaries: GameDiaries;
   /** New answers to a question of the path, when none it lists fits (docs/game-path.md, "Your own answer"). */
   freshChoices: FreshChoices;
+  playerMail: PlayerMail;
   gameMemories: GameMemories;
   /** Each game's notebook of decisions (docs/game-notebook.md). */
   gameNotebook: GameNotebook;

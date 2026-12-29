@@ -1,6 +1,7 @@
 import type { FmEvent } from "@shared/events";
 import type { DecisionRecord } from "@shared/provenance";
 import { describe, expect, it } from "vitest";
+import { playerCardId } from "../game/playerMailCard";
 import { openInMemoryDatabase } from "../storage/db";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { type ScheduleSpec, ScheduleStore } from "../storage/scheduleStore";
@@ -668,4 +669,30 @@ describe("Scheduler (R3)", () => {
     expect(fired).toHaveLength(2);
     expect(() => ticker.register("schedules", TICK_PERIOD_MS, () => {})).not.toThrow();
   });
+});
+
+/** A game's player messages come on one card each day (docs/automation.md, "A rule that gathers player messages"). */
+it("runs a game's player messages again each day, and a put-off card's rule once", () => {
+  const raised: string[] = [];
+  const store = new ScheduleStore(openInMemoryDatabase());
+  const scheduler = new Scheduler({
+    store,
+    notify: () => {
+      throw new Error("no first mate turn");
+    },
+    broadcastEvent: () => {},
+    raise: (card) => raised.push(card),
+  });
+  const daily = { kind: "daily", hour: 9, minute: 0 } as const;
+  const players = scheduler.create(daily, "gather", true, "Players", undefined, {
+    card: playerCardId("r1"),
+  });
+  const once = scheduler.create(daily, "show", true, "Card", undefined, { card: "card-later" });
+  scheduler.tick(players.nextFire);
+  expect(raised.sort()).toEqual(["card-later", playerCardId("r1")]);
+  expect(store.get(once.id)?.state).not.toBe("enabled");
+  const next = store.get(players.id);
+  expect(next?.state).toBe("enabled");
+  scheduler.tick(next?.nextFire ?? 0);
+  expect(raised.filter((card) => card === playerCardId("r1"))).toHaveLength(2);
 });

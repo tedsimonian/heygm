@@ -1,5 +1,6 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
+import { FIX_PLAYER_NOTE_OP } from "@shared/game/playerNoteOp";
 import { said, saidMark } from "@shared/i18n/said";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
 import {
@@ -30,6 +31,8 @@ const AUTO_SAVED_RESETS = contractChange("auto-saved-resets");
 
 /** The event screen's offer card's Turn on (`event-screen-offer.md`). */
 const EVENT_SCREEN_OFFER = contractChange("event-screen-offer");
+/** The card about what players said starts work on one of them (`game-player-messages.md`). */
+const PLAYER_MESSAGES = contractChange("game-player-messages");
 
 /** A rule's run card's Send my picks and Not now (`run-card.md`). */
 const RUN_CARD = contractChange("run-card");
@@ -82,6 +85,16 @@ export function readsSecretKeep(changes?: readonly string[]): boolean {
  */
 export function readsEventScreenOffer(changes?: readonly string[], system?: string): boolean {
   return isPhoneSystem(system) || listsChange(changes, EVENT_SCREEN_OFFER);
+}
+
+/**
+ * Whether a view reads the start buttons on a game's player messages card
+ * (`game-player-messages.md`): a desktop view that lists the change; the
+ * phone reads a host effect's operation as text. One without it reads what
+ * players said, with Not now alone.
+ */
+export function readsPlayerMessages(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, PLAYER_MESSAGES);
 }
 
 /**
@@ -177,6 +190,8 @@ export interface ActionReads {
   keepGoing: boolean;
   /** Keep in Secrets on an ask to keep a secret (`readsSecretKeep`); absent reads as true. */
   secretKeep?: boolean;
+  /** Start on a game's player messages card (`readsPlayerMessages`); absent reads as true. */
+  playerMessages?: boolean;
   /** Turn on on the event screen's offer (`readsEventScreenOffer`); absent reads as true. */
   eventScreen?: boolean;
   /** Bring into Secrets on a bring card (`readsSecretBring`); absent reads as true. */
@@ -210,6 +225,7 @@ export function actionReadsFor(hello: {
     keepGoing: readsKeepGoing(hello.protocolVersion, hello.changes, hello.system),
     secretKeep: readsSecretKeep(hello.changes),
     eventScreen: readsEventScreenOffer(hello.changes, hello.system),
+    playerMessages: readsPlayerMessages(hello.changes, hello.system),
     secretBring: readsSecretBring(hello.changes),
     secretGive: readsSecretGive(hello.changes, hello.system),
     savedReset: readsSavedReset(hello.changes),
@@ -226,6 +242,7 @@ export function actionReadsFor(hello: {
 const TASK_ALLOW_MARK = '"integration":"task"';
 const KEEP_GOING_MARK = '"op":"keep-going-on-credits"';
 const SECRET_KEEP_MARK = '"op":"secrets-keep"';
+const PLAYER_NOTE_MARK = `"op":"${FIX_PLAYER_NOTE_OP}"`;
 const EVENT_SCREEN_MARK = '"op":"turn-on-event-screen"';
 const SECRET_BRING_MARK = '"op":"secrets-bring"';
 const SECRET_GIVE_MARK = `"arg":"${GIVE_ANSWER}:`;
@@ -268,6 +285,8 @@ function unread(action: unknown, reads: ActionReads): boolean {
     return true;
   if (reads.secretKeep === false && effect.kind === "host" && effect.op === "secrets-keep")
     return true;
+  if (reads.playerMessages === false && effect.kind === "host" && effect.op === FIX_PLAYER_NOTE_OP)
+    return true;
   if (reads.eventScreen === false && effect.kind === "host" && effect.op === "turn-on-event-screen")
     return true;
   if (reads.secretBring === false && effect.kind === "host" && effect.op === "secrets-bring")
@@ -303,6 +322,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.keepGoing &&
     reads.secretKeep !== false &&
     reads.eventScreen !== false &&
+    reads.playerMessages !== false &&
     reads.secretBring !== false &&
     reads.secretGive !== false &&
     reads.savedReset !== false &&
@@ -354,6 +374,7 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (!reads.keepGoing && text.includes(KEEP_GOING_MARK)) ||
     (reads.secretKeep === false && text.includes(SECRET_KEEP_MARK)) ||
     (reads.eventScreen === false && text.includes(EVENT_SCREEN_MARK)) ||
+    (reads.playerMessages === false && text.includes(PLAYER_NOTE_MARK)) ||
     (reads.secretBring === false && text.includes(SECRET_BRING_MARK)) ||
     (reads.secretGive === false && text.includes(SECRET_GIVE_MARK)) ||
     (reads.savedReset === false && text.includes(SAVED_RESET_MARK)) ||

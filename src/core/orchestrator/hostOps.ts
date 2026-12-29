@@ -7,6 +7,7 @@ import type {
   TaskLifecycleOp,
   TaskMoveFrom,
 } from "@shared/cards";
+import { FIX_PLAYER_NOTE_OP } from "@shared/game/playerNoteOp";
 import { softHoldWords } from "@shared/holds";
 import {
   FSEVENTSD_AUTO_OFF_OP,
@@ -158,12 +159,18 @@ export class HostOps {
   private secretsDecision:
     | ((offer: string, answers?: readonly CardAnswer[]) => Promise<void>)
     | undefined;
+  private playerNote: ((arg: string | undefined) => void) | undefined;
   private eventScreen: ((arg: string | undefined) => void) | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
 
   /** The event screen's offer card turns the screen on (docs/automation.md, "Offering the screen"). */
   setEventScreen(turnOn: (arg: string | undefined) => void): void {
     this.eventScreen = turnOn;
+  }
+
+  /** The GM's card about what players said starts the work on one of them (docs/game-path.md, "Player messages"). */
+  setPlayerNote(start: (arg: string | undefined) => void): void {
+    this.playerNote = start;
   }
 
   /** App-raised offer cards record a no across restarts (`OfferAnswers`, INF-9313 part 2). */
@@ -328,6 +335,9 @@ export class HostOps {
         return {};
       case "turn-on-event-screen":
         this.eventScreen?.(effect.arg);
+        return {};
+      case FIX_PLAYER_NOTE_OP:
+        this.playerNote?.(effect.arg);
         return {};
       case CHANGE_SETTING_OP:
         void this.settingPress?.start(effect.arg);

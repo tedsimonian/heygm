@@ -11,6 +11,7 @@ import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import type { DecisionRecord } from "@shared/provenance";
 import { cutText } from "@shared/textCut";
 import { seatWords } from "../axi/appToolWords";
+import { playerCardId } from "../game/playerMailCard";
 import type { InboxRow } from "../storage/inboxStore";
 import type {
   CarriedNotes,
@@ -229,6 +230,15 @@ export type RuleChanges = {
   standingStarts?: AutomationStandingStarts;
 };
 
+/**
+ * A rule that ends after one run: a one-time one, a hold's and a put-off
+ * card's. The card a game's player messages come on is shown again each day.
+ */
+const runsOnce = ({ spec, card, task }: Pick<ScheduleRecord, "spec" | "card" | "task">): boolean =>
+  spec.kind === "once" ||
+  task !== undefined ||
+  (card !== undefined && !card.startsWith(playerCardId("")));
+
 /** One event across every rule listening to it, whatever each one filters. */
 function listenerKey(spec: { integration: string; event: string }): string {
   return `${spec.integration}\u0000${spec.event}`;
@@ -353,10 +363,9 @@ export class Scheduler {
         continue;
       }
       const missed = missedOccurrences(record.spec, record.nextFire, now);
-      const next =
-        record.spec.kind === "once" || record.card || record.task
-          ? { nextFire: record.nextFire, state: "completed" as const }
-          : { nextFire: computeNextFire(record.spec, now), state: "enabled" as const };
+      const next = runsOnce(record)
+        ? { nextFire: record.nextFire, state: "completed" as const }
+        : { nextFire: computeNextFire(record.spec, now), state: "enabled" as const };
       const project = record.projectId ? this.options.projectOf?.(record.projectId) : undefined;
       const unsent = this.unsent(record);
       if (unsent && this.fold(record, unsent, missed, next, project)) continue;
@@ -392,7 +401,7 @@ export class Scheduler {
    * while this computer's clock was ahead, and would stay silent for as long as it was.
    */
   private pullBack(record: ScheduleRecord, now: number): void {
-    if (record.spec.kind === "once" || record.card || record.task) return;
+    if (runsOnce(record)) return;
     const next = computeNextFire(record.spec, now);
     if (record.nextFire > next) this.options.store.setNextFire(record.id, next);
   }

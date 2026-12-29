@@ -20,8 +20,10 @@ import {
   askAgain,
   changeNotes,
   PLAYER_NOTES_MAX,
+  PLAYERS_VERSION,
   type PlayerNote,
   type PlayerNoteView,
+  type PlayersFile,
   playersFileSchema,
 } from "@shared/game/players";
 import * as m from "@shared/i18n/messages.generated";
@@ -138,7 +140,7 @@ export class GamePaths {
   fixNote(
     repoId: string,
     noteId: string,
-    start: (text: string) => Promise<{ taskId: string }>,
+    start: (text: string, gathered?: PlayerNote) => Promise<{ taskId: string }>,
   ): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {
       const journey = this.journeyOf(await this.read(repo));
@@ -148,12 +150,39 @@ export class GamePaths {
       if (note.taskId) return this.view(repo, journey);
       // Its helper works in a copy made from the last save.
       await this.keep(repo);
-      const { taskId } = await start(note.text);
+      const { taskId } = await (note.kind ? start(note.text, note) : start(note.text));
       await this.writePlayers(
         repo,
         notes.map((one) => (one.id === noteId ? { ...one, to: "open", taskId } : one)),
       );
       return this.view(repo, journey);
+    });
+  }
+
+  /** The notes as their file holds them, for what gathers more. */
+  notes(repoId: string): Promise<PlayerNoteView[]> {
+    return this.inTurn(repoId, async (repo) => {
+      this.journeyOf(await this.read(repo));
+      return (await this.players(repo)).map((note) => this.withEnd(note));
+    });
+  }
+
+  /**
+   * Puts what the app gathered from players into the notes (`playerSort.ts`),
+   * in the game's turn, so a choice the person made meanwhile stands.
+   */
+  gatherNotes(
+    repoId: string,
+    join: (notes: readonly PlayerNoteView[], round: number) => PlayerNote[],
+  ): Promise<void> {
+    return this.inTurn(repoId, async (repo) => {
+      const { round } = this.journeyOf(await this.read(repo));
+      const before = await this.players(repo);
+      const after = join(
+        before.map((note) => this.withEnd(note)),
+        round,
+      ).map(({ ended: _, ...note }: PlayerNoteView) => note);
+      if (JSON.stringify(after) !== JSON.stringify(before)) await this.writePlayers(repo, after);
     });
   }
 
@@ -290,7 +319,7 @@ export class GamePaths {
   }
 
   private async writePlayers(repo: RepoView, notes: PlayerNote[]): Promise<void> {
-    const file = { version: 1, notes } satisfies { version: 1; notes: PlayerNote[] };
+    const file: PlayersFile = { version: PLAYERS_VERSION, notes };
     await replaceFile(
       join(await this.folder(repo), PLAYERS_FILE),
       `${JSON.stringify(file, null, 2)}\n`,

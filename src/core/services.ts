@@ -44,8 +44,10 @@ import { startFreshChoices } from "./game/freshChoices";
 import { GameEditors } from "./game/gameEditors";
 import { GameMemories } from "./game/gameMemories";
 import { GamePaths } from "./game/gamePaths";
+import { startGameTurns } from "./game/gameTurns";
 import { homeGameNotebook } from "./game/homeGameNotebook";
 import { startHomeGames } from "./game/homeGames";
+import { startHomePlayerMail } from "./game/homePlayerMail";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -790,7 +792,7 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
-  const freshChoices = startFreshChoices({
+  const gameTurns = startGameTurns({
     paths,
     settings,
     vault,
@@ -799,6 +801,7 @@ async function buildServices(
     selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
   });
+  const freshChoices = startFreshChoices(gameTurns);
   const gameNotebook = homeGameNotebook({
     db,
     repos,
@@ -1217,6 +1220,19 @@ async function buildServices(
   supervisor.hostOps.setDeclineOffer((arg) => {
     offerAnswers.recordFromArg(arg);
   });
+  const playerMail = startHomePlayerMail({
+    paths,
+    gamePaths,
+    integrations,
+    supervisor,
+    gameTurns,
+    scheduler: () => automationScheduler,
+    repos,
+    ...(standIns.steamUrl ? { steam: standIns.steamUrl } : {}),
+    emit,
+    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    now: ticker.now,
+  });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
     db,
     decisions,
@@ -1234,6 +1250,7 @@ async function buildServices(
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
+    gathersPlayers: (cardId) => playerMail.ran(cardId),
   });
   automationScheduler = scheduler;
   // Restored cards drew their project-files lines before the rules had names.
@@ -1705,6 +1722,7 @@ async function buildServices(
     gamePlay,
     gameDiaries,
     freshChoices,
+    playerMail,
     gameMemories: new GameMemories(paths.gameMemoryFile),
     gameNotebook,
     projectSetups,

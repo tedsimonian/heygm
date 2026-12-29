@@ -58,6 +58,8 @@ export type AppPaths = {
   playtestFile: string;
   /** What the person asked to remember for their next games (docs/game-path.md). */
   gameMemoryFile: string;
+  /** Where each game's player messages come from, and how far each place was read (docs/game-path.md). */
+  playerMailFile: string;
   /**
    * The freeze recorder's bounded record (docs/freeze-recorder.md): one
    * JSON line per main thread stall, written only by its watchdog thread.
@@ -235,6 +237,7 @@ export function appPathsFor(userData: string): AppPaths {
     privateSitesFile: join(userData, "private-sites.json"),
     playtestFile: join(userData, "playtest.json"),
     gameMemoryFile: join(userData, "game-memory.json"),
+    playerMailFile: join(userData, "player-messages.json"),
     freezeRecordPath: join(userData, "freezes.jsonl"),
     freezeTallyPath: join(userData, "freeze-tally.json"),
     passRecordPath: join(userData, "minute-passes.jsonl"),

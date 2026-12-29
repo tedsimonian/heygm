@@ -14,6 +14,7 @@ import type {
   PathChange,
   PathStepId,
 } from "./path";
+import type { PlaceAnswer, PlayerMailSetup, PlayerMailView } from "./playerPlaces";
 
 /** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md) and its editors. */
 export type GameApi = {
@@ -33,6 +34,13 @@ export type GameApi = {
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
   /** Hands one of the players' notes to a plain model to fix. */
   fixNote: (repoId: string, noteId: string) => Promise<GameView>;
+  /** What the app gathers from players, and where (docs/game-path.md, "Player messages"). */
+  mail: (repoId: string) => Promise<PlayerMailView>;
+  /** Saves the places and how often; null stops gathering. */
+  saveMail: (repoId: string, setup: PlayerMailSetup | null) => Promise<PlayerMailView>;
+  /** Reads the places now; `answer` is the person's answer to a question a place asked. */
+  gatherMail: (repoId: string, answer?: PlaceAnswer) => Promise<PlayerMailView>;
+  onMail: (listener: (mail: PlayerMailView) => void) => () => void;
   /**
    * Opens the game on the computer HeyGM runs on: one task's build, or the
    * newest there is. A game with a path counts it for `step`, or for the step
