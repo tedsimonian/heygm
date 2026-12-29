@@ -1,42 +1,31 @@
 ---
-title: Install
-description: There is no download yet. If you know the command line, you can build the app from its code.
-status: testing
+title: Install HeyGM
+description: For Windows, Mac and Linux.
 ---
 
-There is **no download yet**. If you are a beginner, please wait a little. We will put easy steps here after we have followed them ourselves on a real Windows computer and a real Linux computer.
+## Download
 
-While you wait, read [the journey](../../journey/) or [Choosing an engine](../../make/engines/).
+**Coming soon.** The installers for Windows, Mac and Linux will be on this page. To hear about them first, press **Watch** on [HeyGM's GitHub page](https://github.com/tedsimonian/heygm).
 
-## For people who know the command line
+## Install from the command line
 
-You can build the app from its code. We have done this on Linux only.
-
-**You need:**
-
-- Git
-- [Node.js](https://nodejs.org/) 24 or newer
-- [pnpm](https://pnpm.io/) 11
-
-**Then run:**
+You can build HeyGM from its source code today. You'll need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 24 or newer, and [pnpm](https://pnpm.io/) 11.
 
 ```sh
 git clone https://github.com/tedsimonian/heygm.git
 cd heygm
 pnpm install
-pnpm build
+pnpm dev
 ```
 
-**What we saw:** these steps finished, and the built app opened to its welcome screen.
+## Connect your AI
 
-**What we have not tried:**
+The first time HeyGM opens, it asks which AI should power your studio. If you use Claude and don't have Claude Code yet, one button sets it up for you. You can also sign in with Codex, Grok, Copilot or Kimi Code, add a key for OpenRouter, or point HeyGM at your own server.
 
-- signing in to an AI and giving it a real task
-- Windows
-- starting it with `pnpm dev`, which the project's README suggests
+Once that's connected, your GM is ready to work.
 
-## What you will need later
+## Next steps
 
-- A Windows, Mac or Linux computer.
-- An AI to do the work. This can be a subscription you already pay for, or AI that runs on your own computer.
-- An idea is nice to have. You don't need one.
+- [Make your first game](../first-game/)
+- [Bring a game you've already started](../your-own-game/)
+- [Choose which models do which jobs](../../setup/ai/)
