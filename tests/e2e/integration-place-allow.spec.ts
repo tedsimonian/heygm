@@ -9,6 +9,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { openCardRest } from "./rails";
 import {
   GITHUB_PLACE_CALLS,
   GITHUB_PLACE_MARKER,
@@ -64,10 +65,11 @@ test("a crewmate's task yes on GitHub covers its later adds and changes in that 
     INTEGRATION_ASK_WORDS.addOrChange("issues"),
   );
   await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_PLACE_REASON);
-  await expect(body.locator("[data-inf-ask-reach]")).toContainText(
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-reach]")).toContainText(
     INTEGRATION_ASK_WORDS.taskChanges,
   );
-  await expect(body.locator("[data-inf-ask-still]")).toHaveText(
+  await expect(rest.locator("[data-inf-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillRemovals} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   // The exact request waits in its fold until the captain opens it.
@@ -103,7 +105,7 @@ test("a crewmate's task yes on GitHub covers its later adds and changes in that 
   await expect(removalBody.locator("[data-inf-ask-facts]")).toContainText(
     INTEGRATION_ASK_WORDS.remove("issues/comments/1"),
   );
-  await expect(removalBody.locator("[data-inf-ask-still]")).toHaveText(
+  await expect((await openCardRest(page)).locator("[data-inf-ask-still]")).toHaveText(
     `${INTEGRATION_ASK_WORDS.stillChanges} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   if (evidenceDir) await regionShot(removal, join(evidenceDir, "removal-card-after.png"));

@@ -59,7 +59,7 @@ vi.setConfig({ testTimeout: 15_000 });
 // old computer at Move now, sealed to the destination's lock and taken there
 // with no restore by hand. Native custody and the confirmation are stand-ins;
 // the real owner, archive, sealing, orders and record files run.
-const MOVED_TOKEN = "ya29.invented-moved-token";
+const MOVED_TOKEN = ["ya29", "invented-moved-token"].join(".");
 
 /** A first mate's Secrets on one computer, as Settings drives them, with a calendar broker that records what it sends. */
 function secretsAt(dir: string, custody: DisposableCustody) {

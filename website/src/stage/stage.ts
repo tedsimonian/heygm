@@ -53,6 +53,7 @@ const REST_PHONE = [
 ];
 const PLUG = 0.7; // the part of each step in which its cartridge travels. The rest is time to read.
 const TURN = 7.5; // seconds for one cartridge to go in, play and come back
+const PACE = 2.4; // steps in a second, at most, where the steps are a list that scrolls by
 
 export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -93,7 +94,6 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const hero = find('.top');
 	const talk = find('.talk');
 	const map = find('.map');
-	const list = find('.map nav');
 	const tell = [...find('.map .tell').children]; // the opening words, then the words of each step
 	const pay = find('.pay');
 	const end = find('.end');
@@ -104,33 +104,54 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	}));
 	const shots = [...home.querySelectorAll<HTMLInputElement>('[name=shot]')];
 
+	// A finger moves the page before the scene can follow, so what stood on the page shook beside its words. There the
+	// canvas lies on the page and scrolls with it, a little taller than the screen, and only its place is set again here.
+	const onPage = matchMedia('(pointer: coarse)').matches;
+	const sheet = canvas.parentElement!;
+	const screen = document.createElement('i');
+	if (onPage) {
+		sheet.classList.add('on-page');
+		screen.className = 'screen';
+		sheet.append(screen);
+	}
+	// The styles hold the steps still on a wide window, and let them scroll by as a list on the others.
+	const holds = matchMedia('(min-width: 60.01rem) and (min-height: 40rem)');
+
 	let w = 0;
 	let h = 0;
+	let spare = 0; // how much taller the canvas is than the screen, above and below
 	let deep = 1;
 	let detail = 2;
 	let phone = false;
 	function resize() {
-		const nw = canvas.clientWidth;
-		const nh = canvas.clientHeight;
+		const nw = onPage ? sheet.clientWidth : canvas.clientWidth;
+		const nh = onPage ? screen.clientHeight : canvas.clientHeight;
 		if (nw === w && nh === h) return;
 		w = nw;
 		h = nh;
 		phone = w < 960;
 		renderer.setPixelRatio(Math.min(devicePixelRatio, detail < 2 ? 1 : w * h > 2.5e6 ? 1.25 : phone ? 2 : 1.75));
-		renderer.setSize(w, h, false);
+		spare = onPage ? Math.round(h * 0.2) : 0;
+		renderer.setSize(w, h + spare * 2, false);
+		if (onPage) {
+			canvas.style.height = `${h + spare * 2}px`;
+			// It reaches up behind the header of the page.
+			sheet.style.top = `${-home.getBoundingClientRect().top - scrollY}px`;
+		}
 		deep = h / UNIT / 2 / Math.tan((camera.fov * Math.PI) / 360);
 		camera.aspect = w / h;
 		camera.position.z = deep;
 		camera.near = 1;
 		camera.far = deep + 20;
+		if (onPage) camera.setViewOffset(w, h, 0, -spare, w, h + spare * 2);
 		camera.updateProjectionMatrix();
 		sun.position.set(-3.5, 6, 11);
 		const across = w / UNIT / 2 + 1;
-		const down = h / UNIT / 2 + 1;
+		const down = (h / 2 + spare) / UNIT + 1;
 		Object.assign(sun.shadow.camera, { left: -across, right: across, top: down, bottom: -down, near: 0.5, far: 40 });
 		sun.shadow.camera.updateProjectionMatrix();
 		const far = 1 + 1.6 / deep;
-		board.resize((w / UNIT) * far, (h / UNIT) * far);
+		board.resize((w / UNIT) * far, ((h + spare * 2) / UNIT) * far);
 	}
 	function repaint() {
 		const css = getComputedStyle(document.documentElement);
@@ -151,6 +172,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const tilt = { x: 0, y: 0 };
 	let clock = 0;
 	let hop = 0; // jumps to 1 when a cartridge clicks in, then falls back to 0
+	let come = 0; // how many steps the scene has shown, where they scroll by
 	let lastIn = '';
 	let talkStart = -1;
 	let played = false; // the person chose Before or After
@@ -178,6 +200,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		clock += dt;
 		const t = clock;
 		const scroll = scrollY / UNIT;
+		if (onPage) canvas.style.transform = `translateY(${scrollY - spare}px)`;
 		const box = (el: Element) => el.getBoundingClientRect();
 		const rHero = box(hero);
 		const rTalk = box(talk);
@@ -185,7 +208,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		const rPay = box(pay);
 		const rEnd = box(end);
 
-		board.update(t, scroll);
+		board.update(t, scroll, onPage ? 1 + 1.6 / deep : 0);
 
 		// Where the console is: at its place in this part of the page, or on its way to the next one.
 		const middle = h / 2;
@@ -229,7 +252,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		const mapOn = rMap.top < h * 1.2 && rMap.bottom > -h * 0.2;
 		let inside = -1; // which cartridge plays on the screen
 		const clicked = (name: string) => {
-			if (name && name !== lastIn) hop = 1;
+			if (name && name !== lastIn && (holds.matches || hop === 0)) hop = 1;
 			lastIn = name;
 		};
 		let slot = '';
@@ -272,14 +295,21 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		let plugged = 0;
 		let carried = 0; // from 0 to 1 while a cartridge is on its way
 		if (mapOn) {
-			const rList = box(list);
-			const pinned = rMap.height > h * 1.4;
-			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.76 : (h * 0.92 - rList.top) / (rList.height + h * 0.1);
-			const steps = done * cells.length;
+			const places = cells.map(box);
+			let due: number; // how far the page has come
+			if (holds.matches) come = due = (clamp(-rMap.top / (rMap.height - h)) / 0.76) * cells.length;
+			else {
+				// Each cartridge comes with its own row. After a quick swipe the scene takes its time for the last one,
+				// and the ones before it are in their places already.
+				due = places.reduce((sum, r) => sum + clamp((h * 0.92 - r.top) / (h * 0.3)), 0);
+				come = clamp(come, due - 1, due + 1);
+				come += clamp(due - come, -dt * PACE, dt * PACE);
+			}
+			const steps = come;
 			plugged = clamp(Math.floor(steps + 1 - PLUG), 0, cells.length);
+			const named = clamp(Math.floor(due + 1 - PLUG), 0, cells.length);
 			told = plugged;
-			const spots = cells.map((c) => {
-				const r = box(c);
+			const spots = places.map((r) => {
 				const s = (Math.min(r.width / 1.75, r.height / 2.2) / UNIT) * 0.98;
 				return { x: px(r.left + r.width / 2), y: py(r.top + r.height / 2) + s * 0.06, s, top: py(r.top) };
 			});
@@ -289,13 +319,22 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 				const go = clamp((steps - i) / PLUG); // 0 in the console, 1 in the board
 				o.visible = go > 0;
 				if (go > 0 && go < 1) carried = go;
-				const over = go === 1 && li.matches(':hover, :focus-within') ? 1 : 0;
+				const over = go === 1 && li.matches(onPage ? ':focus-within' : ':hover, :focus-within') ? 1 : 0;
 				if (over) told = i + 1;
 				o.userData.up = mix(o.userData.up ?? 0, over, Math.min(1, dt * 12));
 				const up = o.userData.up as number;
+				// One that never flew, because the page went by too fast, grows in its place.
+				o.userData.grown = go === 0 ? 0 : go < 1 || dt === 0 ? 1 : Math.min(1, (o.userData.grown ?? 0) + dt * 4);
+				p.s *= 0.6 + 0.4 * ease(o.userData.grown);
 				const high = 0.75 * p.s * (1 - click(clamp((go - 0.84) / 0.16)));
-				travel(o, { x: p.x, y: p.y + high, z: 0.1, s: p.s * (1 + up * 0.05), rx: -0.1, ry: up * Math.sin(t * 5) * 0.12, rz: 0 }, pose, (1 - clamp(go / 0.8)) * 0.72);
-				li.classList.toggle('in', i < plugged);
+				const at: Pose = { x: p.x, y: p.y + high, z: 0.1, s: p.s * (1 + up * 0.05), rx: -0.1, ry: up * Math.sin(t * 5) * 0.12, rz: 0 };
+				if (holds.matches) travel(o, at, pose, (1 - clamp(go / 0.8)) * 0.72);
+				else {
+					// The console is far away up the page, so the cartridge comes in from the edge beside its row, clear of the words.
+					const off = 1 - ease(clamp(go / 0.8));
+					put(o, { ...at, x: mix(at.x, -w / UNIT / 2 - p.s * 1.2, off), y: at.y + off * 0.3, z: at.z + off * 0.8, rz: off * 0.5 });
+				}
+				li.classList.toggle('in', i < named);
 			});
 			const again = circuit.update(spots, plugged, dt);
 			cells.forEach((c, i) => c.closest('li')!.classList.toggle('now', i === told - 1 || i === again));
@@ -421,6 +460,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		},
 		stop() {
 			cancelAnimationFrame(raf);
+			sheet.classList.remove('on-page');
 			document.removeEventListener('visibilitychange', run);
 			renderer.dispose();
 		},

@@ -15,6 +15,7 @@ import type { TaskDetail } from "../../src/shared/tasks";
 import { SAMPLE_NOTES, serveNotesHttp } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { startCustomApiFixture } from "./customApiFixture";
+import { justTalkFromStart } from "./firstLaunch";
 import { STUB_LOGIN, startGitHubStub } from "./githubStub";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -199,7 +200,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     const account = await test.step("set up: only a custom connection, in use", async () => {
       const connected = await connectCustomOnly(page, server.baseUrl, protocol);
       await expect.poll(() => gateOpen(page)).toBe(false);
-      await askFirstmate(page, "Please pause the work for now");
+      await askFirstmate(page, "Please pause the work for now", undefined, justTalkFromStart);
       return connected;
     });
 

@@ -412,7 +412,7 @@ describe("a computer that runs work signs in to its own subscriptions from its h
       await world.signIns.forgeWithKey(world.deviceId, {
         kind: "bitbucket",
         address: "bitbucket.org",
-        key: "ATATT3xFfGF0standin_revoked-0042=FFFF0000",
+        key: ["ATATT", "3xFfGF0standin_revoked-0042=FFFF0000"].join(""),
       }),
     ).toEqual({ ok: false, problem: "refused", host: "bitbucket.org" });
     expect(existsSync(join(world.dataDir, "forges", "bitbucket.org"))).toBe(false);

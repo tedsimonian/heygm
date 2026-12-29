@@ -1,0 +1,58 @@
+---
+title: Storyboard your game
+description: Write the story, lay out the scenes, and have the whole studio build from it.
+---
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
+
+Stories in games drift. A name changes spelling, a character knows a secret two chapters early, and a cutscene still mentions the sword you took out in spring. HeyGM keeps your story in one place, and everyone who builds the game reads it from there.
+
+<Try
+	scene="branch"
+	title="The owl makes Pip an offer"
+	alt="A small story map. The path lights up from the owl to Pip, then to a lamp and home, or to the forest and a chest."
+	pick={{ key: 'pick', options: ['Take the lamp', 'Trust the forest'] }}
+/>
+
+## The whole story at a glance
+
+<Look
+	alt="The Story screen: four scene cards in two chapters named Lost and The way back. Two are marked Approved and two Waits for you."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Scenes', text: 'Your game scene by scene, chapter by chapter. Move a card, or open it to write the script and the branches.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Approved', text: 'The studio only builds from pages you\'ve approved, so an idea you\'re still turning over never sneaks into the game.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'Waiting', text: 'Drafts are yours to play with. If you change an approved page, HeyGM shows you which finished work was based on the old one.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Write and World', text: 'Write is for the words. World holds your characters, places, items and secrets, a page for each.' },
+	]}
+/>
+
+## A world that remembers itself
+
+Mention a character anywhere, and HeyGM underlines the name. One glance tells you who that is, where they first appear and what they're connected to. Misspell it, and it catches that too.
+
+It also looks for clashes, such as a character who dies in chapter two and opens a shop in chapter four, and shows you both lines side by side.
+
+## Help, without losing your voice
+
+Ask for a suggestion on any page, then use it, change it or ignore it. Can't decide which AI should write? **Try the blind test:** give a few models the same moment, read them with the names hidden, and pick the one that sounds like your game.
+
+## For every kind of game
+
+<Pick
+	title="What does your story need?"
+	answers={[
+		{ pick: 'Scenes', name: 'Scenes', text: 'Chapters, cutscenes, choices and branches.' },
+		{ pick: 'Things to find', name: 'Things to find', text: 'Notes, clues and secrets that players piece together.' },
+		{ pick: 'Lines', name: 'Lines', text: 'Dialogue that changes with what the player has done.' },
+		{ pick: 'Made-up people', name: 'Made-up people', text: 'Crowds, customers and villagers, created from rules you set.' },
+	]}
+/>
+
+A story game can use all of it. A platformer might need four scenes and a hero.
+
+## Next steps
+
+- [Shape your game's other systems](../editors/) in the editors
+- [Give your characters a voice](../game-tools/) with ElevenLabs
+- [Translate your story](../../guides/languages/) once the words are settled

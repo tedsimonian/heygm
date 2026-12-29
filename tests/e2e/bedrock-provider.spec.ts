@@ -20,7 +20,7 @@ import {
 import { BEDROCK_BILLED } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereFirstMateLives, firstGameBox, justTalkFromStart } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
 import { bubbleWords, mateBubble } from "./lastTurn";
@@ -88,18 +88,17 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await expect
       .poll(() => aws.calls.find((call) => call.model === BEDROCK_MODEL && call.check)?.signed)
       .toBe(true);
-    await expect(promptInput(page)).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     const { userDataDir, homeDir } = launched;
     const checks = aws.calls.filter((call) => call.check).length;
     expect(checks).toBeGreaterThan(1);
     await launched.close();
     launched = await launchApp({ userDataDir, homeDir, env });
     page = launched.page;
-    const input = promptInput(page);
-    await expect(input).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     expect(aws.calls.filter((call) => call.check)).toHaveLength(checks);
-    await input.fill("Reply to this test message.");
-    await pressKey(input, "Enter");
+    await justTalkFromStart(page, "Reply to this test message.");
+    const input = promptInput(page);
     const reply = bubbleWords(mateBubble(page));
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
@@ -407,7 +406,7 @@ test("a Bedrock account sent through the organization's own address names it on 
     const key = page.getByPlaceholder(BEDROCK_SIGN_IN.key);
     await key.fill(BEDROCK_KEY);
     await pressKey(key, "Enter");
-    await expect(promptInput(page)).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     expect(
       gateway.calls.some((call) => call.model === BEDROCK_MODEL && call.check && call.signed),
     ).toBe(true);
@@ -453,15 +452,14 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     const profile = page.getByPlaceholder("default", { exact: true });
     await profile.fill(BEDROCK_PROFILE);
     await pressKey(profile, "Enter");
-    const input = promptInput(page);
-    await expect(input).toBeEnabled();
+    await expect(firstGameBox(page)).toBeEnabled();
     expect(
       aws.calls.some((call) => call.model === BEDROCK_MODEL && call.check && call.signed),
     ).toBe(true);
     const requestsBeforeRenewal = aws.calls.filter((call) => !call.check).length;
     aws.requireProfileRotation(launched.homeDir);
-    await input.fill("Answer after the AWS sign-in renews.");
-    await pressKey(input, "Enter");
+    await justTalkFromStart(page, "Answer after the AWS sign-in renews.");
+    const input = promptInput(page);
     const reply = bubbleWords(mateBubble(page));
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();

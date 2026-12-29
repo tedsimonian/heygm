@@ -27,7 +27,7 @@ import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { openRecord, recordFrame, showRecordTab } from "./rails";
+import { openCardRest, openRecord, recordFrame, showRecordTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ELSEWHERE_OUTCOME,
@@ -354,8 +354,8 @@ test("under Ask first a side-effect task's reply that names a heard direction as
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 45_000 })
     .toContain(MODE_WORDS.passedNothing(SEND_ON_DIRECTION.allowance, { once: true }));
   expect(github?.requests()).not.toContain(REPLY_CALL);
-  const body = cardBody(page, APPROVAL_TITLE);
-  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
   await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
 
   await pressKey(

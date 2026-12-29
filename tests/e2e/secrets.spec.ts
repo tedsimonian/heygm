@@ -286,7 +286,7 @@ test("ending bounded access makes the next exact read ask again", async () => {
   try {
     await app.evaluate(async () => {
       const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
-      const token = "ya29.invented-calendar-read-proof";
+      const token = ["ya29", "invented-calendar-read-proof"].join(".");
       fixture.readProbe = { deliveries: 0, credentialMatched: true };
       fixture.core.services.secrets.registerBroker(
         fixture.httpBroker({

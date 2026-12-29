@@ -1,0 +1,20 @@
+---
+// A checklist to tick off on the page.
+import Moves from './Moves.astro';
+
+interface Props {
+	title: string;
+	items: string[];
+	/** Said when everything is ticked. */
+	end: string;
+}
+const { title, items, end } = Astro.props;
+---
+
+<Moves />
+<tick-list class="play ticks not-content" data-end={end}>
+	<p class="try-title">{title}</p>
+	<span class="bar"></span>
+	{items.map((item) => <label><input type="checkbox" /><span set:html={item} /></label>)}
+	<p class="try-say" data-say aria-live="polite"></p>
+</tick-list>
