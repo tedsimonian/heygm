@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "release-mac-job",
+      "reason": "A release with installers now builds the Mac files too. Installers are off, so people see nothing new."
+    }
+  ]
+}
