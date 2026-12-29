@@ -549,14 +549,24 @@
   text-align: start;
   cursor: pointer;
 }
+/* The field's words stand at the end of the name's line, or nowhere, so a press moves nothing. */
 [data-connects-column] button > span {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  overflow: hidden;
   overflow-wrap: anywhere;
 }
-[data-connects-column] button > small {
-  flex: none;
-  max-width: 50%;
+[data-connects-column] button > span > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+[data-connects-column] button > span > small {
+  height: 1lh;
+  margin-block-end: -1lh;
   color: var(--fg-2);
 }
 [data-connects-column] button:hover {
@@ -589,11 +599,10 @@
 [data-connects-column] button[aria-pressed="true"] {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent);
-  font-weight: 600;
 }
 [data-connects-column] button[data-connects-more] {
   min-height: 32px;
-  border-color: transparent;
+  border-style: dashed;
   background: transparent;
   color: var(--fg-2);
   font-size: var(--text-sm);

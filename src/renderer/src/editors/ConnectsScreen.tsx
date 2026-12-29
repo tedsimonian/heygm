@@ -7,7 +7,7 @@ import {
 } from "@shared/editors/connections";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../design";
 import { Input } from "../design/core/Input";
 import { focusWithRing } from "../design/focus";
@@ -164,6 +164,33 @@ export function ConnectsScreen({
   );
 }
 
+/** A field called Set says nothing new under the heading Sets. */
+const saysSame = (title: string, label = ""): boolean =>
+  title.toLowerCase().startsWith(label.toLowerCase());
+
+type Spot = { x: number; y: number };
+const middle = (at: DOMRect, right: boolean): Spot => ({
+  x: right ? at.right : at.left,
+  y: at.top + at.height / 2,
+});
+/** Where a line can pass a column: between two of what stands in it, or over or under them all. */
+const gapsOf = (stands: readonly DOMRect[]): number[] => [
+  (stands[0]?.top ?? 0) - 8,
+  ...stands.slice(1).map((one, n) => ((stands[n]?.bottom ?? one.top) + one.top) / 2),
+  (stands.at(-1)?.bottom ?? 0) + 8,
+];
+/** A soft line from stop to stop, level at each; between two in one column it swings out beside them. */
+const lineThrough = ([first, ...rest]: readonly Spot[], beside: boolean): string => {
+  let [x, y] = [first?.x ?? 0, first?.y ?? 0];
+  let d = `M${x} ${y}`;
+  for (const to of rest) {
+    const [c1, c2] = beside ? [x + 28, to.x + 28] : [(x + to.x) / 2, (x + to.x) / 2];
+    d += `C${c1} ${y} ${c2} ${to.y} ${to.x} ${to.y}`;
+    [x, y] = [to.x, to.y];
+  }
+  return d;
+};
+
 function Picture({
   columns,
   connections,
@@ -191,7 +218,6 @@ function Picture({
 }) {
   const web = useRef<HTMLDivElement>(null);
   const lines = useRef<SVGSVGElement>(null);
-  const titles = useId();
   /** The picture is one stop for Tab, at the thing the keyboard was on last. */
   const [stop, setStop] = useState<string | null>(null);
   const drawn = columns.map((column) =>
@@ -207,9 +233,17 @@ function Picture({
     const [box, svg] = [web.current, lines.current];
     if (!box || !svg) return;
     const from = box.getBoundingClientRect();
-    const spots = new Map<string, DOMRect>();
-    for (const one of box.querySelectorAll<HTMLElement>("[data-thing]"))
-      spots.set(one.dataset.thing ?? "", one.getBoundingClientRect());
+    const spots = new Map<string, { column: number; at: DOMRect }>();
+    const all = [...box.querySelectorAll<HTMLElement>("[data-connects-column]")].map(
+      (one, column) => {
+        for (const thing of one.querySelectorAll<HTMLElement>("[data-thing]"))
+          spots.set(thing.dataset.thing ?? "", { column, at: thing.getBoundingClientRect() });
+        const stands = [...one.querySelectorAll("h3, button")].map((it) =>
+          it.getBoundingClientRect(),
+        );
+        return { at: one.getBoundingClientRect(), gaps: gapsOf(stands) };
+      },
+    );
     // What waits behind "more" is led to that line, so nothing looks unused that is not.
     const more = new Map(
       columns.flat().flatMap(({ source, things }) => things.map(({ key }) => [key, `+${source}`])),
@@ -220,14 +254,29 @@ function Picture({
       const b = spots.get(used) ?? spots.get(more.get(used) ?? "");
       if (!a || !b || a === b) continue;
       const on = picked !== null && (user === picked || used === picked);
-      const y1 = a.top + a.height / 2 - from.top;
-      const y2 = b.top + b.height / 2 - from.top;
-      const level = Math.abs(a.left - b.left) < 4;
-      const right = b.left > a.left;
-      const x1 = (level || right ? a.right : a.left) - from.left;
-      const x2 = (level || !right ? b.right : b.left) - from.left;
-      const [c1, c2] = level ? [x1 + 28, x2 + 28] : [(x1 + x2) / 2, (x1 + x2) / 2];
-      const d = `M${x1} ${y1}C${c1} ${y1} ${c2} ${y2} ${x2} ${y2}`;
+      const right = b.at.left > a.at.left;
+      const stops = [middle(a.at, a.column === b.column || right)];
+      // Past the columns between, a line runs through a gap and never behind a name.
+      const step = Math.sign(b.column - a.column);
+      const goal = b.at.top + b.at.height / 2;
+      for (let n = a.column + step; step !== 0 && n !== b.column; n += step) {
+        const between = all[n];
+        const y = stops.at(-1)?.y ?? goal;
+        const aim = y + (goal - y) / (Math.abs(b.column - n) + 1);
+        const gap = between?.gaps.reduce((best, one) =>
+          Math.abs(one - aim) < Math.abs(best - aim) ? one : best,
+        );
+        if (between && gap !== undefined)
+          stops.push(
+            { x: right ? between.at.left : between.at.right, y: gap },
+            { x: right ? between.at.right : between.at.left, y: gap },
+          );
+      }
+      stops.push(middle(b.at, a.column === b.column || !right));
+      const d = lineThrough(
+        stops.map(({ x, y }) => ({ x: x - from.left, y: y - from.top })),
+        a.column === b.column,
+      );
       paths.set(d, { on: on || (paths.get(d)?.on ?? false), d });
     }
     svg.setAttribute("width", `${from.width}`);
@@ -285,8 +334,10 @@ function Picture({
         {drawn.map((column) => (
           <div key={column[0]?.group.source} data-connects-column="">
             {column.map(({ group, things, rest }) => (
-              <section key={group.source} aria-labelledby={`${titles}${group.source}`}>
-                <h3 id={`${titles}${group.source}`}>{group.title}</h3>
+              <section key={group.source} aria-label={group.title}>
+                {(group.things.length > 1 || group.things[0]?.name !== group.title) && (
+                  <h3>{group.title}</h3>
+                )}
                 {things.map((one) => (
                   <button
                     key={one.key}
@@ -309,8 +360,12 @@ function Picture({
                     ) : (
                       <i data-connects-dot="" />
                     )}
-                    <span>{one.name}</span>
-                    {near.has(one.key) && <small>{near.get(one.key)}</small>}
+                    <span>
+                      <span>{one.name}</span>
+                      {!saysSame(group.title, near.get(one.key)) && (
+                        <small>{near.get(one.key)}</small>
+                      )}
+                    </span>
                   </button>
                 ))}
                 {((rest > 0 && !sought) || whole.has(group.source)) && (

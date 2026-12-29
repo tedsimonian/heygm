@@ -194,7 +194,7 @@ export function EditorsScreen() {
                   ))}
                 {connected.has(repoId) && (
                   <>
-                    <hr />
+                    {!named && <hr />}
                     <button
                       type="button"
                       data-editors-item=""
