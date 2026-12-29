@@ -1,6 +1,7 @@
 # The vocabulary (plain-language pass)
 
 The code side of the plain-language pass.
+How the app sounds, and who speaks where, is `docs/voice/app.md`.
 The design skill’s [Vocabulary](../.claude/skills/heygm-design/copy/Vocabulary.prompt.md) owns the rule and its say / never-say table.
 Its computer naming row covers local screens, other screens, shared copy and the docs site.
 The [glossaries](../.claude/skills/heygm-design/copy/glossary/README.md) carry the same distinction for translations.

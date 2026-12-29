@@ -11,7 +11,8 @@ The public docs site. It is built with [Starlight](https://starlight.astro.build
 
 ## Change things
 
-- **Product name:** `site.config.mjs`, one line. The pages say "the app", so they don't need edits.
+- **Voice:** read `docs/voice.md` before you write, then `docs/voice/product-page.md` for the home page or `docs/voice/docs.md` for the pages.
+- **Product name:** `site.config.mjs`, one line. The pages call the product by its name too.
 - **Download buttons:** put the addresses in `downloads` in `site.config.mjs`. While they are empty, the home page says there is no download yet.
 - **Home page:** the words are in `src/content/i18n/en.json`, and the layout is in `src/components/Hero.astro`.
 - **Pages:** `src/content/docs/`. The menu order is in `astro.config.mjs`.
