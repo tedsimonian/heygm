@@ -275,7 +275,7 @@ export function ownTimeline(): TimelineReading[] {
 
 function captainLine(text: string): Omit<FeedLine, "at"> {
   const line = feedLineFrom({ type: "user_turn", text });
-  if (!line) throw new Error("The captain's turn draws no feed line.");
+  if (!line) throw new Error("The user's turn draws no feed line.");
   return line;
 }
 

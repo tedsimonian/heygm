@@ -15,6 +15,7 @@ import {
   organizationResults,
 } from "./scenarios/organizationHooks";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressWindowKey } from "./windowKeys";
 
 /**
@@ -113,7 +114,7 @@ test("an organization's hook stops a Pi crewmate with Hooks off and runs before 
 
   await test.step("Settings lists it read-only, with what it runs and the policy file that names it", async () => {
     await pressWindowKey(app, ",", ["meta"]);
-    await expect(settingsSection(page, "general")).toBeVisible();
+    await openSettingsPlace(page, "general", { item: "hooks" });
     await expect(organizationRow).toHaveCount(1);
     await expect(organizationRow).toHaveAttribute("data-hook-state", "runs");
     await expect(organizationRow.locator("[data-hook-command]")).toHaveText(installed);

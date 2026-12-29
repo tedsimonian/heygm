@@ -306,7 +306,7 @@ export async function typeToOption(select: Locator, value: string): Promise<void
     if (!option) throw new Error(`Missing option: ${wanted}`);
     return option.label.trim().charAt(0).toLowerCase();
   }, value);
-  await pressKey(select, initial);
+  await pickByTyping(select, initial);
 }
 
 /** Opens the menu of `command`'s row in Keyboard settings by Enter, and returns it. */
@@ -632,11 +632,20 @@ export async function typeInto(
   else await keyboard.type(text, options.delay === undefined ? {} : { delay: options.delay });
 }
 
-/** Picks from a dropdown by its first letters: they open its list on the match, and Enter takes it. */
+/** Picks from a dropdown by the first word of its label: the letters open its list on the match, where Space would take it, and Enter takes it. */
 export async function pickByTyping(select: Locator, letters: string): Promise<void> {
   await focusOn(select);
-  await typeInto(select, letters);
+  await typeInto(select, letters.split(" ")[0] ?? letters);
   await select.page().keyboard.press("Enter");
+}
+
+/** Picks a dropdown's option by its place in the list, counted from 0: an arrow opens the list and Enter takes the option. */
+export async function pickByArrows(select: Locator, at: number): Promise<void> {
+  const { keyboard } = select.page();
+  await pressKey(select, "ArrowDown");
+  await keyboard.press("Home");
+  for (let step = 0; step < at; step += 1) await keyboard.press("ArrowDown");
+  await keyboard.press("Enter");
 }
 
 /**

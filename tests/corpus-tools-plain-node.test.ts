@@ -83,14 +83,14 @@ function laterEscalations(dir: string, tasks: number): string {
     const task = `t-${i}`;
     insert.run(
       task,
-      `[fm-op] crewmate 1 reported on task ${task} "Task ${i}": CI is red.`,
+      `[fm-op] helper 1 reported on task ${task} "Task ${i}": CI is red.`,
       "routine",
       "CI is still running.",
       T0 + i,
     );
     insert.run(
       task,
-      `[fm-op] crewmate 1 reported on task ${task} "Task ${i}": merge conflict.`,
+      `[fm-op] helper 1 reported on task ${task} "Task ${i}": merge conflict.`,
       "captain",
       "The PR is stuck on a merge conflict.",
       T0 + HOUR + i,

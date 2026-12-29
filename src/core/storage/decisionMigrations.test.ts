@@ -64,7 +64,7 @@ describe("migration 15 (supervision provenance)", () => {
       .prepare(
         "INSERT INTO supervision_outcomes (task_id, wake, verdict, summary, at) VALUES (?, ?, ?, ?, ?)",
       )
-      .run("t-pre", "[fm-op] crewmate 1 reported on task t-pre: done", "routine", "Quiet.", 1);
+      .run("t-pre", "[fm-op] helper 1 reported on task t-pre: done", "routine", "Quiet.", 1);
     atFourteen.close();
 
     const upgraded = openDatabase(dir);
@@ -133,7 +133,7 @@ describe("migration 16 (confirmed missed-escalation label)", () => {
       .prepare(
         "INSERT INTO supervision_outcomes (task_id, wake, verdict, summary, at) VALUES (?, ?, ?, ?, ?)",
       )
-      .run("t-pre", "[fm-op] crewmate 1 reported on task t-pre: done", "routine", "Quiet.", 1);
+      .run("t-pre", "[fm-op] helper 1 reported on task t-pre: done", "routine", "Quiet.", 1);
     atFifteen.close();
 
     const upgraded = openDatabase(dir);

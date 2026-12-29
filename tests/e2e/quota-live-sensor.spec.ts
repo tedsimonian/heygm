@@ -37,6 +37,7 @@ import {
 } from "./mockClaudeClient";
 import { regionShot } from "./pictures";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, someoneAtWindow } from "./windowKeys";
 
 /**
@@ -434,7 +435,7 @@ function readNewestSnapshotRow(
 
 async function openSubscriptions(app: LaunchedApp) {
   await app.page.getByRole("button", { name: "Settings" }).click();
-  await app.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(app.page, "accounts");
 }
 
 /**

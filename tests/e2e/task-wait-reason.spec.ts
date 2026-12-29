@@ -46,7 +46,7 @@ import {
 import { focusOn, pressKey } from "./windowKeys";
 
 const BLOCKER =
-  "The crewmate cannot open a pull request because its session lacks the required tool.";
+  "The helper cannot open a pull request because its session lacks the required tool.";
 const CHECKS = "The pull request checks are still running.";
 
 /**
@@ -116,7 +116,7 @@ function fixture(): string {
     author: "firstmate" as const,
     title: "The work is paused",
     meta: "firstmate",
-    body: "<p>The crewmate stopped.</p>",
+    body: "<p>The helper stopped.</p>",
     actions: [],
     priority: 0,
     status: "ready" as const,

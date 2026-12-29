@@ -11,6 +11,7 @@ import { promptInput } from "./prompt";
 import { requestToolNames } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import { assertReadableSettingsFeedback, REFUSAL, refuseNext, settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 const PERSONAL_MARKER = "Personal local tone marker: use short sentences.";
@@ -48,9 +49,10 @@ test("a person opts in by keyboard, new crew receives local resources and the ch
       crewRequests().every((body) => !body.includes(PERSONAL_MARKER) && !body.includes(SKILL_NAME)),
     ).toBe(true);
     await pressWindowKey(launched.app, ",", ["meta"]);
-    const intelligence = launched.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-    await focusOn(intelligence);
-    await pressKey(intelligence, "Enter");
+    await openSettingsPlace(launched.page, "subscriptions", {
+      item: "personal-resources",
+      keys: true,
+    });
     const toggle = settingRow(launched.page, "personal-resources").getByRole("switch", {
       name: PERSONAL_RESOURCES_WORDS.title,
     });
@@ -82,9 +84,10 @@ test("a person opts in by keyboard, new crew receives local resources and the ch
     await launched.close();
     launched = await launchApp({ userDataDir, homeDir, withMockProvider: true });
     await pressWindowKey(launched.app, ",", ["meta"]);
-    const reopenedIntelligence = launched.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-    await focusOn(reopenedIntelligence);
-    await pressKey(reopenedIntelligence, "Enter");
+    await openSettingsPlace(launched.page, "subscriptions", {
+      item: "personal-resources",
+      keys: true,
+    });
     const restored = settingRow(launched.page, "personal-resources").getByRole("switch");
     await expect(restored).toBeChecked();
     await expect(restored).toBeEnabled();

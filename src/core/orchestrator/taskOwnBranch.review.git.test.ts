@@ -76,7 +76,7 @@ describe("the review of work that goes into its own branch, through the supervis
         scenario: "count-press",
         action: "Post the meter's count",
         destination: "The staging dashboard",
-        audience: "Only the captain",
+        audience: "Only the user",
         visibility: "captain-only" as const,
         persistent: false,
         purpose: "Show the misread before the fix",

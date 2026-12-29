@@ -52,7 +52,7 @@ export async function crewModelNameLayout(page: Page) {
  */
 export async function crewLooks(page: Page): Promise<Record<string, string>> {
   const near = page.locator("canvas[data-cartridges]");
-  await expect(near, "The crew's table is not painted yet").toHaveCount(1);
+  await expect(near, "The helpers' table is not painted yet").toHaveCount(1);
   const said = (await near.getAttribute("data-cartridges")) ?? "";
   return Object.fromEntries(
     said
@@ -160,7 +160,7 @@ export async function pointAtCrewmate(
       },
     )
     .toBe(true);
-  if (!placed) throw new Error("lost the crewmate's cartridge");
+  if (!placed) throw new Error("lost the helper's cartridge");
   const { id } = placed;
   const at = placed;
   let point = { x: 0, y: 0 };

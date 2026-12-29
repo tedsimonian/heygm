@@ -26,7 +26,7 @@ test("a card keeps its height every frame while a wrapped reply leaves its field
   const bridge = fakeBridge(home);
   bridge.answer("inf:cards:seen-update", { ok: true });
   const [card] = home["inf:cards:list"] as Card[];
-  if (!card) throw new Error("The seeded home lists no crewmate card");
+  if (!card) throw new Error("The seeded home lists no helper card");
   const seeded = home["inf:cards:thread"];
   const messages: CardMessage[] = [
     ...((typeof seeded === "function" ? await seeded(card.id) : seeded) as CardThread).messages,
@@ -76,7 +76,7 @@ test("a card keeps its height every frame while a wrapped reply leaves its field
     requestAnimationFrame(sample);
   };
   requestAnimationFrame(sample);
-  await userEvent.click(page.getByRole("button", { name: "Send", exact: true }));
+  await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
   await expect.poll(() => sent()).toBe(sentBefore + 1);
   await stageAtRest();
   sampling = false;

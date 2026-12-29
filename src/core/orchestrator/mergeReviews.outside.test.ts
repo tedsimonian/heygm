@@ -70,7 +70,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
     const { at, enqueue, approveChange, guard } = await batched();
     const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
     expect(answer).toContain(
-      "The captain's click puts this pull request in line for the project's next batch",
+      "The user's click puts this pull request in line for the project's next batch",
     );
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     expect(review.batch).toBe(true);
@@ -209,7 +209,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
       head: review.headSha,
       prNumber: review.number,
       unattended: false,
-      held: () => (rulesRead ? "the captain's newer words are unanswered" : undefined),
+      held: () => (rulesRead ? "the user's newer words are unanswered" : undefined),
       beforeDispatch: () => undefined,
     };
     // The review read the rules once already; the hold arrives with the merge's own read.
@@ -426,7 +426,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
       base: "release-2",
     });
     const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
-    expect(answer).toContain("The captain's click merges this pull request alone, not in a batch.");
+    expect(answer).toContain("The user's click merges this pull request alone, not in a batch.");
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     expect(review.batch).toBeUndefined();
     await at.service.reviews.mergeReview(at.task.id, review.id, guard);
@@ -441,7 +441,7 @@ describe("an outside pull request a batched project's click puts in line", () =>
       merge: false,
     });
     const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
-    expect(answer).toContain("The captain's click merges this pull request alone, not in a batch.");
+    expect(answer).toContain("The user's click merges this pull request alone, not in a batch.");
     const review = at.reviews().find((item) => !item.skips) as MergeReview;
     expect(review.batch).toBeUndefined();
     expect(await at.service.reviews.mergeReview(at.task.id, review.id, guard)).toMatchObject({

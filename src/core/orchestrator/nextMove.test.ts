@@ -1008,7 +1008,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   describe("a crew filing nobody judged (#690's plan, part 2)", () => {
     const filingTold = (h: ReturnType<typeof harness>, taskId: string) =>
       h.ops.filter((line) =>
-        line.includes(`"${h.tasks.get(taskId)?.title}", a crewmate's filing from`),
+        line.includes(`"${h.tasks.get(taskId)?.title}", a helper's filing from`),
       );
 
     /**
@@ -1059,13 +1059,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       expect(filingTold(h, filing.id)).toHaveLength(1);
       const told = filingTold(h, filing.id)[0];
       expect(told).toContain(
-        `a crewmate's filing from ${origin.key} "Fix the settle card's follow-up rows"`,
+        `a helper's filing from ${origin.key} "Fix the settle card's follow-up rows"`,
       );
       expect(told).toContain("start it now with update_task start_now");
       expect(told).toContain("update_task start_policy when-ready and blocked_by");
-      expect(told).toContain(
-        "leave it for the captain's Start with update_task verdict and priority",
-      );
+      expect(told).toContain("leave it for the user's Start with update_task verdict and priority");
       expect(told).toContain("drop it with update_task drop and a reason");
       expect(h.sorts.filter((row) => row.taskId === filing.id).map((row) => row.rule)).toEqual([
         "next-move-wake",
@@ -1101,9 +1099,9 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     it("tells nothing about a filing the first mate judged: a verdict, a queue, a stop or a drop", async () => {
       const h = harness();
       const titles = [
-        "Verdict: wait for the captain",
+        "Verdict: wait for the user",
         "Queued behind the merge",
-        "The captain said later",
+        "The user said later",
         "Dropped as covered",
         "Nobody judged this one",
       ];
@@ -1133,13 +1131,13 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       // Filed at minutes 0, 4 and 8; the turn's report follows at minute 8.
       const { filings } = await filed(h, titles, { at: [0, 4, 8] });
       await h.at(minutes(8) + STALL_WAKE_MS - minutes(1));
-      expect(h.ops.filter((line) => line.includes("a crewmate's filing"))).toEqual([]);
+      expect(h.ops.filter((line) => line.includes("a helper's filing"))).toEqual([]);
       const before = h.ops.length;
       await h.at(minutes(8) + STALL_WAKE_MS);
       const pass = h.ops.slice(before);
       for (const filing of filings)
         expect(
-          pass.filter((line) => line.includes(`"${filing.title}", a crewmate's filing`)),
+          pass.filter((line) => line.includes(`"${filing.title}", a helper's filing`)),
         ).toHaveLength(1);
     });
 

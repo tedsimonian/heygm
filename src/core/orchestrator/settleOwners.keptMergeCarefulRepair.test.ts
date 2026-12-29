@@ -67,7 +67,7 @@ async function declared(
   if (!record || !offer) throw new Error("the fixture's merge card made an offer");
   recordCarefulApproval(h.tasks, record, offer, Date.now());
   if (!currentCarefulApproval(h.tasks.get(h.taskId)))
-    throw new Error("the captain's click on a reviewed, proven version records the decision");
+    throw new Error("the user's click on a reviewed, proven version records the decision");
   // Where the project lives: its check files name the record, the pull
   // request carries the repaired head on its base, and the base moved.
   const change = await h.forge.changeFor(record.branch);

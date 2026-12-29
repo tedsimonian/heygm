@@ -40,14 +40,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   // INF-797 asked again, and the reminders said only that nothing was
   // started since, so the same build was filed again as INF-971.
   describe("a request the first mate is reminded of reads the work built on its task (INF-976)", () => {
-    const ASK = "Build the plan the captain approved.";
+    const ASK = "Build the plan the user approved.";
     const askedWakes = (ops: string[]) => ops.filter((line) => line.includes("ago to act:"));
 
     async function asks(harness: Awaited<ReturnType<typeof stopped>>) {
       const { supervisor, crewmate, specs, tasks, taskId } = harness;
-      await supervisor.steer.steerCrewmate(taskId, "the captain approved it");
+      await supervisor.steer.steerCrewmate(taskId, "the user approved it");
       await settle();
-      specs.at(-1)?.onReport?.("The captain approved the plan.", undefined, {
+      specs.at(-1)?.onReport?.("The user approved the plan.", undefined, {
         needsFirstmate: ASK,
       });
       await endTurn(crewmate, taskId);
@@ -85,9 +85,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       clock.now += 1000;
       const askedAt = await asks(harness);
       const built = ` Work built on this task, open or closed: ${builder} "Build the plan" (done: merged, #364).`;
-      expect(ops.find((line) => line.includes(`It asks the first mate to act: ${ASK}`))).toContain(
-        built,
-      );
+      expect(ops.find((line) => line.includes(`It asks the GM to act: ${ASK}`))).toContain(built);
 
       clock.now = askedAt + minutes(31);
       supervisor.watch.reconcileIdle(clock.now);
@@ -133,9 +131,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         status: "queued",
         startPolicy: "on-request",
       });
-      await supervisor.steer.steerCrewmate(taskId, "the captain approved it");
+      await supervisor.steer.steerCrewmate(taskId, "the user approved it");
       await settle();
-      specs.at(-1)?.onReport?.("The captain approved the plan.", undefined, {
+      specs.at(-1)?.onReport?.("The user approved the plan.", undefined, {
         needsFirstmate: ASK,
         waitsOn: [builder.key],
       });
@@ -175,13 +173,13 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   it("never nudges a crewmate that reported finished with no card up, and reminds the first mate to close it (INF-1428)", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, specs, ops, sorts, ledgerFacts, tasks, taskId } = harness;
-    await supervisor.steer.steerCrewmate(taskId, "the captain closed your card");
+    await supervisor.steer.steerCrewmate(taskId, "the user closed your card");
     await settle();
     expect(
-      specs.at(-1)?.onReport?.("PR #612 merged and the captain closed the card.", undefined, {
+      specs.at(-1)?.onReport?.("PR #612 merged and the user closed the card.", undefined, {
         finished: true,
       }),
-    ).toContain("The first mate hears it when this turn ends and closes your task.");
+    ).toContain("The GM hears it when this turn ends and closes your task.");
     await endTurn(crewmate, taskId);
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "finished" });
     const finishedAt = tasks.get(taskId)?.delivery?.finishedAt ?? clock.now;
@@ -246,7 +244,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     const { supervisor, crewmate, specs, taskId, inbox, ops, cards } = harness;
     specs[0]?.onCard?.({
       title: "Pick a course",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [
         { id: "hold", label: "Hold course" },
         { id: "change", label: "Plot new course", default: true },

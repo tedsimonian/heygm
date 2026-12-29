@@ -428,7 +428,7 @@ export class DeviceSignIns {
       ?.signIns?.accounts.find((entry) => entry.id === accountId);
     if (!account)
       throw new Error(
-        `${this.who(deviceId)} has no account with that id. Look in Settings → Intelligence.`,
+        `${this.who(deviceId)} has no account with that id. Look in Settings → AI and spending.`,
       );
     return this.start(
       deviceId,
@@ -691,7 +691,7 @@ export class DeviceSignIns {
     if (!this.takesKeepGoing(deviceId))
       throw new Error(`Update HeyGM on ${who} to keep going on credits there.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
       await this.options.work.ask(deviceId, "inf:sign-ins:keep-going", [{ accountId, on }]);
     } catch (error) {
@@ -720,7 +720,7 @@ export class DeviceSignIns {
     if (!this.takesAllowanceReader(deviceId))
       throw new Error(`Update HeyGM on ${who} to read an allowance there.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
       await this.options.work.ask(deviceId, "inf:sign-ins:allowance-reader", [
         { accountId, command },
@@ -750,7 +750,7 @@ export class DeviceSignIns {
     if (!this.takesUseOn(deviceId))
       throw new Error(`Update HeyGM on ${who} to limit its accounts to projects there.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     const saved = savedUseOn(projects) ?? null;
     try {
       await this.options.work.ask(deviceId, "inf:sign-ins:use-on", [
@@ -768,7 +768,7 @@ export class DeviceSignIns {
       ?.signIns?.accounts.find((account) => account.id === accountId);
     if (!read || !row || JSON.stringify(row.useOn ?? null) !== JSON.stringify(saved))
       throw new Error(
-        `${who} has not confirmed the new Use on yet. Look in Settings → Intelligence once it is back in reach.`,
+        `${who} has not confirmed the new Use on yet. Look in Settings → AI and spending once it is back in reach.`,
       );
     return { ok: true };
   }
@@ -843,7 +843,7 @@ export class DeviceSignIns {
       .get(deviceId)
       ?.signIns?.accounts.find((entry) => entry.id === accountId);
     if (!account)
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     // One use of an account at a time: a second could spend a second reset.
     for (const [id, running] of this.running)
       if (
@@ -951,7 +951,7 @@ export class DeviceSignIns {
       .get(deviceId)
       ?.signIns?.accounts.find((entry) => entry.id === accountId);
     if (!account)
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     // A refusal, or a turn-off that failed, ends under the account's row, saying why.
     if (!this.options.work.inReach(deviceId))
       throw this.refusedUse(
@@ -1083,7 +1083,7 @@ export class DeviceSignIns {
     if (!listsChange(this.options.work.version(deviceId)?.changes, COMPUTER_ACCOUNT_REFUSAL))
       throw new Error(`Update HeyGM on ${who} to hold its accounts from here.`);
     if (!this.said.get(deviceId)?.signIns?.accounts.some((account) => account.id === accountId))
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
       await this.options.work.ask(
         deviceId,
@@ -1150,7 +1150,7 @@ export class DeviceSignIns {
       throw new Error(`Update HeyGM on ${who} to change its accounts from here.`);
     const accounts = this.said.get(deviceId)?.signIns?.accounts ?? [];
     if (order.accountId !== null && !accounts.some((account) => account.id === order.accountId))
-      throw new Error(`${who} has no account with that id. Look in Settings → Intelligence.`);
+      throw new Error(`${who} has no account with that id. Look in Settings → AI and spending.`);
     try {
       if (order.kind === "rename")
         await this.options.work.ask(deviceId, "inf:sign-ins:rename", [

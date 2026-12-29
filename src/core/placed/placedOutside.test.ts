@@ -155,7 +155,7 @@ describe("the integrations command on a computer that runs work", () => {
         `${INTEGRATIONS_COMMAND} call GitHub write '${JSON.stringify(issue)}' --reason 'File the footer bug you asked me to report.'`,
       ],
       INTEGRATIONS_KEPT,
-      "The issue waits for the captain.",
+      "The issue waits for the user.",
     );
     // INF-950: this transport journey explicitly starts with the read always allowed.
     at.home().integrations?.setRule("github", "read", true);
@@ -164,7 +164,7 @@ describe("the integrations command on a computer that runs work", () => {
     const home = at.home();
     await expect
       .poll(() => home.tasks.get("t-reach")?.outcome)
-      .toBe("The issue waits for the captain.");
+      .toBe("The issue waits for the user.");
     expect(systemOf(api.requests[requests])).toContain(CREWMATE_INTEGRATIONS_LINE);
     const [listed, shown, read, write] = answers;
 
@@ -183,7 +183,7 @@ describe("the integrations command on a computer that runs work", () => {
     // A change is kept here as the captain's ask; nothing is sent, so the
     // command exits 1 and still names the ask (the captain's INF-824 choice:
     // "Return exit 1: the change was not sent.").
-    if (!write) throw new Error("The write's answer did not reach the crewmate.");
+    if (!write) throw new Error("The write's answer did not reach the helper.");
     expect(write.exit).toBe(1);
     expect(write.output).toContain("REFUSED");
     expect(write.output).toContain("Not run");
@@ -263,13 +263,13 @@ describe("the integrations command on a computer that runs work", () => {
     const answers = collectEach(
       [`${INTEGRATIONS_COMMAND} ask-ahead '${JSON.stringify(rows)}'`],
       INTEGRATIONS_KEPT,
-      "The job's calls wait for the captain.",
+      "The job's calls wait for the user.",
     );
     await at.start("t-ahead");
     const home = at.home();
     await expect
       .poll(() => home.tasks.get("t-ahead")?.outcome)
-      .toBe("The job's calls wait for the captain.");
+      .toBe("The job's calls wait for the user.");
     expect(answers[0]?.exit).toBe(0);
     const kept = home.tasks.get("t-ahead")?.delivery?.writeAsks ?? [];
     expect(kept).toEqual([
@@ -1388,7 +1388,7 @@ describe("Google content on a computer that runs work", () => {
     cpSync(live.sessions, join(aside, "sessions"), { recursive: true });
     cpSync(join(live.temp, "handover"), join(aside, "temp", "handover"), { recursive: true });
     const handedOver = join(aside, "temp", "handover", "00112233445566aa-brief.pdf");
-    writeFileSync(handedOver, "from the captain");
+    writeFileSync(handedOver, "from the user");
     expect(filesHolding(aside, LENA.subject)).not.toEqual([]);
 
     // The live conversation, and the closed task's whose set-aside copy that computer cleaned.

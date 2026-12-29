@@ -118,7 +118,7 @@ describe("the task card's tabs", () => {
     expect(taskTabsOf(undefined, facts)[1]).toEqual({ kind: "timeline", label: "Timeline" });
     const time = { from: 1, to: 2, open: false, lanes: [] };
     const read = { startedAt: 1, cards: [], timeline: undefined, time };
-    const line = { id: 1, at: 1, text: "crewmate started", kind: "dispatched" } as const;
+    const line = { id: 1, at: 1, text: "helper started", kind: "dispatched" } as const;
     expect(taskTabFactsOf({ ...read, activityLog: [line] }).timeline).toBe(true);
     expect(taskTabFactsOf({ ...read, activityLog: [] }).timeline).toBe(false);
     expect(taskTabFactsOf({ ...read, activityLog: [line], time: undefined }).timeline).toBe(false);

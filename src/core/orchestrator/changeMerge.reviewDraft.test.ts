@@ -213,7 +213,7 @@ describe("the orders the spec check found", () => {
     let ended = false;
     const ending: MergeGuard = {
       ...guard("approval-1", APPROVED),
-      beforeDispatch: () => (ended ? "the captain wrote after approving" : undefined),
+      beforeDispatch: () => (ended ? "the user wrote after approving" : undefined),
     };
     forge.markReady = async function (this: DraftForge, change, beforeSend) {
       ended = true;

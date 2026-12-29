@@ -19,7 +19,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { forwardSocket } from "../helpers/socketForward";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
-import { BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import { BUILDER, openDevices, openDevicesPage, selectDevice } from "./deviceFixtures";
 import { leaveSettings } from "./handoverCards";
 import { appVersion, MACBOOK } from "./homeMoveFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -141,6 +141,7 @@ test("the work service beside the first mate joins it at its start", async () =>
       (await app.page.evaluate(() => window.heygm.accounts.list())).map((account) => account.id),
     ).toContain(CODEX_ACCOUNT);
     await openDevices(app.page);
+    await openDevicesPage(app.page, "network");
     const map = app.page.locator("[data-device-topology]");
     await expect(map.locator('[data-device-select="this-mac"]')).toBeVisible();
     await expect(map.locator(`[data-device-select="${deviceId}"]`)).toHaveCount(0);
@@ -175,6 +176,7 @@ test("a service whose work could not join says so on its row", async () => {
     });
     await resizeWindow(app.app, app.page, { width: 1200, height: 800 });
     await openDevices(app.page);
+    await openDevicesPage(app.page, "network");
     await regionShot(
       app.page.locator("[data-device-topology]"),
       test.info().outputPath("join-failed-map.png"),

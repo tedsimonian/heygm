@@ -6,6 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchApp } from "./launch";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressWindowKey } from "./windowKeys";
 
 // The approval-modes-policy part of the approved enterprise controls plan
@@ -95,6 +96,7 @@ test("Administrator policy: Crew actions limited to what the organization allows
         allowed: ["auto", "ask"],
         mode: "auto",
       });
+      await openSettingsPlace(page, "helpers");
       await expect(settingRow(page, "policy-allowedApprovalModes")).toContainText(
         m.settingsPolicyListAllowedOnly({
           items: `${m.settingsCrewActionsAuto()}, ${m.settingsCrewActionsAsk()}`,

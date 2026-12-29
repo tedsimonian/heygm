@@ -56,7 +56,7 @@ vi.mock("node:fs", { spy: true });
 vi.mock("node:fs/promises", { spy: true });
 
 /** An agent's reason, which every call to Google carries (docs/integrations.md, "The rules"). */
-const CALL_REASON = "Find the invoice the captain asked about.";
+const CALL_REASON = "Find the invoice the user asked about.";
 
 /**
  * INF-952: "A person can delete the Gmail and Calendar content HeyGM

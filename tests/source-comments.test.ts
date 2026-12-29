@@ -13,7 +13,7 @@ const liveReadsBefore = String.raw`        granted = Self.liveReads(card, part: 
     }
 
     /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
-    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's crewmate declared, only while the card is open, and none
+    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's helper declared, only while the card is open, and none
     /// to a past card, a fact strip or a cover, as on the Mac. An empty object grants nothing.
     static func liveReads(_ card: PhoneCard, part: Part) -> PhoneJSON {
         guard part == .body, !card.isPast, card.value["ended"] == .null else { return .object([:]) }
@@ -22,7 +22,7 @@ const liveReadsAfter = String.raw`        granted = Self.liveReads(card, part: p
     }
 
     /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
-    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the crewmate or the first mate, declared, only
+    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the helper or the GM, declared, only
     /// while the card is open, and none to a past card, a fact strip or a cover, as on the Mac. An empty object grants
     /// nothing.
     static func liveReads(_ card: PhoneCard, part: Part) -> PhoneJSON {
@@ -31,7 +31,7 @@ const liveReadsAfter = String.raw`        granted = Self.liveReads(card, part: p
 
 const cardReadsBefore = String.raw`/**
  * What a card's own script may read live (docs/ui-plugins.md, "A card's reads"; docs/android.md, "Home"), the iPhone's
- * ${"`"}CardWebHost.liveReads${"`"} and its ${"`"}ask${"`"}: the reads and views the card's crewmate declared, only while the card is neither
+ * ${"`"}CardWebHost.liveReads${"`"} and its ${"`"}ask${"`"}: the reads and views the card's helper declared, only while the card is neither
  * past nor ended and never in a cover, and an ask only on a read's channel. The page holds the grant per read and view;
  * native code holds it to reads.
  */
@@ -41,7 +41,7 @@ object PhoneCardReads {
 `;
 const cardReadsAfter = String.raw`/**
  * What a card's own script may read live (docs/ui-plugins.md, "A card's reads"; docs/android.md, "Home"), the iPhone's
- * ${"`"}CardWebHost.liveReads${"`"} and its ${"`"}ask${"`"}: the reads and views the card's author, the crewmate or the first mate, declared,
+ * ${"`"}CardWebHost.liveReads${"`"} and its ${"`"}ask${"`"}: the reads and views the card's author, the helper or the GM, declared,
  * only while the card is neither past nor ended and never in a cover, and an ask only on a read's channel. The page holds
  * the grant per read and view; native code holds it to reads.
  */

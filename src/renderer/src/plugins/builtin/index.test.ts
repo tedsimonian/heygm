@@ -66,24 +66,24 @@ describe("the built-in plugin", () => {
     expect(recordTemplate('x"><b>').html).toContain('data-task-id="x&quot;&gt;&lt;b&gt;"');
   });
 
-  it("offers General, Appearance, Panels, Keyboard, Projects, Intelligence, Usage, Secrets, Devices, Community, then the gated Observe tab", () => {
+  it("offers every settings section in order, each named after the page it opens, the gated Observe last", () => {
     const host = appLikeHost();
     const remove = registerBuiltinPlugin(host);
     const sections = orderSettingsSections(host.settingsSections.list());
     expect(sections.map((section) => [section.id, section.label, section.width])).toEqual([
-      ["general", "General", "wide"],
-      ["appearance", "Appearance", "wide"],
-      ["panels", "Panels", "wide"],
-      ["keyboard", "Keyboard", "wide"],
-      ["projects", "Projects", "wide"],
-      ["subscriptions", "Intelligence", "wide"],
-      ["runbooks", "Runbooks", "wide"],
-      ["usage", "Usage", "wide"],
+      ["general", "Basics", "wide"],
+      ["appearance", "Look and sound", "wide"],
+      ["panels", "Keep a list open", "wide"],
+      ["keyboard", "Change a key", "wide"],
+      ["projects", "Your games", "wide"],
+      ["subscriptions", "AI accounts", "wide"],
+      ["runbooks", "Guides", "wide"],
+      ["usage", "What you used", "wide"],
       ["automation", "Automatic jobs", "wide"],
-      ["integrations", "Integrations", "wide"],
-      ["secrets", "Secrets", "wide"],
+      ["integrations", "Other connections", "wide"],
+      ["secrets", "Keys and sign-ins", "wide"],
       ["devices", "Devices", "wide"],
-      ["community", "Community", "wide"],
+      ["community", "Basics", "wide"],
       ["observe", "Observe", "wide"],
     ]);
     expect(sections.find((section) => section.id === "observe")?.enabled).toBeTypeOf("function");

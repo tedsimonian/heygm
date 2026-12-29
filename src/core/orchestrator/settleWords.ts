@@ -58,7 +58,7 @@ export function discardedText(pullRequest = ""): string {
 }
 
 export function decisionDropRefusal(key: string): string {
-  return `Task ${key} is a decision, not crew work, so there is nothing to drop.`;
+  return `Task ${key} is a decision, not helper work, so there is nothing to drop.`;
 }
 
 export function cannotMergeText(plain: string): string {

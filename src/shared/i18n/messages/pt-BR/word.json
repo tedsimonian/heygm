@@ -47,6 +47,8 @@
   "wordProviderText": "A empresa de onde vem uma IA, como Anthropic, OpenAI ou Google.",
   "wordPullRequestForms": "Solicitação de pull|solicitação de pull|solicitações de pull",
   "wordPullRequestText": "Uma mudança pronta que espera para entrar no seu jogo. Você pode olhar antes.",
+  "wordRandomForms": "Cara aleatório|cara aleatório|caras aleatórios",
+  "wordRandomText": "O ajudante para tarefas avulsas que não se encaixam em nenhum outro tipo de trabalho.",
   "wordReasoningForms": "Raciocínio|raciocínio",
   "wordReasoningText": "Quanto a IA pensa antes de responder. Pensar mais ajuda no que é difícil e custa mais.",
   "wordReleaseForms": "Cara do lançamento|cara do lançamento|caras do lançamento",

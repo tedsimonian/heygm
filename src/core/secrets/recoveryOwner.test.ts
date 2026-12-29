@@ -136,7 +136,7 @@ describe("protected recovery export", () => {
             operation: "Search the web with Exa",
             inputDigest: sha256(query),
             read: true,
-            result: "Pages for the crewmate that asked",
+            result: "Pages for the helper that asked",
             secrets: { key: "exa-search-key" },
           },
           async run() {

@@ -79,7 +79,7 @@ function toolStandIns(lines: TranscriptLine[]) {
       createSdkMcpServer({
         name: server,
         tools: shorts.map((short) =>
-          tool(short, `The first mate's ${short} tool.`, {}, async () => ({
+          tool(short, `The GM's ${short} tool.`, {}, async () => ({
             content: [{ type: "text", text: "Not served in this evaluation." }],
           })),
         ),

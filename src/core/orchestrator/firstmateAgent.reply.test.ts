@@ -51,13 +51,7 @@ describe("FirstmateAgent reply emotes", () => {
     session.emitTurnEnd("Steered.");
     session.resolveNextPrompt();
     await tick();
-    notifyProse(
-      db,
-      agent,
-      "[fm-op] crewmate 1 reported on task t1: done.",
-      "crewmate-report",
-      "t1",
-    );
+    notifyProse(db, agent, "[fm-op] helper 1 reported on task t1: done.", "crewmate-report", "t1");
     await tick();
     await steer?.execute("s2", { task_id: "t1", message: "also update the docs" });
     expect(emotes(events)).toEqual(["nod"]);
@@ -72,7 +66,7 @@ describe("FirstmateAgent reply emotes", () => {
     await change?.execute("r1", {
       action: "direction",
       value: { op: "add", id: "squash-merges", text: "Always squash-merge when landing work." },
-      evidence: "captain said so",
+      evidence: "user said so",
     });
     expect(emotes(events)).toEqual(["tuck"]);
     await change?.execute("r2", {
@@ -168,7 +162,7 @@ describe("FirstmateAgent emote", () => {
       kind: "concept",
       lane: "personal",
       title: "Squash merges",
-      text: "The captain always squash-merges when landing work.",
+      text: "The user always squash-merges when landing work.",
     });
     await tools.get("personalize")?.execute("p1", {
       action: "remove",
@@ -360,7 +354,7 @@ describe("FirstmateAgent reply line", () => {
     for (const id of ["parked", "busy", "later", "idle"]) expect(f.tasks.get(id)?.gate).toBeNull();
     f.tasks.placement.setGate("busy", { kind: "captain", ref: "card-1" });
     f.tasks.turns.setActivity("busy", "idle");
-    expect(await hold(key("busy"), { until, reason })).toContain("waits on the captain");
+    expect(await hold(key("busy"), { until, reason })).toContain("waits on the user");
     expect(f.tasks.get("busy")?.gate).toMatchObject({ kind: "captain" });
 
     expect(await hold(key("idle"), { until, reason })).toContain(`Held ${key("idle")}`);
@@ -554,7 +548,7 @@ describe("FirstmateAgent reply line", () => {
       kind: "concept",
       lane: "personal",
       title: "Squash merges",
-      text: "The captain always squash-merges.",
+      text: "The user always squash-merges.",
     });
     await finish(f, "Kept your squash-merge rule.");
     expect(heard(f)).toEqual([
@@ -612,7 +606,7 @@ describe("FirstmateAgent reply line", () => {
     // words counts as the reaction, so the host asks the model nothing more.
     const f = setup({ silent: true });
     await f.agent.converse("hi");
-    const hello = `Hello, captain. What shall we work on?\n${emoteMark("greet")}`;
+    const hello = `Hello, user. What shall we work on?\n${emoteMark("greet")}`;
     f.session.emitDelta(hello);
     await finish(f, hello);
     await vi.waitFor(() => expect(f.agent.isBusy()).toBe(false));
@@ -624,7 +618,7 @@ describe("FirstmateAgent reply line", () => {
     ]);
     expect(newestRound(f)).toEqual({
       you: "hi",
-      reply: { text: "Hello, captain. What shall we work on?", eligibility: "completed" },
+      reply: { text: "Hello, user. What shall we work on?", eligibility: "completed" },
     });
   });
 
@@ -685,7 +679,7 @@ describe("FirstmateAgent reply line", () => {
       kind: "concept",
       lane: "personal",
       title: "Squash merges",
-      text: "The captain always squash-merges when landing work.",
+      text: "The user always squash-merges when landing work.",
     });
     await finish(f);
     expect(newestRound(f)).toEqual({
@@ -787,9 +781,9 @@ describe("FirstmateAgent reply line", () => {
     await f.agent.converse("how is the alpha coming along?");
     await toolsOf(f.specs).get("emit_card")?.execute("c1", note("alpha", "The alpha is cut"));
     await finish(f);
-    notifyProse(f.db, f.agent, "[fm-op] a crewmate reported", "agent");
+    notifyProse(f.db, f.agent, "[fm-op] a helper reported", "agent");
     await drained(f.session, 2);
-    await toolsOf(f.specs).get("emit_card")?.execute("c2", note("report", "A crewmate reported"));
+    await toolsOf(f.specs).get("emit_card")?.execute("c2", note("report", "A helper reported"));
     await finish(f);
     expect(heard(f)).toEqual([
       "busy:true",

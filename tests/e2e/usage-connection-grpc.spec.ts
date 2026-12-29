@@ -11,7 +11,8 @@ import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow } from "./settings";
-import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 const TOKEN = "glc_invented-grafana-cloud-token";
 
@@ -50,9 +51,7 @@ test("the person's reporting connection sends over OTLP/gRPC with its kept heade
     const row = settingRow(page, "usage-connection");
     const openForm = async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-      await focusOn(intelligence);
-      await pressKey(intelligence, "Enter");
+      await openSettingsPlace(page, "subscriptions", { item: "usage-connection", keys: true });
     };
 
     await test.step("OTLP/gRPC chosen under Protocol and saved by keys", async () => {

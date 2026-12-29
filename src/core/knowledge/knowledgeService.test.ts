@@ -154,8 +154,8 @@ describe("KnowledgeService", () => {
     const secret = await f.record(f.firstmate(), {
       action: "publish",
       kind: "concept",
-      title: "Captain's travel plans",
-      explanation: "Private to the captain.",
+      title: "User's travel plans",
+      explanation: "Private to the user.",
       appliesTo: [BETA.id],
     });
     expect(secret.committed).toBe(true);
@@ -172,7 +172,7 @@ describe("KnowledgeService", () => {
       explanation: "Into alpha.",
       scope: ALPHA.id,
     });
-    expect(crossWrite.text).toContain("captain's collection");
+    expect(crossWrite.text).toContain("user's collection");
 
     const crewmate = f.crew("task-b");
     expect(f.service.search(crewmate, { query: "travel plans" }).total).toBe(1);
@@ -193,7 +193,7 @@ describe("KnowledgeService", () => {
       requestId: "same",
       kind: "concept",
       title: "Idle ladder",
-      explanation: "How an idle crewmate is nudged.",
+      explanation: "How an idle helper is nudged.",
     };
     const first = await f.service.record(writer, input);
     const second = await f.service.record(writer, input);
@@ -419,7 +419,7 @@ describe("KnowledgeService", () => {
       action: "retire",
       id: inboxId,
       expectedRevision: 1,
-      reason: "the captain asked",
+      reason: "the user asked",
     });
     expect(retired.committed).toBe(true);
     expect(
@@ -507,7 +507,7 @@ describe("KnowledgeService", () => {
       title: "Scheduled idea",
       explanation: "From a timer.",
     });
-    expect(scheduled.text).toContain("only on the captain's words");
+    expect(scheduled.text).toContain("only on the user's words");
     const file = await f.record(f.firstmate(), {
       action: "publish",
       kind: "concept",
@@ -519,7 +519,7 @@ describe("KnowledgeService", () => {
     const observation = await f.record(f.firstmate(), {
       action: "publish",
       kind: "concept",
-      title: "Captain prefers mornings",
+      title: "User prefers mornings",
       explanation: "Said on a call.",
       scope: "nowhere",
     });
@@ -702,7 +702,7 @@ describe("a standing direction changes through the app action catalog", () => {
       op: "add",
       id: "fix-merge",
       text: RULE,
-      reason: "The captain checked Fix 3 on INF-626's card.",
+      reason: "The user checked Fix 3 on INF-626's card.",
     });
     expect(saved).toMatchObject({ op: "add", direction: { id: "fix-merge", revision: 1 } });
     // His instruction, not the first mate's advice.
@@ -721,21 +721,21 @@ describe("a standing direction changes through the app action catalog", () => {
         op: "retire",
         id: "d:fix-merge",
         expectedRevision: 1,
-        reason: "The captain chose to stop it.",
+        reason: "The user chose to stop it.",
       }),
     ).toThrow("revision 2");
     knowledge.directions.change({
       op: "retire",
       id: "d:fix-merge",
       expectedRevision: 2,
-      reason: "The captain chose to stop it.",
+      reason: "The user chose to stop it.",
     });
     expect(knowledge.directions.standing(scheduled)).toEqual([]);
     const read = knowledge.directions.read({ id: "fix-merge" });
     expect(read.state === "ready" && read.direction.history.map((row) => row.evidence)).toEqual([
-      "The captain chose to stop it.",
+      "The user chose to stop it.",
       "Fix 3 keeps product changes ask-first.",
-      "The captain checked Fix 3 on INF-626's card.",
+      "The user checked Fix 3 on INF-626's card.",
     ]);
   });
 
@@ -758,7 +758,7 @@ describe("a standing direction changes through the app action catalog", () => {
       requestId: "crew",
       kind: "direction",
       statement: RULE,
-      reason: "The captain checked Fix 3.",
+      reason: "The user checked Fix 3.",
     });
     expect(refused.text).toContain("needs_firstmate");
     const firstmate = await knowledge.record(
@@ -768,7 +768,7 @@ describe("a standing direction changes through the app action catalog", () => {
         requestId: "firstmate",
         kind: "direction",
         statement: RULE,
-        reason: "The captain checked Fix 3.",
+        reason: "The user checked Fix 3.",
       },
     );
     expect(firstmate.text).toContain("app_change direction");

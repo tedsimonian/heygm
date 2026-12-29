@@ -77,7 +77,7 @@ export class PairingHours {
       );
     if (hours && !isTimeZone(hours.zone))
       throw new Error(
-        `${hours.zone} is not a time zone this computer knows. Give an IANA zone such as America/Los_Angeles; ${seatTool("app_state")} shows the captain's.`,
+        `${hours.zone} is not a time zone this computer knows. Give an IANA zone such as America/Los_Angeles; ${seatTool("app_state")} shows the user's.`,
       );
     if (target === OWN_COMPUTER) {
       const { own: _own, ...rest } = this.file;

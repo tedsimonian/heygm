@@ -570,7 +570,7 @@ describe("action permissions and channel parity", () => {
     // "The captain's click" alone is no ground (INF-5354).
     expect(
       groundlessExcuses({
-        "inf:app:quit": ["the captain's click", "Ends the window's program"],
+        "inf:app:quit": ["the user's click", "Ends the window's program"],
         "inf:app:start-here": ["destructive", " "],
       }),
     ).toEqual(["inf:app:quit", "inf:app:start-here"]);

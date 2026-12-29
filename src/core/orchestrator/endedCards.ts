@@ -15,7 +15,7 @@ import type { StackOrder } from "./stackRanks";
  * stays in front of them, ended, with the reason the author gave.
  */
 export const ENDED_STAYS =
-  "The captain had seen it, so it stays on their screen marked ended, with your reason, until they close it.";
+  "The user had seen it, so it stays on their screen marked ended, with your reason, until they close it.";
 
 /**
  * Cards their author ended while the captain had seen them (INF-3071), as

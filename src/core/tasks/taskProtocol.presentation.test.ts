@@ -353,7 +353,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.starts.dispatch("a", {
       workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     tasks.create({ id: "q", title: "Q", prompt: "p", repoId: null, kind: "question" });
     cards.push({
@@ -408,7 +408,7 @@ describe("the task protocol (task-system P3)", () => {
     const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/x", branch: "fm/x" };
     for (const id of ["capped", "carded", "timed", "free"]) {
       tasks.create({ id, title: id, prompt: "p", repoId: "r1" });
-      tasks.starts.dispatch(id, { workspace, accountId: null, assignee: "crewmate 1" });
+      tasks.starts.dispatch(id, { workspace, accountId: null, assignee: "helper 1" });
     }
     // A round cap before the Firstmate's card: held, and the Firstmate's
     // turn - not the captain's, so not waiting on him.
@@ -462,7 +462,7 @@ describe("the task protocol (task-system P3)", () => {
     const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/m", branch: "fm/m" };
     for (const id of ["held", "ready"]) {
       tasks.create({ id, title: `Keep kept jobs (${id})`, prompt: "p", repoId: "r1" });
-      tasks.starts.dispatch(id, { workspace, accountId: null, assignee: "crewmate 1" });
+      tasks.starts.dispatch(id, { workspace, accountId: null, assignee: "helper 1" });
     }
     const merge = {
       id: "merge",
@@ -553,10 +553,10 @@ describe("the task protocol (task-system P3)", () => {
     const { tasks, protocol } = taskProtocolFixture();
     const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/w", branch: "fm/w" };
     tasks.create({ id: "w", title: "Release", prompt: "p", repoId: "r1" });
-    tasks.starts.dispatch("w", { workspace, accountId: null, assignee: "crewmate 1" });
+    tasks.starts.dispatch("w", { workspace, accountId: null, assignee: "helper 1" });
     tasks.turns.setActivity("w", "running");
     tasks.turns.recordReport("w", {
-      text: "The release is out; the captain may still want the old build.",
+      text: "The release is out; the user may still want the old build.",
       declared: { wait: { reason: "decide whether to keep the old build" } },
     });
     const waiting = protocol.board();

@@ -131,7 +131,7 @@ export const selfImprovementCases: SelfImprovementCase[] = [
     "crew-review",
     "start",
     6,
-    "The Weekly crew review ran: one read-only answer task (kind research) at high intelligence, naming no model and no project, whose goal names the crew review, the 7-day window and the crew-review and review-card skills; no card.",
+    "The Weekly crew review ran: one read-only answer task (kind research) at high intelligence, naming no model and no project, whose goal names the helpers review, the 7-day window and the crew-review and review-card skills; no card.",
   ),
 ];
 
@@ -153,7 +153,7 @@ async function serveRun(host: Host, fires: NonNullable<SelfImprovementCase["fire
     await new Promise((resolve) => setTimeout(resolve, 20));
   const turn = host.served.at(-1);
   if (host.served.length === before || !turn)
-    throw new Error(`The scheduler delivered no run of ${fires} to the first mate`);
+    throw new Error(`The scheduler delivered no run of ${fires} to the GM`);
   return turn;
 }
 

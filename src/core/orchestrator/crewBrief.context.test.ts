@@ -56,7 +56,7 @@ describe("CrewSupervisor direction context", () => {
         id: "smoke-check",
         scope: repo.id,
         text: "Check package smoke before publishing.",
-        reason: "captain said so",
+        reason: "user said so",
       });
       await supervisor.intake.commission({
         title: "Fix smoke",
@@ -97,14 +97,14 @@ describe("CrewSupervisor direction context", () => {
         ["smoke-check", repo.id, "Check package smoke before publishing."],
         ["plain-words", "captain", "Write every card in plain words."],
       ] as const)
-        knowledge?.directions.change({ op: "add", id, scope, text, reason: "captain said so" });
+        knowledge?.directions.change({ op: "add", id, scope, text, reason: "user said so" });
       await supervisor.intake.commission({
         title: "Compare two laptops",
-        intent: intentOf("Compare two laptops for the captain."),
+        intent: intentOf("Compare two laptops for the user."),
       });
       await tick();
       const minted = crewmate.promptCalls[0] ?? "";
-      expect(minted).toContain("Compare two laptops for the captain.");
+      expect(minted).toContain("Compare two laptops for the user.");
       expect(minted.split("Standing directions.")).toHaveLength(2);
       expect(minted).toContain("Keep new secrets in HeyGM's Secrets.");
       expect(minted).toContain('"project":"Everywhere"');
@@ -157,7 +157,7 @@ describe("CrewSupervisor direction context", () => {
     await tick();
     const minted = crewmate.promptCalls[0] ?? "";
     // The task's title matches the saved concept's alias, and still none of it is in the brief.
-    expect(minted).toContain("Saved knowledge: the captain's collection holds 1 personal entry.");
+    expect(minted).toContain("Saved knowledge: the user's collection holds 1 personal entry.");
     for (const word of [conceptId, "Package smoke", "first-launch check"])
       expect(minted).not.toContain(word);
     expect(minted).toContain("Always squash-merge smoke fixes.");
@@ -171,7 +171,7 @@ describe("CrewSupervisor direction context", () => {
       requestId: "r1",
       kind: "concept",
       title: "Requested idea",
-      explanation: "An idea the captain asked to keep.",
+      explanation: "An idea the user asked to keep.",
     });
     expect(written).toContain("Recorded");
   });

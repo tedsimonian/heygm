@@ -216,7 +216,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   const folders = new PlacedTasks(dataDir).ensure(CREWMATE_TASK);
   seedTask(tasks, {
     id: CREWMATE_TASK,
-    title: "The contract crewmate",
+    title: "The contract helper",
     status: "running",
     deviceId,
     sessionFile: "placed",

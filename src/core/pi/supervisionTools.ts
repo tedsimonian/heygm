@@ -125,11 +125,11 @@ function missedEscalationText(result: MissedEscalationResult): string {
     case "flagged":
       return `Recorded a confirmed missed escalation on outcome #${result.outcome.id} (task ${result.outcome.taskId}).`;
     case "no-outcome":
-      return `No routine fleet outcome is recorded for task ${result.taskId}, so there is nothing that failed to reach the captain. Check ${seatTool("supervision_log")} for the task id.`;
+      return `No routine fleet outcome is recorded for task ${result.taskId}, so there is nothing that failed to reach the user. Check ${seatTool("supervision_log")} for the task id.`;
     case "other-task":
       return `Outcome #${result.outcome.id} belongs to task ${result.outcome.taskId}, not the task you named. Nothing was recorded.`;
     case "not-routine":
-      return `Outcome #${result.outcome.id} was already escalated to the captain (verdict ${result.outcome.verdict}), so it is not a missed escalation. Nothing was recorded.`;
+      return `Outcome #${result.outcome.id} was already escalated to the user (verdict ${result.outcome.verdict}), so it is not a missed escalation. Nothing was recorded.`;
     case "already-flagged":
       return `Outcome #${result.outcome.id} is already flagged as a missed escalation: "${result.outcome.missedNote ?? ""}". Left unchanged.`;
   }

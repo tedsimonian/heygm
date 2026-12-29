@@ -138,12 +138,12 @@ async function plannedChecks(
     vi.mocked(h.workspace.branchHead).mockResolvedValue(next);
   };
   const report = h.specs[0]?.onReport;
-  if (!report) throw new Error("the crewmate's report is not bound");
+  if (!report) throw new Error("the helper's report is not bound");
   await report("Planned before the checks.", undefined, {
     validation: {
       kind: "plan",
       previousRevision: 0,
-      reason: "The sign-in checks run against the captain's own account.",
+      reason: "The sign-in checks run against the user's own account.",
       scenarios,
     },
   });
@@ -167,7 +167,7 @@ async function plannedChecks(
         scenarioRevision: 1,
         completion: "complete",
         verdict: ran.length === scenarios.length ? "go" : "inconclusive",
-        reason: "The checks signed in with the captain's account.",
+        reason: "The checks signed in with the user's account.",
         observations: scenarios.map((scenario) =>
           ran.includes(scenario.id)
             ? {
@@ -548,7 +548,7 @@ describe("a yes the captain gave on a crewmate's card", () => {
     });
     const cardsBefore = h.supervisor.cards.snapshot().length;
     expect(await live.check("from-standing", OWN_ACCOUNT.id, STANDING_WORDS_FROM)).toContain(
-      `The check ${OWN_ACCOUNT.id} is approved from the captain's standing override`,
+      `The check ${OWN_ACCOUNT.id} is approved from the user's standing override`,
     );
     await live.run("first-run");
     expect(h.supervisor.cards.snapshot()).toHaveLength(cardsBefore);
@@ -580,7 +580,7 @@ describe("a yes the captain gave on a crewmate's card", () => {
       until: "version",
     });
     expect(await live.check("from-standing", OWN_ACCOUNT.id, STANDING_WORDS_FROM)).toContain(
-      `The check ${OWN_ACCOUNT.id} is approved from the captain's standing override`,
+      `The check ${OWN_ACCOUNT.id} is approved from the user's standing override`,
     );
     await live.run("at-that-version");
     // A new commit, not yet pushed, is another version: the override does not reach it.

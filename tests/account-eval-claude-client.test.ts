@@ -84,11 +84,11 @@ describe("a live Claude run stays under the Claude crewmate's client", () => {
     const dry = await runEvaluation(opts, deps);
     const live = { ...opts, live: true, approvedHash: dry.sheetHash };
     await expect(runEvaluation({ ...live, claudeCrewTurn: true }, deps)).rejects.toThrow(
-      "Claude crewmate's own client",
+      "Claude helper's own client",
     );
     await expect(
       runEvaluation({ ...live, claudeCrewTurn: false }, { ...deps, crewClient: () => true }),
-    ).rejects.toThrow("Claude crewmate's own client");
+    ).rejects.toThrow("Claude helper's own client");
     expect(connects).toBe(0);
     expect(existsSync(join(opts.out, "run-started.json"))).toBe(false);
   });
@@ -98,7 +98,7 @@ describe("a live Claude run stays under the Claude crewmate's client", () => {
     closeProvider = api.close;
     const opts = options(root, "claude");
     const [first, second] = approvalCases.filter((test) => test.role === "firstmate");
-    if (!first || !second) throw new Error("Approval handoff has two Firstmate cases");
+    if (!first || !second) throw new Error("Approval handoff has two GM cases");
     const boxed = boxedClaudeFactory(root, api.port);
     let connects = 0;
     const deps = {

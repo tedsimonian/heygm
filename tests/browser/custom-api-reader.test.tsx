@@ -11,6 +11,7 @@ import { ComputerAccountGroups } from "../../src/renderer/src/settings/DeviceSig
 import { fakeBridge } from "./bridge";
 import { button, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -182,7 +183,7 @@ test("Settings shows a reader connection's reading with a Reader tag, and none w
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   const block = await shown(`[data-custom-account="${ACCOUNT.id}"]`);
 
   expect(block.querySelector("[data-reader-tag]")?.textContent).toBe(

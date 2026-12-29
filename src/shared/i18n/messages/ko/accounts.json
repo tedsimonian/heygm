@@ -172,7 +172,7 @@
   "accountsCustomApiContextFor": "{name}의 컨텍스트 토큰",
   "accountsCustomApiCrewUse": "도우미들이 이 모델을 쓰는 방식은 지능 아래쪽의 모델 보드에서 정해요.",
   "accountsCustomApiCrewUseRemote": "도우미들이 이 모델을 쓰는 방식은 지능 아래쪽의 모델 보드에서 정해요. 여기 있는 모델은 {who}에서만 실행돼요.",
-  "accountsCustomApiCrewUseSettings": "도우미들이 이 모델을 쓰는 방식은 설정의 지능 아래 모델 보드에서 정해요.",
+  "accountsCustomApiCrewUseSettings": "도우미들이 이 모델을 쓰는 방식은 설정의 AI와 비용 아래 모델 보드에서 정해요.",
   "accountsCustomApiDestinationMixed": "HeyGM는 이 주소로 보낼 수 없어요. DNS가 {answered}(으)로 답했어요. 이 답들은 두 종류 이상의 네트워크를 가리켜요.",
   "accountsCustomApiDestinationMixedNever": "HeyGM는 이 주소로 보낼 수 없어요. DNS가 {answered}(으)로 답했어요. 이 답들은 두 종류 이상의 네트워크를 가리켜요. HeyGM는 {here}, 링크 로컬 주소, 클라우드 메타데이터 주소를 가리키는 답에는 예외를 두지 않아요.",
   "accountsCustomApiDestinationRefused": "HeyGM는 이 주소로 보낼 수 없어요. 예약된 주소를 가리키거나, 두 종류 이상의 네트워크를 가리켜요.",

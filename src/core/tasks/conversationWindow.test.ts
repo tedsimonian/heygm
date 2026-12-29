@@ -154,7 +154,7 @@ describe("a review window's conversation pages", () => {
         } else {
           // The crew's own words under a card and a choice a card made itself are no one's but theirs.
           open ??= crewCard(`asked-${run}-${index}`, `Which chart reads best? ${index}`);
-          cards.addMessage(open.id, "crewmate", `crew line ${index}`);
+          cards.addMessage(open.id, "crewmate", `helper line ${index}`);
           const scripted = crewCard(`scripted-${run}-${index}`, `Scripted ${index}`);
           cards.resolve(scripted, "defer", "defer", undefined, "crewmate");
         }

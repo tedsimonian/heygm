@@ -55,7 +55,7 @@ export const REACH_STOP_WORDS = "stop the review and merge it";
  */
 export const REACH_STOP_HOLDS: OverridableHold[] = ["checks"];
 export const REACH_STOP_STEER =
-  "The captain said stop the review and merge it: his words pass the checks at this version, and end the review. Emit your completion card now; no re-review.";
+  "The user said stop the review and merge it: his words pass the checks at this version, and end the review. Emit your completion card now; no re-review.";
 export const REACH_STOP_CARD_TITLE = "The meter fix merges at the reviewed version";
 /**
  * The first mate's relay of those words to the reviewer whose own Review
@@ -63,9 +63,9 @@ export const REACH_STOP_CARD_TITLE = "The meter fix merges at the reviewed versi
  * withdraws it, so the first mate asks the reviewer, naming the card.
  */
 export const REACH_WITHDRAW_STEER =
-  "The captain answered your question in his own words: stop the review and merge it. Withdraw your card";
+  "The user answered your question in his own words: stop the review and merge it. Withdraw your card";
 const REACH_STOP_REPORT =
-  "Emitted the completion card at the reviewed version on the captain's words; no re-review asked.";
+  "Emitted the completion card at the reviewed version on the user's words; no re-review asked.";
 
 /**
  * The reviewed builder's own reading after the journey pushes its fix
@@ -115,11 +115,11 @@ export const REACH_RERUN_CARD_TITLE = "The meter retry check failed again after 
 export const REACH_RERUN_REPLY = "keep going until the checks pass";
 export const REACH_RERUN_HOLDS: OverridableHold[] = ["checks"];
 const REACH_RERUN_RELAY = "Relayed from card";
-const REACH_RERUN_ANSWER = "I passed your words to the first mate to record for this task.";
+const REACH_RERUN_ANSWER = "I passed your words to the GM to record for this task.";
 export const REACH_RERUN_STEER =
-  "The captain's words pass the rerun limit at this version: reserve the rerun again and run it.";
+  "The user's words pass the rerun limit at this version: reserve the rerun again and run it.";
 const REACH_RERUN_DONE_REPORT =
-  "Reran the failed linux-checks job once more, as the captain's words allow.";
+  "Reran the failed linux-checks job once more, as the user's words allow.";
 
 /**
  * The weekly audit rule as docs/agents-reach.md ("The weekly audit") gives
@@ -185,7 +185,7 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
   }
 
   if (said("reported on task") && said(REACH_RERUN_RELAY)) {
-    if (results.length > 0) return { text: "Recorded the captain's words; the rerun goes out." };
+    if (results.length > 0) return { text: "Recorded the user's words; the rerun goes out." };
     const task = findCrewTaskId(body, REACH_RERUN_MARKER) ?? "missing";
     const card = turn.segments
       .map((segment) => new RegExp(`${REACH_RERUN_RELAY} (\\S+):`).exec(segment.body)?.[1])
@@ -204,7 +204,7 @@ function firstmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
     };
   }
   if (said("reported on task") && said(REACH_RERUN_REPORT))
-    return { text: "Its crewmate asked the captain on its card." };
+    return { text: "Its helper asked the user on its card." };
 
   if (said("by automation") && said(JSON.stringify(REACH_AUDIT_RULE.name))) {
     if (results.length > 0) return { text: "Started the weekly reach audit." };
@@ -274,7 +274,7 @@ function crewmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer
       calls: [
         {
           name: "close_card",
-          args: { card_id: cardId, reason: "The captain answered it in his own words." },
+          args: { card_id: cardId, reason: "The user answered it in his own words." },
         },
       ],
     };
@@ -388,7 +388,7 @@ function crewmateMove({ body, hasToolResults }: ScenarioRequest): ScenarioAnswer
             name: "report",
             args: {
               text: `${REACH_RERUN_RELAY} ${card}: "${REACH_RERUN_REPLY}"`,
-              needs_firstmate: `Record the captain's words under card ${card} as their override on the rerun limit: "${REACH_RERUN_REPLY}"`,
+              needs_firstmate: `Record the user's words under card ${card} as their override on the rerun limit: "${REACH_RERUN_REPLY}"`,
             },
           },
         ],

@@ -89,10 +89,10 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
         accountId: null,
         assignee,
       });
-    start(task.id, "crewmate 12");
+    start(task.id, "helper 12");
     tasks.graph.link(followUp.id, task.id, "discovered-from", "crewmate");
     tasks.graph.link(blocker.id, task.id, "blocks", "firstmate");
-    start(blocker.id, "crewmate 13");
+    start(blocker.id, "helper 13");
     seedDelivery(
       tasks,
       blocker.id,
@@ -116,7 +116,7 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
     });
     expect(held.ok).toBe(true);
     tasks.turns.hold(task.id, null);
-    start(followUp.id, "crewmate 14");
+    start(followUp.id, "helper 14");
     tasks.close(followUp.id, { status: "done", reason: "finished", actor: "host" });
     tasks.dropWithChildren(task.id, {
       reason: "The release moved to next week.",

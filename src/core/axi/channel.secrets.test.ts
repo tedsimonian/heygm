@@ -692,7 +692,7 @@ describe("the Secrets command's disposable operation proof", () => {
     const repeated = await inject("smoke-1");
     expect(repeated).toEqual({
       receipt: { request: first.receipt?.request, state: "denied" },
-      help: "The captain refused this use, so this --id answers with that refusal again: it raised no card and allows nothing. Once the captain asks you to run it, inject it again with a new --id to raise a new approval card.",
+      help: "The user refused this use, so this --id answers with that refusal again: it raised no card and allows nothing. Once the user asks you to run it, inject it again with a new --id to raise a new approval card.",
     });
     expect(cards).toHaveLength(1);
     expect(readdirSync(output)).toEqual([]);

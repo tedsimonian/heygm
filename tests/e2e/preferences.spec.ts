@@ -2,6 +2,7 @@ import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { type LaunchedApp, launchApp } from "./launch";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 
 /**
@@ -85,11 +86,8 @@ test("the theme and the rail collapse survive a relaunch with a fresh window pro
     expect(await theme(launched.page)).toBe("light");
     expect(await activityCollapsed(launched.page)).toBe(false);
     await launched.page.getByRole("button", { name: "Settings" }).click();
-    await expect(launched.page.getByRole("tab", { name: "General", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await launched.page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await expect(settingsTab(launched.page, "basics")).toHaveAttribute("aria-selected", "true");
+    await openSettingsPlace(launched.page, "basics");
     await expect(launched.page.getByRole("radio", { name: "Light", exact: true })).toBeChecked();
     await launched.page.keyboard.press("Escape");
   } finally {

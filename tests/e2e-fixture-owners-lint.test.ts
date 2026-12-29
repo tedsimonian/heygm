@@ -119,7 +119,7 @@ seedQuotaFixture(fixtureDir, { generatedAt, providers: [] });
 // e2e-fixture: mutation -- reproduce another writer replacing the saved format
 writeFileSync(join(userDataDir, "saved-data-format.json"), '{"schemaVersion":1,"revision":2}');
 writeFileSync(join(userDataDir, "saved-data-format.json"), '{}');
-// e2e-fixture: input -- the captain's uncommitted work is the journey's input
+// e2e-fixture: input -- the user's uncommitted work is the journey's input
 writeFileSync(join(userDataDir, "crew", "project", "notes.md"), "Keep this work.");
 // e2e-fixture: mutation --
 writeFileSync(join(homeDir, ".gitconfig"), "");

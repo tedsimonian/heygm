@@ -23,6 +23,7 @@ import {
   REMOVE_RUNBOOK_PROMPT_MARKER,
 } from "./scenarios/installRunbook";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -109,7 +110,7 @@ test("add a runbook only on consent, keep its replacement and remove it by talki
       ),
     ).toEqual([[panelId, manifest.id, null]]);
     await at.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await at.page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    await openSettingsPlace(at.page, "guides");
     await expect(settingRow(at.page, `runbook-${manifest.id}`).getByRole("switch")).toHaveAttribute(
       "aria-checked",
       "true",

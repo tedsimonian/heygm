@@ -8,6 +8,7 @@ import { seedGrokVoicePicked } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
@@ -53,9 +54,7 @@ test("How it sounds sets Grok Voice's speaker and pace, reaching a call under wa
   const { page } = app;
 
   await pressWindowKey(app.app, ",", ["meta"]);
-  const tab = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-  await focusOn(tab);
-  await pressKey(tab, "Enter");
+  await openSettingsPlace(page, "subscriptions", { item: "live-voice", keys: true });
   const group = page.locator('[data-slot-group="live-voice"]');
   await expect(
     group.getByRole("radio", {
@@ -133,15 +132,13 @@ test("How it sounds sets Grok Voice's speaker and pace, reaching a call under wa
     expect(setups()[opened]?.audio?.output?.speed).toBe(0.85);
     expect(setups()[opened + 1]?.audio?.output?.speed).toBeUndefined();
     // Settings reads the list as it opens, so the refusal shows when it opens again.
-    await focusOn(tab);
-    await pressKey(tab, "Escape");
+    await pressKey(settingsTab(page, "subscriptions", "live-voice"), "Escape");
     await expect(page.locator("[data-prompt-dock] [data-call-row]")).toHaveAttribute(
       "data-call-row",
       "live",
     );
     await pressWindowKey(app.app, ",", ["meta"]);
-    await focusOn(tab);
-    await pressKey(tab, "Enter");
+    await openSettingsPlace(page, "subscriptions", { item: "live-voice", keys: true });
     await expect(sounds.locator('[data-live-voice-style-note="refused"]')).toHaveText(
       m.settingsLiveVoiceStyleRefused({
         provider: "Grok",

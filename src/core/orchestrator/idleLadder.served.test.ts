@@ -126,7 +126,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await threeHours(h);
       expect(h.crewmate.promptCalls).toHaveLength(prompts);
       expect(h.ops).toEqual([
-        `[fm-op] task ${h.taskId} "Job" has waited in the backlog for 3h, and news from the app reached it there; its crewmate hears it only once it starts again. If the news means it can move, start it with update_task start_now; otherwise leave it parked. If it waits on another task's close, link it with link_tasks blocks from that task to ${h.taskId}, so that close reaches you. You are told this once per stay in the backlog. The news: [job] background job j1 finished: "make" exited 0`,
+        `[fm-op] task ${h.taskId} "Job" has waited in the backlog for 3h, and news from the app reached it there; its helper hears it only once it starts again. If the news means it can move, start it with update_task start_now; otherwise leave it parked. If it waits on another task's close, link it with link_tasks blocks from that task to ${h.taskId}, so that close reaches you. You are told this once per stay in the backlog. The news: [job] background job j1 finished: "make" exited 0`,
       ]);
 
       expect(h.supervisor.hostOps.runTaskOp(h.taskId, "start-task")).toBeUndefined();
@@ -150,7 +150,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       const moved = h.supervisor.hostOps.moveToBacklog(
         h.taskId,
         { actor: "firstmate", via: "tool", decision: null },
-        "The captain asked to pause it.",
+        "The user asked to pause it.",
       );
       expect(moved).toMatchObject({
         ok: true,
@@ -166,7 +166,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(
         h.tasks
           .timeline(h.taskId)
-          .some((event) => event.data?.reason === "The captain asked to pause it."),
+          .some((event) => event.data?.reason === "The user asked to pause it."),
       ).toBe(true);
       await h.supervisor.steer.steerCrewmate(h.taskId, "What is left to do?", "firstmate");
       await settle();
@@ -372,7 +372,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       // The wakes' whole words are the first mate words table's.
       expect(cutOffWakes(ops)).toEqual([
         expect.stringContaining(
-          `[fm-op] Claude is refusing this sign-in, so the crewmates on it are paused: task ${taskId} "Job".`,
+          `[fm-op] Claude is refusing this sign-in, so the helpers on it are paused: task ${taskId} "Job".`,
         ),
       ]);
       expect(turnWakes(ops)).toEqual([]);
@@ -407,7 +407,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       supervisor.reconcileCutOffs();
       await settle();
       expect(backWakes(ops)).toEqual([
-        expect.stringContaining(`so the crewmates paused on it go on: task ${taskId} "Job".`),
+        expect.stringContaining(`so the helpers paused on it go on: task ${taskId} "Job".`),
       ]);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "provider-back" });
       expect(crewmate.promptCalls.slice(prompts)).toEqual([
@@ -444,7 +444,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       // The back wake names no held task: its guidance does not go out.
       expect(backWakes(ops)).toHaveLength(1);
       expect(backWakes(ops)[0]).not.toContain(taskId);
-      expect(backWakes(ops)[0]).toContain("no crewmate is left waiting on it");
+      expect(backWakes(ops)[0]).toContain("no helper is left waiting on it");
       expect(sorts.filter((sort) => sort.rule === "provider-back")).toEqual([]);
       expect(crewmate.promptCalls).toHaveLength(prompts);
       expect(inbox.stuck(taskId)).toMatchObject({ crashes: 2 });
@@ -482,7 +482,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       const { supervisor, crewmate, specs, taskId, inbox, tasks, cards } = harness;
       specs[0]?.onCard?.({
         title: "Pick a course",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [
           { id: "hold", label: "Hold course" },
           { id: "change", label: "Plot new course", default: true },
@@ -752,7 +752,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await supervisor.watch.sweepGates(idleSince);
       await at(minutes(20));
       await at(minutes(50));
-      const owed = ops.filter((line) => line.includes("is held for the captain"));
+      const owed = ops.filter((line) => line.includes("is held for the user"));
       expect(owed).toHaveLength(2);
       expect(owed[1]).toContain("This is the second time");
     });
@@ -821,7 +821,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(crewmate.promptCalls).toHaveLength(prompts);
       expect(ops.filter((line) => line.includes("needs usage credits"))).toEqual([
         expect.stringContaining(
-          `Claude needs usage credits for ${model}, and they are used up, so the crewmates on that model are paused while its other models serve: task ${taskId} "Job" (SCR-1, high work; no model found that can take it now).`,
+          `Claude needs usage credits for ${model}, and they are used up, so the helpers on that model are paused while its other models serve: task ${taskId} "Job" (SCR-1, high work; no model found that can take it now).`,
         ),
       ]);
       expect(turnWakes(ops)).toEqual([]);
@@ -867,7 +867,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(cards().filter((card) => card.id === `card-auth-${taskId}`)).toHaveLength(1);
       expect(cutOffWakes(ops)).toEqual([
         expect.stringContaining(
-          `Claude needs the captain to sign in again, so the crewmates on it are paused: task ${taskId} "Job".`,
+          `Claude needs the user to sign in again, so the helpers on it are paused: task ${taskId} "Job".`,
         ),
       ]);
       expect(turnWakes(ops)).toEqual([]);
@@ -1025,7 +1025,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   },
   "ways": [
     {
-      "label": "Retry with the captain's guidance",
+      "label": "Retry with the user's guidance",
       "tool": "steer_crewmate",
       "args": {
         "task_id": "${id}"
@@ -1053,7 +1053,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 }
 \`\`\``);
     const SECOND =
-      " This is the second time: if nothing is done about it in 30 minutes, the host puts it to the captain on a card of its own.";
+      " This is the second time: if nothing is done about it in 30 minutes, the host puts it to the user on a card of its own.";
 
     it("the stall wake and its repeat, after a nudge that went out", async () => {
       const { crewmate, ops, taskId, at } = await stopped();
@@ -1063,8 +1063,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await at(minutes(20));
       await at(minutes(50));
       expect(idleWakes(ops)).toEqual([
-        `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 20m with nothing running, nothing queued and no card up; the host's nudge did not move it. Its last report: Done with step one.${stallBlock(taskId)}`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 50m with nothing running, nothing queued and no card up; the host's nudge did not move it.${SECOND} Its last report: Done with step one.${stallBlock(taskId)}`,
+        `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 20m with nothing running, nothing queued and no card up; the host's nudge did not move it. Its last report: Done with step one.${stallBlock(taskId)}`,
+        `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 50m with nothing running, nothing queued and no card up; the host's nudge did not move it.${SECOND} Its last report: Done with step one.${stallBlock(taskId)}`,
       ]);
     });
 
@@ -1072,7 +1072,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       const { supervisor, crewmate, specs, taskId, at, cards, ops } = await stopped();
       specs[0]?.onCard?.({
         title: "Pick a course",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [
           { id: "hold", label: "Hold course" },
           { id: "change", label: "Plot new course", default: true },
@@ -1087,15 +1087,15 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       // INF-990 friction 4: the reminders name the card the captain wrote
       // under, so its crewmate answers that card and not another of its own.
       expect(crewmate.promptCalls.at(-1)).toBe(
-        `The captain wrote under your card "Pick a course" (${card.id}) and you have not answered: answer in that card's thread with reply, naming its card_id, or pass your answer as the reply of that card's emit_card revision under the same id, naming their message in answers_message.`,
+        `The user wrote under your card "Pick a course" (${card.id}) and you have not answered: answer in that card's thread with reply, naming its card_id, or pass your answer as the reply of that card's emit_card revision under the same id, naming their message in answers_message.`,
       );
       await endTurn(crewmate, taskId);
       await at(minutes(21));
       await at(minutes(51));
-      const state = `since the captain wrote under card "Pick a course" (${card.id}), without answering them, and nothing queued will; the host's nudge did not move it.`;
+      const state = `since the user wrote under card "Pick a course" (${card.id}), without answering them, and nothing queued will; the host's nudge did not move it.`;
       expect(idleWakes(ops)).toEqual([
-        `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 21m ${state} Its last report: Done with step one.${stallBlock(taskId)}`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 51m ${state}${SECOND} Its last report: Done with step one.${stallBlock(taskId)}`,
+        `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 21m ${state} Its last report: Done with step one.${stallBlock(taskId)}`,
+        `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 51m ${state}${SECOND} Its last report: Done with step one.${stallBlock(taskId)}`,
       ]);
     });
 
@@ -1107,8 +1107,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await at(minutes(21));
       await at(minutes(51));
       expect(idleWakes(ops)).toEqual([
-        `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 21m with nothing running, nothing queued and no card up. Its last turn hit a problem: upstream 500${stallBlock(taskId)}`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 51m with nothing running, nothing queued and no card up.${SECOND} Its last turn hit a problem: upstream 500${stallBlock(taskId)}`,
+        `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 21m with nothing running, nothing queued and no card up. Its last turn hit a problem: upstream 500${stallBlock(taskId)}`,
+        `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 51m with nothing running, nothing queued and no card up.${SECOND} Its last turn hit a problem: upstream 500${stallBlock(taskId)}`,
       ]);
     });
 
@@ -1116,8 +1116,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       const { ops, taskId, tasks, at } = await stopped();
       tasks.placement.setGate(taskId, { kind: "captain", ref: HEAD });
       await at(minutes(20));
-      expect(ops.filter((line) => line.includes("is held for the captain"))).toEqual([
-        `[fm-op] task ${taskId} "Job" is held for the captain and has had no card up for 20m: its crewmate cannot move until the captain answers one.${heldBlock(taskId, "captain-gate")}`,
+      expect(ops.filter((line) => line.includes("is held for the user"))).toEqual([
+        `[fm-op] task ${taskId} "Job" is held for the user and has had no card up for 20m: its helper cannot move until the user answers one.${heldBlock(taskId, "captain-gate")}`,
       ]);
     });
 
@@ -1191,9 +1191,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await sweepWhenDue(harness, taskId);
       await endTurn(crewmate, taskId);
       expect(outageWakes(ops)).toEqual([
-        `[fm-op] crewmate 1's turn on task ${taskId} "Job" failed at the provider: upstream 529. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" is still failing at the provider after 20 minutes and 4 tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" is answering again after 6 failed tries at the provider; its guidance went through.`,
+        `[fm-op] helper 1's turn on task ${taskId} "Job" failed at the provider: upstream 529. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
+        `[fm-op] helper 1 on task ${taskId} "Job" is still failing at the provider after 20 minutes and 4 tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
+        `[fm-op] helper 1 on task ${taskId} "Job" is answering again after 6 failed tries at the provider; its guidance went through.`,
       ]);
     });
 
@@ -1204,7 +1204,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       fresh.supervisor.watch.reconcileIdle(clock.now);
       await settle();
       expect(fresh.ops).toEqual([
-        `[fm-op] the crewmate on SCR-1 on task ${harness.taskId} "Job" is still failing at the provider after 17 minutes and 2 tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
+        `[fm-op] the helper on SCR-1 on task ${harness.taskId} "Job" is still failing at the provider after 17 minutes and 2 tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
       ]);
     });
 
@@ -1348,11 +1348,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         await failTurn(crewmate, taskId);
       }
       expect(outageWakes(ops).map((line) => line.split(" on task ")[0])).toEqual([
-        "[fm-op] crewmate 1's turn",
-        "[fm-op] crewmate 1",
-        "[fm-op] crewmate 1",
-        "[fm-op] crewmate 1's turn",
-        "[fm-op] crewmate 1",
+        "[fm-op] helper 1's turn",
+        "[fm-op] helper 1",
+        "[fm-op] helper 1",
+        "[fm-op] helper 1's turn",
+        "[fm-op] helper 1",
       ]);
       expect(stillDownWakes(ops)).toHaveLength(2);
     });
@@ -1427,21 +1427,21 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(stored).toEqual([
         {
           v: 1,
-          facts: { kind: "outage-failed", task, crewmate: "crewmate 1", error: "upstream 529" },
+          facts: { kind: "outage-failed", task, crewmate: "helper 1", error: "upstream 529" },
         },
         {
           v: 1,
           facts: {
             kind: "outage-still-down",
             task,
-            crewmate: "crewmate 1",
+            crewmate: "helper 1",
             key: "SCR-1",
             since,
             downMs: STILL_DOWN_MS,
             failures: 2,
           },
         },
-        { v: 1, facts: { kind: "outage-recovered", task, crewmate: "crewmate 1", failures: 2 } },
+        { v: 1, facts: { kind: "outage-recovered", task, crewmate: "helper 1", failures: 2 } },
         {
           v: 1,
           facts: {
@@ -1458,9 +1458,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         .filter((row) => KINDS.includes(row.facts?.kind ?? ""))
         .map(renderWake);
       expect(served).toEqual([
-        `[fm-op] crewmate 1's turn on task ${taskId} "Job" failed at the provider: upstream 529. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" is still failing at the provider after 15 minutes and 2 tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
-        `[fm-op] crewmate 1 on task ${taskId} "Job" is answering again after 2 failed tries at the provider; its guidance went through.`,
+        `[fm-op] helper 1's turn on task ${taskId} "Job" failed at the provider: upstream 529. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
+        `[fm-op] helper 1 on task ${taskId} "Job" is still failing at the provider after 15 minutes and 2 tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
+        `[fm-op] helper 1 on task ${taskId} "Job" is answering again after 2 failed tries at the provider; its guidance went through.`,
         `[fm-op] task ${taskId} "Job" has had a background job running for 2 hours: "gh run watch". It no longer counts as the task moving, so the idle ladder now watches the task; the job itself keeps running.`,
       ]);
     });

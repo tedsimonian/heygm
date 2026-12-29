@@ -1017,7 +1017,7 @@ function manifest(repo: Repo, flags: Map<string, string | true>): string {
     if (problems.length > 0) throw new Refusal(problems);
   } else if (pinned.promotedFrom !== null && flags.get("write") === true)
     throw new Refusal([
-      `stable ${version} was promoted from ${pinned.promotedFrom}, so its record keeps the highlights the captain picked: pass --highlights <id>,<id>,<id>, lead first, as its private release names them`,
+      `stable ${version} was promoted from ${pinned.promotedFrom}, so its record keeps the highlights the user picked: pass --highlights <id>,<id>,<id>, lead first, as its private release names them`,
     ]);
   const text = `${JSON.stringify(pinned, null, 2)}\n`;
   if (flags.get("write") === true) {

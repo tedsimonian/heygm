@@ -57,9 +57,9 @@ const CATALOG = customCatalog().find(
   (model) => model.provider === "openai-codex" && model.id === MODEL,
 );
 /** The words the service wrote before it stopped for length. */
-const CUT_WORDS = "The crew reports three tasks waiting and one";
+const CUT_WORDS = "The helper reports three tasks waiting and one";
 const SUMMARY =
-  "## Goal\nKeep the crew moving.\n## Progress\n- [x] The crew read the status updates.";
+  "## Goal\nKeep the helpers moving.\n## Progress\n- [x] The helpers read the status updates.";
 
 let service: CodexStandIn | undefined;
 let opened: ModelSession | undefined;
@@ -129,7 +129,7 @@ async function open(
 }
 
 const ROW =
-  "The crew verified the saved draft, re-ran the checks on the batch, and kept the task records current.\n";
+  "The helpers verified the saved draft, re-ran the checks on the batch, and kept the task records current.\n";
 /** About `tokens` of status rows, in the stand-in's count. */
 const rows = (tokens: number) => ROW.repeat(Math.ceil((tokens * 4) / ROW.length));
 /** Short of where the size check first summarizes on the 500,000-token window. */

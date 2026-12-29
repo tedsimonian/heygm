@@ -56,7 +56,7 @@ export async function measureProjects(
       id: `${name}-green`,
       scope: `repo-${name}`,
       text: `Keep ${name}'s main check green before any release.`,
-      reason: "The captain asked.",
+      reason: "The user asked.",
     });
   const get = vi.spyOn(repos, "get");
   const list = vi.spyOn(repos, "list");

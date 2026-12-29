@@ -73,7 +73,7 @@ const UNSURE = "unsure";
 const IF_NOT_NOW = { wait: "wait" } as const;
 
 const STARTED: Record<ReviewStart, string> = {
-  "first-mate": "the first mate started it; nobody pressed the Review first button",
+  "first-mate": "the GM started it; nobody pressed the Review first button",
   click: "the person pressed the Review first button on the task's merge card",
   // i18n-exempt: served to the model that answers the reviewer question
   risk: "the app started it on its own, because the change was rated high risk; nobody pressed the Review first button",

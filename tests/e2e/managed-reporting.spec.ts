@@ -7,6 +7,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { usageTab } from "./usage";
 import { pressWindowKey } from "./windowKeys";
 
@@ -57,7 +58,8 @@ test("Managed collector: General names its host, Usage warns while it refuses, a
     await pressWindowKey(app.app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
 
-    await test.step("Settings > General names the managed collector's host", async () => {
+    await test.step("Settings > Your GM and its helpers names the managed collector's host", async () => {
+      await openSettingsPlace(page, "helpers");
       const row = settingRow(page, "policy-reporting");
       await expect(row).toBeVisible({ timeout: 30_000 });
       await expect(row).toContainText(m.settingsPolicyReporting());
@@ -66,7 +68,7 @@ test("Managed collector: General names its host, Usage warns while it refuses, a
 
     const line = usageTab(page).section.locator("[data-usage-reporting]");
     await test.step("Settings > Usage warns while the collector keeps refusing", async () => {
-      await page.locator('[role="tab"][id$="-tab-usage"]').click();
+      await openSettingsPlace(page, "usage");
       await expect(line).toHaveAttribute("data-tone", "warn", { timeout: 4 * 60_000 });
       await expect(line).toHaveAttribute("data-usage-reporting-managed", "");
       await expect(line).toHaveText(m.settingsUsageReportingManagedRefused({ host }));

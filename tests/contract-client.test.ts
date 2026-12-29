@@ -33,7 +33,7 @@ const row = (id: string, kind: string, status = "active") =>
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: "crewmate 7",
+    assignee: "helper 7",
     model: "claude-opus-5-5",
     tier: null,
     repo: null,

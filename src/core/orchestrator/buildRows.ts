@@ -117,7 +117,7 @@ const REFUSED = {
   reader: "issue and offer are for an unsafe data reader's offers only. Nothing was filed.",
   issue: "issue must be a whole issue number above 0. Nothing was kept.",
   extra:
-    "An offer row takes no blocks_me, test_failure or test_path: it is the captain's to start. Nothing was kept.",
+    "An offer row takes no blocks_me, test_failure or test_path: it is the user's to start. Nothing was kept.",
 } as const;
 
 /** Why an offer the runbooks that are on do not declare was refused, naming those they do. */
@@ -229,7 +229,7 @@ export class BuildRows {
           ? "kept for later"
           : `and its start was asked for${start ? `, which answered: ${start}` : ""}`;
       // i18n-exempt: a tool answer served to the crewmate's model
-      return `Filed as ${task} for issue #${issue}, offer ${offer.id} with choice ${standing.id}, ${how}, on the captain's standing answer for this automation: no card asks about it. Do not file it again.`;
+      return `Filed as ${task} for issue #${issue}, offer ${offer.id} with choice ${standing.id}, ${how}, on the user's standing answer for this automation: no card asks about it. Do not file it again.`;
     }
     const ask: BuildRowAsk = {
       id,
@@ -248,8 +248,8 @@ export class BuildRows {
     // i18n-exempt: a tool answer served to the crewmate's model
     return [
       `Not filed: kept as row ${ask.id} for issue #${issue}, offer ${definition.declaration.id}.`,
-      "The app put it on its own approval card for the captain, with your goal and why. Do not emit a card for it.",
-      "The captain's pick on the row runs that choice, and you then hear the offer and the choice they picked (write-answered).",
+      "The app put it on its own approval card for the user, with your goal and why. Do not emit a card for it.",
+      "The user's pick on the row runs that choice, and you then hear the offer and the choice they picked (write-answered).",
     ].join("\n");
   }
 
@@ -290,13 +290,13 @@ export class BuildRows {
     // i18n-exempt: the why the crewmate's model hears
     if (!offer) return refused("Its offer is no longer one the app can read. Nothing was filed.");
     // i18n-exempt: the why the crewmate's model hears
-    if (choice !== "once") return refused("The captain chose Not now. Nothing was filed.");
+    if (choice !== "once") return refused("The user chose Not now. Nothing was filed.");
     const picked = buildRowChoiceOf(answers, ask.id, offer);
     // i18n-exempt: the why the crewmate's model hears
     if (!picked) return refused("The row offered no choice. Nothing was filed.");
     if (!effectFiles(picked.effect))
       // i18n-exempt: the why the crewmate's model hears
-      return refused("The captain's pick files nothing. Nothing was filed.", picked);
+      return refused("The user's pick files nothing. Nothing was filed.", picked);
     const keep =
       picked.stands && buildRowAlwaysOf(answers, ask.id)
         ? () => {

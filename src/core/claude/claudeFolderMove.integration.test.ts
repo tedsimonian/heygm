@@ -49,7 +49,7 @@ afterEach(async () => {
 const crewStatus = boundTool({
   name: "crew_status",
   label: "Crew status",
-  description: "What the crew is doing.",
+  description: "What the helpers are doing.",
   parameters: Type.Object({}),
   run: () => ({ text: "all idle" }),
 });
@@ -132,8 +132,8 @@ async function transcriptLanded(folder: string, cwd: string, sessionId: string):
 
 describe("a live Claude session whose account moves into its own folder, on the real client", () => {
   it.each([
-    ["the first mate's", seat],
-    ["a crewmate's", crewmate],
+    ["the GM's", seat],
+    ["a helper's", crewmate],
   ])(
     "%s session continues its conversation on its next turn",
     async (_role, specOf) => {
@@ -213,7 +213,7 @@ it("a crewmate that worked in a folder that moved goes on in its conversation fr
   renameSync(folder, moved);
 
   const spec = crewmate(m);
-  if (spec.shape.turns !== "rolling") throw new Error("a crewmate's session rolls");
+  if (spec.shape.turns !== "rolling") throw new Error("a helper's session rolls");
   const after = await m.open({
     ...spec,
     cwd: moved,

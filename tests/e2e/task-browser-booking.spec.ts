@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { helperName } from "@shared/helperNames";
 import type { TaskDetail } from "@shared/tasks";
 import { FORM_RESEND_CAPTAIN_WORDS } from "../../src/core/browser/taskBrowsers";
 import {
@@ -419,7 +420,7 @@ for (const runtime of RUNTIMES) {
           expect(told.browser).toMatchObject({ control: "waiting" });
           const line = await openFromRecord(page, told);
           await expect(line).toHaveAttribute("data-browser-driver", "waiting");
-          await expect(line).toContainText(viewDriverWords("waiting", m.helperNamePlain()));
+          await expect(line).toContainText(viewDriverWords("waiting", helperName("random")));
           await line.locator("[data-browser-open]").click();
           await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "waiting");
           await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
@@ -446,7 +447,7 @@ for (const runtime of RUNTIMES) {
           await view(page, task.id).getByRole("button", { name: "Hide" }).click();
           expect((await detail()).browser).toMatchObject({ control: "captain" });
           const line = await openFromRecord(page, await detail());
-          await expect(line).toContainText(viewDriverWords("captain", m.helperNamePlain()));
+          await expect(line).toContainText(viewDriverWords("captain", helperName("random")));
           await line.locator("[data-browser-open]").click();
           await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
           expect(crewmateCalls(launched, title)).toHaveLength(calls);

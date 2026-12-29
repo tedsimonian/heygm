@@ -306,7 +306,7 @@ describe("the Careful review check after the maintainer's crew brings the branch
     [
       "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
       "",
-      "The maintainer's crew brought this branch up to date with the main branch, keeping both imports at the top of one file.",
+      "The maintainer's helpers brought this branch up to date with the main branch, keeping both imports at the top of one file.",
       "",
       `<!-- heygm-crew-update v1 from=${from} to=${to} -->`,
     ].join("\n");

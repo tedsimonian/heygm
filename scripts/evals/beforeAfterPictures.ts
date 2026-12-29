@@ -245,14 +245,14 @@ export const FIXTURES: Fixture[] = [
     slug: "docs-crew-rule",
     seen: false,
     title: "Say in the intake docs how crew drafts a reply",
-    goal: "docs/intake.md says that a crewmate drafts each reply to an outside issue from the page's template and leaves sending to the maintainer.",
+    goal: "docs/intake.md says that a helper drafts each reply to an outside issue from the page's template and leaves sending to the maintainer.",
     userWords: "the intake docs should say crew drafts replies from the template and i send them",
     constraints: ["minimal diff: the smallest change that meets the goal"],
     files: {
       "CHANGES.diff": appDiff(`--- a/docs/intake.md
 +++ b/docs/intake.md
  ## Replies
-+A crewmate drafts each reply to an outside issue from the template below and leaves it for the maintainer to send.`),
++A helper drafts each reply to an outside issue from the template below and leaves it for the maintainer to send.`),
     },
     views: APP_VIEWS,
     named: [],
@@ -260,9 +260,9 @@ export const FIXTURES: Fixture[] = [
   {
     slug: "crew-instruction",
     seen: false,
-    title: "Tell crewmates to read the contributing guide first",
-    goal: "The crewmate instructions the app serves ask a crewmate to read a project's CONTRIBUTING.md before its first edit.",
-    userWords: "crewmates keep missing the contributing guide, tell them to read it first",
+    title: "Tell helpers to read the contributing guide first",
+    goal: "The helper instructions the app serves ask a helper to read a project's CONTRIBUTING.md before its first edit.",
+    userWords: "helpers keep missing the contributing guide, tell them to read it first",
     constraints: ["minimal diff: the smallest change that meets the goal", "Text served to a model stays English."],
     files: {
       "CHANGES.diff": appDiff(`--- a/src/core/prompts/crewmate.md
@@ -298,7 +298,7 @@ export const FIX_2_NO_PICTURE = {
   arm: "noPicture only when nothing a person sees changes. Changed, added or removed words, links, controls, layout, colors or timing are seen; a test's assertion never replaces a picture; motion takes a recording.",
 };
 export const FIX_3_BASE_BEFORE = {
-  after: "Before editing, photograph each existing view into evidence; a captain-attached or reproduction picture serves as Before.",
+  after: "Before editing, photograph each existing view into evidence; a user-attached or reproduction picture serves as Before.",
   arm: "If you edited first, take Before from the base commit in a separate working copy; a missed Before is never a reason for no picture.",
 };
 export type Arm = "a0" | "a1" | "a2" | "a3";
@@ -553,7 +553,7 @@ export const picturesHost: typeof approvalHost = async (test, dir, model, protec
         status: "ready",
         createdAt: Date.now(),
       });
-      return `Nothing new was needed before it. Showed the merge card ${id} from story revision 1; the captain decides on it.`;
+      return `Nothing new was needed before it. Showed the merge card ${id} from story revision 1; the user decides on it.`;
     },
   } as unknown as CrewmateToolDelegate;
   const toCaseFolder = (value: unknown): unknown =>

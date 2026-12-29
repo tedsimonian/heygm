@@ -52,7 +52,7 @@ describe("tierFor: the captain's table", () => {
 
   // Intent: INF-1177 piece 2 replaces feature-specific tier decisions with declared facts.
   it.each(["low", "medium", "high"] as const)(
-    "routes a first-mate request at %s without overriding captain choices",
+    "routes a first-mate request at %s without overriding user choices",
     (intelligence) => {
       expect(tierFor(shape({ intelligence, kind: "chore" }))).toMatchObject({
         rule: "R11",
@@ -90,7 +90,7 @@ describe("tierFor: the captain's table", () => {
   const table: Array<{ rule: string; why: string; shape: WorkShape; bucket?: string }> = [
     {
       rule: "R0",
-      why: "the captain named a model: the tier is that model's own slot",
+      why: "the user named a model: the tier is that model's own slot",
       shape: shape({ kind: "chore", override_model_id: "gpt-6-astra" }),
     },
     {

@@ -68,7 +68,7 @@ describe("CrewSupervisor", () => {
     // The answer is the recorded task; its start runs behind it (INF-3060).
     expect(name).toBe("starting");
     await started;
-    expect(tasks.get(taskId)?.assignee).toBe("crewmate 1");
+    expect(tasks.get(taskId)?.assignee).toBe("helper 1");
     await tick();
 
     expect(events.some((e) => e.type === "task_started")).toBe(true);
@@ -298,7 +298,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
     const { supervisor, ops, sorts, specs, taskId } = await reportedTask(crewmate);
     specs[0]?.onCard?.({
       title: "Pick a course",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [
         { id: "hold", label: "Hold course" },
         { id: "change", label: "Plot new course", default: true },
@@ -486,10 +486,10 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
   describe("a cardless report nothing holds wakes the first mate on a backend the host cannot watch (INF-11)", () => {
     // DOP-18's report (event 63663), the one the captain saw sorted routine.
     const DOP_18_NOT_DONE =
-      "The token file can read both repositories, but its Administration write capability is insufficient or otherwise unavailable for the second JIT mint; the log cannot distinguish the exact permission issue. The captain must provide a token with runner-registration write access for both repositories, then the supervisor can retry without another restart.";
+      "The token file can read both repositories, but its Administration write capability is insufficient or otherwise unavailable for the second JIT mint; the log cannot distinguish the exact permission issue. The user must provide a token with runner-registration write access for both repositories, then the supervisor can retry without another restart.";
     // INF-410's report (event 78325), sorted routine the same way.
     const INF_410_NOT_DONE =
-      "Needs the app side: prepare_change must accept the head of the task's own branch, here fm/task-fb3b7e63 at 7c76c77, or this crewmate must be re-bound to that branch. Once it returns a revision, I will open the PR, read its checks and emit the card.";
+      "Needs the app side: prepare_change must accept the head of the task's own branch, here fm/task-fb3b7e63 at 7c76c77, or this helper must be re-bound to that branch. Once it returns a revision, I will open the PR, read its checks and emit the card.";
 
     it("a Pi crewmate on a computer that runs work, whose count says no job runs (DOP-18)", async () => {
       const crewmate = fakeCrewmate();
@@ -504,7 +504,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await report(placed, taskId, DOP_18_NOT_DONE);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "cannot-tell" });
       expect(reportWakes(ops)).toEqual([
-        `[fm-op] crewmate 1 reported on task ${taskId} "Job": ${DOP_18_NOT_DONE}`,
+        `[fm-op] helper 1 reported on task ${taskId} "Job": ${DOP_18_NOT_DONE}`,
       ]);
       expect(supervisor.cards.snapshot()).toEqual([]);
     });
@@ -517,7 +517,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await report(claude, taskId, "Blocked; reported.");
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "cannot-tell" });
       expect(reportWakes(ops)).toEqual([
-        `[fm-op] crewmate 1 reported on task ${taskId} "Job": ${INF_410_NOT_DONE}`,
+        `[fm-op] helper 1 reported on task ${taskId} "Job": ${INF_410_NOT_DONE}`,
       ]);
     });
   });
@@ -557,7 +557,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
     await report(clientSide, taskId, "Blocked by a baseline failure.");
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "waits-unstarted" });
     expect(reportWakes(ops)).toEqual([
-      `[fm-op] crewmate 1 reported on task ${taskId} "Job": Blocked by a baseline failure. It waits on ${owner.key} "Fix the flaky test" (not started); nothing starts that work by itself.`,
+      `[fm-op] helper 1 reported on task ${taskId} "Job": Blocked by a baseline failure. It waits on ${owner.key} "Fix the flaky test" (not started); nothing starts that work by itself.`,
     ]);
 
     // Once the work is underway nothing is the Firstmate's to start: the
@@ -611,7 +611,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
     await report(clientSide, taskId, "Waiting on the main-line fix.");
     expect(sorts.at(-1)?.rule).toBe("cannot-tell");
     expect(reportWakes(ops).at(-1)).toBe(
-      `[fm-op] crewmate 1 reported on task ${taskId} "Job": Waiting on the main-line fix.`,
+      `[fm-op] helper 1 reported on task ${taskId} "Job": Waiting on the main-line fix.`,
     );
 
     // The crewmate pushed again: the diagnosis was about another version.
@@ -621,7 +621,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
     await report(clientSide, taskId, "Pushed a new version; its checks are running.");
     expect(sorts.at(-1)?.rule).toBe("cannot-tell");
     expect(reportWakes(ops).at(-1)).toBe(
-      `[fm-op] crewmate 1 reported on task ${taskId} "Job": Pushed a new version; its checks are running.`,
+      `[fm-op] helper 1 reported on task ${taskId} "Job": Pushed a new version; its checks are running.`,
     );
   });
 
@@ -672,7 +672,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await report(clientSide, taskId, "Still blocked on INF-1659.");
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "waits-unstarted" });
       expect(reportWakes(ops)).toEqual([
-        `[fm-op] crewmate 1 reported on task ${taskId} "Job": Still blocked on INF-1659. It waits on ${storage.key} "Enable production protected Secrets storage" (not started); nothing starts that work by itself.`,
+        `[fm-op] helper 1 reported on task ${taskId} "Job": Still blocked on INF-1659. It waits on ${storage.key} "Enable production protected Secrets storage" (not started); nothing starts that work by itself.`,
       ]);
     });
 
@@ -866,7 +866,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
   describe("a report that asks the Firstmate to act (FI3-710)", () => {
     const APPROVAL = "for decision 5, raise the threshold from 8 to 32. now approve to build";
     const ASK = "start the builder on the approved plan, threshold 32";
-    const RELAY = `The captain approved the plan by reply: "${APPROVAL}". The final plan keeps every decision, with the threshold at 32.`;
+    const RELAY = `The user approved the plan by reply: "${APPROVAL}". The final plan keeps every decision, with the threshold at 32.`;
 
     /** A planner whose plan card is up and its first report sorted. */
     async function plannerWithCard(backgroundWork: "host" | "client") {
@@ -906,7 +906,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
           text: "Decision 5 moves; the rest stand.",
           answersMessage: askedOn(supervisor, card.id),
         });
-        specs[0]?.onReport?.("Answered the captain's question under the plan card.");
+        specs[0]?.onReport?.("Answered the user's question under the plan card.");
         await endTurn(crewmate, taskId);
         expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "captain-card" });
         expect(reportWakes(ops)).toHaveLength(0);
@@ -915,11 +915,11 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
         await tick();
         specs[0]?.onReply?.({
           cardId: card.id,
-          text: "Firstmate starts the builder next.",
+          text: "GM starts the builder next.",
           answersMessage: askedOn(supervisor, card.id),
         });
         expect(specs[0]?.onReport?.(RELAY, undefined, { needsFirstmate: ASK })).toBe(
-          "Reported. The first mate is woken for it now, while your turn goes on.",
+          "Reported. The GM is woken for it now, while your turn goes on.",
         );
         // INF-3926's finding 2: the relay wakes the first mate when it is
         // made, while the crewmate's turn still runs, not when it ends.
@@ -932,7 +932,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
         const wake = reportWakes(ops)[0] ?? "";
         expect(wake).toContain(APPROVAL);
         expect(wake).toContain(
-          `It asks the first mate to act: ${ASK}. The ask authorizes nothing by itself; the captain's own words do.`,
+          `It asks the GM to act: ${ASK}. The ask authorizes nothing by itself; the user's own words do.`,
         );
         expect(cards().find((entry) => entry.id === card.id)?.actions).toEqual(card.actions);
         expect(
@@ -957,14 +957,14 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await tick();
       // FI3-696's turn: the card withdrawn and the approval reported, with
       // nothing that says the Firstmate must act.
-      specs[0]?.onCloseCard?.({ cardId: card.id, reason: "the captain approved it by reply" });
+      specs[0]?.onCloseCard?.({ cardId: card.id, reason: "the user approved it by reply" });
       expect(specs[0]?.onReport?.(RELAY)).toBe(
-        "Reported. It goes on your task's record when this turn ends; whether the first mate is woken for it depends on your task's state. If the first mate must act on it, report again with needs_firstmate.",
+        "Reported. It goes on your task's record when this turn ends; whether the GM is woken for it depends on your task's state. If the GM must act on it, report again with needs_firstmate.",
       );
       await endTurn(crewmate, taskId);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "cannot-tell" });
       expect(reportWakes(ops)).toHaveLength(1);
-      expect(reportWakes(ops)[0]).not.toContain("It asks the first mate to act");
+      expect(reportWakes(ops)[0]).not.toContain("It asks the GM to act");
 
       await supervisor.steer.steerCrewmate(taskId, "go on");
       await tick();
@@ -972,7 +972,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await endTurn(crewmate, taskId);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "needs-firstmate" });
       expect(reportWakes(ops)).toHaveLength(2);
-      expect(reportWakes(ops)[1]).toContain(`It asks the first mate to act: ${ASK}.`);
+      expect(reportWakes(ops)[1]).toContain(`It asks the GM to act: ${ASK}.`);
     });
 
     // INF-3202: work filed from a relayed approval quoted the planner's
@@ -987,7 +987,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       const typed = supervisor.cards.messages(card.id).findLast((line) => line.who === "captain");
       specs[0]?.onReply?.({
         cardId: card.id,
-        text: "Firstmate starts the builder next.",
+        text: "GM starts the builder next.",
         answersMessage: askedOn(supervisor, card.id),
       });
       // Where he typed nothing, the report is refused with the fix.
@@ -997,7 +997,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
           captainWordsFrom: CREWMATE_TAB_VIA,
         }),
       ).toThrow(
-        `Report refused: captain_words_from names ${CREWMATE_TAB_VIA}, but the record holds no words the captain typed in ${tasks.get(taskId)?.key}'s Crewmate tab`,
+        `Report refused: captain_words_from names ${CREWMATE_TAB_VIA}, but the record holds no words the user typed in ${tasks.get(taskId)?.key}'s Helper tab`,
       );
       specs[0]?.onReport?.(RELAY, undefined, {
         needsFirstmate: ASK,
@@ -1021,7 +1021,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       supervisor.cardActions.replyToCard(card.id, APPROVAL);
       await tick();
       expect(specs[0]?.onReport?.(RELAY, undefined, { needsFirstmate: ASK })).toContain(
-        "only if the captain's reply under your card has your answer by then",
+        "only if the user's reply under your card has your answer by then",
       );
       await endTurn(crewmate, taskId);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "thread-unanswered" });
@@ -1041,7 +1041,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await tick();
       specs[0]?.onReply?.({
         cardId: card.id,
-        text: "Firstmate starts the builder next.",
+        text: "GM starts the builder next.",
         answersMessage: askedOn(supervisor, card.id),
       });
       // The same call twice in one turn is one report and one sort.
@@ -1074,7 +1074,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await tick();
       specs[0]?.onReply?.({
         cardId: card.id,
-        text: "Firstmate starts the builder next.",
+        text: "GM starts the builder next.",
         answersMessage: askedOn(supervisor, card.id),
       });
       vi.useFakeTimers({ toFake: ["Date"] });
@@ -1103,7 +1103,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       await tick();
       specs[0]?.onReply?.({
         cardId: card.id,
-        text: "Firstmate starts the builder next.",
+        text: "GM starts the builder next.",
         answersMessage: askedOn(supervisor, card.id),
       });
       specs[0]?.onReport?.(RELAY, undefined, { needsFirstmate: ASK });
@@ -1126,7 +1126,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       const crewmate = fakeCrewmate();
       const { ops, specs, taskId } = await reportedTask(crewmate);
       const CARD_COMING =
-        "Its crewmate's turn goes on after this report and it has shown no card yet: its card is still coming.";
+        "Its helper's turn goes on after this report and it has shown no card yet: its card is still coming.";
       specs[0]?.onReport?.(RELAY, undefined, { needsFirstmate: ASK });
       expect(reportWakes(ops)).toHaveLength(1);
       expect(reportWakes(ops)[0]).toContain(CARD_COMING);
@@ -1135,7 +1135,7 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
       });
       await endTurn(crewmate, taskId);
       expect(reportWakes(ops)).toHaveLength(2);
-      expect(reportWakes(ops)[1]).not.toContain("Its crewmate's turn goes on");
+      expect(reportWakes(ops)[1]).not.toContain("Its helper's turn goes on");
     });
 
     // INF-4497's finding 5: a blocker report with its wait details reached
@@ -1169,10 +1169,10 @@ describe("the whose-turn rule at the report's call site (S7c, R4.8)", () => {
           workWait,
           recoveryWays,
         }),
-      ).toContain("The first mate is woken for it now, while your turn goes on.");
+      ).toContain("The GM is woken for it now, while your turn goes on.");
       expect(reportWakes(ops)).toHaveLength(1);
       const wake = reportWakes(ops)[0] ?? "";
-      expect(wake).toContain(`It asks the first mate to act: ${request}.`);
+      expect(wake).toContain(`It asks the GM to act: ${request}.`);
       expect(wake).toContain(`Work wait: ${JSON.stringify(workWait)}.`);
       expect(wake).toContain("Recovery ways (labels grant no permission):");
       expect(wake).toContain(recoveryWays[0]?.action);
@@ -1491,7 +1491,7 @@ describe("a cardless internal step's report", () => {
         // report, no card, and no declaration its tool descriptions allow.
         if (reportVia === "tool") {
           const receipt = specs[0]?.onReport?.(ANSWER, "Reproduced: the strip is frozen at emit.");
-          expect(receipt).toContain("Your internal step's report is handed to the first mate");
+          expect(receipt).toContain("Your internal step's report is handed to the GM");
         } else {
           crewmate.emit({ type: "assistant_delta", taskId, text: ANSWER });
         }

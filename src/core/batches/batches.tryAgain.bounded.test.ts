@@ -54,7 +54,7 @@ const NEXT_HEADS = [
 ];
 
 const EVENTS = [
-  "the captain approves it",
+  "the user approves it",
   "its story is reworded",
   "its next version's story is confirmed",
   "its approval ends",
@@ -166,7 +166,7 @@ async function play(start: Start, sequence: readonly Event[]): Promise<string[]>
 
   listed("at the start");
   for (const event of sequence) {
-    if (event === "the captain approves it") {
+    if (event === "the user approves it") {
       asked.push(home.approve({ ...story, at: LEGEND.at + revisions }));
       untouched = false;
       carried = story;

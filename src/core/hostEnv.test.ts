@@ -148,7 +148,7 @@ describe("captureLoginPath (ask the person's shell once)", () => {
     const dir = scratch();
     const bin = join(dir, "tools");
     const stub = writeLoginShellStub(join(dir, "shell"), {
-      interactive: `printf 'Welcome, captain\\n'
+      interactive: `printf 'Welcome, user\\n'
 PATH='${bin}':"$PATH"
 export CLAUDE_CODE_ENABLE_TELEMETRY=1
 export OTEL_EXPORTER_OTLP_ENDPOINT=https://collector.example.com:4318
@@ -180,7 +180,7 @@ export UNRELATED_SECRET=do-not-read`,
     const bin = join(dir, "tools");
     plantProgram(bin, "pnpm", "11.0.0-planted");
     const stub = writeLoginShellStub(join(dir, "shell"), {
-      interactive: `printf '\\033]0;zsh\\007Last login: today\\nWelcome, captain\\n'
+      interactive: `printf '\\033]0;zsh\\007Last login: today\\nWelcome, user\\n'
 PATH='${bin}':"$PATH"`,
       afterInteractive: "echo goodbye",
     });

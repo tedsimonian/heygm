@@ -106,7 +106,7 @@ describe("a start on a task assigned to the first mate", () => {
     expect(tasks.starts.handedToFirstmate(row.id)).toBe(true);
     expect(sessions.open).not.toHaveBeenCalled();
     expect(handedWakes(ops)).toEqual([
-      `[fm-op] the captain pressed Start on task ${row.id} ${row.key} "${row.title}", which is assigned to you. It is yours now and no crewmate starts on it. Its goal: Automation has no nightly rule that starts a batch repair. Do it with your own tools, then close it with settle_task done, why finished, with evidence of what you changed and what shows it, and a closing sentence naming it; drop it with update_task drop and a reason when other work covers it.`,
+      `[fm-op] the user pressed Start on task ${row.id} ${row.key} "${row.title}", which is assigned to you. It is yours now and no helper starts on it. Its goal: Automation has no nightly rule that starts a batch repair. Do it with your own tools, then close it with settle_task done, why finished, with evidence of what you changed and what shows it, and a closing sentence naming it; drop it with update_task drop and a reason when other work covers it.`,
     ]);
     // The captain's Start on a task already handed says so, in their words.
     expect(supervisor.hostOps.runTaskOp(row.id, "start-task")).toBe(
@@ -230,7 +230,7 @@ describe("closing a task assigned to the first mate", () => {
   it.each([
     ["Close as done on its record", { fromRecord: true as const }, "captain"],
     [
-      "the captain's own words",
+      "the user's own words",
       { captainWords: "The rule is gone, I removed it myself." },
       "firstmate",
     ],
@@ -264,7 +264,7 @@ describe("a first-mate step of a merged story", () => {
   // Every path the plan's "Done when" names; each files one task per step.
   const paths: [string, (world: ReturnType<typeof merging>) => Promise<unknown>][] = [
     [
-      "the captain's click on the merge card, through the kept approval",
+      "the user's click on the merge card, through the kept approval",
       async (world) => {
         seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval() });
         await world.settle.reportCardSettle(TASK, "merge-pr");
@@ -291,7 +291,7 @@ describe("a first-mate step of a merged story", () => {
         }),
     ],
     [
-      "the first mate's own settle_task merge-pr",
+      "the GM's own settle_task merge-pr",
       (world) => {
         world.live.autonomy = true;
         return world.settle.settleTaskDetailed(TASK, "merge-pr");
@@ -308,24 +308,21 @@ describe("a first-mate step of a merged story", () => {
     ],
   ];
 
-  it.each(paths)(
-    "files one task assigned to the first mate per step after %s",
-    async (_path, close) => {
-      const world = merging();
-      await close(world);
-      const rows = liveStepTasksOf(world.tasks, TASK);
-      expect(rows.map((row) => row.title)).toEqual([RULE_STEP.title, DIRECTION_STEP.title]);
-      for (const row of rows) {
-        expect(row).toMatchObject({ kind: "work", status: "open", goal: expect.any(String) });
-        expect(row.shape?.doer).toBe("firstmate");
-        expect(
-          world.tasks.graph
-            .linksTo(row.id)
-            .some((link) => link.type === "related" && link.fromId === TASK),
-        ).toBe(true);
-      }
-    },
-  );
+  it.each(paths)("files one task assigned to the GM per step after %s", async (_path, close) => {
+    const world = merging();
+    await close(world);
+    const rows = liveStepTasksOf(world.tasks, TASK);
+    expect(rows.map((row) => row.title)).toEqual([RULE_STEP.title, DIRECTION_STEP.title]);
+    for (const row of rows) {
+      expect(row).toMatchObject({ kind: "work", status: "open", goal: expect.any(String) });
+      expect(row.shape?.doer).toBe("firstmate");
+      expect(
+        world.tasks.graph
+          .linksTo(row.id)
+          .some((link) => link.type === "related" && link.fromId === TASK),
+      ).toBe(true);
+    }
+  });
 
   it("files nothing when the change is discarded", async () => {
     const world = merging();
@@ -494,7 +491,7 @@ describe("a task the first mate files to start at once", () => {
         blocked_by: [],
       });
       expect(created?.content[0]?.text).toContain(
-        "is handed to the first mate, since nothing it waits for is open.",
+        "is handed to the GM, since nothing it waits for is open.",
       );
       const [row] = liveFirstmateTasks(h.tasks);
       const handed = h.tasks

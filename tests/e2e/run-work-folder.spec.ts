@@ -29,6 +29,7 @@ import {
   user,
   work,
 } from "./runWork";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * The outside request's ask (INF-15297's approved plan, part folder-elsewhere):
@@ -217,7 +218,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
   const before = folderDigest(bakery);
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await openSettingsPlace(page, "games");
   const add = await openAddProject(page);
   const there = add.locator(`[data-add-project-folder-on="${deviceId}"]`);
   await expect(there).toContainText(m.settingsAddProjectFolderOn({ computer: THERE_LABEL }));

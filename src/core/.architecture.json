@@ -2437,7 +2437,7 @@
     {
       "from": "storage",
       "to": "recordReads",
-      "why": "hands it Settings → Usage's reads and the cost limit row's count"
+      "why": "hands it Settings → AI and spending's reads and the cost limit row's count"
     },
     {
       "from": "storage",

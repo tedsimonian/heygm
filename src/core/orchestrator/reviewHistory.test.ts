@@ -57,7 +57,7 @@ function typedReview(
     code: "findings",
     findings,
     coverage: "complete",
-    coverageReason: "The one scenario covers the captain's words.",
+    coverageReason: "The one scenario covers the user's words.",
     effects: [],
     omitted: [],
     verdict: "inconclusive",
@@ -71,16 +71,16 @@ function typedReview(
 
 const realModel: ValidationScenario = {
   id: "real-model",
-  source: "The captain's words: run a program end to end",
+  source: "The user's words: run a program end to end",
   importance: "required",
-  action: "Run a program whose script asks the captain on a card, on a real model",
+  action: "Run a program whose script asks the user on a card, on a real model",
   expected: "The card shows and the program waits for the answer",
   adverse: "The program finishes without asking",
   environment: "This Mac with a signed-in model",
   signal: "The card on the stack",
   boundary: "A real model provider",
 };
-const approvedReason = "The only model sign-ins on this computer are the captain's own accounts.";
+const approvedReason = "The only model sign-ins on this computer are the user's own accounts.";
 
 function proof(observedReason: string): LiveValidation {
   return {
@@ -109,7 +109,7 @@ function proof(observedReason: string): LiveValidation {
             standIns: ["The mock provider"],
             unproven: ["A real model's answer"],
             attempted: ["The mock provider run"],
-            missingCapability: "A model sign-in the crew may use",
+            missingCapability: "A model sign-in the helpers may use",
             reason: observedReason,
           },
         ],
@@ -124,10 +124,10 @@ function proof(observedReason: string): LiveValidation {
           id: "gap-real-model",
           head: FIRST,
           scenario: "real-model",
-          missingCapability: "A model sign-in the crew may use",
+          missingCapability: "A model sign-in the helpers may use",
           reason: approvedReason,
           alternatives: [{ attempted: "The mock provider", result: "Proves no real model" }],
-          remedies: ["The captain accepts the gap"],
+          remedies: ["The user accepts the gap"],
         },
         scenario: realModel,
         state: "approved",
@@ -206,7 +206,7 @@ describe("the review history the app writes (INF-993)", () => {
       `Review ${review} returned findings at ${FIRST.slice(0, 7)}:`,
       F5,
       F6,
-      'The captain chose "decide" on card "Review of INF-812: two findings"',
+      'The user chose "decide" on card "Review of INF-812: two findings"',
       `"The program's branch is only the one its script returns" (keep)`,
       `"Leave them out, and correct the comments that claim them" (drop)`,
       "The gap request gap-real-model",
@@ -223,9 +223,7 @@ describe("the review history the app writes (INF-993)", () => {
   // INF-1824 (the captain's answer to its question 6): an accepted gap is
   // kept by the check's id, so INF-812's reworded reason no longer ends it.
   it("says an approved gap still covers the latest run after its reason is reworded, as INF-812's was", () => {
-    const { tasks, builder } = inf812(
-      "The only model sign-ins here are the captain's own accounts.",
-    );
+    const { tasks, builder } = inf812("The only model sign-ins here are the user's own accounts.");
     expect(renderReviewHistory(reviewHistory(tasks, builder))).toContain(
       'is approved ("Proceed without live proof"); it covers the latest run.',
     );
@@ -252,7 +250,7 @@ describe("the review history the app writes (INF-993)", () => {
         kind: "review-verdict",
         task: { id: "review", title: "Review: Run programs as tasks" },
         builder: { id: "builder", title: builder.title },
-        crewmate: "crewmate 2",
+        crewmate: "helper 2",
         verdict: "findings",
         excerpt: `verdict: findings ${F7}`,
         cards: [],
@@ -308,7 +306,7 @@ describe("the review history the app writes (INF-993)", () => {
     const key = tasks.get("replay-failures")?.key;
     const text = renderReviewHistory(reviewHistory(tasks, builder));
     expect(text).toContain(
-      `- The captain chose "go-on" on ${key}'s card, a task built on this change, "${title}" (card-replay-failures-answer), answering:`,
+      `- The user chose "go-on" on ${key}'s card, a task built on this change, "${title}" (card-replay-failures-answer), answering:`,
     );
     expect(text).toContain(
       '"Start a fix now: replace it with a two-part request whose first half is no complete move" (start-fix)',

@@ -794,7 +794,7 @@ function refusalWords(
 ): string {
   // i18n-exempt: words served to the agents, which stay English
   if (error === "missing_scope")
-    return `${name}'s sign-in lacks Slack's ${String(answer?.needed ?? "")} permission for ${method}. Sign in again in Settings → Integrations.`;
+    return `${name}'s sign-in lacks Slack's ${String(answer?.needed ?? "")} permission for ${method}. Sign in again in Settings → Games and tools.`;
   if (error === "channel_not_found")
     // i18n-exempt: words served to the agents, which stay English
     return `Slack finds no conversation by that ID that ${name}'s sign-in can read.`;

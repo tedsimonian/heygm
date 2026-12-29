@@ -71,7 +71,7 @@ const question = (n: number) => ({
 async function crew(count: number, extras: { run?: number } = {}) {
   const crewmates = Array.from({ length: count }, () => fakeCrewmate());
   const [first, ...rest] = crewmates;
-  if (!first) throw new Error("at least one crewmate");
+  if (!first) throw new Error("at least one helper");
   const h = setup(first, { crewmates: rest });
   const ask = async (
     n: number,
@@ -889,7 +889,7 @@ async function readerRound() {
     label: "Add a note",
     description: "Adds a note to the end of the list.",
     effect: "changes",
-    reason: "Remember issue 12 for the captain.",
+    reason: "Remember issue 12 for the user.",
     signature: "add_note:changes",
     input: JSON.stringify({ text: "Issue 12 reproduces" }),
     at: 2,
@@ -951,7 +951,7 @@ describe("a run's card listing an unsafe data reader's approval card", () => {
     const row = h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === "row");
     expect(row?.outcome).toEqual({
       kind: "refused",
-      why: "The captain's pick files nothing. Nothing was filed.",
+      why: "The user's pick files nothing. Nothing was filed.",
     });
     expect(runCardOf(h.cards())).toBeUndefined();
   });

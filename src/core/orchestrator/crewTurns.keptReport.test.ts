@@ -43,7 +43,7 @@ describe("a report its turn's provider failure would have lost", () => {
     });
     const wake = ops.at(-1) ?? "";
     expect(wake).toContain("failed at the provider: API Error: 529 Overloaded");
-    expect(wake).toContain('Before it failed, the crewmate reported "Review passed"');
+    expect(wake).toContain('Before it failed, the helper reported "Review passed"');
     expect(wake).toContain("did not count as the turn's result");
     // The guidance is still kept for the honest retry.
     expect(inbox.allFor(taskId)).toMatchObject([{ failures: 1 }]);
@@ -95,7 +95,7 @@ describe("a report its turn's provider failure would have lost", () => {
     const wake = ops.at(-1) ?? "";
     expect(wake).toContain("failed at the provider: upstream 500");
     expect(wake).toContain(
-      'Before it failed, the crewmate reported "Pushed the fix and opened the pull request."',
+      'Before it failed, the helper reported "Pushed the fix and opened the pull request."',
     );
   });
 });

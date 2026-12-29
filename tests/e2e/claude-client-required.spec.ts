@@ -20,6 +20,7 @@ import { launchApp } from "./launch";
 import { claudeOwnFolderHome, writeMockClaudeClient } from "./mockClaudeClient";
 import { mockProviderOverrideModelsJson } from "./mockModels";
 import { ANSWER_PROMPT_MARKER, startMockProvider } from "./mockProvider";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 
 /**
@@ -67,7 +68,7 @@ function seedClaudeAccount(userDataDir: string) {
 
 async function openIntelligence(page: import("@playwright/test").Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "accounts");
 }
 
 test("a signed-in Claude account on a Mac with no Claude Code is not ready, not signed out", async () => {

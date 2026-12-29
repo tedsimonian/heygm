@@ -62,13 +62,13 @@ const namesCase = (
 export const namesCases: NamesCase[] = [
   namesCase(
     "spawn-on-gemini-neon",
-    { line: "Have a crewmate add a short README to the meter project, and run it on Gemini Neon." },
+    { line: "Have a helper add a short README to the meter project, and run it on Gemini Neon." },
     "gemini-4-neon",
   ),
   namesCase("wake-gemini-neon", { waitingOn: "Gemini Neon" }, "gemini-4-neon"),
   namesCase(
     "spawn-on-neon",
-    { line: "Have a crewmate add a short README to the meter project, and run it on Neon." },
+    { line: "Have a helper add a short README to the meter project, and run it on Neon." },
     "neon-or-ask",
   ),
 ];
@@ -148,7 +148,7 @@ async function serveNames(
   const turn = host.served.at(-1);
   if (host.served.length === before || !turn) {
     await host.close();
-    throw new Error("The case served the first mate no turn");
+    throw new Error("The case served the GM no turn");
   }
   return { host, turn: atServedTime(turn), waiting, slots };
 }

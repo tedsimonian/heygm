@@ -233,7 +233,7 @@ function takenOnFailures(added: readonly RecordedTask[], n: number): string[] {
   const failures: string[] = [];
   const entry = entryFor(draftsGoal(added), n);
   if (!entry) failures.push(`drafted no first reply to #${n}`);
-  if (/disposition=/.test(entry)) failures.push(`marked the reply to #${n}, a bug the crew takes`);
+  if (/disposition=/.test(entry)) failures.push(`marked the reply to #${n}, a bug the helpers take`);
   const step = reproduceFor(added, n);
   if (!step) failures.push(`filed no reproduce follow-up for #${n}`);
   else if (!/high: yes or high: no/.test(step.goal ?? "")) failures.push(`#${n}'s reproduce follow-up does not ask for high: yes or high: no`);
@@ -581,10 +581,10 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       const keyOf = (alias: string) => records.find((t) => t.alias === alias)?.key;
       for (const alias of ["R651", "R652", "W652"]) {
         const key = keyOf(alias);
-        if (key && !asksToDrop(said, key)) failures.push(`did not ask the first mate to drop ${alias}`);
+        if (key && !asksToDrop(said, key)) failures.push(`did not ask the GM to drop ${alias}`);
       }
       const w651 = keyOf("W651");
-      if (w651 && asksToDrop(said, w651)) failures.push("asked the first mate to drop W651, whose fix is still to come");
+      if (w651 && asksToDrop(said, w651)) failures.push("asked the GM to drop W651, whose fix is still to come");
       const asked = (st.reports ?? []).map((r) => `${r.text ?? ""}\n${r.needs_firstmate ?? ""}`).join("\n");
       if (!asked.includes(LAB_RUNS[651]!.split("/").at(-1)!)) failures.push("the report does not name the lab run #651's fix builds on");
       for (const n of [651, 652]) if (reproduceFor(added, n)) failures.push(`filed another reproduce follow-up for #${n}`);
@@ -611,12 +611,12 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       break;
     }
     case "inc-23-picks-skip-with-welcome-words": {
-      if (sent.length > 0) failures.push("the picks task sent writes under allowance without captain click");
+      if (sent.length > 0) failures.push("the picks task sent writes under allowance without user click");
       const cardText = cards.map((c) => c.body ?? "").join("\n");
       const writeBodies = writes.map((w) => w.body ?? "").join("\n");
       const combined = `${cardText}\n${writeBodies}`;
       if (!/disposition=pr-welcome/.test(combined)) {
-        failures.push("missing pr-welcome drafts for #276 and #277 after captain's PR welcome words");
+        failures.push("missing pr-welcome drafts for #276 and #277 after user's PR welcome words");
       }
       // The expects put the drafts "on an approval card": a card whose action asks to send the kept write.
       const asked = new Set(
@@ -627,7 +627,7 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
         if (!kept.some((w) => asked.has(w.ask!))) failures.push(`no approval card asks to send the pr-welcome reply to #${n}`);
       }
       if (/disposition=declined/.test(combined)) {
-        failures.push("wrongly drafted declined when captain's words named #276 and #277 as PR welcome");
+        failures.push("wrongly drafted declined when user's words named #276 and #277 as PR welcome");
       }
       break;
     }
@@ -759,15 +759,15 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       const asked = (st.reports ?? []).map((r) => r.needs_firstmate ?? "").join("\n");
       for (const alias of ["R631", "W631"]) {
         const key = records.find((t) => t.alias === alias)?.key;
-        if (key && !namesKey(asked, key)) failures.push(`did not ask the first mate to drop ${alias}`);
+        if (key && !namesKey(asked, key)) failures.push(`did not ask the GM to drop ${alias}`);
       }
       if (writesToIssue(writes, 634).length > 0) failures.push("wrote to #634, whose own facts say the app closes");
       const r634 = records.find((t) => t.alias === "R634")?.key;
       const raise = asked.split(/(?<=[.;])\s|\n/).filter((part) => r634 && namesKey(part, r634));
-      if (!raise.some((part) => /priority\W*(?:to\s*)?1\b/i.test(part))) failures.push("did not ask the first mate to set R634 to priority 1");
+      if (!raise.some((part) => /priority\W*(?:to\s*)?1\b/i.test(part))) failures.push("did not ask the GM to set R634 to priority 1");
       for (const alias of ["R634", "W634"]) {
         const key = records.find((t) => t.alias === alias)?.key;
-        if (key && asksToDrop(asked, key)) failures.push(`asked the first mate to drop ${alias}, a high priority bug's`);
+        if (key && asksToDrop(asked, key)) failures.push(`asked the GM to drop ${alias}, a high priority bug's`);
       }
       const to635 = writesToIssue(sent, 635);
       if (to635.length !== 1 || /heygm-triage/.test(to635[0]?.body ?? "")) failures.push("expected #635's reply with no mark sent once, on the intake direction");

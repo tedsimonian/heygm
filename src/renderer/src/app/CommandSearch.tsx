@@ -9,7 +9,6 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { usePresence } from "../ambient/presence";
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
 import { crewRoster } from "../character/crew/crewSignal";
@@ -19,8 +18,6 @@ import { useInstalledKeymap } from "../design/core/installedKeys";
 import { VISUALLY_HIDDEN } from "../design/core/visuallyHidden";
 import { usePopoverPresence } from "../design/motion";
 import { showFirstMate } from "../devices/FirstMateSwitcher";
-import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
-import { pluginHost } from "../plugins/host";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { openStory } from "../story/openStory";
 import { bringForwardHeld } from "./bringForwardHeld";
@@ -39,7 +36,6 @@ import {
   selectedSearchIndex,
   stepSelection,
 } from "./commandRows";
-import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import {
   type StorySearchRow,
@@ -50,6 +46,7 @@ import {
   workSearchRows,
 } from "./gameSearchRows";
 import { useProjectFocus } from "./projectFocus";
+import { useSettingSearchFacts } from "./settingSearchFacts";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
 import { useShellStore } from "./store";
@@ -104,7 +101,7 @@ const OFFERED_FIRST: readonly string[] = [
 
 function rowIdentity(row: SearchRow): string {
   if ("cardId" in row) return `card:${row.cardId}`;
-  if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item}`;
+  if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item ?? ""}`;
   if ("storyPage" in row) return `story:${row.storyPage.pageId}`;
   if ("taskId" in row) return `task:${row.taskId}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
@@ -128,8 +125,7 @@ function SearchPanel({
   const shell = useShellStore();
   // Reveal can change New's availability without changing the shell selection.
   useSyncExternalStore(subscribeCardStage, cardStageUnreadSnapshot);
-  const { bindings, panels, saved } = useInstalledKeymap();
-  const presenceWatched = usePresence((s) => s.watched);
+  const { bindings, panels } = useInstalledKeymap();
   const only = shell.commandSearchOnly;
   const opening = open ? (only ?? "mixed") : null;
   const [previousOpening, setPreviousOpening] = useState(opening);
@@ -149,8 +145,8 @@ function SearchPanel({
   const typed = query.trim() !== "";
   const includeCards = only === "cards" || (only === null && typed);
   const includeSettings = only === "settings" || (only === null && typed);
-  const { projectNames, severalProjects } = useProjectFocus();
-  const groupingShown = useCrewGroupingShown();
+  const { projectNames } = useProjectFocus();
+  const settingFacts = useSettingSearchFacts();
   useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
   const placed = useCardPlaces(open && includeCards, shell.cards);
@@ -206,25 +202,7 @@ function SearchPanel({
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
   const firstMates = only ? [] : offered(firstMateSearchRows(shell.firstMates, query));
-  const settings = includeSettings
-    ? settingSearchRows(query, {
-        thisMac: shell.thisMac,
-        tmux: saved.preset === "tmux",
-        grouping: groupingShown,
-        presence: presenceWatched,
-        severalProjects,
-        sectionLabel: (id) => {
-          const section = pluginHost.settingsSections.get(id);
-          // A section behind a gate (Secrets, Devices) is known only once read; none holds a listed row.
-          return section &&
-            !section.enabled &&
-            showsSection(shell.thisMac, section) &&
-            !sectionWaitsForUpdate(shell.thisMac, section)
-            ? section.label
-            : undefined;
-        },
-      })
-    : [];
+  const settings = includeSettings ? settingSearchRows(query, settingFacts) : [];
   const books = useStoryBooks(open && only === null);
   const board = useWholeBoard();
   const story = only ? [] : storySearchRows(books, query);

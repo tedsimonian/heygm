@@ -5,6 +5,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchApp } from "./launch";
 import { claudeOwnFolderHome, writeMockClaudeClient } from "./mockClaudeClient";
+import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
 
 /**
@@ -63,7 +64,7 @@ test("a missing Claude login keeps the gate up and offers Sign in, never a sign-
     // The way in is a first sign-in: the row offers it, and shows no meter
     // for an allowance nobody has read.
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await app.page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(app.page, "accounts");
     const row = app.page.locator(`[data-account-row="${CLAUDE_PERSONAL}"]`);
     await expect(row.getByRole("button", { name: "Sign in" })).toBeVisible({ timeout: 15_000 });
     await expect(row.getByTestId("quota-micro-meter")).toHaveCount(0);
@@ -87,7 +88,7 @@ test("Connect Claude on a machine with no account is the first-run chip", async 
   });
   try {
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await app.page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(app.page, "accounts");
     await expect(app.page.getByRole("button", { name: "Connect Claude" })).toBeVisible({
       timeout: 15_000,
     });

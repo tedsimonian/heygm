@@ -112,7 +112,7 @@ export class CrewmatePrograms {
     if (TaskService.isClosed(program)) return `${keyOf(program)} has already ended.`;
     if (input.stop)
       return this.core.intake.dropTask(program.id, {
-        reason: "stopped by the crewmate that started it",
+        reason: "stopped by the helper that started it",
         confirm: true,
         actor: "crewmate",
       });
@@ -124,7 +124,7 @@ export class CrewmatePrograms {
     // program_bound is on the first mate's turn: a steer of his, or the
     // first mate's on his turn, delivered into this turn.
     if (!this.core.steer.carriesCaptainWords(task))
-      return "Nothing was changed. A bound is raised only on the captain's words: ask the captain on a card first, and raise it in the turn his answer starts.";
+      return "Nothing was changed. A bound is raised only on the user's words: ask the user on a card first, and raise it in the turn his answer starts.";
     tasks.updateFields(program.id, { programBound: input.bound }, "crewmate");
     return `${keyOf(program)}'s bound is now ${input.bound}; its held call is filed.`;
   }

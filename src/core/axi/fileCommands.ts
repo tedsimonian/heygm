@@ -33,7 +33,7 @@ export type FilesConnection = {
 };
 
 const DESCRIPTION =
-  "Read a file on another of the captain's computers: name the computers, list a folder on one, and copy one file into this task's hand-over folder.";
+  "Read a file on another of the user's computers: name the computers, list a folder on one, and copy one file into this task's hand-over folder.";
 
 const HOME_HELP = [
   `Run \`${FILES_COMMAND} ls <computer>:<folder>\` to list a folder, such as home:~/Documents`,
@@ -155,7 +155,7 @@ export function filesAxi(
     version,
     commands: COMMANDS,
     // i18n-exempt: served to the crew in English
-    bare: "the captain's computers by name",
+    bare: "the user's computers by name",
     home,
     connect,
   };

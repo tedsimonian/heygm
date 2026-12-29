@@ -255,7 +255,7 @@ const INTEGRATION_ASK: IntegrationAsk = {
   place: "GitHub",
   action: "write",
   label: "Change something on GitHub",
-  description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+  description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
   effect: "changes",
   reason: "Open the proof pull request the task asks for.",
   signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -274,7 +274,7 @@ const ASK = [
  */
 const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
   {
-    name: "a crewmate's choice with no effect",
+    name: "a helper's choice with no effect",
     reader: "crewmate",
     build: async () => {
       const h = await crewTask("Redesign the settings page");
@@ -284,7 +284,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate merge card's Merge",
+    name: "a helper merge card's Merge",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Ship the settings page");
@@ -302,7 +302,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate merge card's Discard",
+    name: "a helper merge card's Discard",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Ship the settings page");
@@ -320,7 +320,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate's button that opens Settings",
+    name: "a helper's button that opens Settings",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Sign in to the forge");
@@ -342,7 +342,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate's open-browser button whose browser is gone",
+    name: "a helper's open-browser button whose browser is gone",
     reader: "crewmate",
     build: async () => {
       const h = await browserRequest({});
@@ -351,7 +351,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate's saved sign-in button whose browser runs",
+    name: "a helper's saved sign-in button whose browser runs",
     reader: "firstmate",
     build: async () => {
       const h = await browserRequest({ saved: true });
@@ -359,7 +359,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate's saved sign-in button whose browser is gone",
+    name: "a helper's saved sign-in button whose browser is gone",
     reader: "crewmate",
     build: async () => {
       const h = await browserRequest({ saved: true });
@@ -368,7 +368,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate's kept write's send",
+    name: "a helper's kept write's send",
     reader: "firstmate",
     build: async () => {
       const h = await keptWrite({ covers: "Post replies to reporters on this project's issues" });
@@ -376,7 +376,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "a crewmate's kept write's Yes, and make it standing",
+    name: "a helper's kept write's Yes, and make it standing",
     reader: "firstmate",
     build: async () => {
       const h = await keptWrite({ covers: "Post replies to reporters on this project's issues" });
@@ -384,7 +384,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "the app's integration approval card for a crewmate's call",
+    name: "the app's integration approval card for a helper's call",
     reader: "crewmate",
     build: async () => {
       const h = await crewTask("Open the proof pull request", undefined, {
@@ -414,7 +414,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "the first mate's choice with no effect",
+    name: "the GM's choice with no effect",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Redesign the settings page");
@@ -429,7 +429,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "the first mate's merge card for a pull request it reviewed",
+    name: "the GM's merge card for a pull request it reviewed",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Ship the settings page");
@@ -438,7 +438,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
         id: "fm-pull-merge",
         taskId: h.taskId,
         title: "Merge the settings page pull request",
-        meta: "the first mate",
+        meta: "the GM",
         body: "<p>The review found nothing to fix.</p>",
         actions: [{ id: "merge", label: "Merge", default: true }],
       });
@@ -459,7 +459,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "the first mate's button that opens Settings",
+    name: "the GM's button that opens Settings",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Redesign the settings page");
@@ -504,7 +504,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "an app card the first mate answers, its plain choice",
+    name: "an app card the GM answers, its plain choice",
     reader: "firstmate",
     build: async () => {
       const h = await crewTask("Redesign the settings page");
@@ -520,7 +520,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "an app card for a crewmate's ask, its plain choice",
+    name: "an app card for a helper's ask, its plain choice",
     reader: "crewmate",
     build: async () => {
       const h = await crewTask("Wire up the checkout");
@@ -537,7 +537,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
     },
   },
   {
-    name: "an app card for a crewmate's ask, its own button",
+    name: "an app card for a helper's ask, its own button",
     reader: "crewmate",
     build: async () => {
       const h = await crewTask("Wire up the checkout");

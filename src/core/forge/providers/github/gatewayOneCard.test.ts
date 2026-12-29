@@ -22,7 +22,7 @@ afterEach(async () => {
   for (const close of cleanup.splice(0)) await close();
 });
 
-const REASON = "File the meter bug the captain found where the site tracks it.";
+const REASON = "File the meter bug the user found where the site tracks it.";
 
 const ISSUE = { method: "POST", path: "/repos/acme/site/issues", body: '{"title":"meter"}' };
 
@@ -32,7 +32,7 @@ describe("a kept github_write goes on the app's approval card", () => {
     const before = seen.length;
 
     const asked = (await write.run({ ...ISSUE, reason: REASON })).text;
-    expect(asked).toContain("asks the captain");
+    expect(asked).toContain("asks the user");
     expect(asked).toContain("It asked because it goes outside this task's own project");
     expect(presented.map((ask) => [ask.integration, ask.action, ask.reason])).toEqual([
       ["github", "write", REASON],
@@ -42,7 +42,7 @@ describe("a kept github_write goes on the app's approval card", () => {
     const viaCall = await integrations
       .forTask("task-1")
       .call("GitHub", "write", ISSUE, undefined, REASON);
-    expect(viaCall.text).toContain("asks the captain");
+    expect(viaCall.text).toContain("asks the user");
     expect(presented).toHaveLength(2);
     expect(seen).toHaveLength(before);
 
@@ -55,7 +55,7 @@ describe("a kept github_write goes on the app's approval card", () => {
     ]);
 
     const again = (await write.run({ ...ISSUE, reason: REASON })).text;
-    expect(again).not.toContain("asks the captain");
+    expect(again).not.toContain("asks the user");
     const againViaCall = await integrations
       .forTask("task-1")
       .call("GitHub", "write", ISSUE, undefined, REASON);
@@ -126,7 +126,7 @@ describe("a kept github_write goes on the app's approval card", () => {
     });
     // A task with no project has no project to keep a direction for.
     const none = (await writeAs("task-2").run({ ...ISSUE, reason: REASON, standing: covers })).text;
-    expect(none).toContain("asks the captain");
+    expect(none).toContain("asks the user");
     expect(none).toContain(STANDING_NOT_OFFERED);
     expect(presented.at(-1)?.standing).toBeUndefined();
   });
@@ -269,7 +269,7 @@ describe("an intake send task's reply on its own project", () => {
       id: "intake-replies",
       scope: meter.id,
       text: "Outside intake send tasks may post replies that plainly follow the intake page; anything odd waits for my click.",
-      reason: "The captain said so in their own words.",
+      reason: "The user said so in their own words.",
       heard: { from: "turn" },
     });
     return knowledge.directions;
@@ -286,13 +286,13 @@ describe("an intake send task's reply on its own project", () => {
     const named = (
       await writeAs("task-side-effect").run({ ...reply, allowance: "d:intake-replies" })
     ).text;
-    expect(named).not.toContain("asks the captain");
+    expect(named).not.toContain("asks the user");
     expect(presented).toEqual([]);
     expect(seen.slice(before).map((request) => `${request.method} ${request.path}`)).toEqual([
       "POST /repos/octo/meter/issues/1/comments",
     ]);
     const unnamed = (await writeAs("task-side-effect").run({ ...reply, reason: REASON })).text;
-    expect(unnamed).toContain("asks the captain");
+    expect(unnamed).toContain("asks the user");
     expect(presented.map((ask) => ask.reason)).toEqual([REASON]);
     expect(seen).toHaveLength(before + 1);
   });

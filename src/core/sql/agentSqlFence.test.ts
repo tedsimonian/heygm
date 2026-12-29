@@ -219,7 +219,7 @@ function buildRecord(seed: number): Built {
         prompt: "Look into what the page asked for.",
       });
       tasks.note(task.id, `Picked up ${title}`, { news: false });
-      tasks.note(task.id, "Waiting for the captain", { news: false });
+      tasks.note(task.id, "Waiting for the user", { news: false });
       built.followUps.push(task.id);
     }
   }

@@ -120,7 +120,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     );
     const notes = h.tasks.timeline(h.taskId).map((event) => event.text);
     expect(notes).toContain(
-      `the captain moved it from ${HERE.this} to Kun's Mac mini; it keeps its key, branch, working copy and files`,
+      `the user moved it from ${HERE.this} to Kun's Mac mini; it keeps its key, branch, working copy and files`,
     );
     expect(notes).toContain(`the working copy it left on ${HERE.this} was removed`);
     await h.supervisor.disposeAll();

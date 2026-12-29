@@ -351,7 +351,7 @@ function leasedClaudeFolder(
     throw new Error("Account no longer matches the approved run sheet");
   const folder = claudeStoreDirOf(vault, named.accountId);
   if (folder === undefined || resolve(folder) !== resolve(crewFolder))
-    throw new Error("A live Claude run must name the account the Claude crewmate's client runs on");
+    throw new Error("A live Claude run must name the account the Claude helper's client runs on");
   return folder;
 }
 /** The folder each Claude role opens its sessions in (`leasedClaudeFolder`). */
@@ -384,7 +384,7 @@ const CASE_CUTS = new Set([
  */
 const PROVIDER_STOPS = new Set(["provider failure", "no observed model request"]);
 /** Why a live Claude run stopped once it no longer ran under the crewmate's client. */
-export const CLIENT_ENDED = "Claude crewmate client ended";
+export const CLIENT_ENDED = "Claude helper client ended";
 
 const credentialPattern =
   /(?<![A-Za-z0-9])Bearer\s+[^\s"',}]+|(?:access_token|refresh_token)["']?\s*[:=]\s*["']?[^\s"',}]+|(?<![A-Za-z0-9])Bearer|access_token|refresh_token/gi;
@@ -463,7 +463,7 @@ export function accountModels(
       const settings = Object.fromEntries(rows.map((row) => [row.key, JSON.parse(row.value)]));
       const model = settings["firstmate-model"];
       if (!model?.provider || !model?.id || typeof settings["firstmate-account"] !== "string")
-        throw new Error("Name Firstmate's model and account explicitly");
+        throw new Error("Name GM's model and account explicitly");
       firstmate = {
         accountId: settings["firstmate-account"],
         provider: model.provider,
@@ -784,7 +784,7 @@ export async function runEvaluation(
     limits.firstmateCalls < 1 ||
     limits.firstmateCalls > 12
   )
-    throw new Error("Invalid first mate call allowance");
+    throw new Error("Invalid GM call allowance");
   if (
     !Number.isSafeInteger(limits.builderCalls) ||
     limits.builderCalls < 1 ||
@@ -932,7 +932,7 @@ export async function runEvaluation(
   const claude = Object.values(options.roles).some((role) => role.backend === "claude");
   const underClient = deps.crewClient ?? claudeCrewClient();
   if (options.live && claude && (!options.claudeCrewTurn || !underClient()))
-    throw new Error("Claude live evaluation must run under the Claude crewmate's own client");
+    throw new Error("Claude live evaluation must run under the Claude helper's own client");
   const folders =
     options.live && claude
       ? claudeRoleFolders(userData, options.roles, deps.crewFolder ?? claudeCrewFolder())
@@ -1017,7 +1017,7 @@ export async function runEvaluation(
         };
         cutOpenCase = () => {
           bounded ??= CLIENT_ENDED;
-          abort("Evaluation stopped: it no longer runs under the Claude crewmate's client");
+          abort("Evaluation stopped: it no longer runs under the Claude helper's client");
         };
         // A whole-task case ends at its first accepted story, normally; its own caps end only it.
         const workspace = limits.workspace;

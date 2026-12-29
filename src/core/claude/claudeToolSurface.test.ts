@@ -123,13 +123,13 @@ function censusTools(cwd: string): readonly BoundTool[] {
  */
 async function appToolDescriptions(): Promise<Map<string, string>> {
   const descriptions = new Map<string, string>([
-    ["emit_card (crewmate)", EMIT_CARD_TOOL_DESCRIPTION],
+    ["emit_card (helper)", EMIT_CARD_TOOL_DESCRIPTION],
   ]);
   for (const tool of claudeToolsOf(await firstmateTools())) {
     descriptions.set(`${tool.name} (firstmate)`, tool.description);
   }
   for (const tool of claudeToolsOf(censusTools(tmpdir()))) {
-    descriptions.set(`${tool.name} (crewmate, claude)`, tool.description);
+    descriptions.set(`${tool.name} (helper, claude)`, tool.description);
   }
   return descriptions;
 }
@@ -276,7 +276,7 @@ describe("the app's tool descriptions fit the Claude transport", () => {
     const descriptions = await appToolDescriptions();
     expect(
       [...descriptions.keys()].filter((name) => name.endsWith("(firstmate)")),
-      "the census covers the Firstmate's whole tool set",
+      "the census covers the GM's whole tool set",
     ).toHaveLength(FIRSTMATE_TOOLS.length);
     const over = [...descriptions]
       .filter(([, description]) => description.length >= CLAUDE_TOOL_DESCRIPTION_CAP)
@@ -575,7 +575,7 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
     "kind merge with after close (ends the task once nothing else is open) or continue",
   "actions[].effect<merge>.review": "review (check_change pull's id; omit for your current change)",
   "actions[].effect<merge>.asks_first":
-    "asks_first (why a standing direction leaves this merge to the captain)",
+    "asks_first (why a standing direction leaves this merge to the user)",
   "actions[].effect<merge>.proceed_with_open":
     "proceed_with_open true settles a task with open children, keeping them planned, when a refusal names it",
   "actions[].effect<settle>.mode":
@@ -588,7 +588,7 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
   "actions[].effect<open>.sign_in":
     "sign_in naming the host whose sign-in the projects section starts, exactly as a not-signed-in refusal's way names it",
   "actions[].effect<open>.folder":
-    "folder true with target projects makes a Choose folder button, adding the folder the captain picks as a project",
+    "folder true with target projects makes a Choose folder button, adding the folder the user picks as a project",
   "actions[].effect<open>.section":
     "section and item with target settings open one Settings row with its control ringed",
   "actions[].effect<open>.item":
@@ -609,7 +609,7 @@ describe("what the Claude client serves the Firstmate equals the source (contrac
         .filter((tool) => tool.name.startsWith(CLAUDE_SEAT_TOOL_PREFIX))
         .map((tool) => [tool.name.slice(CLAUDE_SEAT_TOOL_PREFIX.length), tool]),
     );
-    expect(new Set(ours.keys()), "the client served the Firstmate's whole set").toEqual(
+    expect(new Set(ours.keys()), "the client served the GM's whole set").toEqual(
       new Set(tools.map((tool) => tool.name)),
     );
 
@@ -735,7 +735,7 @@ describe("what the Claude client adds to the Firstmate seat", () => {
         tools,
         instructions: { text: "Answer in one line.", sha: "sha-instructions" },
       });
-      await session.prompt("how is the crew?");
+      await session.prompt("how is the helpers?");
       await session.prompt("and now?");
       session.dispose();
       await session.closed();
@@ -1034,7 +1034,7 @@ describe("which client skills a Claude crewmate is sent", () => {
   }, async () => {
     const installed = resolveClaudeExecutable();
     const client = installed ?? sdkBundledClaudeClient();
-    const instruction = "You are a crewmate counting the client's skills.";
+    const instruction = "You are a helper counting the client's skills.";
     const api = await startStubApi((body) =>
       JSON.stringify(body.system ?? "").includes(instruction),
     );
@@ -1130,7 +1130,7 @@ describe("which client tools a Claude crewmate is sent", () => {
   }, async () => {
     const installed = resolveClaudeExecutable();
     const client = installed ?? sdkBundledClaudeClient();
-    const instruction = "You are a crewmate counting the client's tools.";
+    const instruction = "You are a helper counting the client's tools.";
     const api = await startStubApi((body) =>
       JSON.stringify(body.system ?? "").includes(instruction),
     );
@@ -1223,7 +1223,7 @@ describe("which client tools a Claude crewmate is sent", () => {
     "asks the app's tools plugin how each client tool is sent, on the installed client",
     { timeout: 180_000 },
     async () => {
-      const instruction = "You are a crewmate whose plugin keeps Agent off its list.";
+      const instruction = "You are a helper whose plugin keeps Agent off its list.";
       const api = await startStubApi((body) =>
         JSON.stringify(body.system ?? "").includes(instruction),
       );

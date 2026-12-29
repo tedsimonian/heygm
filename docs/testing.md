@@ -2308,7 +2308,13 @@ Words a journey and its scenario share, such as a marker or a card title, live i
 A shared helper the scenarios read lives in the file that owns it, and a journey, a scenario or the stand-in imports it from there, never through another file.
 The request readers, such as `calledTool`, `sinceLastUser` or `isTaskRequest` (a request is the crewmate's of the task with this title), are `tests/e2e/providerRequest.ts`; a crewmate's browser commands and the reading of their answers are `tests/e2e/browserScript.ts`; the card fixtures and card words several crewmates share are `tests/e2e/crewCards.ts`; and the models.json files that point the app at the stand-in are `tests/e2e/mockModels.ts`.
 A behavior that answers before the scenarios are asked, or that the spec releases through the first mate's held turn (`releaseHeldFirstmate`), stays in the stand-in.
-So do the answers to the app's own words, such as the first-run welcome and a report that declares its work finished, and the captain's words nearly every journey's first mate needs: commission a crewmate, settle, steer or cancel a task, an answer card and a catalog change.
+So do the answers to the app's own words,
+such as the first-run welcome and a report that declares its work finished,
+and the captain's words nearly every journey's first mate needs:
+commission a helper,
+settle,
+steer or cancel a task,
+an answer card and a catalog change.
 The built-in crew scripts are `tests/e2e/crewScripts.ts`: the crewmate on a build-in-place brief, the crewmate that keeps a card's thread, and the Claude crewmate on a working or a refused login.
 The stand-in asks them after the scenarios and its first mate's own answers, and keeps the controls a spec releases them through (`releaseThreadAnswer`, `releaseHeldCrew`, `refuseClaude`).
 Every other scripted behavior, whether one journey or several use it, is a scenario.

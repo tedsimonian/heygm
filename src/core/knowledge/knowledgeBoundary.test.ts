@@ -70,10 +70,10 @@ describe("user-owned knowledge", () => {
           requestId: "from-report",
           kind: "concept",
           title: "From a report",
-          explanation: "A crewmate said so.",
+          explanation: "A helper said so.",
         })
       ).text,
-    ).toContain("only on the captain's words");
+    ).toContain("only on the user's words");
     expect(
       (
         await publish(svc, captain, {
@@ -92,8 +92,8 @@ describe("user-owned knowledge", () => {
           action: "publish",
           requestId: "crew",
           kind: "concept",
-          title: "Captain context",
-          explanation: "The captain asked to keep this.",
+          title: "User context",
+          explanation: "The user asked to keep this.",
           lane: "personal",
         })
       ).committed,
@@ -115,7 +115,7 @@ describe("user-owned knowledge", () => {
       requestId: "plans",
       kind: "concept",
       title: "Travel plans",
-      explanation: "Private to the captain.",
+      explanation: "Private to the user.",
     });
     const saved = await publish(svc, importer, {
       action: "publish",
@@ -207,14 +207,14 @@ describe("user-owned knowledge", () => {
           reason: "cleanup",
         })
       ).text,
-    ).toContain("waits for the captain");
+    ).toContain("waits for the user");
 
     const retired = await publish(svc, captain, {
       action: "retire",
       requestId: "drop-captain",
       id: conceptId,
       expectedRevision: 1,
-      reason: "the captain asked",
+      reason: "the user asked",
     });
     expect(retired.committed).toBe(true);
   });

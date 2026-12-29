@@ -86,7 +86,7 @@ async function copyWhileSaving(
         writer.prepare("DELETE FROM tasks WHERE id = ?").run(1 + place * 199);
         writer
           .prepare("INSERT INTO tasks (title, status, body) VALUES (?, ?, ?)")
-          .run(`Task saved at ${place}`, "queued", "A task the first mate saved meanwhile.");
+          .run(`Task saved at ${place}`, "queued", "A task the GM saved meanwhile.");
         writer.exec(`CREATE TABLE IF NOT EXISTS saved_at_${place} (id INTEGER PRIMARY KEY)`);
       })();
       if (checkpoint) writer.pragma("wal_checkpoint(PASSIVE)");

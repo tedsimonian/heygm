@@ -397,9 +397,7 @@ for (const runtime of READER_RUNTIMES) {
           (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "",
         { timeout: 45_000 },
       )
-      .toContain(
-        "Answered: GitHub answered 201 | sent nothing: The captain did not allow this one.",
-      );
+      .toContain("Answered: GitHub answered 201 | sent nothing: The user did not allow this one.");
     expect(github.dispatches()).toEqual([]);
     expect(github.requests().filter((entry) => entry === issue)).toEqual([issue]);
     const oldestFirst = savedWriteAsks(userDataDir, id).sort((a, b) => a.at - b.at);
@@ -421,7 +419,7 @@ for (const runtime of READER_RUNTIMES) {
     await expectBuildRowFiled(page, github.requests());
     const notice = await expectBuildRowNotice(page, id, launched.mockProvider);
     const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
-    const transcript = `First report:\n${firstReport}\n\nAfter the click:\n${detail?.outcome ?? ""}\n\nThe first mate's notice:\n${notice}\n\nSaved asks:\n${JSON.stringify(oldestFirst, null, 2)}\n\nSession tools:\n${JSON.stringify(tools[0])}\n\nRequests:\n${github.requests().join("\n")}`;
+    const transcript = `First report:\n${firstReport}\n\nAfter the click:\n${detail?.outcome ?? ""}\n\nThe GM's notice:\n${notice}\n\nSaved asks:\n${JSON.stringify(oldestFirst, null, 2)}\n\nSession tools:\n${JSON.stringify(tools[0])}\n\nRequests:\n${github.requests().join("\n")}`;
     await test.info().attach(shot, { body: transcript, contentType: "text/plain" });
     await expect(card).toBeHidden();
     if (evidence) {
@@ -465,7 +463,7 @@ for (const runtime of READER_RUNTIMES) {
     const readerKey =
       (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((row) => row.id === id)
         ?.key ?? "";
-    await askFirstmate(runtime.claude ? "How is the crew doing?" : `Start ${followup.key}.`, [
+    await askFirstmate(runtime.claude ? "How is the helpers doing?" : `Start ${followup.key}.`, [
       { name: "tasks", args: { key: readerKey } },
       ...(runtime.claude
         ? []
@@ -477,7 +475,7 @@ for (const runtime of READER_RUNTIMES) {
     // its read of the reader's record marks the card's body the same way.
     const turns = (launched.mockProvider?.requestBodies() ?? []).slice(sent);
     const answered = firstmateTurnWith(turns, UNSAFE_DATA_READER_WRITTEN);
-    if (!answered) throw new Error("The first mate's turn did not carry the captain's answer");
+    if (!answered) throw new Error("The GM's turn did not carry the user's answer");
     // Its read comes back whole in the request after it, where the scripted
     // turn's own outcome holds only its opening.
     const readerRead = firstmateTurnWith(turns, "matching task") ?? "";

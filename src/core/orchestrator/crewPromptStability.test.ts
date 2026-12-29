@@ -71,9 +71,9 @@ function stampIn(world: World, taskDir: string) {
     },
     { backend: "claude", accountId: "acct_claude" },
   );
-  if (spec.shape.turns !== "rolling") throw new Error("A crewmate's session is rolling.");
+  if (spec.shape.turns !== "rolling") throw new Error("A helper's session is rolling.");
   const { stamp } = spec.shape.record;
-  if (!stamp) throw new Error("A crewmate's record carries a stamp.");
+  if (!stamp) throw new Error("A helper's record carries a stamp.");
   return stamp;
 }
 

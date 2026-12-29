@@ -37,7 +37,7 @@ const ROUNDING = 1;
 function detail(items: PlanItem[], now: string): TaskDetail {
   const at = Date.now();
   return {
-    title: "Keep the start of a crewmate's English words in an Arabic summary.",
+    title: "Keep the start of a helper's English words in an Arabic summary.",
     status: "active",
     activity: "running",
     workPosture: { state: "active", reason: "turn" },

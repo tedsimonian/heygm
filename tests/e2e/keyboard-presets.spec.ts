@@ -13,6 +13,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
+import { settingsTab } from "./settingsPlaces";
 import { boardCard } from "./taskBoard";
 import {
   commandSearch,
@@ -117,7 +118,7 @@ async function keepsItsChanges(
 
 /** Settings' first tab, which shows while Settings is open. */
 function settingsOpen(page: Page) {
-  return page.getByRole("tab", { name: "General", exact: true });
+  return settingsTab(page, "basics");
 }
 
 test("Vim: a new profile starts on it, with no Legacy, and moves by its plain keys", async () => {

@@ -69,7 +69,7 @@ test("the first mate's context carries only changes across a reopen of the same 
     });
     return served;
   };
-  const firstWords = "hello, first mate";
+  const firstWords = "hello, GM";
   let launched: LaunchedApp | undefined;
   try {
     launched = await launchApp({ reuseMockProvider: provider, userDataDir, modelsJson });

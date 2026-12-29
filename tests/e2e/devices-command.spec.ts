@@ -28,6 +28,7 @@ import {
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import {
+  addDevice,
   ask,
   BUILDER,
   expectPanelRevealed,
@@ -36,7 +37,6 @@ import {
   openDevices,
   reachDot,
   rowAction,
-  scrollToAdd,
   selectDevice,
   workRuns,
 } from "./deviceFixtures";
@@ -45,6 +45,7 @@ import { type HelperRun, startHelper } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { addedProjects } from "./projects";
 import { feedLine, feedLineOf } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -157,8 +158,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
     await expect(removal).toHaveCount(0);
     await expect(row).toHaveAttribute("data-device-acts", /\bremove\b/);
 
-    await scrollToAdd(page);
-    await page.locator('[data-device-add="user"]').click();
+    await addDevice(page, "user");
     await expectPanelRevealed(
       page,
       page.getByRole("button", { name: PANEL_WORDS["user-command"].copy, exact: true }),
@@ -186,6 +186,7 @@ test("another user on this Mac joins with a command made from Firstmate's card, 
     expect((await page.evaluate(() => window.heygm.devices.list())).map(({ id }) => id)).toEqual([
       deviceId,
     ]);
+    await selectDevice(page, deviceId);
     await expect(row).toContainText(runsWebsite);
 
     const again = run();
@@ -237,7 +238,7 @@ test("this Mac's address changes: a computer added by a command says how it come
     });
   try {
     await openDevices(app.page);
-    await app.page.locator('[data-device-add="user"]').click();
+    await addDevice(app.page, "user");
     const joined = await runCommand((await linkInTab(app.page).textContent()) ?? "");
     if (!joined.ok) throw new Error(joined.reason);
     const deviceId = joined.grant.deviceId;
@@ -318,8 +319,8 @@ test("a computer on another version of Firstmate: the app brings an older one to
     };
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Devices", exact: true }).click();
-    await page.locator('[data-device-add="user"]').click();
+    await openSettingsPlace(page, "devices");
+    await addDevice(page, "user");
     const command = (await linkInTab(page).textContent()) ?? "";
     const joined = await joinHome({
       text: command.slice(command.indexOf(PAIRING_LINK_PREFIX), command.lastIndexOf("'")),

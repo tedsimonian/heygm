@@ -73,7 +73,7 @@ function mergeWords(answers: readonly Answer[]): (string | null)[] {
     if (value === "none") return m.mergeDirectionNone();
     if (value === "unsure") return m.mergeDirectionUnsure();
     if (value.startsWith("merge:d:")) return m.mergeDirectionPermit({ id: value.slice(6) });
-    if (value.startsWith("ask:d:")) return m.mergeDirectionAsk({ id: value.slice(4) });
+    if (value.startsWith("ask:d:")) return m.mergeDirectionAsk();
     return null;
   });
 }

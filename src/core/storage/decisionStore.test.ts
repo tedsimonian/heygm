@@ -28,7 +28,7 @@ const dismissedCard: Card = {
   priority: 30,
   title: "Something happened",
   meta: "firstmate",
-  body: "A wake the captain waved off.",
+  body: "A wake the user waved off.",
   actions: [
     { id: "look", label: "Look", variant: "primary" },
     { id: "dismiss", label: "Done", variant: "ghost" },
@@ -62,14 +62,14 @@ describe("DecisionStore sort provenance (migration 15)", () => {
       );
       store.recordSort({
         taskId: "t-dismiss",
-        wake: "[fm-op] crewmate 1 reported on task t-dismiss: noise",
+        wake: "[fm-op] helper 1 reported on task t-dismiss: noise",
         verdict: "captain",
-        summary: "A wake the captain can ignore.",
+        summary: "A wake the user can ignore.",
         cardId: "card-dismissed",
       });
       inbox.enqueue(
         FIRSTMATE_RECIPIENT,
-        "[fm-op] fleet event escalated to you (task t-dismiss): A wake the captain can ignore.",
+        "[fm-op] fleet event escalated to you (task t-dismiss): A wake the user can ignore.",
       );
     });
 
@@ -106,19 +106,19 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
     const { store } = seed();
     store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] crewmate 1 reported on task t1: tests green",
+      wake: "[fm-op] helper 1 reported on task t1: tests green",
       verdict: "routine",
       summary: "Tests are green.",
     });
     const newest = store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] crewmate 1 reported on task t1: pushed a force-push",
+      wake: "[fm-op] helper 1 reported on task t1: pushed a force-push",
       verdict: "routine",
       summary: "The branch was rewritten.",
     });
     store.recordSort({
       taskId: "t2",
-      wake: "[fm-op] crewmate 2 reported on task t2: idle",
+      wake: "[fm-op] helper 2 reported on task t2: idle",
       verdict: "routine",
       summary: "Nothing happened.",
     });
@@ -149,13 +149,13 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
     const { store } = seed();
     const older = store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] crewmate 1 reported on task t1: skipped a test",
+      wake: "[fm-op] helper 1 reported on task t1: skipped a test",
       verdict: "routine",
       summary: "One test was skipped.",
     });
     store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] crewmate 1 reported on task t1: done",
+      wake: "[fm-op] helper 1 reported on task t1: done",
       verdict: "routine",
       summary: "Work finished.",
     });
@@ -175,13 +175,13 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
     const { store } = seed();
     const captain = store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] crewmate 1 reported on task t1: needs a decision",
+      wake: "[fm-op] helper 1 reported on task t1: needs a decision",
       verdict: "captain",
       summary: "Land it?",
     });
     const other = store.recordSort({
       taskId: "t2",
-      wake: "[fm-op] crewmate 2 reported on task t2: quiet",
+      wake: "[fm-op] helper 2 reported on task t2: quiet",
       verdict: "routine",
       summary: "Quiet.",
     });

@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, shown, unansweredOf } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -39,7 +40,7 @@ test("while the first mate's computer runs an older HeyGM, its update line repla
   await openWindow(bridge);
   // Its Devices holds no list to wait on, only Controlling and the update line.
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Devices", exact: true }));
+  await openSettingsPlace("devices");
   await shown("[data-controlling-row]");
   await shown("[data-devices-wait]");
   await afterNextFrame();

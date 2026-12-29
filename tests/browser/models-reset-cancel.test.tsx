@@ -7,6 +7,7 @@ import { page, userEvent } from "vitest/browser";
 import { STARTING_LEVELS_RESET } from "../../src/renderer/src/settings/modelsWords";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -89,7 +90,7 @@ test("Cancel backs out of Reset to starting levels without resetting, by pointer
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("models");
 
   const models = page.getByRole("region", { name: "Models" });
   const reset = models.getByRole("button", { name: STARTING_LEVELS_RESET.reset, exact: true });

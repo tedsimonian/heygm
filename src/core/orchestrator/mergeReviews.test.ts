@@ -52,7 +52,7 @@ describe("preparing a review of a pull request named by its number", () => {
     );
     host.readFails = new ForgeError("sign-in", "GitHub answered 401");
     expect(await ask(23)).toBe(
-      "Not signed in to GitHub (github.com). Report this as a blocker: the captain signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
+      "Not signed in to GitHub (github.com). Report this as a blocker: the user signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
     );
     host.readFails = undefined;
     host.pull = openPull({ state: "closed" });
@@ -153,7 +153,7 @@ describe("check_change's own-pull absence declaration and its declarations (INF-
     forge.failChangeForTimes = 1;
     forge.fail.changeFor = new ForgeError("sign-in", "GitHub answered 401");
     expect(await declare()).toBe(
-      "Not signed in to GitHub (github.com). Report this as a blocker: the captain signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
+      "Not signed in to GitHub (github.com). Report this as a blocker: the user signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
     );
     const plain = new FakeForge({ kind: "git", place: "git.example.com" });
     const harness = setup({ forge: plain });
@@ -333,20 +333,20 @@ describe("the captain's click on an ordinary review", () => {
       await service.reviews.mergeReview(
         task.id,
         review.id,
-        guard({ held: () => "the captain's newer words wait for the crewmate's declaration" }),
+        guard({ held: () => "the user's newer words wait for the helper's declaration" }),
       ),
     ).toEqual({
       ok: false,
       stop: "guidance",
-      text: "the captain's newer words wait for the crewmate's declaration",
+      text: "the user's newer words wait for the helper's declaration",
     });
     expect(
       await service.reviews.mergeReview(
         task.id,
         review.id,
-        guard({ beforeDispatch: () => "the captain's merge approval ended" }),
+        guard({ beforeDispatch: () => "the user's merge approval ended" }),
       ),
-    ).toEqual({ ok: false, stop: "withdrawn", text: "the captain's merge approval ended" });
+    ).toEqual({ ok: false, stop: "withdrawn", text: "the user's merge approval ended" });
     expect(
       await service.reviews.mergeReview(
         task.id,
@@ -355,7 +355,7 @@ describe("the captain's click on an ordinary review", () => {
       ),
     ).toEqual({
       ok: false,
-      text: "Cannot merge: the pull request moved past the approved version. Declare its repair with check_change conflictRepair; the captain's approval is kept.",
+      text: "Cannot merge: the pull request moved past the approved version. Declare its repair with check_change conflictRepair; the user's approval is kept.",
       stop: "moved",
     });
     expect(

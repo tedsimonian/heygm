@@ -11,5 +11,5 @@
   "startHelp": "Dodaje zadanie do backlogu i uruchamia je, gdy zatwierdzisz tę kartę.",
   "laterHelp": "Dodaje zadanie do backlogu bez uruchamiania.",
   "skipHelp": "Niczego nie dodaje do backlogu.",
-  "welcomeHelp": "Niczego nie dodaje do backlogu; członek załogi prosi o zgodę na odpowiedź, że pull request jest mile widziany, tak jak robi to projekt."
+  "welcomeHelp": "Niczego nie dodaje do backlogu; pomocnik prosi o zgodę na odpowiedź, że pull request jest mile widziany, tak jak robi to projekt."
 }

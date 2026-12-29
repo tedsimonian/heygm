@@ -3,9 +3,12 @@ import { hostname } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { COMMAND_IDS, catalogKeys } from "../../src/shared/keyboard";
+import { SETTINGS_INNERS, SETTINGS_PAGE_IDS } from "../../src/shared/settingsLayout";
+import { openDevicesPage } from "./deviceFixtures";
 import { drawnFrameIn } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { runFromSearch } from "./windowKeys";
 
@@ -156,7 +159,7 @@ async function computerFonts(page: Page): Promise<string[]> {
 
 for (const theme of ["dark", "light"] as const) {
   test(`the window is drawn the same on every system, ${theme}`, async () => {
-    test.setTimeout(240_000);
+    test.setTimeout(420_000);
     const { app, page, close } = await launchApp({
       withMockProvider: true,
       lists: "new-profile",
@@ -222,22 +225,21 @@ for (const theme of ["dark", "light"] as const) {
       await read("Find");
       await page.keyboard.press("Escape");
       await topBar("Settings").click();
-      // Some tabs arrive once the app knows this computer, so ask again after each.
-      const seen = new Set<string>();
-      for (;;) {
-        const names = await page.getByRole("tab").allTextContents();
-        const name = names.find((one) => !seen.has(one));
-        if (!name) break;
-        seen.add(name);
-        const tab = page.getByRole("tab", { name, exact: true });
-        await tab.click();
-        await expect(tab).toHaveAttribute("aria-selected", "true");
-        // The ways to reach this computer arrive only once the app has asked the system.
-        if (name === "Devices")
-          await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
-        // This tab is a page of its own in a frame, which shows once it has drawn.
-        if (name === "Observe") await expect(drawnFrameIn(page)).toBeVisible();
-        await read(`Settings ${name}`);
+      for (const id of SETTINGS_PAGE_IDS) {
+        await openSettingsPlace(page, id);
+        await expect(settingsTab(page, id)).toHaveAttribute("aria-selected", "true");
+        await read(`Settings ${id}`);
+      }
+      await settingsTab(page, "devices").click();
+      await openDevicesPage(page, "network");
+      // The ways to reach this computer arrive only once the app has asked the system.
+      await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
+      await read("Settings devices network");
+      for (const [id, inner] of Object.entries(SETTINGS_INNERS)) {
+        await openSettingsPlace(page, id);
+        // This one is a page of its own in a frame, which shows once it has drawn.
+        if (id === "observe") await expect(drawnFrameIn(page)).toBeVisible();
+        await read(`Settings ${inner.page} ${id}`);
       }
       // Every key picture and sign, those of the other systems' keys too, in each typeface.
       await page.evaluate(() => {

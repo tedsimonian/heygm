@@ -47,6 +47,8 @@
   "wordProviderText": "Firma, od której pochodzi AI, na przykład Anthropic, OpenAI lub Google.",
   "wordPullRequestForms": "Pull request|pull request|pull requesta|pull requestem|pull requeście|pull requesty|pull requestów",
   "wordPullRequestText": "Gotowa zmiana, która czeka na dodanie do twojej gry. Możesz ją najpierw obejrzeć.",
+  "wordRandomForms": "Spec od wszystkiego|spec od wszystkiego|speca od wszystkiego|specowi od wszystkiego|specem od wszystkiego",
+  "wordRandomText": "Pomocnik od drobnych zadań, które nie pasują do żadnej innej pracy.",
   "wordReasoningForms": "Rozumowanie|rozumowanie|rozumowania",
   "wordReasoningText": "Jak długo AI myśli, zanim odpowie. Więcej myślenia pomaga w trudnej pracy i kosztuje więcej.",
   "wordReleaseForms": "Spec od premiery|spec od premiery|speca od premiery|specowi od premiery|specem od premiery",

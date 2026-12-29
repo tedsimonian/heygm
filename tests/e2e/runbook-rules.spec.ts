@@ -6,18 +6,19 @@ import { launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 // Intent: INF-16678's approved plan, part runbook-rules - turning a runbook on brings the automation
 // rules its folder holds, Pause holds across restarts, and turning it off removes them. The Heartbeat
 // runbook's own rule is the built-in one this journey reads, through the real switch, core and scheduler.
 
-async function openTab(page: Page, tab: string) {
+async function openTab(page: Page, place: string) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: tab, exact: true }).click();
+  await openSettingsPlace(page, place);
 }
 
 async function setHeartbeat(page: Page, on: boolean) {
-  await openTab(page, "Runbooks");
+  await openTab(page, "runbooks");
   const control = settingRow(page, "runbook-heartbeat").getByRole("switch");
   await control.click();
   await expect(control).toHaveAttribute("aria-checked", on ? "true" : "false");
@@ -32,7 +33,7 @@ test("a runbook's rule comes with its switch, stays paused across a restart and 
   const { userDataDir, homeDir } = at;
   try {
     await setHeartbeat(at.page, true);
-    await openTab(at.page, "Automatic jobs");
+    await openTab(at.page, "automation");
     const row = at.page.locator('[data-automation-row="heartbeat"]');
     await expect(row).toHaveCount(1);
     const comesWith = m.settingsAutomationComesWith({ runbook: "Heartbeat" });

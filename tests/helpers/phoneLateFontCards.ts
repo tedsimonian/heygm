@@ -85,7 +85,7 @@ function emitSurvey(
       ],
       body: `${face}<p>${survey}</p>
         <fieldset data-inf-options-only><legend>Who reads the survey?</legend>
-        <label><input type="radio" name="reader" required value="crew" data-inf-recommended> The crew</label>
+        <label><input type="radio" name="reader" required value="crew" data-inf-recommended> The helpers</label>
         <label><input type="radio" name="reader" required value="office"> The harbour office</label></fieldset>`,
     },
     task.title,

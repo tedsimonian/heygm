@@ -83,7 +83,7 @@ const SAY = {
   linkNote:
     "No GitHub sign-in: show this link on your card as Open the filled-in issue on GitHub, with the exact title and body, and the actions I published it and Not now.",
   keptNote: (ask: string) =>
-    `Kept for the captain's click. Emit your card with one action whose effect is {"kind":"request_write","ask":"${ask}"} and no label, beside your own Not now; the app draws the exact text. Only the captain's click sends it, once.`,
+    `Kept for the user's click. Emit your card with one action whose effect is {"kind":"request_write","ask":"${ask}"} and no label, beside your own Not now; the app draws the exact text. Only the user's click sends it, once.`,
 };
 
 function invalid(text: string): FeedbackAnswer {

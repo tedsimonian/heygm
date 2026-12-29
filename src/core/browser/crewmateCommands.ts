@@ -73,7 +73,7 @@ const REF_IN_OUTLINE = new RegExp(` \\[${REF_PATTERN}\\]`);
  * Under an outline that held typed text back (docs/task-browser.md, "A
  * signed-in page"): why the crewmate cannot read it.
  */
-const WITHHELD_WORDS = `What reads ${HIDDEN_VALUE_WORDS} holds a password, or text you did not type yourself since the captain handed this page back, which may be theirs - card details, a code: it is never read out.`;
+const WITHHELD_WORDS = `What reads ${HIDDEN_VALUE_WORDS} holds a password, or text you did not type yourself since the user handed this page back, which may be theirs - card details, a code: it is never read out.`;
 
 /** What a refused picture names a field by when no outline line answers for it. */
 // i18n-exempt: only a crewmate reads it
@@ -85,7 +85,7 @@ const UNREAD_FIELD_WORDS =
  * (docs/task-browser.md, "A signed-in page"): what it is, and what to do
  * when the task needs it.
  */
-export const KEYS_HIDDEN_WORDS = `What reads ${KEY_HIDDEN} is a key the page shows, or words shaped like one, such as a long code or id, which may be one the captain just made: on a page that may show their account it is never read out. If the task needs it, keep it in Secrets without reading it: run ${BRING_PAGE_KEY}, and the captain's press moves it. A page that gives its key only through its own Copy button cannot be moved this way: ask the captain on a card.`;
+export const KEYS_HIDDEN_WORDS = `What reads ${KEY_HIDDEN} is a key the page shows, or words shaped like one, such as a long code or id, which may be one the user just made: on a page that may show their account it is never read out. If the task needs it, keep it in Secrets without reading it: run ${BRING_PAGE_KEY}, and the user's press moves it. A page that gives its key only through its own Copy button cannot be moved this way: ask the user on a card.`;
 
 /**
  * What the crewmate reads in place of a page the captain hid at Return
@@ -93,7 +93,7 @@ export const KEYS_HIDDEN_WORDS = `What reads ${KEY_HIDDEN} is a key the page sho
  */
 // i18n-exempt: a command answer served to the crewmate, not shown to a person
 export const HIDDEN_PAGE_WORDS =
-  "The captain kept this page from you when returning control. Open the page you need, go back, or reload it.";
+  "The user kept this page from you when returning control. Open the page you need, go back, or reload it.";
 
 /**
  * The facts a page answer opens with (docs/task-browser.md, "What a
@@ -377,7 +377,7 @@ export async function answer(
   browser.notices.pageNotes.length = 0;
   if (entry.chooser) {
     rest.push(
-      `The page asks for ${entry.chooser.multiple ? "files" : "a file"}: attach ${entry.chooser.multiple ? "them" : "one"} from your working copy with ${browserCommand(entry.chooser.multiple ? "upload <path>..." : "upload <path>")}, or ask the captain on a card for a file you do not have.`,
+      `The page asks for ${entry.chooser.multiple ? "files" : "a file"}: attach ${entry.chooser.multiple ? "them" : "one"} from your working copy with ${browserCommand(entry.chooser.multiple ? "upload <path>..." : "upload <path>")}, or ask the user on a card for a file you do not have.`,
     );
   }
   // A new document the crewmate's own load did not ask for: a link, a form, a script.
@@ -453,7 +453,7 @@ function loadLead(browser: Browser, outcome: HostLoadOutcome, done: string, href
   switch (outcome.code) {
     case "ERR_CONNECTION_REFUSED":
       // i18n-exempt: a command answer served to the crewmate, not shown to a person
-      return `Nothing answered at ${href}. Start the project's server first (in the background), then run ${browserCommand("open <url>")} again, or run ${browserCommand("open <url> --start '<command>' --within <seconds>")} so HeyGM starts it now and again whenever the captain opens the page and nothing answers.`;
+      return `Nothing answered at ${href}. Start the project's server first (in the background), then run ${browserCommand("open <url>")} again, or run ${browserCommand("open <url> --start '<command>' --within <seconds>")} so HeyGM starts it now and again whenever the user opens the page and nothing answers.`;
     case "ERR_TUNNEL_CONNECTION_FAILED":
     case "ERR_PROXY_CONNECTION_FAILED":
       return (
@@ -584,7 +584,7 @@ export class CrewmateCommands {
       fresh = why
         ? browser.saved.size > 0
           ? // i18n-exempt: the crewmate's tool answer, served only to a model
-            `Your earlier browser ${why}, so this is a fresh one; the captain's sign-ins this task may use stay. `
+            `Your earlier browser ${why}, so this is a fresh one; the user's sign-ins this task may use stay. `
           : `Your earlier browser ${why}, so this is a fresh one with nothing signed in. `
         : "";
     }
@@ -728,10 +728,10 @@ export class CrewmateCommands {
     if (signedIn(browser) && !reason) {
       const why =
         browser.returns > 0
-          ? "The captain handed this browser back"
-          : "This browser uses a sign-in the captain saved";
+          ? "The user handed this browser back"
+          : "This browser uses a sign-in the user saved";
       return refused(
-        `${why}, so its pages may show the captain's account: a picture is taken only when the task needs one. Run ${browserCommand("screenshot")} again with --reason, saying what the task needs this picture for, or read the page with ${browserCommand("snapshot")} instead.`,
+        `${why}, so its pages may show the user's account: a picture is taken only when the task needs one. Run ${browserCommand("screenshot")} again with --reason, saying what the task needs this picture for, or read the page with ${browserCommand("snapshot")} instead.`,
       );
     }
     browser.did = input.fullPage === true ? "photographed the whole page" : "photographed the page";
@@ -749,24 +749,24 @@ export class CrewmateCommands {
         if (unread === "some") withheld.push(UNREAD_FIELD_WORDS);
         if (withheld.length > 0) {
           return notTaken(
-            `it holds text you did not type yourself since the captain handed it back, which may be theirs - ${clip(withheld.join(", "))}. A picture would show it. Read the page with ${browserCommand("snapshot")} instead, which says what is filled without its text, or ask the captain on a card.`,
+            `it holds text you did not type yourself since the user handed it back, which may be theirs - ${clip(withheld.join(", "))}. A picture would show it. Read the page with ${browserCommand("snapshot")} instead, which says what is filled without its text, or ask the user on a card.`,
           );
         }
         if (unread === "unknown") {
           // i18n-exempt: only a crewmate reads it
           return notTaken(
-            `the browser did not say whether a field on it holds text that may be the captain's. Run ${browserCommand("screenshot")} once more, or read the page with ${browserCommand("snapshot")} instead.`,
+            `the browser did not say whether a field on it holds text that may be the user's. Run ${browserCommand("screenshot")} once more, or read the page with ${browserCommand("snapshot")} instead.`,
           );
         }
         if (keys) {
           return notTaken(
-            `it shows a key, which reads as ${KEY_HIDDEN} in your answers, and a picture would show it. Read the page with ${browserCommand("snapshot")} instead, which says how to keep that key in Secrets, or ask the captain on a card.`,
+            `it shows a key, which reads as ${KEY_HIDDEN} in your answers, and a picture would show it. Read the page with ${browserCommand("snapshot")} instead, which says how to keep that key in Secrets, or ask the user on a card.`,
           );
         }
         if (unreadKeyOn(nodes)) {
           // i18n-exempt: only a crewmate reads it
           return notTaken(
-            `it shows a key your outline does not list, since the page hides it from screen readers or shows a dialog over it, and a picture would show it. Read the page with ${browserCommand("snapshot")} instead, or ask the captain on a card.`,
+            `it shows a key your outline does not list, since the page hides it from screen readers or shows a dialog over it, and a picture would show it. Read the page with ${browserCommand("snapshot")} instead, or ask the user on a card.`,
           );
         }
       }
@@ -842,7 +842,7 @@ export class CrewmateCommands {
     this.core.stop(taskId, "crewmate");
     this.core.stopped.delete(taskId);
     return {
-      text: `Stopped this task's browser: its pages, history and site data are gone. The captain's sign-ins this task may use stay for its next browser. ${browserCommand("open <url>")} opens a fresh one.`,
+      text: `Stopped this task's browser: its pages, history and site data are gone. The user's sign-ins this task may use stay for its next browser. ${browserCommand("open <url>")} opens a fresh one.`,
     };
   }
 

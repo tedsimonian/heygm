@@ -153,7 +153,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
 
   // The ask: an update over the connection or Remote Login saves the computer's crew work first.
   it.each(["connection", "remote-login"] as const)(
-    "over %s, says on its row that its crew's work is being saved, naming what it waits for, and Update later lets the update go with nothing replaced there",
+    "over %s, says on its row that its helpers' work is being saved, naming what it waits for, and Update later lets the update go with nothing replaced there",
     async (route) => {
       const replaced: string[] = [];
       const byAddress: NonNullable<Parameters<typeof world>[0]>["updateByAddress"] = async (

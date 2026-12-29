@@ -66,7 +66,7 @@
     crewmate: null,
   };
   /** @type {Record<Session["kind"], string>} */
-  const groupLabel = { orchestrator: "Main", crewmate: "Crew" };
+  const groupLabel = { orchestrator: "Main", crewmate: "Helpers" };
   /**
    * The reviewers get a group of their own (delivery rigor phase 4). A
    * review task IS a crewmate session, but it reads a change instead of

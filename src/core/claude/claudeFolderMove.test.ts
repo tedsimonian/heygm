@@ -115,8 +115,8 @@ async function closeAll(session: ModelSession): Promise<void> {
 
 describe("a live Claude session whose account moves into its own folder", () => {
   it.each([
-    ["the first mate's", seat],
-    ["a crewmate's", crewmate],
+    ["the GM's", seat],
+    ["a helper's", crewmate],
   ])(
     "%s session continues its conversation in the new folder on its next turn",
     async (_role, specOf) => {

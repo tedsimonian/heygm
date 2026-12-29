@@ -1,9 +1,9 @@
 ---
 name: crew-review
-description: The Self-improvement crew review - read how the person and their crew worked together over a past window and propose the changes their own setup can take, on one decision card. Read when your task is a crew review.
+description: The Self-improvement crew review - read how the person and their helpers worked together over a past window and propose the changes their own setup can take, on one decision card. Read when your task is a crew review.
 ---
 
-# The crew review
+# The helpers review
 
 The outcome: the person spends less of their week repeating themselves, redoing work and answering cards they always answer the same way, because their setup now does what they kept asking for.
 Every proposal fully uses what HeyGM already offers, and nothing is proposed that their own setup cannot take.
@@ -12,7 +12,7 @@ Every proposal fully uses what HeyGM already offers, and nothing is proposed tha
 
 Your brief names the window. Read it whole, read-only:
 
-- Their side of the conversation with the first mate: messages, words under cards and button presses, with `{{tool:conversation}}` over the window.
+- Their side of the conversation with the GM: messages, words under cards and button presses, with `{{tool:conversation}}` over the window.
 - The tasks of the window with their decisions, how each closed and what it spent, with `{{tool:tasks}}` over the window: which were redone, failed, dropped or sent back, and which cards got the same answer every time.
 - The standing directions, project instructions, automations and runbooks in force, so a proposal never repeats one and can retire one that no longer earns its place.
 - What HeyGM offers, from the app's own user guide: the pages under `docs-site/src/content/docs/` in the HeyGM source your instructions name, such as what-you-can-ask-for, automation, runbooks, panels, project-files and settings. Learn what exists there before you propose; never invent a feature.
@@ -31,4 +31,4 @@ Never propose again what they declined on an earlier card unless the new evidenc
 Show one decision card as the `review-card` skill says, with these glance numbers: choices made, the cards that always got the same answer, tasks redone or dropped, and frictions in HeyGM.
 With nothing worth a pick, the card is a note.
 Before you report, rewrite your automation notes: what you proposed, the person's picks once they come, and what each pick should change by the next run, so the next run can say whether it did.
-When the person picks, report their picks word for word, each with the exact words to save or the work to start, so the first mate carries them out; then {{tool:report}} finished.
+When the person picks, report their picks word for word, each with the exact words to save or the work to start, so the GM carries them out; then {{tool:report}} finished.

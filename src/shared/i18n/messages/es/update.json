@@ -107,7 +107,7 @@
   "updateUpToDate": "Al día en el canal «{channel}».",
   "updateUpdatingButton": "Actualizando…",
   "updateViewRelease": "Ver la versión",
-  "updateWindowsChannelNotPutBack": "HeyGM no pudo restaurar el canal de actualizaciones que seguía antes; revisa el canal en Configuración → General.",
+  "updateWindowsChannelNotPutBack": "HeyGM no pudo restaurar el canal de actualizaciones que seguía antes; revisa el canal en Configuración → Versión y actualizaciones.",
   "updateWindowsInstallFailed": "El instalador se detuvo antes de terminar, así que se conservó esta copia.",
   "updateWindowsNoCopy": "HeyGM no pudo volver a abrirse después de actualizarse. Descarga el instalador desde {page} y ejecútalo; tus tareas y ajustes se conservan.",
   "updateWindowsShutdownTimeout": "HeyGM tardó más de cinco minutos en cerrarse, así que la actualización se detuvo y no se instaló nada.",

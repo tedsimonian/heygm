@@ -6,6 +6,7 @@ import {
   FirstmateModelSelect,
   firstmateModelByName,
   firstmateModelChoices,
+  firstmateModelKey,
   firstmateModelOptionLabel,
   firstmatePinIsOffered,
   firstmateSeatDescription,
@@ -21,6 +22,17 @@ describe("Firstmate model options", () => {
     expect(firstmateModelOptionLabel({ provider: "openai-codex", id: "gpt-5.5" })).toBe(
       "Codex · gpt-5.5",
     );
+  });
+
+  it("uses the name the model's own row gives it, saying its provider once", () => {
+    const claude = { provider: "anthropic-claude", id: "claude-opus-5-5" };
+    const codex = { provider: "openai-codex", id: "gpt-5.5" };
+    const names = new Map([
+      [firstmateModelKey(claude), "Claude Opus 5.5"],
+      [firstmateModelKey(codex), "GPT-5.5"],
+    ]);
+    expect(firstmateModelOptionLabel(claude, names)).toBe("Claude Opus 5.5");
+    expect(firstmateModelOptionLabel(codex, names)).toBe("Codex · GPT-5.5");
   });
 
   it("offers Claude beside the Pi providers, omits retired ones, keeps custom ones from models.json", () => {
@@ -201,13 +213,12 @@ describe("Firstmate account picker", () => {
     // One row: one setting hook, holding both dropdowns, model first.
     expect(html.match(/data-setting="/g)).toHaveLength(1);
     expect(html).toContain('data-setting="firstmate-model"');
-    expect(html.indexOf('aria-label="GM model"')).toBeLessThan(
+    expect(html.indexOf('aria-label="Your GM’s AI model"')).toBeLessThan(
       html.indexOf('aria-label="GM account"'),
     );
     expect(html).toContain("GM model and account");
-    expect(html).toContain("and the Codex account it answers on");
-    expect(html).toContain("helper work keeps its own preferred account");
-    expect(html).toContain("a change applies at the next idle moment");
+    expect(html).toContain("Your GM answers on this Codex account.");
+    expect(html).toContain("A change starts with the next answer.");
   });
 
   it("keeps the model row as it was when there is no account to choose", () => {
@@ -215,7 +226,7 @@ describe("Firstmate account picker", () => {
     expect(html).not.toContain('aria-label="GM account"');
     expect(html).not.toContain("GM model and account");
     expect(firstmateSeatDescription()).toBe(
-      "The model your GM itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.",
+      "Auto picks a good one for each question. A change starts with the next answer.",
     );
   });
 

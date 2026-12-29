@@ -120,7 +120,7 @@ export function fakeQueuedSteerCrewmate(): FakeCrewmate {
       failureSignals: "text",
     },
     steer: vi.fn(async () => {
-      throw new Error("this crewmate cannot be steered mid-turn");
+      throw new Error("this helper cannot be steered mid-turn");
     }),
   };
 }
@@ -1053,7 +1053,7 @@ export const SETTLE_DISCARD = { kind: "settle", mode: "discard" } as const;
 /** The lifecycle fixtures need a valid completion outline, not a content recipe. */
 export const completionBody = (after: string) =>
   completionCardBody(
-    "<p>The captain asked for this code change.</p>",
+    "<p>The user asked for this code change.</p>",
     "<p>The requested change is complete.</p>",
     "<p>The requested behavior was missing.</p>",
     after,

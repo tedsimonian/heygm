@@ -1542,7 +1542,7 @@ export const SECRET_CHECKED_WORDS = {
   output: "Output",
   /** A failed run's reason comes from a closed list HeyGM works out itself (docs/secrets.md, "Why a run failed"). */
   outputValue:
-    "Stays private. The crew hears only whether it finished, its exit code and, when it fails, a reason from a fixed list.",
+    "Stays private. The helpers hear only whether it finished, its exit code and, when it fails, a reason from a fixed list.",
   limit: "Not checked",
   limitValue: "Other files the program reads while it runs, and what it does with the secrets.",
   /** A file this user could change runs from a copy taken when it was checked, without the files beside it. */
@@ -1601,13 +1601,13 @@ export const SECRET_QUESTION_WORDS = {
 
 export const SAVED_DECISION_WORDS = {
   removeTitle: "Remove this saved decision?",
-  removeBody: "After this, the crew asks you again before using it.",
+  removeBody: "After this, the helpers ask you again before using it.",
   removeConfirm: "Remove decision",
   keep: "Keep it",
   onlyRemove:
     "Nothing changed. A decision is saved only on a request's card; here you can remove one.",
   confirm: "Your computer asks you to confirm.",
-  saved: "Saved decision removed. The crew asks you again before using it.",
+  saved: "Saved decision removed. The helpers ask you again before using it.",
   unchanged:
     "Your saved decisions did not change. Confirmation failed or they changed while you were deciding.",
 } as const;

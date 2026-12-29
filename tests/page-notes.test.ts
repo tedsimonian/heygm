@@ -92,6 +92,6 @@ it("counts neither a broken line nor a drawn table row as growth", () => {
   const brokenUp = "A move waits for the turn,\nits commands and its page.";
   write(page, `# Helper\n\n${brokenUp}\n\n${drawn(["| Evidence |", "| Stops |"])}\n`);
   expect(grownPages(root, base)).toEqual([]);
-  write(page, `# Helper\n\n${brokenUp}\nIt tells the crewmate.\n\n${drawn(["| Evidence |"])}\n`);
+  write(page, `# Helper\n\n${brokenUp}\nIt tells the helper.\n\n${drawn(["| Evidence |"])}\n`);
   expect(grownPages(root, base)).toEqual([expect.stringContaining(`${page}: 1 line(s) longer`)]);
 });

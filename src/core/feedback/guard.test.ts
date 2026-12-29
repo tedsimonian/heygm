@@ -40,7 +40,7 @@ describe("the feedback guard", () => {
   });
 
   it.each([
-    ["account name", "The crewmate wrote mtorres in the title.", "mtorres"],
+    ["account name", "The helper wrote mtorres in the title.", "mtorres"],
     ["computer name", "It happens on marias-macbook-pro only.", "marias-macbook-pro"],
     ["device name", "Maria’s iPhone shows the card twice.", "Maria's iPhone"],
     // The draft's straight apostrophe still finds the name held with a curly one.

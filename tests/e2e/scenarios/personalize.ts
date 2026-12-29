@@ -31,7 +31,7 @@ export const personalize: Scenario =
               task_id: reported[1],
               mode: "done",
               why: "finished",
-              evidence: "its crewmate reported and the workspace saved its turn",
+              evidence: "its helper reported and the workspace saved its turn",
               closing_sentence: "The fixture is tidied.",
             },
           },

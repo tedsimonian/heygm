@@ -110,7 +110,7 @@ export async function stageClaudeSkills(
     join(dir, ".claude-plugin", "plugin.json"),
     JSON.stringify({
       name,
-      description: "Explicitly supplied skills for this crewmate.",
+      description: "Explicitly supplied skills for this helper.",
     }),
   );
   // A junction on Windows, which a standard account may make (`folderLinkType`).

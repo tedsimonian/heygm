@@ -39,7 +39,7 @@ export const editorIdSchema = z
   .max(60);
 
 /** A data file inside the game (`dataIn`), by a plain path that cannot climb out of it or reach hidden folders. */
-// i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
+// i18n-exempt: what is wrong with an editor file, for the helper that mends it; the person reads editorProblem above it
 const dataFile = z
   .string()
   .max(300)
@@ -49,7 +49,7 @@ const dataFile = z
   )
   .refine((path) => path.split("/").every((part) => part !== ""), "a path from the game's folder");
 
-// i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
+// i18n-exempt: what is wrong with an editor file, for the helper that mends it; the person reads editorProblem above it
 const fileSchema = z.strictObject({
   $schema: z.string().optional(),
   version: z.literal(EDITOR_VERSION),
@@ -71,7 +71,7 @@ export type Editor = {
 
 // What is wrong with an editor is read by a helper, in English.
 
-// i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
+// i18n-exempt: what is wrong with an editor file, for the helper that mends it; the person reads editorProblem above it
 const WRONG = {
   name: (part: string, path: string, name: string | undefined) =>
     `"${part}": ${path} starts with ${name}, which is not a name under data`,
@@ -332,7 +332,7 @@ export const tryScriptSchema = z.strictObject({ code: z.string(), copy: z.boolea
 export type TryScript = z.infer<typeof tryScriptSchema>;
 
 /** What a test can get wrong in the window, for the helper that mends it. */
-// i18n-exempt: what is wrong with a test, for the crewmate that mends it
+// i18n-exempt: what is wrong with a test, for the helper that mends it
 export const TRY_WRONG = {
   once: "once must return a sentence, or { says, more }",
   many: "many must return one number",

@@ -1650,7 +1650,7 @@ export class Scheduler {
     const rescheduled = specKey(rule.spec) !== specKey(record.spec);
     const edited = rescheduled || rule.prompt !== record.prompt || rule.name !== record.name;
     if (edited && record.state !== "draft" && options.captain !== true)
-      throw new Error("A rule that is on takes new text only with the captain's approval.");
+      throw new Error("A rule that is on takes new text only with the user's approval.");
     if (edited) validate(rule.spec, rule.prompt, now);
     const projectId = options.projectId ?? record.projectId;
     const next: ScheduleRecord = {

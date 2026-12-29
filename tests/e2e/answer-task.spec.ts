@@ -127,7 +127,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
     .poll(
       () =>
         (mockProvider?.requestBodies() ?? []).find(
-          (body) => body.includes("You are a crewmate") && body.includes("Find out why the meter"),
+          (body) => body.includes("You are a helper") && body.includes("Find out why the meter"),
         ) ?? null,
       { timeout: 30_000 },
     )
@@ -135,7 +135,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
     .then(
       () =>
         (mockProvider?.requestBodies() ?? []).find(
-          (body) => body.includes("You are a crewmate") && body.includes("Find out why the meter"),
+          (body) => body.includes("You are a helper") && body.includes("Find out why the meter"),
         ) as string,
     );
   const servedBrief = providerMessages(served).find((message) => message.role === "user")?.text;
@@ -243,7 +243,7 @@ test("INF-1879: putting an answer plan away keeps its choices and task alive unt
     });
     expect(
       providerMessages((own.mockProvider?.requestBodies() ?? []).at(-1) ?? "{}").some((message) =>
-        message.text.includes("The captain closed your card"),
+        message.text.includes("The user closed your card"),
       ),
     ).toBe(false);
     const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), card.taskId!);
@@ -351,7 +351,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
     expect(
       (mockProvider?.requestBodies() ?? []).some(
         (body) =>
-          body.includes("You are a crewmate") &&
+          body.includes("You are a helper") &&
           providerMessages(body).some(
             (message) => message.role === "user" && message.text.includes(CONSENT_ALLOWED_STEER),
           ),

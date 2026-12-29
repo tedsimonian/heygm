@@ -598,7 +598,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
       if (ready) {
         end = { reason: "ready", detail: ready.title };
       } else if (work.length === 0) {
-        end = { reason: "no-work", detail: "the Firstmate started no work" };
+        end = { reason: "no-work", detail: "the GM started no work" };
       } else if (work.every((task) => task.status === "done" || task.status === "dropped")) {
         end = {
           reason: "closed",

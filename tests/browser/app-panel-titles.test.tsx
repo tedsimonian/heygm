@@ -3,10 +3,12 @@ import type { InvokeResponse } from "@shared/ipc";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { panelRail } from "../../src/renderer/src/plugins/panelRail";
+import { railStore } from "../../src/renderer/src/plugins/railStore";
 import { inLanguage } from "../../src/shared/i18n/current";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -98,14 +100,19 @@ test("the app's own panels' titles read in the window's language, and follow a l
     ),
     "inf:automation:list": { state: "ready", rules: [SAVED_RULE] },
   });
+  bridge.answer("inf:settings:layout:set", (request) => request);
   // A panel frame's watchdog asks on each one-second tick whether the main
   // process runs, so a frame that outlives a tick asks; here it runs.
   bridge.answer("inf:frames:alive", { ok: true });
   await openWindow(bridge);
   const showAll = async () => {
     for (const id of PANELS) {
-      await expect.poll(() => document.querySelector(`[data-side-panel="${id}"]`)).not.toBeNull();
-      if (id !== "activity") panelRail.show(id, true, true);
+      // These two lists are off until a person keeps them open.
+      if (id === "activity" || id === "now") railStore.show(id);
+      else panelRail.show(id, true, true);
+      await expect
+        .poll(() => document.querySelector(`[data-side-panel="${id}"]`), { message: id })
+        .not.toBeNull();
     }
   };
   await showAll();
@@ -120,9 +127,7 @@ test("the app's own panels' titles read in the window's language, and follow a l
   await userEvent.click(
     page.getByRole("button", { name: inLanguage("ja", m.shellTopBarSettings), exact: true }),
   );
-  await userEvent.click(
-    page.getByRole("tab", { name: inLanguage("ja", m.panelSettingsPanels), exact: true }),
-  );
+  await openSettingsPlace("keep-open");
   const panelsTab = page.getByRole("tabpanel");
   for (const id of PANELS) await expect.element(panelsTab).toHaveTextContent(TITLES.ja[id]);
   for (const id of PANELS)

@@ -619,7 +619,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
             ...(effect.signIn ? { pendingForgeSignIn: integrationSignIn(effect.signIn) } : {}),
             ...(effect.target === "devices" ? deviceArrival(effect) : {}),
             ...(effect.target === "settings" && effect.privateSite
-              ? { settingsSection: "integrations", pendingPrivateSite: effect.privateSite }
+              ? { settingsSection: "sites", pendingPrivateSite: effect.privateSite }
               : {}),
             ...(effect.target === "projects" && effect.forgeSignInOn
               ? { pendingDeviceForgeSignIn: effect.forgeSignInOn }

@@ -92,7 +92,7 @@ describe("the sign-in where a project lives", () => {
       "captain",
     );
     expect(result.text).toBe(
-      `Cannot merge: Not signed in to GitHub (github.com): merging "Ship the fix" needs the captain's GitHub sign-in, or the project kept on this computer. ${fixedHoldWords("sign-in")}`,
+      `Cannot merge: Not signed in to GitHub (github.com): merging "Ship the fix" needs the user's GitHub sign-in, or the project kept on this computer. ${fixedHoldWords("sign-in")}`,
     );
     expect(result.refusal).toMatchObject({
       refused: "not-signed-in",
@@ -204,7 +204,7 @@ describe("the sign-in where a project lives", () => {
     expect(spec?.onOpenChange).toBeUndefined();
     const rerun = { headSha: head, check, evidence: "One rerun of the timed-out journeys shard" };
     expect(await spec?.onCheckChange?.({ rerun })).toBe(
-      "Crew check declaration recorded with evidence. No merge was authorized.",
+      "Helper check declaration recorded with evidence. No merge was authorized.",
     );
     expect(tasks.get(taskId)?.delivery?.ciRepair?.rerun).toEqual({ ...rerun, runId: 40862271620 });
     expect(await spec?.onCheckChange?.({ pull: 4 })).toContain("ships no change");

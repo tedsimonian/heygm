@@ -8,7 +8,7 @@ export const FOLDER_REPAIR_TITLE = "Bring the folder up to date";
 /** What the project itself can do when its folder moved (`saveFollowingFolder`): the crewmate's to ask, the first mate's to do. */
 const followMoved = () =>
   // i18n-exempt: served to the repair's crewmate
-  `When it moved, the project can follow it there with its open tasks and their working copies, so nobody has to move it back: on that card offer to use the folder at the exact place you found, beside moving it back. On that choice ${appTool("report")} it with needs_firstmate, naming the project and that full path, for the first mate to change the project's folder; HeyGM then reads the folder there and closes this task itself.`;
+  `When it moved, the project can follow it there with its open tasks and their working copies, so nobody has to move it back: on that card offer to use the folder at the exact place you found, beside moving it back. On that choice ${appTool("report")} it with needs_firstmate, naming the project and that full path, for the GM to change the project's folder; HeyGM then reads the folder there and closes this task itself.`;
 
 /** How the in-place brief's own sentence opens; a scripted stand-in tells it by this. */
 export const IN_PLACE_OPENING = "You work in place";
@@ -76,7 +76,7 @@ export function renderFolderRepairBrief(
         `${IN_PLACE_OPENING}: your working directory is ${workdir}, not a working copy of your own. This task has no branch, no pull request and no merge card, and it ships nothing.`,
         "Find out why the folder is missing first: whether it was deleted, moved or renamed elsewhere, or sits on a drive that is not connected.",
         `This project is kept only on this computer, so there is nothing to clone it from: never create, initialize or clone a folder at ${facts.folder}, and add no remote.`,
-        "Change nothing and ask the captain on a card what to do, saying what you found, such as a drive to connect, a folder that moved, or a deleted folder to restore from a backup. Never move, rename or delete another folder.",
+        "Change nothing and ask the user on a card what to do, saying what you found, such as a drive to connect, a folder that moved, or a deleted folder to restore from a backup. Never move, rename or delete another folder.",
         followMoved(),
         "Once the folder is back, clean and on the branch work goes into, report what you found and why it was missing in a few sentences. HeyGM reads that branch from the project's working branch, or with none set, from the branch the folder has checked out; it sees the folder back and closes this task itself.",
       ].join("\n");
@@ -91,9 +91,9 @@ export function renderFolderRepairBrief(
       `${IN_PLACE_OPENING}: your working directory is ${workdir}, not a working copy of your own. This task has no branch, no pull request and no merge card, and it ships nothing.`,
       "Find out why the folder is missing first: whether it was deleted, moved or renamed elsewhere, sits on a drive that is not connected, or was kept only on this computer.",
       `Only if it was deleted, and the project has an address where it lives, clone it again from there into exactly ${facts.folder}. A fresh clone cannot bring back branches or edits that were only in the deleted folder: say so in your report.`,
-      "In every other case change nothing and ask the captain on a card what to do. Never move, rename or delete another folder, and never clone into any other path.",
+      "In every other case change nothing and ask the user on a card what to do. Never move, rename or delete another folder, and never clone into any other path.",
       followMoved(),
-      `Once the folder is back, clean, on the branch work goes into and level with where the project lives, report what you did and why it was missing in a few sentences. HeyGM sees the folder back and closes this task itself; show a card only when you must ask the captain.`,
+      `Once the folder is back, clean, on the branch work goes into and level with where the project lives, report what you did and why it was missing in a few sentences. HeyGM sees the folder back and closes this task itself; show a card only when you must ask the user.`,
     ].join("\n");
   }
   // A project with no address keeps its work in the folder itself: to close
@@ -111,10 +111,10 @@ export function renderFolderRepairBrief(
       `${IN_PLACE_OPENING}: your working directory is this folder itself, not a working copy of your own. This task has no branch, no pull request and no merge card, and it ships nothing.`,
       "Read the folder first: its status, the branch it is on, its stashes, and whether that branch holds the merged version.",
       "Add no remote: a project kept only on this computer needs none. HeyGM reads the branch work goes into from the project's working branch, or with none set, from the branch the folder has checked out.",
-      "Uncommitted edits are the captain's: set them aside safely, on a backup branch or a stash with a message naming this task, and report exactly what you set aside and where.",
-      "Never do any of these without the captain's word on a card: discard or overwrite uncommitted edits or commits, switch the folder to another branch, add, change or remove a remote, push, or open a pull request. Setting edits aside on a backup branch or a stash is allowed.",
-      "When the merged version is not on the folder's branch, or you cannot tell whether it is safe, ask the captain on a card before you change anything.",
-      "Once the folder is clean, on its branch and at or past the merged version, report what you found in a few sentences. HeyGM sees the folder up to date and closes this task itself; show a card only when you must ask the captain.",
+      "Uncommitted edits are the user's: set them aside safely, on a backup branch or a stash with a message naming this task, and report exactly what you set aside and where.",
+      "Never do any of these without the user's word on a card: discard or overwrite uncommitted edits or commits, switch the folder to another branch, add, change or remove a remote, push, or open a pull request. Setting edits aside on a backup branch or a stash is allowed.",
+      "When the merged version is not on the folder's branch, or you cannot tell whether it is safe, ask the user on a card before you change anything.",
+      "Once the folder is clean, on its branch and at or past the merged version, report what you found in a few sentences. HeyGM sees the folder up to date and closes this task itself; show a card only when you must ask the user.",
     ].join("\n");
   }
   // With no default branch read, the folder is up to date only once origin's
@@ -126,7 +126,7 @@ export function renderFolderRepairBrief(
         ...(facts.cause !== "no-origin"
           ? []
           : [
-              `The folder has no remote called origin: add it at ${facts.origin}, where the project lives. Rename or remove no other remote without the captain's word on a card.`,
+              `The folder has no remote called origin: add it at ${facts.origin}, where the project lives. Rename or remove no other remote without the user's word on a card.`,
             ]),
         "HeyGM reads the folder's default branch from origin's HEAD (refs/remotes/origin/HEAD), after every merge and to see that this task is done, and it read none this time. Make sure origin's HEAD names the default branch: `git remote set-head origin --auto` sets it from where the project lives, while a pull or fetch of one branch leaves it unset.",
       ];
@@ -141,11 +141,11 @@ export function renderFolderRepairBrief(
     `Read the folder first: its status, the branch it is on, its stashes, and how ${facts.branch ? `its ${facts.branch}` : "the branch work goes into"} compares with origin's.`,
     ...unnamed,
     `Judge whether it is safe to bring up to date. A clean folder on ${branch} only needs a fetch and a fast-forward.`,
-    `Uncommitted edits or unpushed commits are the captain's: set them aside safely, on a backup branch or a stash with a message naming this task, then bring ${branch} up to date, and report exactly what you set aside and where.`,
-    "Never do any of these without the captain's word on a card: discard or overwrite uncommitted edits or unpushed commits, switch the folder off the branch work goes into, push, or open a pull request. Setting edits aside on a backup branch or a stash is allowed.",
-    "When something of the captain's would have to go, or you cannot tell whether it is safe, ask them on a card before you change anything.",
+    `Uncommitted edits or unpushed commits are the user's: set them aside safely, on a backup branch or a stash with a message naming this task, then bring ${branch} up to date, and report exactly what you set aside and where.`,
+    "Never do any of these without the user's word on a card: discard or overwrite uncommitted edits or unpushed commits, switch the folder off the branch work goes into, push, or open a pull request. Setting edits aside on a backup branch or a stash is allowed.",
+    "When something of the user's would have to go, or you cannot tell whether it is safe, ask them on a card before you change anything.",
     "If you can tell, say what put the folder in that state.",
-    `Once ${facts.branch ? `the folder is clean, on ${branch}` : "origin's HEAD names the default branch and the folder is clean, on that branch"} and at or past the merged version, report what you did in a few sentences. HeyGM sees the folder up to date and closes this task itself; show a card only when you must ask the captain.`,
+    `Once ${facts.branch ? `the folder is clean, on ${branch}` : "origin's HEAD names the default branch and the folder is clean, on that branch"} and at or past the merged version, report what you did in a few sentences. HeyGM sees the folder up to date and closes this task itself; show a card only when you must ask the user.`,
   ].join("\n");
 }
 
@@ -224,7 +224,7 @@ export function renderPullRepairBrief(
     `Read the pull request with ${appTool("github_read")} first. If it is already closed or merged, there is nothing to do.`,
     `If it is open, close it with ${appTool("github_write")}: on GitHub PATCH /repos/{owner}/{repo}/pulls/${pull.number} with {"state":"closed"}, on GitLab PUT /projects/{url-encoded path}/merge_requests/${pull.number} with {"state_event":"close"}. Then read it again to see it closed.`,
     "Never merge it, push, delete a branch, or open a pull request. Leave its branch where the project lives as it is.",
-    "If you cannot close it, report why not in a few sentences: what the host answered, and what would let it close, such as a sign-in only the captain can give. Do not try another way in.",
-    "Once it is closed, report what you did in a few sentences. HeyGM reads it closed and closes this task itself; show a card only when you must ask the captain.",
+    "If you cannot close it, report why not in a few sentences: what the host answered, and what would let it close, such as a sign-in only the user can give. Do not try another way in.",
+    "Once it is closed, report what you did in a few sentences. HeyGM reads it closed and closes this task itself; show a card only when you must ask the user.",
   ].join("\n");
 }

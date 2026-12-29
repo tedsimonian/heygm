@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /** Settings → Integrations' MCP form refilled by a card while an earlier server's sign-in waits (INF-8837 problem 1). */
@@ -60,7 +61,7 @@ export async function waitingOnEu(thisMac?: ThisMac) {
   );
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Integrations", exact: true }));
+  await openSettingsPlace("links");
   arrive(EU);
   const form = page.getByRole("form", { name: /MCP server/i });
   await userEvent.click(form.getByRole("button", { name: "Connect", exact: true }));

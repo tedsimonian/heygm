@@ -722,7 +722,7 @@ describe("PhonePushes withdrawals", () => {
     // Within the spacing, an ended card and a gone card wait their turn.
     w.pushes.observe([
       stageCard(LOGIN, {
-        ended: { by: "crewmate", at: 5_000_100, line: "The crewmate ended this card." },
+        ended: { by: "crewmate", at: 5_000_100, line: "The helper ended this card." },
       }),
       stageCard(DOCS),
     ]);

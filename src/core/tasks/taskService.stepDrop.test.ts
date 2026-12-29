@@ -123,7 +123,7 @@ it("cancels an unconfirmed step a plain drop takes down, naming no carrier", () 
 
     tasks.dropWithChildren(step.id, {
       actor: "firstmate",
-      reason: "The captain no longer needs it.",
+      reason: "The user no longer needs it.",
     });
 
     const action = tasks.get(step.id)?.delivery?.captainAction;

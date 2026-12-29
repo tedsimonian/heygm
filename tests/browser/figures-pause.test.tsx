@@ -70,7 +70,7 @@ function pageFrames(count: number): Promise<void> {
 async function bothDraw(when: string): Promise<void> {
   const from = { ...frames };
   await pageFrames(30);
-  expect(frames.firstmate - from.firstmate, `first mate's frames ${when}`).toBeGreaterThan(15);
+  expect(frames.firstmate - from.firstmate, `GM's frames ${when}`).toBeGreaterThan(15);
   expect(frames.crew - from.crew, `crew's frames ${when}`).toBeGreaterThan(15);
 }
 
@@ -85,7 +85,7 @@ async function noFrames(when: string): Promise<void> {
 /** Resolves once the first mate's fade has ended and the frame its end asks for has run. */
 async function fadedIn(): Promise<void> {
   const frame = document.querySelector("[data-character-frame]");
-  if (!frame) throw new Error("The home drew no first mate");
+  if (!frame) throw new Error("The home drew no GM");
   await Promise.all(frame.getAnimations().map((animation) => animation.finished));
   await pageFrames(2);
 }
@@ -139,7 +139,7 @@ function picturesDrawn(when: string): void {
     expect(canvas.height, `backing height ${when}`).toBe(Math.round(canvas.clientHeight * ratio));
   }
   const [firstmate] = figureCanvases();
-  expect(firstmate && inked(firstmate), `the first mate's picture ${when}`).toBe(true);
+  expect(firstmate && inked(firstmate), `the GM's picture ${when}`).toBe(true);
 }
 
 test("the figures draw while they can be seen and run no frames while the page is hidden, nobody is present or a card covers them", async () => {

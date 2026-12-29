@@ -50,7 +50,7 @@ export async function firstmateFields(
     .map(sinceLastUser)
     .filter((turn) => turn.user.includes(prompt))
     .find((turn) => turn.results.length === fields.length);
-  if (!read) throw new Error(`The first mate did not read every field of ${key}.`);
+  if (!read) throw new Error(`The GM did not read every field of ${key}.`);
   return Object.fromEntries(
     fields.map((field, index) => {
       const page = read.results[index] ?? "";

@@ -3,7 +3,7 @@ import { DISCORD_APPLICATIONS_PAGE, DISCORD_NAME } from "@shared/discord";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
 import { isServerIntegration } from "@shared/forgeKinds";
 import type { ForgeSignInView, ForgesView } from "@shared/forges";
-import { GAME_TOOLS } from "@shared/gameTools";
+import { GAME_TOOLS, isArtConnection, isArtTool } from "@shared/gameTools";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -12,9 +12,7 @@ import {
   INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
   INTEGRATIONS_MCP_WORDS,
   INTEGRATIONS_SIGN_IN_HOST,
-  INTEGRATIONS_WORDS,
   type IntegrationKind,
-  type IntegrationMcpAdd,
   type IntegrationPlacesView,
   type IntegrationRule,
   type IntegrationSettingsPatch,
@@ -29,7 +27,7 @@ import type { RepoView } from "@shared/repos";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { ChipLead } from "../accounts/BrandMark";
 import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
@@ -70,9 +68,9 @@ import {
 } from "./McpAddForm";
 import { McpCommandEditor } from "./McpCommandEditor";
 import { OutsideDataRow } from "./OutsideDataRow";
-import { PrivateSitesSection } from "./PrivateSitesSection";
+import { SettingsPlaceContext } from "./pages/pageParts";
 import { SlackSetup } from "./SlackSetup";
-import { LABEL_GAP, ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+import { ROW_GAP, SettingError } from "./settingRows";
 import { XSetup } from "./XSetup";
 import "../accounts/connectChips.css";
 import "./forges.css";
@@ -123,7 +121,14 @@ const NO_FORGES: ForgesView = { signIns: [], hosts: [], flow: null, ended: null 
 const NO_PLACES: IntegrationPlacesView = { places: [], tasks: [] };
 const NO_PRESSES: ReadonlyMap<string, IntegrationRule> = new Map();
 
-export function IntegrationsTab() {
+/**
+ * What a page of Settings takes from here: the art and sound tools, every
+ * other connection, the HeyGM command's row, and what outside words are kept.
+ */
+export type IntegrationsPart = "art" | "links" | "inbox" | "data";
+
+export function IntegrationsTab({ part }: { part: IntegrationsPart }) {
+  const { open: openPage } = useContext(SettingsPlaceContext);
   const thisMac = useShellStore((s) => s.thisMac);
   const [view, setView] = useState<IntegrationsView>(EMPTY);
   const [forges, setForges] = useState<ForgesView>(NO_FORGES);
@@ -482,9 +487,15 @@ export function IntegrationsTab() {
     if (askUseOn === null) return;
     const added = view.integrations.find((integration) => integration.id === askUseOn);
     if (!added) return;
+    // An art tool added by a card's own form is shown where art tools are.
+    const page = isArtConnection(added) ? "art" : "links";
+    if (page !== part) {
+      openPage(page);
+      return;
+    }
     setAskUseOn(null);
     if (added.several && added.takesUseOn) setUseOnOpen(added.id);
-  }, [askUseOn, view.integrations]);
+  }, [askUseOn, view.integrations, part, openPage]);
   const formCancel = () => {
     setAdding(false);
     (slackSetup
@@ -506,10 +517,10 @@ export function IntegrationsTab() {
       : null,
   );
   useEffect(() => {
-    if (!discordArrival || !loaded) return;
+    if (part !== "links" || !discordArrival || !loaded) return;
     useShellStore.getState().clearSettingsItem();
     openDiscordSetup();
-  }, [discordArrival, loaded, openDiscordSetup]);
+  }, [part, discordArrival, loaded, openDiscordSetup]);
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
   // filled in; connecting stays the captain's press.
   const mcpArrival = useShellStore((s) =>
@@ -518,14 +529,14 @@ export function IntegrationsTab() {
       : null,
   );
   useEffect(() => {
-    if (!mcpArrival || !loaded) return;
+    if (part !== "links" || !mcpArrival || !loaded) return;
     useShellStore.getState().clearSettingsItem();
     const asked = new URLSearchParams(mcpArrival.slice("mcp".length));
     openMcpForm({
       server: { name: asked.get("name") ?? "", runs: asked.get("runs") ?? "" },
       go: false,
     });
-  }, [mcpArrival, loaded, openMcpForm]);
+  }, [part, mcpArrival, loaded, openMcpForm]);
   // A card's Slack (`settingsItem` "slack?name=…") opens Slack's setup; nothing starts before Connect.
   const slackArrival = useShellStore((s) =>
     s.settingsItem?.section === "integrations" && /^slack(\?|$)/.test(s.settingsItem.item)
@@ -533,11 +544,11 @@ export function IntegrationsTab() {
       : null,
   );
   useEffect(() => {
-    if (!slackArrival || !loaded) return;
+    if (part !== "links" || !slackArrival || !loaded) return;
     useShellStore.getState().clearSettingsItem();
     const name = new URLSearchParams(slackArrival.slice("slack".length)).get("name");
     openSlackSetup(name ? { name } : {});
-  }, [slackArrival, loaded, openSlackSetup]);
+  }, [part, slackArrival, loaded, openSlackSetup]);
   // A card's X (`settingsItem` "x?name=…") opens X's setup; nothing starts before Connect.
   const xArrival = useShellStore((s) =>
     s.settingsItem?.section === "integrations" && /^x(\?|$)/.test(s.settingsItem.item)
@@ -545,11 +556,11 @@ export function IntegrationsTab() {
       : null,
   );
   useEffect(() => {
-    if (!xArrival || !loaded) return;
+    if (part !== "links" || !xArrival || !loaded) return;
     useShellStore.getState().clearSettingsItem();
     const name = new URLSearchParams(xArrival.slice("x".length)).get("name");
     openXSetup(name ? { name } : {});
-  }, [xArrival, loaded, openXSetup]);
+  }, [part, xArrival, loaded, openXSetup]);
 
   // A card's "Sign in to GitHub" lands here with the sign-in to start, so
   // the code is on screen when the tab opens; a card's Google sign-in opens
@@ -557,7 +568,7 @@ export function IntegrationsTab() {
   // and the notice's accept opens Google's page.
   useEffect(() => {
     const github = pending ? hostOfSignInKey(pending) === INTEGRATIONS_SIGN_IN_HOST : false;
-    if (!loaded || (!github && pending !== "google")) return;
+    if (part !== "links" || !loaded || (!github && pending !== "google")) return;
     if (github && pending) {
       useShellStore.getState().clearPendingForgeSignIn();
       landOnForge({ host: INTEGRATIONS_SIGN_IN_HOST });
@@ -574,7 +585,7 @@ export function IntegrationsTab() {
     // A card's Google sign-in names no account: the first row, or the next account with none.
     const first = view.integrations.find((row) => row.kind === "google");
     if (kind) beginSignIn(kind, kind === "google" && first ? googleRowAt(first.id) : GOOGLE_ADD);
-  }, [pending, loaded, signIn, view, forges, beginSignIn, googleRowAt]);
+  }, [part, pending, loaded, signIn, view, forges, beginSignIn, googleRowAt]);
 
   // The inbox has nothing to wait for: it is on when the answer comes back.
   const turnOnInbox = () => {
@@ -718,7 +729,8 @@ export function IntegrationsTab() {
     />
   );
 
-  const { codeHosts, connections: others, inbox } = splitIntegrations(view.integrations);
+  const { codeHosts, connections: reached, inbox } = splitIntegrations(view.integrations);
+  const others = reached.filter((row) => isArtConnection(row) === (part === "art"));
   // The first mate's computer as its group and its rows name it: this computer here, its name on a computer that controls it.
   const homeName = firstMateName ?? m.placeThisComputer();
   const homeWhere = m.placeOn({ computer: homeName });
@@ -1041,86 +1053,121 @@ export function IntegrationsTab() {
 
   const connectionKinds = view.addable.filter(
     (entry) =>
+      part === "links" &&
       !isServerIntegration(entry.kind) &&
       entry.kind !== "inbox" &&
       entry.kind !== "github" &&
       entry.kind !== "discord",
   );
-  const discordAddable = view.addable.some((entry) => entry.kind === "discord");
+  const discordAddable = part === "links" && view.addable.some((entry) => entry.kind === "discord");
   const mcpAddable = view.addable.some((entry) => entry.kind === "mcp");
   const xOffered = !isView(thisMac) || thisMac.xIntegration === true;
   const connectionsFootOpen =
     connectionKinds.length > 0 ||
+    mcpAddable ||
     discordAddable ||
     adding ||
     (setup && googleAt.place === null) ||
     (notice !== null && inFoot(notice)) ||
     (browser !== null && inFoot(browser));
 
+  if (part === "inbox")
+    return (
+      <>
+        <InboxSection
+          inbox={inbox}
+          rules={inboxRules}
+          loaded={loaded}
+          onTurn={(on) => {
+            // The switch is the inbox's pause once it is kept (INF-1567).
+            if (inbox) configure(inbox.id, { paused: !on });
+            else if (on) turnOnInbox();
+          }}
+          onLink={() => change(() => window.heygm.integrations.linkInbox())}
+        />
+        <SettingError error={error} />
+      </>
+    );
+  if (part === "data")
+    return (
+      <>
+        {xOffered ? (
+          kept.map((entry) => (
+            <OutsideDataRow key={entry.label} kept={[entry]} label={entry.label} />
+          ))
+        ) : (
+          <OutsideDataRow kept={kept} />
+        )}
+        {inbox && (
+          <InboxDeleteRow
+            onDelete={() =>
+              window.heygm.integrations.remove(inbox.id).then((next) => setView(next))
+            }
+          />
+        )}
+        <SettingError error={error} />
+      </>
+    );
   return (
     <section
       data-integrations=""
       style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}
     >
-      <div>
-        <div style={{ fontSize: "var(--text-md)", color: "var(--fg-1)", fontWeight: 500 }}>
-          {INTEGRATIONS_WORDS.title}
-        </div>
-        {codeHosts.length + others.length > 0 && (
-          <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", marginTop: LABEL_GAP }}>
-            {INTEGRATIONS_WORDS.intro}
-          </div>
-        )}
-      </div>
       <SettingError error={error} />
       {/* Each computer's own sign-ins where projects live, the first mate's computer first (docs/forge.md, "A computer's own sign-in"). */}
-      <section
-        className="fm-forges-box"
-        data-integrations-list=""
-        data-forge-places=""
-        aria-labelledby={`${ids}-places`}
-      >
-        <div className="fm-private-sites-head">
-          <div id={`${ids}-places`} className="fm-integrations-inbox-title">
-            {m.settingsIntegrationsPlacesTitle()}
-          </div>
-          {codeHosts.length > 0 && (
-            <p className="fm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
-          )}
-        </div>
-        <ComputerGroup
-          id="home"
-          quiet={codeHosts.length === 0}
-          label={homeName}
-          line={
-            hostNames.length > 0
-              ? m.settingsIntegrationsHomeLine({
-                  count: hostNames.length,
-                  hosts: formatList(hostNames),
-                })
-              : m.settingsIntegrationsHomeLineNone()
-          }
-          foot={homeFoot}
+      {part === "links" && (
+        <section
+          className="fm-forges-box"
+          data-integrations-list=""
+          data-forge-places=""
+          aria-labelledby={`${ids}-places`}
         >
-          {codeHosts.map((integration) =>
-            connectionBlock(integration, { codeHost: true, where: homeWhere }),
-          )}
-        </ComputerGroup>
-        <DeviceForgeRows />
-      </section>
+          <div className="fm-private-sites-head">
+            <div id={`${ids}-places`} className="fm-integrations-inbox-title">
+              {m.settingsIntegrationsPlacesTitle()}
+            </div>
+            {codeHosts.length > 0 && (
+              <p className="fm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
+            )}
+          </div>
+          <ComputerGroup
+            id="home"
+            quiet={codeHosts.length === 0}
+            label={homeName}
+            line={
+              hostNames.length > 0
+                ? m.settingsIntegrationsHomeLine({
+                    count: hostNames.length,
+                    hosts: formatList(hostNames),
+                  })
+                : m.settingsIntegrationsHomeLineNone()
+            }
+            foot={homeFoot}
+          >
+            {codeHosts.map((integration) =>
+              connectionBlock(integration, { codeHost: true, where: homeWhere }),
+            )}
+          </ComputerGroup>
+          <DeviceForgeRows />
+        </section>
+      )}
       <section
         className="fm-forges-box"
         data-integrations-connections=""
-        aria-labelledby={`${ids}-connections`}
+        {...(part === "art"
+          ? { "aria-label": m.settingsInnerArt() }
+          : { "aria-labelledby": `${ids}-connections` })}
       >
-        <div className="fm-private-sites-head">
-          <div id={`${ids}-connections`} className="fm-integrations-inbox-title">
-            {m.settingsIntegrationsConnectionsTitle()}
+        {part === "links" && (
+          <div className="fm-private-sites-head">
+            <div id={`${ids}-connections`} className="fm-integrations-inbox-title">
+              {m.settingsIntegrationsConnectionsTitle()}
+            </div>
+            {others.length > 0 && (
+              <p className="fm-integrations-door-lead">{m.settingsIntegrationsConnectionsLead()}</p>
+            )}
           </div>
-          {others.length > 0 && (
-            <p className="fm-integrations-door-lead">{m.settingsIntegrationsConnectionsLead()}</p>
-          )}
-        </div>
+        )}
         {others.map((integration) => connectionBlock(integration, { where: homeWhere }))}
         {discordRemoved && (
           <p className="fm-integrations-renamed" role="status" data-integration-discord-removed="">
@@ -1270,13 +1317,16 @@ export function IntegrationsTab() {
             )}
             {mcpAddable && (
               <div className="fm-connect-chips" data-connect-chips="game-tools">
-                <span className="fm-connect-chips-name">{m.settingsIntegrationsGameTools()}</span>
+                {part === "links" && (
+                  <span className="fm-connect-chips-name">{m.settingsIntegrationsGameTools()}</span>
+                )}
                 {GAME_TOOLS.filter(
                   (tool) =>
-                    tool.setup !== "key" ||
-                    tool.keyVariable !== undefined ||
-                    !isView(thisMac) ||
-                    thisMac.mcpWebKeys === true,
+                    isArtTool(tool) === (part === "art") &&
+                    (tool.setup !== "key" ||
+                      tool.keyVariable !== undefined ||
+                      !isView(thisMac) ||
+                      thisMac.mcpWebKeys === true),
                 ).map((tool) => (
                   <button
                     key={tool.id}
@@ -1362,39 +1412,6 @@ export function IntegrationsTab() {
           </div>
         )}
       </section>
-      <InboxSection
-        inbox={inbox}
-        rules={inboxRules}
-        loaded={loaded}
-        onTurn={(on) => {
-          // The switch is the inbox's pause once it is kept (INF-1567).
-          if (inbox) configure(inbox.id, { paused: !on });
-          else if (on) turnOnInbox();
-        }}
-        onLink={() => change(() => window.heygm.integrations.linkInbox())}
-      />
-      {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
-      <PrivateSitesSection />
-      {(kept.length > 0 || inbox) && (
-        // A section is 32 above, and the tab's column already spaces each child by 12.
-        <div data-integrations-data="" style={{ marginTop: `calc(${SECTION_GAP} - ${ROW_GAP})` }}>
-          <SectionLabel>{INTEGRATIONS_WORDS.data}</SectionLabel>
-          {xOffered ? (
-            kept.map((entry) => (
-              <OutsideDataRow key={entry.label} kept={[entry]} label={entry.label} />
-            ))
-          ) : (
-            <OutsideDataRow kept={kept} />
-          )}
-          {inbox && (
-            <InboxDeleteRow
-              onDelete={() =>
-                window.heygm.integrations.remove(inbox.id).then((next) => setView(next))
-              }
-            />
-          )}
-        </div>
-      )}
     </section>
   );
 }

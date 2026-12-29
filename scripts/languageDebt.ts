@@ -49,13 +49,19 @@ const seededScreen = "home/";
 /** A seeded home's first screen is named for its seed, `${seedFolder}/<seed>.ts`. */
 export const seededFirstScreen = (seed: string) => `${seededScreen}${seed}`;
 
+/** Settings' pages and inner pages, each swept as `settings/<id>`. */
+export const settingsLayoutFile = "src/shared/settingsLayout.ts";
+const settingsScreen = "settings/";
+
 /**
- * Whether the base drew a swept screen, such as "pl home/card-place", given the seeds it holds. Only a
- * seed says a screen is new; every other sweep's screen keeps the rule that its findings only shrink.
+ * Whether the base drew a swept screen, such as "pl home/card-place", given the seeds and the Settings
+ * pages it holds. Only those say a screen is new; every other sweep's screen keeps the rule that its
+ * findings only shrink.
  */
-export function drawnBefore(seeds: ReadonlySet<string>) {
+export function drawnBefore(seeds: ReadonlySet<string>, settings: ReadonlySet<string>) {
   return (screen: string) => {
     const name = screen.slice(screen.indexOf(" ") + 1);
+    if (name.startsWith(settingsScreen)) return settings.has(name.slice(settingsScreen.length));
     return !name.startsWith(seededScreen) || seeds.has(name.slice(seededScreen.length));
   };
 }

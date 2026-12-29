@@ -154,7 +154,7 @@ export async function seedSwipeDeckOrderFixture(core: Core): Promise<Record<stri
     id: "restock",
     label: "Restock",
   });
-  add("order-last", titles.last, "<p>The visiting yacht's crew signed in at the gate.</p>", {
+  add("order-last", titles.last, "<p>The visiting yacht's helpers signed in at the gate.</p>", {
     id: "sign",
     label: "Sign log",
   });

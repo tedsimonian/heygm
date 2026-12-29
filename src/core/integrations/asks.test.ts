@@ -127,7 +127,7 @@ describe("integration asks", () => {
       "To perform the task’s requested action.",
     );
     expect(firstmate.refused).toBe("refused");
-    expect(firstmate.text).toContain("Start a crewmate whose brief names the call");
+    expect(firstmate.text).toContain("Start a helper whose brief names the call");
 
     const kept = await integrations
       .forTask("task-1")

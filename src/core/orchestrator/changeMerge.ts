@@ -171,7 +171,7 @@ export function atDispatch(
     if (!guard && forge.mergeNamesNoVersion)
       // i18n-exempt: served to the first mate in the merge answer, stays English
       throw new MergeWithdrawn(
-        `${forge.place} ${MERGE_HOLD_REFUSAL.namesNoVersion}, so the app sends it only under the captain's merge approval from the merge card, or the app's under autonomy, which reads back a merge whose outcome is unknown before sending again`,
+        `${forge.place} ${MERGE_HOLD_REFUSAL.namesNoVersion}, so the app sends it only under the user's merge approval from the merge card, or the app's under autonomy, which reads back a merge whose outcome is unknown before sending again`,
       );
     const earlier = guard?.unresolved?.();
     if (earlier) throw new MergeWithdrawn(earlier, "outcome");
@@ -190,7 +190,7 @@ export const BATCH_MERGE_WORDS = {
   /** The feed line's reason beside `needsCard`. */
   needsCardSaid: saidPart("settleHoldBatchNeedsCard"),
   needsCard:
-    "Cannot merge yet: this project merges approved changes together, as one batch pull request. A change joins the batch from its merge card at its current version: its crewmate puts the card up, and the captain's click on it, his own words recorded as passing asking first while it is up at that version, or the task's autonomy approves that version.",
+    "Cannot merge yet: this project merges approved changes together, as one batch pull request. A change joins the batch from its merge card at its current version: its helper puts the card up, and the user's click on it, his own words recorded as passing asking first while it is up at that version, or the task's autonomy approves that version.",
 } as const;
 
 /** A merge's refusal on the saved story names the soft hold the captain's words pass (INF-1365). */
@@ -695,7 +695,7 @@ export class ChangeMerge {
       // i18n-exempt: served to the crewmate in the merge answer, stays English
       text: guard
         ? `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version ${mergeApprover(guard.issuer)} approved, up to ${unpushed.head}, that were never pushed. Push them; a repair of the approved change is declared with ${appTool("check_change")} conflictRepair.`
-        : `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version the pull request is at, up to ${unpushed.head}, that were never pushed. Its crewmate pushes them first, and the merge is of the version that push makes.`,
+        : `Cannot merge yet: the task's branch holds ${commits} past ${head}, the version the pull request is at, up to ${unpushed.head}, that were never pushed. Its helper pushes them first, and the merge is of the version that push makes.`,
       ...reasonOf(saidPart("settleHoldUnpushed")),
       ...(guard ? { stop: "moved" as const } : {}),
     };
@@ -973,7 +973,7 @@ export class ChangeMerge {
     return {
       ...placed,
       // i18n-exempt: served to the crewmate in the merge answer, stays English
-      text: `${placed.text} ${change} still reads open at ${pull.headSha}: its author pushed after the batch took the approved version ${guard.head}, so that newer version needs a new review with ${appTool("check_change")} pull and a new merge card. The task's merge line tells the captain.`,
+      text: `${placed.text} ${change} still reads open at ${pull.headSha}: its author pushed after the batch took the approved version ${guard.head}, so that newer version needs a new review with ${appTool("check_change")} pull and a new merge card. The task's merge line tells the user.`,
       ...(lineSaid ? { line: englishOf(lineSaid), lineSaid } : {}),
     };
   }

@@ -157,7 +157,7 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
   // dialog with the Allowance reader field filled in and focused; nothing is saved.
   await pressCard();
   await expect
-    .element(page.getByRole("tab", { name: "Intelligence", exact: true, selected: true }))
+    .element(page.getByRole("tab", { name: "AI and spending", exact: true, selected: true }))
     .toBeVisible();
   expect(document.activeElement).toBe(customReaderField());
   expect(customApproval()?.textContent).toBe(COMMAND);

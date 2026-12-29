@@ -559,7 +559,7 @@ describe("version-two stories read in two tiers", () => {
 // published story and leave the story itself unchanged.
 describe("the words around a published story", () => {
   const task = "ab12cd34";
-  const region = "## Why\n\nThe story the captain approved.";
+  const region = "## Why\n\nThe story the user approved.";
   const written = [region];
   const obsolete =
     "This first publication advances the published protocol to 9.0.0. One Linux integration failure remains open and is tracked separately.";
@@ -593,13 +593,13 @@ describe("the words around a published story", () => {
   });
 
   it("sends nothing for a passage someone changed since it was read, and quotes what is there now", () => {
-    const edited = body.replace(obsolete, "The captain's own sentence.");
+    const edited = body.replace(obsolete, "The user's own sentence.");
     expect(() =>
       replaceAroundPresentation(edited, { from: obsolete, to: corrected }, task, false, written),
     ).toThrow(PresentationAroundError);
     expect(() =>
       replaceAroundPresentation(edited, { from: obsolete, to: corrected }, task, false, written),
-    ).toThrow(/no longer hold around\.from exactly[\s\S]*The captain's own sentence\./);
+    ).toThrow(/no longer hold around\.from exactly[\s\S]*The user's own sentence\./);
   });
 
   it("refuses a passage that names more than one place, and never reaches into the story", () => {
@@ -610,7 +610,7 @@ describe("the words around a published story", () => {
     expect(() =>
       replaceAroundPresentation(
         body,
-        { from: "The story the captain approved.", to: "" },
+        { from: "The story the user approved.", to: "" },
         task,
         false,
         written,
@@ -653,7 +653,7 @@ describe("the words around a published story", () => {
 // and failing that by that text's lines in order.
 describe("finding the story by the text the app wrote", () => {
   const task = "ab12cd34";
-  const written = "## Why\n\nThe story the captain approved.\n\n## What changed\n\n- One line.";
+  const written = "## Why\n\nThe story the user approved.\n\n## What changed\n\n- One line.";
   const next = "## Why\n\nThe story at the pushed version.";
   const body = `Closes #24\n\n${written}\n\nA person's closing note.`;
 
@@ -733,7 +733,7 @@ describe("finding the story by the text the app wrote", () => {
     const edited = around.replace("A middle sentence.", "A middle sentence, reworded.");
     const shown = long.replace("A middle sentence.", "A middle sentence, reworded.");
     expect(() => replacePresentationRegion(edited, long, next, task, [long])).toThrow(
-      /Show the captain the saved story and this current region[\s\S]*reworded/,
+      /Show the user the saved story and this current region[\s\S]*reworded/,
     );
     expect(readPresentationRegion(edited, task, [long])).toBe(shown);
     // The captain's republish of the region it was shown replaces it in place.

@@ -210,7 +210,7 @@ describe("a call's start trace", () => {
     const review = cardSchema.parse({
       id: "card-review-sandbox",
       title: "Review of the sandbox policy change",
-      body: `<p>${"The reviewer read each crewmate command under the sandbox policy and found the paths it allows. ".repeat(40)}</p>`,
+      body: `<p>${"The reviewer read each helper command under the sandbox policy and found the paths it allows. ".repeat(40)}</p>`,
       author: "crewmate",
       meta: "Review",
       priority: 1,

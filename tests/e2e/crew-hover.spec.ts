@@ -101,7 +101,7 @@ function readoutOf(reasoning: Reasoning | undefined): {
   reasoning: string;
   reason: string | null;
 } {
-  if (!reasoning) throw new Error("The fixture recorded no reasoning for this crewmate");
+  if (!reasoning) throw new Error("The fixture recorded no reasoning for this helper");
   return {
     tier: ROUTING.served,
     reasoning: reasoningWord(reasoning),
@@ -653,7 +653,7 @@ test("a pointer that leaves a crewmate as its summary's beat comes due opens no 
       }) as typeof window.clearTimeout;
       // The window lets the crewmate go: every beat still held comes due now.
       const formation = document.querySelector("[data-crew-formation]");
-      if (!formation) throw new Error("The crew formation is not drawn");
+      if (!formation) throw new Error("The helpers formation is not drawn");
       new MutationObserver(() => {
         if (!state.armed || state.letGo || formation.hasAttribute("data-crew-inspecting")) return;
         state.letGo = true;

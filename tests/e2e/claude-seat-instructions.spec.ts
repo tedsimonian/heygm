@@ -4,7 +4,6 @@ import { expect, test } from "@playwright/test";
 import { resolveClaudeExecutable } from "../../src/core/claude/claudeCli";
 import { seatMovedLine } from "../../src/core/orchestrator/seat";
 import { runbookIndexEntry } from "../../src/core/runbooks/runbooks";
-import { builtinManifest } from "../../src/renderer/src/plugins/builtin/manifest";
 import { catalogEntry } from "../../src/shared/providers";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -21,6 +20,7 @@ import {
 import { servedInstructions } from "./providerRequest";
 import { feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -77,12 +77,8 @@ test("changed instructions start a new conversation on Claude that serves them",
   ).toBe(true);
 
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  // INF-1988 gives guidance its own Runbooks tab; keep the instruction-renewal journey on that surface.
-  const runbooksTab = builtinManifest.contributes.settingsSections.find(
-    ({ id }) => id === "runbooks",
-  );
-  if (!runbooksTab) throw new Error("The built-in Runbooks tab is missing.");
-  await pressKey(page.getByRole("tab", { name: runbooksTab.label, exact: true }), "Enter");
+  // INF-1988 gives guidance its own page; keep the instruction-renewal journey on that surface.
+  await openSettingsPlace(page, "guides", { keys: true });
   const control = settingRow(page, `runbook-${workflows.id}`).getByRole("switch", {
     name: workflows.name,
     exact: true,
@@ -116,6 +112,6 @@ test("changed instructions start a new conversation on Claude that serves them",
   ) as string;
   // The new selection reaches the request, and the turn is told what came before.
   expect(servedInstructions(turn)).not.toContain(workflowGuide);
-  expect(turn).toContain('the captain said \\"remember the word cobalt');
+  expect(turn).toContain('the user said \\"remember the word cobalt');
   await page.screenshot({ path: test.info().outputPath("claude-seat-instructions.png") });
 });

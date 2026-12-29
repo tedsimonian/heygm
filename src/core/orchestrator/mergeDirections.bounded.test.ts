@@ -86,7 +86,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     record,
                     "merge-pr",
                     "app",
-                    asks ? "The captain decides" : undefined,
+                    asks ? "The user decides" : undefined,
                     {
                       head,
                       decision:

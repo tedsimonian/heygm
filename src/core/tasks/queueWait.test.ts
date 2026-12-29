@@ -139,7 +139,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.create("plan");
       const original = f.line("plan");
       expect(original).toMatchObject({ since: f.now() });
-      expect(original?.line).toContain("Waiting for the first mate’s go");
+      expect(original?.line).toContain("Waiting for the GM’s go");
       f.tick();
       f.tasks.updateFields("plan", { title: "Refined project plan" }, "firstmate");
       expect(f.line("plan")).toEqual(original);
@@ -261,7 +261,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.tick();
       f.tasks.close("next-part", { status: "done", reason: "finished", actor: "host" });
       expect(f.line("parent")).toMatchObject({ since: f.now() });
-      expect(f.line("parent")?.line).toContain("Waiting for the first mate’s go");
+      expect(f.line("parent")?.line).toContain("Waiting for the GM’s go");
     } finally {
       f.protocol.dispose();
       f.db.close();
@@ -436,8 +436,8 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
           expect(f.view(id).crewFiling, id).toBeUndefined();
           expect(words(id, f).said, id).toBeUndefined();
         }
-        expect(f.line("asked")?.line).toContain("Waiting for the first mate’s go");
-        expect(f.line("stopped")?.line).toContain("Waiting for the first mate’s go");
+        expect(f.line("asked")?.line).toContain("Waiting for the GM’s go");
+        expect(f.line("stopped")?.line).toContain("Waiting for the GM’s go");
       } finally {
         f.protocol.dispose();
         f.db.close();

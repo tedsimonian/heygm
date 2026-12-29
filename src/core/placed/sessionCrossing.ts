@@ -40,7 +40,7 @@ type OptionalMember<T> = {
 export const PLACED_SESSION_MEMBERS = {
   writingModel: {
     stays: "one-record",
-    why: "only the home holds the first mate’s writing session; its saved card carries the writer to every view",
+    why: "only the home holds the GM’s writing session; its saved card carries the writer to every view",
   },
   answersPrompts: "serves",
   promptOverflow: "serves",
@@ -53,11 +53,11 @@ export const PLACED_SESSION_MEMBERS = {
   letGoIdle: "serves",
   cutSummary: {
     stays: "one-record",
-    why: "only the watched time bounds' watcher calls it (`BoundsWatcher`), and only the first mate's seat, which the home alone holds, opens with watched bounds; a crewmate's conversation there carries none (`bounds` carries only `retries`)",
+    why: "only the watched time bounds' watcher calls it (`BoundsWatcher`), and only the GM's seat, which the home alone holds, opens with watched bounds; a helper's conversation there carries none (`bounds` carries only `retries`)",
   },
   steersInQuestion: {
     stays: "one-record",
-    why: "only the first mate's seat, which the home alone holds, asks after the steers a turn left with its client; a crewmate's go back on its lane at the turn's end (`takeUndeliveredSteers`)",
+    why: "only the GM's seat, which the home alone holds, asks after the steers a turn left with its client; a helper's go back on its lane at the turn's end (`takeUndeliveredSteers`)",
   },
   shellCommands: {
     stays: "owns",
@@ -123,11 +123,11 @@ export const PLACED_SPEC_FIELDS = {
   compaction: { carries: ["compaction"] },
   summaryInstructions: {
     stays: "one-record",
-    why: "only the first mate's seat sets it, which the home alone holds; a crewmate's conversation keeps the client's default summary",
+    why: "only the GM's seat sets it, which the home alone holds; a helper's conversation keeps the client's default summary",
   },
   onRequestTokens: {
     stays: "one-record",
-    why: "only the first mate's seat measures its conversation, which the home alone holds; a crewmate's point is the app's own",
+    why: "only the GM's seat measures its conversation, which the home alone holds; a helper's point is the app's own",
   },
   approval: { carries: ["approval"] },
   actionGate: {

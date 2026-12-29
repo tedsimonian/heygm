@@ -37,7 +37,7 @@ export function codingSpec(input: {
     binding: input.binding,
     ...(input.model ? { model: input.model } : {}),
     thinking: { level: input.thinking ?? "medium", ...(input.quick ? { quick: true } : {}) },
-    instructions: { base: input.instructions ?? "You are a crewmate." },
+    instructions: { base: input.instructions ?? "You are a helper." },
     builtins: "coding",
     tools: input.tools ?? [],
     shape: {

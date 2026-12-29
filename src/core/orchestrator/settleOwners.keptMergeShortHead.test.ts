@@ -102,7 +102,7 @@ describe("a kept merge's repair named by a short commit id (INF-14504)", () => {
       said = await h.declare(repairTo(short));
     });
     expect(said).toContain(
-      `Repair accepted: the captain's kept merge approval now covers ${repaired}`,
+      `Repair accepted: the user's kept merge approval now covers ${repaired}`,
     );
     await vi.waitFor(() =>
       expect(h.tasks.get(h.taskId)).toMatchObject({ status: "done", closedReason: "merged" }),

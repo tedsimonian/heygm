@@ -37,8 +37,8 @@ vi.setConfig({ testTimeout: 40_000 });
 
 const MODEL = "claude-haiku-4-5";
 /** Every crewmate prompt opens with it; the client's own housekeeping does not. */
-const CREWMATE = "You are a crewmate";
-const NEW_RULE = "A rule this build added for every crewmate.";
+const CREWMATE = "You are a helper";
+const NEW_RULE = "A rule this build added for every helper.";
 const REWORDED = "This build reworded the report tool.";
 
 let api: StubApi;
@@ -103,7 +103,7 @@ function crewmate() {
     );
   /** One turn on the conversation `resume` names, then the client exits as at a quit. */
   const turn = async (opened: SessionSpec, text: string, resume?: string) => {
-    if (opened.shape.turns !== "rolling") throw new Error("A crewmate's session is rolling.");
+    if (opened.shape.turns !== "rolling") throw new Error("A helper's session is rolling.");
     const resumed: SessionResume | undefined = resume
       ? { backend: "claude", sessionId: resume }
       : undefined;
@@ -133,7 +133,7 @@ function crewmate() {
 
 /** The next build's spec: the crewmate preset's, with words it changed, stamped as the preset stamps it. */
 function upgraded(spec: SessionSpec, change: { prompt?: string; report?: string }): SessionSpec {
-  if (spec.shape.turns !== "rolling") throw new Error("A crewmate's session is rolling.");
+  if (spec.shape.turns !== "rolling") throw new Error("A helper's session is rolling.");
   const instructions = change.prompt
     ? `${spec.instructions.base}\n\n${change.prompt}`
     : spec.instructions.base;

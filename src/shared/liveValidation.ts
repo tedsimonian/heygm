@@ -877,21 +877,21 @@ function reviewGap(
 ): { missing: string; by: ValidationSupplier } {
   if (!review)
     return {
-      missing: `No independent review of run ${run.revision} at this version is recorded; the reviewer supplies it once your report of the run reaches it: the host returns that report to your open review, and the first mate starts a review when none is open.`,
+      missing: `No independent review of run ${run.revision} at this version is recorded; the reviewer supplies it once your report of the run reaches it: the host returns that report to your open review, and the GM starts a review when none is open.`,
       by: "reviewer",
     };
   if (review.code !== "clear")
     return {
-      missing: `The review at this version did not clear the code (code: ${review.code}); the crewmate answers its findings and the reviewer reviews again.`,
+      missing: `The review at this version did not clear the code (code: ${review.code}); the helper answers its findings and the reviewer reviews again.`,
       by: "crewmate",
     };
   if (!reviewCovers(state, review, run))
     return {
-      missing: `The review at this version found coverage incomplete${review.omitted.length ? ` (omitted: ${review.omitted.join("; ")})` : ""}: ${review.coverageReason} The crewmate covers it and the reviewer reviews again.`,
+      missing: `The review at this version found coverage incomplete${review.omitted.length ? ` (omitted: ${review.omitted.join("; ")})` : ""}: ${review.coverageReason} The helper covers it and the reviewer reviews again.`,
       by: "crewmate",
     };
   return {
-    missing: `The review's verdict (${review.verdict}) differs from the run's (${run.verdict}); the reviewer re-reads the run and records the verdict it supports, or the crewmate runs the scenarios again.`,
+    missing: `The review's verdict (${review.verdict}) differs from the run's (${run.verdict}); the reviewer re-reads the run and records the verdict it supports, or the helper runs the scenarios again.`,
     by: "reviewer",
   };
 }
@@ -932,7 +932,7 @@ export function sameFilesIn(
 const exactVersion: SameFiles = (a, b) => a === b;
 
 const MISSING_PROOF =
-  "Required proof is missing without the captain's exception for this specific gap.";
+  "Required proof is missing without the user's exception for this specific gap.";
 
 /**
  * Proof accepted at a version (INF-2672): the latest run of the current
@@ -960,8 +960,8 @@ export function acceptedValidation(
       ready: false,
       reason: "This version needs live validation of the current scenarios.",
       missing: !run
-        ? "No live validation run is recorded; the crewmate runs the current scenarios and records the run."
-        : "The latest run does not cover the current scenarios; the crewmate runs them and records the run.",
+        ? "No live validation run is recorded; the helper runs the current scenarios and records the run."
+        : "The latest run does not cover the current scenarios; the helper runs them and records the run.",
       by: "crewmate",
     };
   const review =
@@ -973,7 +973,7 @@ export function acceptedValidation(
       reason:
         "This version needs live validation of the current scenarios, or an independent review that the earlier run still reaches it.",
       missing:
-        "The latest run is at another version and no review at this version judged it; the crewmate runs the scenarios again, or the reviewer reviews that the earlier run still reaches this version.",
+        "The latest run is at another version and no review at this version judged it; the helper runs the scenarios again, or the reviewer reviews that the earlier run still reaches this version.",
       by: "crewmate",
     };
   // INF-11899 part F: the proof read waits for the crewmate, never a reader.
@@ -1004,7 +1004,7 @@ export function acceptedValidation(
     return {
       ready: false,
       reason: "Interrupted, unknown or failed validation cannot be accepted.",
-      missing: `The latest run is ${run.completion !== "complete" ? run.completion : run.verdict === "no-go" ? "no-go" : "a failure"}; the crewmate fixes the cause and runs the scenarios again.`,
+      missing: `The latest run is ${run.completion !== "complete" ? run.completion : run.verdict === "no-go" ? "no-go" : "a failure"}; the helper fixes the cause and runs the scenarios again.`,
       by: "crewmate",
     };
   if (run.verdict === "no-surface")
@@ -1016,7 +1016,7 @@ export function acceptedValidation(
       return {
         ready: false,
         reason: "A scenario has no observation.",
-        missing: `Scenario ${scenario.id} has no observation in the latest run; the crewmate runs it.`,
+        missing: `Scenario ${scenario.id} has no observation in the latest run; the helper runs it.`,
         by: "crewmate",
       };
     if (scenario.importance === "supplementary" || demonstrated(observation)) continue;
@@ -1024,7 +1024,7 @@ export function acceptedValidation(
       return {
         ready: false,
         reason: MISSING_PROOF,
-        missing: `Scenario ${scenario.id} has no live proof and no exception for its gap; the crewmate drives it live, or asks the captain for an exception.`,
+        missing: `Scenario ${scenario.id} has no live proof and no exception for its gap; the helper drives it live, or asks the user for an exception.`,
         by: "crewmate",
       };
     exception = true;
@@ -1034,7 +1034,7 @@ export function acceptedValidation(
       ready: false,
       reason: "An empty scenario set needs an accepted no-running-surface reason.",
       missing:
-        "No scenario is planned and no run says there is no running surface; the crewmate plans scenarios or records a no-surface run for review.",
+        "No scenario is planned and no run says there is no running surface; the helper plans scenarios or records a no-surface run for review.",
       by: "crewmate",
     };
   return {

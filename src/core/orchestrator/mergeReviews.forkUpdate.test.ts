@@ -109,9 +109,7 @@ describe("a contributor review's update declared from a computer that runs work"
 
     const said = await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair });
 
-    expect(said).toContain(
-      `Repair accepted: the captain's kept merge approval now covers ${update}`,
-    );
+    expect(said).toContain(`Repair accepted: the user's kept merge approval now covers ${update}`);
     expect(at.tasks.get(at.task.id)?.delivery?.mergeAuthorization?.lineage).toMatchObject([
       { fromHead: approved, toHead: update, newBase, impact: "none" },
     ]);
@@ -135,12 +133,12 @@ describe("a contributor review's update declared from a computer that runs work"
   // refused as "The contributor's source or version changed". The goal: it merges, or joins its
   // batch, at that update with no further review.
   it.each(["alone", "in its batch"] as const)(
-    "merges %s at the declared update when the captain approved it on its saved-story card",
+    "merges %s at the declared update when the user approved it on its saved-story card",
     async (way) => {
       const { at, update, repair, story, lined } = await placedForkReview("story", way);
       expect(
         await at.service.checkTool.checkForCrew(at.task.id, { conflictRepair: repair }),
-      ).toContain(`Repair accepted: the captain's kept merge approval now covers ${update}`);
+      ).toContain(`Repair accepted: the user's kept merge approval now covers ${update}`);
       const guard: MergeGuard = {
         head: update,
         prNumber: 23,

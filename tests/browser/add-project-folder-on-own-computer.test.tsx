@@ -6,6 +6,7 @@ import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -63,7 +64,7 @@ test("a window on a computer that runs work adds a folder it picks with its own 
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Projects", exact: true }));
+  await openSettingsPlace("games");
 
   const add = await shown("[data-add-project]");
   const own = await shown('[data-add-project-folder-on="studio"]');

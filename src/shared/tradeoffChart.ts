@@ -283,7 +283,7 @@ function readTable(table: Node, root: Node, html: string): Read {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
         problem:
-          "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the captain sees what each way gains or gives up against it.",
+          "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the user sees what each way gains or gives up against it.",
       };
     }
   } else if (descendants(question, (each) => hasHook(each.attribs, "current")).length > 0) {

@@ -4,14 +4,14 @@
  */
 // i18n-exempt: served to the first mate, never shown to a person
 export const START_DIRECTION_HOLDS =
-  "Its merge card still asks the captain when that direction's risk rule or the merge offer finds an exception it names.";
+  "Its merge card still asks the user when that direction's risk rule or the merge offer finds an exception it names.";
 
 /** How `update_task` refuses autonomy on from a direction it cannot take. */
 // i18n-exempt: a refusal served to the first mate, never shown to a person
 export const START_DIRECTION_REFUSED = "Not updated: merging by itself was not set.";
 
 // i18n-exempt: a refusal served to the first mate, never shown to a person
-export const START_DIRECTION_STARTED = `${START_DIRECTION_REFUSED} A standing direction sets it only before the task starts; once started, only the captain's own words for this task do, and the app reads the directions at the merge offer.`;
+export const START_DIRECTION_STARTED = `${START_DIRECTION_REFUSED} A standing direction sets it only before the task starts; once started, only the user's own words for this task do, and the app reads the directions at the merge offer.`;
 
 /** How `spawn_crewmate` refuses autonomy_ask from a direction it cannot take. */
 // i18n-exempt: a refusal served to the first mate, never shown to a person
@@ -26,7 +26,7 @@ export const START_DIRECTION_NOT_SPAWNED = "Nothing spawned: merging by itself w
  */
 // i18n-exempt: a refusal served to the first mate, never shown to a person
 export const START_DIRECTION_UNSET =
-  "Nothing spawned: its merging was left unset in a project that asks first, while a standing direction heard from the captain is served to this work, and such a direction sets merging only as work starts. Send the same call again with autonomy_ask true, direction and direction_item when one of them lets this work's kind merge on its own, or with leave_merging_to_project true when none does.";
+  "Nothing spawned: its merging was left unset in a project that asks first, while a standing direction heard from the user is served to this work, and such a direction sets merging only as work starts. Send the same call again with autonomy_ask true, direction and direction_item when one of them lets this work's kind merge on its own, or with leave_merging_to_project true when none does.";
 
 /**
  * What a crewmate whose task was set at start to merge by itself is told
@@ -36,5 +36,5 @@ export const START_DIRECTION_UNSET =
 export function startDirectionCrewWords(direction: { id: string; item?: string }): string {
   const named = `d:${direction.id}${direction.item ? ` item ${direction.item}` : ""}`;
   // i18n-exempt: served to the crewmate, never shown to a person
-  return `Your task merges by itself under the captain's standing direction ${named}, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it. The app also holds the card when that direction's risk rule or the merge offer says to ask or cannot tell.`;
+  return `Your task merges by itself under the user's standing direction ${named}, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it. The app also holds the card when that direction's risk rule or the merge offer says to ask or cannot tell.`;
 }

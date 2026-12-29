@@ -3,10 +3,11 @@ import type { DeviceView } from "@shared/devices";
 import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import "../helpers/everyLanguage";
-import { openDevices, selectDevice } from "./deviceFixtures";
+import { openDevices, openDevicesPage } from "./deviceFixtures";
 import { launchApp } from "./launch";
 import { resizeWindow, within } from "./layout";
-import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { focusOn, pressKey } from "./windowKeys";
 
 // The documented keyboard route and the fix for a stale address question.
 // Only device facts are seeded; the built app handles keyboard input and the refresh.
@@ -47,6 +48,7 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
       );
     const { page } = app;
     await openDevices(page);
+    await openDevicesPage(page, "network");
     const topology = page.locator("[data-device-topology]");
     const stage = topology.locator('[data-layout="map"]');
     const home = stage.locator('[data-device-select="this-mac"]');
@@ -62,11 +64,11 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
     await expect(travel).toBeFocused();
     await pressKey(travel, "ArrowLeft");
     await expect(workshop).toBeFocused();
-    await expect(home).toHaveAttribute("aria-pressed", "true");
     await pressKey(workshop, "Enter");
-    await expect(workshop).toHaveAttribute("aria-pressed", "true");
+    const workshopPage = page.locator('[data-device-row="local"]');
+    await expect(workshopPage).toBeVisible();
 
-    const add = page.locator("[data-device-inspector]").getByRole("button", {
+    const add = workshopPage.getByRole("button", {
       name: m.settingsDevicesAddByAddressNamed({ device: local.name }),
     });
     await add.click();
@@ -74,12 +76,15 @@ test("Devices selects by keyboard and does not reopen an invalidated address que
     await expect(form).toBeVisible();
     await refresh({ ...local, heldOnLocalNetwork: false });
     await expect(form).toHaveCount(0);
+    // A tile opens its own computer, and a refresh leaves that page open.
+    await openDevicesPage(page, "network");
     await pressKey(travel, "Enter");
-    await expect(travel).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-device-row="viewer"]')).toBeVisible();
     await refresh(restored);
-    await expect(workshop).toHaveAttribute("title", restored.name);
-    await expect(travel).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-device-row="viewer"]')).toBeVisible();
     await expect(form).toHaveCount(0);
+    await openDevicesPage(page, "network");
+    await expect(workshop).toHaveAttribute("title", restored.name);
   } finally {
     await app.close();
   }
@@ -97,8 +102,7 @@ test("Devices keeps localized retry and progress clear of the map controls", asy
     ssh: { state: "reconnecting" },
     workSetup: { state: "starting" },
   };
-  // Eight ordinary tiles fit first. On the second page the taller retry tile
-  // occupies the center column, where it cannot clear both Home and the header.
+  // The retry tile, the tallest, is the last computer, after nine ordinary ones.
   const peers: DeviceView[] = [
     ...Array.from(
       { length: 9 },
@@ -126,7 +130,9 @@ test("Devices keeps localized retry and progress clear of the map controls", asy
       await window.heygm.settings.setAppearance({ ...appearance, language: "de" });
     });
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
-    await page.locator('[data-settings-tab="devices"]').click();
+    // A new language draws Settings again from its first page.
+    await openSettingsPlace(page, "devices");
+    await openDevicesPage(page, "network");
     const topology = page.locator("[data-device-topology]");
     const stage = topology.locator("[data-layout]");
     const tile = stage.locator('[data-device-select="retry"]');
@@ -137,21 +143,24 @@ test("Devices keeps localized retry and progress clear of the map controls", asy
     });
     const next = topology.getByRole("button", { name: inLanguage("de", m.settingsDevicesMapNext) });
     await expect(stage).toHaveAttribute("data-layout", "map");
+    await expect(first).toBeVisible();
     await expect(tile).toHaveCount(0);
-    await pressKey(first, "Enter");
-    await expect(first).toHaveAttribute("aria-pressed", "true");
-    await pressKey(next, "Enter");
-    await expect(stage).toHaveAttribute("data-layout", "list");
-    await expect(list).toBeFocused();
-    await expect(map).toBeVisible();
-    await expect(map).toBeDisabled();
-    await expect(first).toHaveAttribute("aria-pressed", "true");
+    await expect(map).toHaveAttribute("aria-pressed", "true");
+    // Long words leave room for fewer computers on a page, so the last one is some pages on.
+    for (let turn = 0; turn < peers.length && !(await tile.count()); turn++)
+      await pressKey(next, "Enter");
+    // A page whose tallest tile has no room beside the lines shows the plain list instead.
     await expect(tile).toContainText(inLanguage("de", m.settingsDevicesMapReconnectingSsh));
     await expect(tile).toContainText(inLanguage("de", m.settingsDevicesMapWaitingForWork));
     await expect(tile).toContainText(inLanguage("de", m.settingsDevicesSettingUp));
-    await pressKey(tile, "Enter");
-    await expect(tile).toBeFocused();
-    await expect(tile).toHaveAttribute("aria-pressed", "true");
+    await pressKey(list, "Enter");
+    await expect(stage).toHaveAttribute("data-layout", "list");
+    await expect(stage.locator("[data-device-select]")).toHaveCount(peers.length + 1);
+    // The map stays off while the shown computers do not fit it (`DeviceTopology.tsx`).
+    if (await map.isEnabled()) await pressKey(map, "Enter");
+    for (let turn = 0; turn < peers.length && !(await tile.count()); turn++)
+      await pressKey(next, "Enter");
+    await focusOn(tile);
     await expect
       .poll(async () => {
         const bounds = await stage.boundingBox();

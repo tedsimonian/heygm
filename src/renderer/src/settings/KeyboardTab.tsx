@@ -66,6 +66,7 @@ import {
   savedAfterRecording,
   takesSecondKey,
 } from "./keyRecorder";
+import { MoreOptions, OpenRow, PageRows } from "./pages/pageParts";
 import { ROW_GAP, SettingError, SettingRow } from "./settingRows";
 
 /**
@@ -113,7 +114,18 @@ function rowText(id: AnyCommandId, bindings: Bindings, panels: readonly PanelCom
   ].join(" ");
 }
 
-export function KeyboardTab() {
+export function KeyboardTab({
+  view,
+  dictation,
+}: {
+  /**
+   * `page` is Keyboard and voice's own rows, `keys` its Change a key page. One
+   * component draws both, since one key at a time is recorded for either.
+   */
+  view: "page" | "keys";
+  /** The page's talking rows, between its key style and Change a key. */
+  dictation?: React.ReactNode;
+}) {
   const snapshot = useInstalledKeymap();
   // A command whose section this build does not offer is not listed here either.
   const sections = {
@@ -367,9 +379,10 @@ export function KeyboardTab() {
     />
   );
 
-  return (
-    <div data-keyboard-settings="">
-      <div style={{ marginBottom: ROW_GAP }}>
+  if (view === "page")
+    return (
+      <PageRows sections={["general", "keyboard"]}>
+        {dictation}
         <SettingRow
           id="keyboard-preset"
           title={m.settingsKeyboardPreset()}
@@ -391,26 +404,8 @@ export function KeyboardTab() {
             />
           }
         />
-      </div>
-      <div
-        style={{ display: "flex", flexDirection: "column", gap: ROW_GAP, marginBottom: ROW_GAP }}
-      >
-        <KeyReminderRow />
-        <TypingMarkRow />
-      </div>
-      <CardOverlayRow
-        recording={overlayRecording}
-        pressTo={overlayPress}
-        onRecord={(which) => {
-          setError(null);
-          setRecording(null);
-          setPrefixRecording(null);
-          setOverlayRecording(which);
-        }}
-        onStop={() => setOverlayRecording(false)}
-      />
-      {prefix && (
-        <div style={{ marginBottom: ROW_GAP }}>
+        {error?.at === "all" && <SettingError error={error.text} surface="keyboard" />}
+        {prefix && (
           <PrefixRow
             prefix={prefix}
             recording={prefixRecording}
@@ -429,8 +424,27 @@ export function KeyboardTab() {
             }}
             onReset={() => write(withPrefix(snapshot.saved, TMUX_PREFIX), "prefix")}
           />
-        </div>
-      )}
+        )}
+        <OpenRow inner="keys" />
+        <MoreOptions>
+          <KeyReminderRow />
+          <TypingMarkRow />
+          <CardOverlayRow
+            recording={overlayRecording}
+            pressTo={overlayPress}
+            onRecord={(which) => {
+              setError(null);
+              setRecording(null);
+              setPrefixRecording(null);
+              setOverlayRecording(which);
+            }}
+            onStop={() => setOverlayRecording(false)}
+          />
+        </MoreOptions>
+      </PageRows>
+    );
+  return (
+    <div data-keyboard-settings="">
       <div
         style={{
           display: "flex",
@@ -1148,7 +1162,7 @@ function CardOverlayRow({
   // A Windows PC on Arm has no overlay: the row says why, and its switch and key stay put.
   const arm = overlay.problem === "arm";
   return (
-    <div style={{ marginBottom: ROW_GAP }}>
+    <>
       <SettingRow
         id="keyboard-card-overlay"
         title={m.settingsKeyboardCardOverlay()}
@@ -1229,7 +1243,7 @@ function CardOverlayRow({
           }
         />
       )}
-    </div>
+    </>
   );
 }
 

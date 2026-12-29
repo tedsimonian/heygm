@@ -123,7 +123,7 @@ export function stagedArgs(
 /** The words a request is refused with when a string sent ahead of it never reached the home. */
 // i18n-exempt: a connection refusal, as every other refusal the home answers is English
 export const STAGED_MISSING =
-  "Part of this request did not reach the first mate, so nothing was sent. Send it again.";
+  "Part of this request did not reach the GM, so nothing was sent. Send it again.";
 
 /**
  * One view connection's strings sent ahead of one request, until that request is answered.

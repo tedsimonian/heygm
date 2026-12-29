@@ -197,7 +197,7 @@ describe("the backstop's words", () => {
       "Running as Builder has no sign-ins yet. website's next task waits until it has one.",
     );
     expect(noSignInsStartRefusal('FI-1 "Fix it"', "Builder")).toBe(
-      'FI-1 "Fix it" waits for Builder, which has no sign-ins yet. Sign it in to one in Settings → Intelligence.',
+      'FI-1 "Fix it" waits for Builder, which has no sign-ins yet. Sign it in to one in Settings → AI and spending.',
     );
   });
 

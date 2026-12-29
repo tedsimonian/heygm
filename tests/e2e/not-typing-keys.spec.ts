@@ -25,6 +25,7 @@ import {
   TYPING_MARK_NOTE,
   typingMarkNote,
 } from "./scenarios/notTypingKeys";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   focusFrameAfterStage,
@@ -79,7 +80,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
   const url = `http://127.0.0.1:${(site.address() as { port: number }).port}/`;
   const title = `${NOT_TYPING_MARKER}${url}`;
   const home = () => runFromSearch(app, page, "focus.main-message");
-  const settings = () => page.getByRole("tab", { name: "General", exact: true });
+  const settings = () => settingsTab(page, "basics");
   // Electron injects a window key into the shell, not an out-of-process frame.
   // Witness it through the native owner, then deliver it to the focused frame through its key driver.
   // Settings takes the cards away, so a key that opens it from a card comes
@@ -434,6 +435,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     const mark = page.locator(selector);
     const draft = "Keep the project note";
     await runFromSearch(app, page, "settings.keyboard");
+    await openSettingsPlace(page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(page)).not.toBeChecked();
     await runFromSearch(app, page, "focus.main-message");
     await pressWindowKey(app, "Escape");
@@ -441,6 +443,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await pressWindowKey(app, "x");
     await pressWindowKey(app, "q");
     await runFromSearch(app, page, "settings.keyboard");
+    await openSettingsPlace(page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(page)).not.toBeChecked();
 
     await runFromSearch(app, page, "focus.main-message");
@@ -523,6 +526,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await expect(mark).toHaveCount(0);
 
     await runFromSearch(app, page, "settings.keyboard");
+    await openSettingsPlace(page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(page)).toBeChecked();
     await expect(mark).toHaveCount(0);
     await setting(page).click();
@@ -536,6 +540,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await pressWindowKey(launched.app, "Escape");
     await expect(launched.page.locator(selector)).toHaveCount(0);
     await runFromSearch(launched.app, launched.page, "settings.keyboard");
+    await openSettingsPlace(launched.page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(launched.page)).not.toBeChecked();
   } finally {
     await launched.close();

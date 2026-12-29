@@ -317,7 +317,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
     await test.step("a message from the main box names the focused project as the filter", async () => {
       expect(await filterLineFor(launched, "Fix the login bug")).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -382,7 +382,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         }),
       ).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -395,7 +395,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         ),
       ).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -419,7 +419,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
           ),
         ).toEqual(
           expect.stringMatching(
-            /^INF "heygm" - the project filter on the captain's phone, which they wrote from\./,
+            /^INF "heygm" - the project filter on the user's phone, which they wrote from\./,
           ),
         );
         const all = "What waits on me today? all";
@@ -427,7 +427,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
           await filterLineFor(launched, all, () => phone.invoke("inf:converse", [{ text: all }])),
         ).toEqual(
           expect.stringMatching(
-            /^every project - the captain's latest message came from their phone, whose project filter is at All projects/,
+            /^every project - the user's latest message came from their phone, whose project filter is at All projects/,
           ),
         );
       } finally {

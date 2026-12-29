@@ -64,6 +64,7 @@ import {
 } from "./scenarios/githubChange";
 import { mergeWriteGuard } from "./scenarios/mergeWriteGuard";
 import { unsafeDataReader } from "./scenarios/unsafeDataReader";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, factsStrip, noteDone, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -244,7 +245,7 @@ test("a project kept on this Mac never names a host or a sign-in, and signing ou
   await expect(settings).not.toContainText(/GitHub|sign in/i);
   await page.locator("[data-project-back]").click();
 
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title }).click();
+  await openSettingsPlace(page, "links");
   await page.getByRole("button", { name: "GitHub actions" }).click();
   await page.getByRole("menuitem", { name: "Sign out and remove" }).click();
   await expect(page.locator("[data-forge-row]")).toHaveCount(0);

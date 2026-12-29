@@ -11,5 +11,5 @@
   "startHelp": "Zařadí jeho úkol do backlogu a spustí ho, jakmile tuto kartu schválíte.",
   "laterHelp": "Zařadí jeho úkol do backlogu bez spuštění.",
   "skipHelp": "Nic nezařadí.",
-  "welcomeHelp": "Nic nezařadí; jeho člen posádky požádá o svolení odpovědět, že pull request je vítán, tak, jak je v projektu zvykem."
+  "welcomeHelp": "Nic nezařadí; jeho pomocník požádá o svolení odpovědět, že pull request je vítán, tak, jak je v projektu zvykem."
 }

@@ -1,8 +1,10 @@
+import { SETTINGS_PAGE_IDS } from "@shared/settingsLayout";
 import { expect, test } from "vitest";
 import { type Locator, page, userEvent } from "vitest/browser";
 import { SETTINGS_COLUMN_PX } from "../../src/renderer/src/settings/SettingsScreen";
 import { fakeBridge } from "./bridge";
-import { freshHome, offeredSettingsSections } from "./freshHome";
+import { freshHome, offeredInners } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { APP_WINDOW, openWindow } from "./window";
 
 // The captain's ask: "keep all settings tab a consistent width, so the left
@@ -10,7 +12,11 @@ import { APP_WINDOW, openWindow } from "./window";
 // A scroll bar that takes room comes in on a tall section and goes on a short
 // one; it used to narrow the scroll region, recentre the column and move the
 // tab list sideways.
-test("the Settings tab list and section keep one place whether or not the section scrolls", async () => {
+// Opens every page and inner page twice: 12 s at its fastest on the machine that
+// runs the checks, and five times that is the budget (docs/test-cohorts.md).
+test("the Settings tab list and section keep one place whether or not the section scrolls", {
+  timeout: 65_000,
+}, async () => {
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   // Draw a scroll bar that takes room, as a Mac with a mouse attached or
   // "Show scroll bars: Always" does, even where this browser floats its own.
@@ -32,7 +38,7 @@ test("the Settings tab list and section keep one place whether or not the sectio
   // enough that some sections scroll and others do not.
   for (const width of [APP_WINDOW.width, SETTINGS_COLUMN_PX + 232]) {
     await page.viewport(width, APP_WINDOW.height);
-    await placesKept(width, tabs, screen, offeredSettingsSections(home));
+    await placesKept(width, tabs, screen, [...SETTINGS_PAGE_IDS, ...offeredInners(home)]);
   }
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });
@@ -41,19 +47,17 @@ async function placesKept(
   width: number,
   tabs: Locator,
   screen: HTMLElement,
-  sections: readonly { label: string }[],
+  ids: readonly string[],
 ): Promise<void> {
-  const places: { label: string; scrolls: boolean; tabsLeft: number; sectionWidth: number }[] = [];
-  for (const { label } of sections) {
-    const tab = tabs.getByRole("tab", { name: label, exact: true });
-    await userEvent.click(tab);
-    await expect.element(tab).toHaveAttribute("aria-selected", "true");
+  const places: { id: string; scrolls: boolean; tabsLeft: number; sectionLeft: number }[] = [];
+  for (const id of ids) {
+    await openSettingsPlace(id);
     const panel = page.getByRole("tabpanel").element().getBoundingClientRect();
     places.push({
-      label,
+      id,
       scrolls: screen.scrollHeight > screen.clientHeight,
       tabsLeft: tabs.element().getBoundingClientRect().left,
-      sectionWidth: panel.width,
+      sectionLeft: panel.left,
     });
   }
   // The check only means something when the sections differ in height.
@@ -64,8 +68,8 @@ async function placesKept(
   const first = places[0];
   for (const place of places) {
     expect(
-      { tabsLeft: place.tabsLeft, sectionWidth: place.sectionWidth },
-      `at ${width} px ${place.label} (${place.scrolls ? "scrolls" : "fits"}) keeps the tab list and section in place`,
-    ).toEqual({ tabsLeft: first?.tabsLeft, sectionWidth: first?.sectionWidth });
+      { tabsLeft: place.tabsLeft, sectionLeft: place.sectionLeft },
+      `at ${width} px ${place.id} (${place.scrolls ? "scrolls" : "fits"}) keeps the tab list and section in place`,
+    ).toEqual({ tabsLeft: first?.tabsLeft, sectionLeft: first?.sectionLeft });
   }
 }

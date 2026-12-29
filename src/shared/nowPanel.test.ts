@@ -438,7 +438,7 @@ describe("waiting on you holds only what the captain can act on now", () => {
       projectId: "heygm",
       status: "active",
       activity: "idle",
-      title: "Keep kept jobs and task stops through a first mate's move",
+      title: "Keep kept jobs and task stops through a GM's move",
       waitingCardId: heldMerge.id,
       waitingCardMerges: true,
     });

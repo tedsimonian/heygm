@@ -21,6 +21,7 @@ import {
   SPAWN_PROMPT_MARKER,
   startMockProvider,
 } from "./mockProvider";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 
 /**
@@ -172,7 +173,7 @@ test("the Intelligence tab's picker offers Claude for Firstmate, and picking it 
     return model ? `${model.provider}/${model.id}` : null;
   };
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "ai");
   const picker = page.locator('[data-setting="firstmate-model"]').getByRole("combobox");
   const claude = `${CLAUDE_SEAT_MODEL.provider}/${CLAUDE_SEAT_MODEL.id}`;
   await expect(picker).toHaveValue(claude, { timeout: 15_000 });

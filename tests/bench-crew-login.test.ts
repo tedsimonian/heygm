@@ -44,7 +44,7 @@ describe("a live attempt's Claude login", () => {
     const state = scratchDir("heygm-bench-state-");
     const { folder } = crewFolder();
     expect(() => seedCrewLogin(state, { folder, underClient: () => false })).toThrow(
-      /runs under a Claude crewmate's own client/,
+      /runs under a Claude helper's own client/,
     );
     expect(existsSync(join(state, "accounts"))).toBe(false);
   });

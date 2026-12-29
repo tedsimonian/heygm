@@ -172,7 +172,7 @@
   "accountsCustomApiContextFor": "Token ngữ cảnh cho {name}",
   "accountsCustomApiCrewUse": "Việc dùng các mô hình này cho các trợ thủ được thiết lập trong bảng Mô hình, ở phần dưới của mục Trí tuệ.",
   "accountsCustomApiCrewUseRemote": "Việc dùng các mô hình này cho các trợ thủ được thiết lập trong bảng Mô hình, ở phần dưới của mục Trí tuệ. Một mô hình tại đây chỉ chạy trên {who}.",
-  "accountsCustomApiCrewUseSettings": "Việc dùng các mô hình này cho các trợ thủ được thiết lập trong bảng Mô hình thuộc Cài đặt, mục Trí tuệ.",
+  "accountsCustomApiCrewUseSettings": "Việc dùng các mô hình này cho các trợ thủ được thiết lập trong bảng Mô hình thuộc Cài đặt, mục AI và chi tiêu.",
   "accountsCustomApiDestinationMixed": "HeyGM không thể gửi tới địa chỉ này. DNS trả về {answered}. Chúng trỏ tới nhiều hơn một loại mạng.",
   "accountsCustomApiDestinationMixedNever": "HeyGM không thể gửi tới địa chỉ này. DNS trả về {answered}. Chúng trỏ tới nhiều hơn một loại mạng. HeyGM không tạo ngoại lệ cho kết quả trỏ tới {here}, địa chỉ link-local hoặc địa chỉ siêu dữ liệu đám mây.",
   "accountsCustomApiDestinationRefused": "HeyGM không thể gửi tới địa chỉ này: địa chỉ trỏ tới một địa chỉ dành riêng hoặc tới nhiều hơn một loại mạng.",

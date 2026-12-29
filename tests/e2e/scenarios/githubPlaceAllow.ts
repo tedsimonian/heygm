@@ -89,7 +89,7 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
     ({ body, isFirstmate, wantsStream }) => {
       if (isFirstmate || !wantsStream || !body.includes(marker)) return undefined;
       const current = sinceLastUser(body);
-      if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
+      if (calledTool(current.tail, "report")) return { text: "Waiting for the user." };
       const next = (heard: string): ScenarioAnswer => {
         const call = calls.find((one) => !issued(body, one));
         if (!call)
@@ -100,7 +100,7 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
       };
       const answered =
         current.user.includes(WRITE_ANSWERED_LEAD) ||
-        current.user.startsWith("[fm-op] the captain's click on ask");
+        current.user.startsWith("[fm-op] the user's click on ask");
       if (answered && !calledTool(current.tail, "bash")) return next(current.user);
       if (!calledTool(body, "bash")) return next("");
       // The shell can answer before the app does: read its kept answer with the
@@ -184,7 +184,7 @@ export const githubToolCrewMode: Scenario =
     if (isFirstmate || !wantsStream || !body.includes(GITHUB_TOOL_MODE_MARKER)) return undefined;
     const [, write] = GITHUB_MODE_CALLS;
     const { user, results, tail } = sinceLastUser(body);
-    if (calledTool(tail, "report")) return { text: "Waiting for the captain." };
+    if (calledTool(tail, "report")) return { text: "Waiting for the user." };
     if (!calledTool(body, "github_write"))
       return { calls: [{ name: "github_write", args: { ...write, reason: GITHUB_MODE_REASON } }] };
     if (user.includes(WRITE_ANSWERED_LEAD))

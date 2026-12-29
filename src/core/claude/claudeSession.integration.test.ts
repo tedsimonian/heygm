@@ -83,7 +83,7 @@ vi.setConfig({ testTimeout: 15_000 });
 const MODEL = "claude-haiku-4-5";
 
 /** The crewmate's instruction; it also tells the app's requests from the client's own. */
-const INSTRUCTION = "You are a crewmate counting rivets for the continuation measurement.";
+const INSTRUCTION = "You are a helper counting rivets for the continuation measurement.";
 
 /** What the model starts in the background: a short sleep in the worktree. */
 const BACKGROUND_COUNT = { command: "sleep 1; echo forty", run_in_background: true };

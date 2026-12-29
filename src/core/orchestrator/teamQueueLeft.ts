@@ -10,7 +10,7 @@ export function queueSetupCardId(repoId: string): string {
 
 /** Why that card comes down: batched pull requests wait on nothing in the project now. */
 export const QUEUE_SETUP_WITHDRAWN =
-  "Batched pull requests need no queue workflow in the project now: choose them in Settings, under Projects.";
+  "Batched pull requests need no queue workflow in the project now: choose them in Settings, under Games and tools.";
 
 /**
  * What a project still carries of the team queue the app once shipped

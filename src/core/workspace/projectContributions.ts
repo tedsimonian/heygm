@@ -77,7 +77,7 @@ export class ProjectContributions {
     const route = selected?.contribution;
     if (!route || !selected) return undefined;
     if (route.destination === null || !route.fork)
-      return "The project's contribution card needs the captain's choice before this task can start, push or publish. Nothing was opened.";
+      return "The project's contribution card needs the user's choice before this task can start, push or publish. Nothing was opened.";
     const preferredPush = await git(selected.path, [
       "config",
       "--get",
@@ -213,7 +213,7 @@ export class ProjectContributions {
         : CONTRIBUTION_WORDS.consentTitle(repo.name),
       meta: FIRSTMATE_CARD_META,
       body: choice
-        ? `<p>${name} is your fork of <span class="inf-mono">${escapeCardText(route.upstream.fullName)}</span>.</p><p>Contribute to the original project, or keep changes in your fork.</p><p>You can change Target project in Settings → Projects later.</p>`
+        ? `<p>${name} is your fork of <span class="inf-mono">${escapeCardText(route.upstream.fullName)}</span>.</p><p>Contribute to the original project, or keep changes in your fork.</p><p>You can change Target project in Settings → Games and tools later.</p>`
         : route.creationAttempted
           ? `<p>The host has not confirmed your fork of ${name} yet.</p><p>HeyGM will read the result before sending anything else. It will not repeat an uncertain request.</p>`
           : `<p>Your sign-in cannot push to ${name}. Making your fork lets HeyGM contribute changes to its maintainers.</p><p>HeyGM asks once for this project, reuses your fork, and leaves merging to the maintainers.</p>`,

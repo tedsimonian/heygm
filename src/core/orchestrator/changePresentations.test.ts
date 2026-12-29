@@ -331,7 +331,7 @@ describe("saved change publication", () => {
       target: "The work computer",
       title: "Update HeyGM",
       consequence: "The new story needs the matching app version.",
-      whyOnlyYou: "The work computer is disconnected and the crew cannot reach its updater.",
+      whyOnlyYou: "The work computer is disconnected and the helpers cannot reach its updater.",
       instructions: ["Install the matching app."],
       criterion: "The computer shows the new version.",
       prerequisites: [],
@@ -661,7 +661,7 @@ describe("saved change publication", () => {
       join(at.worktree, "map.webp"),
     );
     const caption = "What this change moves on the map";
-    const alt = "The core's map with the crew box tagged changed";
+    const alt = "The core's map with the helpers box tagged changed";
     const story = {
       ...at.draft,
       views: [],
@@ -907,9 +907,9 @@ describe("deliberate publication recovery", () => {
       body: body.replace("Both views show the same evidence", "Both views show a person's edit"),
     };
     const observed = readPresentationRegion(at.change.body ?? "", TASK, written(at));
-    await expect(at.publish()).rejects.toThrow("Show the captain");
+    await expect(at.publish()).rejects.toThrow("Show the user");
     at.change = { ...at.change, body: at.change.body?.replace("person's edit", "newer edit") };
-    await expect(at.publish(1, { replaceRegion: observed })).rejects.toThrow("Show the captain");
+    await expect(at.publish(1, { replaceRegion: observed })).rejects.toThrow("Show the user");
     const current = readPresentationRegion(at.change.body ?? "", TASK, written(at));
     const revised = await at.publish(1, { replaceRegion: current });
     expect(revised.body).toMatch(/^Human introduction\n/);

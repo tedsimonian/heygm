@@ -378,10 +378,10 @@
   "storyWriteTitle": "Tout écrire au même endroit",
   "storyWriterAuto": "HeyGM choisit",
   "storyWriterAutoNow": "HeyGM choisit (actuellement {model})",
-  "storyWriterDescription": "Le modèle d’IA qui vous aide à écrire votre histoire et y cherche les contradictions. Chaque modèle a sa propre voix, alors essayez-en plusieurs. Ce qu’il écrit n’est qu’une suggestion tant que vous ne l’avez pas approuvé.",
+  "storyWriterDescription": "Il vous aide à écrire et cherche les contradictions. Ses mots restent une suggestion tant que vous ne les approuvez pas.",
   "storyWriterGone": "{model} (non connecté)",
   "storyWriterNow": "{model} écrit. Changez-le dans les Réglages.",
   "storyWriterSaveFailed": "Le modèle n’a pas pu être enregistré. Réessayez.",
-  "storyWriterTitle": "Modèle pour écrire l’histoire",
+  "storyWriterTitle": "Qui écrit le texte de l’histoire",
   "storyYes": "Oui"
 }

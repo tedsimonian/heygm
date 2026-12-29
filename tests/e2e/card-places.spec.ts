@@ -14,7 +14,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { leaveSettings } from "./handoverCards";
 import { type LaunchedApp, launchApp } from "./launch";
-import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardLeave, showCard, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -137,7 +137,7 @@ function sh(line: string): Promise<string> {
 async function linkedCommand(app: LaunchedApp["app"], page: LaunchedApp["page"], linkDir: string) {
   // The command answers once the captain turns it on and links it (docs/integrations.md).
   await runFromSearch(app, page, "settings.integrations");
-  const tab = settingsSection(page, "integrations");
+  const tab = await openSettingsPlace(page, "integrations", { item: "inbox", keys: true });
   const section = tab.locator("[data-inbox-section]");
   const toggle = section.getByRole("switch", { name: INBOX_WORDS.toggle });
   await focusOn(toggle);

@@ -58,7 +58,7 @@ test("Runs your GM opens the move's Ready list, and Move now stays off while a g
   bridge.answer("inf:devices:sign-ins", []);
   bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
   const label = deviceLabel(BOX);
-  const blocking = `${label} runs a first mate of its own now.`;
+  const blocking = `${label} runs a GM of its own now.`;
   const noting = `You sign in to Claude again on ${label}.`;
   bridge.answer("inf:home-move:ready", {
     deviceId: "box",

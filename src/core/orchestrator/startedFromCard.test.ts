@@ -26,8 +26,8 @@ fakeCrewTimersEachTest();
 
 const PLAN = {
   id: "program-starts-plan",
-  title: "Plan: how a program starts its crewmates",
-  body: "<p>I recommend a program start each crewmate through the first mate.</p>",
+  title: "Plan: how a program starts its helpers",
+  body: "<p>I recommend a program start each helper through the GM.</p>",
   asking: true,
   actions: [
     { id: "approve", label: "Approve and build", default: true },
@@ -40,23 +40,23 @@ describe("the line naming the work a reply started", () => {
     const crewmate = fakeCrewmate();
     const h = setup(crewmate);
     const { taskId } = await h.supervisor.intake.commission({
-      title: "Plan how a program starts its crewmates",
-      intent: intentOf("plan how a program starts its crewmates"),
+      title: "Plan how a program starts its helpers",
+      intent: intentOf("plan how a program starts its helpers"),
     });
     await tick();
     const spec = h.specs[0];
-    if (!spec?.onCard || !spec.onCloseCard || !spec.onReply) throw new Error("no crewmate doors");
+    if (!spec?.onCard || !spec.onCloseCard || !spec.onReply) throw new Error("no helper doors");
     await spec.onCard(PLAN);
     await endTurn(crewmate, taskId, "I put up the plan card.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
     if (!card?.offerId) throw new Error("the plan card did not go up");
     h.supervisor.cards.seen(card.id, card.offerId);
-    h.supervisor.cardActions.replyToCard(card.id, "start a planning crewmate for this");
+    h.supervisor.cardActions.replyToCard(card.id, "start a planning helper for this");
     spec.onReply({
       cardId: card.id,
       text: "That is your GM's job; I passed your words on.",
     });
-    await spec.onCloseCard({ cardId: card.id, reason: "Your words went to the first mate." });
+    await spec.onCloseCard({ cardId: card.id, reason: "Your words went to the GM." });
 
     const answer = writeStartedLine(h.supervisor.cards, card.id, { key: "INF-3022" }, false);
 
@@ -69,7 +69,7 @@ describe("the line naming the work a reply started", () => {
     expect(answer.reply).toMatchObject({
       who: "captain",
       cardId: card.id,
-      text: "start a planning crewmate for this",
+      text: "start a planning helper for this",
     });
     h.supervisor.cards.flushBroadcast();
     expect(h.cards().find((entry) => entry.id === card.id)?.ended).toBeDefined();
@@ -79,8 +79,8 @@ describe("the line naming the work a reply started", () => {
     const crewmate = fakeCrewmate();
     const h = setup(crewmate);
     const { taskId } = await h.supervisor.intake.commission({
-      title: "Plan how a program starts its crewmates",
-      intent: intentOf("plan how a program starts its crewmates"),
+      title: "Plan how a program starts its helpers",
+      intent: intentOf("plan how a program starts its helpers"),
     });
     await tick();
     await h.specs[0]?.onCard?.(PLAN);
@@ -99,7 +99,7 @@ describe("the line naming the work a reply started", () => {
     const { tools, supervisor, tasks } = await firstmateSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
-      if (!found) throw new Error(`the first mate has no ${name}`);
+      if (!found) throw new Error(`the GM has no ${name}`);
       return found;
     };
     await tool("emit_card").run({
@@ -112,7 +112,7 @@ describe("the line naming the work a reply started", () => {
       ],
     } as never);
     const card = supervisor.cards.shown("card-fm-meter-plan");
-    if (!card) throw new Error("the first mate's card did not go up");
+    if (!card) throw new Error("the GM's card did not go up");
     supervisor.cards.addMessage(card.id, "captain", "start someone on the meter now");
 
     const { text } = await tool("spawn_crewmate").run({

@@ -515,7 +515,7 @@ describe("a workflow run GitHub left queued (INF-16066)", () => {
         ...ciJobs(ci4108, "Branch push"),
         ...ciJobs(ci4107, "Manual request"),
         ...docsJobs,
-        [replay451, "Manual request · First mate replay checks", "success"],
+        [replay451, "Manual request · GM replay checks", "success"],
       ],
     );
 

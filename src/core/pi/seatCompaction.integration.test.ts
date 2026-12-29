@@ -53,7 +53,7 @@ it.each([1_000_000, 200_000])(
         res,
         0,
         summary
-          ? "The captain asked about the crew. Continue from the saved task records."
+          ? "The user asked about the helpers. Continue from the saved task records."
           : "Aye.",
       );
       finishAnthropicStream(res, "end_turn", 16);
@@ -84,7 +84,7 @@ it.each([1_000_000, 200_000])(
     const events: SessionEvent[] = [];
     session.subscribe((event) => events.push(event));
     const row =
-      "The composer keeps pasted attachments when the window loses focus. The crew verified the saved draft and completed its task.\n";
+      "The composer keeps pasted attachments when the window loses focus. The helpers verified the saved draft and completed its task.\n";
     const context = row.repeat(Math.ceil(88_000 / row.length));
     for (let turn = 0; turn < 14; turn += 1)
       await session.prompt(`[fm-op] context (not the user)\n${context}\nturn ${turn}`);
@@ -118,7 +118,7 @@ it("a first mate's real Pi seat summarizes below its model's 272,000-token price
     writeAnthropicText(
       res,
       0,
-      summary ? "The captain asked about the crew. Continue from the saved task records." : "Aye.",
+      summary ? "The user asked about the helpers. Continue from the saved task records." : "Aye.",
     );
     finishAnthropicStream(res, "end_turn", 16);
   });
@@ -151,7 +151,7 @@ it("a first mate's real Pi seat summarizes below its model's 272,000-token price
   const events: SessionEvent[] = [];
   session.subscribe((event) => events.push(event));
   const row =
-    "The composer keeps pasted attachments when the window loses focus. The crew verified the saved draft and completed its task.\n";
+    "The composer keeps pasted attachments when the window loses focus. The helpers verified the saved draft and completed its task.\n";
   const context = row.repeat(Math.ceil(40_000 / row.length));
   for (let turn = 0; turn < 32; turn += 1)
     await session.prompt(`[fm-op] context (not the user)\n${context}\nturn ${turn}`);
@@ -185,7 +185,7 @@ async function solSeat(point: () => SummaryPoint) {
       res,
       request,
       tokens,
-      summary ? "The captain asked about the crew. Continue from the saved task records." : "Aye.",
+      summary ? "The user asked about the helpers. Continue from the saved task records." : "Aye.",
     );
   });
   const modelsPath = piContractModels(api);
@@ -268,7 +268,7 @@ const FOLD_WINDOW = 200_000;
 /** A reading over Pi's threshold on that window (its reserve is 16,384). */
 const OVER_THRESHOLD = FOLD_WINDOW - 1_000;
 const ROW =
-  "The composer keeps pasted attachments when the window loses focus. The crew verified the saved draft and completed its task.\n";
+  "The composer keeps pasted attachments when the window loses focus. The helpers verified the saved draft and completed its task.\n";
 const CONTEXT = ROW.repeat(Math.ceil(88_000 / ROW.length));
 
 function tokensOf(request: StubRequest): number {
@@ -306,7 +306,7 @@ async function foldSeat(
         res,
         request,
         tokensOf(request),
-        "The captain pasted logs. Continue from the saved records.",
+        "The user pasted logs. Continue from the saved records.",
       );
     else respond(request, res, summary);
   });

@@ -23,6 +23,7 @@ import { readCardBodyFile } from "./cardBodyFile";
 import { type CardFileRoot, keepStoryFiles } from "./cardFiles";
 import { type CardPictureRoot, containedFile, verifyCardImages } from "./cardImages";
 import { lintCardShape } from "./cardLint";
+import { oldNameRefusal } from "./personWords";
 
 export type { StagedChangePresentation } from "@shared/changePresentation";
 
@@ -186,6 +187,8 @@ export async function stageChangePresentation(
     // i18n-exempt: refusal served only to the crewmate
     lead: "Story refused",
   });
+  const oldName = oldNameRefusal(JSON.stringify(draft));
+  if (oldName) throw new Error(`Story refused: ${oldName}`);
   const selected = draft.views.flatMap((view) => [...view.before, ...view.after]);
   // These figures are generated solely from typed selected paths, never arbitrary author HTML.
   const body = selected

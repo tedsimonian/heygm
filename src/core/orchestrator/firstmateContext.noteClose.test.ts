@@ -65,7 +65,7 @@ async function closeLine(press: Press, moment: Moment) {
     "The issue 12 reply lacks the thanks line",
     "The reply opens with the summary",
   ].map((title) => supervisor.cards.openCardsFor(taskId).find((card) => card.title === title));
-  if (!answer || !other) throw new Error("the crewmate's notes are not up");
+  if (!answer || !other) throw new Error("the helper's notes are not up");
   // The saved answer's one button is Done; every other note's is Got it.
   expect(supervisor.cards.answerNoteForTask(taskId)?.id).toBe(answer.id);
   const pressed = press === "done-on-the-answer" ? answer : other;

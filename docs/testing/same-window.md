@@ -3,7 +3,7 @@
 HeyGM looks and moves the same on Linux, Windows and a Mac.
 `.github/workflows/same-window.yml` proves it on each pull request.
 
-1. On each system, `tests/e2e/same-window.spec.ts` opens the real app and visits each main screen and every Settings tab, in dark and in light.
+1. On each system, `tests/e2e/same-window.spec.ts` opens the real app and visits each main screen and every Settings page with its inner pages, in dark and in light.
 2. For each screen it writes down every visible part: its place and size, its words, its colors, edges, font and spacing, and every animation.
    It keeps a picture beside it.
 3. The spec fails when any word is drawn in the computer's own font (`docs/fonts.md`, "Signs").

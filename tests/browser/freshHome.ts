@@ -4,6 +4,7 @@ import { DEFAULT_SAVED_KEYMAP } from "@shared/keymap";
 import { DEFAULT_KEY_REMINDERS } from "@shared/keyReminders";
 import { frameMountUrl } from "@shared/plugins/frameDocument";
 import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
+import { SETTINGS_INNERS, type SettingsInnerId } from "@shared/settingsLayout";
 import { afterAll, expect, inject } from "vitest";
 import { commands } from "vitest/browser";
 import "../helpers/browserProvided";
@@ -81,6 +82,14 @@ export function offeredSettingsSections(home: Answers) {
     (typeof sites === "object" && sites.available);
   return builtinManifest.contributes.settingsSections.filter(
     (section) => section.id !== "secrets" || secretsOffered,
+  );
+}
+
+/** The inner pages of Settings those sections fill (docs/settings.md). */
+export function offeredInners(home: Answers): SettingsInnerId[] {
+  const offered = new Set(offeredSettingsSections(home).map((section) => section.id));
+  return (Object.keys(SETTINGS_INNERS) as SettingsInnerId[]).filter((id) =>
+    offered.has(SETTINGS_INNERS[id].section),
   );
 }
 

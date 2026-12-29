@@ -64,7 +64,7 @@ export function rigorFor(input: RigorInput): RigorDecision {
     return { reason: "the work lands through no gate: no rigor" };
   }
   if (input.ask) {
-    return { rigor: input.ask, reason: `the captain asked for ${input.ask}` };
+    return { rigor: input.ask, reason: `the user asked for ${input.ask}` };
   }
   if (input.repoRigor) {
     return { rigor: input.repoRigor, reason: `the repository ships ${input.repoRigor}` };

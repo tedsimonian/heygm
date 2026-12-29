@@ -65,7 +65,7 @@ const result = (id: string, content: unknown, isError = false) => ({
 const shape = {
   system: [
     { type: "text", text: "You are Claude Code, Anthropic's official CLI for Claude." },
-    { type: "text", text: "You are a crewmate. Call note_progress at real milestones." },
+    { type: "text", text: "You are a helper. Call note_progress at real milestones." },
   ],
   tools: [
     { name: "Bash", description: "Run a command", input_schema: { type: "object" } },
@@ -143,7 +143,7 @@ describe("the next-call fork", () => {
     ]);
     expect(fork.contextTokens).toBe(40_604);
     expect(fork.effort).toBe("high");
-    expect(fork.system).toBe("You are a crewmate. Call note_progress at real milestones.");
+    expect(fork.system).toBe("You are a helper. Call note_progress at real milestones.");
     expect(fork.tools.map((tool) => tool.name)).toEqual([
       "note_progress",
       "github_read",
