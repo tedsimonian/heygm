@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url";
  * Reads what a night's parts played (.github/workflows/nightly-window.yml,
  * docs/testing/nightly-window.md) and says what is new.
  *
- *   node scripts/nightly-window.ts --results <folder> --parts <count>
+ *   node scripts/nightly-window.ts --results <folder> --parts <count> [--known <file>]
  *
+ * `--known` names a system's own list of known failures; Linux has KNOWN_FILE.
  * The folder holds one folder a part, each with Playwright's result.json. The
  * night fails when a test outside the known list failed, or a part left no
  * whole result. A test on the list that failed again is named and stops
@@ -79,7 +80,7 @@ export function judge(parts: ReadonlyMap<string, Report>, expected: number, know
 
 export const failed = (night: Night) => night.broken.length > 0 || night.cut.length > 0;
 
-export function words(night: Night): string {
+export function words(night: Night, knownFile = "tests/e2e/nightly-known.json"): string {
   const list = (heading: string, names: string[]) =>
     names.length ? [`### ${heading}`, "", ...names.map((name) => `- ${name}`), ""] : [];
   return [
@@ -87,7 +88,7 @@ export function words(night: Night): string {
     "",
     ...list("Did not finish", night.cut),
     ...list("Newly broken", night.broken),
-    ...list("Mended: take these off tests/e2e/nightly-known.json", night.mended),
+    ...list(`Mended: take these off ${knownFile}`, night.mended),
     ...list("Passed on a second try", night.unsteady),
     ...list("Known to be broken", night.known),
   ].join("\n");
@@ -107,12 +108,13 @@ function main(args: string[]): number {
   const value = (flag: string) => args[args.indexOf(flag) + 1] ?? "";
   const expected = Number(value("--parts"));
   if (!args.includes("--results") || !Number.isInteger(expected) || expected < 1) {
-    console.error("usage: node scripts/nightly-window.ts --results <folder> --parts <count>");
+    console.error("usage: node scripts/nightly-window.ts --results <folder> --parts <count> [--known <file>]");
     return 2;
   }
-  const known = JSON.parse(readFileSync(KNOWN_FILE, "utf8")) as Known;
+  const own = args.includes("--known") ? value("--known") : undefined;
+  const known = JSON.parse(readFileSync(own ?? KNOWN_FILE, "utf8")) as Known;
   const night = judge(readParts(value("--results")), expected, known);
-  const text = words(night);
+  const text = words(night, own);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
   for (const name of [...night.cut, ...night.broken])

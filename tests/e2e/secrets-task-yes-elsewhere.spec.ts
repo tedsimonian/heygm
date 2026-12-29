@@ -3,6 +3,7 @@ import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { programName } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { resizeWindow } from "./layout";
@@ -42,7 +43,7 @@ import {
  * No real account, Keychain or sign-in is touched.
  */
 
-const SH = basename(realpathSync("/bin/sh"));
+const SH = programName("/bin/sh");
 const ENTRY = { ref: "release-upload", label: "Release upload", environment: "Production" };
 const TOKEN = "invented-release-upload-token";
 const TASK_TITLE = "Upload the release";

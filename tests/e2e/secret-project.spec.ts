@@ -1,12 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { secretName } from "../../src/shared/secretNames";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { programName } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedProject } from "./projectSeed";
@@ -32,8 +33,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
 const ENTRY = { ref: "website-deploy", label: "Website deployment", environment: "Staging" };
 /** The project's deploy script: the same bytes in every task's copy, writing where it runs. */
 const DEPLOY = 'test -n "$DEPLOY_TOKEN" && echo "$*" >> "$PWD/ran"\n';
-// A run names the real file behind its program: on Debian and Ubuntu /bin/sh is dash.
-const SH = basename(realpathSync("/bin/sh"));
+const SH = programName("/bin/sh");
 const TITLE = SECRET_APPROVAL_CARD_WORDS.titleProgram([secretName([ENTRY], ENTRY.ref)], SH);
 
 test("Always allow in one task sets the key to Always allowed, so any later run of it needs no card", async () => {

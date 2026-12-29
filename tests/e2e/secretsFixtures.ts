@@ -1,9 +1,8 @@
-import { realpathSync } from "node:fs";
 import { userInfo } from "node:os";
-import { basename } from "node:path";
 import { newReference } from "../../src/core/secrets/settings";
 import { secretName } from "../../src/shared/secretNames";
 import { SECRET_APPROVAL_CARD_WORDS, secretsNamed } from "../../src/shared/secrets";
+import { programName } from "../helpers/programName";
 
 /**
  * A link for a Mac used from this Mac itself, as the stand-in phone pairs: it
@@ -35,6 +34,5 @@ export const approvalTitle = (saved: SavedForTitle, task: string | null = null) 
 /** A program run's approval card title: the named secrets and the program that receives them. */
 export const programTitle = (saved: SavedForTitle, program: string) =>
   SECRET_APPROVAL_CARD_WORDS.titleProgram(titleNames(saved), program);
-// A run names the real file behind its program: on Debian and Ubuntu /bin/sh is dash.
-export const SH = basename(realpathSync("/bin/sh"));
-export const TRUE = basename(realpathSync("/usr/bin/true"));
+export const SH = programName("/bin/sh");
+export const TRUE = programName("/usr/bin/true");

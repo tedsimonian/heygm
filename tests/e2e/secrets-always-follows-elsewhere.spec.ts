@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { basename, join } from "node:path";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { programName } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { resizeWindow } from "./layout";
@@ -47,7 +48,7 @@ import {
 
 test.afterEach(stopHomesAndComputers);
 
-const SH = basename(realpathSync("/bin/sh"));
+const SH = programName("/bin/sh");
 const ENTRY = { ref: "website-deploy", label: "Website deployment", environment: "Staging" };
 const TOKEN = "invented-website-deploy-token";
 const MONDAY = "Deploy Monday's fixes";

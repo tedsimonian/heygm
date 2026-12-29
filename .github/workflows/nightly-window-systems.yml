@@ -8,9 +8,6 @@ on:
   schedule:
     - cron: "43 20 * * *"
   workflow_dispatch:
-  # Only while the first lists are made.
-  push:
-    branches: [claude/windows-mac-nights]
   pull_request:
     paths:
       - .github/workflows/nightly-window-systems.yml
@@ -37,9 +34,21 @@ jobs:
       matrix:
         include:
           - { lane: desktop, part: 1, parts: 10 }
+          - { lane: desktop, part: 2, parts: 10 }
+          - { lane: desktop, part: 3, parts: 10 }
+          - { lane: desktop, part: 4, parts: 10 }
           - { lane: desktop, part: 5, parts: 10 }
+          - { lane: desktop, part: 6, parts: 10 }
+          - { lane: desktop, part: 7, parts: 10 }
+          - { lane: desktop, part: 8, parts: 10 }
+          - { lane: desktop, part: 9, parts: 10 }
+          - { lane: desktop, part: 10, parts: 10 }
           - { lane: parallel, part: 1, parts: 6 }
+          - { lane: parallel, part: 2, parts: 6 }
+          - { lane: parallel, part: 3, parts: 6 }
           - { lane: parallel, part: 4, parts: 6 }
+          - { lane: parallel, part: 5, parts: 6 }
+          - { lane: parallel, part: 6, parts: 6 }
     defaults:
       run:
         shell: bash
@@ -67,7 +76,7 @@ jobs:
         run: >-
           node scripts/journey-groups.ts
           --platform linux --lane "$LANE" --group "$PART/$PARTS"
-          -- --no-deps --retries=0 $PROJECTS
+          -- --no-deps --retries=1 $PROJECTS
         env:
           LANE: ${{ matrix.lane }}
           PART: ${{ matrix.part }}
@@ -101,7 +110,13 @@ jobs:
       matrix:
         include:
           - { lane: desktop, part: 1, parts: 5 }
+          - { lane: desktop, part: 2, parts: 5 }
+          - { lane: desktop, part: 3, parts: 5 }
+          - { lane: desktop, part: 4, parts: 5 }
+          - { lane: desktop, part: 5, parts: 5 }
           - { lane: parallel, part: 1, parts: 3 }
+          - { lane: parallel, part: 2, parts: 3 }
+          - { lane: parallel, part: 3, parts: 3 }
     defaults:
       run:
         shell: bash
