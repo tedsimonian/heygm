@@ -3825,6 +3825,7 @@
     <string name="gameNoteExperimental">Проверьте эту версию заранее, её поддержка появилась недавно: %1$s</string>
     <string name="gameNoteFix">Исправить</string>
     <string name="gameNoteFixed">В твоей игре</string>
+    <string name="gameNoteForNext">На следующий раунд</string>
     <string name="gameNoteGenre">Он не создан для таких игр.</string>
     <string name="gameNoteGodotWeb">Для веба берите его собственный язык GDScript, а не C#.</string>
     <string name="gameNoteGone">Этой заметки больше нет.</string>
@@ -3832,14 +3833,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">В следующем раунде</string>
     <string name="gameNoteLeave">Оставить как есть</string>
+    <string name="gameNoteLeft">Оставлено как есть</string>
     <string name="gameNoteLook">Он не создан для такого вида.</string>
     <string name="gameNoteNoEditor">Его редактор не работает на этом компьютере.</string>
     <string name="gameNoteNoTarget">Он не может сделать эту версию: %1$s</string>
+    <string name="gameNoteNothing">В твою игру ничего не добавлено.</string>
     <string name="gameNoteStopped">Эта работа остановлена.</string>
+    <string name="gameNoteTask">Исправить: %1$s</string>
     <string name="gameNoteUsed">Вы брали его для другой игры.</string>
     <string name="gameNoteWrapper">Для этой версии нужен ещё один инструмент: %1$s</string>
     <string name="gameNotesAdd">Добавить</string>
-    <string name="gameNotesAway">Решено (%1$s)</string>
+    <string name="gameNotesAway">Убрано (%1$s)</string>
     <string name="gameNotesFull">Это больше 300 заметок, поэтому ни одна не добавлена. Добавь меньше.</string>
     <string name="gameNotesHint">Пиши каждую мысль с новой строки и без имён людей. Ты выбираешь, что исправить.</string>
     <string name="gameNotesMore">Добавить ещё слова игроков</string>

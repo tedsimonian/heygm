@@ -3261,6 +3261,7 @@ gameNoteConsole
 gameNoteExperimental	place	
 gameNoteFix		
 gameNoteFixed		
+gameNoteForNext		
 gameNoteGenre		
 gameNoteGodotWeb		
 gameNoteGone		
@@ -3268,10 +3269,13 @@ gameNoteHeavy
 gameNoteLabel	action,note	
 gameNoteLater		
 gameNoteLeave		
+gameNoteLeft		
 gameNoteLook		
 gameNoteNoEditor		
 gameNoteNoTarget	place	
+gameNoteNothing		
 gameNoteStopped		
+gameNoteTask	note	
 gameNoteUsed		
 gameNoteWrapper	place	
 gameNotesAdd		

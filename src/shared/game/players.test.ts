@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askAgain, changeNotes, noteLines, type PlayerNote } from "./players";
+import { askAgain, changeNotes, noteEnd, noteLines, type PlayerNote } from "./players";
 
 const now = (() => {
   let n = 0;
@@ -68,4 +68,24 @@ it("asks again about what was put off, and not about what was left", () => {
   expect(
     askAgain([note("a", { to: "later" }), note("b", { to: "left" })]).map((n) => n.to),
   ).toEqual(["open", "left"]);
+});
+
+describe("noteEnd", () => {
+  const end = (status: string, closedReason: string | null, delivery: object | null = null) =>
+    noteEnd({ status, closedReason, delivery } as Parameters<typeof noteEnd>[0]);
+  it("calls a note fixed only once a change was joined to the game", () => {
+    expect(end("done", "landed")).toBe("fixed");
+    expect(end("done", "merged")).toBe("fixed");
+    expect(end("done", "finished", { unjoined: "waiting", landedMode: "merge" })).toBe("fixed");
+    expect(end("done", "finished", { unjoined: "waiting" })).toBeUndefined();
+  });
+  it("says that a helper that only answered added nothing", () => {
+    expect(end("done", "answered")).toBe("nothing");
+  });
+  it("tells stopped work from work that goes on", () => {
+    expect(end("done", "finished", { unjoined: "left" })).toBe("stopped");
+    expect(end("dropped", "cancelled")).toBe("stopped");
+    expect(end("active", null)).toBeUndefined();
+    expect(noteEnd(undefined)).toBeUndefined();
+  });
 });

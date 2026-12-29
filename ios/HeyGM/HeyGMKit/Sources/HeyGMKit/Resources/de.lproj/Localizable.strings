@@ -3150,6 +3150,7 @@
 "gameNoteExperimental" = "Teste diese Version früh, die Unterstützung ist neu: %1$@";
 "gameNoteFix" = "Beheben";
 "gameNoteFixed" = "In deinem Spiel";
+"gameNoteForNext" = "Für die nächste Runde";
 "gameNoteGenre" = "Sie ist nicht für diese Art Spiel gemacht.";
 "gameNoteGodotWeb" = "Nimm fürs Web ihre eigene Sprache GDScript, nicht C#.";
 "gameNoteGone" = "Diese Notiz gibt es nicht mehr.";
@@ -3157,14 +3158,17 @@
 "gameNoteLabel" = "%1$@: %2$@";
 "gameNoteLater" = "Nächste Runde";
 "gameNoteLeave" = "So lassen";
+"gameNoteLeft" = "So gelassen";
 "gameNoteLook" = "Sie ist nicht für diesen Look gemacht.";
 "gameNoteNoEditor" = "Ihr Editor läuft nicht auf diesem Computer.";
 "gameNoteNoTarget" = "Diese Version kann sie nicht erstellen: %1$@";
+"gameNoteNothing" = "Deinem Spiel wurde nichts hinzugefügt.";
 "gameNoteStopped" = "Diese Arbeit wurde beendet.";
+"gameNoteTask" = "Beheben: %1$@";
 "gameNoteUsed" = "Du hast sie in einem anderen Spiel genutzt.";
 "gameNoteWrapper" = "Diese Version braucht ein weiteres Werkzeug: %1$@";
 "gameNotesAdd" = "Hinzufügen";
-"gameNotesAway" = "Erledigt (%1$@)";
+"gameNotesAway" = "Beiseitegelegt (%1$@)";
 "gameNotesFull" = "Das sind mehr als 300 Notizen, darum habe ich keine hinzugefügt. Nimm weniger.";
 "gameNotesHint" = "Schreib jede Sache in eine eigene Zeile und lass Namen weg. Du wählst, was behoben wird.";
 "gameNotesMore" = "Mehr von dem hinzufügen, was Spieler sagten";

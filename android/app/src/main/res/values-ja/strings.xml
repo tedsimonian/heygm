@@ -3489,6 +3489,7 @@
     <string name="gameNoteExperimental">対応が新しいので、早めに試してください：%1$s</string>
     <string name="gameNoteFix">直す</string>
     <string name="gameNoteFixed">ゲームに入りました</string>
+    <string name="gameNoteForNext">次のラウンドで</string>
     <string name="gameNoteGenre">この種類のゲーム向けではありません。</string>
     <string name="gameNoteGodotWeb">ウェブ向けには C# ではなく、独自の言語 GDScript を使ってください。</string>
     <string name="gameNoteGone">そのメモはもうありません。</string>
@@ -3496,14 +3497,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">次のラウンド</string>
     <string name="gameNoteLeave">そのままにする</string>
+    <string name="gameNoteLeft">そのまま</string>
     <string name="gameNoteLook">この見た目には向いていません。</string>
     <string name="gameNoteNoEditor">エディターはこのコンピューターでは動きません。</string>
     <string name="gameNoteNoTarget">この版は作れません：%1$s</string>
+    <string name="gameNoteNothing">ゲームには何も追加されていません。</string>
     <string name="gameNoteStopped">この作業は止まりました。</string>
+    <string name="gameNoteTask">修正：%1$s</string>
     <string name="gameNoteUsed">別のゲームで使いました。</string>
     <string name="gameNoteWrapper">この版には追加のツールが必要です：%1$s</string>
     <string name="gameNotesAdd">追加する</string>
-    <string name="gameNotesAway">決めたもの（%1$s）</string>
+    <string name="gameNotesAway">しまったもの（%1$s）</string>
     <string name="gameNotesFull">300件を超えるため、1件も追加しませんでした。減らしてください。</string>
     <string name="gameNotesHint">1行に1つずつ、人の名前は入れずに書いてください。何を直すかはあなたが選びます。</string>
     <string name="gameNotesMore">プレイヤーの声をさらに追加</string>

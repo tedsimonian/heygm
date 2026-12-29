@@ -3150,6 +3150,7 @@
 "gameNoteExperimental" = "Testez cette version tôt, sa prise en charge est récente : %1$@";
 "gameNoteFix" = "Corriger";
 "gameNoteFixed" = "Dans ton jeu";
+"gameNoteForNext" = "Pour le prochain tour";
 "gameNoteGenre" = "Il n’est pas conçu pour ce genre de jeu.";
 "gameNoteGodotWeb" = "Pour le web, utilisez son propre langage GDScript, pas C#.";
 "gameNoteGone" = "Cette note n’existe plus.";
@@ -3157,14 +3158,17 @@
 "gameNoteLabel" = "%1$@: %2$@";
 "gameNoteLater" = "Prochain tour";
 "gameNoteLeave" = "Laisser";
+"gameNoteLeft" = "Laissé tel quel";
 "gameNoteLook" = "Il n’est pas conçu pour ce rendu.";
 "gameNoteNoEditor" = "Son éditeur ne fonctionne pas sur cet ordinateur.";
 "gameNoteNoTarget" = "Il ne peut pas créer cette version : %1$@";
+"gameNoteNothing" = "Rien n'a été ajouté à ton jeu.";
 "gameNoteStopped" = "Ce travail a été arrêté.";
+"gameNoteTask" = "Corriger : %1$@";
 "gameNoteUsed" = "Vous l’avez utilisé dans un autre jeu.";
 "gameNoteWrapper" = "Cette version demande un outil de plus : %1$@";
 "gameNotesAdd" = "Ajouter";
-"gameNotesAway" = "Réglé (%1$@)";
+"gameNotesAway" = "Mis de côté (%1$@)";
 "gameNotesFull" = "Cela fait plus de 300 notes, je n’en ai donc ajouté aucune. Ajoutes-en moins.";
 "gameNotesHint" = "Mets chaque remarque sur sa propre ligne, sans le nom des gens. Tu choisis quoi corriger.";
 "gameNotesMore" = "Ajouter d’autres avis de joueurs";

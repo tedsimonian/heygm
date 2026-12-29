@@ -23,6 +23,7 @@ import {
   SMALL_CHANGE_WORDS,
   smallChange,
   smallChangeTurns,
+  TRICK_NOTE,
 } from "./scenarios/smallChange";
 import { provideSpeech, waitForSpeechCapture } from "./speech";
 import { shownCard, stageAtRest } from "./stack";
@@ -1114,7 +1115,7 @@ test("what players said becomes work, one press for each note", async () => {
     await expect(notes("fixed")).toHaveCount(0);
     await picture(page, "32-notes-at-work");
     await press("work", "work");
-    const card = shownCard(page, SMALL_CHANGE_WORDS);
+    const card = shownCard(page, m.gameNoteTask({ note: SMALL_CHANGE_WORDS }));
     await expect(card).toBeVisible();
     await stageAtRest(page);
     await picture(page, "33-note-card");
@@ -1131,9 +1132,29 @@ test("what players said becomes work, one press for each note", async () => {
     await expect(notes("fixed")).toContainText(m.gameNoteFixed());
     await picture(page, "34-note-in-the-game");
 
-    // The next round asks again about what was put off.
+    // An order in a player's words is answered, and nothing says that it is in the game.
+    await page.locator("[data-game-notes-more] > summary").click();
+    await page.locator('[data-game-text="players"]').fill(TRICK_NOTE);
+    await page.locator("[data-game-notes-add]").click();
+    await page.locator("[data-game-notes-rest] > summary").click();
+    const trick = page.locator("[data-game-note]").filter({ hasText: TRICK_NOTE });
+    await trick.locator('[data-game-note-do="fix"]').click();
+    await expect(trick).toHaveAttribute("data-game-note", "nothing", { timeout: 60_000 });
+    await expect(trick).toContainText(m.gameNoteNothing());
+    await expect(notes("fixed")).toHaveCount(1);
+    await trick.scrollIntoViewIfNeeded();
+    await picture(page, "34b-nothing-changed");
+    await trick.locator('[data-game-note-do="left"]').click();
+    await expect(trick).toHaveAttribute("data-game-note", "left");
+    await expect(trick).toContainText(m.gameNoteLeft());
+
+    // The next round asks again about what was put off, where the round is built.
     await page.locator('[data-game-next-part="part"]').click();
     await at(page, "build");
+    await expect(notes("later")).toHaveCount(0);
+    await expect(notes("open").filter({ hasText: "Got lost after the pier" })).toHaveCount(1);
+    await picture(page, "34c-notes-in-round-2");
+    await choiceInSight(app, page);
     await page.evaluate(async () => {
       const [game] = await window.heygm.game.list();
       if (game) await window.heygm.game.change(game.repoId, { step: { id: "live", to: "active" } });

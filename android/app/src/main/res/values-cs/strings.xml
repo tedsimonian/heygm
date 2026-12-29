@@ -3825,6 +3825,7 @@
     <string name="gameNoteExperimental">Vyzkoušejte tuto verzi brzy, její podpora je nová: %1$s</string>
     <string name="gameNoteFix">Opravit</string>
     <string name="gameNoteFixed">Ve tvé hře</string>
+    <string name="gameNoteForNext">Na příští kolo</string>
     <string name="gameNoteGenre">Není určený pro takové hry.</string>
     <string name="gameNoteGodotWeb">Pro web použijte jeho vlastní jazyk GDScript, ne C#.</string>
     <string name="gameNoteGone">Tahle poznámka už tu není.</string>
@@ -3832,14 +3833,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">Příští kolo</string>
     <string name="gameNoteLeave">Nechat být</string>
+    <string name="gameNoteLeft">Ponecháno</string>
     <string name="gameNoteLook">Není určený pro takový vzhled.</string>
     <string name="gameNoteNoEditor">Jeho editor na tomto počítači nefunguje.</string>
     <string name="gameNoteNoTarget">Tuto verzi neumí vytvořit: %1$s</string>
+    <string name="gameNoteNothing">Do tvé hry se nic nepřidalo.</string>
     <string name="gameNoteStopped">Tato práce byla zastavena.</string>
+    <string name="gameNoteTask">Opravit: %1$s</string>
     <string name="gameNoteUsed">Už ho používáte v jiné hře.</string>
     <string name="gameNoteWrapper">Tato verze potřebuje další nástroj: %1$s</string>
     <string name="gameNotesAdd">Přidat</string>
-    <string name="gameNotesAway">Vyřešeno (%1$s)</string>
+    <string name="gameNotesAway">Odloženo (%1$s)</string>
     <string name="gameNotesFull">To je víc než 300 poznámek, takže se nepřidala žádná. Přidej jich méně.</string>
     <string name="gameNotesHint">Napiš každou věc na vlastní řádek a bez jmen lidí. Ty vybereš, co opravit.</string>
     <string name="gameNotesMore">Přidat další slova hráčů</string>

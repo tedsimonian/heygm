@@ -5,7 +5,7 @@
       "id": "what-players-said",
       "kind": "feature",
       "title": "Turn what players say into fixes",
-      "body": "Write down what people said about your demo, one thing on each line. Each one gets its own row: press Fix it to start a helper on just that, Next round to be asked again later, or Leave it. A row says it is in your game only when it really is. The list also waits for you in New Game+, after release.",
+      "body": "Write down what people said about your demo, one thing on each line. Each one gets its own row: press Fix it to start a helper on just that, Next round to be asked again later, or Leave it. A row says it is in your game only when it really is. When a helper finds nothing to change, the row says so. The list also waits for you while you build the next round, and in New Game+, after release.",
       "area": "crewmates",
       "noPicture": "The pictures are in the pull request.",
       "noDocsSite": "The docs site here is the original app's and is not published.",

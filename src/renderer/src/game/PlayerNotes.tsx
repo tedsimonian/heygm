@@ -1,6 +1,6 @@
 import { GAME_PITCH_MAX } from "@shared/game/answers";
 import type { GameView } from "@shared/game/path";
-import type { PlayerNote, PlayerNoteView } from "@shared/game/players";
+import { noteEnd, type PlayerNote, type PlayerNoteView } from "@shared/game/players";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, useId, useState } from "react";
@@ -13,18 +13,17 @@ import type { GameWork } from "./useGameTasks";
 /** How a note stands. Work on it is read from its task, so nothing here says "fixed" before it is in the game. */
 type Standing =
   | { is: "unread" }
-  | { is: "open" | "stopped" }
+  | { is: "open" | "stopped" | "nothing" }
   | { is: "work"; work: GameWork }
   | { is: "later" | "left" | "fixed" };
 
 export function standingOf(note: PlayerNoteView, work: readonly GameWork[] | null): Standing {
   if (!note.taskId) return { is: note.to };
   const found = work?.find(({ task }) => task.id === note.taskId);
-  if (found?.apart === "left") return { is: "stopped" };
-  if (found)
-    return found.state === "finished" && !found.apart
-      ? { is: "fixed" }
-      : { is: "work", work: found };
+  if (found) {
+    const ended = noteEnd(found.task);
+    return ended ? { is: ended } : { is: "work", work: found };
+  }
   // The board lets go of closed work after a week, so work it does not show was not
   // stopped for that: only its own record says so, and nothing offers a second helper before.
   return { is: note.ended ?? "unread" };
@@ -201,6 +200,14 @@ function NoteRow({
       }
       case "unread":
         return ["off", button("work", m.gameWorkOpen(), () => onOpen(note.taskId ?? ""))];
+      case "nothing":
+        return [
+          "off",
+          <>
+            {button("work", m.gameWorkOpen(), () => onOpen(note.taskId ?? ""))}
+            {decide("left", m.gameNoteLeave())}
+          </>,
+        ];
       case "stopped":
         return ["off", decide("open", m.gameNoteBack())];
       case "fixed":
@@ -215,7 +222,7 @@ function NoteRow({
           "off",
           <>
             <Mark tone="off">
-              {standing.is === "later" ? m.gameNoteLater() : m.gameNoteLeave()}
+              {standing.is === "later" ? m.gameNoteForNext() : m.gameNoteLeft()}
             </Mark>
             {!note.taskId && decide("open", m.gameNoteBack())}
           </>,
@@ -230,6 +237,7 @@ function NoteRow({
       <span>
         <b>{note.text}</b>
         {standing.is === "stopped" && <small>{m.gameNoteStopped()}</small>}
+        {standing.is === "nothing" && <small>{m.gameNoteNothing()}</small>}
       </span>
       <span className="fm-game-todo-end">{end}</span>
     </li>

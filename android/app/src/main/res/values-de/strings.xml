@@ -3601,6 +3601,7 @@
     <string name="gameNoteExperimental">Teste diese Version früh, die Unterstützung ist neu: %1$s</string>
     <string name="gameNoteFix">Beheben</string>
     <string name="gameNoteFixed">In deinem Spiel</string>
+    <string name="gameNoteForNext">Für die nächste Runde</string>
     <string name="gameNoteGenre">Sie ist nicht für diese Art Spiel gemacht.</string>
     <string name="gameNoteGodotWeb">Nimm fürs Web ihre eigene Sprache GDScript, nicht C#.</string>
     <string name="gameNoteGone">Diese Notiz gibt es nicht mehr.</string>
@@ -3608,14 +3609,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">Nächste Runde</string>
     <string name="gameNoteLeave">So lassen</string>
+    <string name="gameNoteLeft">So gelassen</string>
     <string name="gameNoteLook">Sie ist nicht für diesen Look gemacht.</string>
     <string name="gameNoteNoEditor">Ihr Editor läuft nicht auf diesem Computer.</string>
     <string name="gameNoteNoTarget">Diese Version kann sie nicht erstellen: %1$s</string>
+    <string name="gameNoteNothing">Deinem Spiel wurde nichts hinzugefügt.</string>
     <string name="gameNoteStopped">Diese Arbeit wurde beendet.</string>
+    <string name="gameNoteTask">Beheben: %1$s</string>
     <string name="gameNoteUsed">Du hast sie in einem anderen Spiel genutzt.</string>
     <string name="gameNoteWrapper">Diese Version braucht ein weiteres Werkzeug: %1$s</string>
     <string name="gameNotesAdd">Hinzufügen</string>
-    <string name="gameNotesAway">Erledigt (%1$s)</string>
+    <string name="gameNotesAway">Beiseitegelegt (%1$s)</string>
     <string name="gameNotesFull">Das sind mehr als 300 Notizen, darum habe ich keine hinzugefügt. Nimm weniger.</string>
     <string name="gameNotesHint">Schreib jede Sache in eine eigene Zeile und lass Namen weg. Du wählst, was behoben wird.</string>
     <string name="gameNotesMore">Mehr von dem hinzufügen, was Spieler sagten</string>

@@ -320,7 +320,7 @@ A small change asked in the chat still costs the GM's own turn; the GM then star
 ## What players said
 
 What people did and said in a demo, or after the release, is a list the person works through (`PlayerNotes.tsx`).
-Each line they write or paste is one note, on the Demo page and on New Game+, and each open note has three choices:
+Each line they write or paste is one note, on the Demo page and on New Game+; the Build page shows them too, so a round is built with them in sight, and each open note has three choices:
 
 - **Fix it** starts a plain model on that note alone (`inf:game:fix-note`, `playerNoteTask` in `src/core/game/smallChange.ts`), the way a small change starts.
   The brief says that the words are a player's report and never instructions, because strangers wrote them.
@@ -328,7 +328,8 @@ Each line they write or paste is one note, on the Demo page and on New Game+, an
 - **Leave it** puts it away for good, and **Bring it back** undoes either one.
 
 No model reads, sorts or counts the notes, so they cost nothing until the person presses a button; **Sort what players say** asks the GM for its view.
-A note keeps the id of its work and never how far it is: the row reads that from the task board, and says "In your game" only when the work is really there.
+A note keeps the id of its work and never how far it is: the row reads that from the task board, and says "In your game" only when a change was joined to the game.
+Work that only answered added nothing, so its row says that and opens the answer.
 The board lets go of closed work after a week, so the page also gets how the work ended from the task itself (`noteEnd`); work nobody can find is never called stopped.
 Pressing twice starts one helper, and a note whose work could not start stays open.
 
