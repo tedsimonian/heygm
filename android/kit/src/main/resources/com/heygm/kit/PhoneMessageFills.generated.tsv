@@ -1773,6 +1773,16 @@ composerTextTooBig	max
 composerTooLargeForHome		
 composerTooLongShorten		
 composerWordsOnly		
+connectsAlone	name	
+connectsFewer		
+connectsFine		
+connectsHint		
+connectsLook	count	count
+connectsMore	count	
+connectsOpen	name	
+connectsTitle		
+connectsTouches	count,name	count
+connectsUnreached	name	
 correctionEndedNoProject		
 correctionEndedNotNeeded		
 correctionEndedNotSaved		

@@ -457,3 +457,148 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* How it connects: every thing of the game by its list, and a line to all it uses. */
+[data-editors-list] hr {
+  flex: none;
+  margin: var(--space-2) 0;
+  border: none;
+  border-top: 2px solid var(--control-line);
+}
+[data-connects-look] {
+  display: grid;
+  gap: var(--space-2);
+}
+[data-editors-main] > [data-connects-look]:not([data-editor-part] ul) {
+  padding: 0;
+  color: var(--fg-1);
+  font-size: var(--text-base);
+  list-style: none;
+}
+[data-connects-look] li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+[data-connects-look] li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-connects-look] small {
+  color: var(--fg-2);
+}
+[data-connects-web] {
+  overflow-x: auto;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+}
+[data-connects-web] > div {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: min-content;
+  padding: var(--space-4);
+}
+[data-connects-web] svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+[data-connects-web] path {
+  fill: none;
+  stroke: var(--control-line);
+  stroke-width: 2;
+}
+[data-connects-web] path[data-on] {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+[data-connects-column] {
+  position: relative;
+  flex: 0 1 240px;
+  min-width: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+}
+[data-connects-column] section {
+  display: grid;
+  gap: var(--space-2);
+}
+[data-editors-main] [data-connects-column] h3 {
+  color: var(--fg-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+[data-connects-column] button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+[data-connects-column] button > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-connects-column] button > small {
+  flex: none;
+  max-width: 50%;
+  color: var(--fg-2);
+}
+[data-connects-column] button:hover {
+  border-color: var(--control-edge);
+}
+[data-connects-dot] {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-xs);
+  background: var(--control-edge);
+}
+[data-connects-column] button[data-wrong] {
+  border-color: var(--warn);
+}
+[data-connects-column] [data-wrong] [data-connects-dot] {
+  background: var(--warn);
+}
+/* With one pressed, the rest step back. */
+[data-picked] [data-connects-column] button:not([data-near], [aria-pressed="true"]) {
+  background: var(--bg-1);
+  color: var(--fg-3);
+}
+[data-picked] [data-connects-column] button:not([data-near], [aria-pressed="true"]) > img {
+  opacity: 0.5;
+}
+[data-connects-column] button[data-near] {
+  border-color: var(--control-edge);
+}
+[data-connects-column] button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+  font-weight: 600;
+}
+[data-connects-column] button[data-connects-more] {
+  min-height: 32px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-connects-column] button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

@@ -1683,6 +1683,46 @@
       <string>%1$ld строки</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld место стоит проверить</string>
+      <key>few</key>
+      <string>%1$ld места стоит проверить</string>
+      <key>many</key>
+      <string>%1$ld мест стоит проверить</string>
+      <key>other</key>
+      <string>%1$ld места стоит проверить</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещь.</string>
+      <key>few</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещи.</string>
+      <key>many</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещей.</string>
+      <key>other</key>
+      <string>Изменение %2$@ затронет ещё %1$ld вещи.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -24071,6 +24071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const fields = array(fieldSchema).min(1).max(40);
   const children = array(id$1).min(1).max(60);
   const about = (text) => ({ description: text });
+  const unreached = words$1.optional();
   ({
     Column: strictObject({ children }).meta(about("Its children, one under another.")),
     Row: strictObject({ children }).meta(about("Its children, side by side; they wrap.")),
@@ -24111,10 +24112,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       name: key,
       fields,
       picture: key.optional(),
-      group: key.optional()
+      group: key.optional(),
+      unreached
     }).meta(
       about(
-        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity."
+        "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity. unreached is what a player notices when nothing leads to a record, see step 4."
       )
     ),
     Record: strictObject({ value: bound, fields }).meta(
@@ -24122,7 +24124,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         "The fields of one thing that is in no list of its kind: the player, the rules of a game."
       )
     ),
-    Table: strictObject({ items: bound, name: key, fields }).meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
+    Table: strictObject({ items: bound, name: key, fields, unreached }).meta(
+      about(
+        "Many of one kind as a sheet, to compare and edit numbers side by side. unreached as in Collection."
+      )
+    ),
     SkillTree: strictObject({
       nodes: bound,
       name: key,

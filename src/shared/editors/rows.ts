@@ -19,7 +19,7 @@ import type { Field } from "./parts";
 const KIND_KEY = "type";
 
 /** What a pick may choose: the records of a list by their ids, or the words of a plain one. */
-function choicesOf(
+export function choicesOf(
   list: Json | undefined,
   name = "name",
 ): { value: string | number; label: string }[] {

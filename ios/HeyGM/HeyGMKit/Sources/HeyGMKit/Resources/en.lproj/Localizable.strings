@@ -1690,6 +1690,14 @@
 "composerTooLargeForHome" = "This message is too long to send to the other computer at once. Send fewer pictures or shorter files with it, or update HeyGM there.";
 "composerTooLongShorten" = "Too long to send. Shorten it first.";
 "composerWordsOnly" = "Only words can go until HeyGM is updated. Remove the pictures and files to send this.";
+"connectsAlone" = "%1$@ is not connected to anything yet.";
+"connectsFewer" = "Show fewer";
+"connectsFine" = "Nothing is missing.";
+"connectsHint" = "Press one to see what it touches.";
+"connectsMore" = "%1$@ more";
+"connectsOpen" = "Open %1$@";
+"connectsTitle" = "How it connects";
+"connectsUnreached" = "Nothing leads to %1$@.";
 "correctionEndedNoProject" = "The named project is no longer available.";
 "correctionEndedNotNeeded" = "This correction needs no new standing instruction.";
 "correctionEndedNotSaved" = "The chosen instruction could not be saved.";
