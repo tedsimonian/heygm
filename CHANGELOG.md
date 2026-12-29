@@ -2,6 +2,16 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.20 (2026-12-29)
+
+### New
+
+- **Every version of your game is opened before you see it**: HeyGM now opens a game that runs in a browser by itself each time a helper finishes. It sees whether the game starts, stays open, freezes, shows a picture and reports errors. A broken one goes back to the helper before it reaches you. This uses no AI and never touches your keyboard. The Game check on the card says what it saw, and says so when it could not open the game.
+- **Let the parts of your plan follow each other**: When you approve a game's plan, HeyGM asks how you want to build it. Play each part with me stops after every part. Keep building puts each checked part in the game and starts the next one, with no click from you. It stops and says why when a check fails twice, the judge finds something against your vision, a question or a cost limit needs you, or the plan is built. Turn it on or off for each game on the Build page. Settings, GM and helpers, has the choice for new games.
+- **HeyGM gathers what players say about your game**: On New Game+, press Choose the places and name where your players talk: Discord, Slack, Gmail, Steam reviews, Sentry, BugSplat, Firebase Crashlytics or another tool you connect. Once a day, or as often as you choose, HeyGM reads what is new there. The same problem becomes one note, with how many players met it and where, sorted into crashes, bugs, questions, wishes and praise. When something new came, your GM shows a card with what matters most, and one press starts a helper on it. HeyGM only reads: it never answers a player, and nothing in your game changes without your word.
+- **Connect the places where players talk and crashes land**: Settings, Games and tools, Other connections has a new row named Player messages and crash reports. It connects Discord, Slack, Gmail, Sentry, BugSplat and Firebase Crashlytics, or another tool you like. Connect a place once, and each game picks the places it reads. Steam reviews need no connection.
+- **A second AI holds each version against your vision**: When a helper finishes a version, another AI that did not build it reads what changed against your vision page. A line it goes against sends the version back to the helper once. If the doubt stays, the card shows your line and what a player would meet. It only advises, so you can always go ahead. Turn it off in Settings, GM and helpers.
+
 ## 0.2.0-beta.19 (2026-12-29)
 
 ### Fixed
