@@ -17,7 +17,7 @@ HeyGM never uploads, publishes or posts. It gets the files and words ready, give
 | **Patch** | Several fixes and small changes | When enough is ready |
 | **Content update** | New things to do | Planned and told ahead |
 
-Expect to need an urgent fix. In [a study of 50 popular Steam games](https://sail.cs.queensu.ca/data/pdfs/PhD_Thesis_Defense_Dayi.pdf), 80% had needed one. So right after any release, plan some days with nothing new, and do not send an update just before going away.
+Expect to need an urgent fix. In [a study of 50 popular Steam games](https://doi.org/10.1007/s10664-016-9480-2) ([its author's summary](https://sail.cs.queensu.ca/data/pdfs/PhD_Thesis_Defense_Dayi.pdf)), 80% had needed one. So right after any release, plan some days with nothing new, and do not send an update just before going away.
 
 Start an urgent fix from the exact version players have, not from unfinished work.
 

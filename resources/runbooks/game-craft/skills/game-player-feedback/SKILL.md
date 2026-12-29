@@ -45,9 +45,9 @@ Keep one list, `game/live/fix-list.md`:
 - **Write the trouble, not the player's fix.** "Give me more health" may mean "I did not see the hit coming". Note the wish, and look for its cause.
 - **Join the same trouble into one row**, and count different players, not messages. For a big export, search and count with a script.
 - **Kind** is one of: crash, bug, confusing, too hard or easy, slow, wish, praise. Crashes are counted by game-crash-reports.
-- **Read good reviews too.** In [a study of 6,224 Steam games](https://gamedeveloper.com/business/steam-reviews-study-suggests-bad-design-not-bugs-irks-players-most), 42% of the reviews that named a bug were positive. Players also complained about design far more than bugs: 34% of reviews against 8%.
+- **Read good reviews too.** In [a study of 6,224 Steam games](https://link.springer.com/10.1007/s10664-018-9627-4) ([its figures](https://gamedeveloper.com/business/steam-reviews-study-suggests-bad-design-not-bugs-irks-players-most)), 42% of the reviews that named a bug were positive. Players also complained about design far more than bugs: 34% of reviews against 8%.
 - **Look at the hours played**, where the store shows them. Trouble in the first minutes makes people leave. Trouble after 50 hours comes from people who like the game.
-- **Loud is not many.** In one online game, [only 2% of players had ever written on the forum](https://www.gamedeveloper.com/design/design-success-means-knowing-what-to-do-with-feedback). Check with what players do, if the game already records it and players agreed.
+- **Loud is not many.** In Battlefield Heroes, [only 2% of players had ever written on the forum](https://www.gamedeveloper.com/design/design-success-means-knowing-what-to-do-with-feedback). Check with what players do, if the game already records it and players agreed.
 - **Leave out names, accounts and contact details.** Raw messages stay in `game/live/inbox/`, which Git ignores.
 
 Do not invent a number. If nobody counted, write "a few, not counted".
@@ -61,7 +61,7 @@ Put each row in the first group that fits:
 3. **Later.** It is annoying, and there is a way around it.
 4. **Maybe or no.** Ideas and wishes. Hold each against the game's pillars. "No" is a fine answer, with a reason.
 
-Inside a group, the one that hurts more **different players** goes first. If two are equal, do the smaller and safer fix. Crashes earn their place: in [723 update notes from 30 Steam games](https://ar5iv.labs.arxiv.org/html/2103.03997), they were the kind of bug most often fixed in a hurry.
+Inside a group, the one that hurts more **different players** goes first. If two are equal, do the smaller and safer fix. Crashes earn their place: in [723 update notes from 30 Steam games](https://arxiv.org/abs/2103.03997), they were the kind of bug most often fixed in a hurry.
 
 Then show the person the top three, each with the reason, how sure you are, and your pick. They choose. Do not start group 3 or 4 while group 1 has a row, unless they say so.
 
