@@ -74,12 +74,14 @@ test("the sound button shows once its music has played and turns it on and off w
     await sound(page).click();
     await expect.poll(() => player(page)).toBe("playing");
 
+    // The volume stands behind the Look and sound page's Open button, the switch on the page itself.
     await settings(page).click();
     await musicSettings(page);
     const music = settingRow(page, "ambient-music").getByRole("switch");
     const volume = settingRow(page, "ambient-volume").getByRole("slider");
-    await expect(music).toHaveAttribute("aria-checked", "true");
     await expect(volume).toHaveValue(String(DEFAULT_AMBIENT_VOLUME));
+    await openSettingsPlace(page, "look");
+    await expect(music).toHaveAttribute("aria-checked", "true");
     await expect(sound(page)).toHaveCount(0);
     await pressWindowKey(app, "P", ["alt", "meta"]);
     await expect.poll(() => player(page)).toBe("off");
@@ -111,7 +113,7 @@ test("the sound button shows once its music has played and turns it on and off w
     await expect.poll(() => player(reopened)).toBe("playing");
     await expect.poll(() => savedSound(userDataDir)).toMatchObject({ on: true, paused: false });
     await settings(reopened).click();
-    await musicSettings(reopened);
+    await openSettingsPlace(reopened, "look");
     const reopenedMusic = settingRow(reopened, "ambient-music").getByRole("switch");
     await expect(reopenedMusic).toHaveAttribute("aria-checked", "true");
     await reopenedMusic.click();

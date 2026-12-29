@@ -11,6 +11,7 @@ import { seedClockPanels } from "./personalFixtures";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { promptInput } from "./prompt";
 import {
+  dockTitle,
   expandDock,
   expectRailsDrawn,
   expectRecordBody,
@@ -468,6 +469,15 @@ for (const kind of ["create-slot", "more"] as const) {
     const launched = await launchApp({ ...fixture, withMockProvider: true });
     try {
       await prepare(launched, kind !== "more");
+      // Every panel beside More is folded to its header and reserves no room
+      // (docs/crew-stage.md, "The room the panels leave"). Tasks folds too, so
+      // the board stands in the middle and some of it is clear of this rail;
+      // beside an open Tasks it slides under the headers, out of the pointer's reach.
+      if (kind === "more") {
+        const tasks = launched.page.locator('[data-side-panel="now"]');
+        await tasks.getByRole("button", { name: `Collapse ${dockTitle("now")}` }).click();
+        await expect(tasks).toHaveAttribute("data-side-panel-collapsed", "");
+      }
       await resizeWindow(launched.app, launched.page, SMALLEST_WINDOW);
       await expect(
         launched.page.locator(kind === "more" ? "[data-rail-more]" : "[data-create-panel-slot]"),

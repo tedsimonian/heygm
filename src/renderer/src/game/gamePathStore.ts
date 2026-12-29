@@ -113,7 +113,7 @@ export function currentGame(games: readonly GameListing[], open: GameView | null
   );
 }
 
-/** Counts the person's own moves to a game or to the start; a game that opens late never undoes one. */
+/** Counts the person's own moves: to a game, to the start, or about the open game. A game that opens late never undoes one. */
 let moves = 0;
 
 /** Opens the path: at the game to go on with, or at the start when there is none. */
@@ -121,7 +121,8 @@ export function openGamePath(): void {
   const move = ++moves;
   useShellStore.getState().setView("game");
   void readGames().then(() => {
-    if (move !== moves) return;
+    // Whoever moved on meanwhile stays where they are; only what the game holds is read again.
+    if (move !== moves) return void readGameAgain();
     const { games, game } = read();
     const last = currentGame(games ?? [], game);
     if (last) void openGame(last.repoId);
@@ -142,6 +143,7 @@ export const openGameStep = (step: PathStepId): void => goTo(step, null);
 export const closeOver = (): void => set({ over: null, error: null });
 
 export function openDecisions(): void {
+  moves++;
   set({ over: "decisions", notebook: null, error: null });
   void readDecisions();
 }
@@ -186,6 +188,7 @@ export async function readGames(): Promise<void> {
 }
 
 export function goTo(step: PathStepId, question: QuestionId | null): void {
+  moves++;
   set({ place: { step, question }, over: null, error: null });
 }
 
@@ -205,14 +208,18 @@ export function leavePath(): void {
 export function askQuestions(step: OpenStepId, asked: readonly QuestionId[]): void {
   const { game } = read();
   const first = game && questionsOf(step, game.journey.answers).find((id) => asked.includes(id));
-  if (first) set({ place: { step, question: first, asked }, over: null, error: null });
+  if (!first) return;
+  moves++;
+  set({ place: { step, question: first, asked }, over: null, error: null });
 }
 
 export async function openGame(repoId: string): Promise<void> {
   const move = moves;
   const game = await run(m.gameLoadFailed(), () => window.heygm.game.open(repoId));
-  if (game && move === moves)
-    set({ game, over: null, place: { step: game.journey.step, question: null } });
+  if (!game) return;
+  if (move === moves) set({ game, over: null, place: { step: game.journey.step, question: null } });
+  // Moved on inside the same game: its news shows where the person is now.
+  else if (read().game?.repoId === game.repoId) set({ game });
 }
 
 /** Reads the open game again, since work on it changes what there is to play. */
@@ -425,8 +432,10 @@ export function step(by: 1 | -1): void {
     (id) => id === question || !asked || asked.includes(id),
   );
   const next = questions[questions.indexOf(question) + by];
-  if (next) set({ place: { ...place, question: next }, error: null });
-  else goTo(step, null);
+  if (next) {
+    moves++;
+    set({ place: { ...place, question: next }, error: null });
+  } else goTo(step, null);
 }
 
 export async function finishStep(id: OpenStepId, to: "passed" | "skipped"): Promise<void> {
