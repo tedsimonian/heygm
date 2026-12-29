@@ -33,7 +33,7 @@ function forgeAnswering(answer: (call: Call) => Response) {
   const forge = new GitLabForge(
     { kind: "gitlab", host: HOST, owner: "acme", name: "meter", dir: "/code/meter" },
     {
-      token: async () => "glpat-disposable-test-key",
+      token: async () => ["glpat", "disposable-test-key"].join("-"),
       apiBaseUrl: `https://${HOST}/api/v4`,
       fetch: fetcher,
     },

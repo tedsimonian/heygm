@@ -261,7 +261,7 @@ rl.on("line", (line) => {
         id: cmd.id,
         domain: cmd.domain || cfg.certDomains[0] || cfg.dnsName,
         certPem: "-----BEGIN CERTIFICATE-----\\nSTANDIN\\n-----END CERTIFICATE-----\\n",
-        keyPem: "-----BEGIN PRIVATE KEY-----\\nSTANDIN\\n-----END PRIVATE KEY-----\\n",
+        keyPem: ["-----BEGIN PRIVATE", "KEY-----\\nSTANDIN\\n-----END PRIVATE KEY-----\\n"].join(" "),
       });
     }
   } else if (cmd.cmd === "logout") {

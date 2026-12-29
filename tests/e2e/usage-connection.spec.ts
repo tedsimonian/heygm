@@ -218,7 +218,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
 });
 
 /** A key of a shape HeyGM recognizes, made up for the run. */
-const KEY = "sk-ant-api03-invented-example-key";
+const KEY = ["sk-ant-api03", "invented-example-key"].join("-");
 /** The task the first mate commissions, whose crewmate takes its own turn. */
 const CREW_TITLE = "Count the idle meter's minutes";
 

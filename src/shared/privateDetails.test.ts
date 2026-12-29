@@ -4,6 +4,8 @@ import type { KEY_FORMATS } from "./keyFormats";
 import { FRAME_PRIVATE_FINDER } from "./plugins/framePrivateScript";
 import { ON_SCREEN_HINT, onScreenDetails, PrivateDetailFinder } from "./privateDetails";
 
+const ANTHROPIC_KEY = ["sk-ant-api03", "Zq8rT2vW9xYb4NcLm7Pd"].join("-");
+
 /**
  * The Share panel finds private details in a card's words and hides them (docs/card-links.md, "The Share panel"). Code
  * and style rules are not addresses, and a path that ends a sentence keeps the sentence's period out of it, so hiding
@@ -54,7 +56,7 @@ describe("private details in a card's words", () => {
     ["path", "~/Projects/shop (old)/sam/notes.md"],
     ["path", "/Volumes/Studio Mac"],
     ["address", "studio.xai-lab.local"],
-    ["path", "~/keys/ATATT3xFf=Tq9wE8/notes.md"],
+    ["path", `~/keys/${["ATATT", "3xFf=Tq9wE8"].join("")}/notes.md`],
     ["path", "C:\\Program Files (x86)\\Shop\\sam\\notes.md"],
     ["path", "~/Library/Application\\ Support/shop/run.log"],
     ["path", "~/Library/Caches/…/shop-v2.zip"],
@@ -143,13 +145,13 @@ describe("details hidden on screen", () => {
   it("hides emails, numbered addresses and keys", () => {
     expect(
       onScreen(
-        "Write to sam.rivera@example.com from 192.168.1.20 or fd7a:115c:a1e0::1, signed with sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd.",
+        `Write to sam.rivera@example.com from 192.168.1.20 or fd7a:115c:a1e0::1, signed with ${ANTHROPIC_KEY}.`,
       ),
     ).toEqual([
       ["email", "sam.rivera@example.com"],
       ["address", "192.168.1.20"],
       ["address", "fd7a:115c:a1e0::1"],
-      ["key", "sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd"],
+      ["key", ANTHROPIC_KEY],
     ]);
   });
 
@@ -180,22 +182,23 @@ describe("details hidden on screen", () => {
     ]);
   });
 
-  /** One made-up sample in each key format the app knows; the record's type fails the typecheck for a format added without one. */
+  /** One made-up sample in each key format the app knows, each joined from parts (docs/testing.md, "A made-up key"); the record's type fails the typecheck for a format added without one. */
   const KEY_SAMPLES: Record<keyof typeof KEY_FORMATS, string> = {
-    anthropic: "sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd",
-    openai: "sk-proj-Hd72kLq9Wm3xT5vB",
-    xai: "xai-Lm4Pq8Rt2Vw6Yz0Bc3Df",
-    github: "ghr_A1b2C3d4E5f6G7h8I9j0",
-    githubPat: "github_pat_11ABCDEFG0aBcDeFgHiJkL",
-    // Joined so the repository host's secret scanning does not take this made-up sample for a real token.
+    anthropic: ANTHROPIC_KEY,
+    openai: ["sk-proj", "Hd72kLq9Wm3xT5vB"].join("-"),
+    xai: ["xai", "Lm4Pq8Rt2Vw6Yz0Bc3Df"].join("-"),
+    github: ["ghr", "A1b2C3d4E5f6G7h8I9j0"].join("_"),
+    githubPat: ["github_pat", "11ABCDEFG0aBcDeFgHiJkL"].join("_"),
     gitlab: ["glpat", "Xy7Zw3Vu9Ts1Rq5Po2Nm"].join("-"),
-    atlassian: "ATATT3xFfGF0Tq9wE8rT7yU6iO5p",
-    privateKey:
-      "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----",
-    awsKeyId: "AKIAIOSFODNN7EXAMPLE",
-    slack: "xoxp-1234567890-abcdefghij",
-    googleClientSecret: "GOCSPX-Ab3dEf6hIj9kLm2nOp5qRs8t",
-    googleApiKey: "AIzaSyD4f8Gh2Jk6Lm0Np4Qr8St2Vw6Xy0Za3Bc",
+    atlassian: ["ATATT", "3xFfGF0Tq9wE8rT7yU6iO5p"].join(""),
+    privateKey: [
+      "-----BEGIN OPENSSH PRIVATE",
+      "KEY-----\nb3BlbnNzaC1rZXktdjEAAAAA\n-----END OPENSSH PRIVATE KEY-----",
+    ].join(" "),
+    awsKeyId: ["AKIA", "IOSFODNN7EXAMPLE"].join(""),
+    slack: ["xoxp", "1234567890-abcdefghij"].join("-"),
+    googleClientSecret: ["GOCSPX", "Ab3dEf6hIj9kLm2nOp5qRs8t"].join("-"),
+    googleApiKey: ["AIza", "SyD4f8Gh2Jk6Lm0Np4Qr8St2Vw6Xy0Za3Bc"].join(""),
   };
 
   it.each(Object.entries(KEY_SAMPLES))("hides a %s key", (_name, key) => {

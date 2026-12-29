@@ -38,7 +38,7 @@ afterEach(() => vi.restoreAllMocks());
 // reconciliation, fresh local and authenticated remote approvals, and a
 // headless start that refuses without custody (docs/secrets.md). Invented
 // credentials only; the disposable custody stands in for the platform store.
-const TOKEN = "ghp_invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3";
+const TOKEN = ["ghp", "invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 
 /** A deploy script as a crewmate might write one: it prints what it got, carelessly. */
 const DEPLOY = `#!/bin/sh

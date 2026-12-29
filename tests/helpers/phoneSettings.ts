@@ -73,7 +73,9 @@ function seedAccounts(userData: string, now: number): void {
   oauth(personal);
   oauth(work);
   seedAccountStore(userData, "xai", team);
-  seedAccountAuth(userData, "xai", team, { xai: { type: "api_key", key: "xai-invented-key" } });
+  seedAccountAuth(userData, "xai", team, {
+    xai: { type: "api_key", key: ["xai", "invented-key"].join("-") },
+  });
   seedAccountStore(userData, "openrouter", metered);
   seedAccountAuth(userData, "openrouter", metered, {
     openrouter: { type: "api_key", key: "openrouter-invented-key" },

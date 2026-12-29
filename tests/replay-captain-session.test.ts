@@ -39,6 +39,8 @@ import { frameServedInput, type ServedSegmentInput } from "../src/shared/servedF
 import { claudeCrewTwin, crewSessionsDir, crewTwinTime, piCrewTwin } from "./helpers/crewTwins.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
+const ANTHROPIC_KEY = ["sk-ant-api03", "LIVEKEYLIVEKEYLIVEKEY"].join("-");
+
 /**
  * WI-19: the replay harness over the committed captain-session fixtures.
  * The engine runs the real FirstmateAgent and CrewSupervisor over recorded
@@ -1229,7 +1231,7 @@ describe("the CLI", () => {
             content: [
               {
                 type: "text",
-                text: "[fm-op] context (not the user)\nquota: none\n\n[user]\nuse sk-ant-api03-LIVEKEYLIVEKEYLIVEKEY now",
+                text: `[fm-op] context (not the user)\nquota: none\n\n[user]\nuse ${ANTHROPIC_KEY} now`,
               },
               { type: "image", mimeType: "image/png", data: "iVBORw0KGgoAAAANSUhEUg" },
             ],
@@ -1243,7 +1245,7 @@ describe("the CLI", () => {
         captain_asks: [
           {
             id: "a1",
-            text: "token sk-ant-api03-LIVEKEYLIVEKEYLIVEKEY",
+            text: `token ${ANTHROPIC_KEY}`,
             images_json: '[{"data":"x"}]',
           },
         ],
@@ -1252,7 +1254,7 @@ describe("the CLI", () => {
             id: 1,
             card_id: "card-fm-1-a1b2c3",
             who: "captain",
-            text: "use sk-ant-api03-LIVEKEYLIVEKEYLIVEKEY for it",
+            text: `use ${ANTHROPIC_KEY} for it`,
             at: Date.parse("2026-09-14T00:00:02.000Z"),
           },
         ],

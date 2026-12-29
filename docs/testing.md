@@ -218,6 +218,15 @@ It counts `expect` calls wherever they run, inside a helper too, and `expect.sof
 A type-only `expectTypeOf` does not count either: a test that holds a type equal to a runtime list also checks that list's behavior.
 A test that once passed by finishing states the outcome it waits for: what came back, which calls were made, or that a promise resolved.
 
+## A made-up key
+
+The repository is public, so no file in it holds text shaped like a service's key, a made-up one included: GitHub's secret alerts and every scanner read it as real, and a real key could hide among them.
+A test that needs a key's shape joins it from parts, so the value is whole only while the test runs: `const KEY = ["ghp", "madeUp0madeUp1madeUp2"].join("_")`.
+Where the shape does not matter, the value is plain words with no key's prefix.
+No test needs a real key: accounts, models and services are stand-ins (`docs/e2e-contracts.md`).
+`node scripts/key-shapes.ts`, which `pnpm check` and `pnpm check:quick` run, refuses text of 16 or more characters in a format the app hides (`KEY_FORMATS`) or one of its own list, and names the file, line and format but never the text.
+A real key that got in is switched off where it was made; taking it out of the file does not undo the push.
+
 ## Comparing binary payloads
 
 Use `expectBytesEqual` (`tests/helpers/expectBytes.ts`) to assert complete byte equality on large recordings or transport pieces.

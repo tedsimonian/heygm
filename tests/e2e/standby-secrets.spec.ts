@@ -49,8 +49,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  */
 
 const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
-const TOKEN = "ya29.invented-standby-calendar";
-const CHANGED = "ya29.invented-standby-calendar-changed";
+const TOKEN = ["ya29", "invented-standby-calendar"].join(".");
+const CHANGED = ["ya29", "invented-standby-calendar-changed"].join(".");
 const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
 
 const apps: LaunchedApp[] = [];
@@ -242,8 +242,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
             if (!probe) throw new Error("No calendar proof was prepared.");
             probe.deliveries += 1;
             probe.credentialMatched &&=
-              new Headers(options?.headers).get("authorization") ===
-              "Bearer ya29.invented-standby-calendar-changed";
+              new Headers(options?.headers).get("authorization") === `Bearer ${CHANGED}`;
             return new Response(JSON.stringify({ items: [] }));
           },
         }),

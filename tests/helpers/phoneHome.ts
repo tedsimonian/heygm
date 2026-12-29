@@ -214,7 +214,7 @@ export async function startPhoneHome(
   /** INF-5265: the cards `homes-card` made on this home. */
   let homesCards = 0;
   // The invented token the stand-in calendar receives; no request leaves this process.
-  const SECRET_TOKEN = "ya29.invented-phone-calendar-token";
+  const SECRET_TOKEN = ["ya29", "invented-phone-calendar-token"].join(".");
   const secretSends: string[] = [];
   let secretsReady = false;
   // INF-3830 piece 2: the panel library this checkout builds, which the computer answers the phone as its own build's.

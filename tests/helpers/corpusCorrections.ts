@@ -30,12 +30,12 @@ export const NUMERIC_SECRET = 123456;
 // Planted credentials. None of these may appear in any exported field; each
 // sits in a different shape the old exporter passed through untouched.
 export const PLANTED = {
-  toolArg: "sk-proj-PLANTEDONE0000000",
+  toolArg: ["sk-proj", "PLANTEDONE0000000"].join("-"),
   assistant: "ghp_PLANTEDTWO",
-  cardTitle: "xai-PLANTEDTHREE",
-  taskTitle: "sk-ant-api03-PLANTEDFOUR",
+  cardTitle: ["xai", "PLANTEDTHREE"].join("-"),
+  taskTitle: ["sk-ant-api03", "PLANTEDFOUR"].join("-"),
   contextLine: "Bearer PLANTEDFIVE",
-  wake: "AKIAPLANTEDSIXAAAAAA",
+  wake: ["AKIA", "PLANTEDSIXAAAAAA"].join(""),
   header: "Authorization: PLANTEDSEVEN",
   structured: "OPAQUEPLANTEDEIGHT",
   cookie: "OPAQUEPLANTEDCOOKIE",

@@ -281,8 +281,8 @@ describe("account evaluation approval and isolation", () => {
         "refresh_token",
         "sk-abc",
         "eyJabc",
-        "first line\nsk-proj-after-a-newline",
-        "\teyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature",
+        `first line\n${["sk-proj", "after-a-newline"].join("-")}`,
+        `\t${["eyJhbGciOiJIUzI1NiJ9", "eyJzdWIiOiIxIn0", "signature"].join(".")}`,
       ],
       access_token: "named-secret",
     });

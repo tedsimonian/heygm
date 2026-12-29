@@ -242,7 +242,7 @@ test("a provider's 400 refusal of a model's check is told beside Save with its r
       name: "Refusing provider",
       address: `http://127.0.0.1:${address.port}/v1`,
       network: "local",
-      key: "sk-synthetic-refusal-key-0000000000",
+      key: ["sk", "synthetic-refusal-key-0000000000"].join("-"),
       protocol: "openai-completions",
       pick: [passes, refused],
     });

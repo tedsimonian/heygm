@@ -142,7 +142,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
       });
       await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     }
-    await key.fill("ATATT3xFfGF0refused_token-0000=FFFF0000");
+    await key.fill(["ATATT", "3xFfGF0refused_token-0000=FFFF0000"].join(""));
     await pressKey(key, "Enter");
     await expect(form.getByRole("status")).toHaveText(
       forgeKeyProblemText("refused", "bitbucket.org", BITBUCKET),

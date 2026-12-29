@@ -26,7 +26,7 @@ const main = loadYamlFile(".github/upstream-workflows/main.yml") as {
 const wait = main.jobs.sort.steps.find(
   (step) => step.name === "Wait until GitHub takes the job's token",
 );
-const TOKEN = "ghs_standInJobToken0123456789";
+const TOKEN = ["ghs", "standInJobToken0123456789"].join("_");
 const REPOSITORY = "owner/project";
 
 /**
