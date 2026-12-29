@@ -4,7 +4,7 @@ import type { JudgeVerdict } from "@shared/factory/gameJudgement";
 import type { GameVersion } from "@shared/factory/gameVersions";
 import { BUILD_PACE_NAME, BUILD_PACES } from "@shared/game/keepBuilding";
 import { englishOf, type Said } from "@shared/i18n/said";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import { plannerWithPlanCard, strip } from "../../../tests/helpers/planCards";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -64,6 +64,8 @@ async function approved(answer?: string, byDefault = false) {
   if ("refused" in started) throw new Error(started.refused);
   const [one, two] = started.filed.map(({ task }) => task.id) as [string, string];
   if (!keep) throw new Error("no choice kept");
+  const kept = keep;
+  onTestFinished(() => kept.saved());
   const get = (id: string) => h.tasks.get(id) as TaskRecord;
   /** HeyGM's check, and the judge, of the newest version of a part. */
   const version = (
@@ -146,7 +148,10 @@ describe("keep building", () => {
 
   it("stops at once when the person switches it off, and is still on after a restart", async () => {
     const g = await approved(KEEP);
-    expect(g.open(g.h.tasks).isOn(g.repoId)).toBe(true);
+    await g.keep.saved();
+    const restarted = g.open(g.h.tasks);
+    await restarted.ready;
+    expect(restarted.isOn(g.repoId)).toBe(true);
     g.version(g.one, "a", "passed");
     g.keep.choose(g.repoId, false);
     expect(g.lands(g.one)).toBe(false);

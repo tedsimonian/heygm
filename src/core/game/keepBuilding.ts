@@ -1,5 +1,4 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { readFile } from "node:fs/promises";
 import { type Card, isStoryNote, mergeEffectOf } from "@shared/cards";
 import { gameCheckVerdict } from "@shared/factory/gameCheck";
 import { judgeOutcome } from "@shared/factory/gameJudgement";
@@ -13,6 +12,7 @@ import {
 } from "@shared/game/keepBuilding";
 import type { Said } from "@shared/i18n/said";
 import { z } from "zod";
+import { replaceFile } from "../gameAssets/records";
 import { costCardId } from "../orchestrator/costLimits";
 import type { CardResolution } from "../storage/cardStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -46,7 +46,11 @@ const SETTLE_MS = 300;
  * makes it.
  */
 export class KeepBuilding {
-  private readonly games: Games;
+  private games: Games = {};
+  /** Settles once the file was read. Until then every game builds with the person. */
+  readonly ready: Promise<void>;
+  /** The last write, so each one follows the one before it. */
+  private written: Promise<void> = Promise.resolve();
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
@@ -65,8 +69,16 @@ export class KeepBuilding {
       changed?: (repoId: string) => void;
     },
   ) {
-    this.games = readGames(deps.file);
+    this.ready = readGames(deps.file).then((kept) => {
+      this.games = { ...kept, ...this.games };
+      this.soon();
+    });
     deps.tasks.onChange(() => this.soon());
+  }
+
+  /** Settles once every choice so far is in the file. */
+  saved(): Promise<void> {
+    return this.written;
   }
 
   isOn(repoId: string): boolean {
@@ -236,10 +248,14 @@ export class KeepBuilding {
 
   private set(repoId: string, game: Games[string]): void {
     this.games[repoId] = game;
-    const { file } = this.deps;
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(`${file}.new`, `${JSON.stringify({ version: 1, games: this.games }, null, 2)}\n`);
-    renameSync(`${file}.new`, file);
+    this.written = Promise.allSettled([this.ready, this.written]).then(() =>
+      replaceFile(
+        this.deps.file,
+        `${JSON.stringify({ version: 1, games: this.games }, null, 2)}\n`,
+      ),
+    );
+    // The switch waits for it and says so (`saved`); the choice itself holds from the press on.
+    this.written.catch(() => {});
   }
 }
 
@@ -263,9 +279,9 @@ function partStop({
 }
 
 /** A file it cannot read leaves every game building with the person. */
-function readGames(file: string): Games {
+async function readGames(file: string): Promise<Games> {
   try {
-    return fileSchema.parse(JSON.parse(readFileSync(file, "utf8"))).games;
+    return fileSchema.parse(JSON.parse(await readFile(file, "utf8"))).games;
   } catch {
     return {};
   }

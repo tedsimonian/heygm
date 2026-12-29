@@ -74,7 +74,7 @@ export class GamePaths {
       /** How the work on a player's note ended, from its task; nothing while it goes on. */
       ended?: (taskId: string) => PlayerNoteView["ended"];
       /** Whether the plan's parts follow each other, which stays with this computer. */
-      keepBuilding?: Pick<KeepBuilding, "view" | "choose">;
+      keepBuilding?: Pick<KeepBuilding, "view" | "choose" | "saved">;
     },
   ) {}
 
@@ -123,8 +123,10 @@ export class GamePaths {
     return this.inTurn(repoId, async (repo) => {
       const before = this.journeyOf(await this.read(repo));
       const after = applyChange(before, change, this.now());
-      if (change.keepBuilding !== undefined)
+      if (change.keepBuilding !== undefined) {
         this.deps.keepBuilding?.choose(repoId, change.keepBuilding);
+        await this.deps.keepBuilding?.saved();
+      }
       // First, so notes that cannot be kept leave the answers as they were.
       await this.changePlayers(repo, change, before.round);
       const gone = before.pictures.find((picture) => picture.file === change.removePicture);
