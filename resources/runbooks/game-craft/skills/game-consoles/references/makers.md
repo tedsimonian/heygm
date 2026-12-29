@@ -2,7 +2,7 @@
 
 Read from public pages on 26 December 2026. Makers change their rules, so open the linked page with the person first. Read only the consoles in use.
 
-**What the store takes:** we found no public page from Microsoft, Sony or Nintendo that states the share for console games. It is widely [reported as 30%](https://www.1d3.com/blog/platform-fees) for all three. The person sees the real number in the agreement, before signing.
+**What the store takes:** we found no public page from Microsoft, Sony or Nintendo that states the share for console games. A US court found that Epic Games pays [30% to Xbox and Nintendo, and at least that to PlayStation](https://www.eff.org/files/2022/02/04/epic_v_apple_order.pdf) (page 13). The person sees the real number in the agreement, before signing.
 
 ## Xbox
 
@@ -24,7 +24,7 @@ Read from public pages on 26 December 2026. Makers change their rules, so open t
 ## PlayStation
 
 - **Sign up:** at [PlayStation Partners](https://partners.playstation.net/). The public page does not list what is needed or how long it takes. Plan for a wait, and set no launch date yet.
-- **Then:** Sony must accept the game idea. Bring a short pitch, a video and a playable demo.
+- **Then:** expect Sony to look at the game itself. Bring a short pitch, a video and a playable demo (**Ours**).
 - **Test console:** in 2022 Sony offered new partners [one dev kit and one test kit free](https://sonyinteractive.com/en/news/blog/complimentary-development-hardware/), to be given back within 2 years. Ask if this still holds. We found no public way to use a shop-bought PlayStation.
 - **Cost:** not on the public pages.
 - **The check:** rules and times are shown only to partners.
