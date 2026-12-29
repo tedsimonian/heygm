@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.19 (2026-12-29)
+
+### Fixed
+
+- **One message about another GM is right in ten more languages**: When HeyGM cannot clear everything another GM set up on a computer, the message now says GM in every language.
+
 ## 0.2.0-beta.18 (2026-12-29)
 
 ### Fixed
