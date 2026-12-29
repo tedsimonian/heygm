@@ -1515,6 +1515,42 @@
       <string>%1$ld lignes</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld chose à regarder</string>
+      <key>many</key>
+      <string>%1$ld choses à regarder</string>
+      <key>other</key>
+      <string>%1$ld choses à regarder</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Changer %2$@ touche %1$ld autre chose.</string>
+      <key>many</key>
+      <string>Changer %2$@ touche %1$ld autres choses.</string>
+      <key>other</key>
+      <string>Changer %2$@ touche %1$ld autres choses.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

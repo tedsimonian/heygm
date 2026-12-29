@@ -2197,6 +2197,26 @@
     <string name="composerTooLargeForHome">Это сообщение слишком большое, чтобы отправить его на другой компьютер за один раз. Приложите меньше изображений или более короткие файлы либо обновите HeyGM на том компьютере.</string>
     <string name="composerTooLongShorten">Слишком длинное для отправки. Сначала сократите его.</string>
     <string name="composerWordsOnly">Пока HeyGM не обновят, можно отправлять только текст. Удалите изображения и файлы, чтобы отправить это сообщение.</string>
+    <string name="connectsAlone">%1$s пока ни с чем не связано.</string>
+    <string name="connectsFewer">Показать меньше</string>
+    <string name="connectsFine">Всё на месте.</string>
+    <string name="connectsHint">Нажмите на что-нибудь, чтобы увидеть, что оно затрагивает.</string>
+    <plurals name="connectsLook">
+        <item quantity="one">%1$s место стоит проверить</item>
+        <item quantity="few">%1$s места стоит проверить</item>
+        <item quantity="many">%1$s мест стоит проверить</item>
+        <item quantity="other">%1$s места стоит проверить</item>
+    </plurals>
+    <string name="connectsMore">Ещё %1$s</string>
+    <string name="connectsOpen">Открыть: %1$s</string>
+    <string name="connectsTitle">Как всё связано</string>
+    <plurals name="connectsTouches">
+        <item quantity="one">Изменение %2$s затронет ещё %1$s вещь.</item>
+        <item quantity="few">Изменение %2$s затронет ещё %1$s вещи.</item>
+        <item quantity="many">Изменение %2$s затронет ещё %1$s вещей.</item>
+        <item quantity="other">Изменение %2$s затронет ещё %1$s вещи.</item>
+    </plurals>
+    <string name="connectsUnreached">К этому ничего не ведёт: %1$s.</string>
     <string name="correctionEndedNoProject">Указанный проект больше недоступен.</string>
     <string name="correctionEndedNotNeeded">Этому исправлению не нужна новая постоянная инструкция.</string>
     <string name="correctionEndedNotSaved">Не удалось сохранить выбранную инструкцию.</string>

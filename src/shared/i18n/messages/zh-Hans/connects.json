@@ -1,0 +1,18 @@
+{
+  "connectsAlone": "{name} 还没有和任何东西关联。",
+  "connectsFewer": "收起",
+  "connectsFine": "什么都不缺。",
+  "connectsHint": "点一个，看看它会影响什么。",
+  "connectsLook": {
+    "plural": "count",
+    "other": "有 {count} 处需要看看"
+  },
+  "connectsMore": "还有 {count} 个",
+  "connectsOpen": "打开 {name}",
+  "connectsTitle": "关联图",
+  "connectsTouches": {
+    "plural": "count",
+    "other": "改动 {name} 会影响另外 {count} 个。"
+  },
+  "connectsUnreached": "没有任何东西通向 {name}。"
+}

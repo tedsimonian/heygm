@@ -1690,6 +1690,14 @@
 "composerTooLargeForHome" = "Tato zpráva je příliš dlouhá na to, aby šla na druhý počítač odeslat najednou. Přiložte méně obrázků nebo kratší soubory, nebo tam aplikaci HeyGM aktualizujte.";
 "composerTooLongShorten" = "Příliš dlouhé na odeslání. Nejdřív text zkraťte.";
 "composerWordsOnly" = "Dokud se aplikace HeyGM neaktualizuje, lze posílat jen text. Pro odeslání odeberte obrázky a soubory.";
+"connectsAlone" = "%1$@ zatím s ničím nesouvisí.";
+"connectsFewer" = "Zobrazit méně";
+"connectsFine" = "Nic nechybí.";
+"connectsHint" = "Klikni na něco a uvidíš, čeho se to týká.";
+"connectsMore" = "Další: %1$@";
+"connectsOpen" = "Otevřít %1$@";
+"connectsTitle" = "Jak to souvisí";
+"connectsUnreached" = "K tomuto nic nevede: %1$@.";
 "correctionEndedNoProject" = "Uvedený projekt už není k dispozici.";
 "correctionEndedNotNeeded" = "Tato oprava nevyžaduje žádný nový trvalý pokyn.";
 "correctionEndedNotSaved" = "Vybraný pokyn se nepodařilo uložit.";

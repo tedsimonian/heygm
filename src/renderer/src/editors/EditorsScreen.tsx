@@ -5,7 +5,7 @@ import {
   readEditor,
   sourceOf,
 } from "@shared/editors/editor";
-import { type LostLink, lostLinks, nameAt, namesIn } from "@shared/editors/links";
+import { type LostLink, lostLinks, nameAt } from "@shared/editors/links";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -14,10 +14,13 @@ import { Button } from "../design";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { Disclosure } from "../design/panel/Disclosure";
 import { PanelBoundary } from "../personal/panelBoundary";
+import { ConnectsScreen } from "./ConnectsScreen";
 import { useDrafts } from "./drafts";
 import { EditorPicture } from "./EditorPicture";
 import type { LinkTo } from "./EditorSurface";
+import { knowNames, knownName } from "./known";
 import { AskGm, tellGm, WhoseChange } from "./questions";
+import { useConnected } from "./useConnected";
 import { useEditor } from "./useEditor";
 import "./editors.css";
 
@@ -32,8 +35,10 @@ let lastOpen: string | null = null;
 const SAID_MS = 5_000;
 
 type Back = { key: string; title: string; opened: LinkTo | null };
-/** What the games' records are called, so one that was removed can still be named. */
-const known = new Map<string, string>();
+/** The page of how a game connects, among the editors' own keys; no editor's id has a slash. */
+const CONNECTS = "connects/";
+/** The thing of each game that was open last, in an editor or in the picture, by its key there. */
+const lastThing = new Map<string, string>();
 /** How many editors there were when the GM was asked for one, until it is here. */
 let askedAt: number | null = null;
 const LOOK_MS = 10_000;
@@ -46,6 +51,14 @@ const Waiting = ({ count }: { count: number }) => (
     {m.editorUnsaved({ count })}
   </small>
 );
+
+const ToLook = ({ count }: { count: number }) =>
+  count > 0 && (
+    <small data-editors-unsaved="">
+      <i data-light="wait" />
+      {m.connectsLook({ count })}
+    </small>
+  );
 
 /**
  * The editors of the person's games (docs/game-editors.md): each shows one
@@ -70,6 +83,11 @@ export function EditorsScreen() {
     timer.current = setTimeout(() => setSaid(""), SAID_MS);
   }, []);
   const drafts = useDrafts();
+  const connected = useConnected(editors, drafts, {
+    page: openKey,
+    watching: openKey?.startsWith(CONNECTS) ?? false,
+  });
+  const [, draw] = useState(0);
   const read = useCallback(
     () =>
       window.heygm.game.editors().then(
@@ -102,6 +120,8 @@ export function EditorsScreen() {
 
   if (!editors) return <div data-editors-screen="" />;
   const open = editors.find((editor) => keyOf(editor) === openKey);
+  const picture = editors.find(({ repoId }) => openKey === `${CONNECTS}${repoId}`);
+  const found = picture && connected.get(picture.repoId);
   if (askedAt !== null && editors.length > askedAt) askedAt = null;
   const games = [...new Map(editors.map(({ repoId, game }) => [repoId, game]))];
   const show = (key: string | null) => {
@@ -148,7 +168,7 @@ export function EditorsScreen() {
             <button
               type="button"
               data-editors-item=""
-              aria-current={open ? undefined : "page"}
+              aria-current={open || found ? undefined : "page"}
               onClick={() => show(null)}
             >
               {m.editorsAll()}
@@ -172,6 +192,21 @@ export function EditorsScreen() {
                       )}
                     </button>
                   ))}
+                {connected.has(repoId) && (
+                  <>
+                    {!named && <hr />}
+                    <button
+                      type="button"
+                      data-editors-item=""
+                      data-editors-connects=""
+                      aria-current={repoId === picture?.repoId ? "page" : undefined}
+                      onClick={() => show(`${CONNECTS}${repoId}`)}
+                    >
+                      {m.connectsTitle()}
+                      <ToLook count={connected.get(repoId)?.look.length ?? 0} />
+                    </button>
+                  </>
+                )}
               </section>
             ))}
           </nav>
@@ -192,6 +227,24 @@ export function EditorsScreen() {
                   },
                 }
               }
+            />
+          ) : picture && found ? (
+            <ConnectsScreen
+              key={picture.repoId}
+              repoId={picture.repoId}
+              found={found}
+              picked={lastThing.get(picture.repoId) ?? null}
+              onPick={(thing) => {
+                if (thing) lastThing.set(picture.repoId, thing.key);
+                else lastThing.delete(picture.repoId);
+                draw((n) => n + 1);
+              }}
+              onOpen={(thing, editor) => {
+                lastThing.set(picture.repoId, thing.key);
+                show(`${picture.repoId}/${editor}`);
+                setBack({ key: openKey ?? "", title: m.connectsTitle(), opened: null });
+                setGoTo({ source: thing.source, id: thing.id });
+              }}
             />
           ) : (
             <main data-editors-main="">
@@ -373,11 +426,11 @@ function OpenEditor({
 
   const lost = useMemo(() => {
     if (!editor || Object.keys(data).length === 0) return [];
-    for (const { at, name } of namesIn(editor, data)) known.set(`${repoId}${at}`, name);
+    knowNames(repoId, editor, data);
     return lostLinks(editor, data);
   }, [editor, data, repoId]);
   const lostWords = ({ name, source, to }: LostLink) =>
-    m.editorLost({ name, gone: known.get(`${repoId}${nameAt(source, to)}`) ?? to });
+    m.editorLost({ name, gone: knownName(repoId, source, to) ?? to });
   const tries = JSON.stringify(view?.tries);
   const problems = [
     ...(view?.problems ?? []),
@@ -534,10 +587,13 @@ function OpenEditor({
                 listing,
                 { source: sourceOf(editor, path), id: record },
                 opened,
-                opened ? known.get(`${repoId}${nameAt(opened.source, opened.id)}`) : undefined,
+                opened ? knownName(repoId, opened.source, opened.id) : undefined,
               )
             }
-            onOpen={setOpened}
+            onOpen={(at) => {
+              setOpened(at);
+              if (at) lastThing.set(repoId, nameAt(at.source, at.id));
+            }}
           />
         </Suspense>
       </PanelBoundary>

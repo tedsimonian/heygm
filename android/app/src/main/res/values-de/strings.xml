@@ -2029,6 +2029,22 @@
     <string name="composerTooLargeForHome">Diese Nachricht ist zu lang, um sie auf einmal an den anderen Computer zu senden. Sende weniger Bilder oder kürzere Dateien mit, oder aktualisiere HeyGM dort.</string>
     <string name="composerTooLongShorten">Zu lang zum Senden. Kürze es zuerst.</string>
     <string name="composerWordsOnly">Bis HeyGM aktualisiert ist, können nur Worte gesendet werden. Entferne die Bilder und Dateien, um dies zu senden.</string>
+    <string name="connectsAlone">%1$s ist noch mit nichts verbunden.</string>
+    <string name="connectsFewer">Weniger zeigen</string>
+    <string name="connectsFine">Nichts fehlt.</string>
+    <string name="connectsHint">Klick etwas an, um zu sehen, was davon abhängt.</string>
+    <plurals name="connectsLook">
+        <item quantity="one">%1$s Sache zum Ansehen</item>
+        <item quantity="other">%1$s Sachen zum Ansehen</item>
+    </plurals>
+    <string name="connectsMore">%1$s weitere</string>
+    <string name="connectsOpen">%1$s öffnen</string>
+    <string name="connectsTitle">Wie alles zusammenhängt</string>
+    <plurals name="connectsTouches">
+        <item quantity="one">Änderst du %2$s, betrifft das %1$s andere Sache.</item>
+        <item quantity="other">Änderst du %2$s, betrifft das %1$s andere Sachen.</item>
+    </plurals>
+    <string name="connectsUnreached">Nichts führt zu %1$s.</string>
     <string name="correctionEndedNoProject">Das genannte Projekt ist nicht mehr verfügbar.</string>
     <string name="correctionEndedNotNeeded">Diese Korrektur braucht keine neue dauerhafte Anweisung.</string>
     <string name="correctionEndedNotSaved">Die gewählte Anweisung konnte nicht gespeichert werden.</string>

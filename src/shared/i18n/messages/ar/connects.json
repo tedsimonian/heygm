@@ -1,0 +1,28 @@
+{
+  "connectsAlone": "{name} غير مرتبط بأي شيء بعد.",
+  "connectsFewer": "عرض أقل",
+  "connectsFine": "لا ينقص شيء.",
+  "connectsHint": "اضغط على شيء لترى ما الذي يؤثّر فيه.",
+  "connectsLook": {
+    "plural": "count",
+    "zero": "لا شيء يحتاج إلى نظرة",
+    "one": "شيء واحد يحتاج إلى نظرة",
+    "two": "شيئان يحتاجان إلى نظرة",
+    "few": "{count} أشياء تحتاج إلى نظرة",
+    "many": "{count} شيئًا يحتاج إلى نظرة",
+    "other": "{count} شيء يحتاج إلى نظرة"
+  },
+  "connectsMore": "{count} أخرى",
+  "connectsOpen": "فتح {name}",
+  "connectsTitle": "كيف تترابط الأشياء",
+  "connectsTouches": {
+    "plural": "count",
+    "zero": "تغيير {name} لا يمسّ شيئًا آخر.",
+    "one": "تغيير {name} يمسّ شيئًا آخر واحدًا.",
+    "two": "تغيير {name} يمسّ شيئين آخرين.",
+    "few": "تغيير {name} يمسّ {count} أشياء أخرى.",
+    "many": "تغيير {name} يمسّ {count} شيئًا آخر.",
+    "other": "تغيير {name} يمسّ {count} شيء آخر."
+  },
+  "connectsUnreached": "لا شيء يقود إلى {name}."
+}

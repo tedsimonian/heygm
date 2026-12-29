@@ -2019,6 +2019,54 @@
       <string>%1$ld سطر</string>
     </dict>
   </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا شيء يحتاج إلى نظرة</string>
+      <key>one</key>
+      <string>شيء واحد يحتاج إلى نظرة</string>
+      <key>two</key>
+      <string>شيئان يحتاجان إلى نظرة</string>
+      <key>few</key>
+      <string>%1$ld أشياء تحتاج إلى نظرة</string>
+      <key>many</key>
+      <string>%1$ld شيئًا يحتاج إلى نظرة</string>
+      <key>other</key>
+      <string>%1$ld شيء يحتاج إلى نظرة</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تغيير %2$@ لا يمسّ شيئًا آخر.</string>
+      <key>one</key>
+      <string>تغيير %2$@ يمسّ شيئًا آخر واحدًا.</string>
+      <key>two</key>
+      <string>تغيير %2$@ يمسّ شيئين آخرين.</string>
+      <key>few</key>
+      <string>تغيير %2$@ يمسّ %1$ld أشياء أخرى.</string>
+      <key>many</key>
+      <string>تغيير %2$@ يمسّ %1$ld شيئًا آخر.</string>
+      <key>other</key>
+      <string>تغيير %2$@ يمسّ %1$ld شيء آخر.</string>
+    </dict>
+  </dict>
   <key>crewAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

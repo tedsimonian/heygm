@@ -1690,6 +1690,14 @@
 "composerTooLargeForHome" = "這則訊息太長，無法一次傳送到另一台電腦。請少附一些圖片或縮短檔案，或者更新那邊的 HeyGM。";
 "composerTooLongShorten" = "太長了，無法傳送。請先縮短。";
 "composerWordsOnly" = "在 HeyGM 更新之前只能傳送文字。請移除圖片和檔案後再傳送。";
+"connectsAlone" = "%1$@ 還沒有和任何東西關聯。";
+"connectsFewer" = "收合";
+"connectsFine" = "什麼都不缺。";
+"connectsHint" = "點一個，看看它會影響什麼。";
+"connectsMore" = "還有 %1$@ 個";
+"connectsOpen" = "開啟 %1$@";
+"connectsTitle" = "關聯圖";
+"connectsUnreached" = "沒有任何東西通往 %1$@。";
 "correctionEndedNoProject" = "所指的專案已無法使用。";
 "correctionEndedNotNeeded" = "這次更正不需要新的常設指示。";
 "correctionEndedNotSaved" = "無法保存所選的指示。";
