@@ -32,5 +32,3 @@ One file on one computer:
 ```sh
 pnpm exec playwright test --no-deps tests/e2e/<file>.spec.ts
 ```
-
-What it does not see: Windows, a Mac, a real sign-in, a real AI and a real microphone.
