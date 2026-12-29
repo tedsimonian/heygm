@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "Nhấn hoặc giữ phím để nói. Lời bạn được chuyển thành chữ trên %1$@.";
 "settingsGeneralDictationKey" = "Phím đọc chính tả";
 "settingsGeneralDictationOnView" = "Nhấn hoặc giữ phím để đọc chính tả. Âm thanh không rời khỏi máy tính này, còn phím và công tắc chỉ áp dụng trên máy này.";
-"settingsGeneralDictationPicking" = "Nhấn phím %1$@ phải, %3$@ phải hoặc %4$@ phải để giữ khi đọc chính tả. Esc giữ nguyên phím %2$@ phải.";
+"settingsGeneralDictationPicking" = "Nhấn phím %1$@ phải, %4$@ phải, %5$@ phải hoặc %2$@ phải để dùng làm phím nói. Esc giữ nguyên phím %3$@ phải.";
 "settingsGeneralDictationPickingKey" = "nhấn một phím…";
 "settingsGeneralDictationRight" = "bên phải";
+"settingsGeneralDictationShiftWindows" = "Nếu bạn giữ Shift trong 8 giây, Windows có thể hỏi về Phím lọc. Khi nói lâu, hãy nhấn một lần để bắt đầu và một lần để dừng.";
 "settingsGeneralFirstMateModel" = "Mô hình AI của GM";
 "settingsGeneralFirstMateModelAccount" = "Mô hình và tài khoản của GM";
 "settingsGeneralHeading" = "Chung";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "Việc GM tự làm, vào lúc bạn chọn.";
 "settingsInnerKeepOpen" = "Giữ một danh sách luôn mở";
 "settingsInnerKeepOpenAbout" = "Chọn danh sách nào nằm cạnh studio của bạn.";
-"settingsInnerKeys" = "Đổi phím";
-"settingsInnerKeysAbout" = "Mọi phím, trong một danh sách tìm kiếm được.";
+"settingsInnerKeys" = "Phím tắt";
+"settingsInnerKeysAbout" = "Xem mọi phím tắt và đổi phím bạn muốn.";
 "settingsInnerLinks" = "Kết nối khác";
 "settingsInnerLinksAbout" = "Nơi giữ mã của bạn, và các ứng dụng công việc.";
 "settingsInnerModels" = "Mô hình cho công việc";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@ đã chạy “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ chạy “%1$@” %3$@, và bắt đầu bằng phím này";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
+"settingsKeyboardGiveBack" = "Trả lại phím";
+"settingsKeyboardGroupCards" = "Câu hỏi và thẻ";
+"settingsKeyboardGroupLook" = "Kích thước, âm thanh và riêng tư";
+"settingsKeyboardGroupMove" = "Di chuyển";
+"settingsKeyboardGroupOpen" = "Tìm và mở";
+"settingsKeyboardGroupWrite" = "Nói và viết";
 "settingsKeyboardJobChangesInputSource" = "%1$@ đổi nguồn nhập";
 "settingsKeyboardJobCharacterBack" = "%1$@ lùi một ký tự";
 "settingsKeyboardJobCharacterForward" = "%1$@ tiến một ký tự";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "Đang lưu…";
 "settingsKeyboardPreset" = "Kiểu phím";
 "settingsKeyboardPresetDescription" = "Một bộ phím hoàn chỉnh để bắt đầu. Mỗi bộ giữ lại các phím bạn đã tùy chỉnh trong đó.";
+"settingsKeyboardPresetStandard" = "Tiêu chuẩn";
 "settingsKeyboardPress" = "Nhấn các phím bạn muốn.";
-"settingsKeyboardRecord" = "Ghi phím";
-"settingsKeyboardRecordLabel" = "Ghi phím cho %1$@";
+"settingsKeyboardRecord" = "Đổi phím";
+"settingsKeyboardRecordLabel" = "Đổi phím cho %1$@";
 "settingsKeyboardRecorderKeys" = "Enter để lưu · %1$@ thêm cạnh các phím khác · Esc để hủy";
 "settingsKeyboardRecorderKeysSecond" = "Enter để lưu · %1$@ thêm cạnh các phím khác · Esc để hủy · Nhấn thêm một phím nữa để tạo tổ hợp hai phím";
 "settingsKeyboardRecordingLabel" = "Đang ghi phím cho %1$@";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu HeyGM không nhận ra ô nhập văn bản của thẻ.";
 "settingsKeyboardWarningOption" = "Khi đã thành phím tắt, %1$@ sẽ không còn gõ được vào ô nhập văn bản nào nữa.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ gõ ra “%1$@”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.";
+"settingsKeyboardWithoutKey" = "“%1$@” đã nhường phím cho lệnh này và vẫn chưa có phím.";
 "settingsLanguage" = "Ngôn ngữ";
 "settingsLanguageDefault" = "%1$@ (mặc định)";
 "settingsLanguageDescription" = "Ngôn ngữ hiển thị trên HeyGM, và ngôn ngữ GM cùng các trợ thủ dùng để viết cho bạn.";

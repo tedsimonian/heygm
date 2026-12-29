@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "말하려면 키를 누르거나 누르고 있으세요. 받아쓰기는 %1$@에서 처리돼요.";
 "settingsGeneralDictationKey" = "받아쓰기 키";
 "settingsGeneralDictationOnView" = "키를 누르거나 길게 눌러 받아쓰세요. 음성은 이 컴퓨터 밖으로 나가지 않고 키와 스위치 설정도 이 컴퓨터에만 적용돼요.";
-"settingsGeneralDictationPicking" = "받아쓰기 때 누르고 있을 키로 오른쪽 %1$@, 오른쪽 %3$@, 오른쪽 %4$@ 중 하나를 누르세요. Esc를 누르면 오른쪽 %2$@ 키를 그대로 써요.";
+"settingsGeneralDictationPicking" = "말하기 키로 쓸 오른쪽 %1$@, 오른쪽 %4$@, 오른쪽 %5$@, 오른쪽 %2$@ 중 하나를 누르세요. Esc를 누르면 오른쪽 %3$@ 키를 그대로 써요.";
 "settingsGeneralDictationPickingKey" = "키를 누르세요…";
 "settingsGeneralDictationRight" = "오른쪽";
+"settingsGeneralDictationShiftWindows" = "Shift를 8초 동안 누르고 있으면 Windows가 필터 키를 물어볼 수 있어요. 길게 말할 때는 한 번 눌러 시작하고 한 번 더 눌러 멈추세요.";
 "settingsGeneralFirstMateModel" = "GM의 AI 모델";
 "settingsGeneralFirstMateModelAccount" = "GM 모델과 계정";
 "settingsGeneralHeading" = "일반";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "정한 시간에 GM이 스스로 하는 일이에요.";
 "settingsInnerKeepOpen" = "목록 열어 두기";
 "settingsInnerKeepOpenAbout" = "스튜디오 옆에 둘 목록을 고르세요.";
-"settingsInnerKeys" = "키 바꾸기";
-"settingsInnerKeysAbout" = "모든 키를 검색할 수 있는 목록 하나로 봐요.";
+"settingsInnerKeys" = "키보드 단축키";
+"settingsInnerKeysAbout" = "모든 단축키를 보고 원하는 대로 바꿔요.";
 "settingsInnerLinks" = "다른 연결";
 "settingsInnerLinksAbout" = "코드를 보관하는 곳과 업무용 앱이에요.";
 "settingsInnerModels" = "작업별 모델";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@은(는) %3$@ 이미 “%1$@”을(를) 실행해요";
 "settingsKeyboardClashStarts" = "%2$@은(는) %3$@ “%1$@”을(를) 실행하고, 이 키로 시작해요";
 "settingsKeyboardFree" = "다른 명령이 쓰지 않는 키예요.";
+"settingsKeyboardGiveBack" = "키 돌려주기";
+"settingsKeyboardGroupCards" = "질문과 카드";
+"settingsKeyboardGroupLook" = "크기, 소리, 개인정보";
+"settingsKeyboardGroupMove" = "이동하기";
+"settingsKeyboardGroupOpen" = "찾기와 열기";
+"settingsKeyboardGroupWrite" = "말하기와 쓰기";
 "settingsKeyboardJobChangesInputSource" = "%1$@은(는) 입력 소스를 바꿔요";
 "settingsKeyboardJobCharacterBack" = "%1$@은(는) 한 글자 뒤로 이동해요";
 "settingsKeyboardJobCharacterForward" = "%1$@은(는) 한 글자 앞으로 이동해요";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "저장 중...";
 "settingsKeyboardPreset" = "키 스타일";
 "settingsKeyboardPresetDescription" = "처음 시작할 키 묶음 전체예요. 각 프리셋은 그 안에서 바꾼 키를 기억해요.";
+"settingsKeyboardPresetStandard" = "표준";
 "settingsKeyboardPress" = "원하는 키를 누르세요.";
-"settingsKeyboardRecord" = "기록";
-"settingsKeyboardRecordLabel" = "%1$@에 쓸 키 기록";
+"settingsKeyboardRecord" = "키 바꾸기";
+"settingsKeyboardRecordLabel" = "%1$@에 쓸 키 바꾸기";
 "settingsKeyboardRecorderKeys" = "Enter 저장 · %1$@ 다른 키 옆에 추가 · Esc 취소";
 "settingsKeyboardRecorderKeysSecond" = "Enter 저장 · %1$@ 다른 키 옆에 추가 · Esc 취소 · 지금 다른 키를 누르면 두 키를 이어 누르는 키가 돼요";
 "settingsKeyboardRecordingLabel" = "%1$@에 쓸 키를 기록하는 중";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "이 키를 한 번만 눌러도 카드에 답하거나 카드를 닫을 수 있어요. HeyGM가 카드의 입력란을 알아보지 못하면 카드 안에서 입력하는 중에도 그럴 수 있어요.";
 "settingsKeyboardWarningOption" = "단축키로 정하면 어떤 입력란에서도 %1$@ 키로 입력할 수 없게 돼요.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 키를 누르면 “%1$@” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.";
+"settingsKeyboardWithoutKey" = "“%1$@”의 키가 이 명령으로 옮겨져 아직 키가 없어요.";
 "settingsLanguage" = "언어";
 "settingsLanguageDefault" = "%1$@(기본)";
 "settingsLanguageDescription" = "HeyGM가 보여 주는 말, 그리고 GM과 도우미들이 여러분에게 쓰는 언어예요.";

@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "Presiona o mantén la tecla para hablar. Tus palabras se transcriben en %1$@.";
 "settingsGeneralDictationKey" = "Tecla de dictado";
 "settingsGeneralDictationOnView" = "Presiona la tecla o mantenla presionada para dictar. El audio, la tecla y el interruptor se quedan en esta computadora.";
-"settingsGeneralDictationPicking" = "Presiona %1$@ derecha, %3$@ derecha o %4$@ derecha para elegir la tecla que mantendrás para dictar. Esc conserva %2$@ derecha.";
+"settingsGeneralDictationPicking" = "Presiona %1$@ derecha, %4$@ derecha, %5$@ derecha o %2$@ derecha para usarla como tecla para hablar. Esc conserva %3$@ derecha.";
 "settingsGeneralDictationPickingKey" = "presiona una tecla…";
 "settingsGeneralDictationRight" = "derecha";
+"settingsGeneralDictationShiftWindows" = "Si mantienes Shift 8 segundos, Windows puede preguntarte por las teclas filtro. Para hablar más tiempo, presiónala una vez para empezar y otra para parar.";
 "settingsGeneralFirstMateModel" = "El modelo de IA de tu GM";
 "settingsGeneralFirstMateModelAccount" = "Modelo y cuenta del GM";
 "settingsGeneralHeading" = "General";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "Tareas que tu GM hace solo, a la hora que elijas.";
 "settingsInnerKeepOpen" = "Dejar una lista abierta";
 "settingsInnerKeepOpenAbout" = "Elige qué listas se quedan junto a tu estudio.";
-"settingsInnerKeys" = "Cambiar una tecla";
-"settingsInnerKeysAbout" = "Todas las teclas en una lista donde puedes buscar.";
+"settingsInnerKeys" = "Atajos de teclado";
+"settingsInnerKeysAbout" = "Mira todos los atajos y cambia el que quieras.";
 "settingsInnerLinks" = "Otras conexiones";
 "settingsInnerLinksAbout" = "Dónde se guarda tu código, y tus apps de trabajo.";
 "settingsInnerModels" = "Modelos para las tareas";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@ ya ejecuta «%1$@» %3$@";
 "settingsKeyboardClashStarts" = "%2$@ ejecuta «%1$@» %3$@, y empieza con esta tecla";
 "settingsKeyboardFree" = "Ningún otro comando la usa.";
+"settingsKeyboardGiveBack" = "Devolvérsela";
+"settingsKeyboardGroupCards" = "Preguntas y tarjetas";
+"settingsKeyboardGroupLook" = "Tamaño, sonido y privacidad";
+"settingsKeyboardGroupMove" = "Moverse";
+"settingsKeyboardGroupOpen" = "Buscar y abrir";
+"settingsKeyboardGroupWrite" = "Hablar y escribir";
 "settingsKeyboardJobChangesInputSource" = "%1$@ cambia la fuente de entrada";
 "settingsKeyboardJobCharacterBack" = "%1$@ retrocede un carácter";
 "settingsKeyboardJobCharacterForward" = "%1$@ avanza un carácter";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "Guardando...";
 "settingsKeyboardPreset" = "Estilo de teclas";
 "settingsKeyboardPresetDescription" = "Un conjunto completo de teclas desde el que empezar. Cada uno conserva las teclas que cambies en él.";
+"settingsKeyboardPresetStandard" = "Estándar";
 "settingsKeyboardPress" = "Presiona las teclas que quieras.";
-"settingsKeyboardRecord" = "Grabar";
-"settingsKeyboardRecordLabel" = "Grabar una tecla para %1$@";
+"settingsKeyboardRecord" = "Cambiar tecla";
+"settingsKeyboardRecordLabel" = "Cambiar tecla de %1$@";
 "settingsKeyboardRecorderKeys" = "Enter guarda · %1$@ la agrega junto a las demás teclas · Esc cancela";
 "settingsKeyboardRecorderKeysSecond" = "Enter guarda · %1$@ la agrega junto a las demás teclas · Esc cancela · Otra tecla ahora forma una secuencia de dos teclas";
 "settingsKeyboardRecordingLabel" = "Grabando una tecla para %1$@";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "Una sola pulsación de esta tecla puede responder o cerrar una tarjeta. También puede pasar mientras escribes dentro de una tarjeta si HeyGM no reconoce su campo de texto.";
 "settingsKeyboardWarningOption" = "%1$@ dejará de escribir en cualquier campo de texto en cuanto sea un atajo.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ escribe «%1$@», y ningún campo de texto lo aceptará de esta tecla en cuanto sea un atajo.";
+"settingsKeyboardWithoutKey" = "«%1$@» cedió su tecla a este y sigue sin tecla.";
 "settingsLanguage" = "Idioma";
 "settingsLanguageDefault" = "%1$@ (predeterminado)";
 "settingsLanguageDescription" = "Las palabras que muestra HeyGM y el idioma en que te escriben tu GM y tus ayudantes.";
@@ -10410,7 +10419,7 @@
 "shellPromptOnCall" = "habla o escribe";
 "shellPromptReturnToMessage" = "presiona %1$@ para escribir un mensaje";
 "shellPromptReturnToMessageShort" = "presiona %1$@ para escribir";
-"shellPromptReturnToMessageShortest" = "%1$@ para escribir";
+"shellPromptReturnToMessageShortest" = "%1$@: escribir";
 "shellPromptTranscribing" = "transcribiendo lo que dijiste";
 "shellPromptTranscribingShort" = "transcribiendo";
 "shellPromptVoice" = "escribe, o presiona o mantén %1$@ derecha para hablar";

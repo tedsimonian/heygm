@@ -8802,9 +8802,10 @@
     <string name="settingsGeneralDictationDescription">Nhấn hoặc giữ phím để nói. Lời bạn được chuyển thành chữ trên %1$s.</string>
     <string name="settingsGeneralDictationKey">Phím đọc chính tả</string>
     <string name="settingsGeneralDictationOnView">Nhấn hoặc giữ phím để đọc chính tả. Âm thanh không rời khỏi máy tính này, còn phím và công tắc chỉ áp dụng trên máy này.</string>
-    <string name="settingsGeneralDictationPicking">Nhấn phím %1$s phải, %3$s phải hoặc %4$s phải để giữ khi đọc chính tả. Esc giữ nguyên phím %2$s phải.</string>
+    <string name="settingsGeneralDictationPicking">Nhấn phím %1$s phải, %4$s phải, %5$s phải hoặc %2$s phải để dùng làm phím nói. Esc giữ nguyên phím %3$s phải.</string>
     <string name="settingsGeneralDictationPickingKey">nhấn một phím…</string>
     <string name="settingsGeneralDictationRight">bên phải</string>
+    <string name="settingsGeneralDictationShiftWindows">Nếu bạn giữ Shift trong 8 giây, Windows có thể hỏi về Phím lọc. Khi nói lâu, hãy nhấn một lần để bắt đầu và một lần để dừng.</string>
     <string name="settingsGeneralFirstMateModel">Mô hình AI của GM</string>
     <string name="settingsGeneralFirstMateModelAccount">Mô hình và tài khoản của GM</string>
     <string name="settingsGeneralHeading">Chung</string>
@@ -9019,8 +9020,8 @@
     <string name="settingsInnerJobsAbout">Việc GM tự làm, vào lúc bạn chọn.</string>
     <string name="settingsInnerKeepOpen">Giữ một danh sách luôn mở</string>
     <string name="settingsInnerKeepOpenAbout">Chọn danh sách nào nằm cạnh studio của bạn.</string>
-    <string name="settingsInnerKeys">Đổi phím</string>
-    <string name="settingsInnerKeysAbout">Mọi phím, trong một danh sách tìm kiếm được.</string>
+    <string name="settingsInnerKeys">Phím tắt</string>
+    <string name="settingsInnerKeysAbout">Xem mọi phím tắt và đổi phím bạn muốn.</string>
     <string name="settingsInnerLinks">Kết nối khác</string>
     <string name="settingsInnerLinksAbout">Nơi giữ mã của bạn, và các ứng dụng công việc.</string>
     <string name="settingsInnerModels">Mô hình cho công việc</string>
@@ -9185,6 +9186,12 @@
     <string name="settingsKeyboardClashSame">%2$s đã chạy “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s chạy “%1$s” %3$s, và bắt đầu bằng phím này</string>
     <string name="settingsKeyboardFree">Không có lệnh nào khác dùng phím này.</string>
+    <string name="settingsKeyboardGiveBack">Trả lại phím</string>
+    <string name="settingsKeyboardGroupCards">Câu hỏi và thẻ</string>
+    <string name="settingsKeyboardGroupLook">Kích thước, âm thanh và riêng tư</string>
+    <string name="settingsKeyboardGroupMove">Di chuyển</string>
+    <string name="settingsKeyboardGroupOpen">Tìm và mở</string>
+    <string name="settingsKeyboardGroupWrite">Nói và viết</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s đổi nguồn nhập</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s lùi một ký tự</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s tiến một ký tự</string>
@@ -9260,9 +9267,10 @@
     <string name="settingsKeyboardPrefixSaving">Đang lưu…</string>
     <string name="settingsKeyboardPreset">Kiểu phím</string>
     <string name="settingsKeyboardPresetDescription">Một bộ phím hoàn chỉnh để bắt đầu. Mỗi bộ giữ lại các phím bạn đã tùy chỉnh trong đó.</string>
+    <string name="settingsKeyboardPresetStandard">Tiêu chuẩn</string>
     <string name="settingsKeyboardPress">Nhấn các phím bạn muốn.</string>
-    <string name="settingsKeyboardRecord">Ghi phím</string>
-    <string name="settingsKeyboardRecordLabel">Ghi phím cho %1$s</string>
+    <string name="settingsKeyboardRecord">Đổi phím</string>
+    <string name="settingsKeyboardRecordLabel">Đổi phím cho %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter để lưu · %1$s thêm cạnh các phím khác · Esc để hủy</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter để lưu · %1$s thêm cạnh các phím khác · Esc để hủy · Nhấn thêm một phím nữa để tạo tổ hợp hai phím</string>
     <string name="settingsKeyboardRecordingLabel">Đang ghi phím cho %1$s</string>
@@ -9301,6 +9309,7 @@
     <string name="settingsKeyboardWarningClose">Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu HeyGM không nhận ra ô nhập văn bản của thẻ.</string>
     <string name="settingsKeyboardWarningOption">Khi đã thành phím tắt, %1$s sẽ không còn gõ được vào ô nhập văn bản nào nữa.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s gõ ra “%1$s”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.</string>
+    <string name="settingsKeyboardWithoutKey">“%1$s” đã nhường phím cho lệnh này và vẫn chưa có phím.</string>
     <string name="settingsLanguage">Ngôn ngữ</string>
     <string name="settingsLanguageDefault">%1$s (mặc định)</string>
     <string name="settingsLanguageDescription">Ngôn ngữ hiển thị trên HeyGM, và ngôn ngữ GM cùng các trợ thủ dùng để viết cho bạn.</string>

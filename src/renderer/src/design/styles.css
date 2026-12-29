@@ -484,6 +484,17 @@ html[data-card-maximized] [data-prompt-notices] {
   text-align: center;
   color: var(--fg-3);
 }
+/* A hint that names a key is drawn over the field with the key itself, so
+   the placeholder's own words only hold the place for a screen reader. */
+[data-keyed-hint]::placeholder {
+  color: transparent;
+}
+[data-composer-hint] {
+  color: var(--fg-3);
+}
+[data-voice-input-field] + [data-composer-hint] {
+  text-align: center;
+}
 
 /* Stage reveals never own geometry, the pager, or close-out. Keyed surfaces
    restart on interruption; the shared reduced-motion token makes this a cut.

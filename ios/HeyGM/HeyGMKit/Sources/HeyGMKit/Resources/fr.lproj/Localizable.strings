@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "Appuyez sur la touche ou maintenez-la pour parler. Vos paroles sont transcrites sur %1$@.";
 "settingsGeneralDictationKey" = "Touche de dictée";
 "settingsGeneralDictationOnView" = "Appuyez sur la touche ou maintenez-la pour dicter. Le son, la touche et le réglage restent sur cet ordinateur.";
-"settingsGeneralDictationPicking" = "Appuyez sur %1$@ droite, %3$@ droite ou %4$@ droite pour choisir la touche à maintenir pendant la dictée. Esc conserve %2$@ droite.";
+"settingsGeneralDictationPicking" = "Appuyez sur %1$@ droite, %4$@ droite, %5$@ droite ou %2$@ droite pour en faire votre touche pour parler. Esc conserve %3$@ droite.";
 "settingsGeneralDictationPickingKey" = "appuyez sur une touche…";
 "settingsGeneralDictationRight" = "droite";
+"settingsGeneralDictationShiftWindows" = "Si vous maintenez Shift 8 secondes, Windows peut vous proposer les touches filtres. Pour parler longtemps, appuyez une fois pour commencer et une fois pour arrêter.";
 "settingsGeneralFirstMateModel" = "Le modèle d’IA de votre GM";
 "settingsGeneralFirstMateModelAccount" = "Modèle et compte du GM";
 "settingsGeneralHeading" = "Général";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "Des tâches que votre GM fait tout seul, à l’heure choisie.";
 "settingsInnerKeepOpen" = "Garder une liste ouverte";
 "settingsInnerKeepOpenAbout" = "Choisissez les listes qui restent à côté de votre studio.";
-"settingsInnerKeys" = "Changer une touche";
-"settingsInnerKeysAbout" = "Toutes les touches, dans une liste où chercher.";
+"settingsInnerKeys" = "Raccourcis clavier";
+"settingsInnerKeysAbout" = "Voyez tous les raccourcis et changez ceux que vous voulez.";
 "settingsInnerLinks" = "Autres connexions";
 "settingsInnerLinksAbout" = "Où se trouve votre code, et vos apps de travail.";
 "settingsInnerModels" = "Modèles pour les tâches";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@ lance déjà « %1$@ » %3$@";
 "settingsKeyboardClashStarts" = "%2$@ lance « %1$@ » %3$@, et commence par cette touche";
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
+"settingsKeyboardGiveBack" = "Le lui rendre";
+"settingsKeyboardGroupCards" = "Questions et cartes";
+"settingsKeyboardGroupLook" = "Taille, son et confidentialité";
+"settingsKeyboardGroupMove" = "Se déplacer";
+"settingsKeyboardGroupOpen" = "Trouver et ouvrir";
+"settingsKeyboardGroupWrite" = "Parler et écrire";
 "settingsKeyboardJobChangesInputSource" = "%1$@ change de source de saisie";
 "settingsKeyboardJobCharacterBack" = "%1$@ recule d’un caractère";
 "settingsKeyboardJobCharacterForward" = "%1$@ avance d’un caractère";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "Enregistrement...";
 "settingsKeyboardPreset" = "Style de touches";
 "settingsKeyboardPresetDescription" = "Un ensemble complet de raccourcis comme point de départ. Chacun conserve les raccourcis que vous y modifiez.";
+"settingsKeyboardPresetStandard" = "Standard";
 "settingsKeyboardPress" = "Appuyez sur les touches voulues.";
-"settingsKeyboardRecord" = "Capturer";
-"settingsKeyboardRecordLabel" = "Capturer une touche pour %1$@";
+"settingsKeyboardRecord" = "Changer de raccourci";
+"settingsKeyboardRecordLabel" = "Changer de raccourci pour %1$@";
 "settingsKeyboardRecorderKeys" = "Enter enregistre · %1$@ l’ajoute à côté des autres raccourcis · Esc annule";
 "settingsKeyboardRecorderKeysSecond" = "Enter enregistre · %1$@ l’ajoute à côté des autres raccourcis · Esc annule · Une autre touche maintenant en fait un raccourci à deux touches";
 "settingsKeyboardRecordingLabel" = "Capture d’une touche pour %1$@";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si HeyGM ne reconnaît pas son champ de texte.";
 "settingsKeyboardWarningOption" = "%1$@ ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ saisit « %1$@ » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.";
+"settingsKeyboardWithoutKey" = "« %1$@ » a cédé son raccourci à cette commande et n’en a toujours pas.";
 "settingsLanguage" = "Langue";
 "settingsLanguageDefault" = "%1$@ (par défaut)";
 "settingsLanguageDescription" = "Les mots affichés par HeyGM, et la langue dans laquelle votre GM et les assistants vous écrivent.";

@@ -13,7 +13,7 @@ A part may stand up to one pixel away, since systems round letters differently.
 The pictures are for a person to look at and are not compared by pixel, because each system smooths letters its own way.
 
 What a system or a computer itself decides is evened out while a screen is read:
-the names of keys (⌘ or Ctrl),
+the keys of a hint (⌘ K or Ctrl K), each read as one cap that says Key,
 the computer's name,
 folders,
 and the parts hidden at the top of `drawn` in the spec,

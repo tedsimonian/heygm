@@ -9073,9 +9073,10 @@
     <string name="settingsGeneralDictationDescription">Drück oder halte die Taste, um zu sprechen. Deine Worte werden auf %1$s transkribiert.</string>
     <string name="settingsGeneralDictationKey">Diktiertaste</string>
     <string name="settingsGeneralDictationOnView">Drück oder halte die Taste zum Diktieren. Deine Stimme, die Taste und der Schalter bleiben auf diesem Computer.</string>
-    <string name="settingsGeneralDictationPicking">Drück rechte %1$s, rechte %3$s oder rechte %4$s als Taste, die du fürs Diktat hältst. Esc behält rechte %2$s.</string>
+    <string name="settingsGeneralDictationPicking">Drück rechte %1$s, rechte %4$s, rechte %5$s oder rechte %2$s, um sie zu deiner Sprechtaste zu machen. Esc behält rechte %3$s.</string>
     <string name="settingsGeneralDictationPickingKey">Taste drücken…</string>
     <string name="settingsGeneralDictationRight">rechts</string>
+    <string name="settingsGeneralDictationShiftWindows">Wenn du Shift 8 Sekunden hältst, fragt Windows vielleicht nach der Anschlagverzögerung. Drück sie bei langen Texten einmal zum Starten und einmal zum Stoppen.</string>
     <string name="settingsGeneralFirstMateModel">Das KI-Modell deines GM</string>
     <string name="settingsGeneralFirstMateModelAccount">Modell und Konto des GM</string>
     <string name="settingsGeneralHeading">Allgemein</string>
@@ -9301,8 +9302,8 @@
     <string name="settingsInnerJobsAbout">Aufgaben, die dein GM von selbst erledigt, wann du willst.</string>
     <string name="settingsInnerKeepOpen">Eine Liste offen halten</string>
     <string name="settingsInnerKeepOpenAbout">Wähle, welche Listen neben deinem Studio bleiben.</string>
-    <string name="settingsInnerKeys">Eine Taste ändern</string>
-    <string name="settingsInnerKeysAbout">Alle Tasten in einer Liste, die du durchsuchen kannst.</string>
+    <string name="settingsInnerKeys">Tastenkürzel</string>
+    <string name="settingsInnerKeysAbout">Sieh dir alle Tastenkürzel an und ändere sie, wie du willst.</string>
     <string name="settingsInnerLinks">Andere Verbindungen</string>
     <string name="settingsInnerLinksAbout">Wo dein Code liegt, und deine Arbeits-Apps.</string>
     <string name="settingsInnerModels">Modelle für Aufgaben</string>
@@ -9471,6 +9472,12 @@
     <string name="settingsKeyboardClashSame">%2$s führt %3$s bereits „%1$s“ aus</string>
     <string name="settingsKeyboardClashStarts">%2$s führt %3$s „%1$s“ aus und beginnt mit dieser Taste</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
+    <string name="settingsKeyboardGiveBack">Zurückgeben</string>
+    <string name="settingsKeyboardGroupCards">Fragen und Karten</string>
+    <string name="settingsKeyboardGroupLook">Größe, Ton und Privatsphäre</string>
+    <string name="settingsKeyboardGroupMove">Umherbewegen</string>
+    <string name="settingsKeyboardGroupOpen">Finden und öffnen</string>
+    <string name="settingsKeyboardGroupWrite">Sprechen und schreiben</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s wechselt die Eingabequelle</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s geht ein Zeichen zurück</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s geht ein Zeichen vor</string>
@@ -9547,9 +9554,10 @@
     <string name="settingsKeyboardPrefixSaving">Wird gespeichert ...</string>
     <string name="settingsKeyboardPreset">Tastenstil</string>
     <string name="settingsKeyboardPresetDescription">Ein vollständiger Tastensatz als Ausgangspunkt. Jede Vorlage behält die Tasten, die du darin änderst.</string>
+    <string name="settingsKeyboardPresetStandard">Standard</string>
     <string name="settingsKeyboardPress">Drück die gewünschten Tasten.</string>
-    <string name="settingsKeyboardRecord">Aufnehmen</string>
-    <string name="settingsKeyboardRecordLabel">Eine Taste für %1$s aufnehmen</string>
+    <string name="settingsKeyboardRecord">Taste ändern</string>
+    <string name="settingsKeyboardRecordLabel">Taste ändern für %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter speichert · %1$s fügt sie neben den anderen Tasten hinzu · Esc bricht ab</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter speichert · %1$s fügt sie neben den anderen Tasten hinzu · Esc bricht ab · Eine weitere Taste jetzt macht daraus eine Folge aus zwei Tasten</string>
     <string name="settingsKeyboardRecordingLabel">Eine Taste für %1$s wird aufgenommen</string>
@@ -9588,6 +9596,7 @@
     <string name="settingsKeyboardWarningClose">Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn HeyGM ihr Textfeld nicht erkennt.</string>
     <string name="settingsKeyboardWarningOption">%1$s tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s tippt „%1$s“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.</string>
+    <string name="settingsKeyboardWithoutKey">„%1$s“ hat seine Taste hierfür abgegeben und hat noch immer keine.</string>
     <string name="settingsLanguage">Sprache</string>
     <string name="settingsLanguageDefault">%1$s (Standard)</string>
     <string name="settingsLanguageDescription">Die Wörter, die HeyGM anzeigt, und die Sprache, in der dein GM und deine Helfer dir schreiben.</string>
@@ -11753,7 +11762,7 @@
     <string name="shellPromptOnCall">sprechen oder tippen</string>
     <string name="shellPromptReturnToMessage">drück %1$s, um eine Nachricht zu schreiben</string>
     <string name="shellPromptReturnToMessageShort">drück %1$s zum Schreiben</string>
-    <string name="shellPromptReturnToMessageShortest">%1$s zum Schreiben</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s: schreiben</string>
     <string name="shellPromptTranscribing">wandle um, was du gesagt hast</string>
     <string name="shellPromptTranscribingShort">wandle um</string>
     <string name="shellPromptVoice">tippen oder rechte %1$s drücken/halten zum Sprechen</string>

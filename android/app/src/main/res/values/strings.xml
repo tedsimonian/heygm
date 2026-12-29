@@ -9073,9 +9073,10 @@
     <string name="settingsGeneralDictationDescription">Press or hold the key to talk. Your words are transcribed on %1$s.</string>
     <string name="settingsGeneralDictationKey">Dictation key</string>
     <string name="settingsGeneralDictationOnView">Press or hold the key to dictate. Your audio, key and switch stay on this computer.</string>
-    <string name="settingsGeneralDictationPicking">Press right %1$s, right %3$s or right %4$s to hold for dictation. Esc keeps right %2$s.</string>
+    <string name="settingsGeneralDictationPicking">Press right %1$s, right %4$s, right %5$s or right %2$s to make it your talk key. Esc keeps right %3$s.</string>
     <string name="settingsGeneralDictationPickingKey">press a key…</string>
     <string name="settingsGeneralDictationRight">right</string>
+    <string name="settingsGeneralDictationShiftWindows">Windows may ask about Filter Keys if you hold Shift for 8 seconds. For long talks, press it once to start and once to stop.</string>
     <string name="settingsGeneralFirstMateModel">Your GM’s AI model</string>
     <string name="settingsGeneralFirstMateModelAccount">GM model and account</string>
     <string name="settingsGeneralHeading">General</string>
@@ -9301,8 +9302,8 @@
     <string name="settingsInnerJobsAbout">Jobs your GM does by itself, at a time you pick.</string>
     <string name="settingsInnerKeepOpen">Keep a list open</string>
     <string name="settingsInnerKeepOpenAbout">Choose which lists stay beside your studio.</string>
-    <string name="settingsInnerKeys">Change a key</string>
-    <string name="settingsInnerKeysAbout">Every key, in one list you can search.</string>
+    <string name="settingsInnerKeys">Keyboard shortcuts</string>
+    <string name="settingsInnerKeysAbout">See every shortcut, and change any of them.</string>
     <string name="settingsInnerLinks">Other connections</string>
     <string name="settingsInnerLinksAbout">Where your code is kept, and your work apps.</string>
     <string name="settingsInnerModels">Models for jobs</string>
@@ -9471,6 +9472,12 @@
     <string name="settingsKeyboardClashSame">%2$s already runs “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s runs “%1$s” %3$s, and starts with this key</string>
     <string name="settingsKeyboardFree">No other command uses it.</string>
+    <string name="settingsKeyboardGiveBack">Give it back</string>
+    <string name="settingsKeyboardGroupCards">Questions and cards</string>
+    <string name="settingsKeyboardGroupLook">Size, sound and privacy</string>
+    <string name="settingsKeyboardGroupMove">Move around</string>
+    <string name="settingsKeyboardGroupOpen">Find and open</string>
+    <string name="settingsKeyboardGroupWrite">Talk and write</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s changes the input source</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s moves back a character</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s moves forward a character</string>
@@ -9547,9 +9554,10 @@
     <string name="settingsKeyboardPrefixSaving">Saving...</string>
     <string name="settingsKeyboardPreset">Key style</string>
     <string name="settingsKeyboardPresetDescription">A whole set of keys to start from. Each keeps the keys you change in it.</string>
+    <string name="settingsKeyboardPresetStandard">Standard</string>
     <string name="settingsKeyboardPress">Press the keys you want.</string>
-    <string name="settingsKeyboardRecord">Record</string>
-    <string name="settingsKeyboardRecordLabel">Record a key for %1$s</string>
+    <string name="settingsKeyboardRecord">Change key</string>
+    <string name="settingsKeyboardRecordLabel">Change key for %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter saves · %1$s adds it beside the other keys · Esc cancels</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter saves · %1$s adds it beside the other keys · Esc cancels · Another key now makes it two keys</string>
     <string name="settingsKeyboardRecordingLabel">Recording a key for %1$s</string>
@@ -9588,6 +9596,7 @@
     <string name="settingsKeyboardWarningClose">One press of this key can answer or close a card. This can also happen while typing inside a card if HeyGM does not recognize its text field.</string>
     <string name="settingsKeyboardWarningOption">%1$s will no longer type in any text field once it is a shortcut.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s types “%1$s”, which no text field will take from this key once it is a shortcut.</string>
+    <string name="settingsKeyboardWithoutKey">“%1$s” gave up its key for this one, and still has no key.</string>
     <string name="settingsLanguage">Language</string>
     <string name="settingsLanguageDefault">%1$s (default)</string>
     <string name="settingsLanguageDescription">The words HeyGM shows, and the language your GM and helpers write to you in.</string>

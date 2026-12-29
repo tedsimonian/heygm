@@ -10157,9 +10157,10 @@
     <string name="settingsGeneralDictationDescription">اضغط المفتاح أو اضغط عليه مطولًا لتتحدث. يُحوَّل كلامك إلى نص على %1$s.</string>
     <string name="settingsGeneralDictationKey">مفتاح الإملاء</string>
     <string name="settingsGeneralDictationOnView">اضغط على المفتاح أو اضغط عليه مطولًا للإملاء. لا يغادر الصوت هذا الحاسوب، ولا يسري إعداد المفتاح وزر التشغيل إلا عليه.</string>
-    <string name="settingsGeneralDictationPicking">اضغط %1$s الأيمن أو %3$s الأيمن أو %4$s الأيمن ليصبح المفتاح الذي تضغط عليه مطولًا للإملاء. Esc يُبقي %2$s الأيمن.</string>
+    <string name="settingsGeneralDictationPicking">اضغط %1$s الأيمن أو %4$s الأيمن أو %5$s الأيمن أو %2$s الأيمن ليصبح مفتاح التحدث. Esc يُبقي %3$s الأيمن.</string>
     <string name="settingsGeneralDictationPickingKey">اضغط مفتاحًا…</string>
     <string name="settingsGeneralDictationRight">الأيمن</string>
+    <string name="settingsGeneralDictationShiftWindows">قد يسألك Windows عن مفاتيح التصفية إذا ضغطت على Shift لمدة 8 ثوانٍ. للكلام الطويل، اضغطه مرة للبدء ومرة للإيقاف.</string>
     <string name="settingsGeneralFirstMateModel">نموذج الذكاء الاصطناعي لـ GM</string>
     <string name="settingsGeneralFirstMateModelAccount">نموذج GM وحسابه</string>
     <string name="settingsGeneralHeading">عام</string>
@@ -10429,8 +10430,8 @@
     <string name="settingsInnerJobsAbout">مهام ينفّذها GM وحده في وقت تختاره.</string>
     <string name="settingsInnerKeepOpen">إبقاء قائمة مفتوحة</string>
     <string name="settingsInnerKeepOpenAbout">اختر القوائم التي تبقى بجانب الاستوديو.</string>
-    <string name="settingsInnerKeys">تغيير مفتاح</string>
-    <string name="settingsInnerKeysAbout">كل المفاتيح في قائمة واحدة يمكنك البحث فيها.</string>
+    <string name="settingsInnerKeys">اختصارات لوحة المفاتيح</string>
+    <string name="settingsInnerKeysAbout">اطّلع على كل الاختصارات، وغيّر أيًّا منها.</string>
     <string name="settingsInnerLinks">اتصالات أخرى</string>
     <string name="settingsInnerLinksAbout">أين تُحفظ شيفرتك، وتطبيقات عملك.</string>
     <string name="settingsInnerModels">النماذج للمهام</string>
@@ -10615,6 +10616,12 @@
     <string name="settingsKeyboardClashSame">%2$s يشغّل «%1$s» بالفعل %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s يشغّل «%1$s» %3$s، ويبدأ بهذا المفتاح</string>
     <string name="settingsKeyboardFree">لا يستخدمه أي أمر آخر.</string>
+    <string name="settingsKeyboardGiveBack">إعادة المفتاح</string>
+    <string name="settingsKeyboardGroupCards">الأسئلة والبطاقات</string>
+    <string name="settingsKeyboardGroupLook">الحجم والصوت والخصوصية</string>
+    <string name="settingsKeyboardGroupMove">التنقل</string>
+    <string name="settingsKeyboardGroupOpen">البحث والفتح</string>
+    <string name="settingsKeyboardGroupWrite">التحدث والكتابة</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s يغيّر مصدر الإدخال</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s يرجع حرفًا واحدًا</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s يتقدم حرفًا واحدًا</string>
@@ -10695,9 +10702,10 @@
     <string name="settingsKeyboardPrefixSaving">جارٍ الحفظ...</string>
     <string name="settingsKeyboardPreset">نمط المفاتيح</string>
     <string name="settingsKeyboardPresetDescription">مجموعة كاملة من المفاتيح للبدء منها. يحتفظ كل منها بالمفاتيح التي تغيّرها فيه.</string>
+    <string name="settingsKeyboardPresetStandard">قياسي</string>
     <string name="settingsKeyboardPress">اضغط المفاتيح التي تريدها.</string>
-    <string name="settingsKeyboardRecord">تسجيل</string>
-    <string name="settingsKeyboardRecordLabel">تسجيل مفتاح لـ %1$s</string>
+    <string name="settingsKeyboardRecord">تغيير المفتاح</string>
+    <string name="settingsKeyboardRecordLabel">تغيير المفتاح: %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter للحفظ · %1$s لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter للحفظ · %1$s لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء · مفتاح آخر الآن يجعله مفتاحين متتاليين</string>
     <string name="settingsKeyboardRecordingLabel">جارٍ تسجيل مفتاح لـ %1$s</string>
@@ -10736,6 +10744,7 @@
     <string name="settingsKeyboardWarningClose">ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف HeyGM على حقل النص فيها.</string>
     <string name="settingsKeyboardWarningOption">لن يكتب %1$s في أي حقل نص بعد أن يصبح اختصارًا.</string>
     <string name="settingsKeyboardWarningOptionTypes">يكتب %2$s «%1$s»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.</string>
+    <string name="settingsKeyboardWithoutKey">تخلّى «%1$s» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.</string>
     <string name="settingsLanguage">اللغة</string>
     <string name="settingsLanguageDefault">%1$s (الافتراضية)</string>
     <string name="settingsLanguageDescription">الكلمات التي يعرضها HeyGM، واللغة التي يكتب بها إليك GM والمساعدون.</string>

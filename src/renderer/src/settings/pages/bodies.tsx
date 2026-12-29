@@ -262,7 +262,7 @@ export const INNER_BODIES: Readonly<Partial<Record<SettingsInnerId, ComponentTyp
   themes: ThemesPage,
   music: MusicPage,
   "keep-open": KeepOpen,
-  keys: () => <KeyboardTab view="keys" />,
+  keys: () => <KeyboardTab view="keys" dictation={<DictationRow />} />,
   accounts: Accounts,
   models: () => <SubscriptionsTab part="models" />,
   paid: Paid,

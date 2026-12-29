@@ -9344,9 +9344,10 @@
     <string name="settingsGeneralDictationDescription">Appuyez sur la touche ou maintenez-la pour parler. Vos paroles sont transcrites sur %1$s.</string>
     <string name="settingsGeneralDictationKey">Touche de dictée</string>
     <string name="settingsGeneralDictationOnView">Appuyez sur la touche ou maintenez-la pour dicter. Le son, la touche et le réglage restent sur cet ordinateur.</string>
-    <string name="settingsGeneralDictationPicking">Appuyez sur %1$s droite, %3$s droite ou %4$s droite pour choisir la touche à maintenir pendant la dictée. Esc conserve %2$s droite.</string>
+    <string name="settingsGeneralDictationPicking">Appuyez sur %1$s droite, %4$s droite, %5$s droite ou %2$s droite pour en faire votre touche pour parler. Esc conserve %3$s droite.</string>
     <string name="settingsGeneralDictationPickingKey">appuyez sur une touche…</string>
     <string name="settingsGeneralDictationRight">droite</string>
+    <string name="settingsGeneralDictationShiftWindows">Si vous maintenez Shift 8 secondes, Windows peut vous proposer les touches filtres. Pour parler longtemps, appuyez une fois pour commencer et une fois pour arrêter.</string>
     <string name="settingsGeneralFirstMateModel">Le modèle d’IA de votre GM</string>
     <string name="settingsGeneralFirstMateModelAccount">Modèle et compte du GM</string>
     <string name="settingsGeneralHeading">Général</string>
@@ -9583,8 +9584,8 @@
     <string name="settingsInnerJobsAbout">Des tâches que votre GM fait tout seul, à l’heure choisie.</string>
     <string name="settingsInnerKeepOpen">Garder une liste ouverte</string>
     <string name="settingsInnerKeepOpenAbout">Choisissez les listes qui restent à côté de votre studio.</string>
-    <string name="settingsInnerKeys">Changer une touche</string>
-    <string name="settingsInnerKeysAbout">Toutes les touches, dans une liste où chercher.</string>
+    <string name="settingsInnerKeys">Raccourcis clavier</string>
+    <string name="settingsInnerKeysAbout">Voyez tous les raccourcis et changez ceux que vous voulez.</string>
     <string name="settingsInnerLinks">Autres connexions</string>
     <string name="settingsInnerLinksAbout">Où se trouve votre code, et vos apps de travail.</string>
     <string name="settingsInnerModels">Modèles pour les tâches</string>
@@ -9757,6 +9758,12 @@
     <string name="settingsKeyboardClashSame">%2$s lance déjà « %1$s » %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s lance « %1$s » %3$s, et commence par cette touche</string>
     <string name="settingsKeyboardFree">Aucune autre commande ne l’utilise.</string>
+    <string name="settingsKeyboardGiveBack">Le lui rendre</string>
+    <string name="settingsKeyboardGroupCards">Questions et cartes</string>
+    <string name="settingsKeyboardGroupLook">Taille, son et confidentialité</string>
+    <string name="settingsKeyboardGroupMove">Se déplacer</string>
+    <string name="settingsKeyboardGroupOpen">Trouver et ouvrir</string>
+    <string name="settingsKeyboardGroupWrite">Parler et écrire</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s change de source de saisie</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s recule d’un caractère</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s avance d’un caractère</string>
@@ -9834,9 +9841,10 @@
     <string name="settingsKeyboardPrefixSaving">Enregistrement...</string>
     <string name="settingsKeyboardPreset">Style de touches</string>
     <string name="settingsKeyboardPresetDescription">Un ensemble complet de raccourcis comme point de départ. Chacun conserve les raccourcis que vous y modifiez.</string>
+    <string name="settingsKeyboardPresetStandard">Standard</string>
     <string name="settingsKeyboardPress">Appuyez sur les touches voulues.</string>
-    <string name="settingsKeyboardRecord">Capturer</string>
-    <string name="settingsKeyboardRecordLabel">Capturer une touche pour %1$s</string>
+    <string name="settingsKeyboardRecord">Changer de raccourci</string>
+    <string name="settingsKeyboardRecordLabel">Changer de raccourci pour %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter enregistre · %1$s l’ajoute à côté des autres raccourcis · Esc annule</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter enregistre · %1$s l’ajoute à côté des autres raccourcis · Esc annule · Une autre touche maintenant en fait un raccourci à deux touches</string>
     <string name="settingsKeyboardRecordingLabel">Capture d’une touche pour %1$s</string>
@@ -9875,6 +9883,7 @@
     <string name="settingsKeyboardWarningClose">Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si HeyGM ne reconnaît pas son champ de texte.</string>
     <string name="settingsKeyboardWarningOption">%1$s ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s saisit « %1$s » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.</string>
+    <string name="settingsKeyboardWithoutKey">« %1$s » a cédé son raccourci à cette commande et n’en a toujours pas.</string>
     <string name="settingsLanguage">Langue</string>
     <string name="settingsLanguageDefault">%1$s (par défaut)</string>
     <string name="settingsLanguageDescription">Les mots affichés par HeyGM, et la langue dans laquelle votre GM et les assistants vous écrivent.</string>

@@ -1,3 +1,4 @@
+import * as m from "./i18n/messages.generated";
 import {
   type AnyCommandId,
   type CommandId,
@@ -13,19 +14,20 @@ import type { KeySystem } from "./platform";
  * Keyboard presets (docs/keyboard.md, "Presets"; INF-3547's accepted plan,
  * piece 4, and tmux, piece 6): each is a whole table of keys, so a person
  * coming from Vim, Emacs, VS Code or tmux finds the moves they already
- * know. Legacy is the catalog's own keys, as every version before presets
- * had them; the others are the catalog's keys with the commands a preset
+ * know. `legacy`, which a person reads as Standard, is the catalog's own keys:
+ * Ctrl or ⌘ and a letter, as most apps have them, so a new profile starts on
+ * it; the others are the catalog's keys with the commands a preset
  * changes replaced here.
  * Pure data, written as a Mac writes keys; each system reads them through
  * `systemKeys`, as it reads the catalog.
  */
 
 /** The presets, in the order the Preset row lists them. */
-export const PRESET_IDS = ["vim", "emacs", "vscode", "tmux", "legacy"] as const;
+export const PRESET_IDS = ["legacy", "vscode", "vim", "emacs", "tmux"] as const;
 export type PresetId = (typeof PRESET_IDS)[number];
 
 /** The preset a profile that never ran an older version starts on. */
-export const NEW_PROFILE_PRESET: PresetId = "vim";
+export const NEW_PROFILE_PRESET: PresetId = "legacy";
 
 /** A preset's name, as the Preset row shows it. */
 export const PRESET_LABELS: Readonly<Record<PresetId, string>> = {
@@ -33,7 +35,9 @@ export const PRESET_LABELS: Readonly<Record<PresetId, string>> = {
   emacs: "Emacs",
   vscode: "VS Code",
   tmux: "Tmux",
-  legacy: "Legacy",
+  get legacy() {
+    return m.settingsKeyboardPresetStandard();
+  },
 };
 
 export function isPresetId(value: string): value is PresetId {
@@ -407,12 +411,4 @@ export function presetKeys(
     if (own) return systemKeys(own, system);
   }
   return isCatalogCommand(id) ? systemKeys(KEYBOARD_COMMANDS[id].keys, system) : [];
-}
-
-/**
- * The presets the Preset row offers. Legacy only where the profile had it -
- * it ran a version from before presets; the chosen preset is always offered.
- */
-export function presetsOffered(legacy: boolean, chosen?: PresetId): PresetId[] {
-  return PRESET_IDS.filter((id) => id === chosen || id !== "legacy" || legacy);
 }

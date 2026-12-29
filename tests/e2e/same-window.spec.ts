@@ -47,13 +47,29 @@ function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
     ...macKeys.flatMap((id) => [`[data-keyboard-command="${id}"]`, `[data-command="${id}"]`]),
     // Shown where this computer has no Codex or Claude Code yet.
     "[data-install-client]",
+    // A hint's keys are drawn as one cap that says Key: ⌘K is two caps where Ctrl+Shift+K is three.
+    "kbd > :not(:first-child)",
+    "kbd > :first-child > :not([data-even-key])",
   ].join()} { display: none !important; }`;
   document.head.append(own);
   const said: [Text, string][] = [];
+  const evenKeys = [...document.querySelectorAll("kbd > :first-child")].map((cap) => {
+    const key = document.createElement("span");
+    key.setAttribute("data-even-key", "");
+    key.textContent = "Key";
+    cap.append(key);
+    return key;
+  });
   const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (words.nextNode()) {
     const node = words.currentNode as Text;
-    const key = node.parentElement?.closest("kbd") ? node.data.replace(/.+/, "Key") : node.data;
+    const parent = node.parentElement;
+    if (parent?.closest("[data-even-key]")) continue;
+    const key = parent?.closest("kbd > *")
+      ? ""
+      : parent?.closest("kbd")
+        ? node.data.replace(/.+/, "Key")
+        : node.data;
     const even = key
       .replace(/[⌃⌥⇧⌘]+[^\s,.]?|\b(?:(?:Ctrl|Alt|Shift)\+)+[^\s,.]+/g, "Key")
       .replace(/\S*heygm-e2e-\S+/g, "a folder")
@@ -124,6 +140,7 @@ function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
   );
   for (const loop of loops) loop.play();
   for (const [node, data] of said) node.data = data;
+  for (const key of evenKeys) key.remove();
   own.remove();
   return { looks, elements, moving: moving.toSorted() };
 }

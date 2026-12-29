@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "キーを押すか押し続けると話せます。文字起こしは %1$@ で行われます。";
 "settingsGeneralDictationKey" = "音声入力のキー";
 "settingsGeneralDictationOnView" = "キーを押すか押し続けると音声入力できます。音声はこのコンピューターから送信されず、キーとスイッチの設定もここだけに適用されます。";
-"settingsGeneralDictationPicking" = "右 %1$@、右 %3$@、右 %4$@ のいずれかを押して、音声入力で押し続けるキーにします。Esc で右 %2$@ のままにします。";
+"settingsGeneralDictationPicking" = "右 %1$@、右 %4$@、右 %5$@、右 %2$@ のいずれかを押すと、話すキーになります。Esc で右 %3$@ のままにします。";
 "settingsGeneralDictationPickingKey" = "キーを押してください…";
 "settingsGeneralDictationRight" = "右";
+"settingsGeneralDictationShiftWindows" = "Shift を8秒押し続けると、Windows がフィルターキー機能について尋ねることがあります。長く話すときは、1回押して開始し、もう1回押して止めてください。";
 "settingsGeneralFirstMateModel" = "GM の AI モデル";
 "settingsGeneralFirstMateModelAccount" = "GMのモデルとアカウント";
 "settingsGeneralHeading" = "一般";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "選んだ時刻に GM が自分でする仕事です。";
 "settingsInnerKeepOpen" = "リストを開いたままにする";
 "settingsInnerKeepOpenAbout" = "スタジオの横に残すリストを選びます。";
-"settingsInnerKeys" = "キーを変える";
-"settingsInnerKeysAbout" = "すべてのキーを、検索できる一覧で見られます。";
+"settingsInnerKeys" = "キーボードショートカット";
+"settingsInnerKeysAbout" = "すべてのショートカットを見て、好きなものを変えられます。";
 "settingsInnerLinks" = "そのほかの接続";
 "settingsInnerLinksAbout" = "コードの保管場所と、仕事で使うアプリです。";
 "settingsInnerModels" = "仕事ごとのモデル";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@ はすでに%3$@「%1$@」を実行します";
 "settingsKeyboardClashStarts" = "%2$@ は%3$@「%1$@」を実行し、このキーで始まります";
 "settingsKeyboardFree" = "ほかのコマンドでは使われていません。";
+"settingsKeyboardGiveBack" = "キーを戻す";
+"settingsKeyboardGroupCards" = "質問とカード";
+"settingsKeyboardGroupLook" = "サイズ・音・プライバシー";
+"settingsKeyboardGroupMove" = "移動する";
+"settingsKeyboardGroupOpen" = "探す・開く";
+"settingsKeyboardGroupWrite" = "話す・書く";
 "settingsKeyboardJobChangesInputSource" = "%1$@ は入力ソースを切り替えます";
 "settingsKeyboardJobCharacterBack" = "%1$@ は1文字戻ります";
 "settingsKeyboardJobCharacterForward" = "%1$@ は1文字進みます";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "保存中...";
 "settingsKeyboardPreset" = "キーのスタイル";
 "settingsKeyboardPresetDescription" = "最初の土台にするキーのセットです。それぞれ、その中で変更したキーを保持します。";
+"settingsKeyboardPresetStandard" = "標準";
 "settingsKeyboardPress" = "使いたいキーを押してください。";
-"settingsKeyboardRecord" = "記録";
-"settingsKeyboardRecordLabel" = "%1$@ のキーを記録";
+"settingsKeyboardRecord" = "キーを変更";
+"settingsKeyboardRecordLabel" = "%1$@ のキーを変更";
 "settingsKeyboardRecorderKeys" = "Enter で保存 · %1$@ でほかのキーに追加 · Esc でキャンセル";
 "settingsKeyboardRecorderKeysSecond" = "Enter で保存 · %1$@ でほかのキーに追加 · Esc でキャンセル · 続けて別のキーを押すと2つのキーの連続になります";
 "settingsKeyboardRecordingLabel" = "%1$@ のキーを記録中";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。HeyGM がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。";
 "settingsKeyboardWarningOption" = "ショートカットにすると、%1$@ ではどのテキスト欄にも入力できなくなります。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ では「%1$@」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。";
+"settingsKeyboardWithoutKey" = "「%1$@」はこのコマンドにキーを譲ったため、まだキーがありません。";
 "settingsLanguage" = "言語";
 "settingsLanguageDefault" = "%1$@（既定）";
 "settingsLanguageDescription" = "HeyGM に表示される言葉と、GMとヘルパーがあなたに書く言語です。";

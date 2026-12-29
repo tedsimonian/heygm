@@ -7,6 +7,7 @@ import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
+import { useRestLabel } from "../design/core/restLabel";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { GameMenu } from "../game/GameMenu";
 import { useFirstStart } from "../game/GoOn";
@@ -145,15 +146,25 @@ function WindowControls() {
 /** An icon of the bar while its screen is the one shown, as a word is marked. */
 const HERE: React.CSSProperties = { background: "var(--bg-3)", color: "var(--fg-1)" };
 
-/** One word of the bar: a quiet button, marked while its screen is the one shown. */
+/**
+ * One word of the bar: a quiet button, marked while its screen is the one
+ * shown. The command's key shows on rest, so the bar itself stays words.
+ */
 function Word({
   children,
   here = false,
+  keys,
   ...rest
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { here?: boolean }) {
+}: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+  children: string;
+  here?: boolean;
+  keys?: string | undefined;
+}) {
+  const restLabel = useRestLabel(keys ? children : undefined, { keys });
   return (
     <button
       {...rest}
+      {...restLabel}
       type="button"
       className="fm-bar-word"
       aria-current={here ? "page" : undefined}
@@ -180,8 +191,8 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
   const home = view === "home";
   const settingsKeys = useCommandKeys("settings.open");
   const findKeys = useCommandKeys("commands.search");
-  const { keys: _story, ...storyKeys } = useCommandKeys("story.open");
-  const { keys: _editors, ...editorsKeys } = useCommandKeys("editors.open");
+  const storyKeys = useCommandKeys("story.open");
+  const editorsKeys = useCommandKeys("editors.open");
   const quiet = useQuietStudio();
   const tucked = useTucked();
   const sideOpen = useSide((side) => side.tab !== null) && !tucked;

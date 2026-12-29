@@ -268,25 +268,26 @@ export function keyboardSettings(page: Page): {
 } {
   const section = page.locator("[data-keyboard-settings]");
   const row = (command: string) => section.locator(`[data-keyboard-command="${command}"]`);
+  // The key style and tmux's prefix stand on Settings' page, the list on its inner page.
   return {
     section,
     search: section.locator("[data-keyboard-search] input"),
     row,
     keys: (command) => row(command).locator("[data-keyboard-keys]").first(),
-    record: (command) => row(command).getByRole("button", { name: /^Record a key for / }),
+    record: (command) => row(command).getByRole("button", { name: /^Change key for / }),
     verdict: (command) => row(command).locator("[data-keyboard-verdict]"),
     resetAll: section.locator("[data-keyboard-reset-all]"),
-    presets: section.locator('[data-setting="keyboard-preset"]').getByRole("radio"),
-    prefix: section.locator("[data-keyboard-prefix]"),
-    prefixRecord: section
+    presets: page.locator('[data-setting="keyboard-preset"]').getByRole("radio"),
+    prefix: page.locator("[data-keyboard-prefix]"),
+    prefixRecord: page
       .locator('[data-setting="keyboard-prefix"]')
       .getByRole("button", { name: /^Record a key for / }),
-    prefixReset: section
+    prefixReset: page
       .locator('[data-setting="keyboard-prefix"]')
       .getByRole("button", { name: /^Reset / }),
-    prefixVerdict: section.locator("[data-keyboard-prefix-recorder] [data-keyboard-verdict]"),
+    prefixVerdict: page.locator("[data-keyboard-prefix-recorder] [data-keyboard-verdict]"),
     preset: (preset) =>
-      section
+      page
         .locator('[data-setting="keyboard-preset"]')
         .getByRole("radio", { name: PRESET_LABELS[preset], exact: true }),
   };

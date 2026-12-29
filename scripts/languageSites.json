@@ -1257,11 +1257,9 @@
         ],
         "issues": [
           "data-grouped-pill text: Emacs",
-          "data-grouped-pill text: Legacy",
           "data-grouped-pill text: Tmux",
           "data-grouped-pill text: VS Code",
-          "data-grouped-pill text: Vim",
-          "kbd text: ⌃⇧O"
+          "data-grouped-pill text: Vim"
         ]
       }
     ],
@@ -1282,8 +1280,6 @@
         ],
         "issues": [
           "data-panels-state-words horizontal overflow",
-          "kbd text: P",
-          "kbd text: Space",
           "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow"

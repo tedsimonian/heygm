@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "Drück oder halte die Taste, um zu sprechen. Deine Worte werden auf %1$@ transkribiert.";
 "settingsGeneralDictationKey" = "Diktiertaste";
 "settingsGeneralDictationOnView" = "Drück oder halte die Taste zum Diktieren. Deine Stimme, die Taste und der Schalter bleiben auf diesem Computer.";
-"settingsGeneralDictationPicking" = "Drück rechte %1$@, rechte %3$@ oder rechte %4$@ als Taste, die du fürs Diktat hältst. Esc behält rechte %2$@.";
+"settingsGeneralDictationPicking" = "Drück rechte %1$@, rechte %4$@, rechte %5$@ oder rechte %2$@, um sie zu deiner Sprechtaste zu machen. Esc behält rechte %3$@.";
 "settingsGeneralDictationPickingKey" = "Taste drücken…";
 "settingsGeneralDictationRight" = "rechts";
+"settingsGeneralDictationShiftWindows" = "Wenn du Shift 8 Sekunden hältst, fragt Windows vielleicht nach der Anschlagverzögerung. Drück sie bei langen Texten einmal zum Starten und einmal zum Stoppen.";
 "settingsGeneralFirstMateModel" = "Das KI-Modell deines GM";
 "settingsGeneralFirstMateModelAccount" = "Modell und Konto des GM";
 "settingsGeneralHeading" = "Allgemein";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "Aufgaben, die dein GM von selbst erledigt, wann du willst.";
 "settingsInnerKeepOpen" = "Eine Liste offen halten";
 "settingsInnerKeepOpenAbout" = "Wähle, welche Listen neben deinem Studio bleiben.";
-"settingsInnerKeys" = "Eine Taste ändern";
-"settingsInnerKeysAbout" = "Alle Tasten in einer Liste, die du durchsuchen kannst.";
+"settingsInnerKeys" = "Tastenkürzel";
+"settingsInnerKeysAbout" = "Sieh dir alle Tastenkürzel an und ändere sie, wie du willst.";
 "settingsInnerLinks" = "Andere Verbindungen";
 "settingsInnerLinksAbout" = "Wo dein Code liegt, und deine Arbeits-Apps.";
 "settingsInnerModels" = "Modelle für Aufgaben";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@ führt %3$@ bereits „%1$@“ aus";
 "settingsKeyboardClashStarts" = "%2$@ führt %3$@ „%1$@“ aus und beginnt mit dieser Taste";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
+"settingsKeyboardGiveBack" = "Zurückgeben";
+"settingsKeyboardGroupCards" = "Fragen und Karten";
+"settingsKeyboardGroupLook" = "Größe, Ton und Privatsphäre";
+"settingsKeyboardGroupMove" = "Umherbewegen";
+"settingsKeyboardGroupOpen" = "Finden und öffnen";
+"settingsKeyboardGroupWrite" = "Sprechen und schreiben";
 "settingsKeyboardJobChangesInputSource" = "%1$@ wechselt die Eingabequelle";
 "settingsKeyboardJobCharacterBack" = "%1$@ geht ein Zeichen zurück";
 "settingsKeyboardJobCharacterForward" = "%1$@ geht ein Zeichen vor";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "Wird gespeichert ...";
 "settingsKeyboardPreset" = "Tastenstil";
 "settingsKeyboardPresetDescription" = "Ein vollständiger Tastensatz als Ausgangspunkt. Jede Vorlage behält die Tasten, die du darin änderst.";
+"settingsKeyboardPresetStandard" = "Standard";
 "settingsKeyboardPress" = "Drück die gewünschten Tasten.";
-"settingsKeyboardRecord" = "Aufnehmen";
-"settingsKeyboardRecordLabel" = "Eine Taste für %1$@ aufnehmen";
+"settingsKeyboardRecord" = "Taste ändern";
+"settingsKeyboardRecordLabel" = "Taste ändern für %1$@";
 "settingsKeyboardRecorderKeys" = "Enter speichert · %1$@ fügt sie neben den anderen Tasten hinzu · Esc bricht ab";
 "settingsKeyboardRecorderKeysSecond" = "Enter speichert · %1$@ fügt sie neben den anderen Tasten hinzu · Esc bricht ab · Eine weitere Taste jetzt macht daraus eine Folge aus zwei Tasten";
 "settingsKeyboardRecordingLabel" = "Eine Taste für %1$@ wird aufgenommen";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn HeyGM ihr Textfeld nicht erkennt.";
 "settingsKeyboardWarningOption" = "%1$@ tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ tippt „%1$@“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.";
+"settingsKeyboardWithoutKey" = "„%1$@“ hat seine Taste hierfür abgegeben und hat noch immer keine.";
 "settingsLanguage" = "Sprache";
 "settingsLanguageDefault" = "%1$@ (Standard)";
 "settingsLanguageDescription" = "Die Wörter, die HeyGM anzeigt, und die Sprache, in der dein GM und deine Helfer dir schreiben.";
@@ -10410,7 +10419,7 @@
 "shellPromptOnCall" = "sprechen oder tippen";
 "shellPromptReturnToMessage" = "drück %1$@, um eine Nachricht zu schreiben";
 "shellPromptReturnToMessageShort" = "drück %1$@ zum Schreiben";
-"shellPromptReturnToMessageShortest" = "%1$@ zum Schreiben";
+"shellPromptReturnToMessageShortest" = "%1$@: schreiben";
 "shellPromptTranscribing" = "wandle um, was du gesagt hast";
 "shellPromptTranscribingShort" = "wandle um";
 "shellPromptVoice" = "tippen oder rechte %1$@ drücken/halten zum Sprechen";

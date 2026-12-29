@@ -4,13 +4,14 @@ import { notePart } from "@shared/cardNoteTargets";
 import { CARD_REPLY_MAX_CHARS } from "@shared/cards";
 import { limitBand } from "@shared/composer";
 import * as m from "@shared/i18n/messages.generated";
+import { markKey } from "@shared/keyCaps";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDictationField } from "../app/dictationField";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { VoiceNotice } from "../app/VoiceNotice";
-import { Button, IconButton } from "../design";
+import { Button, IconButton, KeyWords } from "../design";
 import { useMarkLook } from "../design/cards/PictureMarks";
 import { ComposerCount } from "../design/core/ComposerField";
 import { thisDesktop } from "../design/core/desktop";
@@ -495,11 +496,13 @@ export function AnnotationPopover({
       />
       <p className="inf-annotation-hint" role="status">
         <span>
-          {over
-            ? m.composerTooLongShorten()
-            : hint
-              ? m.cardNoteDiscardHint()
-              : m.cardAnnotationKeys({ sendKey })}
+          {over ? (
+            m.composerTooLongShorten()
+          ) : hint ? (
+            m.cardNoteDiscardHint()
+          ) : (
+            <KeyWords>{m.cardAnnotationKeys({ sendKey: markKey(sendKey) })}</KeyWords>
+          )}
         </span>
         <ComposerCount length={pick.note.comment.length} max={CARD_REPLY_MAX_CHARS} />
       </p>

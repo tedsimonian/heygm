@@ -7986,9 +7986,10 @@
 "settingsGeneralDictationDescription" = "اضغط المفتاح أو اضغط عليه مطولًا لتتحدث. يُحوَّل كلامك إلى نص على %1$@.";
 "settingsGeneralDictationKey" = "مفتاح الإملاء";
 "settingsGeneralDictationOnView" = "اضغط على المفتاح أو اضغط عليه مطولًا للإملاء. لا يغادر الصوت هذا الحاسوب، ولا يسري إعداد المفتاح وزر التشغيل إلا عليه.";
-"settingsGeneralDictationPicking" = "اضغط %1$@ الأيمن أو %3$@ الأيمن أو %4$@ الأيمن ليصبح المفتاح الذي تضغط عليه مطولًا للإملاء. Esc يُبقي %2$@ الأيمن.";
+"settingsGeneralDictationPicking" = "اضغط %1$@ الأيمن أو %4$@ الأيمن أو %5$@ الأيمن أو %2$@ الأيمن ليصبح مفتاح التحدث. Esc يُبقي %3$@ الأيمن.";
 "settingsGeneralDictationPickingKey" = "اضغط مفتاحًا…";
 "settingsGeneralDictationRight" = "الأيمن";
+"settingsGeneralDictationShiftWindows" = "قد يسألك Windows عن مفاتيح التصفية إذا ضغطت على Shift لمدة 8 ثوانٍ. للكلام الطويل، اضغطه مرة للبدء ومرة للإيقاف.";
 "settingsGeneralFirstMateModel" = "نموذج الذكاء الاصطناعي لـ GM";
 "settingsGeneralFirstMateModelAccount" = "نموذج GM وحسابه";
 "settingsGeneralHeading" = "عام";
@@ -8170,8 +8171,8 @@
 "settingsInnerJobsAbout" = "مهام ينفّذها GM وحده في وقت تختاره.";
 "settingsInnerKeepOpen" = "إبقاء قائمة مفتوحة";
 "settingsInnerKeepOpenAbout" = "اختر القوائم التي تبقى بجانب الاستوديو.";
-"settingsInnerKeys" = "تغيير مفتاح";
-"settingsInnerKeysAbout" = "كل المفاتيح في قائمة واحدة يمكنك البحث فيها.";
+"settingsInnerKeys" = "اختصارات لوحة المفاتيح";
+"settingsInnerKeysAbout" = "اطّلع على كل الاختصارات، وغيّر أيًّا منها.";
 "settingsInnerLinks" = "اتصالات أخرى";
 "settingsInnerLinksAbout" = "أين تُحفظ شيفرتك، وتطبيقات عملك.";
 "settingsInnerModels" = "النماذج للمهام";
@@ -8324,6 +8325,12 @@
 "settingsKeyboardClashSame" = "%2$@ يشغّل «%1$@» بالفعل %3$@";
 "settingsKeyboardClashStarts" = "%2$@ يشغّل «%1$@» %3$@، ويبدأ بهذا المفتاح";
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
+"settingsKeyboardGiveBack" = "إعادة المفتاح";
+"settingsKeyboardGroupCards" = "الأسئلة والبطاقات";
+"settingsKeyboardGroupLook" = "الحجم والصوت والخصوصية";
+"settingsKeyboardGroupMove" = "التنقل";
+"settingsKeyboardGroupOpen" = "البحث والفتح";
+"settingsKeyboardGroupWrite" = "التحدث والكتابة";
 "settingsKeyboardJobChangesInputSource" = "%1$@ يغيّر مصدر الإدخال";
 "settingsKeyboardJobCharacterBack" = "%1$@ يرجع حرفًا واحدًا";
 "settingsKeyboardJobCharacterForward" = "%1$@ يتقدم حرفًا واحدًا";
@@ -8396,9 +8403,10 @@
 "settingsKeyboardPrefixSaving" = "جارٍ الحفظ...";
 "settingsKeyboardPreset" = "نمط المفاتيح";
 "settingsKeyboardPresetDescription" = "مجموعة كاملة من المفاتيح للبدء منها. يحتفظ كل منها بالمفاتيح التي تغيّرها فيه.";
+"settingsKeyboardPresetStandard" = "قياسي";
 "settingsKeyboardPress" = "اضغط المفاتيح التي تريدها.";
-"settingsKeyboardRecord" = "تسجيل";
-"settingsKeyboardRecordLabel" = "تسجيل مفتاح لـ %1$@";
+"settingsKeyboardRecord" = "تغيير المفتاح";
+"settingsKeyboardRecordLabel" = "تغيير المفتاح: %1$@";
 "settingsKeyboardRecorderKeys" = "Enter للحفظ · %1$@ لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء";
 "settingsKeyboardRecorderKeysSecond" = "Enter للحفظ · %1$@ لإضافته بجانب المفاتيح الأخرى · Esc للإلغاء · مفتاح آخر الآن يجعله مفتاحين متتاليين";
 "settingsKeyboardRecordingLabel" = "جارٍ تسجيل مفتاح لـ %1$@";
@@ -8437,6 +8445,7 @@
 "settingsKeyboardWarningClose" = "ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف HeyGM على حقل النص فيها.";
 "settingsKeyboardWarningOption" = "لن يكتب %1$@ في أي حقل نص بعد أن يصبح اختصارًا.";
 "settingsKeyboardWarningOptionTypes" = "يكتب %2$@ «%1$@»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.";
+"settingsKeyboardWithoutKey" = "تخلّى «%1$@» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.";
 "settingsLanguage" = "اللغة";
 "settingsLanguageDefault" = "%1$@ (الافتراضية)";
 "settingsLanguageDescription" = "الكلمات التي يعرضها HeyGM، واللغة التي يكتب بها إليك GM والمساعدون.";

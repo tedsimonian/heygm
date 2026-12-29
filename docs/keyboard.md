@@ -7,7 +7,9 @@ The captain chose complete keyboard access with conventional controls and custom
 | --- | --- |
 | The catalog: each command's id, words, default keys, scope, repeat and risk | `src/shared/keyboardCommands.ts` (`KEYBOARD_COMMANDS`, `KeyboardCommand`, `KeyBinding`), read through `src/shared/keyboard.ts` |
 | Matching a press to a chord, scopes, the resolver, two-key shortcuts, menu accelerators and key hints | `src/shared/keyboard.ts` (`DEFAULT_BINDINGS`, `commandFor`, `chordMatches`, `startsTwoKeys`, `secondKeyCommand`, `menuAccelerator`, `keyHint`, `ariaKeyShortcuts`) |
-| The presets, their keys and which a profile is offered | `src/shared/keyPresets.ts` (`PRESET_IDS`, `presetKeys`, `presetsOffered`, `NEW_PROFILE_PRESET`) |
+| The presets, their keys and the one a new profile starts on | `src/shared/keyPresets.ts` (`PRESET_IDS`, `presetKeys`, `NEW_PROFILE_PRESET`) |
+| A key drawn as a key | `src/shared/keyCaps.ts` (`keyCapFaces`, `markKey`, `keyWords`), drawn by `src/renderer/src/design/core/KeyCap.tsx` (`KeyCap`, `KeyWords`) and `keyFace.ts` |
+| The groups the shortcut list is sorted in | `src/shared/shortcutGroups.ts` (`SHORTCUT_GROUPS`, `shortcutGroupOf`) |
 | What is saved, which keys a command may take, clashes, the installed map and a refused change | `src/shared/keymap.ts` (`savedKeymapSchema`, `bindingProblem`, `clashesWith`, `resolveBindings`, `keymapRefusal`) |
 | The installed map, the window's commands heard before the page, and recording | `src/main/keyboard.ts` (`InstalledKeymap`, `followWindowCommands`, `recordWindowKeys`) |
 | Where the keys are kept | `ShellPreferencesService.keymap` (the `keyboard` settings row) on the Mac that holds the first mate, `ViewLook.keymap` on one that controls it, switched by the shell's `SwitchablePreferences` (`src/main/shell.ts`) |
@@ -280,6 +282,32 @@ The dictation key is right Ctrl on Linux by default,
 read as "right Ctrl" (the cap from `dictationKeyCap`,
 with each language's own word for right),
 because right Alt types accented letters on many keyboards there.
+
+## Drawn keys
+
+A key is never plain letters among words: each key is drawn as its own raised cap, so "Press I" cannot be read as a word.
+`KeyCap` takes a label as `chordLabel` writes it and draws one cap for each key (`Ctrl+Shift+L` is three),
+with a small picture where a real keyboard has one:
+Shift,
+Enter,
+Tab,
+Backspace,
+the arrows,
+and the Windows logo on Windows.
+A screen reader and a copied hint still get the label's own words.
+A sentence that names a key is drawn by `KeyWords`:
+a key put into a message goes through `markKey` first,
+which marks where it starts and ends,
+and the keys the words write out themselves (Enter,
+Esc,
+Shift and their names in each language) are found by `keyWords`.
+Because the key comes from the installed map or the saved talk key, the drawn cap follows a changed key.
+A native placeholder can hold only words,
+so an empty message box whose hint names a key draws the hint over the field and keeps the words,
+without marks,
+as its placeholder (`ComposerField`,
+`data-composer-hint`).
+`tests/e2e/key-icons.spec.ts` changes the talk key and a shortcut and checks the hint and the new keys.
 
 ## Where a key is heard
 
@@ -881,6 +909,17 @@ wherever this section names the main message,
 and Enter there opens the chat with the caret in it.
 From there the rules below hold as always: a card in front takes focus as today, Escape leaves the box, and a press the person began decides where focus goes.
 
+While no letter is a command,
+as on the Standard keys,
+a letter typed on home where no text field,
+menu,
+list or dialog has the keyboard starts the message (`followTypedWords`,
+`src/renderer/src/app/notTypingKeys.ts`):
+the box says "type",
+and a click on Studio leaves the keyboard on that word.
+The box takes focus during the press, so the letter lands after the words already there; Space stays the button's, and a key held with Ctrl, ⌘ or Alt starts nothing.
+With keys that run only when not typing, the letter is a command's and the hint names the key that goes to the box instead.
+
 A shortcut never changes whether a person is typing while a card is left to act on.
 It may move focus to the thing it acted on; only the person moves the caret into a text field or out of one.
 This holds in every preset, so a key that pages, answers or puts a card aside can be pressed again at once, with no Escape between.
@@ -983,14 +1022,33 @@ A hint draws both keys (`⌘K S`); a menu cannot show two keys, so it shows the 
 
 ## Changing keys
 
-Settings → Keyboard lists every command in the catalog's order: its words, where it works (`SCOPE_WORDS`, catalog messages worded in the window's language), its keys as key caps, and "Changed" when a person changed them; a search narrows it by words or keys.
-Each row has Record, Remove (no key at all) and Reset (the chosen preset's keys); Reset all keys, beside the search, asks once ("Confirm reset") and puts every command back to the chosen preset's keys.
+Settings → Keyboard and voice → Keyboard shortcuts lists the talk key,
+then every command in five groups (`shortcutGroupOf`),
+each in the catalog's order:
+its words,
+where it works (`SCOPE_WORDS`,
+catalog messages worded in the window's language),
+its keys as key caps,
+and "Changed" when a person changed them;
+a search narrows it by words or keys.
+Each row has Change key,
+Remove (no key at all) and Reset (the chosen preset's keys),
+after which a command that once gave this one its key and still has none is named under the row,
+with a button that gives it back (`leftWithoutKey`);
+Reset all keys,
+beside the search,
+asks once ("Confirm reset") and puts every command back to the chosen preset's keys.
 The customization is Keyboard settings only (the captain's `customization=ui-only` on FI3-800): there is no file to import or export, and the first mate never changes keys.
 
 ### Presets
 
-The Preset row, above the search, picks a whole set of keys to start from: Vim, the default for a new profile, Emacs, VS Code and Tmux (`PRESET_IDS`, `PRESET_LABELS`).
-Legacy is the catalog's own keys, as every version before presets had them; it is offered only to a profile that had it, one updated from an older version, which stays on it with every key it changed (the captain's pick on INF-3547: "They stay on Legacy with every changed key intact"), and What's new tells it presets exist.
+The Key style row, on the Keyboard and voice page, picks a whole set of keys to start from: Standard, the default, VS Code, Vim, Emacs and Tmux (`PRESET_IDS`, `PRESET_LABELS`).
+Standard is the catalog's own keys,
+saved as `legacy` and called Legacy in the code and below:
+Ctrl or ⌘ with a letter,
+which most programs use,
+so a person who picked nothing never runs a command by typing one letter.
+Every profile is offered every preset, and a profile updated from before presets stays on Standard with each key it changed.
 Each preset is the catalog's keys with the commands it changes replaced (`presetKeys`), written as a Mac writes keys and read on each system through `systemKeys`, except where a preset has its own table for a Ctrl system (`CTRL_TABLES`), written as that system presses keys, since a Mac's Control keys have no place there:
 
 - Vim keeps every ⌘ key and adds, while not typing, h j k l to move, g g and ⇧G for the start and the end, ⌃D, ⌃F, ⌃U and ⌃B to page, : for command search, / to find in the shown card, or a task with none shown, n and ⇧N for the next and the previous match ("Finding in the shown card"), v to select words in the shown card and ⇧V to point at a part of it ("Selecting words by keys"), i and r for the main message and the reply, `?` for Keyboard settings, q to put a card aside, and g with c, a, t, ⇧T, s, p or b for a card's body, its buttons, its tabs, Settings, the project focus and the task board; ⌃W with w, p, h, j, k, l, c or o moves between the window's parts and puts aside or maximizes a card; anywhere, ⌃N and ⌃P move, ⌃[ cancels and ⌃Tab steps through a card's tabs.
@@ -1190,7 +1248,97 @@ and its rules are in `docs/live-voice/mute-key.md`.
 
 ## Tests
 
-- Unit: `src/shared/keyReminders.test.ts` (when a reminder shows, the keys a press keeps, ⌘1 to ⌘4 stopping together, a changed key showing it again), `src/main/keyReminders.test.ts` (the switch and the keys pressed kept across a restart), `src/shared/keyPresets.test.ts` (each preset's keys survive the resolve and the rules, each hint names the preset's own key, Legacy is the catalog's, ⌘1 to ⌘4 in every preset, which presets are offered), `src/shared/keyboard.test.ts` (the catalog, who runs each window command, chords, scopes, repeat, changed keys, two-key shortcuts, accelerators, hints), `src/shared/keymap.test.ts` (what is saved, which keys a command may take, clashes, the installed map, a refused change, the changes Keyboard settings makes, a panel's commands and their first-come keys, every refusal worded from the catalog), `src/renderer/src/plugins/panelCards.test.ts` (a panel's commands listed, refused and run), `src/main/keyboard.test.ts` (a window command runs once and its key is cancelled, held or not; ordinary dispatch tells the shell the command's id without the key or typed text; every other key reaches the page; two keys, their wait with no time limit, the next keys told to the page, a plain first key when not typing and an arrow second; recording; installs; a movement key pressed into the page or handed to the frame holding focus, and never pressing another), `src/renderer/src/app/regions.test.ts` (the directional part commands' nearest part), `src/main/shell.test.ts` (a view's keys are its own), `src/core/preferences/shellPreferences.test.ts` (the `keyboard` row), `src/renderer/src/settings/keyRecorder.test.ts` (the recorder's keys, verdicts and saves), `composerKeys.test.ts` (the shell keys and recall through `messageKey`), `src/renderer/src/app/composer.test.ts` ("going to the main message"), `commandRefusals.test.ts` (why each command cannot run), `commandRows.test.ts` (command search's list, matching by a label's and other words, the app's own panels' commands in another language, and arrows), `src/shared/appPanelWords.test.ts` (the app's own panels' commands worded from the catalog, their English the manifest's), `footerGroups.test.ts` (the order the choice keys press a card's buttons), `CardThread.test.tsx` (the thread's Collapse thread and its latest line, pressed by a key or the pointer), `src/main/appMenu.test.ts` (the release View boundary and the Help menu's What’s New, greyed out until a note was shown, and its key), `src/main/rendererRecovery.test.ts` (crash recovery, the one-minute limit and exits that do not reload), `src/panels/now/nav.test.ts` (the Tasks list's stops and keys), `boardTiles.test.ts` (the task board's arrows), `boardMoves.test.ts` (its menu's entries), `SettingsScreen.test.tsx` (the tabs' keys and their one Tab stop), `src/renderer/src/settings/panelsWords.test.ts` (Settings → Panels' rows and their arrows), `src/renderer/src/plugins/panelDrag.test.ts` (a panel's ⌥ and arrow chords), `railStore.test.ts` (a panel's body asked to take focus), `panelCards.test.ts` (an ask's way in and F6's ask for focus), `frameRealm/panelProps.test.ts` (both heard in a frame, and a panel's keys read from its view state, each marked with its command), `frameRealm/keyClicks.test.ts` (a panel page's mouse click on a marked control told to the window, and no other click), `src/renderer/src/plugins/panelActions.test.ts` (`keys.clicked` answered only while the page holds focus, for its own panel, and never for a draft), `src/renderer/src/app/keyHints.test.ts` (a panel's keys: its own commands that have one, as each system draws them, following a change), `keymap.test.ts` (a key saved under a retired command carried over), `cardKeys.test.ts` (the card's reading keys), `heldKeys.test.ts` (a held Enter presses once), `frameController.test.ts` ("a card body's keyboard": `keys`, `escape` from the current document only, `focus` to a born document; "stepping through a card body's questions") and `bridge.test.ts` (the `escape` envelope).
+- Unit:
+  `src/shared/keyReminders.test.ts` (when a reminder shows,
+  the keys a press keeps,
+  ⌘1 to ⌘4 stopping together,
+  a changed key showing it again),
+  `src/main/keyReminders.test.ts` (the switch and the keys pressed kept across a restart),
+  `src/shared/keyPresets.test.ts` (each preset's keys survive the resolve and the rules,
+  each hint names the preset's own key,
+  Legacy is the catalog's,
+  ⌘1 to ⌘4 in every preset),
+  `src/shared/keyboard.test.ts` (the catalog,
+  who runs each window command,
+  chords,
+  scopes,
+  repeat,
+  changed keys,
+  two-key shortcuts,
+  accelerators,
+  hints),
+  `src/shared/keymap.test.ts` (what is saved,
+  which keys a command may take,
+  clashes,
+  the installed map,
+  a refused change,
+  the changes Keyboard settings makes,
+  a panel's commands and their first-come keys,
+  every refusal worded from the catalog),
+  `src/renderer/src/plugins/panelCards.test.ts` (a panel's commands listed,
+  refused and run),
+  `src/main/keyboard.test.ts` (a window command runs once and its key is cancelled,
+  held or not;
+  ordinary dispatch tells the shell the command's id without the key or typed text;
+  every other key reaches the page;
+  two keys,
+  their wait with no time limit,
+  the next keys told to the page,
+  a plain first key when not typing and an arrow second;
+  recording;
+  installs;
+  a movement key pressed into the page or handed to the frame holding focus,
+  and never pressing another),
+  `src/renderer/src/app/regions.test.ts` (the directional part commands' nearest part),
+  `src/main/shell.test.ts` (a view's keys are its own),
+  `src/core/preferences/shellPreferences.test.ts` (the `keyboard` row),
+  `src/renderer/src/settings/keyRecorder.test.ts` (the recorder's keys,
+  verdicts and saves),
+  `composerKeys.test.ts` (the shell keys and recall through `messageKey`),
+  `src/renderer/src/app/composer.test.ts` ("going to the main message"),
+  `commandRefusals.test.ts` (why each command cannot run),
+  `commandRows.test.ts` (command search's list,
+  matching by a label's and other words,
+  the app's own panels' commands in another language,
+  and arrows),
+  `src/shared/appPanelWords.test.ts` (the app's own panels' commands worded from the catalog,
+  their English the manifest's),
+  `footerGroups.test.ts` (the order the choice keys press a card's buttons),
+  `CardThread.test.tsx` (the thread's Collapse thread and its latest line,
+  pressed by a key or the pointer),
+  `src/main/appMenu.test.ts` (the release View boundary and the Help menu's What’s New,
+  greyed out until a note was shown,
+  and its key),
+  `src/main/rendererRecovery.test.ts` (crash recovery,
+  the one-minute limit and exits that do not reload),
+  `src/panels/now/nav.test.ts` (the Tasks list's stops and keys),
+  `boardTiles.test.ts` (the task board's arrows),
+  `boardMoves.test.ts` (its menu's entries),
+  `SettingsScreen.test.tsx` (the tabs' keys and their one Tab stop),
+  `src/renderer/src/settings/panelsWords.test.ts` (Settings → Panels' rows and their arrows),
+  `src/renderer/src/plugins/panelDrag.test.ts` (a panel's ⌥ and arrow chords),
+  `railStore.test.ts` (a panel's body asked to take focus),
+  `panelCards.test.ts` (an ask's way in and F6's ask for focus),
+  `frameRealm/panelProps.test.ts` (both heard in a frame,
+  and a panel's keys read from its view state,
+  each marked with its command),
+  `frameRealm/keyClicks.test.ts` (a panel page's mouse click on a marked control told to the window,
+  and no other click),
+  `src/renderer/src/plugins/panelActions.test.ts` (`keys.clicked` answered only while the page holds focus,
+  for its own panel,
+  and never for a draft),
+  `src/renderer/src/app/keyHints.test.ts` (a panel's keys:
+  its own commands that have one,
+  as each system draws them,
+  following a change),
+  `keymap.test.ts` (a key saved under a retired command carried over),
+  `cardKeys.test.ts` (the card's reading keys),
+  `heldKeys.test.ts` (a held Enter presses once),
+  `frameController.test.ts` ("a card body's keyboard":
+  `keys`,
+  `escape` from the current document only,
+  `focus` to a born document;
+  "stepping through a card body's questions") and `bridge.test.ts` (the `escape` envelope).
 - E2E: `tests/e2e/release-menu.spec.ts` (the developer boundary in development, stamped local packages and release, a real crashed page recovered and a second crash stopped), `tests/e2e/window-size.spec.ts` (the size keys, the menu and the picker share one saved size), `tests/e2e/keyboard-routing.spec.ts` (⌘L from a card drawn inline, a card served at its own host, a card's reply, the Tasks panel and Settings; command search from inside a card, its reasons, Escape and running a row; the reply, card, task and Settings keys from inside a card; putting a card with unsent answers aside from command search without a confirmation) and `tests/e2e/multiline-composer.spec.ts` (the shell keys with undo, Ctrl+P and recall).
   `tests/e2e/key-reminder.spec.ts`:
   a mouse click on Put aside shows its key under the top bar and Enter on it shows none,
@@ -1202,7 +1350,15 @@ and its rules are in `docs/live-voice/mute-key.md`.
   a press inside the board takes it away,
   and that command's key pressed once stops it.
   `tests/e2e/key-hints.spec.ts`: a key Keyboard settings sets, changes and removes, followed by Settings' Automation tab's label and `aria-keyshortcuts`; and the task board's Find, Backlog, Done · 7d, Dropped and a tile's ⋯ naming the keys the Tasks panel's commands have, Find's going while the caret is in it, and a changed and a removed key followed.
-  `tests/e2e/keyboard-presets.spec.ts`: one journey per preset, each driven by its own keys - Vim chosen on a new profile with no Legacy, Emacs on a Mac, VS Code, Tmux driven by its prefix mid-sentence with its prefix moved in the Prefix row and Reset, and an updated profile on Legacy with its changed key - each picked in the Preset row, keeping its changes across another pick, and Reset all keys returning to it.
+  `tests/e2e/keyboard-presets.spec.ts`:
+  one journey per preset,
+  each driven by its own keys - Standard chosen on a new profile and Vim picked there,
+  Emacs on a Mac,
+  VS Code,
+  Tmux driven by its prefix mid-sentence with its prefix moved in the Prefix row and Reset,
+  and an updated profile on Standard with its changed key - each picked in the Preset row,
+  keeping its changes across another pick,
+  and Reset all keys returning to it.
   `tests/e2e/keyboard-settings.spec.ts`: opening Keyboard settings from command search, recording a key, a refused key, a key moved from another command, a two-key shortcut, and a restart that keeps them all in the window, the hints and the app menu until Reset all keys.
   `tests/e2e/row-press-card-appears.spec.ts`: a decision a Tasks row pointed at appears without taking the focus a press begun since holds in the Tasks panel, also when the window hears of that press only after the card took focus, and that press's click opens the next row's record.
   `tests/e2e/whats-new.spec.ts`: Show what's new from command search and the Help menu, bringing an open release note to the front and a closed one back read-only, from Settings and the first mate, by a key recorded for it, and refused before any note.

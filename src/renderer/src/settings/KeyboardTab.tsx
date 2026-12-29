@@ -15,13 +15,14 @@ import {
   keysOf,
   type PanelCommand,
 } from "@shared/keyboard";
+import { markKey } from "@shared/keyCaps";
 import {
   bindingWarning,
   chordOfPress,
+  drawnOnce,
   isChanged,
   type KeymapSnapshot,
   keymapRefusal,
-  legacyOffered,
   prefixOf,
   prefixProblem,
   type SavedKeymap,
@@ -35,12 +36,13 @@ import {
   withPreset,
 } from "@shared/keymap";
 import {
+  PRESET_IDS,
   PRESET_LABELS,
   type PresetId,
-  presetsOffered,
   sameChord,
   TMUX_PREFIX,
 } from "@shared/keyPresets";
+import { SHORTCUT_GROUP_NAMES, SHORTCUT_GROUPS, shortcutGroupOf } from "@shared/shortcutGroups";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { commandMatches, commandOffered } from "../app/commandRows";
@@ -53,6 +55,7 @@ import {
   GroupedPills,
   Input,
   KeyCap,
+  KeyWords,
   RowMenu,
   type RowMenuItem,
   Switch,
@@ -60,7 +63,8 @@ import {
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import {
-  keysAfterPress,
+  keysTried,
+  leftWithoutKey,
   recorderKey,
   recorderVerdict,
   savedAfterRecording,
@@ -119,11 +123,11 @@ export function KeyboardTab({
   dictation,
 }: {
   /**
-   * `page` is Keyboard and voice's own rows, `keys` its Change a key page. One
+   * `page` is Keyboard and voice's own rows, `keys` its Keyboard shortcuts page. One
    * component draws both, since one key at a time is recorded for either.
    */
   view: "page" | "keys";
-  /** The page's talking rows, between its key style and Change a key. */
+  /** The talk key: the page's first rows, and the list's first row, since it is a key to change too. */
   dictation?: React.ReactNode;
 }) {
   const snapshot = useInstalledKeymap();
@@ -164,6 +168,8 @@ export function KeyboardTab({
     text: string;
   } | null>(null);
   const [saving, setSaving] = useState(false);
+  /** After a row's Reset: the commands that once gave it their key and still have none. */
+  const [without, setWithout] = useState<{ at: AnyCommandId; ids: AnyCommandId[] } | null>(null);
   const [resetArmed, setResetArmed] = useState(false);
   const recordingId =
     recording?.id ?? (prefixRecording ? "prefix" : overlayRecording ? "card-overlay" : null);
@@ -260,10 +266,11 @@ export function KeyboardTab({
         else if (action.kind === "press")
           record({
             id: now.id,
-            keys: keysAfterPress(
+            keys: keysTried(
               now.id,
               now.keys,
               action.key,
+              installed.bindings,
               installed.panels,
               thisDesktop().keys,
               prefix,
@@ -331,8 +338,14 @@ export function KeyboardTab({
       busy={saving}
       prefix={prefix}
       error={error?.at === id ? error.text : null}
+      without={without?.at === id ? without.ids : []}
+      onGiveBack={(other) => {
+        write(withCatalogKeys(snapshot.saved, other), id);
+        setWithout((held) => held && { ...held, ids: held.ids.filter((one) => one !== other) });
+      }}
       onRecord={() => {
         keepPlace(id);
+        setWithout(null);
         setError(null);
         setPrefixRecording(null);
         setOverlayRecording(false);
@@ -370,11 +383,15 @@ export function KeyboardTab({
       }
       onRemove={() => {
         keepPlace(id);
+        setWithout(null);
         write(withKeys(snapshot.saved, id, [], panels, thisDesktop().keys), id);
       }}
       onReset={() => {
         keepPlace(id);
-        write(withCatalogKeys(snapshot.saved, id), id);
+        const next = withCatalogKeys(snapshot.saved, id);
+        const ids = leftWithoutKey(snapshot.saved, next, id, panels, thisDesktop().keys);
+        setWithout(ids.length > 0 ? { at: id, ids } : null);
+        write(next, id);
       }}
     />
   );
@@ -394,9 +411,7 @@ export function KeyboardTab({
               value={snapshot.saved.preset}
               // Not while saving: a disabled pill drops the focus an arrow just moved.
               disabled={anyRecording}
-              options={presetsOffered(legacyOffered(snapshot.saved), snapshot.saved.preset).map(
-                (value) => ({ value, label: PRESET_LABELS[value] }),
-              )}
+              options={PRESET_IDS.map((value) => ({ value, label: PRESET_LABELS[value] }))}
               onChange={(next) => {
                 setResetArmed(false);
                 write(withPreset(snapshot.saved, next), "all");
@@ -474,6 +489,7 @@ export function KeyboardTab({
               return;
             }
             setResetArmed(false);
+            setWithout(null);
             write(withAllCatalogKeys(snapshot.saved, panels), "all");
           }}
           onBlur={() => setResetArmed(false)}
@@ -490,10 +506,23 @@ export function KeyboardTab({
         </p>
       )}
       {error?.at === "all" && <SettingError error={error.text} surface="keyboard" />}
-      <ul style={LIST}>
-        {listed.map(commandRow)}
+      {dictation && query.trim() === "" && <div style={{ marginBottom: ROW_GAP }}>{dictation}</div>}
+      {SHORTCUT_GROUPS.map((group) => {
+        const here = listed.filter((id) => shortcutGroupOf(id) === group);
+        if (here.length === 0) return null;
+        const heading = `keyboard-group-${group}`;
+        return (
+          <section key={group} aria-labelledby={heading} data-keyboard-group={group}>
+            <h3 id={heading} style={GROUP_NAME}>
+              {SHORTCUT_GROUP_NAMES[group]()}
+            </h3>
+            <ul style={LIST}>{here.map(commandRow)}</ul>
+          </section>
+        );
+      })}
+      <ul style={{ ...LIST, ...(waiting.length > 0 || shown.length === 0 ? REST : EMPTY) }}>
         {waiting.length > 0 && (
-          <li style={{ ...ROW, padding: "var(--space-1) var(--space-2)" }}>
+          <li style={{ ...ROW, borderTop: "none", padding: "var(--space-1) var(--space-2)" }}>
             <Button
               variant="ghost"
               size="sm"
@@ -552,6 +581,17 @@ const LIST: React.CSSProperties = {
   borderRadius: "var(--radius-m)",
 };
 
+/** The list after the groups: the shortcuts with no key, or that nothing matched. */
+const REST: React.CSSProperties = { marginTop: "var(--space-5)" };
+const EMPTY: React.CSSProperties = { display: "none" };
+
+const GROUP_NAME: React.CSSProperties = {
+  margin: "var(--space-5) 0 var(--space-2)",
+  fontSize: "var(--text-base)",
+  fontWeight: 600,
+  color: "var(--fg-1)",
+};
+
 const ROW: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
@@ -569,11 +609,13 @@ function CommandRow({
   busy,
   prefix,
   error,
+  without,
   onRecord,
   onCancel,
   onSave,
   onRemove,
   onReset,
+  onGiveBack,
   onPlace,
 }: {
   id: AnyCommandId;
@@ -583,12 +625,14 @@ function CommandRow({
   busy: boolean;
   prefix: KeyChord | undefined;
   error: string | null;
+  without: readonly AnyCommandId[];
   onRecord: () => void;
   onCancel: () => void;
   onSave: (mode: "replace" | "add") => void;
   onPlace: (binding: KeyBinding, when: "not-typing" | undefined) => void;
   onRemove: () => void;
   onReset: () => void;
+  onGiveBack: (id: AnyCommandId) => void;
 }) {
   const label = labelOf(id, snapshot.panels);
   const keys = keysOf(snapshot.bindings, id);
@@ -651,8 +695,16 @@ function CommandRow({
         {changed && <Badge>{m.settingsKeyboardChanged()}</Badge>}
         {error && <SettingError error={error} surface="keyboard" />}
       </div>
-      <Keys keys={keys} />
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)" }}>
+      <Keys keys={drawnOnce(keys)} />
+      {/* Below long keys the button keeps its place at the row's end. */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--space-1)",
+          marginInlineStart: "auto",
+        }}
+      >
         <Button
           variant="secondary"
           size="sm"
@@ -682,6 +734,38 @@ function CommandRow({
           onSave={onSave}
           onCancel={onCancel}
         />
+      )}
+      {without.length > 0 && (
+        <div role="status" style={{ flex: "1 1 100%" }}>
+          {without.map((other) => {
+            const command = labelOf(other, snapshot.panels);
+            return (
+              <div
+                key={other}
+                data-keyboard-without={other}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "var(--space-1) var(--space-3)",
+                  paddingBottom: "var(--space-2)",
+                  fontSize: "var(--text-sm)",
+                  color: "var(--fg-2)",
+                }}
+              >
+                {m.settingsKeyboardWithoutKey({ command })}
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={busy}
+                  onClick={() => onGiveBack(other)}
+                >
+                  {m.settingsKeyboardGiveBack()}
+                </Button>
+              </div>
+            );
+          })}
+        </div>
       )}
     </li>
   );
@@ -773,12 +857,12 @@ function Recorder({
             : m.settingsKeyboardFree();
   const canSave = verdict.kind === "free" || verdict.kind === "moves" || verdict.kind === "own";
   const canAdd = verdict.kind === "free" || verdict.kind === "moves";
-  const warning = keys && canSave ? bindingWarning(keys, id, panels, system, typed) : null;
+  const warning = keys && canSave ? bindingWarning(keys, id, panels, system, typed, markKey) : null;
   // i18n-exempt: key names
   const addKey = system === "mac" ? "⇧Enter" : "Shift+Enter";
   const hint = takesSecondKey(id, keys, panels, system, prefix)
-    ? m.settingsKeyboardRecorderKeysSecond({ addKey })
-    : m.settingsKeyboardRecorderKeys({ addKey });
+    ? m.settingsKeyboardRecorderKeysSecond({ addKey: markKey(addKey) })
+    : m.settingsKeyboardRecorderKeys({ addKey: markKey(addKey) });
   return (
     <fieldset
       data-keyboard-recorder=""
@@ -813,7 +897,7 @@ function Recorder({
           color: verdict.kind === "refused" ? "var(--warn)" : "var(--fg-2)",
         }}
       >
-        {words}
+        <KeyWords>{words}</KeyWords>
       </div>
       {warning && (
         <p
@@ -821,10 +905,12 @@ function Recorder({
           aria-live="polite"
           style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--warn)" }}
         >
-          {warning}
+          <KeyWords>{warning}</KeyWords>
         </p>
       )}
-      <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>{hint}</div>
+      <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+        <KeyWords>{hint}</KeyWords>
+      </div>
       <div style={{ display: "flex", gap: "var(--space-2)" }}>
         <Button
           size="sm"
@@ -877,13 +963,17 @@ function PrefixRow({
 }) {
   const system = thisDesktop().keys;
   const changed = !sameChord(prefix, TMUX_PREFIX);
-  const problem = recording?.chord ? prefixProblem(recording.chord, system) : null;
+  const problem = recording?.chord ? prefixProblem(recording.chord, system, markKey) : null;
   const canSave = recording?.chord != null && problem === null;
   return (
     <SettingRow
       id="keyboard-prefix"
       title={m.settingsKeyboardPrefix()}
-      description={m.settingsKeyboardPrefixDescription({ key: chordLabel(prefix, system) })}
+      description={
+        <KeyWords>
+          {m.settingsKeyboardPrefixDescription({ key: markKey(chordLabel(prefix, system)) })}
+        </KeyWords>
+      }
       control={
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
           <span data-keyboard-prefix={chordLabel(prefix, system)}>
@@ -942,12 +1032,14 @@ function PrefixRow({
               aria-live="polite"
               style={{ fontSize: "var(--text-sm)", color: problem ? "var(--warn)" : "var(--fg-2)" }}
             >
-              {!recording.chord
-                ? m.settingsKeyboardPrefixPress()
-                : (problem ?? m.settingsKeyboardPrefixFree())}
+              {!recording.chord ? (
+                m.settingsKeyboardPrefixPress()
+              ) : (
+                <KeyWords>{problem ?? m.settingsKeyboardPrefixFree()}</KeyWords>
+              )}
             </div>
             <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-              {m.settingsKeyboardPrefixKeys()}
+              <KeyWords>{m.settingsKeyboardPrefixKeys()}</KeyWords>
             </div>
             <div style={{ display: "flex", gap: "var(--space-2)" }}>
               <Button
@@ -1167,11 +1259,15 @@ function CardOverlayRow({
         id="keyboard-card-overlay"
         title={m.settingsKeyboardCardOverlay()}
         description={
-          arm
-            ? m.settingsKeyboardCardOverlayArm()
-            : desktop.windows
-              ? m.settingsKeyboardCardOverlayDescriptionWindows({ key: keyLabel })
-              : m.settingsKeyboardCardOverlayDescription({ key: keyLabel })
+          arm ? (
+            m.settingsKeyboardCardOverlayArm()
+          ) : (
+            <KeyWords>
+              {desktop.windows
+                ? m.settingsKeyboardCardOverlayDescriptionWindows({ key: markKey(keyLabel) })
+                : m.settingsKeyboardCardOverlayDescription({ key: markKey(keyLabel) })}
+            </KeyWords>
+          )
         }
         control={
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
@@ -1213,7 +1309,11 @@ function CardOverlayRow({
         <SettingRow
           id="keyboard-call-mute"
           title={m.settingsKeyboardCallMute()}
-          description={m.settingsKeyboardCallMuteDescription({ key: muteLabel })}
+          description={
+            <KeyWords>
+              {m.settingsKeyboardCallMuteDescription({ key: markKey(muteLabel) })}
+            </KeyWords>
+          }
           control={
             <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
               <span data-keyboard-call-mute-key={muteLabel}>
@@ -1267,9 +1367,11 @@ function OverlayRecorder({ label, onStop }: { label: string; onStop: () => void 
       }}
     >
       <div aria-live="polite" style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {desktop.windows
-          ? m.settingsKeyboardCardOverlayPressWindows()
-          : m.settingsKeyboardCardOverlayPress()}
+        <KeyWords>
+          {desktop.windows
+            ? m.settingsKeyboardCardOverlayPressWindows()
+            : m.settingsKeyboardCardOverlayPress()}
+        </KeyWords>
       </div>
       <div>
         <Button variant="ghost" size="sm" onClick={onStop}>

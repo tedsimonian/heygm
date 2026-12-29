@@ -267803,42 +267803,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsGeneralDictationPicking(input2) {
     const first = input2.first;
+    const fourth = input2.fourth;
     const key2 = input2.key;
     const second = input2.second;
     const third = input2.third;
     switch (currentLanguage()) {
       case "ar":
-        return `اضغط ${first} الأيمن أو ${second} الأيمن أو ${third} الأيمن ليصبح المفتاح الذي تضغط عليه مطولًا للإملاء. Esc يُبقي ${key2} الأيمن.`;
+        return `اضغط ${first} الأيمن أو ${second} الأيمن أو ${third} الأيمن أو ${fourth} الأيمن ليصبح مفتاح التحدث. Esc يُبقي ${key2} الأيمن.`;
       case "cs":
-        return `Stiskněte klávesu, kterou budete při diktování držet: pravý ${first}, pravý ${second} nebo pravý ${third}. Esc ponechá pravý ${key2}.`;
+        return `Stiskněte klávesu, kterou chcete používat k mluvení: pravý ${first}, pravý ${second}, pravý ${third} nebo pravý ${fourth}. Esc ponechá pravý ${key2}.`;
       case "de":
-        return `Drück rechte ${first}, rechte ${second} oder rechte ${third} als Taste, die du fürs Diktat hältst. Esc behält rechte ${key2}.`;
+        return `Drück rechte ${first}, rechte ${second}, rechte ${third} oder rechte ${fourth}, um sie zu deiner Sprechtaste zu machen. Esc behält rechte ${key2}.`;
       case "es":
-        return `Presiona ${first} derecha, ${second} derecha o ${third} derecha para elegir la tecla que mantendrás para dictar. Esc conserva ${key2} derecha.`;
+        return `Presiona ${first} derecha, ${second} derecha, ${third} derecha o ${fourth} derecha para usarla como tecla para hablar. Esc conserva ${key2} derecha.`;
       case "fr":
-        return `Appuyez sur ${first} droite, ${second} droite ou ${third} droite pour choisir la touche à maintenir pendant la dictée. Esc conserve ${key2} droite.`;
+        return `Appuyez sur ${first} droite, ${second} droite, ${third} droite ou ${fourth} droite pour en faire votre touche pour parler. Esc conserve ${key2} droite.`;
       case "ja":
-        return `右 ${first}、右 ${second}、右 ${third} のいずれかを押して、音声入力で押し続けるキーにします。Esc で右 ${key2} のままにします。`;
+        return `右 ${first}、右 ${second}、右 ${third}、右 ${fourth} のいずれかを押すと、話すキーになります。Esc で右 ${key2} のままにします。`;
       case "ko":
-        return `받아쓰기 때 누르고 있을 키로 오른쪽 ${first}, 오른쪽 ${second}, 오른쪽 ${third} 중 하나를 누르세요. Esc를 누르면 오른쪽 ${key2} 키를 그대로 써요.`;
+        return `말하기 키로 쓸 오른쪽 ${first}, 오른쪽 ${second}, 오른쪽 ${third}, 오른쪽 ${fourth} 중 하나를 누르세요. Esc를 누르면 오른쪽 ${key2} 키를 그대로 써요.`;
       case "pl":
-        return `Naciśnij prawy ${first}, prawy ${second} lub prawy ${third} – ten klawisz będzie przytrzymywany do dyktowania. Esc zostawia prawy ${key2}.`;
+        return `Naciśnij prawy ${first}, prawy ${second}, prawy ${third} lub prawy ${fourth}, aby używać go do mówienia. Esc zostawia prawy ${key2}.`;
       case "pt-BR":
-        return `Pressione o ${first} direito, o ${second} direito ou o ${third} direito para escolher a tecla a segurar no ditado. Esc mantém o ${key2} direito.`;
+        return `Pressione o ${first} direito, o ${second} direito, o ${third} direito ou o ${fourth} direito para usá-lo como tecla de falar. Esc mantém o ${key2} direito.`;
       case "ru":
-        return `Нажмите правый ${first}, правый ${second} или правый ${third} — эту клавишу вы будете удерживать для диктовки. Esc оставит правый ${key2}.`;
+        return `Нажмите правый ${first}, правый ${second}, правый ${third} или правый ${fourth} — он станет клавишей для речи. Esc оставит правый ${key2}.`;
       case "vi":
-        return `Nhấn phím ${first} phải, ${second} phải hoặc ${third} phải để giữ khi đọc chính tả. Esc giữ nguyên phím ${key2} phải.`;
+        return `Nhấn phím ${first} phải, ${second} phải, ${third} phải hoặc ${fourth} phải để dùng làm phím nói. Esc giữ nguyên phím ${key2} phải.`;
       case "zh-Hans":
-        return `按右侧 ${first}、右侧 ${second} 或右侧 ${third} 设为按住听写的键。按 Esc 保留右侧 ${key2}。`;
+        return `按右侧 ${first}、右侧 ${second}、右侧 ${third} 或右侧 ${fourth}，把它设为说话键。按 Esc 保留右侧 ${key2}。`;
       case "zh-Hant":
-        return `按下右側 ${first}、右側 ${second} 或右側 ${third} 設為按住聽寫的鍵。按 Esc 保留右側 ${key2}。`;
+        return `按下右側 ${first}、右側 ${second}、右側 ${third} 或右側 ${fourth}，把它設為說話鍵。按 Esc 保留右側 ${key2}。`;
       case "en-XA":
-        return `[Þŕéšš ŕîĝĥţ ${first}, ŕîĝĥţ ${second} öŕ ŕîĝĥţ ${third} ţö ĥöļð ƒöŕ ðîçţáţîöñ. Éšç ķééþš ŕîĝĥţ ${key2}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš ŕîĝĥţ ${first}, ŕîĝĥţ ${second}, ŕîĝĥţ ${third} öŕ ŕîĝĥţ ${fourth} ţö ɱáķé îţ ýöûŕ ţáļķ ķéý. Éšç ķééþš ŕîĝĥţ ${key2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Press right ‬${first}‮, right ‬${second}‮ or right ‬${third}‮ to hold for dictation. Esc keeps right ‬${key2}‮.‬`;
+        return `‮Press right ‬${first}‮, right ‬${second}‮, right ‬${third}‮ or right ‬${fourth}‮ to make it your talk key. Esc keeps right ‬${key2}‮.‬`;
     }
-    return `Press right ${first}, right ${second} or right ${third} to hold for dictation. Esc keeps right ${key2}.`;
+    return `Press right ${first}, right ${second}, right ${third} or right ${fourth} to make it your talk key. Esc keeps right ${key2}.`;
   }
   function settingsGeneralDictationPickingKey() {
     switch (currentLanguage()) {
@@ -267909,6 +267910,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮right‬`;
     }
     return `right`;
+  }
+  function settingsGeneralDictationShiftWindows() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يسألك Windows عن مفاتيح التصفية إذا ضغطت على Shift لمدة 8 ثوانٍ. للكلام الطويل، اضغطه مرة للبدء ومرة للإيقاف.`;
+      case "cs":
+        return `Když podržíte Shift 8 sekund, Windows se mohou zeptat na filtrování kláves. Při delším mluvení ho stiskněte jednou pro začátek a jednou pro konec.`;
+      case "de":
+        return `Wenn du Shift 8 Sekunden hältst, fragt Windows vielleicht nach der Anschlagverzögerung. Drück sie bei langen Texten einmal zum Starten und einmal zum Stoppen.`;
+      case "es":
+        return `Si mantienes Shift 8 segundos, Windows puede preguntarte por las teclas filtro. Para hablar más tiempo, presiónala una vez para empezar y otra para parar.`;
+      case "fr":
+        return `Si vous maintenez Shift 8 secondes, Windows peut vous proposer les touches filtres. Pour parler longtemps, appuyez une fois pour commencer et une fois pour arrêter.`;
+      case "ja":
+        return `Shift を8秒押し続けると、Windows がフィルターキー機能について尋ねることがあります。長く話すときは、1回押して開始し、もう1回押して止めてください。`;
+      case "ko":
+        return `Shift를 8초 동안 누르고 있으면 Windows가 필터 키를 물어볼 수 있어요. 길게 말할 때는 한 번 눌러 시작하고 한 번 더 눌러 멈추세요.`;
+      case "pl":
+        return `Gdy przytrzymasz Shift przez 8 sekund, Windows może zapytać o klawisze filtru. Przy dłuższym mówieniu naciśnij go raz, aby zacząć, i raz, aby skończyć.`;
+      case "pt-BR":
+        return `Se você segurar Shift por 8 segundos, o Windows pode perguntar sobre as Teclas de Filtragem. Para falar por mais tempo, pressione uma vez para começar e outra para parar.`;
+      case "ru":
+        return `Если держать Shift 8 секунд, Windows может спросить о фильтрации ввода. Чтобы говорить долго, нажмите один раз для начала и ещё раз для остановки.`;
+      case "vi":
+        return `Nếu bạn giữ Shift trong 8 giây, Windows có thể hỏi về Phím lọc. Khi nói lâu, hãy nhấn một lần để bắt đầu và một lần để dừng.`;
+      case "zh-Hans":
+        return `按住 Shift 8 秒时，Windows 可能会询问是否启用筛选键。要长时间说话，请按一下开始，再按一下停止。`;
+      case "zh-Hant":
+        return `按住 Shift 8 秒時，Windows 可能會詢問是否啟用篩選鍵。要長時間說話，請按一下開始，再按一下停止。`;
+      case "en-XA":
+        return `[Ŵîñðöŵš ɱáý ášķ áƀöûţ Ƒîļţéŕ Ķéýš îƒ ýöû ĥöļð Šĥîƒţ ƒöŕ 8 šéçöñðš. Ƒöŕ ļöñĝ ţáļķš, þŕéšš îţ öñçé ţö šţáŕţ áñð öñçé ţö šţöþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Windows may ask about Filter Keys if you hold Shift for 8 seconds. For long talks, press it once to start and once to stop.‬`;
+    }
+    return `Windows may ask about Filter Keys if you hold Shift for 8 seconds. For long talks, press it once to start and once to stop.`;
   }
   function settingsGeneralFirstMateModel() {
     switch (currentLanguage()) {
@@ -275747,72 +275783,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsInnerKeys() {
     switch (currentLanguage()) {
       case "ar":
-        return `تغيير مفتاح`;
+        return `اختصارات لوحة المفاتيح`;
       case "cs":
-        return `Změnit klávesu`;
+        return `Klávesové zkratky`;
       case "de":
-        return `Eine Taste ändern`;
+        return `Tastenkürzel`;
       case "es":
-        return `Cambiar una tecla`;
+        return `Atajos de teclado`;
       case "fr":
-        return `Changer une touche`;
+        return `Raccourcis clavier`;
       case "ja":
-        return `キーを変える`;
+        return `キーボードショートカット`;
       case "ko":
-        return `키 바꾸기`;
+        return `키보드 단축키`;
       case "pl":
-        return `Zmień klawisz`;
+        return `Skróty klawiszowe`;
       case "pt-BR":
-        return `Mudar uma tecla`;
+        return `Atalhos de teclado`;
       case "ru":
-        return `Изменить клавишу`;
+        return `Сочетания клавиш`;
       case "vi":
-        return `Đổi phím`;
+        return `Phím tắt`;
       case "zh-Hans":
-        return `更改按键`;
+        return `键盘快捷键`;
       case "zh-Hant":
-        return `更改按鍵`;
+        return `鍵盤快速鍵`;
       case "en-XA":
-        return `[Çĥáñĝé á ķéý ~~~~]`;
+        return `[Ķéýƀöáŕð šĥöŕţçûţš ~~~~~~]`;
       case "ar-XB":
-        return `‮Change a key‬`;
+        return `‮Keyboard shortcuts‬`;
     }
-    return `Change a key`;
+    return `Keyboard shortcuts`;
   }
   function settingsInnerKeysAbout() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل المفاتيح في قائمة واحدة يمكنك البحث فيها.`;
+        return `اطّلع على كل الاختصارات، وغيّر أيًّا منها.`;
       case "cs":
-        return `Všechny klávesy v jednom seznamu s hledáním.`;
+        return `Prohlédněte si všechny zkratky a kteroukoli změňte.`;
       case "de":
-        return `Alle Tasten in einer Liste, die du durchsuchen kannst.`;
+        return `Sieh dir alle Tastenkürzel an und ändere sie, wie du willst.`;
       case "es":
-        return `Todas las teclas en una lista donde puedes buscar.`;
+        return `Mira todos los atajos y cambia el que quieras.`;
       case "fr":
-        return `Toutes les touches, dans une liste où chercher.`;
+        return `Voyez tous les raccourcis et changez ceux que vous voulez.`;
       case "ja":
-        return `すべてのキーを、検索できる一覧で見られます。`;
+        return `すべてのショートカットを見て、好きなものを変えられます。`;
       case "ko":
-        return `모든 키를 검색할 수 있는 목록 하나로 봐요.`;
+        return `모든 단축키를 보고 원하는 대로 바꿔요.`;
       case "pl":
-        return `Wszystkie klawisze na jednej liście z wyszukiwaniem.`;
+        return `Zobacz wszystkie skróty i zmień dowolny z nich.`;
       case "pt-BR":
-        return `Todas as teclas em uma lista em que dá para buscar.`;
+        return `Veja todos os atalhos e mude o que quiser.`;
       case "ru":
-        return `Все клавиши в одном списке с поиском.`;
+        return `Все сочетания клавиш: смотрите и меняйте любое.`;
       case "vi":
-        return `Mọi phím, trong một danh sách tìm kiếm được.`;
+        return `Xem mọi phím tắt và đổi phím bạn muốn.`;
       case "zh-Hans":
-        return `所有按键都在一个可以搜索的列表里。`;
+        return `查看所有快捷键，并可更改任意一个。`;
       case "zh-Hant":
-        return `所有按鍵都在一個可以搜尋的清單裡。`;
+        return `查看所有快速鍵，並可更改任何一個。`;
       case "en-XA":
-        return `[Éṽéŕý ķéý, îñ öñé ļîšţ ýöû çáñ šéáŕçĥ. ~~~~~~~~~~~~~]`;
+        return `[Šéé éṽéŕý šĥöŕţçûţ, áñð çĥáñĝé áñý öƒ ţĥéɱ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every key, in one list you can search.‬`;
+        return `‮See every shortcut, and change any of them.‬`;
     }
-    return `Every key, in one list you can search.`;
+    return `See every shortcut, and change any of them.`;
   }
   function settingsInnerLinks() {
     switch (currentLanguage()) {
@@ -281740,6 +281776,216 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No other command uses it.`;
   }
+  function settingsKeyboardGiveBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة المفتاح`;
+      case "cs":
+        return `Vrátit`;
+      case "de":
+        return `Zurückgeben`;
+      case "es":
+        return `Devolvérsela`;
+      case "fr":
+        return `Le lui rendre`;
+      case "ja":
+        return `キーを戻す`;
+      case "ko":
+        return `키 돌려주기`;
+      case "pl":
+        return `Oddaj skrót`;
+      case "pt-BR":
+        return `Devolver`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Trả lại phím`;
+      case "zh-Hans":
+        return `还给它`;
+      case "zh-Hant":
+        return `還給它`;
+      case "en-XA":
+        return `[Ĝîṽé îţ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Give it back‬`;
+    }
+    return `Give it back`;
+  }
+  function settingsKeyboardGroupCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسئلة والبطاقات`;
+      case "cs":
+        return `Otázky a karty`;
+      case "de":
+        return `Fragen und Karten`;
+      case "es":
+        return `Preguntas y tarjetas`;
+      case "fr":
+        return `Questions et cartes`;
+      case "ja":
+        return `質問とカード`;
+      case "ko":
+        return `질문과 카드`;
+      case "pl":
+        return `Pytania i karty`;
+      case "pt-BR":
+        return `Perguntas e cartões`;
+      case "ru":
+        return `Вопросы и карточки`;
+      case "vi":
+        return `Câu hỏi và thẻ`;
+      case "zh-Hans":
+        return `问题和卡片`;
+      case "zh-Hant":
+        return `問題和卡片`;
+      case "en-XA":
+        return `[Ǫûéšţîöñš áñð çáŕðš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Questions and cards‬`;
+    }
+    return `Questions and cards`;
+  }
+  function settingsKeyboardGroupLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحجم والصوت والخصوصية`;
+      case "cs":
+        return `Velikost, zvuk a soukromí`;
+      case "de":
+        return `Größe, Ton und Privatsphäre`;
+      case "es":
+        return `Tamaño, sonido y privacidad`;
+      case "fr":
+        return `Taille, son et confidentialité`;
+      case "ja":
+        return `サイズ・音・プライバシー`;
+      case "ko":
+        return `크기, 소리, 개인정보`;
+      case "pl":
+        return `Rozmiar, dźwięk i prywatność`;
+      case "pt-BR":
+        return `Tamanho, som e privacidade`;
+      case "ru":
+        return `Размер, звук и приватность`;
+      case "vi":
+        return `Kích thước, âm thanh và riêng tư`;
+      case "zh-Hans":
+        return `大小、声音和隐私`;
+      case "zh-Hant":
+        return `大小、聲音和隱私`;
+      case "en-XA":
+        return `[Šîžé, šöûñð áñð þŕîṽáçý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Size, sound and privacy‬`;
+    }
+    return `Size, sound and privacy`;
+  }
+  function settingsKeyboardGroupMove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التنقل`;
+      case "cs":
+        return `Pohyb po okně`;
+      case "de":
+        return `Umherbewegen`;
+      case "es":
+        return `Moverse`;
+      case "fr":
+        return `Se déplacer`;
+      case "ja":
+        return `移動する`;
+      case "ko":
+        return `이동하기`;
+      case "pl":
+        return `Poruszanie się`;
+      case "pt-BR":
+        return `Mover-se`;
+      case "ru":
+        return `Перемещение`;
+      case "vi":
+        return `Di chuyển`;
+      case "zh-Hans":
+        return `移动`;
+      case "zh-Hant":
+        return `移動`;
+      case "en-XA":
+        return `[Ṁöṽé áŕöûñð ~~~~]`;
+      case "ar-XB":
+        return `‮Move around‬`;
+    }
+    return `Move around`;
+  }
+  function settingsKeyboardGroupOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث والفتح`;
+      case "cs":
+        return `Hledání a otevírání`;
+      case "de":
+        return `Finden und öffnen`;
+      case "es":
+        return `Buscar y abrir`;
+      case "fr":
+        return `Trouver et ouvrir`;
+      case "ja":
+        return `探す・開く`;
+      case "ko":
+        return `찾기와 열기`;
+      case "pl":
+        return `Szukanie i otwieranie`;
+      case "pt-BR":
+        return `Encontrar e abrir`;
+      case "ru":
+        return `Найти и открыть`;
+      case "vi":
+        return `Tìm và mở`;
+      case "zh-Hans":
+        return `查找和打开`;
+      case "zh-Hant":
+        return `尋找和開啟`;
+      case "en-XA":
+        return `[Ƒîñð áñð öþéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Find and open‬`;
+    }
+    return `Find and open`;
+  }
+  function settingsKeyboardGroupWrite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحدث والكتابة`;
+      case "cs":
+        return `Mluvení a psaní`;
+      case "de":
+        return `Sprechen und schreiben`;
+      case "es":
+        return `Hablar y escribir`;
+      case "fr":
+        return `Parler et écrire`;
+      case "ja":
+        return `話す・書く`;
+      case "ko":
+        return `말하기와 쓰기`;
+      case "pl":
+        return `Mówienie i pisanie`;
+      case "pt-BR":
+        return `Falar e escrever`;
+      case "ru":
+        return `Говорить и писать`;
+      case "vi":
+        return `Nói và viết`;
+      case "zh-Hans":
+        return `说话和书写`;
+      case "zh-Hant":
+        return `說話和書寫`;
+      case "en-XA":
+        return `[Ţáļķ áñð ŵŕîţé ~~~~~]`;
+      case "ar-XB":
+        return `‮Talk and write‬`;
+    }
+    return `Talk and write`;
+  }
   function settingsKeyboardJobChangesInputSource(input2) {
     const key2 = input2.key;
     switch (currentLanguage()) {
@@ -284430,6 +284676,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A whole set of keys to start from. Each keeps the keys you change in it.`;
   }
+  function settingsKeyboardPresetStandard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قياسي`;
+      case "cs":
+        return `Standardní`;
+      case "de":
+        return `Standard`;
+      case "es":
+        return `Estándar`;
+      case "fr":
+        return `Standard`;
+      case "ja":
+        return `標準`;
+      case "ko":
+        return `표준`;
+      case "pl":
+        return `Standardowy`;
+      case "pt-BR":
+        return `Padrão`;
+      case "ru":
+        return `Обычный`;
+      case "vi":
+        return `Tiêu chuẩn`;
+      case "zh-Hans":
+        return `标准`;
+      case "zh-Hant":
+        return `標準`;
+      case "en-XA":
+        return `[Šţáñðáŕð ~~~]`;
+      case "ar-XB":
+        return `‮Standard‬`;
+    }
+    return `Standard`;
+  }
   function settingsKeyboardPress() {
     switch (currentLanguage()) {
       case "ar":
@@ -284468,73 +284749,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsKeyboardRecord() {
     switch (currentLanguage()) {
       case "ar":
-        return `تسجيل`;
+        return `تغيير المفتاح`;
       case "cs":
-        return `Nahrát`;
+        return `Změnit klávesu`;
       case "de":
-        return `Aufnehmen`;
+        return `Taste ändern`;
       case "es":
-        return `Grabar`;
+        return `Cambiar tecla`;
       case "fr":
-        return `Capturer`;
+        return `Changer de raccourci`;
       case "ja":
-        return `記録`;
+        return `キーを変更`;
       case "ko":
-        return `기록`;
+        return `키 바꾸기`;
       case "pl":
-        return `Nagraj`;
+        return `Zmień skrót`;
       case "pt-BR":
-        return `Gravar`;
+        return `Mudar tecla`;
       case "ru":
-        return `Записать`;
+        return `Изменить клавишу`;
       case "vi":
-        return `Ghi phím`;
+        return `Đổi phím`;
       case "zh-Hans":
-        return `录制`;
+        return `更改按键`;
       case "zh-Hant":
-        return `錄製`;
+        return `更改按鍵`;
       case "en-XA":
-        return `[Ŕéçöŕð ~~]`;
+        return `[Çĥáñĝé ķéý ~~~~]`;
       case "ar-XB":
-        return `‮Record‬`;
+        return `‮Change key‬`;
     }
-    return `Record`;
+    return `Change key`;
   }
   function settingsKeyboardRecordLabel(input2) {
     const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تسجيل مفتاح لـ ${command2}`;
+        return `تغيير المفتاح: ${command2}`;
       case "cs":
-        return `Nahrát klávesu pro příkaz ${command2}`;
+        return `Změnit klávesu pro příkaz ${command2}`;
       case "de":
-        return `Eine Taste für ${command2} aufnehmen`;
+        return `Taste ändern für ${command2}`;
       case "es":
-        return `Grabar una tecla para ${command2}`;
+        return `Cambiar tecla de ${command2}`;
       case "fr":
-        return `Capturer une touche pour ${command2}`;
+        return `Changer de raccourci pour ${command2}`;
       case "ja":
-        return `${command2} のキーを記録`;
+        return `${command2} のキーを変更`;
       case "ko":
-        return `${command2}에 쓸 키 기록`;
+        return `${command2}에 쓸 키 바꾸기`;
       case "pl":
-        return `Nagraj skrót polecenia ${command2}`;
+        return `Zmień skrót polecenia ${command2}`;
       case "pt-BR":
-        return `Gravar uma tecla para ${command2}`;
+        return `Mudar tecla de ${command2}`;
       case "ru":
-        return `Записать клавишу для команды «${command2}»`;
+        return `Изменить клавишу для команды «${command2}»`;
       case "vi":
-        return `Ghi phím cho ${command2}`;
+        return `Đổi phím cho ${command2}`;
       case "zh-Hans":
-        return `为 ${command2} 录制一个按键`;
+        return `更改按键：${command2}`;
       case "zh-Hant":
-        return `為 ${command2} 錄製一個按鍵`;
+        return `更改按鍵：${command2}`;
       case "en-XA":
-        return `[Ŕéçöŕð á ķéý ƒöŕ ${command2} ~~~~~~]`;
+        return `[Çĥáñĝé ķéý ƒöŕ ${command2} ~~~~~]`;
       case "ar-XB":
-        return `‮Record a key for ‬${command2}`;
+        return `‮Change key for ‬${command2}`;
     }
-    return `Record a key for ${command2}`;
+    return `Change key for ${command2}`;
   }
   function settingsKeyboardRecorderKeys(input2) {
     const addKey = input2.addKey;
@@ -285888,6 +286169,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${key2}‮ types “‬${character}‮”, which no text field will take from this key once it is a shortcut.‬`;
     }
     return `${key2} types “${character}”, which no text field will take from this key once it is a shortcut.`;
+  }
+  function settingsKeyboardWithoutKey(input2) {
+    const command2 = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخلّى «${command2}» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.`;
+      case "cs":
+        return `Příkaz „${command2}“ přenechal svou klávesu tomuto příkazu a stále žádnou nemá.`;
+      case "de":
+        return `„${command2}“ hat seine Taste hierfür abgegeben und hat noch immer keine.`;
+      case "es":
+        return `«${command2}» cedió su tecla a este y sigue sin tecla.`;
+      case "fr":
+        return `« ${command2} » a cédé son raccourci à cette commande et n’en a toujours pas.`;
+      case "ja":
+        return `「${command2}」はこのコマンドにキーを譲ったため、まだキーがありません。`;
+      case "ko":
+        return `“${command2}”의 키가 이 명령으로 옮겨져 아직 키가 없어요.`;
+      case "pl":
+        return `Polecenie „${command2}” oddało swój skrót temu poleceniu i nadal go nie ma.`;
+      case "pt-BR":
+        return `“${command2}” cedeu sua tecla a este e continua sem tecla.`;
+      case "ru":
+        return `Команда «${command2}» отдала свою клавишу этой команде и пока осталась без неё.`;
+      case "vi":
+        return `“${command2}” đã nhường phím cho lệnh này và vẫn chưa có phím.`;
+      case "zh-Hans":
+        return `“${command2}”已把按键让给此命令，目前仍没有按键。`;
+      case "zh-Hant":
+        return `「${command2}」已把按鍵讓給此指令，目前仍沒有按鍵。`;
+      case "en-XA":
+        return `[“${command2}” ĝáṽé ûþ îţš ķéý ƒöŕ ţĥîš öñé, áñð šţîļļ ĥáš ñö ķéý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${command2}‮” gave up its key for this one, and still has no key.‬`;
+    }
+    return `“${command2}” gave up its key for this one, and still has no key.`;
   }
   function settingsLanguage() {
     switch (currentLanguage()) {
@@ -361915,9 +362232,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "cs":
         return `${key2} pro psaní`;
       case "de":
-        return `${key2} zum Schreiben`;
+        return `${key2}: schreiben`;
       case "es":
-        return `${key2} para escribir`;
+        return `${key2}: escribir`;
       case "fr":
         return `${key2} pour écrire`;
       case "ja":
@@ -361927,7 +362244,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `${key2} – pisz`;
       case "pt-BR":
-        return `${key2} para escrever`;
+        return `${key2}: escrever`;
       case "ru":
         return `${key2} — написать`;
       case "vi":
@@ -416857,6 +417174,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralDictationPicking,
     settingsGeneralDictationPickingKey,
     settingsGeneralDictationRight,
+    settingsGeneralDictationShiftWindows,
     settingsGeneralFirstMateModel,
     settingsGeneralFirstMateModelAccount,
     settingsGeneralHeading,
@@ -417207,6 +417525,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashSame,
     settingsKeyboardClashStarts,
     settingsKeyboardFree,
+    settingsKeyboardGiveBack,
+    settingsKeyboardGroupCards,
+    settingsKeyboardGroupLook,
+    settingsKeyboardGroupMove,
+    settingsKeyboardGroupOpen,
+    settingsKeyboardGroupWrite,
     settingsKeyboardJobChangesInputSource,
     settingsKeyboardJobCharacterBack,
     settingsKeyboardJobCharacterForward,
@@ -417280,6 +417604,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardPrefixSaving,
     settingsKeyboardPreset,
     settingsKeyboardPresetDescription,
+    settingsKeyboardPresetStandard,
     settingsKeyboardPress,
     settingsKeyboardRecord,
     settingsKeyboardRecordLabel,
@@ -417321,6 +417646,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardWarningClose,
     settingsKeyboardWarningOption,
     settingsKeyboardWarningOptionTypes,
+    settingsKeyboardWithoutKey,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -427448,9 +427774,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralDictationDescription": ["place"],
     "settingsGeneralDictationKey": [],
     "settingsGeneralDictationOnView": [],
-    "settingsGeneralDictationPicking": ["first", "key", "second", "third"],
+    "settingsGeneralDictationPicking": ["first", "fourth", "key", "second", "third"],
     "settingsGeneralDictationPickingKey": [],
     "settingsGeneralDictationRight": [],
+    "settingsGeneralDictationShiftWindows": [],
     "settingsGeneralFirstMateModel": [],
     "settingsGeneralFirstMateModelAccount": [],
     "settingsGeneralHeading": [],
@@ -427801,6 +428128,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashSame": ["command", "keys", "place"],
     "settingsKeyboardClashStarts": ["command", "keys", "place"],
     "settingsKeyboardFree": [],
+    "settingsKeyboardGiveBack": [],
+    "settingsKeyboardGroupCards": [],
+    "settingsKeyboardGroupLook": [],
+    "settingsKeyboardGroupMove": [],
+    "settingsKeyboardGroupOpen": [],
+    "settingsKeyboardGroupWrite": [],
     "settingsKeyboardJobChangesInputSource": ["key"],
     "settingsKeyboardJobCharacterBack": ["key"],
     "settingsKeyboardJobCharacterForward": ["key"],
@@ -427874,6 +428207,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardPrefixSaving": [],
     "settingsKeyboardPreset": [],
     "settingsKeyboardPresetDescription": [],
+    "settingsKeyboardPresetStandard": [],
     "settingsKeyboardPress": [],
     "settingsKeyboardRecord": [],
     "settingsKeyboardRecordLabel": ["command"],
@@ -427915,6 +428249,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardWarningClose": [],
     "settingsKeyboardWarningOption": ["key"],
     "settingsKeyboardWarningOptionTypes": ["character", "key"],
+    "settingsKeyboardWithoutKey": ["command"],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],

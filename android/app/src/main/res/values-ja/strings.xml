@@ -8802,9 +8802,10 @@
     <string name="settingsGeneralDictationDescription">キーを押すか押し続けると話せます。文字起こしは %1$s で行われます。</string>
     <string name="settingsGeneralDictationKey">音声入力のキー</string>
     <string name="settingsGeneralDictationOnView">キーを押すか押し続けると音声入力できます。音声はこのコンピューターから送信されず、キーとスイッチの設定もここだけに適用されます。</string>
-    <string name="settingsGeneralDictationPicking">右 %1$s、右 %3$s、右 %4$s のいずれかを押して、音声入力で押し続けるキーにします。Esc で右 %2$s のままにします。</string>
+    <string name="settingsGeneralDictationPicking">右 %1$s、右 %4$s、右 %5$s、右 %2$s のいずれかを押すと、話すキーになります。Esc で右 %3$s のままにします。</string>
     <string name="settingsGeneralDictationPickingKey">キーを押してください…</string>
     <string name="settingsGeneralDictationRight">右</string>
+    <string name="settingsGeneralDictationShiftWindows">Shift を8秒押し続けると、Windows がフィルターキー機能について尋ねることがあります。長く話すときは、1回押して開始し、もう1回押して止めてください。</string>
     <string name="settingsGeneralFirstMateModel">GM の AI モデル</string>
     <string name="settingsGeneralFirstMateModelAccount">GMのモデルとアカウント</string>
     <string name="settingsGeneralHeading">一般</string>
@@ -9019,8 +9020,8 @@
     <string name="settingsInnerJobsAbout">選んだ時刻に GM が自分でする仕事です。</string>
     <string name="settingsInnerKeepOpen">リストを開いたままにする</string>
     <string name="settingsInnerKeepOpenAbout">スタジオの横に残すリストを選びます。</string>
-    <string name="settingsInnerKeys">キーを変える</string>
-    <string name="settingsInnerKeysAbout">すべてのキーを、検索できる一覧で見られます。</string>
+    <string name="settingsInnerKeys">キーボードショートカット</string>
+    <string name="settingsInnerKeysAbout">すべてのショートカットを見て、好きなものを変えられます。</string>
     <string name="settingsInnerLinks">そのほかの接続</string>
     <string name="settingsInnerLinksAbout">コードの保管場所と、仕事で使うアプリです。</string>
     <string name="settingsInnerModels">仕事ごとのモデル</string>
@@ -9185,6 +9186,12 @@
     <string name="settingsKeyboardClashSame">%2$s はすでに%3$s「%1$s」を実行します</string>
     <string name="settingsKeyboardClashStarts">%2$s は%3$s「%1$s」を実行し、このキーで始まります</string>
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
+    <string name="settingsKeyboardGiveBack">キーを戻す</string>
+    <string name="settingsKeyboardGroupCards">質問とカード</string>
+    <string name="settingsKeyboardGroupLook">サイズ・音・プライバシー</string>
+    <string name="settingsKeyboardGroupMove">移動する</string>
+    <string name="settingsKeyboardGroupOpen">探す・開く</string>
+    <string name="settingsKeyboardGroupWrite">話す・書く</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s は入力ソースを切り替えます</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s は1文字戻ります</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s は1文字進みます</string>
@@ -9260,9 +9267,10 @@
     <string name="settingsKeyboardPrefixSaving">保存中...</string>
     <string name="settingsKeyboardPreset">キーのスタイル</string>
     <string name="settingsKeyboardPresetDescription">最初の土台にするキーのセットです。それぞれ、その中で変更したキーを保持します。</string>
+    <string name="settingsKeyboardPresetStandard">標準</string>
     <string name="settingsKeyboardPress">使いたいキーを押してください。</string>
-    <string name="settingsKeyboardRecord">記録</string>
-    <string name="settingsKeyboardRecordLabel">%1$s のキーを記録</string>
+    <string name="settingsKeyboardRecord">キーを変更</string>
+    <string name="settingsKeyboardRecordLabel">%1$s のキーを変更</string>
     <string name="settingsKeyboardRecorderKeys">Enter で保存 · %1$s でほかのキーに追加 · Esc でキャンセル</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter で保存 · %1$s でほかのキーに追加 · Esc でキャンセル · 続けて別のキーを押すと2つのキーの連続になります</string>
     <string name="settingsKeyboardRecordingLabel">%1$s のキーを記録中</string>
@@ -9301,6 +9309,7 @@
     <string name="settingsKeyboardWarningClose">このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。HeyGM がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。</string>
     <string name="settingsKeyboardWarningOption">ショートカットにすると、%1$s ではどのテキスト欄にも入力できなくなります。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s では「%1$s」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。</string>
+    <string name="settingsKeyboardWithoutKey">「%1$s」はこのコマンドにキーを譲ったため、まだキーがありません。</string>
     <string name="settingsLanguage">言語</string>
     <string name="settingsLanguageDefault">%1$s（既定）</string>
     <string name="settingsLanguageDescription">HeyGM に表示される言葉と、GMとヘルパーがあなたに書く言語です。</string>

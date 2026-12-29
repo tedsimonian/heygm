@@ -1,5 +1,6 @@
 import type { PushPayload } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, presetKeymap } from "@shared/keymap";
+import { NEW_PROFILE_PRESET } from "@shared/keyPresets";
 import { DEFAULT_AMBIENT_STYLE, DEFAULT_CREW_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
@@ -159,8 +160,11 @@ describe("ShellPreferencesService", () => {
 
   it("keeps the keys a person changed in their own row, outside the value it pushes", () => {
     const { service, pushes } = setup();
-    // A new profile starts on Vim (INF-3547's accepted plan).
-    expect(service.keymap()).toEqual({ saved: presetKeymap("vim"), unreadable: false });
+    // A new profile starts on the Standard keys (docs/keyboard.md, "Presets").
+    expect(service.keymap()).toEqual({
+      saved: presetKeymap(NEW_PROFILE_PRESET),
+      unreadable: false,
+    });
     const changed = {
       ...DEFAULT_SAVED_KEYMAP,
       keys: { "commands.search": [{ key: "p", meta: true }], "settings.open": [] },

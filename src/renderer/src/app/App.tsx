@@ -39,6 +39,7 @@ import { NextKeysHint } from "./NextKeysHint";
 import {
   escapeToMaximizedCard,
   followNotTypingKeys,
+  followTypedWords,
   leaveMessageField,
   typingTarget,
 } from "./notTypingKeys";
@@ -79,6 +80,7 @@ export function App() {
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
+  useEffect(() => followTypedWords(), []);
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
   const setView = useShellStore((s) => s.setView);
