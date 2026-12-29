@@ -18,7 +18,7 @@ export const WIDTH_CARD_TITLES = {
 /** The regular card's one paragraph: prose alone. */
 export const WIDTH_CARD_REGULAR_TEXT =
   "The meter row now reads on the first paint, all five meters in one line.";
-const WIDTH_CARD_FIGURE = "Cost grows with the turn";
+export const WIDTH_CARD_FIGURE = "Cost grows with the turn";
 const WIDTH_CARD_PARAGRAPH =
   "Each row is one model family, measured over the same forty recorded turns, and the columns read left to right from the cheapest input to the costliest output, so the row that matters most is the one whose last two columns grow fastest as the turn grows longer.";
 

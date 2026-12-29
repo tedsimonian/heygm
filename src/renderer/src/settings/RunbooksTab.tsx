@@ -98,6 +98,7 @@ export function RunbooksTab() {
         alignItems: "center",
         gap: ROW_GAP,
         flexWrap: "wrap",
+        flexBasis: "100%",
         margin: 0,
         padding: 0,
         border: "none",
@@ -170,7 +171,17 @@ export function RunbooksTab() {
         id={`runbook-${book.id}`}
         title={name}
         description={runbookDescription(book)}
-        below={browser(book.id)}
+        // The question's words need the row's width, not the end of its line.
+        below={
+          asking === book.id ? (
+            <>
+              {removeAsk(book, name)}
+              {browser(book.id)}
+            </>
+          ) : (
+            browser(book.id)
+          )
+        }
         detail={
           blocked || book.policyOff || replacedBy || book.panels?.length || (policy && locked) ? (
             <>
@@ -218,9 +229,7 @@ export function RunbooksTab() {
         }
         error={book.error}
         control={
-          asking === book.id ? (
-            removeAsk(book, name)
-          ) : blocked ? (
+          asking === book.id ? null : blocked ? (
             <div style={{ display: "flex", alignItems: "center", gap: ROW_GAP }}>
               <PolicyLockedValue>{m.settingsPolicyBlocked()}</PolicyLockedValue>
               {removeButton(book, name)}

@@ -205,6 +205,13 @@ test("a task with parts collapses and expands by keys and by command, and stays 
         await expect(openRowSummary(page)).toHaveAttribute("data-point-summary", part);
         await pressRow(page, planKey, `[data-now-part-index="${index}"]`);
         await expect(recordCard(page)).toHaveAttribute("data-task-record", part);
+        if (index === 0) continue;
+        // This window has no room for a job's Advanced information beside Tasks: the edge tab
+        // gives Tasks back and closes it (docs/advanced-information.md), for the next job too.
+        const showPanels = page.locator("[data-rail-tab]");
+        await showPanels.first().click();
+        await expect(showPanels).toHaveCount(0);
+        await expect(page.locator("[data-advanced-panel]")).toHaveCount(0);
       }
       await pressRow(page, planKey, "[data-now-title]");
       await expect(recordCard(page)).toHaveAttribute("data-task-record", "cl-plan");

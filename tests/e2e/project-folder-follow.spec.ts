@@ -173,6 +173,14 @@ test("a project follows its moved folder with its open tasks, one of them mid-tu
     expect(midTurn.startsWith(moved)).toBe(true);
     expect(readFileSync(midTurn, "utf8")).toBe("feat: read the meter\n");
 
+    // Its turn over, the app commits all it left (docs/orchestrator-contract.md), in the moved folder too.
+    await expect
+      .poll(() => git(copy, "log", "-2", "--format=%s", "--name-only"), { timeout: 60_000 })
+      .toBe(
+        `${COPY_TASK}\n\nloose.txt\nreading.txt\nstaged.txt\nfeat: read the meter\n\nreading.txt\n`,
+      );
+    expect(git(copy, "status", "--porcelain=v1")).toBe("");
+
     await say(`${GO_ON}${task(COPY_TASK)?.key}`);
     await expect
       .poll(() => git(copy, "log", "-1", "--format=%s"), { timeout: 60_000 })

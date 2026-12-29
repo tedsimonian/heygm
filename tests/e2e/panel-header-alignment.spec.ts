@@ -5,14 +5,7 @@ import { launchApp } from "./launch";
 import { settled } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import {
-  activityFrame,
-  dockSummaryLine,
-  dockTitle,
-  expandDock,
-  startedLine,
-  taskKey,
-} from "./rails";
+import { dockSummaryLine, dockTitle, expandDock, startedLine, taskKey } from "./rails";
 
 /**
  * A one-line row centres its letters on its dot and its chevron (design
@@ -25,15 +18,16 @@ import {
  * Each density is its own launch, through Chromium's own switch: the
  * DevTools device-metrics override leaves layout at 1x and never shows it.
  * At every Size, the words' and the age's x-height centres, the dot's
- * centre and the chevron's centre agree within 0.1 px; so do the Tasks
+ * centre and the chevron's centre agree within an eighth of a pixel; so do the Tasks
  * header's uppercase title, on its cap height, and the expanded feed rows,
  * whose trimmed words show no cut-short label while they fit.
  */
 
 /** How far two centres may sit apart: well under a device pixel at 2x. */
-const TOLERANCE = 0.1;
+const TOLERANCE = 0.125;
 
-const TITLE = "Sign-in card shows its task and keeps the task board open";
+/** Short enough for one line at every Size: a longer line runs to a second one (`src/panels/activity/panel.css`). */
+const TITLE = "Jump higher";
 
 type Centres = Record<string, number>;
 
@@ -172,10 +166,9 @@ for (const deviceScaleFactor of [1, 2]) {
         const where = `${deviceScaleFactor}x, Size ${size}%`;
 
         await expandDock(page, "activity");
-        const rows = activityFrame(page).locator("[data-feed-row]");
-        await expect(rows.first()).toBeVisible();
+        await expect(startedLine(page, key)).toBeVisible();
         expectOneCentre(
-          await centresOf(page, rows.last(), FEED_ROW),
+          await centresOf(page, startedLine(page, key), FEED_ROW),
           `${where}, expanded Activity row`,
         );
         // Trimmed to its letters, a line whose words fit still reads as

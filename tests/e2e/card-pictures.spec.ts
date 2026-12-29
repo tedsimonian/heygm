@@ -23,7 +23,7 @@ import {
   WORKING_COPY_PICTURES,
 } from "./pictureFixtures";
 import { promptInput } from "./prompt";
-import { taskKey } from "./rails";
+import { closeAdvanced, openCardRest, taskKey } from "./rails";
 import {
   CARD_DIAGRAM,
   CARD_PICTURES_PROMPT_MARKER,
@@ -51,6 +51,12 @@ import { DISPOSABLE_DESKTOP } from "./windowMenu";
 
 /** The two-groups card's pictures in reading order: the first group's, then the second's. */
 const GROUPS_CARD = [...FIRST_GROUP, ...SECOND_GROUP];
+/**
+ * The story card's two sets, each in reading order: the card shows the first view, its Before
+ * beside its After, and Advanced information holds the rest (docs/advanced-information.md).
+ */
+const STORY_CARD = STORY_PICTURES.slice(1, 3);
+const STORY_REST = STORY_PICTURES.filter((shown) => !STORY_CARD.includes(shown));
 const thumbLabels = (pictures: readonly { alt: string }[]) =>
   pictures.map((p, i) => `Picture ${i + 1}: ${p.alt}`);
 
@@ -97,6 +103,14 @@ async function clickPicture(page: Page, title: string, nth: number, group?: numb
       ? frame.locator("body")
       : frame.locator(`figure.${PICTURE_GROUP_CLASS}`).nth(group);
   const picture = scope.locator(group === undefined ? "img" : ":scope > img").nth(nth);
+  await expect(picture).toBeVisible();
+  await clickInBody(picture);
+}
+
+/** Clicks the `nth` picture among those the card keeps in Advanced information. */
+async function clickRestPicture(page: Page, title: string, nth: number) {
+  await showCard(page, title);
+  const picture = (await openCardRest(page)).locator("img").nth(nth);
   await expect(picture).toBeVisible();
   await clickInBody(picture);
 }
@@ -230,48 +244,58 @@ test("a card's lone picture opens alone, and a body's own data: picture pages wi
 });
 
 // INF-7148's approved plan: a merge card's saved story puts each Before and After in a cell of its
-// own, and a press pages the whole card in reading order, so a view's After is one key from its
-// Before; the header names the column the picture is in.
+// own, and a press pages every picture beside it in reading order, so a view's After is one key
+// from its Before, on the card and in Advanced information; the header names the column the
+// picture is in.
 test("on a story's table → from a view's Before shows its After, and the header names the column", async () => {
   const { page } = launched;
-  // The first view's Before, after the What changed picture.
-  await clickPicture(page, STORY_PICTURES_TITLE, 1);
-  const opened = await readViewer(page);
-  const count = (at: number) =>
-    `${at + 1} / ${STORY_PICTURES.length} · ${STORY_PICTURES[at]?.where}`;
-  expect(opened.count).toBe(count(1));
-  expect(opened.caption).toBe(STORY_PICTURES[1]?.picture.alt);
-  expect(opened.thumbnails).toEqual(
-    STORY_PICTURES.map(({ picture, where }, i) => `Picture ${i + 1}, ${where}: ${picture.alt}`),
-  );
-  await page.keyboard.press("ArrowRight");
-  await expect(viewer(page).locator("[data-picture-count]")).toHaveText(count(2));
-  await expect(viewer(page).locator("[data-picture-caption]")).toHaveText(
-    STORY_PICTURES[2]?.picture.alt ?? "",
-  );
+  const count = (set: typeof STORY_PICTURES, at: number) =>
+    `${at + 1} / ${set.length} · ${set[at]?.where}`;
+  const flipsToAfter = async (set: typeof STORY_PICTURES, before: number) => {
+    const opened = await readViewer(page);
+    expect(opened.count).toBe(count(set, before));
+    expect(opened.caption).toBe(set[before]?.picture.alt);
+    expect(opened.thumbnails).toEqual(
+      set.map(({ picture, where }, i) => `Picture ${i + 1}, ${where}: ${picture.alt}`),
+    );
+    await page.keyboard.press("ArrowRight");
+    await expect(viewer(page).locator("[data-picture-count]")).toHaveText(count(set, before + 1));
+    await expect(viewer(page).locator("[data-picture-caption]")).toHaveText(
+      set[before + 1]?.picture.alt ?? "",
+    );
+  };
+  expect(STORY_CARD.map(({ where }) => where)).toEqual(["Before", "After"]);
+  await clickPicture(page, STORY_PICTURES_TITLE, 0);
+  await flipsToAfter(STORY_CARD, 0);
+  await closeWithEscape(page);
+
+  // The second view's Before, after the What changed picture.
+  await clickRestPicture(page, STORY_PICTURES_TITLE, 1);
+  await flipsToAfter(STORY_REST, 1);
   // A picture in no table is named by the heading before it.
   await page.keyboard.press("Home");
-  await expect(viewer(page).locator("[data-picture-count]")).toHaveText(count(0));
+  await expect(viewer(page).locator("[data-picture-count]")).toHaveText(count(STORY_REST, 0));
   // A new view's single column is named by its header too.
   await page.keyboard.press("End");
   await expect(viewer(page).locator("[data-picture-count]")).toHaveText(
-    count(STORY_PICTURES.length - 1),
+    count(STORY_REST, STORY_REST.length - 1),
   );
   await closeWithEscape(page);
+  await closeAdvanced(page);
 });
 
 // INF-7148's approved plan, part 3: at 1:1 a flip to a picture of the same size keeps 1:1 and its
 // place, so only what changed moves; a picture of another size opens fitted.
 test("at 1:1 a flip to a picture of the same size keeps 1:1 and its place", async () => {
   const { page } = launched;
-  const [, , , before, after, next] = STORY_PICTURES;
-  if (!before || !after || !next) throw new Error("the story has six pictures");
+  const [, before, after, next] = STORY_REST;
+  if (!before || !after || !next) throw new Error("the story keeps four pictures back");
   expect({ width: after.picture.width, height: after.picture.height }).toEqual({
     width: before.picture.width,
     height: before.picture.height,
   });
   expect(next.picture.height).not.toBe(after.picture.height);
-  await clickPicture(page, STORY_PICTURES_TITLE, 3);
+  await clickRestPicture(page, STORY_PICTURES_TITLE, 1);
   await readViewer(page);
   const zoom = viewer(page).locator("[data-picture]");
   await page.keyboard.press("z");
@@ -297,6 +321,7 @@ test("at 1:1 a flip to a picture of the same size keeps 1:1 and its place", asyn
   await expect(viewer(page).locator("[data-picture-caption]")).toHaveText(next.picture.alt);
   await expect(zoom).toHaveAttribute("aria-pressed", "false");
   await closeWithEscape(page);
+  await closeAdvanced(page);
 });
 
 test("keys move through the card's pictures and never page the stack", async () => {
@@ -418,7 +443,9 @@ test("a click or Enter on a diagram opens it fitted and enlarged, and Z shows it
   const { page } = launched;
   const title = PICTURE_CARD_TITLES.mixed;
   await showCard(page, title);
-  const diagram = body(page, title).getByRole("img", { name: "Card, card page and viewer" });
+  // The card shows its pictures; its diagram waits in Advanced information.
+  const rest = await openCardRest(page);
+  const diagram = rest.getByRole("img", { name: "Card, card page and viewer" });
   await expect(diagram).toBeVisible();
   await clickInBody(diagram);
   const opened = await readViewer(page);
@@ -442,6 +469,7 @@ test("a click or Enter on a diagram opens it fitted and enlarged, and Z shows it
   await page.keyboard.press("Enter");
   await expect(viewer(page).locator("[data-picture-caption]")).toHaveText(CARD_DIAGRAM.caption);
   await closeWithEscape(page);
+  await closeAdvanced(page);
 });
 
 // INF-6347's approved plan: a right-click on the picture opens its menu, whose Copy puts the

@@ -94,7 +94,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
     await expect(main).toContainText("The session you talk to");
     await expect(supervision).toHaveCount(0);
-    await expect(crew).toContainText("Crew");
+    await expect(crew).toContainText("Helpers");
     await expect(crew).toContainText(TITLE);
 
     // Main is selected by default: the header names the kind, the transcript

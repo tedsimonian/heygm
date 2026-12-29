@@ -175,8 +175,15 @@ export function DevicesTabView(
   // An update's password is asked on the page of the computer it updates; any
   // other password belongs to a computer being added.
   const passwordOwner = devices.find((device) => device.id === props.passwording?.deviceId)?.id;
+  // A computer being added asks on the Add page, also when the add began on another computer's own page.
+  const addAsks =
+    (props.askingAddress && !props.packageUpdate) ||
+    !!props.confirming ||
+    (!!props.passwording && !passwordOwner) ||
+    !!props.leaving;
   const selected = devices.find(
-    (device) => device.id === (question ?? props.selection ?? passwordOwner),
+    (device) =>
+      device.id === (question ?? (addAsks ? undefined : props.selection) ?? passwordOwner),
   );
   const selectedPeer = selected && !localUsers.includes(selected) ? selected : null;
   // A question opens the place that asks it, whoever asked.
@@ -184,10 +191,7 @@ export function DevicesTabView(
     ? "peer"
     : question || selected
       ? "here"
-      : (props.askingAddress && !props.packageUpdate) ||
-          props.confirming ||
-          props.passwording ||
-          props.leaving
+      : addAsks
         ? "add"
         : (props.place ?? "list");
   const inspector = useRef<HTMLDivElement>(null);

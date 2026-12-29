@@ -8,6 +8,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import type { Card } from "../../src/shared/cards";
 import type { ReleaseDelivery } from "../../src/shared/releaseTracking";
+import { isEarlyVersion } from "../../src/shared/semver";
 import { scratchDir } from "../helpers/scratchDirs";
 import { HAS_APP_MENU } from "./desktop";
 import { askFirstmate } from "./lastTurn";
@@ -60,7 +61,8 @@ const ENTRIES = [
 ] as NoteEntry[];
 const manifest = (version: string, ids: string[], source: number): ReleaseManifest => ({
   version,
-  channel: "stable",
+  // A build before its first stable numbers itself as a beta, which its manifest has to say.
+  channel: isEarlyVersion(version) ? "alpha" : "stable",
   sourceCommit: sha(source),
   date: "2026-10-02",
   promotedFrom: null,
@@ -85,6 +87,13 @@ function upgradedProfile(): { userDataDir: string; notes: string } {
     profile: "legacy",
     baseline: { version: EARLIER, source: sha(1), recordedAt: Date.now() - 86_400_000 },
     previous: { version: "0.0.0", source: null, recordedAt: Date.now() - 2 * 86_400_000 },
+  });
+  // This person let news take a place among the cards, so the note comes first.
+  settings.setLayout({
+    ...settings.getLayout(),
+    hiddenPanels: { activity: false, now: false, automation: false },
+    newsAsCards: true,
+    keepStudioOpen: true,
   });
   new CardStore(db).upsert({
     id: "card-open-decision",
@@ -138,6 +147,7 @@ test("What's new brings the release note back from the Help menu, command search
     const cards = (await page.evaluate(() => window.heygm.cards.list())) as Card[];
     const noteId = cards[0]?.id ?? "";
     expect(cards.map((card) => card.id)).toEqual([noteId, "card-open-decision"]);
+    await expect.poll(() => shownEntryId(page)).toBe(noteId);
     const pastNote = page.locator(`[data-past-card="${noteId}"]`);
     const search = commandSearch(page);
     // A desktop whose window draws its own controls has no app menu, so no Help menu.
