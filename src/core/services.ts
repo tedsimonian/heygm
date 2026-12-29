@@ -2,7 +2,6 @@ import { join } from "node:path";
 import { deviceLabel } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
-import { noteEnd } from "@shared/game/players";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
@@ -33,7 +32,6 @@ import { homeDeviceServices, startHomeDevices } from "./devices/homeDevices";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
-import { homeJudgeAsker } from "./factory/gameJudge";
 import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
@@ -41,12 +39,8 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
-import { startFreshChoices } from "./game/freshChoices";
 import { GameEditors } from "./game/gameEditors";
 import { GameMemories } from "./game/gameMemories";
-import { GamePaths } from "./game/gamePaths";
-import { startGameTurns } from "./game/gameTurns";
-import { homeGameNotebook } from "./game/homeGameNotebook";
 import { startHomeGames } from "./game/homeGames";
 import { startHomePlayerMail } from "./game/homePlayerMail";
 import { startHomeAccounts } from "./homeAccountStartup";
@@ -662,11 +656,8 @@ async function buildServices(
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     playtests,
-    isGame: async (repoId) => {
-      await gameNotebook.look([repoId]);
-      return gameNotebook.isGame(repoId);
-    },
-    judge: () => judgeAsker,
+    isGame: (repoId) => gameNotebook.lookAt(repoId),
+    judge: () => games.judgeAsker,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -798,32 +789,26 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
-  const homeQuestions = {
-    paths,
-    settings,
-    vault,
-    baseRuntime: auth.modelRuntime,
-    models: questionModels,
-    selectAccount: homeRouting.accounts.selectForSpawn.bind(homeRouting.accounts),
-    recordUsage,
-  };
-  const gameTurns = startGameTurns(homeQuestions);
-  const freshChoices = startFreshChoices(gameTurns);
-  const judgeAsker = homeJudgeAsker(homeQuestions, () => playtests.judges());
-  const gameNotebook = homeGameNotebook({
+  const games = startHomeGames({
+    host,
     db,
-    repos,
     tasks,
-    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
-    now: ticker.now,
-  });
-  const { gamePlay, gameDiaries } = startHomeGames({ host, tasks, repos, emit });
-  const gamePaths = new GamePaths({
     repos,
-    playable: async (repo) => (await gamePlay.find(repo)) !== null,
-    written: (id) => gameNotebook.look([id]),
-    ended: (id) => noteEnd(tasks.get(id)),
+    emit,
+    now: ticker.now,
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    judges: () => playtests.judges(),
+    questions: {
+      paths,
+      settings,
+      vault,
+      baseRuntime: auth.modelRuntime,
+      models: questionModels,
+      selectAccount: homeRouting.accounts.selectForSpawn.bind(homeRouting.accounts),
+      recordUsage,
+    },
   });
+  const { gameNotebook, gamePlay, gameDiaries, gamePaths, gameTurns } = games;
   workspace.bindBeforeLanding((repoDir) => gamePaths.keepBeforeLanding(repoDir));
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
@@ -1730,7 +1715,7 @@ async function buildServices(
     gamePaths,
     gamePlay,
     gameDiaries,
-    freshChoices,
+    freshChoices: games.freshChoices,
     playerMail,
     gameMemories: new GameMemories(paths.gameMemoryFile),
     gameNotebook,

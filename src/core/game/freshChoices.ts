@@ -67,7 +67,3 @@ export class FreshChoices {
     return choices.slice(0, HOW_MANY);
   }
 }
-
-export function startFreshChoices(turns: GameTurns): FreshChoices {
-  return new FreshChoices(turns);
-}
