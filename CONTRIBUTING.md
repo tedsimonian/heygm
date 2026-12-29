@@ -38,7 +38,7 @@ To say that you want to build an accepted issue, comment on it first, so two peo
 | Changes how something looks | Also a picture of before and after. |
 | Makes something faster or smaller | The same measurement before and after, five runs each, and your computer. |
 | Changes a skill, a guide or a prompt | Also the race below. |
-| Changes only text for people | No test. Say what was wrong or unclear. |
+| Changes only text for people | No test. Say what was wrong or unclear, and follow the voice guides (`docs/voice.md`). |
 
 GitHub checks the first two rows by itself: it takes your code away, keeps your test, and expects the test to fail.
 For example, you fix a jump that sometimes does nothing. Your test presses jump and expects the player to rise. With the old code it must fail.
@@ -95,6 +95,7 @@ node scripts/release-notes.ts change --base origin/main   # your change file
 ```
 
 - Add one change file in `release-notes/changes/`. It says in plain words what a person notices, and how big the change is: `patch`, `minor` or `major`. `docs/releases.md` shows one.
+- Words people read have a voice. Before you write any, on a screen, the website, the docs or the README, read `docs/voice.md` and its guide for that place.
 - One change in each pull request, at most 1,000 changed lines. Smaller is better.
 - Do not overengineer. Add the least that solves the problem.
 - Start the title with its kind: `feat`, `fix`, `docs`, `refactor`, `perf`, `test` or `chore`. For example, `fix(wizard): keep the picked engine`.
