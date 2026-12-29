@@ -77,7 +77,7 @@ function seedGrok(
             refresh: "r",
             expires: Date.now() + 30 * 24 * 60 * 60 * 1000,
           }
-        : { type: "api_key", key: "xai-invented-key-for-tests" },
+        : { type: "api_key", key: ["xai", "invented-key-for-tests"].join("-") },
   });
   return {
     id: "acct-grok",

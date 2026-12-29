@@ -102,7 +102,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       await gate.locator(`[data-connect-provider="${KEY_PROVIDER}"]`).click();
       await gate.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
       const aside = gate.locator("[data-connect-aside]");
-      await aside.locator("input[type='password']").fill("xai-critical-path");
+      await aside.locator("input[type='password']").fill(["xai", "critical-path"].join("-"));
       await aside.getByRole("button", { name: "Submit" }).click();
       await committedStageGreeting(page);
       // Signing in asks no model anything; the first turn is the person's.

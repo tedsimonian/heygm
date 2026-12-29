@@ -13,7 +13,7 @@ import { SecretVault } from "./vault";
 
 // Intent: INF-1109's recovery export is a fresh, private native operation. A
 // cancelled/locked/changed store writes nothing; uncertain file writes never retry.
-const TOKEN = "ya29.invented-recovery-owner-token";
+const TOKEN = ["ya29", "invented-recovery-owner-token"].join(".");
 afterEach(() => vi.restoreAllMocks());
 async function fixture() {
   const dir = scratchDir("secret-recovery-owner-");

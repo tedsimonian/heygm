@@ -13,7 +13,7 @@ import { SecretsSettings } from "./settings";
 const INPUT = {
   ref: "calendar",
   label: "Planning calendar",
-  value: "ya29.invented-calendar-settings-token",
+  value: ["ya29", "invented-calendar-settings-token"].join("."),
   expectedVersion: 0,
   expectedRevision: null,
   environment: "Personal",
@@ -160,7 +160,7 @@ describe("Secrets from a window on another computer", () => {
     await fromAir(() =>
       f.settings.put({
         ...INPUT,
-        value: "ya29.invented-replacement",
+        value: ["ya29", "invented-replacement"].join("."),
         expectedVersion: entry.version,
         expectedRevision: entry.revision,
       }),

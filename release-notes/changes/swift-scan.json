@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "swift-scan",
+      "reason": "Two spellings in the iPhone app that Apple's current compiler refuses. Nothing in the app changes."
+    }
+  ]
+}

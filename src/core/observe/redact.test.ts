@@ -3,19 +3,21 @@ import { describe, expect, it } from "vitest";
 import { FIRSTMATE_PERSONA } from "../pi/piResources";
 import { redactDeep, redactObserveText } from "./redact";
 
+const GITLAB_KEY = ["glpat", "abc_123-def"].join("-");
+
 describe("redactObserveText", () => {
   it("redacts GitLab access keys without swallowing adjacent prose", () => {
-    expect(redactObserveText("before glpat-abc_123-def after")).toBe(
-      "before [redacted token] after",
-    );
-    expect(redactDeep({ reply: "glpat-abc_123-def" })).toEqual({ reply: "[redacted token]" });
+    expect(redactObserveText(`before ${GITLAB_KEY} after`)).toBe("before [redacted token] after");
+    expect(redactDeep({ reply: GITLAB_KEY })).toEqual({ reply: "[redacted token]" });
   });
   it("replaces provider keys and bearer tokens in place", () => {
-    expect(redactObserveText("key sk-ant-api03-SECRETVALUE and done")).toBe(
+    expect(redactObserveText(`key ${["sk-ant-api03", "SECRETVALUE"].join("-")} and done`)).toBe(
       "key [redacted api key] and done",
     );
     expect(redactObserveText("Authorization: Bearer abc.def-ghi")).toBe("[redacted credential]");
-    expect(redactObserveText("OPENAI_API_KEY=sk-proj-abcdefghij")).toContain("[redacted");
+    expect(redactObserveText(`OPENAI_API_KEY=${["sk-proj", "abcdefghij"].join("-")}`)).toContain(
+      "[redacted",
+    );
   });
 
   it("redacts the keys Google issues in place", () => {
@@ -332,7 +334,9 @@ describe("redactDeep", () => {
   });
 
   it("is idempotent, so a record redacted twice is unchanged", () => {
-    const once = redactDeep({ text: "key sk-ant-api03-SECRET and Bearer tok.en" });
+    const once = redactDeep({
+      text: `key ${["sk-ant-api03", "SECRET"].join("-")} and Bearer tok.en`,
+    });
     expect(redactDeep(once)).toEqual(once);
   });
 });

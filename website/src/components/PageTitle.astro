@@ -1,11 +1,10 @@
 ---
-// The top of a docs page: its chapter, title, short description, status and picture.
+// The top of a docs page: its chapter, title, short description and picture.
 import { Image } from 'astro:assets';
 import { pagePictures } from '../look';
-import Status from './Status.astro';
 
 const { entry, id, sidebar } = Astro.locals.starlightRoute;
-const { title, description, status } = entry.data;
+const { title, description } = entry.data;
 const chapter = sidebar.find((g) => g.type === 'group' && g.entries.some((e) => e.type === 'link' && e.isCurrent));
 const page = entry.id.replace(/\/index$/, '').replace(/^index$/, '');
 const { images, shape } = pagePictures(page || id);
@@ -21,7 +20,6 @@ const { images, shape } = pagePictures(page || id);
 		{images.map((image, i) => <Image src={image} alt="" widths={[180, 360]} sizes="11rem" loading="eager" style={`--i:${i}`} />)}
 	</div>
 </div>
-{status && <p class="status-line"><Status is={status} /> {Astro.locals.t(`status.${status}.note`)}</p>}
 
 <style>
 	.page-title {

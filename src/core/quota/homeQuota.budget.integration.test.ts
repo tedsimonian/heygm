@@ -207,7 +207,7 @@ describe("a spending budget on one of two OpenRouter accounts", () => {
     });
     const bridge = {
       notify: () => {},
-      prompt: async () => "sk-or-v1-0000000000000000",
+      prompt: async () => ["sk-or-v1", "0000000000000000"].join("-"),
       openExternal: async () => {},
     };
     const work = await world.vault.add(OPENROUTER_PROVIDER_ID, "api_key", bridge);

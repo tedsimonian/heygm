@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "code-of-conduct",
+      "reason": "A code of conduct and a fuller record of GitHub's settings in the project's own repository. Nothing in the app changes."
+    }
+  ]
+}

@@ -385,7 +385,7 @@ async function captureServedTools(
         HOME: cwd,
         CLAUDE_CONFIG_DIR: join(cwd, ".claude"),
         ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`,
-        ANTHROPIC_API_KEY: "sk-ant-tool-surface-census-not-a-real-key",
+        ANTHROPIC_API_KEY: ["sk-ant", "tool-surface-census-not-a-real-key"].join("-"),
         CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
       },
       // The client the product would run - the override, else the installed

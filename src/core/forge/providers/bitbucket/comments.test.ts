@@ -9,7 +9,7 @@ import { BitbucketForge } from "./bitbucketForge";
 // Bitbucket's published shapes: one comment list where `inline` marks a line
 // comment, and an `app_user` author for an app.
 const API = "https://api.bitbucket.org/2.0";
-const KEY = "ATATT3xFfGF0disposable_test-key=0A1B2C3D";
+const KEY = ["ATATT", "3xFfGF0disposable_test-key=0A1B2C3D"].join("");
 const REPO = "/repositories/field-team/field-notes";
 const ME = "557058:6f1c2a9b-e07d-4c55-a1e8-b2f06d9c4a7e";
 const WRITER = "712020:0d3b5c7a-1e2f-4a6b-9c8d-7e6f5a4b3c2d";

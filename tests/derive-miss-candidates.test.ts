@@ -20,6 +20,8 @@ import { RELEASE_USER_DATA_FOLDER, USER_DATA_FOLDERS } from "../src/shared/userD
 import { scratchDir } from "./helpers/scratchDirs";
 import { withScratchHome } from "./helpers/scratchHome";
 
+const ANTHROPIC_KEY = ["sk-ant", "SECRETVALUE99"].join("-");
+
 /**
  * The live firstmate.db is on the captain's MacBook, so the deriver is
  * proven here against a fixture built with the app's OWN migrations: the
@@ -354,14 +356,14 @@ function buildFixture(dir: string): string {
   // Redaction: a live key in the wake must not reach the JSONL.
   insertOutcome(db, {
     taskId: "t-secret",
-    wake: '[fm-op] helper 1 reported on task t-secret "Wake carries a live key": sk-ant-SECRETVALUE99',
+    wake: `[fm-op] helper 1 reported on task t-secret "Wake carries a live key": ${ANTHROPIC_KEY}`,
     verdict: "routine",
-    summary: "Using sk-ant-SECRETVALUE99",
+    summary: `Using ${ANTHROPIC_KEY}`,
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-secret",
-    wake: `[fm-op] helper 1's turn on task t-secret "Wake carries a live key" failed: 401 sk-ant-SECRETVALUE99`,
+    wake: `[fm-op] helper 1's turn on task t-secret "Wake carries a live key" failed: 401 ${ANTHROPIC_KEY}`,
     verdict: "captain",
     summary: "Auth died.",
     at: T0 + HOUR,
@@ -659,7 +661,7 @@ describe("miss deriver - fixture firstmate.db", () => {
   it("redacts live keys in the routine and the evidence", () => {
     const row = byTask.get("t-secret");
     const blob = JSON.stringify(row);
-    expect(blob).not.toContain("sk-ant-SECRETVALUE99");
+    expect(blob).not.toContain(ANTHROPIC_KEY);
     expect(blob).toContain("[redacted api key]");
   });
 

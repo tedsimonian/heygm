@@ -557,8 +557,8 @@ While the computer saves work, the line counts the running tasks it waits for, a
 ### Card alerts
 
 A new card or reply on a kept computer reaches the phone as an alert while the app is closed, sealed end to end as the iPhone's card pushes are (`docs/phone-push.md`, "An Android phone"; `docs/ios.md`, "Card pushes").
-The app carries `firebase-messaging` alone, with no Analytics: its public Firebase config is in `res/values/firebase.xml`, as the google-services plugin would write it, so Firebase starts with no network call, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
-The config's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
+The app carries `firebase-messaging` alone, with no Analytics, and FCM starts only once the person turns alerts on (`firebase_messaging_auto_init_enabled` is off).
+HeyGM has no Firebase config of its own yet, so alerts stay off (`docs/android/firebase-config.md`).
 
 - **The ask.**
   The first welcome from a computer that takes alerts shows three sentences: that computer sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and HeyGM contributors and Google can tell one arrived but never what it says; Turn on then asks Android's own question on Android 13 and later, once.

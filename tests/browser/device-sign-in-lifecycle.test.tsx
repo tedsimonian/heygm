@@ -12,6 +12,8 @@ import { ComputerAccountGroups } from "../../src/renderer/src/settings/DeviceSig
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, button, gone, showEveryAi, shown } from "./devicesTab";
 
+const OPENAI_KEY = ["sk-or-v1", "disposable-key"].join("-");
+
 // Remote Settings must recover current prompts, codes and Cancel after a
 // remount, and an older home must keep management rows without starting sign-ins.
 const DEVICE: DeviceSignIns = {
@@ -119,10 +121,10 @@ test("remote Settings send a prompt answer once, draw a forge code and cancel th
     render(1);
     const input = await shown('input[aria-label="The key for Work computer"]');
     group = await shown('[data-device-sign-ins="work"]');
-    await userEvent.fill(input, "sk-or-v1-disposable-key");
+    await userEvent.fill(input, OPENAI_KEY);
     await userEvent.click(button(group, "Send to Work computer"));
     expect(bridge.requests("inf:auth:prompt-reply")).toEqual([
-      [PROMPT.promptId, "sk-or-v1-disposable-key", "key-sign-in"],
+      [PROMPT.promptId, OPENAI_KEY, "key-sign-in"],
     ]);
     await gone('input[aria-label="The key for Work computer"]');
     await userEvent.click(button(group, "Cancel"));

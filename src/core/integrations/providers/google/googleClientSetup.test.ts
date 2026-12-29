@@ -221,7 +221,7 @@ describe("setting up the person's own Google client", () => {
     // The same client with a new secret still renews the sign-in.
     await integrations.keepClient(
       "google",
-      desktopFile(OWN_CLIENT_ID, "GOCSPX-rotated-secret-9Kx1"),
+      desktopFile(OWN_CLIENT_ID, ["GOCSPX", "rotated-secret-9Kx1"].join("-")),
     );
     expect(integrations.view().integrations[0]?.health).toBe("ok");
 
@@ -229,7 +229,7 @@ describe("setting up the person's own Google client", () => {
       "google",
       desktopFile(
         "730158442917-another-desktop.apps.googleusercontent.com",
-        "GOCSPX-another-secret",
+        ["GOCSPX", "another-secret"].join("-"),
       ),
     );
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");

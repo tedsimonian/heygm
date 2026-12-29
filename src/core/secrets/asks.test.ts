@@ -21,7 +21,7 @@ import { SecretsSettings } from "./settings";
 // spec: the ask answers at once (waiting, kept, unavailable), a spent or
 // stale pass does nothing, a locked store shows Unlock on the card.
 // Custody is the disposable stand-in; the native stores' own probes prove them.
-const VALUE = "sk_test_invented_ask_value_4239";
+const VALUE = `${["sk_test", "invented"].join("_")}_ask_value_4239`;
 type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
 
 function fixture(

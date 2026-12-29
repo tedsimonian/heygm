@@ -1,0 +1,49 @@
+---
+title: Your AI and models
+description: Power the studio with the AI you already pay for.
+---
+import Pick from '../../../components/Pick.astro';
+
+HeyGM doesn't sell you another subscription. Connect the one you have, and your whole studio runs on it.
+
+<Pick
+	title="What do you have?"
+	answers={[
+		{ pick: 'A subscription', name: 'Sign in and go', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code or OpenCode Go. Antigravity works for the guys, while your GM runs on one of the others.' },
+		{ pick: 'An API account', name: 'Pay as you go', text: 'Connect OpenRouter or Amazon Bedrock, and pay the provider for what you use.' },
+		{ pick: 'My own server', name: 'Bring your own model', text: 'Any server that speaks a common AI API works, including models on your own computer.' },
+		{ pick: 'Several of these', name: 'Use them together', text: 'When one runs out of allowance, HeyGM moves the waiting work to another, or asks you first.' },
+	]}
+/>
+
+Open **Settings > AI and spending > AI accounts** to add, pause or remove an account.
+
+## The right model for each job
+
+Renaming a button doesn't need the same brain as writing netcode. HeyGM sorts models into levels, so easy jobs stay quick and cheap while your strongest models save their energy.
+
+<Pick
+	title="Which model gets the job?"
+	answers={[
+		{ pick: 'Rename a button', name: 'A Simple model', text: 'Small text and number changes, done in a moment.' },
+		{ pick: 'Add a map screen', name: 'A Normal model', text: 'Most features and fixes land here.' },
+		{ pick: 'Write the netcode', name: 'A Hard model', text: 'Big systems, tricky bugs and careful reviews.' },
+		{ pick: 'The impossible one', name: 'On demand', text: 'Your most powerful model. The guys use it only when you ask.' },
+	]}
+/>
+
+Drag a model to another level under **Models for jobs**, or just say which one you want: "Let Opus write this scene."
+
+## A second opinion from another model
+
+When work needs a review, HeyGM prefers a model from a different company than the one that made it. Two models with different habits catch more than one model checking itself.
+
+## A writer you chose with your eyes closed
+
+Story is a matter of taste, so it gets its own setting. The [blind test](../../features/story/) lets a few models write the same moment, and you pick the one you like before you see its name.
+
+## Next steps
+
+- [Set a limit](../costs/) on what a job may spend
+- [Use more than one computer](../computers/)
+- [Meet the studio](../../features/studio/)

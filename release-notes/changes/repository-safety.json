@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "repository-safety",
+      "reason": "A security policy, the rules for main and version tags, and pinned website jobs in the project's own repository. Nothing in the app changes."
+    }
+  ]
+}

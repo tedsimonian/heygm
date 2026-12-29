@@ -1,4 +1,5 @@
 ---
+import Moves from './Moves.astro';
 // The small line drawings in "Learn game design". Words come from the page, so a translated page translates them too.
 interface Props {
 	name: 'pillars' | 'fun' | 'steps' | 'cut' | 'iceberg' | 'balance' | 'systems' | 'art' | 'stutter';
@@ -9,6 +10,7 @@ const { name, labels = [], alt } = Astro.props;
 const picked = [2, 11, 19];
 ---
 
+<Moves />
 <div class="drawing not-content">
 	<svg viewBox="0 0 640 280" role="img" aria-label={alt}>
 		{name === 'pillars' && (

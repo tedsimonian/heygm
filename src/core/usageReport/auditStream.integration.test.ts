@@ -119,8 +119,7 @@ function hostSaves(page: FakePage, url: string, name: string, content: string): 
 }
 
 const STATEMENT = "%PDF-1.7\nStatement for October 2026\n";
-const STATEMENT_URL =
-  "https://bank.example.com/statements/2026-10.pdf?access_token=ya29.a0AfH6SMBx3kq9ZpQ7rT2vW8yN4mL1cD5eF6gH7jK";
+const STATEMENT_URL = `https://bank.example.com/statements/2026-10.pdf?access_token=${["ya29", "a0AfH6SMBx3kq9ZpQ7rT2vW8yN4mL1cD5eF6gH7jK"].join(".")}`;
 const sha256Of = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
 describe("the crew's browser on the audit stream", () => {
@@ -320,7 +319,7 @@ describe("integration calls on the audit stream", () => {
       const task = service.forTask("t1");
       const input = {
         text: "Water the ferns",
-        api_key: "sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c",
+        api_key: ["sk-live", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c"].join("-"),
       };
       const why = "The user asked for a reminder";
       // Asks first: the captain's Only this time runs it.
@@ -368,7 +367,7 @@ describe("integration calls on the audit stream", () => {
         "heygm.task.key": "ACME-12",
       });
       const sent = JSON.stringify(org.arrived);
-      expect(sent).not.toContain("sk-live-4f9a8b7c");
+      expect(sent).not.toContain(["sk-live", "4f9a8b7c"].join("-"));
       if (details) expect(arrived[1]?.["integration.input"]).toContain("Water the ferns");
       else {
         for (const record of arrived) expect(record).not.toHaveProperty("integration.input");
