@@ -1,12 +1,12 @@
 import { createServer } from "node:http";
 import { expect, type Locator, test } from "@playwright/test";
+import * as m from "../../src/shared/i18n/messages.generated";
 import {
   composerContinueWriting,
   settingsKeyboardTypingMark,
 } from "../../src/shared/i18n/messages.generated";
 import { bindingWarning } from "../../src/shared/keymap";
 import { FRAME_BRIDGE_VERSION } from "../../src/shared/plugins/bridge";
-import { TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
 import { claimedPort } from "../helpers/claimedPort";
 import { crewComposer, crewmateView } from "./crewmateTab";
 import { keyWords } from "./desktop";
@@ -25,7 +25,7 @@ import {
   TYPING_MARK_NOTE,
   typingMarkNote,
 } from "./scenarios/notTypingKeys";
-import { settingsTab } from "./settingsPlaces";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   focusFrameAfterStage,
@@ -302,7 +302,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
       // The control button at the address's start, whose name also says who holds the page.
       await browser
         .locator("[data-browser-control-button]")
-        .getByRole("button", { name: TAKE_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageTake() })
         .click();
       await expect(browser).toHaveAttribute("data-browser-state", "captain");
       await clickOnPage(app, page, task.id, url, "note");
@@ -435,6 +435,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     const mark = page.locator(selector);
     const draft = "Keep the project note";
     await runFromSearch(app, page, "settings.keyboard");
+    await openSettingsPlace(page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(page)).not.toBeChecked();
     await runFromSearch(app, page, "focus.main-message");
     await pressWindowKey(app, "Escape");
@@ -442,6 +443,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await pressWindowKey(app, "x");
     await pressWindowKey(app, "q");
     await runFromSearch(app, page, "settings.keyboard");
+    await openSettingsPlace(page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(page)).not.toBeChecked();
 
     await runFromSearch(app, page, "focus.main-message");
@@ -524,6 +526,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await expect(mark).toHaveCount(0);
 
     await runFromSearch(app, page, "settings.keyboard");
+    await openSettingsPlace(page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(page)).toBeChecked();
     await expect(mark).toHaveCount(0);
     await setting(page).click();
@@ -537,6 +540,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await pressWindowKey(launched.app, "Escape");
     await expect(launched.page.locator(selector)).toHaveCount(0);
     await runFromSearch(launched.app, launched.page, "settings.keyboard");
+    await openSettingsPlace(launched.page, "keyboard", { item: "keyboard-typing-mark" });
     await expect(setting(launched.page)).not.toBeChecked();
   } finally {
     await launched.close();

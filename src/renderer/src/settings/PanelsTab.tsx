@@ -1,12 +1,14 @@
 import { appPanelTitleWords } from "@shared/appPanelWords";
+import * as m from "@shared/i18n/messages.generated";
 import { chordLabel } from "@shared/keyboard";
 import { arrangePanels, RAIL_SLOTS, resetChangesLayout } from "@shared/panelArrangement";
 import { offForFocus } from "@shared/panelProjects";
 import type { RailSide, RailY } from "@shared/plugins/manifest";
-import { isPanelHidden } from "@shared/preferences";
+import { isPanelHidden, isPanelOff } from "@shared/preferences";
 import type React from "react";
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useProjectFocus } from "../app/projectFocus";
+import { useQuietStudio } from "../app/side/sideStore";
 import { Button, focusWithRing, KeyCap, MicroLabel, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import type { SidePanelContribution } from "../plugins/contributions";
@@ -173,6 +175,7 @@ export function PanelsTab() {
   };
   const listed = (id: string) => waiting(id) !== null;
   const arrangement = arrangePanels(layout, known);
+  const quiet = useQuietStudio();
   const groups = panelGroups(arrangement, listed);
   const order = groups.flatMap((group) => group.ids);
   const current = focused !== null && order.includes(focused) ? focused : (order[0] ?? null);
@@ -216,20 +219,22 @@ export function PanelsTab() {
     removeFlow.dispatch({ kind: "ask", panel: removable });
   };
 
+  /** Switched off: in the side place every panel is there until the captain says otherwise. */
+  const offNow = (id: string) => (quiet ? isPanelOff(layout, id) : isPanelHidden(layout, id));
   const titleOf = (id: string) => byId.get(id)?.title ?? appPanelTitleWords(id)?.() ?? id;
   const stateOf = (id: string) => {
     const panel = byId.get(id);
     const side = RAIL_SLOTS.find((slot) => arrangement[slot.x][slot.y].includes(id))?.x ?? "left";
     const said = panelRail.get(id);
     return panelRowState({
-      hidden: isPanelHidden(layout, id),
+      hidden: offNow(id),
       offInFocus: offForFocus(layout, id, focus),
       present: waiting(id) ?? true,
       empty:
         panel !== undefined &&
         (panel.source.get() === null || (panel.rail?.decides === true && said.shown !== true)),
-      gathered: railFolds.of(side).hidden.has(id),
-      collapsed: railStore.isCollapsed(id),
+      gathered: !quiet && railFolds.of(side).hidden.has(id),
+      collapsed: !quiet && railStore.isCollapsed(id),
     });
   };
 
@@ -247,7 +252,7 @@ export function PanelsTab() {
       askToRemove(id);
       return;
     }
-    const step = panelStepOf(event);
+    const step = quiet ? null : panelStepOf(event);
     if (step) {
       event.preventDefault();
       if (railStore.step(id, step, known, listed)) focusRow(id);
@@ -256,13 +261,13 @@ export function PanelsTab() {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === " ") {
       event.preventDefault();
-      if (isPanelHidden(layout, id)) railStore.show(id);
+      if (offNow(id)) railStore.show(id);
       else railStore.hide(id);
       return;
     }
     if (event.key === "Enter") {
       event.preventDefault();
-      railStore.toggleCollapsed(id);
+      if (!quiet) railStore.toggleCollapsed(id);
       return;
     }
     if (event.key.toLowerCase() === "p" && !event.shiftKey) {
@@ -279,7 +284,7 @@ export function PanelsTab() {
 
   const onRowPress = (event: React.PointerEvent<HTMLLIElement>, id: string) => {
     // A row asking about its removal does not drag.
-    if (asked === id) return;
+    if (asked === id || quiet) return;
     pressPanel(event.nativeEvent, {
       panelId: id,
       handle: event.currentTarget,
@@ -305,7 +310,7 @@ export function PanelsTab() {
           color: "var(--fg-3)",
         }}
       >
-        {PANELS_WORDS.intro}
+        {quiet ? m.settingsPanelsIntroSide() : PANELS_WORDS.intro}
       </p>
       <div
         data-panels-rails=""
@@ -314,28 +319,30 @@ export function PanelsTab() {
           gap: "var(--space-6)",
         }}
       >
-        {SIDES.map((side) => (
+        {(quiet ? (["right"] as const) : SIDES).map((side) => (
           <section
             key={side}
             data-panels-rail={side}
-            aria-label={RAIL_WORDS[side]}
+            aria-label={quiet ? m.shellSidePanels() : RAIL_WORDS[side]}
             style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}
           >
-            <MicroLabel>{RAIL_WORDS[side]}</MicroLabel>
-            {ENDS.map((y) => {
+            {!quiet && <MicroLabel>{RAIL_WORDS[side]}</MicroLabel>}
+            {(quiet ? (["top"] as const) : ENDS).map((y) => {
               const group = groups.find((one) => one.slot.x === side && one.slot.y === y);
-              const ids = group?.ids ?? [];
+              const ids = quiet ? order : (group?.ids ?? []);
               return (
                 <div
                   key={y}
                   style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}
                 >
-                  <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-                    {GROUP_WORDS[y]}
-                  </span>
+                  {!quiet && (
+                    <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+                      {GROUP_WORDS[y]}
+                    </span>
+                  )}
                   <ul
                     data-panels-group={`${side}:${y}`}
-                    aria-label={groupLabel(side, y)}
+                    aria-label={quiet ? m.shellSidePanels() : groupLabel(side, y)}
                     style={{
                       listStyle: "none",
                       margin: 0,
@@ -394,7 +401,7 @@ export function PanelsTab() {
                             alignItems: "center",
                             gap: "var(--space-2)",
                             padding: "var(--space-2) var(--space-3)",
-                            cursor: asked === id ? "default" : "grab",
+                            cursor: asked === id || quiet ? "default" : "grab",
                             outlineOffset: -1,
                           }}
                         >
@@ -402,24 +409,26 @@ export function PanelsTab() {
                             <RemoveQuestion state={question} flow={removeFlow} />
                           ) : (
                             <>
-                              <svg
-                                aria-hidden="true"
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                                style={{ flexShrink: 0, color: "var(--fg-3)" }}
-                              >
-                                <circle cx="9" cy="5" r="1" />
-                                <circle cx="9" cy="12" r="1" />
-                                <circle cx="9" cy="19" r="1" />
-                                <circle cx="15" cy="5" r="1" />
-                                <circle cx="15" cy="12" r="1" />
-                                <circle cx="15" cy="19" r="1" />
-                              </svg>
+                              {!quiet && (
+                                <svg
+                                  aria-hidden="true"
+                                  width="14"
+                                  height="14"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  style={{ flexShrink: 0, color: "var(--fg-3)" }}
+                                >
+                                  <circle cx="9" cy="5" r="1" />
+                                  <circle cx="9" cy="12" r="1" />
+                                  <circle cx="9" cy="19" r="1" />
+                                  <circle cx="15" cy="5" r="1" />
+                                  <circle cx="15" cy="12" r="1" />
+                                  <circle cx="15" cy="19" r="1" />
+                                </svg>
+                              )}
                               <span
                                 style={{
                                   fontSize: "var(--text-base)",
@@ -553,16 +562,24 @@ export function PanelsTab() {
           color: "var(--fg-3)",
         }}
       >
-        <KeyCap>{alt("ArrowUp")}</KeyCap>
-        <KeyCap>{alt("ArrowDown")}</KeyCap>
-        <span>{PANELS_WORDS.keys.move}</span>
-        <KeyCap>{alt("ArrowLeft")}</KeyCap>
-        <KeyCap>{alt("ArrowRight")}</KeyCap>
-        <span>{PANELS_WORDS.keys.otherRail}</span>
+        {!quiet && (
+          <>
+            <KeyCap>{alt("ArrowUp")}</KeyCap>
+            <KeyCap>{alt("ArrowDown")}</KeyCap>
+            <span>{PANELS_WORDS.keys.move}</span>
+            <KeyCap>{alt("ArrowLeft")}</KeyCap>
+            <KeyCap>{alt("ArrowRight")}</KeyCap>
+            <span>{PANELS_WORDS.keys.otherRail}</span>
+          </>
+        )}
         <KeyCap>{chordLabel({ key: " " }, keys)}</KeyCap>
         <span>{PANELS_WORDS.keys.showOrHide}</span>
-        <KeyCap>{chordLabel({ key: "Enter" }, keys)}</KeyCap>
-        <span>{PANELS_WORDS.keys.openOrCollapse}</span>
+        {!quiet && (
+          <>
+            <KeyCap>{chordLabel({ key: "Enter" }, keys)}</KeyCap>
+            <span>{PANELS_WORDS.keys.openOrCollapse}</span>
+          </>
+        )}
         <KeyCap>{chordLabel({ key: "p" }, keys)}</KeyCap>
         <span>{PANELS_WORDS.keys.projects}</span>
         <KeyCap>{chordLabel({ key: "Backspace" }, keys)}</KeyCap>

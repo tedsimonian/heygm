@@ -166,6 +166,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person asks for a small change to their game, which starts a task (docs/game-path.md), not an app setting",
   ],
+  "inf:game:fix-note": [
+    "not-a-setting",
+    "The person asks to fix what a player said about their game, which starts a task (docs/game-path.md), not an app setting",
+  ],
   "inf:game:play": [
     "not-a-setting",
     "The person opens their own game to play it (docs/game-path.md), not an app setting",
@@ -630,6 +634,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Asks the writing model what one page's words hold to keep true or to find, as suggestions the person answers on the Story screen",
   ],
+  "inf:story:taste": [
+    "window",
+    "Asks the models the person ticked for the same short moment, so they can pick a writing voice without the names; nothing is set",
+  ],
   "inf:story:writer:set": [
     "window",
     "The person's pick of whose voice helps write their story, made in Settings while they compare models",
@@ -774,6 +782,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:layout:set": {
+    keepStudioOpen: [
+      "window",
+      "Whether the message box and the panels always stand on the studio or open in its side place; it changes only what the window draws",
+    ],
     newsAsCards: [
       "window",
       "Whether finished news stands as cards on the stage or waits in Finished; it changes only what the window draws first",

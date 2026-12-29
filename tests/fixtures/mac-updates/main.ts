@@ -7,11 +7,49 @@ import {
   parseMacInstallation,
 } from "../../../src/core/update/macInstallation";
 import { MacUpdateProblem, MacUpdateReadyProblem } from "../../../src/core/update/macUpdates";
-import { releaseSource } from "../../../src/core/update/releaseSource";
-import { buildUpdateTarget } from "../../../src/core/update/updateChannels";
+import {
+  PUBLIC_RELEASE_NAMES,
+  publicBuildsUrl,
+  releaseSource,
+} from "../../../src/core/update/releaseSource";
+import { buildDownloadUrl, buildUpdateTarget } from "../../../src/core/update/updateChannels";
 import { createInstalledUpdateChecker } from "../../../src/core/update/updateChecker";
 import type { UpdateChannel } from "../../../src/shared/update";
 import { UPDATE_PROBLEMS } from "../../../src/shared/updateWords";
+
+/** The builds file an unsigned copy reads, naming each version's disk image. */
+function builds(targets: Record<UpdateChannel, string | null>) {
+  const entry = (version: string) => ({
+    version,
+    releaseUrl: releaseSource.releaseUrl(version),
+    sourceCommit: "b".repeat(40),
+    systems: {
+      macos: Object.fromEntries(
+        ["arm64", "x64"].map((chip) => [
+          chip,
+          {
+            dmg: {
+              url: buildDownloadUrl(
+                version,
+                `HeyGM-${version}-universal.dmg`,
+                PUBLIC_RELEASE_NAMES,
+              ),
+              sha256: "a".repeat(64),
+            },
+          },
+        ]),
+      ),
+    },
+  });
+  return {
+    schemaVersion: 1,
+    channels: Object.fromEntries(
+      Object.entries(targets).flatMap(([channel, version]) =>
+        version ? [[channel, entry(version)]] : [],
+      ),
+    ),
+  };
+}
 
 /** A native-effect stand-in, not evidence of signing, download integrity or installed upgrades. */
 export function install(
@@ -19,6 +57,7 @@ export function install(
   dataRoot: string,
   currentVersion: string,
   receipt = DIRECT_MAC_INSTALLATION,
+  unsigned = false,
 ) {
   const state = {
     targets: { stable: "0.5.0", alpha: "0.5.1-alpha.11" } as Record<UpdateChannel, string | null>,
@@ -54,8 +93,9 @@ export function install(
     // that folder's file.
     policy: laterChannelPolicy(createManagedPolicy({ standIns: readStandIns(false, process.env) })),
     // Only the target metadata is stood in; no real cask artifact is downloaded by this UI fixture.
-    fetchImpl: async () =>
-      new Response(
+    fetchImpl: async (url) => {
+      if (String(url).startsWith(publicBuildsUrl)) return Response.json(builds(state.targets));
+      return new Response(
         JSON.stringify({
           schemaVersion: 1,
           targets: Object.fromEntries(
@@ -79,7 +119,8 @@ export function install(
             ),
           ),
         }),
-      ),
+      );
+    },
     openExternal: (url) => {
       state.opened.push(url);
     },
@@ -103,6 +144,7 @@ export function install(
     },
     macDriver: {
       installation,
+      ...(unsigned ? { unsigned } : {}),
       check: async (channel) => {
         state.checks++;
         if (state.failCheck) throw new Error("The feed could not be read.");

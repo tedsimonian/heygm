@@ -1,10 +1,12 @@
 import * as m from "@shared/i18n/messages.generated";
+import { withoutKeyMarks } from "@shared/keyCaps";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useAnimationLoop } from "../../character/motion";
 import { prefersReducedMotion } from "../../character/reducedMotion";
 import { readCallLevels } from "../../voice/callLevels";
 import { IconButton } from "../core/IconButton";
+import { KeyWords } from "../core/KeyCap";
 import { useOverflowTitle } from "../core/overflowTitle";
 import { type LeavesFocusTo, useLeavesFocusTo } from "../focus";
 
@@ -331,10 +333,10 @@ function CallWave({ working }: { working: boolean }) {
 
 /** The words that stand in the voice level's place: connecting, or muted and how to speak again. */
 function RowWords({ words }: { words: string }) {
-  const fit = useOverflowTitle(words);
+  const fit = useOverflowTitle(withoutKeyMarks(words));
   return (
     <span className="call-words" data-call-words="" ref={fit.ref} title={fit.title}>
-      {words}
+      <KeyWords>{words}</KeyWords>
     </span>
   );
 }

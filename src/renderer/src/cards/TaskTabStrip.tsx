@@ -47,6 +47,7 @@ export function TaskTabStrip({
   facts,
   captain,
   pagesOff = null,
+  quiet = false,
 }: {
   taskId: string;
   shown: ShownTab;
@@ -57,6 +58,8 @@ export function TaskTabStrip({
   captain: boolean;
   /** Why the captain cannot pick another page right now: changes there are off. */
   pagesOff?: string | null;
+  /** Draws nothing, while its keys and command search still reach every tab. */
+  quiet?: boolean;
 }) {
   const role = useStageRole();
   const helper = titled(useHelperOf(taskId));
@@ -120,7 +123,7 @@ export function TaskTabStrip({
     return () => cancelAnimationFrame(frame);
   }, [present, role]);
 
-  if (!present) return null;
+  if (!present || quiet) return null;
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];

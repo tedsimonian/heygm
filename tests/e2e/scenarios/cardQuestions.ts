@@ -84,7 +84,7 @@ export const cardQuestions: Scenario =
     // brings the same card back unpicked, its recommendations marked.
     if (!isFirstmate && body.includes(UNPICKED_PROMPT_MARKER) && wantsStream) {
       // The captain's choice is answered, never met with the card again.
-      if (latestUserTail.includes("the user chose")) {
+      if (latestUserTail.includes('the user chose \\"')) {
         return { text: "Shipping the notes, as chosen." };
       }
       const emits = toolCallCount(latestUserTail, "emit_card");
@@ -112,7 +112,7 @@ export const cardQuestions: Scenario =
     // Something else (FI3-1002): the first emit has no row and is
     // refused; the refusal brings the same card back with one.
     if (!isFirstmate && body.includes(WRITE_IN_PROMPT_MARKER) && wantsStream) {
-      if (latestUserTail.includes("the user chose")) {
+      if (latestUserTail.includes('the user chose \\"')) {
         return { text: "Following your own answer, as written." };
       }
       const emits = toolCallCount(latestUserTail, "emit_card");

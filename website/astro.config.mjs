@@ -71,6 +71,7 @@ export default defineConfig({
 						'learn/balance',
 						'learn/parts-together',
 						'learn/art-direction',
+						'learn/stutter',
 					],
 				},
 				{

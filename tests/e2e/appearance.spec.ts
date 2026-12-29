@@ -1,26 +1,17 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow } from "./layout";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
-import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
-test("Appearance groups the existing saved choices without changing General or resetting them", {
-  tag: MAC_ONLY_TAG,
-}, async () => {
-  // Settings offers the window wash only beside the Mac's window material
-  // (docs/translucent-window.md); elsewhere the other choices are grouped
-  // the same way.
-  const { material: washOffered } = THIS_DESKTOP;
+test("Appearance groups the existing saved choices without changing General or resetting them", async () => {
   const app = await launchApp({ withMockProvider: true });
   try {
     const { page } = app;
-    // An existing appearance record survives the move, including a non-default wash.
+    // An existing appearance record survives the move.
     await page.evaluate(() =>
       window.heygm.settings.setAppearance({
         theme: "light",
-        washStrength: 42,
         showCrewModelNames: false,
       }),
     );
@@ -31,14 +22,12 @@ test("Appearance groups the existing saved choices without changing General or r
     await openSettingsPlace(page, "basics");
     const light = page.getByRole("radio", { name: "Light", exact: true });
     const dark = page.getByRole("radio", { name: "Dark", exact: true });
-    const wash = page.getByRole("slider", { name: "Window wash" });
     // Crew labels: a saved switch turned off reads Off, and Model turns them back on.
     const labels = page.locator('[data-setting="crew-labels"]');
     const labelsOff = labels.getByRole("radio", { name: "Off", exact: true });
     const labelsModel = labels.getByRole("radio", { name: "Model", exact: true });
     await expect(light).toBeChecked();
     await openSettingsPlace(page, "appearance", { item: "crew-labels" });
-    if (washOffered) await expect(wash).toHaveValue("42");
     await expect(labelsOff).toBeChecked();
     await openSettingsPlace(page, "basics");
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -46,14 +35,12 @@ test("Appearance groups the existing saved choices without changing General or r
     await dark.check();
     await expect.poll(() => page.evaluate(() => document.body.dataset.theme)).toBe("dark");
     await openSettingsPlace(page, "appearance", { item: "crew-labels" });
-    if (washOffered) await wash.fill("35");
     await labels.getByText("Model", { exact: true }).click();
     await expect
       .poll(() => page.evaluate(() => window.heygm.settings.getPreferences()))
       .toMatchObject({
         appearance: {
           theme: "dark",
-          ...(washOffered ? { washStrength: 35 } : {}),
           showCrewModelNames: true,
         },
       });
@@ -68,7 +55,7 @@ test("Appearance groups the existing saved choices without changing General or r
         await expect(control).toBeInViewport();
       }
     };
-    await reached([...(washOffered ? [wash] : []), labels]);
+    await reached([labels]);
     await openSettingsPlace(page, "basics");
     await reached([dark, light]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -80,7 +67,6 @@ test("Appearance groups the existing saved choices without changing General or r
     await expect(settingsTab(page, "basics")).toHaveAttribute("aria-selected", "true");
     await expect(dark).toBeChecked();
     await openSettingsPlace(page, "appearance", { item: "crew-labels" });
-    if (washOffered) await expect(wash).toHaveValue("35");
     await expect(labelsModel).toBeChecked();
     await openSettingsPlace(page, "basics");
     await light.check();

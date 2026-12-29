@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "story-small-touches",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Edit the words puts the cursor in your story",
+      "body": "Press Edit the words and type at once. An approved page with a new suggestion now says both. An AI no longer suggests a second page with a name that already waits for you.",
+      "noPicture": "One label and where the cursor goes.",
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -15,6 +15,7 @@ import { launchApp } from "./launch";
 import { atRest, holdPointer } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import { factsStrip, pushCards, readAgain, showCard } from "./stack";
 import { focusOn } from "./windowKeys";
 
@@ -111,6 +112,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
       app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
 
     await showCard(page, TITLE);
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, TITLE));
     const link = facts.change.locator(`a[href="${PR}"]`);
     await expect(link).toBeVisible();
@@ -166,6 +168,7 @@ test("a press on the fact strip's pull request link opens it though the strip re
     await expect(facts.change).toHaveCount(1);
 
     // The card grows into place as it arrives; the press goes where it rests.
+    await expect(page.locator("[data-record-key]")).toBeVisible();
     await atRest(page.locator("[data-card-facts]"));
 
     // A press with nothing refreshing opens the pull request.

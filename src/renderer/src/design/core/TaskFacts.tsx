@@ -911,7 +911,7 @@ function formatPercent(percent: number): string {
  * clicks (the design skill's TaskRecord, "Pull request links"), the rest
  * drawn by `words` - the record links its task keys there.
  */
-function NowWords({
+export function NowWords({
   now,
   words,
   onOpen,

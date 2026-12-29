@@ -72,13 +72,10 @@ function answer(
   host: PluginHost,
   snapshot: PersonalSnapshot,
   layout: Layout = DEFAULT_LAYOUT,
-  focus: { focus: string | null; projectNames: ReadonlyMap<string, string> } = {
-    focus: null,
-    projectNames: new Map(),
-  },
+  given: Pick<Parameters<typeof readPanelMounts>[0], "focus" | "projectNames" | "inPlace"> = {},
 ) {
   return readPanelMounts({
-    ...focus,
+    ...given,
     panels: host.sidePanels.list(),
     layout,
     views: snapshot.extensions,
@@ -250,6 +247,22 @@ describe("the window's answer about its panels", () => {
     expect(of(answer(host, snapshot), "near")).toMatchObject({ state: "stopped", why: "boom" });
   });
 
+  it("says in the side place which panel is in front of the person, and that a rail's folds do not count", () => {
+    const host = new PluginHost();
+    plugins = new PersonalPlugins(host, () => {});
+    const ids = ["front", "behind", "off"];
+    const snapshot: PersonalSnapshot = { extensions: ids.map((id) => view({ id })) };
+    plugins.apply(snapshot);
+    for (const id of ids) panelBodies.note(id, { version: VERSION, state: "drawn" });
+    railFolds.note("left", { folded: new Set(["front"]), hidden: new Set(["behind"]) });
+    const layout = { ...DEFAULT_LAYOUT, hiddenPanels: { off: true } };
+    const mounts = answer(host, snapshot, layout, { inPlace: ["front"] });
+    expect(of(mounts, "front")).toMatchObject({ state: "drawn" });
+    expect(of(mounts, "front")).not.toHaveProperty("away");
+    expect(of(mounts, "behind")).toMatchObject({ state: "drawn", away: "folded" });
+    expect(of(mounts, "off")).toMatchObject({ state: "hidden" });
+  });
+
   it("says why a registered panel has nothing on its rail, a body stopped, and the layout's hidden and collapsed", () => {
     const host = new PluginHost();
     plugins = new PersonalPlugins(host, () => {});
@@ -323,6 +336,7 @@ describe("the window's answer about its panels", () => {
   });
 
   it("names the panels a short rail folded for room or gathered into More, as the rail measured them, apart from drawn ones", async () => {
+    railStore.setKeepStudioOpen(true);
     // INF-711: the report reads the rail's own ladder (railFolds, written by
     // Rail.tsx's measure), never a second room calculation. Five clocks on
     // the left rail, as tests/e2e/rail-overflow.spec.ts docks them, the
@@ -406,6 +420,7 @@ describe("the window's answer about its panels", () => {
   });
 
   it("says while Settings is open that the rails are away, on the rows its rails hold", async () => {
+    railStore.setKeepStudioOpen(true);
     // INF-6925's finding 2: with Settings open the captain sees nothing on
     // the rails, and the answer said nothing of it.
     const host = new PluginHost();

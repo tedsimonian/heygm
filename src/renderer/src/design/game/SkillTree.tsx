@@ -22,6 +22,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
+import { KeyWords } from "../core/KeyCap";
 import { ViewControls } from "../core/ViewControls";
 import { blankRecord } from "./Collection";
 import { GameRecord } from "./GameField";
@@ -804,7 +805,7 @@ export function SkillTree({
                   </span>
                 ))}
                 <span role="status" style={small}>
-                  {joiningId !== null && m.editorTreeJoinPick()}
+                  {joiningId !== null && <KeyWords>{m.editorTreeJoinPick()}</KeyWords>}
                 </span>
                 <span>
                   <Button

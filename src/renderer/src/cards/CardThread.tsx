@@ -47,7 +47,14 @@ import { useFileIntake } from "../attachments/useFileIntake";
 import { helperOf } from "../character/cartridge/helperOf";
 import { useBoardTasks } from "../character/crew/useCrewBoard";
 import { prefersReducedMotion } from "../character/reducedMotion";
-import { Button, focusWithRing, IconButton, type ImageAttachment, MicroLabel } from "../design";
+import {
+  Button,
+  focusWithRing,
+  IconButton,
+  type ImageAttachment,
+  KeyCap,
+  MicroLabel,
+} from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
 import { ComposerCount, ComposerCountAnnouncer, ComposerField } from "../design/core/ComposerField";
 import { isComposing } from "../design/core/composing";
@@ -234,7 +241,8 @@ const fieldIn = (from: Element, cardId: string) =>
  * sit (INF-9039), or alone at the right edge of a row under a thread's field
  * with no choices under it. It never closes the card and takes no number
  * key; its hover label names ⏎, which does the same from the field, and it lights once there is
- * something to send, reading Send. With nothing to send it puts the caret in the field. While
+ * something to send, reading Send, or still Chat beside a card's choices, whose own button may
+ * say Send my answers. With nothing to send it puts the caret in the field. While
  * focus rests on a question of the body it shows the key that sends from there. While notes
  * wait it reads Send 2 notes as the primary button (INF-3786), so the send is
  * named; the notes and the field's words still leave as one reply.
@@ -243,12 +251,15 @@ export function ChatButton({
   cardId,
   collect,
   focusField,
+  besideChoices = false,
   onOpen,
 }: {
   cardId: string;
   collect?: CollectAnswers | undefined;
   /** The field to put the caret in; found inside the card when not given. */
   focusField?: () => void;
+  /** The card has buttons of its own that answer it. */
+  besideChoices?: boolean;
   /**
    * On a card with no field of its own (masked fields, `EntryView.chatFirst`),
    * Chat opens the thread beside the card, whose field takes the caret.
@@ -309,14 +320,14 @@ export function ChatButton({
         if (lit) void sendReply(cardId, collect);
       }}
     >
-      {naming ? sendNotesLabel(notes.length) : lit ? m.gameSend() : m.cardChat()}
+      {naming ? sendNotesLabel(notes.length) : lit && !besideChoices ? m.gameSend() : m.cardChat()}
       {asking && !naming && (
         <span
           data-card-chat-key=""
           aria-hidden="true"
-          style={{ marginInlineStart: "var(--space-2)", color: "var(--fg-3)" }}
+          style={{ marginInlineStart: "var(--space-2)" }}
         >
-          {questionSendKeyLabel(thisDesktop().keys)}
+          <KeyCap>{questionSendKeyLabel(thisDesktop().keys)}</KeyCap>
         </span>
       )}
     </Button>
@@ -576,11 +587,7 @@ export function ReplyRow({
                 pointerEvents: "none",
               }}
             >
-              <span
-                style={{ fontFamily: "var(--font-mono)", direction: "ltr", unicodeBidi: "isolate" }}
-              >
-                {replyKeys.keys}
-              </span>
+              <KeyCap>{replyKeys.keys}</KeyCap>
             </span>
           )}
           {files && (
@@ -1170,7 +1177,11 @@ export function MessageList({
           onClick={jump}
         >
           {threadJumpWords(unread?.count ?? 0)}
-          {jumpKeys.keys && <span data-thread-jump-key="">{jumpKeys.keys}</span>}
+          {jumpKeys.keys && (
+            <span data-thread-jump-key="">
+              <KeyCap>{jumpKeys.keys}</KeyCap>
+            </span>
+          )}
         </button>
       )}
     </div>

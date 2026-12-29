@@ -241,13 +241,14 @@ function focusPanelFrame(id: string): void {
     ?.focus({ preventScroll: true });
 }
 
-function PanelMount({
+export function PanelMount({
   panel,
   theme,
   resting,
   folded,
   held,
   overflow,
+  placed,
 }: {
   panel: SidePanelContribution;
   theme: FrameTheme;
@@ -256,12 +257,14 @@ function PanelMount({
   folded: boolean;
   held: boolean;
   overflow: boolean;
+  /** Where it stands in the studio's side place, where a panel is open or away, never collapsed (app/side). */
+  placed?: "first" | "second";
 }) {
   const content = useSyncExternalStore(panel.source.subscribe, panel.source.get, panel.source.get);
   const running = panel.running ?? notRunning;
   const busy = useSyncExternalStore(running.subscribe, running.get, running.get) === true;
   const chosenCollapsed = usePanelCollapsed(panel.id);
-  const collapsed = chosenCollapsed || folded;
+  const collapsed = placed === undefined && (chosenCollapsed || folded);
   const [reveal, setReveal] = useState(hasShellPainted);
   // Asked by F6 to take focus (railStore.askBodyFocus): the window gives
   // the panel's frame focus, as a click on it would, and asks the panel
@@ -361,8 +364,8 @@ function PanelMount({
   return (
     <SidePanelChrome
       id={panel.id}
-      onHeaderPointerDown={onHeaderPointerDown}
-      onHeaderKeyDown={onHeaderKeyDown}
+      placed={placed}
+      {...(placed ? {} : { onHeaderPointerDown, onHeaderKeyDown })}
       moveKeys={removable ? `${PANEL_MOVE_KEYS} ${PANEL_REMOVE_KEYS}` : PANEL_MOVE_KEYS}
       hidden={offRail || overflow}
       offRail={offRail}

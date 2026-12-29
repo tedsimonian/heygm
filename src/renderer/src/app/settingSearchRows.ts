@@ -26,10 +26,6 @@ export type SettingSearchRow = {
 /** What decides which rows this window draws. */
 export type SettingSearchFacts = {
   thisMac: ThisMac | null;
-  /** This desktop has a Dock (`thisDesktop().dock`). */
-  dock: boolean;
-  /** This desktop's window can be the system's translucent material (`thisDesktop().material`). */
-  material: boolean;
   /** The installed keys are the tmux preset's. */
   tmux: boolean;
   /** Settings draws Group crew animation (`useCrewGroupingShown`). */
@@ -49,16 +45,12 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
   switch (place.drawnOn) {
     case undefined:
       return true;
-    case "dock":
-      return home && facts.dock;
     case "command":
       return thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
     case "home-settings":
       return home || thisMac?.homeSettings === true;
     case "resets":
       return home || thisMac?.homeResets === true;
-    case "material":
-      return facts.material;
     case "tmux":
       return facts.tmux;
     case "grouping":

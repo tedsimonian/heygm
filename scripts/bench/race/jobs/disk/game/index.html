@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8" /><title>Frog Hop</title>
+<style>body{margin:0;background:#123;color:#fff;font:16px sans-serif;text-align:center}canvas{display:block;margin:0 auto}</style>
+<p id="say">Arrow keys: hop over the river on the logs.</p>
+<canvas id="c" width="480" height="400"></canvas>
+<script>
+const g = document.getElementById("c").getContext("2d"), say = document.getElementById("say");
+const T = 40;
+// lane: row, speed in pixels per second (minus goes left), log length, gap
+const lanes = [
+  { row: 1, speed: 60, len: 120, gap: 90 },
+  { row: 2, speed: -90, len: 100, gap: 110 },
+  { row: 3, speed: 45, len: 160, gap: 100 },
+  { row: 4, speed: -120, len: 90, gap: 120 },
+  { row: 5, speed: 75, len: 110, gap: 100 },
+];
+let frog, time = 0, wins = Number(localStorage.getItem("frogWins") || 0);
+const start = () => { frog = { x: 220, row: 9 }; };
+start();
+function logs(l) {
+  const step = l.len + l.gap, n = Math.ceil(480 / step) + 2, out = [];
+  const off = ((time * l.speed) % step + step) % step;
+  for (let i = -1; i < n; i++) out.push(i * step + off);
+  return out;
+}
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") frog.row--;
+  if (e.key === "ArrowDown" && frog.row < 9) frog.row++;
+  if (e.key === "ArrowLeft") frog.x -= T;
+  if (e.key === "ArrowRight") frog.x += T;
+});
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+  const lane = lanes.find((l) => l.row === frog.row);
+  if (lane) {
+    const on = logs(lane).some((x) => frog.x + T / 2 > x && frog.x + T / 2 < x + lane.len);
+    if (on) frog.x += lane.speed * dt; else { say.textContent = "Splash! Try again."; start(); }
+  }
+  if (frog.x < -20 || frog.x > 460) { say.textContent = "Swept away!"; start(); }
+  if (frog.row <= 0) { wins++; localStorage.setItem("frogWins", wins); say.textContent = "You made it! Wins: " + wins; start(); }
+  g.fillStyle = "#264"; g.fillRect(0, 0, 480, 400);
+  g.fillStyle = "#157"; g.fillRect(0, T, 480, T * 5);
+  g.fillStyle = "#a63"; for (const l of lanes) for (const x of logs(l)) g.fillRect(x, l.row * T + 5, l.len, T - 10);
+  g.fillStyle = "#6f6"; g.fillRect(frog.x + 6, frog.row * T + 6, T - 12, T - 12);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>

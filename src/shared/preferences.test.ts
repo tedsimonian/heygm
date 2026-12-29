@@ -4,6 +4,7 @@ import {
   DEFAULT_LAYOUT,
   effectivePlacement,
   isPanelHidden,
+  isPanelOff,
   layoutSchema,
   personalPanelsSchema,
   shellPreferencesSchema,
@@ -41,6 +42,13 @@ describe("the layout record", () => {
     // The lists wait in the studio's own screens until the person keeps one open.
     expect(isPanelHidden(DEFAULT_LAYOUT, "now")).toBe(true);
     expect(isPanelHidden({ ...DEFAULT_LAYOUT, hiddenPanels: { now: false } }, "now")).toBe(false);
+    // Kept open, the studio stands every list on its rail but one switched off.
+    const open = { ...DEFAULT_LAYOUT, keepStudioOpen: true as const };
+    expect(isPanelHidden(open, "now")).toBe(false);
+    expect(isPanelHidden({ ...open, hiddenPanels: { now: true } }, "now")).toBe(true);
+    // The side place offers all but a panel switched off by name.
+    expect(isPanelOff(DEFAULT_LAYOUT, "now")).toBe(false);
+    expect(isPanelOff({ ...DEFAULT_LAYOUT, hiddenPanels: { now: true } }, "now")).toBe(true);
     const preferred = { x: "left" as const, y: "bottom" as const };
     expect(effectivePlacement(layout, "activity", preferred)).toEqual({ x: "right", y: "top" });
     expect(effectivePlacement(layout, "now", preferred)).toBe(preferred);

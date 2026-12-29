@@ -41,6 +41,7 @@ export const LISTS_OPEN: Layout = {
   hiddenPanels: { activity: false, now: false, automation: false },
   placements: {},
   newsAsCards: true,
+  keepStudioOpen: true,
 };
 
 /** A pasted or dropped picture, named by its id. */

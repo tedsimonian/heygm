@@ -21,11 +21,9 @@ export const SETTINGS_TOP_PAD_PX = 12;
 
 /**
  * Settings' quiet text - tab labels at rest, section labels and row
- * descriptions: --fg-3, lifted to --fg-2 on the see-through window, where
- * --fg-3 falls under 3:1 on the desktop behind it (settingsScreen.css,
- * docs/translucent-window.md).
+ * descriptions.
  */
-export const SETTINGS_QUIET_TEXT = "var(--settings-quiet-fg, var(--fg-3))";
+export const SETTINGS_QUIET_TEXT = "var(--fg-3)";
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (

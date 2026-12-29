@@ -1,0 +1,12 @@
+{
+  "jobAdded": "أُضيف إلى اللعبة",
+  "jobSeePage": "عرض صفحة الويب",
+  "jobStepEmpty": "لا جديد هنا بعد.",
+  "jobStepLook": "ألقِ نظرة",
+  "jobStepNow": "الآن",
+  "jobStepStart": "البداية",
+  "jobStepWork": "العمل",
+  "jobStepWorking": "العمل جارٍ. ستظهر الأخبار هنا.",
+  "jobTell": "قل شيئًا للمساعد",
+  "jobTellNamed": "قل شيئًا: {helper}"
+}

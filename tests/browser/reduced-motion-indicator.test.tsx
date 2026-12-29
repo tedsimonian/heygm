@@ -2,12 +2,13 @@ import { expect, test } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
-import { openSize, openWindow } from "./window";
+import { openWindow } from "./window";
 
 test("someone who reduces motion on their Mac sees why Firstmate holds still, and only then", async () => {
   await commands.emulateReducedMotion("no-preference");
-  // Wide enough that the pointer, resting mid-window, is off the open panel.
-  await openSize();
+  // Wide enough that the pointer, resting mid-window, is off the open panel,
+  // which the window's own buttons at the right move toward the middle.
+  await page.viewport(1_600, 900);
   await openWindow(fakeBridge(freshHome()));
   const settings = page.getByRole("button", { name: "Settings", exact: true });
   const badge = page.getByRole("button", { name: "Reduced motion", exact: true });

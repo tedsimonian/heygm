@@ -15,7 +15,13 @@ import {
   panelCommandId,
 } from "./keyboard";
 import { bindingProblem, prefixOf, presetKeymap, resolveBindings, sameBinding } from "./keymap";
-import { PRESET_IDS, presetKeys, presetsOffered, TMUX_PREFIX } from "./keyPresets";
+import {
+  NEW_PROFILE_PRESET,
+  PRESET_IDS,
+  PRESET_LABELS,
+  presetKeys,
+  TMUX_PREFIX,
+} from "./keyPresets";
 import type { KeySystem } from "./platform";
 import { parseSuggestedKey } from "./plugins/panelCards";
 
@@ -169,9 +175,10 @@ describe("each preset", () => {
         expect(presetKeys(preset, id)).toEqual(DEFAULT_BINDINGS[id]);
   });
 
-  it("offers Legacy only where the profile had it", () => {
-    expect(presetsOffered(false)).toEqual(["vim", "emacs", "vscode", "tmux"]);
-    expect(presetsOffered(true)).toEqual(["vim", "emacs", "vscode", "tmux", "legacy"]);
+  it("offers every preset, the one a new profile starts on first, named Standard", () => {
+    expect(PRESET_IDS).toEqual(["legacy", "vscode", "vim", "emacs", "tmux"]);
+    expect(NEW_PROFILE_PRESET).toBe(PRESET_IDS[0]);
+    expect(PRESET_LABELS[NEW_PROFILE_PRESET]).toBe("Standard");
   });
 });
 

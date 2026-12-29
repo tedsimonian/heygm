@@ -4,6 +4,7 @@ import { ownLanguageName, SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { loadLanguage } from "@shared/i18n/load";
 import * as m from "@shared/i18n/messages.generated";
 import { choosableLanguages, FOLLOWS_COMPUTER } from "@shared/i18n/start";
+import { markKey } from "@shared/keyCaps";
 import { ambientStyleIn, UI_SIZES, type UiSize } from "@shared/preferences";
 import { useEffect, useRef, useState } from "react";
 import { usePresence } from "../ambient/presence";
@@ -12,11 +13,12 @@ import type { AppearanceChoice } from "../app/appearance";
 import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
+import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
-import { Button, GroupedPills, Switch } from "../design";
-import { thisDesktop } from "../design/core/desktop";
+import { Button, GroupedPills, KeyWords, Switch } from "../design";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
+import { railStore } from "../plugins/railStore";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { SettingError, SettingRow } from "./settingRows";
 import { ThemeTiles } from "./ThemeTiles";
@@ -151,10 +153,14 @@ export function LanguageRow({
  * "Key hints").
  */
 function sizeDescription(larger: string | undefined, smaller: string | undefined): string {
-  if (larger && smaller) return m.settingsAppearanceSizeDescriptionKeys({ larger, smaller });
+  if (larger && smaller)
+    return m.settingsAppearanceSizeDescriptionKeys({
+      larger: markKey(larger),
+      smaller: markKey(smaller),
+    });
   const one = larger ?? smaller;
   return one
-    ? m.settingsAppearanceSizeDescriptionKey({ key: one })
+    ? m.settingsAppearanceSizeDescriptionKey({ key: markKey(one) })
     : m.settingsAppearanceSizeDescription();
 }
 
@@ -235,7 +241,7 @@ export function SizeRow() {
       id="size"
       error={error}
       title={m.settingsAppearanceSize()}
-      description={sizeDescription(largerKeys.keys, smallerKeys.keys)}
+      description={<KeyWords>{sizeDescription(largerKeys.keys, smallerKeys.keys)}</KeyWords>}
       control={
         <GroupedPills
           name={m.settingsAppearanceSize()}
@@ -325,6 +331,25 @@ export function SideBySideRow() {
   );
 }
 
+/** Whether the studio keeps the message box and the panels open round the board. */
+export function StudioOpenRow() {
+  const quiet = useQuietStudio();
+  return (
+    <SettingRow
+      id="keep-studio-open"
+      title={m.settingsAppearanceStudioOpen()}
+      description={m.settingsAppearanceStudioOpenDescription()}
+      control={
+        <Switch
+          checked={!quiet}
+          aria-label={m.settingsAppearanceStudioOpen()}
+          onChange={railStore.setKeepStudioOpen}
+        />
+      }
+    />
+  );
+}
+
 /** What each helper's label on Home shows. */
 export function CrewLabelsRow() {
   const crewLabels = useShellStore((s) => s.crewLabels);
@@ -378,49 +403,6 @@ export function CrewGroupingRow() {
           ]}
           onChange={setCrewGrouping}
         />
-      }
-    />
-  );
-}
-
-/** Only a window over the system's material has a wash (docs/translucent-window.md); it takes the theme's color. */
-export function WindowWashRow() {
-  const washStrength = useShellStore((s) => s.washStrength);
-  const setWashStrength = useShellStore((s) => s.setWashStrength);
-  const error = useAppearanceError("washStrength");
-  if (!thisDesktop().material) return null;
-  return (
-    <SettingRow
-      id="window-wash"
-      error={error}
-      title={m.settingsAppearanceWash()}
-      description={m.settingsAppearanceWashDescription()}
-      control={
-        <label
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-2)",
-            color: "var(--fg-2)",
-            fontFamily: "var(--font-ui)",
-            fontSize: "var(--text-sm)",
-          }}
-        >
-          <input
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={washStrength}
-            aria-label={m.settingsAppearanceWash()}
-            aria-valuetext={m.settingsAppearanceWashValue({ percent: String(washStrength) })}
-            onChange={(event) => setWashStrength(Number(event.target.value))}
-            style={{ accentColor: "var(--accent)" }}
-          />
-          <span style={{ minWidth: "3ch", textAlign: "end", fontFamily: "var(--font-mono)" }}>
-            {washStrength}%
-          </span>
-        </label>
       }
     />
   );

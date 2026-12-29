@@ -24,7 +24,7 @@ if (what === "older") {
   const source = JSON.parse(readFileSync(file, "utf8")) as Record<string, string>;
   writeFileSync(
     file,
-    `${JSON.stringify({ ...source, downloadBase: UPDATE_FEED_BASE, releasePage: UPDATE_FEED_PAGE }, null, 2)}\n`,
+    `${JSON.stringify({ ...source, downloadBase: `${UPDATE_FEED_BASE}releases/`, feedUrl: `${UPDATE_FEED_BASE}feeds/`, releasePage: UPDATE_FEED_PAGE }, null, 2)}\n`,
   );
   for (const versions of Object.values(UPDATE_VERSIONS)) {
     for (const version of versions) console.log(version);

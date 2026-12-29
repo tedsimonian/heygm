@@ -6,7 +6,7 @@ import { CLAUDE_ACCESS_IN_USE_TEXT, type ClaudeAccessSource } from "@shared/clau
 import { CLAUDE_CLIENT_MISSING_TEXT, claudeChipInstallNote } from "@shared/claudeClient";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
-import { desktopConventions } from "@shared/platform";
+import { platformProfile } from "@shared/platform";
 import {
   type AccountBackend,
   type AccountBinding,
@@ -176,7 +176,7 @@ export function readMadeLogin(file: string): MadeLogin | null {
  */
 export function claudeLoginUnreadableText(platform: string = hostPlatform()): string {
   const here = m.placeThisComputer();
-  return desktopConventions(platform).dock
+  return platformProfile(platform).mac
     ? m.accountsClaudeLoginUnreadable({ here })
     : m.accountsClaudeLoginUnreadableReopen({ here });
 }

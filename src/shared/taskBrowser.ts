@@ -684,29 +684,22 @@ export const DRIVER_WORDS: Record<TaskBrowserDriver, string> = {
   },
 };
 
-/** Who is driving in the view's own row, which says more where the captain drives. */
-export const VIEW_DRIVER_WORDS: Record<TaskBrowserDriver, string> = {
-  get crewmate() {
-    return m.taskBrowserDriverCrewmate();
-  },
-  get nobody() {
-    return m.taskBrowserDriverNobody();
-  },
-  get waiting() {
-    return m.taskBrowserDriverWaiting();
-  },
-  taking: "finishing the helper's current action…",
-  get captain() {
-    return m.taskBrowserDriverCaptain();
-  },
-};
+/** Who has the page, in the view's own row, where `helper` is what this task's helper is called. */
+export function viewDriverWords(driver: TaskBrowserDriver, helper: string): string {
+  switch (driver) {
+    case "crewmate":
+      return m.cardPageWhoHelper({ helper });
+    case "nobody":
+      return m.cardPageWhoNobody();
+    case "waiting":
+      return m.cardPageWhoWaiting({ helper });
+    case "taking":
+      return m.cardPageWhoTaking({ helper });
+    case "captain":
+      return m.cardPageWhoYou();
+  }
+}
 
-export const TAKE_CONTROL_LABEL = "Take control";
-export const RETURN_CONTROL_LABEL = "Return control";
-/** The control on a browser the captain's own click opened: there is no crewmate to hand it to. */
-export const CLOSE_PAGE_LABEL = "Close page";
-export const RETURN_CONTROL_NOTICE =
-  "Returning control lets the helper read and use this browser, including signed-in pages.";
 /**
  * The computer the browser's words name: where the first mate lives (this
  * computer, or that computer by its name on a computer that controls it),
@@ -770,48 +763,43 @@ export const STOP_LINE_WORDS: Record<TaskBrowserStop, string> = {
   },
 };
 
-/**
- * What a stopped browser leaves of the captain's sign-ins: what the
- * captain signed in to for a sign-in request stays in that computer's kept
- * profile ("Signed-in sites"); nothing else does.
- */
-const STOPPED_KEPT_WORDS =
-  "What you signed in to for a sign-in request stays; nothing else was kept.";
-
-/** The view's sentence for a stopped browser, and the line under it. */
-export const STOP_VIEW_WORDS: Record<TaskBrowserStop, { lead: string; detail: string }> = {
-  captain: { lead: "You stopped this browser.", detail: STOPPED_KEPT_WORDS },
-  crewmate: {
-    lead: "The helper closed this browser.",
-    detail: STOPPED_KEPT_WORDS,
-  },
-  idle: {
-    lead: "This browser stopped after 30 minutes unused.",
-    detail: STOPPED_KEPT_WORDS,
-  },
-  gone: {
-    lead: "This browser's page stopped working.",
-    detail: STOPPED_KEPT_WORDS,
-  },
-  "task-closed": {
-    lead: "This browser was stopped when the task closed.",
-    detail: "Its pictures are in the task's record.",
-  },
-};
+/** The view's sentence for a stopped browser. */
+function stoppedLead(stop: TaskBrowserStop, helper: string): string {
+  switch (stop) {
+    case "captain":
+      return m.cardPageStoppedYou();
+    case "crewmate":
+      return m.cardPageStoppedHelper({ helper });
+    case "idle":
+      return m.cardPageStoppedIdle();
+    case "gone":
+      return m.cardPageStoppedGone();
+    case "task-closed":
+      return m.cardPageStoppedTask();
+  }
+}
 
 /** What stopped it, in the record's Browser line: HeyGM's quit when it was open then. */
 export function stopLineWords(fact: Extract<TaskBrowserFact, { state: "stopped" }>): string {
   return fact.quit ? m.taskBrowserStoppedQuit() : STOP_LINE_WORDS[fact.stopped];
 }
 
-/** The view's sentence for a stopped browser and the line under it, a quit's included. */
-export function stopViewWords(fact: Extract<TaskBrowserFact, { state: "stopped" }>): {
-  lead: string;
-  detail: string;
-} {
-  return fact.quit
-    ? { lead: m.cardBrowserQuitLead(), detail: STOPPED_KEPT_WORDS }
-    : STOP_VIEW_WORDS[fact.stopped];
+/**
+ * The view's sentence for a stopped browser and the line under it, a quit's
+ * included. What a person signed in to for a sign-in request stays in that
+ * computer's kept profile ("Signed-in sites"); nothing else does.
+ */
+export function stopViewWords(
+  fact: Extract<TaskBrowserFact, { state: "stopped" }>,
+  helper: string,
+): { lead: string; detail: string } {
+  return {
+    lead: fact.quit ? m.cardBrowserQuitLead() : stoppedLead(fact.stopped, helper),
+    detail:
+      !fact.quit && fact.stopped === "task-closed"
+        ? m.cardPageStoppedRecord()
+        : m.cardPageStoppedKept(),
+  };
 }
 
 /**
@@ -974,7 +962,7 @@ export function canOpenAgain(fact: TaskBrowserFact): boolean {
 /** The foot line's caption: what this browser holds of the captain's own. */
 export const SIGN_IN_CAPTION = "temporary · none of your sign-ins";
 /** The caption while the captain drives: what returning control shares. */
-export const CAPTAIN_CAPTION = "temporary · returning control shares this page";
+export const CAPTAIN_CAPTION = "temporary · giving it back shares this page";
 /** The same with the page ticked to be hidden, which returning control then does not share. */
 const CAPTAIN_HIDES_CAPTION = "temporary";
 /** The caption on a browser his own click opened: no crewmate ever reads it. */

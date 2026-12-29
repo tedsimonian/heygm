@@ -76,7 +76,7 @@ test("a card keeps its height every frame while a wrapped reply leaves its field
     requestAnimationFrame(sample);
   };
   requestAnimationFrame(sample);
-  await userEvent.click(page.getByRole("button", { name: "Send", exact: true }));
+  await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
   await expect.poll(() => sent()).toBe(sentBefore + 1);
   await stageAtRest();
   sampling = false;

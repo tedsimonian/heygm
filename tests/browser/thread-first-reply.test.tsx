@@ -62,7 +62,7 @@ test("a first reply that opens the thread beside a full card leaves it following
   const field = inShown("[data-card-reply] textarea");
   await userEvent.click(field);
   await userEvent.fill(field, REPLY);
-  await userEvent.click(page.getByRole("button", { name: "Send", exact: true }));
+  await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
   await expect
     .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)
     .toBe(1);

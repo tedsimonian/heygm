@@ -32,6 +32,7 @@ import {
   expandDock,
   feedLine,
   hideRecord,
+  openAdvancedTab,
   openGroup,
   pressRow,
   putInLine,
@@ -370,6 +371,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
 
     await cardTitled(REACH_STOP_CARD_TITLE);
     await showCard(page, REACH_STOP_CARD_TITLE);
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, REACH_STOP_CARD_TITLE));
     await expect(facts.override).toHaveText(overrideCellWords(REACH_STOP_HOLDS));
     await expect(facts.cell("override")).toHaveAttribute("title", rows[0]?.text ?? "");

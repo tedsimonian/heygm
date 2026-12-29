@@ -15,6 +15,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
 import { projectLine, projectSettings, taskBranch } from "./projects";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   GITHUB_CHANGE_PROMPT_MARKER,
@@ -144,6 +145,7 @@ test("a project recorded by keys as running no checks shows its merge card at on
     expect(branch).not.toBe("");
     const pushed = git("-C", bare, "rev-parse", `refs/heads/${branch}`);
 
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE_CARD_TITLE));
     await expect(facts.checks).toHaveText(CHECKS_ABSENT_WORDS);
     const merge = page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true });

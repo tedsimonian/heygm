@@ -55,6 +55,7 @@ import { checkModels, computerModelCheck, offersModelCheck } from "../settings/m
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
 import { useWords } from "../words/wordStore";
+import { chooseAdvancedTab, setAdvancedOpen } from "./advancedOpen";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -139,6 +140,12 @@ function stepView(dir: 1 | -1): void {
   s.showView(to);
 }
 
+/** The shown card's or job's own button to Advanced information, or null where it has none. */
+const advancedButton = () =>
+  document.querySelector<HTMLElement>(
+    '[data-card-layer] [data-stage-entry="shown"] [data-advanced-button]',
+  );
+
 /** A tab command on the shown task card's strip, while the store still shows that card. */
 function toTab(command: TabCommand): void {
   const shell = useShellStore.getState();
@@ -199,13 +206,17 @@ const browserControlButton = (entryId: string) =>
 const moveComputerButton = (entryId: string) =>
   shownPart(entryId, "[data-record-move-open]:enabled");
 
-/** The shown record's Details, which hold its Model value and may be closed. */
-const recordDetails = (entryId: string) =>
-  shownPart(entryId, "[data-record-strip]") as HTMLDetailsElement | null;
+/** The shown job's page, where that job may switch its model. */
+const switchableJob = (entryId: string) =>
+  shownPart(entryId, "[data-record-card][data-model-switchable]");
 
-/** The shown record's Model value, a button where its model menu may switch the task. */
-const modelMenuButton = (entryId: string) =>
-  recordDetails(entryId)?.querySelector<HTMLElement>("[data-record-model-menu]:enabled") ?? null;
+/** The job's Model value in Advanced information, a button where its model menu may switch the task. */
+const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]:enabled");
+
+const shownModelMenu = () => {
+  const id = shownEntry(useShellStore.getState())?.id;
+  return id ? modelMenuButton(id) : null;
+};
 
 /** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
 const reviewModelChevron = (entryId: string) =>
@@ -213,13 +224,13 @@ const reviewModelChevron = (entryId: string) =>
 
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
-/** The shown record's Edit tags, on its Info tab while its project has tags. */
+/** The job's Edit tags in Advanced information, while its project has tags. */
 const editTagsButton = (entryId: string) => shownPart(entryId, "[data-record-tags] button");
 
 /**
  * Whether the shown card or task tab is about a task whose project has tags
  * or that carries one, as the board last presented it: Edit tags then opens
- * the record's Info tab first (docs/task-tags.md).
+ * the job's Advanced information first (docs/task-tags.md).
  */
 function shownTaskTaggable(): boolean {
   const entry = shownEntry(useShellStore.getState());
@@ -234,7 +245,11 @@ function shownTaskTaggable(): boolean {
 
 function editTags(): void {
   const entryId = shownEntry(useShellStore.getState())?.id;
-  if (entryId && !editTagsButton(entryId)) toTab("cards.show-info");
+  if (entryId && !editTagsButton(entryId)) {
+    toTab("cards.show-info");
+    chooseAdvancedTab("asked");
+    setAdvancedOpen("job", true);
+  }
   toShownPart(editTagsButton, (button) => button.click());
 }
 
@@ -571,6 +586,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
+  "cards.advanced": () => advancedButton()?.click(),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
@@ -590,12 +606,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // The click itself: the picker opens with focus on its first computer.
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
   // The click itself: the menu opens with focus on the level the task runs at.
-  "task.switch-model": () =>
-    toShownPart(modelMenuButton, (button) => {
-      const details = button.closest("details");
-      if (details) details.open = true;
-      button.click();
-    }),
+  "task.switch-model": () => {
+    if (!shownModelMenu()) {
+      chooseAdvancedTab("ai");
+      setAdvancedOpen("job", true);
+    }
+    toShownPart(modelMenuButton, (button) => button.click());
+  },
   // Opens the menu, never closes it: a second press leaves it open.
   "cards.review-model": () =>
     toShownPart(reviewModelChevron, (button) => {
@@ -807,9 +824,34 @@ export function openCrewModels(): void {
     );
 }
 
-/** Usage's Set a cost limit: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
+/** Usage's Set a cost limit and a game's Change this amount: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt("ai", '[data-setting="cost-limit"] [role="switch"]:enabled');
+  openSettingsAt("ai", '[data-setting="cost-limit"] [role="switch"]:enabled', (found) => {
+    focusWithRing(found);
+    keepInMiddle(found);
+  });
+}
+
+/** How long a settings section may still load the rows above a place it was opened at. */
+const SECTION_LOADS_MS = 3000;
+
+/** Holds a row in the middle while the rows above it load and grow, until the person does anything. */
+function keepInMiddle(found: HTMLElement): void {
+  const row = found.closest("[data-setting]") ?? found;
+  const middle = () => row.scrollIntoView({ block: "center" });
+  middle();
+  const section = found.closest("[data-settings-section]");
+  if (!section) return;
+  const grows = new ResizeObserver(middle);
+  grows.observe(section);
+  const acts = ["wheel", "pointerdown", "keydown"] as const;
+  const stop = () => {
+    grows.disconnect();
+    clearTimeout(timer);
+    for (const act of acts) window.removeEventListener(act, stop, true);
+  };
+  const timer = setTimeout(stop, SECTION_LOADS_MS);
+  for (const act of acts) window.addEventListener(act, stop, true);
 }
 
 /**
@@ -957,7 +999,7 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     taskSwitchModel: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
-      return !!id && modelMenuButton(id) !== null;
+      return !!id && (modelMenuButton(id) !== null || switchableJob(id) !== null);
     })(),
     cardsReviewModel: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
@@ -967,6 +1009,7 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
     })(),
+    cardAdvanced: advancedButton() !== null,
     taskEditTags: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && (editTagsButton(id) !== null || shownTaskTaggable());

@@ -1,3 +1,4 @@
+import { ADVANCED_COMMAND } from "./advancedCommand.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 import {
@@ -844,6 +845,7 @@ export const KEYBOARD_COMMANDS = {
   // Activity (INF-2261), the crewmate's session and the browser's pages,
   // and on a card about a task its way to them (INF-358). No key of their
   // own yet: chosen by name.
+  "cards.advanced": ADVANCED_COMMAND,
   "cards.show-info": {
     get label() {
       return m.commandCardsShowInfo();

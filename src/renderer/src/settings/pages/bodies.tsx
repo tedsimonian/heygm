@@ -14,9 +14,9 @@ import {
   OwnLookNote,
   SideBySideRow,
   SizeRow,
+  StudioOpenRow,
   ThemesPage,
   useSavedLook,
-  WindowWashRow,
 } from "../AppearanceTab";
 import { CardLinksSection } from "../CardLinksSection";
 import { ClaudePolicySection } from "../ClaudePolicySection";
@@ -29,7 +29,6 @@ import {
   NotificationsRow,
   PrivateDetailsRow,
   PurgeRow,
-  ShowInDockRow,
   StartAtLoginRow,
   StopRow,
   VersionPage,
@@ -96,10 +95,7 @@ function Look() {
           <CrewGroupingRow />
           <KeepMaximizedRow />
           <SideBySideRow />
-          <WindowWashRow />
-        </From>
-        <From section="general">
-          <ShowInDockRow />
+          <StudioOpenRow />
         </From>
       </MoreOptions>
     </PageRows>
@@ -266,7 +262,7 @@ export const INNER_BODIES: Readonly<Partial<Record<SettingsInnerId, ComponentTyp
   themes: ThemesPage,
   music: MusicPage,
   "keep-open": KeepOpen,
-  keys: () => <KeyboardTab view="keys" />,
+  keys: () => <KeyboardTab view="keys" dictation={<DictationRow />} />,
   accounts: Accounts,
   models: () => <SubscriptionsTab part="models" />,
   paid: Paid,

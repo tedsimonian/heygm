@@ -34,6 +34,7 @@
  * carries no script of its own.
  */
 import { FRAME_PAGES_SCRIPT } from "./framePagesScript";
+import { FRAME_PARTS_SCRIPT } from "./framePartsScript";
 import { FRAME_QUESTION_SCRIPT } from "./frameQuestionScript";
 import { FRAME_TAG_SCRIPT } from "./frameTagScript";
 
@@ -143,11 +144,13 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
-    var control = field && !field.hidden ? field : group.controls.find(function (control) { return !control.disabled && !boxless(control); });
+    var control = field && !field.hidden ? field : group.controls.find(function (control) { return !control.disabled && (!boxless(control) || control.closest("[data-inf-part-off]")); });
+    showPartOf(control);
     if (control) { control.focus(); control.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 ${FRAME_QUESTION_SCRIPT}
 ${FRAME_PAGES_SCRIPT}
+${FRAME_PARTS_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
   // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
@@ -374,6 +377,7 @@ ${FRAME_PAGES_SCRIPT}
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
     var pages = readPages();
     if (pages.length) message.pages = pages;
+    if (form.parts) message.parts = form.parts;
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -670,6 +674,7 @@ ${FRAME_TAG_SCRIPT}
     offerWriteIns();
     showCheckAll();
     dressPages();
+    dressParts();
   }
   function startForm() {
     dressForm();

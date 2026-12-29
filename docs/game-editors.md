@@ -3,7 +3,7 @@
 An editor is a screen for one system of a person's game, such as its powers, its passive tree, its drops or a level.
 The person clicks, drags and types on it, and the game's own files change when they press **Save**.
 HeyGM ships no editor: each is made for one person's game, from the parts below.
-A crewmate makes an editor by putting ready parts together in one file; it writes no code for the screen.
+A helper makes an editor by putting ready parts together in one file; it writes no code for the screen, only a small test where one helps.
 The person opens editors from the top bar or by the command `editors.open`.
 The page starts on **All editors**: a card for each, with a small drawing of its own data (`EditorPicture.tsx`), its changes that wait, or that it will not open.
 
@@ -12,7 +12,7 @@ The page starts on **All editors**: a card for each, with a small drawing of its
 | | An editor | A panel made of code |
 | --- | --- | --- |
 | What it is | `.heygm/editors/<id>.json` in the game | A personal panel or plugin (`docs/personal-panels.md`) |
-| Holds code | No, so opening one asks for no consent | Yes, with the consent a panel has |
+| Holds code | None that draws; a test runs in a closed frame, so opening one asks for no consent | Yes, with the consent a panel has |
 | Draws with | Google's parts and ours, by name | Our parts, imported from `@heygm/ui` |
 | Writes the game's files | Yes | No, not yet |
 
@@ -21,9 +21,12 @@ Our own parts live once, in `src/renderer/src/design/game/`, and both ways draw 
 ## The file
 
 `src/shared/editors/editor.ts` reads it and names everything wrong with it.
-`data` gives each of the game's JSON files a name.
+`data` gives each of the game's data files a name.
+A data file is JSON, or a script named `.data.js` that sets one global to plain JSON, `globalThis.powers = { ... };` (`dataIn` in `jsonText.ts`).
+A browser lets a page opened from the disk load a script but read no JSON, and a small web game opens that way, by **Play** and by a double-click.
+A test gets the numbers on the screen in that global too.
 `components` is a flat list; the one with the id `root` is the whole editor, and `{"@path": "/powers/0/damage"}` is a value of the game.
-An editor shows JSON alone: a CSV, a database or an engine's own resource file does not work yet.
+Nothing else works yet: a CSV, a database or an engine's own resource file.
 
 A dash in an id is read as `_`, because Google's library takes no dash and helpers write them.
 
@@ -67,6 +70,7 @@ The schema checks a file, and `partsPage()` turns it into the page in the `game-
 | `Curve` | Ours | A number for each step |
 | `Chances` | Ours | A drop table, with its real chances |
 | `MapGrid` | Ours | A grid to paint |
+| `Try` | Ours | Trying a change before it is saved |
 
 A new part of ours needs its schema, its component, a case in `EditorSurface.tsx`, its words in every language, the keyboard, a place in `UiKitGallery` and the skill's page.
 Add one when a game's system cannot be shown with those here, not before.
@@ -109,6 +113,26 @@ A tree's points are joined by dragging a dot from one point's edge to another; l
 The × on a line, or **Remove** beside the point's own fields, removes it.
 A tree whose file names no `picture` and no `size` is drawn as cards with a name and a cost, any other as circles.
 
+## Trying a change
+
+A `Try` shows what the numbers do before they are saved: a button does one thing once, such as defeating an enemy, and bars compare one number, **Before** and **With your change**.
+HeyGM knows no kind of test.
+What the button does and what the bars measure come from that game, in a small file beside the editor, `.heygm/editors/<name>.js` or `.ts`, that exports `once` and `many`.
+It imports the game's own rule, so there is no second copy that could go wrong.
+A game in another engine has its rule copied; the part sees that its file imports nothing and says so under the bars.
+A file that imports the game's data gets the numbers on the screen in its place.
+
+`src/core/game/editorTries.ts` puts the file and what it imports together as one script, with TypeScript's own compiler, and never runs it.
+It takes only files inside the game: a package, a hidden folder or a path out of the game is refused in words the helper can act on.
+The window runs the script in the frame a card's own script runs in (`docs/live-prototype-security.md`): sandboxed, with no network, no storage and a process of its own.
+One that runs for 3 seconds is thrown away with its frame, and the same numbers are not sent again.
+The two bars get the same luck, so a difference comes from the change and not from chance; the button gets new luck each time.
+
+With a `pick` the person chooses what to try from a list of the game, and a record they open is chosen for them.
+A result is taken away when a number changes, because it would be read as the result of the new one.
+A test that fails with the person's numbers alone says so in its own box; one that fails with the game's own numbers is a problem of the editor, with **Ask your GM to fix it**.
+Trying writes nothing.
+
 ## Properties
 
 The person adds, renames and removes the properties of a `Collection`, `Table` or `SkillTree` themselves, for every record at once.
@@ -131,12 +155,14 @@ Until then the change is a draft on this computer (`src/renderer/src/editors/dra
 `src/core/game/gameEditors.ts` is the one writer.
 It takes all edits of a save or none.
 What a helper changed meanwhile in another place joins the draft by itself.
+Each edit names the list record it is inside (`namedEdits` in `data.ts`), so a record a helper put in front never makes it land in a neighbor.
 When both changed the same place,
 nothing is written,
 and a question shows both values by name (`clashesOf` in `changes.ts`):
 **Keep my changes**,
 **Use the game's version**,
 or **Back** with everything still waiting.
+The same holds for what a helper changes while a save is still finishing: the next save asks.
 It refuses an edit that leaves a value of a kind its field cannot be.
 
 ## The game's files
@@ -164,5 +190,6 @@ What went wrong is a press away, and **Ask your GM to fix it** sends it once.
 `src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`;
 `tests/e2e/game-editors-controls.spec.ts` presses every control of every part,
 `tests/e2e/game-editors-links.spec.ts` follows links and edits rows in games of different kinds,
+`tests/e2e/game-editors-try.spec.ts` tries changes in three games, with tests that throw, never end or reach out,
 in the dark and the light look.
-The token race is `scripts/bench/race/jobs/editor/`, with its results in `scripts/bench/race/README.md`.
+The token races are `scripts/bench/race/jobs/editor/`, `linked/` and `try/`, with their results in `scripts/bench/race/README.md`.

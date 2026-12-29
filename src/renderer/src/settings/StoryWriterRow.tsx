@@ -2,6 +2,8 @@ import * as m from "@shared/i18n/messages.generated";
 import type { StoryModelRef } from "@shared/story/types";
 import { useEffect } from "react";
 import { useModelNames } from "../app/useModelNames";
+import { Button } from "../design";
+import { openTaste } from "../story/openStory";
 import { FIRSTMATE_SELECT_STYLE, firstmateModelKey, firstmateModelOptionLabel } from "./GeneralTab";
 import { MissingModelNote, ModelGroups } from "./modelGroups";
 import { SettingRow } from "./settingRows";
@@ -23,7 +25,6 @@ export function StoryWriterRow() {
     <SettingRow
       id="story-writer"
       error={save.error}
-      below={<MissingModelNote />}
       title={m.storyWriterTitle()}
       description={m.storyWriterDescription()}
       control={
@@ -61,6 +62,20 @@ export function StoryWriterRow() {
             )}
           </ModelGroups>
         </select>
+      }
+      below={
+        <>
+          <MissingModelNote />
+          {/* Off until the list is here, so opening Settings at this row lands on the list and not on this. */}
+          <Button
+            variant="ghost"
+            data-story-taste-open=""
+            disabled={view === null}
+            onClick={openTaste}
+          >
+            {m.storyTasteOpen()}
+          </Button>
+        </>
       }
     />
   );

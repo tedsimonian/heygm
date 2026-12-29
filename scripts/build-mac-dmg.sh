@@ -10,7 +10,7 @@ APP="$1"
 VERSION="$2"
 OUTPUT="$3"
 [[ -d "$APP/Contents" ]] || { echo 'The finalized application is missing.' >&2; exit 1; }
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-alpha\.[0-9]+)?$ ]] || { echo 'Invalid release version.' >&2; exit 1; }
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta)\.[0-9]+)?$ ]] || { echo 'Invalid release version.' >&2; exit 1; }
 mkdir -p "$OUTPUT"
 # identity=null is deliberate: even identity=- triggers a real keychain lookup.
 # --prepackaged keeps the signed app exactly as notarized; no hook modifies it.

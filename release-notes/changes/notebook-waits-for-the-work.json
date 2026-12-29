@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "notebook-waits-for-the-work",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A job you discard leaves nothing in your game's notebook",
+      "body": "What a helper writes down about your game now waits until you add its work to the game. Discard the job, and your game's notebook stays as it was.",
+      "noPicture": "No screen looks different; the list of decisions no longer shows lines from work you did not add.",
+      "noDocsSite": "The docs site does not cover the notebook yet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

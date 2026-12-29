@@ -12,7 +12,7 @@ import {
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
 import { crewRoster } from "../character/crew/crewSignal";
-import { Input, KeyCap } from "../design";
+import { Input, KeyCap, KeyWords } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { VISUALLY_HIDDEN } from "../design/core/visuallyHidden";
@@ -566,7 +566,9 @@ function SearchPanel({
           color: "var(--fg-3)",
         }}
       >
-        {only === "settings" ? m.shellSettingSearchHint() : m.shellCommandSearchHint()}
+        <KeyWords>
+          {only === "settings" ? m.shellSettingSearchHint() : m.shellCommandSearchHint()}
+        </KeyWords>
       </p>
       {chosen?.refusal && (
         <span role="status" style={VISUALLY_HIDDEN}>

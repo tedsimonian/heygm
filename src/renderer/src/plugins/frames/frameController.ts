@@ -25,6 +25,7 @@ import {
   type FrameEntryRef,
   type FrameError,
   type FrameLog,
+  type FramePart,
   type FramePicture,
   type FrameQuestioned,
   type FrameRequest,
@@ -989,20 +990,18 @@ export class FrameController {
       }
       case "answers": {
         if (!this.spec.form) return;
-        const { answered, of, changed, picked, defaults, steps, answers, pages, seq } = message;
-        if (answered > of || changed > of || picked > of || answers.length !== of) return;
-        if (steps !== undefined && steps > of) return;
-        if (defaults !== undefined && defaults > of) return;
-        const reading = {
-          answered,
-          of,
-          changed,
-          picked,
-          ...(defaults ? { defaults } : {}),
-          ...(steps !== undefined ? { steps } : {}),
-          answers,
-          ...(pages ? { pages } : {}),
-        };
+        // `questions` is what a footer click collects: a plain reading carries none.
+        const {
+          fm: _fm,
+          type: _type,
+          seq,
+          questions: _q,
+          questionsGap: _gap,
+          ...reading
+        } = message;
+        const { answered, of, changed, picked, defaults = 0, steps = 0, answers } = reading;
+        if ([answered, changed, picked, steps, defaults].some((count) => count > of)) return;
+        if (answers.length !== of) return;
         this.spec.form.onAnswers(reading);
         if (seq !== undefined) {
           this.collecting.get(seq)?.({ ...reading, ...questionsOf(message) });
@@ -1219,6 +1218,10 @@ export class FrameController {
 
   page(page: number | "all", focus: boolean): void {
     if (!this.disposed && this.ready) this.port.post({ fm: V, type: "page", page, focus });
+  }
+
+  part(part: FramePart): void {
+    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "part", part });
   }
 
   /**

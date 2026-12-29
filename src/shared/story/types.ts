@@ -358,6 +358,21 @@ const failed = z.object({ failed: z.enum(STORY_WRITER_FAILURES) });
 /** How many suggestions sorting a page's words made. */
 export const storySortedSchema = z.union([z.object({ found: z.number().int() }), failed]);
 export type StorySorted = z.infer<typeof storySortedSchema>;
+/** How many writing models one blind test compares. */
+export const STORY_TASTERS = { least: 2, most: 4 } as const;
+export const storyTasteAskSchema = z.object({
+  projectId: id,
+  /** The moment every model writes. */
+  moment: z.string().min(1).max(STORY_LIMITS.ask),
+  models: z.array(storyModelRefSchema).min(STORY_TASTERS.least).max(STORY_TASTERS.most),
+});
+export type StoryTasteAsk = z.infer<typeof storyTasteAskSchema>;
+/** What each model wrote, in an order that says nothing about who wrote it. */
+export const storyTastedSchema = z.object({
+  texts: z.array(z.object({ model: storyModelRefSchema, text: z.string() })),
+  missing: z.array(failed.extend({ model: storyModelRefSchema })),
+});
+export type StoryTasted = z.infer<typeof storyTastedSchema>;
 export const storyWrittenSchema = z.union([z.object({ suggestionId: id }), failed]);
 export type StoryWritten = z.infer<typeof storyWrittenSchema>;
 export const storyCheckedSchema = z.union([

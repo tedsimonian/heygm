@@ -2,7 +2,18 @@ import { type DictationSettings, dictationKeyCap } from "@shared/dictation";
 import { type FirstRunView, isFirstRunHint } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
-import { memo, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { markKey } from "@shared/keyCaps";
+import {
+  type KeyboardEvent,
+  memo,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 import { mainDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { useAnyCallOn, useCallTurns } from "../call/callController";
@@ -28,6 +39,8 @@ import {
   promptShellMax,
 } from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
+import { useChatShown } from "./side/SidePlace";
+import { CHAT, openSide, useQuietStudio, useSide } from "./side/sideStore";
 import { shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { shownStrip, stripRoundHeight } from "./strip";
@@ -69,7 +82,10 @@ export function inputPlaceholder(input: {
   transcribing: boolean;
   returnToMessageKey?: string;
   onCall?: boolean;
+  /** Mark each key, for a field that draws it (`markKey`); the words alone otherwise. */
+  drawKeys?: boolean;
 }): readonly string[] {
+  const named = (key: string) => (input.drawKeys ? markKey(key) : key);
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
     return [
@@ -78,7 +94,7 @@ export function inputPlaceholder(input: {
   if (input.onCall) return [m.shellPromptOnCall()];
   const typeOnly = [m.shellPromptMessageFirstMate()];
   if (input.returnToMessageKey) {
-    const key = typedKeys(input.returnToMessageKey);
+    const key = named(typedKeys(input.returnToMessageKey));
     return [
       m.shellPromptReturnToMessage({ key }),
       m.shellPromptReturnToMessageShort({ key }),
@@ -92,7 +108,7 @@ export function inputPlaceholder(input: {
     input.dictation?.enabled === false;
   if (input.dictation?.enabled === false) return typeOnly;
   const desktop = thisDesktop();
-  const key = dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys);
+  const key = named(dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys));
   if (input.firstRun && isFirstRunHint(input.firstRun)) {
     const frame = [m.shellPromptFirstTask(), ...typeOnly];
     return noVoice
@@ -138,9 +154,14 @@ const PromptRoom = memo(function PromptRoom() {
   return null;
 });
 
+/** The tallest the message box grows at the foot of the chat, px. */
+const CHAT_BOX_MAX = 260;
+
 /**
  * Prompt, window-centred (under the card's column side by side), painted
- * above the stage so it stays clickable. `focusHandled` is the last focus
+ * above the stage so it stays clickable. In the quiet studio the row under
+ * the board holds the facts and the game's buttons alone, and the box stands
+ * in the side place's chat. `focusHandled` is the last focus
  * request answered, kept by the shell because Settings unmounts the prompt.
  */
 export const HomePrompt = memo(function HomePrompt({
@@ -182,19 +203,23 @@ export const HomePrompt = memo(function HomePrompt({
   // gives the composer's growth (./promptGeometry `lastTurnRise`): two
   // rounds, or only the newest while a card is up (./LastTurn).
   const cardUp = useCardUp();
+  // The quiet studio's message box stands at the foot of the chat (./side).
+  const quiet = useQuietStudio();
+  const chatFoot = useSide((side) => side.foot);
+  const chatShown = useChatShown();
   // The rounds' heights as one value, so the lane reads again only when they change.
   const turns = useCallTurns();
   const onCall = useAnyCallOn();
   const call = useMessageBoxCall();
   const lastTurnHeights = useShellStore((s) =>
-    shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
+    quiet ? "" : shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
   );
   // The three facts stand between the last turn and the input, never over a card.
   const facts = useStudioFacts();
   const factsShown = facts.any && !cardUp;
   const heights = [
     ...(lastTurnHeights ? lastTurnHeights.split(",").map(Number) : []),
-    ...(factsShown ? [FACTS_ROW] : []),
+    ...(factsShown && !quiet ? [FACTS_ROW] : []),
   ];
   const laneRise = lastTurnRise(heights);
   const lane = lastTurnLane(heights);
@@ -238,6 +263,12 @@ export const HomePrompt = memo(function HomePrompt({
     // later view or recording change must not replay a stale focus steal
     // (returning from Settings uses the shared lost-focus fallback).
     if (focusRequest === focusHandled.current) return;
+    if (quiet && view === "home" && !(chatShown && chatFoot && inputRef.current)) {
+      // A plain way back lands on the studio; any other request opens the chat, and is answered once it stands.
+      if (focusYields === focusRequest) focusHandled.current = focusRequest;
+      else openSide(CHAT);
+      return;
+    }
     focusHandled.current = focusRequest;
     if (view === "home" && !recording) {
       // A way back gives way to a control that took focus in this render,
@@ -256,7 +287,28 @@ export const HomePrompt = memo(function HomePrompt({
         input.setSelectionRange(focusCaret.at, focusCaret.at);
       }
     }
-  }, [focusRequest, focusCaret, focusYields, focusHandled, view, recording]);
+  }, [
+    focusRequest,
+    focusCaret,
+    focusYields,
+    focusHandled,
+    view,
+    recording,
+    quiet,
+    chatShown,
+    chatFoot,
+  ]);
+
+  // What lands in the message box while the chat is closed opens it: a
+  // recording, a call, a dropped file, words another part put there.
+  const inBox = inputText.length + attachments.length + pastes.length + attachedFiles.length;
+  const wasInBox = useRef(inBox);
+  const heardHere = recordingHere || transcribing || onCall;
+  useEffect(() => {
+    const more = inBox > wasInBox.current;
+    wasInBox.current = inBox;
+    if (quiet && (more || heardHere) && !useSide.getState().foot) openSide(CHAT);
+  }, [quiet, inBox, heardHere]);
 
   // The input grows upward, never over the Firstmate's frame.
   const [windowHeight, setWindowHeight] = useState(() => window.innerHeight);
@@ -302,30 +354,85 @@ export const HomePrompt = memo(function HomePrompt({
   const noticesRef = useRef<HTMLDivElement>(null);
   const footLift = usePromptFoot(dockRef, noticesRef);
 
+  // Esc on a replacing draft only drops the mark and keeps the words;
+  // the next Esc does what it always does (docs/composer.md "Recall
+  // and a failed send").
+  const dropsReplacing = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
+    if (event.target !== inputRef.current) return;
+    if (!useShellStore.getState().dropReplacing()) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  const box = (
+    <VoiceInput
+      mode={recordingHere ? "recording" : "idle"}
+      width="100%"
+      value={inputText}
+      disabled={held}
+      onFocusChange={setFocused}
+      typingMark={typingMark}
+      keybindHint={inputPlaceholder({
+        firstRun,
+        voiceSupported,
+        dictation,
+        transcribing,
+        returnToMessageKey,
+        onCall,
+        drawKeys: true,
+      })}
+      call={call}
+      attachments={attachments}
+      onAttach={attachImages}
+      onPictureTooBig={() => showComposerNotice("picture-too-big")}
+      onRemoveAttachment={removeAttachment}
+      pastes={pastes}
+      onPasteText={attachPastedText}
+      onRemovePaste={removePaste}
+      attachedFiles={attachedFiles}
+      onRemoveAttachedFile={removeAttachedFile}
+      onCaretChange={setInputCaret}
+      files={fileIntake}
+      onRecall={recallLastSent}
+      onScrollCard={scrollShownCard}
+      replacing={replacing}
+      onChange={(e) => setInputText(e.target.value)}
+      onAbandon={abandonRecording}
+      onAccept={() => acceptRecording()}
+      onSubmit={submit}
+      inputRef={inputRef}
+      shellRef={shellRef}
+      maxHeight={
+        quiet
+          ? Math.min(CHAT_BOX_MAX, windowHeight * 0.4)
+          : promptShellMax(windowHeight) - laneRise - footLift
+      }
+    />
+  );
+
+  // Under the board and the cards, which give the side place its room (docs/renderer.md, "The side place").
+  const centre = `calc(50% + var(--stage-shift, 0px) + ${cardShift}px)`;
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      <PromptRoom />
+      {quiet ? (
+        chatFoot && createPortal(<div onKeyDownCapture={dropsReplacing}>{box}</div>, chatFoot)
+      ) : (
+        <PromptRoom />
+      )}
       {!cardUp && <StudioTrays facts={facts} />}
       <div
         ref={dockRef}
         data-prompt-dock=""
+        data-quiet={quiet ? "" : undefined}
         data-voice-transcribing={transcribing ? "true" : "false"}
-        // One of the window's parts F6 moves between (./regions.ts).
-        data-window-region="main-message"
-        // Esc on a replacing draft only drops the mark and keeps the words;
-        // the next Esc does what it always does (docs/composer.md "Recall
-        // and a failed send").
-        onKeyDownCapture={(event) => {
-          if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
-          if (event.target !== inputRef.current) return;
-          if (!useShellStore.getState().dropReplacing()) return;
-          event.preventDefault();
-          event.stopPropagation();
-        }}
+        // One of the window's parts F6 moves between (./regions.ts), which the chat is in the quiet studio.
+        data-window-region={quiet ? undefined : "main-message"}
+        onKeyDownCapture={dropsReplacing}
         style={{
           position: "absolute",
           // Under the card's column side by side (docs/renderer.md, "Side-by-side views").
-          left: `calc(50% + ${cardShift}px)`,
+          left: centre,
           // Pinned by its bottom: the input grows upward, and the notices
           // below hang in their own container, so neither moves its foot.
           // It is `--space-9` above the floor, less in a short window, and
@@ -349,55 +456,19 @@ export const HomePrompt = memo(function HomePrompt({
             pointerEvents: "none",
           }}
         >
-          <LastTurn />
-          {factsShown && <StudioFacts facts={facts} />}
+          {!quiet && <LastTurn />}
+          {!quiet && factsShown && <StudioFacts facts={facts} />}
         </div>
+        {quiet && factsShown && <StudioFacts facts={facts} />}
         <GoOn />
-        <VoiceInput
-          mode={recordingHere ? "recording" : "idle"}
-          width="100%"
-          value={inputText}
-          disabled={held}
-          onFocusChange={setFocused}
-          typingMark={typingMark}
-          keybindHint={inputPlaceholder({
-            firstRun,
-            voiceSupported,
-            dictation,
-            transcribing,
-            returnToMessageKey,
-            onCall,
-          })}
-          call={call}
-          attachments={attachments}
-          onAttach={attachImages}
-          onPictureTooBig={() => showComposerNotice("picture-too-big")}
-          onRemoveAttachment={removeAttachment}
-          pastes={pastes}
-          onPasteText={attachPastedText}
-          onRemovePaste={removePaste}
-          attachedFiles={attachedFiles}
-          onRemoveAttachedFile={removeAttachedFile}
-          onCaretChange={setInputCaret}
-          files={fileIntake}
-          onRecall={recallLastSent}
-          onScrollCard={scrollShownCard}
-          replacing={replacing}
-          onChange={(e) => setInputText(e.target.value)}
-          onAbandon={abandonRecording}
-          onAccept={() => acceptRecording()}
-          onSubmit={submit}
-          inputRef={inputRef}
-          shellRef={shellRef}
-          maxHeight={promptShellMax(windowHeight) - laneRise - footLift}
-        />
+        {!quiet && box}
       </div>
       <div
         ref={noticesRef}
         data-prompt-notices=""
         style={{
           position: "absolute",
-          left: `calc(50% + ${cardShift}px)`,
+          left: centre,
           top: "calc(100% - var(--prompt-floor))",
           paddingTop: 10,
           transform: "translateX(-50%)",

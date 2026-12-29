@@ -322,32 +322,7 @@
 [data-setting-missing] {
   margin: 0 0 var(--space-3);
   font-size: var(--text-sm);
-  color: var(--settings-quiet-fg, var(--fg-3));
-}
-
-/* Settings on the see-through window (docs/translucent-window.md, "Settings
-   on the glass"; design skill components/core/SettingsTabs.prompt.md). The
-   opaque fills were drawn for the old black page and read as black slabs over
-   the desktop, so here every box Settings draws takes --bg-1 or --bg-2 at 55%
-   and picks up the hue behind it, and quiet text lifts from --fg-3 to --fg-2.
-   Opaque windows, Reduce transparency included, keep the rules above. */
-@media (prefers-reduced-transparency: no-preference) {
-  html[data-window-material="translucent"] [data-settings-column] {
-    --settings-quiet-fg: var(--fg-2);
-    /* Read here, under the theme, so the section below mixes the theme's own value. */
-    --settings-solid-bg-1: var(--bg-1);
-    --settings-solid-bg-2: var(--bg-2);
-  }
-  html[data-window-material="translucent"] [data-settings-section] {
-    --bg-1: color-mix(in srgb, var(--settings-solid-bg-1) 55%, transparent);
-    --bg-2: color-mix(in srgb, var(--settings-solid-bg-2) 55%, transparent);
-  }
-  html[data-window-material="translucent"] [data-settings-tab]:hover {
-    background: color-mix(in srgb, var(--settings-solid-bg-1) 35%, transparent);
-  }
-  html[data-window-material="translucent"] [data-settings-tab][aria-selected="true"] {
-    background: color-mix(in srgb, var(--settings-solid-bg-1) 55%, transparent);
-  }
+  color: var(--fg-3);
 }
 
 [data-off-panel-list] {

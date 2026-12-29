@@ -1,4 +1,6 @@
-/* The window's bar (./TopBar.tsx): the game, the studio's places in words, Find and Settings. */
+/* The window's bar (./TopBar.tsx): the game, the studio's places in words, Find and Settings.
+   The parts beside the words are equally wide, the window's own buttons counted in, so the
+   words stand in the middle; they move over only where the end needs more than its half. */
 [data-topbar] {
   position: absolute;
   top: 0;
@@ -21,10 +23,26 @@
 
 [data-topbar-start] {
   gap: var(--space-2);
+  box-sizing: border-box;
+  padding-inline-start: var(--bar-left);
+}
+
+[data-topbar-start] > .fm-update-chip {
+  flex: none;
 }
 
 [data-topbar-actions] {
   justify-content: flex-end;
+  box-sizing: border-box;
+  padding-inline-end: var(--bar-right);
+}
+
+/* The window's own buttons keep their side when the words read from the right. */
+[data-topbar-start]:dir(rtl) {
+  padding-inline-start: var(--bar-right);
+}
+[data-topbar-actions]:dir(rtl) {
+  padding-inline-end: var(--bar-left);
 }
 
 .fm-bar-word {
@@ -74,27 +92,44 @@
   overflow: hidden;
 }
 
-/* The open row of games lies over the bar's words. */
-[data-topbar]:has([data-project-focus="open"], [data-project-focus="closing"]) [data-topbar-nav] {
+/* The open row of games lies over the bar's words and what stands beside it. */
+[data-topbar]:has([data-project-focus="open"], [data-project-focus="closing"])
+:is(
+  [data-topbar-nav],
+  [data-topbar-start] > :not([data-project-focus], :has([data-project-focus]))
+) {
   visibility: hidden;
 }
 
 /* A narrow window keeps every word and gives up Wrapped's, which its mark names, then air. */
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .fm-wrapped-door > span {
     display: none;
   }
+}
+@media (max-width: 1100px) {
   .fm-bar-word {
     padding: 0 9px;
   }
 }
-@media (max-width: 900px) {
+/* The smallest window (960px), and one zoomed in: the longest languages need this room. The Reduced motion badge is its dot: readers still hear its name, and its panel says it. */
+@media (max-width: 1000px) {
+  [data-reduced-motion-name] {
+    display: none;
+  }
   [data-topbar] {
     gap: var(--space-2);
   }
-  .fm-bar-word {
-    padding: 0 7px;
+  [data-topbar-nav],
+  [data-topbar-actions] {
+    gap: 0;
   }
+  .fm-bar-word {
+    padding: 0 6px;
+    font-size: var(--text-sm);
+  }
+}
+@media (max-width: 900px) {
   /* The studio's facts say the closed pill's counts, so its name takes the room. */
   [data-topbar] [data-project-focus="closed"] .fm-pf-n {
     display: none;
