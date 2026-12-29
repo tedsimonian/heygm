@@ -14,6 +14,7 @@ import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
 import { encodePng } from "./pictureFixtures";
 import { shownCard, shownCardFrame } from "./stack";
+import { runFromSearch } from "./windowKeys";
 
 /**
  * Short cards in the real window (docs/advanced-information.md): what a card
@@ -185,6 +186,18 @@ test("a card keeps a few words, warns of a risk, and holds the rest one press aw
       await expect(go).toContainText("Start building");
       await long.locator('[data-card-part="more"]').click();
       await expect(inside.getByText("For the coder")).toBeVisible();
+    });
+    await test.step("the keyboard reaches the tabs, moves along them, and goes on into the part they show", async () => {
+      const tab = (part: string) =>
+        shownCard(page, "An editor for your noodles").locator(`[data-card-part="${part}"]`);
+      await runFromSearch(app, page, "focus.card-body");
+      await page.keyboard.press("Tab");
+      await expect(tab("more")).toBeFocused();
+      await page.keyboard.press("ArrowLeft");
+      await expect(tab("ask")).toHaveAttribute("aria-selected", "true");
+      await expect(tab("ask")).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(shownCardFrame(page).getByRole("radio").first()).toBeFocused();
     });
   } finally {
     await app.close();
