@@ -3903,6 +3903,7 @@
 "jobStepEmpty" = "Chưa có gì ở đây.";
 "jobStepLook" = "Bạn xem";
 "jobStepNow" = "bây giờ";
+"jobStepPaused" = "Hiện không có ai làm việc này. Tin mới sẽ hiện ở đây.";
 "jobStepStart" = "Bắt đầu";
 "jobStepWork" = "Làm";
 "jobStepWorking" = "Đang làm. Tin mới sẽ hiện ở đây.";

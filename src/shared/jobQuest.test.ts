@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newestWord, questOf, STORY_LINES } from "./jobQuest";
+import { emptyStepOf, newestWord, questOf, STORY_LINES } from "./jobQuest";
 
 type Task = Parameters<typeof questOf>[0];
 const line = (id: number, at: number, text: string, kind = "progress") =>
@@ -84,5 +84,22 @@ describe("a job's quest list", () => {
     expect(states({ startedAt: null, status: "open" })).toEqual(["current", "next", "next"]);
     expect(states({})).toEqual(["done", "current", "next"]);
     expect(states({ status: "done" })).toEqual(["done", "done", "done"]);
+  });
+
+  it("says a step is being worked on only while it is", () => {
+    const words = (over: Partial<Task>) => {
+      const job = task(over);
+      return questOf(job).map((step) => emptyStepOf(job, step));
+    };
+    const held = { state: "idle", reason: "inactive", crashHeld: true } as Task["workPosture"];
+    expect(words({ activity: "running" })).toEqual(["empty", "working", "empty"]);
+    expect(words({ activity: "interrupted", workPosture: held })).toEqual([
+      "empty",
+      "paused",
+      "empty",
+    ]);
+    expect(words({ activity: "idle" })).toEqual(["empty", "paused", "empty"]);
+    expect(words({ waitingCardId: "card" })).toEqual(["empty", "empty", "empty"]);
+    expect(words({ startedAt: null, status: "open" })).toEqual(["empty", "empty", "empty"]);
   });
 });

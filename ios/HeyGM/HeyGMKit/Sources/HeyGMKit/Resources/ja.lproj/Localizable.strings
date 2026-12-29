@@ -3903,6 +3903,7 @@
 "jobStepEmpty" = "まだ何もありません。";
 "jobStepLook" = "あなたが見る";
 "jobStepNow" = "いま";
+"jobStepPaused" = "今は誰も作業していません。進み具合はここに出ます。";
 "jobStepStart" = "はじめる";
 "jobStepWork" = "つくる";
 "jobStepWorking" = "作業中です。進み具合はここに出ます。";

@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "stopped-job-step",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A stopped job no longer says it is being worked on",
+      "body": "When a job stops, for example because the app closed twice while a helper was busy, its current step now says that nobody is working on it.",
+      "noPicture": "One line of words changes.",
+      "noDocsSite": "No page quotes this line.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

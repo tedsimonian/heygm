@@ -3903,6 +3903,7 @@
 "jobStepEmpty" = "Rien ici pour l’instant.";
 "jobStepLook" = "Tu regardes";
 "jobStepNow" = "maintenant";
+"jobStepPaused" = "Personne n’y travaille pour le moment. Les nouvelles s’affichent ici.";
 "jobStepStart" = "On démarre";
 "jobStepWork" = "On le fait";
 "jobStepWorking" = "C’est en cours. Les nouvelles s’affichent ici.";

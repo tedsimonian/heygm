@@ -4257,6 +4257,7 @@
     <string name="jobStepEmpty">这里还没有内容。</string>
     <string name="jobStepLook">你来看看</string>
     <string name="jobStepNow">现在</string>
+    <string name="jobStepPaused">现在没有人在做这一步。新消息会显示在这里。</string>
     <string name="jobStepStart">开始</string>
     <string name="jobStepWork">制作</string>
     <string name="jobStepWorking">正在制作。新消息会显示在这里。</string>

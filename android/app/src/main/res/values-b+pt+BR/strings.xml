@@ -4491,6 +4491,7 @@
     <string name="jobStepEmpty">Nada aqui ainda.</string>
     <string name="jobStepLook">Você dá uma olhada</string>
     <string name="jobStepNow">agora</string>
+    <string name="jobStepPaused">Ninguém está trabalhando nisso agora. As novidades aparecem aqui.</string>
     <string name="jobStepStart">Começar</string>
     <string name="jobStepWork">Fazer</string>
     <string name="jobStepWorking">Trabalhando nisso. As novidades aparecem aqui.</string>

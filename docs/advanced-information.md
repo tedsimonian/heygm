@@ -55,6 +55,7 @@ A job's Info page is a list of steps beside its newest picture (`JobQuest`, `src
 Where a card shows a pair, before and after, the page shows the after.
 `questOf` (`src/shared/jobQuest.ts`) makes the steps from the plan the helper reports, or from three plain ones, start, work and look, when it reports none.
 Pressing a step shows what happened in it, at most six lines from the job's own record, with the app's bookkeeping left out.
+A step with nothing to tell says that it is being worked on only while it is (`emptyStepOf`), and that nobody works on it when the job began and stopped.
 Above the steps stands the helper's newest word, or the result of its checks where that came later.
 Its button opens the helper's page, to tell the helper something.
 A job with a web page open has a row that says who uses it, such as a helper waiting for the person there, and opens it.

@@ -4257,6 +4257,7 @@
     <string name="jobStepEmpty">Chưa có gì ở đây.</string>
     <string name="jobStepLook">Bạn xem</string>
     <string name="jobStepNow">bây giờ</string>
+    <string name="jobStepPaused">Hiện không có ai làm việc này. Tin mới sẽ hiện ở đây.</string>
     <string name="jobStepStart">Bắt đầu</string>
     <string name="jobStepWork">Làm</string>
     <string name="jobStepWorking">Đang làm. Tin mới sẽ hiện ở đây.</string>

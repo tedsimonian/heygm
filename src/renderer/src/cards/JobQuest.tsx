@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { wordSaid } from "@shared/i18n/said";
-import { newestWord, type QuestStep, questOf } from "@shared/jobQuest";
+import { emptyStepOf, newestWord, type QuestStep, questOf } from "@shared/jobQuest";
 import type { FramePicture } from "@shared/plugins/bridge";
 import { viewDriverWords } from "@shared/taskBrowser";
 import { browserLineOf } from "@shared/taskFacts";
@@ -34,6 +34,8 @@ const PLAIN: Record<string, () => string> = {
 };
 const stepWords = (step: QuestStep) =>
   step.named ? step.label : (PLAIN[step.label]?.() ?? step.label);
+
+const EMPTY = { working: m.jobStepWorking, paused: m.jobStepPaused, empty: m.jobStepEmpty };
 
 /**
  * A job's first page (docs/advanced-information.md, "The quest list"): its steps beside
@@ -149,7 +151,7 @@ export function JobQuest({
               ))}
             </ul>
           ) : (
-            <p>{shown.state === "current" ? m.jobStepWorking() : m.jobStepEmpty()}</p>
+            <p>{EMPTY[emptyStepOf(detail, shown)]()}</p>
           )}
         </section>
       )}

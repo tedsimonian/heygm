@@ -4257,6 +4257,7 @@
     <string name="jobStepEmpty">まだ何もありません。</string>
     <string name="jobStepLook">あなたが見る</string>
     <string name="jobStepNow">いま</string>
+    <string name="jobStepPaused">今は誰も作業していません。進み具合はここに出ます。</string>
     <string name="jobStepStart">はじめる</string>
     <string name="jobStepWork">つくる</string>
     <string name="jobStepWorking">作業中です。進み具合はここに出ます。</string>

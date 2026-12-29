@@ -4257,6 +4257,7 @@
     <string name="jobStepEmpty">아직 아무것도 없어요.</string>
     <string name="jobStepLook">직접 보기</string>
     <string name="jobStepNow">지금</string>
+    <string name="jobStepPaused">지금은 아무도 작업하고 있지 않습니다. 소식은 여기에 나타납니다.</string>
     <string name="jobStepStart">시작하기</string>
     <string name="jobStepWork">만들기</string>
     <string name="jobStepWorking">작업 중입니다. 소식은 여기에 나타납니다.</string>

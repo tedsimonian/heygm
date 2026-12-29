@@ -4025,6 +4025,7 @@ public enum PhoneMessages {
     public static func `jobStepEmpty`() -> String { PhoneWords.format("jobStepEmpty", []) }
     public static func `jobStepLook`() -> String { PhoneWords.format("jobStepLook", []) }
     public static func `jobStepNow`() -> String { PhoneWords.format("jobStepNow", []) }
+    public static func `jobStepPaused`() -> String { PhoneWords.format("jobStepPaused", []) }
     public static func `jobStepStart`() -> String { PhoneWords.format("jobStepStart", []) }
     public static func `jobStepWork`() -> String { PhoneWords.format("jobStepWork", []) }
     public static func `jobStepWorking`() -> String { PhoneWords.format("jobStepWorking", []) }
@@ -16201,6 +16202,7 @@ extension PhoneWords {
         "jobStepEmpty": [],
         "jobStepLook": [],
         "jobStepNow": [],
+        "jobStepPaused": [],
         "jobStepStart": [],
         "jobStepWork": [],
         "jobStepWorking": [],
