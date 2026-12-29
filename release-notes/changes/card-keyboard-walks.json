@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-keyboard-walks",
+      "reason": "Only our own test changes: the keyboard walks use a card long enough to scroll, and one new step walks a long card's tabs."
+    }
+  ]
+}
