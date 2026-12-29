@@ -1,6 +1,7 @@
 import type { PathAnswers } from "@shared/game/answers";
 import * as m from "@shared/i18n/messages.generated";
-import { useId, useState } from "react";
+import { useId } from "react";
+import { useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import { attachFiles, makeSmallChange, useGamePath } from "./gamePathStore";
 import { fits, TextBox, useTalking } from "./TextBox";
@@ -14,12 +15,13 @@ const SMALL_CHANGE_MAX = 4_000;
  */
 export function SmallChange({ answers }: { answers?: PathAnswers }) {
   const busy = useGamePath((s) => s.busy);
-  const [words, setWords] = useState("");
+  const repoId = useGamePath((s) => s.game?.repoId ?? "");
+  const [words, setWords] = useTyped(`small-change:${repoId}`);
   const field = useId();
   const talking = useTalking();
   const asked = fits(words, SMALL_CHANGE_MAX) && !talking ? words.trim() : "";
   const make = () => {
-    if (asked) void makeSmallChange(asked, answers);
+    if (asked) void makeSmallChange(asked, answers).then((started) => started && setWords(""));
   };
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset would draw its own box in this row.

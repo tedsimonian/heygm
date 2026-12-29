@@ -3,7 +3,8 @@ import type { GameView } from "@shared/game/path";
 import { noteEnd, type PlayerNote, type PlayerNoteView } from "@shared/game/players";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId } from "react";
+import { useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import { attachFiles, changeGame, fixNote, useGamePath } from "./gamePathStore";
 import { Mark, PixelIcon, type Tone } from "./Mark";
@@ -108,7 +109,8 @@ function AddNotes() {
   const id = useId();
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
-  const [words, setWords] = useState("");
+  const repoId = useGamePath((s) => s.game?.repoId ?? "");
+  const [words, setWords] = useTyped(`players:${repoId}`);
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset would draw its own box here.
     <div role="group" aria-label={m.gameNotesMore()} className="fm-game-form">

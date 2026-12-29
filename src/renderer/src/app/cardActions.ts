@@ -58,6 +58,7 @@ import { askWrapped } from "../settings/wrappedAsk";
 import { askThread } from "./askThread";
 import { readCardsAgain } from "./cardsReadAgain";
 import { picturesRefusal, takePictures, takesAnyFiles, takesPictureSets } from "./composer";
+import { savedReplyDrafts } from "./keptReplies";
 import { pressesSoFar } from "./presses";
 import { messageProjectFilter } from "./projectFocus";
 import { pickProjectFolder } from "./projectFolder";
@@ -388,7 +389,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
     reviewModelPicks: savedReviewModelPicks(),
     threads: {},
     threadsLoaded: {},
-    replyDrafts: {},
+    replyDrafts: savedReplyDrafts(),
     replyNotes: {},
     pointAtCard: null,
     annotationPick: null,
