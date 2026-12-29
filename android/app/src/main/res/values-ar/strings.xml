@@ -4730,6 +4730,7 @@
     <string name="jobStepEmpty">لا جديد هنا بعد.</string>
     <string name="jobStepLook">ألقِ نظرة</string>
     <string name="jobStepNow">الآن</string>
+    <string name="jobStepPaused">لا أحد يعمل على هذا الآن. ستظهر الأخبار هنا.</string>
     <string name="jobStepStart">البداية</string>
     <string name="jobStepWork">العمل</string>
     <string name="jobStepWorking">العمل جارٍ. ستظهر الأخبار هنا.</string>

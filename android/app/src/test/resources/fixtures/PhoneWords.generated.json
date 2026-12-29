@@ -4016,6 +4016,7 @@
   {"said":{"m":"jobStepEmpty"},"words":"Nothing here yet."},
   {"said":{"m":"jobStepLook"},"words":"You look at it"},
   {"said":{"m":"jobStepNow"},"words":"now"},
+  {"said":{"m":"jobStepPaused"},"words":"Nobody is working on it right now. News shows up here."},
   {"said":{"m":"jobStepStart"},"words":"Get started"},
   {"said":{"m":"jobStepWork"},"words":"Make it"},
   {"said":{"m":"jobStepWorking"},"words":"Working on it. News shows up here."},

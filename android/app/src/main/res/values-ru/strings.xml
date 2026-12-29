@@ -4498,6 +4498,7 @@
     <string name="jobStepEmpty">Здесь пока пусто.</string>
     <string name="jobStepLook">Ты смотришь</string>
     <string name="jobStepNow">сейчас</string>
+    <string name="jobStepPaused">Сейчас над этим никто не работает. Новости появятся здесь.</string>
     <string name="jobStepStart">Начало</string>
     <string name="jobStepWork">Работа</string>
     <string name="jobStepWorking">Работа идёт. Новости появятся здесь.</string>

@@ -3920,6 +3920,7 @@ object PhoneMessages {
     fun `jobStepEmpty`(): String = PhoneWords.format("jobStepEmpty", listOf())
     fun `jobStepLook`(): String = PhoneWords.format("jobStepLook", listOf())
     fun `jobStepNow`(): String = PhoneWords.format("jobStepNow", listOf())
+    fun `jobStepPaused`(): String = PhoneWords.format("jobStepPaused", listOf())
     fun `jobStepStart`(): String = PhoneWords.format("jobStepStart", listOf())
     fun `jobStepWork`(): String = PhoneWords.format("jobStepWork", listOf())
     fun `jobStepWorking`(): String = PhoneWords.format("jobStepWorking", listOf())

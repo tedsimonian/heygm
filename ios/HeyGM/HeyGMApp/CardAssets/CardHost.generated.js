@@ -147948,6 +147948,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `now`;
   }
+  function jobStepPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يعمل على هذا الآن. ستظهر الأخبار هنا.`;
+      case "cs":
+        return `Teď na tom nikdo nepracuje. Novinky uvidíte tady.`;
+      case "de":
+        return `Gerade arbeitet niemand daran. Neues erscheint hier.`;
+      case "es":
+        return `Ahora mismo nadie trabaja en ello. Las novedades aparecen aquí.`;
+      case "fr":
+        return `Personne n’y travaille pour le moment. Les nouvelles s’affichent ici.`;
+      case "ja":
+        return `今は誰も作業していません。進み具合はここに出ます。`;
+      case "ko":
+        return `지금은 아무도 작업하고 있지 않습니다. 소식은 여기에 나타납니다.`;
+      case "pl":
+        return `Teraz nikt nad tym nie pracuje. Nowości pojawią się tutaj.`;
+      case "pt-BR":
+        return `Ninguém está trabalhando nisso agora. As novidades aparecem aqui.`;
+      case "ru":
+        return `Сейчас над этим никто не работает. Новости появятся здесь.`;
+      case "vi":
+        return `Hiện không có ai làm việc này. Tin mới sẽ hiện ở đây.`;
+      case "zh-Hans":
+        return `现在没有人在做这一步。新消息会显示在这里。`;
+      case "zh-Hant":
+        return `現在沒有人在做這一步。新消息會顯示在這裡。`;
+      case "en-XA":
+        return `[Ñöƀöðý îš ŵöŕķîñĝ öñ îţ ŕîĝĥţ ñöŵ. Ñéŵš šĥöŵš ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody is working on it right now. News shows up here.‬`;
+    }
+    return `Nobody is working on it right now. News shows up here.`;
+  }
   function jobStepStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -414821,6 +414856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     jobStepEmpty,
     jobStepLook,
     jobStepNow,
+    jobStepPaused,
     jobStepStart,
     jobStepWork,
     jobStepWorking,
@@ -425440,6 +425476,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "jobStepEmpty": [],
     "jobStepLook": [],
     "jobStepNow": [],
+    "jobStepPaused": [],
     "jobStepStart": [],
     "jobStepWork": [],
     "jobStepWorking": [],

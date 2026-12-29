@@ -4498,6 +4498,7 @@
     <string name="jobStepEmpty">Zatím tu nic není.</string>
     <string name="jobStepLook">Podíváš se</string>
     <string name="jobStepNow">teď</string>
+    <string name="jobStepPaused">Teď na tom nikdo nepracuje. Novinky uvidíte tady.</string>
     <string name="jobStepStart">Začátek</string>
     <string name="jobStepWork">Práce</string>
     <string name="jobStepWorking">Pracuje se na tom. Novinky uvidíte tady.</string>

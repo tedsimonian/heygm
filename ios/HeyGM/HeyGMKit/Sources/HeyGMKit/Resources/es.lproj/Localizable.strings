@@ -3799,6 +3799,7 @@
 "jobStepEmpty" = "Aún no hay nada aquí.";
 "jobStepLook" = "Tú lo miras";
 "jobStepNow" = "ahora";
+"jobStepPaused" = "Ahora mismo nadie trabaja en ello. Las novedades aparecen aquí.";
 "jobStepStart" = "Empezar";
 "jobStepWork" = "Hacerlo";
 "jobStepWorking" = "Se está trabajando en ello. Las novedades aparecen aquí.";

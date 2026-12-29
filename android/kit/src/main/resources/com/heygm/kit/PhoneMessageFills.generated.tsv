@@ -3914,6 +3914,7 @@ jobSeePage
 jobStepEmpty		
 jobStepLook		
 jobStepNow		
+jobStepPaused		
 jobStepStart		
 jobStepWork		
 jobStepWorking		

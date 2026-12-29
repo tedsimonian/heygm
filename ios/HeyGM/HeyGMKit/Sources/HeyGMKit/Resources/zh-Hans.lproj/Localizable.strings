@@ -3799,6 +3799,7 @@
 "jobStepEmpty" = "这里还没有内容。";
 "jobStepLook" = "你来看看";
 "jobStepNow" = "现在";
+"jobStepPaused" = "现在没有人在做这一步。新消息会显示在这里。";
 "jobStepStart" = "开始";
 "jobStepWork" = "制作";
 "jobStepWorking" = "正在制作。新消息会显示在这里。";

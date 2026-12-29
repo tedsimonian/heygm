@@ -123,6 +123,10 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
         m.taskPostureCrashHeld(),
       );
       await expect(recordAttention(app.page)).toContainText(m.taskRecordCrashHeldGuidance());
+      // The step it stands at does not say that somebody works on it.
+      await expect(recordCard(app.page).locator("[data-quest-story]")).toHaveText(
+        new RegExp(`${m.jobStepPaused()}$`),
+      );
       // What it did says it is held, and its bar offers no Continue, which would run the turn again.
       await expect(await openAdvancedTab(app.page, "did")).toContainText(
         m.taskRecordCrashHeldNote(),

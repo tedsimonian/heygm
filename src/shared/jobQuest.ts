@@ -100,6 +100,22 @@ function plainSteps(task: QuestFacts): QuestStep[] {
 }
 
 /**
+ * What the step a job stands at says before anything has happened in it: that
+ * it is being worked on, only while it is, that nobody works on a job that
+ * began and stopped, such as one held after the app went down twice, or
+ * nothing yet, for one that has not begun or that the person looks at.
+ */
+export function emptyStepOf(
+  task: Pick<QuestFacts, "startedAt"> & Parameters<typeof taskStatusOf>[0],
+  step: Pick<QuestStep, "label" | "named" | "state">,
+): "working" | "paused" | "empty" {
+  if (step.state !== "current" || (!step.named && step.label === "look")) return "empty";
+  const { mark } = taskStatusOf(task);
+  if (mark === "working" || mark === "starting") return "working";
+  return task.startedAt === null || mark === "waiting" ? "empty" : "paused";
+}
+
+/**
  * A job as a quest (docs/advanced-information.md, "The quest list"): its steps in
  * order, each with what happened while it was the one being worked on. A
  * finished step's time ends when it first read done, so the steps share the
