@@ -6551,7 +6551,7 @@
 "remoteLoginLeaveStays" = "O trabalho que nunca foi mesclado fica lá. Se esse GM ainda responder, nada muda.";
 "remoteLoginLeftOther" = "%1$@ deixou o outro GM para o qual rodava trabalho.";
 "remoteLoginLeftOtherKept" = "%1$@ deixou o outro GM para o qual rodava trabalho. O trabalho não mesclado dele fica lá.";
-"remoteLoginLeftOtherUnremoved" = "O HeyGM não conseguiu remover tudo o que configurou em %1$@ para o outro imediato.";
+"remoteLoginLeftOtherUnremoved" = "O HeyGM não conseguiu remover tudo o que configurou em %1$@ para o outro GM.";
 "remoteLoginLettingIn" = "Fazendo %1$@ aceitar a chave própria do HeyGM.";
 "remoteLoginLettingInRow" = "Fazendo %1$@ aceitar a chave própria do HeyGM…";
 "remoteLoginNeedsTools" = "%1$@ precisa de %2$@ antes de poder rodar o trabalho do seu GM.";

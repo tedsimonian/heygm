@@ -7970,7 +7970,7 @@
     <string name="remoteLoginLeaveStays">Работа, которая так и не была слита, останется там. Если тот GM ещё отвечает, ничего не изменится.</string>
     <string name="remoteLoginLeftOther">%1$s покинул другого GM, для которого выполнял работу.</string>
     <string name="remoteLoginLeftOtherKept">%1$s покинул другого GM, для которого выполнял работу. Его неслитая работа остаётся там.</string>
-    <string name="remoteLoginLeftOtherUnremoved">HeyGM не смог удалить всё, что настроил на компьютере %1$s для другого старпома.</string>
+    <string name="remoteLoginLeftOtherUnremoved">HeyGM не смог удалить всё, что настроил на компьютере %1$s для другого GM.</string>
     <string name="remoteLoginLettingIn">HeyGM разрешает вход своему ключу на компьютере по адресу %1$s.</string>
     <string name="remoteLoginLettingInRow">HeyGM разрешает вход своему ключу на компьютере по адресу %1$s…</string>
     <string name="remoteLoginNeedsTools">Компьютеру %1$s нужно установить %2$s, прежде чем он сможет выполнять работу вашего GM.</string>

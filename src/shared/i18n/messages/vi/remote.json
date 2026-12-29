@@ -56,7 +56,7 @@
   "remoteLoginLeaveStays": "Công việc chưa từng được gộp vẫn ở lại đó. Nếu GM đó vẫn phản hồi, sẽ không có gì thay đổi.",
   "remoteLoginLeftOther": "{device} đã rời khỏi GM khác mà máy từng chạy công việc cho.",
   "remoteLoginLeftOtherKept": "{device} đã rời khỏi GM khác mà máy từng chạy công việc cho. Công việc chưa gộp của máy vẫn ở lại đó.",
-  "remoteLoginLeftOtherUnremoved": "HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên {device} cho thuyền phó kia.",
+  "remoteLoginLeftOtherUnremoved": "HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên {device} cho GM kia.",
   "remoteLoginLettingIn": "Đang cho khóa riêng của HeyGM vào {address}.",
   "remoteLoginLettingInRow": "Đang cho khóa riêng của HeyGM vào {address}…",
   "remoteLoginNeedsTools": "{name} cần {names} trước khi có thể chạy công việc của GM của bạn.",

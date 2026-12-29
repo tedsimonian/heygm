@@ -7262,7 +7262,7 @@
     <string name="remoteLoginLeaveStays">从未合并的工作会留在那里。如果那位 GM 仍有应答，就不会有任何改动。</string>
     <string name="remoteLoginLeftOther">%1$s 已离开它之前为之运行工作的另一位 GM。</string>
     <string name="remoteLoginLeftOtherKept">%1$s 已离开它之前为之运行工作的另一位 GM。它未合并的工作留在那里。</string>
-    <string name="remoteLoginLeftOtherUnremoved">HeyGM 无法移除它为另一位大副在 %1$s 上设置的全部内容。</string>
+    <string name="remoteLoginLeftOtherUnremoved">HeyGM 无法移除它为另一个 GM 在 %1$s 上设置的全部内容。</string>
     <string name="remoteLoginLettingIn">正在 %1$s 上允许 HeyGM 自己的密钥登录。</string>
     <string name="remoteLoginLettingInRow">正在 %1$s 上允许 HeyGM 自己的密钥登录…</string>
     <string name="remoteLoginNeedsTools">%1$s 需要 %2$s，才能运行你的 GM 的工作。</string>

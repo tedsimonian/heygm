@@ -3,7 +3,7 @@
 This file is read by anyone in Germany, Austria or Switzerland who uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain and warm German, the way a careful colleague talks, never cute and never salesy.
 The person is addressed as "du", lowercase, with "dein/deine" for what belongs to them, and imperatives use the short form ("Schreib", "Drück", "Wähl").
-Where grammar forces a gender, the masculine default is used ("Kapitän", "der erste Offizier", "der Verfasser"), as German software usually does.
+Where grammar forces a gender, the masculine default is used ("der Helfer", "der Verfasser"), as German software usually does.
 Quotation marks are German low-high quotes „ “, a dash between clauses is a spaced en dash " – ", a decimal comma is used ("1,6 GB"), and a space sits between a number and its unit or the percent sign ("3 Min.", "1,6 GB", "40 %").
 The plural forms are "one" and "other"; menu items that open a dialog end in a spaced ellipsis ("Einstellungen …"), as macOS German does.
 
@@ -55,9 +55,9 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | built in place | direkt im Ordner gebaut | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | Cache-Markierung | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalender, Drive, Docs, Tabellen | Google's own German names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | Anruf | Masculine; the same word as an integration's "Aufruf" would blur the two, so a voice call is always "Anruf". |
+| call (a voice call with the GM) | Anruf | Masculine; the same word as an integration's "Aufruf" would blur the two, so a voice call is always "Anruf". |
 | call (one request an integration action sends) | Aufruf | Masculine; "{place} hat den Aufruf gestoppt". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Kann deinen ersten Offizier ausführen; Führt deinen ersten Offizier aus | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | Kann deinen GM ausführen; Führt deinen GM aus | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Umzug abbrechen | The record's button while the move waits. |
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
@@ -112,7 +112,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | file (to the backlog) | im Backlog ablegen | "Warum sie abgelegt wurde". |
 | file picker (the computer's own) | Dateiauswahl | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | Fingerabdruck |  |
-| first-mate guide (a runbook's guidance for the first mate) | Anleitung für den ersten Offizier | Feminine; "Anleitungen" as the card's consent rows already say. |
+| GM guide (a runbook's guidance for the GM) | Anleitung für den GM | Feminine; "Anleitungen" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | die Falz | |
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
 | font (Settings → Appearance) | Schrift | |
@@ -120,18 +120,18 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | frame (a frame inside a web page) | Frame | Masculine, plural "Frames", as German web docs say it; in the administrator guide's section on the helpers' browser. |
 | Full access | Voller Zugriff | a Helper actions mode |
 | gate (what work passes before it merges) | Kontrolle | Kept apart from "Überprüfungen" and "Review". |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
 | Group Policy (Windows) | Gruppenrichtlinie | Windows' own German word. |
 | guest (an anonymous viewer of a shared card) | Gast | "Gast 3". |
 | guidance (words held for a helper) | Hinweise |  |
 | hand-over folder | Übergabeordner |  |
-| harness (the program the crew runs in, which enforces its rules) | Laufumgebung | Feminine; "HeyGM ist seine eigene Laufumgebung". |
+| harness (the program the helpers run in, which enforces its rules) | Laufumgebung | Feminine; "HeyGM ist seine eigene Laufumgebung". |
 | header (a request header) | Header | Masculine, plural "Header"; in the custom API form, the usage reporting form, Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | Heartbeat | Masculine; the established IT word. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | aufwendiger Lauf | As in „die Warteschlange für aufwendige Läufe“, the heavy-run line. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |
-| held button (a card button held for the captain's click) | Schaltfläche, die auf deinen Klick wartet | A live voice either confirms it by voice or leaves it to the click; never „gehaltene Schaltfläche“. |
-| helper (one of the GM's helpers) | Helfer | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | Schaltfläche, die auf deinen Klick wartet | A live voice either confirms it by voice or leaves it to the click; never „gehaltene Schaltfläche“. |
+| helper (one of the GM's helpers) | Helfer | Each does one kind of work. |
 | Helper actions | Helfer-Aktionen | Settings → General's setting |
 | helper sections (a runbook's guidance for helpers) | Helfer-Abschnitte | Listed among a runbook's changed parts. |
 | Helper use (a secret's label for Always allowed or Asks you) | Nutzung durch die Helfer | |
@@ -211,7 +211,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | priority: urgent / high / normal / low (a task's) | Dringend / Hoch / Normal / Niedrig | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | Projekt | |
 | project files (a repository's `.heygm` folder) | Projektdateien | The docs page and glossary entry for the folder. |
-| prompt (an automation's words) | Nachricht | What the first mate gets; plain word over "Prompt". |
+| prompt (an automation's words) | Nachricht | What the GM gets; plain word over "Prompt". |
 | provider | Anbieter | |
 | pull request | Pull Request | Masculine, as GitHub's German docs say it ("der Pull Request"). |
 | purge (task data) | endgültig löschen | Says the removal cannot be undone. |
@@ -251,13 +251,13 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | saved reset (a provider's, refills the allowance) | gespeicherter Reset | ChatGPT's saved resets for Codex; one is „eingelöst“ (einlösen), by HeyGM only when the person chooses it, through Codex. |
 | Secrets | Geheimnisse | As GitHub's German docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Geheimnisfreigaben | Under This phone. |
-| send back (a change out of a batch) | zurückschicken | "Mit Begründung zurückschicken"; the change "geht zurück" to its crewmate. |
+| send back (a change out of a batch) | zurückschicken | "Mit Begründung zurückschicken"; the change "geht zurück" to its helper. |
 | server (a Discord server) | Server | Masculine, plural „Server“; Discord's own German word. |
 | Set by your organization (Settings → General) | Von deiner Organisation festgelegt |  |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
 | skill (a runbook's, for helpers) | Skill | Masculine, plural "Skills", as the Runbooks examples already say. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the crew "teilt ihre Arbeit ein" (paces) to it. |
+| spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the helpers pace their work to it. |
 | squash (the host's merge method) | Squash | Kept as GitHub's method name; "Squash" on the merge strip's call line. |
 | Stable, Alpha (the update channels) | Stabil, Alpha | Quoted in a sentence, as in: im Kanal „Stabil“. |
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
@@ -289,7 +289,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | the record (a task's record) | das Protokoll, Aufgabenprotokoll | A record of every task. |
 | Theme: Device / Dark / Light | Darstellung: Gerät / Dunkel / Hell | Kept apart from "Erscheinungsbild" (Appearance). |
 | this computer | dieser Computer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Dieses Telefon; Dieses iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Dieses Telefon; Dieses iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's replies) | Verlauf | |
 | time zone | Zeitzone | As Settings → Automation names it. |
 | token (a Discord bot's) | Token | Neuter, „das Bot-Token“; Discord's own word, as on its Reset Token button. |

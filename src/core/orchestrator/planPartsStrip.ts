@@ -21,7 +21,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 /**
  * When each part and step of a plan starts, drawn by the host as a chart in
  * a plan card's body from what the card declares (docs/task-graph.md, "An
- * approved plan's chain"; design skill ResponseCard, "When each part
+ * approved plan's chain"; design skill ResponseCard, "When each part and step
  * starts"); `placePlanStrips` puts it after the plan's own words and
  * questions. A part starts when the graph's
  * ready query would start what start_plan files for it: every wait holds

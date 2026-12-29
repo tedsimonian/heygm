@@ -1,4 +1,4 @@
-A group in a list where one item at a time is in use: a provider whose accounts take turns (Antigravity in Settings → Intelligence), drawn in the list's own rows rather than a box or tabs, so every item keeps its row, facts and menu.
+A group in a list where one item at a time is in use: a provider whose accounts take turns (Antigravity in Settings → AI and spending → AI accounts), drawn in the list's own rows rather than a box or tabs, so every item keeps its row, facts and menu.
 ```
 ●  Antigravity      ●─ Personal        WEEKLY ━━━━ 62%  on pace ✓   ⋯
    one at a time    │  Google AI Pro
@@ -32,7 +32,7 @@ A hollow stop is a button named "{item}, not active", its rest label saying what
 
 **A lone item draws none of it.**
 With one item the row is drawn like any other: no caption, rail, stop or "not active"; there is nothing to choose between.
-A provider kept to one account (`oneAccount`, Antigravity as every build ships it) always has one item, so it never draws the group, and its row's menu offers no "Make active".
+A provider kept to one account (`oneAccount`, as Antigravity on its program's own sign-in is) always has one item, so it never draws the group, and its row's menu offers no "Make active".
 
 **On the phone.**
 The same group reads the same way, read only: the caption, the rail and the stops, and no button.

@@ -152,7 +152,7 @@ A computer whose own first mate has a sign-in, a connection, a project or a turn
 
 ## Several first mates
 
-A desktop keeps several first mates and shows one at a time, as the phone does (design skill `components/devices/RemoteControl`, "Several first mates", and `components/devices/DevicesTab`, "Your first mates").
+A desktop keeps several first mates and shows one at a time, as the phone does (design skill `components/devices/RemoteControl`, "Several GMs", and `components/devices/DevicesTab`, "Your GMs").
 
 **The list.**
 `FirstMates` keeps it in `first-mates.json`, written whole in one rename, so a save cut short leaves it as it was before or as it is after: whether this computer hosts its own first mate, which one the window shows, each kept one with when it was added and last shown, and the grant of the top entry it last left.

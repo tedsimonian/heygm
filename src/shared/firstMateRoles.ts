@@ -33,7 +33,7 @@ export const KEEP_BOTH: MoveLeave = { control: true, run: true };
 
 /**
  * What one click on a switch does (design skill `components/devices/DevicesTab`,
- * "What a computer can do"):
+ * "What it can do"):
  *
  * - `turn`: the switch turns in place, as any switch of a computer that
  *   does not run the first mate does.

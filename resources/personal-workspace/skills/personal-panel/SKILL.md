@@ -432,7 +432,7 @@ IS - never for decoration or emphasis.
 - **No spinner.** Until the first value lands, render the empty state.
 - **No motion.** A panel does not animate, pulse or slide. The only movement
   is a number changing.
-- **No captain-facing machinery.** The words "extension" and "plugin" never
+- **No machinery in front of the person.** The words "extension" and "plugin" never
   appear in what a panel renders.
 - **Nothing that writes the app.** No merge button, no "start this task", not
   even a control that "just asks the GM". Talking to the GM is how the

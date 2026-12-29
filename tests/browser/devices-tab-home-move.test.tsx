@@ -19,7 +19,7 @@ import { openSize, openWindow } from "./window";
 /**
  * Start my GM here again, under a computer's row in Settings ->
  * Devices (docs/devices.md, "A destination that never answers"; design skill
- * components/devices/DevicesTab, "Moving your first mate"): offered only by
+ * components/devices/DevicesTab, "Moving your GM"): offered only by
  * a step that says so, it starts nothing until the captain confirms under a
  * warning, and Keep waiting holds the focus there, so Enter never starts a
  * second first mate.

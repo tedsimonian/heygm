@@ -3,7 +3,7 @@
 This file is read by anyone in Brazil who uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain and warm Brazilian Portuguese, the way a careful colleague talks, never cute and never salesy.
 The person is addressed as "você", with verbs in the third person singular and "seu/sua" for what belongs to them.
-Where grammar forces a gender for the person, the masculine default is used ("Bem-vindo", "capitão"), as Brazilian software usually does.
+Where grammar forces a gender for the person, the masculine default is used ("Bem-vindo"), as Brazilian software usually does.
 Quotation marks are curly double quotes “ ”, a decimal comma is used ("1,6 GB"), a space sits between a number and its unit ("3 min", "1,6 GB"), and "%" sits right after the number.
 The plural forms are "one", "many" and "other"; "many" repeats the "other" wording because the count is shown in digits ("1.000.000 linhas"), never spelled out as "1 milhão de".
 
@@ -32,9 +32,9 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Ask first | Perguntar antes | a Helper actions mode |
 | Asks you (the other choice of that setting) | “Pergunta a você” | |
 | assessment (a repair's) | avaliação |  |
-| audit log, audit event (sent to an organization's collector) | registro de auditoria, evento de auditoria | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
+| audit log, audit event (sent to an organization's collector) | registro de auditoria, evento de auditoria | What the helpers did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Revisão automática | a Helper actions mode |
-| automation | automação | The Settings section and each scheduled prompt in it; feminine ("criada pelo seu imediato"). |
+| automation | automação | The Settings section and each scheduled prompt in it; feminine ("criada pelo seu GM"). |
 | AWS profile (what an Amazon Bedrock sign-in uses) | perfil da AWS | |
 | backlog | backlog | Common in Brazilian software teams. |
 | batch | lote | "solicitação de pull em lote", "verificação em lote". |
@@ -48,9 +48,9 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | built in place | feito no local | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | marca de cache | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Documentos, Planilhas | Google's own Brazilian names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | ligação | The Brazilian everyday word for a phone call, kept apart from "chamada", one request an integration sends. |
+| call (a voice call with the GM) | ligação | The Brazilian everyday word for a phone call, kept apart from "chamada", one request an integration sends. |
 | call (one request an integration action sends) | chamada | "O {place} parou a chamada". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Pode executar seu imediato; Executa seu imediato | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | Pode executar seu GM; Executa seu GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Cancelar mudança | The record's button while the move waits. |
 | card | cartão | |
 | Chat (card button) | Chat | The established word in Brazilian software; pages name it as the button shows. |
@@ -110,19 +110,19 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | frame (a frame inside a web page) | quadro | In the administrator guide's section on the helpers' browser. |
 | Full access | Acesso total | a Helper actions mode |
 | gate | crivo | What work passes before it merges: "passar por um crivo"; never "verificações", which are the checks. |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
 | Got it / Done | Entendi / Concluído | |
 | Group Policy (Windows) | Política de Grupo | Windows' own Brazilian word. |
 | guest (an anonymous viewer of a shared card) | convidado | "Convidado 3"; masculine default. |
 | guidance (words held for a helper) | orientação |  |
 | hand-over folder | pasta de repasse |  |
-| harness (what the first mate and crew run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
+| harness (what the GM and its helpers run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
 | header (a request's) | cabeçalho | |
 | heartbeat (a computer's regular report to the collector) | sinal de vida | |
 | heavy run (a build, a test suite or another heavy command a helper declares) | execução pesada | As in "a fila de execuções pesadas", the heavy-run line. |
 | held (a batch that stopped) | retido | "Lote retido", "Retido desde as {since}"; the same verb as "a retém" on a merge a rule holds. |
-| held button (a card button held for the captain's click) | botão que espera seu clique | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | ajudante | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | botão que espera seu clique | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | ajudante | Each does one kind of work. |
 | Helper actions | Ações dos ajudantes | Settings → General's setting |
 | Helper use (a secret's label for Always allowed or Asks you) | Uso pelos ajudantes | |
 | helpers' browser (a task's own browser) | navegador dos ajudantes | |
@@ -178,7 +178,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | out of reach | fora de alcance | |
 | Override (a merge card's state where your words pass a hold) | Exceção | An exception your words make to a hold. |
 | Overruled (the Wrapped number) | Corrigidas | |
-| pace (the crew's work, to a budget) | ajustar o ritmo | "ajusta o ritmo da tripulação a um valor que você escolhe". |
+| pace (the helpers' work, to a budget) | ajustar o ritmo | "ajusta o ritmo dos ajudantes a um valor que você escolhe". |
 | pair / paired (a device) | parear / pareado | "dispositivos pareados", "sem parear de novo". |
 | panel | painel | |
 | part (of a task) | parte | Feminine: "todas as partes". |
@@ -200,7 +200,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | private sites; signed-in sites | sites privados; sites com login | Settings → Secrets and the browser page use the same words. |
 | project | projeto | |
 | project files (a repository's .heygm folder) | arquivos do projeto | The docs site page and glossary entry; the folder name stays `.heygm`. |
-| prompt (an automation's) | pedido | What the first mate is told on a schedule, as in "Pedido da tarefa". |
+| prompt (an automation's) | pedido | What the GM is told on a schedule, as in "Pedido da tarefa". |
 | provider | provedor | |
 | pull request | solicitação de pull | GitHub's own Portuguese docs say "solicitação de pull"; feminine. |
 | purge (task data) | excluir | "Excluir dados das tarefas", "{count} tarefas excluídas"; plainer than "purgar". |
@@ -246,7 +246,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | saved reset (a provider's, refills the allowance) | redefinição salva | ChatGPT's saved resets for Codex; HeyGM uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets | Segredos | The Settings section's name. |
 | Secrets approvals (the phone's Settings row) | Aprovações de Segredos | Under This phone. |
-| send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its crewmate. |
+| send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its helper. |
 | server (a Discord server) | servidor | Discord's own Brazilian word. |
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
 | session (avoided in sentences) | conversa | "sessão" survives only as the helper's log name and a search word. |
@@ -280,7 +280,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | the record (a task's record) | o registro, registro da tarefa | |
 | Theme: Device / Dark / Light | Tema: Dispositivo / Escuro / Claro |  |
 | this computer | este computador | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Este celular; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Este celular; Este iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's) | conversa | "conversa do cartão". |
 | time zone | fuso horário | As Settings → Automation names it. |
 | token (a Discord bot's) | token | “o token do bot”; kept because the person copies it with Discord's Reset Token button. |

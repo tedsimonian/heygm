@@ -8,6 +8,6 @@ An empty field shows no mark: the main message keeps its placeholder and the rep
 The mark shares the field's row without covering the draft or send control.
 It takes no pointer or focus, appears and disappears as a cut, and describes the field without a live announcement.
 
-The mark stays out of Settings and the card overlay, and stays hidden while the window is inactive, while a text control holds focus, or while search, a viewer or a recording holds the keys.
+The mark shows only on Home: it stays out of Settings and the card overlay, and stays hidden while the window is inactive, while a text control holds focus, or while search, a viewer or a recording holds the keys.
 A frame with no typing report counts as typing.
-Settings → Keyboard controls the mark independently of the key reminder.
+One switch, "Show how to get back to typing" (Settings → Keyboard and voice → More options), controls the mark apart from the key reminder.

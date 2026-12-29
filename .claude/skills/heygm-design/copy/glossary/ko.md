@@ -1,8 +1,8 @@
 # Korean (`ko`)
 
-The reader is a Korean-speaking person who runs their own projects with an AI crew and has never opened a terminal.
+The reader is a Korean-speaking person who runs their own projects with a team of AI helpers and has never opened a terminal.
 Sentences use 해요체, polite and warm without the stiffness of 합니다체, and labels, buttons and menu items are plain noun phrases (e.g. "설정 열기", "병합됨").
-The person is addressed as "선장님" when the first mate speaks to them, and "선장" alone in feed labels such as "선장 · …"; "your" is usually left out, as Korean does, and the person's own voice is "나" / "내".
+"Your" is usually left out, as Korean does, and the person's own voice is "나" / "내".
 Korean uses Western punctuation: a period, comma, question mark and colon with no space before them, and "·" and "→" kept as in English.
 A number sits directly against its counter or unit with no space ("3개", "5분", "{count}줄"), but a measurement unit written in Latin letters keeps a space ("1.6 GB", "{kilobytes} KB").
 Particles after a filled value are avoided by word order, or written in the paired form "을(를)", "은(는)", "이(가)" where they cannot be avoided; "에", "에서" and "의" need no pair.
@@ -32,7 +32,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Ask first | 먼저 묻기 | a Helper actions mode |
 | Asks you (the other choice of that setting) | “매번 물어봄” | |
 | assessment (a repair's) | 평가 |  |
-| audit log / audit event | 감사 로그 / 감사 이벤트 | What HeyGM sends an organization's collector about what the crew did. |
+| audit log / audit event | 감사 로그 / 감사 이벤트 | What HeyGM sends an organization's collector about what the helpers did. |
 | Automatic review | 자동 검토 | a Helper actions mode |
 | Automation | 자동화 | |
 | autonomy | (not used) | 알아서 병합 / 먼저 물어봄 instead |
@@ -49,9 +49,9 @@ Particles after a filled value are avoided by word order, or written in the pair
 | built in place | 그 자리에서 만듦 | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | 캐시 표시 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 캘린더, 드라이브, 문서, 스프레드시트 | Google's own Korean names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | 통화 | Kept apart from 호출, one request an integration sends. |
+| call (a voice call with the GM) | 통화 | Kept apart from 호출, one request an integration sends. |
 | call (one request an integration action sends) | 호출 | "호출을 중지". |
-| Can run your first mate, Runs your first mate (a computer's switches) | 일등항해사를 실행할 수 있음; 일등항해사를 실행 중 | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | GM을 실행할 수 있음; GM을 실행 중 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 옮기기 취소 | The record's button while the move waits. |
 | card | 카드 | |
 | certificate | 인증서 | An organization CA certificate in the custom API form |
@@ -70,7 +70,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | concept / finding | 개념 / 발견 | As the card references already say |
 | configuration profile (Mac) | 구성 프로파일 | As the app's Set by your organization rows name it. |
 | connection file | 연결 파일 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
-| conversation | 대화 | Replaces session and transcript; "The helper's session" is 선원의 대화 |
+| conversation | 대화 | Replaces session and transcript; "The helper's session" is 도우미의 대화 |
 | credits (a provider's, paid past the allowance) | 크레딧 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | 크레딧 | The same word as a provider's credits; 종량제 크레딧 where the pay-per-use sense matters. |
 | critique (a plan's) | 비평 |  |
@@ -112,18 +112,18 @@ Particles after a filled value are avoided by word order, or written in the pair
 | frame (a frame inside a web page) | 프레임 | In the administrator guide's section on the helpers' browser. |
 | Full access | 전체 권한 | a Helper actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
 | Group Policy (Windows) | 그룹 정책 | Windows's own Korean name. |
 | guest (an anonymous viewer of a shared card) | 게스트 | "게스트 3". |
 | guidance (words held for a helper) | 안내 |  |
 | hand-over folder | 전달 폴더 |  |
-| harness (what the first mate and crew run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
+| harness (what the GM and its helpers run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
 | header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (a computer's periodic report) | 하트비트 | Plain loanword, as monitoring tools say. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | 무거운 실행 | As in 무거운 실행 대기열, the heavy-run line. |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |
-| held button (a card button held for the captain's click) | 클릭을 기다리는 버튼 | A live voice confirms it by voice or leaves it to the click. |
-| helper (one of the GM's helpers) | 도우미 | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | 클릭을 기다리는 버튼 | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | 도우미 | Each does one kind of work. |
 | Helper actions | 도우미들의 동작 | Settings → General's setting |
 | Helper use (a secret's label for Always allowed or Asks you) | 도우미들의 사용 | |
 | HeyGM | HeyGM | Never translated |
@@ -184,7 +184,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | out of reach | 연락 닿지 않음 | Avoids 오프라인 and 연결 끊김 |
 | Override (a merge card's state where your words pass a hold) | 보류 넘기기 | Names what your words do: pass a hold (보류). |
 | Overruled (the Wrapped number) | 추천 변경 | |
-| pace (the crew's work, to a budget) | 작업 속도를 조절하다 | "정한 금액에 맞춰 작업 속도를 조절해요". |
+| pace (the helpers' work, to a budget) | 작업 속도를 조절하다 | "정한 금액에 맞춰 작업 속도를 조절해요". |
 | panel | 패널 | |
 | part (of a program) | 부분 | "Part of" is 상위 작업 |
 | passcode (iOS) | 암호 | iOS's own word. |
@@ -205,13 +205,13 @@ Particles after a filled value are avoided by word order, or written in the pair
 | project | 프로젝트 | |
 | project files (a repository's .heygm folder) | 프로젝트 파일 | The docs site page and glossary entry; the folder name stays `.heygm`. |
 | prompt (a task's) | 요청 | "Task prompt" is 작업 요청 |
-| prompt (an automation's words) | 메시지 | What the first mate gets; "Prompt as sent" is 보낸 그대로의 메시지 |
+| prompt (an automation's words) | 메시지 | What the GM gets; "Prompt as sent" is 보낸 그대로의 메시지 |
 | provider | 제공자 | |
 | pull request | 끌어오기 요청 | GitHub's own Korean docs say 끌어오기 요청 |
 | purge (task data) | 완전 삭제, 완전히 삭제하다 | Stronger than 삭제 alone, for removing every task at once |
 | push | 푸시 | "Pushed the branch" is 분기를 푸시했어요 |
 | put off (a card, until a time, an event or your word) | 미룸 | |
-| put off by you (sub-line under Working) | 선장님이 미룸 | |
+| put off by you (sub-line under Working) | 사용자님이 미룸 | |
 | queued / queue | 대기열 | |
 | Quick / Default / Careful | 빠르게 / 기본 / 신중하게 | |
 | Quick answer (a card's mark) | 빠른 답변 | The chip on a quick answer's card. |
@@ -285,7 +285,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | the record (a task's record) | 기록, 작업 기록 | |
 | Theme: Device / Dark / Light | 테마: 기기 설정 / 다크 / 라이트 |  |
 | this computer | 이 컴퓨터 | Also replaces "this machine". Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | 이 휴대폰; 이 iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | 이 휴대폰; 이 iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread | 스레드 | |
 | time zone | 시간대 | As Settings → Automation names it; "{zone} 기준" for times in a zone. |
 | token (a Discord bot's) | 토큰 | 봇 토큰, the value Discord's Reset Token button gives. |
@@ -301,7 +301,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | version | 버전 | Replaces SHA and hash |
 | vote (on a shared card's options) | 투표, 표 | A count takes 표 with no space: "{count}표". |
 | waiting on others (sub-line under Working) | 다른 사람을 기다림 | |
-| Waiting on you (board lane) | 선장님을 기다림 | |
+| Waiting on you (board lane) | 사용자님을 기다림 | |
 | warm working copy | 미리 준비된 작업 사본 |  |
 | watch (on a helper's change while its checks run) | 지켜보기 | "지켜보기가 끝나요". |
 | web search (Settings > Intelligence list) | 웹 검색 | Exa Free keeps its own name. |

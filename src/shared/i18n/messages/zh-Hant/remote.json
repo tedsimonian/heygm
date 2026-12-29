@@ -56,7 +56,7 @@
   "remoteLoginLeaveStays": "從未合併的工作會留在那裡。如果那位 GM 仍有回應，就不會有任何變更。",
   "remoteLoginLeftOther": "{device} 已退出它之前為之執行工作的另一位 GM。",
   "remoteLoginLeftOtherKept": "{device} 已退出它之前為之執行工作的另一位 GM。它未合併的工作留在那裡。",
-  "remoteLoginLeftOtherUnremoved": "HeyGM 無法移除它為另一位大副在 {device} 上設定的所有內容。",
+  "remoteLoginLeftOtherUnremoved": "HeyGM 無法移除它為另一個 GM 在 {device} 上設定的所有內容。",
   "remoteLoginLettingIn": "正在 {address} 上允許 HeyGM 自己的金鑰登入。",
   "remoteLoginLettingInRow": "正在 {address} 上允許 HeyGM 自己的金鑰登入…",
   "remoteLoginNeedsTools": "{name} 需要 {names}，才能執行你的 GM 的工作。",

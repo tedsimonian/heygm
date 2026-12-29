@@ -3,7 +3,7 @@
 This file is read by anyone who reads Russian and uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain and polite Russian, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "вы", lowercase, with "ваш/ваша/ваше" for what belongs to them; buttons, menu items and commands use the infinitive, as macOS Russian does ("Открыть", "Показать следующую карточку"), and instructions in sentences use the polite imperative ("Выберите", "Нажмите").
-Where grammar forces a gender, the masculine default is used ("капитан", "старпом", "помощник", "автор"); a feed line about a task agrees with "задача" in the feminine ("Слита", "Запущена"), and a line about a change, a project or a helper stays masculine.
+Where grammar forces a gender, the masculine default is used ("помощник", "автор"); a feed line about a task agrees with "задача" in the feminine ("Слита", "Запущена"), and a line about a change, a project or a helper stays masculine.
 A filled value such as a name, a key or a count stays in its own form, so a sentence puts a noun before it that carries the case ("в проекте {project}", "к компьютеру {computer}"), never a case ending on the value itself.
 Quotation marks are guillemets « », with „ “ inside them; a dash between clauses is a spaced em dash " — "; the letter ё is written wherever it belongs ("ещё", "всё", "тёмная"), except in a name another product gives in its own spelling.
 Numbers use a decimal comma and a no-break space between thousands, and a no-break space sits between a number and its unit or the percent sign ("1,6 ГБ", "40 %", "5 мин", "2 ч"); a menu item that opens a dialog ends in an ellipsis with no space ("Настройки…").
@@ -40,7 +40,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Asks first | Сначала спрашивает | |
 | Asks you (the other choice of that setting) | «Спрашивает вас» | |
 | assessment (a repair's) | оценка |  |
-| audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
+| audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the helpers did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Автоматическое ревью | a Helper actions mode |
 | Automation | Автоматизация | The Settings section; one of them is "автоматизация", feminine. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | профиль AWS | |
@@ -60,10 +60,10 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | built in place | собрано прямо в папке | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | отметка кеша | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Календарь, Диск, Документы, Таблицы | Google's own Russian names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | звонок | Masculine; kept apart from "вызов", one request an integration sends. |
+| call (a voice call with the GM) | звонок | Masculine; kept apart from "вызов", one request an integration sends. |
 | call (one request an integration action sends) | вызов | Masculine; "{place} остановил вызов". |
-| Can control your first mate (a computer's switch in Settings → Devices) | Может управлять вашим старпомом | Quoted «Может управлять вашим старпомом» mid-sentence; a computer it is off for "не может управлять". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Может запускать вашего старпома; Запускает вашего старпома | "Запустить" for the capability and the switch; "на нём работает ваш старпом" in a sentence, as the runner's fixed reason says. |
+| Can control your GM (a computer's switch in Settings → Devices) | Может управлять вашим GM | Quoted «Может управлять вашим GM» mid-sentence; a computer it is off for "не может управлять". |
+| Can run your GM, Runs your GM (a computer's switches) | Может запускать вашего GM; Запускает вашего GM | "Запустить" for the capability and the switch; "на нём работает ваш GM" in a sentence, as the runner's fixed reason says. |
 | Can take work (a computer's switch in Settings → Devices) | Может брать задачи | Quoted «Может брать задачи» mid-sentence; "берёт задачи" for a computer that takes work. |
 | Cancel move (a task's move that waits) | Отменить перенос | The record's button while the move waits. |
 | card | карточка | |
@@ -121,7 +121,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | file change service (fseventsd) | служба изменений файлов | |
 | file picker (the computer's own) | окно выбора файлов | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | отпечаток | |
-| first-mate guide (a runbook's) | указания для старпома | What a runbook tells the first mate; kept apart from "руководство", the runbook itself. |
+| GM guide (a runbook's) | указания для GM | What a runbook tells the GM; kept apart from "руководство", the runbook itself. |
 | fold (where an iPhone Duo folds) | сгиб | |
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | шрифт | |
@@ -131,18 +131,18 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Full access | Полный доступ | a Helper actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
 | guidance (words held for a helper) | сообщение |  |
 | hand-over folder | папка передачи |  |
-| harness (the program the crew runs in, which enforces its rules) | среда выполнения | "HeyGM — собственная среда выполнения". |
+| harness (the program the helpers run in, which enforces its rules) | среда выполнения | "HeyGM — собственная среда выполнения". |
 | header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
 | heavy run (a build, a test suite or another heavy command a helper declares) | тяжёлый запуск | As in «очередь тяжёлых запусков», the heavy-run line. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |
-| held button (a card button held for the captain's click) | кнопка, которая ждёт вашего нажатия | A live voice confirms it by voice or leaves it to a manual press. |
-| helper (one of the GM's helpers) | помощник | "crew" and "crewmate" are no longer shown. |
+| held button (a card button held for the person's click) | кнопка, которая ждёт вашего нажатия | A live voice confirms it by voice or leaves it to a manual press. |
+| helper (one of the GM's helpers) | помощник | Each does one kind of work. |
 | Helper actions | Действия помощников | Settings → General's setting |
 | helper sections (a runbook's guidance for helpers) | разделы для помощников | Listed among a runbook's changed parts. |
 | Helper use (a secret's label for Always allowed or Asks you) | Использование помощниками | |
@@ -153,7 +153,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | hours (a computer's, for work the app sends it on its own) | часы | «часы, когда он берёт работу, которую приложение само ему отправляет»; never named by the routing's own name. |
 | How to get it (an ask for a secret) | Как его получить | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | хаб | |
-| idle (a task or crewmate count) | простаивает | |
+| idle (a task or helper count) | простаивает | |
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Интеграции | The Settings section; one of them is "интеграция". |
 | Intelligence | Интеллект | |
@@ -233,7 +233,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | project | проект | |
 | project files (a repository's .heygm folder) | файлы проекта | The docs site page and glossary entry; the folder name stays `.heygm`. |
 | Projects (Settings section) | Проекты | |
-| prompt (an automation's words) | сообщение | What the first mate gets; the plain word over "промпт". |
+| prompt (an automation's words) | сообщение | What the GM gets; the plain word over "промпт". |
 | provider | провайдер | |
 | pull request | пул-реквест | Masculine, the word Russian developers use; "PR #N" stays in mono. |
 | purge (task data) | удалить безвозвратно | Says the removal cannot be undone. |
@@ -278,14 +278,14 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | saved reset (a provider's, refills the allowance) | сохранённый сброс | ChatGPT's saved resets for Codex; one is «использован» only when the person chooses it, through Codex. |
 | Secrets | Секреты | As GitHub's Russian docs name secrets. |
 | Secrets approvals (the phone's Settings row) | Одобрение секретов | Under This phone. |
-| send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its crewmate. |
+| send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its helper. |
 | server (a Discord server) | сервер | Discord's own Russian word, «на сервер». |
 | session (a provider's allowance window, such as Claude's five hours) | сеанс | "лимит на сеанс"; never сессия, and never for a conversation. |
 | Settings | Настройки | Plural, so "Настройки открыты". |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
 | sign-in / sign in | вход / войти | "войти снова". |
 | skills (an agent's) | навыки | |
-| spending budget (a pay-per-use account's own amount per day, week or month) | бюджет расходов | «Бюджет» alone on the button, the row and the task's facts; the menu item says «Бюджет расходов» and the command «Задать бюджет расходов»; the crew «распределяет работу» (paces) within it. Kept apart from «лимит» (a plan's allowance). |
+| spending budget (a pay-per-use account's own amount per day, week or month) | бюджет расходов | «Бюджет» alone on the button, the row and the task's facts; the menu item says «Бюджет расходов» and the command «Задать бюджет расходов»; the helpers pace their work within it. Kept apart from «лимит» (a plan's allowance). |
 | squash (the host's merge method) | squash | Kept in Latin letters as GitHub's method name. |
 | Stable, Alpha (the update channels) | Stable, Alpha | The names stay in Latin letters, quoted in a sentence: канала «Stable». |
 | standing reply (your words kept on a task, which pass its holds) | постоянный ответ | |
@@ -301,7 +301,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | tablet | планшет | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | тег | Git's own word, as Russian developer tools say it; "тег достигнут" for work a tag holds. |
 | tag (a project's name for a kind of task) | метка | As GitHub's Russian docs name labels; tagging a task is "пометить меткой", and a task "носит" its tags. |
-| Take over (become your first mate's computer) | Принять роль | The button; "взять работу на себя" or "подхватить" in a sentence. |
+| Take over (become your GM's computer) | Принять роль | The button; "взять работу на себя" or "подхватить" in a sentence. |
 | task | задача | Feminine. |
 | task board | доска задач | "Доска" alone for the board itself. |
 | task key (a project's task numbering, "INF") | префикс задач | Kept apart from "ключ", which unlocks something. |
@@ -317,13 +317,13 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | the record (a task's record) | журнал, журнал задачи | A record of every task. |
 | Theme: Device / Dark / Light | Тема: Как на устройстве / Тёмная / Светлая | Kept apart from "Оформление" (Appearance). |
 | this computer | этот компьютер | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Этот телефон; Этот iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Этот телефон; Этот iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's replies) | переписка | Kept apart from "ветка", a branch. |
 | time zone | часовой пояс | As Settings → Automation names it; «в поясе {zone}» for times in a zone. |
 | token (a Discord bot's) | токен | «токен бота»; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | токен | Only in the custom API form; "токены" also for counted model tokens. |
 | top bar | верхняя панель | "на верхней панели". |
-| turn (a first mate's or crewmate's) | ход | "Шаг" stays for a step. |
+| turn (a GM's or helper's) | ход | "Шаг" stays for a step. |
 | unsafe data reader | читатель небезопасных данных | A helper that reads words anyone can write. |
 | Usage | Использование | |
 | Use on (an account's projects) | «Использовать в» | The account menu item; its legend is «Где использовать аккаунт {account}». |

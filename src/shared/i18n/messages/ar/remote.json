@@ -56,7 +56,7 @@
   "remoteLoginLeaveStays": "يبقى هناك العمل الذي لم يُدمج قط. وإذا كان GM ذاك لا يزال يجيب، فلا يتغير شيء.",
   "remoteLoginLeftOther": "غادر {device} GM الآخر الذي كان يشغّل العمل له.",
   "remoteLoginLeftOtherKept": "غادر {device} GM الآخر الذي كان يشغّل العمل له. ويبقى هناك عمله الذي لم يُدمج.",
-  "remoteLoginLeftOtherUnremoved": "تعذّر على HeyGM إزالة كل ما أعدّه على {device} لنائب المستخدم الآخر.",
+  "remoteLoginLeftOtherUnremoved": "تعذّر على HeyGM إزالة كل ما أعدّه على {device} لـ GM الآخر.",
   "remoteLoginLettingIn": "جارٍ السماح بدخول مفتاح HeyGM الخاص به على {address}.",
   "remoteLoginLettingInRow": "جارٍ السماح بدخول مفتاح HeyGM الخاص به على {address}…",
   "remoteLoginNeedsTools": "يحتاج {name} إلى {names} قبل أن يتمكن من تشغيل عمل GM.",

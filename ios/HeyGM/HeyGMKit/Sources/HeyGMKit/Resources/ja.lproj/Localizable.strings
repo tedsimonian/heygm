@@ -6551,7 +6551,7 @@
 "remoteLoginLeaveStays" = "マージされていない作業はそこに残ります。そのGMがまだ応答する場合は、何も変わりません。";
 "remoteLoginLeftOther" = "%1$@ は、作業を実行していた別のGMから離脱しました。";
 "remoteLoginLeftOtherKept" = "%1$@ は、作業を実行していた別のGMから離脱しました。マージされていない作業はそこに残ります。";
-"remoteLoginLeftOtherUnremoved" = "HeyGM は、別の一等航海士のために %1$@ に設定したものをすべては削除できませんでした。";
+"remoteLoginLeftOtherUnremoved" = "HeyGM は、別の GM のために %1$@ に設定したものをすべては削除できませんでした。";
 "remoteLoginLettingIn" = "%1$@ で HeyGM 専用のキーを許可しています。";
 "remoteLoginLettingInRow" = "%1$@ で HeyGM 専用のキーを許可しています…";
 "remoteLoginNeedsTools" = "%1$@ でGMの作業を実行するには、%2$@ が必要です。";

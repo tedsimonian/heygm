@@ -7262,7 +7262,7 @@
     <string name="remoteLoginLeaveStays">マージされていない作業はそこに残ります。そのGMがまだ応答する場合は、何も変わりません。</string>
     <string name="remoteLoginLeftOther">%1$s は、作業を実行していた別のGMから離脱しました。</string>
     <string name="remoteLoginLeftOtherKept">%1$s は、作業を実行していた別のGMから離脱しました。マージされていない作業はそこに残ります。</string>
-    <string name="remoteLoginLeftOtherUnremoved">HeyGM は、別の一等航海士のために %1$s に設定したものをすべては削除できませんでした。</string>
+    <string name="remoteLoginLeftOtherUnremoved">HeyGM は、別の GM のために %1$s に設定したものをすべては削除できませんでした。</string>
     <string name="remoteLoginLettingIn">%1$s で HeyGM 専用のキーを許可しています。</string>
     <string name="remoteLoginLettingInRow">%1$s で HeyGM 専用のキーを許可しています…</string>
     <string name="remoteLoginNeedsTools">%1$s でGMの作業を実行するには、%2$s が必要です。</string>

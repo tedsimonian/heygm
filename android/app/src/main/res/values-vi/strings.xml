@@ -7262,7 +7262,7 @@
     <string name="remoteLoginLeaveStays">Công việc chưa từng được gộp vẫn ở lại đó. Nếu GM đó vẫn phản hồi, sẽ không có gì thay đổi.</string>
     <string name="remoteLoginLeftOther">%1$s đã rời khỏi GM khác mà máy từng chạy công việc cho.</string>
     <string name="remoteLoginLeftOtherKept">%1$s đã rời khỏi GM khác mà máy từng chạy công việc cho. Công việc chưa gộp của máy vẫn ở lại đó.</string>
-    <string name="remoteLoginLeftOtherUnremoved">HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên %1$s cho thuyền phó kia.</string>
+    <string name="remoteLoginLeftOtherUnremoved">HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên %1$s cho GM kia.</string>
     <string name="remoteLoginLettingIn">Đang cho khóa riêng của HeyGM vào %1$s.</string>
     <string name="remoteLoginLettingInRow">Đang cho khóa riêng của HeyGM vào %1$s…</string>
     <string name="remoteLoginNeedsTools">%1$s cần %2$s trước khi có thể chạy công việc của GM của bạn.</string>

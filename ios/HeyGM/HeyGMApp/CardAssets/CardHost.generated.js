@@ -212368,7 +212368,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const device = input2.device;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على HeyGM إزالة كل ما أعدّه على ${device} لنائب المستخدم الآخر.`;
+        return `تعذّر على HeyGM إزالة كل ما أعدّه على ${device} لـ GM الآخر.`;
       case "cs":
         return `HeyGM nemohla odebrat vše, co na počítači ${device} nastavila pro toho druhého.`;
       case "de":
@@ -212376,23 +212376,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `HeyGM no pudo quitar todo lo que configuró en ${device} para el otro.`;
       case "fr":
-        return `HeyGM n’a pas pu retirer tout ce qu’il avait configuré sur ${device} pour l’autre second.`;
+        return `HeyGM n’a pas pu retirer tout ce qu’il avait configuré sur ${device} pour l’autre GM.`;
       case "ja":
-        return `HeyGM は、別の一等航海士のために ${device} に設定したものをすべては削除できませんでした。`;
+        return `HeyGM は、別の GM のために ${device} に設定したものをすべては削除できませんでした。`;
       case "ko":
-        return `HeyGM가 다른 일등항해사를 위해 ${device}에 설정한 것을 모두 제거하지는 못했어요.`;
+        return `HeyGM가 다른 GM을 위해 ${device}에 설정한 것을 모두 제거하지는 못했어요.`;
       case "pl":
-        return `Nie udało się usunąć wszystkiego, co HeyGM ma skonfigurowane na komputerze ${device} dla tamtego pierwszego oficera.`;
+        return `Nie udało się usunąć wszystkiego, co HeyGM ma skonfigurowane na komputerze ${device} dla tamtego GM.`;
       case "pt-BR":
-        return `O HeyGM não conseguiu remover tudo o que configurou em ${device} para o outro imediato.`;
+        return `O HeyGM não conseguiu remover tudo o que configurou em ${device} para o outro GM.`;
       case "ru":
-        return `HeyGM не смог удалить всё, что настроил на компьютере ${device} для другого старпома.`;
+        return `HeyGM не смог удалить всё, что настроил на компьютере ${device} для другого GM.`;
       case "vi":
-        return `HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên ${device} cho thuyền phó kia.`;
+        return `HeyGM không thể gỡ bỏ hết những gì đã thiết lập trên ${device} cho GM kia.`;
       case "zh-Hans":
-        return `HeyGM 无法移除它为另一位大副在 ${device} 上设置的全部内容。`;
+        return `HeyGM 无法移除它为另一个 GM 在 ${device} 上设置的全部内容。`;
       case "zh-Hant":
-        return `HeyGM 無法移除它為另一位大副在 ${device} 上設定的所有內容。`;
+        return `HeyGM 無法移除它為另一個 GM 在 ${device} 上設定的所有內容。`;
       case "en-XA":
         return `[ĤéýĜṀ çöûļð ñöţ ŕéɱöṽé áļļ îţ šéţ ûþ öñ ${device} ƒöŕ ţĥé öţĥéŕ öñé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":

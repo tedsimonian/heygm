@@ -8442,7 +8442,7 @@
     <string name="remoteLoginLeaveStays">يبقى هناك العمل الذي لم يُدمج قط. وإذا كان GM ذاك لا يزال يجيب، فلا يتغير شيء.</string>
     <string name="remoteLoginLeftOther">غادر %1$s GM الآخر الذي كان يشغّل العمل له.</string>
     <string name="remoteLoginLeftOtherKept">غادر %1$s GM الآخر الذي كان يشغّل العمل له. ويبقى هناك عمله الذي لم يُدمج.</string>
-    <string name="remoteLoginLeftOtherUnremoved">تعذّر على HeyGM إزالة كل ما أعدّه على %1$s لنائب المستخدم الآخر.</string>
+    <string name="remoteLoginLeftOtherUnremoved">تعذّر على HeyGM إزالة كل ما أعدّه على %1$s لـ GM الآخر.</string>
     <string name="remoteLoginLettingIn">جارٍ السماح بدخول مفتاح HeyGM الخاص به على %1$s.</string>
     <string name="remoteLoginLettingInRow">جارٍ السماح بدخول مفتاح HeyGM الخاص به على %1$s…</string>
     <string name="remoteLoginNeedsTools">يحتاج %1$s إلى %2$s قبل أن يتمكن من تشغيل عمل GM.</string>

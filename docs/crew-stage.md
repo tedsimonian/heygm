@@ -627,7 +627,7 @@ The other facts stay one line, the panel is as wide as its longest line up to 36
 The strip's row never wraps:
 a value the record cannot say leaves no gap,
 a pull request's number and the checks' time are never cut,
-and the rest gives way in the design skill's order (`components/mate/Crewmate`),
+and the rest gives way in the design skill's order (`components/gm/Helper`),
 each part ending in an ellipsis inside its cell.
 The status may wrap, to two lines at most, as may the task title and the project.
 A cut-short line is not expanded in place; the record has the full text.

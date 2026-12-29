@@ -6551,7 +6551,7 @@
 "remoteLoginLeaveStays" = "يبقى هناك العمل الذي لم يُدمج قط. وإذا كان GM ذاك لا يزال يجيب، فلا يتغير شيء.";
 "remoteLoginLeftOther" = "غادر %1$@ GM الآخر الذي كان يشغّل العمل له.";
 "remoteLoginLeftOtherKept" = "غادر %1$@ GM الآخر الذي كان يشغّل العمل له. ويبقى هناك عمله الذي لم يُدمج.";
-"remoteLoginLeftOtherUnremoved" = "تعذّر على HeyGM إزالة كل ما أعدّه على %1$@ لنائب المستخدم الآخر.";
+"remoteLoginLeftOtherUnremoved" = "تعذّر على HeyGM إزالة كل ما أعدّه على %1$@ لـ GM الآخر.";
 "remoteLoginLettingIn" = "جارٍ السماح بدخول مفتاح HeyGM الخاص به على %1$@.";
 "remoteLoginLettingInRow" = "جارٍ السماح بدخول مفتاح HeyGM الخاص به على %1$@…";
 "remoteLoginNeedsTools" = "يحتاج %1$@ إلى %2$@ قبل أن يتمكن من تشغيل عمل GM.";

@@ -4,7 +4,7 @@ What stands on which page is `src/shared/settingsLayout.ts`'s, and `docs/setting
 **The screen.**
 The list and a usual page stand centred together; a wide page grows to the right, so the list never moves when the page changes.
 The list is 200 px wide, then `--space-6` of room, then the page, 748 px at most, or 1080 px for a wide inner page.
-A narrow window shrinks the page, never the list.
+A narrow window shrinks the page, never the list; at 760 px or less, as at a large size, the pages become one row that scrolls sideways over the page.
 The screen keeps a scroll bar's room whether or not the page scrolls.
 The sharing ask, when it shows, spans both above them.
 
@@ -31,7 +31,7 @@ The chosen tab is `--fg-1` on `--bg-2` with a 3 px `--accent` bar on its leading
 Colour and fill change over `--dur-fast`; the bar is a cut.
 
 **A landed row.**
-When a card, the GM or a panel opens Settings at one row, the page that holds it opens, More options too when the row waits there, and that row is marked as Intelligence marks an account row a card lands on: an `--accent-dim` fill and a 2 px `--accent` bar on its leading side that stops a corner's radius short of each end, while the tab's bar stays; the mark leaves over `--dur-quick` once focus or a press leaves the row, a cut when motion is off.
+When a card, the GM or a panel opens Settings at one row, the page that holds it opens, More options too when the row waits there, and that row is marked: an `--accent-dim` fill and a 2 px `--accent` bar on its leading side that stops a corner's radius short of each end, while the tab's bar stays; the mark leaves over `--dur-quick` once focus or a press leaves the row, a cut when motion is off.
 A row the window does not draw is named instead by one line at the section's top, at `--text-sm` in the section's quiet text color, with no box and no accent.
 
 **Keys.**

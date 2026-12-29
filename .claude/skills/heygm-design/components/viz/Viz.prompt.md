@@ -31,16 +31,16 @@ The palette, and what each token means:
   The budget is one accent per figure, not one per card: a card with several figures may light one element in each, and no figure carries two.
 - Everything else in a figure is drawn with `--fg-1` through `--fg-3` and `--line-1` through `--line-2` for text, marks, rules, and borders, and `--bg-0` through `--bg-3` for fills behind the drawing.
   Reserve `--accent` for that figure's own focal point; a figure with nothing current or lit carries no accent at all.
-- `--ok`, `--warn`, `--danger`, and `--idle` carry real state across any of those figures, never decoration: a mark is `--ok` because the thing passed, not because cyan looks calmer there.
+- `--ok`, `--warn`, `--danger`, and `--idle` carry real state across any of those figures, never decoration: a mark is `--ok` because the thing passed, not because the color looks calmer there.
 - `--accent`, `--ok`, `--warn`, and `--danger` each have a `-dim` companion (`--accent-dim`, `--ok-dim`, ...) for a fill under a stroke of the same color.
   `--idle`, the text tokens, and the line tokens do not.
 
-Ember (`--warn` / `--hot`) marks what needs attention, and nothing else.
+`--warn` marks what needs attention and `--hot` what is at work now, and nothing else.
 A literal color is fine where no token would say more - a photograph's palette, a vendor's own brand mark, an illustration's shading.
 
 ## State colors
 
-Where a mark carries status, it speaks `StatusDot`'s language, so a figure and the app's chrome say the same thing the same way:
+Where a mark carries status, every figure draws it the same way, in the state colors the app's own lamps use:
 
 - `ok` - filled `--ok`
 - `running` - an `--accent` ring, unfilled
@@ -52,12 +52,12 @@ Shape should carry the state as well as color, wherever a reader might be scanni
 
 ## Type
 
-Labels use the app's own sizes, and never larger than body text unless the number is a deliberate display: unsized labels are 12.5px (`--text-sm`), 14px (`--text-base`) for the one that matters, 11px mono (`--text-xs`, `--font-mono`) for micro labels.
+Labels use the app's own sizes, and never larger than body text unless the number is a deliberate display: unsized labels are `--text-sm` (14px), the one that matters is `--text-base` (15px), and micro labels are `--text-xs` in `--font-mono`.
 In the usual card those sizes draw as declared.
-In a narrow card they shrink with the drawing, under 11px, which is accepted.
-A card refuses measurable type, including flowing text in `<foreignObject>`, that would draw under 11px in the usual card: 11px in a 720-unit drawing is 7.8px there.
+In a narrow card they shrink with the drawing, which is accepted.
+A card refuses measurable type, including flowing text in `<foreignObject>`, that would draw under 11px in the usual card: 14px in a 1,000-unit drawing is 10.5px there.
 Labels in `--fg-1` or `--fg-2`, secondary text in `--fg-3`.
-A micro label above a group is uppercase at 11 in `--fg-3`.
+A micro label above a group is uppercase at `--text-xs` in `--fg-3`.
 
 Text does not wrap in SVG: keep labels short, cut a long one with an ellipsis to its column, or wrap it yourself across two `<text>` lines.
 Where real flowing text belongs inside the drawing, `<foreignObject>` renders it.
@@ -70,13 +70,13 @@ Draw only the marks the point needs.
 
 ## Motion
 
-A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places, as a card moving through a stack or crew arriving on a ring, or more states than panels would fit.
+A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places, as a card moving through a stack or helpers arriving one by one, or more states than panels would fit.
 A figure with one value the reader would vary - a width, a count, a moment - takes one control that redraws it.
 Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
 Previews are exempt: they draw something that does not exist yet.
 
-Motion may start on arrival, on the captain's press or drag, or on a timer, and may play one pass from one state to the next or loop.
-The captain's ask for a figure's look, motion or interaction overrides everything in this section except the frame's limits.
+Motion may start on arrival, on the person's press or drag, or on a timer, and may play one pass from one state to the next or loop.
+The person's ask for a figure's look, motion or interaction overrides everything in this section except the frame's limits.
 The figure rests showing what the still drawing would show, and that resting markup is the whole explanation without the script.
 Its labels are SVG text in the markup, where the 11px check reads them; the script changes their words and attributes, and never draws type the check cannot see.
 Each state keeps the color rules: one accent, on what the press just changed.
@@ -108,7 +108,7 @@ The script sits inside the `<figure>` it drives, one script per figure in its ow
 </figure>
 ```
 
-A script or a `<canvas>` outside every figure makes the whole card a playable preview, which loses the change bars and the first mate's excerpt; a moving figure keeps its script and any canvas it draws on inside its `<figure>`.
+A script or a `<canvas>` outside every figure makes the whole card a playable preview, which loses the change bars and the GM's excerpt; a moving figure keeps its script and any canvas it draws on inside its `<figure>`.
 
 Its controls are plain `<button type="button">` and `<input type="range">` inside the figure, worded by their own text or a `<label>` around the range, and carry no `name`, so the footer never sends them as answers.
 Pick the control by what moves:
