@@ -3568,7 +3568,7 @@
     <string name="gamePlainRisk">未评级。小改动由不加任何内容的普通 AI 完成。</string>
     <string name="gamePlainSafe">你的游戏没有动过</string>
     <string name="gamePlainSafeWhy">在你同意之前，这个改动只在单独的副本里。</string>
-    <string name="gamePlainUnchecked">只运行了你的游戏自带的检查（如果有）。改动内容是助手自己的说明。</string>
+    <string name="gamePlainUnchecked">除了“游戏检查”显示的内容，没有做其他检查。改动内容是助手自己的说明。</string>
     <string name="gamePlanDemo">和 GM 一起准备演示版</string>
     <string name="gamePlanGo">计划不错。开始做</string>
     <string name="gamePlanMake">为你的游戏做个计划</string>
@@ -11070,10 +11070,20 @@
     <string name="settleFollowupDeferred">合并后，等待你按下开始</string>
     <string name="settleFollowupDeferredSentence">等待这次合并，然后等待你按下开始。它不会拖住这次合并。</string>
     <string name="settleFollowupFilingVerdict">GM 的判断：%1$s</string>
+    <string name="settleGameCheckBasic">HeyGM 打开了这个版本，观察了几秒，没有按任何键。</string>
+    <string name="settleGameCheckBasicAnswers">不会卡死</string>
+    <string name="settleGameCheckBasicCleanLog">没有报告错误</string>
+    <string name="settleGameCheckBasicOpens">能打开并保持打开</string>
+    <string name="settleGameCheckBasicOwnFiles">只使用自己的文件</string>
+    <string name="settleGameCheckBasicShows">显示画面，而不是单一颜色</string>
     <string name="settleGameCheckCouldNotTell">无法判断</string>
     <string name="settleGameCheckEarlier">在较早版本上运行</string>
+    <string name="settleGameCheckElsewhere">文件在另一台电脑上，所以 HeyGM 无法打开游戏。</string>
     <string name="settleGameCheckFailed">未通过</string>
     <string name="settleGameCheckLabel">游戏检查</string>
+    <string name="settleGameCheckNoPage">HeyGM 自己只能打开在浏览器里运行的游戏，而这个版本里没有。助手可以为这个游戏添加专门的检查。</string>
+    <string name="settleGameCheckNotChecked">未检查</string>
+    <string name="settleGameCheckNotOpened">HeyGM 无法在这里打开游戏。</string>
     <string name="settleGameCheckNotPlayed">还没有人玩过这个版本。</string>
     <string name="settleGameCheckPartlyTested">部分未测试</string>
     <string name="settleGameCheckPassed">通过</string>
@@ -11081,6 +11091,7 @@
     <string name="settleGameCheckRowFailed">%1$s：未通过。</string>
     <string name="settleGameCheckRowNotTested">%1$s：未测试。</string>
     <string name="settleGameCheckRowPassed">%1$s：通过。</string>
+    <string name="settleGameCheckRuns">能打开并运行</string>
     <string name="settleHoldAllowance">它在等你的套餐额度恢复——等一等，或者自己合并</string>
     <string name="settleHoldAlreadyMerged">它已经合并</string>
     <string name="settleHoldAnswerTask">它交付的是答复而不是改动，所以没有可合并的内容</string>

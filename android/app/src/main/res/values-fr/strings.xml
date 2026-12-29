@@ -3792,7 +3792,7 @@
     <string name="gamePlainRisk">Non évalué. Une IA simple, sans ajout, fait les petits changements.</string>
     <string name="gamePlainSafe">Ton jeu est intact</string>
     <string name="gamePlainSafeWhy">Ce changement attend dans sa propre copie jusqu\'à ton accord.</string>
-    <string name="gamePlainUnchecked">Seules les vérifications propres à ton jeu ont été faites, s\'il en a. Ce qui a changé est raconté avec les mots de l\'assistant.</string>
+    <string name="gamePlainUnchecked">Rien n’a été vérifié en dehors de ce que montre Test du jeu. Ce qui a changé est raconté avec les mots de l’assistant.</string>
     <string name="gamePlanDemo">Préparer la démo avec le GM</string>
     <string name="gamePlanGo">Le plan est bon. Construire</string>
     <string name="gamePlanMake">Faire un plan pour votre jeu</string>
@@ -11726,10 +11726,20 @@
     <string name="settleFollowupDeferred">après cette fusion, attend que vous appuyiez sur Démarrer</string>
     <string name="settleFollowupDeferredSentence">Elle attend cette fusion, puis que vous appuyiez sur Démarrer. Elle ne retarde pas cette fusion.</string>
     <string name="settleFollowupFilingVerdict">Avis de votre GM : %1$s</string>
+    <string name="settleGameCheckBasic">HeyGM a ouvert cette version et l’a observée quelques secondes, sans appuyer sur aucune touche.</string>
+    <string name="settleGameCheckBasicAnswers">Il ne se fige pas</string>
+    <string name="settleGameCheckBasicCleanLog">Il ne signale aucune erreur</string>
+    <string name="settleGameCheckBasicOpens">Il s’ouvre et reste ouvert</string>
+    <string name="settleGameCheckBasicOwnFiles">Il n’utilise que ses propres fichiers</string>
+    <string name="settleGameCheckBasicShows">Il montre une image, pas une couleur unie</string>
     <string name="settleGameCheckCouldNotTell">résultat incertain</string>
     <string name="settleGameCheckEarlier">fait sur une version précédente</string>
+    <string name="settleGameCheckElsewhere">Les fichiers sont sur un autre ordinateur, HeyGM n’a donc pas pu ouvrir le jeu.</string>
     <string name="settleGameCheckFailed">échoué</string>
     <string name="settleGameCheckLabel">Test du jeu</string>
+    <string name="settleGameCheckNoPage">Seul, HeyGM ne peut ouvrir qu’un jeu qui fonctionne dans un navigateur, et il n’en a trouvé aucun dans cette version. Un assistant peut ajouter des tests faits pour ce jeu.</string>
+    <string name="settleGameCheckNotChecked">non vérifié</string>
+    <string name="settleGameCheckNotOpened">HeyGM n’a pas pu ouvrir le jeu ici.</string>
     <string name="settleGameCheckNotPlayed">Personne n’a encore joué à cette version.</string>
     <string name="settleGameCheckPartlyTested">en partie non testé</string>
     <string name="settleGameCheckPassed">réussi</string>
@@ -11737,6 +11747,7 @@
     <string name="settleGameCheckRowFailed">%1$s : échoué.</string>
     <string name="settleGameCheckRowNotTested">%1$s : non testé.</string>
     <string name="settleGameCheckRowPassed">%1$s : réussi.</string>
+    <string name="settleGameCheckRuns">s’ouvre et fonctionne</string>
     <string name="settleHoldAllowance">elle attend le retour de l’allocation de votre forfait – attendez, ou fusionnez-la vous-même</string>
     <string name="settleHoldAlreadyMerged">elle est déjà fusionnée</string>
     <string name="settleHoldAnswerTask">elle fournit une réponse, pas une modification : il n’y a donc rien à fusionner</string>

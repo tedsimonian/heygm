@@ -391,7 +391,7 @@
   "gamePlainRisk": "Nicht bewertet. Kleine Änderungen macht eine einfache KI ohne Zusätze.",
   "gamePlainSafe": "Dein Spiel ist unberührt",
   "gamePlainSafeWhy": "Diese Änderung wartet in einer eigenen Kopie, bis du Ja sagst.",
-  "gamePlainUnchecked": "Nur die eigenen Prüfungen deines Spiels liefen, falls es welche hat. Was sich geändert hat, steht in den Worten des Helfers.",
+  "gamePlainUnchecked": "Geprüft wurde nur, was unter Spieltest steht. Was sich geändert hat, steht in den Worten des Helfers.",
   "gamePlanDemo": "Die Demo mit dem GM vorbereiten",
   "gamePlanGo": "Der Plan ist gut. Bau es",
   "gamePlanMake": "Mach einen Plan für dein Spiel",

@@ -391,7 +391,7 @@
   "gamePlainRisk": "Chưa đánh giá. Thay đổi nhỏ do AI thường làm, không thêm gì.",
   "gamePlainSafe": "Trò chơi của bạn vẫn nguyên vẹn",
   "gamePlainSafeWhy": "Thay đổi này nằm trong bản sao riêng cho đến khi bạn đồng ý.",
-  "gamePlainUnchecked": "Chỉ các kiểm tra riêng của trò chơi được chạy, nếu có. Phần thay đổi là lời của trợ thủ.",
+  "gamePlainUnchecked": "Ngoài những gì mục Kiểm tra trò chơi cho thấy, không có gì khác được kiểm tra. Phần thay đổi là lời của trợ thủ.",
   "gamePlanDemo": "Chuẩn bị bản demo cùng GM",
   "gamePlanGo": "Kế hoạch tốt. Làm đi",
   "gamePlanMake": "Lập kế hoạch cho trò chơi của bạn",

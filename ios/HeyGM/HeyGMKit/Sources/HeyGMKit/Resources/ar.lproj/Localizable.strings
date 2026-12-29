@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "بلا تقييم. التغييرات الصغيرة ينجزها ذكاء اصطناعي عادي دون إضافات.";
 "gamePlainSafe" = "لعبتك لم تُمس";
 "gamePlainSafeWhy" = "ينتظر هذا التغيير في نسخة خاصة به حتى توافق.";
-"gamePlainUnchecked" = "لم تُشغَّل إلا فحوص لعبتك نفسها، إن وُجدت. ما تغيّر مكتوب بكلمات المساعد.";
+"gamePlainUnchecked" = "لم يُفحص شيء سوى ما يعرضه «فحص اللعبة». ما تغيّر مكتوب بكلمات المساعد.";
 "gamePlanDemo" = "تجهيز العرض التجريبي مع GM";
 "gamePlanGo" = "الخطة جيدة. ابنها";
 "gamePlanMake" = "ضع خطة للعبتك";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "بعد دمج هذا، تنتظر أن تضغط على بدء";
 "settleFollowupDeferredSentence" = "تنتظر دمج هذا، ثم تنتظر أن تضغط على بدء. لا تؤخر هذا الدمج.";
 "settleFollowupFilingVerdict" = "حكم GM: %1$@";
+"settleGameCheckBasic" = "فتح HeyGM هذا الإصدار وراقبه بضع ثوانٍ دون الضغط على أي مفتاح.";
+"settleGameCheckBasicAnswers" = "لا تتجمّد";
+"settleGameCheckBasicCleanLog" = "لا تُبلغ عن أخطاء";
+"settleGameCheckBasicOpens" = "تفتح وتبقى مفتوحة";
+"settleGameCheckBasicOwnFiles" = "تستخدم ملفاتها فقط";
+"settleGameCheckBasicShows" = "تعرض صورة، لا لونًا واحدًا";
 "settleGameCheckCouldNotTell" = "تعذّر الحكم";
 "settleGameCheckEarlier" = "أُجري على إصدار سابق";
+"settleGameCheckElsewhere" = "الملفات على حاسوب آخر، لذا لم يتمكن HeyGM من فتح اللعبة.";
 "settleGameCheckFailed" = "فشل";
 "settleGameCheckLabel" = "فحص اللعبة";
+"settleGameCheckNoPage" = "لا يستطيع HeyGM أن يفتح بنفسه إلا لعبة تعمل في المتصفح، ولم يجدها في هذا الإصدار. يمكن لمساعد أن يضيف فحوصًا مخصّصة لهذه اللعبة.";
+"settleGameCheckNotChecked" = "لم تُفحص";
+"settleGameCheckNotOpened" = "لم يتمكن HeyGM من فتح اللعبة هنا.";
 "settleGameCheckNotPlayed" = "لم يلعب أحد هذا الإصدار بعد.";
 "settleGameCheckPartlyTested" = "لم يُختبر جزء منها";
 "settleGameCheckPassed" = "نجح";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@: فشل.";
 "settleGameCheckRowNotTested" = "%1$@: لم يُختبر.";
 "settleGameCheckRowPassed" = "%1$@: نجح.";
+"settleGameCheckRuns" = "تفتح وتعمل";
 "settleHoldAllowance" = "تنتظر عودة رصيد باقتك - انتظر، أو ادمجها بنفسك";
 "settleHoldAlreadyMerged" = "سبق دمجها";
 "settleHoldAnswerTask" = "نتيجتها إجابة وليست تغييرًا، فلا يوجد ما يُدمج";

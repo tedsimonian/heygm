@@ -46,7 +46,7 @@ export function gameCheckRefusal(
   const hold = softHoldWords("game-check", reader);
   if (check?.head !== head)
     // i18n-exempt: a refusal served to the crewmate or the first mate
-    return `HeyGM has not checked the game at this version. The helper's ${appTool("show_merge_card")} runs the game map's checks. ${hold}`;
+    return `HeyGM has not checked the game at this version. The helper's ${appTool("show_merge_card")} runs HeyGM's checks of it. ${hold}`;
   if (gameCheckVerdict(check) !== "failed") return undefined;
   // i18n-exempt: a refusal served to the crewmate or the first mate
   return `HeyGM checked the game at this version and it failed. ${gameCheckWords(check)} ${hold}`;

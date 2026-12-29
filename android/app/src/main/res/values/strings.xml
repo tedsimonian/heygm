@@ -3680,7 +3680,7 @@
     <string name="gamePlainRisk">Not rated. Small changes go to a plain AI with nothing added.</string>
     <string name="gamePlainSafe">Your game is untouched</string>
     <string name="gamePlainSafeWhy">This change waits in its own copy until you say yes.</string>
-    <string name="gamePlainUnchecked">Only your game\'s own checks were run, if it has any. What changed is told in the helper\'s own words.</string>
+    <string name="gamePlainUnchecked">Nothing was checked except what Game check shows. What changed is told in the helper\'s own words.</string>
     <string name="gamePlanDemo">Prepare the demo with the GM</string>
     <string name="gamePlanGo">The plan is good. Build it</string>
     <string name="gamePlanMake">Make a plan for your game</string>
@@ -11398,10 +11398,20 @@
     <string name="settleFollowupDeferred">after this merges, waits for your Start</string>
     <string name="settleFollowupDeferredSentence">It waits for this to merge, then for your Start. It does not hold this merge up.</string>
     <string name="settleFollowupFilingVerdict">Your GM’s verdict: %1$s</string>
+    <string name="settleGameCheckBasic">HeyGM opened this version and watched it for a few seconds, without pressing any key.</string>
+    <string name="settleGameCheckBasicAnswers">It does not freeze</string>
+    <string name="settleGameCheckBasicCleanLog">It reports no errors</string>
+    <string name="settleGameCheckBasicOpens">It opens and stays open</string>
+    <string name="settleGameCheckBasicOwnFiles">It uses only its own files</string>
+    <string name="settleGameCheckBasicShows">It shows a picture, not one flat color</string>
     <string name="settleGameCheckCouldNotTell">could not tell</string>
     <string name="settleGameCheckEarlier">ran on an earlier version</string>
+    <string name="settleGameCheckElsewhere">The files are on another computer, so HeyGM could not open the game.</string>
     <string name="settleGameCheckFailed">failed</string>
     <string name="settleGameCheckLabel">Game check</string>
+    <string name="settleGameCheckNoPage">HeyGM can open only a game that runs in a browser by itself, and found none in this version. A helper can add checks made for this game.</string>
+    <string name="settleGameCheckNotChecked">not checked</string>
+    <string name="settleGameCheckNotOpened">HeyGM could not open the game here.</string>
     <string name="settleGameCheckNotPlayed">Nobody has played this version yet.</string>
     <string name="settleGameCheckPartlyTested">partly not tested</string>
     <string name="settleGameCheckPassed">passed</string>
@@ -11409,6 +11419,7 @@
     <string name="settleGameCheckRowFailed">%1$s: failed.</string>
     <string name="settleGameCheckRowNotTested">%1$s: not tested.</string>
     <string name="settleGameCheckRowPassed">%1$s: passed.</string>
+    <string name="settleGameCheckRuns">opens and runs</string>
     <string name="settleHoldAllowance">it is waiting for your plan\'s allowance to come back - wait for it, or press Merge yourself</string>
     <string name="settleHoldAlreadyMerged">it is already merged</string>
     <string name="settleHoldAnswerTask">it delivers an answer, not a change, so there is nothing to merge</string>

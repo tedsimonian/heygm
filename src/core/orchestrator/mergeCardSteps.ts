@@ -5,7 +5,7 @@ import { acceptedValidation } from "@shared/liveValidation";
 import { localPresentation } from "@shared/presentationDestination";
 import { deliveryForRecord } from "@shared/repos";
 import { appTool } from "../axi/appToolWords";
-import type { GameChecks } from "../factory/gameChecks";
+import type { GameCheckAsk, GameChecks } from "../factory/gameChecks";
 import {
   type Forge,
   type ForgeChange,
@@ -115,15 +115,23 @@ export class MergeCardSteps {
     private readonly games?: Pick<GameChecks, "step">,
   ) {}
 
-  async walk(taskId: string, given?: StagedChangePresentation): Promise<MergeCardWalk> {
+  async walk(
+    taskId: string,
+    given?: StagedChangePresentation,
+    ask?: GameCheckAsk,
+  ): Promise<MergeCardWalk> {
     let staged = given;
     const presentations = this.context.options.presentations;
     try {
-      return await this.steps(taskId, () => {
-        const taken = staged;
-        staged = undefined;
-        return taken;
-      });
+      return await this.steps(
+        taskId,
+        () => {
+          const taken = staged;
+          staged = undefined;
+          return taken;
+        },
+        ask,
+      );
     } finally {
       // A story the walk stopped before preparing leaves no staged copy behind.
       if (staged) await presentations?.discardStaged(taskId, staged);
@@ -133,6 +141,7 @@ export class MergeCardSteps {
   private async steps(
     taskId: string,
     takeStory: () => StagedChangePresentation | undefined,
+    ask?: GameCheckAsk,
   ): Promise<MergeCardWalk> {
     const did: string[] = [];
     const stop = (step: MergeCardStep, missing: string, by: MergeCardSupplier): MergeCardWalk => ({
@@ -449,7 +458,7 @@ export class MergeCardSteps {
       }
     }
     // The game's own checks, run by the app at this version (docs/game-map.md).
-    const game = await this.games?.step(taskId, head);
+    const game = await this.games?.step(taskId, head, ask);
     if (game && "missing" in game) return stop("game", game.missing, game.by);
     if (game?.did) did.push(game.did);
     const title = newest.title;

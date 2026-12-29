@@ -3904,7 +3904,7 @@
     <string name="gamePlainRisk">Bez oceny. Małe zmiany robi zwykła AI bez dodatków.</string>
     <string name="gamePlainSafe">Twoja gra jest nietknięta</string>
     <string name="gamePlainSafeWhy">Ta zmiana czeka we własnej kopii, dopóki nie powiesz tak.</string>
-    <string name="gamePlainUnchecked">Uruchomiono tylko własne testy twojej gry, jeśli je ma. To, co się zmieniło, opisał pomocnik własnymi słowami.</string>
+    <string name="gamePlainUnchecked">Sprawdzono tylko to, co pokazuje Test gry. To, co się zmieniło, opisał pomocnik własnymi słowami.</string>
     <string name="gamePlanDemo">Przygotuj demo z GM</string>
     <string name="gamePlanGo">Plan jest dobry. Buduj</string>
     <string name="gamePlanMake">Zrób plan swojej gry</string>
@@ -12054,10 +12054,20 @@
     <string name="settleFollowupDeferred">po scaleniu tej zmiany czeka na twoje „Uruchom”</string>
     <string name="settleFollowupDeferredSentence">Czeka na scalenie tej zmiany, a potem na twoje „Uruchom”. Nie blokuje tego scalenia.</string>
     <string name="settleFollowupFilingVerdict">Werdykt twojego GM: %1$s</string>
+    <string name="settleGameCheckBasic">HeyGM otworzył tę wersję i obserwował ją przez kilka sekund, nie naciskając żadnego klawisza.</string>
+    <string name="settleGameCheckBasicAnswers">Nie zawiesza się</string>
+    <string name="settleGameCheckBasicCleanLog">Nie zgłasza błędów</string>
+    <string name="settleGameCheckBasicOpens">Otwiera się i nie zamyka</string>
+    <string name="settleGameCheckBasicOwnFiles">Używa tylko własnych plików</string>
+    <string name="settleGameCheckBasicShows">Pokazuje obraz, a nie jeden kolor</string>
     <string name="settleGameCheckCouldNotTell">wynik niejasny</string>
     <string name="settleGameCheckEarlier">wykonany na wcześniejszej wersji</string>
+    <string name="settleGameCheckElsewhere">Pliki są na innym komputerze, więc HeyGM nie mógł otworzyć gry.</string>
     <string name="settleGameCheckFailed">niezaliczony</string>
     <string name="settleGameCheckLabel">Test gry</string>
+    <string name="settleGameCheckNoPage">HeyGM sam potrafi otworzyć tylko grę działającą w przeglądarce, a w tej wersji takiej nie znalazł. Pomocnik może dodać testy przygotowane dla tej gry.</string>
+    <string name="settleGameCheckNotChecked">niesprawdzone</string>
+    <string name="settleGameCheckNotOpened">HeyGM nie mógł tu otworzyć gry.</string>
     <string name="settleGameCheckNotPlayed">Nikt jeszcze nie grał w tę wersję.</string>
     <string name="settleGameCheckPartlyTested">częściowo nieprzetestowane</string>
     <string name="settleGameCheckPassed">zaliczony</string>
@@ -12065,6 +12075,7 @@
     <string name="settleGameCheckRowFailed">%1$s: niezaliczone.</string>
     <string name="settleGameCheckRowNotTested">%1$s: nieprzetestowane.</string>
     <string name="settleGameCheckRowPassed">%1$s: zaliczone.</string>
+    <string name="settleGameCheckRuns">otwiera się i działa</string>
     <string name="settleHoldAllowance">czeka, aż odnowi się limit twojego planu – poczekaj albo scal ją sam</string>
     <string name="settleHoldAlreadyMerged">jest już scalona</string>
     <string name="settleHoldAnswerTask">jej wynikiem jest odpowiedź, a nie zmiana, więc nie ma czego scalać</string>

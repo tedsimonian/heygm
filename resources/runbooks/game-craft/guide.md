@@ -48,7 +48,7 @@ For each job:
 4. Judge the result in the running game. Compare the same moment before and after. If nobody ran it, say it is untested.
 5. Stop when the agreed result or limit is reached.
 
-A game map, `.heygm/game-map.json`, holds a game's own checks, and HeyGM runs them on every finished version before the person sees it. Offer to have a helper make one with the game-map skill once the game can be opened. Tell the person plainly what nobody tested.
+HeyGM checks every finished version of a game before the person sees it. Without a game map it opens a web game by itself and sees whether it runs, never whether its rules work. A game map, `.heygm/game-map.json`, holds the game's own checks. A helper on a bigger job is told to add one with the game-map skill; for a game made of small jobs, offer to have one made once the game can be opened. Tell the person plainly what nobody tested.
 
 A game with characters or scenes keeps them on the Story screen, not in a plan of your own: point the person there before the plan, and offer to suggest pages with the `story` tool. Helpers follow only the pages the person approved.
 

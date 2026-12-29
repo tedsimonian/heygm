@@ -10410,10 +10410,20 @@ settleDurationUnderMinute
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleGameCheckBasic		
+settleGameCheckBasicAnswers		
+settleGameCheckBasicCleanLog		
+settleGameCheckBasicOpens		
+settleGameCheckBasicOwnFiles		
+settleGameCheckBasicShows		
 settleGameCheckCouldNotTell		
 settleGameCheckEarlier		
+settleGameCheckElsewhere		
 settleGameCheckFailed		
 settleGameCheckLabel		
+settleGameCheckNoPage		
+settleGameCheckNotChecked		
+settleGameCheckNotOpened		
 settleGameCheckNotPlayed		
 settleGameCheckPartlyTested		
 settleGameCheckPassed		
@@ -10421,6 +10431,7 @@ settleGameCheckRowCouldNotTell	what
 settleGameCheckRowFailed	what	
 settleGameCheckRowNotTested	what	
 settleGameCheckRowPassed	what	
+settleGameCheckRuns		
 settleHoldAllowance		
 settleHoldAlreadyMerged		
 settleHoldAnswerTask		

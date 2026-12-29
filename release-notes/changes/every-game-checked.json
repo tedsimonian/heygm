@@ -1,0 +1,18 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "every-game-checked",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Every version of your game is opened before you see it",
+      "body": "HeyGM now opens a game that runs in a browser by itself each time a helper finishes. It sees whether the game starts, stays open, freezes, shows a picture and reports errors. A broken one goes back to the helper before it reaches you. This uses no AI and never touches your keyboard. The Game check on the card says what it saw, and says so when it could not open the game.",
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "The new words stand on the merge card's own panel, whose look does not change."
+    }
+  ],
+  "exclusions": []
+}

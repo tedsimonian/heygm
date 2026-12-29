@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "평가하지 않았습니다. 작은 변경은 아무것도 더하지 않은 일반 AI가 합니다.";
 "gamePlainSafe" = "게임은 그대로입니다";
 "gamePlainSafeWhy" = "이 변경은 예라고 할 때까지 별도의 복사본에서 기다립니다.";
-"gamePlainUnchecked" = "게임 자체의 검사가 있으면 그것만 실행했습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.";
+"gamePlainUnchecked" = "‘게임 확인’에 보이는 것 외에는 아무것도 확인하지 않았습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.";
 "gamePlanDemo" = "GM과 데모 준비하기";
 "gamePlanGo" = "계획이 좋아요. 만들기";
 "gamePlanMake" = "게임 계획 세우기";
@@ -10085,10 +10085,20 @@
 "settleFollowupDeferred" = "이 병합 후 시작을 누르기를 기다려요";
 "settleFollowupDeferredSentence" = "이 병합을 기다린 뒤 시작을 누르기를 기다려요. 이 병합을 막지 않아요.";
 "settleFollowupFilingVerdict" = "GM의 판단: %1$@";
+"settleGameCheckBasic" = "HeyGM이 이 버전을 열고 아무 키도 누르지 않은 채 몇 초 동안 지켜봤습니다.";
+"settleGameCheckBasicAnswers" = "멈추지 않음";
+"settleGameCheckBasicCleanLog" = "오류를 알리지 않음";
+"settleGameCheckBasicOpens" = "열리고 계속 열려 있음";
+"settleGameCheckBasicOwnFiles" = "자기 파일만 사용함";
+"settleGameCheckBasicShows" = "한 가지 색이 아니라 화면이 보임";
 "settleGameCheckCouldNotTell" = "판단할 수 없음";
 "settleGameCheckEarlier" = "이전 버전에서 실행됨";
+"settleGameCheckElsewhere" = "파일이 다른 컴퓨터에 있어 HeyGM이 게임을 열 수 없었습니다.";
 "settleGameCheckFailed" = "실패";
 "settleGameCheckLabel" = "게임 확인";
+"settleGameCheckNoPage" = "HeyGM이 스스로 열 수 있는 것은 브라우저에서 실행되는 게임뿐인데, 이 버전에는 없습니다. 도우미가 이 게임에 맞는 확인 항목을 추가할 수 있습니다.";
+"settleGameCheckNotChecked" = "확인 안 됨";
+"settleGameCheckNotOpened" = "HeyGM이 여기에서 게임을 열 수 없었습니다.";
 "settleGameCheckNotPlayed" = "아직 아무도 이 버전을 플레이하지 않았습니다.";
 "settleGameCheckPartlyTested" = "일부 테스트 안 됨";
 "settleGameCheckPassed" = "통과";
@@ -10096,6 +10106,7 @@
 "settleGameCheckRowFailed" = "%1$@: 실패.";
 "settleGameCheckRowNotTested" = "%1$@: 테스트 안 됨.";
 "settleGameCheckRowPassed" = "%1$@: 통과.";
+"settleGameCheckRuns" = "열리고 실행됨";
 "settleHoldAllowance" = "요금제의 사용 한도가 돌아오기를 기다리고 있어요. 기다리거나 직접 병합하세요";
 "settleHoldAlreadyMerged" = "이미 병합됐어요";
 "settleHoldAnswerTask" = "변경이 아니라 답변을 내는 작업이라 병합할 것이 없어요";

@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "Non évalué. Une IA simple, sans ajout, fait les petits changements.";
 "gamePlainSafe" = "Ton jeu est intact";
 "gamePlainSafeWhy" = "Ce changement attend dans sa propre copie jusqu'à ton accord.";
-"gamePlainUnchecked" = "Seules les vérifications propres à ton jeu ont été faites, s'il en a. Ce qui a changé est raconté avec les mots de l'assistant.";
+"gamePlainUnchecked" = "Rien n’a été vérifié en dehors de ce que montre Test du jeu. Ce qui a changé est raconté avec les mots de l’assistant.";
 "gamePlanDemo" = "Préparer la démo avec le GM";
 "gamePlanGo" = "Le plan est bon. Construire";
 "gamePlanMake" = "Faire un plan pour votre jeu";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "après cette fusion, attend que vous appuyiez sur Démarrer";
 "settleFollowupDeferredSentence" = "Elle attend cette fusion, puis que vous appuyiez sur Démarrer. Elle ne retarde pas cette fusion.";
 "settleFollowupFilingVerdict" = "Avis de votre GM : %1$@";
+"settleGameCheckBasic" = "HeyGM a ouvert cette version et l’a observée quelques secondes, sans appuyer sur aucune touche.";
+"settleGameCheckBasicAnswers" = "Il ne se fige pas";
+"settleGameCheckBasicCleanLog" = "Il ne signale aucune erreur";
+"settleGameCheckBasicOpens" = "Il s’ouvre et reste ouvert";
+"settleGameCheckBasicOwnFiles" = "Il n’utilise que ses propres fichiers";
+"settleGameCheckBasicShows" = "Il montre une image, pas une couleur unie";
 "settleGameCheckCouldNotTell" = "résultat incertain";
 "settleGameCheckEarlier" = "fait sur une version précédente";
+"settleGameCheckElsewhere" = "Les fichiers sont sur un autre ordinateur, HeyGM n’a donc pas pu ouvrir le jeu.";
 "settleGameCheckFailed" = "échoué";
 "settleGameCheckLabel" = "Test du jeu";
+"settleGameCheckNoPage" = "Seul, HeyGM ne peut ouvrir qu’un jeu qui fonctionne dans un navigateur, et il n’en a trouvé aucun dans cette version. Un assistant peut ajouter des tests faits pour ce jeu.";
+"settleGameCheckNotChecked" = "non vérifié";
+"settleGameCheckNotOpened" = "HeyGM n’a pas pu ouvrir le jeu ici.";
 "settleGameCheckNotPlayed" = "Personne n’a encore joué à cette version.";
 "settleGameCheckPartlyTested" = "en partie non testé";
 "settleGameCheckPassed" = "réussi";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@ : échoué.";
 "settleGameCheckRowNotTested" = "%1$@ : non testé.";
 "settleGameCheckRowPassed" = "%1$@ : réussi.";
+"settleGameCheckRuns" = "s’ouvre et fonctionne";
 "settleHoldAllowance" = "elle attend le retour de l’allocation de votre forfait – attendez, ou fusionnez-la vous-même";
 "settleHoldAlreadyMerged" = "elle est déjà fusionnée";
 "settleHoldAnswerTask" = "elle fournit une réponse, pas une modification : il n’y a donc rien à fusionner";

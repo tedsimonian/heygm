@@ -261,6 +261,8 @@ export const playtestReportSchema = z.strictObject({
     peakMemoryMb: z.number().optional(),
     memoryGrowthMbPerSecond: z.number().optional(),
   }),
+  /** The addresses outside its own files that a web game asked for; none were opened. */
+  outside: z.array(z.string().max(300)).max(20).optional(),
   /** File names in the run's folder. */
   pictures: z.array(z.string().max(60)).max(201),
   log: z.string().max(60).nullable(),

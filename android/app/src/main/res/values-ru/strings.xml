@@ -3904,7 +3904,7 @@
     <string name="gamePlainRisk">Без оценки. Небольшие изменения делает обычный ИИ без добавок.</string>
     <string name="gamePlainSafe">Ваша игра не тронута</string>
     <string name="gamePlainSafeWhy">Это изменение ждёт в отдельной копии, пока вы не скажете «да».</string>
-    <string name="gamePlainUnchecked">Выполнены только собственные проверки вашей игры, если они есть. Что изменилось, рассказано словами помощника.</string>
+    <string name="gamePlainUnchecked">Проверено только то, что показывает «Проверка игры». Что изменилось, рассказано словами помощника.</string>
     <string name="gamePlanDemo">Подготовить демо с GM</string>
     <string name="gamePlanGo">План хороший. Строить</string>
     <string name="gamePlanMake">Составьте план игры</string>
@@ -12054,10 +12054,20 @@
     <string name="settleFollowupDeferred">после слияния ждёт, пока вы нажмёте «Запустить»</string>
     <string name="settleFollowupDeferredSentence">Она ждёт, пока это изменение будет слито, а затем — пока вы нажмёте «Запустить». Это слияние она не задерживает.</string>
     <string name="settleFollowupFilingVerdict">Вердикт вашего GM: %1$s</string>
+    <string name="settleGameCheckBasic">HeyGM открыл эту версию и несколько секунд наблюдал за ней, не нажимая клавиш.</string>
+    <string name="settleGameCheckBasicAnswers">Не зависает</string>
+    <string name="settleGameCheckBasicCleanLog">Не сообщает об ошибках</string>
+    <string name="settleGameCheckBasicOpens">Открывается и не закрывается</string>
+    <string name="settleGameCheckBasicOwnFiles">Использует только свои файлы</string>
+    <string name="settleGameCheckBasicShows">Показывает картинку, а не один цвет</string>
     <string name="settleGameCheckCouldNotTell">не удалось понять</string>
     <string name="settleGameCheckEarlier">выполнена на более ранней версии</string>
+    <string name="settleGameCheckElsewhere">Файлы находятся на другом компьютере, поэтому HeyGM не смог открыть игру.</string>
     <string name="settleGameCheckFailed">не пройдена</string>
     <string name="settleGameCheckLabel">Проверка игры</string>
+    <string name="settleGameCheckNoPage">Сам HeyGM может открыть только игру, которая работает в браузере, а в этой версии такой нет. Помощник может добавить проверки именно для этой игры.</string>
+    <string name="settleGameCheckNotChecked">не проверена</string>
+    <string name="settleGameCheckNotOpened">HeyGM не смог открыть игру здесь.</string>
     <string name="settleGameCheckNotPlayed">В эту версию ещё никто не играл.</string>
     <string name="settleGameCheckPartlyTested">проверено не всё</string>
     <string name="settleGameCheckPassed">пройдена</string>
@@ -12065,6 +12075,7 @@
     <string name="settleGameCheckRowFailed">%1$s: не пройдено.</string>
     <string name="settleGameCheckRowNotTested">%1$s: не проверено.</string>
     <string name="settleGameCheckRowPassed">%1$s: пройдено.</string>
+    <string name="settleGameCheckRuns">открывается и работает</string>
     <string name="settleHoldAllowance">она ждёт, когда восстановится лимит вашего тарифа — подождите или выполните слияние сами</string>
     <string name="settleHoldAlreadyMerged">она уже слита</string>
     <string name="settleHoldAnswerTask">её результат — ответ, а не изменение, поэтому сливать нечего</string>

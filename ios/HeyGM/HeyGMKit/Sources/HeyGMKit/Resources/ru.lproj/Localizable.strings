@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "Без оценки. Небольшие изменения делает обычный ИИ без добавок.";
 "gamePlainSafe" = "Ваша игра не тронута";
 "gamePlainSafeWhy" = "Это изменение ждёт в отдельной копии, пока вы не скажете «да».";
-"gamePlainUnchecked" = "Выполнены только собственные проверки вашей игры, если они есть. Что изменилось, рассказано словами помощника.";
+"gamePlainUnchecked" = "Проверено только то, что показывает «Проверка игры». Что изменилось, рассказано словами помощника.";
 "gamePlanDemo" = "Подготовить демо с GM";
 "gamePlanGo" = "План хороший. Строить";
 "gamePlanMake" = "Составьте план игры";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "после слияния ждёт, пока вы нажмёте «Запустить»";
 "settleFollowupDeferredSentence" = "Она ждёт, пока это изменение будет слито, а затем — пока вы нажмёте «Запустить». Это слияние она не задерживает.";
 "settleFollowupFilingVerdict" = "Вердикт вашего GM: %1$@";
+"settleGameCheckBasic" = "HeyGM открыл эту версию и несколько секунд наблюдал за ней, не нажимая клавиш.";
+"settleGameCheckBasicAnswers" = "Не зависает";
+"settleGameCheckBasicCleanLog" = "Не сообщает об ошибках";
+"settleGameCheckBasicOpens" = "Открывается и не закрывается";
+"settleGameCheckBasicOwnFiles" = "Использует только свои файлы";
+"settleGameCheckBasicShows" = "Показывает картинку, а не один цвет";
 "settleGameCheckCouldNotTell" = "не удалось понять";
 "settleGameCheckEarlier" = "выполнена на более ранней версии";
+"settleGameCheckElsewhere" = "Файлы находятся на другом компьютере, поэтому HeyGM не смог открыть игру.";
 "settleGameCheckFailed" = "не пройдена";
 "settleGameCheckLabel" = "Проверка игры";
+"settleGameCheckNoPage" = "Сам HeyGM может открыть только игру, которая работает в браузере, а в этой версии такой нет. Помощник может добавить проверки именно для этой игры.";
+"settleGameCheckNotChecked" = "не проверена";
+"settleGameCheckNotOpened" = "HeyGM не смог открыть игру здесь.";
 "settleGameCheckNotPlayed" = "В эту версию ещё никто не играл.";
 "settleGameCheckPartlyTested" = "проверено не всё";
 "settleGameCheckPassed" = "пройдена";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@: не пройдено.";
 "settleGameCheckRowNotTested" = "%1$@: не проверено.";
 "settleGameCheckRowPassed" = "%1$@: пройдено.";
+"settleGameCheckRuns" = "открывается и работает";
 "settleHoldAllowance" = "она ждёт, когда восстановится лимит вашего тарифа — подождите или выполните слияние сами";
 "settleHoldAlreadyMerged" = "она уже слита";
 "settleHoldAnswerTask" = "её результат — ответ, а не изменение, поэтому сливать нечего";

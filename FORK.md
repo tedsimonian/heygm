@@ -22,7 +22,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
 - **Game code.** Added our own skill, `game-code`, a page of facts for choosing a coding language.
 - **Game techniques.** Added our own skill, `game-techniques`, on choosing how saving, storage, levels, luck and enemies work, with a script that draws what each choice gives the player, and when a small playable demo is worth making.
-- **Game checks.** HeyGM builds, tests and plays a game with a map before it asks the person to accept a version (`docs/game-map.md`).
+- **Game checks.** HeyGM checks every version of a game before it asks the person to accept it: it builds, tests and plays a game with a map, and opens and watches a web game without one (`docs/game-map.md`).
 - **The GM.** The agent the person talks to is called the GM in every language.
 - **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).

@@ -594,7 +594,7 @@ export class CrewmateCards {
     input: DeclaredCardInput & { selectedRequest?: number },
     checkedHead?: string,
     presentationChecked?: { revision: number; head: string },
-    gameMapped?: boolean,
+    isGame?: boolean,
   ): string | Promise<string> {
     const stopped = allowsStop(input, () => this.options.tasks.timeline(task.id));
     const asked = mergeOf(input.actions);
@@ -790,9 +790,9 @@ export class CrewmateCards {
         return this.addCrewmateCard(task, input, head, presentationChecked);
       });
     }
-    // A game with a map is offered only at a version HeyGM checked itself
+    // A game is offered only at a version HeyGM checked itself
     // (docs/game-map.md); show_merge_card runs those checks. Reading whether
-    // the project has a map waits on the disk, so the card comes back here with it.
+    // the project is one waits on the disk, so the card comes back here with it.
     const gameUnchecked =
       mergesOwn(input.actions) && before?.delivery?.ci !== "merged"
         ? gameCheckRefusal(
@@ -801,11 +801,11 @@ export class CrewmateCards {
             "crewmate",
           )
         : undefined;
-    if (gameUnchecked && gameMapped === undefined && this.options.gameChecks)
+    if (gameUnchecked && isGame === undefined && this.options.gameChecks)
       return this.options.gameChecks
         .applies(task.id)
-        .then((mapped) =>
-          this.addCrewmateCard(task, input, checkedHead, presentationChecked, mapped),
+        .then((applies) =>
+          this.addCrewmateCard(task, input, checkedHead, presentationChecked, applies),
         );
     // The task's holds speak before the card's shape: a card the task
     // cannot take at all is refused for that, not for its headings.
@@ -872,7 +872,7 @@ export class CrewmateCards {
         );
       }
     }
-    if (gameUnchecked && gameMapped)
+    if (gameUnchecked && isGame)
       throw new CardRefusedError(
         `Card refused: ${gameUnchecked}`,
         "shape",

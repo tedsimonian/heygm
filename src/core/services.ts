@@ -659,6 +659,10 @@ async function buildServices(
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     playtests,
+    isGame: async (repoId) => {
+      await gameNotebook.look([repoId]);
+      return gameNotebook.isGame(repoId);
+    },
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,

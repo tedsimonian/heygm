@@ -10416,10 +10416,20 @@ public enum PhoneMessages {
     public static func `settleFollowupDeferred`() -> String { PhoneWords.format("settleFollowupDeferred", []) }
     public static func `settleFollowupDeferredSentence`() -> String { PhoneWords.format("settleFollowupDeferredSentence", []) }
     public static func `settleFollowupFilingVerdict`(`verdict`: String) -> String { PhoneWords.format("settleFollowupFilingVerdict", [`verdict`]) }
+    public static func `settleGameCheckBasic`() -> String { PhoneWords.format("settleGameCheckBasic", []) }
+    public static func `settleGameCheckBasicAnswers`() -> String { PhoneWords.format("settleGameCheckBasicAnswers", []) }
+    public static func `settleGameCheckBasicCleanLog`() -> String { PhoneWords.format("settleGameCheckBasicCleanLog", []) }
+    public static func `settleGameCheckBasicOpens`() -> String { PhoneWords.format("settleGameCheckBasicOpens", []) }
+    public static func `settleGameCheckBasicOwnFiles`() -> String { PhoneWords.format("settleGameCheckBasicOwnFiles", []) }
+    public static func `settleGameCheckBasicShows`() -> String { PhoneWords.format("settleGameCheckBasicShows", []) }
     public static func `settleGameCheckCouldNotTell`() -> String { PhoneWords.format("settleGameCheckCouldNotTell", []) }
     public static func `settleGameCheckEarlier`() -> String { PhoneWords.format("settleGameCheckEarlier", []) }
+    public static func `settleGameCheckElsewhere`() -> String { PhoneWords.format("settleGameCheckElsewhere", []) }
     public static func `settleGameCheckFailed`() -> String { PhoneWords.format("settleGameCheckFailed", []) }
     public static func `settleGameCheckLabel`() -> String { PhoneWords.format("settleGameCheckLabel", []) }
+    public static func `settleGameCheckNoPage`() -> String { PhoneWords.format("settleGameCheckNoPage", []) }
+    public static func `settleGameCheckNotChecked`() -> String { PhoneWords.format("settleGameCheckNotChecked", []) }
+    public static func `settleGameCheckNotOpened`() -> String { PhoneWords.format("settleGameCheckNotOpened", []) }
     public static func `settleGameCheckNotPlayed`() -> String { PhoneWords.format("settleGameCheckNotPlayed", []) }
     public static func `settleGameCheckPartlyTested`() -> String { PhoneWords.format("settleGameCheckPartlyTested", []) }
     public static func `settleGameCheckPassed`() -> String { PhoneWords.format("settleGameCheckPassed", []) }
@@ -10427,6 +10437,7 @@ public enum PhoneMessages {
     public static func `settleGameCheckRowFailed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowFailed", [`what`]) }
     public static func `settleGameCheckRowNotTested`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowNotTested", [`what`]) }
     public static func `settleGameCheckRowPassed`(`what`: String) -> String { PhoneWords.format("settleGameCheckRowPassed", [`what`]) }
+    public static func `settleGameCheckRuns`() -> String { PhoneWords.format("settleGameCheckRuns", []) }
     public static func `settleHoldAllowance`() -> String { PhoneWords.format("settleHoldAllowance", []) }
     public static func `settleHoldAlreadyMerged`() -> String { PhoneWords.format("settleHoldAlreadyMerged", []) }
     public static func `settleHoldAnswerTask`() -> String { PhoneWords.format("settleHoldAnswerTask", []) }
@@ -22451,10 +22462,20 @@ extension PhoneWords {
         "settleFollowupDeferred": [],
         "settleFollowupDeferredSentence": [],
         "settleFollowupFilingVerdict": ["verdict"],
+        "settleGameCheckBasic": [],
+        "settleGameCheckBasicAnswers": [],
+        "settleGameCheckBasicCleanLog": [],
+        "settleGameCheckBasicOpens": [],
+        "settleGameCheckBasicOwnFiles": [],
+        "settleGameCheckBasicShows": [],
         "settleGameCheckCouldNotTell": [],
         "settleGameCheckEarlier": [],
+        "settleGameCheckElsewhere": [],
         "settleGameCheckFailed": [],
         "settleGameCheckLabel": [],
+        "settleGameCheckNoPage": [],
+        "settleGameCheckNotChecked": [],
+        "settleGameCheckNotOpened": [],
         "settleGameCheckNotPlayed": [],
         "settleGameCheckPartlyTested": [],
         "settleGameCheckPassed": [],
@@ -22462,6 +22483,7 @@ extension PhoneWords {
         "settleGameCheckRowFailed": ["what"],
         "settleGameCheckRowNotTested": ["what"],
         "settleGameCheckRowPassed": ["what"],
+        "settleGameCheckRuns": [],
         "settleHoldAllowance": [],
         "settleHoldAlreadyMerged": [],
         "settleHoldAnswerTask": [],

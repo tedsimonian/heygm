@@ -40,6 +40,8 @@ import {
 } from "@shared/checksSpan";
 import { type FactDotState, factDotSvg } from "@shared/factDot";
 import {
+  type BasicCheckId,
+  type BasicOutcome,
   type GameCheck,
   type GameCheckResult,
   gameCheckVerdict,
@@ -815,7 +817,7 @@ export class SettleFacts {
         state("review", "running", label, saidMark(REVIEW_SAID.open));
       }
     }
-    // HeyGM's own checks of a game with a map (docs/game-map.md): the weakest
+    // HeyGM's own checks of a game (docs/game-map.md): the weakest
     // answer in the open and each check on rest, so a part nobody tested is
     // never read as a pass.
     const game = scoped ? undefined : factsDelivery?.gameCheck;
@@ -826,7 +828,7 @@ export class SettleFacts {
         "game-check",
         older ? "warn" : GAME_CHECK_DOT[verdict],
         said("settleGameCheckLabel"),
-        saidMark(older ? said("settleGameCheckEarlier") : GAME_CHECK_SAID[verdict]),
+        saidMark(older ? said("settleGameCheckEarlier") : gameCheckSaid(game, verdict)),
         gameCheckRest(game),
       );
     }
@@ -1605,13 +1607,42 @@ const GAME_CHECK_SAID = {
 } as const satisfies Record<GameCheckResult, Said>;
 /** One check on rest, with the game's own words for what it proves. */
 const GAME_CHECK_ROW_SAID = {
-  passed: (what: string) => said("settleGameCheckRowPassed", { what }),
-  failed: (what: string) => said("settleGameCheckRowFailed", { what }),
-  "could-not-tell": (what: string) => said("settleGameCheckRowCouldNotTell", { what }),
-  "not-tested": (what: string) => said("settleGameCheckRowNotTested", { what }),
-} as const satisfies Record<GameCheckResult, (what: string) => Said>;
+  passed: (what: SaidPart | string) => said("settleGameCheckRowPassed", { what }),
+  failed: (what: SaidPart | string) => said("settleGameCheckRowFailed", { what }),
+  "could-not-tell": (what: SaidPart | string) => said("settleGameCheckRowCouldNotTell", { what }),
+  "not-tested": (what: SaidPart | string) => said("settleGameCheckRowNotTested", { what }),
+} as const satisfies Record<GameCheckResult, (what: SaidPart | string) => Said>;
+/** A basic check in the open says what it saw, so its pass never reads as a tested game. */
+function gameCheckSaid(game: GameCheck, verdict: GameCheckResult): Said {
+  if (!game.basic) return GAME_CHECK_SAID[verdict];
+  if (game.basic !== "ran") return said("settleGameCheckNotChecked");
+  return verdict === "passed" ? said("settleGameCheckRuns") : GAME_CHECK_SAID[verdict];
+}
+/** How the basic check looked at the game, or why it did not. */
+const BASIC_CHECK_SAID = {
+  ran: said("settleGameCheckBasic"),
+  "no-page": said("settleGameCheckNoPage"),
+  elsewhere: said("settleGameCheckElsewhere"),
+  "not-opened": said("settleGameCheckNotOpened"),
+} as const satisfies Record<BasicOutcome, Said>;
+/** What the basic check looks for, which the app words, as no game map does. */
+const BASIC_ROW_SAID = {
+  opens: saidPart("settleGameCheckBasicOpens"),
+  answers: saidPart("settleGameCheckBasicAnswers"),
+  shows: saidPart("settleGameCheckBasicShows"),
+  "clean-log": saidPart("settleGameCheckBasicCleanLog"),
+  "own-files": saidPart("settleGameCheckBasicOwnFiles"),
+} as const satisfies Record<BasicCheckId, SaidPart>;
+
 /** Each check on rest, led by the plain fact that nobody played it when nothing did. */
 function gameCheckRest(game: GameCheck): SaidSentence | undefined {
+  if (game.basic)
+    return [
+      BASIC_CHECK_SAID[game.basic],
+      ...(game.basic === "ran" ? game.rows : []).map((row) =>
+        GAME_CHECK_ROW_SAID[row.result](BASIC_ROW_SAID[row.id as BasicCheckId] ?? row.what),
+      ),
+    ];
   const [first, ...more] = [
     ...(gameNotPlayed(game) ? [said("settleGameCheckNotPlayed")] : []),
     ...game.rows

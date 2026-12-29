@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "未評価です。小さな変更は、何も加えない普通の AI が行います。";
 "gamePlainSafe" = "ゲームはそのままです";
 "gamePlainSafeWhy" = "この変更は、あなたが「はい」と言うまで別のコピーで待っています。";
-"gamePlainUnchecked" = "ゲーム自身のチェックがあれば、それだけを実行しました。変更点はヘルパー自身の言葉です。";
+"gamePlainUnchecked" = "「ゲームのチェック」に表示されている内容以外は確認していません。変更点はヘルパー自身の言葉です。";
 "gamePlanDemo" = "GM とデモを準備する";
 "gamePlanGo" = "計画はこれでよい。作る";
 "gamePlanMake" = "ゲームの計画を作る";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "このマージ後、あなたが開始を押すのを待ちます";
 "settleFollowupDeferredSentence" = "このマージを待ち、その後あなたが開始を押すのを待ちます。このマージを止めません。";
 "settleFollowupFilingVerdict" = "GMの判断: %1$@";
+"settleGameCheckBasic" = "HeyGMがこのバージョンを開き、キーを押さずに数秒間見守りました。";
+"settleGameCheckBasicAnswers" = "フリーズしない";
+"settleGameCheckBasicCleanLog" = "エラーを報告しない";
+"settleGameCheckBasicOpens" = "開いて、開いたままになる";
+"settleGameCheckBasicOwnFiles" = "自分のファイルだけを使う";
+"settleGameCheckBasicShows" = "一色の画面ではなく、絵が表示される";
 "settleGameCheckCouldNotTell" = "判定できず";
 "settleGameCheckEarlier" = "以前のバージョンで実行";
+"settleGameCheckElsewhere" = "ファイルが別のコンピューターにあるため、HeyGMはゲームを開けませんでした。";
 "settleGameCheckFailed" = "不合格";
 "settleGameCheckLabel" = "ゲームのチェック";
+"settleGameCheckNoPage" = "HeyGMが自分で開けるのはブラウザで動くゲームだけで、このバージョンには見つかりませんでした。ヘルパーがこのゲーム専用のチェックを追加できます。";
+"settleGameCheckNotChecked" = "未確認";
+"settleGameCheckNotOpened" = "HeyGMはここでゲームを開けませんでした。";
 "settleGameCheckNotPlayed" = "このバージョンはまだ誰もプレイしていません。";
 "settleGameCheckPartlyTested" = "一部未テスト";
 "settleGameCheckPassed" = "合格";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@：不合格。";
 "settleGameCheckRowNotTested" = "%1$@：未テスト。";
 "settleGameCheckRowPassed" = "%1$@：合格。";
+"settleGameCheckRuns" = "起動して動作";
 "settleHoldAllowance" = "プランの利用枠が戻るのを待っています - そのまま待つか、自分でマージしてください";
 "settleHoldAlreadyMerged" = "すでにマージされています";
 "settleHoldAnswerTask" = "成果は変更ではなく回答なので、マージするものがありません";

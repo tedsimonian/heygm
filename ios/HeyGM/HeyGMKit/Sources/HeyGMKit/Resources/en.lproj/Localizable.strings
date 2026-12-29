@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "Not rated. Small changes go to a plain AI with nothing added.";
 "gamePlainSafe" = "Your game is untouched";
 "gamePlainSafeWhy" = "This change waits in its own copy until you say yes.";
-"gamePlainUnchecked" = "Only your game's own checks were run, if it has any. What changed is told in the helper's own words.";
+"gamePlainUnchecked" = "Nothing was checked except what Game check shows. What changed is told in the helper's own words.";
 "gamePlanDemo" = "Prepare the demo with the GM";
 "gamePlanGo" = "The plan is good. Build it";
 "gamePlanMake" = "Make a plan for your game";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "after this merges, waits for your Start";
 "settleFollowupDeferredSentence" = "It waits for this to merge, then for your Start. It does not hold this merge up.";
 "settleFollowupFilingVerdict" = "Your GM’s verdict: %1$@";
+"settleGameCheckBasic" = "HeyGM opened this version and watched it for a few seconds, without pressing any key.";
+"settleGameCheckBasicAnswers" = "It does not freeze";
+"settleGameCheckBasicCleanLog" = "It reports no errors";
+"settleGameCheckBasicOpens" = "It opens and stays open";
+"settleGameCheckBasicOwnFiles" = "It uses only its own files";
+"settleGameCheckBasicShows" = "It shows a picture, not one flat color";
 "settleGameCheckCouldNotTell" = "could not tell";
 "settleGameCheckEarlier" = "ran on an earlier version";
+"settleGameCheckElsewhere" = "The files are on another computer, so HeyGM could not open the game.";
 "settleGameCheckFailed" = "failed";
 "settleGameCheckLabel" = "Game check";
+"settleGameCheckNoPage" = "HeyGM can open only a game that runs in a browser by itself, and found none in this version. A helper can add checks made for this game.";
+"settleGameCheckNotChecked" = "not checked";
+"settleGameCheckNotOpened" = "HeyGM could not open the game here.";
 "settleGameCheckNotPlayed" = "Nobody has played this version yet.";
 "settleGameCheckPartlyTested" = "partly not tested";
 "settleGameCheckPassed" = "passed";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@: failed.";
 "settleGameCheckRowNotTested" = "%1$@: not tested.";
 "settleGameCheckRowPassed" = "%1$@: passed.";
+"settleGameCheckRuns" = "opens and runs";
 "settleHoldAllowance" = "it is waiting for your plan's allowance to come back - wait for it, or press Merge yourself";
 "settleHoldAlreadyMerged" = "it is already merged";
 "settleHoldAnswerTask" = "it delivers an answer, not a change, so there is nothing to merge";

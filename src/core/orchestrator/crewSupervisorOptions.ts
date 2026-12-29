@@ -766,7 +766,7 @@ export type CrewSupervisorOptions = {
   mergeReview?: (taskId: string, reviewId: string, guard?: MergeGuard) => Promise<PrOutcome>;
   /** Whether a stored review may be offered now. Absent in tests that publish unchecked. */
   reviewGate?: (taskId: string, reviewId: string) => Promise<string | undefined>;
-  /** HeyGM's own checks of a game with a map (docs/game-map.md), which a merge card waits for. */
+  /** HeyGM's own checks of a game (docs/game-map.md), which a merge card waits for. */
   gameChecks?: Pick<import("../factory/gameChecks").GameChecks, "applies">;
   /**
    * The captain's click on a `request_write` card (FI3-1571 piece 4): send
@@ -856,6 +856,7 @@ export type CrewSupervisorOptions = {
   mergeCardSteps?: (
     taskId: string,
     story?: import("@shared/changePresentation").StagedChangePresentation,
+    ask?: import("../factory/gameChecks").GameCheckAsk,
   ) => Promise<import("./mergeCardSteps").MergeCardWalk>;
   /**
    * The saved story as its merge card shows it. `pictures` are the copies

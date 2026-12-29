@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "未评级。小改动由不加任何内容的普通 AI 完成。";
 "gamePlainSafe" = "你的游戏没有动过";
 "gamePlainSafeWhy" = "在你同意之前，这个改动只在单独的副本里。";
-"gamePlainUnchecked" = "只运行了你的游戏自带的检查（如果有）。改动内容是助手自己的说明。";
+"gamePlainUnchecked" = "除了“游戏检查”显示的内容，没有做其他检查。改动内容是助手自己的说明。";
 "gamePlanDemo" = "和 GM 一起准备演示版";
 "gamePlanGo" = "计划不错。开始做";
 "gamePlanMake" = "为你的游戏做个计划";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "合并后，等待你按下开始";
 "settleFollowupDeferredSentence" = "等待这次合并，然后等待你按下开始。它不会拖住这次合并。";
 "settleFollowupFilingVerdict" = "GM 的判断：%1$@";
+"settleGameCheckBasic" = "HeyGM 打开了这个版本，观察了几秒，没有按任何键。";
+"settleGameCheckBasicAnswers" = "不会卡死";
+"settleGameCheckBasicCleanLog" = "没有报告错误";
+"settleGameCheckBasicOpens" = "能打开并保持打开";
+"settleGameCheckBasicOwnFiles" = "只使用自己的文件";
+"settleGameCheckBasicShows" = "显示画面，而不是单一颜色";
 "settleGameCheckCouldNotTell" = "无法判断";
 "settleGameCheckEarlier" = "在较早版本上运行";
+"settleGameCheckElsewhere" = "文件在另一台电脑上，所以 HeyGM 无法打开游戏。";
 "settleGameCheckFailed" = "未通过";
 "settleGameCheckLabel" = "游戏检查";
+"settleGameCheckNoPage" = "HeyGM 自己只能打开在浏览器里运行的游戏，而这个版本里没有。助手可以为这个游戏添加专门的检查。";
+"settleGameCheckNotChecked" = "未检查";
+"settleGameCheckNotOpened" = "HeyGM 无法在这里打开游戏。";
 "settleGameCheckNotPlayed" = "还没有人玩过这个版本。";
 "settleGameCheckPartlyTested" = "部分未测试";
 "settleGameCheckPassed" = "通过";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@：未通过。";
 "settleGameCheckRowNotTested" = "%1$@：未测试。";
 "settleGameCheckRowPassed" = "%1$@：通过。";
+"settleGameCheckRuns" = "能打开并运行";
 "settleHoldAllowance" = "它在等你的套餐额度恢复——等一等，或者自己合并";
 "settleHoldAlreadyMerged" = "它已经合并";
 "settleHoldAnswerTask" = "它交付的是答复而不是改动，所以没有可合并的内容";

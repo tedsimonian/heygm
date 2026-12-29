@@ -3568,7 +3568,7 @@
     <string name="gamePlainRisk">未評価です。小さな変更は、何も加えない普通の AI が行います。</string>
     <string name="gamePlainSafe">ゲームはそのままです</string>
     <string name="gamePlainSafeWhy">この変更は、あなたが「はい」と言うまで別のコピーで待っています。</string>
-    <string name="gamePlainUnchecked">ゲーム自身のチェックがあれば、それだけを実行しました。変更点はヘルパー自身の言葉です。</string>
+    <string name="gamePlainUnchecked">「ゲームのチェック」に表示されている内容以外は確認していません。変更点はヘルパー自身の言葉です。</string>
     <string name="gamePlanDemo">GM とデモを準備する</string>
     <string name="gamePlanGo">計画はこれでよい。作る</string>
     <string name="gamePlanMake">ゲームの計画を作る</string>
@@ -11070,10 +11070,20 @@
     <string name="settleFollowupDeferred">このマージ後、あなたが開始を押すのを待ちます</string>
     <string name="settleFollowupDeferredSentence">このマージを待ち、その後あなたが開始を押すのを待ちます。このマージを止めません。</string>
     <string name="settleFollowupFilingVerdict">GMの判断: %1$s</string>
+    <string name="settleGameCheckBasic">HeyGMがこのバージョンを開き、キーを押さずに数秒間見守りました。</string>
+    <string name="settleGameCheckBasicAnswers">フリーズしない</string>
+    <string name="settleGameCheckBasicCleanLog">エラーを報告しない</string>
+    <string name="settleGameCheckBasicOpens">開いて、開いたままになる</string>
+    <string name="settleGameCheckBasicOwnFiles">自分のファイルだけを使う</string>
+    <string name="settleGameCheckBasicShows">一色の画面ではなく、絵が表示される</string>
     <string name="settleGameCheckCouldNotTell">判定できず</string>
     <string name="settleGameCheckEarlier">以前のバージョンで実行</string>
+    <string name="settleGameCheckElsewhere">ファイルが別のコンピューターにあるため、HeyGMはゲームを開けませんでした。</string>
     <string name="settleGameCheckFailed">不合格</string>
     <string name="settleGameCheckLabel">ゲームのチェック</string>
+    <string name="settleGameCheckNoPage">HeyGMが自分で開けるのはブラウザで動くゲームだけで、このバージョンには見つかりませんでした。ヘルパーがこのゲーム専用のチェックを追加できます。</string>
+    <string name="settleGameCheckNotChecked">未確認</string>
+    <string name="settleGameCheckNotOpened">HeyGMはここでゲームを開けませんでした。</string>
     <string name="settleGameCheckNotPlayed">このバージョンはまだ誰もプレイしていません。</string>
     <string name="settleGameCheckPartlyTested">一部未テスト</string>
     <string name="settleGameCheckPassed">合格</string>
@@ -11081,6 +11091,7 @@
     <string name="settleGameCheckRowFailed">%1$s：不合格。</string>
     <string name="settleGameCheckRowNotTested">%1$s：未テスト。</string>
     <string name="settleGameCheckRowPassed">%1$s：合格。</string>
+    <string name="settleGameCheckRuns">起動して動作</string>
     <string name="settleHoldAllowance">プランの利用枠が戻るのを待っています - そのまま待つか、自分でマージしてください</string>
     <string name="settleHoldAlreadyMerged">すでにマージされています</string>
     <string name="settleHoldAnswerTask">成果は変更ではなく回答なので、マージするものがありません</string>

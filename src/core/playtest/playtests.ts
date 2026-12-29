@@ -10,6 +10,7 @@ import {
   type PlaytestReport,
   type PlaytestTarget,
   type PlaytestView,
+  playtestLimitsSchema,
   playtestPlanSchema,
   playtestReportSchema,
 } from "@shared/playtest";
@@ -58,6 +59,28 @@ export type PlaytestRequest = {
   /** Runs one after another with the same visit are one test to the person, who is asked once. */
   visit?: string;
 };
+
+/** The page to open, as its folder and file inside the game folder. */
+export type WatchedPage = { folder: string; page: string };
+
+const WATCH_MS = 5_000;
+
+/** Its picture may stand still, as a title does, so only a page that stops answering counts as frozen. */
+function watchPlan({ folder, page }: WatchedPage): PlaytestPlan {
+  return {
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    name: "Opens and runs",
+    target: "web",
+    start: { folder, page },
+    seed: null,
+    // Small, so a bare little game is not lost in a big empty page.
+    screen: { width: 960, height: 540 },
+    animated: false,
+    steps: [{ forMs: WATCH_MS, picture: "open" }],
+    checks: [],
+    limits: playtestLimitsSchema.parse({}),
+  };
+}
 
 export type PlaytestsOptions = {
   file: string;
@@ -172,16 +195,35 @@ export class Playtests {
 
   /** Plays one plan and answers its report, saved beside the game. A game's own trouble is a result, never a throw. */
   run(request: PlaytestRequest): Promise<PlaytestReport> {
-    const turn = this.line.then(() => this.runNow(request));
+    return this.inLine(() => {
+      const parsed = playtestPlanSchema.safeParse(request.plan);
+      if (!parsed.success)
+        throw new Error(`The plan cannot be played: ${z.prettifyError(parsed.error)}`);
+      return this.runNow(request, parsed.data);
+    });
+  }
+
+  /**
+   * Opens a web game for a few seconds and only looks (docs/playtest.md,
+   * "Permission"). It asks nothing, as the picture diary does not: the page is
+   * hidden and silent, reaches only the game's own files and gets no key.
+   */
+  watch(request: Omit<PlaytestRequest, "plan" | "withoutInput" | "visit"> & WatchedPage) {
+    return this.inLine(() => this.runNow(request, watchPlan(request), true));
+  }
+
+  private inLine(play: () => Promise<PlaytestReport>): Promise<PlaytestReport> {
+    const turn = this.line.then(play);
     this.line = turn.catch(() => {});
     return turn;
   }
 
-  private async runNow(request: PlaytestRequest): Promise<PlaytestReport> {
-    const parsed = playtestPlanSchema.safeParse(request.plan);
-    if (!parsed.success)
-      throw new Error(`The plan cannot be played: ${z.prettifyError(parsed.error)}`);
-    const plan = parsed.data;
+  private async runNow(
+    request: Omit<PlaytestRequest, "plan">,
+    plan: PlaytestPlan,
+    /** Only opened and looked at: no question, and no result in the person's list of tests. */
+    watched = false,
+  ): Promise<PlaytestReport> {
     const signal = request.signal ?? new AbortController().signal;
     const game = request.game ?? { id: request.gameDir, name: basename(request.gameDir) };
     const startedAt = new Date();
@@ -207,7 +249,7 @@ export class Playtests {
     const folder = join(request.gameDir, RUNS_FOLDER, id);
     try {
       const start = this.starter(plan.target);
-      await this.permitVisit(game, plan, signal, request.visit);
+      if (!watched) await this.permitVisit(game, plan, signal, request.visit);
       await keepRunsOutOfGit(request.gameDir);
       report.source = await sourceOf(request.gameDir);
       const built =
@@ -215,8 +257,10 @@ export class Playtests {
           ? plan.start.folder
           : (plan.start.folder ??
             dirname("apk" in plan.start ? plan.start.apk : plan.start.program));
-      report.build = await fingerprint(request.gameDir, built);
-      const firstStart = !(await this.playedBefore(request.gameDir, report.build?.sha256));
+      // Reading every file of a big game costs more than the look itself.
+      if (!watched) report.build = await fingerprint(request.gameDir, built);
+      const firstStart =
+        report.build && !(await this.playedBefore(request.gameDir, report.build.sha256));
       await mkdir(folder, { recursive: true });
       this.playing = game;
       this.tell();
@@ -228,9 +272,10 @@ export class Playtests {
       });
       const { checks, numbers } = judge(plan, seen);
       report.checks = checks;
-      report.numbers = { firstStart, ...numbers };
+      report.numbers = { ...(firstStart === null ? {} : { firstStart }), ...numbers };
       report.machine.drawnBy = seen.drawnBy.slice(0, 300);
       report.machine.graphicsCard = seen.graphicsCard;
+      if (seen.outside.length > 0) report.outside = seen.outside.map((from) => from.slice(0, 300));
       for (const [name, picture] of seen.pictures) {
         await writeFile(join(folder, `${name}.png`), encodePng(picture));
         report.pictures.push(`${name}.png`);
@@ -254,7 +299,7 @@ export class Playtests {
       .catch(() => {});
     const { target, result, reason, endedAt } = report;
     // A run with the keys left out is meant to fail, so the person is not shown it as a result.
-    if (!report.withoutInput)
+    if (!report.withoutInput && !watched)
       this.runs = [{ id, game, target, result, reason, endedAt }, ...this.runs].slice(
         0,
         RUNS_SHOWN,

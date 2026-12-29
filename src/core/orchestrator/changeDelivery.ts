@@ -27,7 +27,7 @@ export type ChangeDelivery = {
   publication: ChangePublication;
   /** show_merge_card's steps up to the card: the story, the push, the proof and the publication. */
   mergeCard: MergeCardSteps;
-  /** HeyGM's own checks of a game with a map (docs/game-map.md). */
+  /** HeyGM's own checks of a game (docs/game-map.md). */
   games: GameChecks;
   /** New comments on a task's or a batch's pull request (docs/forge.md, "Comments on a pull request"). */
   comments: PullComments;
@@ -53,6 +53,7 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     head: (taskId) => publication.presentationHead(taskId),
     steer: options.steer,
     playtests: options.playtests,
+    ...options.games,
     now: options.now ?? Date.now,
   });
   return {

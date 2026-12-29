@@ -3792,7 +3792,7 @@
     <string name="gamePlainRisk">Sem avaliação. Mudanças pequenas são feitas por uma IA sem extras.</string>
     <string name="gamePlainSafe">Seu jogo está intacto</string>
     <string name="gamePlainSafeWhy">Esta mudança espera em uma cópia própria até você dizer sim.</string>
-    <string name="gamePlainUnchecked">Só rodaram as verificações do próprio jogo, se ele tiver alguma. O que mudou está nas palavras do ajudante.</string>
+    <string name="gamePlainUnchecked">Nada foi verificado além do que aparece em Teste do jogo. O que mudou está nas palavras do ajudante.</string>
     <string name="gamePlanDemo">Preparar a demo com o GM</string>
     <string name="gamePlanGo">O plano está bom. Construir</string>
     <string name="gamePlanMake">Faça um plano para o seu jogo</string>
@@ -11726,10 +11726,20 @@
     <string name="settleFollowupDeferred">depois desta mesclagem, aguarda você pressionar Iniciar</string>
     <string name="settleFollowupDeferredSentence">Aguarda esta mesclagem e depois que você pressione Iniciar. Não segura esta mesclagem.</string>
     <string name="settleFollowupFilingVerdict">Parecer do seu GM: %1$s</string>
+    <string name="settleGameCheckBasic">O HeyGM abriu esta versão e a observou por alguns segundos, sem apertar nenhuma tecla.</string>
+    <string name="settleGameCheckBasicAnswers">Ele não trava</string>
+    <string name="settleGameCheckBasicCleanLog">Ele não informa erros</string>
+    <string name="settleGameCheckBasicOpens">Ele abre e continua aberto</string>
+    <string name="settleGameCheckBasicOwnFiles">Ele usa só os próprios arquivos</string>
+    <string name="settleGameCheckBasicShows">Ele mostra uma imagem, não uma cor só</string>
     <string name="settleGameCheckCouldNotTell">resultado incerto</string>
     <string name="settleGameCheckEarlier">feito em uma versão anterior</string>
+    <string name="settleGameCheckElsewhere">Os arquivos estão em outro computador, então o HeyGM não conseguiu abrir o jogo.</string>
     <string name="settleGameCheckFailed">falhou</string>
     <string name="settleGameCheckLabel">Teste do jogo</string>
+    <string name="settleGameCheckNoPage">Sozinho, o HeyGM só consegue abrir um jogo que roda no navegador, e não encontrou nenhum nesta versão. Um ajudante pode adicionar testes feitos para este jogo.</string>
+    <string name="settleGameCheckNotChecked">não verificado</string>
+    <string name="settleGameCheckNotOpened">O HeyGM não conseguiu abrir o jogo aqui.</string>
     <string name="settleGameCheckNotPlayed">Ninguém jogou esta versão ainda.</string>
     <string name="settleGameCheckPartlyTested">em parte não testado</string>
     <string name="settleGameCheckPassed">passou</string>
@@ -11737,6 +11747,7 @@
     <string name="settleGameCheckRowFailed">%1$s: falhou.</string>
     <string name="settleGameCheckRowNotTested">%1$s: não testado.</string>
     <string name="settleGameCheckRowPassed">%1$s: passou.</string>
+    <string name="settleGameCheckRuns">abre e roda</string>
     <string name="settleHoldAllowance">ela espera a franquia do seu plano voltar - aguarde ou mescle você mesmo</string>
     <string name="settleHoldAlreadyMerged">ela já foi mesclada</string>
     <string name="settleHoldAnswerTask">ela entrega uma resposta, não uma alteração, então não há nada para mesclar</string>

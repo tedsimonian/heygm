@@ -64,6 +64,20 @@ describe("permission to play a game", () => {
     expect(start).toHaveBeenCalledTimes(1);
   });
 
+  it("watches a page without a question, even after a no to playing, and lists no result", async () => {
+    const { playtests, views, start, run, asked, gameDir } = setUp();
+    const refused = run();
+    playtests.answer((await asked()).id, "no");
+    await refused;
+    const before = playtests.view().runs.length;
+    views.length = 0;
+    await playtests.watch({ gameDir, folder: ".", page: "index.html" });
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(start.mock.calls[0]?.[0].plan).toMatchObject({ animated: false, checks: [] });
+    expect(views.flatMap((view) => view.asks)).toEqual([]);
+    expect(playtests.view().runs).toHaveLength(before);
+  });
+
   it("keeps an always for the project across copies and restarts, until it is taken back", async () => {
     const { playtests, options, start, run, asked } = setUp();
     const game = { id: "project-1", name: "Fox Run" };

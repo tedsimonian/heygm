@@ -391,7 +391,7 @@
   "gamePlainRisk": "Not rated. Small changes go to a plain AI with nothing added.",
   "gamePlainSafe": "Your game is untouched",
   "gamePlainSafeWhy": "This change waits in its own copy until you say yes.",
-  "gamePlainUnchecked": "Only your game's own checks were run, if it has any. What changed is told in the helper's own words.",
+  "gamePlainUnchecked": "Nothing was checked except what Game check shows. What changed is told in the helper's own words.",
   "gamePlanDemo": "Prepare the demo with the GM",
   "gamePlanGo": "The plan is good. Build it",
   "gamePlanMake": "Make a plan for your game",

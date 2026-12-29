@@ -111,7 +111,7 @@ export async function offerPlainWork(
         dir: crewmateCardPicturesDir(core.options.paths, task.id),
         taskId: task.id,
       });
-      const steps = await walk(task.id, staged);
+      const steps = await walk(task.id, staged, { plain: true });
       if (steps.stop) return steps.stop.missing;
       // A follow-up's words answer the message on the card that asked for it.
       const open = cards.openMergeCard(task.id);

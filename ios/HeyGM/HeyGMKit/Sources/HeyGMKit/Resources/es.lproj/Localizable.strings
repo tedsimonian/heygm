@@ -3229,7 +3229,7 @@
 "gamePlainRisk" = "Sin valorar. Los cambios pequeños los hace una IA sin nada añadido.";
 "gamePlainSafe" = "Tu juego sigue intacto";
 "gamePlainSafeWhy" = "Este cambio espera en su propia copia hasta que digas que sí.";
-"gamePlainUnchecked" = "Solo se hicieron las comprobaciones propias de tu juego, si las tiene. Lo que cambió está contado con las palabras del ayudante.";
+"gamePlainUnchecked" = "No se comprobó nada más que lo que muestra Prueba del juego. Lo que cambió está contado con las palabras del ayudante.";
 "gamePlanDemo" = "Preparar la demo con el GM";
 "gamePlanGo" = "El plan es bueno. Constrúyelo";
 "gamePlanMake" = "Haz un plan para tu juego";
@@ -10083,10 +10083,20 @@
 "settleFollowupDeferred" = "tras esta fusión, espera a que pulses Iniciar";
 "settleFollowupDeferredSentence" = "Espera a que esto se fusione y luego a que pulses Iniciar. No retrasa esta fusión.";
 "settleFollowupFilingVerdict" = "Veredicto de tu GM: %1$@";
+"settleGameCheckBasic" = "HeyGM abrió esta versión y la observó unos segundos, sin pulsar ninguna tecla.";
+"settleGameCheckBasicAnswers" = "No se queda congelado";
+"settleGameCheckBasicCleanLog" = "No avisa de errores";
+"settleGameCheckBasicOpens" = "Se abre y sigue abierto";
+"settleGameCheckBasicOwnFiles" = "Usa solo sus propios archivos";
+"settleGameCheckBasicShows" = "Muestra una imagen, no un solo color";
 "settleGameCheckCouldNotTell" = "sin resultado claro";
 "settleGameCheckEarlier" = "hecha en una versión anterior";
+"settleGameCheckElsewhere" = "Los archivos están en otro ordenador, así que HeyGM no pudo abrir el juego.";
 "settleGameCheckFailed" = "fallida";
 "settleGameCheckLabel" = "Prueba del juego";
+"settleGameCheckNoPage" = "Por sí solo, HeyGM solo puede abrir juegos que funcionan en un navegador, y no encontró ninguno en esta versión. Un ayudante puede añadir pruebas hechas para este juego.";
+"settleGameCheckNotChecked" = "sin comprobar";
+"settleGameCheckNotOpened" = "HeyGM no pudo abrir el juego aquí.";
 "settleGameCheckNotPlayed" = "Nadie ha jugado aún a esta versión.";
 "settleGameCheckPartlyTested" = "sin probar en parte";
 "settleGameCheckPassed" = "superada";
@@ -10094,6 +10104,7 @@
 "settleGameCheckRowFailed" = "%1$@: fallida.";
 "settleGameCheckRowNotTested" = "%1$@: sin probar.";
 "settleGameCheckRowPassed" = "%1$@: superada.";
+"settleGameCheckRuns" = "se abre y funciona";
 "settleHoldAllowance" = "espera a que vuelva la asignación de tu plan: espérala o fusiónala tú";
 "settleHoldAlreadyMerged" = "ya está fusionada";
 "settleHoldAnswerTask" = "entrega una respuesta, no un cambio, así que no hay nada que fusionar";

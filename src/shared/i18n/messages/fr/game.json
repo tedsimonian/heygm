@@ -391,7 +391,7 @@
   "gamePlainRisk": "Non évalué. Une IA simple, sans ajout, fait les petits changements.",
   "gamePlainSafe": "Ton jeu est intact",
   "gamePlainSafeWhy": "Ce changement attend dans sa propre copie jusqu'à ton accord.",
-  "gamePlainUnchecked": "Seules les vérifications propres à ton jeu ont été faites, s'il en a. Ce qui a changé est raconté avec les mots de l'assistant.",
+  "gamePlainUnchecked": "Rien n’a été vérifié en dehors de ce que montre Test du jeu. Ce qui a changé est raconté avec les mots de l’assistant.",
   "gamePlanDemo": "Préparer la démo avec le GM",
   "gamePlanGo": "Le plan est bon. Construire",
   "gamePlanMake": "Faire un plan pour votre jeu",

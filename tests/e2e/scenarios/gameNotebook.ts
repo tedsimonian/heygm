@@ -60,6 +60,10 @@ export const gameNotebook: Scenario =
     const { results, pending } = mergeShellTurn(body, GAME_NOTEBOOK_MARKER);
     if (pending) return { text: "" };
     gameNotebookAnswers.splice(0, gameNotebookAnswers.length, ...results);
+    const card: ScriptedCall = {
+      name: "show_merge_card",
+      args: { id: "merge-sword", story: mockStory(GAME_NOTEBOOK_TITLE, results[0], SWORD_STORY) },
+    };
     const steps: ScriptedCall[] = [
       mergeShellCall(
         body,
@@ -82,10 +86,9 @@ export const gameNotebook: Scenario =
           files: ["sword.txt"],
         },
       },
-      {
-        name: "show_merge_card",
-        args: { id: "merge-sword", story: mockStory(GAME_NOTEBOOK_TITLE, results[0], SWORD_STORY) },
-      },
+      card,
+      // The game has no map: the helper hears so once, and goes on (docs/game-map.md).
+      card,
       { name: "report", args: { text: "The sword does 14 damage." } },
     ];
     const next = steps[results.length];
