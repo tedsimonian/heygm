@@ -142,7 +142,7 @@ Lists only ever grow by a suggestion, so using one never drops the person's own 
 
 ## The writing model
 
-Settings → Intelligence, "Story writing model", picks any connected model that can write.
+Settings → Intelligence, "Story writing model", picks any connected model that can write, listed under the company its account is with.
 With no pick, HeyGM uses the strongest slotted model below the costliest slot.
 
 "Pick by a blind test", there and under Help me write, lets the person judge with their own eyes (`src/renderer/src/story/Taste.tsx`).

@@ -1,0 +1,24 @@
+{
+  "connectsAlone": "{name} zatím s ničím nesouvisí.",
+  "connectsFewer": "Zobrazit méně",
+  "connectsFine": "Nic nechybí.",
+  "connectsHint": "Klikni na něco a uvidíš, čeho se to týká.",
+  "connectsLook": {
+    "plural": "count",
+    "one": "{count} věc k prohlédnutí",
+    "few": "{count} věci k prohlédnutí",
+    "many": "{count} věci k prohlédnutí",
+    "other": "{count} věcí k prohlédnutí"
+  },
+  "connectsMore": "Další: {count}",
+  "connectsOpen": "Otevřít {name}",
+  "connectsTitle": "Jak to souvisí",
+  "connectsTouches": {
+    "plural": "count",
+    "one": "Změna {name} se dotkne {count} další věci.",
+    "few": "Změna {name} se dotkne {count} dalších věcí.",
+    "many": "Změna {name} se dotkne {count} další věci.",
+    "other": "Změna {name} se dotkne {count} dalších věcí."
+  },
+  "connectsUnreached": "K tomuto nic nevede: {name}."
+}

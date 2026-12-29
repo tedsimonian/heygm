@@ -19,7 +19,7 @@ Activity,
 Tasks,
 and More for the rest.
 It shows one of them, or two under each other with Show two: the tasks under the one chosen, or Activity under the tasks.
-Panels in the top bar opens the tab shown last and closes the place; Escape inside it and its ✕ close it too, and the keyboard goes back to Talk to your GM.
+Panels in the top bar opens the tab shown last and closes the place, and stays marked while the place shows; Escape inside it and its ✕ close it too, and the keyboard goes back to Talk to your GM.
 A panel stays mounted once opened, so its page comes back as it was.
 A panel the GM is asked to show opens here.
 

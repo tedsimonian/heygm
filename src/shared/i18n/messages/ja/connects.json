@@ -1,0 +1,18 @@
+{
+  "connectsAlone": "{name} はまだ何ともつながっていません。",
+  "connectsFewer": "少なく表示",
+  "connectsFine": "足りないものはありません。",
+  "connectsHint": "選ぶと、何に影響するかがわかります。",
+  "connectsLook": {
+    "plural": "count",
+    "other": "確認したいもの {count} 件"
+  },
+  "connectsMore": "ほか {count} 件",
+  "connectsOpen": "{name} を開く",
+  "connectsTitle": "つながり",
+  "connectsTouches": {
+    "plural": "count",
+    "other": "{name} を変えると、ほかの {count} 件に影響します。"
+  },
+  "connectsUnreached": "{name} につながるものがありません。"
+}

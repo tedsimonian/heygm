@@ -1,5 +1,6 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { SETTINGS_PAGE_IDS } from "../../src/shared/settingsLayout";
 import { brokenOn } from "./axe";
 import { observeElement } from "./frames";
@@ -14,7 +15,7 @@ import { runFromSearch } from "./windowKeys";
  *
  * - Promised result: each screen opens, says something, logs no error, and
  *   every control has a name and readable colors.
- * - Data: none; a new person's app with a model connected.
+ * - Data: a new person's app with a model connected, and one small game for how it connects.
  * - Completion signal: each screen's own heading, or the page opened.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
@@ -28,6 +29,49 @@ const KNOWN: readonly { rule: string; screen: RegExp; most: number }[] = [
   // A button whose spoken name leaves out words it shows.
   { rule: "label-content-name-mismatch", screen: /./, most: 2 },
 ];
+
+/** A game with two lists, where one uses the other, so its editors have a picture of how it connects. */
+async function makeLinkedGame(page: Page): Promise<void> {
+  const folder = await page.evaluate(async () => {
+    await window.heygm.repos.setup({ kind: "init", name: "Linked" });
+    return (await window.heygm.repos.list()).find(({ name }) => name === "Linked")?.path ?? "";
+  });
+  mkdirSync(join(folder, ".heygm/editors"), { recursive: true });
+  const list = (id: string, fields: object[]) => ({
+    id,
+    component: "Table",
+    items: { "@path": `/game/${id}` },
+    name: "name",
+    fields,
+    unreached: "Players can never find it.",
+  });
+  const from = { "@path": "/game/items" };
+  // e2e-fixture: input -- a game a helper made, with one editor
+  writeFileSync(
+    join(folder, "game.json"),
+    JSON.stringify({
+      foes: [{ id: "a", name: "Ash Knight", drops: "b" }],
+      items: [
+        { id: "b", name: "Cinder Fang" },
+        { id: "c", name: "Storm Crown" },
+      ],
+    }),
+  );
+  // e2e-fixture: input -- its editor
+  writeFileSync(
+    join(folder, ".heygm/editors/game.json"),
+    JSON.stringify({
+      version: 1,
+      title: "Game",
+      data: { game: "game.json" },
+      components: [
+        { id: "root", component: "Column", children: ["foes", "items"] },
+        list("foes", [{ key: "drops", label: "Drops", kind: "pick", from }]),
+        list("items", [{ key: "name", label: "Name" }]),
+      ],
+    }),
+  );
+}
 
 for (const theme of ["dark", "light"] as const) {
   test(`every screen opens and can be read, ${theme}`, async () => {
@@ -68,6 +112,13 @@ for (const theme of ["dark", "light"] as const) {
       await topBar("Editors").click();
       await expect(page.locator("[data-editors-empty]").getByRole("heading")).toBeVisible();
       await read("Editors");
+      await page.keyboard.press("Escape");
+      await makeLinkedGame(page);
+      await topBar("Editors").click();
+      await page.locator("[data-editors-connects]").click();
+      await page.locator("[data-connects] button[data-thing]").first().click();
+      await expect(page.locator("[data-connects] button[data-near]")).toHaveCount(1);
+      await read("How it connects");
       await page.keyboard.press("Escape");
       await topBar("Settings").click();
       for (const id of SETTINGS_PAGE_IDS) {

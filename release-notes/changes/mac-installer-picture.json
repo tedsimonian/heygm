@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mac-installer-picture",
+      "reason": "The picture behind the Mac installer is HeyGM's own instead of the original app's. Installers are off, so nobody has seen either one."
+    }
+  ]
+}

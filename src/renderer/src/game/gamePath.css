@@ -22,7 +22,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-width: thin;
   scrollbar-gutter: stable both-edges;
   display: flex;
   padding: var(--space-4) var(--space-5) var(--space-6);
@@ -1171,9 +1170,18 @@
   /* A long web address or a word with no space wraps inside the box. */
   overflow-wrap: anywhere;
 }
-.fm-game-box .fm-game-text:is([rows="3"], [rows="4"]) {
-  /* A big box says that a long text is welcome. */
-  min-height: 128px;
+.fm-game-box-row[data-big] {
+  flex-wrap: wrap;
+}
+.fm-game-box-row[data-big] .fm-game-text {
+  flex: 1 0 100%;
+  /* A big box says that a long text is welcome. With its row of buttons it stays as high as before. */
+  min-height: 84px;
+  max-height: calc(min(40vh, 208px) - 44px);
+  padding-inline: 10px;
+}
+.fm-game-box-row[data-big] [data-game-speak] {
+  margin-inline-start: auto;
 }
 .fm-game-box .fm-game-text:read-only {
   opacity: 0.6;

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 
@@ -8,6 +9,8 @@ type Job = {
   needs?: string | string[];
   permissions?: Record<string, string>;
   outputs?: Record<string, string>;
+  uses?: string;
+  with?: Record<string, string>;
   steps?: { if?: string; uses?: string; run?: string; with?: Record<string, unknown> }[];
 };
 const workflow = loadYamlFile(".github/workflows/release.yml") as {
@@ -39,6 +42,7 @@ const needs = (installers: string, built = installers === "true" ? "success" : "
   version: { outputs: { version: "0.2.0-beta.1", installers } },
   windows: { result: built },
   linux: { result: built },
+  mac: { result: built },
 });
 const publishes = (wanted: ReturnType<typeof needs>) =>
   workflowValue(String(rest.publish?.if).replace("!cancelled()", "true"), { needs: wanted });
@@ -55,7 +59,7 @@ describe("the release workflow", () => {
     for (const off of [{}, { MAKE_INSTALLERS: "" }, { MAKE_INSTALLERS: "off" }])
       expect(switched(off as Record<string, string>)).toBe("false");
     expect(switched({ MAKE_INSTALLERS: "on" })).toBe("true");
-    for (const job of [rest.windows, rest.linux]) {
+    for (const job of [rest.windows, rest.linux, rest.mac]) {
       expect(workflowValue(job?.if as string, { needs: needs("false") })).toBe(false);
       expect(workflowValue(job?.if as string, { needs: needs("true") })).toBe(true);
     }
@@ -77,9 +81,41 @@ describe("the release workflow", () => {
     expect(publishes(needs("true"))).toBe(true);
     expect(publishes(needs("true", "failure"))).toBe(false);
     expect(publishes(needs("true", "skipped"))).toBe(false);
+    for (const system of ["windows", "linux", "mac"] as const)
+      expect(
+        publishes({ ...needs("true"), [system]: { result: "failure" } }),
+        `${system} failed`,
+      ).toBe(false);
     const nothing = needs("false");
     nothing.version.outputs.version = "";
     expect(publishes(nothing)).toBeFalsy();
+  });
+
+  it("builds the Mac files from the release's own version and commit, under the names it gathers", () => {
+    const called = rest.mac?.uses?.replace("./", "") as string;
+    const mac = loadYamlFile(called) as {
+      on: { workflow_call: { inputs: Record<string, unknown> } };
+      permissions: Record<string, string>;
+      jobs: Record<string, Job>;
+    };
+    const release = { version: "0.2.0-beta.1", commit: "abc123" };
+    const given = Object.fromEntries(
+      Object.entries(rest.mac?.with ?? {}).map(([name, value]) => [
+        name,
+        workflowValue(value, { needs: { version: { outputs: release } } }),
+      ]),
+    );
+    expect(given).toEqual({ version: release.version, ref: release.commit });
+    expect(Object.keys(mac.on.workflow_call.inputs).sort()).toEqual(Object.keys(given).sort());
+    expect(mac.permissions).toEqual({ contents: "read" });
+    const kept = Object.values(mac.jobs)
+      .flatMap((job) => job.steps ?? [])
+      .find((step) => step.with?.name === "mac-installer")?.with?.path;
+    const gathers = readFileSync("scripts/release/gather-files.sh", "utf8");
+    for (const kind of ["dmg", "zip"]) {
+      expect(kept).toContain(`dist/HeyGM-*-mac-universal.${kind}`);
+      expect(gathers).toContain(`$built/HeyGM-$VERSION-mac-universal.${kind}`);
+    }
   });
 
   it("releases only a push to main whose checks passed", () => {

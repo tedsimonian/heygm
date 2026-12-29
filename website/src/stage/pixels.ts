@@ -201,13 +201,10 @@ function night(c: Ctx, drift: number) {
 	}
 }
 
-/** How long one try at the jump takes, in seconds. */
-export const TRY = 2.6;
-
-/** The jump that is too hard. With `step`, the GM has put a step in the middle. */
-export function jump(c: Ctx, t: number, step: boolean) {
-	night(c, 0);
+/** The gap, the trees and the flag. `rise` is how far the step in the middle has come up, from 0 to 1. */
+function field(c: Ctx, rise: number) {
 	const ground = 50;
+	night(c, 0);
 	for (const [x, w] of [[0, 34], [64, 32]]) {
 		rect(c, '#b5562f', x, ground, w, H);
 		rect(c, '#7fd8b5', x, ground, w, 4);
@@ -216,14 +213,23 @@ export function jump(c: Ctx, t: number, step: boolean) {
 	sprite(c, TREE, 85, ground - 7);
 	rect(c, '#fff6ea', 78, ground - 15, 1, 15);
 	rect(c, '#ff6a55', 79, ground - 15, 6, 4);
+	if (rise === 0) return;
+	rect(c, '#b5562f', 45, ground + 2 + (1 - rise) * 16, 10, 20);
+	rect(c, '#7fd8b5', 45, ground + 2 + (1 - rise) * 16, 10, 3);
+}
+
+/** How long one try at the jump takes, in seconds. */
+export const TRY = 2.6;
+
+/** The jump that is too hard. With `step`, the GM has put a step in the middle. */
+export function jump(c: Ctx, t: number, step: boolean) {
+	const ground = 50;
+	field(c, step ? Math.min(1, t / 0.4) : 0);
 	const p = mod(t, TRY) / TRY;
 	const arc = (from: number, to: number, up: number, k: number) => [from + (to - from) * k, -up * 4 * k * (1 - k)];
 	let x = 0;
 	let y = 0;
 	if (step) {
-		const rise = Math.min(1, t / 0.4);
-		rect(c, '#b5562f', 45, ground + 2 + (1 - rise) * 16, 10, 20);
-		rect(c, '#7fd8b5', 45, ground + 2 + (1 - rise) * 16, 10, 3);
 		if (p < 0.25) x = 6 + p * 88;
 		else if (p < 0.45) [x, y] = arc(28, 47, 13, (p - 0.25) / 0.2);
 		else if (p < 0.5) x = 47;
@@ -237,6 +243,65 @@ export function jump(c: Ctx, t: number, step: boolean) {
 	}
 	if (ground + y < H + 8) sprite(c, HERO, x, ground - 6 + y + (step && p >= 0.45 && p < 0.5 ? 2 : 0));
 	if (step && p > 0.8) for (let i = 0; i < 5; i++) rect(c, '#ffc83d', 64 + i * 6, 22 + ((i * 7) % 9) - (p - 0.8) * 30, 2, 2);
+}
+
+/**
+ * The same jump, played by the person at the page. The hero walks to the edge and waits; holding the
+ * button moves the aim forth and back, and letting go jumps that far. Without the step, only the
+ * very end of the aim reaches the other side.
+ */
+export function jumpGame() {
+	const FAR = 33; // the longest jump
+	let x = 6;
+	let y = 0;
+	let state: 'walk' | 'wait' | 'aim' | 'air' | 'fall' | 'home' = 'walk';
+	let aim = 0;
+	let time = 0;
+	let from = 0;
+	let far = 0;
+	/** The right edge of the ground under `at`, or nothing over a gap. */
+	const ground = (at: number, step: boolean) => (at <= 31 ? 31 : step && at >= 41 && at <= 53 ? 53 : at >= 58 ? 200 : undefined);
+	const again = () => {
+		[x, y, state, time] = [6, 0, 'walk', 0];
+	};
+	return {
+		again,
+		hold(down: boolean) {
+			if (state === 'home' && down) again();
+			else if (down && (state === 'wait' || state === 'walk')) [state, aim, time] = ['aim', 0, 0];
+			else if (!down && state === 'aim') [state, from, far, time] = ['air', x, Math.max(6, aim), 0];
+		},
+		draw(c: Ctx, dt: number, t: number, step: boolean) {
+			time += dt;
+			if (state === 'walk') {
+				x = Math.min(x + dt * 22, x > 58 ? 71 : x > 40 ? 50 : 28);
+				if (x === 71) [state, time] = ['home', 0];
+				else if (x === 28 || x === 50) state = 'wait';
+			} else if (state === 'aim') {
+				const k = (time / 0.75) % 2;
+				aim = FAR * (k < 1 ? k : 2 - k);
+			} else if (state === 'air') {
+				const k = time / 0.55;
+				x = from + far * k;
+				y = -(5 + far * 0.4) * 4 * k * (1 - k);
+				if (k >= 1) {
+					y = 0;
+					[state, time] = [ground(x, step) === undefined ? 'fall' : 'walk', 0];
+				}
+			} else if (state === 'fall') {
+				y += dt * 70;
+				if (time > 0.8) again();
+			}
+			field(c, step ? 1 : 0);
+			if (state === 'aim') for (let i = 1; i <= 6; i++) {
+				const k = i / 6;
+				rect(c, i === 6 ? '#ffc83d' : '#fff6ea', x + 2 + aim * k, 48 - (5 + aim * 0.4) * 4 * k * (1 - k), 2, 2);
+			}
+			const hop = state === 'home' ? -Math.abs(Math.sin(t * 9)) * 5 : 0;
+			if (y < H) sprite(c, HERO, x, 44 + y + hop + (step && y === 0 && x > 38 && x < 56 ? 2 : 0));
+			if (state === 'home') for (let i = 0; i < 5; i++) rect(c, '#ffc83d', 64 + i * 6, 22 + ((i * 7) % 9) - Math.min(8, time * 10), 2, 2);
+		},
+	};
 }
 
 /** A car on a road that comes towards you. */

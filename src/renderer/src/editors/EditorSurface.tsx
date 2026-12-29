@@ -17,6 +17,7 @@ import {
   type Editor,
   type EditorData,
   listOf,
+  placeShown,
   sourceOf,
   type TryScript,
 } from "@shared/editors/editor";
@@ -399,8 +400,8 @@ export function EditorSurface(props: EditorSurfaceProps) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: a link is followed once, when it is pressed
   useEffect(() => {
     const part = editor.components.find((one) => {
-      const list = listOf(one);
-      return goTo && list && sourceOf(editor, list["@path"]) === goTo.source;
+      const path = placeShown(one);
+      return goTo && path !== undefined && sourceOf(editor, path) === goTo.source;
     });
     if (part && whole.current) pressTabs(whole.current, tabsTo(editor, part.id));
   }, [goTo]);

@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "Ta wiadomość jest za długa, aby wysłać ją na drugi komputer w całości. Wyślij z nią mniej obrazów lub krótsze pliki albo zaktualizuj tam HeyGM.";
 "composerTooLongShorten" = "Za długa, aby ją wysłać. Najpierw ją skróć.";
 "composerWordsOnly" = "Do czasu aktualizacji HeyGM można wysyłać tylko słowa. Usuń obrazy i pliki, aby to wysłać.";
+"connectsAlone" = "%1$@ nie łączy się jeszcze z niczym.";
+"connectsFewer" = "Pokaż mniej";
+"connectsFine" = "Niczego nie brakuje.";
+"connectsHint" = "Kliknij coś, aby zobaczyć, na co wpływa.";
+"connectsMore" = "Jeszcze %1$@";
+"connectsOpen" = "Otwórz: %1$@";
+"connectsTitle" = "Jak to się łączy";
+"connectsUnreached" = "Nic nie prowadzi do: %1$@.";
 "correctionEndedNoProject" = "Wskazany projekt nie jest już dostępny.";
 "correctionEndedNotNeeded" = "Ta poprawka nie wymaga nowego stałego polecenia.";
 "correctionEndedNotSaved" = "Nie udało się zapisać wybranego polecenia.";
@@ -4214,6 +4222,8 @@
 "modelChoiceReviewAway" = "Recenzja trafiła do innego dostawcy niż dostawca autora zmiany, z pominięciem modelu %1$@, który miał większy zapas limitu.";
 "modelChoiceReviewKept" = "Modelowi %2$@, czyli modelowi drugiego dostawcy na tym poziomie, zostało %1$@%% lub mniej, więc recenzja została u dostawcy autora zmiany.";
 "modelChoiceReviewKeptCredits" = "Model %1$@, czyli model drugiego dostawcy na tym poziomie, wyczerpał swój limit i zużywałby kredyty, więc recenzja została u dostawcy autora zmiany.";
+"modelMissing" = "Nie widzisz swojego modelu?";
+"modelMissingConnect" = "Połącz jego konto";
 "modelReasonReviewKept" = "Recenzja zadania %1$@ u dostawcy autora zmiany";
 "modelReasonReviewKeptUnnamed" = "Recenzja u dostawcy autora zmiany";
 "modelWhyKindBuild" = "Budowa";

@@ -1991,6 +1991,20 @@
     <string name="composerTooLargeForHome">Tin nhắn này quá dài để gửi cùng lúc đến máy tính kia. Hãy gửi ít ảnh hơn hoặc tệp ngắn hơn, hoặc cập nhật HeyGM trên máy tính đó.</string>
     <string name="composerTooLongShorten">Quá dài để gửi. Hãy rút ngắn trước.</string>
     <string name="composerWordsOnly">Chỉ có thể gửi chữ cho đến khi HeyGM được cập nhật. Hãy gỡ ảnh và tệp để gửi tin này.</string>
+    <string name="connectsAlone">%1$s chưa liên kết với thứ gì.</string>
+    <string name="connectsFewer">Hiện ít hơn</string>
+    <string name="connectsFine">Không thiếu gì cả.</string>
+    <string name="connectsHint">Bấm vào một thứ để xem nó ảnh hưởng đến đâu.</string>
+    <plurals name="connectsLook">
+        <item quantity="other">%1$s chỗ cần xem</item>
+    </plurals>
+    <string name="connectsMore">Thêm %1$s</string>
+    <string name="connectsOpen">Mở %1$s</string>
+    <string name="connectsTitle">Mọi thứ liên kết ra sao</string>
+    <plurals name="connectsTouches">
+        <item quantity="other">Thay đổi %2$s sẽ ảnh hưởng đến %1$s thứ khác.</item>
+    </plurals>
+    <string name="connectsUnreached">Không có gì dẫn đến %1$s.</string>
     <string name="correctionEndedNoProject">Dự án được nêu không còn khả dụng.</string>
     <string name="correctionEndedNotNeeded">Lần sửa này không cần chỉ thị thường trực mới.</string>
     <string name="correctionEndedNotSaved">Không thể lưu chỉ thị đã chọn.</string>
@@ -4613,6 +4627,8 @@
     <string name="modelChoiceReviewAway">Lượt rà soát được chuyển sang một nhà cung cấp khác với nhà cung cấp của người xây dựng, bỏ qua %1$s dù mô hình đó còn nhiều hạn mức hơn.</string>
     <string name="modelChoiceReviewKept">%2$s, mô hình ở mức này của nhà cung cấp kia, chỉ còn %1$s%% hoặc ít hơn, nên lượt rà soát vẫn ở lại nhà cung cấp của người xây dựng.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, mô hình ở mức này của nhà cung cấp kia, đã dùng hết hạn mức và sẽ phải dùng đến tín dụng, nên lượt rà soát vẫn ở lại nhà cung cấp của người xây dựng.</string>
+    <string name="modelMissing">Không thấy mô hình của bạn?</string>
+    <string name="modelMissingConnect">Kết nối tài khoản của nó</string>
     <string name="modelReasonReviewKept">Đang rà soát %1$s trên nhà cung cấp của người xây dựng</string>
     <string name="modelReasonReviewKeptUnnamed">Đang rà soát trên nhà cung cấp của người xây dựng</string>
     <string name="modelWhyKindBuild">Triển khai</string>

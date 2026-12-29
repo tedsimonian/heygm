@@ -222,6 +222,10 @@ export const recordsOf = (
 export const listOf = (part: EditorComponent): Bound | undefined =>
   part.component === "SkillTree" ? part.nodes : "items" in part ? part.items : undefined;
 
+/** Where in the data a part's records are: its list, or the one thing of a Record. */
+export const placeShown = (part: EditorComponent): string | undefined =>
+  (part.component === "Record" ? part.value : listOf(part))?.["@path"];
+
 /** A list by the game's own file, so two editors that name the file differently mean the same. */
 export function sourceOf(editor: Editor, path: string): string {
   const [name = "", ...rest] = placeOf(path);

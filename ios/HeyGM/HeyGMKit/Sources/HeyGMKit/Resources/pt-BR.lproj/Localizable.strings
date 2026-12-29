@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "Esta mensagem é longa demais para ir de uma vez ao outro computador. Envie menos imagens ou arquivos mais curtos com ela, ou atualize o HeyGM lá.";
 "composerTooLongShorten" = "Longo demais para enviar. Encurte primeiro.";
 "composerWordsOnly" = "Só palavras podem ir até o HeyGM ser atualizado. Remova as imagens e os arquivos para enviar isto.";
+"connectsAlone" = "%1$@ ainda não está conectado a nada.";
+"connectsFewer" = "Mostrar menos";
+"connectsFine" = "Não falta nada.";
+"connectsHint" = "Clique em um para ver o que ele afeta.";
+"connectsMore" = "Mais %1$@";
+"connectsOpen" = "Abrir %1$@";
+"connectsTitle" = "Como tudo se conecta";
+"connectsUnreached" = "Nada leva a %1$@.";
 "correctionEndedNoProject" = "O projeto indicado não está mais disponível.";
 "correctionEndedNotNeeded" = "Esta correção não precisa de uma nova instrução permanente.";
 "correctionEndedNotSaved" = "Não foi possível salvar a instrução escolhida.";
@@ -4214,6 +4222,8 @@
 "modelChoiceReviewAway" = "A revisão foi para um provedor diferente do de quem construiu a mudança, deixando de lado %1$@, que tinha mais franquia sobrando.";
 "modelChoiceReviewKept" = "%2$@, o modelo do outro provedor neste nível, tinha %1$@%% ou menos restante, então a revisão ficou no provedor de quem construiu a mudança.";
 "modelChoiceReviewKeptCredits" = "%1$@, o modelo do outro provedor neste nível, tinha esgotado a franquia e gastaria créditos, então a revisão ficou no provedor de quem construiu a mudança.";
+"modelMissing" = "Não encontrou seu modelo?";
+"modelMissingConnect" = "Conecte a conta dele";
 "modelReasonReviewKept" = "Revisando %1$@ no provedor de quem construiu a mudança";
 "modelReasonReviewKeptUnnamed" = "Revisando no provedor de quem construiu a mudança";
 "modelWhyKindBuild" = "Implementação";

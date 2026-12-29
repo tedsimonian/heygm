@@ -2411,6 +2411,30 @@
     <string name="composerTooLargeForHome">هذه الرسالة أطول من أن تُرسل إلى الحاسوب الآخر دفعة واحدة. أرسل معها صورًا أقل أو ملفات أقصر، أو حدّث HeyGM هناك.</string>
     <string name="composerTooLongShorten">النص أطول من أن يُرسل. اختصره أولًا.</string>
     <string name="composerWordsOnly">يمكن إرسال الكلمات فقط حتى يتم تحديث HeyGM. أزل الصور والملفات لإرسال هذه الرسالة.</string>
+    <string name="connectsAlone">%1$s غير مرتبط بأي شيء بعد.</string>
+    <string name="connectsFewer">عرض أقل</string>
+    <string name="connectsFine">لا ينقص شيء.</string>
+    <string name="connectsHint">اضغط على شيء لترى ما الذي يؤثّر فيه.</string>
+    <plurals name="connectsLook">
+        <item quantity="zero">لا شيء يحتاج إلى نظرة</item>
+        <item quantity="one">شيء واحد يحتاج إلى نظرة</item>
+        <item quantity="two">شيئان يحتاجان إلى نظرة</item>
+        <item quantity="few">%1$s أشياء تحتاج إلى نظرة</item>
+        <item quantity="many">%1$s شيئًا يحتاج إلى نظرة</item>
+        <item quantity="other">%1$s شيء يحتاج إلى نظرة</item>
+    </plurals>
+    <string name="connectsMore">%1$s أخرى</string>
+    <string name="connectsOpen">فتح %1$s</string>
+    <string name="connectsTitle">كيف تترابط الأشياء</string>
+    <plurals name="connectsTouches">
+        <item quantity="zero">تغيير %2$s لا يمسّ شيئًا آخر.</item>
+        <item quantity="one">تغيير %2$s يمسّ شيئًا آخر واحدًا.</item>
+        <item quantity="two">تغيير %2$s يمسّ شيئين آخرين.</item>
+        <item quantity="few">تغيير %2$s يمسّ %1$s أشياء أخرى.</item>
+        <item quantity="many">تغيير %2$s يمسّ %1$s شيئًا آخر.</item>
+        <item quantity="other">تغيير %2$s يمسّ %1$s شيء آخر.</item>
+    </plurals>
+    <string name="connectsUnreached">لا شيء يقود إلى %1$s.</string>
     <string name="correctionEndedNoProject">المشروع المذكور لم يعد متاحًا.</string>
     <string name="correctionEndedNotNeeded">هذا التصحيح لا يحتاج إلى تعليمة دائمة جديدة.</string>
     <string name="correctionEndedNotSaved">تعذّر حفظ التعليمة المختارة.</string>
@@ -5273,6 +5297,8 @@
     <string name="modelChoiceReviewAway">ذهبت المراجعة إلى مزوّد غير مزوّد من بنى التغيير، وتُرك %1$s مع أن رصيده المتبقي كان أكبر.</string>
     <string name="modelChoiceReviewKept">لم يبقَ لـ %2$s، نموذج المزوّد الآخر في هذا المستوى، إلا %1$s%% أو أقل، لذا بقيت المراجعة لدى مزوّد من بنى التغيير.</string>
     <string name="modelChoiceReviewKeptCredits">استنفد %1$s، نموذج المزوّد الآخر في هذا المستوى، رصيده وكان سيستهلك الاعتمادات، لذا بقيت المراجعة لدى مزوّد من بنى التغيير.</string>
+    <string name="modelMissing">ألا ترى نموذجك؟</string>
+    <string name="modelMissingConnect">اربط حسابه</string>
     <string name="modelReasonReviewKept">مراجعة %1$s لدى مزوّد من بنى التغيير</string>
     <string name="modelReasonReviewKeptUnnamed">المراجعة لدى مزوّد من بنى التغيير</string>
     <string name="modelWhyKindBuild">تنفيذ</string>

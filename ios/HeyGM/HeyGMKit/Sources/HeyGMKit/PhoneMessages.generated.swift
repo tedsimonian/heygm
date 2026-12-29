@@ -1825,6 +1825,16 @@ public enum PhoneMessages {
     public static func `composerTooLargeForHome`() -> String { PhoneWords.format("composerTooLargeForHome", []) }
     public static func `composerTooLongShorten`() -> String { PhoneWords.format("composerTooLongShorten", []) }
     public static func `composerWordsOnly`() -> String { PhoneWords.format("composerWordsOnly", []) }
+    public static func `connectsAlone`(`name`: String) -> String { PhoneWords.format("connectsAlone", [`name`]) }
+    public static func `connectsFewer`() -> String { PhoneWords.format("connectsFewer", []) }
+    public static func `connectsFine`() -> String { PhoneWords.format("connectsFine", []) }
+    public static func `connectsHint`() -> String { PhoneWords.format("connectsHint", []) }
+    public static func `connectsLook`(`count`: Int) -> String { PhoneWords.format("connectsLook", [`count`]) }
+    public static func `connectsMore`(`count`: String) -> String { PhoneWords.format("connectsMore", [`count`]) }
+    public static func `connectsOpen`(`name`: String) -> String { PhoneWords.format("connectsOpen", [`name`]) }
+    public static func `connectsTitle`() -> String { PhoneWords.format("connectsTitle", []) }
+    public static func `connectsTouches`(`count`: Int, `name`: String) -> String { PhoneWords.format("connectsTouches", [`count`, `name`]) }
+    public static func `connectsUnreached`(`name`: String) -> String { PhoneWords.format("connectsUnreached", [`name`]) }
     public static func `correctionEndedNoProject`() -> String { PhoneWords.format("correctionEndedNoProject", []) }
     public static func `correctionEndedNotNeeded`() -> String { PhoneWords.format("correctionEndedNotNeeded", []) }
     public static func `correctionEndedNotSaved`() -> String { PhoneWords.format("correctionEndedNotSaved", []) }
@@ -4351,6 +4361,8 @@ public enum PhoneMessages {
     public static func `modelChoiceReviewAway`(`model`: String) -> String { PhoneWords.format("modelChoiceReviewAway", [`model`]) }
     public static func `modelChoiceReviewKept`(`floor`: String, `model`: String) -> String { PhoneWords.format("modelChoiceReviewKept", [`floor`, `model`]) }
     public static func `modelChoiceReviewKeptCredits`(`model`: String) -> String { PhoneWords.format("modelChoiceReviewKeptCredits", [`model`]) }
+    public static func `modelMissing`() -> String { PhoneWords.format("modelMissing", []) }
+    public static func `modelMissingConnect`() -> String { PhoneWords.format("modelMissingConnect", []) }
     public static func `modelReasonReviewKept`(`task`: String) -> String { PhoneWords.format("modelReasonReviewKept", [`task`]) }
     public static func `modelReasonReviewKeptUnnamed`() -> String { PhoneWords.format("modelReasonReviewKeptUnnamed", []) }
     public static func `modelWhyKindBuild`() -> String { PhoneWords.format("modelWhyKindBuild", []) }
@@ -13848,6 +13860,16 @@ extension PhoneWords {
         "composerTooLargeForHome": [],
         "composerTooLongShorten": [],
         "composerWordsOnly": [],
+        "connectsAlone": ["name"],
+        "connectsFewer": [],
+        "connectsFine": [],
+        "connectsHint": [],
+        "connectsLook": ["count"],
+        "connectsMore": ["count"],
+        "connectsOpen": ["name"],
+        "connectsTitle": [],
+        "connectsTouches": ["count", "name"],
+        "connectsUnreached": ["name"],
         "correctionEndedNoProject": [],
         "correctionEndedNotNeeded": [],
         "correctionEndedNotSaved": [],
@@ -16374,6 +16396,8 @@ extension PhoneWords {
         "modelChoiceReviewAway": ["model"],
         "modelChoiceReviewKept": ["floor", "model"],
         "modelChoiceReviewKeptCredits": ["model"],
+        "modelMissing": [],
+        "modelMissingConnect": [],
         "modelReasonReviewKept": ["task"],
         "modelReasonReviewKeptUnnamed": [],
         "modelWhyKindBuild": [],
@@ -24133,6 +24157,8 @@ extension PhoneWords {
         "cardThreadMessageCount": "count",
         "cardThreadSettingsCount": "count",
         "composerLines": "count",
+        "connectsLook": "count",
+        "connectsTouches": "count",
         "crewAreaHelpers": "count",
         "crewShowAll": "count",
         "crewmateCut": "count",

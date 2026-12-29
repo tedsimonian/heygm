@@ -267,6 +267,19 @@
   min-width: 0;
 }
 
+/* What to do when a model is not listed (modelGroups.tsx), under a list of models. */
+.fm-missing-model {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+[data-setting-row] > .fm-missing-model {
+  flex: 0 0 100%;
+}
+
 /* The row a card, show-settings or a panel landed on (settingsLanding.ts):
    the accent tint and a 2px accent bar on its leading side, as a sign-in
    card's account row is marked (subscriptions.css), until focus or a press

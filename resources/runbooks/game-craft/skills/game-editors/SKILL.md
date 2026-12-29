@@ -10,7 +10,7 @@ An editor is one file, `.heygm/editors/<name>.json`, and holds no code. It is wr
 1. **The game must read the data from JSON files.** If the values sit in code, move them into one first, such as `data/powers.json`, and make the game load it. Never keep a second copy for the editor. Keep the game's own names and rules: point the parts at its keys, and add only what a part needs, such as `x` and `y`. A web page opened from the disk cannot read JSON: there keep the data in `data/powers.data.js` as `globalThis.powers = [ ... ];`, one global set to plain JSON and nothing else, loaded by its own script tag before the game's code. Records are a list with an `id`, or an object by id. A Godot `.tres`, a CSV or a database does not work yet.
 2. **Write the editor.** `data` names the files. A value of the game is `{"@path": "/<name>/<key>/<key>"}`. Components are a flat list; the one with the id `root` is the whole editor, and others are named by id.
 3. **Use the narrowest part that shows the system as a player thinks of it,** and only the fields the game reads. One editor for each system. Label a field with the word players use, whatever the key: `wait` is Cooldown, `reach` is Range or Distance, `area` is Area of effect. Put a unit in `unit`, not in the label, and give a big number a `step` a player can feel, such as 10 for a speed of 150.
-4. **Follow the game's own systems.** Read its data first: which lists there are, and what points at what. A key that holds the id of another list is a `pick`, never a text to type. A list inside a record is a `list`, and what its rows can be are the `kinds` this game's code knows, in its own words. Invent no system, kind or property the game does not have. Name every file a pick needs under `data`.
+4. **Follow the game's own systems.** Read its data first: which lists there are, and what points at what. A key that holds the id of another list is a `pick`, never a text to type. A list inside a record is a `list`, and what its rows can be are the `kinds` this game's code knows, in its own words. Invent no system, kind or property the game does not have. Name every file a pick needs under `data`. From these picks HeyGM draws **How it connects** by itself: what leads to what, and what a change touches. Where a player can get a record only through another, such as an item only enemies drop, say on that Collection or Table what a player notices when nothing leads to one: `"unreached": "Players can never find it."` Leave it out where a record may stand alone, or where the game also reaches it by something that is no pick, such as any rare item.
 5. **Check it:** each `@path` and key is in the data, each component is used once, the game still runs. HeyGM names what is wrong when the person opens it.
 6. **When the person adds a property on an editor,** you are told, and the game does not use it yet. Build it into the game when they ask, and treat a record without the key as one that does not use it.
 7. **Tell the person** its title and that it is under Editors once this job is added to the game.
@@ -92,12 +92,12 @@ ChoicePicker {label: string, value: @path, options: [{label: string, value: stri
   Edits one text picked from a few, or with multipleSelection a list of texts.
 Stat {label: string, value: @path, min: number, max: number, step?: number, unit?: string}
   Edits one number, by sliding or typing.
-Collection {items: @path, name: string, fields: [Field], picture?: string, group?: string}
-  Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity.
+Collection {items: @path, name: string, fields: [Field], picture?: string, group?: string, unreached?: string}
+  Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity. unreached is what a player notices when nothing leads to a record, see step 4.
 Record {value: @path, fields: [Field]}
   The fields of one thing that is in no list of its kind: the player, the rules of a game.
-Table {items: @path, name: string, fields: [Field]}
-  Many of one kind as a sheet, to compare and edit numbers side by side.
+Table {items: @path, name: string, fields: [Field], unreached?: string}
+  Many of one kind as a sheet, to compare and edit numbers side by side. unreached as in Collection.
 SkillTree {nodes: @path, name: string, fields: [Field], x?: string = x, y?: string = y, links?: string = links, oneWay?: boolean = false, cost?: string, start?: string, size?: string, picture?: string, totals?: [{key: string, label: string}]}
   Points joined by lines: a passive tree, a level-up tree, a tech tree. Move, join, add and edit points, or try a build. links holds the ids a point is joined to, on either side; with oneWay a line leads only from the point that names it. start marks where a build begins (true). size is 1 to 3. totals adds up number fields of the points taken.
 Curve {points: @path, label: string, y?: string, step?: string, min?: number = 0, max?: number, round?: boolean = true}

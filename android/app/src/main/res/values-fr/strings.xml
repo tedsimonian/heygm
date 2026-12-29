@@ -2159,6 +2159,24 @@
     <string name="composerTooLargeForHome">Ce message est trop long pour partir d’un coup vers l’autre ordinateur. Joignez-y moins d’images ou des fichiers plus courts, ou mettez à jour HeyGM là-bas.</string>
     <string name="composerTooLongShorten">Trop long pour être envoyé. Raccourcissez-le d’abord.</string>
     <string name="composerWordsOnly">Seuls des mots peuvent partir tant qu’HeyGM n’est pas mis à jour. Retirez les images et les fichiers pour envoyer ceci.</string>
+    <string name="connectsAlone">%1$s n’est encore relié à rien.</string>
+    <string name="connectsFewer">En montrer moins</string>
+    <string name="connectsFine">Il ne manque rien.</string>
+    <string name="connectsHint">Clique sur un élément pour voir ce qu’il touche.</string>
+    <plurals name="connectsLook">
+        <item quantity="one">%1$s chose à regarder</item>
+        <item quantity="many">%1$s choses à regarder</item>
+        <item quantity="other">%1$s choses à regarder</item>
+    </plurals>
+    <string name="connectsMore">%1$s de plus</string>
+    <string name="connectsOpen">Ouvrir %1$s</string>
+    <string name="connectsTitle">Comment tout se relie</string>
+    <plurals name="connectsTouches">
+        <item quantity="one">Changer %2$s touche %1$s autre chose.</item>
+        <item quantity="many">Changer %2$s touche %1$s autres choses.</item>
+        <item quantity="other">Changer %2$s touche %1$s autres choses.</item>
+    </plurals>
+    <string name="connectsUnreached">Rien ne mène à %1$s.</string>
     <string name="correctionEndedNoProject">Le projet indiqué n\'est plus disponible.</string>
     <string name="correctionEndedNotNeeded">Cette correction ne demande pas de nouvelle consigne permanente.</string>
     <string name="correctionEndedNotSaved">La consigne choisie n\'a pas pu être enregistrée.</string>
@@ -4877,6 +4895,8 @@
     <string name="modelChoiceReviewAway">La revue est allée à un autre fournisseur que celui du constructeur, en écartant %1$s, qui avait plus d’allocation disponible.</string>
     <string name="modelChoiceReviewKept">Il restait %1$s %% ou moins à %2$s, le modèle de l’autre fournisseur à ce niveau, donc la revue est restée chez le fournisseur du constructeur.</string>
     <string name="modelChoiceReviewKeptCredits">%1$s, le modèle de l’autre fournisseur à ce niveau, avait épuisé son allocation et aurait consommé des crédits, donc la revue est restée chez le fournisseur du constructeur.</string>
+    <string name="modelMissing">Votre modèle n’apparaît pas ?</string>
+    <string name="modelMissingConnect">Connecter son compte</string>
     <string name="modelReasonReviewKept">Revue de %1$s chez le fournisseur du constructeur</string>
     <string name="modelReasonReviewKeptUnnamed">Revue chez le fournisseur du constructeur</string>
     <string name="modelWhyKindBuild">Réalisation</string>

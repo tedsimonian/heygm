@@ -10,7 +10,7 @@ import { useShellStore } from "../app/store";
 import { type CascadeItem, MenuCascade } from "../design/core/MenuCascade";
 import { useRestLabelWith } from "../design/core/restLabel";
 import { slotWords } from "../design/quota/SlotBadge";
-import { modelMenuItems } from "./RecordModelMenu";
+import { missingModelItems, modelMenuItems } from "./RecordModelMenu";
 
 /** Where the model's or level's name sits in the button's words, whatever the language's order. */
 const NAME_MARK = "\u0000";
@@ -122,6 +122,7 @@ export function reviewModelItems(
         autoNone: m.cardReviewModelNone(),
       },
     ),
+    ...missingModelItems(),
   ];
 }
 

@@ -41,6 +41,7 @@ import {
   recordTab,
 } from "./rails";
 import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
+import { settingsPanel } from "./settingsPlaces";
 import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -208,6 +209,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
       /Hard/,
       /Normal/,
       /Simple/,
+      new RegExp(m.modelMissingConnect()),
     ]);
     // Focus lands on the level the task runs at.
     await expect(item(page, "level:medium")).toBeFocused();
@@ -390,5 +392,18 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     await expect(activity).toContainText(
       m.crewmateModelChoiceKeptCaptain({ choice: RUNNING, running: RUNNING }),
     );
+  });
+
+  await test.step("a missing model's item, by keys, opens the page where its account is connected", async () => {
+    await pressKey(recordTab(page, "info"), "Enter");
+    await openRecordDetails(page);
+    await pressKey(trigger, "ArrowDown");
+    await expect(item(page, "level:medium")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await expect(item(page, "missing")).toBeFocused();
+    await windowShot(page, test.info().outputPath("model-menu-missing.png"));
+    await page.keyboard.press("Enter");
+    await expect(settingsPanel(page, "accounts")).toBeVisible();
   });
 });

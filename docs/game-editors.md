@@ -99,6 +99,32 @@ Changing a row's kind keeps what both kinds have.
 A row moves up and down, because the order counts in a deck, a wave or a rule.
 A list may hold one more list and no deeper.
 
+## How it connects
+
+Under a game's editors stands **How it connects**: every thing its editors show, list by list, and a line from each to all it uses.
+Nobody makes this page and no model runs for it.
+`src/shared/editors/connections.ts` works it out from the lists the editors name and the picks their fields hold,
+at any depth,
+so each game gets the picture of its own systems,
+in its own words,
+and a new editor joins it by itself.
+A game where nothing picks from anything has no such page.
+
+- **Its lists:** a list is called after the editor that shows only that list, else after its tab, else by its own key.
+  One that fields only pick from, such as kinds of tires, is called after that field.
+  What uses stands left of what is used, and a circle is cut where it closes.
+- **A press** on a thing lights what uses it and what it uses, with the field that says so, and says how many things a change touches.
+  **Open** goes to it in the editor that shows it, and **Back to** returns.
+  The page starts on the thing that was open last in an editor.
+- **Things to look at** stand above it and are counted in the list of editors:
+  a link to something that is no longer in the game (`lostLinks`),
+  and a record nothing leads to where the list says what that means for a player (`unreached` on a `Collection` or `Table`).
+  HeyGM never guesses that a thing standing alone is a mistake.
+- **Many things:** a list shows eight, those that matter to the pressed one first, and the rest wait behind a press; more than 24 in all brings a box to find one.
+
+It counts what the person changed and has not saved, in every editor of the game, and changes nothing itself.
+For the keyboard the picture is one stop: the arrows move through it, Enter presses.
+
 ## Edits
 
 A part keeps nothing itself: it draws the game's value and tells its owner each edit.
@@ -190,6 +216,7 @@ What went wrong is a press away, and **Ask your GM to fix it** sends it once.
 `src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`;
 `tests/e2e/game-editors-controls.spec.ts` presses every control of every part,
 `tests/e2e/game-editors-links.spec.ts` follows links and edits rows in games of different kinds,
+`tests/e2e/game-editors-connects.spec.ts` presses the picture of how a game connects in games of different kinds,
 `tests/e2e/game-editors-try.spec.ts` tries changes in three games, with tests that throw, never end or reach out,
 in the dark and the light look.
 The token races are `scripts/bench/race/jobs/editor/`, `linked/` and `try/`, with their results in `scripts/bench/race/README.md`.

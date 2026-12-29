@@ -2243,6 +2243,26 @@
     <string name="composerTooLargeForHome">Ta wiadomość jest za długa, aby wysłać ją na drugi komputer w całości. Wyślij z nią mniej obrazów lub krótsze pliki albo zaktualizuj tam HeyGM.</string>
     <string name="composerTooLongShorten">Za długa, aby ją wysłać. Najpierw ją skróć.</string>
     <string name="composerWordsOnly">Do czasu aktualizacji HeyGM można wysyłać tylko słowa. Usuń obrazy i pliki, aby to wysłać.</string>
+    <string name="connectsAlone">%1$s nie łączy się jeszcze z niczym.</string>
+    <string name="connectsFewer">Pokaż mniej</string>
+    <string name="connectsFine">Niczego nie brakuje.</string>
+    <string name="connectsHint">Kliknij coś, aby zobaczyć, na co wpływa.</string>
+    <plurals name="connectsLook">
+        <item quantity="one">%1$s rzecz do sprawdzenia</item>
+        <item quantity="few">%1$s rzeczy do sprawdzenia</item>
+        <item quantity="many">%1$s rzeczy do sprawdzenia</item>
+        <item quantity="other">%1$s rzeczy do sprawdzenia</item>
+    </plurals>
+    <string name="connectsMore">Jeszcze %1$s</string>
+    <string name="connectsOpen">Otwórz: %1$s</string>
+    <string name="connectsTitle">Jak to się łączy</string>
+    <plurals name="connectsTouches">
+        <item quantity="one">Zmiana %2$s wpływa na %1$s inną rzecz.</item>
+        <item quantity="few">Zmiana %2$s wpływa na %1$s inne rzeczy.</item>
+        <item quantity="many">Zmiana %2$s wpływa na %1$s innych rzeczy.</item>
+        <item quantity="other">Zmiana %2$s wpływa na %1$s innej rzeczy.</item>
+    </plurals>
+    <string name="connectsUnreached">Nic nie prowadzi do: %1$s.</string>
     <string name="correctionEndedNoProject">Wskazany projekt nie jest już dostępny.</string>
     <string name="correctionEndedNotNeeded">Ta poprawka nie wymaga nowego stałego polecenia.</string>
     <string name="correctionEndedNotSaved">Nie udało się zapisać wybranego polecenia.</string>
@@ -5009,6 +5029,8 @@
     <string name="modelChoiceReviewAway">Recenzja trafiła do innego dostawcy niż dostawca autora zmiany, z pominięciem modelu %1$s, który miał większy zapas limitu.</string>
     <string name="modelChoiceReviewKept">Modelowi %2$s, czyli modelowi drugiego dostawcy na tym poziomie, zostało %1$s%% lub mniej, więc recenzja została u dostawcy autora zmiany.</string>
     <string name="modelChoiceReviewKeptCredits">Model %1$s, czyli model drugiego dostawcy na tym poziomie, wyczerpał swój limit i zużywałby kredyty, więc recenzja została u dostawcy autora zmiany.</string>
+    <string name="modelMissing">Nie widzisz swojego modelu?</string>
+    <string name="modelMissingConnect">Połącz jego konto</string>
     <string name="modelReasonReviewKept">Recenzja zadania %1$s u dostawcy autora zmiany</string>
     <string name="modelReasonReviewKeptUnnamed">Recenzja u dostawcy autora zmiany</string>
     <string name="modelWhyKindBuild">Budowa</string>

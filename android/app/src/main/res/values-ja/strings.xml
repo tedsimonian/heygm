@@ -1991,6 +1991,20 @@
     <string name="composerTooLargeForHome">このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの HeyGM を更新してください。</string>
     <string name="composerTooLongShorten">長すぎて送信できません。先に短くしてください。</string>
     <string name="composerWordsOnly">HeyGM が更新されるまで、送れるのは文字だけです。送るには画像とファイルを取り除いてください。</string>
+    <string name="connectsAlone">%1$s はまだ何ともつながっていません。</string>
+    <string name="connectsFewer">少なく表示</string>
+    <string name="connectsFine">足りないものはありません。</string>
+    <string name="connectsHint">選ぶと、何に影響するかがわかります。</string>
+    <plurals name="connectsLook">
+        <item quantity="other">確認したいもの %1$s 件</item>
+    </plurals>
+    <string name="connectsMore">ほか %1$s 件</string>
+    <string name="connectsOpen">%1$s を開く</string>
+    <string name="connectsTitle">つながり</string>
+    <plurals name="connectsTouches">
+        <item quantity="other">%2$s を変えると、ほかの %1$s 件に影響します。</item>
+    </plurals>
+    <string name="connectsUnreached">%1$s につながるものがありません。</string>
     <string name="correctionEndedNoProject">指定されたプロジェクトはもう利用できません。</string>
     <string name="correctionEndedNotNeeded">この訂正には新しい常設の指示は必要ありません。</string>
     <string name="correctionEndedNotSaved">選んだ指示を保存できませんでした。</string>
@@ -4613,6 +4627,8 @@
     <string name="modelChoiceReviewAway">レビューはビルダーとは別のプロバイダーに回しました。利用枠に余裕のある %1$s は選んでいません。</string>
     <string name="modelChoiceReviewKept">このレベルにあるもう一方のプロバイダーのモデル %2$s は残りが %1$s%% 以下だったため、レビューはビルダーのプロバイダーのままにしました。</string>
     <string name="modelChoiceReviewKeptCredits">このレベルにあるもう一方のプロバイダーのモデル %1$s は利用枠を使い切っていてクレジットを消費するため、レビューはビルダーのプロバイダーのままにしました。</string>
+    <string name="modelMissing">使いたいモデルがありませんか？</string>
+    <string name="modelMissingConnect">そのアカウントを接続</string>
     <string name="modelReasonReviewKept">ビルダーのプロバイダーで %1$s をレビュー</string>
     <string name="modelReasonReviewKeptUnnamed">ビルダーのプロバイダーでレビュー</string>
     <string name="modelWhyKindBuild">実装</string>

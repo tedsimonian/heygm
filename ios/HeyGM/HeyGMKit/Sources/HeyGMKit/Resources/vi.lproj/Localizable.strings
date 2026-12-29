@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "Tin nhắn này quá dài để gửi cùng lúc đến máy tính kia. Hãy gửi ít ảnh hơn hoặc tệp ngắn hơn, hoặc cập nhật HeyGM trên máy tính đó.";
 "composerTooLongShorten" = "Quá dài để gửi. Hãy rút ngắn trước.";
 "composerWordsOnly" = "Chỉ có thể gửi chữ cho đến khi HeyGM được cập nhật. Hãy gỡ ảnh và tệp để gửi tin này.";
+"connectsAlone" = "%1$@ chưa liên kết với thứ gì.";
+"connectsFewer" = "Hiện ít hơn";
+"connectsFine" = "Không thiếu gì cả.";
+"connectsHint" = "Bấm vào một thứ để xem nó ảnh hưởng đến đâu.";
+"connectsMore" = "Thêm %1$@";
+"connectsOpen" = "Mở %1$@";
+"connectsTitle" = "Mọi thứ liên kết ra sao";
+"connectsUnreached" = "Không có gì dẫn đến %1$@.";
 "correctionEndedNoProject" = "Dự án được nêu không còn khả dụng.";
 "correctionEndedNotNeeded" = "Lần sửa này không cần chỉ thị thường trực mới.";
 "correctionEndedNotSaved" = "Không thể lưu chỉ thị đã chọn.";
@@ -4214,6 +4222,8 @@
 "modelChoiceReviewAway" = "Lượt rà soát được chuyển sang một nhà cung cấp khác với nhà cung cấp của người xây dựng, bỏ qua %1$@ dù mô hình đó còn nhiều hạn mức hơn.";
 "modelChoiceReviewKept" = "%2$@, mô hình ở mức này của nhà cung cấp kia, chỉ còn %1$@%% hoặc ít hơn, nên lượt rà soát vẫn ở lại nhà cung cấp của người xây dựng.";
 "modelChoiceReviewKeptCredits" = "%1$@, mô hình ở mức này của nhà cung cấp kia, đã dùng hết hạn mức và sẽ phải dùng đến tín dụng, nên lượt rà soát vẫn ở lại nhà cung cấp của người xây dựng.";
+"modelMissing" = "Không thấy mô hình của bạn?";
+"modelMissingConnect" = "Kết nối tài khoản của nó";
 "modelReasonReviewKept" = "Đang rà soát %1$@ trên nhà cung cấp của người xây dựng";
 "modelReasonReviewKeptUnnamed" = "Đang rà soát trên nhà cung cấp của người xây dựng";
 "modelWhyKindBuild" = "Triển khai";

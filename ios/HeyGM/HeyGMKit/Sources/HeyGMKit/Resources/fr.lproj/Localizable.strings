@@ -1736,6 +1736,14 @@
 "composerTooLargeForHome" = "Ce message est trop long pour partir d’un coup vers l’autre ordinateur. Joignez-y moins d’images ou des fichiers plus courts, ou mettez à jour HeyGM là-bas.";
 "composerTooLongShorten" = "Trop long pour être envoyé. Raccourcissez-le d’abord.";
 "composerWordsOnly" = "Seuls des mots peuvent partir tant qu’HeyGM n’est pas mis à jour. Retirez les images et les fichiers pour envoyer ceci.";
+"connectsAlone" = "%1$@ n’est encore relié à rien.";
+"connectsFewer" = "En montrer moins";
+"connectsFine" = "Il ne manque rien.";
+"connectsHint" = "Clique sur un élément pour voir ce qu’il touche.";
+"connectsMore" = "%1$@ de plus";
+"connectsOpen" = "Ouvrir %1$@";
+"connectsTitle" = "Comment tout se relie";
+"connectsUnreached" = "Rien ne mène à %1$@.";
 "correctionEndedNoProject" = "Le projet indiqué n'est plus disponible.";
 "correctionEndedNotNeeded" = "Cette correction ne demande pas de nouvelle consigne permanente.";
 "correctionEndedNotSaved" = "La consigne choisie n'a pas pu être enregistrée.";
@@ -4214,6 +4222,8 @@
 "modelChoiceReviewAway" = "La revue est allée à un autre fournisseur que celui du constructeur, en écartant %1$@, qui avait plus d’allocation disponible.";
 "modelChoiceReviewKept" = "Il restait %1$@ %% ou moins à %2$@, le modèle de l’autre fournisseur à ce niveau, donc la revue est restée chez le fournisseur du constructeur.";
 "modelChoiceReviewKeptCredits" = "%1$@, le modèle de l’autre fournisseur à ce niveau, avait épuisé son allocation et aurait consommé des crédits, donc la revue est restée chez le fournisseur du constructeur.";
+"modelMissing" = "Votre modèle n’apparaît pas ?";
+"modelMissingConnect" = "Connecter son compte";
 "modelReasonReviewKept" = "Revue de %1$@ chez le fournisseur du constructeur";
 "modelReasonReviewKeptUnnamed" = "Revue chez le fournisseur du constructeur";
 "modelWhyKindBuild" = "Réalisation";
