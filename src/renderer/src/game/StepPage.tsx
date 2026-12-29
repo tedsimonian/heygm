@@ -15,6 +15,7 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
+import { keepTyped, useTyped } from "../app/typedWords";
 import { Button, Switch } from "../design";
 import { isView } from "../devices/viewWords";
 import { openTask } from "../plugins/point/openTask";
@@ -55,7 +56,7 @@ import {
 import { type IconName, Mark, PixelIcon, type Tone } from "./Mark";
 import { OwnAnswer } from "./OwnAnswer";
 import { besideNotes, PlayerNotes } from "./PlayerNotes";
-import { folderWords } from "./Question";
+import { folderWords, ownBox } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { StoreGuides } from "./StoreGuides";
 import { FUN_PICTURES, Scene } from "./scenes";
@@ -762,7 +763,8 @@ function Fun({
 /** A game that bored the person: they say what happened, and the GM finds why and shows ways out. */
 function NotFun({ game }: { game: GameView }) {
   const id = useId();
-  const [words, setWords] = useState("");
+  const box = `not-fun:${game.repoId}`;
+  const [words, setWords] = useTyped(box);
   const talking = useTalking();
   return (
     <div className="fm-game-field">
@@ -784,14 +786,15 @@ function NotFun({ game }: { game: GameView }) {
           data-game-not-fun=""
           onClick={() =>
             void changeGame({ set: { roughGame: "change" } }).then((saved) => {
-              if (saved)
-                askGm(
-                  m.gameDraftNotFun({
-                    name: game.journey.name,
-                    folder: folderWords(game),
-                    words: words.trim() || m.gameNotFunNothing(),
-                  }),
-                );
+              if (!saved) return;
+              keepTyped(box, "");
+              askGm(
+                m.gameDraftNotFun({
+                  name: game.journey.name,
+                  folder: folderWords(game),
+                  words: words.trim() || m.gameNotFunNothing(),
+                }),
+              );
             })
           }
         >
@@ -996,7 +999,8 @@ function DemoPage({ game, work, all }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
   const id = useId();
-  const [notes, setNotes] = useState("");
+  const notesBox = `demo:${game.repoId}`;
+  const [notes, setNotes] = useTyped(notesBox);
   const [after, setAfter] = useState<"part" | "whole" | "rethink">("part");
   const shown = answers.demoGame === "yes" || answers.demoGame === "change";
   return (
@@ -1069,7 +1073,7 @@ function DemoPage({ game, work, all }: PageProps) {
                   set: { demoGame: "yes", demoNotes: notes.trim() },
                   // A home without the notes keeps the words as before.
                   ...(game.players ? { players: { add: notes } } : {}),
-                })
+                }).then((saved) => saved && keepTyped(notesBox, ""))
               }
             >
               {m.gameDemoSave()}
@@ -1127,7 +1131,8 @@ function DemoPage({ game, work, all }: PageProps) {
 /** The person's own words beside a page's switches, kept when they say so. */
 function OwnRow({ id, game }: { id: "comfort" | "stores"; game: GameView }) {
   const saved = game.journey.own[id] ?? "";
-  const [words, setWords] = useState(saved);
+  const box = ownBox(game, id);
+  const [words, setWords] = useTyped(box, saved);
   const busy = useGamePath((s) => s.busy);
   const changed = words.trim() !== saved;
   return (
@@ -1145,7 +1150,11 @@ function OwnRow({ id, game }: { id: "comfort" | "stores"; game: GameView }) {
             pending={busy}
             disabled={!fits(words, GAME_PITCH_MAX)}
             data-own-save=""
-            onClick={() => void changeGame({ own: { [id]: words.trim() || null } })}
+            onClick={() =>
+              void changeGame({ own: { [id]: words.trim() || null } }).then(
+                (saved) => saved && keepTyped(box, ""),
+              )
+            }
           >
             {m.gameOwnSave()}
           </Button>

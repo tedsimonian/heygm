@@ -33,6 +33,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useId, useState } from "react";
 import { useShellStore } from "../app/store";
+import { keepTyped, typedIn, useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
 import { openStory } from "../story/openStory";
@@ -102,6 +103,11 @@ export function Question({ question, game, heading }: QuestionProps) {
   return <PlainQuestion question={question} game={game} heading={heading} />;
 }
 
+/** Where an answer in words alone waits until it is saved (../app/typedWords.ts). */
+const answerBox = (game: GameView, question: QuestionId) => `answer:${game.repoId}/${question}`;
+/** The same for the person's own words beside the choices, as a page's own row keeps them. */
+export const ownBox = (game: GameView, question: string) => `own:${game.repoId}/${question}`;
+
 function PlainQuestion({
   question,
   game,
@@ -117,15 +123,19 @@ function PlainQuestion({
   const past = isPickedAgain(question)
     ? pastChoice(question, { repoId: game.repoId, answers }, games ?? [], memory)
     : null;
-  // A remembered answer is picked but not saved: the person still presses Continue.
-  const [ready, setReady] = useState<Ready>(() =>
-    question !== "pictures" && answers[question] !== undefined
-      ? { [question]: answers[question] }
-      : (past?.remembered ?? null),
-  );
   const ownId = isOwnAnswer(question) ? question : null;
   const savedOwn = (ownId && game.journey.own[ownId]) ?? "";
-  const [own, setOwn] = useState(savedOwn);
+  const [own, setOwn] = useTyped(ownBox(game, question), savedOwn);
+  // A remembered answer is picked but not saved: the person still presses Continue.
+  const [ready, setReady] = useState<Ready>(() => {
+    // Words typed before the window closed are still the answer.
+    const typed = typedIn(answerBox(game, question));
+    if (typed) return written(typed) ? { [question]: typed } : null;
+    if (ownId && takesPlace(ownId) && typedIn(ownBox(game, question))) return null;
+    return question !== "pictures" && answers[question] !== undefined
+      ? { [question]: answers[question] }
+      : (past?.remembered ?? null);
+  });
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
   const words = QUESTION_WORDS[question];
@@ -136,6 +146,8 @@ function PlainQuestion({
       ...(ownId && own.trim() !== savedOwn ? { own: { [ownId]: own.trim() || null } } : {}),
     };
     if (Object.keys(change).length > 0 && !(await changeGame(change))) return;
+    keepTyped(answerBox(game, question), "");
+    keepTyped(ownBox(game, question), "");
     stepBy(by);
   };
   const onlyWords = ownId !== null && takesPlace(ownId) && own.trim() !== "";
@@ -1037,7 +1049,7 @@ function Written({
   onReady: (ready: Ready) => void;
 }) {
   const id = useId();
-  const [text, setText] = useState(value);
+  const [text, setText] = useTyped(answerBox(game, question), game.journey.answers[question] ?? "");
   // A new idea picked below fills the box from outside.
   const [from, setFrom] = useState(value);
   if (from !== value) {
@@ -1077,7 +1089,7 @@ function Pitch({
   onReady: (ready: Ready) => void;
 }) {
   const id = useId();
-  const [text, setText] = useState(value.pitch ?? "");
+  const [text, setText] = useTyped(answerBox(game, "pitch"), game.journey.answers.pitch ?? "");
   return (
     <>
       <label htmlFor={id} className="fm-game-hidden">
