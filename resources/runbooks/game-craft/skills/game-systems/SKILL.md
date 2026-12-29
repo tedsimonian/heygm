@@ -81,8 +81,8 @@ Look at pairs first: in many kinds of software, most failures came from one or t
 | Does a dull way pay best? | In Civilization III, chopping and replanting forests paid without end, and was tedious. "Players will optimize the fun out of a game" ([Johnson](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/)) | Pay less each time; cap it; pay for the fun way |
 | Do both want the player's whole mind? | Sid Meier called Covert Action "two games competing with each other": after an action scene, players forgot the mystery ([Johnson](https://www.designer-notes.com/?p=119)) | Put them at different moments; shrink one; pick one |
 | Does one break the other's mood? | A calm wait beside a monster (**Ours**) | Separate them; or make the risk the point and give the player the choice |
-| Do they do the same job? | "If a given skill chain is too similar to another skill chain, then there is no need for it" ([Game Developer](https://www.gamedeveloper.com/design/curating-your-game-s-system-design)) | Join them; give one a new job; cut one |
-| Does winning make winning easier? | Money buys what earns more money ([Machinations](https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics)) | Rising prices; a limit; help for the one behind |
+| Do they do the same job? | Two ways to earn the same coins with the same moves (**Ours**) | Join them; give one a new job; cut one |
+| Does winning make winning easier? | Money buys what earns more money, as in Monopoly ([Ernest Adams and Joris Dormans](https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics)) | Rising prices; a limit; help for the one behind |
 | Does it touch nothing? | A part the player can skip without noticing (**Ours**) | Connect it to one thing they already care about; or leave it out |
 
 Some mixes also break in ways a player sees at once:
@@ -94,10 +94,10 @@ Some mixes also break in ways a player sees at once:
 
 ## Make it deep without making it big
 
-- Connect before you add. Letting two parts you already have affect each other is a cheap way to more depth ([Game Developer](https://www.gamedeveloper.com/design/curating-your-game-s-system-design)). Astroneer deepened its crafting by giving existing machines their own outputs, with no new machines ([Game Developer](https://www.gamedeveloper.com/design/how-system-era-overcame-creative-paralysis-to-fix-i-astroneer-s-i-crafting-system)).
-- Prefer one rule that many things follow to a special case for each pair. Special cases become "a large cobweb" ([Polack](https://www.gamedeveloper.com/design/a-guide-to-systems-based-game-development)).
-- Get each system good alone, then join it to the others one at a time (same source). Teach the player in that order too.
-- The same action gives the same result everywhere. Players stop trying things when it does not (same source).
+- Connect before you add. Astroneer deepened its crafting by giving existing machines their own outputs, with no new machines ([its makers](https://www.gamedeveloper.com/design/how-system-era-overcame-creative-paralysis-to-fix-i-astroneer-s-i-crafting-system)).
+- Prefer one rule that many things follow to a special case for each pair. In Breath of the Wild, fire, water and ice act on trees, rocks and weapons by a few shared rules, and players find their own solutions ([Nintendo at GDC](https://gdcvault.com/play/1024562/Change-and-Constant-Breaking-Conventions), [report](https://www.tomsguide.com/uk/us/zelda-breath-wild-design,news-24586.html)).
+- Get each system good alone, then join it to the others one at a time. Teach the player in that order too (**Ours**).
+- The same action gives the same result everywhere. Players stop trying things when it does not (**Ours**).
 - Finish the connection before starting another system: what the player sees, hears and can undo when the two meet (**Ours**).
 
 ## Offer the fix
