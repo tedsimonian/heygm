@@ -120,6 +120,7 @@ test("a window follows along beside the command its agent started, and never sto
       expect(pid).toBe(byHand.child.pid);
       await addedByAddress(join(userDataDir, "work"));
       air = await launchApp({
+        lists: "new-profile",
         userDataDir,
         homeDir,
         env: {
@@ -152,6 +153,7 @@ test("a window follows along beside the command its agent started, and never sto
       const homeDir = scratchDir("heygm-follow-replaced-home-");
       standIn = serviceManagerStandIn(homeDir);
       air = await launchApp({
+        lists: "new-profile",
         userDataDir,
         homeDir,
         env: {
@@ -202,7 +204,7 @@ test("a window follows along beside the command its agent started, and never sto
         HEYGM_DEVICE_NAME: "Mac mini",
         ...namedWork(userDataDir),
       };
-      air = await launchApp({ userDataDir, homeDir, env });
+      air = await launchApp({ userDataDir, homeDir, env, lists: "new-profile" });
       await untilWelcomed(air.page);
       const owned = commandPid(userDataDir);
       expect(standIn.runs(LABEL)).toEqual([owned]);
@@ -211,7 +213,7 @@ test("a window follows along beside the command its agent started, and never sto
       air = undefined;
       expect(alive(owned)).toBe(true);
       const deviceId = await addedByAddress(join(userDataDir, "work"));
-      air = await launchApp({ userDataDir, homeDir, env });
+      air = await launchApp({ userDataDir, homeDir, env, lists: "new-profile" });
       const { page } = air;
       // The window's own first launch asks the shell every few seconds; nothing was done here.
       await expect.poll(() => roleOf(page), { timeout: 60_000 }).toBe("view");
@@ -241,6 +243,7 @@ test("a window follows along beside the command its agent started, and never sto
       const homeDir = scratchDir("heygm-follow-managed-home-");
       standIn = serviceManagerStandIn(homeDir);
       air = await launchApp({
+        lists: "new-profile",
         userDataDir,
         homeDir,
         env: {
@@ -288,6 +291,7 @@ test("a window follows along beside the command its agent started, and never sto
       standIn = serviceManagerStandIn(homeDir);
       const deviceId = await addedByAddress(join(userDataDir, "work"));
       air = await launchApp({
+        lists: "new-profile",
         userDataDir,
         homeDir,
         env: {
@@ -328,6 +332,7 @@ test("a window follows along beside the command its agent started, and never sto
       enterprise = await startGitHubStub({ host: "git.example.com" });
       await addedByAddress(join(userDataDir, "work"));
       air = await launchApp({
+        lists: "new-profile",
         userDataDir,
         homeDir,
         env: {

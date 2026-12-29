@@ -15,6 +15,7 @@ export function playtestHandlers({ playtests }: Pick<CoreServices, "playtests">)
       return playtests.view();
     },
     "inf:playtest:look": (may) => playtests.look(may),
+    "inf:playtest:judge": (on) => playtests.setJudge(on),
     "inf:playtest:place": (engine, folder) => playtests.place(engine, folder),
     "inf:playtest:answer": (ask, answer) => playtests.answer(ask, answer),
     "inf:playtest:forget": (game) => playtests.forget(game),

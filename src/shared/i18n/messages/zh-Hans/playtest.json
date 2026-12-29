@@ -26,6 +26,8 @@
   "playtestHow": "如何安装",
   "playtestHowLabel": "{engine}：如何安装",
   "playtestInstalled": "已安装",
+  "playtestJudge": "对照我的愿景评审每个版本",
+  "playtestJudgeNote": "另一个 AI 会查看有愿景页面的游戏的每个完成版本。它会把违背你要求的地方告诉助手一次，剩下的写在卡片上。它不会拦住你，只用一点你的 AI 额度。",
   "playtestLatest": "最近的测试",
   "playtestLook": "查找游戏引擎",
   "playtestLookAgain": "重新查找",

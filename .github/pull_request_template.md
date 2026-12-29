@@ -13,6 +13,7 @@ Fixes #
 ## What and why
 
 <!-- What was wrong or missing, and what changes for a person using HeyGM? -->
+<!-- New or changed words on a screen, the website, the docs or the README follow docs/voice.md. -->
 
 ## Proof
 

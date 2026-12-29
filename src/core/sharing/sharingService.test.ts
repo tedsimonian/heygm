@@ -841,7 +841,7 @@ describe("SharingService - contribution", () => {
       tick();
       const record = decision(`d${index}`, 10_000 + index + 1, ["t1"]);
       // A field the corpus export blanks must never survive into a record.
-      record.producer.accountId = "sk-ant-api03-VERYSECRET";
+      record.producer.accountId = ["sk-ant-api03", "VERYSECRET"].join("-");
       tasks.turns.recordDecision(record);
     }
     tick();

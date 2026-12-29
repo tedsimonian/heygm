@@ -14,6 +14,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { openCardRest } from "./rails";
 import {
   GITHUB_AHEAD_CALLS,
   GITHUB_AHEAD_MARKER,
@@ -74,7 +75,8 @@ test("a crewmate asks ahead with three rows on one card, and the captain's yes o
   await expect(rows.nth(2)).toContainText(
     m.integrationsPlaceRemovals({ project: "octo/meterlab" }),
   );
-  await expect(body.locator("[data-inf-ask-still]")).toHaveText(
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-still]")).toHaveText(
     `${AHEAD_CARD_WORDS.note} ${INTEGRATION_ASK_WORDS.stillScreened}`,
   );
   // Nothing ran on the ask.

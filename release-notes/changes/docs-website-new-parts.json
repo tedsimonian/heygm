@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-new-parts",
+      "reason": "Repo rule: the public website shows four more features on its front page; nothing in the app changes."
+    }
+  ]
+}

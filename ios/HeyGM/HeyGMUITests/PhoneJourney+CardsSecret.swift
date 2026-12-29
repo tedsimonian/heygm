@@ -25,14 +25,14 @@ extension PhoneJourney {
         let replaceField = app.secureTextFields["secret-ask-s1"]
         XCTAssertTrue(replaceField.waitForPresence(timeout: 10), app.debugDescription)
         reveal(replaceField); tapOnPhone(replaceField)
-        replaceField.typeText("ya29.invented_phone_replacement\n")
+        replaceField.typeText("invented_phone_replacement\n")
         XCTAssertTrue(app.staticTexts[stale].waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(cardHeading(replaceTitle).exists, app.debugDescription)
         picture("0-secret-ask-stale")
         let again = app.secureTextFields["secret-ask-s1"]
         XCTAssertTrue(again.waitForPresence(timeout: 10), app.debugDescription)
         reveal(again); tapOnPhone(again)
-        again.typeText("ya29.invented_phone_replacement\n")
+        again.typeText("invented_phone_replacement\n")
         let replaced = NSPredicate { _, _ in !self.cardHeading(replaceTitle).exists }
         XCTAssertEqual(waitForPhonePredicate(replaced, object: nil, timeout: 20), .completed, app.debugDescription)
 
@@ -73,7 +73,7 @@ extension PhoneJourney {
         // hittable there, so its tap landed outside the field; this reveal brings it wholly inside first.
         revealPhoneCardReading(field, in: app.scrollViews["card-scroll"], app: app)
         tapOnPhone(field)
-        field.typeText("sk_test_invented_phone_value")
+        field.typeText("invented_phone_value")
         picture("2-secret-ask-typed")
         // A return in the only field saves, as the Save secret button does.
         field.typeText("\n")

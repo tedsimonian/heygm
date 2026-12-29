@@ -485,7 +485,7 @@
   "gamePlainRisk": "未評価です。小さな変更は、何も加えない普通の AI が行います。",
   "gamePlainSafe": "ゲームはそのままです",
   "gamePlainSafeWhy": "この変更は、あなたが「はい」と言うまで別のコピーで待っています。",
-  "gamePlainUnchecked": "ゲーム自身のチェックがあれば、それだけを実行しました。変更点はヘルパー自身の言葉です。",
+  "gamePlainUnchecked": "「ゲームのチェック」に表示されている内容以外は確認していません。変更点はヘルパー自身の言葉です。",
   "gamePlanDemo": "GM とデモを準備する",
   "gamePlanGo": "計画はこれでよい。作る",
   "gamePlanMake": "ゲームの計画を作る",

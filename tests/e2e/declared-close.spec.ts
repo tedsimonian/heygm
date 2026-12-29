@@ -23,8 +23,10 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { sinceLastUser } from "./providerRequest";
 import {
+  closeAdvanced,
   expectRecordBody,
   hideRecord,
+  openAdvancedTab,
   recordCard,
   recordDrawings,
   taskKeyLinks,
@@ -206,7 +208,9 @@ test("a task merges a continuing pull request, then finishes with its own, and c
     await expect(finish).toBeVisible({ timeout: 30_000 });
     const facts = factsStrip(cardBody(page, FINISH_CARD_TITLE));
     await expect(mergeClosesOnRest(cardBody(page, FINISH_CARD_TITLE))).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(facts.change).toContainText(`#${OWN_PULL}`);
+    await closeAdvanced(page);
     await regionShot(finish, test.info().outputPath("finishing-card.png"));
 
     await pressKey(taskKeyPart(taskKeyLinks(cardSurface(page)).first(), "number"), "Enter");
@@ -282,7 +286,9 @@ test("a merge card whose finishing change is another branch's pull request merge
     await expect(finish).toBeVisible({ timeout: 30_000 });
     const facts = factsStrip(cardBody(page, FINISH_CARD_TITLE));
     await expect(mergeClosesOnRest(cardBody(page, FINISH_CARD_TITLE))).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(facts.change).toContainText(`#${RELEASE_PULL.number}`);
+    await closeAdvanced(page);
     const taskId = await cardTask(page, FINISH_CARD_TITLE);
     const branch = (await detail(page, taskId))?.repo?.branch;
     if (!branch) throw new Error("The task has no branch");
@@ -308,7 +314,9 @@ test("a finishing card shown for one pull request merges that one once another i
     const finish = shownCard(page, FINISH_CARD_TITLE);
     await expect(finish).toBeVisible({ timeout: 30_000 });
     const facts = factsStrip(cardBody(page, FINISH_CARD_TITLE));
+    await openAdvancedTab(page, "ai");
     await expect(facts.change).toContainText(`#${RELEASE_PULL.number}`);
+    await closeAdvanced(page);
     const taskId = await cardTask(page, FINISH_CARD_TITLE);
     const branch = (await detail(page, taskId))?.repo?.branch;
     if (!branch) throw new Error("The task has no branch");

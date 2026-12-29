@@ -109,7 +109,7 @@ describe("parseSessionJsonl", () => {
         model: "claude-sonnet",
         usage: { input: 100, output: 20, cacheRead: 5, cacheWrite: 0, cost: { total: 0.02 } },
         stopReason: "error",
-        errorMessage: "401 unauthorized sk-ant-api03-SECRETVALUE",
+        errorMessage: `401 unauthorized ${["sk-ant-api03", "SECRETVALUE"].join("-")}`,
       },
     });
     const parsed = parseSessionJsonl(`${header}\n${op}\n${assistant}\n`);

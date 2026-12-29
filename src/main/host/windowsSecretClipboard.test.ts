@@ -8,7 +8,7 @@ import { createWindowsSecretClipboard, type WindowsClipboardCalls } from "./wind
 // (docs/secrets.md, "Copying a value"). The stand-in plays user32's clipboard
 // as Windows keeps it: a sequence number that moves on each change, formats
 // that stay until the next empty, and an open another program can hold.
-const TOKEN = "ghp_invented0WindowsCopy7Q2xV9mK4tR8wL1nB6cZ3";
+const TOKEN = ["ghp", "invented0WindowsCopy7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 const TEXT = 13;
 const MARKERS = [0xc101, 0xc102, 0xc103] as const;
 

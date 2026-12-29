@@ -5824,6 +5824,8 @@ playtestGetLabel	engine
 playtestHow		
 playtestHowLabel	engine	
 playtestInstalled		
+playtestJudge		
+playtestJudgeNote		
 playtestLatest		
 playtestLook		
 playtestLookAgain		
@@ -10506,10 +10508,20 @@ settleDurationUnderMinute
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleGameCheckBasic		
+settleGameCheckBasicAnswers		
+settleGameCheckBasicCleanLog		
+settleGameCheckBasicOpens		
+settleGameCheckBasicOwnFiles		
+settleGameCheckBasicShows		
 settleGameCheckCouldNotTell		
 settleGameCheckEarlier		
+settleGameCheckElsewhere		
 settleGameCheckFailed		
 settleGameCheckLabel		
+settleGameCheckNoPage		
+settleGameCheckNotChecked		
+settleGameCheckNotOpened		
 settleGameCheckNotPlayed		
 settleGameCheckPartlyTested		
 settleGameCheckPassed		
@@ -10517,6 +10529,7 @@ settleGameCheckRowCouldNotTell	what
 settleGameCheckRowFailed	what	
 settleGameCheckRowNotTested	what	
 settleGameCheckRowPassed	what	
+settleGameCheckRuns		
 settleHoldAllowance		
 settleHoldAlreadyMerged		
 settleHoldAnswerTask		
@@ -10569,6 +10582,21 @@ settleHoldSettingsChanged
 settleHoldStoryNotReady		
 settleHoldUnpushed		
 settleIntoBranch	branch	
+settleJudgeBreak	line,shows	
+settleJudgeBreakAlone	line	
+settleJudgeBreaks	count	count
+settleJudgeCannotTell		
+settleJudgeEarlier		
+settleJudgeEditsVision		
+settleJudgeHolds		
+settleJudgeLabel		
+settleJudgeLineBreaks	line	
+settleJudgeLineCannotTell	line	
+settleJudgeLineHolds	line	
+settleJudgeNoAnswer		
+settleJudgeNoAnswerRest		
+settleJudgeRest		
+settleJudgeTouchesNone		
 settleLinesGenerated	lines	
 settleLinesGeneratedRest	lines	
 settleLinesRest	added,deleted	

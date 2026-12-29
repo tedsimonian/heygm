@@ -518,6 +518,7 @@ export function startHomeCrew({
     hasRunningJobs: (taskId) =>
       jobs.hasRunningJobs(taskId) ||
       changeDelivery.games.running(taskId) ||
+      changeDelivery.judge.running(taskId) ||
       computerLoads.hasTask(taskId, tasks.get(taskId)?.deviceId ?? null),
     lineRun: (taskId) => computerLoads.waitingRun(taskId, tasks.get(taskId)?.deviceId ?? null),
     moveChangedLine: (computerId) =>
@@ -574,7 +575,7 @@ export function startHomeCrew({
     checkCi: (taskId) => changeDelivery.checks.readForOffer(taskId),
     prepareChange: (taskId, input) => changeDelivery.publication.preparePresentation(taskId, input),
     openChange: (taskId, input) => changeDelivery.publication.open(taskId, input),
-    mergeCardSteps: (taskId, story) => changeDelivery.mergeCard.walk(taskId, story),
+    mergeCardSteps: (taskId, story, ask) => changeDelivery.mergeCard.walk(taskId, story, ask),
     completionPresentation: (taskId, revision, selectedRequest) =>
       changeDelivery.publication.completionPresentation(taskId, revision, selectedRequest),
     validateLocalStory: (taskId) => changeDelivery.publication.validateLocalStory(taskId),
@@ -597,6 +598,7 @@ export function startHomeCrew({
     readRunBatch: (taskId, run) => runBatchFacts({ tasks, repos, batches, forgeFor }, taskId, run),
     killJobs: (taskId, also) => {
       changeDelivery.games.stop(taskId);
+      changeDelivery.judge.stop(taskId);
       jobs.killForOwner(taskId, also);
     },
     gameChecks: changeDelivery.games,

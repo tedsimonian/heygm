@@ -485,7 +485,7 @@
   "gamePlainRisk": "평가하지 않았습니다. 작은 변경은 아무것도 더하지 않은 일반 AI가 합니다.",
   "gamePlainSafe": "게임은 그대로입니다",
   "gamePlainSafeWhy": "이 변경은 예라고 할 때까지 별도의 복사본에서 기다립니다.",
-  "gamePlainUnchecked": "게임 자체의 검사가 있으면 그것만 실행했습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.",
+  "gamePlainUnchecked": "‘게임 확인’에 보이는 것 외에는 아무것도 확인하지 않았습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.",
   "gamePlanDemo": "GM과 데모 준비하기",
   "gamePlanGo": "계획이 좋아요. 만들기",
   "gamePlanMake": "게임 계획 세우기",

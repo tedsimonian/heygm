@@ -1001,6 +1001,10 @@ test("an approved plan is built one round at a time, each on the person's own ye
   }
 });
 
+/** A page a person can see, which HeyGM's own look at a game does not take for a blank one. */
+const titlePage = (name: string) =>
+  `<title>${name}</title><h1 style="font-size:120px">${name}</h1>`;
+
 test("a small change goes to a plain model, and its card needs no GM turn", async () => {
   test.setTimeout(150_000);
   const launched = await launchApp({ withMockProvider: true, scenarios: [smallChange] });
@@ -1012,7 +1016,8 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
       played: { step: "prototype", how: "elsewhere" },
     });
     mkdirSync(join(dir, "game"), { recursive: true });
-    writeFileSync(join(dir, "game", "index.html"), "<title>Moth Post</title>");
+    // HeyGM opens the game itself before the card, so the page shows something.
+    writeFileSync(join(dir, "game", "index.html"), titlePage("Moth Post"));
     const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
     git("add", "game/index.html");
     git("-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "The first room");
@@ -1180,10 +1185,11 @@ test("a small change is added to a game that came without a history", async () =
     const folder = join(launched.userDataDir, "my old ball game");
     mkdirSync(folder);
     // e2e-fixture: input -- a one-page game the person made, in a folder no git knows.
-    writeFileSync(join(folder, "index.html"), "<title>Ball</title>");
+    writeFileSync(join(folder, "index.html"), titlePage("Ball"));
     // e2e-fixture: input -- the secret beside it.
     writeFileSync(join(folder, ".env"), "KEY=mine");
     smallChangeTurns.file = "index.html";
+    smallChangeTurns.content = titlePage("Red ball");
     await page.evaluate(async (path) => {
       const { repo } = await window.heygm.repos.setup({ kind: "adopt", path });
       await window.heygm.game.start(repo.id, { name: "Ball", way: "existing", at: "prototype" });
@@ -1205,7 +1211,7 @@ test("a small change is added to a game that came without a history", async () =
     await card.getByRole("button", { name: "Add it to the game" }).click();
     await expect
       .poll(() => readFileSync(join(folder, "index.html"), "utf8"), { timeout: 30_000 })
-      .toBe("2\n");
+      .toBe(titlePage("Red ball"));
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", folder, ...args], { encoding: "utf8" }).trim();
     expect(git("status", "--porcelain")).toBe("");

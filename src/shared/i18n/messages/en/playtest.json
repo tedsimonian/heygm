@@ -26,6 +26,8 @@
   "playtestHow": "How to install it",
   "playtestHowLabel": "{engine}: how to install it",
   "playtestInstalled": "Installed",
+  "playtestJudge": "Judge each version against my vision",
+  "playtestJudgeNote": "A second AI reads each finished version of a game that has a vision page. It tells the helper once what goes against your lines, and the card tells you what is left. It never stops you, and uses a little of your AI plan.",
   "playtestLatest": "Latest tests",
   "playtestLook": "Look for game engines",
   "playtestLookAgain": "Look again",

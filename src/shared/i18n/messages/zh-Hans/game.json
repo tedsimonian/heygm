@@ -485,7 +485,7 @@
   "gamePlainRisk": "未评级。小改动由不加任何内容的普通 AI 完成。",
   "gamePlainSafe": "你的游戏没有动过",
   "gamePlainSafeWhy": "在你同意之前，这个改动只在单独的副本里。",
-  "gamePlainUnchecked": "只运行了你的游戏自带的检查（如果有）。改动内容是助手自己的说明。",
+  "gamePlainUnchecked": "除了“游戏检查”显示的内容，没有做其他检查。改动内容是助手自己的说明。",
   "gamePlanDemo": "和 GM 一起准备演示版",
   "gamePlanGo": "计划不错。开始做",
   "gamePlanMake": "为你的游戏做个计划",

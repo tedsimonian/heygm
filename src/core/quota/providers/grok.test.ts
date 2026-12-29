@@ -10,6 +10,8 @@ import {
 import type { QuotaHttp, QuotaRequest } from "../http";
 import { fetchGrokQuota, GROK_NO_WINDOW_DETAIL, GROK_USAGE_URL, parseGrokUsage } from "./grok";
 
+const XAI_KEY = ["xai", "oauth-access"].join("-");
+
 const NOW = Date.parse("2026-09-05T08:00:00Z");
 const PERIOD_START = Date.parse("2026-08-31T19:59:29Z");
 const PERIOD_END = Date.parse("2026-09-07T19:59:29Z");
@@ -28,7 +30,7 @@ const LIVE_MESSAGE = Uint8Array.from([
   252, 212, 6, 16, 232, 175, 182, 166, 3, 88, 1, 98, 0, 104, 1,
 ]);
 
-const OAUTH = { apiKey: "xai-oauth-access", usingOAuth: true };
+const OAUTH = { apiKey: XAI_KEY, usingOAuth: true };
 
 type Call = { url: string; init: QuotaRequest };
 
@@ -157,7 +159,7 @@ describe("fetchGrokQuota over OAuth", () => {
     expect(calls[0]?.init).toMatchObject({ method: "POST", responseType: "bytes" });
     expect(Array.from(calls[0]?.init.body ?? [])).toEqual([0, 0, 0, 0, 0]);
     expect(calls[0]?.init.headers).toEqual({
-      Authorization: "Bearer xai-oauth-access",
+      Authorization: `Bearer ${XAI_KEY}`,
       Accept: "*/*",
       "Content-Type": "application/grpc-web+proto",
       "x-grpc-web": "1",

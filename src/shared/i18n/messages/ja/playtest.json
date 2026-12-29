@@ -26,6 +26,8 @@
   "playtestHow": "インストール方法",
   "playtestHowLabel": "{engine}：インストール方法",
   "playtestInstalled": "インストール済み",
+  "playtestJudge": "各バージョンを自分のビジョンと照らし合わせる",
+  "playtestJudgeNote": "ビジョンのページがあるゲームの完成バージョンごとに、別のAIが確認します。あなたの行に反する点をヘルパーに一度伝え、残りはカードに表示します。あなたを止めることはなく、AIプランを少し使います。",
   "playtestLatest": "最近のテスト",
   "playtestLook": "ゲームエンジンを探す",
   "playtestLookAgain": "もう一度探す",

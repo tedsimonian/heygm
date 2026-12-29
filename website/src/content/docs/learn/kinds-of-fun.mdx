@@ -1,36 +1,40 @@
 ---
 title: Eight kinds of fun
-description: '"Fun" is too big a word. These eight are easier to aim for.'
+description: '"Make it fun" is hard to build. "Make it tense" is a plan.'
 ---
 import Drawing from '../../../components/LessonDrawing.astro';
+import Pick from '../../../components/Pick.astro';
 
-Three game researchers wrote a [well-known paper](https://users.cs.northwestern.edu/~hunicke/MDA.pdf) that splits "fun" into eight kinds. It is a list to think with, not a test your game can pass or fail.
+Ask ten players why they love a game and you'll hear ten different answers. One loves the challenge, another loves the world, a third just likes hanging out with friends. Game designers Robin Hunicke, Marc LeBlanc and Robert Zubek sorted those answers into [eight kinds of fun](https://users.cs.northwestern.edu/~hunicke/MDA.pdf), and taught them at the Game Developers Conference for years. Riot Games [teaches them today](https://www.riotgames.com/en/urf-academy/the-curriculum). Once you know which ones your game is after, every other decision gets easier.
 
-| Kind | In plain words | If it is missing, players may say |
-| --- | --- | --- |
-| **Sensation** | It looks, sounds or moves beautifully | "It feels flat" |
-| **Fantasy** | Being somebody else | "I don't feel like a pirate" |
-| **Narrative** | Wanting to know what happens next | "I skip the talking" |
-| **Challenge** | Getting better at something hard | "Too easy" or "why bother?" |
-| **Fellowship** | Doing it together | "I may as well play alone" |
-| **Discovery** | Finding things | "There's nothing out there" |
-| **Expression** | Making it yours | "Everybody's looks the same" |
-| **Submission** | Relaxing | "It's too much work" |
+<Pick
+	title="What do your players love?"
+	answers={[
+		{ pick: "Sensation", name: "How it looks, sounds and moves", text: 'When it is missing, you hear: <b>"It feels flat"</b>' },
+		{ pick: "Fantasy", name: "Being someone else", text: 'When it is missing, you hear: <b>"I don\'t feel like a pirate"</b>' },
+		{ pick: "Narrative", name: "Finding out what happens next", text: 'When it is missing, you hear: <b>"I skip the dialogue"</b>' },
+		{ pick: "Challenge", name: "Getting better at something hard", text: 'When it is missing, you hear: <b>"Too easy"</b>' },
+		{ pick: "Fellowship", name: "Playing together", text: 'When it is missing, you hear: <b>"I may as well play alone"</b>' },
+		{ pick: "Discovery", name: "Finding things", text: 'When it is missing, you hear: <b>"There\'s nothing out there"</b>' },
+		{ pick: "Expression", name: "Making it their own", text: 'When it is missing, you hear: <b>"Everyone\'s build looks the same"</b>' },
+		{ pick: "Submission", name: "Switching off and relaxing", text: 'When it is missing, you hear: <b>"It feels like work"</b>' },
+	]}
+/>
 
-The column on the right is ours.
-
-## You and the player start at different ends
+## Start from the feeling
 
 <Drawing name="fun" labels={['Rules', 'Play', 'Feeling', 'You', 'Player']} alt="Rules lead to play, and play leads to a feeling. You start at the rules. The player starts at the feeling." />
 
-You make rules, the rules make things happen, and that makes a feeling. The player meets the feeling first. So choose the feeling first, then look for rules that cause it.
+You build rules, the rules create play, and the play creates a feeling. Your players meet all of that from the other end: the feeling comes first, and most of them never think about the rules. So decide how the game should feel, then look for rules that get you there.
 
-## How to use the list
+## Put it to work
 
-1. Pick **one or two** kinds for your game. A game that aims for all eight has no aim.
-2. Finish this sentence: *"The player should feel ___ when ___."*
-3. Look for parts that fight that feeling. A countdown fights a relaxing game, even if it is a good countdown.
+1. **Pick two.** A game that chases all eight ends up with none of them. Which two would your players mention to a friend?
+2. **Write one line.** "The player should feel ___ when ___." For a hero racing the moon home: *tense, when the light starts to fade.*
+3. **Look for what fights it.** A countdown ruins a relaxing game, even when it's a great countdown.
 
-:::tip[Try it]
-Think of the game you played most. Which two kinds did it give you? Now ask the same about your own game.
+:::tip[Tell your GM]
+HeyGM asks how the player should feel when you start a game, and that answer settles the call when two options look equally good. Change your mind later? Tell the GM.
 :::
+
+**Source:** *MDA: A Formal Approach to Game Design and Game Research*, by Hunicke, LeBlanc and Zubek. The lines about what you hear are HeyGM's own.

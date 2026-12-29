@@ -24,6 +24,7 @@ import { CostLimitRow } from "../CostLimitRow";
 import { CrewActionsRow } from "../CrewActionsRow";
 import { DevicesTab } from "../DevicesTab";
 import { FontRows } from "../FontRows";
+import { GameJudgeRow } from "../GameJudgeRow";
 import {
   DictationRow,
   NotificationsRow,
@@ -146,6 +147,7 @@ function GmAndHelpers() {
       <OpenRow inner="guides" />
       <OpenRow inner="jobs" />
       <From section="general">
+        <GameJudgeRow />
         <KeptFilesRow remote={remote} />
       </From>
       <MoreOptions>

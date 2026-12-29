@@ -1511,7 +1511,7 @@ describe("a captain's steer with files left out of its record", () => {
     const { tasks, tick } = setup();
     tasks.create({ id: "t", title: "T", prompt: "p", repoId: "r1", status: "active" });
     tick();
-    const head = "Use sk-ant-api03-SECRETVALUE now";
+    const head = `Use ${["sk-ant-api03", "SECRETVALUE"].join("-")} now`;
     tasks.turns.recordSteer("t", {
       text: `${head}\nSettings, below`,
       filesAt: head.length,

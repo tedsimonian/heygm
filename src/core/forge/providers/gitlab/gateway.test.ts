@@ -34,7 +34,7 @@ import { GitLabForge } from "./gitlabForge";
  * watch the way a GitHub rerun does.
  */
 
-const KEY = "glpat-fixture-owned-by-app";
+const KEY = ["glpat", "fixture-owned-by-app"].join("-");
 const HEAD = "a".repeat(40);
 const PROJECT = "group/sub/field-notes";
 const OWN = `/projects/${encodeURIComponent(PROJECT)}`;

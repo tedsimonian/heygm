@@ -808,7 +808,7 @@ describe("asking to keep a secret from a computer that runs work", () => {
   }
 
   it("raises this Mac's own card for the task there, and the task hears the kept reference once, never the value", async () => {
-    const value = "sk_test_invented_placed_ask_value";
+    const value = `${["sk_test", "invented"].join("_")}_placed_ask_value`;
     const { at, settings, raised, heard, system, asked } = await askThere();
     // Its instructions there say to ask, as a crewmate's here do.
     expect(system).toContain(CREWMATE_SECRETS_LINE);

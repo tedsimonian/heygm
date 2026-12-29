@@ -5,7 +5,8 @@ import { acceptedValidation } from "@shared/liveValidation";
 import { localPresentation } from "@shared/presentationDestination";
 import { deliveryForRecord } from "@shared/repos";
 import { appTool } from "../axi/appToolWords";
-import type { GameChecks } from "../factory/gameChecks";
+import type { GameCheckAsk, GameChecks } from "../factory/gameChecks";
+import type { GameJudge } from "../factory/gameJudge";
 import {
   type Forge,
   type ForgeChange,
@@ -25,7 +26,8 @@ import { carryTakenOverReview } from "./takeoverCarry";
 /**
  * The steps show_merge_card walks, in their fixed order (INF-3717 piece 2):
  * the crewmate's commit, story words and push, the review and live proof at
- * this version, HeyGM's own checks of a game (docs/game-map.md), the pull request open and its story published and read
+ * this version, HeyGM's own checks of a game (docs/game-map.md) and its judge
+ * (docs/game-judge.md), the pull request open and its story published and read
  * back, the checks passed, no open work the task waits on, then the card.
  * `sign-in` stands wherever a read of where the project lives needs the
  * captain's sign-in.
@@ -113,17 +115,26 @@ export class MergeCardSteps {
     private readonly context: ChangeContext,
     private readonly publication: ChangePublication,
     private readonly games?: Pick<GameChecks, "step">,
+    private readonly judge?: Pick<GameJudge, "step">,
   ) {}
 
-  async walk(taskId: string, given?: StagedChangePresentation): Promise<MergeCardWalk> {
+  async walk(
+    taskId: string,
+    given?: StagedChangePresentation,
+    ask?: GameCheckAsk,
+  ): Promise<MergeCardWalk> {
     let staged = given;
     const presentations = this.context.options.presentations;
     try {
-      return await this.steps(taskId, () => {
-        const taken = staged;
-        staged = undefined;
-        return taken;
-      });
+      return await this.steps(
+        taskId,
+        () => {
+          const taken = staged;
+          staged = undefined;
+          return taken;
+        },
+        ask,
+      );
     } finally {
       // A story the walk stopped before preparing leaves no staged copy behind.
       if (staged) await presentations?.discardStaged(taskId, staged);
@@ -133,6 +144,7 @@ export class MergeCardSteps {
   private async steps(
     taskId: string,
     takeStory: () => StagedChangePresentation | undefined,
+    ask?: GameCheckAsk,
   ): Promise<MergeCardWalk> {
     const did: string[] = [];
     const stop = (step: MergeCardStep, missing: string, by: MergeCardSupplier): MergeCardWalk => ({
@@ -449,9 +461,13 @@ export class MergeCardSteps {
       }
     }
     // The game's own checks, run by the app at this version (docs/game-map.md).
-    const game = await this.games?.step(taskId, head);
+    const game = await this.games?.step(taskId, head, ask);
     if (game && "missing" in game) return stop("game", game.missing, game.by);
     if (game?.did) did.push(game.did);
+    // Then a second AI holds the version against the person's vision (docs/game-judge.md).
+    const judged = await this.judge?.step(taskId, head, newest.base, ask);
+    if (judged && "missing" in judged) return stop("game", judged.missing, judged.by);
+    if (judged?.did) did.push(judged.did);
     const title = newest.title;
     if (local || !forge || !branch) return { did, ready: { revision: shown, title, head } };
 

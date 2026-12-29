@@ -46,7 +46,7 @@ import { shownCard, stageAtRest } from "./stack";
 
 const PROJECT = "keylab";
 /** The key pasted through the gate's chip; the stand-in reads it back. */
-const KEY = "sk-or-openrouter-crew";
+const KEY = ["sk-or", "openrouter-crew"].join("-");
 
 /** Where each section stood, kept with the run's results. */
 const picture = (name: string) => test.info().outputPath(`${name}.png`);

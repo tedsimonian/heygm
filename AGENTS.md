@@ -57,7 +57,7 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 ## Every change
 
 1. Use `heygm-design` tokens and extend the skill before inventing rules.
-2. Put every user-facing word in the catalog in all languages, following the vocabulary (`docs/i18n.md`, "Translating"). Text served to a model stays English.
+2. Put every user-facing word in the catalog in all languages, following the voice (`docs/voice.md`) and the vocabulary (`docs/i18n.md`, "Translating"). Text served to a model stays English.
 3. Add a release note for visible work or a reasoned exclusion for internal work in `release-notes/changes/`; follow the docs-site coverage rules (`docs/release-notes.md`, "The ledger").
 4. Use the generator, never hand-edit generated files (`docs/testing.md`).
 5. A push's proof is its branch check's code checks on GitHub (`Branch push · Code checks (Linux)`), never a local run; run `pnpm check:quick` before each push (`docs/testing.md`, "A push's proof").
@@ -87,6 +87,7 @@ Find subsystem owners in `docs/README.md` and reusable contracts in `primitives/
 | A failing main or a held batch | `docs/testing.md`, "A main repair's priority label" and "A held batch's repair" |
 | The iPhone, iPad and Android apps | `docs/ios.md`, `docs/android.md` |
 | Saved data and where state lives | `docs/saved-data-compatibility.md` |
+| Words people read: the app, the product page, the docs site, the README | `docs/voice.md`, then its guide for that place |
 | The license and outside contributions | `LICENSE`, `NOTICE`, `CONTRIBUTING.md`, `docs/sharing.md` |
 
 ## Maintaining this file

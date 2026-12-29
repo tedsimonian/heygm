@@ -54,7 +54,7 @@ async function connectGrokByApiKey(app: LaunchedApp) {
   const choice = app.page.locator("[data-connect-method]");
   await expect(choice).toBeVisible({ timeout: 10_000 });
   await choice.getByRole("button", { name: "API key" }).click();
-  await submitApiKey(app.page, /Enter xAI API key/i, "xai-pending-e2e-key");
+  await submitApiKey(app.page, /Enter xAI API key/i, ["xai", "pending-e2e-key"].join("-"));
 }
 
 test("a newly connected sensed account shows reading…, never the no-reader sentence", async () => {

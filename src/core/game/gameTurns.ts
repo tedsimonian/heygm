@@ -1,13 +1,5 @@
-import { mkdir } from "node:fs/promises";
-import type { AppPaths } from "../paths";
-import type { AccountVault } from "../pi/accountVault";
-import type { ModelRuntime } from "../pi/types";
-import {
-  QuestionTurns,
-  type QuestionTurnsOptions,
-  type QuestionUsage,
-} from "../session/questionTurns";
-import type { SettingsStore } from "../storage/settingsStore";
+import { type HomeQuestionOptions, homeQuestionTurns } from "../session/homeQuestionTurns";
+import type { QuestionTurns, QuestionUsage } from "../session/questionTurns";
 
 /** One turn without tools about a game, on the person's own model: new answers, and what players wrote. */
 export type GameTurns = {
@@ -29,32 +21,12 @@ export function middleModel({
   return named && { provider: named.provider, id: named.id };
 }
 
-export function startGameTurns(options: {
-  paths: Pick<AppPaths, "firstmateHomeDir">;
-  settings: Pick<SettingsStore, "getFirstmateAccount">;
-  vault: Pick<AccountVault, "runtimeFor">;
-  baseRuntime: ModelRuntime;
-  models: Pick<
-    QuestionTurnsOptions,
-    "availableModels" | "capabilityFor" | "quotaModels" | "sessions" | "noteCutOff"
-  >;
-  selectAccount: QuestionTurnsOptions["selectAccount"];
-  recordUsage: GameTurns["recordUsage"];
-}): GameTurns {
-  const { paths, settings, vault, models } = options;
+export function startGameTurns(
+  options: HomeQuestionOptions & Pick<GameTurns, "recordUsage">,
+): GameTurns {
   return {
-    turns: new QuestionTurns({
-      homeDir: paths.firstmateHomeDir,
-      ...models,
-      selectAccount: options.selectAccount,
-      flagshipAccountId: () => settings.getFirstmateAccount(),
-      runtimeFor: (accountId) => vault.runtimeFor(accountId),
-      baseRuntime: options.baseRuntime,
-      prepareHome: async () => {
-        await mkdir(paths.firstmateHomeDir, { recursive: true });
-      },
-    }),
-    slotted: models.availableModels,
+    turns: homeQuestionTurns(options),
+    slotted: options.models.availableModels,
     recordUsage: options.recordUsage,
   };
 }

@@ -461,8 +461,8 @@ It is told nothing of cards or reports,
 so when its turn ends the app does the rest with no model (`src/core/orchestrator/plainWork.ts`):
 it commits what was left,
 writes the story from the person's words and the helper's closing ones,
-runs the game's own checks and shows the merge card.
-That card says that only the game's own checks ran, if it has any, and that the rest is the helper's own words; it rates every risk medium, because nobody rated it.
+runs HeyGM's check of the game to its end and shows the merge card.
+That card says that nothing else was checked, and that the rest is the helper's own words; it rates every risk medium, because nobody rated it.
 A reply on the card goes to the same helper, and its next closing words answer that reply and revise the card.
 A turn the app started itself, such as a notebook notice, that moved nothing leaves the card its words.
 A turn that ends with a command still running and work not committed offers nothing yet; the command's end wakes the helper.
