@@ -2,6 +2,55 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.19 (2026-12-29)
+
+### Fixed
+
+- **One message about another GM is right in ten more languages**: When HeyGM cannot clear everything another GM set up on a computer, the message now says GM in every language.
+
+## 0.2.0-beta.18 (2026-12-29)
+
+### Fixed
+
+- **Text to copy stays on the card**: When a helper writes something for you to copy, such as a reply to send, it now always stands on the card with its Copy button. You can also point at pictures in Advanced information and leave a note on them, and a press on that note brings the picture back.
+- **Settings show their questions where you can answer them**: When you add a computer by its address, HeyGM's next question now shows up right away. Cancel and Escape close the list of AIs, and removing a runbook asks in a line you can read.
+
+## 0.2.0-beta.17 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.16 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.15 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.14 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.13 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.12 (2026-12-29)
+
+### Better
+
+- **Game advice from people who ship games**: Your helpers now learn racing games from the makers of Burnout and Mario Kart World, dialogue from the studio of 80 Days, and luck, saving and online play from the studios and researchers who worked it out. Every lesson names its source, and what is HeyGM's own judgment says so.
+
+## 0.2.0-beta.11 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.10 (2026-12-29)
+
+### Fixed
+
+- **Closing HeyGM no longer loses what you typed**: Words you typed and did not send are still there when you open HeyGM again, however you closed it. That goes for the message box with its pastes, files and pictures, for your answers on cards, for lines to a helper, and for the big text boxes when you make a game or write its story.
+
 ## 0.2.0-beta.9 (2026-12-29)
 
 Small work behind the scenes. Nothing you use looks or works differently.
