@@ -112,7 +112,6 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | file (to the backlog) | إدراج | Used only for the backlog, never for a task that starts now. |
 | file picker (the computer's own) | منتقي الملفات | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | بصمة |  |
-| GM guide (a runbook's guidance for the GM) | إرشادات GM | Kept apart from "دليل التشغيل", the runbook itself. |
 | fold (where an iPhone Duo folds) | الطيّة | |
 | folder picker (the computer's own) | نافذة اختيار المجلد | What Work in a folder on my computer opens; plainer than a word for picker. |
 | font (Settings → Appearance) | خط | |
@@ -121,6 +120,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Full access | وصول كامل | a Helper actions mode |
 | gate (the checks work passes before it merges) | بوابة | As in "بوابة الجودة", the usual Arabic for a quality gate. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | إرشادات GM | Kept apart from "دليل التشغيل", the runbook itself. |
 | Got it (a note's button) | «فهمت» | |
 | graph | المخطط | |
 | Group Policy (Windows) | نهج المجموعة | Windows' own Arabic word; an organization's own policy stays سياسة. |

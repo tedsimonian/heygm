@@ -113,7 +113,6 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | file chip (an attachment in the message box) | chip tệp | Never "thẻ", which is a card. |
 | file picker (the computer's own) | hộp chọn tệp | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | dấu vân tay | |
-| GM guide (a runbook's) | hướng dẫn cho GM | What a runbook tells the GM. |
 | fold (where an iPhone Duo folds) | nếp gấp | |
 | folder picker | trình chọn thư mục | The system window for choosing a folder. |
 | font (Settings → Appearance) | phông chữ | |
@@ -123,6 +122,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Full access | Toàn quyền | a Helper actions mode |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's) | hướng dẫn cho GM | What a runbook tells the GM. |
 | Group Policy (Windows) | Chính sách Nhóm | |
 | guest (an anonymous viewer of a shared card) | khách | "Khách 3". |
 | guidance (words held for a helper) | hướng dẫn |  |

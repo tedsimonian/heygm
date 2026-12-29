@@ -108,7 +108,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | file picker (the computer's own) | 文件选择器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 发现 | Measure word 条, as on cards. |
 | fingerprint (a computer's key) | 指纹 |  |
-| GM guide (a runbook's) | GM 指南 | What a runbook tells the GM. |
 | fold (where an iPhone Duo folds) | 折痕 | |
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
 | font (Settings → Appearance) | 字体 | |
@@ -118,6 +117,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Full access | 完全访问 | a Helper actions mode |
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's) | GM 指南 | What a runbook tells the GM. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | guest (an anonymous viewer of a shared card) | 访客 | “访客 3”. |
 | guidance (words held for a helper) | 引导 |  |

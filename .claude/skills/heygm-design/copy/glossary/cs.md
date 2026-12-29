@@ -132,7 +132,6 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | file (to the backlog) | zařadit do backlogu | "Proč byl zařazen". |
 | file picker (the computer's own) | výběr souboru | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | otisk |  |
-| GM guide (a runbook's guidance for the GM) | návod pro GM | Masculine, plural "návody pro GM". |
 | fold (where an iPhone Duo folds) | ohyb | |
 | folder picker (the computer's own) | výběr složky | What Work in a folder on my computer opens: "výběr složky vašeho počítače". |
 | font (Settings → Appearance) | písmo | |
@@ -141,6 +140,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Full access (a Helper actions mode) | Plný přístup | |
 | gate (what work passes before it merges) | brána | Kept apart from "kontroly" and "posouzení". |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | návod pro GM | Masculine, plural "návody pro GM". |
 | Group Policy (Windows) | Zásady skupiny | Windows' own Czech name; kept apart from a direction, "zásada", by „skupiny“. |
 | guest (an anonymous viewer of a shared card) | host | "Host 3"; kept apart from "hostitel", the project's host. |
 | guidance (words held for a helper) | usměrnění | Neuter; kept apart from "pokyny", a person's instructions. |

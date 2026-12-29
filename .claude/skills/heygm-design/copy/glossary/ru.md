@@ -121,7 +121,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | file change service (fseventsd) | служба изменений файлов | |
 | file picker (the computer's own) | окно выбора файлов | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | отпечаток | |
-| GM guide (a runbook's) | указания для GM | What a runbook tells the GM; kept apart from "руководство", the runbook itself. |
 | fold (where an iPhone Duo folds) | сгиб | |
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | шрифт | |
@@ -132,6 +131,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's) | указания для GM | What a runbook tells the GM; kept apart from "руководство", the runbook itself. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
 | guidance (words held for a helper) | сообщение |  |

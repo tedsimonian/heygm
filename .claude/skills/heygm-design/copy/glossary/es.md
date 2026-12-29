@@ -106,7 +106,6 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | file (to the backlog) | anotar | "Por qué se anotó"; only for the backlog, never for work that starts now. |
 | file picker (the computer's own) | selector de archivos | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | huella digital |  |
-| GM guide (a runbook's guidance for the GM) | guía del GM | Feminine; "guías" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | el pliegue | |
 | folder picker (the computer's own) | selector de carpetas | What Work in a folder on my computer opens: "el selector de carpetas de tu computadora". |
 | font (Settings → Appearance) | fuente | |
@@ -114,6 +113,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Full access | Acceso total | a Helper actions mode |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | guía del GM | Feminine; "guías" as the card's consent rows already say. |
 | Group Policy (Windows) | directiva de grupo | Windows' own Spanish word. |
 | guest (an anonymous viewer of a shared card) | invitado | "Invitado 3"; masculine default. |
 | guidance (words held for a helper) | orientación |  |

@@ -112,7 +112,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | file (to the backlog) | im Backlog ablegen | "Warum sie abgelegt wurde". |
 | file picker (the computer's own) | Dateiauswahl | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | Fingerabdruck |  |
-| GM guide (a runbook's guidance for the GM) | Anleitung für den GM | Feminine; "Anleitungen" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | die Falz | |
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
 | font (Settings → Appearance) | Schrift | |
@@ -121,6 +120,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Full access | Voller Zugriff | a Helper actions mode |
 | gate (what work passes before it merges) | Kontrolle | Kept apart from "Überprüfungen" and "Review". |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | Anleitung für den GM | Feminine; "Anleitungen" as the card's consent rows already say. |
 | Group Policy (Windows) | Gruppenrichtlinie | Windows' own German word. |
 | guest (an anonymous viewer of a shared card) | Gast | "Gast 3". |
 | guidance (words held for a helper) | Hinweise |  |

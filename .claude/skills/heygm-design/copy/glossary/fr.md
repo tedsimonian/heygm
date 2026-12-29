@@ -110,7 +110,6 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | file (to the backlog) | classer | "Pourquoi elle a été classée"; only for the backlog. |
 | file picker (the computer's own) | sélecteur de fichiers | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | empreinte |  |
-| GM guide (a runbook's guidance for the GM) | guide du GM | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | fold (where an iPhone Duo folds) | le pli | |
 | folder picker | sélecteur de dossier | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | police | |
@@ -118,6 +117,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Full access | Accès complet | a Helper actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | guide du GM | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | Group Policy (Windows) | stratégie de groupe | Windows’s own French name. |
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
 | guidance (words held for a helper) | instructions |  |
