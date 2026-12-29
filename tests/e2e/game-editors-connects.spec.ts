@@ -41,6 +41,9 @@ const all = (items: string, fields: object[], more = {}) => ({
   ...more,
 });
 
+/** What this game says of an item nothing leads to. */
+const NEVER_FOUND = "Players can never find it.";
+
 type Files = Record<string, unknown>;
 const LOOT: Files = {
   "data/foes.json": [
@@ -110,7 +113,7 @@ const LOOT: Files = {
         pick("set", "Set", "/sets", { optional: true }),
         list("acts", "Effects", pick("/", "Effect", "/acts")),
       ],
-      { picture: "icon", unreached: "Players can never find it." },
+      { picture: "icon", unreached: NEVER_FOUND },
     ),
   ),
   ".heygm/editors/world.json": editor(
@@ -298,7 +301,7 @@ test("a game's own editors draw how it connects", async () => {
     for (const called of ["Enemies", "Items", "Item sets", "Stats", "Effects"])
       await expect(main.getByRole("heading", { name: called, exact: true })).toBeVisible();
     await expect(main.locator("[data-connects-web] path")).toHaveCount(20);
-    await expect(main.locator("[data-connects-look]")).toContainText("Players can never find it.");
+    await expect(main.locator("[data-connects-look]")).toContainText(NEVER_FOUND);
     await shot(page, "loot");
     await thing("Cinder Fang").click();
     await says(m.connectsTouches({ name: "Cinder Fang", count: 5 }));
