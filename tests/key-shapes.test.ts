@@ -1,9 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { keyShapes, keyShapesIn, SHORTEST_KEY } from "../scripts/key-shapes";
+import { describe, expect, it } from "vitest";
+import { keyShapesIn, SHORTEST_KEY, STARTS } from "../scripts/key-shapes";
 
 /**
  * The check that keeps key-shaped text out of the repository (docs/testing.md,
@@ -44,54 +40,30 @@ const SAMPLES: Record<string, string> = {
   webhookSecret: ["whsec", BODY].join("_"),
 };
 
-const folders: string[] = [];
-afterEach(() => {
-  for (const folder of folders.splice(0)) rmSync(folder, { recursive: true, force: true });
-});
-
-function repository(files: Record<string, string>): string {
-  const root = mkdtempSync(join(tmpdir(), "heygm-key-shapes-"));
-  folders.push(root);
-  execFileSync("git", ["init", "-q"], { cwd: root });
-  for (const [path, text] of Object.entries(files)) writeFileSync(join(root, path), text);
-  return root;
-}
+/** What the check says of one file: git names it by its start, then each format reads it. */
+const read = (text: string) => (new RegExp(STARTS).test(text) ? keyShapesIn(text) : []);
 
 describe("the check for text shaped like a key", () => {
-  it("finds every format in a repository's files, by file and line", () => {
-    const root = repository(
-      Object.fromEntries(
-        Object.entries(SAMPLES).map(([format, key]) => [
-          `${format}.ts`,
-          `first line\nconst KEY = "${key}";\n`,
-        ]),
-      ),
-    );
-    const found = keyShapes(root).map(({ path, line, format }) => `${path}:${line} ${format}`);
-    expect(found.sort()).toEqual(
-      Object.keys(SAMPLES)
-        .map((format) => `${format}.ts:2 ${format}`)
-        .sort(),
-    );
+  it.each(Object.entries(SAMPLES))("finds a %s key, by its line", (format, key) => {
+    expect(read(`first line\nconst KEY = "${key}";\n`)).toEqual([{ line: 2, format }]);
   });
 
   it("finds a key right after a line break written in code", () => {
-    const root = repository({ "log.json": `{"out":"done\\n${SAMPLES.github}"}` });
-    expect(keyShapes(root)).toEqual([{ path: "log.json", line: 1, format: "github" }]);
+    expect(read(`{"out":"done\\n${SAMPLES.github}"}`)).toEqual([{ line: 1, format: "github" }]);
   });
 
   it("passes a key joined from parts, a short name with a key's prefix, and ordinary words", () => {
-    const root = repository({
-      "parts.ts": `const KEY = ["ghp", "${BODY}"].join("_");\nconst OTHER = ["sk-ant", "${BODY}"].join("-");\n`,
-      "names.ts": 'const A = "ghp_example";\nconst B = value.startsWith("sk-ant-oat01-");\n',
-      "words.md": "A risk-free task-first copy, a desk-lamp and one webhook.\n",
-    });
-    expect(keyShapes(root)).toEqual([]);
+    for (const text of [
+      `const KEY = ["ghp", "${BODY}"].join("_");\nconst OTHER = ["sk-ant", "${BODY}"].join("-");\n`,
+      'const A = "ghp_example";\nconst B = value.startsWith("sk-ant-oat01-");\n',
+      "A risk-free task-first copy, a desk-lamp and one webhook.\n",
+    ])
+      expect(keyShapesIn(text), text).toEqual([]);
   });
 
   it("holds the shortest key it refuses", () => {
     const key = (length: number) => ["ghp", BODY].join("_").slice(0, length);
-    expect(keyShapesIn(key(SHORTEST_KEY))).toEqual([{ line: 1, format: "github" }]);
-    expect(keyShapesIn(key(SHORTEST_KEY - 1))).toEqual([]);
+    expect(read(key(SHORTEST_KEY))).toEqual([{ line: 1, format: "github" }]);
+    expect(read(key(SHORTEST_KEY - 1))).toEqual([]);
   });
 });

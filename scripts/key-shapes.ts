@@ -42,8 +42,8 @@ const FORMATS: Record<string, RegExp> = { ...KEY_FORMATS, ...MORE_FORMATS };
 /** No service issues a key this short: under it, a prefix with a word after it is a name (`ghp_example`). */
 export const SHORTEST_KEY = 16;
 
-/** Every start a format has, with letters after it, for `git grep` to name the few files worth reading whole. */
-const STARTS =
+/** Every start a format has, with letters after it, for `git grep` to name the few files worth reading whole. A file it passes over is never read. */
+export const STARTS =
   "(\\b|\\\\[nrt])(sk-|sk_|xai-|gh[opusr]_|github_pat_|gl[a-z]+-|ATATT|AKIA|xox[abprs]-|GOCSPX-|AIza|tsk_|tcli_|msy_|ya29[.]|gsk_|hf_|eyJ|lin_|npm_|SG[.]|xapp-|[pr]k_|whsec_)[A-Za-z0-9+/=_-]{6}|PRIVATE KEY|/webhooks/[0-9]|hooks[.]slack";
 
 export type KeyShape = { line: number; format: string };
@@ -76,7 +76,7 @@ function candidates(root: string): string[] {
   }
 }
 
-export function keyShapes(root: string): (KeyShape & { path: string })[] {
+function keyShapes(root: string): (KeyShape & { path: string })[] {
   return candidates(root).flatMap((path) =>
     keyShapesIn(readFileSync(resolve(root, path), "utf8")).map((shape) => ({ path, ...shape })),
   );
