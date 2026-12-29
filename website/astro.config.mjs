@@ -23,6 +23,7 @@ export default defineConfig({
 	trailingSlash: 'always',
 	// Old addresses of pages that moved
 	redirects: {
+		'/start/what-works-today/': '/start/what-it-is/',
 		'/journey/decide/': '/journey/try/',
 		'/journey/prove/': '/journey/make/',
 		'/journey/finish/': '/journey/release/',
@@ -49,7 +50,7 @@ export default defineConfig({
 			sidebar: [
 				{
 					...heading('menu.start'),
-					items: ['start/what-it-is', 'start/what-works-today', 'start/install', 'start/words'],
+					items: ['start/what-it-is', 'start/install', 'start/words'],
 				},
 				{
 					...heading('menu.journey'),

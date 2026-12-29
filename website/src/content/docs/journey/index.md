@@ -1,7 +1,6 @@
 ---
 title: The journey
 description: The 8 steps from first idea to release and beyond.
-status: testing
 ---
 
 The path has 8 steps in three parts. You always know where you are and what comes next.

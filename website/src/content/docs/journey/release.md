@@ -1,7 +1,6 @@
 ---
 title: "Part 3: Release it"
 description: Release and New Game+. Your game goes to players, and each update makes it better.
-status: testing
 ---
 
 ## 7. Release

@@ -1,7 +1,6 @@
 ---
 title: What it is
 description: A plain explanation of the harness, the GM and the journey.
-status: testing
 ---
 
 Making a game has many jobs: ideas, art, code, sound, testing and selling. Doing all of them alone is hard. This app gives you a team of AI helpers and one clear path to follow.
@@ -36,4 +35,4 @@ An AI model is like a strong horse. A harness is the gear that lets the horse pu
 
 ## Where to go next
 
-Read [what works today](../what-works-today/) first. Then walk through [the journey](../../journey/).
+Walk through [the journey](../../journey/), one step at a time.

@@ -1,7 +1,6 @@
 ---
 title: Choosing an engine
 description: How to pick the engine that fits your game, and which engines ask for money later.
-status: testing
 ---
 
 An engine is the program that runs your game. We do **not** have a favorite. The best engine is the one that fits your game.
