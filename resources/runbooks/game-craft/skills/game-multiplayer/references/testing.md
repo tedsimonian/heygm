@@ -25,7 +25,7 @@ Ask before opening the game to people, renting machines or running a big test ag
 | `bad` | 500 ms | 50 ms | 10% | No crash, no lost items, a clear "bad connection" sign |
 | `--cut 20-25` | | | all | Comes back, or ends kindly |
 
-`home` and `phone` sit inside the ranges in Unity's guide: 100 to 150 ms on a computer, 200 to 300 ms on a phone, and 5 to 10% loss ([Unity](https://mp-docs.dl.it.unity3d.com/netcode/2.3.2/tutorials/testing/testing_with_artificial_conditions/)). `bad` matches the harsh test Epic uses for its own games ([Epic](https://dev.epicgames.com/documentation/unreal-engine/using-network-emulation-in-unreal-engine)). Jitter and the last column are **Ours**. Fast ranked games need stricter rules.
+`home` and `phone` sit inside the ranges Unity used for its own sample game: 100 to 150 ms on a computer, 200 to 300 ms on a phone, and 5 to 10% loss ([Unity](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.6/manual/tutorials/testing/testing_with_artificial_conditions.html)). `bad` matches the harsh test Epic uses for its own games ([Epic](https://dev.epicgames.com/documentation/unreal-engine/using-network-emulation-in-unreal-engine)). Jitter and the last column are **Ours**. Fast ranked games need stricter rules.
 
 - The tester *adds* to the real ping. Run it on the same computer as the game or the server.
 - The same `--seed` makes the same choices, but real timing still differs a little from run to run.
