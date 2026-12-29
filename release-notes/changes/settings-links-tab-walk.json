@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "settings-links-tab-walk",
+      "reason": "Only our own test changes: the keyboard walk now goes through the links under the settings list, as the page already did."
+    }
+  ]
+}
