@@ -31,7 +31,7 @@
   </picture>
 </p>
 
-HeyGM is a free, open source desktop app and an agent factory built for one thing: making games. Bring your idea and the AI subscription you already have, and a whole team of AI helpers designs, builds and tests your game with you, from the first sketch to launch day.
+HeyGM is a free, open source desktop app: an agent harness and a software factory built for one thing, making games. Bring your idea and the AI subscription you already have, and a whole team of AI agents designs, builds and tests your game with you, from the first sketch to launch day.
 
 **Download coming soon for Windows, Mac and Linux.** Star the repository to hear about it first.
 
@@ -47,7 +47,7 @@ The only thing you should have to think about is your game: how it flows, how it
 
 ## How it works
 
-You talk to the GM, short for game master. It plans the work and hands each job to the right “guy”: the art guy, the coding guy, the sound guy. Each one is a cartridge, plugged into the board where it works, and you can press any of them to see what they're up to.
+You talk to the GM, short for game master. It plans the work and hands each job to the right “guy”: the art guy, the coding guy, the sound guy. Each one is a cartridge, plugged into the board where it works, and you can press any of them to see what they're up to. The GM brings in as many as the job needs, up to what your computer and your AI plan can handle.
 
 Finished work comes back to you with pictures and test results, ready for you to play and decide.
 
@@ -93,7 +93,7 @@ Rename the villain or cut a drop rate in half, and the guys working on it know r
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="website/src/look/app/roadmap-light.webp">
-    <img src="website/src/look/app/roadmap-dark.webp" alt="The Roadmap of the example game: eight steps as cartridges on a circuit board, with two helpers at work on the next part" width="820">
+    <img src="website/src/look/app/roadmap-dark.webp" alt="The Roadmap of the example game: eight steps as cartridges on a circuit board, with helpers at work on the next part" width="820">
   </picture>
 </p>
 
