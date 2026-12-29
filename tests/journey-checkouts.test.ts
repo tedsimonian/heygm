@@ -46,39 +46,6 @@ describe("narrow journey checkouts", () => {
     const unrelated = commit("Unrelated task branch");
 
     const routes = [
-      ["journeys.yml", "choose-journeys", { change_base: base }, source, base, base],
-      [
-        "journeys.yml",
-        "affected-journeys",
-        { base: "inf/stacked-base" },
-        source,
-        "inf/stacked-base",
-        base,
-      ],
-      [
-        "source-journeys.yml",
-        "source-desktop",
-        { ref: "refs/pull/1313/merge", "repeat-base": "refs/heads/inf/stacked-base" },
-        source,
-        "refs/heads/inf/stacked-base",
-        base,
-      ],
-      [
-        "source-journeys.yml",
-        "source-desktop",
-        { ref: "inf/stacked-base" },
-        base,
-        "origin/main",
-        main,
-      ],
-      [
-        "source-journeys.yml",
-        "source-desktop",
-        { ref: "v0.8.19-alpha.182" },
-        main,
-        "origin/main",
-        main,
-      ],
       [
         "android.yml",
         "request",

@@ -130,7 +130,7 @@ export function selectLocalUnits(
 /**
  * The branch check runs the unedited direct readers once, on
  * Linux, in the in-memory cohorts and the integration cohort: an integration
- * reader such as tests/release-workflows.test.ts was listed and never run, so
+ * reader such as a workflow's test was listed and never run, so
  * its break merged (INF-2478). It runs each edited Vitest file three rounds
  * there too (`runEditedRounds`), whichever kind it is. A browser file
  * runs here too, in the browser project, when the browser step skips: a

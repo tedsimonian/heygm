@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -8,7 +8,6 @@ import {
   githubScript,
   loadYamlFile,
   read,
-  root,
   workflowString,
   workflowValue,
 } from "./helpers/releaseWorkflows";
@@ -44,10 +43,6 @@ const reading = (run: Run) => ({
   },
   inputs: run.inputs,
 });
-const groupOf = (path: string) => (run: Run) =>
-  workflowString(concurrency(path).group, reading(run));
-const cancelsIn = (path: string) => (run: Run) =>
-  workflowValue(String(concurrency(path)["cancel-in-progress"]), reading(run));
 
 /**
  * GitHub failed run 42980703839 at creation, with no job, for a 400-character group
@@ -163,51 +158,6 @@ const markOf = async (file: string, run: Run) => {
   );
   const saved = JSON.parse(readFileSync(join(markFolder, `${inputs.check}-request.json`), "utf8"));
   return { name: outputs.name ?? "", saved };
-};
-
-/** The cancel step against GitHub's recorded answers, as the run `runId` runs it. */
-type Mark = { id: number; name: string; workflow_run: { id: number; head_branch: string } };
-type RecordedRun = { id: number; status: string; run_attempt: number; head_branch: string };
-const cancel = async (
-  runId: number,
-  marks: Mark[],
-  runs: RecordedRun[],
-  answer: (run_id: number) => Promise<void> = async () => undefined,
-) => {
-  const cancelling = actionStep(
-    (candidate) => candidate.name === "Cancel the older requests of this selection",
-  );
-  const cancelled: number[] = [];
-  const github = {
-    paginate: async (
-      method: (parameters: Record<string, unknown>) => Promise<{ data: { artifacts: unknown[] } }>,
-      parameters: Record<string, unknown>,
-    ) => (await method(parameters)).data.artifacts,
-    rest: {
-      actions: {
-        listArtifactsForRepo: async (parameters: Record<string, unknown>) => {
-          expect(parameters).toMatchObject({ name: marks[0]?.name });
-          return { data: { total_count: marks.length, artifacts: marks } };
-        },
-        getWorkflowRun: async ({ run_id }: { run_id: number }) => {
-          const run = runs.find((candidate) => candidate.id === run_id);
-          if (!run) throw new Error(`no recorded reading of run ${run_id}`);
-          return { data: run };
-        },
-        cancelWorkflowRun: async ({ run_id }: { run_id: number }) => {
-          cancelled.push(run_id);
-          await answer(run_id);
-        },
-      },
-    },
-  };
-  await githubScript(String(cancelling.with?.script), ["core", "github", "context", "process"])(
-    { info: () => undefined },
-    github,
-    { runId, repo: { owner: "example", repo: "project" } },
-    { env: { MARK: marks[0]?.name } },
-  );
-  return cancelled;
 };
 
 describe("phone.yml's request replacement", () => {
@@ -406,110 +356,6 @@ describe("android.yml's request replacement", () => {
 });
 
 /**
- * INF-3635: journeys.yml's request carries no group, since a group named for
- * its file list failed a request of twenty-one journeys at creation; its first
- * job names the request by a hash, marks the run and cancels the older run of
- * that mark. The requests below are real runs, and the readings are GitHub's
- * answers to the proof's own requests (tests/fixtures/journeys-request/).
- */
-describe("journeys.yml's request replacement", () => {
-  const FILE = "journeys.yml";
-  const request = (inputs: Record<string, unknown>) => ({
-    mac_runner: "",
-    platforms: "linux",
-    base: "origin/main",
-    mac_all: false,
-    starve: false,
-    perf: false,
-    ...inputs,
-  });
-  const recorded = JSON.parse(read("tests/fixtures/journeys-request/replaced-run.json")) as {
-    ref: string;
-    inputs: Record<string, unknown>;
-    marks: Mark[];
-    runs: RecordedRun[];
-  };
-  // INF-3538's request at 29c321a, run 42947213424, and its first half, run 42947452880,
-  // whose chooser log records the names it was given.
-  const all = recorded.inputs;
-  const firstHalf = request({
-    files:
-      "card-demo card-thread-place tool-repetition validation-checklist first-launch operation-deliverable task-move retrieval-routing card-threads claude-crew-turn",
-    platforms: "both",
-  });
-  const branch = (ref: string, inputs: Record<string, unknown>): Run => ({
-    workflow: "journeys",
-    ref,
-    run_id: "1",
-    inputs,
-  });
-
-  it("starts a request naming twenty-one journeys, which a group named for them failed", async () => {
-    // INF-3538's request named a 461-character group.
-    const long = branch(recorded.ref, all);
-    expect(groupsOf(FILE, long).filter((group) => group.length >= refused)).toEqual([]);
-    // The mark the run is replaced by never grows with the selection.
-    const named = await markOf(FILE, long);
-    expect(named.name).toHaveLength(
-      (await markOf(FILE, branch(recorded.ref, request({ files: "now-panel" })))).name.length,
-    );
-    expect(named.name.length).toBeLessThan(refused);
-    expect(named.saved).toEqual({ ref: recorded.ref, inputs: all });
-    expect(recorded.marks.map((mark) => mark.name)).toContain(named.name);
-  });
-
-  it("marks a task branch's request the same only when it names the same selection", async () => {
-    const older = await markOf(FILE, branch(recorded.ref, all));
-    expect((await markOf(FILE, branch(recorded.ref, { ...all }))).name).toBe(older.name);
-    // The proof's request left mac_runner unset, which GitHub leaves out of inputs;
-    // a request sending it empty is the same request, as the old group read it.
-    expect(all).not.toHaveProperty("mac_runner");
-    expect((await markOf(FILE, branch(recorded.ref, { ...all, mac_runner: "" }))).name).toBe(
-      older.name,
-    );
-    expect((await markOf(FILE, branch(recorded.ref, firstHalf))).name).not.toBe(older.name);
-    expect(
-      (await markOf(FILE, branch(recorded.ref, { ...all, platforms: "linux" }))).name,
-    ).not.toBe(older.name);
-    expect((await markOf(FILE, branch("refs/heads/fm/task-949a2d1a", all))).name).not.toBe(
-      older.name,
-    );
-  });
-
-  it("cancels the older request of a selection, waiting or running, whichever run looks last", async () => {
-    const [older, newer] = recorded.runs.toSorted((a, b) => a.id - b.id);
-    if (!older || !newer) throw new Error("the proof recorded two runs");
-    expect(await cancel(newer.id, recorded.marks, recorded.runs)).toEqual([older.id]);
-    // The older run, looking after the newer one marked itself, stops itself.
-    expect(await cancel(older.id, recorded.marks, recorded.runs)).toEqual([older.id]);
-    // An older run that ended, or that is being rerun, keeps its place.
-    for (const kept of [{ status: "completed" }, { run_attempt: 2 }]) {
-      const runs = recorded.runs.map((run) => (run.id === older.id ? { ...run, ...kept } : run));
-      expect(await cancel(newer.id, recorded.marks, runs)).toEqual([]);
-    }
-    // A run that ends between the reading and the cancel answers 409.
-    const ended = Object.assign(new Error("Cannot cancel a workflow run that is completed."), {
-      status: 409,
-    });
-    expect(
-      await cancel(newer.id, recorded.marks, recorded.runs, async () => {
-        throw ended;
-      }),
-    ).toEqual([older.id]);
-  });
-
-  it("never replaces a request on main or a rerun (INF-941)", () => {
-    // On 2026-10-22 another task's request on main (39867018455) cancelled
-    // INF-933's (39865801314) in the shared group journeys-refs/heads/main.
-    const runs = replaces(FILE);
-    const inputs = request({ files: "keyboard-routing" });
-    expect(runs({ ...branch("refs/heads/main", inputs), run_id: "39867018455" })).toBe(false);
-    expect(runs({ ...branch(recorded.ref, all), run_attempt: "2" })).toBe(false);
-    expect(runs(branch(recorded.ref, all))).toBe(true);
-  });
-});
-
-/**
  * Formal verification, a property test of the rule the request named, "keep two different requests from sharing a
  * group": two requests of one check reach the same mark, so the newer one replaces the older, exactly when they are
  * on the same branch and every input but the ones the check leaves out is the same, an unset input reading as
@@ -521,9 +367,6 @@ describe("journeys.yml's request replacement", () => {
 describe("a request's mark", () => {
   const CASES = 300;
   const UNSET = Symbol("unset");
-  const journeyFiles = readdirSync(join(root, "tests/e2e"))
-    .filter((name) => name.endsWith(".spec.ts"))
-    .map((name) => name.slice(0, -".spec.ts".length));
   const refs = [
     "refs/heads/fm/task-10a3f943",
     "refs/heads/fm/task-7071f277",
@@ -564,7 +407,6 @@ describe("a request's mark", () => {
       leftOut: [],
       listed: ANDROID_PARTS.map((part) => part.name),
     },
-    { file: "journeys.yml", name: "journeys", leftOut: [], listed: journeyFiles },
   ];
 
   for (const { file, name: check, leftOut, listed } of checks) {
@@ -649,97 +491,4 @@ describe("a request's mark", () => {
       expect(respelled).toBeGreaterThan(0);
     });
   }
-});
-
-describe("verify.yml's request group", () => {
-  const group = groupOf(".github/upstream-workflows/verify.yml");
-  const cancels = cancelsIn(".github/upstream-workflows/verify.yml");
-  const request = (ref: string, inputs: Record<string, unknown>) => ({
-    full_system: false,
-    mac_only: false,
-    linux_only: false,
-    task: "INF-1",
-    reason: "a named exception",
-    mac_runner: "",
-    profile: "stable",
-    installer_only: false,
-    installer_reuse: "",
-    perf: false,
-    all_journeys: false,
-    ref,
-    ...inputs,
-  });
-  const branch = { workflow: "verify", ref: "refs/heads/fm/task-10a3f943" };
-
-  it("names a task branch's request by its branch and selection, not its exact version", () => {
-    const older: Run = {
-      ...branch,
-      run_id: "1",
-      inputs: request("a".repeat(40), { full_system: true }),
-    };
-    const newer: Run = {
-      ...branch,
-      run_id: "2",
-      inputs: request("b".repeat(40), { full_system: true }),
-    };
-    expect(group(newer)).toBe(group(older));
-    expect(cancels(newer)).toBe(true);
-    const macOnly: Run = { ...newer, inputs: request("b".repeat(40), { mac_only: true }) };
-    expect(group(macOnly)).not.toBe(group(older));
-    const linuxOnly: Run = { ...newer, inputs: request("b".repeat(40), { linux_only: true }) };
-    expect(group(linuxOnly)).not.toBe(group(older));
-    expect(group(linuxOnly)).not.toBe(group(macOnly));
-    expect(group({ ...older, run_attempt: "2" })).not.toBe(group(newer));
-  });
-
-  /**
-   * INF-4178: a task branch's request reusing signed copies, as dispatched (run
-   * 43625935815), which GitHub failed at creation while the group named its
-   * declaration whole; the same inputs on main started (tests/fixtures/verify-request/).
-   */
-  const reused = JSON.parse(read("tests/fixtures/verify-request/installer-reuse.json")) as Run;
-  const reuseRequest = (run: Run): Run => ({
-    ...run,
-    inputs: request(String(run.inputs.ref), run.inputs),
-  });
-
-  it("starts a task branch's request reusing signed copies, which a group naming the declaration failed", () => {
-    const run = reuseRequest(reused);
-    expect(String(run.inputs.installer_reuse).length).toBeGreaterThan(refused);
-    expect(group(run).length).toBeLessThan(refused);
-  });
-
-  it("lets a newer version's request reusing the same copies cancel the older one", () => {
-    // The declaration names the version it checks and every path changed since the
-    // copies' own version, so each version's request carries a declaration of its own.
-    const older = reuseRequest(reused);
-    const declaration = JSON.parse(String(reused.inputs.installer_reuse)) as {
-      checkHead: string;
-      changedPaths: string[];
-    };
-    const version = "d".repeat(40);
-    const newer = reuseRequest({
-      ...reused,
-      run_id: "2",
-      inputs: {
-        ...reused.inputs,
-        ref: version,
-        installer_reuse: JSON.stringify({
-          ...declaration,
-          checkHead: version,
-          changedPaths: [...declaration.changedPaths, "docs/testing.md"].toSorted(),
-        }),
-      },
-    });
-    expect(group(newer)).toBe(group(older));
-    expect(cancels(newer)).toBe(true);
-  });
-
-  it("keeps main's requests apart", () => {
-    const main = { workflow: "verify", ref: "refs/heads/main" };
-    const inputs = request("c".repeat(40), { full_system: true });
-    expect(group({ ...main, run_id: "1", inputs })).not.toBe(
-      group({ ...main, run_id: "2", inputs }),
-    );
-  });
 });

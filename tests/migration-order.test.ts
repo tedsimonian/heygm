@@ -10,7 +10,6 @@ import {
   orderProblems,
   STEPS_FOLDER,
 } from "../scripts/migration-order.ts";
-import { loadYamlFile } from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -138,25 +137,8 @@ it("puts a batch's older change after the step main released meanwhile, from a c
   const unread = run(batch, ["--write"], main);
   expect(unread.ok, unread.said).toBe(false);
 
-  // The batch's first job fetches main itself, before it writes and then checks the order.
-  const { steps } = (
-    loadYamlFile(".github/upstream-workflows/batch-checks.yml") as {
-      jobs: { regenerate: { steps: { run?: string }[] } };
-    }
-  ).jobs.regenerate;
-  const at = (words: string) => steps.findIndex((candidate) => candidate.run?.includes(words));
-  const fetch = at("RELEASED_MIGRATIONS_AT=");
-  expect(fetch).toBeGreaterThanOrEqual(0);
-  expect(at("scripts/batch-regenerate.ts")).toBeGreaterThan(fetch);
-  expect(at("node scripts/migration-order.ts")).toBeGreaterThan(at("scripts/batch-regenerate.ts"));
-  const named = join(dir, "github-env");
-  execFileSync("bash", ["-e", "-c", steps[fetch]?.run ?? "false"], {
-    cwd: batch,
-    env: { ...env, TOKEN: "token", GITHUB_SERVER_URL: "https://localhost", GITHUB_ENV: named },
-    stdio: "ignore",
-  });
-  expect(readFileSync(named, "utf8").trim()).toBe(`RELEASED_MIGRATIONS_AT=${main}`);
-
+  // It reads main's order once it has fetched main itself.
+  execFileSync("git", ["fetch", "-q", "--depth=1", "origin", "main"], { cwd: batch, env });
   const stale = run(batch, [], main);
   expect(stale.ok).toBe(false);
   expect(stale.said).toContain("main's steps no longer come first");

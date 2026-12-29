@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "old-release-files",
+      "reason": "Only the project's own tools: 27 GitHub job files of the original project that never ran here are gone, with the scripts and tests only they used. The app does not change."
+    }
+  ]
+}
