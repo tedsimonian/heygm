@@ -38,11 +38,13 @@ Change a setting there and its line here together.
 | Strangers' runs | "Require approval for all external contributors" | Settings, Actions, General |
 | What a job may do | Read only, and no job may open or approve a pull request | Settings, Actions, General, "Workflow permissions" |
 | Open pull requests for each stranger | 1; drafts do not count | Settings, Moderation, Interaction limits |
-| Private reports | On (`SECURITY.md`) | Settings, Advanced Security |
+| Private reports | On, for security problems (`SECURITY.md`) and for how people behave (`CODE_OF_CONDUCT.md`) | Settings, Advanced Security |
 | Warnings about packages with known holes or harmful code | On, with no automatic pull requests | Settings, Advanced Security |
 | Keys in the code | Found, and stopped before a push | Settings, Advanced Security |
 | Code scanning | CodeQL's default setup | Settings, Advanced Security |
 | "Update branch" and auto-merge | Offered on each pull request | Settings, General |
+| Merged branches | Deleted by GitHub after the merge | Settings, General |
+| Releases | A new release's files and tag are locked once it is out; older releases stay as they were | Settings, General |
 | People with write access | None but the owner | Settings, Collaborators |
 
 - Since 2 December 2026 GitHub [blocks](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/) `pull_request_target` on public projects until the owner allows it.
