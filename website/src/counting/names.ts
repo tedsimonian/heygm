@@ -14,7 +14,7 @@ export interface Site {
 /** The page without its language: `/fr/start/install/` and `/start/install/` are both `/start/install/`. */
 export function pageOf(path: string, { base, locales }: Pick<Site, 'base' | 'locales'>) {
 	const inside = path.startsWith(`${base}/`) ? path.slice(base.length) : path;
-	const [, first] = inside.split('/');
+	const [, first = ''] = inside.split('/');
 	return locales.includes(first) ? inside.slice(first.length + 1) || '/' : inside;
 }
 
