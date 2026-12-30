@@ -126,10 +126,10 @@ it("regenerates the published contract, and the project marks the file it writes
 // fingerprints two changes both moved, so the app must take what it writes.
 it("regenerates the review fingerprints, and the project marks the files it writes generated", () => {
   expect(BATCH_GENERATORS).toContain("scripts/generate-review-fingerprints.ts");
+  expect(notGenerated(process.cwd(), [WORDING_FILE])).toEqual([]);
   expect(
-    notGenerated(process.cwd(), [WORDING_FILE, "docs-site/fingerprints/install.md.generated.json"]),
-  ).toEqual([]);
-  expect(notGenerated(process.cwd(), ["docs-site/reviews/a-change.txt"])).toHaveLength(1);
+    notGenerated(process.cwd(), ["src/core/prompts/wording-records/a-change.md"]),
+  ).toHaveLength(1);
 });
 
 // INF-16913: batch #2550 held 40 minutes because two of its changes each

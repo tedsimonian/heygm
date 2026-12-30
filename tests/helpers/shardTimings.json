@@ -2503,8 +2503,6 @@
   "tests/derive-miss-candidates-r2.test.ts": 13.5,
   "tests/derive-miss-candidates.test.ts": 32.6,
   "tests/direction-lifecycle-eval.test.ts": 13.6,
-  "tests/docs-site-languages.test.ts": 6,
-  "tests/docs-site-pages.test.ts": 0.2,
   "tests/download-source-fallback.test.ts": 0.1,
   "tests/e2e-alone.test.ts": 0.1,
   "tests/e2e-claude-store-lint.test.ts": 0.1,

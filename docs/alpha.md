@@ -513,7 +513,7 @@ Place the output in `packaging/phone-release-archive.json` in the new project’
 The snapshot keeps the old workflow’s highest run number and the release attempts’ contract and TestFlight confirmation, so the new workflow does not need access to the old project.
 The next phone release adds that fixed run-number offset; status-only requests still take the explicit build number.
 Keep the current repository publishing during preparation and private rehearsal; a dry run on the new repository does not take over publication.
-At the switch, change `repository` in `packaging/release-source.json` and the job-level repository guards in `docs-site-publish.yml` and `republish-casks.yml` to `tedsimonian/heygm` together in the new project’s initial tree.
+At the switch, change `repository` in `packaging/release-source.json` and the job-level repository guard in `republish-casks.yml` to `tedsimonian/heygm` together in the new project’s initial tree.
 Do not change `downloadBase` or `releasePage`.
 Rehearse that tree privately; keep the old project paused and archive it before starting live publication from the new project.
 Promote only an alpha built in the new project; finish any intended promotion of an old alpha before the move.

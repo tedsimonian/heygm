@@ -5,7 +5,6 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { commitMessage } from "../scripts/batch-regenerate.ts";
 import { signedInstallerChanges } from "../scripts/desktop-build.ts";
-import { stableReleases } from "../scripts/docs-site-whats-new.ts";
 import { run } from "../scripts/release-notes";
 import { webpBytes } from "./helpers/images";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
@@ -458,13 +457,12 @@ describe("the pull request's notes step", () => {
  * notes step of every change and every batch holds it to that.
  */
 describe("the docs site declaration", () => {
-  const PAGE = "docs-site/src/content/docs/settings.md";
-  /** A released fixture whose docs site has a hand-written Settings page and the generated Keyboard page. */
+  const PAGE = "website/src/content/docs/setup/settings.md";
+  /** A released fixture whose docs site has a Settings page. */
   function withSite(): Fixture {
     const { f } = released();
     f.commit("docs: start the site", {
       [PAGE]: "# Settings\n",
-      "docs-site/src/content/docs/keyboard.mdx": "# Keyboard\n",
       "release-notes/changes/site.json": { exclusions: [{ id: "site", reason: "Docs only." }] },
     });
     return f;
@@ -482,21 +480,17 @@ describe("the docs site declaration", () => {
       "release-notes/changes/new.json": declaring("new-feature", {}),
     });
     expect(() => f.cli("change", "--base", "main")).toThrow(
-      'release-notes/changes/new.json: "new-feature" is a feature: name the docs site pages this change edited in "docsSite", or say in one sentence in "noDocsSite" why no page needs to change\nThe docs site\'s hand-written pages: settings (',
+      'release-notes/changes/new.json: "new-feature" is a feature: name the docs site pages this change edited in "docsSite", or say in one sentence in "noDocsSite" why no page needs to change\nThe docs site\'s pages: setup/settings (',
     );
     f.commit("feat: name the page", {
-      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["settings"] }),
+      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["setup/settings"] }),
     });
     expect(() => f.cli("change", "--base", "main")).toThrow(
-      `"new-feature" names "settings", but this change does not edit ${PAGE}`,
+      `"new-feature" names "setup/settings", but this change does not edit ${PAGE}`,
     );
-    f.commit("docs: name a generated page", {
-      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["keyboard"] }),
-    });
-    expect(() => f.cli("change", "--base", "main")).toThrow(/"keyboard" is written by a script/);
     f.commit("docs: update the page", {
       [PAGE]: "# Settings\n\nThe new row.\n",
-      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["settings"] }),
+      "release-notes/changes/new.json": declaring("new-feature", { docsSite: ["setup/settings"] }),
     });
     expect(f.cli("change", "--base", "main")).toContain("release-notes/changes/new.json");
     f.git("reset", "-q", "--hard", "main");
@@ -523,7 +517,7 @@ describe("the docs site declaration", () => {
     f.git("checkout", "-q", "-b", "heygm-batch/1");
     f.commit("feat: names the page", {
       "src.txt": "1",
-      "release-notes/changes/named.json": declaring("named", { docsSite: ["settings"] }),
+      "release-notes/changes/named.json": declaring("named", { docsSite: ["setup/settings"] }),
     });
     f.commit("docs: another change edits the page", {
       [PAGE]: "# Settings\n\nEdited elsewhere.\n",
@@ -535,7 +529,7 @@ describe("the docs site declaration", () => {
     f.git("reset", "-q", "--hard", "main");
     f.commit("feat: names and edits the page", {
       [PAGE]: "# Settings\n\nThe new row.\n",
-      "release-notes/changes/named.json": declaring("named", { docsSite: ["settings"] }),
+      "release-notes/changes/named.json": declaring("named", { docsSite: ["setup/settings"] }),
     });
     f.commit("feat: says why no page changes", {
       "src.txt": "1",
@@ -548,7 +542,9 @@ describe("the docs site declaration", () => {
     const f = withSite();
     const source = f.commit("feat: shipped", {
       [PAGE]: "# Settings\n\nThe new row.\n",
-      "release-notes/changes/shipped.json": declaring("shipped-change", { docsSite: ["settings"] }),
+      "release-notes/changes/shipped.json": declaring("shipped-change", {
+        docsSite: ["setup/settings"],
+      }),
     });
     const out = join(scratchDir("heygm-release-notes-out-"), "catalog.json");
     f.cli("generate", "--version", "1.0.1-alpha.7", "--source", source, "--out", out);
@@ -1198,7 +1194,6 @@ describe("a fresh history", () => {
       expect(() => f.cli("manifest", "--version", "1.0.3-alpha.8", "--write")).toThrow(diagnostic);
       expect(readFileSync(join(f.dir, "release-notes/archive.json"))).toEqual(before);
       if (file === path) {
-        expect(() => stableReleases(f.dir)).toThrow(diagnostic);
         writeFileSync(path, original);
       }
     }

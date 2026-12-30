@@ -33,7 +33,7 @@ import {
 
 // The approved enterprise controls plan's admin guide part: an administrator
 // deploys the policy from the docs site alone, with the samples it serves
-// (docs-site/public/policy/, docs/managed-policy.md "Samples"). Each sample
+// (docs/policy-samples/, docs/managed-policy.md "Samples"). Each sample
 // is read through the policy reader, and every key it sets must be one this
 // version applies. The harness controls part of the same plan adds the
 // approval mode and review rule keys to every sample, so each is read here

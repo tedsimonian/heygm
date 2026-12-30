@@ -185,40 +185,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
   },
-  // The docs site's check (docs/docs-site.md, "The check").
-  {
-    file: "docs-site.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request" } },
-  },
-  {
-    file: "docs-site.yml",
-    trigger: "Branch push",
-    scenario: { github: { event_name: "push" }, inputs: { trigger: "Branch push" } },
-  },
-  // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
-  // by the operator it is limited to.
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Main push",
-    scenario: { github: { event_name: "push", ...docsPublisher } },
-  },
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch", ...docsPublisher } },
-  },
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Requested stable",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        ...docsPublisher,
-        event: { workflow_run: { conclusion: "success", head_branch: "main" } },
-      },
-    },
-  },
   // The check-file flag (check-file-flag.yml, docs/public-ci.md "Outside
   // contributors"): an outside pull request, and a run started by hand.
   {

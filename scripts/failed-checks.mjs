@@ -24,7 +24,7 @@
  *   intake round reads to offer a rerun once main passes
  *   (docs/outside-intake.md, "Once main passes");
  * - it adds a line saying main is failing too whenever main's newest run
- *   has a failed job, since main runs none of ci's or docs-site's own jobs
+ *   has a failed job, since main runs none of ci's own jobs
  *   and so cannot leave those out by name;
  * - the first comment of a version that names a check labels the pull
  *   request "waiting on author", and its mark records that this note put
@@ -64,7 +64,7 @@ import {
 } from "./intake-labels.mjs";
 
 /** The workflows whose runs on an outside pull request this reads, by their `name:`. */
-export const WORKFLOWS = Object.freeze(["ci", "contributors", "docs-site"]);
+export const WORKFLOWS = Object.freeze(["ci", "contributors"]);
 /** The account the workflow's token writes as, the only author of the note. */
 const BOT = "github-actions[bot]";
 const FAILED = new Set(["failure", "timed_out"]);

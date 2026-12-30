@@ -837,7 +837,7 @@ const plainDraft = () => ({
     {
       text: "the task list filters by project",
       restsOn: "file",
-      ref: "docs-site/src/content/docs/tasks.md",
+      ref: "website/src/content/docs/tasks.md",
     },
   ],
   release: null as string | null,

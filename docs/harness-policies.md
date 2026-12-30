@@ -25,8 +25,6 @@ A model on either of those runtimes answers to two policies, HeyGM's and its pro
 | Which model runs | Routing over the accounts the person connected (`docs/routing-rules.md`) | `model` and `availableModels` | `model` |
 | Usage records for the company | The app's local receiver passes a company's Claude Code reporting setup on (`docs/usage.md`) | `env` reporting keys and `otelHeadersHelper` | `otel` |
 
-The docs site's administrator guide carries this table for administrators, in every docs site language ("HeyGM is its own harness", `docs-site/src/content/docs/manage-in-your-organization.md`), so a change to a row here changes it there too.
-
 Codex's requirements are not read: a Codex model runs through Pi, inside HeyGM, where HeyGM's policy is the only one.
 An existing Codex policy is written again in HeyGM's, and until it is, a Codex model follows only HeyGM's rules.
 

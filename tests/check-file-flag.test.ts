@@ -65,8 +65,8 @@ describe("the check files", () => {
       "package.json",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
-      "docs-site/package.json",
-      "docs-site/pnpm-lock.yaml",
+      "website/package.json",
+      "website/package-lock.json",
       "patches/electron.patch",
       "packaging/release-identity.json",
       "electron-builder.yml",
@@ -75,8 +75,8 @@ describe("the check files", () => {
       "src/scripts/readme.md",
     ].map((filename) => ({ filename }));
     expect(checkFilesIn(files)).toEqual([
-      "docs-site/package.json",
-      "docs-site/pnpm-lock.yaml",
+      "website/package.json",
+      "website/package-lock.json",
       "electron-builder.win.yml",
       "electron-builder.yml",
       "package.json",

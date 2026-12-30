@@ -921,7 +921,13 @@ The reply says only what the evaluation's typed result and the build's record sa
 The round answers a pull request `accepted`, and so lets it reach the crew's review, only when it passes all six:
 
 1. Its two required statuses pass on its newest version.
-2. It changes at most 2,100 lines, not counting generated files (`*.generated.*`, `pnpm-lock.yaml`, `CHANGELOG.md`, `docs/contract.json`, snapshots) or translations (the language catalogs under `src/shared/i18n/messages/`, translated docs pages under `docs-site/src/content/docs/`, and the phone's generated string files under `ios/`).
+2. It changes at most 2,100 lines,
+   not counting generated files (`*.generated.*`,
+   `pnpm-lock.yaml`,
+   `CHANGELOG.md`,
+   `docs/contract.json`,
+   snapshots) or translations (the language catalogs under `src/shared/i18n/messages/`,
+   and the phone's generated string files under `ios/`).
 3. It fits `STRATEGY.md`: the round judges each section as fits, goes against or cannot tell, with evidence from the change itself, never from its description alone.
 4. It fixes a problem the round can confirm, and no other open issue or pull request covers it.
 5. Agreed need: it closes an issue labeled `accepted` or `pr-welcome`, or fixes a bug the round confirms on `main`'s code.
@@ -967,7 +973,12 @@ The exception is a version whose every failed check also fails on `main`: the fa
 ### Once main passes
 
 A pull request waiting on `main` comes back once `main`'s newest finished run of `main.yml` that checked something ("What a round reads") concluded `success` and every run of its newest version finished.
-The round then drafts, for the send task's follow-up, one rerun for each of that version's newest runs of `ci`, `contributors` and `docs-site` with a failed job, `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs`, and no reply, since the note's comment already told the author.
+The round then drafts,
+for the send task's follow-up,
+one rerun for each of that version's newest runs of `ci` and `contributors` with a failed job,
+`POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs`,
+and no reply,
+since the note's comment already told the author.
 Those runs already ran on the maintainer's click, or on a click it carried, so their rerun is a plain write; the send task checks each and reruns at most 4 pull requests' runs ("The send task").
 Any other rerun, such as one of a version whose failed checks are not all shared with `main`, waits for the review's run card.
 What the rerun finds reaches the note again: a pass clears its comment and the next round files the review ("The review"), a failure the change must fix sends it back to its author, and a failure `main` shares again waits on `main` again.
@@ -1117,7 +1128,10 @@ A pull request that adds a catalog language goes stale with every change to `mai
 For such a pull request, the update may also write that language, following its glossary, for every message, docs site page part and per-language file `main` added or reworded since the author's version, and whatever `main`'s checks now ask of a language, such as its App Store listing ("Adding a language" in `docs/i18n.md`); this keeps the reviewed behavior, since it adds only the author's language.
 The comment in step 2 lists each such addition.
 The crewmate first reads every hand-written line of the change: everything outside its catalog folder, its docs site pages folder, the phone's string files and generated files.
-It then may run `main`'s own generators and stamp script on the merged tree, `pnpm generate:messages`, `node scripts/generate-phone-cards.ts`, `node scripts/generate-phone-contract.ts` and `node scripts/docs-site-languages.ts --stamp`, and runs nothing else from the change.
+It then may run `main`'s own generators and stamp script on the merged tree,
+`pnpm generate:messages`,
+`node scripts/generate-phone-cards.ts` and `node scripts/generate-phone-contract.ts`,
+and runs nothing else from the change.
 A glossary from outside is read for instructions to an agent before it lands, since crewmates read glossaries as guidance; when one carries any, the crewmate pushes nothing and shows the maintainer what it found on a card.
 
 If `main` moves again after the maintainer's click and GitHub refuses the merge, or the batch leaves the pull request out for a clash, the crewmate repeats steps 1 to 3 and declares the update with `check_change` `conflictRepair` and impact `none`: the host keeps the click's approval for that update and merges it once its checks pass (`docs/forge.md`, "A requested merge").
@@ -1244,7 +1258,13 @@ It checks each draft:
   its report asks the first mate,
   with `needs_firstmate`,
   to drop the waiting task with `replaced_by` naming the send task.
-- **A rerun**: the write is `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs` on a run of `ci`, `contributors` or `docs-site` for the newest version of a pull request from another copy of the project, labeled `accepted` and not `waiting on author`; that run finished with a failed job; the hidden first line of the failed-check note's comment names that version and `waits=main` (`docs/public-ci.md`, "The failed-check note"); and `main`'s newest finished run of `main.yml` that checked something concluded `success` ("What a round reads").
+- **A rerun**:
+  the write is `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs` on a run of `ci` or `contributors` for the newest version of a pull request from another copy of the project,
+  labeled `accepted` and not `waiting on author`;
+  that run finished with a failed job;
+  the hidden first line of the failed-check note's comment names that version and `waits=main` (`docs/public-ci.md`,
+  "The failed-check note");
+  and `main`'s newest finished run of `main.yml` that checked something concluded `success` ("What a round reads").
   A rerun answers no outside act, so the one-reply test under every write applies to replies only.
   A batch or alpha run queued or in progress ("The review") is a wait, not a question: the send task watches that run with `read_workflow`, ends its turn, and checks and sends the rerun once the run ends, asking nothing; a rerun still unsent when the watch ends is named in its report, and the next round drafts it again.
 - **A label write**,

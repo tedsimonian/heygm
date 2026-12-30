@@ -228,8 +228,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // write token (docs/testing.md, "The Android check on request").
     "android-cache.yml:discard",
     "android-cache.yml:discard-refill",
-    // The docs site's publish, which holds its publishing key (docs/docs-site.md, "Publishing").
-    "docs-site-publish.yml:publish",
     // The check-file flag, which holds a write token for an outside pull
     // request (docs/public-ci.md, "Outside contributors").
     "check-file-flag.yml:flag",
@@ -285,8 +283,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // mini's Linux guests (docs/testing.md, "Each Linux job's kind").
   const queues: Record<string, string[]> = {
     light: [
-      // The docs site's check builds and browses the site, nothing that needs a desktop.
-      "docs-site.yml:build-and-check",
       // INF-7175: a dealt phone check's join of its jobs' part times reads small JSON files with plain Node.
       "phone.yml:part-times",
       // The daily phone check's choice reads run records and git history with plain Node.

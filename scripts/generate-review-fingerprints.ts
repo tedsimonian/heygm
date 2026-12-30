@@ -1,13 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import {
-  englishAt,
-  readSiteLanguages,
-  reviewedFingerprints,
-  unrecordedParts,
-  writeFingerprints,
-} from "./docs-site-languages.ts";
 import { errorLine } from "./github-errors.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import {
@@ -34,15 +27,11 @@ import {
  *       with no record, and on a prompt value out of step
  *   node scripts/generate-review-fingerprints.ts --record "<why>"   records
  *       that the served card texts' new words were read, and writes them
- *
- * The docs pages' values are compared by scripts/docs-site-languages.ts, and
- * their records are written by its --stamp.
  */
 
 const PROMPTS = "src/core/prompts";
 export const WORDING_FILE = `${PROMPTS}/wording.generated.json`;
 export const WORDING_RECORDS = `${PROMPTS}/wording-records`;
-const SITE_RECORDS = "docs-site/reviews";
 
 export type Wording = { CARD_AUTHORING: string; HANDOFF: string };
 const TEXTS = ["CARD_AUTHORING", "HANDOFF"] as const;
@@ -170,10 +159,7 @@ async function main(): Promise<void> {
     writeFileSync(join(REPO_ROOT, WORDING_FILE), generatedJson(current));
     return console.log(`Recorded ${moved.join(" and ")} and wrote ${WORDING_FILE}.`);
   }
-  const site = readSiteLanguages();
   // Without history nothing can be told reviewed, so no record is read.
-  const englishBefore = base ? englishAt(base) : (name: string) => site.english.get(name) ?? "";
-  const siteRecords = base ? addedRecords(REPO_ROOT, SITE_RECORDS, base) : [];
   const wordingRecords = base ? addedRecords(REPO_ROOT, WORDING_RECORDS, base) : [];
   if (args.includes("--check")) {
     const problems = [
@@ -183,10 +169,6 @@ async function main(): Promise<void> {
       ...unrecordedWording(before, now, wordingRecords).map(
         (name) => `${name} changed with no record of it: run ${RECORD_COMMAND}`,
       ),
-      ...unrecordedParts(site, englishBefore, siteRecords).map(
-        (part) =>
-          `${part} has no record of a re-read since its English changed: bring it up to date, then run node scripts/docs-site-languages.ts --stamp docs-site/src/content/docs/${part.split(" ")[0]}`,
-      ),
     ];
     if (!base) console.log("No history reaches where this checkout left main, so no record was read.");
     for (const problem of problems) console.error(errorLine(problem, { title: "Review records" }));
@@ -194,13 +176,10 @@ async function main(): Promise<void> {
     console.log("The review records check passed.");
     return;
   }
-  const docs = reviewedFingerprints(site, englishBefore, siteRecords);
-  writeFingerprints(docs.recorded);
   const wording = reviewedWording(readWording(), before, now, wordingRecords);
   writeFileSync(join(REPO_ROOT, WORDING_FILE), generatedJson(wording.values));
-  const held = [...docs.held, ...wording.held];
-  if (held.length > 0) {
-    console.log(`Left as they were, with no record that their change was read: ${held.join("; ")}`);
+  if (wording.held.length > 0) {
+    console.log(`Left as they were, with no record that their change was read: ${wording.held.join("; ")}`);
   }
 }
 

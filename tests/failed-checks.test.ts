@@ -633,7 +633,7 @@ describe("the failed-check note", () => {
       runs = [
         passing(51026309556, "ci"),
         passing(51026309589, "contributors"),
-        passing(51026309287, "docs-site"),
+        passing(51026309287, "contributors"),
       ],
       statuses,
       by = maintainer,
@@ -701,7 +701,7 @@ describe("the failed-check note", () => {
 
     it("waits until every run of the update finished passing", async () => {
       const docsSite: Run = {
-        ...passing(51026309287, "docs-site"),
+        ...passing(51026309287, "contributors"),
         status: "in_progress",
         conclusion: null,
       };
@@ -964,10 +964,6 @@ describe("failed-checks.yml", () => {
     expect(Object.keys(workflow.on).toSorted()).toEqual(["workflow_dispatch", "workflow_run"]);
     expect(workflow.on.workflow_run.workflows.toSorted()).toEqual([...WORKFLOWS].toSorted());
     expect(workflow.on.workflow_run.types).toEqual(["completed"]);
-    // workflow_run matches a workflow by its name: line, not its file.
-    expect(
-      (loadYamlFile(".github/upstream-workflows/docs-site.yml") as { name: string }).name,
-    ).toBe("docs-site");
   });
 
   it("checks out only its scripts from the default branch, on GitHub's machines", () => {

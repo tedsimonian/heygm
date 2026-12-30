@@ -1,6 +1,6 @@
 # The docs index
 
-This folder is how HeyGM is built, checked and decided, for crewmates and contributors, and it is never published; the public help for people who use the app is in `docs-site/`.
+This folder is how HeyGM is built, checked and decided, for crewmates and contributors, and it is never published; the public help for people who use the app is in `website/`.
 
 One line per page under `docs/`, saying what the page owns.
 Each page holds how the project works now, in the present tense; `primitives/README.md` lists the reusable contracts these pages compose.
@@ -194,7 +194,6 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.
 - `linux-packages.md`: Linux packages, their recipes and clean-system checks, and the disposable WSL 2 computer a check can request, on GitHub or on a PC of your own.
-- `docs-site.md`: the public docs site, how it is built, checked and published.
 - `google-verification.md`: how Google's data moves through the app, and what it does against a message written to mislead an agent.
 
 ## Sharing and data
