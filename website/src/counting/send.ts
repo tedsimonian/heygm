@@ -1,6 +1,6 @@
 // PostHog itself, in a file of its own, so the page never waits for it.
 import posthog from 'posthog-js/dist/module.slim.no-external';
-import type { Site } from './names';
+import type { Site } from './names.mjs';
 
 export type Facts = Record<string, string | number | boolean>;
 

@@ -36,8 +36,6 @@
     "scripts/**/*.ts",
     // The docs site's languages; its scripts and checks read them here (docs/docs-site.md, "Languages").
     "docs-site/languages.ts",
-    // How the website names its links for the visitor numbers, which a unit test checks.
-    "website/src/counting/names.ts",
     "tests/**/*.ts",
     // A built-in runbook panel's compiled words; its journey reads the words it expects there.
     "resources/runbooks/*/panel/messages.generated.ts",

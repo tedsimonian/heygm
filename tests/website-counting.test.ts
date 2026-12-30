@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { settings } from "../website/src/counting/index.mjs";
-import { linkName, pageOf } from "../website/src/counting/names";
+import { linkName, pageOf } from "../website/src/counting/names.mjs";
 
 const site = {
   ...settings({ POSTHOG_TOKEN: " phc_example ", POSTHOG_REGION: "EU" })!,

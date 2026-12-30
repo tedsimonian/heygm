@@ -1,6 +1,6 @@
 // Listens on the page and says what happened: a link, a demo, a question or a search.
 // It only watches. If an ad blocker stops PostHog, nothing on the page changes.
-import { linkName, pageOf, type Site } from './names';
+import { linkName, pageOf, type Site } from './names.mjs';
 import type { Facts } from './send';
 
 export function count(site: Site) {
