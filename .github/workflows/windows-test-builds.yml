@@ -6,6 +6,8 @@ name: Windows test builds
 on:
   push:
     branches: [claude/project-thread-cu3ruq]
+    # Change this file to ask for a build.
+    paths: [.github/windows-test-builds.txt]
 
 permissions:
   contents: read

@@ -1,0 +1,73 @@
+name: Remove test pages
+
+# Deletes the 35 temporary Windows test pages and their tags, and nothing else.
+# The list is written out, so a release or a page made later is never touched.
+# This file lives on the testing branch only and is not meant for main.
+on:
+  push:
+    branches: [claude/project-thread-cu3ruq]
+    paths: [.github/workflows/remove-test-pages.yml]
+
+permissions: {}
+
+jobs:
+  remove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Delete the listed pages
+        env:
+          PAGES: |
+            test-build-43-24c3f78d
+            test-build-43-3e91ba18
+            test-build-60-a1c68fa2
+            test-build-60-c2f64882
+            test-build-64-52818ad8
+            test-build-64-65cdf564
+            test-build-66-1c7465e3
+            test-build-66-f074025c
+            test-build-67-198f65a1
+            test-build-67-ec9a819e
+            test-build-69-35e142c9
+            test-build-69-59997622
+            test-build-69-81f429cd
+            test-build-69-98d196a3
+            test-build-69-a4c8f28c
+            test-build-70-01488bff
+            test-build-70-04ed7eab
+            test-build-70-2bf191ab
+            test-build-70-37101e6d
+            test-build-70-39fff05f
+            test-build-70-80a07bfe
+            test-build-70-ad495ac2
+            test-build-70-faade07c
+            test-build-72-8ac619dc
+            test-build-74-111f1047
+            test-build-78-1e3814d6
+            test-build-86-94252082
+            test-build-87-41ca2e13
+            test-build-88-b305516a
+            test-build-90-dcfd386b
+            test-build-91-36ebfc3b
+            test-build-91-65f8b4b4
+            test-build-91-bf7c62f3
+            test-build-92-3af65d3f
+            test-build-92-512294ce
+        run: |
+          set -euo pipefail
+          for tag in $PAGES; do
+            [[ "$tag" =~ ^test-build-[0-9]+-[0-9a-f]{8}$ ]] || { echo "Refused: $tag"; exit 1; }
+          done
+          for tag in $PAGES; do
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release delete "$tag" --cleanup-tag --yes
+              echo "Deleted $tag"
+            else
+              echo "Already gone: $tag"
+            fi
+          done
