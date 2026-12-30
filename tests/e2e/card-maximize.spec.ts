@@ -18,12 +18,10 @@ import { type Rect, resizeWindow, settled, within } from "./layout";
 import { promptInput } from "./prompt";
 import { expandDock, openGroup, pressRow, recordCard } from "./rails";
 import {
-  cardLeave,
   cardReply,
   cardScroller,
   cardSurface,
   clickInBody,
-  closeQuestion,
   showCard,
   shownCard,
   shownEntry,
@@ -52,6 +50,7 @@ const READ = "Compare the two launch plans";
 const THREADED = "Pick the release window";
 const PARTS = 24;
 
+/** The parts stand inside the question they are about, so a card keeps all of them and scrolls (`cutBody`). */
 function card(id: string, title: string, priority: number): Card {
   return {
     id,
@@ -64,12 +63,13 @@ function card(id: string, title: string, priority: number): Card {
       `<fieldset><legend>Which plan should ship?</legend>` +
       `<label><input type="radio" name="plan" value="one"> Ship Tuesday</label>` +
       `<label><input type="radio" name="plan" value="two"> Wait a week</label>` +
-      `<label><input type="radio" name="plan" value="else" data-inf-write-in> Something else</label></fieldset>` +
+      `<label><input type="radio" name="plan" value="else" data-inf-write-in> Something else</label>` +
       Array.from(
         { length: PARTS },
         (_, n) =>
           `<p data-part="${n + 1}">Part ${n + 1}. The first plan ships the login fix on Tuesday, and the second waits a week for the billing review so both land together.</p>`,
-      ).join(""),
+      ).join("") +
+      `</fieldset>`,
     status: "ready",
     createdAt: Date.now(),
     actions: [

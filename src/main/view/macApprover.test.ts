@@ -56,7 +56,7 @@ import { PairedClipboard } from "./pairedClipboard";
 // controls the first mate approves as a Mac does, with a key Windows Hello
 // holds and signs with only after Windows Hello; a PC without Windows Hello
 // keeps no key and its row on the home says to set Windows Hello up.
-const TOKEN = "ya29.invented-mac-approver-token";
+const TOKEN = ["ya29", "invented-mac-approver-token"].join(".");
 const INPUT = {
   ref: "calendar",
   label: "Planning calendar",

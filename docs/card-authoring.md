@@ -62,7 +62,13 @@ Such a card is a decision because it has actions: the same chrome, exactly the d
 What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`: the body carries a `<canvas>` or a `<script>` outside every `<figure>`): the change bars and the revision's question comparison leave it alone, the first mate's on-screen and open-card lines quote no excerpt from it, and an internal step's run card draws it on its own card, never as a row.
 A body without one of those is prose, and is held to the prose rules however it is laid out, its own `<style>` sheet included (INF-16969, the captain's pick on INF-16680's review); the first mate's excerpts leave its sheet and scripts out, and a run card's row draws it without its sheet, which would restyle every row.
 A style sheet alone changes only the card's layout (`isPreviewBody`: a sheet, or a playable preview): the card asks to be wide and, maximized, keeps the layout its author wrote ("Card width" below).
-A named control is a question on every card, whatever its shape (INF-8777's approved plan): on a preview it arrives unpicked, a skippable one marks the option a skip sends and is tagged Default, it ends with a Something else row, it is a step for the keys and the footer, and the footer counts it in a decision's words.
+A named control is a question on every card,
+whatever its shape (INF-8777's approved plan):
+on a preview it arrives unpicked,
+a skippable one marks the option a skip sends and is tagged Suggested,
+it ends with a Something else row,
+it is a step for the keys and the footer,
+and the footer counts it in a decision's words.
 A preview's own settings are unnamed controls that stage their values with `inf.stage`, or a hidden field: those are no questions, take no tag and are never stepped, and a staged setting counts as picked.
 Whether a preview's drawings open from a press follows the same test (`isPlayableBody`; "Pictures" below).
 A script inside a figure only moves that figure (FI3-796, the captain's yes), and a canvas inside a figure only draws it, so its card keeps the shape lint, the change bars, the excerpt and the width rule; it still runs on the mount path, as every scripted body does.
@@ -88,7 +94,7 @@ The effects an agent may declare:
 
 | effect | what the host does |
 |---|---|
-| `{ kind: "settle", mode: "merge" }` | Settles the card's task by the repository's delivery posture: on a direct-pr repository it re-checks every check on the proposed change's head, puts the change in where the project lives - merges the pull request on GitHub, fast-forwards the default branch onto the sent-up working copy on a plain Git host, never forced (`docs/forge.md`) - and only then removes the task worktree; on a local-only repository it merges the task branch into the current checkout and removes the worktree. The agent never learns which - one effect, one button, labelled "Merge the pull request" or "Merge the branch" by the posture the brief named ("Merge in the next batch" on batched pull requests, whose click puts the change in line for its next batch), and, where a click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), "Merge when checks pass" while checks are pending or unreadable, and "Merge after fixing errors" when checks fail, unless the captain's override passes the checks at the card's version. |
+| `{ kind: "settle", mode: "merge" }` | Settles the card's task by the repository's delivery posture: on a direct-pr repository it re-checks every check on the proposed change's head, puts the change in where the project lives - merges the pull request on GitHub, fast-forwards the default branch onto the sent-up working copy on a plain Git host, never forced (`docs/forge.md`) - and only then removes the task worktree; on a local-only repository it merges the task branch into the current checkout and removes the worktree. The agent never learns which - one effect, one button, labelled "Merge the pull request" or "Add it to the game" by the posture the brief named ("Merge in the next batch" on batched pull requests, whose click puts the change in line for its next batch), and, where a click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), "Merge when checks pass" while checks are pending or unreadable, and "Merge after fixing errors" when checks fail, unless the captain's override passes the checks at the card's version. |
 | `{ kind: "settle", mode: "discard" }` | Discard drops the task without merging. On a merge card, the app asks for confirmation first. The app saves unmerged work on the task's kept ref (`refs/heygm/kept/<task-id>`) before removing the working copy. |
 | `{ kind: "open", target: "settings" \| "subscriptions" \| "projects", sign_in?, section?, item? }` | The shell opens Settings on that section. `sign_in` names the host whose sign-in Settings -> Projects starts on arrival (github.com's lands on Settings -> Integrations, which owns it, `docs/integrations.md`), exactly as a "Not signed in to <host>" refusal's way names it (contract v4.9), so the code is already on screen. `section` and `item`, with target `settings`, name one row from the shared list of places (`src/shared/settingsPlaces.ts`), such as `integrations` and `inbox` for the HeyGM command switch: the button's label on rest and focus names it ("Settings › Integrations › HeyGM command"), and its press opens that section with the row in view, its control focused with the ring and the row marked until focus or a press leaves it. The host refuses a section or row the list lacks and names the ones it holds; a listed row this window does not draw, such as Show in dock away from a Mac, opens its section with one line saying this computer has no such setting. |
 
@@ -102,7 +108,13 @@ Completed captain-requested work gets an outcome card before the final report.
 Without a change of the task's own to put in, it is a factual note naming what happened and how it was verified, with no settle action; the first mate can then close or continue the task.
 Answer tasks already deliver their card, and internal reviews and hand-off steps deliver their report; a personal-workspace build ends with the factual note like any other work with nothing to merge (INF-1677).
 Every merge of a pull request or branch is asked on one card, the merge card (INF-2744): the crewmate declares one action carrying the `merge` effect, with `after: close` or `after: continue`, and a `review` for any pull request but its current change.
-The host writes that card's buttons (captain lock 3, `CrewmateCards.withCompletionActions`): the merge labelled for the task's posture; the discard (`danger`, `settle discard`) beside it only when the merge closes the task and drops its own working copy; Not now beside any other merge; and Review carefully below Careful.
+The host writes that card's buttons (captain lock 3,
+`CrewmateCards.withCompletionActions`):
+the merge labelled for the task's posture;
+the discard (`danger`,
+`settle discard`) beside it only when the merge closes the task and drops its own working copy;
+Not now beside any other merge;
+and Review first below Careful.
 With autonomy on, the app authorizes the merge from the card as it goes up and the card shows the merging line instead of buttons, unless the crewmate declared `asksFirst`, a standing direction's reason for the captain to decide (`docs/forge.md`, "A requested merge").
 Every merge card's strip ends with the host's line on whether its click closes the task: "Merging closes this task" for `after: close`, "The task continues after this merge" for `after: continue` (`withMergeClosesLine`, INF-2490).
 The stage says the first, the usual end, when the merge button is rested on, and draws the second before the card's buttons ("The host's settle facts" below).
@@ -286,10 +298,10 @@ The strip is at most two parts: the status line, and under it what needs the cap
 
 ## The risk chart
 
-A merge card shows its crewmate's assessment of the change's risk as a radar at the card's top right (FI3-1127's plan, built in FI3-1128).
+A merge card carries its crewmate's assessment of the change's risk (FI3-1127's plan, built in FI3-1128); a past card draws it as a radar at its top right.
 So does the story note of a task that merges on its own, from the same saved story (INF-1219).
 It has seven dimensions, clockwise from the top, each at three levels in words: Blast radius, Behavior, Undo, Evidence, Sensitivity, Novelty and Dependencies (`RISK_WORDS`, `src/shared/risk.ts`).
-There is no overall level anywhere - not on the chart, the strip, the task record or the feed - so nothing sums the seven up: the shape and the dots are the reading.
+The seven ratings stand in Advanced information, and the card shows one warning read from the worst of them ([Short cards and Advanced information](advanced-information.md), "A risky change").
 
 **The declaration.**
 A crewmate's merge card passes `risk`, a top-level `emit_card` parameter whose own description carries every rule, so it reaches a Claude crewmate whole (`docs/claude-client.md`).
@@ -305,7 +317,12 @@ The assessment rides the card (`Card.risk`, `cards.risk_json`) and the task's de
 A self-merging task's story note keeps them the same way; it is the one card with a risk and no actions, which is how the host and the stage know it takes the fact strip (`takesTaskFacts`, `src/shared/cards.ts`).
 
 **The chart.**
-The card's chrome draws it (`RiskChart` in `src/renderer/src/design/cards/`), never the body: 128 px tall, level with the headline's top and flush with the card's content edge, as wide as its labels need (216 px for the seven names), with rings 80 px across (`riskRadarGeometry`).
+A past card's chrome draws it (`RiskChart` in `src/renderer/src/design/cards/`),
+never the body:
+128 px tall,
+level with the headline's top and flush with the card's content edge,
+as wide as its labels need (216 px for the seven names),
+with rings 80 px across (`riskRadarGeometry`).
 Three faint rings and the axes are in the line tokens, the shape of the levels is in the accent, and each dot is in its level's color from the checks: low `--ok`, medium `--warn`, high `--danger`.
 The headline and the revised line give way by the chart's width.
 The body carries the app's spacer at its start (`INSET_SPACER`), floated right and as big as the chart's box over the body, which the stage measures and sends the frame (the bridge's `inset`, as `--inf-inset-width` and `--inf-inset-height`), so Why and What changed flow around the chart.
@@ -333,7 +350,14 @@ The files command’s closed places are refused on that computer, links and othe
 The card carries only the reference (`cardFileSchema`, `src/shared/cardFiles.ts`): the name, size, sha256 and where the copy is, and the home stamps `computer` with the computer the task runs on, never what the crewmate claimed.
 The bytes never ride the card: they move only when the captain clicks Save or View on a computer or presses Open on the iPhone or iPad.
 
-Each file draws one row of host chrome between the body and the buttons (`CardFiles`, `src/renderer/src/cards/CardFiles.tsx`; the design skill's ResponseCard, "Files for the captain"): its name, its size, View for a file the viewer shows (below) and Save, and on a merge card where the file came from.
+Each file draws one row of host chrome between the body and the buttons (`CardFiles`,
+`src/renderer/src/cards/CardFiles.tsx`;
+the design skill's ResponseCard,
+"Files for the person"):
+its name,
+its size,
+View for a file the viewer shows (below) and Save,
+and on a merge card where the file came from.
 Save is never a card action: it answers nothing, runs no effect, and the body's frame never sees it.
 The click asks the window's own process (`inf:cards:save-file`, a host channel), which asks the home for the file a piece of 1 MB at a time (`inf:cards:file`, a `views` read) and saves it into Downloads on the computer whose window was clicked (`saveIntoDownloads`, `src/core/files/downloadsSave.ts`).
 The pieces land in a hidden part file, checked against the card's size and sha256, and only then take a name.
@@ -439,7 +463,12 @@ A refused card is never shown, and the refusal text names the fix:
 
 - a typed fact: a body that arrived entity-escaped (`&lt;p&gt;` where `<p>` was meant, with no real element in it) is refused as exactly that, asking for raw tags - the Sep 15 Claude crewmates sent such bodies and were told about sentence counts four times running;
 - a product fact (D-9): a card with actions is a decision: it gives 2 or 3 actions (`CARD_MECHANICS`) and has exactly one `default`.
-  The count reads the card the captain gets, so a crewmate's merge card counts the host's merge and discard pair (never the host's Review carefully beside them, `docs/delivery-rigor.md`), and the host's signed-in site on a request card is added after the lint (`docs/task-browser.md`, "Signed-in sites"), because the crewmate never learns that a site is listed.
+  The count reads the card the captain gets,
+  so a crewmate's merge card counts the host's merge and discard pair (never the host's Review first beside them,
+  `docs/delivery-rigor.md`),
+  and the host's signed-in site on a request card is added after the lint (`docs/task-browser.md`,
+  "Signed-in sites"),
+  because the crewmate never learns that a site is listed.
   The refusal names the rule, the actions it counted and the fix: one action needs the other choice beside it, or a note with no actions when nothing is asked; four or more keep the two or three that matter.
 - consent: a decision, a preview included, asks a `required` radio, checkbox or select question unpicked (contract 4.56): one that arrives `checked` or `selected` is refused, with the question's name and the fix - leave it unpicked and mark the recommendation `data-inf-recommended` ("Questions in the body" below);
 - consent: a decision, a preview included, marks an option on every radio or select question the captain may skip (INF-4425): one that is not `required`, arrives unanswered and marks no option `data-inf-recommended` is refused, with the question's name and both fixes - mark the option a skip should send, or add `required` ("Questions in the body" below);
@@ -760,7 +789,10 @@ Every reader - the window, a view of another computer and the phone - draws the 
 Two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
 Each option shows once, on the chart: when every row's option has a label, the chart stands where the first option's row stood (the label itself, or the element around it such as a `div.inf-row`, so a flex row never narrows the chart), each mark in its label's own words, and the labels and their controls leave view (`data-inf-tradeoff-charted`) while staying in the form.
 A write-in or any option without a row keeps its own row, after the chart.
-The As built pill sits on the option marked `data-inf-current` and the Recommended pill, or Default on a question the captain may skip, on the one marked `data-inf-recommended`, whose shape takes the accent.
+The As built pill sits on the option marked `data-inf-current` and the Recommended pill,
+or Suggested on a question the captain may skip,
+on the one marked `data-inf-recommended`,
+whose shape takes the accent.
 Each mark's ring takes its control's shape: round for a radio, and a box with 3px corners for a checkbox (`data-inf-tradeoff-ring="box"`), which fills with the accent and a check when picked, so a question that lets the captain pick several still reads that way on the chart.
 A press on an option's mark picks the question's own option, and the mark shows it picked (`FRAME_TAG_SCRIPT`); the option's own control stays the keyboard's way to reach and pick it, its mark drawing the focus, so the chart adds no stop to the Tab order and is hidden from screen readers, which read the controls and the table.
 Under Vim or tmux keys, the card cursor treats a mark's words as its option: `{`, `}` and 1 to 9 land on them, and Space and Enter pick the option (`docs/keyboard.md`, "Selecting words by keys").
@@ -999,6 +1031,23 @@ The design skill states the whole rule (`.claude/skills/heygm-design/components/
 There is no helper to call.
 Every mark is ordinary SVG that any body - scripted or not - can carry.
 
+### Read more
+
+A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
+Its first words, its first picture, any question and what the person must do after a yes stay in sight, and a rest of 60 words or more waits behind one line, Read more.
+A first section under 30 words brings the next one with it, so a merge card with a short Why still shows What changed.
+Only whole parts at the top of the body move, so nothing is lost or said twice, and they keep the order they were written in, but for one:
+the app's own story of finished work puts its first picture on top, so a person sees what was made before they read about it.
+A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
+On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
+
+A picture shows whole beside the words and the choices:
+the window's height sets how tall it may stand (`pictureRoom`,
+`prototypeSrcdoc.ts`),
+from 160 to 560 px,
+and a resize sends the new height over the bridge,
+so the body is not built again.
+
 ### Card width
 
 Cards default to wide (800 px), per the accepted FI3-479 plan.
@@ -1118,6 +1167,25 @@ A number whose page no answer gave stays plain mono, and a title holds no link.
 The frame stylesheet draws a link in mono as every pull request link the app draws (`a.inf-mono`): `--accent`, underlined only while the pointer rests on it, with the focus ring, and a click opens the page through the safe opener above.
 How often recorded cards follow it is scored by hand (`pr_link_share`, `docs/replay-harness.md`), never linted.
 
+## Tabs in a long card
+
+A body that holds a picture or a preview,
+and also asks two or more questions or goes on for more than 60 words after it,
+is long:
+the card draws it one part at a time,
+under up to three tabs named Try it,
+Questions and The long version.
+The frame sorts the body's own top-level parts (`readParts`,
+`src/shared/plugins/framePartsScript.ts`):
+the picture or preview with the words before it is what to try,
+a part with a question and its heading is Questions,
+and the other later words are the long version.
+A body that asks one question at a time keeps its pages instead.
+Nothing in the body is moved, so its scripts and its answers stay as they were.
+The frame tells the window which parts it found and which one shows (`parts` in the bridge's answers), the window draws the tabs (`CardParts`), and a press sends the part back (`showPartInBodies`).
+Until the person opened Questions, the default button reads Go to the questions and opens them, because a suggested option counts as an answer and nobody can agree to a question they never saw.
+A person who reaches a question from the keyboard sees its tab open by itself.
+
 ## Questions in the body
 
 Contract 4.22 (inline decisions; `fm3000-card-decisions-width-s1`, proposal 1 under the captain's Q1 B of 2026-09-28: "i want the author to have more flexibility in how each question is presented").
@@ -1158,11 +1226,11 @@ The form carries the two closed facts the host needs, and the bridge reads them 
   A plan card that builds work without declaring parts still writes that list itself, as an optional checkbox question, even for a lone piece.
   A plan of one part or one piece offers careful review as a plan of more does (the captain on INF-9056: "one part still needs to offer that option, cuz otherwise how would i ask for a careful build?").
   The ticks are optional, so an untouched list reads `as proposed`; the first mate files each ticked part at Careful and each unticked one at the project's default (the handoff text in `src/core/prompts/cardContract.ts`).
-  Review carefully stays on merge cards.
+  Review first stays on merge cards.
 - **`required` marks a question the captain must answer.**
   An answer is there when the control is non-empty, or when the question is not `required`.
 - **A question the captain may skip sends its marked option** (INF-4425, INF-4422 direction A).
-  On a decision, a question that is not `required` and marks an option may be skipped, so the app tags its marked option Default rather than Recommended: the option a skip sends.
+  On a decision, a question that is not `required` and marks an option may be skipped, so the app tags its marked option Suggested rather than Recommended: the option a skip sends.
   While nothing in that question is picked, written in or changed, its Default radio or checkbox is drawn as a hollow `--accent` ring (a rounded square for a checkbox), and any pick in the question removes the ring.
   The captain's first tick in such a checkbox question ticks its Default rows beside it, so the tick adds to what a skip would send instead of replacing it, and the captain unticks any Default row they do not want (`keepDefaults`, `src/shared/plugins/frameTagScript.ts`; INF-7513's finding 3).
   An author leaves a question optional only when it would act on the marked option without asking; a skippable radio or select question that marks none is refused.
@@ -1233,6 +1301,29 @@ The control stands in the drawing's top corner at the start of the line, so noth
 Drawings that show the same things share `<symbol>` elements in one empty `<svg>` at the body's start.
 A field in the same fieldset takes a line of its own: a pick says little, so the first version's questions pair each with a box for the person's own words (`src/core/game/firstVersion.ts`).
 
+### One question at a time
+
+A card with two or more picture questions asks them one at a time on a computer, because eight at once is a form and one is a talk.
+The author writes the body as always;
+the bridge makes the pages (`src/shared/plugins/framePagesScript.ts`):
+each `inf-picture-options` fieldset is one,
+and so is each other question with what stands around it.
+A phone's app asks for no pages and shows the whole body.
+
+- The window draws what stands around a page (`QuestionPages.tsx`): "Question 3 of 8" with a row of blocks above, and under it a box for the person's own words and the buttons.
+  Words before the questions stand with the first one alone, and words after them wait for the list of answers.
+  The box fills the page's own `<textarea>`, which is out of sight, so a question needs one for its own words; its label is the box's hint.
+- The yellow button takes the choice and goes on.
+  With nothing picked it takes the option marked `data-inf-recommended`, and with only words typed it takes the words.
+- **Help me choose** asks the card's author about that question, and **None of these.
+  Show me new ones** asks for other options for it.
+  One press sends the ask, with the words typed for that question so far, and the answer comes in the card.
+  An author who gets such an ask answers it or revises the card: the person's other answers and their place stay.
+- **Pick the rest for me** goes to the last page, the list of answers, where a press on one opens its question.
+  The card's own buttons are only there, so nothing is built from a half-read card; its reply field opens with **Add something**.
+- Enter on an option goes to the next page, the numbers pick, and the question commands go page by page (`docs/keyboard.md`, "Moving between a card's questions").
+- A file added to a question goes with the card's button, and its name stands in the words of the question it was added to.
+
 ### Something else
 
 FI3-1002 (the captain: "when we author cards and give a choice for the user, we should always give a way for the user to write something that's none of the provided options").
@@ -1256,7 +1347,7 @@ Its exemption for a preview's controls ended for named controls with INF-8777's 
   Picking another option hides it and keeps its words, which are sent only with the row.
 - **The answer.**
   The row is never an option value: `values` holds only the author's options, and the trimmed words ride the answer as `written`, which makes it `changed`.
-  An empty field is no answer, so a required question with only an empty Something else keeps the default waiting, and the default's click focuses the field.
+  An empty field is no answer, so a question with only an empty Something else, even one the captain may skip, keeps the default waiting, and the default's click focuses the field.
   The footer counts a written answer as picked and changed, and the close confirmation counts it as a pick.
   `cardAnswerLines` words it after any picks: `- key_app: written in: "Try once after a minute, then tell me", changed`.
   The same line reaches every reader of answers (the card-choice wake, the first mate's choice, the resolutions line, a basis brief and a reply's settings), and `cards.answers_json` and `card_resolved` keep `written`.
@@ -1709,7 +1800,14 @@ The marks above compare revisions of one card lifecycle; this compares merge car
 - **What the app keeps.**
   When the window reports a version seen and that version is a merge offer of the task's own change (`TaskDelivery.completionOffers`), the task keeps `TaskDelivery.seenMerge`: the card, the offer, when it was seen, the version and story revision it offered, and the lines the strip showed (`changeLines`, only while read at that version).
   Both sighting reports keep it, today's report of the drawn update (`CardService.seenUpdate`) and the older report of the offer (`CardService.seen`), through one writer (`CardService.keepSeenMerge`), so neither report can leave it out.
-  The captain's own click on that card keeps it too, even with no sighting before it, and replaces a sighting of the same version: the merge as `approved`, any other button, such as Not now or Review carefully, as `chose` with its label, and the click's time (`SeenMerge.act`).
+  The captain's own click on that card keeps it too,
+  even with no sighting before it,
+  and replaces a sighting of the same version:
+  the merge as `approved`,
+  any other button,
+  such as Not now or Review first,
+  as `chose` with its label,
+  and the click's time (`SeenMerge.act`).
   It is its own record because the completion offers keep only the newest few.
 - **What the crewmate is told.**
   A merge card of the task's own change at another version or story revision than the one seen hands its crewmate the facts in the `emit_card` answer: what the captain last did on the earlier card and when, its version, story revision and lines, and this card's (`sinceSeenNotice`, `src/core/orchestrator/sinceSeen.ts`).

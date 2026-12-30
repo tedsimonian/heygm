@@ -7,7 +7,7 @@
   "draftOnlyMissing": "El servidor no encontró el borrador.",
   "draftOnlyMoved": "La versión cambió durante la solicitud. Los revisores podrían ver la versión más reciente. No se aprobó la fusión.",
   "draftOnlyNotSent": "El borrador cambió o no se pudo comprobar. No se envió ninguna solicitud.",
-  "draftOnlyOfferEnded": "Esta opción ya no corresponde a un borrador pendiente de envío. El equipo podrá mostrar otra tarjeta tras comprobar la solicitud actual.",
+  "draftOnlyOfferEnded": "Esta opción ya no corresponde a un borrador pendiente de envío. Los ayudantes podrán mostrar otra tarjeta tras comprobar la solicitud actual.",
   "draftOnlyRecipientsUnknown": "El servidor no indicó a quién se pediría la revisión.",
   "draftOnlyRefused": "El servidor rechazó la solicitud de enviar el borrador a revisión.",
   "draftOnlySignIn": "El servidor no aceptó el inicio de sesión. El borrador no se envió a revisión.",

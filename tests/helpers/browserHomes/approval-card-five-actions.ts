@@ -47,7 +47,7 @@ export default function seed(userDataDir: string, input: Input): void {
       action: "write",
       label: "Change something on GitHub",
       description:
-        "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in; body is JSON text.",
+        "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in; body is JSON text.",
       effect: "changes",
       reason: input.reason,
       input: JSON.stringify(write),

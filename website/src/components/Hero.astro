@@ -3,8 +3,10 @@
 import { Image } from 'astro:assets';
 import { coffeeUrl, downloads, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
+import Heart from './Heart.astro';
 import Logo from './Logo.astro';
-import { pictures, steps } from '../look';
+import Screens from './Screens.astro';
+import { kit, lessons, pictures, steps } from '../look';
 
 const { locale } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key, { name });
@@ -18,14 +20,16 @@ const downloadButtons = [
 	{ href: downloads.linux, label: t('home.downloadLinux') },
 ].filter((d) => d.href);
 
-const promises = [
-	{ key: 'engine', page: 'make/engines/' },
-	{ key: 'cost', page: 'make/costs/' },
-	{ key: 'home', page: 'start/what-it-is/' },
-	{ key: 'release', page: 'release/stores/' },
-];
+const promises = ['ai', 'tools', 'computers', 'cost', 'home', 'release'];
+/** The places on the board of the studio, and what an editor can hold: short words in a row. */
+const places = t('studio.places').split(' · ');
+const systems = t('edit.systems').split(' · ');
+const tools = t('tools.list').split(' · ');
+const listening = t('players.places').split(' · ');
+const launch = ['store', 'words', 'after'];
 const people = ['new', 'learn', 'pro'];
-const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
+const questions = ['code', 'free', 'ai', 'kind', 'where', 'when', 'from'];
+const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f', b: '#4585e8', p: '#ff8a9c', w: '#fff6e6' };
 ---
 
 <div class="home not-content">
@@ -57,6 +61,40 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		</ul>
 	</header>
 
+	<section class="show">
+		<div class="words">
+			<p class="kicker">{t('ask1.kicker')}</p>
+			<h2>{t('ask1.title')}</h2>
+			<p>{t('ask1.text')}</p>
+		</div>
+		<Screens name="ask" side="right" turn={-0.18} show={[
+			{ screen: 'start', label: t('ask1.show1'), alt: t('ask1.alt1') },
+			{ screen: 'picked', label: t('ask1.show2'), alt: t('ask1.alt2') },
+		]} />
+	</section>
+
+	<section class="show wide">
+		<div class="words">
+			<p class="kicker">{t('studio.kicker')}</p>
+			<h2>{t('studio.title')}</h2>
+			<p>{t('studio.text')}</p>
+			<ul class="chips">{places.map((p) => <li>{p}</li>)}</ul>
+			<p>{t('studio.press')}</p>
+			<a class="more" href={to('features/studio/')}>{t('talk.more')}</a>
+		</div>
+		<Screens name="studio" side="left" turn={0.2} show={[{ screen: 'studio', label: '', alt: t('studio.alt') }]} />
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('plays.kicker')}</p>
+			<h2>{t('plays.title')}</h2>
+			<p>{t('plays.text')}</p>
+			<a class="more" href={to('features/playtesting/')}>{t('plays.more')}</a>
+		</div>
+		<Screens name="plays" side="left" turn={0.18} show={[{ screen: 'runs', label: '', alt: t('plays.alt') }]} />
+	</section>
+
 	<section class="talk">
 		<div>
 			<p class="kicker">{t('talk.kicker')}</p>
@@ -69,7 +107,6 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 					<div><dt>{t('talk.gm')}</dt><dd>{t('talk.answer')}</dd></div>
 				</div>
 			</dl>
-			<a class="more" href={to('make/gm/')}>{t('talk.more')}</a>
 		</div>
 		<fieldset class="game">
 			<legend class="sr-only">{t('talk.before')} / {t('talk.after')}</legend>
@@ -81,7 +118,77 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 				<Image src={pictures.before} alt="" widths={[600, 1000]} sizes="(max-width: 60rem) 92vw, 42rem" />
 				<Image src={pictures.after} alt="" widths={[600, 1000]} sizes="(max-width: 60rem) 92vw, 42rem" class="after" />
 			</div>
-			<p class="note">{t('talk.note')}</p>
+			{/* Only the moving scene can be played. Without it, the two pictures tell the story. */}
+			<div class="try">
+				<button class="button soft" type="button" data-jump>{t('talk.play')}</button>
+				<p class="note">{t('talk.playHint')}</p>
+			</div>
+		</fieldset>
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('judge.kicker')}</p>
+			<h2>{t('judge.title')}</h2>
+			<p>{t('judge.text')}</p>
+			<a class="more" href={to('features/playtesting/')}>{t('judge.more')}</a>
+		</div>
+		<Screens name="judge" side="left" turn={0.18} show={[{ screen: 'judge', label: '', alt: t('judge.alt') }]} />
+	</section>
+
+	<section class="show">
+		<div class="words">
+			<p class="kicker">{t('notes.kicker')}</p>
+			<h2>{t('notes.title')}</h2>
+			<p>{t('notes.text')}</p>
+		</div>
+		<Screens name="notes" side="right" turn={-0.18} show={[
+			{ screen: 'roadmap', label: t('notes.show1'), alt: t('notes.alt1') },
+			{ screen: 'decisions', label: t('notes.show2'), alt: t('notes.alt2') },
+		]} />
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('story.kicker')}</p>
+			<h2>{t('story.title')}</h2>
+			<p>{t('story.text')}</p>
+			<a class="more" href={to('features/story/')}>{t('story.more')}</a>
+		</div>
+		<Screens name="story" side="left" turn={0.18} show={[{ screen: 'story', label: '', alt: t('story.alt') }]} />
+	</section>
+
+	<section class="show">
+		<div class="words">
+			<p class="kicker">{t('edit.kicker')}</p>
+			<h2>{t('edit.title')}</h2>
+			<p>{t('edit.text')}</p>
+			<ul class="chips">{systems.map((s) => <li>{s}</li>)}</ul>
+			<p>{t('edit.sync')}</p>
+			<a class="more" href={to('features/editors/')}>{t('edit.more')}</a>
+		</div>
+		<Screens name="edit" side="right" turn={-0.18} show={[{ screen: 'editor', label: '', alt: t('edit.alt') }]} />
+	</section>
+
+	<section class="talk toy">
+		<div>
+			<p class="kicker">{t('toy.kicker')}</p>
+			<h2>{t('toy.title')}</h2>
+			<p>{t('toy.text')}</p>
+			<a class="more" href={to('features/try-first/')}>{t('toy.more')}</a>
+			<div class="place small" data-console="0.3"></div>
+		</div>
+		<fieldset class="loot" data-loot data-gem={t('toy.gem')} data-coin={t('toy.coin')}>
+			<legend class="sr-only">{t('toy.luck')} / {t('toy.bag')}</legend>
+			<div class="switch">
+				<label><input type="radio" name="loot" value="luck" checked /><span>{t('toy.luck')}</span></label>
+				<label><input type="radio" name="loot" value="bag" /><span>{t('toy.bag')}</span></label>
+			</div>
+			<ol aria-hidden="true">{Array.from({ length: 20 }, () => <li />)}</ol>
+			<p class="since">{t('toy.since')} <b>0</b></p>
+			<button class="button go" type="button">{t('toy.drop')}</button>
+			<p class="note">{t('toy.hint')}</p>
+			<p class="sr-only" role="status"></p>
 		</fieldset>
 	</section>
 
@@ -118,6 +225,93 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		</div>
 	</section>
 
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('keep.kicker')}</p>
+			<h2>{t('keep.title')}</h2>
+			<p>{t('keep.text')}</p>
+			<a class="more" href={to('features/roadmap/#4-build')}>{t('keep.more')}</a>
+		</div>
+		<Screens name="keep" side="left" turn={0.18} show={[
+			{ screen: 'keep', label: t('keep.show1'), alt: t('keep.alt1') },
+			{ screen: 'round', label: t('keep.show2'), alt: t('keep.alt2') },
+		]} />
+	</section>
+
+	<section class="kit">
+		<h2>{t('kit.title')}</h2>
+		<ul>
+			{kit.map(({ key, page, rows }) => (
+				<li>
+					<svg viewBox="0 0 8 8" width="56" height="56" shape-rendering="crispEdges" aria-hidden="true">
+						{rows.flatMap((row, y) => [...row].map((c, x) => c !== '.' && <rect x={x} y={y} width="1" height="1" fill={PIXEL[c]} />))}
+					</svg>
+					<h3>{page ? <a href={to(page)}>{t(`kit.${key}.title`)}</a> : t(`kit.${key}.title`)}</h3>
+					<p>{t(`kit.${key}.text`)}</p>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="split tools">
+		<div>
+			<p class="kicker">{t('tools.kicker')}</p>
+			<h2>{t('tools.title')}</h2>
+			<a class="more" href={to('features/game-tools/')}>{t('tools.more')}</a>
+			<div class="place small" data-console="0.34"></div>
+		</div>
+		<div>
+			<p>{t('tools.text')}</p>
+			<ul class="chips">{tools.map((name) => <li>{name}</li>)}</ul>
+			<p>{t('tools.library')}</p>
+		</div>
+	</section>
+
+	<section class="learn">
+		<div class="words">
+			<p class="kicker">{t('learn.kicker')}</p>
+			<h2>{t('learn.title')}</h2>
+			<p>{t('learn.text')}</p>
+			<p>{t('learn.lessons')}</p>
+			<a class="more" href={to('about/sources/')}>{t('learn.more')}</a>
+			<div class="place small" data-console="0.3"></div>
+		</div>
+		<div>
+			<ul>
+				{lessons.map((lesson) => <li><a href={to(`learn/${lesson}/`)}>{t(`learn.${lesson}`)}</a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="split">
+		<div>
+			<p class="kicker">{t('launch.kicker')}</p>
+			<h2>{t('launch.title')}</h2>
+			<a class="more" href={to('features/launch/')}>{t('launch.more')}</a>
+			<div class="place small" data-console="0.34"></div>
+		</div>
+		<dl class="people">
+			{launch.map((key) => (
+				<div><dt>{t(`launch.${key}.title`)}</dt><dd>{t(`launch.${key}.text`)}</dd></div>
+			))}
+		</dl>
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('players.kicker')}</p>
+			<h2>{t('players.title')}</h2>
+			<p>{t('players.text')}</p>
+			<ul class="chips">{listening.map((place) => <li>{place}</li>)}</ul>
+			<p>{t('players.quiet')}</p>
+			<a class="more" href={to('features/after-launch/')}>{t('players.more')}</a>
+		</div>
+		<Screens name="players" side="left" turn={0.18} show={[
+			{ screen: 'players', label: t('players.show1'), alt: t('players.alt1') },
+			{ screen: 'players-today', label: t('players.show2'), alt: t('players.alt2') },
+		]} />
+	</section>
+
 	<section class="pay">
 		<div>
 		<p class="kicker">{t('you.kicker')}</p>
@@ -125,8 +319,8 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		<ul class="promises">
 			{promises.map((p) => (
 				<li>
-					<h3><a href={to(p.page)}>{t(`you.${p.key}.title`)}</a></h3>
-					<p>{t(`you.${p.key}.text`)}</p>
+					<h3>{t(`you.${p}.title`)}</h3>
+					<p>{t(`you.${p}.text`)}</p>
 				</li>
 			))}
 		</ul>
@@ -137,7 +331,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	<section class="split">
 		<div>
 			<h2>{t('who.title')}</h2>
-			<a class="more" href={to('journey/levels/')}>{t('who.more')}</a>
+			<a class="more" href={to('features/roadmap/#as-much-help-as-you-want')}>{t('who.more')}</a>
 			<div class="place small" data-console="0.34"></div>
 		</div>
 		<dl class="people">
@@ -165,7 +359,6 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	<section class="end">
 		<div>
 			<h2>{t('end.title')}</h2>
-			<p>{t('end.text')}</p>
 			<div class="actions">
 				<a class="button go" href={to('start/what-it-is/')}>{t('end.docs')}</a>
 				<a class="button soft" href={repoUrl}>{t('home.github')}</a>
@@ -181,7 +374,6 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		<nav aria-label={t('foot.learn')}>
 			<h2>{t('foot.learn')}</h2>
 			<a href={to('start/what-it-is/')}>{t('nav.docs')}</a>
-			<a href={to('start/what-works-today/')}>{t('end.status')}</a>
 		</nav>
 		<nav aria-label={t('foot.project')}>
 			<h2>{t('foot.project')}</h2>
@@ -191,7 +383,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<a href={`${repoUrl}/blob/main/LICENSE`}>{t('foot.license')}</a>
 		</nav>
 		<p class="by">
-			<span>{t('foot.by')}<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" /></svg></span>
+			<span>{t('foot.by')}<Heart /></span>
 			{coffeeUrl && <a class="coffee" href={coffeeUrl}>{t('foot.coffee')}</a>}
 			<a href={to('about/credits/')}>{t('foot.base')}</a>
 		</p>
@@ -214,6 +406,8 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 				still();
 			});
 			let paused = false;
+			showScreens(home, () => paused);
+			playTheJump(home, stage.jump);
 			button.addEventListener('click', () => {
 				paused = !paused;
 				stage.pause(paused);
@@ -225,6 +419,83 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		}
 	}
 	start();
+	for (const toy of document.querySelectorAll<HTMLElement>('[data-loot]')) dropLoot(toy);
+
+	/** Two ways to hand out a gem in one of five drops: a fresh roll each time, or five marbles in a bag. */
+	function dropLoot(toy: HTMLElement) {
+		const spots = [...toy.querySelectorAll('li')];
+		const count = toy.querySelector('b')!;
+		const said = toy.querySelector('[role=status]')!;
+		const bag: boolean[] = [];
+		const drops: boolean[] = [];
+		const show = () => {
+			spots.forEach((spot, i) => (spot.className = drops[i] === undefined ? '' : drops[i] ? 'gem' : 'coin'));
+			const last = drops.lastIndexOf(true);
+			count.textContent = String(drops.length - 1 - last);
+		};
+		const luck = () => Math.random() < 0.2;
+		const draw = () => {
+			if (!bag.length) bag.push(true, false, false, false, false);
+			return bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+		};
+		toy.querySelector('button')!.addEventListener('click', () => {
+			if (drops.length === spots.length) drops.length = 0;
+			const gem = toy.querySelector<HTMLInputElement>('[value=bag]')!.checked ? draw() : luck();
+			drops.push(gem);
+			show();
+			said.textContent = (gem ? toy.dataset.gem : toy.dataset.coin)!;
+		});
+		toy.addEventListener('change', () => {
+			drops.length = bag.length = 0;
+			show();
+		});
+	}
+
+	/** Windows with more than one screen move on by themselves while they are in view, until someone picks one. */
+	function showScreens(home: HTMLElement, waiting: () => boolean) {
+		for (const group of home.querySelectorAll<HTMLElement>('[data-screens]')) {
+			const picks = [...group.querySelectorAll<HTMLInputElement>('input')];
+			if (picks.length < 2) continue;
+			let seen = false;
+			let since = 0;
+			new IntersectionObserver(([entry]) => {
+				seen = entry.isIntersecting;
+				since = 0;
+			}, { threshold: 0.7 }).observe(group);
+			const timer = setInterval(() => {
+				if (!seen || waiting() || document.hidden || ++since % 5) return;
+				const at = picks.findIndex((p) => p.checked);
+				picks[(at + 1) % picks.length].checked = true;
+			}, 1000);
+			// A press on the screen that already shows is a pick too, and changes nothing, so this listens for the press.
+			for (const p of picks) p.addEventListener('click', () => clearInterval(timer));
+		}
+	}
+
+	/** Hold the button (or Space, or Enter) to aim, and let go to jump. */
+	function playTheJump(home: HTMLElement, jump: (down: boolean) => void) {
+		const button = home.querySelector<HTMLButtonElement>('[data-jump]')!;
+		let held = false;
+		const set = (down: boolean) => {
+			if (held === down) return;
+			held = down;
+			button.classList.toggle('down', down);
+			jump(down);
+		};
+		const key = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
+		button.addEventListener('pointerdown', (e) => {
+			button.setPointerCapture(e.pointerId);
+			set(true);
+		});
+		for (const end of ['pointerup', 'pointercancel', 'blur']) button.addEventListener(end, () => set(false));
+		button.addEventListener('contextmenu', (e) => e.preventDefault());
+		button.addEventListener('keydown', (e) => {
+			if (!key(e)) return;
+			e.preventDefault();
+			set(true);
+		});
+		button.addEventListener('keyup', (e) => key(e) && set(false));
+	}
 </script>
 
 <style>
@@ -335,6 +606,18 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		display: block;
 		width: 100%;
 		height: 100%;
+	}
+	/* Where a finger scrolls, the scene lies on the page (src/stage/stage.ts). */
+	.live .stage:global(.on-page) {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		overflow: clip;
+	}
+	.stage :global(.screen) {
+		position: fixed;
+		visibility: hidden;
+		height: 100lvh;
 	}
 	.live .pause {
 		display: block;
@@ -536,6 +819,192 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		font-size: calc(0.98rem * var(--type-scale));
 	}
 
+	.try {
+		display: none;
+	}
+	.live .try {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		margin-top: 1rem;
+	}
+	.try button {
+		border: 0;
+		cursor: pointer;
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
+	}
+	.try button.down {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	.try .note {
+		margin: 0;
+	}
+
+	/* The app, one promise at a time: words on one side, the real window on the other */
+	.show {
+		display: grid;
+		grid-template-columns: 4fr 8fr;
+		gap: 2.5rem 4rem;
+		align-items: center;
+	}
+	.show.flip {
+		grid-template-columns: 8fr 4fr;
+	}
+	.show.flip .words {
+		order: 2;
+	}
+	/* The studio gets the whole width: it is the screen people live in. */
+	.show.wide {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		text-align: center;
+	}
+	.show.wide .words > p {
+		margin-inline: auto;
+		max-width: 44rem;
+	}
+	.show.wide > :global(.screens) {
+		width: min(100%, 60rem, 92svh);
+		margin-top: 5rem;
+	}
+	.show .note {
+		margin-top: 1rem;
+	}
+
+	/* What is in the studio */
+	.kit ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		margin: 2.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.kit li {
+		padding: 1.5rem;
+		border-radius: var(--corner);
+		background: var(--panel);
+	}
+	.kit h3 {
+		margin-top: 1rem;
+	}
+	.kit svg {
+		display: block;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1.25rem 0;
+		padding: 0;
+		list-style: none;
+		font-size: calc(0.98rem * var(--type-scale));
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.chips li {
+		padding: 0.4rem 0.8rem;
+		border-radius: var(--corner-button);
+		background: var(--panel);
+		color: var(--ink);
+	}
+	.loot {
+		margin: 0;
+		padding: 1.5rem;
+		border: 0;
+		border-radius: var(--corner);
+		background: var(--panel);
+	}
+	.loot ol {
+		display: grid;
+		grid-template-columns: repeat(10, 1fr);
+		gap: 0.5rem;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.loot li {
+		aspect-ratio: 1;
+		border-radius: 0.35rem;
+		background: color-mix(in srgb, var(--ink) 10%, transparent);
+	}
+	.loot li.coin {
+		background: #a98a5c;
+	}
+	.loot li.gem {
+		background: #4fc79f;
+		box-shadow: inset 0 0 0 0.28rem #c9f5e2;
+	}
+	.loot .since b {
+		color: var(--ink);
+	}
+	.loot .button {
+		margin-top: 1rem;
+		border: 0;
+		cursor: pointer;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.loot li:is(.coin, .gem) {
+			animation: drop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+		}
+		@keyframes drop {
+			from {
+				translate: 0 -1.25rem;
+				opacity: 0;
+			}
+		}
+	}
+	.show.wide .chips {
+		justify-content: center;
+	}
+
+	/* The lessons */
+	.learn {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 2rem 5rem;
+		align-items: center;
+	}
+	.learn ul {
+		display: grid;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.learn li a {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.85rem 1.4rem;
+		border-radius: var(--corner);
+		background: var(--panel);
+		color: var(--ink);
+		font: var(--display-weight) calc(1.15rem * var(--type-scale)) / 1.35 var(--display);
+		font-variant-ligatures: none; /* The line above switches them on again */
+		text-decoration: none;
+	}
+	.learn li a::after {
+		content: '→' / '';
+		color: var(--muted);
+		transition: translate 0.2s;
+	}
+	:global([dir='rtl']) .learn li a::after {
+		content: '←' / '';
+	}
+	.learn li a:hover {
+		background: var(--box);
+	}
+	.learn li a:hover::after {
+		color: var(--ink);
+		translate: 0.25rem 0;
+	}
+
 	/* The steps */
 	.hold {
 		display: grid;
@@ -639,7 +1108,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		list-style: none;
 	}
 	.promises {
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(3, 1fr);
 	}
 	.live .promises {
 		grid-template-columns: 1fr 1fr;
@@ -731,12 +1200,8 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		margin: 0;
 		font-size: calc(1rem * var(--type-scale));
 	}
-	.by svg {
-		display: inline-block;
-		width: 1.1em;
+	.by :global(svg) {
 		margin-inline-start: 0.5em;
-		vertical-align: -0.1em;
-		fill: #e8432f;
 	}
 	.by a,
 	footer nav a {
@@ -818,10 +1283,22 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	}
 	@media (max-width: 60rem) {
 		.talk,
+		.show,
+		.show.flip,
+		.learn,
 		.split,
 		.hold,
 		.live .pay {
 			grid-template-columns: 1fr;
+		}
+		.show.flip .words {
+			order: 0;
+		}
+		.live .show > :global(.screens) {
+			margin-top: 4.5rem;
+		}
+		.kit ul {
+			grid-template-columns: 1fr 1fr;
 		}
 		.live section {
 			min-height: 0;
@@ -878,6 +1355,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		}
 	}
 	@media (max-width: 40rem) {
+		.kit ul,
 		.promises,
 		.live .promises {
 			grid-template-columns: 1fr;
@@ -909,7 +1387,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			animation-delay: 0.3s;
 		}
 		@supports (animation-timeline: view()) {
-			section:not(.map) :is(h2, .kicker, h2 + p, .promises li, .people > div, details, .switch) {
+			section:not(.map) :is(h2, .kicker, h2 + p, .promises li, .kit li, .learn li, .people > div, details, .game .switch) {
 				animation: rise linear backwards;
 				animation-timeline: view();
 				animation-range: entry 0% entry 90%;

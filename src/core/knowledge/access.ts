@@ -161,7 +161,7 @@ export function readScopes(actor: KnowledgeActor, scope: string | undefined): st
   if (!scopes.includes(wanted)) {
     refuse(
       actor.kind === "crewmate"
-        ? "You read the captain's factual knowledge. Leave scope out."
+        ? "You read the user's factual knowledge. Leave scope out."
         : `Unknown scope "${wanted}". Use captain or a repo_id from the context block.`,
     );
   }
@@ -172,13 +172,13 @@ export function writeScope(actor: KnowledgeActor, scope: string | undefined): st
   const wanted = scope?.trim();
   if (actor.kind === "crewmate") {
     if (wanted && wanted !== PRIVATE_SCOPE) {
-      refuse("A crewmate writes factual knowledge in the captain's collection. Leave scope out.");
+      refuse("A helper writes factual knowledge in the user's collection. Leave scope out.");
     }
     return PRIVATE_SCOPE;
   }
   if (wanted && wanted !== PRIVATE_SCOPE) {
     refuse(
-      "Knowledge keeps what the captain says about themselves, and sources they ask to save. How a project works stays in its code, documents and tests. What an investigation found stays on the task.",
+      "Knowledge keeps what the user says about themselves, and sources they ask to save. How a project works stays in its code, documents and tests. What an investigation found stays on the task.",
     );
   }
   return PRIVATE_SCOPE;
@@ -197,7 +197,7 @@ export function readable(store: KnowledgeStore, id: string | undefined): EntryRo
 export function assertRecorder(actor: KnowledgeActor): void {
   if (actor.kind === "firstmate" && (actor.origin !== "captain-turn" || !actor.canCreate)) {
     refuse(
-      "The first mate records a personal statement or correction only on the captain's words. An import or a reconciliation is the crewmate's write. A scheduled turn records nothing.",
+      "The GM records a personal statement or correction only on the user's words. An import or a reconciliation is the helper's write. A scheduled turn records nothing.",
     );
   }
 }
@@ -212,13 +212,13 @@ export function assertRetirer(actor: KnowledgeActor): void {
   if (actor.kind === "crewmate") {
     refuse(
       // i18n-exempt: a refusal served to the model as its tool result.
-      "Retiring waits for the captain: a crewmate cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the first mate asks the captain on a card naming them.",
+      "Retiring waits for the user: a helper cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the GM asks the user on a card naming them.",
     );
   }
   if (actor.origin !== "captain-turn" || !actor.canCreate) {
     refuse(
       // i18n-exempt: a refusal served to the model as its tool result.
-      "Retiring takes the captain's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.",
+      "Retiring takes the user's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.",
     );
   }
 }
@@ -227,7 +227,7 @@ export function assertRetirer(actor: KnowledgeActor): void {
 export function assertNotReferenceReconciliation(actor: KnowledgeActor, entry: EntryRow): void {
   if (actor.kind === "firstmate" && entry.lane === "reference") {
     refuse(
-      "A saved reference is the importing crewmate's to reconcile. The first mate records personal statements and corrections, and retires an entry only on the captain's word.",
+      "A saved reference is the importing helper's to reconcile. The GM records personal statements and corrections, and retires an entry only on the user's word.",
     );
   }
 }

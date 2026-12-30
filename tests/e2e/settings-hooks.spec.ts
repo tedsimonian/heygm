@@ -3,7 +3,8 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { userHookScript, userHooksHome, writeUserHookScript } from "./hooksFixtures";
 import { launchApp } from "./launch";
-import { settingRow, settingsSection } from "./settings";
+import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
 // INF-11292's approved plan, part personal-hooks, from outside request #422:
@@ -20,7 +21,7 @@ function hooksView(page: Page) {
 
 async function openGeneral(page: Page, app: Parameters<typeof pressWindowKey>[0]) {
   await pressWindowKey(app, ",", ["meta"]);
-  await expect(settingsSection(page, "general")).toBeVisible();
+  await openSettingsPlace(page, "general", { item: "hooks", keys: true });
 }
 
 test("Hooks lists exactly what would run, runs nothing until Turn on, and shows a changed source", async () => {

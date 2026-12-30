@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords";
-import { cardMetaWords, FIRSTMATE_CARD_META } from "../../src/shared/cards";
+import * as m from "../../src/shared/i18n/messages.generated";
 import {
   AUTONOMY_SWITCH_NAME,
   AUTONOMY_WORDS,
@@ -36,6 +36,7 @@ import {
   UNREGISTER_REPO_PROMPT_MARKER,
   workspaceInference,
 } from "./scenarios/workspaceInference";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardMeta, expectNoCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -103,9 +104,10 @@ test("an ambiguous request yields one clarifying card whose answer reaches First
   // Exactly one concise decision card, from Firstmate itself: its head names
   // the first mate, never the question it filed (INF-2714).
   await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE)).toBeVisible({ timeout: 30_000 });
-  await expect(cardMeta(page, MOCK_WHICH_PROJECT_TITLE)).toHaveText(
-    cardMetaWords(FIRSTMATE_CARD_META),
+  await expect(shownCard(page, MOCK_WHICH_PROJECT_TITLE).locator("[data-card-asks]")).toHaveText(
+    m.cardAsksYou(),
   );
+  await expect(cardMeta(page, MOCK_WHICH_PROJECT_TITLE)).toHaveCount(0);
 
   const alphaName = repoAlpha.split("/").at(-1) as string;
   const betaName = repoBeta.split("/").at(-1) as string;
@@ -232,7 +234,7 @@ test("an agent-made posture change shows up live in the settings badges", async 
     );
 
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Projects" }).click();
+  await openSettingsPlace(page, "games");
   // Both adopted projects ask first, the default, so each line says only
   // that it is linked and merges locally (INF-1495). Other settings can
   // offer autonomy as an option, so read each project's own line and its
@@ -315,7 +317,7 @@ test("the captain can set project policy from a project's page in settings", asy
   );
 
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Projects" }).click();
+  await openSettingsPlace(page, "games");
   const alpha = await page.evaluate(async (name) => {
     const repos = await window.heygm.repos.list();
     return repos.find((repo) => repo.name === name);
@@ -407,7 +409,7 @@ test("Scope is saved by keys and shown once in the first mate's next context", a
   if (!alpha || !mockProvider) throw new Error("The isolated scope fixture must be ready");
   const scope = "Tools and dashboards for our astronomy club.";
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await openSettingsPlace(page, "games");
   const header = projectLine(page, alpha.id).getByRole("button");
   // Settings loads projects asynchronously; counting before the line arrives
   // used to skip opening it and tried to focus an absent details field.
@@ -490,7 +492,7 @@ test("an agent-made removal shows up live in the settings list", async () => {
   const alphaName = repoAlpha.split("/").at(-1) as string;
 
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Projects" }).click();
+  await openSettingsPlace(page, "games");
   await expect(page.getByText(repoAlpha)).toBeVisible();
 
   // The user asks in conversation (the same bridge the voice input uses);

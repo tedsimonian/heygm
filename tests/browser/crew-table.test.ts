@@ -17,7 +17,7 @@ test("each crewmate's cartridge stands at its kind of job, and goes home when it
   await commands.emulateReducedMotion("reduce");
   const { crewed } = inject("crewStory");
   const [task] = crewed.tasks;
-  if (!task) throw new Error("The crew story's board holds no crewmate");
+  if (!task) throw new Error("The helpers story's board holds no helper");
   const busy = {
     activity: "running",
     workPosture: { state: "active", reason: "turn" },
@@ -51,7 +51,7 @@ test("each crewmate's cartridge stands at its kind of job, and goes home when it
   await expect
     .poll(() => nearCrew().dataset.cartridges)
     .toBe(
-      "check:tests:checking hero:art:working jump:case:resting map:levels:asking tune:sound:working",
+      "check:tests:checking hero:art:working jump:tray:resting map:levels:asking tune:sound:working",
     );
 
   if (import.meta.env.VITE_SHOT) await page.screenshot({ path: "/tmp/table-dark.png" });

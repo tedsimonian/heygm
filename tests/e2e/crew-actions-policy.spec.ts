@@ -6,6 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchApp } from "./launch";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressWindowKey } from "./windowKeys";
 
 // The approval-modes-policy part of the approved enterprise controls plan
@@ -59,7 +60,7 @@ test("Administrator policy: Crew actions limited to what the organization allows
     const row = settingRow(page, "crew-actions");
     const select = row.getByRole("combobox", { name: m.settingsCrewActions() });
 
-    await test.step("unmanaged, Crew actions is Full access, and a pick of Ask first is kept", async () => {
+    await test.step("unmanaged, Helper actions is Full access, and a pick of Ask first is kept", async () => {
       await pressWindowKey(app.app, ",", ["meta"]);
       await expect(settingsSection(page, "general")).toBeVisible();
       await expect(select).toHaveValue("full");
@@ -95,6 +96,7 @@ test("Administrator policy: Crew actions limited to what the organization allows
         allowed: ["auto", "ask"],
         mode: "auto",
       });
+      await openSettingsPlace(page, "helpers");
       await expect(settingRow(page, "policy-allowedApprovalModes")).toContainText(
         m.settingsPolicyListAllowedOnly({
           items: `${m.settingsCrewActionsAuto()}, ${m.settingsCrewActionsAsk()}`,

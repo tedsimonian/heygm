@@ -6,9 +6,11 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { ANTIGRAVITY_ON, agyHome, standInAgy } from "./agyStandIn";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
+import { showEveryAi } from "./connectList";
 import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -121,12 +123,13 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
     await expectClaudeConnected(page, CLAUDE_PERSONAL);
     await resizeWindow(app, page, { width: 1280, height: 1000 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);
 
     await test.step("the chip shows Google's terms, and Not now starts nothing", async () => {
+      await showEveryAi(list);
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await expect(chip).not.toHaveAttribute("aria-disabled", "true");
       await pressKey(chip, "Enter");
@@ -150,6 +153,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
     });
 
     await test.step("Sign in with Google runs the program's own sign-in and adds the one account", async () => {
+      await showEveryAi(list);
       await pressKey(chip, "Enter");
       const go = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.go });
       await focusOn(go);
@@ -176,6 +180,7 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       await expect(row).toBeVisible();
       await expect(list.locator('[data-settings-error="sign-in"]')).toHaveCount(0);
       // Each Antigravity account keeps its own folder: Add account offers Antigravity again.
+      await showEveryAi(list);
       await expect(chip).not.toHaveAttribute("aria-disabled", "true");
       await expect(chip).toHaveAttribute(
         "aria-label",
@@ -233,8 +238,8 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
       // Leaving the tab and coming back mounts the picker again, so it reads
       // the list afresh, after the account's models joined it; it has drawn
       // that read once it offers every other model in it.
-      await page.getByRole("tab", { name: "General" }).click();
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "basics");
+      await openSettingsPlace(page, "ai");
       const others = (await available()).filter(
         (key) => !key.startsWith(`${ANTIGRAVITY_PROVIDER_ID}/`),
       );
@@ -283,13 +288,14 @@ test("a folder Antigravity account checks offers with no Google page, and its ro
     await expectClaudeConnected(page, CLAUDE_PERSONAL);
     await resizeWindow(app, page, { width: 1280, height: 1000 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);
     let accountId: string | undefined;
 
     await test.step("Sign in with Google signs into the account's folder and checks offers with no second Google page", async () => {
+      await showEveryAi(list);
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await pressKey(chip, "Enter");
       const go = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.go });

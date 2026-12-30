@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openWindow } from "./window";
 
 /**
@@ -20,7 +21,7 @@ test("on a Windows PC on Arm the overlay's row says why and its switch stays off
   await page.viewport(1280, 900);
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Keyboard", exact: true }));
+  await openSettingsPlace("keyboard-voice");
   const row = page.getByText(
     "Cards over other apps do not work on a Windows PC on Arm yet, so this switch stays off.",
   );

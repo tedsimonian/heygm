@@ -97,7 +97,7 @@ describe("one task status", () => {
       backlogSince: 9,
       backlogStop: { by: "crewmate", why, until: "a maintainer replies" },
     });
-    expect(own).toMatchObject({ mark: "backlog", reason: `Stopped by its crewmate · ${why}` });
+    expect(own).toMatchObject({ mark: "backlog", reason: `Stopped by its helper · ${why}` });
     const review = read({
       status: "active",
       activity: "idle",
@@ -238,7 +238,11 @@ describe("one task status", () => {
     expect(read({ ...idle, blockedBy: [] }).waitsOn).toBeUndefined();
     expect(
       read({ status: "active", activity: "idle", waitingCardId: "c", waitingCardMerges: true }),
-    ).toMatchObject({ mark: "waiting", word: "Waiting on you", reason: "Waiting for your merge" });
+    ).toMatchObject({
+      mark: "waiting",
+      word: "Waiting on you",
+      reason: "Ready to add to the game",
+    });
   });
   it("reads open work by its start policy, with a blocker or hold as the reason", () => {
     expect(

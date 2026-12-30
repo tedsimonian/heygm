@@ -114,7 +114,7 @@ const PUBLISHED: { version: string; stable: boolean | null; newer: [boolean, boo
   { version: "0.8.20.1", stable: null, newer: [false, false] },
   { version: "v0.8.21", stable: null, newer: [false, false] },
   { version: "0.8.021", stable: null, newer: [false, false] },
-  { version: "0.8.21-beta.1", stable: null, newer: [false, false] },
+  { version: "0.8.21-beta.1", stable: false, newer: [true, true] },
   { version: "0.8.21-alpha.01", stable: null, newer: [false, false] },
 ];
 
@@ -122,7 +122,7 @@ const PUBLISHED: { version: string; stable: boolean | null; newer: [boolean, boo
 const fileOf = (version: string, chip: "x64" | "arm64" = "x64", kind: "deb" | "rpm" = "deb") =>
   `heygm-${version}-linux${PACKAGE_ENDINGS[chip][kind]}`;
 const releaseOf = (version: string, chip: "x64" | "arm64" = "x64", kind: "deb" | "rpm" = "deb") =>
-  `${BASE}releases/v${version}/${fileOf(version, chip, kind)}`;
+  `${BASE}v${version}/${fileOf(version, chip, kind)}`;
 /** The checksum file the release publishes beside a file (scripts/release-storage.mjs). */
 const sidecarOf = (sha256: string, name: string) => `${sha256}  ${name}\n`;
 
@@ -233,8 +233,8 @@ describe("the package's own updater, as the package renders it", () => {
       }
     }
     // Counted from PUBLISHED, each with its two matching checksum files: from 0.8.20,
-    // stable takes 4 and alpha 5; from 0.8.20-alpha.3, stable takes 5 and alpha 8.
-    expect(installed).toBe(2 * (4 + 5) + 2 * (5 + 8));
+    // stable takes 4 and alpha 6; from 0.8.20-alpha.3, stable takes 5 and alpha 9.
+    expect(installed).toBe(2 * (4 + 6) + 2 * (5 + 9));
   });
 
   it("installs only the package its release published for this computer's chip and this package's kind", () => {

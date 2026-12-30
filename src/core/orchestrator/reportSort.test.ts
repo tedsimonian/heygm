@@ -126,7 +126,7 @@ describe("sortReport", () => {
     {
       // The captain has spoken since that card went up, so the card no
       // longer holds the turn: the author owes him an answer in the thread.
-      name: "0. the captain replied in a thread and has no answer: the crewmate's turn",
+      name: "0. the user replied in a thread and has no answer: the helper's turn",
       facts: facts({
         threadAwaitingAuthor: true,
         decisionCardOpen: true,
@@ -140,7 +140,7 @@ describe("sortReport", () => {
     {
       // FI3-710: the crewmate's own request, on a backend the host cannot
       // watch, with its card still up and a declared wait beside it.
-      name: "0a. the report asks the Firstmate to act: wake, whatever card is up",
+      name: "0a. the report asks the GM to act: wake, whatever card is up",
       facts: facts({
         needsFirstmate: true,
         decisionCardOpen: true,
@@ -154,7 +154,7 @@ describe("sortReport", () => {
     {
       // INF-735: work the first mate holds on this task's finding hears of
       // the report whatever card is up or still moves.
-      name: "0b. started work waits on this task through the first mate's link: wake",
+      name: "0b. started work waits on this task through the GM's link: wake",
       facts: facts({
         waitedOn: true,
         decisionCardOpen: true,
@@ -211,7 +211,7 @@ describe("sortReport", () => {
       wake: true,
     },
     {
-      name: "1. a decision card is open: the captain's turn",
+      name: "1. a decision card is open: the user's turn",
       facts: facts({ decisionCardOpen: true, workObservable: true }),
       rule: "captain-card",
       verdict: "routine",
@@ -220,7 +220,7 @@ describe("sortReport", () => {
     {
       // A note's crewmate that declared it waits on him (FI3-435): its gate
       // counts as a card up, whatever the backend.
-      name: "1'. its crewmate declared a wait on the captain: the captain's turn",
+      name: "1'. its helper declared a wait on the user: the user's turn",
       facts: facts({ decisionCardOpen: true, captainWait: true }),
       rule: "captain-card",
       verdict: "routine",
@@ -229,7 +229,7 @@ describe("sortReport", () => {
     {
       // Its browser in the captain's hands (docs/task-browser.md, "Taking
       // control"): his Return control is the crewmate's next wake.
-      name: "1''. its browser is in the captain's hands: the captain's turn",
+      name: "1''. its browser is in the user's hands: the user's turn",
       facts: facts({ decisionCardOpen: true, browserWithCaptain: true, workObservable: true }),
       rule: "captain-card",
       verdict: "routine",
@@ -238,7 +238,7 @@ describe("sortReport", () => {
     {
       // INF-731 holds the close until the captain reads the note; INF-8358's
       // chosen fix wakes the first mate to read what it found.
-      name: "1f. it declared its work finished with its own card still up: wake, so the first mate reads what it found",
+      name: "1f. it declared its work finished with its own card still up: wake, so the GM reads what it found",
       facts: facts({ finished: true, finishedCardUp: true, workObservable: true }),
       rule: "answer-up",
       verdict: "captain",
@@ -246,7 +246,7 @@ describe("sortReport", () => {
     },
     {
       // A decision card of the task beside it keeps row 1 (INF-8358).
-      name: "1'''. it declared its work finished beside an open decision card: the captain's turn",
+      name: "1'''. it declared its work finished beside an open decision card: the user's turn",
       facts: facts({
         finished: true,
         finishedCardUp: true,
@@ -259,7 +259,7 @@ describe("sortReport", () => {
     },
     {
       // The crewmate's declaration, on a backend the host cannot watch too.
-      name: "1a. the report declared its work finished: wake, so the Firstmate closes it",
+      name: "1a. the report declared its work finished: wake, so the GM closes it",
       facts: facts({ finished: true, jobsRunning: true }),
       rule: "finished",
       verdict: "captain",
@@ -289,35 +289,35 @@ describe("sortReport", () => {
       wake: true,
     },
     {
-      name: "3a. a job is running: the crewmate's turn",
+      name: "3a. a job is running: the helper's turn",
       facts: facts({ jobsRunning: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
       wake: false,
     },
     {
-      name: "3b. guidance its lane will still deliver: the crewmate's turn",
+      name: "3b. guidance its lane will still deliver: the helper's turn",
       facts: facts({ deliverable: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
       wake: false,
     },
     {
-      name: "3c. a settle holds the boundary: the crewmate's turn",
+      name: "3c. a settle holds the boundary: the helper's turn",
       facts: facts({ pendingSettle: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
       wake: false,
     },
     {
-      name: "3d. a timed wait on its gate: the crewmate's turn",
+      name: "3d. a timed wait on its gate: the helper's turn",
       facts: facts({ timedWait: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
       wake: false,
     },
     {
-      name: "3d'. the host watches its change's checks: the crewmate's turn when they finish",
+      name: "3d'. the host watches its change's checks: the helper's turn when they finish",
       facts: facts({ checksWatched: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
@@ -326,14 +326,14 @@ describe("sortReport", () => {
     {
       // FI3-250: on a backend the host watches too - the work's close is
       // what moves it, and the sweep turns that close into its steer.
-      name: "3d''. it waits on work underway: the crewmate's turn when that work closes",
+      name: "3d''. it waits on work underway: the helper's turn when that work closes",
       facts: facts({ waitsOnUnderway: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
       wake: false,
     },
     {
-      name: "3e. a cut-off holds its account: the crewmate's turn when it serves again",
+      name: "3e. a cut-off holds its account: the helper's turn when it serves again",
       facts: facts({ accountHeld: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
@@ -342,7 +342,7 @@ describe("sortReport", () => {
     {
       // Its turn goes on there unseen; it catches up here once that
       // computer is back (docs/helper.md, "Holding a conversation").
-      name: "3f. the computer it runs on is out of reach: the crewmate's turn when it is back",
+      name: "3f. the computer it runs on is out of reach: the helper's turn when it is back",
       facts: facts({ outOfReach: true, workObservable: true }),
       rule: "still-moving",
       verdict: "routine",
@@ -351,7 +351,7 @@ describe("sortReport", () => {
     {
       // A round cap before the Firstmate's card: the crewmate cannot act,
       // so the turn is the Firstmate's whatever the backend.
-      name: "4. held for the captain with no card up: the Firstmate's turn, wake",
+      name: "4. held for the user with no card up: the GM's turn, wake",
       facts: facts({ captainGateOwed: true }),
       rule: "captain-gate",
       verdict: "captain",
@@ -658,7 +658,7 @@ describe("sortReport", () => {
       "waits-unstarted",
     );
     expect(sortReport(facts({ waitsOnUnderway: true })).reason).toBe(
-      "it waits on work underway; the crewmate's turn continues when that work closes.",
+      "it waits on work underway; the helper's turn continues when that work closes.",
     );
   });
 
@@ -736,7 +736,7 @@ describe("sortReport", () => {
 
   it("a declared wait says so on the record, not that a card is up", () => {
     expect(sortReport(facts({ decisionCardOpen: true, captainWait: true })).reason).toContain(
-      "declared that it waits on the captain",
+      "declared that it waits on the user",
     );
   });
 

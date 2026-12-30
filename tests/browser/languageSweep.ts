@@ -41,6 +41,9 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
   for (const node of root.querySelectorAll(
     [
       "[data-card-title]",
+      // The reasons a helper gave for a risk rating.
+      "[data-risk-band] li",
+      "[data-advanced-risks] .why",
       "[data-card-meta]",
       "[data-last-turn-words]",
       "[data-last-turn] .status",
@@ -56,8 +59,14 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       "textarea",
       "[data-thread-message]:not([data-thread-message=host]) > div:nth-child(2) > span:first-child",
       "[data-revision-link]",
+      // The running version, under Settings' list, reads the same in every language.
+      '[data-settings-foot] [data-settings-open="version"]',
+      // An AI's own name reads the same in every language.
+      "[data-connect-provider] > b",
+      ".fm-connect-account > b",
       // A key chord reads the same in every language.
       "[data-keyboard-call-mute-key]",
+      "[data-key-cap]",
     ].join(","),
   )) {
     const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
@@ -113,16 +122,19 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
               );
       failures.push(`${key} ${kind}: ${valueKey}`);
     };
-    // One translated sentence around an element of its own: a duration's span, an offered version's link.
-    if (el.matches("[data-time-whole], [data-update-line]")) {
+    // One translated sentence around an element of its own: a duration's span, an offered version's
+    // link, a key drawn among the words.
+    if (el.matches("[data-time-whole], [data-update-line], :has(> [data-key-in-words])")) {
       inspect(el.textContent ?? "", "text");
       continue;
     }
     for (const child of el.childNodes)
       if (child.nodeType === Node.TEXT_NODE && !written.has(child))
         inspect(child.textContent ?? "", "text");
-    if (el.matches(":placeholder-shown"))
-      inspect(el.getAttribute("placeholder") ?? "", "placeholder");
+    // A sample address reads the same in every language.
+    const placeholder = el.getAttribute("placeholder") ?? "";
+    if (el.matches(":placeholder-shown") && !/^https:\/\/\S+$/.test(placeholder))
+      inspect(placeholder, "placeholder");
   }
   return failures.sort();
 }
@@ -135,11 +147,15 @@ async function painted(root: Element) {
   await draw();
   await doc.fonts.ready;
   await draw();
+  // A slider's fill follows its thumb, not the clock (design/controls.css), so it never finishes.
   await Promise.all(
     root
       .getAnimations({ subtree: true })
       .filter(
-        (a) => a.playState === "running" && a.effect?.getComputedTiming().endTime !== Infinity,
+        (a) =>
+          a.timeline === doc.timeline &&
+          a.playState === "running" &&
+          a.effect?.getComputedTiming().endTime !== Infinity,
       )
       .map((a) => a.finished.catch(() => undefined)),
   );

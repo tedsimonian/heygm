@@ -1,3 +1,4 @@
+import * as m from "./i18n/messages.generated";
 import type { RecordBarInput } from "./recordBar";
 import { taskStatusOf } from "./taskPresentation";
 
@@ -19,9 +20,8 @@ export function recordOffersCloseDone(task: RecordBarInput): boolean {
   return taskStatusOf(task).mark !== "starting";
 }
 
-export function closeDoneConfirm(key: string): string {
-  return `Close ${key} as done? A working crewmate stops, unmerged work is saved, and an open pull request stays open.`;
-}
+/** What the press asks first: it says what happens to changes the game does not have. */
+export const closeDoneConfirm = (): string => m.recordCloseDoneConfirm();
 
 /** The host's refusal for a task the record no longer reads as started. */
 export function closeDoneNotStartedRefusal(key: string): string {

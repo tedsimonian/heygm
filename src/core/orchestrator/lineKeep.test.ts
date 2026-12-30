@@ -54,7 +54,7 @@ async function seat() {
   const found = await firstmateSeat();
   const run = async (name: string, params: Record<string, unknown>) => {
     const tool = found.tools.find((each: BoundTool) => each.name === name);
-    if (!tool) throw new Error(`the first mate has no ${name}`);
+    if (!tool) throw new Error(`the GM has no ${name}`);
     return (await tool.run(params)).text;
   };
   for (const [id, title] of [
@@ -173,8 +173,8 @@ it("keeps a task by a standing direction that says where such work runs, quoting
     op: "add",
     id: "code-on-mini",
     scope: EVERYWHERE_SCOPE,
-    text: "Every crewmate that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
-    reason: "The captain said so.",
+    text: "Every helper that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
+    reason: "The user said so.",
     heard: { from: "turn" },
   });
 
@@ -187,7 +187,7 @@ it("keeps a task by a standing direction that says where such work runs, quoting
   });
   expect(tasks.timeline("0b12185a").at(-1)).toMatchObject({
     feed: true,
-    text: "Stays in the heavy-run line here, as your direction says: Every crewmate that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
+    text: "Stays in the heavy-run line here, as your direction says: Every helper that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
   });
 });
 
@@ -199,8 +199,8 @@ it("keeps a task by a GM only direction without quoting its words where the crew
     op: "add",
     id: "d-uidqyu",
     scope: PRIVATE_SCOPE,
-    text: "Every crewmate that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
-    reason: "The captain said so.",
+    text: "Every helper that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
+    reason: "The user said so.",
     heard: { from: "turn" },
   });
 

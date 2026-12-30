@@ -51,12 +51,13 @@
    * nothing depends on colour alone.
    * @type {Record<Session["kind"], string>}
    */
-  const kindLabel = { orchestrator: "main", crewmate: "crewmate" };
+  const kindLabel = { orchestrator: "main", crewmate: "helper" };
   /** @type {Record<Session["kind"], string>} */
   const kindTone = { orchestrator: "accent", crewmate: "outline" };
   /** @type {Record<Session["kind"], string | null>} */
   const kindRole = {
-    orchestrator: "The GM you talk to. Captain turns, cards, spawns, and escalations land here.",
+    orchestrator:
+      "The GM you talk to. Your messages, its cards and the helpers it starts show here.",
     crewmate: null,
   };
   /** @type {Record<Session["kind"], string | null>} */
@@ -65,7 +66,7 @@
     crewmate: null,
   };
   /** @type {Record<Session["kind"], string>} */
-  const groupLabel = { orchestrator: "Main", crewmate: "Crew" };
+  const groupLabel = { orchestrator: "Main", crewmate: "Helpers" };
   /**
    * The reviewers get a group of their own (delivery rigor phase 4). A
    * review task IS a crewmate session, but it reads a change instead of
@@ -410,8 +411,8 @@
     if (!off && mounts.length === 0) return null;
     const note = off
       ? panels && panels.offReason === "safe-mode"
-        ? "Off: the app closed twice just after starting, so this launch came up without them - the captain's own and the added ones. The switch is Settings > General > Your panels."
-        : "Off by the switch in Settings > General > Your panels, the captain's own and the added ones. Nothing is compiled, mounted, or loaded."
+        ? "Off: the app closed twice just after starting, so this launch came up without them - your own and the ones you added. The switch is Settings > General > Your panels."
+        : "Off by the switch in Settings > General > Your panels. None of them, your own or added, is loaded."
       : null;
     return el("div", { "data-observe-group": "personal" }, [
       el("div", { class: "group-label" }, ["Panels"]),

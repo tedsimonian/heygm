@@ -205,7 +205,7 @@ export class CrewRenewals {
         return {
           ok: false,
           // i18n-exempt: a tool answer served to the agent, not shown to a person
-          text: `${handle} is not stuck at its provider, so nothing changed. unstick move also takes a started task that is crash-held or held by a spent allowance, which this one is not, and any started task with refusal, its provider's words refusing the account; on the captain's words, override_model_id moves it to the model they name.`,
+          text: `${handle} is not stuck at its provider, so nothing changed. unstick move also takes a started task that is crash-held or held by a spent allowance, which this one is not, and any started task with refusal, its provider's words refusing the account; on the user's words, override_model_id moves it to the model they name.`,
         };
       return this.core.moves.requestMove(taskId, {
         by: "firstmate",
@@ -321,7 +321,7 @@ export class CrewRenewals {
           provider: this.core.facts.serveability()?.providerName(accountKey) ?? accountKey,
         };
         // i18n-exempt: a tool answer served to the agent, not shown to a person
-        heldText = `Held ${held.provider} account ${held.account} for crew work until the captain resumes it on its card.`;
+        heldText = `Held ${held.provider} account ${held.account} for helper work until the user resumes it on its card.`;
       } catch (caught) {
         const message = caught instanceof Error ? caught.message : String(caught);
         // i18n-exempt: a tool answer served to the agent, not shown to a person

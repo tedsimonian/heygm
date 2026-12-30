@@ -10,6 +10,12 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
   function reachable(control) {
     if (control.closest("[inert]") || control.matches(":disabled") || kindOf(control) === "hidden" || getComputedStyle(control).visibility !== "visible") return false;
     if (!boxless(control)) return true;
+    // One in a tab that is not shown is a press away (./framePartsScript.ts).
+    var off = control.closest("[data-inf-part-off]");
+    if (off) {
+      for (var at = control; at !== off; at = at.parentElement) if (at.hidden || getComputedStyle(at).display === "none") return false;
+      return true;
+    }
     // A folded section can be opened on landing, but not a control hidden independently of it.
     if (!control.closest("details:not([open])")) return false;
     for (var node = control; node; node = node.parentElement) {
@@ -75,6 +81,7 @@ export const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (
     var group = list[to];
     form.current = group.name;
     var control = landing(group);
+    showPartOf(control);
     // A plan's careful ticks are one group that holds every part's row, so a
     // step there shows the row it lands in (docs/task-graph.md).
     var box = holderOf(control) || control;

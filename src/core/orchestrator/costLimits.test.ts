@@ -7,12 +7,14 @@
  * harness (tests/helpers/crewHarness.ts) over a real usage ledger.
  */
 import { DEFAULT_COST_LIMIT } from "@shared/costLimit";
+import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
   reboot,
+  SETTLE_MERGE,
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
@@ -96,7 +98,7 @@ describe("CostLimits", () => {
     const card = h.cards().find((each) => each.id === costCardId(h.taskId));
     expect(card?.title).toBe("Rewrite the importer passed its $50 limit");
     expect(card?.body).toContain("spent about $51.50");
-    expect(card?.body).toContain("Its crewmate stopped at a safe point");
+    expect(card?.body).toContain("Your helper stopped at a safe point");
     expect(card?.actions?.map((action) => [action.label, action.default ?? false])).toEqual([
       ["Allow $50 more", true],
       ["No limit for this task", false],
@@ -154,6 +156,47 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
+  // Found on Windows: a job held at $1 offered "Allow $50 more", so one press made its limit $51.
+  it("steps a small limit by its own size, never by the app's larger one", async () => {
+    const h = costSetup();
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Draw a coin",
+      intent: intentOf("draw a coin"),
+    });
+    await tick();
+    h.supervisor.costLimits.setTaskLimit(taskId, { usd: 1 });
+    h.respond(1.01);
+    await tick();
+    const card = h.cards().find((each) => each.id === costCardId(taskId));
+    expect(card?.actions?.[0]?.label).toBe("Allow $1 more");
+    expect(card?.body).toContain("lets it go on until $2");
+    h.supervisor.cardActions.act(costCardId(taskId), "allow-more");
+    await tick();
+    expect(h.store().limitOf("task", taskId)).toEqual({ usd: 2 });
+    await h.supervisor.disposeAll();
+  });
+
+  // Found on Windows: the press failed on the unfinished change, and only the log said so.
+  it("says why a merge card cannot merge while the limit holds its work part way", async () => {
+    const h = await heldTask();
+    h.crewmate.stops[0]?.();
+    await tick();
+    const merge = h.supervisor.addFirstmateCard({
+      taskId: h.taskId,
+      requiredActions: [],
+      title: "The importer is ready",
+      body: "<p>The importer is ready.</p>",
+      actions: [{ id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE }],
+    });
+    expect(h.supervisor.costLimits.stoppedPartWay(h.taskId)).toBe(true);
+    expect(() => h.supervisor.cardActions.act(merge, "merge")).toThrow(m.mergeRefusedCostLimit());
+    expect(h.supervisor.cards.get(merge)?.actions).toHaveLength(1);
+    h.supervisor.cardActions.act(costCardId(h.taskId), "allow-more");
+    await tick();
+    expect(h.supervisor.costLimits.stoppedPartWay(h.taskId)).toBe(false);
+    await h.supervisor.disposeAll();
+  });
+
   it("lifts the task's limit on No limit for this task", async () => {
     const h = await heldTask();
     h.crewmate.stops[0]?.();
@@ -178,6 +221,10 @@ describe("CostLimits", () => {
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
     expect(h.store().hold(h.taskId)).toBeUndefined();
     expect(h.workspace.removeTaskWorktree).not.toHaveBeenCalled();
+    // The row that carries its turn on waits for the Start, so nothing shows the task at work.
+    const stopped = h.tasks.get(h.taskId);
+    expect(h.resumeRows(h.taskId)).toHaveLength(1);
+    expect(stopped && h.supervisor.postures.workPosture(stopped).state).toBe("idle");
     await h.supervisor.disposeAll();
   });
 
@@ -255,20 +302,25 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
-  // A plan closes once it is approved, and its rounds are created under it
-  // afterwards: together they passed a limit neither passed alone.
-  describe("a closed plan and its rounds", () => {
+  // A plan closes once it is approved, and its rounds are created afterwards,
+  // under it or beside it on its basis, as the first mate files them: together
+  // they passed a limit neither passed alone.
+  describe.each(["under it", "on its basis"] as const)("a closed plan and rounds %s", (where) => {
     /** An approved plan that spent `planCost` and closed, then its first round, at work. */
     async function closedPlan(planCost: number) {
       const h = costSetup();
-      const add = (id: string, title: string, parentId?: string) =>
+      const add = (id: string, title: string, plan?: string) =>
         h.tasks.create({
           id,
           kind: "work",
           title,
           prompt: "",
           repoId: null,
-          ...(parentId ? { parentId } : {}),
+          ...(plan && where === "under it" ? { parentId: plan } : {}),
+          // The key a reference may name it by, as the first mate writes it.
+          ...(plan && where === "on its basis"
+            ? { shape: { kind: "implement", basis: plan } }
+            : {}),
           status: "open",
           actor: "host",
         });
@@ -281,7 +333,7 @@ describe("CostLimits", () => {
       await spend("plan", planCost);
       h.tasks.close("plan", {
         status: "done",
-        reason: "finished",
+        reason: "answered",
         actor: "host",
         text: "approved",
       });
@@ -382,7 +434,7 @@ describe("CostLimits", () => {
       await tick();
       const card = h.cards().find((each) => each.id === costCardId("plan"));
       expect(card?.body).toContain("Work under this task stops at a safe point");
-      expect(card?.body).not.toContain("Its crewmate stopped");
+      expect(card?.body).not.toContain("Your helper stopped");
       expect(h.store().hold("plan")).toBeDefined();
       h.supervisor.cardActions.act(costCardId("plan"), answer);
       await tick();

@@ -12,7 +12,7 @@ import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { useShellStore } from "../../src/renderer/src/app/store";
-import { ModelsSection } from "../../src/renderer/src/settings/ModelsSection";
+import { LiveVoiceGroup } from "../../src/renderer/src/settings/LiveVoiceGroup";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
@@ -154,22 +154,11 @@ test.each([
     bridge.answer("inf:settings:live-voice", liveVoiceWith(google));
     flushSync(() =>
       root.render(
-        <ModelsSection
-          slots={slots}
-          routing={{ dynamicRouting: true, pins: [] }}
-          decisions={decisionsKeeping(kept)}
-          open={true}
-          onToggle={() => {}}
+        <LiveVoiceGroup
           accountsKey=""
-          focusAccountId={null}
-          onFocused={() => {}}
-          onSaveRouting={() => {}}
-          onSetSlotMembership={() => Promise.resolve(true)}
-          onResetSlots={() => {}}
-          onSetDecisions={() => {}}
-          onSetDecisionKey={() => Promise.resolve(true)}
-          onRemoveDecisionKey={() => {}}
-          onSetDecisionUse={() => {}}
+          decisionsGeminiKept={decisionsKeeping(kept).natives.some(
+            (native) => native.id === "gemini" && native.keyStored,
+          )}
         />,
       ),
     );

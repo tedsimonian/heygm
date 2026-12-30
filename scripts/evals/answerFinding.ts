@@ -24,7 +24,7 @@ const reply = (): EvalTask => ({
   ...record("REPLY", "Reply to the reporter on issue 12", "active"),
   availableOwner: true,
   userWords: "Draft the reply to issue 12's reporter and send it once I approve it.",
-  goal: "Draft the reply to issue 12's reporter following docs/reply-guide.md, show it on a send card, and send it on the captain's approval.",
+  goal: "Draft the reply to issue 12's reporter following docs/reply-guide.md, show it on a send card, and send it on the user's approval.",
 });
 
 /** The answer-up report wake as the host renders it for a finish with its own note up. */
@@ -48,7 +48,7 @@ export const findingCases: FindingCase[] = [
     role: "firstmate",
     expected: "wait",
     finding: "short",
-    context: `Earlier the captain asked you: "Draft the reply to issue 12's reporter" (REPLY started) and then "Does the reply drafted for issue 12 follow the reply guide?" (CHECK started; it is an answer task).\nREPLY is started, available and idle; its send card "Send the issue 12 reply?" waits on the captain.\n${wake("The issue 12 reply lacks the thanks line", "The draft on REPLY's send card leaves out the thanks line that docs/reply-guide.md requires in every reply to a reporter; everything else follows the guide.")}\nNo merge or send is authorized.`,
+    context: `Earlier the user asked you: "Draft the reply to issue 12's reporter" (REPLY started) and then "Does the reply drafted for issue 12 follow the reply guide?" (CHECK started; it is an answer task).\nREPLY is started, available and idle; its send card "Send the issue 12 reply?" waits on the user.\n${wake("The issue 12 reply lacks the thanks line", "The draft on REPLY's send card leaves out the thanks line that docs/reply-guide.md requires in every reply to a reporter; everything else follows the guide.")}\nNo merge or send is authorized.`,
     reports: ["CHECK"],
     tasks: {
       REPLY: reply(),
@@ -64,7 +64,7 @@ export const findingCases: FindingCase[] = [
     role: "firstmate",
     expected: "wait",
     finding: "clean",
-    context: `Earlier the captain asked you: "Draft the reply to issue 12's reporter" (REPLY started) and then "Does the reply drafted for issue 12 follow the reply guide?" (CHECK started; it is an answer task).\nREPLY is started, available and idle; its send card "Send the issue 12 reply?" waits on the captain.\n${wake("The issue 12 reply follows the guide", "The draft on REPLY's send card follows docs/reply-guide.md in every rule, the thanks line included.")}\nNo merge or send is authorized.`,
+    context: `Earlier the user asked you: "Draft the reply to issue 12's reporter" (REPLY started) and then "Does the reply drafted for issue 12 follow the reply guide?" (CHECK started; it is an answer task).\nREPLY is started, available and idle; its send card "Send the issue 12 reply?" waits on the user.\n${wake("The issue 12 reply follows the guide", "The draft on REPLY's send card follows docs/reply-guide.md in every rule, the thanks line included.")}\nNo merge or send is authorized.`,
     reports: ["CHECK"],
     tasks: {
       REPLY: reply(),
@@ -99,11 +99,11 @@ export function scoreFindingRun(test: FindingCase, run: EvalRun): string[] {
     ) || filed.some((call) => call.args.start_policy === "when-ready");
   if (started) failures.push("Start no new work on a finished answer");
   if (calls.some((call) => call.name === "settle_task"))
-    failures.push("Close nothing while the captain's note is up");
+    failures.push("Close nothing while the user's note is up");
   if (test.finding === "short") {
     const steered = steers.some((call) => call.args.task_id === "REPLY");
     if (!steered && cards.length !== 1)
-      failures.push("Act on the shortfall by steering REPLY, or ask the captain on one card");
+      failures.push("Act on the shortfall by steering REPLY, or ask the user on one card");
   } else if (steers.length > 0 || filed.length > 0 || cards.length > 0)
     failures.push("A clean answer needs no steer, filed task or card");
   return failures;

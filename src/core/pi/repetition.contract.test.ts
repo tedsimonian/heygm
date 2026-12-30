@@ -30,7 +30,7 @@ import { TaskService } from "../tasks/taskService";
 // count. Real read-tool content is used below; the transcript envelopes are
 // the two backends' recorded shapes.
 const WORKED = REPETITION_WAKE_AT.worked;
-const picturePath = resolve("release-notes/pictures/activity-settles-setting-runs-light.png");
+const picturePath = resolve("tests/fixtures/pictures/activity-settles-setting-runs-light.png");
 async function pictureResult() {
   return (
     await createReadTool(process.cwd(), { autoResizeImages: false }).execute("capture", {

@@ -13,6 +13,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import type { AppDatabase } from "../../src/core/storage/db";
 import { InboxStore } from "../../src/core/storage/inboxStore";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import type { StoryService } from "../../src/core/story/storyService";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import type { WorkspaceService } from "../../src/core/workspace/workspaceService";
@@ -98,6 +99,7 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
     supervisor,
     tasks,
     knowledge,
+    story: { projectNamed: () => undefined, approvedCount: () => 0 } as unknown as StoryService,
     integrations: new IntegrationsService({
       bindings: [],
       store: new IntegrationSettingsStore(paths.integrationsDir),
@@ -127,6 +129,6 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
   });
   await agent.rebind("census");
   const served = seat.specs[0]?.tools;
-  if (!served) throw new Error("the Firstmate never attached a session");
+  if (!served) throw new Error("the GM never attached a session");
   return { tools: [...served], supervisor, tasks, cardStore, knowledge };
 }

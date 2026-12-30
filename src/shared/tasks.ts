@@ -28,6 +28,7 @@ import { effectiveTaskPoliciesSchema, taskRunsOnSchema } from "./taskPolicies";
 import { taskTimeSchema } from "./taskTime";
 import { taskWaitSchema } from "./taskWaits";
 import { timelineReadingSchema } from "./timeline";
+import { savedWorkAreaSchema } from "./workAreas";
 import { workPostureSchema } from "./workPosture";
 
 /**
@@ -215,6 +216,12 @@ export const taskDeliveryViewSchema = z.object({
   /** A hand-started run's checks; the checks cell shows them while the task has no change. */
   runChecks: runChecksSchema.optional(),
   landedMode: z.enum(["fast-forward", "merge", "pr"]).optional(),
+  /**
+   * Finished work whose changes were saved and not joined to the project:
+   * `waiting` until the person decides, `left` once they leave it out.
+   * Read it through `notJoined`, since a later join leaves it behind.
+   */
+  unjoined: z.enum(["waiting", "left"]).optional(),
   /** The independent review's latest verdict on a reviewed task (delivery rigor phase 2). */
   reviewVerdict: reviewVerdictSchema.optional(),
   /** The head the reviewer read. */
@@ -286,6 +293,7 @@ export const BOARD_DELIVERY_FIELDS = [
   "ciFinishedAt",
   "runChecks",
   "landedMode",
+  "unjoined",
   "reviewVerdict",
   "reviewSha",
   "reviewCovers",
@@ -305,6 +313,19 @@ export const LIVE_ONLY_DELIVERY_FIELDS = [
   "checks",
   "runChecks",
 ] as const satisfies readonly (typeof BOARD_DELIVERY_FIELDS)[number][];
+
+/** Whether a finished task's changes stand outside the project: waiting for the person to decide, or left out. */
+export const notJoined = (
+  task: {
+    status: string;
+    delivery?: Pick<TaskDeliveryView, "unjoined" | "landedMode" | "ci"> | null | undefined;
+  },
+  as: "waiting" | "left" = "waiting",
+): boolean =>
+  task.status === "done" &&
+  task.delivery?.unjoined === as &&
+  task.delivery.landedMode === undefined &&
+  task.delivery.ci !== "merged";
 
 /** Derived on read, never stored (design principle 4). */
 export const taskFlagsSchema = z.object({
@@ -642,6 +663,13 @@ const taskViewShape = {
    * as the crewmate's solid.
    */
   tier: slotSchema.nullable(),
+  /**
+   * The reasoning the crewmate's session opened at on that model, as its
+   * newest dispatch recorded it (FI3-439); absent when the record cannot say
+   * or the crewmate has since moved to another model.
+   * The crew stage paints it as the plus signs on the cartridge.
+   */
+  reasoning: reasoningSchema.optional(),
   repo: z
     .object({
       name: z.string(),
@@ -755,6 +783,11 @@ const taskViewShape = {
    * (docs/task-tags.md). Absent while it carries none, and on an older home.
    */
   tags: z.array(taskTagViewSchema).optional(),
+  /**
+   * The area of a game's work it was filed under (`./workAreas.ts`). Absent
+   * when none was named, and on an older home.
+   */
+  area: savedWorkAreaSchema.optional(),
   createdAt: z.number(),
   updatedAt: z.number(),
   startedAt: z.number().nullable(),
@@ -1140,12 +1173,6 @@ const taskDetailObject = taskViewSchema.extend({
    * crewmate runs on another model than the decision chose.
    */
   modelChoice: modelChoiceSchema.optional(),
-  /**
-   * The reasoning the crewmate's session opened at on that model, as its
-   * newest dispatch recorded it (FI3-439); absent when the record cannot say
-   * or the crewmate has since moved to another model.
-   */
-  reasoning: reasoningSchema.optional(),
   /** Every card the task showed, open and past, newest first. */
   cards: z.array(taskCardRowSchema),
   /** The whole timeline, as recorded. */

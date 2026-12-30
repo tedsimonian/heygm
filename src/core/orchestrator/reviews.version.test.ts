@@ -167,7 +167,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
             kind: "review-unstated",
             task: { id: reviewId, title: "Review: Fix the meter test" },
             builder: { id: builderId, title: "Fix the meter test" },
-            crewmate: "crewmate 2",
+            crewmate: "helper 2",
             excerpt: words,
           },
         });

@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { openDevicesPage } from "./deviceFixtures";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { openSettingsPlace } from "./settingsPlaces";
 import { commandSearch, pressWindowKey } from "./windowKeys";
 
 /**
@@ -23,7 +25,8 @@ test("an installed build offers joining at its first launch, Settings -> Devices
     await chooseWhereFirstMateLives(page, "running");
     await expect(page.getByRole("button", { name: "Paste its link", exact: false })).toBeVisible();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Devices", exact: true }).click();
+    await openSettingsPlace(page, "devices");
+    await openDevicesPage(page, "add");
     await expect(page.locator('[data-device-add="mac"]')).toBeVisible();
     await pressWindowKey(app.app, "k", ["meta"]);
     const search = commandSearch(page);
@@ -31,11 +34,10 @@ test("an installed build offers joining at its first launch, Settings -> Devices
     await search.field.fill(m.commandDevicesTryAgain());
     await expect(search.row("devices.try-again")).toHaveCount(1);
     await page.keyboard.press("Escape");
-    // The listed command means the build's answer has arrived, with + A phone
-    // offered now the phone app is on TestFlight (the captain's "Show it now,
-    // as you chose for TestFlight", INF-279).
+    // The listed command means the build's answer has arrived. No store
+    // lists the phone app yet, so + A phone is not offered (`PHONE_APPS_LISTED`).
     await expect(page.locator('[data-device-add="user"]')).toBeVisible();
-    await expect(page.locator('[data-device-add="phone"]')).toBeVisible();
+    await expect(page.locator('[data-device-add="phone"]')).toHaveCount(0);
   } finally {
     await app.close();
   }

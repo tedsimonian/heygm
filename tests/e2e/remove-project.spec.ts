@@ -13,6 +13,7 @@ import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { redirectGitClone } from "./homeFixtures";
 import { launchApp } from "./launch";
 import { openAddProject, openProject, projectLine } from "./projects";
+import { openSettingsPlace } from "./settingsPlaces";
 
 // Optional task evidence export is outside the working copy, like the host's evidence folder.
 const evidence = process.env.HEYGM_TASK_EVIDENCE;
@@ -30,7 +31,7 @@ async function addFolder(page: import("@playwright/test").Page, folder: string) 
 
 async function openProjects(page: import("@playwright/test").Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await openSettingsPlace(page, "games");
 }
 
 test("removes a project from its page after one question, leaves its folder, and says who did it", async () => {

@@ -174,10 +174,10 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
       replace(owner, name, (own) =>
         ({ [name]() { return asking("clipboard", own, this, arguments); } })[name]));
   // A write and a copy are told, never what they hold: the host reads its own
-  // clipboard once the write ends, for a captain's window on another computer.
+  // clipboard once the write ends, for a user's window on another computer.
   // Unheld, a write is refused here, before the browser's own grant: in
   // Chrome's kept profile that grant is by site, so it also covers a page
-  // the crewmate drives in another browser of the profile.
+  // the helper drives in another browser of the profile.
   const guardWrites = (owner, told) =>
     each(["write", "writeText"], (name) =>
       replace(owner, name, (own) =>

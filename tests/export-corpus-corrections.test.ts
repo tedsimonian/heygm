@@ -218,7 +218,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     const row = turnSaying("Analyze this:");
     expect(row.kind).toBe("user");
     expect(row.ops).toEqual([]);
-    expect(row.user).toBe("Analyze this:\n\n[fm-op] sample log from the captain.");
+    expect(row.user).toBe("Analyze this:\n\n[fm-op] sample log from the user.");
     expect(row.kind_unknown).toBe(false);
   });
 
@@ -518,12 +518,12 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
     });
 
     const crewRow = exportCardCase(
-      "Use the crewmate action.",
+      "Use the helper action.",
       "card-t-work-6",
-      "Crewmate free-form action",
+      "Helper free-form action",
       {
         task_id: "t-work",
-        title: "Crewmate free-form action",
+        title: "Helper free-form action",
         body: "<p>Choose.</p>",
         actions: [{ id: "use-postgres", label: "Use Postgres", default: true }],
       },
@@ -1108,7 +1108,7 @@ describe("corpus export - the R1 corrections", { timeout: 30_000 }, () => {
       id: "release-checks",
       scope: nimbus.id,
       text: rule,
-      reason: "The captain said so.",
+      reason: "The user said so.",
       heard: { from: "turn" },
     });
     const overrides = new CaptainOverrides(

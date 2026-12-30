@@ -722,7 +722,7 @@ describe("PhonePushes withdrawals", () => {
     // Within the spacing, an ended card and a gone card wait their turn.
     w.pushes.observe([
       stageCard(LOGIN, {
-        ended: { by: "crewmate", at: 5_000_100, line: "The crewmate ended this card." },
+        ended: { by: "crewmate", at: 5_000_100, line: "The helper ended this card." },
       }),
       stageCard(DOCS),
     ]);
@@ -1268,7 +1268,7 @@ describe("the push of a card the first mate's computer wrote itself", () => {
     expect(pushed.map((card) => [card.cardId, card.body])).toEqual([
       [
         "card-sign-in-codex",
-        "Sign in to Codex on Mac mini\nYour GM moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your GM and crew can use it.",
+        "Sign in to Codex on Mac mini\nYour GM moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your GM and helpers can use it.",
       ],
       ["card-crewmate", "Restart HeyGM on this computer\nQuit and reopen HeyGM on this computer."],
     ]);

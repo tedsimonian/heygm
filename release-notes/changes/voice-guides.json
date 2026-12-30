@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "voice-guides",
+      "reason": "Writing guides for the people and agents who work on HeyGM's text. Nothing in the app changes."
+    }
+  ]
+}

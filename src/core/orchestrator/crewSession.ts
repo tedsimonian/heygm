@@ -458,20 +458,20 @@ export function crewmateRestartText(input: {
       : restart.changed === "context"
         ? "your earlier conversation reached the model's context limit, so you continue in a new one."
         : restart.changed === "refused"
-          ? "the provider refused your earlier conversation's requests the same way several times in a row, so the first mate restarted you in a new one."
+          ? "the provider refused your earlier conversation's requests the same way several times in a row, so the GM restarted you in a new one."
           : restart.changed === "repair"
             ? // i18n-exempt: served to the crewmate, never shown to a person
               `${mergeApprover(restart.issuer)} approved your change, and while it waited to merge your earlier conversation ended. Something now needs the approved change repaired, so you continue in a new conversation that repairs it.`
             : restart.changed === "crashed"
               ? // i18n-exempt: served to the crewmate, never shown to a person
-                "the app stopped unexpectedly twice in a row while your earlier conversation's turn ran, so the first mate restarted you in a new one. That turn may have started what brought it down, such as a build or test that used up the computer's memory: check what it ran before you run it again."
+                "the app stopped unexpectedly twice in a row while your earlier conversation's turn ran, so the GM restarted you in a new one. That turn may have started what brought it down, such as a build or test that used up the computer's memory: check what it ran before you run it again."
               : restart.changed === "moved"
                 ? `your task moved to ${restart.to}, which cannot reopen a conversation another provider held, so you continue in a new one.`
                 : restart.changed === "computer" && restart.leftBehind
-                  ? `your task moved to ${restart.to} while ${restart.leftBehind.on}, where it ran, was out of reach, so nothing came from ${restart.leftBehind.on}. Your working copy starts at commit ${restart.leftBehind.head.slice(0, 7)}, the newest of your commits that the computer the first mate lives on held, and your task folders hold only what that computer had of them.${crossingWords("away", restart.leftBehind.on)} Check your working copy against your record before you act, and redo what it lacks. When ${restart.leftBehind.on} is back, the app keeps that copy and tells you where it is. Paths in your earlier messages and your brief name the folders on ${restart.leftBehind.on}, so use the ones your instructions name now.`
+                  ? `your task moved to ${restart.to} while ${restart.leftBehind.on}, where it ran, was out of reach, so nothing came from ${restart.leftBehind.on}. Your working copy starts at commit ${restart.leftBehind.head.slice(0, 7)}, the newest of your commits that the computer the GM lives on held, and your task folders hold only what that computer had of them.${crossingWords("away", restart.leftBehind.on)} Check your working copy against your record before you act, and redo what it lacks. When ${restart.leftBehind.on} is back, the app keeps that copy and tells you where it is. Paths in your earlier messages and your brief name the folders on ${restart.leftBehind.on}, so use the ones your instructions name now.`
                   : restart.changed === "computer" && restart.joined
                     ? // i18n-exempt: served to the crewmate, never shown to a person
-                      `your first mate moved to ${restart.to}, the computer your task already ran on, and took over the work that computer ran for it. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages and your brief that name your task's folders name the old ones, so use the ones your instructions name now.`
+                      `your GM moved to ${restart.to}, the computer your task already ran on, and took over the work that computer ran for it. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages and your brief that name your task's folders name the old ones, so use the ones your instructions name now.`
                     : restart.changed === "computer"
                       ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your instructions name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your instructions name now.${restart.left ? crossingWords(restart.left.home ? "home" : "computer", restart.left.on) : ""}`
                       : restart.changed.includes("prompt")
@@ -530,8 +530,8 @@ function repairRules(
     `${approvalOwner(issuer, true)} merge approval ${head ? `covers version ${head}` : "covers the version your task's record names"}, and the change's story is saved on your task's record as it was approved: keep its title and What changed unless the repair changes the work.`,
     issuer === "direction" || exactOffer
       ? "Repair only what the message asks. A new commit needs a new merge decision. Bring checks to green and offer the new version for a fresh decision."
-      : `Repair only what the message below asks: bring the branch up to date, fix what failed, or answer what the host reports. Never redo the approved work. When you push a new version, declare it with ${appTool("check_change")} conflictRepair from the approved version (or the last accepted repair): impact none keeps ${approvalOwner(issuer)} approval, and the app merges once checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card under the task's current policy; unknown holds the merge until an independent crewmate assesses it. Compare behavior, never only the files or the line count.`,
-    "Once the version waits to merge again, this conversation ends; the captain's words bring back the conversation that built the change.",
+      : `Repair only what the message below asks: bring the branch up to date, fix what failed, or answer what the host reports. Never redo the approved work. When you push a new version, declare it with ${appTool("check_change")} conflictRepair from the approved version (or the last accepted repair): impact none keeps ${approvalOwner(issuer)} approval, and the app merges once checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card under the task's current policy; unknown holds the merge until an independent helper assesses it. Compare behavior, never only the files or the line count.`,
+    "Once the version waits to merge again, this conversation ends; the user's words bring back the conversation that built the change.",
   ].join("\n\n");
 }
 

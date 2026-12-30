@@ -1,6 +1,7 @@
 import { engineNameOf, isEngineId } from "@shared/engines";
 import type { EngineChoice } from "@shared/game/answers";
 import type { Journey, OpenStepId } from "@shared/game/path";
+import { GUIDED_STORES, STORE_GUIDES } from "@shared/game/storeGuides";
 
 /**
  * The pages the path writes in a game's `game/` folder, one per part
@@ -58,6 +59,19 @@ const SIZE = {
   large: "large, many hours",
 };
 // i18n-exempt: pages the crew reads, written in English
+const DEVICE = {
+  old: "an old computer or phone",
+  usual: "a usual one, a few years old",
+  strong: "a strong gaming computer",
+};
+// i18n-exempt: pages the crew reads, written in English
+const CROWD = {
+  few: "fewer than 10",
+  dozens: "dozens",
+  hundreds: "hundreds",
+  thousands: "thousands",
+};
+// i18n-exempt: pages the crew reads, written in English
 const LOOK = { "2d": "2D", "3d": "3D, stylized", realistic3d: "3D, realistic" };
 // i18n-exempt: pages the crew reads, written in English
 const STYLE = {
@@ -82,6 +96,7 @@ const ARTIST = {
   helpers: "the GM makes it; ask before a costly job",
   me: "the person makes it",
   free: "free asset packs, each with its license written down",
+  have: "the person already has some; look at it before making any, and ask where it is",
 };
 // i18n-exempt: pages the crew reads, written in English
 const WORK = {
@@ -123,6 +138,7 @@ const SAFETY = {
   crash: "crash reports that ask the player first",
   feedback: "one clear place for feedback",
   version: "a version number players see, with each version's files kept",
+  rights: "everything they did not make may be used in this game",
 };
 // i18n-exempt: pages the crew reads, written in English
 const OPEN = "_Not answered yet._";
@@ -146,11 +162,24 @@ export function engineName(choice: EngineChoice): string {
 /** One line, so a person's words never open a heading or a list of their own. */
 const line = (words: string | undefined) => words?.replace(/\s+/g, " ").trim();
 
+/** A listed answer with the person's own words, which win where the two differ. */
+// i18n-exempt: pages the crew reads, written in English
+const both = (listed: string | undefined, own: string | undefined) =>
+  own === undefined
+    ? listed
+    : listed
+      ? `${listed}; and in their words: ${line(own)}`
+      : `in their words: ${line(own)}`;
+
+/** A row only once it is answered: helpers never read about a question that few games need. */
+const answered = (label: string, value: string | undefined) =>
+  value === undefined ? [] : [[label, value] as const];
+
 const list = (values: readonly string[] | undefined, none: string) =>
   values === undefined ? undefined : values.length ? values.join(", ") : none;
 
 export function gamePages(journey: Journey): Record<string, string> {
-  const { answers: a, steps } = journey;
+  const { answers: a, own, steps } = journey;
   const pages: Record<string, string> = {};
   const levels = a.levels;
   const ended = (step: OpenStepId) => steps[step] !== undefined && steps[step].state !== "active";
@@ -160,14 +189,18 @@ export function gamePages(journey: Journey): Record<string, string> {
   if (due("setup.md", "idea", undefined)) {
     // i18n-exempt: a page the crew reads, written in English
     pages["setup.md"] = page(`${line(journey.name)}: setup`, [
+      ...(own.levels ? [["What they know, in their words", line(own.levels)] as const] : []),
       ["Game design", levels && LEVEL[levels.design]],
       ["Code", levels && LEVEL[levels.code]],
       ["Art and sound", levels && LEVEL[levels.art]],
       ["Releasing a game", levels && LEVEL[levels.release]],
-      ["Made", a.purpose && PURPOSE[a.purpose]],
-      ["Hours a week", a.hours && HOURS[a.hours]],
-      ["Plays on", list(a.platforms, "not sure yet")],
-      ["Written in", a.gameLanguages && (a.gameLanguages[0] ?? "not sure yet")],
+      ["Made", both(a.purpose && PURPOSE[a.purpose], own.purpose)],
+      ["Hours a week", both(a.hours && HOURS[a.hours], own.hours)],
+      ["Plays on", both(list(a.platforms, "not sure yet"), own.platforms)],
+      [
+        "Written in",
+        both(a.gameLanguages && (a.gameLanguages[0] ?? "not sure yet"), own.gameLanguages),
+      ],
       ["Also comes in", list(a.gameLanguages?.slice(1), "no other language yet")],
       [
         "Words players see",
@@ -177,18 +210,27 @@ export function gamePages(journey: Journey): Record<string, string> {
     // i18n-exempt: a page the crew reads, written in English
     pages["concept.md"] = page(`${line(journey.name)}: concept`, [
       ["The idea, in their words", line(a.pitch)],
-      ["Kind of game", a.genre && GENRE[a.genre]],
-      ["Space", a.look && LOOK[a.look]],
-      ["The player should feel", list(a.feelings, "no special feeling picked")],
+      ["Kind of game", both(a.genre && GENRE[a.genre], own.genre)],
+      ["Space", both(a.look && LOOK[a.look], own.look)],
+      ["The player should feel", both(list(a.feelings, "no special feeling picked"), own.feelings)],
       [
         "It needs",
-        list(
-          a.features?.map((f) => FEATURE[f]),
-          "nothing special",
+        both(
+          list(
+            a.features?.map((f) => FEATURE[f]),
+            "nothing special",
+          ),
+          own.features,
         ),
       ],
       ["When the player fails", line(a.retry)],
-      ["Size", a.size && SIZE[a.size]],
+      ...answered("Must always stay true", line(a.promises)),
+      ["Size", both(a.size && SIZE[a.size], own.size)],
+      ...answered(
+        "Weakest device it must run on",
+        both(a.weakest && DEVICE[a.weakest], own.weakest),
+      ),
+      ...answered("Moving at once, at most", both(a.busiest && CROWD[a.busiest], own.busiest)),
       [
         "Pictures and files to look at",
         list(
@@ -204,14 +246,15 @@ export function gamePages(journey: Journey): Record<string, string> {
       ["Round", `${journey.round}; each round builds one finished part, then shows it`],
       ["This round's part", a.gamePart === "yes" ? "ready to show" : "not ready yet"],
       ["This round's demo", PLAYED[a.demoGame ?? "not_yet"]],
+      ["What people did in the last demo", line(a.demoNotes)],
     ]);
   }
-  if (due("look.md", "plan", a.style))
+  if (due("look.md", "plan", a.style ?? own.style))
     // i18n-exempt: a page the crew reads, written in English
     pages["look.md"] = page(`${line(journey.name)}: look`, [
-      ["Style", a.style && STYLE[a.style]],
-      ["Colors", a.palette && PALETTE[a.palette]],
-      ["Who makes the final art", a.artist && ARTIST[a.artist]],
+      ["Style", both(a.style && STYLE[a.style], own.style)],
+      ["Colors", both(a.palette && PALETTE[a.palette], own.palette)],
+      ["Who makes the final art", both(a.artist && ARTIST[a.artist], own.artist)],
     ]);
   if (due("engine.md", "prototype", a.engine))
     // i18n-exempt: a page the crew reads, written in English
@@ -225,26 +268,32 @@ export function gamePages(journey: Journey): Record<string, string> {
             ? "yes, version not checked"
             : "not yet",
       ],
-      ["Way of working", a.work && WORK[a.work]],
-      ["Language they know", a.language === "none" ? "none" : a.language],
+      ["Way of working", both(a.work && WORK[a.work], own.work)],
+      ["Language they know", both(a.language === "none" ? "none" : a.language, own.language)],
       ["Create, run, test, take pictures, measure speed, export", "untested"],
     ]);
-  if (due("release.md", "polish", a.comfort))
+  if (due("release.md", "polish", a.comfort ?? own.comfort))
     // i18n-exempt: a page the crew reads, written in English
     pages["release.md"] = page(`${line(journey.name)}: release`, [
       [
         "Build in, to help more people play",
-        list(
-          a.comfort?.map((id) => COMFORT[id]),
-          "nothing extra",
+        both(
+          list(
+            a.comfort?.map((id) => COMFORT[id]),
+            "nothing extra",
+          ),
+          own.comfort,
         ),
       ],
       ["The whole game plays well", WHOLE[a.wholeGame ?? "not_yet"]],
       [
         "Where people get it",
-        list(
-          a.stores?.map((id) => STORE[id]),
-          "not decided yet",
+        both(
+          list(
+            a.stores?.map((id) => STORE[id]),
+            "not decided yet",
+          ),
+          own.stores,
         ),
       ],
       [
@@ -254,6 +303,16 @@ export function gamePages(journey: Journey): Record<string, string> {
           "none yet",
         ),
       ],
+      ...answered(
+        "Steps the person did in each store",
+        // A store that was put aside keeps its ticks, but is no news to a helper.
+        GUIDED_STORES.filter((store) => a.stores?.includes(store))
+          .flatMap((store) => {
+            const done = journey.storeSteps[store]?.length ?? 0;
+            return done ? [`${STORE[store]} ${done} of ${STORE_GUIDES[store].steps.length}`] : [];
+          })
+          .join(", ") || undefined,
+      ),
       ["Released", a.released === "yes" ? "yes" : "not yet"],
       ["Who publishes", "the person, always; never publish, post or send anything for them"],
     ]);

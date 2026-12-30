@@ -1,27 +1,28 @@
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
-import {
-  STAGE_GREETING_STARTERS,
-  STAGE_GREETING_STARTERS_LEAD,
-  STAGE_GREETING_SUB,
-  STAGE_GREETING_TITLE,
-} from "@shared/stageGreeting";
+import { STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { freshHome, subscribed } from "./freshHome";
-import { intersects } from "./layout";
-import { messageBox, messageBoxLocator } from "./prompt";
+import { messageBox } from "./prompt";
 import { openSize, openWindow } from "./window";
 
+const part = <T extends HTMLElement = HTMLElement>(selector: string): T => {
+  const found = document.querySelector<T>(selector);
+  if (!found) throw new Error(`The window shows no ${selector}`);
+  return found;
+};
+const shows = (selector: string) =>
+  expect.poll(() => document.querySelector(selector)).not.toBeNull();
+const box = () => part<HTMLTextAreaElement>('[data-game-text="pitch"]');
+
 /**
- * The empty-stage first-run greeting (INF-9573, part stage-greeting;
- * source: user feedback that the first answer hid behind the welcome):
- * shows on a stage-greeted profile while the gate is closed, no turn has
- * been accepted, and no card is up; drafts through beginDraft without
- * sending; fits the smallest window; leaves immediately on markFirstTurn.
+ * The start of a first game (docs/first-launch.md, "The first game"): it
+ * stands on a stage-greeted profile while the gate is closed, no turn has been
+ * accepted, no card is up and there is no game; it fits the smallest window,
+ * asks before it sends, and leaves with the first turn.
  */
-test("stage greeting renders, drafts outcome starters, fits smallest window, and leaves on first turn", async () => {
+test("the first game's start fits the smallest window, asks before it sends, and leaves on the first turn", async () => {
   const home = subscribed(await freshHome());
   home["inf:app:first-run"] = {
     welcomedAt: 1000,
@@ -30,103 +31,56 @@ test("stage greeting renders, drafts outcome starters, fits smallest window, and
     greetingState: "stage",
     gateOpen: false,
   };
-  let chosenFolder: string | null = "/tmp/my-app";
+  home["inf:game:list"] = [];
   let pickerCalls = 0;
-  let refuseSetup: string | null = null;
-  const addedPaths: string[] = [];
   const bridge = fakeBridge({
     ...home,
     "inf:converse": () => ({ ok: true }),
     "inf:app:choose-folder": () => {
       pickerCalls += 1;
-      return chosenFolder;
+      return "/tmp/my-game";
     },
-    "inf:repos:setup": (req) => {
-      if (refuseSetup) throw new Error(refuseSetup);
-      if (req.kind === "adopt") addedPaths.push(req.path);
-      return {
-        repo: {
-          id: "repo-1",
-          name: "my-app",
-          path: req.kind === "adopt" ? req.path : "/tmp/my-app",
-          kind: "project",
-          origin: null,
-          host: null,
-          delivery: "local-only",
-          autonomy: false,
-          rigor: null,
-          runsOn: null,
-          setupKind: "adopt",
-        },
-        created: true,
-        initializedGit: false,
-      };
+    "inf:game:look": () => {
+      throw new Error("HeyGM could not read that folder.");
     },
   });
 
   await openSize();
   await openWindow(bridge);
+  await shows('[data-game-start-screen="home"]');
+  expect(part("[data-game-start-screen] h1").textContent).toBe(STAGE_GREETING_TITLE);
+  // One box at a time: the message box gives its place up.
+  expect(messageBox()).toBeNull();
+  await expect.poll(() => document.activeElement).toBe(box());
 
-  await expect.poll(() => document.querySelector("[data-stage-greeting]")).not.toBeNull();
-  const greeting = document.querySelector<HTMLElement>("[data-stage-greeting]") as HTMLElement;
-  await expect.element(greeting).toBeVisible();
-  expect(greeting.querySelector("[data-stage-greeting-title]")?.textContent).toBe(
-    STAGE_GREETING_TITLE,
-  );
-  expect(greeting.querySelector("[data-stage-greeting-sub]")?.textContent).toBe(STAGE_GREETING_SUB);
-  expect(greeting.querySelector("[data-stage-greeting-lead]")?.textContent).toBe(
-    STAGE_GREETING_STARTERS_LEAD,
-  );
-  const starterLabels = [
-    ...greeting.querySelectorAll("[data-stage-greeting-starters] [data-stage-starter]"),
-  ].map((el) => el.textContent);
-  expect(starterLabels).toEqual(STAGE_GREETING_STARTERS.map((s) => s.label));
-
-  // Smallest window fit: greeting stays clear of the prompt dock and shows all controls without clipping.
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
-  const dock = document.querySelector<HTMLElement>("[data-prompt-dock]") as HTMLElement;
-  expect(intersects(greeting.getBoundingClientRect(), dock.getBoundingClientRect())).toBe(false);
-  expect(greeting.scrollHeight).toBeLessThanOrEqual(greeting.clientHeight + 2);
+  for (const way of [
+    '[data-game-text="pitch"]',
+    '[data-game-way="idea"]',
+    '[data-game-way="existing"]',
+    "[data-game-ideas]",
+  ]) {
+    const { top, bottom } = part(way).getBoundingClientRect();
+    expect(top, way).toBeGreaterThanOrEqual(0);
+    expect(bottom, way).toBeLessThanOrEqual(SMALLEST_WINDOW.height);
+  }
   await openSize();
 
-  const input = messageBox() as HTMLTextAreaElement;
-  // Build starter drafts without sending.
-  await userEvent.click(greeting.querySelector('[data-stage-starter="build"]') as HTMLElement);
-  expect(input.value).toBe("Build me ");
+  // With nothing in the box, the button says what to do and starts nothing.
+  await userEvent.click(part('[data-game-way="idea"]'));
+  await expect.poll(() => part("[data-game-say]").textContent).not.toBe("");
+  expect(document.activeElement).toBe(box());
 
-  // Clone starter replaces the previous starter prefix.
-  await userEvent.click(greeting.querySelector('[data-stage-starter="clone"]') as HTMLElement);
-  expect(input.value).toBe("Clone the project at ");
+  // A folder that cannot be read says so and keeps the way back.
+  await userEvent.click(part('[data-game-way="existing"]'));
+  await shows("[data-game-pick-folder]");
+  await userEvent.click(part("[data-game-pick-folder]"));
+  await shows("[data-game-error]");
+  expect(pickerCalls).toBe(1);
+  await userEvent.keyboard("{Escape}");
+  await shows('[data-game-start-screen="home"]');
 
-  // Find starter replaces the previous starter prefix.
-  await userEvent.click(greeting.querySelector('[data-stage-starter="find"]') as HTMLElement);
-  expect(input.value).toBe("Find out ");
-
-  // Work in a folder opens picker, adds folder, and drafts "In <project>, ".
-  await userEvent.click(greeting.querySelector('[data-stage-starter="folder"]') as HTMLElement);
-  await expect.poll(() => input.value).toBe("In my-app, ");
-  expect(addedPaths).toEqual(["/tmp/my-app"]);
-
-  // Cancelling the folder picker leaves the box unchanged.
-  chosenFolder = null;
-  await userEvent.click(greeting.querySelector('[data-stage-starter="folder"]') as HTMLElement);
-  expect(input.value).toBe("In my-app, ");
-
-  // Picker refusal shows its error while keeping the greeting visible and leaving the box unchanged.
-  await userEvent.clear(messageBoxLocator());
-  chosenFolder = "/tmp/unreadable";
-  refuseSetup = "Folder is not readable";
-  await userEvent.click(greeting.querySelector('[data-stage-starter="folder"]') as HTMLElement);
-  await expect
-    .poll(() => greeting.querySelector("[data-stage-greeting-error]")?.textContent)
-    .toContain("Folder is not readable");
-  expect(document.querySelector("[data-stage-greeting]")).not.toBeNull();
-  expect(input.value).toBe("");
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
-  refuseSetup = null;
-
-  // On a view of another computer, the folder starter drafts words alone without opening the picker.
-  pickerCalls = 0;
+  // On a view of another computer there is no folder to choose here.
   bridge.push("inf:devices:this-mac", {
     role: "view",
     name: "Mac mini",
@@ -137,23 +91,28 @@ test("stage greeting renders, drafts outcome starters, fits smallest window, and
     heardAt: null,
     caughtUp: 1,
   });
-  await userEvent.click(greeting.querySelector('[data-stage-starter="folder"]') as HTMLElement);
-  await expect.poll(() => input.value).toBe("Work in the folder ");
-  expect(pickerCalls).toBe(0);
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  await userEvent.click(part('[data-game-way="existing"]'));
+  await shows("[data-game-clone]");
+  expect(document.querySelector("[data-game-pick-folder]")).toBeNull();
+  await userEvent.keyboard("{Escape}");
+  await shows('[data-game-start-screen="home"]');
 
-  // While the message box is held (mainMessageRefusal), starter presses do nothing.
-  await userEvent.clear(messageBoxLocator());
-  useShellStore.setState({ recording: true });
-  await userEvent.click(greeting.querySelector('[data-stage-starter="build"]') as HTMLElement);
-  expect(input.value).toBe("");
-  expect(bridge.requests("inf:converse")).toHaveLength(0);
-  useShellStore.setState({ recording: false });
-  await userEvent.click(greeting.querySelector('[data-stage-starter="build"]') as HTMLElement);
-  expect(input.value).toBe("Build me ");
+  // The yellow button starts paid work, so it asks first and makes nothing yet.
+  await userEvent.fill(box(), "A moth that carries letters");
+  await userEvent.click(part('[data-game-way="idea"]'));
+  await shows('[data-game-sure="yes"]');
+  await shows("[data-game-cost-limit]");
+  expect(bridge.requests("inf:repos:setup")).toHaveLength(0);
+  await userEvent.keyboard("{Escape}");
+  await shows('[data-game-start-screen="home"]');
+  expect(box().value).toBe("A moth that carries letters");
 
-  // First accepted turn clears the stage greeting immediately.
-  await userEvent.click(messageBoxLocator());
+  await userEvent.fill(box(), "What can you do?");
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => document.querySelector("[data-stage-greeting]")).toBeNull();
+  await shows('[data-game-sure="talk"]');
+  expect(bridge.requests("inf:converse")).toHaveLength(0);
+  await userEvent.click(part('[data-game-sure="talk"]'));
+  await expect.poll(() => bridge.requests("inf:converse").length).toBe(1);
+  await expect.poll(() => document.querySelector("[data-game-start-screen]")).toBeNull();
+  await expect.poll(messageBox).not.toBeNull();
 });

@@ -1,6 +1,11 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryProblem } from "@shared/story/checks";
-import type { StoryPageKind, StoryPageState, StoryWriterFailure } from "@shared/story/types";
+import type {
+  StoryPageKind,
+  StoryPageState,
+  StoryVariable,
+  StoryWriterFailure,
+} from "@shared/story/types";
 
 /** The Story screen's words for each typed fact the story holds. */
 
@@ -14,6 +19,7 @@ const KINDS: Record<StoryPageKind, () => string> = {
   lore: m.storyKindLore,
   secret: m.storyKindSecret,
   scene: m.storyKindScene,
+  cast: m.storyKindCast,
   note: m.storyKindNote,
 };
 export const kindWord = (kind: StoryPageKind): string => KINDS[kind]();
@@ -59,6 +65,15 @@ export function problemWords(problem: StoryProblem): string {
     case "never-used":
       return m.storyProblemNeverUsed({ name: problem.name });
   }
+}
+
+/** What somebody waits for before saying a line, in the person's own words where they gave some. */
+export function whenWords(condition: string, variables: readonly StoryVariable[]): string {
+  const held = variables.find(({ id }) => id === condition.trim());
+  if (held) return held.description.trim() || held.id;
+  const [, name, value] = /^(\w+) == (\w+)$/.exec(condition.trim()) ?? [];
+  const list = variables.find(({ id, type }) => id === name && type === "enum");
+  return list && value ? `${list.description.trim() || list.id}: ${value}` : condition;
 }
 
 /** The name in a model's `provider/id`: what follows the last slash. */

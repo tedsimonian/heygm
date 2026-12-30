@@ -2,6 +2,8 @@
   "modelChoiceReviewAway": "Recenzja trafiła do innego dostawcy niż dostawca autora zmiany, z pominięciem modelu {model}, który miał większy zapas limitu.",
   "modelChoiceReviewKept": "Modelowi {model}, czyli modelowi drugiego dostawcy na tym poziomie, zostało {floor}% lub mniej, więc recenzja została u dostawcy autora zmiany.",
   "modelChoiceReviewKeptCredits": "Model {model}, czyli model drugiego dostawcy na tym poziomie, wyczerpał swój limit i zużywałby kredyty, więc recenzja została u dostawcy autora zmiany.",
+  "modelMissing": "Nie widzisz swojego modelu?",
+  "modelMissingConnect": "Połącz jego konto",
   "modelReasonReviewKept": "Recenzja zadania {task} u dostawcy autora zmiany",
   "modelReasonReviewKeptUnnamed": "Recenzja u dostawcy autora zmiany",
   "modelWhyKindBuild": "Budowa",

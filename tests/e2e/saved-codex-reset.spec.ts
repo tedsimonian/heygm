@@ -20,6 +20,7 @@ import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { feedLineOf } from "./rails";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { starterFor } from "./starters";
 import { focusOn, pressKey } from "./windowKeys";
@@ -133,7 +134,7 @@ test("a spent Codex seat's card says its saved reset and opens ChatGPT's usage p
     await expect.poll(() => opened(launched as LaunchedApp)).toEqual([SAVED_RESETS_PAGE.codex]);
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     await expect(
       page.locator(`[data-account-row="${CODEX_SEAT_ACCOUNT}"] [data-saved-resets]`),
     ).toHaveText(m.settingsSubscriptionsSavedResets({ count: HELD, site: "chatgpt.com" }));
@@ -197,10 +198,7 @@ test("Use a saved reset on a spent Codex seat's card signs Codex in on the accou
       shownCard(page, title).getByRole("button", { name: m.cardUseSavedReset(), exact: true }),
       "Enter",
     );
-    await expect(page.getByRole("tab", { name: "Intelligence", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(page, "accounts")).toHaveAttribute("aria-selected", "true");
     await expect
       .poll(async () => (await opened(launched as LaunchedApp)).at(-1) ?? "")
       .toMatch(/^https:\/\/auth\.openai\.com\//);
@@ -351,7 +349,7 @@ test("Use saved resets on their own, turned on from a Codex row by keys, uses th
 
     // The captain turns the switch on from the account's row menu, by keys.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     const row = page.locator(`[data-account-row="${CODEX_SEAT_ACCOUNT}"]`);
     await pressKey(row.getByRole("button", { name: /actions$/ }), "Enter");
     const item = page.locator('[data-menu-item="use-saved-resets"]');

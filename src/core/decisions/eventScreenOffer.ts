@@ -81,8 +81,8 @@ export function eventScreenOfferCard(input: {
       "<details><summary>More</summary>",
       ...disclosure.text.slice(1).map((line) => `<p>${escapeCardText(line)}</p>`),
       input.needsApproval
-        ? "<p>The model answering decisions needs your approval first, so Turn on is in Settings → Intelligence → Decisions.</p>"
-        : "<p>Change it later in Settings → Intelligence → Decisions.</p>",
+        ? "<p>The model answering decisions needs your approval first, so Turn on is in Settings → AI and spending → Decisions.</p>"
+        : "<p>Change it later in Settings → AI and spending → Decisions.</p>",
       "</details>",
     ].join(""),
     actions: [turnOn, notNow],

@@ -4,6 +4,7 @@ import { bubbleWords, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { type ServiceManagerStandIn, serviceManagerStandIn } from "./serviceManagerStandIn";
+import { settingsTab } from "./settingsPlaces";
 
 /**
  * The window opens ready to type (docs/keyboard.md, "Where focus lands";
@@ -68,7 +69,7 @@ test("a cold launch takes the first letters in the main message, and sends them 
   await test.step("g and s typed at once are words, and Enter sends them once the first mate is ready", async () => {
     await typeAtWindow(app, ["g", "s"]);
     await expect(prompt).toHaveValue("gs");
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toHaveCount(0);
+    await expect(settingsTab(page, "basics")).toHaveCount(0);
     await typeAtWindow(app, ["Enter"]);
     await expect(bubbleWords(yourBubble(page))).toHaveText("gs", { timeout: 30_000 });
     await expect(prompt).toHaveValue("");

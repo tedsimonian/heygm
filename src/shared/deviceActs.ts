@@ -24,7 +24,7 @@ export function offersAddressChange(device: DeviceView, settling = false): boole
 /**
  * Whether a card may offer moving the first mate to this computer, which its
  * Runs your first mate switch starts (design skill
- * `components/devices/DevicesTab`, "Moving your first mate"): one that runs
+ * `components/devices/DevicesTab`, "Moving your GM"): one that runs
  * work, in reach, on this computer's version, and not settling.
  */
 export function offersHomeMove(device: DeviceView, settling = false): boolean {

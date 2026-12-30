@@ -26,6 +26,8 @@
   "playtestHow": "설치 방법",
   "playtestHowLabel": "{engine}: 설치 방법",
   "playtestInstalled": "설치됨",
+  "playtestJudge": "버전마다 내 비전과 비교해 심사하기",
+  "playtestJudgeNote": "비전 페이지가 있는 게임의 완성된 버전마다 다른 AI가 살펴봅니다. 당신의 줄에 어긋나는 점을 도우미에게 한 번 알리고, 남은 것은 카드에 보여 줍니다. 당신을 막지 않으며 AI 요금제를 조금 씁니다.",
   "playtestLatest": "최근 테스트",
   "playtestLook": "게임 엔진 찾기",
   "playtestLookAgain": "다시 찾기",

@@ -6,18 +6,19 @@ import { launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { feedLine } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 // Intent: INF-16678's approved plan, part runbook-rules - turning a runbook on brings the automation
 // rules its folder holds, Pause holds across restarts, and turning it off removes them. The Heartbeat
 // runbook's own rule is the built-in one this journey reads, through the real switch, core and scheduler.
 
-async function openTab(page: Page, tab: string) {
+async function openTab(page: Page, place: string) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: tab, exact: true }).click();
+  await openSettingsPlace(page, place);
 }
 
 async function setHeartbeat(page: Page, on: boolean) {
-  await openTab(page, "Runbooks");
+  await openTab(page, "runbooks");
   const control = settingRow(page, "runbook-heartbeat").getByRole("switch");
   await control.click();
   await expect(control).toHaveAttribute("aria-checked", on ? "true" : "false");
@@ -32,15 +33,15 @@ test("a runbook's rule comes with its switch, stays paused across a restart and 
   const { userDataDir, homeDir } = at;
   try {
     await setHeartbeat(at.page, true);
-    await openTab(at.page, "Automation");
+    await openTab(at.page, "automation");
     const row = at.page.locator('[data-automation-row="heartbeat"]');
     await expect(row).toHaveCount(1);
-    await row.getByRole("button").click();
+    const comesWith = m.settingsAutomationComesWith({ runbook: "Heartbeat" });
+    await expect(row.getByRole("button").first()).toContainText(comesWith);
+    await row.getByRole("button").first().click();
     await expect(at.page.locator("[data-automation-brought]")).toHaveText(
       m.settingsAutomationBroughtNote({ runbook: "Heartbeat" }),
     );
-    const comesWith = m.settingsAutomationComesWith({ runbook: "Heartbeat" });
-    await expect(row.getByRole("button")).toHaveAccessibleDescription(comesWith);
     // Its runbook owns it: the page offers no Setup and no Delete.
     const sheet = at.page.locator('[data-automation-sheet="heartbeat"]');
     await expect(
@@ -56,16 +57,7 @@ test("a runbook's rule comes with its switch, stays paused across a restart and 
       test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
     if (evidence) {
       const tab = at.page.locator('[data-settings-section="automation"]');
-      // The row says which runbook it comes with while the pointer rests on it.
-      const rest = async () => {
-        await at.page.mouse.move(0, 0);
-        await row.getByRole("button").hover();
-        await expect(at.page.locator("[data-icon-label]")).toContainText(comesWith);
-      };
-      await rest();
       await regionShot(tab, join(evidence, "automation-heartbeat-after.png"));
-      await at.page.mouse.move(0, 0);
-      await expect(at.page.locator("[data-icon-label]")).toBeHidden();
       // A narrower window draws the section near the hero's landscape shape, so its crop stays dense.
       const wide = await at.page.evaluate(() => window.innerWidth);
       await at.app.evaluate(({ BrowserWindow }) =>

@@ -11,20 +11,46 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
 | What happened | What the table shows |
 | --- | --- |
 | A crewmate starts | Its cartridge flies out of the console and clicks into the slot box of its kind of job. |
-| It works | It stays in its slot, a small film plays on its label, and a light runs along the copper to the console. |
+| It works | It stays in its slot, a small film plays on its little screen, and a light runs along the copper to the console. |
 | Its work saves a step | One of its four lamps comes on: a pushed version, a passed review, green checks, landed. |
-| It needs the person | It pops halfway out of its slot and shakes, and the GM's face asks. |
-| It rests | It lies in the case. |
-| It finishes | It shows a tick, flies home, and the GM's screen gains a star. |
-| Its work is dropped | It fades where it stands, for no star. |
+| It needs the person | It pops halfway out of its slot, its light and its area's name say so, and the GM's face asks. |
+| Its work is checked | It stays in its slot, and its little screen shows a looking glass with a light going over it. |
+| It rests | It lies in the tray to the left of the console. |
+| It finishes | It shows a tick in its slot, and comes out of it while the case comes up to the right of the console; it is pushed in, the lid closes, the new count shows on it, and the case goes away. While a card covers the board, it waits for the card to close. From another computer it comes through the cable and the console first. |
+| Its work is dropped | It fades where it stands and goes into no case. |
 | It waits on or reviews another crewmate | An arrow runs from its cartridge to the other one, across computers too. |
-| Another computer joins | A second console on its own mat slides in and plugs its cable into ours; out of reach, it dims and the plug comes out. |
+| Another computer joins | A new circuit is etched from the console to the board's edge, a connector rises there, and the computer slides in and plugs its cable in. |
+| Another computer goes away | Its screen goes dark, it turns gray, its plug comes out and its circuit loses its light. |
+| A job goes out to it, or something comes back | A light runs along the circuit and the cable. |
 
-- **Where a cartridge stands** (`places.ts`): a task tagged Art, Story, Levels, Sound, Code or Tests stands there, a review stands at Tests, and every other task at Code.
-  Three stand side by side; more pack into rows of smaller cartridges, and none is ever left out.
-- **What it looks like**: the shell's color says the strength of the model it runs on; the light round it says working, waiting, checking or asking.
-- **Names**: neighbours' names take turns on three lines, and a place packed past its room shows none until a cartridge is pointed at.
-  With crowds, pointing still tells one from its neighbour (`reach`).
+- **Where a cartridge stands** (`places.ts`):
+  a task tagged with an area's word (`design`,
+  `story`,
+  `levels`,
+  `ui`,
+  `sound`,
+  `art`,
+  `animation`,
+  `code`,
+  `tests` or `release`,
+  in any case) stands there and a review stands at Tests.
+  Every other task stands at its work area (`src/shared/workAreas.ts`): the one the GM named as it filed the task or its plan's part.
+  In a game a filing with no area is refused with the areas to pick from (`src/core/orchestrator/namedArea.ts`), since a model leaves an optional fact out.
+  A game's first version and a small change, which the app files itself, stand at Code.
+  Work filed under a task, or found by a helper at work on one, takes that task's area when it names none, and work with no area stands at Code.
+  The area only places the cartridge; it changes nothing about how the work runs.
+- **What it looks like** (`figures.ts`), so it can be told apart at a glance:
+  - The shell's color says the kind of job: orange for design, blue for sound, pink for art, green for building.
+    Nothing else has a color of its own: yellow alone means it needs the person.
+  - The little screen shows the job's area as a picture.
+  - The sticker names the model in the words Settings uses, on two lines when it is long.
+  - One to five plus signs say how hard the model thinks: low, medium, high, extra high, max (`runsOf` in `places.ts`).
+    None is lit for a model that does not reason, or whose record cannot say.
+    The board's row carries the level (`TaskView.reasoning`), and a cartridge keeps what it last knew while it leaves.
+- **The case** is there only while finished work is put away in it, and nothing on the board opens it.
+  It holds what the fact "finished" counts and its list names (`app/work/finishedCase.ts`), the last eight in view and all of them in its count.
+  The person finds finished work at that fact, under the board.
+  News that tells of no piece of work has a plain gray shell.
 - **Alone**: with nobody out and the greeting up, the console stands in the middle with no table.
 - **Reduced motion** lands every change at once and shows the GM's steady face: resting, listening or working.
 - **Two owners**:
@@ -33,8 +59,42 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   and knows no positions;
   `CartridgeTable.arrange` (`cartridge/table.ts`) turns its frame into places.
   Pointing, summaries, labels, the camera and browsing by keyboard read the table's places.
-- **For a journey**: the near canvas says each cartridge with its place and look in `data-cartridges`, where each stands in `data-cartridges-at`, and the arrows in `data-crew-arrows`.
+- **For a journey**:
+  the near canvas says each cartridge with its place and look in `data-cartridges`,
+  where each stands in `data-cartridges-at`,
+  the arrows in `data-crew-arrows`,
+  what only a number counts in `data-piled`,
+  and the case's count and whether it is away, open or shut in `data-case`.
 - **Pictures**: `cartridge/art/README.md` says how they are made.
+
+### The board and its areas
+
+The GM's console is always the board's exact middle, and the board is as wide to its left as to its right (`cartridge/layout.ts`, `layout.test.ts`).
+
+- **Ten areas in four families** (`src/shared/workAreas.ts`) stand in two rows, each under its name, a family always in one row.
+  An area with nobody at work keeps its box, quieter.
+- **It grows with the work.**
+  Three cartridges fill a slot box; a fourth brings the area another, the area widens or deepens, its neighbours make room, and the board grows on both sides alike.
+  The scene shrinks to stay in the window, and the letters do not: a name keeps its size on the screen however small the board is drawn.
+- **A number counts the rest.**
+  An area shows nine cartridges, six in a low window, and `+5` stands on it for the other five (`shownIn`).
+  The tray holds eight, another computer's board six.
+  Whoever needs the person is always among the ones shown.
+  A press on a number opens the list of its place.
+- **Quick to draw**: the board and its copper are drawn once and kept until a part moves (`board.ts`), and what is gray for a computer that is away is dimmed once and kept too (`dimmed.ts`).
+
+### The list of an area or a computer
+
+A press on an area, the tray or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all, fewer in a low window.
+Each row says what the helper is called, "Art guy" or only "Helper" for work with no area (`cartridge/helperOf.ts`), and what it does now unless it rests.
+A row opens that task's record, or the question itself of a helper that needs the person, as a press on its cartridge does; from the keyboard, focus comes back to the place once that card goes.
+An area with nobody says whether its helpers rest, and offers to start a message to the GM about it, and a computer that is away says so and leads to Devices.
+The rest of the board goes dim while a list is open.
+Every area and computer is a Tab stop with a name that says how many work there;
+Enter opens the list and puts focus on its heading,
+Esc or a press elsewhere closes it,
+and focus goes back to where it was.
+The list ends above the line of facts.
 
 ## Coming, going and catching up
 
@@ -71,10 +131,25 @@ Nobody moves for a relationship: each cartridge keeps its own place.
 
 ## Multiple work computers
 
-Each other computer with crew has a mat of its own beside the GM's table, with its console, its cartridges and its name on the front edge.
-The mats lie to the right, one behind the other, in pairing order; a computer with no crew has none.
-The GM's table never moves for them: the whole scene shrinks to fit instead.
-A name shows only while a computer other than home on the page has crew (`CrewRoster.labeled`).
+Each other computer stands round the GM's table on a cable of its own:
+right,
+left,
+behind,
+in front,
+and round again,
+in pairing order,
+so the table stays in the middle (`PORTS`,
+`cartridge/peers.ts`).
+A circuit on the board runs from the console to its connector, clear of the areas.
+In a room narrower than the table is wide, all stand behind it and in front.
+A computer with no crew stands there too while it is within reach.
+
+Up to four each show a small board with their cartridges,
+three in a low window;
+past that every one shows its console alone,
+whose face says whether work goes on or someone needs the person (`boardsOpenIn`).
+A press on either opens its list.
+Its name stands beside it and takes more room in a wide window; what does not fit is cut with an ellipsis, and the list's heading says it in full.
 `CrewRoster.clusters` says which groups are on the page and `CartridgeTable.boards` lays them out.
 
 **The crew layer.**
@@ -88,7 +163,7 @@ The room is the window less what each rail reserves (`--crew-stage-rail-left` an
 A rail with an expanded or held panel, or the create-your-own-panel slot, reserves its width; a held panel is one folded only to clear the input (`docs/renderer.md`, "The header-only fallback").
 A card can fold a rail out of sight to borrow its space without changing the crew room (INF-8767's approved plan, the captain's "Fit to the open panels" and "Slide the scene into the room").
 A rail whose collapsed headers hold no held panel reserves nothing without that slot, and neither rail does while both fold to give the message box its width.
-The scene's reach is kept per side from the first mate's center, from the mats on it, so it holds still while cartridges move (`CartridgeTable.reach`).
+The scene's reach is kept per side from the first mate's center, from the boards on it, so it holds still while cartridges move (`CartridgeTable.reach`).
 The scale is the smaller of the height fit and the room's width over the scene's,
 never under the floor from the width;
 then the first mate moves from the window's center the least distance that keeps the whole scene inside the room,
@@ -110,54 +185,64 @@ summaries,
 names and paging follow the moved scene.
 One computer follows the same rule.
 
-On the bare desktop stage, scroll or drag to pan, pinch or hold Command while scrolling to zoom at the pointer, and double-click to return to fit.
-On Windows and Linux, hold Ctrl to zoom with the wheel; hold Shift to pan sideways with a vertical wheel.
-The camera stays between fit and full size and stops panning at the room edges, without scroll bars.
-A still press opens the crewmate under it; a drag does not open one.
+**Looking closer.**
+On the bare stage the wheel and a pinch zoom at the pointer, dragging empty ground moves the board, and a double click zooms in one step; Shift with the wheel, or a sideways scroll, moves it sideways.
+While the stage or the view's own buttons hold the keyboard, `+` and `-` zoom, the arrow keys move and `0` goes back.
+The view stays between the whole scene in its room and twice its size (`CLOSEST`), and stops at the room's edges, without scroll bars.
+Once it has moved, a small bar in the bottom corner shows zoom out, zoom in and Reset view (`design/core/ViewControls.tsx`); Reset view glides back over `--dur-med`, at once under reduced motion.
+The bar is the one every zoomable view shares, and the camera's files hold no word of the board (`crew/sceneCamera.ts`, `crew/sceneCameraInput.ts`).
+The view stays as the person left it, through a restart too (`crew/savedView.ts`, kept on this computer alone).
+A still press opens what is under it; a drag opens nothing.
 The pointer stays the arrow at rest,
 since the bare stage is every empty spot of the window;
 only while a press drags the scene does the whole window show the closed hand,
 which goes on release,
-when the pointer leaves the window or when the window loses focus (INF-10031,
-the captain's "arrow at rest,
-hand only while dragging").
+when the pointer leaves the window or when the window loses focus.
 `tests/e2e/crew-camera-cursor.spec.ts` reads the cursor at rest, during a drag, after release and after the pointer leaves mid-drag.
 The panels, cards, message box and top bar keep their own input.
 The untouched view follows the room; after an input, resizing or changing panels preserves the chosen point at the room's middle where the bounds allow.
 Once moved, the camera no longer follows the message box's vertical lift, so opening or closing a card does not move it.
-The view is not saved across restarts.
+An untouched board rises with a growing message only until its top meets the top bar.
+While the chat's last lines stand over the message box,
+the board draws smaller above them (`--crew-lane`,
+`crew/sceneFrame.ts`);
+over a moved view they get a solid ground instead (`app/lastTurn.css`).
+Tab to a place or a crewmate outside a moved view brings it in.
+`tests/browser/crew-view.test.ts` holds the view and its bar, `tests/e2e/crew-board-lists.spec.ts` the lists, the numbers, the chat and Tab together.
 
 **Placement arrives with the row.**
-The core creates a placed task's row with its computer in the same write (`CreateTaskInput.deviceId`), so the crewmate starts on its own computer's mat.
+The core creates a placed task's row with its computer in the same write (`CreateTaskInput.deviceId`), so the crewmate starts on its own computer's board.
 A placement that arrives later moves its cartridge there.
-A control-only device has no mat; a device explicitly known to be another user on this Mac counts as home.
+A control-only device has no place on the stage; a device explicitly known to be another user on this Mac counts as home.
 The task board and `task_changed` carry `executionDeviceId`, the task's actual execution placement, with null meaning home.
 Names and the project's current Runs on never determine identity.
-A paired view of an older home that has not published placement keeps the existing stage rather than inventing groups; the mats come once the home supplies those facts.
+A paired view of an older home that has not published placement keeps the existing stage rather than inventing groups; the computers come once the home supplies those facts.
 An unreachable peer remains configured, so it never collapses a multi-computer scene into the single-computer path.
-Its console dims, its plug comes out, and a line under its name says why; what its crew do now is not guessed.
-That line says why it is away with the word Devices uses (`awayWord`,
+A computer keeps its side of the board while the window is open, also when it goes and comes back.
+Its console dims and its plug comes out; what its crew do now is not guessed.
+A board says why beside its name, and a console in its description and its list.
+That word says why it is away with the word Devices uses (`awayWord`,
 `docs/devices.md` "Updating"):
 Updating while its update is followed,
 Connecting while its connection is being made,
 both in the name's quiet color,
 and Out of reach in the warning color otherwise (`tests/browser/crew-remote-away.test.tsx`).
-A removed computer that still owns active work keeps an unavailable mat until those tasks leave.
+A removed computer that still owns active work keeps an unavailable place until those tasks leave.
 
-Each page shows home and at most five other computers, without limiting tasks or computers.
+Each page shows home and at most ten other computers, without limiting tasks or computers.
 Previous computers and Next computers are Tab-reachable controls;
 Previous work computers and Next work computers are commands in command search,
 with no default shortcut (`tests/browser/crew-table-pages.test.ts`).
-Every cartridge on the page remains keyboard-inspectable even when model names are hidden or unassigned.
+Every cartridge drawn on the page is keyboard-inspectable even when model names are hidden or unassigned, and the lists name the ones a console or a number holds.
 While the crew is browsed from the keyboard, Tab to a crewmate the camera left outside the room moves the scene until it stands inside (`tests/browser/crew-table-browse.test.ts`).
 A cartridge's keyboard target is at least 24 px,
 which can cover a neighbour packed closer than that,
-as in a full case,
+as in a full tray,
 so the pointer over one reads,
 focuses and opens the nearest painted crewmate (`crewHit`),
 which is the target's own unless a neighbour's target covers it (`tests/browser/crew-packed-hover.test.tsx`).
 Enter opens its existing task record; Esc releases the summary.
-All mats and their controls hide with the character frame under cards.
+All boards and their controls hide with the character frame under cards.
 `tests/e2e/computer-clusters.spec.ts` drives actual saved placement through boot,
 keyboard inspection and record opening,
 minimum-width fitting and overflow paging,
@@ -233,7 +318,7 @@ The rule is `groupPlanOf` and `groupOf` in `character/crew/crewGroups.ts`, pure 
   `CrewRoster.labeled`).
 
 A project group whose last crewmate is leaving stays on the stage until it is home, so its cue reaches the first mate (`CrewRoster.clusters`).
-A group has a mat as a computer does, with the same paging and names; the page controls and their commands in command search read Previous projects and Next projects.
+A group stands round the table as a computer does, with the same paging and names; the page controls and their commands in command search read Previous projects and Next projects.
 With one group of the person's own, or No grouping, and nothing away, everyone sits on the GM's own table and the stage is the single-computer one.
 Until the board names any project, as before the first board or with an older home, By project stays grouped by computer.
 By project,
@@ -362,7 +447,7 @@ or a short max-3-word desc of the task"):
 | Task key | the task's key, such as `INF-12`, in the code font, from the crewmate's arrival |
 | Off | no label |
 
-Captain-approved after the playable prototype: the label follows each crewmate’s painted frame, above its cartridge, in secondary 11 px text with a 128 px maximum width.
+The label stands over its crewmate’s cartridge while it is pointed at or holds the keyboard, on a plate that keeps its size on the screen.
 It follows the sequenced task board (including reroutes,
 title changes and a builder's new short title on its reviewer's label) and,
 for Model,
@@ -373,19 +458,9 @@ An unknown model falls back to its ID; before assignment a model label stays emp
 Known OpenRouter maker prefixes are removed for display by the namespace-keyed exact map in `src/shared/modelDisplayName.ts`.
 Unknown/custom labels remain unchanged; catalog labels, provider/model identity and routing are untouched.
 
-A place shows its names while it has room for them: three crewmates in a slot box, six in the case, one on another computer's mat.
-Past that the place shows none, whichever choice is picked, until a cartridge is pointed at (`CartridgeTable.shown().shared`).
-Neighbours' names take turns on three lines, so names wider than a cartridge stay clear of each other.
+One label shows at a time, since the board carries the names of its areas; the list of an area names everyone in it.
 
-A label fades in by opacity alone over `--dur-med` with `--ease-out` each time it shows:
-a model assigned while its crewmate is out,
-a reroute's new name,
-the return to a place with room,
-a choice other than Off picked,
-and every time the stage is drawn again (at launch and back from Settings).
-Under reduced motion it keeps an even `--dur-fade`, like the state word; hiding is immediate (captain, FI3-843: "a quick fade in - consistent with our other transitions").
-Labels narrow at the canvas edge and ellipsize, never shrink the type.
-The formation’s fit is countered for the text so it remains 11 px even at the minimum window height.
+Its text keeps its size on the screen however small the board is drawn, and a long one ends in an ellipsis.
 A label is part of its crewmate:
 pointing at it,
 or focusing it from the keyboard,
@@ -410,7 +485,6 @@ chosen or never chosen,
 moves to Short title once,
 Task key and Off stay,
 and a Model picked afterwards stays (`DEFAULT_CREW_LABELS`).
-A packed place hiding its names never changes that stored choice.
 The choice takes effect at once and survives a restart with a fresh window profile; theme and wash writes preserve it.
 A computer that shows another's first mate keeps its own choice, as it keeps the rest of its look (`docs/view.md`).
 The first mate changes it through the `crew-labels` line when asked;
@@ -431,7 +505,7 @@ task keys in the code font,
 short titles written and cut,
 default/off/restart behavior,
 unscaled text and bounds in both themes and narrow/roomy windows.
-It also sends out one more crewmate than the case has names for and brings it back, with labels off throughout.
+It also sends one more crewmate out and brings it back, with labels off throughout.
 Product captures are written by `crew-model-labels.spec.ts` into the run's own results folder.
 
 ## Slowing near the pointer and the crewmate summary
@@ -553,7 +627,7 @@ The other facts stay one line, the panel is as wide as its longest line up to 36
 The strip's row never wraps:
 a value the record cannot say leaves no gap,
 a pull request's number and the checks' time are never cut,
-and the rest gives way in the design skill's order (`components/mate/Crewmate`),
+and the rest gives way in the design skill's order (`components/gm/Helper`),
 each part ending in an ellipsis inside its cell.
 The status may wrap, to two lines at most, as may the task title and the project.
 A cut-short line is not expanded in place; the record has the full text.
@@ -716,7 +790,7 @@ The slow rate itself is `stageClock.test.ts`'s, and the summary's look is judged
 
 ## Checks
 
-- `cartridge/table.test.ts`: where a cartridge stands, its flight, asking, resting, stars, a failed turn's shake, arrows, sharing a place and a packed one.
+- `cartridge/table.test.ts`: where a cartridge stands, its flight, asking, resting, the way into the case, a failed turn's shake, arrows, sharing a place and a packed one.
 - `crew/sceneFrame.test.ts`: over generated rosters, computers and windows, every crewmate stays in the room the panels leave.
 - `tests/browser/crew-table*.test.ts`: the painted table from the board's own rows, a cancelled crewmate, the still frame under reduced motion, both themes, the page buttons and browsing by keyboard.
   They open a window on a fresh home and replay the pushes the core sent (`tests/browser/crewWindow.ts`).

@@ -1,0 +1,20 @@
+{
+  "connectsAlone": "{name} is not connected to anything yet.",
+  "connectsFewer": "Show fewer",
+  "connectsFine": "Nothing is missing.",
+  "connectsHint": "Press one to see what it touches.",
+  "connectsLook": {
+    "plural": "count",
+    "one": "{count} thing to look at",
+    "other": "{count} things to look at"
+  },
+  "connectsMore": "{count} more",
+  "connectsOpen": "Open {name}",
+  "connectsTitle": "How it connects",
+  "connectsTouches": {
+    "plural": "count",
+    "one": "Change {name}, and it touches {count} other thing.",
+    "other": "Change {name}, and it touches {count} other things."
+  },
+  "connectsUnreached": "Nothing leads to {name}."
+}

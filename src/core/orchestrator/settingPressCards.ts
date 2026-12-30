@@ -87,7 +87,7 @@ export class SettingPressCards {
       ? // i18n-exempt: tool answer served to the first mate, never shown to a person
         "It is that computer's last switch on, so the card asks to remove the computer instead, and its button opens that question in Settings → Devices."
       : // i18n-exempt: tool answer served to the first mate, never shown to a person
-        `Nothing changes until the captain presses ${englishOf(offer.label)} on it; you hear once how the press went, and nothing when they choose Not now.`;
+        `Nothing changes until the user presses ${englishOf(offer.label)} on it; you hear once how the press went, and nothing when they choose Not now.`;
     return {
       cardId: offer.id,
       // i18n-exempt: tool answer served to the first mate, never shown to a person

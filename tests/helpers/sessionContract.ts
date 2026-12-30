@@ -939,7 +939,7 @@ export function describeSessionContract(harness: SessionContractHarness): void {
     );
 
     describeCrewmate(
-      "the crewmate: a coding session in its task's worktree, steered and resumed",
+      "the helper: a coding session in its task's worktree, steered and resumed",
       () => {
         it("answers on the crewmate's prompt, with its tools beside the coding set, as its task", async () => {
           world.answer({ text: "left" });
@@ -952,7 +952,7 @@ export function describeSessionContract(harness: SessionContractHarness): void {
           // The backend's own crewmate opening (Antigravity's hands over a
           // task instead of naming an identity) reaches the model.
           const opening = spec.instructions.base.split("\n", 1)[0] ?? "";
-          expect(opening).toMatch(/crewmate|first mate/);
+          expect(opening).toMatch(/helper|GM/);
           expect(request?.system).toContain(opening);
           // ACP offers the program’s own built-ins, not a list on the wire.
           if (harness.backend !== "antigravity") expect(request?.coding).toBe(true);
@@ -1109,7 +1109,7 @@ export function describeSessionContract(harness: SessionContractHarness): void {
         // INF-11366's approved plan, part 3: an unsafe data reader's fence
         // holds wherever its conversation runs (docs/agents-reach.md).
         (harness.backend === "antigravity" ? it.skip : it)(
-          "serves a fenced crewmate its own tools and none of the coding set",
+          "serves a fenced helper its own tools and none of the coding set",
           async () => {
             world.answer({ text: "left" });
             const session = await open(crewmateOn(world, { fenced: true }));
@@ -1150,7 +1150,7 @@ export function describeSessionContract(harness: SessionContractHarness): void {
         });
 
         (harness.advancesSessionClock === false ? it.skip : it)(
-          "holds a crewmate to no time bound: its turns are long by design",
+          "holds a helper to no time bound: its turns are long by design",
           async () => {
             world.answer("hang");
             const session = await open(crewmateOn(world));
@@ -1296,7 +1296,7 @@ export function describeSessionContract(harness: SessionContractHarness): void {
     // Claude client labels it as one, beside status 403; the typed backend
     // reads it as an ordinary failed turn, which the honest retry takes.
     (harness.backend === "claude" ? describeCrewmate : describe.skip)(
-      "the crewmate meeting a network block page",
+      "the helper meeting a network block page",
       () => {
         it("reports a 403 block page as a failed turn with no cut-off", async () => {
           world.answer("blockPage");
@@ -1320,7 +1320,7 @@ export function describeSessionContract(harness: SessionContractHarness): void {
     // stops a crewmate's turn only where nothing it did is lost - a call
     // already running finishes and keeps its result, then the turn ends,
     // and the next prompt carries on from the kept result.
-    describeSafeStop("the crewmate's safe stop, for an update", () => {
+    describeSafeStop("the helper's safe stop, for an update", () => {
       /** Stops the running turn safely; every backend in this suite has the member. */
       function stopSafely(
         session: ModelSession,

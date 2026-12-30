@@ -245,11 +245,11 @@ test("each registered corner puts away without ending work; only Done receipts t
       },
       record: async () => {
         await showCard(page, "Launch decision");
-        // Paging to the card changed the stage, and the key takes a native
+        // Paging to the card changed the stage, and the name takes a native
         // press: aimed before the stage comes to rest, the press can miss the
-        // key on a hidden Mac window and no record opens (docs/e2e-contracts.md).
+        // name on a hidden Mac window and no record opens (docs/e2e-contracts.md).
         await stageAtRest(page);
-        await shownEntry(page).locator("[data-task-key]").first().click();
+        await shownEntry(page).locator("[data-card-task]").click();
         await recordAppeared();
         await pressKey(leave(), "Enter");
         await expect(shownCard(page, "Launch decision")).toBeVisible();
@@ -294,19 +294,19 @@ test("each registered corner puts away without ending work; only Done receipts t
       await pressKey(leave(), "Enter");
     });
     /** INF-3108 approved plan: a crewmate's decision with no way to say no of its own takes the
-     * app's Decline at the footer's left; command search presses it, and on an answer task it
+     * app's Decline beside the reply; command search presses it, and on an answer task it
      * closes the task as answered.
      */
     await test.step("Decline answers no to every choice and closes an answer task", async () => {
       await expandDock(page, "now");
       await bringForward(keys.decision!, "Launch decision");
       // The button's text also holds its pending words and key hint, so its label is read by
-      // prefix; the footer's answer count sits beside the choices, so Decline is found by name.
+      // prefix. It stands beside the reply, apart from the choice, so it is found by its mark.
       const decline = shownEntry(page)
-        .locator("[data-card-actions] button")
+        .locator("button[data-card-declines]")
         .filter({ hasText: new RegExp(`^${DECLINE_LABEL}`) });
       await expect(decline).toHaveCount(1);
-      await expect(decline).toHaveAttribute("data-card-declines", "");
+      await expect(decline).toBeEnabled();
       await runFromSearch(app.app, page, "cards.decline");
       await expectNoCard(page, "Launch decision");
       await expect.poll(() => status("decision")).toBe("done");

@@ -8,20 +8,8 @@ import { settingFrom } from "../src/shared/envSettings.ts";
 import { CLAUDE_PROVIDER_ID } from "../src/shared/providers.ts";
 import { ownClaudeClientScratch } from "./claudeClientScratch.ts";
 import { detectPackaged } from "./export-corpus.ts";
-import { disposition, mergeMetrics, type MergeCase } from "./merge-study/metrics.ts";
+import { disposition, mergeMetrics, type MergeCase } from "./mergeMetrics.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
-
-if (process.argv[2] === "--study") {
-  if (!isDevObserveEnabled({ isPackaged: detectPackaged({ moduleUrl: import.meta.url, env: process.env }), env: process.env })) throw new Error(OBSERVE_DISABLED_MESSAGE);
-  const runner = await openModuleRunner();
-  try {
-    const { study } = await runner.import<typeof import("./merge-study/bench.ts")>("/scripts/merge-study/bench.ts");
-    await study(process.argv.slice(3));
-  } finally {
-    await runner.close();
-  }
-  process.exit();
-}
 
 const { values } = parseArgs({
   options: {
@@ -36,7 +24,6 @@ const { values } = parseArgs({
   },
 });
 if (values.help) {
-  console.log("pnpm score:merge --study --help  Compare answerers on the frozen merge study without fallback.");
   console.log("pnpm score:merge [--question merge|reading] [--cases <cases.jsonl>] [--split held-out|development|all] [--model <Claude model>] [--decision-model jev] [--concurrency 4] [--out report.json]");
   console.log("  --decision-model jev  Jev answers first, as in the app, with the Claude model answering only where a Jev call fails; reads TYPESAFE_API_KEY for this run only");
   process.exit(0);

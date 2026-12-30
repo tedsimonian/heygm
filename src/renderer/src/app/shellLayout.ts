@@ -1,7 +1,8 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { centeredRailsWidth } from "../cards/cardGeometry";
 import { useCreatePanelSlotShown } from "../plugins/createPanelSlotStore";
 import { useRailLayout } from "../plugins/railStore";
+import { useSide } from "./side/sideStore";
 
 /**
  * What the shell measures for the thread ladder (cards-as-threads phase 1):
@@ -19,7 +20,11 @@ export type ShellLayout = {
   /** `--rail-docked-left`, in px; 0 with no expanded panel, held panel or create slot on that side (held: docs/renderer.md, "The header-only fallback"). */
   left: number;
   right: number;
-  /** Symmetric clearance: twice the larger rail ask. */
+  /**
+   * The room cards keep clear: twice the larger rail ask, since they stand
+   * in the window's centre, or the side place's own width, since beside it
+   * they stand in the centre of what is left (`--stage-shift`).
+   */
   railsWidth: number;
   /**
    * `railsWidth` without the create-your-own-panel slot: the room a
@@ -42,12 +47,13 @@ export function readShellLayout(): ShellLayout {
   const styles = getComputedStyle(document.documentElement);
   const left = readPx(styles, "--rail-docked-left");
   const right = readPx(styles, "--rail-docked-right");
+  const beside = document.querySelector("[data-side-place]") !== null;
   return {
     windowWidth: window.innerWidth,
     left,
     right,
-    railsWidth: centeredRailsWidth(left, right),
-    panelsWidth: centeredRailsWidth(readPx(styles, "--rail-panels-left"), right),
+    railsWidth: beside ? right : centeredRailsWidth(left, right),
+    panelsWidth: beside ? right : centeredRailsWidth(readPx(styles, "--rail-panels-left"), right),
   };
 }
 
@@ -61,6 +67,8 @@ export function useShellLayout(): ShellLayout {
   // The create-your-own-panel slot reserves clearance as an expanded panel
   // does, and comes and goes with no resize and no layout record of its own.
   useCreatePanelSlotShown();
+  // A place that opens over a card folded for it resizes no stage either.
+  useSide((side) => side.tab !== null);
   const [layout, setLayout] = useState<ShellLayout>(readShellLayout);
   useLayoutEffect(() => {
     const measure = () => {
@@ -118,6 +126,8 @@ export function foldRails(reason: RailFold, folds: boolean): void {
 export function railsFolded(): boolean {
   return folding.size > 0;
 }
+
+export const useRailsFolded = (): boolean => useSyncExternalStore(onRailFold, railsFolded);
 
 /** Calls `listener` whenever the rails fold or unfold; returns the stop function. */
 export function onRailFold(listener: () => void): () => void {

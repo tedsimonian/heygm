@@ -1,0 +1,246 @@
+name: Release
+
+# Every change that reaches main becomes a release (docs/releases.md): the next
+# version and a GitHub page with its notes.
+#
+# Installers are OFF until the owner sets the repository variable
+# MAKE_INSTALLERS to "on". While they are off nothing is built, the page says
+# there is no download yet, and neither installed copies nor the product page
+# hear about the release. Once on, a release also carries an installer for
+# Windows, Mac and Linux and the update files installed copies read.
+#
+# workflow_run starts it with a token that can write, so it only ever runs code
+# that is already on main and passed every check there, never a pull request's.
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One release at a time. A merge that lands while one is being made waits, and
+# the next release carries everything merged by then.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Pick the version and write its notes
+    if: >-
+      github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_branch == 'main'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.commit.outputs.version }}
+      commit: ${{ steps.commit.outputs.commit }}
+      # Read once, so one release never changes its mind half way.
+      installers: ${{ vars.MAKE_INSTALLERS == 'on' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      # The version, the changelog and nothing else, on a branch of its own
+      # until the release is out. main gets it as the last step.
+      - id: commit
+        run: scripts/release/commit-version.sh
+      - name: Keep the notes the app shows
+        if: steps.commit.outputs.version && vars.MAKE_INSTALLERS == 'on'
+        env:
+          VERSION: ${{ steps.commit.outputs.version }}
+          COMMIT: ${{ steps.commit.outputs.commit }}
+        run: node scripts/release-notes.ts generate --version "$VERSION" --source "$COMMIT" --out "$RUNNER_TEMP/release-notes/release-notes.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.commit.outputs.version && vars.MAKE_INSTALLERS == 'on'
+        with:
+          name: release-notes-catalog
+          path: ${{ runner.temp }}/release-notes
+          if-no-files-found: error
+          retention-days: 3
+
+  windows:
+    name: Build for Windows
+    needs: version
+    if: needs.version.outputs.version && needs.version.outputs.installers == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      COMMIT: ${{ needs.version.outputs.commit }}
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.version.outputs.commit }}
+          persist-credentials: false
+      - &pnpm
+        uses: ./.github/actions/pnpm
+      - &node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - &go
+        uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b
+        with:
+          go-version-file: tailscale-helper/go.mod
+          cache: false
+      - &electron
+        uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+      - &build
+        run: pnpm build
+        env:
+          HEYGM_RELEASE_VERSION: ${{ needs.version.outputs.version }}
+      - &notes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-notes-catalog
+          path: packaging/generated
+      # An artifact keeps no empty folder, and packaging expects this one.
+      - &pictures
+        run: mkdir -p packaging/generated/release-notes/pictures
+      - name: Make the installer
+        run: |
+          node scripts/build-tailscale.ts --target=win32-x64
+          pnpm exec electron-builder --win nsis zip --x64 --config electron-builder.win.yml --publish never \
+            -c.extraMetadata.version="$VERSION"
+      - run: node scripts/release-notes.ts verify-package --catalog dist/win-unpacked/resources/release-notes.json --version "$VERSION" --source "$COMMIT"
+      - name: The packed app answers with this version
+        run: |
+          # A Windows program's console output starts with a blank line.
+          answered="$(cd dist/win-unpacked && ./HeyGM.exe work version | tr -d '\r' | sed '/^[[:space:]]*$/d' | head -n 1)"
+          [[ "$answered" == "HeyGM ${VERSION} "* ]] || { echo "::error::It answered [$answered], not $VERSION"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-installer
+          path: |
+            dist/HeyGM-*-windows-x64-setup.exe
+            dist/HeyGM-*-windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  linux:
+    name: Build for Linux (${{ matrix.chip }})
+    needs: version
+    if: needs.version.outputs.version && needs.version.outputs.installers == 'true'
+    strategy:
+      matrix:
+        include:
+          - { chip: x64, runner: ubuntu-24.04, unpacked: linux-unpacked }
+          # Its own AppImage tool: the older one needs a file most systems lack.
+          - { chip: arm64, runner: ubuntu-24.04-arm, unpacked: linux-arm64-unpacked, extra: "-c.toolsets.appimage=1.0.3" }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      COMMIT: ${{ needs.version.outputs.commit }}
+      CHIP: ${{ matrix.chip }}
+      EXTRA: ${{ matrix.extra }}
+      UNPACKED: ${{ matrix.unpacked }}
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *go
+      # The Fedora package is made with the system's own rpmbuild.
+      - run: scripts/apt-install.sh rpm
+      - *electron
+      - run: pnpm install --frozen-lockfile
+      - *build
+      - *notes
+      - *pictures
+      - name: Make the packages
+        run: |
+          node scripts/build-tailscale.ts --target="linux-$CHIP"
+          pnpm exec electron-builder --linux "--$CHIP" --config electron-builder.linux.yml --publish never \
+            ${EXTRA:+"$EXTRA"} -c.extraMetadata.version="$VERSION"
+      - run: node scripts/release-notes.ts verify-package --catalog "dist/$UNPACKED/resources/release-notes.json" --version "$VERSION" --source "$COMMIT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-packages-${{ matrix.chip }}
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.AppImage
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  # The Mac build's own workflow, which also opens the finished app
+  # (docs/mac-app.md). It takes the notes from the version job.
+  mac:
+    name: Build for Mac
+    needs: version
+    if: needs.version.outputs.version && needs.version.outputs.installers == 'true'
+    uses: ./.github/workflows/mac-app.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      ref: ${{ needs.version.outputs.commit }}
+
+  publish:
+    name: Publish the release
+    needs: [version, windows, linux, mac]
+    # With installers off the builds are skipped. With them on, all must succeed.
+    if: >-
+      !cancelled()
+      && needs.version.outputs.version
+      && (needs.version.outputs.installers != 'true'
+        || (needs.windows.result == 'success' && needs.linux.result == 'success'
+          && needs.mac.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      # Starts the product page's build.
+      actions: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      COMMIT: ${{ needs.version.outputs.commit }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.version.outputs.commit }}
+          fetch-depth: 0
+      - *node
+      - name: Write the page of a release with no installers
+        if: needs.version.outputs.installers != 'true'
+        run: scripts/release/page-only.sh "$RUNNER_TEMP/release"
+      - uses: ./.github/actions/pnpm
+        if: needs.version.outputs.installers == 'true'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        if: needs.version.outputs.installers == 'true'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: needs.version.outputs.installers == 'true'
+        with:
+          path: ${{ runner.temp }}/built
+          merge-multiple: true
+      - name: Gather every file, with its checksum
+        if: needs.version.outputs.installers == 'true'
+        run: scripts/release/gather-files.sh "$RUNNER_TEMP/built" "$RUNNER_TEMP/release"
+      - name: Put the release on GitHub
+        run: scripts/release/publish.sh "$RUNNER_TEMP/release"
+      - name: Tell installed copies about it
+        if: needs.version.outputs.installers == 'true'
+        run: scripts/release/publish-feed.sh "$RUNNER_TEMP/release" "$RUNNER_TEMP/feed"
+      - name: Bring the version and the changelog to main
+        run: scripts/release/bring-to-main.sh
+      # A release made with this token starts no other job by itself.
+      - name: Refresh the download button on heygm.dev
+        if: needs.version.outputs.installers == 'true'
+        run: gh workflow run docs.yml --ref main

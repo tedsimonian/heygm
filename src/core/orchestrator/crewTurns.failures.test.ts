@@ -310,7 +310,7 @@ describe("CrewSupervisor", () => {
     const failedEvent = events.find((e) => e.type === "turn_failed");
     expect(failedEvent).toMatchObject({
       taskId,
-      crewmate: "crewmate 1",
+      crewmate: "helper 1",
       title: "Refactor auth",
       error: "Error Code null: Internal error during token generation",
     });
@@ -580,7 +580,7 @@ describe("CrewSupervisor", () => {
     expect(decision).toBeDefined();
     // Product words, never the provider's own reply.
     expect(decision?.body).toBe(
-      "The crewmate could not reach its subscription, which needs you to sign in again.",
+      "The helper could not reach its subscription, which needs you to sign in again.",
     );
     // An auth failure is a host operation, not a crewmate report.
     expect(wakes).toContainEqual(expect.objectContaining({ ref: taskId, origin: "agent" }));
@@ -616,7 +616,7 @@ describe("CrewSupervisor", () => {
       expect(cards().find((card) => card.title === PROVIDER_SIGN_IN_TITLE)).toBeDefined(),
     );
     expect(cards().find((card) => card.title === PROVIDER_SIGN_IN_TITLE)?.body).toBe(
-      "The crewmate could not reach Operator gateway, your custom connection. In Settings → Intelligence, press Edit on it, then Save to check it again.",
+      "The helper could not reach Operator gateway, your custom connection. In Settings → AI and spending, press Edit on it, then Save to check it again.",
     );
   });
 
@@ -656,7 +656,7 @@ describe("CrewSupervisor", () => {
     expect(signIn[0]?.title).toBe(PROVIDER_SIGN_IN_TITLE);
     // Product words, never the client's own (they name a terminal command).
     expect(signIn[0]?.body).toBe(
-      "The crewmate could not reach Claude, which needs you to sign in again.",
+      "The helper could not reach Claude, which needs you to sign in again.",
     );
     expect(wakes).toContainEqual({ ref: taskId, origin: "agent" });
     // The record keeps the class, and the feed line reads it, not the words.
@@ -729,8 +729,8 @@ describe("CrewSupervisor", () => {
       const signIn = cards().find((card) => card.id === `card-auth-${taskId}`);
       expect(signIn?.body).toBe(
         device
-          ? "The crewmate on Mac mini could not reach Claude, which needs you to sign in again on Mac mini."
-          : claudeAccessRefusedText("The crewmate", "organization"),
+          ? "The helper on Mac mini could not reach Claude, which needs you to sign in again on Mac mini."
+          : claudeAccessRefusedText("The helper", "organization"),
       );
       // Its title names the refused access too, never a sign-in to redo.
       expect(signIn?.title).toBe(device ? PROVIDER_SIGN_IN_TITLE : CLAUDE_ACCESS_SIGN_IN_TITLE);

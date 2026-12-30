@@ -81,14 +81,14 @@ const HOSTS = {
   },
   gitlab: {
     address: "gitlab.com",
-    key: "glpat-disposable_first_key",
+    key: ["glpat", "disposable_first_key"].join("-"),
     env: "HEYGM_GITLAB_API_URL",
     api: "https://api.gitlab.test/api/v4",
     origin: "https://gitlab.com/octo/meter.git",
   },
   bitbucket: {
     address: "bitbucket.org",
-    key: "ATATT3xFfGF0disposable_first-key=0A1B2C3D",
+    key: ["ATATT", "3xFfGF0disposable_first-key=0A1B2C3D"].join(""),
     env: "HEYGM_BITBUCKET_API_URL",
     api: "https://api.bitbucket.test/2.0",
     origin: "https://bitbucket.org/octo/meter.git",
@@ -295,7 +295,7 @@ it("sends the first mate's integration call the captain clicks in the last tenth
   await integrations.call({ kind: "firstmate" }, row, "write", comment("gauge"), why);
   expect(sent).toEqual([]);
   const [ask] = firstmateAsks;
-  if (!ask) throw new Error("the first mate's ask was not kept");
+  if (!ask) throw new Error("the GM's ask was not kept");
   expect(await integrations.sendTaken("", { ask })).toMatchObject({ ok: true });
   expect(sent).toEqual([`POST ${comment("gauge").path}`]);
 });
@@ -315,7 +315,7 @@ it("sends the first mate's integration read the captain clicks in the last tenth
   await integrations.call({ kind: "firstmate" }, row, "read", { path: RUNS }, why);
   expect(sent).toEqual([]);
   const [ask] = firstmateAsks;
-  if (!ask) throw new Error("the first mate's ask was not kept");
+  if (!ask) throw new Error("the GM's ask was not kept");
   expect(await integrations.sendTaken("", { ask })).toMatchObject({ ok: true });
   expect(sent).toEqual([`GET ${RUNS}`]);
 });

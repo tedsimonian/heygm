@@ -38,7 +38,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
   async function firstmate() {
     const f = setup({ silent: true });
     // The first mate's tools exist once its session has taken a turn.
-    notifyProse(f.db, f.agent, "[fm-op] the crew is quiet.", "agent");
+    notifyProse(f.db, f.agent, "[fm-op] the helpers are quiet.", "agent");
     await drained(f.session, 1);
     const run = async (tool: string, args: Record<string, unknown>) =>
       (await toolsOf(f.specs).get(tool)?.execute(tool, args))?.content[0]?.text ?? "";
@@ -109,7 +109,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     const f = await stopped("captain");
     await f.stand();
     const [wake] = f.told("review");
-    expect(wake).toContain("Its stop said the captain ends the wait.");
+    expect(wake).toContain("Its stop said the user ends the wait.");
     expect(wake).toContain("record which with update_task captain_part");
     f.supervisor.cards.addFirstmateCard({
       taskId: "review",
@@ -159,7 +159,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
   it("refuses update_task drop on started work, leaving it in the backlog", async () => {
     const f = await stopped("outside");
     const text = await f.run("update_task", { task: "review", drop: true, reason: "not needed" });
-    expect(text).toContain("a crewmate holds it");
+    expect(text).toContain("a helper holds it");
     expect(f.tasks.get("review")?.status).toBe("active");
   });
 
@@ -229,10 +229,10 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     await f.stand();
     const [wake] = f.told("draft");
     expect(wake).toContain(
-      "put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with emit_card and its id, or steer the crewmate to ask it there), and record which with update_task captain_part",
+      "put that question to them on your own card naming it in task_id, or on its helper's card when one about it is up (revise that card with emit_card and its id, or steer the helper to ask it there), and record which with update_task captain_part",
     );
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
-      `Cannot record captain_part on ${f.key("draft")}: no decision card asks the captain about it.`,
+      `Cannot record captain_part on ${f.key("draft")}: no decision card asks the user about it.`,
     );
     expect(captainPartLines(f, "draft")).toEqual([]);
     const asked = f.supervisor.cards.addFirstmateCard({
@@ -245,7 +245,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
       ],
     });
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
-      `Recorded that ${f.key("draft")} waits on the captain's consent, asked on your card ${asked}`,
+      `Recorded that ${f.key("draft")} waits on the user's consent, asked on your card ${asked}`,
     );
     expect(captainPartLines(f, "draft")).toEqual([{ gives: "consent", card: asked }]);
   });
@@ -275,7 +275,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
     );
     cards.closeOut({ kind: "crewmate", taskId: "draft" }, "report");
     await f.stand();
-    expect(f.told("draft")[0]).toContain("or on its crewmate's card when one about it is up");
+    expect(f.told("draft")[0]).toContain("or on its helper's card when one about it is up");
     const question = {
       title: "Send the reply from your account?",
       body: "<p>Only you can allow a reply from your account.</p>",
@@ -299,7 +299,7 @@ describe("the moves a wake names on standing work are ones the tools take", () =
         ?.actions?.map((action) => action.id),
     ).toEqual(expect.arrayContaining(["send", "wait"]));
     expect(await f.run("update_task", { task: "draft", captain_part: "consent" })).toContain(
-      `Recorded that ${f.key("draft")} waits on the captain's consent, asked on its crewmate's card ${crew}`,
+      `Recorded that ${f.key("draft")} waits on the user's consent, asked on its helper's card ${crew}`,
     );
     expect(captainPartLines(f, "draft")).toEqual([{ gives: "consent", card: crew }]);
   });

@@ -51,7 +51,7 @@ import { scratchDir } from "./scratchDirs";
 
 const BUILDER = { name: "builder", uid: 502 };
 /** What the captain types, which the home must keep nowhere. */
-export const KEY = "sk-or-v1-standin-typed-key-0042";
+export const KEY = ["sk-or-v1", "standin-typed-key-0042"].join("-");
 export const PASTED_CODE = "standin-pasted-code-0042";
 /** The code Claude's page shows, which the captain pastes back at home. */
 export const CLAUDE_CODE = "standin-claude-code#state-0042";
@@ -68,7 +68,7 @@ export const ENTERPRISE_KEY = "ghp_standin_enterprise_0042";
 export const GITLAB_SIGN_IN = "standin-gitlab-access-0042";
 
 /** An API token the captain made on their Atlassian account for Bitbucket and typed at home, for the computer. */
-export const BITBUCKET_KEY = "ATATT3xFfGF0standin_bitbucket-0042=0A1B2C3D";
+export const BITBUCKET_KEY = ["ATATT", "3xFfGF0standin_bitbucket-0042=0A1B2C3D"].join("");
 
 /** A public application the person registered on their GitLab server; never a secret. */
 export const GITLAB_APPLICATION = "standin0application0id0042";

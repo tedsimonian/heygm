@@ -158,7 +158,7 @@ export const secretsView = (app: ElectronApplication) =>
 
 /** The captain's words, answered by a Firstmate turn that makes `calls`. */
 export async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
-  if (!app.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

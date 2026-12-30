@@ -24,9 +24,8 @@ export const reviewerReply: Scenario =
     if (!latestUserTail.includes(REVIEWER_REPLY)) return undefined;
     // The card the reply came under, as the wake names it.
     const card =
-      [...latestUserTail.matchAll(/\((card-[\w-]+)\)\. This is the captain's message/g)].at(
-        -1,
-      )?.[1] ?? "";
+      [...latestUserTail.matchAll(/\((card-[\w-]+)\)\. This is the user's message/g)].at(-1)?.[1] ??
+      "";
     if (!calledTool(latestUserTail, "github_write"))
       return {
         calls: [

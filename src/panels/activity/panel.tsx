@@ -372,6 +372,7 @@ export default function ActivityPanel({ reads, asks, rail, point, view }: PanelP
   return (
     <>
       <style>{styles}</style>
+      {lines?.length === 0 && <p data-feed-nothing="">{m.activityPanelNothing()}</p>}
       <div data-feed="" ref={feedRef}>
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scroller with no controls of its own is one stop for the keyboard, which scrolls it */}
         <section data-feed-scroller="" ref={scrollerRef} tabIndex={0} aria-label={linesLabel}>

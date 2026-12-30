@@ -42,6 +42,8 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
       window.heygm.settings.setLayout({
         collapsedPanels: {},
         hiddenPanels: { activity: true, now: true },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       }),
     );
@@ -158,6 +160,8 @@ test("the first mate hears which panels a short rail folded for room and which i
       window.heygm.settings.setLayout({
         collapsedPanels: {},
         hiddenPanels: { activity: true, now: true },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       }),
     );

@@ -83,5 +83,5 @@ export const returningMergeCard: Scenario =
       },
     ];
     const next = steps[results.length];
-    return next ? { calls: [next] } : { text: "Waiting for the captain." };
+    return next ? { calls: [next] } : { text: "Waiting for the user." };
   };

@@ -125,7 +125,7 @@ describe("shared cards", () => {
     expect(result).toMatchObject({
       effect: "revised",
       cardId: id,
-      contributor: { actor: "crewmate", taskId: "t2", label: `the crewmate on ${key}` },
+      contributor: { actor: "crewmate", taskId: "t2", label: `the helper on ${key}` },
       unchanged: ["author", "task", "lifecycle", "answerer"],
       display: "held",
     });
@@ -141,10 +141,10 @@ describe("shared cards", () => {
       { who: "host", text: "Changed the text", contributor: { taskId: "t2" } },
     ]);
     expect(cardMutationText(result)).toContain(
-      `Revised card "Run the job host remover" (${id}) as the crewmate on ${key}.`,
+      `Revised card "Run the job host remover" (${id}) as the helper on ${key}.`,
     );
     expect(cardMutationText(result)).toContain(
-      "The captain sees the new version when your turn ends.",
+      "The user sees the new version when your turn ends.",
     );
 
     // The stage keeps the version the captain had until the writer's own
@@ -230,7 +230,7 @@ describe("shared cards", () => {
     });
     expect(answer).toMatchObject({ effect: "reply-only", answered: asked.id });
     expect(cardMutationText(answer)).toContain(
-      `it answers the captain's message ${asked.id} and ends that question`,
+      `it answers the user's message ${asked.id} and ends that question`,
     );
     expect(f.cards.get(id)?.awaiting).not.toBe("answer");
     expect(f.cards.answeredByContributor(id, asked.id)?.text).toBe(`It is at ${REMOVER}.`);
@@ -258,7 +258,7 @@ describe("shared cards", () => {
     const asked = f.cards.addMessage(id, "captain", "Where is the remover?");
     expect(
       f.cards.replyFromCrewmate("t1", { cardId: id, text: "I asked the shell PC task to look." }),
-    ).toContain(`The captain's message ${asked.id} still waits`);
+    ).toContain(`The user's message ${asked.id} still waits`);
     expect(f.cards.get(id)?.awaiting).toBe("answer");
     // A revision whose reply names nothing is refused (INF-2884), and one
     // marked a progress note leaves it open too.
@@ -277,7 +277,7 @@ describe("shared cards", () => {
         text: `It is at ${REMOVER}.`,
         answersMessage: asked.id,
       }),
-    ).toContain(`It answers the captain's message ${asked.id}.`);
+    ).toContain(`It answers the user's message ${asked.id}.`);
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
     const answers = f.cards.thread(id).messages.filter((line) => line.answersMessage === asked.id);
     expect(answers.map((line) => line.text)).toEqual([`It is at ${REMOVER}.`]);
@@ -478,7 +478,7 @@ describe("shared cards", () => {
       { cardId: id, text: "Yes, it is signed in.", answersMessage: earlier.id },
     );
     expect(older).toMatchObject({ effect: "refused" });
-    expect(older.refusal).toContain(`message ${earlier.id} is not the captain's newest message`);
+    expect(older.refusal).toContain(`message ${earlier.id} is not the user's newest message`);
 
     vi.setSystemTime(new Date("2026-12-06T02:45:09Z"));
     const answer = f.cards.replyAs(
@@ -730,9 +730,7 @@ describe("shared cards", () => {
                   fields.includes("reads") || fields.includes("sql")
                     ? "Its body may use the reads and views the card declares: tasks.board, v_tasks_v1."
                     : "",
-                  fields.includes("files")
-                    ? "A file for the captain goes on a card of your own."
-                    : "",
+                  fields.includes("files") ? "A file for the user goes on a card of your own." : "",
                 ]
                   .filter(Boolean)
                   .join(" "),

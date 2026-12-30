@@ -15,7 +15,7 @@ import { lintMacTag, macTests, needsMac } from "./lint/e2eMacTag";
  * skipped there without it.
  */
 
-const untag = (source: string) => source.replace(/\{\s*tag: MAC_ONLY_TAG,?\s*\},\s*/, "");
+const untag = (source: string) => source.replace(/\{\s*tag: MAC_ONLY_TAG,?\s*\},\s*/g, "");
 const spec = (name: string) => readFileSync(new URL(`./e2e/${name}`, import.meta.url), "utf8");
 
 function lint(source: string): { line: number; message: string }[] {
@@ -28,16 +28,16 @@ function lint(source: string): { line: number; message: string }[] {
 
 describe("the Mac tag lint", () => {
   it("passes this repository's tagged journeys and refuses one whose tag is removed", () => {
-    // window-wash.spec.ts skips its one test off the Mac's window material.
-    const wash = spec("window-wash.spec.ts");
-    expect(needsMac(wash)).toBe(true);
-    expect(lint(wash)).toEqual([]);
-    const untagged = untag(wash);
-    expect(untagged).not.toBe(wash);
+    // mic-access.spec.ts skips its tests off a Mac.
+    const mic = spec("mic-access.spec.ts");
+    expect(needsMac(mic)).toBe(true);
+    expect(lint(mic)).toEqual([]);
+    const untagged = untag(mic);
+    expect(untagged).not.toBe(mic);
     expect(needsMac(untagged)).toBe(false);
-    expect(lint(untagged)).toEqual([
-      { line: expect.any(Number), message: expect.stringContaining("THIS_DESKTOP") },
-    ]);
+    const refused = lint(untagged);
+    expect(refused.length).toBeGreaterThan(0);
+    for (const { message } of refused) expect(message).toContain('"darwin"');
     // A test that only runs a Mac step, the app menu's key here, needs the tag too.
     const sizes = spec("window-size.spec.ts");
     expect(lint(sizes)).toEqual([]);

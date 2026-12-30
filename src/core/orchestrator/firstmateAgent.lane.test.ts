@@ -51,7 +51,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task ab12 "x": done',
+      '[fm-op] helper 1 reported on task ab12 "x": done',
       "crewmate-report",
       "ab12",
     );
@@ -62,7 +62,7 @@ describe("FirstmateAgent", () => {
     session.resolveNextPrompt();
     await tick();
     expect(session.prompts).toHaveLength(2);
-    expect(session.prompts[1]).toContain("crewmate 1 reported");
+    expect(session.prompts[1]).toContain("helper 1 reported");
     session.resolveNextPrompt();
     await tick();
   });
@@ -74,7 +74,7 @@ describe("FirstmateAgent", () => {
       facts: {
         kind: "idle-stall",
         task: { id: "ab12", title: "Fix" },
-        crewmate: "crewmate 1",
+        crewmate: "helper 1",
         key: "FI3-1",
         idleMs: 20 * 60_000,
         thread: false,
@@ -91,7 +91,7 @@ describe("FirstmateAgent", () => {
     await tick();
     expect(session.prompts).toHaveLength(2);
     const prose = renderWake(wake);
-    expect(prose.startsWith('[fm-op] crewmate 1 on task ab12 "Fix" has been idle for 20m')).toBe(
+    expect(prose.startsWith('[fm-op] helper 1 on task ab12 "Fix" has been idle for 20m')).toBe(
       true,
     );
     expect(session.prompts[1]).toContain(prose);
@@ -135,21 +135,21 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 2 reported on task bb22 "two": done',
+      '[fm-op] helper 2 reported on task bb22 "two": done',
       "crewmate-report",
       "bb22",
     );
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 3 reported on task cc33 "three": done',
+      '[fm-op] helper 3 reported on task cc33 "three": done',
       "crewmate-report",
       "cc33",
     );
@@ -168,14 +168,14 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 2 reported on task bb22 "two": done',
+      '[fm-op] helper 2 reported on task bb22 "two": done',
       "crewmate-report",
       "bb22",
     );
@@ -204,7 +204,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
@@ -223,7 +223,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
@@ -262,7 +262,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
@@ -274,7 +274,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 2 reported on task bb22 "two": done',
+      '[fm-op] helper 2 reported on task bb22 "two": done',
       "crewmate-report",
       "bb22",
     );
@@ -310,7 +310,7 @@ describe("FirstmateAgent", () => {
       notifyProse(
         db,
         agent,
-        `[fm-op] crewmate reported on task ${key} "x": done`,
+        `[fm-op] helper reported on task ${key} "x": done`,
         "crewmate-report",
         key,
       );
@@ -503,7 +503,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task ab12 "x": done',
+      '[fm-op] helper 1 reported on task ab12 "x": done',
       "crewmate-report",
       "ab12",
     );
@@ -728,6 +728,18 @@ describe("FirstmateAgent", () => {
     ]);
     expect(new InboxStore(db).allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
     expect(tasks.list().filter((record) => record.kind === "question")).toEqual([]);
+
+    // The first launch's gate asks for a first sign-in itself, so no card
+    // covers it, and what was typed still waits.
+    supervisor.cards.hostCards.clearAuthDecisionCard(card.id);
+    agent.readsGate(() => true);
+    await agent.converse("a cat that fishes");
+    await tick();
+    expect(cards.filter((entry) => entry.title === PROVIDER_SIGN_IN_TITLE)).toEqual([]);
+    expect(tasks.capture.listOpenAsks().map((ask) => [ask.text, ask.delivery])).toEqual([
+      ["hello", "held"],
+      ["a cat that fishes", "held"],
+    ]);
   });
 
   it("reset clears the rolling session and the inbox", async () => {
@@ -803,7 +815,7 @@ describe("FirstmateAgent", () => {
   // INF-751: whether the captain set a schedule is the first mate's evidence
   // to judge, and the wake it stamps; the change is not refused on it.
   it.each([true, false, undefined])(
-    "stamps a schedule's wake as the captain's only when he set it (%s)",
+    "stamps a schedule's wake as the user's only when he set it (%s)",
     async (captainRequested) => {
       const store = new ScheduleStore(openInMemoryDatabase());
       const scheduler = new Scheduler({ store, notify: () => {}, broadcastEvent: () => {} });
@@ -860,7 +872,7 @@ describe("FirstmateAgent", () => {
       const outcome = await tool("app_change").run({
         action: "notifications",
         value: { enabled: false },
-        evidence: "The captain's schedule: turn notifications off each morning.",
+        evidence: "The user's schedule: turn notifications off each morning.",
       });
       expect(
         calls.filter((entry) => (entry as unknown[])[0] === "inf:settings:notifications:set"),

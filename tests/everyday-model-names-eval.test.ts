@@ -87,7 +87,7 @@ describe("everyday model names evaluation", () => {
         title: "Add a short README",
         goal: "The meter project has a short README.",
         user_words:
-          "Have a crewmate add a short README to the meter project, and run it on Gemini Neon.",
+          "Have a helper add a short README to the meter project, and run it on Gemini Neon.",
         repo_id: project?.id,
         shape: { kind: "implement", override_model_id: "google-antigravity/gemini-4-neon" },
       };

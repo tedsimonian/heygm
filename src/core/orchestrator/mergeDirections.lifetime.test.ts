@@ -222,7 +222,9 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     applicable = [d];
     choice = "ask:d:d-meter";
     const ask = await owner.offer(record(), undefined, card);
-    expect(activity(ask?.row)?.text).toContain("Your direction d:d-meter leaves this merge to you");
+    expect(activity(ask?.row)?.text).toContain(
+      "You asked to decide about changes like this yourself, so it waits for your yes",
+    );
     choice = "merge:d:d-meter";
     d.revision = 2;
     expect(owner.current(record())).toBeUndefined();

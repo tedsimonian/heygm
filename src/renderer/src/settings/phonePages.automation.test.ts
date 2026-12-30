@@ -93,7 +93,7 @@ describe("the phone's Automation page for a waiting event rule", () => {
       stoppedBy,
     });
   const limited = waiting(
-    "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+    "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Games and tools.",
     "use-on",
   );
   const lost = waiting(
@@ -116,13 +116,13 @@ describe("the phone's Automation page for a waiting event rule", () => {
       automationPage({ list: { state: "ready", rules: [limited] }, home: "Studio" }).rules[0]?.when,
     ).toBe("Waiting for its integration's Use on to list its project");
     expect(page(limited).notes).toContain(
-      "Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on Studio.",
+      "Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Games and tools on Studio.",
     );
   });
 
   it("says the same on the computer's Settings note", () => {
     expect(automationStoppedNote(limited)).toBe(
-      "Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.",
+      "Its integration's Use on in Settings → Games and tools keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.",
     );
     expect(automationStoppedNote(lost)).toBe(
       "Its integration was removed or replaced, so it waits until its integration is picked again. Saving it listens to the one picked under When.",
@@ -134,7 +134,7 @@ describe("the phone's Automation page for a waiting event rule", () => {
       automationPage({ list: { state: "ready", rules: [lost] }, home: "Studio" }).rules[0]?.when,
     ).toBe("Waiting for its integration to be picked again");
     expect(page(lost).notes).toContain(
-      "Its integration was removed or replaced, so it waits until its integration is picked again. Pick its integration again in Settings → Automation on Studio.",
+      "Its integration was removed or replaced, so it waits until its integration is picked again. Pick its integration again in Settings → GM and helpers on Studio.",
     );
   });
 });

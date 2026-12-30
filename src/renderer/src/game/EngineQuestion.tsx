@@ -4,16 +4,19 @@ import {
   engineNamed,
   engineNotes,
   engineStrengths,
+  type EngineQuestion as Suggested,
+  startsSmall,
   suggestEngines,
 } from "@shared/game/engineRules";
 import type { GameView } from "@shared/game/path";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useRef, useState } from "react";
+import { usePlaytest } from "../app/usePlaytest";
 import { Button } from "../design";
 import { CheckMark } from "./CheckMark";
 import type { HeadingRef } from "./GamePath";
-import { askAbout, chooseEngine, step as stepBy, useGamePath } from "./gamePathStore";
+import { askGm, chooseEngine, step as stepBy, useGamePath } from "./gamePathStore";
 import { FEATURE_WORDS, GENRE_WORDS, noteWords, STYLE_WORDS, targetWord } from "./gameWords";
 import { helpDraft, QuestionHead } from "./Question";
 import { fits, TextBox, useTalking } from "./TextBox";
@@ -26,6 +29,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
   const { answers } = game.journey;
   const games = useGamePath((s) => s.games);
   const busy = useGamePath((s) => s.busy);
+  const [view] = usePlaytest();
   const [own, setOwn] = useState<"list" | "other" | null>(null);
   // What a press opens is below the fold of a small window.
   const opened = useRef<HTMLDivElement>(null);
@@ -35,25 +39,47 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
   const past = (games ?? []).flatMap((other) =>
     other.repoId !== game.repoId && other.engine && isEngineId(other.engine) ? [other.engine] : [],
   );
-  const { noEngine, top, second, also, close } = suggestEngines({ answers, past });
+  const question: Suggested = { answers, past, system: view?.system };
+  const { noEngine, top, second, also, close } = suggestEngines(question);
   const chosen = answers.engine;
   const use = (id: EngineId) => void chooseEngine({ kind: "listed", id });
   const cards = [top, second].filter((id) => id !== null);
+  const none = (
+    <button
+      type="button"
+      className="fm-game-option"
+      data-game-engine-way="none"
+      aria-pressed={chosen?.kind === "none"}
+      disabled={busy}
+      onClick={() => void chooseEngine({ kind: "none" })}
+    >
+      <span>{m.gameEngineNone()}</span>
+      {noEngine && <span className="fm-game-pick">{m.gameMyPick()}</span>}
+      <span className="fm-game-small">{m.gameEngineNoneSub()}</span>
+    </button>
+  );
   return (
     <>
       <QuestionHead title={m.gameEngineTitle()} why={m.gameEngineWhy()} heading={heading} />
       <Facts answers={answers} />
-      {close && <p className="fm-game-small">{m.gameEngineClose()}</p>}
+      {close && !noEngine && <p className="fm-game-small">{m.gameEngineClose()}</p>}
+      {startsSmall(answers) && <p className="fm-game-note">{m.gameEngineStartSmall()}</p>}
       {cards.length === 0 && <p className="fm-game-note">{m.gameEngineNoFit()}</p>}
-      {noEngine && <p className="fm-game-note">{m.gameEngineNoneFits()}</p>}
+      {noEngine && (
+        <>
+          <p className="fm-game-note">{m.gameEngineNoneFits()}</p>
+          <div className="fm-game-options" data-columns="2">
+            {none}
+          </div>
+        </>
+      )}
       <div className="fm-game-options" data-columns="2">
         {cards.map((id) => (
           <EngineCard
             key={id}
             id={id}
-            answers={answers}
-            past={past}
-            first={id === top}
+            question={question}
+            first={id === top && !noEngine}
             chosen={chosen?.kind === "listed" && chosen.id === id}
             busy={busy}
             onUse={() => use(id)}
@@ -97,22 +123,12 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
             {chosen?.kind === "other" ? m.gameEngineChosen() : m.gameEngineOtherSub()}
           </span>
         </button>
-        <button
-          type="button"
-          className="fm-game-option"
-          data-game-engine-way="none"
-          aria-pressed={chosen?.kind === "none"}
-          disabled={busy}
-          onClick={() => void chooseEngine({ kind: "none" })}
-        >
-          <span>{m.gameEngineNone()}</span>
-          <span className="fm-game-small">{m.gameEngineNoneSub()}</span>
-        </button>
+        {!noEngine && none}
       </div>
       {own === "list" && (
         <div ref={opened} className="fm-game-options" data-columns="4" data-game-engine-list="">
           {ENGINE_IDS.map((id) => {
-            const [worst] = engineNotes(id, { answers, past });
+            const [worst] = engineNotes(id, question);
             return (
               <button
                 key={id}
@@ -136,13 +152,13 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
         </div>
       )}
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={() => stepBy(-1)}>
+        <Button variant="secondary" size="lg" onClick={() => stepBy(-1)}>
           {m.gameBack()}
         </Button>
         <Button
-          variant="ghost"
+          variant="secondary"
           size="lg"
-          onClick={() => askAbout(helpDraft(game, m.gameEngineTitle()))}
+          onClick={() => askGm(helpDraft(game, m.gameEngineTitle()))}
         >
           {m.gameAskHelp()}
         </Button>
@@ -175,23 +191,21 @@ function Facts({ answers }: { answers: PathAnswers }) {
 
 function EngineCard({
   id,
-  answers,
-  past,
+  question,
   first,
   chosen,
   busy,
   onUse,
 }: {
   id: EngineId;
-  answers: PathAnswers;
-  past: readonly EngineId[];
+  question: Suggested;
   first: boolean;
   chosen: boolean;
   busy: boolean;
   onUse: () => void;
 }) {
-  const good = engineStrengths(id, answers);
-  const notes = engineNotes(id, { answers, past }).map(noteWords);
+  const good = engineStrengths(id, question.answers);
+  const notes = engineNotes(id, question).map(noteWords);
   const reasons = [
     good.genre && m.gameReasonGenre({ thing: GENRE_WORDS[good.genre]() }),
     ...good.features.map((feature) => m.gameReasonGenre({ thing: FEATURE_WORDS[feature]() })),
@@ -247,7 +261,7 @@ function OtherEngine({ busy }: { busy: boolean }) {
       }}
     >
       <label htmlFor={id}>{m.gameEngineOtherLabel()}</label>
-      <TextBox id={id} marker="engine" value={name} max={80} autoFocus onChange={setName} />
+      <TextBox id={id} marker="engine" single value={name} max={80} autoFocus onChange={setName} />
       <Button type="submit" size="lg" disabled={!ready} pending={busy}>
         {m.gameContinue()}
       </Button>

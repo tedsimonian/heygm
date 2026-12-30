@@ -19,18 +19,10 @@ import {
   type FramedPanelContent,
   framedCardBody,
 } from "../../personal/FramedPanelBody";
-import { AppearanceTab } from "../../settings/AppearanceTab";
 import { AutomationTab } from "../../settings/AutomationTab";
-import { CommunityTab } from "../../settings/CommunityTab";
-import { DevicesTab } from "../../settings/DevicesTab";
-import { GeneralTab } from "../../settings/GeneralTab";
-import { IntegrationsTab } from "../../settings/IntegrationsTab";
-import { KeyboardTab } from "../../settings/KeyboardTab";
-import { PanelsTab } from "../../settings/PanelsTab";
 import { ProjectsTab } from "../../settings/ProjectsTab";
 import { RunbooksTab } from "../../settings/RunbooksTab";
 import { SecretsTab } from "../../settings/SecretsTab";
-import { SubscriptionsTab } from "../../settings/SubscriptionsTab";
 import { readSecretsOffer } from "../../settings/secretsTabOf";
 import { UsageTab } from "../../settings/UsageTab";
 import { type PanelSource, type PluginBindings, sidePanelBinding } from "../contributions";
@@ -143,20 +135,20 @@ export function recordTemplate(taskId: string, knowledge = false): FrameTemplate
 export const builtinBindings: PluginBindings = {
   settingsSections: {
     // A view shows every section but Observe (docs/view.md, "Settings on a view").
-    general: { Component: GeneralTab, onAView: true },
+    general: { onPages: true, onAView: true },
     // On a Mac that controls another, its own look (docs/view.md).
-    appearance: { Component: AppearanceTab, onAView: true, onAnOlderFirstMate: true },
+    appearance: { onPages: true, onAView: true, onAnOlderFirstMate: true },
     // On a Mac that controls another, its own keys (docs/keyboard.md).
     // On a Mac that controls another, its own arrangement (docs/view.md).
-    panels: { Component: PanelsTab, onAView: true },
-    keyboard: { Component: KeyboardTab, onAView: true, onAnOlderFirstMate: true },
+    panels: { onPages: true, onAView: true },
+    keyboard: { onPages: true, onAView: true, onAnOlderFirstMate: true },
     projects: { Component: ProjectsTab, onAView: true },
-    subscriptions: { Component: SubscriptionsTab, onAView: true },
+    subscriptions: { onPages: true, onAView: true },
     runbooks: { Component: RunbooksTab, onAView: true },
     usage: { Component: UsageTab, onAView: true },
     // On a Mac that controls another, the same rules, which run there (docs/automation.md).
     automation: { Component: AutomationTab, onAView: true, onAnOlderFirstMate: true },
-    integrations: { Component: IntegrationsTab, onAView: true },
+    integrations: { onPages: true, onAView: true },
     // On a Mac that controls another, that computer's Secrets (docs/secrets.md).
     secrets: {
       Component: SecretsTab,
@@ -168,7 +160,7 @@ export const builtinBindings: PluginBindings = {
           .catch(() => false),
     },
     devices: {
-      Component: DevicesTab,
+      onPages: true,
       // On a Mac that controls another it holds Leave; otherwise the core's word.
       onAView: true,
       onAnOlderFirstMate: true,
@@ -183,7 +175,7 @@ export const builtinBindings: PluginBindings = {
           .catch(() => false),
     },
     // Links alone, so any first mate's computer can show them; one too old to read the star leaves the ask.
-    community: { Component: CommunityTab, onAView: true, onAnOlderFirstMate: true },
+    community: { onPages: true, onAView: true, onAnOlderFirstMate: true },
     observe: {
       frame: observeTemplate,
       // Main already gates the IPC; a failure to ask reads as "off".

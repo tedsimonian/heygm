@@ -28,7 +28,7 @@ export function renderBriefGameNotebook(areas: readonly string[]): string {
     ? `This game's notebook has pages on: ${areas.join(", ")}. Before you build, read the ones your work touches with ${GAME_NOTEBOOK_TOOL_NAME}`
     : `This game's notebook is empty so far. ${GAME_NOTEBOOK_TOOL_NAME} writes it`;
   // i18n-exempt: a crewmate's brief, served to a model
-  return `${there}. When the person decides something about how the game works, or you settle something the code cannot show, write it there in one plain sentence. Never edit \`.heygm/notebook/\` by hand.`;
+  return `${there}. When the person decides something about how the game works, or you settle something the code cannot show, write it there in one plain sentence. Never edit \`.heygm/notebook/\` by hand. Name things the way players do: cooldown, range, area of effect, HP, XP, DPS, never a long phrase such as "wait before using again".`;
 }
 
 // i18n-exempt: a tool served to a model
@@ -36,7 +36,7 @@ export const GAME_NOTEBOOK_TOOL = crewmateTool({
   name: GAME_NOTEBOOK_TOOL_NAME,
   label: "Game notebook",
   description:
-    "What was decided about this game, one page an area (combat, saving), always the newest. read: the pages named, or the list with none named. write: add or replace facts on one page, giving the revision you read (0 for a new page); helpers working on that area are told. Keep decisions and reasons, never what the code or a data file already says.",
+    "What was decided about this game, one page an area (combat, saving), always the newest. read: the pages named, or the list with none named. write: add or replace facts on one page, giving the revision you read (0 for a new page); the page gets it, and helpers working on that area are told, once your work is in the game. Keep decisions and reasons, never what the code or a data file already says.",
   parameters: Type.Object({
     action: stringEnum(["read", "write"] as const),
     areas: Type.Optional(Type.Array(Type.String(), { description: "read: the pages to open" })),

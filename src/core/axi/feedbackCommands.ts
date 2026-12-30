@@ -39,14 +39,14 @@ export type FeedbackConnection = {
 
 // i18n-exempt: the feedback command's answers are read by a crewmate, in English
 const DESCRIPTION =
-  "A /feedback report for HeyGM's maker: the diagnostics it carries, similar issues on HeyGM's own public project, and a draft kept for the captain's click. Nothing is published before that click.";
+  "A /feedback report for HeyGM's maker: the diagnostics it carries, similar issues on HeyGM's own public project, and a draft kept for the user's click. Nothing is published before that click.";
 
 // i18n-exempt: the feedback command's answers are read by a crewmate, in English
 const HELP = [
   `Run \`${FEEDBACK_COMMAND} diagnostics [--task <key>]\` for the facts a draft carries`,
   `Run \`${FEEDBACK_COMMAND} similar <words>\` before drafting; a close open match makes your draft a comment on it`,
   `Run \`${FEEDBACK_COMMAND} draft --kind bug|idea --title "<title>" --body-file <file> [--comment-on <number>] [--task <key>]\` to keep the draft; the app checks it for personal details and adds the diagnostics`,
-  "Read the feedback-report skill for the card that asks the captain",
+  "Read the feedback-report skill for the card that asks the user",
 ];
 
 function output(reply: FeedbackReply): string {
@@ -123,7 +123,7 @@ export function feedbackAxi(
         usage:
           'draft --kind bug|idea --title "<title>" --body-file <file> [--comment-on <number>] [--task <key>]',
         description:
-          "Check the draft for personal details the app knows, add the diagnostics and a hidden mark, and keep it for the captain's click: with a GitHub sign-in a write your card asks to send, without one a filled-in link.",
+          "Check the draft for personal details the app knows, add the diagnostics and a hidden mark, and keep it for the user's click: with a GitHub sign-in a write your card asks to send, without one a filled-in link.",
         flags: {
           "--kind": "value",
           "--title": "value",

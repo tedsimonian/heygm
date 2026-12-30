@@ -49,7 +49,7 @@ function bodyLines(lineHeight: number): number {
 function footer() {
   const comment = part("[data-card-comment-row]") as HTMLElement;
   const actions = part("[data-card-actions]") as HTMLElement;
-  const buttons = [...actions.querySelectorAll("button")];
+  const buttons = [...actions.querySelectorAll("button:not([data-advanced-button])")];
   const tops = new Set(buttons.map((b) => Math.round(box(b).top)));
   const field = comment.querySelector("[data-card-reply]") as HTMLElement;
   const style = getComputedStyle(actions);
@@ -189,6 +189,12 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
     return {};
   });
   bridge.push("inf:keyboard:command", { command: "cards.choice-4" });
+  // It closes the card, so its row asks first.
+  await expect
+    .poll(() => shown(`[data-card-confirm="${DECLINE_ACTION_ID}"] + div [data-button="primary"]`))
+    .not.toBeNull();
+  expect(acts).toEqual([]);
+  shown(`[data-card-confirm="${DECLINE_ACTION_ID}"] + div [data-button="primary"]`)?.click();
   await expect.poll(() => acts.map((args) => args[1])).toEqual([DECLINE_ACTION_ID]);
   expect(acts[0]?.[0]).toBe(shownCard.id);
   expect([...new Set(bridge.unanswered)]).toEqual([]);

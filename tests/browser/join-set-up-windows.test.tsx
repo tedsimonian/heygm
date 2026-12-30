@@ -31,7 +31,7 @@ test("a Windows PC keeps the two chips, with no set up from the first mate's com
   await chooseAtWelcome("running");
   const group = await shown('[data-join-another-mac="closed"]');
   await expect.poll(() => bridge.requests("inf:devices:set-up-here").length).toBeGreaterThan(0);
-  const chips = [...group.querySelectorAll<HTMLButtonElement>(".fm-connect-chip")];
+  const chips = [...group.querySelectorAll<HTMLElement>(".fm-gate-choice-name")];
   expect(chips.map((chip) => chip.textContent)).toEqual([
     m.devicesJoinPasteChip(),
     m.devicesJoinAddressChip(),

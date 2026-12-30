@@ -31,8 +31,17 @@ import { windowShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { seedQuotaFixture } from "./quotaFixtures";
-import { atRest, expandDock, nowRow, recordCard, recordFrame, recordTab } from "./rails";
+import {
+  atRest,
+  expandDock,
+  nowRow,
+  openRecordDetails,
+  recordCard,
+  recordFrame,
+  recordTab,
+} from "./rails";
 import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
+import { settingsPanel } from "./settingsPlaces";
 import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -188,7 +197,8 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
   await expandDock(page, "now");
   await pressKey(nowRow(page, task.key), "Enter");
   await expect(recordCard(page)).toBeVisible();
-  const trigger = recordCard(page).locator("[data-record-model-menu]");
+  const facts = await openRecordDetails(page);
+  const trigger = facts.locator("[data-record-model-menu]");
   await expect(trigger).toHaveAccessibleName(m.recordModelMenuTrigger({ model: RUNNING }));
 
   await test.step("by keys: the arrows walk the levels, open one and go back, and Esc returns to the trigger", async () => {
@@ -199,6 +209,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
       /Hard/,
       /Normal/,
       /Simple/,
+      new RegExp(m.modelMissingConnect()),
     ]);
     // Focus lands on the level the task runs at.
     await expect(item(page, "level:medium")).toBeFocused();
@@ -239,14 +250,14 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     await expect(item(page, `model:high:xai/${HEAVY}`)).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(menus(page)).toHaveCount(0);
-    const value = recordCard(page).locator('[data-record-model-switch="waiting"]');
+    const value = facts.locator('[data-record-model-switch="waiting"]');
     await expect(value).toHaveText(`${RUNNING}→${PICK}`);
     await expect(trigger).toHaveAccessibleName(
       m.recordModelMenuTriggerWaiting({ running: RUNNING, to: PICK }),
     );
     // A named model runs at the strongest level it is placed at, as routing
     // records it (R0): Heavy is placed at On demand too.
-    await expect(recordCard(page).locator("[data-record-tier-switch]")).toHaveAccessibleName(
+    await expect(facts.locator("[data-record-tier-switch]")).toHaveAccessibleName(
       m.recordModelMenuTierWaiting({ running: "Normal", to: "On demand" }),
     );
     await expect(recordCard(page).locator("[data-record-switch]")).toHaveAttribute(
@@ -292,7 +303,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     );
     await page.keyboard.press("Enter");
     await expect.poll(async () => (await view(page, task.id))?.modelSwitch).toBeUndefined();
-    await expect(recordCard(page).locator('[data-record-model-switch="waiting"]')).toHaveCount(0);
+    await expect(facts.locator('[data-record-model-switch="waiting"]')).toHaveCount(0);
     await pressKey(trigger, "ArrowDown");
     await expect(item(page, "level:medium")).toBeFocused();
     await page.keyboard.press("ArrowRight");
@@ -338,7 +349,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     );
     expect(asked.ok).toBe(false);
     await nextFrame(page);
-    await expect(recordCard(page).locator("[data-record-model-menu-error]")).toHaveCount(0);
+    await expect(facts.locator("[data-record-model-menu-error]")).toHaveCount(0);
     expect((await view(page, task.id))?.modelSwitch).toEqual(before?.modelSwitch);
   });
 
@@ -381,5 +392,18 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     await expect(activity).toContainText(
       m.crewmateModelChoiceKeptCaptain({ choice: RUNNING, running: RUNNING }),
     );
+  });
+
+  await test.step("a missing model's item, by keys, opens the page where its account is connected", async () => {
+    await pressKey(recordTab(page, "info"), "Enter");
+    await openRecordDetails(page);
+    await pressKey(trigger, "ArrowDown");
+    await expect(item(page, "level:medium")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await expect(item(page, "missing")).toBeFocused();
+    await windowShot(page, test.info().outputPath("model-menu-missing.png"));
+    await page.keyboard.press("Enter");
+    await expect(settingsPanel(page, "accounts")).toBeVisible();
   });
 });

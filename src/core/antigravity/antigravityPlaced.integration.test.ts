@@ -101,7 +101,7 @@ describeSessionContract({
         await expect.poll(() => asks().length).toBeGreaterThan(asked);
       },
       async holds() {
-        throw new Error("Antigravity crewmate steers wait until the next turn.");
+        throw new Error("Antigravity helper steers wait until the next turn.");
       },
       served() {
         const rows = exchanges();

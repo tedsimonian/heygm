@@ -108,7 +108,7 @@ export type DiscordNeeds = { permissions: readonly string[]; refused?: string };
 
 // i18n-exempt: words served to the crew, which stay English
 export const DISCORD_SIGNED_OUT =
-  "Discord refused this bot's token, so nothing is sent to Discord with it. In Discord's Developer Portal, press Reset Token on the bot's page, then paste the new token on the Discord row in Settings → Integrations.";
+  "Discord refused this bot's token, so nothing is sent to Discord with it. In Discord's Developer Portal, press Reset Token on the bot's page, then paste the new token on the Discord row in Settings → Games and tools.";
 
 /**
  * Send one request and read Discord's answer. A request that changes or

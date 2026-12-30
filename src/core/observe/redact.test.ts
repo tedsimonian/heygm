@@ -1,20 +1,23 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { FIRSTMATE_PERSONA } from "../pi/piResources";
 import { redactDeep, redactObserveText } from "./redact";
+
+const GITLAB_KEY = ["glpat", "abc_123-def"].join("-");
 
 describe("redactObserveText", () => {
   it("redacts GitLab access keys without swallowing adjacent prose", () => {
-    expect(redactObserveText("before glpat-abc_123-def after")).toBe(
-      "before [redacted token] after",
-    );
-    expect(redactDeep({ reply: "glpat-abc_123-def" })).toEqual({ reply: "[redacted token]" });
+    expect(redactObserveText(`before ${GITLAB_KEY} after`)).toBe("before [redacted token] after");
+    expect(redactDeep({ reply: GITLAB_KEY })).toEqual({ reply: "[redacted token]" });
   });
   it("replaces provider keys and bearer tokens in place", () => {
-    expect(redactObserveText("key sk-ant-api03-SECRETVALUE and done")).toBe(
+    expect(redactObserveText(`key ${["sk-ant-api03", "SECRETVALUE"].join("-")} and done`)).toBe(
       "key [redacted api key] and done",
     );
     expect(redactObserveText("Authorization: Bearer abc.def-ghi")).toBe("[redacted credential]");
-    expect(redactObserveText("OPENAI_API_KEY=sk-proj-abcdefghij")).toContain("[redacted");
+    expect(redactObserveText(`OPENAI_API_KEY=${["sk-proj", "abcdefghij"].join("-")}`)).toContain(
+      "[redacted",
+    );
   });
 
   it("redacts the keys Google issues in place", () => {
@@ -180,7 +183,16 @@ describe("redactObserveText", () => {
     expect(text).toBe("[redacted credential]");
   });
 
-  it("never returns a Firstmate or crewmate system prompt", () => {
+  it("never returns the GM's or a helper's system prompt", () => {
+    expect(redactObserveText(`${FIRSTMATE_PERSONA}, the user's calm desktop. Extra.`)).toBe(
+      "[system prompt redacted]",
+    );
+    expect(
+      redactObserveText("You are a helper: a background worker aboard HeyGM, working for the GM."),
+    ).toBe("[system prompt redacted]");
+  });
+
+  it("never returns a system prompt saved under the older words", () => {
     expect(
       redactObserveText("You are Firstmate 3000, the user's calm desktop first officer. Extra."),
     ).toBe("[system prompt redacted]");
@@ -322,7 +334,9 @@ describe("redactDeep", () => {
   });
 
   it("is idempotent, so a record redacted twice is unchanged", () => {
-    const once = redactDeep({ text: "key sk-ant-api03-SECRET and Bearer tok.en" });
+    const once = redactDeep({
+      text: `key ${["sk-ant-api03", "SECRET"].join("-")} and Bearer tok.en`,
+    });
     expect(redactDeep(once)).toEqual(once);
   });
 });

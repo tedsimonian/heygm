@@ -28,10 +28,10 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "The captain tried to answer validation question card-validate-1, but nothing was approved: The version it asked about is no longer the pull request's head. Its unusable actions were removed. Record a fresh request with a new identity and revise that same card for the current facts; do not repeat an unknown effect.",
+        "The user tried to answer validation question card-validate-1, but nothing was approved: The version it asked about is no longer the pull request's head. Its unusable actions were removed. Record a fresh request with a new identity and revise that same card for the current facts; do not repeat an unknown effect.",
     },
     {
-      name: "on the first mate's gap card",
+      name: "on the GM's gap card",
       wake: {
         facts: {
           kind: "validation-question-stale",
@@ -41,7 +41,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "The captain tried to accept your gaps on the first mate's card card-fm-10-709d37, but nothing was approved: The required gap changed; ask again. Its unusable actions were removed. Record a fresh gap request for the current gap and ask about it on your own card.",
+        "The user tried to accept your gaps on the GM's card card-fm-10-709d37, but nothing was approved: The required gap changed; ask again. Its unusable actions were removed. Record a fresh gap request for the current gap and ask about it on your own card.",
     },
   ],
   "validation-gaps-decided": [
@@ -56,7 +56,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "The captain answered your gap requests on the first mate's card card-fm-10-709d37. Accepted without live proof: gap-outgoing-off, gap-move-reach. Still held: gap-local-only-start. An accepted gap stays accepted on every later version until its check runs and fails or leaves the list of checks, so ask about it on no card again.",
+        "The user answered your gap requests on the GM's card card-fm-10-709d37. Accepted without live proof: gap-outgoing-off, gap-move-reach. Still held: gap-local-only-start. An accepted gap stays accepted on every later version until its check runs and fails or leaves the list of checks, so ask about it on no card again.",
     },
     {
       name: "none accepted",
@@ -69,7 +69,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "The captain answered your gap requests on the first mate's card card-fm-11-a1b2c3. Accepted without live proof: none. Still held: gap-outgoing-off. An accepted gap stays accepted on every later version until its check runs and fails or leaves the list of checks, so ask about it on no card again.",
+        "The user answered your gap requests on the GM's card card-fm-11-a1b2c3. Accepted without live proof: none. Still held: gap-outgoing-off. An accepted gap stays accepted on every later version until its check runs and fails or leaves the list of checks, so ask about it on no card again.",
     },
   ],
   "answer-closed": [
@@ -125,12 +125,12 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] the captain added heygm (repo_id b3483155) on its setup card: delivery direct-pr, care standard. Its care could not be saved. The card said you start this once it is added: the large-file audit. Start it now.",
+        "[fm-op] the user added heygm (repo_id b3483155) on its setup card: delivery direct-pr, care standard. Its care could not be saved. The card said you start this once it is added: the large-file audit. Start it now.",
     },
     {
       name: "added bare",
       wake: { facts: { kind: "project-setup", outcome: "added", name: "heygm" } },
-      words: "[fm-op] the captain added heygm (repo_id unknown) on its setup card.",
+      words: "[fm-op] the user added heygm (repo_id unknown) on its setup card.",
     },
     {
       name: "already there, with work",
@@ -144,19 +144,19 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] heygm (repo_id b3483155) was already on the captain's list when they confirmed its setup card, so nothing changed. The card said you start this once it is added: the large-file audit. Start it now.",
+        "[fm-op] heygm (repo_id b3483155) was already on the user's list when they confirmed its setup card, so nothing changed. The card said you start this once it is added: the large-file audit. Start it now.",
     },
     {
       name: "already there, bare",
       wake: { facts: { kind: "project-setup", outcome: "already", name: "heygm" } },
       words:
-        "[fm-op] heygm (repo_id unknown) was already on the captain's list when they confirmed its setup card, so nothing changed.",
+        "[fm-op] heygm (repo_id unknown) was already on the user's list when they confirmed its setup card, so nothing changed.",
     },
     {
       name: "not now",
       wake: { facts: { kind: "project-setup", outcome: "not-now", name: "heygm" } },
       words:
-        "[fm-op] the captain did not add heygm: they chose Not now on its setup card, or closed it. Nothing was added, so do not start work that needs it; ask again only if they do.",
+        "[fm-op] the user did not add heygm: they chose Not now on its setup card, or closed it. Nothing was added, so do not start work that needs it; ask again only if they do.",
     },
     {
       name: "failed with a reason",
@@ -169,13 +169,13 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] the captain confirmed the setup card for heygm, and it could not be added: the clone was refused. Nothing was added.",
+        "[fm-op] the user confirmed the setup card for heygm, and it could not be added: the clone was refused. Nothing was added.",
     },
     {
       name: "failed with none",
       wake: { facts: { kind: "project-setup", outcome: "failed", name: "heygm" } },
       words:
-        "[fm-op] the captain confirmed the setup card for heygm, and it could not be added: no reason was given. Nothing was added.",
+        "[fm-op] the user confirmed the setup card for heygm, and it could not be added: no reason was given. Nothing was added.",
     },
     {
       name: "batch answered with mixed row outcomes and work",
@@ -198,7 +198,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words: [
-        "[fm-op] the captain answered the batch setup card:",
+        "[fm-op] the user answered the batch setup card:",
         "- alpha: added (repo_id r-alpha): changes go as pull requests (direct-pr).",
         "- beta: already on the list (repo_id r-beta), so nothing changed.",
         "- gamma: not ticked, so not added.",
@@ -217,7 +217,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] the captain did not add alpha, beta: they chose Not now on the batch setup card, or closed it. Nothing was added, so do not start work that needs them; ask again only if they do.",
+        "[fm-op] the user did not add alpha, beta: they chose Not now on the batch setup card, or closed it. Nothing was added, so do not start work that needs them; ask again only if they do.",
     },
   ],
   "forge-sign-in": [
@@ -233,7 +233,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain finished signing in to GitHub (github.com) after choosing Sign in to GitHub on card "Sign in to GitHub to clone alori" (alori-sign-in). Continue from where that card left off.',
+        '[fm-op] the user finished signing in to GitHub (github.com) after choosing Sign in to GitHub on card "Sign in to GitHub to clone alori" (alori-sign-in). Continue from where that card left off.',
     },
   ],
   "terminal-step": [
@@ -250,7 +250,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] the captain pressed Run in Terminal on step \"Rebuild this Mac's system\" (INF-7, card card-rebuild) on Studio, and the command exited with status 1. The step is offered again, as It failed is. Answer on that card: find out why, and correct the step or offer the captain what to do next.\nThe end of its output:\n````\nerror: attribute 'darwin-rebuild' missing\n```quoted```\n````",
+        "[fm-op] the user pressed Run in Terminal on step \"Rebuild this Mac's system\" (INF-7, card card-rebuild) on Studio, and the command exited with status 1. The step is offered again, as It failed is. Answer on that card: find out why, and correct the step or offer the user what to do next.\nThe end of its output:\n````\nerror: attribute 'darwin-rebuild' missing\n```quoted```\n````",
     },
     {
       name: "the folder was off the step's version, so nothing ran",
@@ -265,7 +265,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] the captain pressed Run in Terminal on step \"Rebuild this Mac's system\" (INF-7, card card-rebuild) on Studio, and nothing ran: its folder is at 0123456789abcdef0123456789abcdef01234567, not the step's version. The step is offered again, as It failed is. Answer on that card: find out why, and correct the step or offer the captain what to do next.",
+        "[fm-op] the user pressed Run in Terminal on step \"Rebuild this Mac's system\" (INF-7, card card-rebuild) on Studio, and nothing ran: its folder is at 0123456789abcdef0123456789abcdef01234567, not the step's version. The step is offered again, as It failed is. Answer on that card: find out why, and correct the step or offer the user what to do next.",
     },
   ],
   "device-add": [
@@ -282,7 +282,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain chose on your card to add the computer at sam@100.94.48.29, and it is on the list now as vps (device id d-7f3a). The app finished with: "vps starts running work the next time sam logs in." Tell the captain it was added, with anything those words say is still to do, and offer the next step toward what they asked it for, such as moving you there when they want you to live on it.',
+        '[fm-op] the user chose on your card to add the computer at sam@100.94.48.29, and it is on the list now as vps (device id d-7f3a). The app finished with: "vps starts running work the next time sam logs in." Tell the user it was added, with anything those words say is still to do, and offer the next step toward what they asked it for, such as moving you there when they want you to live on it.',
     },
     {
       name: "refused, with its two lines",
@@ -298,7 +298,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain chose on your card to add the computer at 100.94.48.29, and it was not added. The app said: "Could not reach 100.94.48.29." "Check its address and that it is awake, then ask again." Tell the captain in full what happened and what it says to do, and offer the next step on one card: what those words say to try, or another way to add it.',
+        '[fm-op] the user chose on your card to add the computer at 100.94.48.29, and it was not added. The app said: "Could not reach 100.94.48.29." "Check its address and that it is awake, then ask again." Tell the user in full what happened and what it says to do, and offer the next step on one card: what those words say to try, or another way to add it.',
     },
   ],
   "project-change": [
@@ -313,7 +313,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "The captain answered the app’s project change card “Run heygm on Builder”: applied. Builder now runs its tasks. Read the current project values before starting work. This is an outcome, not permission for another change.",
+        "The user answered the app’s project change card “Run heygm on Builder”: applied. Builder now runs its tasks. Read the current project values before starting work. This is an outcome, not permission for another change.",
     },
     {
       name: "not now",
@@ -321,7 +321,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         facts: { kind: "project-change", outcome: "not-now", title: "Run heygm on Builder" },
       },
       words:
-        "The captain answered the app’s project change card “Run heygm on Builder”: not-now. Read the current project values before starting work. This is an outcome, not permission for another change.",
+        "The user answered the app’s project change card “Run heygm on Builder”: not-now. Read the current project values before starting work. This is an outcome, not permission for another change.",
     },
   ],
   "setting-change": [
@@ -335,7 +335,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain pressed the app\'s card "Turn off the System resource scheduler on Studio?": the setting is changed. This is an outcome, not permission for another change.',
+        '[fm-op] the user pressed the app\'s card "Turn off the System resource scheduler on Studio?": the setting is changed. This is an outcome, not permission for another change.',
     },
     {
       name: "nothing changed",
@@ -348,12 +348,12 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] the captain pressed the app\'s card "Turn off the System resource scheduler on Studio?": nothing changed, and the card is up again with what stands now. What this card said has changed, so nothing was done. This is an outcome, not permission for another change.',
+        '[fm-op] the user pressed the app\'s card "Turn off the System resource scheduler on Studio?": nothing changed, and the card is up again with what stands now. What this card said has changed, so nothing was done. This is an outcome, not permission for another change.',
     },
   ],
   "answer-missing": [
     {
-      name: "a reply under a card the crewmate owns",
+      name: "a reply under a card the helper owns",
       wake: {
         facts: {
           kind: "answer-missing",
@@ -365,10 +365,10 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was a reply under your card "Restructure status" (card-f). Your card was refused because the crewmate\'s card card-a is already on screen for that work: write on it with emit_card and its id. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] Nothing took effect after the user\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was a reply under your card "Restructure status" (card-f). Your card was refused because the helper\'s card card-a is already on screen for that work: write on it with emit_card and its id. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
-      name: "a reply under the first mate's own card names its thread alone (INF-5202)",
+      name: "a reply under the GM's own card names its thread alone (INF-5202)",
       wake: {
         facts: {
           kind: "answer-missing",
@@ -378,7 +378,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is that cosmetic or legal?". It was the captain\'s message 5897, a reply under your card "Google sign-in ownership" (card-fm-11). Answer it once, in that card\'s thread: emit_card with id card-fm-11, reply and answers_message 5897. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] Nothing took effect after the user\'s message, so they have no answer yet. Their words, verbatim: "Is that cosmetic or legal?". It was the user\'s message 5897, a reply under your card "Google sign-in ownership" (card-fm-11). Answer it once, in that card\'s thread: emit_card with id card-fm-11, reply and answers_message 5897. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "filed on a task, owner unnamed",
@@ -392,7 +392,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Your card was refused because the crewmate\'s card is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true. A reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-10". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] Nothing took effect after the user\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Your card was refused because the helper\'s card is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true. A reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-10". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "a refused card",
@@ -405,7 +405,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". Your card was refused. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-11". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] Nothing took effect after the user\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". Your card was refused. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-11". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       // Issue #880: a message typed outside any card has no number, and a
@@ -419,7 +419,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "What changed in the meter?". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "cd2762b0". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] Nothing took effect after the user\'s message, so they have no answer yet. Their words, verbatim: "What changed in the meter?". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "cd2762b0". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "work that ended unanswered",
@@ -433,7 +433,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] The work for the captain\'s message ended with no card that answers it: 479823ee "Restructure the wakes file", b9299a73 "Review: Restructure the wakes file", so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Show them the answer the work found now with emit_card and answering true, from its record. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-12". If another task took the work over, link it as the replacement with link_tasks instead. Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] The work for the user\'s message ended with no card that answers it: 479823ee "Restructure the wakes file", b9299a73 "Review: Restructure the wakes file", so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Show them the answer the work found now with emit_card and answering true, from its record. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-12". If another task took the work over, link it as the replacement with link_tasks instead. Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
   ],
   "taken-back": [
@@ -450,7 +450,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] The captain took back their message ask-21, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked, and finish this turn without it: every call for it is refused from now on, including one that names no message. Work for another message names that message\'s ask_id. Once this turn ends, the app lists what it already caused for you to undo.',
+        '[fm-op] The user took back their message ask-21, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked, and finish this turn without it: every call for it is refused from now on, including one that names no message. Work for another message names that message\'s ask_id. Once this turn ends, the app lists what it already caused for you to undo.',
     },
     {
       name: "after the turn, what it caused by task key and the replacement",
@@ -472,7 +472,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] The captain took back their message ask-22, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked. What it already caused: create_task on task 5c1e9a07 (INF-12) "Delete the old logs"; emit_card (card-logs). Undo each that came only from this message: drop a task it filed, stop a crewmate it started and keep its work, close a card it raised, tell a crewmate it steered to ignore those words, cancel a schedule it made, and retire knowledge or a direction it recorded. Set ask_id to "" on each of these calls. They replaced it with a new message: "Start a task to archive the old logs". That message is their request now: keep what it still asks for. Close with one line for the captain saying what you undid and what you cannot undo, such as a message already sent elsewhere or a merge already made.',
+        '[fm-op] The user took back their message ask-22, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked. What it already caused: create_task on task 5c1e9a07 (INF-12) "Delete the old logs"; emit_card (card-logs). Undo each that came only from this message: drop a task it filed, stop a helper it started and keep its work, close a card it raised, tell a helper it steered to ignore those words, cancel a schedule it made, and retire knowledge or a direction it recorded. Set ask_id to "" on each of these calls. They replaced it with a new message: "Start a task to archive the old logs". That message is their request now: keep what it still asks for. Close with one line for the user saying what you undid and what you cannot undo, such as a message already sent elsewhere or a merge already made.',
     },
     {
       name: "after the turn, nothing recorded",
@@ -487,12 +487,12 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] The captain took back their message ask-23, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked. The app recorded nothing it caused. Close with one line for the captain saying what you undid and what you cannot undo, such as a message already sent elsewhere or a merge already made.',
+        '[fm-op] The user took back their message ask-23, sent 2026-11-05T18:32:08.000Z. Their words, verbatim: "Start a task to delete the old logs". Do not carry out what it asked. The app recorded nothing it caused. Close with one line for the user saying what you undid and what you cannot undo, such as a message already sent elsewhere or a merge already made.',
     },
   ],
 };
 
-pinWakeWords("the first mate's wakes of the captain's moves, byte for byte", CASES);
+pinWakeWords("the GM's wakes of the user's moves, byte for byte", CASES);
 
 // #454: on an unsafe data reader's card, the crewmate's line in a settled
 // close is the reader's words, so it reaches the first mate marked, as the

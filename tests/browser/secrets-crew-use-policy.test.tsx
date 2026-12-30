@@ -5,6 +5,7 @@ import { INTEGRATION_RULE_WORDS } from "../../src/shared/integrations";
 import type { SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Intent: INF-17770's review, on the captain's pick "the warning appears only
@@ -39,7 +40,7 @@ test("a secret saved at Always allowed shows no warning while the policy turns t
     fakeBridge({ ...home, "inf:secrets:shown": { shown: true }, "inf:secrets:view": view }),
   );
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   await userEvent.click(page.getByText("Map tiles", { exact: true }));
 
   const saved = page.getByRole("radio", { name: INTEGRATION_RULE_WORDS.allow, exact: true });

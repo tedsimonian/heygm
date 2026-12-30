@@ -25,7 +25,7 @@ const card: Card = {
   author: "crewmate",
   priority: 30,
   title: "Choose how the export runs",
-  meta: "crewmate 1",
+  meta: "helper 1",
   body: "<fieldset><legend>Format</legend></fieldset>",
   actions: [{ id: "go", label: "Approve and build", variant: "primary" }],
   status: "ready",

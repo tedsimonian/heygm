@@ -31,6 +31,7 @@ import {
   WHERE_FILE,
 } from "./scenarios/movedFolder";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
 const git = (folder: string, ...args: string[]) =>
@@ -112,7 +113,7 @@ test("a project follows its moved folder with its open tasks, one of them mid-tu
     const nameFolder = async (path: string): Promise<void> => {
       if (!(await field.isVisible())) {
         await pressWindowKey(app, ",", ["meta"]);
-        await pressKey(page.locator('[role="tab"][id$="-tab-projects"]'), "Enter");
+        await openSettingsPlace(page, "projects", { keys: true });
         await settings.getByRole("button", { name: repo.name }).click();
       }
       await field.fill(path);
@@ -171,6 +172,14 @@ test("a project follows its moved folder with its open tasks, one of them mid-tu
       .toEqual(["idle", true]);
     expect(midTurn.startsWith(moved)).toBe(true);
     expect(readFileSync(midTurn, "utf8")).toBe("feat: read the meter\n");
+
+    // Its turn over, the app commits all it left (docs/orchestrator-contract.md), in the moved folder too.
+    await expect
+      .poll(() => git(copy, "log", "-2", "--format=%s", "--name-only"), { timeout: 60_000 })
+      .toBe(
+        `${COPY_TASK}\n\nloose.txt\nreading.txt\nstaged.txt\nfeat: read the meter\n\nreading.txt\n`,
+      );
+    expect(git(copy, "status", "--porcelain=v1")).toBe("");
 
     await say(`${GO_ON}${task(COPY_TASK)?.key}`);
     await expect

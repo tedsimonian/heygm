@@ -102,6 +102,14 @@
   [data-last-turn-pair]:is(:hover, :has(button:focus))::before {
   opacity: 1;
 }
+/* While the board stands closer than the whole of it, it may lie under the
+   strip, whose words stay readable on the same fill. */
+html[data-crew-closer-view] [data-last-turn]:not([data-last-turn-fade="hidden"])::before,
+html[data-crew-closer-view]
+  [data-last-turn][data-last-turn-fade="hidden"]
+  [data-last-turn-pair]::before {
+  opacity: 1;
+}
 /* Each round takes presses 5 px into the gap beside it and 6 px past its
    sides, so a press anywhere inside the lit strip opens a round: the one
    nearest it. The two reaches meet in the 10 px between rounds. */
@@ -170,14 +178,14 @@
    never on its own. */
 [data-last-turn] .card-name {
   display: inline-flex;
-  flex: 0 1 auto;
+  flex: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
   max-width: 45%;
   height: 18px;
   margin: 0;
-  margin-inline-end: 8px;
+  margin-inline-end: 4px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-s);
@@ -222,7 +230,7 @@
   box-sizing: border-box;
   max-width: 75%;
   height: 22px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 11px 11px 4px 11px;
   background: color-mix(in srgb, var(--fg-1) 8%, transparent);
 }
@@ -236,7 +244,7 @@
   box-sizing: border-box;
   max-width: 75%;
   height: 22px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 11px 11px 4px 11px;
   background: color-mix(in srgb, var(--fg-1) 8%, transparent);
 }
@@ -299,16 +307,16 @@ button[data-last-turn-bubble] {
   color: var(--hot);
   transition-duration: var(--dur-fast);
 }
-[data-last-turn] .mark .shell {
+[data-last-turn-mark] .shell {
   fill-rule: evenodd;
 }
-[data-last-turn] .mark .dots > path {
+[data-last-turn-mark] .dots > path {
   animation: fm-mark-dot 1.2s steps(1) infinite;
 }
-[data-last-turn] .mark .dots > path:nth-child(2) {
+[data-last-turn-mark] .dots > path:nth-child(2) {
   animation-delay: 0.4s;
 }
-[data-last-turn] .mark .dots > path:nth-child(3) {
+[data-last-turn-mark] .dots > path:nth-child(3) {
   animation-delay: 0.8s;
 }
 @keyframes fm-mark-dot {
@@ -320,7 +328,7 @@ button[data-last-turn-bubble] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-last-turn] .mark .dots > path {
+  [data-last-turn-mark] .dots > path {
     animation: none;
   }
 }
@@ -459,4 +467,25 @@ button[data-last-turn-bubble] {
 }
 [data-last-turn-pair][data-taken-back] [data-last-turn-bubble="you"] .words {
   text-decoration: line-through;
+}
+
+/* A wide window gives a card's name a little more of the line. */
+@media (min-width: 900px) {
+  [data-last-turn] .card-name {
+    max-width: 54%;
+  }
+}
+
+/* Over the facts the older round would stand on the board in a low window, so
+   it leaves with its room: the strip, its fill and its presses end at the
+   newest round. The height LastTurn sets counts both rounds. */
+@media (max-height: 860px) {
+  [data-last-turn-slot]:has([data-studio-facts]) {
+    [data-last-turn] {
+      height: auto !important;
+    }
+    [data-round]:has(> [data-older]) {
+      display: none;
+    }
+  }
 }

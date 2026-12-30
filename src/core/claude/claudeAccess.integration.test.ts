@@ -136,7 +136,7 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
       "the gateway saw the refused token, then the renewed one",
     ).toEqual(["gateway-token-1", "gateway-token-2"]);
     expect(token?.runs(), "the client ran the command again after the refusal").toBe(2);
-    expect(JSON.stringify(events), "the answer reached the crewmate").toContain(
+    expect(JSON.stringify(events), "the answer reached the helper").toContain(
       "Aye from the gateway.",
     );
   });

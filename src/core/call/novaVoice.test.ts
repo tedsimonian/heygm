@@ -105,7 +105,7 @@ it("moves a long call to a new stream with the conversation, the card and the wo
   // The stream that asked is gone, so its result reaches the new one in words.
   session.sendResult("t1", "Merged the footer fix.", true);
   await vi.waitFor(() => expect(told(lines[1]).at(-1)).toContain("Merged the footer fix."));
-  expect(told(lines[1]).at(-1)).toMatch(/^USER: \[Not the captain speaking/);
+  expect(told(lines[1]).at(-1)).toMatch(/^USER: \[Not the user speaking/);
   expect(told(lines[0]).join()).not.toContain("Merged the footer fix.");
   expect(closed).toEqual([]);
 });

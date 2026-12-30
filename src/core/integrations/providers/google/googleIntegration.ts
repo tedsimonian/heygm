@@ -473,7 +473,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       return token ? out.split(token).join(REDACTED) : out;
     },
     call: (id, action, input, caller, confirmed) => byId(id).call(action, input, caller, confirmed),
-    look: (id, event, cursor, filter) => byId(id).look(event, cursor, filter),
+    look: (id, event, cursor, filter, tell) => byId(id).look(event, cursor, filter, tell),
     close: async () => {
       await letHeldGo().catch(() => undefined);
       await Promise.all([...accounts.values()].map((account) => account.close()));

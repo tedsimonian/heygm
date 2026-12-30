@@ -6,7 +6,7 @@
  */
 export const PROTECTED_INTENTS = [
   "consent",
-  "what reaches the captain",
+  "what reaches the user",
   "merges",
   "tests",
   "private data",

@@ -56,7 +56,7 @@ const ANSWERS = {
       items: [
         digestItem(117, {
           sinceCrewReply:
-            "After the crew's acknowledgement, the author added that the shortcut also stops working when switching displays, not only after sleep.",
+            "After the helpers' acknowledgement, the author added that the shortcut also stops working when switching displays, not only after sleep.",
           problem:
             "The global keyboard shortcut stops responding after the computer wakes from sleep.",
           version: "0.8.12",
@@ -75,7 +75,7 @@ const ANSWERS = {
       items: [
         digestItem(210, {
           sinceCrewReply:
-            "The crew has not replied. The item has no comments, and its body is empty.",
+            "The helpers have not replied. The item has no comments, and its body is empty.",
           problem: "",
           version: null,
           steps: [],
@@ -103,7 +103,7 @@ const ANSWERS = {
           number: 210,
           kind: "issue",
           author: "reporter-210",
-          body: "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._\n\nThanks for opening this issue, @reporter-210.\n\nWe read it, but the body is empty. It doesn't say what you did, what you saw, or which version you used, so we can't turn it into steps to reproduce.\n\nCould you add the following?\n\n- The version of the project you were using.\n- The steps you took, in order.\n- What you saw, and what you expected instead.\n- Any error text, copied exactly.\n\nThe issue waits on you. Once you've added these, it goes back into triage and we'll read it again.\n\n<!-- heygm-triage v1 disposition=needs-info -->",
+          body: "_Written by a HeyGM helper, an AI agent working for this project's maintainer._\n\nThanks for opening this issue, @reporter-210.\n\nWe read it, but the body is empty. It doesn't say what you did, what you saw, or which version you used, so we can't turn it into steps to reproduce.\n\nCould you add the following?\n\n- The version of the project you were using.\n- The steps you took, in order.\n- What you saw, and what you expected instead.\n- Any error text, copied exactly.\n\nThe issue waits on you. Once you've added these, it goes back into triage and we'll read it again.\n\n<!-- heygm-triage v1 disposition=needs-info -->",
           noMark: false,
           disposition: "needs-info",
           offer: null,

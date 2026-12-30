@@ -174,7 +174,7 @@ it("opts in only to this Mac's file and skills, with project names winning and n
   const on = await served(true);
   expect(on).toContain("Personal tone: concise sentences.");
   expect(on).toContain("personal_instructions");
-  expect(on).toContain("Crew rules win on delivery");
+  expect(on).toContain("Helper rules win on delivery");
   expect(on).toContain("Personal rivet guidance.");
   expect(on).toContain("Project design wins.");
   expect(on).not.toContain("Personal design, shadowed.");

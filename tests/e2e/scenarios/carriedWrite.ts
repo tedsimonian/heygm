@@ -95,7 +95,7 @@ const effectRequest = (marker: string, head: string) => ({
   purpose: "Read back the label the intake form puts on a new issue",
   lastingEffects: "An issue that stays until it is closed",
   cleanup: "Close the test issue after the check",
-  access: "The captain's GitHub sign-in through the app",
+  access: "The user's GitHub sign-in through the app",
   preChange: false,
   prerequisitePublication: false,
   forgeWrite: {
@@ -134,7 +134,7 @@ const write = (marker: string): ScriptedCall => ({
   },
 });
 
-const WAITING = { minutes: 30, waiting_for: "The captain's answer on the issue card" };
+const WAITING = { minutes: 30, waiting_for: "The user's answer on the issue card" };
 const HEAD = /\b[0-9a-f]{40}\b/;
 const ASSIGNMENT = /with kind review, head ([a-f0-9]{40}) and revision (\d+)/g;
 const PROOF = REVIEW_HANDOFF_NEXT.proof;
@@ -209,7 +209,7 @@ function reviewerMove(body: string): ScenarioAnswer {
         code: "clear",
         risk: { level: "low", why: "One test issue, closed after the check." },
         coverage: "complete",
-        coverageReason: "Both checks cover the captain's words.",
+        coverageReason: "Both checks cover the user's words.",
         effects: [EFFECT_ID],
         omitted: [],
         verdict: "inconclusive",
@@ -325,7 +325,7 @@ function builderMove(body: string, marker: string): ScenarioAnswer {
           },
         ],
       };
-    return { text: "The issue card waits for the captain." };
+    return { text: "The issue card waits for the user." };
   }
   return { text: "" };
 }

@@ -5,6 +5,7 @@ import { minimumWindowSize, resizeWindow } from "./layout";
 import { MOCK_MODEL_LABEL, MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import {
   FM_SIGN_OFF_CARD_TITLE,
   FM_SIGN_OFF_PROMPT_MARKER,
@@ -34,7 +35,7 @@ test("the first mate's decision shows its model and applied effort on the home a
       level: m.settingsReasoningMedium(),
     });
     const homeCard = shownCard(home.page, FM_SIGN_OFF_CARD_TITLE);
-    await expect(homeCard.locator("[data-model-chip]")).toHaveText(label);
+    await expect(await openAdvancedTab(home.page, "ai")).toContainText(label);
     await regionShot(homeCard, test.info().outputPath("evidence", "home-card.png"));
     const invite = await home.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
     guest = await launchApp({ env: { HEYGM_DEVICE_NAME: "Studio" } });
@@ -47,8 +48,8 @@ test("the first mate's decision shows its model and applied effort on the home a
     );
     await resizeWindow(guest.app, guest.page, await minimumWindowSize(guest.app));
     const pairedCard = shownCard(guest.page, FM_SIGN_OFF_CARD_TITLE);
-    await expect(pairedCard.locator("[data-model-chip]")).toHaveText(label);
-    const author = pairedCard.locator("[data-card-meta]");
+    await expect(await openAdvancedTab(guest.page, "ai")).toContainText(label);
+    const author = pairedCard.locator("[data-card-asks]");
     expect(await author.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     await regionShot(pairedCard, test.info().outputPath("evidence", "paired-card.png"));
     const id = await guest.page.evaluate(
@@ -62,7 +63,9 @@ test("the first mate's decision shows its model and applied effort on the home a
     const past = guest.page.locator("[data-response-card]").filter({
       has: guest.page.locator(`[data-past-card="${id}"]`),
     });
-    await expect(past.locator("[data-model-chip]")).toHaveText(label);
+    await expect(past.getByText(label)).toBeHidden();
+    await past.locator("[data-past-advanced] summary").click();
+    await expect(past.getByText(label)).toBeVisible();
     await regionShot(past, test.info().outputPath("evidence", "paired-card-reopened.png"));
   } finally {
     await guest?.close();

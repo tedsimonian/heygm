@@ -17,6 +17,7 @@ import { resizeWindow } from "./layout";
 import { arrangeMacUpdates } from "./macUpdateFixture";
 import { heroShot, regionShot } from "./pictures";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressWindowKey } from "./windowKeys";
 
 // The approved policy address plan (docs/managed-policy.md, "A policy
@@ -57,6 +58,7 @@ test("Policy address: a signed policy applies as a source Settings names, and a 
     await resizeWindow(app.app, page, { width: 1280, height: 1000 });
     await pressWindowKey(app.app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
+    await openSettingsPlace(page, "helpers");
     const addressRow = settingRow(page, "policy-address");
 
     await test.step("the signed policy turns task browsers off, from the address", async () => {
@@ -146,6 +148,7 @@ test("Policy address: a channel and a runbook it alone locks show the address as
     await resizeWindow(app.app, page, { width: 1280, height: 1000 });
     await pressWindowKey(app.app, ",", ["meta"]);
     await expect(settingsSection(page, "general")).toBeVisible();
+    await openSettingsPlace(page, "version");
     const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
 
     await test.step("the Update channel row reads Stable from the address, with no choice", async () => {
@@ -162,7 +165,7 @@ test("Policy address: a channel and a runbook it alone locks show the address as
     });
 
     await test.step("the Lessons runbook reads Off from the address, with no switch", async () => {
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const lessons = settingRow(page, "runbook-lessons");
       await expect(lessons.locator("[data-policy-locked-value]")).toHaveText(m.settingsPolicyOff());
       await expect(lessons.locator('[data-policy-locked="runbooks"]')).toHaveText(

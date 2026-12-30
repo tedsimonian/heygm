@@ -13,7 +13,7 @@ import { SecretVault } from "./vault";
 
 // Intent: INF-1109's recovery export is a fresh, private native operation. A
 // cancelled/locked/changed store writes nothing; uncertain file writes never retry.
-const TOKEN = "ya29.invented-recovery-owner-token";
+const TOKEN = ["ya29", "invented-recovery-owner-token"].join(".");
 afterEach(() => vi.restoreAllMocks());
 async function fixture() {
   const dir = scratchDir("secret-recovery-owner-");
@@ -136,7 +136,7 @@ describe("protected recovery export", () => {
             operation: "Search the web with Exa",
             inputDigest: sha256(query),
             read: true,
-            result: "Pages for the crewmate that asked",
+            result: "Pages for the helper that asked",
             secrets: { key: "exa-search-key" },
           },
           async run() {
@@ -163,7 +163,7 @@ describe("protected recovery export", () => {
     for (let n = 0; n < searches; n += 1) {
       const receipt = await requests.broker({
         id: `search-${n}`,
-        reason: "HeyGM searches the web with Exa for a crewmate, as your Web search list allows.",
+        reason: "HeyGM searches the web with Exa for a helper, as your Web search list allows.",
         broker: "web-search",
         input: { query: `electron showInactive ${n}` },
       });

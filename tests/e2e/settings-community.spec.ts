@@ -8,17 +8,14 @@ import { readSavedData } from "./savedData";
 import { runFromSearch } from "./windowKeys";
 
 /**
- * Settings → Community (INF-17153's approved plan; docs/release-notes.md
- * "The star ask"): GitHub, Discord and X, each opening its page in the
- * browser, and the star's two states. The addresses are typed here, the one
+ * The links under Settings' page list (INF-17153's approved plan; docs/release-notes.md
+ * "The star ask"): the project on GitHub, opening its page in the browser,
+ * and the star's two states. Discord and X stay out until their addresses
+ * are set. The addresses are typed here, the one
  * place that checks where each button takes the person.
  */
 const STAR_READ = "GET /user/starred/tedsimonian/heygm";
-const PAGES = [
-  ["community-github", "https://github.com/tedsimonian/heygm"],
-  ["community-discord", "https://heygm.invalid/community"],
-  ["community-x", "https://heygm.invalid/news"],
-] as const;
+const PAGES = [["community-github", "https://github.com/tedsimonian/heygm"]] as const;
 
 /** The system browser, replaced by a recorder: nothing here opens a page. */
 async function recordOpened(app: ElectronApplication): Promise<() => Promise<string[]>> {
@@ -30,11 +27,6 @@ async function recordOpened(app: ElectronApplication): Promise<() => Promise<str
     };
   });
   return () => app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
-}
-
-/** The captain's reply on INF-17177's merge card: every button reads Open, starred or not. */
-async function expectOpenButtons(page: Page): Promise<void> {
-  for (const [id] of PAGES) await expect(row(page, id).getByRole("button")).toHaveText("Open");
 }
 
 const rows = (page: Page) => page.locator("[data-community] [data-setting]");
@@ -76,17 +68,14 @@ test("Community opens from command search, and each row opens its page by keyboa
     const { app, page } = launched;
     const opened = await recordOpened(app);
     await runFromSearch(app, page, "settings.community");
-    await expect(rows(page)).toHaveCount(3);
+    await expect(rows(page)).toHaveCount(PAGES.length);
     const star = row(page, "community-github");
-    await expect(star).toContainText(m.settingsCommunityGitHubAsk());
+    await expect(star).toHaveAttribute("title", m.settingsCommunityGitHubAsk());
     // The command leaves the first button focused, so Enter and Tab reach every page.
-    await expect(
-      star.getByRole("button", { name: m.settingsCommunityGitHubOpen(), exact: true }),
-    ).toBeFocused();
-    await expectOpenButtons(page);
+    await expect(star).toBeFocused();
     for (const [index, [id]] of PAGES.entries()) {
       if (index > 0) await page.keyboard.press("Tab");
-      await expect(row(page, id).getByRole("button")).toBeFocused();
+      await expect(row(page, id)).toBeFocused();
       await page.keyboard.press("Enter");
       await expect.poll(async () => (await opened()).length).toBe(index + 1);
     }
@@ -96,7 +85,7 @@ test("Community opens from command search, and each row opens its page by keyboa
     expect(
       github.signedRequests().filter((entry) => /^(PUT|POST) .*starred/.test(entry.request)),
     ).toEqual([]);
-    await expect(star).toContainText(m.settingsCommunityGitHubAsk());
+    await expect(star).toHaveAttribute("title", m.settingsCommunityGitHubAsk());
   } finally {
     await launched.close();
     await github.close();
@@ -118,8 +107,7 @@ test("Community says the person starred the project, there and from a window con
     await runFromSearch(pro.app, pro.page, "settings.community");
     const starred = async (page: Page) => {
       const star = row(page, "community-github");
-      await expect(star).toContainText(m.settingsCommunityGitHubStarred());
-      await expectOpenButtons(page);
+      await expect(star).toHaveAttribute("title", m.settingsCommunityGitHubStarred());
     };
     await starred(pro.page);
 
@@ -137,7 +125,7 @@ test("Community says the person starred the project, there and from a window con
     const opened = await recordOpened(app);
     await runFromSearch(app, page, "settings.community");
     await starred(page);
-    for (const [id] of PAGES) await row(page, id).getByRole("button").click();
+    for (const [id] of PAGES) await row(page, id).click();
     await expect.poll(opened).toEqual(PAGES.map(([, url]) => url));
     // The visit is kept where the first mate lives, though only this window opened the page.
     await expect.poll(() => visitedAt(userDataDir)).toEqual(expect.any(Number));

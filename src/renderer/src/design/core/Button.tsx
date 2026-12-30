@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
-import { useState } from "react";
+import { Children, useState } from "react";
 import { useRestLabelWith } from "./restLabel";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -22,10 +22,9 @@ export type ButtonProps = {
   children?: React.ReactNode;
   style?: React.CSSProperties;
   /**
-   * The key that presses this button, drawn inside it (design skill Button,
-   * "A key inside a button"): quiet mono after the label, mostly in the room
-   * the padding already has; the label moves left, and the button widens by
-   * six pixels for the air the key needs, or by what a longer key needs.
+   * The key that presses this button. A button at rest shows only its words;
+   * the pointer's rest and the keyboard's focus show the words and the key in
+   * the app's label (./restLabel).
    */
   keys?: string;
   /**
@@ -54,6 +53,7 @@ const base: React.CSSProperties = {
   cursor: "pointer",
   display: "inline-flex",
   alignItems: "center",
+  justifyContent: "center",
   gap: 8,
   border: "var(--button-line) solid transparent",
   transition:
@@ -81,43 +81,9 @@ const variants: Record<ButtonVariant, React.CSSProperties> = {
 };
 
 const sizes: Record<ButtonSize, { padY: number; padX: number; fontSize?: string }> = {
-  sm: { padY: 6, padX: 12, fontSize: "var(--text-sm)" },
-  md: { padY: 9, padX: 16 },
-  lg: { padY: 12, padX: 22, fontSize: "var(--text-md)" },
-};
-
-/**
- * Where a key sits inside the button: one mono glyph at `--text-sm` is 0.6em
- * of 12.5px wide in JetBrains Mono, or `--key-glyph` wide in the code font
- * the captain chose, which the window measures (docs/fonts.md); the key ends
- * `KEY_INSET` inside the border,
- * and at least `KEY_GAP` separates it from the label. It sits on the label's
- * baseline (`keyLine`), not above it. The label moves left to make room, down
- * to `KEY_MIN_LEAD` before it, so a Mac key widens a button by six pixels: the
- * air the captain chose over a tighter fit inside the padding alone. A longer
- * key (Ctrl+1 on Linux) widens the button by what it needs.
- */
-const KEY_GLYPH = 7.5;
-const KEY_GAP = 6;
-const KEY_INSET = 7;
-const KEY_MIN_LEAD = 10;
-
-function keyPadding(size: ButtonSize, keys: string): React.CSSProperties {
-  const { padY, padX } = sizes[size];
-  const room = `calc(${KEY_INSET + KEY_GAP}px + ${keys.length} * var(--key-glyph, ${KEY_GLYPH}px))`;
-  const lead = `max(${KEY_MIN_LEAD}px, calc(${2 * padX}px - ${room}))`;
-  return { padding: `${padY}px ${room} ${padY}px ${lead}` };
-}
-
-// The key's line: the button's own font at the label's line height, between the
-// same paddings as the label, so its baseline is the label's; the key itself
-// is the mono inline on that baseline.
-const keyLine: React.CSSProperties = {
-  position: "absolute",
-  right: KEY_INSET,
-  display: "block",
-  whiteSpace: "nowrap",
-  pointerEvents: "none",
+  sm: { padY: 7, padX: 12, fontSize: "var(--text-sm)" },
+  md: { padY: 10.5, padX: 18 },
+  lg: { padY: 16, padX: 24, fontSize: "var(--text-md)" },
 };
 
 /**
@@ -141,12 +107,11 @@ const pendingLabelBox: React.CSSProperties = {
   paddingBlock: PENDING_LABEL_AIR,
 };
 
-const keyStyle: React.CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--text-sm)",
-  fontWeight: 500,
-  color: "color-mix(in srgb, currentColor 60%, transparent)",
-};
+/** The words a button shows, also beside a picture or a count it carries. */
+const wordsIn = (children: React.ReactNode): string | undefined =>
+  Children.toArray(children)
+    .filter((child) => typeof child === "string")
+    .join(" ") || undefined;
 
 export function Button({
   variant = "primary",
@@ -175,16 +140,14 @@ export function Button({
   const unavailable = disabled || pending;
   // The note on rest, the pointer's or the keyboard's focus (./restLabel).
   const restLabel = useRestLabelWith(
-    note,
-    { fact: true },
+    note ?? (keys ? wordsIn(children) : undefined),
+    { fact: note !== undefined, keys: note === undefined ? keys : undefined },
     { ref, onPointerEnter, onPointerLeave, onFocus, onBlur, onKeyDown },
   );
   const { padY, padX, fontSize } = sizes[size];
   const sized: React.CSSProperties = {
     ...(fontSize ? { fontSize } : {}),
-    ...(keys
-      ? { position: "relative", ...keyPadding(size, keys) }
-      : { padding: `${padY}px ${padX}px` }),
+    padding: `${padY}px ${padX}px`,
   };
   const hoverStyle: React.CSSProperties =
     hover && !unavailable && !off
@@ -240,22 +203,6 @@ export function Button({
           >
             {pendingLabel}
           </span>
-        </span>
-      )}
-      {keys && (
-        // Decoration: the button names its key in aria-keyshortcuts. A
-        // pending button shows its pending label alone.
-        <span
-          data-button-key=""
-          aria-hidden="true"
-          style={{
-            ...keyLine,
-            top: padY,
-            bottom: padY,
-            visibility: pending ? "hidden" : undefined,
-          }}
-        >
-          <span style={keyStyle}>{keys}</span>
         </span>
       )}
     </button>

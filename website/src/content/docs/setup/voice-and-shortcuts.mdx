@@ -1,0 +1,47 @@
+---
+title: Voice, shortcuts and schedules
+description: Talk to your studio, fly through it, or let it work while you're away.
+---
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
+
+Some notes are easier to give with your hands on a controller.
+
+<Try scene="voice" alt="A voice turns into lines of text, and the text turns into a job for one of the guys." />
+
+## Say it out loud
+
+Press the dictation key, on the right side of your keyboard, and talk. HeyGM turns your words into text on your own computer, so nothing you say has to leave it. It works in the message box, in your answers and all along the Roadmap, on a computer with a graphics card that has about 2.5 GB of memory free.
+
+## Call your GM
+
+Call your GM like you'd call a colleague. Talk through a design, go over the results that are waiting for you, and answer them out loud. Pick a voice in **Settings > AI and spending > Live voice**. Calls run on a voice model from your own account.
+
+## Reach anything from the keyboard
+
+Press `Ctrl+K`, or `⌘K` on a Mac, to search every command, card and setting. Type what you want and press Enter. Every command can have its own key, under **Settings > Keyboard and voice > Keyboard shortcuts**.
+
+## Let it run while you sleep
+
+Want your game to grow overnight? Turn on [Keep building](../../features/keep-building/). For everything else that should happen by itself, ask your GM.
+
+<Pick
+	title="What would you like to wake up to?"
+	answers={[
+		{ pick: 'A bug report', name: '"Every night, go through the newest version and tell me what broke."', text: "You'll know before your players do." },
+		{ pick: 'A devlog', name: '"On Fridays, write a short devlog from what changed this week."', text: "Ready to edit and post while you're still proud of it." },
+		{ pick: 'A sorted inbox', name: '"When someone opens an issue on GitHub, check if we\'ve seen it before."', text: 'Jobs can start on a time, or when something happens.' },
+	]}
+/>
+
+These are called automatic jobs. Leave HeyGM open and your computer awake, and a job you miss runs once when you're back. You can read, change, pause or delete each one in **Settings > GM and helpers > Automatic jobs**.
+
+## Make it yours
+
+Pick a theme or design one, choose the music your studio plays while it works, and switch HeyGM to your language.
+
+## Next steps
+
+- [Build a panel of your own](../plugins/#build-your-own-panel)
+- [Meet the studio](../../features/studio/)
+- [Set your limits](../costs/), before you leave it running overnight

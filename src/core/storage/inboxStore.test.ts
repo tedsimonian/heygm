@@ -222,7 +222,7 @@ describe("InboxStore", () => {
 
   it("a provider failure spends no attempt and backs off 90 s, 3, 5, 10, then 15 minutes, forever", () => {
     const { inbox, clock } = setup();
-    const id = inbox.enqueue("task-1", "the captain's reply");
+    const id = inbox.enqueue("task-1", "the user's reply");
     const minutes = (n: number) => n * 60_000;
     const waits: number[] = [];
     // Twelve failed turns: far past the three attempts the ladder allows a
@@ -254,7 +254,7 @@ describe("InboxStore", () => {
 
   it("a spent allowance is not asked again before its reset, however short the backoff", () => {
     const { inbox, clock } = setup();
-    const id = inbox.enqueue("task-1", "the captain's reply");
+    const id = inbox.enqueue("task-1", "the user's reply");
     const resetsAt = clock.now + 2 * 3_600_000;
     inbox.markDelivered([id]);
     inbox.releaseAfterProviderFailure([id], { notBefore: resetsAt });
@@ -533,7 +533,7 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
     facts: {
       kind: "idle-stall",
       task: { id: "t1", title: "Job" },
-      crewmate: "crewmate 1",
+      crewmate: "helper 1",
       key: "FI3-1",
       idleMs,
       thread: false,
@@ -593,7 +593,7 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
   });
 
   describe("a wake that goes out once per fact (migration 49)", () => {
-    const task = { id: "t1", title: "Fix", key: "SCR-1", crewmate: "crewmate 1" };
+    const task = { id: "t1", title: "Fix", key: "SCR-1", crewmate: "helper 1" };
     /** The still-down wake of the outage that began at `since`, `downMs` in. */
     const stillDown = (since: number, downMs: number) =>
       stillDownWake(task, { since, failures: 4 }, since + downMs);
@@ -650,7 +650,7 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
       inbox.ack([id ?? 0]);
       // Closing an offer has no authority over inbox_once. Intervening captain
       // activity and time beyond content dedupe likewise cannot reset it.
-      inbox.enqueue(FIRSTMATE_RECIPIENT, "Captain dismissed the freeze offer", "agent");
+      inbox.enqueue(FIRSTMATE_RECIPIENT, "User dismissed the freeze offer", "agent");
       clock.now += INBOX_DEDUPE_WINDOW_MS * 12;
       const restarted = new InboxStore(db, { now });
       const another = {

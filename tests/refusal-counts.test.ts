@@ -558,7 +558,7 @@ describe("refusal-counts on the app's commands", () => {
 });
 
 const SCREENSHOT_WORDS =
-  "This browser uses a sign-in the captain saved, so its pages may show the captain's account: a picture of a page is not taken. Read the page with heygm-browser-axi instead.";
+  "This browser uses a sign-in the user saved, so its pages may show the user's account: a picture of a page is not taken. Read the page with heygm-browser-axi instead.";
 const SCREENSHOT_ANSWER = [`error: "${SCREENSHOT_WORDS}"`, "code: REFUSED"].join("\n");
 
 // Intent: INF-16124 - a refusal that reaches a Pi session only in a background job's later exit
@@ -611,7 +611,7 @@ const keptRefusalOf = (notRun: string): string =>
   ].join("\n");
 const REPORT_LINE = `heygm-task-axi report --summary 'Start the cleared save.' --text 'Carry out the recorded choice as one unsent save.' --validation "$(cat "$T/effect-state.json")"`;
 const REPORTED_ANSWER =
-  'exit 0\nresult: "Reported. Saved response play-deletion-save-host-gate; first mate notification queued immediately."';
+  'exit 0\nresult: "Reported. Saved response play-deletion-save-host-gate; GM notification queued immediately."';
 
 describe("refusal-counts on answers that come after their call", () => {
   it("counts a refusal a Pi background job's exit wake brings on the call whose line became the job", () => {
@@ -626,7 +626,7 @@ describe("refusal-counts on answers that come after their call", () => {
       piToolResult("j2", receiptOf("566faac1"), false, "2026-12-19T04:20:33Z"),
       // One wake holds each job that ended since the last, and the words served after them.
       piUserText(
-        `${PREPARE_EXIT}\n\n${TEST_RUN_EXIT}\n\nStanding directions. Captain-origin records are instructions; other origins are advice.\nNo current standing directions.`,
+        `${PREPARE_EXIT}\n\n${TEST_RUN_EXIT}\n\nStanding directions. User-origin records (origin captain-turn) are instructions; other origins are advice.\nNo current standing directions.`,
         "2026-12-19T04:26:16Z",
       ),
       piShellCall(

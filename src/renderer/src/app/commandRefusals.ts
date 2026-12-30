@@ -100,6 +100,8 @@ export type WindowFacts = {
   viewerPointAt?: boolean;
   /** The picture viewer is open over a card, with its picture or recording to save. */
   viewerOpen?: boolean;
+  /** Whether an editor of the game's data is open, which Save saves too. */
+  editorOpen?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -125,7 +127,7 @@ export type WindowFacts = {
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
-  /** The shown card's Critique or Review carefully draws its model menu's chevron. */
+  /** The shown card's Critique or Review first draws its model menu's chevron. */
   cardsReviewModel?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;
@@ -134,6 +136,8 @@ export type WindowFacts = {
    * whose project has tags or that carries tags.
    */
   taskEditTags?: boolean;
+  /** The shown card or job has Advanced information to open or close. */
+  cardAdvanced?: boolean;
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
@@ -161,7 +165,13 @@ export type WindowFacts = {
 
 /** What stands where the home screen would. */
 const awayWords = (s: RefusalState): string =>
-  s.view === "story" ? m.storyHere() : m.refuseSettingsIsOpen();
+  s.view === "story"
+    ? m.storyHere()
+    : s.view === "editors"
+      ? m.editorsHere()
+      : s.view === "work"
+        ? m.shellWorkHere()
+        : m.refuseSettingsIsOpen();
 
 function cardRefusal(s: RefusalState): string | null {
   if (s.view !== "home") return awayWords(s);
@@ -288,6 +298,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.link-input",
   "cards.thread",
   "cards.thread-new",
+  "cards.advanced",
   "cards.show-info",
   "cards.show-timeline",
   "cards.show-cards",
@@ -461,6 +472,8 @@ const REFUSALS: Readonly<
   "cards.next-question": questionRefusal,
   "cards.previous-question": questionRefusal,
   "cards.unanswered-question": questionRefusal,
+  "cards.advanced": (s, facts) =>
+    cardRefusal(s) ?? (facts.cardAdvanced ? null : m.refuseNoAdvancedInformation()),
   "cards.show-info": (s) => tabRefusal(s, "cards.show-info"),
   "cards.show-timeline": (s) => tabRefusal(s, "cards.show-timeline"),
   "cards.show-cards": (s) => tabRefusal(s, "cards.show-cards"),
@@ -518,7 +531,8 @@ const REFUSALS: Readonly<
       ? m.refuseThisCardTakesNoReply()
       : null;
   },
-  "viewer.save-picture": (_s, facts) => (facts.viewerOpen ? null : m.refuseNoPictureIsOpen()),
+  "viewer.save-picture": (_s, facts) =>
+    facts.viewerOpen || facts.editorOpen ? null : m.refuseNoPictureIsOpen(),
   "cards.thread": (s, facts) => {
     const refused = cardRefusal(s);
     if (refused) return refused;
@@ -540,6 +554,9 @@ const REFUSALS: Readonly<
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
+  "words.open": () => null,
+  "editors.open": (s) => (s.view === "editors" ? m.editorsHere() : null),
+  "work.open": (s) => (s.view === "work" ? m.shellWorkHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

@@ -120,15 +120,15 @@ export function mcpSignIns(
     if (keyed(id)) {
       setHealth(id, "unavailable");
       return new McpSignedOutError(
-        `${nameOf(id)} did not accept its key. Remove it in Settings → Integrations and add it again with a new key.`,
+        `${nameOf(id)} did not accept its key. Remove it in Settings → Games and tools and add it again with a new key.`,
       );
     }
     access.delete(id);
     setHealth(id, "needs_reauth");
     return new McpSignedOutError(
       signInOf(id)
-        ? `${nameOf(id)} is signed out. Sign in again in Settings → Integrations.`
-        : `${nameOf(id)} asks for a sign-in. Sign in to it in Settings → Integrations.`,
+        ? `${nameOf(id)} is signed out. Sign in again in Settings → Games and tools.`
+        : `${nameOf(id)} asks for a sign-in. Sign in to it in Settings → Games and tools.`,
     );
   };
 
@@ -541,7 +541,7 @@ export function mcpSignIns(
         issued.accessToken,
       );
       throw new McpConnectError(
-        "HeyGM keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
+        "HeyGM keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Privacy and data.",
       );
     }
     // An attempt whose wait ended while it kept its keys never takes the

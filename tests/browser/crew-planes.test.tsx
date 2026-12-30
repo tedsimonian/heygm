@@ -10,7 +10,7 @@ import { openWindow } from "./window";
 
 /**
  * A full table (docs/crew-stage.md, "The cartridge table"): at the smallest
- * window every crewmate's cartridge is on it, the table stays inside the
+ * window every crewmate is on it, shown or counted, the table stays inside the
  * window and clear of the message box, and pointing at one cartridge still
  * opens its summary whole inside the window.
  *
@@ -23,6 +23,8 @@ import { openWindow } from "./window";
  */
 
 const CREW = 48;
+/** The tray shows this many of those who rest, and a number counts the others. */
+const SHOWN = 8;
 
 /** Where the crew's layer breaks the layout: past the window's edges, or over the message box. */
 function tableLosses(): string[] {
@@ -44,7 +46,7 @@ test(`at the smallest window ${CREW} crew all fit the stage above the prompt, an
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
   await expect.poll(crewOnTable).toBe(CREW);
-  await expect.poll(() => nearCrew().dataset.cartridgesAt?.split(" ").length).toBe(CREW);
+  await expect.poll(() => nearCrew().dataset.cartridgesAt?.split(" ").length).toBe(SHOWN);
   expect(tableLosses()).toEqual([]);
   // Pointing at one opens its summary, whole inside the window. Read once it
   // has settled: the task record fills it in after it opens, and the next

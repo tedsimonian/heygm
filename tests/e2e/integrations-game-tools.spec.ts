@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { GAME_TOOLS } from "../../src/shared/gameTools";
+import { GAME_TOOLS, isArtTool } from "../../src/shared/gameTools";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INTEGRATION_RULE_WORDS, INTEGRATIONS_MCP_WORDS } from "../../src/shared/integrations";
 import { NOTES_LIST_TITLE, SAMPLE_NOTES } from "../helpers/mcpStandIn";
@@ -9,13 +9,15 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { savedMcpHome, savedMcpServer } from "./mcpSavedHome";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
  * The game tools in Settings → Integrations (docs/integrations.md, "Game
  * tools" and "Paid actions").
  *
- * - Promised result: every game tool has a button beside the MCP picks; one
+ * - Promised result: every game tool has a button beside the MCP picks, the
+ *   art and sound tools on a page of their own; one
  *   that needs the person's folder or key opens its form filled in and
  *   connects only once that is given; a paid tool's actions say they cost
  *   credits and offer no Always allow.
@@ -48,10 +50,14 @@ test("the game tools' buttons open what each needs, and a paid action only ever 
   const tab = settingsSection(page, "integrations");
   await runFromSearch(app, page, "settings.integrations");
   const chips = tab.locator('[data-connect-chips="game-tools"]');
-  for (const tool of GAME_TOOLS)
-    await expect(
-      chips.getByRole("button", { name: m.integrationsMcpAdd({ name: tool.name }), exact: true }),
-    ).toBeVisible();
+  /** The page that adds these tools: art and sound have one, and the engines stand beside the work apps. */
+  const openTools = async (place: "art" | "links") => {
+    await openSettingsPlace(page, place, { keys: true });
+    for (const tool of GAME_TOOLS)
+      await expect(
+        chips.getByRole("button", { name: m.integrationsMcpAdd({ name: tool.name }), exact: true }),
+      ).toHaveCount(isArtTool(tool) === (place === "art") ? 1 : 0);
+  };
 
   const form = tab.locator("[data-integration-mcp-form]");
   const line = form.getByLabel(INTEGRATIONS_MCP_WORDS.runs, { exact: true });
@@ -59,6 +65,7 @@ test("the game tools' buttons open what each needs, and a paid action only ever 
   const chip = (id: string) => chips.locator(`[data-integration-game-tool="${id}"]`);
 
   await test.step("an engine asks for the project's folder first", async () => {
+    await openTools("links");
     await pressKey(chip("unity"), "Enter");
     await untilFocused(line);
     await expect(form.locator('[data-integration-game-tool-hint="unity"]')).toHaveText(
@@ -70,6 +77,7 @@ test("the game tools' buttons open what each needs, and a paid action only ever 
   });
 
   await test.step("a web tool asks for its key first", async () => {
+    await openTools("art");
     await pressKey(chip("pixellab"), "Enter");
     const key = form.getByLabel(m.integrationsMcpKey(), { exact: true });
     await untilFocused(key);

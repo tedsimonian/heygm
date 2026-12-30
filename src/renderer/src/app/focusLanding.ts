@@ -100,14 +100,17 @@ export function landLostFocus(): void {
   const overlay = isCardOverlayPage();
   // By its name, never its label, which reads in the app's language.
   const prompt = document.querySelector<HTMLElement>('[name="task-prompt"]');
+  // In the quiet studio with its chat closed, the button that opens it stands for the message box.
+  const door = prompt ?? document.querySelector<HTMLElement>("[data-talk-to-gm]");
   // Settings and the first-launch gate have no available main message: nothing to land on.
-  if (!overlay && (!prompt || !available(prompt))) {
+  const away = useShellStore.getState().view !== "home";
+  if (!overlay && (prompt ? !available(prompt) : away)) {
     waitingForCard = false;
     return;
   }
-  if (restedTyping && !overlay) {
+  if (restedTyping && !overlay && prompt) {
     waitingForCard = false;
-    prompt?.focus({ preventScroll: true });
+    prompt.focus({ preventScroll: true });
     return;
   }
   const area = stage();
@@ -127,7 +130,7 @@ export function landLostFocus(): void {
   // No card left, as when a key closed the last one: the main message, so
   // the words typed next reach it.
   waitingForCard = false;
-  prompt?.focus({ preventScroll: true });
+  door?.focus({ preventScroll: true });
 }
 
 export function focusLanding(): Landing & { stop: () => void } {

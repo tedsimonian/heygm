@@ -312,7 +312,8 @@ export type SessionReport = {
  * answer as recorded, like the repo tools they replaced, which recordings
  * from before the catalog still name. It binds no preferences writer, plugin
  * installer or knowledge store either: `personalize`, `install_plugin` and
- * the knowledge pair answer as recorded too, and so does the integrations
+ * the knowledge pair answer as recorded too, as does `story`, whose pages it
+ * does not hold, and so does the integrations
  * pair, which reaches GitHub through the captain's sign-in. `check_pr_ci` is
  * retired and answers as recorded for the same reason. No call is live in a
  * replay, so `say_on_call` answers as recorded too.
@@ -333,6 +334,7 @@ const RECORDED_ANSWER_TOOLS = new Set([
   "install_plugin",
   "knowledge",
   "record_knowledge",
+  "story",
   "integrations",
   "use_integration",
   "ask_secret",
@@ -1678,10 +1680,10 @@ class Replay {
   }
 }
 
-/** The newest captain message a refusal for leaving the source to the turn lists. */
+/** The newest user message a refusal for leaving the source to the turn lists. */
 function refusedMessage(text: string): string | undefined {
   if (!text.includes("name the one this action answers")) return undefined;
-  return [...text.matchAll(/the captain's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
+  return [...text.matchAll(/the user's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
 }
 
 /**

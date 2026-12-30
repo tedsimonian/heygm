@@ -4,6 +4,7 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { boardEntry, boardMore, boardPage, boardViewTab, focusedTileKey } from "./taskBoard";
 import {
   commandSearch,
@@ -20,8 +21,8 @@ import {
  * direction A, guard; docs/keyboard.md, "Key hints"; the captain: "the
  * tooltip should include the current keyboard shortcut assigned to the
  * button"): a person gives Open Automation a key in Keyboard settings and
- * Settings' Automation tab names it on rest, gives it another and the tab
- * names the new one, and removes it and the tab names none. A panel's page
+ * the Open button of Automatic jobs in Settings names it on rest, gives it
+ * another and the button names the new one, and removes it and it names none. A panel's page
  * reads its own commands' keys the same way (`PanelProps.keys`): the task
  * board's Find, Backlog, Done, Dropped and a tile's ⋯ name the keys the
  * Tasks panel's commands that do the same have now.
@@ -43,20 +44,24 @@ test("a control's label names the key its command has now, as Keyboard settings 
   try {
     const { app, page } = launched;
     const keyboard = keyboardSettings(page);
-    const tab = page.locator('[data-settings-tab="automation"]');
+    const open = page.locator('[data-settings-open="jobs"]');
     const label = page.locator("[data-icon-label]");
-    // The keyboard rests on the tab as a person's Tab would: the app's label shows.
-    const restOnTab = () => focusOn(tab, { focusVisible: true });
+    // The keyboard rests on the button as a person's Tab would: the app's label shows.
+    const restOnOpen = async () => {
+      await openSettingsPlace(page, "helpers");
+      await focusOn(open, { focusVisible: true });
+    };
 
     await openKeyboardSettings(app, page);
 
-    await test.step("with no key, the tab names none", async () => {
-      await expect(tab).not.toHaveAttribute("aria-keyshortcuts");
-      await restOnTab();
+    await test.step("with no key, the button names none", async () => {
+      await restOnOpen();
+      await expect(open).not.toHaveAttribute("aria-keyshortcuts");
       await expect(label).toBeHidden();
     });
 
-    await test.step("records F7 for Open Automation, and the tab's label names F7", async () => {
+    await test.step("records F7 for Open Automation, and the button's label names F7", async () => {
+      await openSettingsPlace(page, "keys");
       await startRecording(page, "settings.automation");
       await pressWindowKey(app, "F7");
       await expect(keyboard.verdict("settings.automation")).toHaveAttribute(
@@ -65,14 +70,15 @@ test("a control's label names the key its command has now, as Keyboard settings 
       );
       await endRecording(app, page, "Enter");
       await expect(keyboard.keys("settings.automation").locator("kbd")).toHaveText(["F7"]);
-      await expect(tab).toHaveAttribute("aria-keyshortcuts", "F7");
-      await restOnTab();
+      await restOnOpen();
+      await expect(open).toHaveAttribute("aria-keyshortcuts", "F7");
       await expect(label).toBeVisible();
-      await expect(label).toContainText("Automation");
+      await expect(label).toContainText("Automatic jobs");
       await expect(label).toContainText("F7");
     });
 
     await test.step("records F8 in its place, and the label follows", async () => {
+      await openSettingsPlace(page, "keys");
       await startRecording(page, "settings.automation");
       await pressWindowKey(app, "F8");
       await expect(keyboard.verdict("settings.automation")).toHaveAttribute(
@@ -81,17 +87,18 @@ test("a control's label names the key its command has now, as Keyboard settings 
       );
       await endRecording(app, page, "Enter");
       await expect(keyboard.keys("settings.automation").locator("kbd")).toHaveText(["F8"]);
-      await expect(tab).toHaveAttribute("aria-keyshortcuts", "F8");
-      await restOnTab();
+      await restOnOpen();
+      await expect(open).toHaveAttribute("aria-keyshortcuts", "F8");
       await expect(label).toContainText("F8");
       await expect(label).not.toContainText("F7");
     });
 
-    await test.step("removes the key, and the tab names none again", async () => {
+    await test.step("removes the key, and the button names none again", async () => {
+      await openSettingsPlace(page, "keys");
       await removeKeys(page, "settings.automation");
       await expect(keyboard.keys("settings.automation").locator("kbd")).toHaveCount(0);
-      await expect(tab).not.toHaveAttribute("aria-keyshortcuts");
-      await restOnTab();
+      await restOnOpen();
+      await expect(open).not.toHaveAttribute("aria-keyshortcuts");
       await expect(label).toBeHidden();
     });
   } finally {

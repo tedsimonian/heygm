@@ -21,12 +21,24 @@ export type GameCheckRow = {
 /** The row HeyGM adds itself when a map has no check that plays the game. */
 export const NOT_PLAYED_ROW = "nobody-played";
 
+/**
+ * What the basic check looks for in a game with no map (docs/game-map.md,
+ * "A game with no map"). Each is a row's id, and the card words it.
+ */
+export const BASIC_CHECKS = ["opens", "answers", "shows", "clean-log", "own-files"] as const;
+export type BasicCheckId = (typeof BASIC_CHECKS)[number];
+
+/** Whether the basic check opened the game, or why it did not. */
+export type BasicOutcome = "ran" | "no-page" | "elsewhere" | "not-opened";
+
 /** The checks HeyGM itself ran on one committed version of a game (docs/game-map.md). */
 export type GameCheck = {
   /** The commit it is about; it says nothing about any other. */
   head: string;
   at: number;
   rows: GameCheckRow[];
+  /** Set on a game with no map: these rows are HeyGM's own basic check. */
+  basic?: BasicOutcome;
 };
 
 /** The weakest answer among the rows, so one untested part is never hidden by the passes around it. */

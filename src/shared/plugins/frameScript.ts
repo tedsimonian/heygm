@@ -28,6 +28,7 @@ import { FRAME_PRIVATE_SCRIPT } from "./framePrivateScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
+import { FRAME_WORDS_SCRIPT } from "./frameWordsScript";
 import { READ_VALUE_DECODER } from "./readTransfer";
 
 /**
@@ -228,6 +229,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   ${FRAME_FIND_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
+  ${FRAME_WORDS_SCRIPT}
   var nextId = 1;
   var pending = {};
   var subscriptions = {};
@@ -243,7 +245,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var documentId = Date.now().toString(36) + Math.random().toString(36).slice(2);
   var capped = new WeakSet();
   var theme = document.documentElement.getAttribute("data-theme") || "dark";
-  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null };
+  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null, page: undefined };
   var KEY_IN_TEXT = new RegExp(${JSON.stringify(`${TASK_KEY_IN_TEXT}|${KNOWLEDGE_ID_IN_TEXT}`)}, "g");
   var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-inf-action], [data-inf-draft], [contenteditable]";
   var ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(URL_IN_TEXT)}, "gi");
@@ -512,9 +514,16 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     } else if (data.type === "form") {
       form.fill = Array.isArray(data.fill) ? data.fill : null;
       form.locked = data.readOnly === true;
+      if (data.page !== undefined) form.page = data.page;
       if (hold) hold.form = true;
       else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startForm);
       else startForm();
+    } else if (data.type === "page") {
+      if (form.page === undefined) return;
+      if (form.on) showPage(data.page, data.focus === true);
+      else form.page = data.page;
+    } else if (data.type === "part") {
+      if (form.on) showPart(data.part);
     } else if (data.type === "fill") {
       // Another window's change to the draft: applied to the body on screen.
       if (form.on && !form.locked && Array.isArray(data.answers)) fillForm(data.answers, true);
@@ -637,6 +646,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      if (Number.isFinite(data.picture)) document.documentElement.style.setProperty("--inf-picture-room", data.picture + "px");
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the
@@ -681,6 +691,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (changed) themeListeners.slice().forEach(function (listener) { listener(theme); });
       // The window's choice on personal details rides with its look (FRAME_PRIVATE_SCRIPT).
       privateSet(data.private);
+      wordsSet(data.words);
     }
   });
   var fm = {
@@ -1079,4 +1090,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-UPlfr2K2pdW7cuR5C6f+Sk/vyJfN/FXzhFLPqG+Xkpk=";
+export const FRAME_BRIDGE_SHA256 = "sha256-P4ndMskgpNhnfaWYgHf9NLRyiNyLA4Yz5Ev1SPPwptA=";

@@ -155,7 +155,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
       }
       control={
         asking ? null : (
-          <Button variant="ghost" size="sm" ref={reset} onClick={ask}>
+          <Button variant="danger" ref={reset} onClick={ask}>
             {m.settingsGeneralResetButton()}
           </Button>
         )

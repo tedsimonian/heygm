@@ -252,7 +252,7 @@ describe("the native gate on an affected request", () => {
     "scripts/phone-face-id.m",
     "scripts/phone-work.json",
     "scripts/phone-part-times.json",
-    "release-notes/pictures/activity-settles-setting-runs-light.png",
+    "tests/fixtures/pictures/activity-settles-setting-runs-light.png",
     // INF-1242: the test home's Google sign-in stand-in.
     "tests/helpers/phoneGoogle.ts",
     // INF-2625: the test home's crewmates and first mate are the journey stand-in's.
@@ -326,7 +326,7 @@ describe("the native gate on an affected request", () => {
     "package.json",
     "pnpm-lock.yaml",
     "scripts/generate-phone-theme.ts",
-  ])("honors the captain's narrower lane by skipping %s alone", (path) => {
+  ])("honors the user's narrower lane by skipping %s alone", (path) => {
     expect(eligible(phoneDecision([path]).run)).toBe("false");
   });
   // INF-496 (captain: "Skip it too: the phone still sees only a number"): the phone sees

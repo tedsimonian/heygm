@@ -13,7 +13,8 @@ import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { requestToolNames } from "./providerRequest";
 import { settingRow, settingsSection } from "./settings";
-import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { pressKey, pressWindowKey } from "./windowKeys";
 
 const PERSONAL_MARKER = "Personal policy tone marker: use short sentences.";
 const SKILL_NAME = "personal-policy-rivets";
@@ -43,8 +44,9 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
     await expect(settingsSection(page, "general")).toBeVisible();
 
     await test.step("a computer with no source shows no organization section", async () => {
-      // The section waits on the read; Sharing below it is drawn by then.
-      await expect(settingRow(page, "diagnostics")).toBeVisible();
+      await openSettingsPlace(page, "helpers");
+      // The section waits on the read; the row above it is drawn by then.
+      await expect(settingRow(page, "hooks")).toBeVisible();
       await expect(section(page)).toHaveCount(0);
       expect(await page.evaluate(() => window.heygm.policy.get())).toEqual({
         sources: [],
@@ -271,9 +273,7 @@ test("Administrator policy: turning off personal resources holds the switch, the
 
     await test.step("Settings > Intelligence shows Off in place of the switch, naming the policy that set it", async () => {
       await pressWindowKey(app.app, ",", ["meta"]);
-      const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-      await focusOn(intelligence);
-      await pressKey(intelligence, "Enter");
+      await openSettingsPlace(page, "subscriptions", { item: "personal-resources", keys: true });
       const row = settingRow(page, "personal-resources");
       await expect(row.locator("[data-policy-locked-value]")).toHaveText(m.settingsPolicyOff());
       await expect(row.locator('[data-policy-locked="disablePersonalResources"]')).toHaveText(
@@ -292,7 +292,7 @@ test("Administrator policy: turning off personal resources holds the switch, the
     });
 
     await test.step("Settings > Runbooks says why the copy is not used and serves the built-in", async () => {
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const row = settingRow(page, "runbook-my-workflows");
       await expect(row.locator("[data-policy-line]")).toContainText(
         m.settingsRunbooksPersonalPolicy(),
@@ -312,8 +312,8 @@ test("Administrator policy: turning off personal resources holds the switch, the
       );
     });
 
-    await test.step("Settings > General names the key", async () => {
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+    await test.step("Settings > Your GM and its helpers names the key", async () => {
+      await openSettingsPlace(page, "helpers");
       await expect(
         settingRow(page, "policy-disablePersonalResources").locator("[data-policy-value]"),
       ).toHaveAttribute("data-policy-value", "off");
@@ -335,9 +335,7 @@ test("Administrator policy: turning off personal resources holds the switch, the
     await test.step("lifting the policy brings back the saved switch", async () => {
       rmSync(join(policyDir, "managed-policy.json"));
       await pressWindowKey(app.app, ",", ["meta"]);
-      const intelligence = page.locator('[role="tab"][id$="-tab-subscriptions"]');
-      await focusOn(intelligence);
-      await pressKey(intelligence, "Enter");
+      await openSettingsPlace(page, "subscriptions", { item: "personal-resources", keys: true });
       const toggle = settingRow(page, "personal-resources").getByRole("switch");
       await expect(toggle).toBeChecked();
       await expect(toggle).toBeEnabled();
@@ -376,6 +374,7 @@ test("Administrator policy: a locked update channel and locked runbooks show the
     await expect(settingsSection(page, "general")).toBeVisible();
 
     await test.step("the Update channel row reads Stable from the policy file, with no choice", async () => {
+      await openSettingsPlace(page, "version");
       const row = settingRow(page, "update-channel");
       await expect(row.locator("[data-policy-locked-value]")).toHaveText("Stable");
       await expect(row).toContainText(m.settingsPolicyUpdateChannelStable());
@@ -397,6 +396,7 @@ test("Administrator policy: a locked update channel and locked runbooks show the
     });
 
     await test.step("Set by your organization lists the channel and every named runbook, the missing one too", async () => {
+      await openSettingsPlace(page, "helpers");
       const channel = settingRow(page, "policy-updateChannel");
       await expect(channel.locator("[data-policy-value]")).toHaveAttribute(
         "data-policy-value",
@@ -413,7 +413,7 @@ test("Administrator policy: a locked update channel and locked runbooks show the
     });
 
     await test.step("Settings > Runbooks shows each locked runbook's value in place of its switch and refuses a change", async () => {
-      await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+      await openSettingsPlace(page, "guides");
       const lessons = settingRow(page, "runbook-lessons");
       await expect(lessons.locator("[data-policy-locked-value]")).toHaveText(m.settingsPolicyOff());
       await expect(lessons.getByRole("switch")).toHaveCount(0);
@@ -465,7 +465,7 @@ test("Administrator policy: a locked update channel and locked runbooks show the
     await test.step("lifting the policy brings back the channel choice and the runbook switches", async () => {
       rmSync(file);
       await expect(settingRow(page, "runbook-lessons").getByRole("switch")).toHaveCount(1);
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "version");
       await expect(settingRow(page, "update-channel").getByRole("radio")).toHaveCount(2);
     });
   } finally {

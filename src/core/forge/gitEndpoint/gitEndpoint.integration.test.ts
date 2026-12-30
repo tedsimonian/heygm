@@ -698,7 +698,7 @@ describe("pushes the endpoint refuses, per ref and before the host", () => {
       name: "a tag",
       args: ["push", "origin", "HEAD:refs/tags/v9"],
       rejected: [
-        "[remote rejected] HEAD -> v9 (refused: a tag is made through a write the person approves, never a crewmate's push)",
+        "[remote rejected] HEAD -> v9 (refused: a tag is made through a write the person approves, never a helper's push)",
       ],
     },
     {

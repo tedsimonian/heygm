@@ -1,0 +1,22 @@
+---
+// Pick what fits, and read one answer instead of a table of them.
+import Moves from './Moves.astro';
+
+interface Props {
+	title: string;
+	/** `text` may hold links. */
+	answers: { pick: string; name: string; text: string }[];
+}
+const { title, answers } = Astro.props;
+---
+
+<Moves />
+<step-player class="play pick not-content">
+	<p class="try-title">{title}</p>
+	<div class="try-picks">
+		{answers.map((one) => <button type="button" data-step>{one.pick}</button>)}
+	</div>
+	<div class="play-texts" aria-live="polite">
+		{answers.map((one) => <div data-text><strong>{one.name}</strong><p set:html={one.text} /></div>)}
+	</div>
+</step-player>

@@ -91,6 +91,7 @@ describe("the command catalog", () => {
       "cards.unanswered-question", // INF-3963's plan: chosen by name.
       "cards.thread-new",
       "cards.sound", // INF-4543's plan: the sound strip's Play or Pause, chosen by name.
+      "cards.advanced", // The panel beside a card or a job, chosen by name.
       "cards.show-info",
       // The plan for outside request #457: the record's Timeline tab, chosen by name.
       "cards.show-timeline",
@@ -109,6 +110,9 @@ describe("the command catalog", () => {
       "cards.next-tab",
       "cards.previous-tab",
       "story.open",
+      "words.open",
+      "editors.open", // The editors open from their button, or are chosen by name.
+      "work.open",
       "game.open", // The game path opens from its flag, or is chosen by name.
       "settings.keyboard",
       "settings.panels", // INF-2344: Arrange panels is chosen by name.
@@ -235,6 +239,7 @@ describe("the command catalog", () => {
       "cards.thread-new",
       // INF-4543's plan: the shown card's sound strip.
       "cards.sound",
+      "cards.advanced", // The panel beside a card or a job, chosen by name.
       "cards.show-info",
       // The plan for outside request #457: a Show Timeline command reaches the record's Timeline tab.
       "cards.show-timeline",
@@ -256,6 +261,9 @@ describe("the command catalog", () => {
       "cards.next-tab",
       "cards.previous-tab",
       "story.open",
+      "words.open",
+      "editors.open", // The editors open from their button, or are chosen by name.
+      "work.open",
       "settings.open",
       "game.open", // The game path opens from its flag, or is chosen by name.
       "settings.keyboard",

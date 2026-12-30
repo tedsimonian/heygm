@@ -4,7 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 
 /**
  * The words a card's file row shows (`CardFiles.tsx`; the design skill's
- * ResponseCard, "Files for the captain"), from the catalog (docs/i18n.md),
+ * ResponseCard, "Files for the person"), from the catalog (docs/i18n.md),
  * in a plain module a journey can load.
  */
 export const CARD_FILE_WORDS = {

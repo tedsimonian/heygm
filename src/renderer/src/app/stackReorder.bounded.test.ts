@@ -1,8 +1,9 @@
 import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { railStore } from "../plugins/railStore";
 import { reconcileStack, shownEntry } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, resetShell } from "./storeTestKit";
+import { card, DECIDE, LISTS_OPEN, resetShell } from "./storeTestKit";
 
 // The approved plan for the captain's ask (INF-11095): a task priority change
 // re-sorts the stack the core sends "without moving the card on screen". The
@@ -23,8 +24,14 @@ function permutations<T>(items: readonly T[]): T[][] {
   );
 }
 
-beforeEach(resetShell);
-afterEach(resetShell);
+beforeEach(() => {
+  resetShell();
+  railStore.hydrate(LISTS_OPEN);
+});
+afterEach(() => {
+  resetShell();
+  railStore.reset();
+});
 
 describe("a reorder never changes the shown card", () => {
   it(`keeps the shown card for every reorder of every stack up to ${BOUND} cards`, () => {

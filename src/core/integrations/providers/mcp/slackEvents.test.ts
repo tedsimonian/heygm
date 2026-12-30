@@ -594,3 +594,24 @@ describe("the fetch Slack's events reach Slack through", () => {
     expect(() => slackApiFetch("https://slack.com/api/", "public")).not.toThrow();
   });
 });
+
+/** A game's player messages (docs/game-path.md, "Player messages") read the words, which no agent's look tells. */
+it("tells a conversation's words to the app's own gathering, back to a moment, then only what is new", async () => {
+  const { integrations, post, at } = await slackEvents();
+  const gather = (cursor: string | null) =>
+    integrations.gather(
+      { id: "mcp-slack", event: "message_posted", filter: { channel: GENERAL } },
+      cursor,
+      { since: at() - 3_600_000 },
+      null,
+    );
+  post(-7_200, { channel: GENERAL, user: ADA, text: "long ago" });
+  post(-60, { channel: GENERAL, user: ADA, text: WORDS });
+  const first = await gather(null);
+  expect(first).toMatchObject({ items: [], where: "#general" });
+  expect(first.told).toMatchObject([
+    { words: WORDS, who: ADA, link: expect.stringContaining(`/archives/${GENERAL}/p`) },
+  ]);
+  post(5, { channel: GENERAL, user: GRACE, text: "it froze" });
+  expect((await gather(first.cursor)).told?.map(({ words }) => words)).toEqual(["it froze"]);
+});

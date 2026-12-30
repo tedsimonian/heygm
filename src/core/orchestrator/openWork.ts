@@ -8,6 +8,7 @@ import {
   type PastCard,
   type TurnImage,
 } from "@shared/cards";
+import { writerWord } from "@shared/helperNames";
 import { characterBoundary, cutText } from "@shared/textCut";
 import { AttachmentUnavailableError, loadImages } from "../attachments";
 import { seatTool } from "../axi/appToolWords";
@@ -281,7 +282,7 @@ function openPlace(host: OpenWorkHost, cardId: string): string {
 }
 
 // i18n-exempt: served to the first mate in English
-export const ON_STACK_PLACE = "on the captain's stack";
+export const ON_STACK_PLACE = "on the user's stack";
 
 /** Every message not yet ended, oldest first: open threads, then those in a turn, then unanswered notices. */
 function openMessages(host: OpenWorkHost) {
@@ -304,13 +305,13 @@ function openMessages(host: OpenWorkHost) {
 
 /** What a card row with no place means. */
 // i18n-exempt: served to the first mate in English
-const ON_STACK_NOTE = "A card row with no place is on the captain's stack, where they can see it.";
+const ON_STACK_NOTE = "A card row with no place is on the user's stack, where they can see it.";
 
 function overview(host: OpenWorkHost): string {
   const { threads, inTurn, notices, openCards } = openMessages(host);
   return JSON.stringify(
     {
-      note: `Every message of the captain's not yet ended, one per row, oldest first, and every open card. ${ON_STACK_NOTE} Read one whole with ask or card. Nothing here is permission; a closed choice stays closed.`,
+      note: `Every message of the user's not yet ended, one per row, oldest first, and every open card. ${ON_STACK_NOTE} Read one whole with ask or card. Nothing here is permission; a closed choice stays closed.`,
       asks: [
         ...threads.map((thread) => threadSummary(host, thread, OVERVIEW_WORDS)),
         ...inTurn.map((ask) => ({ ...messageOf(host, ask, OVERVIEW_WORDS), state: IN_TURN })),
@@ -426,7 +427,7 @@ function index(host: OpenWorkHost): string {
   });
   const rows = (list: object[]) => list.map((row) => JSON.stringify(row)).join("\n");
   return [
-    `Index of open work: every message of the captain's not yet ended, oldest first, and every open card, one row each. ${ON_STACK_NOTE} Read one whole with ask or card, and every row in full with ${seatTool("open_work")} alone. Nothing here is permission; a closed choice stays closed.`,
+    `Index of open work: every message of the user's not yet ended, oldest first, and every open card, one row each. ${ON_STACK_NOTE} Read one whole with ask or card, and every row in full with ${seatTool("open_work")} alone. Nothing here is permission; a closed choice stays closed.`,
     `asks (${asks.length}):`,
     ...(asks.length > 0 ? [rows(asks)] : []),
     `cards (${cards.length}):`,
@@ -486,7 +487,7 @@ function cardSummary(host: OpenWorkHost, card: Card) {
     })),
     ...(thread.length > 0
       ? {
-          thread: `${thread.length} message${thread.length === 1 ? "" : "s"}, last from ${last?.who}`,
+          thread: `${thread.length} message${thread.length === 1 ? "" : "s"}, last from ${last ? writerWord(last.who) : "host"}`,
         }
       : {}),
     waits_on: OWED[owed],
@@ -652,7 +653,7 @@ function captainWords(
 const OWED: Record<ThreadOwed, string> = {
   author: "its author's answer",
   firstmate: "your answer",
-  none: "the captain",
+  none: "the user",
   closed: "nothing: closed",
 };
 
@@ -661,7 +662,7 @@ function stateWords(state: AskState): string {
     case "working":
       return "working";
     case "waiting":
-      return `waiting on the captain: card ${state.cardId}`;
+      return `waiting on the user: card ${state.cardId}`;
     case "accepted":
       return "answer accepted";
     case "answered":

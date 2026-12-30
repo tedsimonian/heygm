@@ -47,7 +47,7 @@ describe("a crewmate's turn, as CrewTurns runs it", () => {
     });
     await tick();
     const report = h.specs.at(-1)?.onReport;
-    if (!report) throw new Error("the crewmate's report tool is not bound");
+    if (!report) throw new Error("the helper's report tool is not bound");
     const picture = join(scratchDir("heygm-handed-"), "clipped card.png");
     writeFileSync(picture, "a picture of the clipped card");
     const [kept] = await keepHandoverFiles([picture], crewmateHandoverDir(h.paths, taskId));
@@ -174,21 +174,21 @@ describe("a crewmate's standing directions, as its turns carry them", () => {
       },
     });
     const knowledge = held;
-    if (!knowledge) throw new Error("the crew has no knowledge");
+    if (!knowledge) throw new Error("the helpers have no knowledge");
     const { repo } = await h.repos.setup({ kind: "init", name: "meter" });
     knowledge.directions.change({
       op: "add",
       id: "review-once",
       scope: repo.id,
       text: "Do not re-review a task only because main moved.",
-      reason: "captain said so",
+      reason: "user said so",
     });
     knowledge.directions.change({
       op: "add",
       id: "root-cause",
       scope: repo.id,
       text: "When a flaky test remains, fix its root cause instead of relying on re-runs.",
-      reason: "captain said so",
+      reason: "user said so",
     });
     const { taskId } = await h.supervisor.intake.commission({
       title: "Fix the meter",
@@ -233,7 +233,7 @@ describe("a crewmate's standing directions, as its turns carry them", () => {
     expect(unchanged).not.toContain(opening);
     await read();
 
-    knowledge.directions.change({ op: "retire", id: "review-once", reason: "captain retired it" });
+    knowledge.directions.change({ op: "retire", id: "review-once", reason: "user retired it" });
     const changed = await steer("Carry on with the meter.");
     expect(current()).not.toBe(opening);
     expect(changed).toContain(current());
@@ -323,7 +323,7 @@ describe("a crewmate's turn after its conversation folded into a summary", () =>
     expect(told).toContain(FOLDED);
     expect(told).toContain(`tasks (key ${key})`);
     expect(told).toContain(
-      "your brief, the captain's replies under your cards, and the cards you still have open",
+      "your brief, the user's replies under your cards, and the cards you still have open",
     );
     expect(told).toContain(saved);
     expect(told.indexOf(FOLDED)).toBeLessThan(told.indexOf("Report when the meter passes."));
@@ -377,7 +377,7 @@ describe("a crewmate's turn after its conversation folded into a summary", () =>
  */
 describe("the captain's computers, as a crewmate's turns carry them", () => {
   const MINI_LISTED =
-    "The captain's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work.";
+    "The user's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work.";
 
   /** A crewmate in its first turn while `listed` runs work; `list` changes which computers do. */
   async function crewOn(listed: string[]) {
@@ -423,9 +423,9 @@ describe("the captain's computers, as a crewmate's turns carry them", () => {
   it("says nothing of computers until one runs work", async () => {
     const { crewmate, read, steer, list } = await crewOn([]);
     expect(crewmate.promptCalls).toHaveLength(1);
-    expect(crewmate.promptCalls[0]).not.toContain("The captain's computers");
+    expect(crewmate.promptCalls[0]).not.toContain("The user's computers");
     await read();
-    expect(await steer("Count the long presses too.")).not.toContain("The captain's computers");
+    expect(await steer("Count the long presses too.")).not.toContain("The user's computers");
     await read();
 
     list(["mini"]);
@@ -438,29 +438,29 @@ describe("the captain's computers, as a crewmate's turns carry them", () => {
     expect(crewmate.promptCalls).toHaveLength(1);
     expect(crewmate.promptCalls[0]).toContain(MINI_LISTED);
     await read();
-    expect(await steer("Count the long presses too.")).not.toContain("The captain's computers");
+    expect(await steer("Count the long presses too.")).not.toContain("The user's computers");
     await read();
 
     list(["mini", "book"]);
     const joined = await steer("Carry on with the meter.");
     expect(joined).toContain(
-      "The captain's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work; Kun's MacBook Pro (2), which runs work.",
+      "The user's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work; Kun's MacBook Pro (2), which runs work.",
     );
     expect(joined).toContain("it supersedes earlier copies in this conversation.");
     await read();
-    expect(await steer("Say what blocks you, or finish.")).not.toContain("The captain's computers");
+    expect(await steer("Say what blocks you, or finish.")).not.toContain("The user's computers");
     await read();
 
     list([]);
     expect(await steer("Open the pull request.")).toContain(
-      "The captain's computers: only the computer where your GM lives, which keeps the task record and every project's folder; no other computer runs work now.",
+      "The user's computers: only the computer where your GM lives, which keeps the task record and every project's folder; no other computer runs work now.",
     );
     await read();
-    expect(await steer("Report when it passes.")).not.toContain("The captain's computers");
+    expect(await steer("Report when it passes.")).not.toContain("The user's computers");
 
     // One conversation throughout, under a prompt that never named a computer.
     expect(h.sessionSpecs).toHaveLength(1);
-    expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The captain's computers");
+    expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The user's computers");
   });
 });
 
@@ -507,28 +507,28 @@ describe("the captain's time zone, as a crewmate's turns carry it", () => {
 
     expect(crewmate.promptCalls).toHaveLength(1);
     expect(crewmate.promptCalls[0]).toContain(
-      "The captain's local time zone is America/Los_Angeles (UTC-07:00).",
+      "The user's local time zone is America/Los_Angeles (UTC-07:00).",
     );
     await read();
     expect(await steer("Count the long presses too.")).not.toContain(
-      "The captain's local time zone is",
+      "The user's local time zone is",
     );
     await read();
 
     vi.setSystemTime(Date.parse("2026-11-01T09:00:10Z"));
     const shifted = await steer("Carry on with the meter.");
-    expect(shifted).toContain("The captain's local time zone is America/Los_Angeles (UTC-08:00).");
+    expect(shifted).toContain("The user's local time zone is America/Los_Angeles (UTC-08:00).");
     expect(shifted).toContain(
       "This supersedes any earlier time zone or offset in this conversation.",
     );
     await read();
     expect(await steer("Say what blocks you, or finish.")).not.toContain(
-      "The captain's local time zone is",
+      "The user's local time zone is",
     );
 
     // One conversation throughout, under a prompt that never named a zone.
     expect(h.sessionSpecs).toHaveLength(1);
-    expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The captain's local time zone is");
+    expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The user's local time zone is");
   });
 });
 

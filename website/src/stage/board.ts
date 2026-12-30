@@ -103,9 +103,10 @@ export function makeBoard() {
 			wire.color.set(line);
 			wire.opacity = dark ? 0.75 : 0.9;
 		},
-		/** `scroll` is how far down the page is, in the units of the scene. */
-		update(time: number, scroll: number) {
-			const slide = ((scroll * 0.45) % tall + tall) % tall;
+		/** `scroll` is how far down the page is, in the units of the scene. The board moves slower than the page,
+		 *  or `along` with it, where a finger moves the page. */
+		update(time: number, scroll: number, along = 0) {
+			const slide = ((scroll * (along || 0.45)) % tall + tall) % tall;
 			copies[0].position.y = slide;
 			copies[1].position.y = slide - tall;
 			lights.count = Math.min(PULSES, Math.round(width * 1.8)) * 5;
@@ -128,7 +129,7 @@ export function makeBoard() {
 				const side = i % 2 ? 1 : -1;
 				const x = side * (width / 2) * (0.93 + ((i * 0.37) % 0.12));
 				const run = tall * 0.9;
-				const y = ((((i * 2.3 + time * (0.07 + deep * 0.1) + scroll * (0.5 + deep * 0.4)) % run) + run) % run) - run / 2;
+				const y = ((((i * 2.3 + time * (0.07 + deep * 0.1) + scroll * (along || 0.5 + deep * 0.4)) % run) + run) % run) - run / 2;
 				grains.setMatrixAt(i, at.compose(spot.set(x, y, -1.6 + deep), straight, size.setScalar(0.05 + (i % 3) * 0.028)));
 			}
 			grains.instanceMatrix.needsUpdate = true;

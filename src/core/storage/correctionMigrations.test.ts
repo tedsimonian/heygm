@@ -23,7 +23,7 @@ describe("original captain input migration", () => {
     initOverflowDir(scratchDir("captain-migration-overflow-"));
     const caption = "For later work in this project, show the wording first.";
     const decorated = withPastedFiles(caption, [
-      { name: "example.txt", text: "Attached examples are not captain instructions." },
+      { name: "example.txt", text: "Attached examples are not user instructions." },
     ]);
     const legacy = openDatabase(dir, CAPTAIN_TEXT_VERSION - 1);
     // Today's card writer names the later `files_json` and `live_reads_json`

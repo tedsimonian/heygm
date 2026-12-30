@@ -1,8 +1,22 @@
+import type { EditorListing, EditorSave, EditorSaved, EditorView } from "../editors/editor";
+import type { GameWay } from "./answers";
+import type { GameDiary } from "./diary";
 import type { GameDecision, GameNotebookView } from "./notebook";
+import type { FreshAsk, FreshChoice } from "./ownAnswers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
-import type { GameListing, GameStart, GameView, PathChange } from "./path";
+import type {
+  ArtFolder,
+  FoundGame,
+  GameListing,
+  GameStart,
+  GameView,
+  PastedFile,
+  PathChange,
+  PathStepId,
+} from "./path";
+import type { PlaceAnswer, PlayerMailSetup, PlayerMailView } from "./playerPlaces";
 
-/** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md). */
+/** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md) and its editors. */
 export type GameApi = {
   list: () => Promise<GameListing[]>;
   open: (repoId: string) => Promise<GameView>;
@@ -18,6 +32,45 @@ export type GameApi = {
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
   /** Hands a small change to a plain model, in the person's own words. */
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
-  /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
-  addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
+  /** Hands one of the players' notes to a plain model to fix. */
+  fixNote: (repoId: string, noteId: string) => Promise<GameView>;
+  /** What the app gathers from players, and where (docs/game-path.md, "Player messages"). */
+  mail: (repoId: string) => Promise<PlayerMailView>;
+  /** Saves the places and how often; null stops gathering. */
+  saveMail: (repoId: string, setup: PlayerMailSetup | null) => Promise<PlayerMailView>;
+  /** Reads the places now; `answer` is the person's answer to a question a place asked. */
+  gatherMail: (repoId: string, answer?: PlaceAnswer) => Promise<PlayerMailView>;
+  /** A game whose plan parts went on by themselves, or began to wait. */
+  onBuilding: (listener: (repoId: string) => void) => () => void;
+  onMail: (listener: (mail: PlayerMailView) => void) => () => void;
+  /**
+   * Opens the game on the computer HeyGM runs on: one task's build, or the
+   * newest there is. A game with a path counts it for `step`, or for the step
+   * it is in; a project without one answers null.
+   */
+  play: (repoId: string, of: { step?: PathStepId; taskId?: string }) => Promise<GameView | null>;
+  /** Whether `play` has something to open. */
+  playable: (repoId: string, taskId: string | null) => Promise<boolean>;
+  /** New answers to a question, from the person's own model, when no listed one fits. */
+  freshChoices: (repoId: string, ask: FreshAsk) => Promise<FreshChoice[]>;
+  /** What a folder on this computer says about the game in it; nothing is written. */
+  look: (path: string) => Promise<FoundGame>;
+  /** What a folder of the person's own art on this computer holds; nothing is written. */
+  lookArt: (path: string) => Promise<ArtFolder>;
+  /** A picture of the game to show; null for another kind of file. */
+  picture: (repoId: string, file: string) => Promise<{ type: string; data: string } | null>;
+  /** Copies a file on this computer, or a pasted one, into the game; `mine` when it is the person's own work. */
+  addPicture: (repoId: string, from: string | PastedFile, mine: boolean) => Promise<GameView>;
+  /** The pictures taken while each open job builds a game (docs/game-path.md, "The picture diary"). */
+  diaries: () => Promise<GameDiary[]>;
+  /** One picture of a diary as a base64 PNG; null when it is gone. */
+  diaryPicture: (taskId: string, id: number) => Promise<string | null>;
+  onDiaries: (listener: (diaries: GameDiary[]) => void) => () => void;
+  /** The editors of every game's own systems (docs/game-editors.md). */
+  editors: () => Promise<EditorListing[]>;
+  editor: (repoId: string, id: string) => Promise<EditorView>;
+  /** Writes the person's edits into the game's data, all or none. */
+  saveEditor: (change: EditorSave) => Promise<EditorSaved>;
+  /** A picture inside the game as a data URL, or null when there is none. */
+  editorPicture: (repoId: string, path: string) => Promise<string | null>;
 };

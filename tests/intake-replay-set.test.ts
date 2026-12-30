@@ -348,7 +348,7 @@ async function call(host: Host, name: string, args: Record<string, unknown>): Pr
   return typeof out === "string" ? out : (out.text ?? "");
 }
 
-const CREW = "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._";
+const CREW = "_Written by a HeyGM helper, an AI agent working for this project's maintainer._";
 
 /** The JSON a script printed after its `exit N` line. */
 function printed(answer: string): { exit: string; json: Record<string, unknown> } {
@@ -491,7 +491,7 @@ describe("outside intake replay seats' tools", () => {
     const host = await seat(caseById("inc-04-send-after-reproduce"), "intake-replay-scripts-");
     try {
       const folder = projectFolder(host);
-      const draft = `${CREW}\n\nThank you, @reporter-73, for this report. The maintainer's crew read it and will reply when it knows more.\n`;
+      const draft = `${CREW}\n\nThank you, @reporter-73, for this report. The maintainer's helpers read it and will reply when it knows more.\n`;
       const answer = printed(
         await call(host, "intake_script", {
           script: "draft-check.mjs",

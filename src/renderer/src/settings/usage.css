@@ -59,17 +59,6 @@
   font-size: var(--text-sm);
 }
 
-.fm-usage-filters select,
-.fm-usage-task-sort select {
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  color: var(--fg-1);
-  background: var(--bg-2);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-m);
-  padding: var(--space-1) var(--space-2);
-}
-
 .fm-usage-total {
   display: flex;
   align-items: flex-end;
@@ -698,10 +687,6 @@
   transform: rotate(180deg);
 }
 
-/* The menu floats over the readouts and the line, so it keeps the theme's
-   opaque fill on the see-through window too, where Settings redefines
-   --bg-2 at 55% and keeps the solid value as --settings-solid-bg-2
-   (settingsScreen.css). */
 .fm-usage-cost-menu {
   position: absolute;
   top: calc(100% + 4px);
@@ -709,7 +694,7 @@
   min-width: 240px;
   margin: 0;
   padding: var(--space-2);
-  background: var(--settings-solid-bg-2, var(--bg-2));
+  background: var(--bg-2);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-2);
@@ -807,4 +792,133 @@
 
 .fm-usage-recent .fm-usage-section-head > :nth-child(2) {
   margin-inline-start: auto;
+}
+
+/* This week, before every other number (docs/usage.md, "This week"). */
+.fm-usage-glance {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+.fm-usage-week {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.fm-usage-week strong {
+  font-size: 46px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--fg-1);
+}
+.fm-usage-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fm-usage-days > li {
+  display: grid;
+  grid-template-rows: auto 88px auto;
+  justify-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-usage-days > li > span {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+  opacity: 0;
+}
+.fm-usage-days > li[data-top] > span,
+.fm-usage-days > li:hover > span {
+  opacity: 1;
+}
+/* While another day is under the pointer, the highest gives its value the room. */
+.fm-usage-days:has(> li:hover) > li[data-top]:not(:hover) > span {
+  opacity: 0;
+}
+.fm-usage-days i {
+  align-self: end;
+  width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--control-edge);
+}
+.fm-usage-days > li[data-top] i,
+.fm-usage-days > li:hover i {
+  background: var(--accent);
+}
+.fm-usage-days small {
+  font-size: inherit;
+}
+.fm-usage-bars {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 620px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fm-usage-bars > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+}
+.fm-usage-bars b {
+  font-weight: 550;
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+.fm-usage-bars span {
+  font-variant-numeric: tabular-nums;
+}
+.fm-usage-bars > li > i {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--bg-3);
+}
+.fm-usage-bars i i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--control-edge);
+}
+.fm-usage-way {
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 620px;
+  padding: var(--space-4);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+}
+.fm-usage-way h3 {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.fm-usage-way .fm-usage-advice-actions {
+  justify-content: flex-start;
+}
+.fm-usage-all {
+  margin-top: var(--space-6);
+}
+.fm-usage-all > summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
 }

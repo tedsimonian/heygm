@@ -1,6 +1,7 @@
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
+import { setAdvancedOpen } from "../../src/renderer/src/app/advancedOpen";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, shown } from "./devicesTab";
@@ -18,6 +19,9 @@ test("the record keeps its words and controls in all five tabs", { timeout: 4500
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   await openWindow(bridge);
+  // The tabs beside Info stand on a job's page while Advanced information is open.
+  setAdvancedOpen("job", true);
+  onTestFinished(() => setAdvancedOpen("job", false));
   const detail = await bridge.api.tasks.detail(id);
   expect(detail.cards.map((card) => card.title)).toContain("Harbour chart");
   for (const tag of languages) {

@@ -7,7 +7,7 @@ description: "Plan, build and test a game for more than one player, in any engin
 
 Playing online changes how the whole game is built. Decide early, prove it with two plain boxes, and test on a bad connection from the first week.
 
-Two studios show the price of waiting. One added rollback to a finished fighting game: about 8 years of work for one person. Another planned for it: about 2 weeks ([netcode costs](https://words.infil.net/w02-netcode-p5.html)). The makers of Ship of Fools reworked a year of content after building for one couch first, and say to keep online play in mind from the start ([Unity](https://unity.com/blog/games/couch-co-op-multiplayer-ship-of-fools)).
+Two studios show how far the price can differ. One added rollback to a finished fighting game: about 8 years of work in total, shared by many programmers over 10 months. For another it took about 2 weeks ([netcode costs](https://words.infil.net/w02-netcode-p5.html)). The makers of Ship of Fools reworked a year of content after building for one couch first, and say to keep online play in mind from the start ([Unity](https://unity.com/blog/games/couch-co-op-multiplayer-ship-of-fools)).
 
 Lines marked **Ours** are HeyGM's judgment, not a source's.
 
@@ -44,8 +44,6 @@ Use what the engine or its maker already offers before writing your own. Read th
 8. **Never show players each other's internet address** if a relay can carry the match instead.
 9. **Any chat or voice needs mute, block and report** before strangers meet. Stores have rules for this ([Xbox](https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/policies/xr/xr015)). Fixed phrases or pings are a safer start (**Ours**). Tell the person to check the rules for children and privacy where they sell.
 
-For coming back after a disconnect, seats, shared rewards and joining late, open gamedev-craft-coop.
-
 ## 4. Prove it with two boxes
 
 Before art or levels: two players, one room, one box each, one thing they both can take. Both see the same winner. It must work with the `home` setting in step 5. If it does not feel good now, more content will not fix it.
@@ -70,4 +68,4 @@ Say for each: **passed**, **failed** or **not tested**.
 
 Two copies on one computer never count as "tested online". Before any paid server, service plan or account, say the likely cost and ask.
 
-Every match should record its id, build number, players' ping and how it ended. That is what crash reports, feedback and gamedev-craft-playtesting need. For who wins too often, open game-balance.
+Every match should record its id, build number, players' ping and how it ended. That is what crash reports, feedback and playtests need. For who wins too often, open game-balance.

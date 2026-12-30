@@ -7,6 +7,9 @@ import type {
   StoryPageSave,
   StorySaved,
   StoryShelf,
+  StorySorted,
+  StoryTasteAsk,
+  StoryTasted,
   StoryWriteAsk,
   StoryWriterView,
   StoryWritten,
@@ -31,6 +34,10 @@ export type StoryApi = {
   /** Asks the writing model; `untitled` names a new page it leaves unnamed. */
   write: (ask: StoryWriteAsk, untitled: string) => Promise<StoryWritten>;
   check: (pageId: string) => Promise<StoryChecked>;
+  /** Asks the writing model what must stay true and what a player can find in a page's words. */
+  sort: (pageId: string) => Promise<StorySorted>;
+  /** The same moment from several models, for the person to pick without the names. */
+  taste: (ask: StoryTasteAsk) => Promise<StoryTasted>;
   sayOnPurpose: (said: { projectId: string; said: StoryOnPurpose }) => Promise<{ ok: true }>;
   writer: () => Promise<StoryWriterView>;
   setWriter: (model: StoryModelRef | null) => Promise<StoryWriterView>;

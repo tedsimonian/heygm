@@ -13,7 +13,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 fakeCrewTimersEachTest();
 
-const MOVED_LINE = `the captain moved it from ${HERE.this} to Kun's Mac mini; it keeps its key, branch, working copy and files`;
+const MOVED_LINE = `the user moved it from ${HERE.this} to Kun's Mac mini; it keeps its key, branch, working copy and files`;
 
 /**
  * The home's account choice on a reopen: on the Mac mini it binds that

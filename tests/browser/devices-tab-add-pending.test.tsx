@@ -3,7 +3,16 @@ import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { ADDRESSES, button, gone, held, openDevices, shown, unansweredOf } from "./devicesTab";
+import {
+  ADDRESSES,
+  addDevice,
+  button,
+  gone,
+  held,
+  openDevices,
+  shown,
+  unansweredOf,
+} from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -27,7 +36,7 @@ test("a slow answer shows the other ways alone, then the address form in their p
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
-  await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
+  await addDevice("mac");
   const aside = await shown("[data-device-address-question]");
   const pending = aside.querySelector("[data-device-other-ways]") as HTMLElement;
   expect(pending.textContent).toContain(m.settingsDevicesAddWays());

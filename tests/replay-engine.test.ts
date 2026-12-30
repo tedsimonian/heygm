@@ -51,8 +51,8 @@ describe("live wakes classified by their typed facts (P6)", () => {
   // Every typed kind the recordings have a word for: its facts name the
   // same kind and task the recorded half reads off the words.
   const spoken: WakeFacts[] = [
-    { kind: "report", task, crewmate: "crewmate 1", excerpt: "Done.", filed: [], cards: [] },
-    { kind: "turn-failed", task, crewmate: "crewmate 1", error: "HTTP 529" },
+    { kind: "report", task, crewmate: "helper 1", excerpt: "Done.", filed: [], cards: [] },
+    { kind: "turn-failed", task, crewmate: "helper 1", error: "HTTP 529" },
     { kind: "task-failed", task, error: "boom" },
     { kind: "job-bound", task, jobId: "j1", command: "pnpm test", runMs: 7_200_000 },
     { kind: "guidance-set-aside", task, attempts: 3, excerpt: "rebase it" },
@@ -113,7 +113,7 @@ describe("live wakes classified by their typed facts (P6)", () => {
     const old: WakeFacts = {
       kind: "report",
       task,
-      crewmate: "crewmate 1",
+      crewmate: "helper 1",
       excerpt: "I rebased the meter fix and am checking the candidate version.",
       filed: [],
       cards: [],
@@ -124,15 +124,15 @@ describe("live wakes classified by their typed facts (P6)", () => {
     expect(factsWakeRef(facts)).toBe(wakeRef(renderWake({ facts: old })));
     expect(wakeRef(live)).toBe(`reported:${task.id}`);
     expect(live).toContain(
-      `At ${repairedHead.slice(0, 7)} the captain's approval history routes this work through repair`,
+      `At ${repairedHead.slice(0, 7)} the user's approval history routes this work through repair`,
     );
     expect(live).toContain("A pending declaration or impact assessment still holds delivery");
   });
 
   it("reads an outage's first failure as the failed turn a recording of that moment named", () => {
-    expect(
-      factsWakeRef({ kind: "outage-failed", task, crewmate: "crewmate 1", error: "529" }),
-    ).toBe("turn-failed:ab12cd34");
+    expect(factsWakeRef({ kind: "outage-failed", task, crewmate: "helper 1", error: "529" })).toBe(
+      "turn-failed:ab12cd34",
+    );
   });
 
   it("gives a kind the recordings never named no ref, whatever its words happen to contain", () => {
@@ -281,10 +281,10 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
     ]).text;
   const turns: Turn[] = [
     {
-      served: captain("How is the crew doing?"),
+      served: captain("How is the helpers doing?"),
       steer: captain("Also start on the settings typo."),
       tool: { name: "crew_status", args: {}, result: "No crew right now." },
-      closing: "The crew is idle; starting the typo fix.",
+      closing: "The helpers are idle; starting the typo fix.",
     },
     {
       served: wake('on your card "Release tonight?" the user chose "Wait" (wait).'),
@@ -463,7 +463,7 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
     // And they are the session: two captain turns (the steer is its own),
     // one drain, each tool answered.
     expect(pi.captain.map((turn) => [turn.user, turn.calls.map((call) => call.name)])).toEqual([
-      ["How is the crew doing?", ["crew_status"]],
+      ["How is the helpers doing?", ["crew_status"]],
       ["Also start on the settings typo.", []],
     ]);
     expect(pi.op.map((turn) => [turn.refs, turn.closing])).toEqual([

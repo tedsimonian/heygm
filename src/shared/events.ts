@@ -804,7 +804,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     workPosture: workPostureSchema.optional(),
     /**
      * A work task's served slot as the board reads it (`TaskView.tier`),
-     * so the stage can pick its cartridge's shell; null when it never
+     * for the crew's own model of who is out; null when it never
      * routed. Absent on a non-work row.
      */
     tier: slotSchema.nullable().optional(),

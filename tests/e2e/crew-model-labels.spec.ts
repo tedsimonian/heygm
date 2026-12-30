@@ -15,6 +15,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { CANCEL_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { expandDock, expectRecordBody, hideRecord, pressRow, recordCard, taskFact } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { focusOn } from "./windowKeys";
 
@@ -23,17 +24,17 @@ const roster = (count: number) => crewRoster(count);
 /** Each choice's pill in Settings → Appearance → Crew labels. */
 async function chooseLabels(page: Page, label: "Model" | "Task key" | "Short title" | "Off") {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "appearance", { item: "crew-labels" });
   await page.locator('[data-setting="crew-labels"]').getByText(label, { exact: true }).click();
 }
 
 // The labels' choice (INF-13224's plan, the captain's words: "a choice between
 // a few options: model name, task key, or a short max-3-word desc of the task").
-const LONG_TITLE = "Plan crewmate labels: model, task key or short description";
+const LONG_TITLE = "Plan helper labels: model, task key or short description";
 // LONG_TITLE's first three words, cut where a task has no short title of its own.
-const LONG_TITLE_CUT = "Plan crewmate labels…";
+const LONG_TITLE_CUT = "Plan helper labels…";
 const SHORT_TITLE = "Crew label choice";
-const SHORT_TITLE_BUILDER_TITLE = "Let a person choose what the crew labels show";
+const SHORT_TITLE_BUILDER_TITLE = "Let a person choose what the helpers label show";
 
 // Short title is the default (the captain's words: "let's make the "short
 // title" the default crew label in the animation area").
@@ -105,7 +106,7 @@ test("crew labels default to short titles, change at once and survive restart in
     await expect(crewModelNames(page)).toHaveCount(6);
     evidence.hiddenBehindRecordAndRestored = true;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "appearance", { item: "crew-labels" });
     const choice = (on: Page, label: string) =>
       on.locator('[data-setting="crew-labels"]').getByRole("radio", { name: label, exact: true });
     await expect(choice(page, "Short title")).toBeChecked();
@@ -126,7 +127,10 @@ test("crew labels default to short titles, change at once and survive restart in
     const keyOf = (id: string) => board.tasks.find((row) => row.id === id)?.key ?? "";
     await expect(crewModelName(page, "label-crew-0")).toHaveText(keyOf("label-crew-0"));
     await expect(crewModelName(page, "label-crew-1")).toHaveText(keyOf("label-crew-1"));
-    const fonts = await crewModelName(page, "label-crew-0").evaluate((element) => {
+    await focusOn(crewModelName(page, "label-crew-0"));
+    const shown = page.locator("[data-crew-job]");
+    await expect(shown).toHaveText(keyOf("label-crew-0"));
+    const fonts = await shown.evaluate((element) => {
       const mono = document.createElement("span");
       mono.style.fontFamily = "var(--font-mono)";
       document.body.append(mono);
@@ -199,7 +203,7 @@ test("crew labels default to short titles, change at once and survive restart in
       (await app.page.evaluate(() => window.heygm.settings.getPreferences())).appearance
         .showCrewModelNames === false;
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await app.page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(app.page, "appearance", { item: "crew-labels" });
     await expect(choice(app.page, "Off")).toBeChecked();
     await app.page
       .locator('[data-setting="crew-labels"]')

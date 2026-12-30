@@ -3,12 +3,19 @@ import { CLAUDE_ACCESS_ALLOWANCE_TEXT } from "@shared/claudeAccess";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
+
+// The docs site is not published yet, which hides the sheet's link to it.
+vi.mock("@shared/sitePages", async (original) => ({
+  ...(await original<typeof import("@shared/sitePages")>()),
+  isPublished: () => true,
+}));
 
 /**
  * The allowance reader sheet (docs/quota.md, "An allowance reader"), the
@@ -79,7 +86,7 @@ test("a Claude Code access row's allowance reader is checked and saved from the 
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   const row = await shown(`[data-account-row="${ACCESS.id}"]`);
 
   // Section: the not-measured line names the reader.

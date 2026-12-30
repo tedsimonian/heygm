@@ -87,6 +87,7 @@ export class CardChoiceUnavailableError extends Error {
       | "action-changed"
       | "merge-behind"
       | "merge-redrawn"
+      | "cost-limit"
       | "nothing-ticked"
       | "click-only" = "not-ready",
     behind?: MergeBehind,
@@ -94,20 +95,22 @@ export class CardChoiceUnavailableError extends Error {
     super(
       reason === "merge-behind"
         ? mergeBehindRefusal(behind)
-        : reason === "merge-redrawn"
-          ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
-          : reason === "click-only"
-            ? // i18n-exempt: served only to a call's voice, which says it in its own words
-              "This choice stays the captain's own click on the screen, even after a spoken yes."
-            : reason === "nothing-ticked"
-              ? "Tick at least one check to accept it, or choose another option."
-              : reason === "action-changed"
-                ? "This action changed or still waits for other work. Read its current card before confirming."
-                : reason === "undeclared"
-                  ? "This choice is not offered on this card. Choose one of its available options."
-                  : reason === "task-closed"
-                    ? "This choice is not available. Its task is no longer open."
-                    : "This choice is not ready. Wait for the card to return.",
+        : reason === "cost-limit"
+          ? m.mergeRefusedCostLimit()
+          : reason === "merge-redrawn"
+            ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
+            : reason === "click-only"
+              ? // i18n-exempt: served only to a call's voice, which says it in its own words
+                "This choice stays the user's own click on the screen, even after a spoken yes."
+              : reason === "nothing-ticked"
+                ? "Tick at least one check to accept it, or choose another option."
+                : reason === "action-changed"
+                  ? "This action changed or still waits for other work. Read its current card before confirming."
+                  : reason === "undeclared"
+                    ? "This choice is not offered on this card. Choose one of its available options."
+                    : reason === "task-closed"
+                      ? "This choice is not available. Its task is no longer open."
+                      : "This choice is not ready. Wait for the card to return.",
     );
   }
 }
@@ -147,7 +150,7 @@ export { forgeHostOfSignIn } from "./cardForgeSignIns";
 
 export class CardActions {
   readonly merges: MergeCardActions;
-  /** The model menu on Critique and Review carefully (docs/delivery-rigor.md, "Choosing the model that reviews"). */
+  /** The model menu on Critique and Review first (docs/delivery-rigor.md, "Choosing the model that reviews"). */
   readonly reviewModels: ReviewModelMenu;
   private readonly decisions: CardDecisionActions;
   private readonly browsers: CardBrowserClicks;
@@ -519,6 +522,8 @@ export class CardActions {
     // it showed: a card behind its change is refused (`mergeBehind`), and
     // the card is held or redrawn at once, so the next look shows why.
     if (merge && !merge.review && associated) {
+      if (this.core.costLimits.stoppedPartWay(associated.id))
+        throw new CardChoiceUnavailableError("cost-limit");
       if (this.merges.unboundStoryClick(card, associated)) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
@@ -879,7 +884,7 @@ export class CardActions {
         ...card,
         actions: [],
         title: "This validation question needs a new answer",
-        body: `<p>This question changed, so I accepted no answer.</p><p>The crewmate must ask about the current validation facts.</p>${card.body}`,
+        body: `<p>This question changed, so I accepted no answer.</p><p>The helper must ask about the current validation facts.</p>${card.body}`,
       });
       this.core.cards.showOpenCard(card.id);
       // The app's own notice (INF-765): the captain's click was refused, so
@@ -957,7 +962,7 @@ export class CardActions {
         this.carriedOut(card, carried, decisionTaskId);
       } else if (kept || written) this.carriedOut(card, choice, decisionTaskId);
     };
-    // Review carefully (INF-562): the captain's care lands on the record
+    // Review first (INF-562): the captain's care lands on the record
     // first, so its notice waits on the crewmate's lane ahead of the choice
     // that starts it below, the way any choice on its card does.
     if (
@@ -1410,8 +1415,8 @@ export class CardActions {
         excerpt:
           source === "host"
             ? // i18n-exempt: served to the reviewer, never shown to a person
-              `The app chose "${choice.label}" on "${card.title}" automatically, under the Decision cards setting; the captain did not pick it.`
-            : `The captain chose "${choice.label}" on "${card.title}".${carriedText(forCrewmate(choice).carried)}`,
+              `The app chose "${choice.label}" on "${card.title}" automatically, under the Decision cards setting; the user did not pick it.`
+            : `The user chose "${choice.label}" on "${card.title}".${carriedText(forCrewmate(choice).carried)}`,
         history: reviewHistory(this.core.options.tasks, builder),
       },
       once: `review-decision:${card.id}:${card.offerId ?? card.lifecycleId ?? ""}`,

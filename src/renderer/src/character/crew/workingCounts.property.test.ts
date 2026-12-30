@@ -94,7 +94,7 @@ function task(next: () => number, i: number): TaskView {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: status === "active" ? `crewmate ${i}` : null,
+    assignee: status === "active" ? `helper ${i}` : null,
     model: null,
     tier: null,
     repo: null,
@@ -151,6 +151,7 @@ describe("the counts split by each row's mark (INF-9261)", () => {
         placeOf: () => "code",
         stepsOf: () => 0,
         checks: () => false,
+        runsOn: () => ({ model: "Opus 5.6", think: 3 }),
       });
       table.arrange(model.update(0, true), [], 0, true);
       for (const task of board) {

@@ -46,7 +46,7 @@ export function createCorrectionTool(handle: (request: CorrectionCaseRequest) =>
       explicitSourceId: Type.Optional(
         Type.String({
           description:
-            "On recover, latestWrittenSource.sourceId from inspect, when the captain's words explicitly keep the offered instruction.",
+            "On recover, latestWrittenSource.sourceId from inspect, when the user's words explicitly keep the offered instruction.",
         }),
       ),
     }),

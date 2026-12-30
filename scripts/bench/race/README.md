@@ -103,6 +103,74 @@ The older way, where the GM hands out a rough game in plain shapes, lost both it
 
 What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.
 
+### 2026-12-27, a screen to change the game's own powers and talents (`jobs/editor/`)
+
+Claude Sonnet, thousands of tokens above an empty helper's. The marks were written before any run.
+
+| Side | Runs | Lines added for it |
+|---|---|---|
+| Plain AI, building its own editor | 28, 27 | 616, 593 |
+| With the `game-editors` skill, first version | 24, 22 | 101, 100 |
+| With one-way lines | 33, 28 | 84, 82 |
+| On Google's A2UI library, as shipped | 31, 30 | 72, 83 |
+
+After the owner tried it, the guide changed: the words players use, properties the person adds, one Save, and the name Editors. All four sides below ran again on the same day, so they are not compared with the table above.
+
+| Side, second round | Runs | Lines added for it |
+|---|---|---|
+| Plain AI, building its own editor | 38, 35 | 784, 700 |
+| With the `game-editors` skill | 21, 20 | 68, 82 |
+
+**About 44% fewer tokens (20 against 36.5), for a tenth of the lines.** In the first round it was 11% more (30.5 against 27.5), so the size of the gap is uncertain: two runs a side, and plain AI built more this time. There were no blind votes. Both runs wrote Cooldown for a key called `wait` without being told by the person, and both files open with nothing wrong.
+In the first round one of the six named its parts with a dash, which Google's library refuses; the app now takes a dash.
+Plain AI's editors were good. What they lack: each is a program of its own that needs Python and an open terminal window, and a helper at work hears nothing of a change.
+The first version had no one-way lines, so both its runs changed the game's rule to fit the tree. That is why `oneWay` exists; all later runs kept the rule.
+
+What this does not show: two runs a side, one small game, one kind of AI, no blind judges, and not the cost of the GM's turn, which is the same on both sides.
+
+### 2026-12-27, editors for a game whose lists hang together (`jobs/linked/`)
+
+A noodle shop of ingredients, dishes, guests and things that happen. No example in the guide is like it, and the marks were written before any run. Claude Sonnet, thousands of tokens above an empty helper's.
+
+| Side | Runs | Lines added |
+|---|---|---|
+| Plain AI, building its own editor | 30, 29 | 434, 454 |
+| With the `game-editors` skill, links and rows | 20, 19 | 450, 289 |
+
+**About a third fewer tokens.** Both runs made one editor for each list, picked from the game's own lists, and named the three things this game can do when it rains; no link or value was wrong when read by the app. Opened in the app, a new dish, a guest who orders it, one press from guest to dish, and a third effect for the rain all reached the game's files, and the changed game played on without an error.
+Plain AI's editors do much the same, by its own report; they were not opened or marked here, and each needs Python and a terminal window or a file to double-click.
+
+What this does not show: two runs a side, one small game, one kind of AI, no blind judges. The editors were pressed by a script, not a person.
+
+### 2026-12-28, trying a change before it is kept (`jobs/try/`)
+
+The game of `jobs/editor/`, asked for a screen of its powers where a change can be tried first. The marks were written before any run. Claude Sonnet, thousands of tokens above an empty helper's.
+
+| Side | Runs | Lines added |
+|---|---|---|
+| Plain AI, building its own page | 19, 22 | 287, 352 |
+| With the `game-editors` skill, first words for `Try` | 19, 19 | 79, 75 |
+| With `Row` and Infinity named, as shipped but for one example line | 18, 17 | 68, 83 |
+
+**About 13% fewer tokens (18 against 20.5), for a quarter of the lines.** All four editors opened in the app with nothing wrong and gave the right time for Spark, 7 seconds before and 3.5 after its damage was doubled. All four moved the game's rule into one file that the game and the test both read. The first two showed 999 for a power that never wins, so the part now takes Infinity and says Never.
+Both plain pages do the job by their own report; they were not opened or marked here, and each needs Python.
+
+What this does not show: two runs a side for each wording, one small game, one kind of AI, no blind judges, and not the GM's turn. The editors were pressed by a script, not a person.
+
+### 2026-12-28, an editor for a game opened from the disk (`jobs/disk/`)
+
+A frog game in one `index.html` that opens by a double-click, where a page can read no JSON file. On Windows a helper in the app had spent over five minutes looking for a way. Both sides had the `game-editors` skill; one had the new sentence on `.data.js` files. Claude Sonnet, thousands of tokens in all, an empty helper's 53.3 included.
+
+| Side | Runs | Made an editor | Changes reach the game's file |
+|---|---|---|---|
+| Skill as it was | 70.2, 72.2 | 0 of 2 | no |
+| With the new sentence | 71.1, 70.4 | 2 of 2 | yes |
+| And three small wordings after the Windows test | 71.6, 70.1 | 2 of 2 | not pressed, only read by the app's own checks |
+
+**The same tokens, and the job done.** The old side built sliders into the page, kept in that browser alone. Both new editors opened in the app with nothing wrong. A speed of 200 was tried and saved, and the page opened from the disk in Chromium held it.
+
+What this does not show: two runs a side, one tiny game, one kind of AI, marks set after the runs, and no person at the keys.
+
 ### 2026-12-27, questions that show pictures
 
 Typed is the page above: eight questions in words. Both sides asked first, so plain AI was not run again. Six new people were written by Claude Opus, which had not seen the pages; Claude Sonnet asked, answered and built; two Claude Opus judges a pair saw them in opposite orders. Points are out of 20, one number a judge.
@@ -210,3 +278,87 @@ The guides: will this game work (pillars and what to leave out), "this is not fu
 The "not fun" guide came closest: it had more points in both rounds, because it kept helpers from changing more than the cause. In round one the judges still preferred plain AI's bolder sledging game over the guide's.
 
 What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
+
+### 2026-12-28, the console guide (`game-consoles`), with and without
+
+An AI that had not seen the guide wrote three jobs from beginners, with ten hidden marks each: a Godot game for Switch and PS5, a Unity game for Xbox and then PS5, and a finished Unreal game that must pass its first console check. The guide was frozen first. Claude Sonnet answered each job three times a side, both sides free to search the web. Two Claude Opus judges a job did not know the sides and had the letters swapped.
+
+| Job, three runs a side, two judges | Plain AI, of 60 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Can Godot get there | 56 | 58 | 2 to 4 | 64 | 53 |
+| Getting into Xbox and PS5 | 56 | 54 | 5 to 1 | 98 | 73 |
+| Preparing for the check | 47 | 50 | 2 to 4 | 95 | 69 |
+| Together, of 180 | 159 | 162 | 9 to 9 | 256 | 195 |
+
+**Equal answers for 24% fewer tokens, so it passes.** The saving is in looking things up: 143 tool calls against 260. It does not make the answers better. The guide lost the Unity job: its answers gave the console too late a place in the plan and said "I found no fee" where plain AI said joining is free.
+After the race two facts were added to its Xbox page, that the forms ask for a registered business and that both Series models count. They are not raced.
+
+What this does not show: answers in words, not a game put on a console; one kind of AI; the guide handed over, not opened by HeyGM; and the one line in the GM's guide and the skill's entry in each helper's list, which every job pays for whether or not it is about consoles. Money could not be read, only tokens. The saving shrinks as the facts age: they were read on 26 December 2026 and need reading again. Tokens are thousands above an empty helper's, for three runs.
+
+### 2026-12-28, nineteen copied game skills, with and without
+
+The skills were copied from gamedev-craft (MIT, by Nemanja Dragun), and ten of them held rules HeyGM had added. An AI that had not read a skill wrote the jobs for its topic: small browser games to build or repair, with ten hidden marks each. Claude Sonnet did every job twice, once plain and once told to open the skill first, which is kinder than the app, where the GM may not name it. Claude Opus judged without knowing the sides. The pass marks were written before any run. A skill went to round two with more points than plain AI, if it did not lose both votes. To stay it then needed three votes of four and 10% more points for at most 10% more tokens, or 20% more points at a higher cost.
+
+| Round one, two jobs each, one judge | Plain AI, of 40 | With the skill | Tokens, plain | Tokens, skill | Result |
+|---|---|---|---|---|---|
+| Audio | 37 | 35 | 58 | 73 | out |
+| Audit | 34 | 36 | 61 | 73 | goes on |
+| Character animation | 31 | 33 | 71 | 83 | goes on |
+| Concept | 38 | 35 | 36 | 44 | out |
+| Controls | 39 | 40 | 75 | 64 | goes on |
+| Co-op | 35 | 36 | 51 | 64 | goes on |
+| Encounters | 32 | 33 | 71 | 77 | goes on |
+| Feedback | 37 | 36 | 69 | 67 | out |
+| Frame pacing | 40 | 40 | 63 | 80 | out |
+| Level design | 39 | 37 | 83 | 82 | out |
+| Loading | 30 | 32 | 55 | 56 | goes on |
+| Loot | 38 | 39 | 50 | 56 | goes on |
+| Movement | 37 | 36 | 66 | 66 | out |
+| Onboarding | 34 | 33 | 59 | 66 | out |
+| Playtesting | 37 | 40 | 61 | 77 | goes on |
+| Recovery | 36 | 35 | 44 | 60 | out |
+| Shipping | 40 | 40 | 62 | 61 | out |
+| Vertical slice | 32 | 37 | 77 | 98 | goes on |
+| Visual readability | 37 | 38 | 54 | 61 | goes on |
+
+| Round two, two new and harder jobs, two judges with the letters swapped | Plain AI | With the skill | Votes, plain to skill | Tokens, plain | Tokens, skill |
+|---|---|---|---|---|---|
+| Audit | 78 of 80 | 77 of 80 | 1 to 3 | 60 | 75 |
+| Character animation | 51 of 80 | 59 of 80 | 2 to 2 | 67 | 82 |
+| Controls | 35 of 40 | 35 of 40 | 1 to 0 | 63 | 72 |
+| Co-op | 75 of 80 | 74 of 80 | 2 to 2 | 67 | 89 |
+| Encounters | 60 of 80 | 62 of 80 | 2 to 2 | 96 | 83 |
+| Loading | 69 of 80 | 67 of 80 | 2 to 2 | 56 | 75 |
+| Loot | 70 of 80 | 72 of 80 | 0 to 4 | 51 | 68 |
+| Playtesting | 68 of 80 | 64 of 80 | 3 to 1 | 67 | 89 |
+| Vertical slice | 71 of 80 | 75 of 80 | 2 to 2 | 83 | 90 |
+| Visual readability | 37 of 40 | 34 of 40 | 2 to 0 | 73 | 82 |
+
+**None of the nineteen passed, so they are out.** Over round one plain AI had 683 points of 760 and the skills 691, for 12% more tokens; in round two the skills cost 18% more. Loot won all four votes, but for 3% more points and 32% more tokens. Character animation came closest with 16% more points: the gain was all in one of its two jobs, a cafe game where its helper really stopped the feet from sliding, and it lost the other. Encounters used 14% fewer tokens for about the same points, and split its votes. Controls and visual readability could no longer reach three votes after the first judge, so they had no second one.
+
+What this does not show: two jobs a round and one run a side, so a small gap is luck. Many jobs were easy for plain AI, which hides small gains. All games were small browser games. A helper that has worked for hours on a big game may need a reminder that a fresh one does not. Tokens are thousands above an empty helper's.
+
+### 2026-12-28, a guide for games that stutter, freeze or run out of memory, with and without
+
+Same method as the five guides above. Two small browser games: one kept a picture of every place ever walked past until the phone closed it, one started another drawing loop each round. One run a side for each game.
+
+| Round one, two jobs | Plain AI, of 80 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Stutter and memory | 80 | 80 | 0 to 2, 2 ties | 44 | 55 |
+
+**It did not pass, so it does not go in.** Plain AI found both causes by measuring. By the marks written first, round two was not run. Tokens are thousands above two empty helpers'.
+What this does not show: Unity, Godot, Unreal, a graphics card, a real phone, other models, or bigger games. Full marks on both sides mean these two games were too easy to tell a difference. The guide became a lesson for people (`website/src/content/docs/learn/stutter.mdx`).
+
+### 2026-12-28, an engine the app does not list, with and without one line
+
+The line, in `game/engine.md`: "read the official manual of the installed version, then make a tiny test run, before you build". Each side built the same small catch-and-dodge game in the same folder. Claude Sonnet, one run a side. The marks were written before any run: ten checks by a program, then two Claude Opus judges who did not know the sides, with the letters swapped, 20 points a game each. Tokens are the helpers' whole totals in thousands, not above an empty helper's.
+
+| Engine | Tokens, plain | Tokens, with the line | Points, plain, of 40 | Points, with the line | Votes |
+|---|---|---|---|---|---|
+| Excalibur 1.0.1 | 91 | 97 | 33 | 29 | plain, both |
+| LittleJS 1.31.6 | 100 | 139 | 30 | 33 | the line, both |
+| Pyxel 3.0.8 | 95 | 97 | 33 | 30 | plain, both |
+
+**Loss: 16% more tokens (333 against 286) for no better work.** All six games passed the checks, and plain AI won 4 of 6 votes. So the line does not go in, and the page no longer promises what it said.
+
+What this does not show: one run a side, so a gap of a few points is luck; engines with an editor of their own; rare engines with little written about them. The helpers could look up documentation online, and nobody counted which ones did. A helper without that reach may need the line more.

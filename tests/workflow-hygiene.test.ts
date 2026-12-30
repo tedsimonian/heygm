@@ -123,8 +123,8 @@ const calls = workflows.flatMap((file) => {
   );
 });
 
-/** main.yml, release.yml and every workflow they reach through a call, whatever else calls it. */
-function mainAndReleaseReach(): Set<string> {
+/** The workflows that build and check the installers, and every workflow they reach through a call. */
+function installerReach(): Set<string> {
   const reached = new Set<string>();
   const visit = (file: string) => {
     if (reached.has(file)) return;
@@ -132,8 +132,8 @@ function mainAndReleaseReach(): Set<string> {
     for (const job of Object.values(load(file).jobs))
       if (job.uses?.startsWith(LOCAL)) visit(job.uses.slice(LOCAL.length));
   };
-  visit("main.yml");
-  visit("release.yml");
+  for (const file of ["linux-packages.yml", "mac-installer.yml", "mac-update.yml", "windows.yml"])
+    visit(file);
   return reached;
 }
 
@@ -192,15 +192,9 @@ describe("every workflow", () => {
     ]);
     expect(permissionGaps({ contents: "read", actions: "write" }, phone)).toEqual([]);
     // Write is more than read; read-all grants no write.
-    // Its wait job asks for no token, so only the two that cancel the run do.
-    const alphaWait = load("alpha-wait.yml");
-    const writes = [
-      "find asks actions: write, granted read",
-      "ended asks actions: write, granted read",
-    ];
-    expect(permissionGaps({ contents: "read", actions: "read" }, alphaWait)).toEqual(writes);
-    expect(permissionGaps("read-all", alphaWait)).toEqual(writes);
-    expect(permissionGaps("write-all", alphaWait)).toEqual([]);
+    const writes = ["replace-older-request asks actions: write, granted read"];
+    expect(permissionGaps("read-all", phone)).toEqual(writes);
+    expect(permissionGaps("write-all", phone)).toEqual([]);
     // A job's own block replaces its workflow's, and no block at all asks for nothing.
     const callee: Workflow = {
       permissions: { contents: "read" },
@@ -231,10 +225,6 @@ describe("every workflow", () => {
         const where = `${file}:${id}`;
         // An install allowed to fail fails no check by a download.
         if (steps[install]?.["continue-on-error"] === true) continue;
-        // The signing job runs on the project's own Mac, whose home keeps both
-        // downloads between jobs, and restores nothing from the Actions cache
-        // into the app it signs.
-        if (where === "release.yml:release") continue;
         covered.push(where);
         const download = steps.findIndex((step) =>
           step.uses?.endsWith("/.github/actions/electron-download"),
@@ -243,8 +233,8 @@ describe("every workflow", () => {
         expect(download, `${where} restores the downloads first`).toBeLessThan(install);
       }
     }
-    // The jobs whose installs failed on that server: main's check, and the phone check.
-    expect(covered).toEqual(expect.arrayContaining(["verify.yml:lane", "phone.yml:native-phone"]));
+    // The phone check's install failed on that server.
+    expect(covered).toContain("phone.yml:native-phone");
   });
 
   // Journeys run 43298827793 and the pull request check in ci run 43360925106
@@ -255,15 +245,11 @@ describe("every workflow", () => {
   // pnpm command and before any setup-node step that asks pnpm for its store
   // (docs/testing.md, "pnpm's own download").
   it("takes pnpm from the Actions cache before any step runs it", () => {
-    // Jobs a change here is proven by only when a release runs them, and the
-    // Windows trial, whose shell commands the action does not write. The list
+    // Jobs a change here is proven by only when a release runs them. The list
     // only shrinks: each still sets up pnpm the old way.
     const releasePath: Record<string, string> = {
-      "release.yml": "signs and publishes a release",
       "ios-release.yml": "publishes the phone app",
       "mac-update.yml": "the release's update check",
-      "republish-casks.yml": "rewrites the published casks",
-      "windows-feasibility.yml": "the Windows trial",
     };
     const covered: string[] = [];
     for (const file of workflows) {
@@ -300,17 +286,8 @@ describe("every workflow", () => {
         ),
         `${file} (${why}) still sets up pnpm the old way, or leaves the list`,
       ).toBe(true);
-    // The two jobs that failed (the branch check, now its three jobs), and a
-    // virtual Mac's journeys.
     expect(covered).toEqual(
-      expect.arrayContaining([
-        "ci.yml:code-checks",
-        "ci.yml:reached-tests",
-        "ci.yml:build",
-        "journeys.yml:choose-journeys",
-        "source-journeys.yml:source-desktop",
-        "journeys.yml:affected-journeys",
-      ]),
+      expect.arrayContaining(["linux-packages.yml:build", "phone.yml:native-phone"]),
     );
   });
 
@@ -331,8 +308,6 @@ describe("every workflow", () => {
           // A job that packages in more than one step, such as the Windows
           // build's installer and its update check's test versions, is one job.
           if (!packaging.includes(where)) packaging.push(where);
-          // The signing job's own Mac keeps electron-builder's cache in its home.
-          if (where === "release.yml:release") return;
           const tools = (from: number, to: number) =>
             steps
               .slice(from, to)
@@ -353,7 +328,6 @@ describe("every workflow", () => {
       "linux-packages.yml:build",
       "linux-packages.yml:build-arm64",
       "mac-installer.yml:build",
-      "release.yml:release",
       "windows.yml:build",
     ]);
   });
@@ -381,37 +355,15 @@ describe("every workflow", () => {
   });
 
   // Queue run 42464252348's merge batch failed its demo journeys in every
-  // Linux journey group and on the Mac, which the captain's watch on main and
-  // release-path check failures sent to be fixed at its cause: each fetched
-  // the pinned encoder from GitHub's release server mid-journey and took a
-  // 504 there. So every job that prepares Playwright's window recorder for a
-  // recording journey restores the demo encoder's download too
-  // (.github/actions/demo-encoder).
-  // Every pull request's check prepares the Linux desktop in its build job for
-  // its one fixed journey, the critical path, which records no demo, so it
-  // restores none.
-  it("restores the demo encoder wherever a job prepares the window recorder", () => {
-    const noDemo = ["ci.yml:build"];
-    const recorders: string[] = [];
-    for (const file of workflows) {
-      for (const [id, job] of Object.entries(load(file).jobs)) {
-        if (noDemo.includes(`${file}:${id}`)) continue;
-        const steps = job.steps ?? [];
-        const recorder = steps.findIndex(
-          (step) =>
-            /\bplaywright install ffmpeg\b/.test(step.run ?? "") ||
-            step.uses?.endsWith("/.github/actions/linux-desktop"),
-        );
-        if (recorder < 0) continue;
-        recorders.push(`${file}:${id}`);
-        const encoder = steps.findIndex((step) =>
-          step.uses?.endsWith("/.github/actions/demo-encoder"),
-        );
-        expect(encoder, `${file}:${id} restores the demo encoder`).toBeGreaterThan(recorder);
-      }
-    }
-    // The workflow whose journey groups failed in that run.
-    expect(recorders).toContain("source-journeys.yml:source-desktop");
+  // Linux journey group: each fetched the pinned encoder from GitHub's release
+  // server mid-journey and took a 504 there. So the job that plays the demo
+  // journeys restores the encoder's download too (.github/actions/demo-encoder).
+  it("restores the demo encoder for the nightly run's journeys", () => {
+    const { jobs } = loadYamlFile(".github/workflows/nightly-window.yml") as Workflow;
+    const uses = (jobs.play?.steps ?? []).map((step) => step.uses);
+    const desktop = uses.indexOf("./.github/actions/linux-desktop");
+    expect(desktop).toBeGreaterThanOrEqual(0);
+    expect(uses.indexOf("./.github/actions/demo-encoder")).toBeGreaterThan(desktop);
   });
 
   // Alpha run 42477283672, sent by the same watch, missed that cache in every
@@ -441,13 +393,13 @@ describe("every workflow", () => {
   // actions/checkout: GitHub answered "Repository not found." to every job's
   // token for about three minutes, past the action's own three tries in about
   // 40 seconds, and a failed main check is never run again. So every checkout
-  // in a workflow that main's check or a release reaches may fail, the next
+  // in a workflow the installer builds reach may fail, the next
   // step waits until GitHub takes the token again, and the same checkout runs
   // once more (docs/testing.md, "GitHub refusing a job's token";
   // tests/checkout-patience.test.ts runs the wait against a stand-in).
-  it("waits out GitHub refusing the job's token at every checkout of main's check and a release", () => {
-    const reached = mainAndReleaseReach();
-    const wait = load("main.yml").jobs.sort?.steps?.find(
+  it("waits out GitHub refusing the job's token at every checkout of the installer builds", () => {
+    const reached = installerReach();
+    const wait = load("windows.yml").jobs.build?.steps?.find(
       (step) => step.name === "Wait until GitHub takes the job's token",
     )?.run;
     expect(wait).toContain("info/refs?service=git-upload-pack");
@@ -491,19 +443,8 @@ describe("every workflow", () => {
         }
       }
     }
-    // The jobs refused in that run, main's check, and the signing job.
-    expect(patient).toEqual(
-      expect.arrayContaining([
-        "linux-packages.yml:check",
-        "main.yml:sort",
-        "verify.yml:lane",
-        "linux-startup.yml:runtime-facts",
-        "release.yml:release",
-        "release.yml:publish",
-        "release.yml:notes",
-        "release.yml:phone",
-      ]),
-    );
+    // The jobs refused in that run.
+    expect(patient).toContain("linux-packages.yml:check");
     // The wait and the second checkout run only once the first failed, also
     // after an earlier step failed, and never in a cancelled run.
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the workflow's own expression, matched literally.
@@ -540,7 +481,7 @@ describe("every workflow", () => {
     expect(wait?.uses).toMatch(/^actions\/github-script@/);
     expect(wait?.with?.script).toContain("process.env.ACTIONS_RESULTS_URL");
     const patient: string[] = [];
-    for (const file of mainAndReleaseReach()) {
+    for (const file of installerReach()) {
       for (const [id, job] of Object.entries(load(file).jobs)) {
         const steps = job.steps ?? [];
         for (let at = 0; at < steps.length; at++) {
@@ -573,7 +514,6 @@ describe("every workflow", () => {
     expect(patient.sort()).toEqual([
       "linux-packages.yml:build",
       "linux-packages.yml:build-arm64",
-      "release.yml:release",
       "windows.yml:build",
     ]);
   });

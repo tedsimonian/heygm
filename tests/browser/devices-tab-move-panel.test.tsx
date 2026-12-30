@@ -11,7 +11,7 @@ import { openSize, openWindow } from "./window";
 /**
  * The move panel under the destination's row in Settings -> Devices
  * (docs/devices.md, "Where a move stands"; design skill
- * components/devices/DevicesTab, "Moving your first mate"). The captain:
+ * components/devices/DevicesTab, "Moving your GM"). The captain:
  * "after move started, there's just one or two lines of text explaining the
  * progress. let's design a proper UI there. it should not simply blend into
  * the surrounding text. it should have a proper progress bar. it should also

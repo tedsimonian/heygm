@@ -25,3 +25,58 @@ export const storyWriting =
       return { text: JSON.stringify({ clashes: [{ ...CLASH, page: maraId() }] }) };
     return undefined;
   };
+
+/** A page to sort: a name with no page, a word that is no name, and words a gate can hold. */
+export const SORTED = {
+  words:
+    "The city burned on Bread Day. A woman called Sister Maren saw who did it. The bar is on the inside.",
+  keep: ["Sister Maren saw who burned the city.", "The city burned on Bread Day."],
+  find: "The bar is on the inside.",
+} as const;
+
+/** What the writing model finds in a page's words (docs/story.md, "Must stay true"). */
+export const storySorting =
+  (gateId: () => string): Scenario =>
+  () =>
+  ({ body }) =>
+    body.includes("You read what a person wrote about the game")
+      ? {
+          text: JSON.stringify({
+            keep: SORTED.keep,
+            finds: [{ page: gateId(), text: SORTED.find, secret: "" }],
+          }),
+        }
+      : undefined;
+
+/** The blind test's two writers, each with words of its own (docs/story.md, "The writing model"). */
+export const TASTERS = [
+  {
+    id: "quill-one",
+    text: "The door was locked. So was his smile. “I just got here,” he said, and wiped the rain that was not on his coat.",
+  },
+  {
+    id: "quill-two",
+    text: "“You have the key?” she asked. He shook his head. It rang in his pocket when he did.",
+  },
+] as const;
+
+export const tasterModels = (port: number): string =>
+  JSON.stringify({
+    providers: {
+      "fm-mock": {
+        name: "Mock provider",
+        baseUrl: `http://127.0.0.1:${port}/v1`,
+        api: "openai-completions",
+        apiKey: "mock-key",
+        models: TASTERS.map(({ id }) => ({ id, input: ["text"] })),
+      },
+    },
+  });
+
+export const storyTasting: Scenario =
+  () =>
+  ({ body }) => {
+    if (!body.includes("You write one short moment for a game")) return undefined;
+    const writer = TASTERS.find(({ id }) => body.includes(`"model":"${id}"`));
+    return writer && { text: JSON.stringify({ text: writer.text }) };
+  };

@@ -21,24 +21,14 @@ export const LABEL_STYLE = {
 } as const;
 export const FIELD_STYLE = { display: "flex", flexDirection: "column", gap: 4 } as const;
 export const NOTE_STYLE = { fontSize: "var(--text-xs)", color: "var(--fg-3)" } as const;
-export const SELECT_STYLE: React.CSSProperties = {
-  fontFamily: "var(--font-ui)",
-  fontSize: "var(--text-base)",
-  color: "var(--fg-1)",
-  background: "var(--surface-input)",
-  border: "1px solid var(--line-1)",
-  borderRadius: "var(--radius-m)",
-  padding: "9px 10px",
-  minWidth: 0,
-};
 export const TEXTAREA_STYLE: React.CSSProperties = {
   fontFamily: "var(--font-ui)",
   fontSize: "var(--text-base)",
   color: "var(--fg-1)",
   background: "var(--surface-input)",
-  border: "1px solid var(--line-1)",
+  border: "2px solid var(--control-line)",
   borderRadius: "var(--radius-m)",
-  padding: "9px 14px",
+  padding: "8px 14px",
   resize: "vertical",
 };
 
@@ -257,6 +247,7 @@ export function Facts({ facts, preview = false }: { facts: ReviewFact[]; preview
         gap: "var(--space-2) var(--space-3)",
         margin: 0,
         fontSize: "var(--text-sm)",
+        overflowWrap: "anywhere",
       }}
     >
       {facts.map((fact) => (

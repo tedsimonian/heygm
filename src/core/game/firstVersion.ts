@@ -14,6 +14,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { WorkShapeAsk } from "@shared/routingPolicy";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
+import type { TaskRecord } from "../storage/taskRecords";
 import { genreCard } from "./genreCards";
 
 // i18n-exempt: served to a crewmate model, not shown to a person
@@ -30,6 +31,12 @@ The person cannot be expected to know what you need, and what you guess wrong he
 3. Write the game in one go, in as few files as the engine they chose allows. With no engine, that is index.html and at most one more file for its words, and it opens by double-clicking.
 4. Write one script that plays it from the first screen to the end. Go through their answers one by one and see each in the running game. Look at one sheet, at most 900 pixels wide, with four small pictures. Fix with small edits, run once more, and finish. No README, and one picture on the card.
 5. Commit game/vision.md with the game: a line for each question, with the picture they picked and what they typed, in their own words, the typed words winning where the two disagree, and "(suggested)" after one they took from you. Nothing else. Later helpers never see this talk and keep to that page.`;
+
+/** Whether a task is the one that makes a game's first version. */
+export function isFirstVersion(task: Pick<TaskRecord, "intent">): boolean {
+  const [opening = ""] = FIRST_VERSION_PAGE.split("\n", 1);
+  return task.intent?.constraints?.some(({ text }) => text?.startsWith(opening)) ?? false;
+}
 
 /** A game's name may be longer than a task's title has room for. */
 function titleOf(name: string): string {
@@ -60,6 +67,7 @@ export function firstVersionTask(game: { name: string; folder: string; genre?: G
       ],
     },
     shape: {
+      area: "code",
       // i18n-exempt: served to a crewmate model, not shown to a person
       skipped_plan_because:
         "The person's saved answers and their replies to the questions are the plan.",

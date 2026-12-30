@@ -179,7 +179,7 @@ test("your devices check the computer the first mate moves to: the Ready list na
     expect(readHomeNumber(join(mini.root, "devices"))).toBe(2);
     // The test ends only once Mac mini's app is up: a launch still under way
     // when the apps close fails outside any test and fails the run.
-    if (!miniHome) throw new Error("The work mode never started the first mate.");
+    if (!miniHome) throw new Error("The work mode never started the GM.");
     await miniHome;
   });
 });

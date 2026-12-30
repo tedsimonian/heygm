@@ -191,7 +191,7 @@ export const ANSWER_ONLY_REFUSED_TOOLS: ReadonlySet<string> = new Set([
 ]);
 
 export const ANSWER_ONLY_REFUSAL =
-  "This turn only shows the captain the answer they are missing. Starting, steering, stopping or closing work and changing settings are not available now: show the answer with emit_card and answering true (or answer in the card's thread) or link the task that took the work over with link_tasks.";
+  "This turn only shows the user the answer they are missing. Starting, steering, stopping or closing work and changing settings are not available now: show the answer with emit_card and answering true (or answer in the card's thread) or link the task that took the work over with link_tasks.";
 
 /**
  * The crewmate step's one ask (INF-1610, docs/task-capture.md "How a
@@ -199,7 +199,7 @@ export const ANSWER_ONLY_REFUSAL =
  * until the crewmate shows the answering card or says why it cannot.
  */
 export function crewmateAnswerAsk(mode?: AppToolWordsMode): string {
-  return `Report refused once: your task is the last work for the captain's message and no card of yours answers it. Show the card that answers it with ${appTool("emit_card", mode)} and answering true - or revise your open card under the same id with answering true - then ${appTool("report", mode)}. A note the captain closed stays closed: if they closed the note that answers it, or you cannot answer it, ${appTool("report", mode)} finished again saying so, and the first mate answers it.`;
+  return `Report refused once: your task is the last work for the user's message and no card of yours answers it. Show the card that answers it with ${appTool("emit_card", mode)} and answering true - or revise your open card under the same id with answering true - then ${appTool("report", mode)}. A note the user closed stays closed: if they closed the note that answers it, or you cannot answer it, ${appTool("report", mode)} finished again saying so, and the GM answers it.`;
 }
 
 export const CREWMATE_ANSWER_ASK = crewmateAnswerAsk("tools");

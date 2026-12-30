@@ -1,0 +1,13 @@
+{
+  "jobAdded": "게임에 추가됨",
+  "jobSeePage": "웹 페이지 보기",
+  "jobStepEmpty": "아직 아무것도 없어요.",
+  "jobStepLook": "직접 보기",
+  "jobStepNow": "지금",
+  "jobStepPaused": "지금은 아무도 작업하고 있지 않습니다. 소식은 여기에 나타납니다.",
+  "jobStepStart": "시작하기",
+  "jobStepWork": "만들기",
+  "jobStepWorking": "작업 중입니다. 소식은 여기에 나타납니다.",
+  "jobTell": "도우미에게 말하기",
+  "jobTellNamed": "{helper}에게 말하기"
+}

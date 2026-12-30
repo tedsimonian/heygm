@@ -98,6 +98,11 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:local-yes": (_channel, listener) => window.heygm.localYes.onChange(listener),
   // The playtester: its question and its Settings section subscribe directly.
   "inf:playtest:changed": (_channel, listener) => window.heygm.playtest.onChanged(listener),
+  // A game's player messages: its New Game+ page subscribes directly.
+  "inf:game:building-changed": (_channel, listener) => window.heygm.game.onBuilding(listener),
+  "inf:game:mail-changed": (_channel, listener) => window.heygm.game.onMail(listener),
+  // The pictures of a game being built: the Studio's facts line subscribes directly.
+  "inf:game:diaries-changed": (_channel, listener) => window.heygm.game.onDiaries(listener),
   "inf:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
   "inf:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),
   // Personal extensions (talk-to-personalize Step 2): no read names these

@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { access } from "node:fs/promises";
 import { basename, join } from "node:path";
 import {
+  type BasicOutcome,
   type GameCheck,
   type GameCheckRow,
   gameCheckVerdict,
@@ -15,21 +16,23 @@ import {
   gameMapSchema,
   orderedChecks,
 } from "@shared/factory/gameMap";
+import { withVersion } from "@shared/factory/gameVersions";
+import { overridePasses } from "@shared/holds";
 import type { PlaytestReport } from "@shared/playtest";
 import { zodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
+import { isFirstVersion } from "../game/firstVersion";
 import { type BoundedOutcome, runBoundedCommand } from "../jobs/boundedCommand";
-import { crewmateJobEndWake } from "../jobs/jobManager";
 import type { TypedWake } from "../orchestrator/wakes";
 import { hostPlatform } from "../platform";
 import { RUNS_FOLDER } from "../playtest/gameFiles";
 import type { Playtests } from "../playtest/playtests";
-import type { TaskRecord } from "../storage/taskRecords";
+import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
+import { basicRows, notOpened, pageAt } from "./basicCheck";
 import { gameCheckRefusal, gameCheckWords } from "./gameCheckWords";
+import { VersionRuns } from "./versionRuns";
 
-/** How long the crewmate's call waits before the check goes on without it. */
-export const GAME_CHECK_WAIT_MS = 20_000;
 /** What is kept of a command's last output. */
 const OUTPUT_KEPT = 1_500;
 /** The exit codes a shell gives for a program it cannot find: POSIX, then cmd.exe. */
@@ -38,7 +41,12 @@ const NOT_FOUND = new Set([127, 9009]);
 export type GameChecksHost = {
   tasks: {
     get(taskId: string): TaskRecord | null | undefined;
-    delivery: { recordChangeEvidence(taskId: string, facts: { gameCheck: GameCheck }): void };
+    delivery: {
+      recordChangeEvidence(
+        taskId: string,
+        facts: Pick<TaskDelivery, "gameCheck" | "gameVersions" | "gameMapAsked">,
+      ): void;
+    };
   };
   /** The project's own folder, which shares its commits with every working copy here. */
   projectDir: (record: TaskRecord) => string;
@@ -46,8 +54,12 @@ export type GameChecksHost = {
   head: (taskId: string) => Promise<string>;
   /** A wake to the task's crewmate, once per name. */
   steer?: (taskId: string, wake: TypedWake) => void;
-  /** HeyGM's own playtester, which asks the person before it opens the game (docs/playtest.md). */
-  playtests?: Pick<Playtests, "run"> | undefined;
+  /** HeyGM's own playtester, which asks the person before it plays a map's plan (docs/playtest.md). */
+  playtests?: Pick<Playtests, "run" | "watch"> | undefined;
+  /** Whether a project is a game, whatever its files say about checks (`GameNotebook.look`). */
+  isGame?: (repoId: string) => Promise<boolean>;
+  /** Whether a helper has the skill that writes a game map now. */
+  teachesMaps?: () => boolean;
   now: () => number;
   /** Test seams. */
   waitMs?: number;
@@ -59,78 +71,129 @@ export type GameCheckStep =
   | { did?: string }
   | { missing: string; by: "crewmate" | "checks" | "app" };
 
+export type GameCheckAsk = {
+  /** A plain job's helper knows of no card (`offerPlainWork`): it hears nothing, and the app waits to the end. */
+  plain?: boolean;
+};
+
 type Found = Pick<GameCheckRow, "result" | "why" | "output">;
-type Run = { head: string; abort: AbortController; done: Promise<GameCheck>; told: boolean };
 
 /**
- * Runs a game map's checks (docs/game-map.md) on the version a crewmate
- * offers. HeyGM runs them, not the crewmate, so a result is a fact the app
+ * Checks a game (docs/game-map.md) on the version a crewmate offers: with
+ * its map's checks, or with the basic one when it has no map. HeyGM runs them, not the crewmate, so a result is a fact the app
  * saw and never a claim. They run one after another, cheapest kind first,
  * and stop at the first failure; one game is checked at a time, since a
  * check that plays opens a window and presses keys.
  */
 export class GameChecks {
-  private readonly runs = new Map<string, Run>();
+  private readonly runs: VersionRuns<GameCheck>;
   private line: Promise<unknown> = Promise.resolve();
 
-  constructor(private readonly host: GameChecksHost) {}
+  constructor(private readonly host: GameChecksHost) {
+    this.runs = new VersionRuns({
+      // i18n-exempt: served to the crewmate in its wake
+      name: "HeyGM's check of your game",
+      ended: (check) => ({
+        failed: gameCheckVerdict(check) === "failed",
+        words: gameCheckWords(check),
+      }),
+      steer: host.steer,
+      now: host.now,
+      waitMs: host.waitMs,
+    });
+  }
 
-  /** Whether the task's project is a game with a map, in its working copy or its own folder. */
+  /** Whether HeyGM checks the task's project: it has a game map, or it is a game. */
   async applies(taskId: string): Promise<boolean> {
     const record = this.host.tasks.get(taskId);
-    if (!record?.repoId) return false;
+    return record ? (await this.wayOf(record)) !== undefined : false;
+  }
+
+  /** A map in the task's working copy or the project's own folder; without one, a game gets the basic check. */
+  private async wayOf(record: TaskRecord): Promise<"map" | "basic" | undefined> {
+    if (!record.repoId) return undefined;
     const copy = copyHere(record);
-    if (copy && (await hasMap(copy))) return true;
+    if (copy && (await hasMap(copy))) return "map";
     try {
-      return await hasMap(this.host.projectDir(record));
+      if (await hasMap(this.host.projectDir(record))) return "map";
+      return (await this.host.isGame?.(record.repoId)) ? "basic" : undefined;
     } catch {
-      return false;
+      return undefined;
     }
   }
 
   running(taskId: string): boolean {
-    return this.runs.has(taskId);
+    return this.runs.running(taskId);
   }
 
   stop(taskId: string): void {
-    this.runs.get(taskId)?.abort.abort();
+    this.runs.stop(taskId);
   }
 
   dispose(): void {
-    for (const run of this.runs.values()) run.abort.abort();
+    this.runs.dispose();
   }
 
   /** Checks version `head`, or answers from the check it already had. */
-  async step(taskId: string, head: string): Promise<GameCheckStep> {
+  async step(taskId: string, head: string, ask: GameCheckAsk = {}): Promise<GameCheckStep> {
     const record = this.host.tasks.get(taskId);
-    if (!record || !(await this.applies(taskId)) || !gameCheckRefusal(record, head, "crewmate"))
-      return {};
-    const read = await this.mapAt(record, head);
+    const way = record && (await this.wayOf(record));
+    if (!record || !way) return {};
+    const checked = gameCheckRefusal(record, head, "crewmate")
+      ? await this.checked(record, head, way, ask)
+      : {};
+    const map = way === "basic" && !ask.plain ? this.asksForMap(taskId, head) : undefined;
+    if (!map || ("missing" in checked && checked.by !== "crewmate")) return checked;
+    this.host.tasks.delivery.recordChangeEvidence(taskId, { gameMapAsked: true });
+    return {
+      missing: ["missing" in checked ? checked.missing : checked.did, map]
+        .filter(Boolean)
+        .join(" "),
+      by: "crewmate",
+    };
+  }
+
+  /**
+   * What a helper on a game with no map is told once, at its merge card: the
+   * basic check knows nothing of the game's own rules. Calling again goes on
+   * without a map, and so do the person's own words.
+   */
+  private asksForMap(taskId: string, head: string): string | undefined {
+    const record = this.host.tasks.get(taskId);
+    const delivery = record?.delivery;
+    if (!record || delivery?.gameMapAsked || isFirstVersion(record)) return undefined;
+    if (overridePasses(delivery, "game-check", head)) return undefined;
+    if (this.host.teachesMaps?.() === false) return undefined;
+    // i18n-exempt: served to the crewmate as a tool answer
+    return `This game has no ${GAME_MAP_FILE}, so HeyGM can only see whether it opens, never whether its rules work. Add one with the game-map skill, with a check for what you changed, commit it and call ${appTool("show_merge_card")} again. You hear this once: where there is nothing to check yet, call it again at this version and it goes on.`;
+  }
+
+  private async checked(
+    record: TaskRecord,
+    head: string,
+    way: "map" | "basic",
+    { plain }: GameCheckAsk,
+  ): Promise<GameCheckStep> {
+    const taskId = record.id;
+    const read = way === "map" ? await this.mapAt(record, head) : { map: undefined };
     if ("missing" in read) return { missing: read.missing, by: "crewmate" };
-    let run = this.runs.get(taskId);
-    if (run && run.head !== head) {
-      run.abort.abort();
-      await run.done.catch(() => {});
-      run = undefined;
-    }
-    run ??= this.start(taskId, head, read.map);
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const waited = new Promise<undefined>((resolve) => {
-      timer = setTimeout(() => resolve(undefined), this.host.waitMs ?? GAME_CHECK_WAIT_MS);
-    });
+    const work = async (signal: AbortSignal) => {
+      const { map } = read;
+      const turn = this.line.then(() =>
+        map ? this.check(taskId, head, map, signal) : this.basicCheck(taskId, head, signal),
+      );
+      this.line = turn.catch(() => {});
+      return turn;
+    };
     let check: GameCheck | undefined;
     try {
-      check = await Promise.race([run.done, waited]);
+      check = await this.runs.result(taskId, head, work, { whole: plain });
     } catch (caught) {
       return { missing: caught instanceof Error ? caught.message : String(caught), by: "crewmate" };
-    } finally {
-      clearTimeout(timer);
     }
-    if (!check) {
-      run.told = true;
+    if (!check)
       // i18n-exempt: served to the crewmate as a tool answer
       return { missing: "HeyGM is still checking the game at this version.", by: "checks" };
-    }
     const refused = gameCheckRefusal(this.host.tasks.get(taskId), head, "crewmate");
     if (refused) return { missing: refused, by: "crewmate" };
     // i18n-exempt: served to the crewmate as a tool answer
@@ -165,41 +228,6 @@ export class GameChecks {
           // i18n-exempt: served to the crewmate as a tool answer
           missing: `${GAME_MAP_FILE}: ${zodRefusal(parsed.error, { input: value, root: "the map" })}`,
         };
-  }
-
-  private start(taskId: string, head: string, map: GameMap): Run {
-    const abort = new AbortController();
-    const startedAt = this.host.now();
-    const run: Run = {
-      head,
-      abort,
-      told: false,
-      done: this.line.then(() => this.check(taskId, head, map, abort.signal)),
-    };
-    this.line = run.done.catch(() => {});
-    this.runs.set(taskId, run);
-    const ended = (exitCode: number | null, tail: string) => {
-      if (this.runs.get(taskId) === run) this.runs.delete(taskId);
-      if (!run.told || abort.signal.aborted) return;
-      this.host.steer?.(
-        taskId,
-        crewmateJobEndWake({
-          jobId: randomBytes(4).toString("hex"),
-          ownerId: taskId,
-          // i18n-exempt: served to the crewmate in its wake
-          command: "HeyGM's check of your game",
-          exitCode,
-          durationMs: this.host.now() - startedAt,
-          // i18n-exempt: served to the crewmate in its wake
-          tail: `${tail} Call ${appTool("show_merge_card")} again.`,
-        }),
-      );
-    };
-    void run.done.then(
-      (check) => ended(gameCheckVerdict(check) === "failed" ? 1 : 0, gameCheckWords(check)),
-      (caught) => ended(1, caught instanceof Error ? caught.message : String(caught)),
-    );
-    return run;
   }
 
   private async check(
@@ -246,14 +274,72 @@ export class GameChecks {
         // i18n-exempt: served to the crewmate as a tool answer
         why: "the game map has no check that plays the game",
       });
-    // A result is about one version: files that moved meanwhile make it about none.
-    if (copy && (await this.head(taskId)) !== head)
-      throw new Error(
+    if (copy) await this.stillAt(taskId, head);
+    return this.keep(taskId, { head, rows: this.afterEarlier(record, head, rows) });
+  }
+
+  /**
+   * The check of a game with no map (docs/game-map.md, "A game with no
+   * map"): HeyGM opens its page for a few seconds and only looks. It spends
+   * no tokens, asks nobody and claims nothing about the controls.
+   */
+  private async basicCheck(taskId: string, head: string, signal: AbortSignal): Promise<GameCheck> {
+    signal.throwIfAborted();
+    const record = this.host.tasks.get(taskId);
+    const copy = record ? copyHere(record) : undefined;
+    const none = (basic: BasicOutcome, why: string) =>
+      this.keep(taskId, { head, basic, rows: notOpened(why) });
+    if (!record || !copy)
+      return none(
+        "elsewhere",
         // i18n-exempt: served to the crewmate as a tool answer
-        "The game's files changed while HeyGM checked it, so the result was thrown away. Commit what belongs to the change, or have the checks write only to files git ignores.",
+        "its files are on another computer, where HeyGM does not check games yet",
       );
-    const check = { head, at: this.host.now(), rows: this.afterEarlier(record, head, rows) };
-    this.host.tasks.delivery.recordChangeEvidence(taskId, { gameCheck: check });
+    const page = await pageAt(copy, head);
+    if (!page)
+      return none(
+        "no-page",
+        // i18n-exempt: served to the crewmate as a tool answer
+        "HeyGM opens only a committed web page by itself, and this version has none",
+      );
+    const { playtests } = this.host;
+    // i18n-exempt: served to the crewmate as a tool answer
+    if (!playtests) return none("not-opened", "this copy of the app cannot open games");
+    const report = await playtests.watch({
+      gameDir: copy,
+      ...page,
+      game: gameOf(record, this.host.projectDir(record)),
+      signal,
+    });
+    signal.throwIfAborted();
+    await this.stillAt(taskId, head);
+    const { basic, rows } = basicRows(report);
+    return this.keep(taskId, { head, basic, rows: this.afterEarlier(record, head, rows) });
+  }
+
+  /** A result is about one version: files that moved meanwhile make it about none. */
+  private async stillAt(taskId: string, head: string): Promise<void> {
+    if ((await this.head(taskId)) === head) return;
+    throw new Error(
+      // i18n-exempt: served to the crewmate as a tool answer
+      "The game's files changed while HeyGM checked it, so the result was thrown away. Commit what belongs to the change, or have the checks write only to files git ignores.",
+    );
+  }
+
+  private keep(taskId: string, found: Omit<GameCheck, "at">): GameCheck {
+    const check = { ...found, at: this.host.now() };
+    const verdict = gameCheckVerdict(check);
+    this.host.tasks.delivery.recordChangeEvidence(taskId, {
+      gameCheck: check,
+      gameVersions: withVersion(this.host.tasks.get(taskId)?.delivery?.gameVersions, {
+        head: check.head,
+        at: check.at,
+        check: verdict,
+        ...(check.basic ? { basic: check.basic } : {}),
+        // A failure goes back to the helper, whoever reads it first.
+        ...(verdict === "failed" ? { sentBack: "check" } : {}),
+      }),
+    });
     return check;
   }
 
@@ -287,7 +373,7 @@ export class GameChecks {
     return this.host.playtests.run({
       gameDir: copy,
       plan: parsed(plan, text),
-      game: { id: record?.repoId ?? home, name: basename(home) },
+      game: gameOf(record, home),
       signal,
       withoutInput,
       visit,
@@ -367,6 +453,11 @@ export class GameChecks {
       };
     return { result: "passed" };
   }
+}
+
+/** What the person knows the game by, whichever copy of it is opened. */
+function gameOf(record: TaskRecord | null | undefined, home: string): { id: string; name: string } {
+  return { id: record?.repoId ?? home, name: basename(home) };
 }
 
 /** The task's working copy on this computer; none while its files live on another. */

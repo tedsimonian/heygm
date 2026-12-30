@@ -1,7 +1,22 @@
-import { type PathAnswers, type PickedAgain, SKILLS, type STORES } from "@shared/game/answers";
+import { engineNameOf, isEngineId } from "@shared/engines";
+import {
+  type EngineChoice,
+  type PathAnswers,
+  type PickedAgain,
+  SKILLS,
+  type STORES,
+} from "@shared/game/answers";
 import type { EngineTarget } from "@shared/game/engineFacts";
 import type { EngineNote } from "@shared/game/engineRules";
-import type { PathPartId, PathStepId, QuestionId, StepCheckId, StepState } from "@shared/game/path";
+import { isOwnAnswer } from "@shared/game/ownAnswers";
+import type {
+  Journey,
+  PathPartId,
+  PathStepId,
+  QuestionId,
+  StepCheckId,
+  StepState,
+} from "@shared/game/path";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 
@@ -20,11 +35,22 @@ export const STEP_WORDS: Words<PathStepId> = {
   release: m.gameStepRelease,
   live: NEW_GAME_PLUS,
 };
-/** What happened to a step, when there is something to say. */
-export function stateWord(state: StepState): string | null {
-  if (state === "passed") return m.gameStateDone();
-  if (state === "skipped") return m.gameStateSkipped();
-  return state === "needs-a-look" ? m.gameStateLook() : null;
+/** How a step the person is not on stands. */
+export function stateWord(state: StepState): string {
+  switch (state) {
+    case "passed":
+      return m.gameStateDone();
+    case "skipped":
+      return m.gameStateSkipped();
+    case "needs-a-look":
+      return m.gameStateLook();
+    case "said":
+      return m.gameStateSaid();
+    case "active":
+      return m.gameStateOpen();
+    case "not-started":
+      return m.gameStateNotYet();
+  }
 }
 export const PART_WORDS: Words<PathPartId> = {
   you: m.gamePartYou,
@@ -123,6 +149,17 @@ export const SIZE_WORDS: Words<One<"size">> = {
   medium: m.gameSizeMedium,
   large: m.gameSizeLarge,
 };
+export const DEVICE_WORDS: Words<One<"weakest">> = {
+  old: m.gameWeakestOld,
+  usual: m.gameWeakestUsual,
+  strong: m.gameWeakestStrong,
+};
+export const CROWD_WORDS: Words<One<"busiest">> = {
+  few: m.gameBusiestFew,
+  dozens: m.gameBusiestDozens,
+  hundreds: m.gameBusiestHundreds,
+  thousands: m.gameBusiestThousands,
+};
 export const LOOK_WORDS: Words<One<"look">> = {
   "2d": m.gameLook2d,
   "3d": m.gameLook3d,
@@ -148,6 +185,7 @@ export const ARTIST_WORDS: Words<One<"artist">> = {
   helpers: m.gameArtistHelpers,
   me: m.gameArtistMe,
   free: m.gameArtistFree,
+  have: m.gameArtistHave,
 };
 export const PLAYED_WORDS: Words<One<"roughGame">> = {
   yes: m.gamePlayedYes,
@@ -181,6 +219,7 @@ export const SAFE_WORDS = {
   crash: m.gameSafeCrash,
   feedback: m.gameSafeFeedback,
   version: m.gameSafeVersion,
+  rights: m.gameSafeRights,
 };
 export const WORK_WORDS: Words<One<"work">> = {
   agent: m.gameWorkAgent,
@@ -226,6 +265,76 @@ export function pickWords(picks: PickedAgain): string {
   ]);
 }
 
+/** The answer to a question in the words of its own options; null while there is none. */
+/** An answer as the person gave it: the listed one, their own words, or both. */
+export function saidWords(
+  id: QuestionId,
+  { answers, own }: Pick<Journey, "answers" | "own">,
+): string | null {
+  const words = isOwnAnswer(id) ? own[id] : undefined;
+  if (!words) return listedWords(id, answers);
+  const listed = id in answers ? answers[id as keyof PathAnswers] : undefined;
+  // "Not sure" says nothing beside their own words.
+  const empty = listed === undefined || (Array.isArray(listed) && listed.length === 0);
+  return empty ? words : `${listedWords(id, answers)} · ${words}`;
+}
+
+function listedWords(id: QuestionId, answers: PathAnswers): string | null {
+  switch (id) {
+    case "pictures":
+      return null;
+    case "pitch":
+    case "retry":
+    case "promises":
+      return answers[id] ?? null;
+    case "genre":
+      return answers.genre ? GENRE_WORDS[answers.genre]() : null;
+    case "look":
+      return answers.look ? LOOK_WORDS[answers.look]() : null;
+    case "size":
+      return answers.size ? SIZE_WORDS[answers.size]() : null;
+    case "weakest":
+      return answers.weakest ? DEVICE_WORDS[answers.weakest]() : null;
+    case "busiest":
+      return answers.busiest ? CROWD_WORDS[answers.busiest]() : null;
+    case "feelings":
+      return answers.feelings
+        ? formatList(answers.feelings.map((one) => FEELING_WORDS[one]()))
+        : null;
+    case "features":
+      return answers.features
+        ? answers.features.length
+          ? formatList(answers.features.map((one) => FEATURE_WORDS[one]()))
+          : m.gameFeaturesNone()
+        : null;
+    case "engine":
+      return answers.engine ? engineWords(answers.engine) : null;
+    case "engineReady":
+      return answers.engineReady ? m.gamePlayedYes() : null;
+    case "roughGame":
+    case "demoGame":
+    case "wholeGame":
+      return answers[id] ? PLAYED_WORDS[answers[id]]() : null;
+    case "gamePlan":
+    case "gamePart":
+    case "released":
+      return answers[id] ? READY_WORDS[answers[id]]() : null;
+    case "safe":
+      return answers.safe?.length ? formatList(answers.safe.map((one) => SAFE_WORDS[one]())) : null;
+    default:
+      return answers[id] === undefined ? null : pickWords({ [id]: answers[id] }) || m.gameNotSure();
+  }
+}
+
+export const engineWords = (engine: EngineChoice): string =>
+  engine.kind === "none"
+    ? m.gameEngineNone()
+    : engine.kind === "other"
+      ? engine.name
+      : isEngineId(engine.id)
+        ? engineNameOf(engine.id)
+        : engine.id;
+
 /** Each question's words: what it asks, and why. */
 export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () => string }> = {
   levels: { title: m.gameLevelsTitle, why: m.gameLevelsWhy },
@@ -238,7 +347,10 @@ export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () =
   feelings: { title: m.gameFeelingsTitle, why: m.gameFeelingsWhy },
   features: { title: m.gameFeaturesTitle, why: m.gameFeaturesWhy },
   retry: { title: m.gameRetryTitle, why: m.gameRetryWhy },
+  promises: { title: m.gamePromisesTitle, why: m.gamePromisesWhy },
   size: { title: m.gameSizeTitle, why: m.gameSizeWhy },
+  weakest: { title: m.gameWeakestTitle, why: m.gameWeakestWhy },
+  busiest: { title: m.gameBusiestTitle, why: m.gameBusiestWhy },
   pictures: { title: m.gamePicturesTitle, why: m.gamePicturesWhy },
   look: { title: m.gameLookTitle, why: m.gameLookWhy },
   style: { title: m.gameStyleTitle, why: m.gameStyleWhy },
@@ -293,6 +405,8 @@ export function noteWords(note: EngineNote): string {
       return m.gameNoteExperimental({ place: targetWord(note.target) });
     case "wrapper":
       return m.gameNoteWrapper({ place: targetWord(note.target) });
+    case "no-editor":
+      return m.gameNoteNoEditor();
     case "heavy":
       return m.gameNoteHeavy();
     case "gdscript-web":
@@ -306,16 +420,16 @@ export function noteWords(note: EngineNote): string {
 
 /** Small ideas to start from, each with the kind of game it is. */
 export const IDEAS = [
-  { words: m.gameIdea1, genre: "action2d" },
-  { words: m.gameIdea2, genre: "puzzle_strategy2d" },
-  { words: m.gameIdea6, genre: "small3d" },
-  { words: m.gameIdea4, genre: "story" },
-  { words: m.gameIdea3, genre: "roguelike_survival2d" },
-  { words: m.gameIdea7, genre: "strategy3d" },
-  { words: m.gameIdea8, genre: "puzzle_strategy2d" },
-  { words: m.gameIdea5, genre: "rpg2d" },
-  { words: m.gameIdea9, genre: "action3d" },
-] as const satisfies readonly { words: () => string; genre: One<"genre"> }[];
+  { words: m.gameIdea1, name: m.gameIdeaName1, genre: "action2d" },
+  { words: m.gameIdea2, name: m.gameIdeaName2, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea6, name: m.gameIdeaName6, genre: "small3d" },
+  { words: m.gameIdea4, name: m.gameIdeaName4, genre: "story" },
+  { words: m.gameIdea3, name: m.gameIdeaName3, genre: "roguelike_survival2d" },
+  { words: m.gameIdea7, name: m.gameIdeaName7, genre: "strategy3d" },
+  { words: m.gameIdea8, name: m.gameIdeaName8, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea5, name: m.gameIdeaName5, genre: "rpg2d" },
+  { words: m.gameIdea9, name: m.gameIdeaName9, genre: "action3d" },
+] as const satisfies readonly { words: () => string; name: () => string; genre: One<"genre"> }[];
 
 /** What each of these questions asks the GM for, since work has to happen before the answer. */
 export const ASKS = {
@@ -328,8 +442,8 @@ export const ASKS = {
 };
 
 /** The work after release, which the last step offers. */
+export const SORT_NOTES = { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen };
 export const LIVE_ASKS = [
-  { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen },
   { id: "crash", button: m.gameLiveCrash, draft: m.gameDraftCrash },
   { id: "update", button: m.gameLiveUpdate, draft: m.gameDraftUpdate },
 ] as const;

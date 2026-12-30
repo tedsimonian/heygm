@@ -178,7 +178,7 @@ describe("a review quiet after its builder's repairs", () => {
       );
       expect(stuck[0]).not.toContain("turns before this one");
       expect(stuck[1]).toContain(
-        "Its 2 turns before this one also went quiet and were interrupted. Besides another interrupt, you can cancel it and start the work again, or tell the captain.",
+        "Its 2 turns before this one also went quiet and were interrupted. Besides another interrupt, you can cancel it and start the work again, or tell the user.",
       );
       expect(stuck[1]).not.toContain("You can steer");
       expect(stuck[1]).toContain(

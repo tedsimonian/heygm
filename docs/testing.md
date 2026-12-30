@@ -192,7 +192,7 @@ An entry saved where main's is missing, such as the SDK packages a journeys requ
 
 ## Linux Secrets after a restart
 
-The Linux Secrets workflow (`linux-secrets.yml`) runs on pushes to work branches and pull requests that change its custody, recovery or probe files (`docs/testing/own-files-checks.md`).
+The Linux Secrets workflow (`linux-secrets.yml`) runs on pushes to work branches and pull requests that change its custody, recovery or probe files.
 Three GitHub-hosted Ubuntu runners start fresh QEMU guests from the distribution’s checked cloud image: Ubuntu 24.04 (noble), Debian 13 (trixie) and Ubuntu 26.04 (resolute).
 `scripts/linux-secrets/vm.sh` gives only the disposable Ubuntu 24.04 guest account access through `tss`.
 The guest program bundles the Linux adapters, protected owner and Settings controller, using the guest’s own systemd, GNOME Keyring and a fresh session bus.
@@ -206,7 +206,6 @@ The job log keeps the phase, boot id and outcomes, not the password or native by
 
 ## Windows feasibility observations
 
-The opt-in hosted Windows investigation is `docs/windows-feasibility.md`.
 It collects results with disposable data and synthetic sign-ins; it is not a Windows support promise, a recurring suite or a release gate.
 A check that needs the Ubuntu package under WSL 2 requests `wsl.yml` (`docs/linux-packages.md`, "A WSL computer"), or makes the same computer on a PC of its own with `scripts/wsl-over-ssh.sh` ("A WSL computer on a PC of your own").
 
@@ -234,7 +233,11 @@ Vitest blanks every `.css?raw` import unless the config sets `css: true`.
 
 The `browser` project (`vitest.config.ts`) draws the window's real React in a headless Chromium page, with no Electron, no build and no app launch.
 Each file under `tests/browser/` starts from a fresh page, as each journey was a fresh app, and opens the window with `openWindow` (`tests/browser/window.ts`), which runs the renderer's own entry.
-Each browser session runs its files one after another in one page of one origin, so the project's setup (`tests/browser/freshPageSetup.ts`) runs `freshPage()` (`tests/browser/freshPage.ts`) before each file: it clears local and session storage and cookies, and sets the motion setting back to the browser's own.
+Each browser session runs its files one after another in one page of one origin,
+so the project's setup (`tests/browser/freshPageSetup.ts`) runs `freshPage()` (`tests/browser/freshPage.ts`) before each file:
+it clears local and session storage,
+databases and cookies,
+and sets the motion setting back to the browser's own.
 It also collects the page's garbage, because each earlier file's window holds the browser's shared memory until a collection, and on Linux that memory is files in the temp folder that otherwise fill the disk.
 The page's pointer stays where the last file left it, so a test that reads a state the pointer changes, such as a hover, moves the pointer first.
 A test that changes the page in any other way, such as a device-metrics override through `cdp()`, puts it back before it ends.
@@ -906,7 +909,7 @@ They run side by side, as many at once as the job has cores (`scripts/job-cores.
 A step that loads the app through a Vite module runner holds about 0.9 GB, so cores alone are no bound: an 11-core, 9 GB Linux guest with no swap runs four at once, where eleven ran it out of memory beside the test files sharing it.
 Started all at once they hold more memory than the two-processor Linux runner has beside the tests it runs.
 Biome is handed every changed file and its own configuration picks which of them it checks, as in the full lint, so the quick check keeps no list of file kinds of its own.
-Refresh generated files with their own scripts rather than hand-editing them, including `*.generated.ts`, phone message files, `docs/contract.json` and `CHANGELOG.md`.
+Refresh generated files with their own scripts rather than hand-editing them, including `*.generated.ts`, phone message files and `docs/contract.json`.
 A checkout with no main branch to compare with, such as main's own check of a push, counts as having nothing committed since main, so its release-notes check waits.
 Every step measures from the base the branch check's `Find the change's base` step would find ("A pushed branch"; `changeBase`): where the branch left `main`, or, for a branch rebuilt on a batch's version or a practice version, that version, so its changed files, release-notes check, size headroom, phone contract flag and raw-words count read only the branch's own commits (INF-9183).
 The branch check skips all but its release notes check and `pnpm check` on such a branch, while this command still runs every step from that version.
@@ -1387,28 +1390,6 @@ Its job summary names each job GitHub never placed and why it reran or did not.
 Started by hand with a batch run's id, and an attempt when wanted, it is a dry run: its summary says what it would do, and it reruns nothing.
 `tests/unplaced-jobs.test.ts` runs the workflow's own step on recorded batch runs: one whose only failure was a job GitHub never placed, one with such a job beside a failed journey group, and one whose release notes check failed while a newer version of the batch cancelled the jobs still running or waiting.
 
-### A probe of a job GitHub never placed
-
-`mac-placement-probe.yml` is a disposable run that asks GitHub for a hosted Mac outside any batch and records what the run's later jobs see when GitHub never places one (`scripts/mac-placement-probe.mjs`).
-It starts by hand, or by a push of a branch named `tmp/mac-placement-probe`, which runs the probe at the pushed version and starts no branch check; the branch is deleted once its run ends.
-Its `label` and `retry_label` name the Mac each job asks for, and unset they ask where `MAC_QUEUES` sends the `native` kind ("Each Mac job's kind and size").
-Two legs ask for that Mac, one a job of the probe and one in `mac-placement-probe-leg.yml`, a called workflow, as a batch's Mac lanes run in called workflows.
-Once both end, `read` judges each with `neverPlaced` from `scripts/unplaced-jobs.mjs`, and when GitHub never placed one, `retry` asks for the same Mac again in the same attempt.
-Three jobs gated on `!cancelled()`, `cancelled()` and `failure()` show which status a later job reads after the legs.
-The last job writes the job summary: how each leg ended, its runner, steps and `needs` result, which gated jobs ran, how the retry ended, GitHub's annotation, and the verdict a batch's follow-on job would give.
-That verdict passes when each leg passed, or when each leg that did not was never placed and the retry passed; the last job fails when it does not.
-The summary also lists the checks at the run's version that the app reads as red (`src/shared/checkSnapshot.ts`).
-A leg GitHub never placed in a called workflow gives later jobs `needs.<job>.result` `abandoned`, neither `failure` nor `cancelled`, so `cancelled()` and `failure()` read false, `!cancelled()` and `always()` hold, and a job that waits for a `failure` result skips.
-GitHub then ends the run `failure`, with its own `Internal server error` annotation on the workflow, even when the retry and every later job passed.
-GitHub's newest-checks list keeps a cancelled check of an attempt even beside a later check of the same name in that attempt, so the app's reading holds on the cancelled leg whatever the verdict.
-A later job can therefore retry in the same attempt and decide a verdict, yet neither the run's conclusion nor its checks carry it: a batch ends its hold on that verdict only once the app reads it in place of the cancelled check.
-GitHub lists a job that skipped under its name's unrendered expression, so the probe reads a skipped job's purpose after the trigger.
-No label makes GitHub refuse a job: a larger Mac or a retired image waits or is placed, and a larger Mac is billed by the minute, so a larger label is asked for only with the captain's yes.
-The probe meets a refusal only when GitHub is short of Macs, most likely soon after a batch's Mac job was never placed, and a run that meets none says so and shows nothing about one.
-Its Macs share the five hosted slots with a batch's four parallel jobs, and only one probe runs at a time.
-It holds only Actions and check reads, uses no secret beyond its own token, and runs on GitHub's own machines.
-`tests/mac-placement-probe.test.ts` runs the workflow's own steps on a recorded probe run whose called leg GitHub never placed, and on batch #91's recorded refusal for the paths that run did not take.
-
 ## A batch pull request
 
 A batch is one pull request (INF-3759's plan, pieces 2 and 3): a branch of this repository whose name starts with `heygm-batch/` holds the approved changes, one commit each, and its pull request against `main` runs the swept batch on its own version.
@@ -1452,7 +1433,6 @@ is never a main push),
 `Requested alpha` or `Requested stable` with ` rehearsal` for a dry run,
 `Requested TestFlight` or `Requested TestFlight status`,
 `Requested App Store` (the phone's App Store step,
-`docs/ios.md` "App Store releases"),
 `Requested Play upload` or `Requested Play move` (the Android app's Play release,
 `docs/android.md` "Releases on Google Play"),
 `Every four hours` (the App Store watch),
@@ -2017,7 +1997,6 @@ In the three workflows with a `base` input, a base of `main` reads as `origin/ma
 A request on `main`, a rerun and every call from another workflow are never replaced: `verify.yml` gives each a group of its own run and attempt, and the other three skip their replacing job, so nothing else cancels them.
 Cancel any other run no longer needed by its id (`POST /repos/{owner}/{repo}/actions/runs/{id}/cancel`);
 register a stop with each request of these four,
-and one whose change merged or whose task closed ends by itself (`docs/testing/ended-requests.md`).
 `phone.yml`'s `request` job refuses a branch request for every part, one with no `affected` or `parts`, without `task` and `reason`, on a light Linux machine before the run waits for a phone guest; `main`, a narrower request and the phone release's call pass.
 On a `tmp/` branch it also refuses, without `task` and `reason`, a request of product parts that leaves out its `parts` or its `device`, an affected request among them: a diagnostic names the parts it reproduces and the one device, and a sweep of more says which task needs it and why (fix 1 of INF-16742's phone queue review, the captain's pick "a tmp/ diagnostic phone run names its parts and device; a full diagnostic sweep must give its task and reason": `tmp/` diagnostic runs took 83 of one week's 376 phone Mac-hours).
 A wait-clock or tool request, which runs one job, and a scene evidence export pass; a task's own branch keeps its affected request.
@@ -2333,7 +2312,13 @@ Words a journey and its scenario share, such as a marker or a card title, live i
 A shared helper the scenarios read lives in the file that owns it, and a journey, a scenario or the stand-in imports it from there, never through another file.
 The request readers, such as `calledTool`, `sinceLastUser` or `isTaskRequest` (a request is the crewmate's of the task with this title), are `tests/e2e/providerRequest.ts`; a crewmate's browser commands and the reading of their answers are `tests/e2e/browserScript.ts`; the card fixtures and card words several crewmates share are `tests/e2e/crewCards.ts`; and the models.json files that point the app at the stand-in are `tests/e2e/mockModels.ts`.
 A behavior that answers before the scenarios are asked, or that the spec releases through the first mate's held turn (`releaseHeldFirstmate`), stays in the stand-in.
-So do the answers to the app's own words, such as the first-run welcome and a report that declares its work finished, and the captain's words nearly every journey's first mate needs: commission a crewmate, settle, steer or cancel a task, an answer card and a catalog change.
+So do the answers to the app's own words,
+such as the first-run welcome and a report that declares its work finished,
+and the captain's words nearly every journey's first mate needs:
+commission a helper,
+settle,
+steer or cancel a task,
+an answer card and a catalog change.
 The built-in crew scripts are `tests/e2e/crewScripts.ts`: the crewmate on a build-in-place brief, the crewmate that keeps a card's thread, and the Claude crewmate on a working or a refused login.
 The stand-in asks them after the scenarios and its first mate's own answers, and keeps the controls a spec releases them through (`releaseThreadAnswer`, `releaseHeldCrew`, `refuseClaude`).
 Every other scripted behavior, whether one journey or several use it, is a scenario.
@@ -2890,7 +2875,6 @@ It reads five things:
   `HEYGM_BOARD_COVER=minimize` minimizes the window instead of covering it, for a minimized reading on a Mac whose cover hides the page.
   A Mac whose screen is locked or asleep reports no window as hidden, even a minimized one, so its covered reading is the window at rest unhidden: compare covered readings only where `pageHidden` is true.
   An isolated launch reads no presence, so the figures draw there even on a locked screen; with `HEYGM_PRESENCE=system` set, the app reads this Mac's own, and on a locked screen every reading is the app with nobody present (`docs/renderer.md`, "When the figures can be seen"); since nothing draws there, its launches wait for the first mate's state name instead of its first drawn frame.
-  An isolated launch draws its window opaque, so the translucent material a person's window has is not in the reading.
 - **First word.**
   Five short questions typed into the message box (`scripts/board/firstWord.ts`), each answered by the stand-in in one request whose first words it sends at once and whose rest it holds back for a second and a half: the time from Enter to that request reaching the stand-in, from the request to the first words drawn on the reply line, and from Enter to those words, all on the wall clock.
   The printed numbers are the medians of the five.
@@ -3004,8 +2988,26 @@ A Linux runner has no graphics card, so the window composites in software either
 Journeys never use GL there, so they skip that start-up, which depends on what the machine has installed and runs in the process whose stall leaves a window undrawn with no error.
 If a window stops drawing again, the record of what each thread waits on ("Per-run e2e evidence") names that process's threads.
 A journey reads this computer's desktop through `tests/e2e/desktop.ts` (`THIS_DESKTOP`, `HAS_APP_MENU`, and a key's words and `aria-keyshortcuts` through their owners in `src/shared/keyboard.ts`), and its dictation key and hints through `tests/e2e/dictation.ts`, so the same journey reads ⌘ and right ⌥ on a Mac and Ctrl and right Ctrl on Linux.
-A step whose subject only a Mac has - the window wash, Show in dock, the app menu - runs where the desktop has it, the rest of its journey runs on both, and the test carries `MAC_ONLY_TAG` so a pull request's Mac job runs that step.
-A journey whose whole subject is the Mac's skips on Linux, says why and carries `MAC_ONLY_TAG` ("Tests that need a Mac"): the shell keys' default keys (`multiline-composer`, `card-threads`; `docs/composer.md`, "Shell keys"), the window wash (`window-wash`, `activity-runs`), macOS's microphone permission (`mic-access`), macOS's question about other apps' data (`macos-privacy`), the app's own git (`app-git`, `run-work`; `docs/forge.md`, "The app's own git"), the Mac app another Mac downloads with its zip tools (`devices`, `run-work`), `CFFIXED_USER_HOME` (`user-data-folder`) and the real voice model (`voice-freeze.check`).
+A step whose subject only a Mac has,
+such as the app menu,
+runs where the desktop has it,
+the rest of its journey runs on both,
+and the test carries `MAC_ONLY_TAG` so a pull request's Mac job runs that step.
+A journey whose whole subject is the Mac's skips on Linux,
+says why and carries `MAC_ONLY_TAG` ("Tests that need a Mac"):
+the shell keys' default keys (`multiline-composer`,
+`card-threads`;
+`docs/composer.md`,
+"Shell keys"),
+macOS's microphone permission (`mic-access`),
+macOS's question about other apps' data (`macos-privacy`),
+the app's own git (`app-git`,
+`run-work`;
+`docs/forge.md`,
+"The app's own git"),
+the Mac app another Mac downloads with its zip tools (`devices`,
+`run-work`),
+`CFFIXED_USER_HOME` (`user-data-folder`) and the real voice model (`voice-freeze.check`).
 The SSH journeys run on Linux too, against the runner's own OpenSSH (`tests/helpers/sshServer.ts`), on an x64 machine ("Each Linux job's kind").
 The demo encoder is the release's static FFmpeg 7 there ("Recording a demo" above).
 A mock crewmate writes its fixture files one bash call each, since Linux refuses a command argument over 128 KiB (`writeFilesCalls` in `tests/e2e/crewCards.ts`).

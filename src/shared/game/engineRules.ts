@@ -1,3 +1,4 @@
+import type { SetupSystem } from "../engineSetup";
 import { ENGINE_IDS, type EngineId, engineNameOf } from "../engines";
 import type { EngineChoice, GameGenre, PathAnswers } from "./answers";
 import { ENGINE_FACTS, type EngineFacts, type EngineGenre, type EngineTarget } from "./engineFacts";
@@ -17,6 +18,8 @@ export type EngineQuestion = {
   answers: PathAnswers;
   /** Engines the person's other games use. */
   past?: readonly EngineId[];
+  /** The system of the computer HeyGM runs on, once it is known. */
+  system?: SetupSystem | null;
 };
 
 /** Something the person should know about an engine for this game; none changes the suggestion. */
@@ -25,6 +28,7 @@ export type EngineNote =
       kind:
         | "wrong-look"
         | "wrong-genre"
+        | "no-editor"
         | "heavy"
         | "gdscript-web"
         | "console-help"
@@ -34,7 +38,7 @@ export type EngineNote =
 
 export type EngineSuggestion = {
   /** Set when a plain web page could carry the game. */
-  noEngine: "story" | "puzzle" | null;
+  noEngine: "story" | "flat" | null;
   top: EngineId | null;
   second: EngineId | null;
   /** Engines that scored almost as well as the first. */
@@ -77,7 +81,8 @@ function noEngineReason(answers: PathAnswers): EngineSuggestion["noEngine"] {
   if (!onlyWeb(targetsOf(answers)) || answers.size !== "tiny" || answers.features?.length)
     return null;
   if (answers.genre === "story") return "story";
-  return answers.genre === "puzzle_strategy2d" && answers.look === "2d" ? "puzzle" : null;
+  // A tiny flat game of any kind is a page with a picture that moves.
+  return answers.look === "2d" ? "flat" : null;
 }
 
 /** Why an engine cannot make this game, or nothing. */
@@ -125,6 +130,10 @@ function personalFit(id: EngineId, { answers, past = [] }: EngineQuestion): numb
 
 export const isBeginner = (answers: PathAnswers): boolean =>
   answers.levels?.code === "never" || answers.levels?.code === "little";
+
+/** Realistic 3D is much work for someone new to code, so they are told to start small; the engines stay the same. */
+export const startsSmall = (answers: PathAnswers): boolean =>
+  answers.look === "realistic3d" && isBeginner(answers);
 
 const featureTotal = (id: EngineId) =>
   Object.values(ENGINE_FACTS[id].features).reduce((sum, v) => sum + v, 0);
@@ -177,9 +186,13 @@ function byName(a: EngineId, b: EngineId): number {
 }
 
 /** What to say about an engine for this game, worst first. */
-export function engineNotes(id: EngineId, { answers, past = [] }: EngineQuestion): EngineNote[] {
+export function engineNotes(
+  id: EngineId,
+  { answers, past = [], system }: EngineQuestion,
+): EngineNote[] {
   const facts = ENGINE_FACTS[id];
   const notes = misfits(facts, answers);
+  if (system && !facts.editor.includes(system)) notes.push({ kind: "no-editor" });
   const targets = targetsOf(answers);
   for (const target of targets) {
     if (facts.targets[target] === 1 && target === "console") notes.push({ kind: "console-help" });

@@ -1,0 +1,13 @@
+{
+  "jobAdded": "Zum Spiel hinzugefügt",
+  "jobSeePage": "Webseite ansehen",
+  "jobStepEmpty": "Hier ist noch nichts passiert.",
+  "jobStepLook": "Du schaust es dir an",
+  "jobStepNow": "jetzt",
+  "jobStepPaused": "Gerade arbeitet niemand daran. Neues erscheint hier.",
+  "jobStepStart": "Losgelegt",
+  "jobStepWork": "Bauen",
+  "jobStepWorking": "Daran wird gearbeitet. Neues erscheint hier.",
+  "jobTell": "Dem Helfer etwas sagen",
+  "jobTellNamed": "Etwas sagen: {helper}"
+}

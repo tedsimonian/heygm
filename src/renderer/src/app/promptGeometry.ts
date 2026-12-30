@@ -1,3 +1,9 @@
+import { CARD_SIZES } from "../cards/cardGeometry";
+
+/** The message box's width. It lives on the window overlay, so its cap is the window minus
+ *  occupied rails, not the stage's `cqw`. */
+export const PROMPT_WIDTH = `min(${CARD_SIZES.regular}px, calc(100vw - var(--occupied-rail-left, 0px) - var(--occupied-rail-right, 0px) - 2 * var(--space-4)))`;
+
 /**
  * The composer's room on the stage (docs/composer.md, "Growth and reflow").
  * The input is pinned by its bottom and grows upward; the Firstmate's frame

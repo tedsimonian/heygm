@@ -16,6 +16,7 @@ import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { activityFrame, expandDock } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -32,7 +33,7 @@ const EMAIL = "sam.rivera@example.com";
 /** Its name reads as a key, which once kept its domain drawn. */
 const KEY_NAMED_EMAIL = "xai-team@example.com";
 const OTHER_EMAIL = "sam@studio.example";
-const KEY = "sk-ant-api03-Zq8rT2vW9xYb4NcLm7Pd";
+const KEY = ["sk-ant-api03", "Zq8rT2vW9xYb4NcLm7Pd"].join("-");
 const PRINTER = "10.0.0.12";
 const RELAY = "172.16.4.9";
 const BODY =
@@ -501,8 +502,9 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
       })
       .toEqual({ found: true, open: [] });
 
-    // Settings → General holds the switch, off from the start.
+    // Settings → Privacy and data holds the switch, off from the start.
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
+    await openSettingsPlace(page, "general", { item: "private-details", keys: true });
     const row = settingRow(page, "private-details");
     await expect(row.getByRole("switch")).toHaveAttribute("aria-checked", "false");
     await regionShot(row, picture("after-general.png"));
@@ -514,6 +516,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect.poll(async () => (await windowBars(page)).barred).toEqual([]);
     await expect.poll(async () => (await pageBars(page)).barred).toEqual([]);
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
+    await openSettingsPlace(page, "general", { item: "private-details", keys: true });
     await pressKey(row.getByRole("switch"), " ");
     await expect(row.getByRole("switch")).toHaveAttribute("aria-checked", "false");
     await pressKey(row.getByRole("switch"), "Escape");
@@ -522,9 +525,10 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect.poll(async () => (await windowBars(page)).open).toEqual([]);
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
+    await openSettingsPlace(page, "general", { item: "private-details", keys: true });
 
     // Two accounts named by their emails read as Email 1 and Email 2, and say the real words to a screen reader.
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     const list = page.locator("[data-subscriptions-list]");
     await expect(list.locator("[data-account-row]")).toHaveCount(2);
     const names = list.locator("[data-account-name] [data-inf-private-stand-in] > [aria-hidden]");
@@ -555,6 +559,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect.poll(async () => (await pageBars(again.page)).barred).toEqual([]);
     await expect.poll(async () => (await windowBars(again.page)).barred).toEqual([]);
     await pressKey(again.page.getByRole("button", { name: "Settings", exact: true }), "Enter");
+    await openSettingsPlace(again.page, "general", { item: "private-details", keys: true });
     await expect(settingRow(again.page, "private-details").getByRole("switch")).toHaveAttribute(
       "aria-checked",
       "true",

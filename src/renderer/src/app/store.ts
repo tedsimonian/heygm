@@ -37,6 +37,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
+import { keepReplies, mirrorReplyDrafts } from "./keptReplies";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorReviewModelPicks } from "./reviewModelPicks";
@@ -57,8 +58,12 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  * mid-turn is `firstmateBusy`; crew work never heats the character (a
  * working crewmate shows only on its own cartridge).
  */
-/** `game` is the path from an idea to a finished game (docs/game-path.md); `story` its story (docs/story.md). */
-export type ShellView = "home" | "settings" | "game" | "story";
+/**
+ * `game` is the path from an idea to a finished game (docs/game-path.md); `story`
+ * its story (docs/story.md); `editors` the editors of its systems
+ * (docs/game-editors.md); `work` every helper's work in one list (docs/renderer.md).
+ */
+export type ShellView = "home" | "settings" | "game" | "story" | "editors" | "work";
 
 /** What command search lists alone: open cards (Go to a card) or Settings' rows (Find a setting). */
 export type CommandSearchOnly = "cards" | "settings" | null;
@@ -561,8 +566,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     window.heygm.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);
-    // The message box's words stay with the first mate they were typed for (./firstMateWords.ts).
+    // The message box's message stays with the first mate it was typed for, and outlives
+    // a close (./firstMateWords.ts), as every reply's pastes, files and pictures do (./keptReplies.ts).
     keepWordsByFirstMate(get, set, useShellStore.subscribe);
+    keepReplies(get, set, useShellStore.subscribe);
     // The card overlay's message box borrows the main message and gives it back (./lendDraft.ts).
     followOverlayLending(get, set);
     // A click on a card's notification brings that card to the front, here or
@@ -874,6 +881,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
 // every retirement the shell makes (./savedCardAnswers.ts, INF-2710).
 useShellStore.subscribe((state, previous) =>
   mirrorCardAnswers(state.cardAnswers, previous.cardAnswers),
+);
+// So do the words of its reply, and of a line to a helper (./keptReplies.ts).
+useShellStore.subscribe((state, previous) =>
+  mirrorReplyDrafts(state.replyDrafts, previous.replyDrafts),
 );
 useShellStore.subscribe((state, previous) =>
   mirrorReviewModelPicks(state.reviewModelPicks, previous.reviewModelPicks),

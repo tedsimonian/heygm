@@ -100,7 +100,7 @@ describe("a row's place in every agent's read", () => {
     expect(h.supervisor.cards.place(cardId)).toEqual(inside);
     const words = cardPlaceWords(inside, (id) => id);
     expect(words).toBe(
-      `inside ${RUN_CARD}: a row of that automation card, shown only inside it, and that card is put aside by the captain, so it is off their stack until they bring it back or its author answers on it`,
+      `inside ${RUN_CARD}: a row of that automation card, shown only inside it, and that card is put aside by the user, so it is off their stack until they bring it back or its author answers on it`,
     );
     expect(await reads(cardId)).toEqual({
       cardRead: words,

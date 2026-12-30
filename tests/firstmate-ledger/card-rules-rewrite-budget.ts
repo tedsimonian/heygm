@@ -5,7 +5,7 @@ export default [
   {
     rule: "a note is never an unasked FYI",
     home: "core",
-    says: "or the captain cannot move forward without seeing that fact.",
+    says: "or the user cannot move forward without seeing that fact.",
   },
   {
     rule: "an option that gets nothing the recommended one does not is left out",

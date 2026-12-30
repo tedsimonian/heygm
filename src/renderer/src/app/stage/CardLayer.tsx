@@ -4,9 +4,9 @@ import { placeKey } from "@shared/cardNotes";
 import { isDrawingSource, withDrawingFaces } from "@shared/cardPictures";
 import { cardTakesReplies } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import { TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
 import type { FramePicture } from "@shared/plugins/bridge";
 import type { DefaultCardSize } from "@shared/preferences";
+import { TOP_BAR_HEIGHT } from "@shared/topBar";
 import {
   type CSSProperties,
   useCallback,
@@ -77,6 +77,7 @@ import {
   FRAME_WATCHDOG_MISSES,
 } from "../../plugins/frames/frameController";
 import { giveFocusBack, takeFocusFromFrame } from "../../plugins/frames/frameFocus";
+import { setAdvancedOpen, useAdvancedOpen } from "../advancedOpen";
 import { ConversationCard } from "../ConversationCard";
 import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
 import { dictationKeyTakenByPointer } from "../dictationKey";
@@ -84,6 +85,7 @@ import { useCommandKeys } from "../keyHints";
 import { oncePressesHeard, pressesSoFar } from "../presses";
 import { firstTabbable, lastTabbable } from "../regions";
 import { foldRails, readShellLayout, type ShellLayout, useShellLayout } from "../shellLayout";
+import { useQuietStudio } from "../side/sideStore";
 import {
   type CenterView,
   CONVERSATION_ENTRY_ID,
@@ -108,6 +110,7 @@ import { useShellStore } from "../store";
 import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
 import { CardList } from "./CardList";
+import { settleCard } from "./cardSettling";
 import { COLUMN_ATTRIBUTE, lastColumn } from "./columnFocus";
 import { drawStageSlots, type Frozen, heldCorner, type Lent, leavingBox } from "./drawStageSlots";
 import {
@@ -139,7 +142,7 @@ import { listSlides, slideList, useViewTurn, viewStageMove } from "./viewTurn";
 const DEPTH_EASE = "opacity var(--dur-page) var(--ease-out), scale var(--dur-page) var(--ease-out)";
 
 /** Same symmetric clearance as the script, applied in the resize's layout. */
-const STAGE_CEILING = `calc(100vw - 2 * max(var(--occupied-rail-left, 0px), var(--occupied-rail-right, 0px)) - ${THREAD_STAGE_MARGIN}px)`;
+const STAGE_CEILING = `calc(100vw - var(--stage-rails, 0px) - ${THREAD_STAGE_MARGIN}px)`;
 
 /**
  * A maximized card's top: 16 px under the top bar (design skill
@@ -282,8 +285,11 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // in columns of their own beside the card's. An empty stack shows the
   // first mate alone.
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
+  const quiet = useQuietStudio();
   const band: ColumnBand =
-    sideBySideViews && shown.length > 0 ? columnBand(layout.windowWidth - layout.railsWidth) : 1;
+    sideBySideViews && shown.length > 0
+      ? columnBand(layout.windowWidth - layout.railsWidth, quiet ? 2 : 3)
+      : 1;
   const focusedView = useColumnBand(band);
   const focusColumn = useShellStore((s) => s.focusColumn);
   const closeConversation = useShellStore((s) => s.closeConversation);
@@ -394,7 +400,10 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     listColumn,
     conversationColumn,
   );
+  const advancedPlace = card?.recordTaskId !== undefined ? "job" : "card";
+  const advancedOpen = { card: useAdvancedOpen("card"), job: useAdvancedOpen("job") };
   const facts: ViewFacts = {
+    advancedOpen,
     // The card's column is a stage of its own, a full-size card wide, so a
     // thread opens inside it, never over a column beside it.
     layout: sideColumns ? CARD_COLUMN_LAYOUT : layout,
@@ -455,6 +464,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         now.right !== layout.right
       )
         return;
+      if (givesRoom?.advanced) setAdvancedOpen(advancedPlace, false);
       if (givesRoom?.thread) {
         if (view?.request || view?.crewColumn)
           setRequestColumn(view.request?.cardId ?? panelAskOver, "folded");
@@ -1011,6 +1021,31 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     useShellStore.setState({ cardFocusTarget: null });
   }, [cardFocusTarget, cardFocusRequest, stage.revealed, cardId]);
 
+  // A card nobody pointed at takes no press on its buttons at first
+  // (./cardSettling); the one the window starts on was there already.
+  const pointedAt = useRef<string | null>(null);
+  if (cardFocusTarget !== null) pointedAt.current = cardFocusTarget;
+  const restingId = drawnAtRest?.id;
+  // Once a visit: opening a panel beside the card draws it again, and that
+  // card was there already.
+  const settled = useRef<{ id: string; end: () => void } | null>(null);
+  useLayoutEffect(
+    () => () => {
+      if (settled.current?.id !== cardId) return;
+      settled.current?.end();
+      settled.current = null;
+    },
+    [cardId],
+  );
+  useLayoutEffect(() => {
+    const surface = shellRef.current;
+    if (restingId === undefined || !surface || settled.current?.id === restingId) return;
+    const pointed = pointedAt.current === restingId;
+    pointedAt.current = null;
+    const there = pointed || restingId === useShellStore.getState().bootCardId;
+    settled.current = { id: restingId, end: there ? () => {} : settleCard(surface) };
+  }, [restingId]);
+
   const viewing = viewer !== null && viewer.cardId === cardId ? viewer : null;
   useEffect(() => {
     if (viewer && viewer.cardId !== cardId) setViewer(null);
@@ -1257,6 +1292,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     }
     const to = shown[pagedIndex(index, shown.length, dir)]?.id;
     turned.current = to ? { to, dir } : null;
+    pointedAt.current = to ?? null;
     if (dir === 1) nextCard();
     else prevCard();
   };
@@ -1267,6 +1303,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     if (!entry) return;
     if (listing) return lightListRow(to);
     turned.current = { to: entry.id, dir: 0 };
+    pointedAt.current = entry.id;
     showNewCard(unreadEntry?.id);
   };
   // The thread collapses into the card's foot or opens beside it again. A
@@ -1289,6 +1326,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     const replying = open && view?.chatFirst === true;
     threadFocus.current =
       typing || replying ? null : { cardId, to: open ? "collapse" : "cue", byKey };
+    if (open && view?.advanced) setAdvancedOpen(advancedPlace, false);
     if (browserColumn) setRequestColumn(request?.cardId ?? cardId, open ? "open" : "folded");
     else if (open) openThread(cardId);
     else closeThread(cardId);
@@ -1436,17 +1474,26 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   };
   return (
     <>
-      {foldsRails && !maximized && view && cardId && (view.threadOpen || canRestoreLonePanels) && (
-        <FoldedRailTabs
-          left={layout.left > 0}
-          right={layout.right > 0}
-          // The docks come back by giving up what folded them: the thread
-          // collapses, or a card folded for its width returns to regular.
-          onShow={() =>
-            view.threadOpen ? showThread(false, false) : dragCard(cardId, THREAD_CARD_MAX)
-          }
-        />
-      )}
+      {!quiet &&
+        foldsRails &&
+        !maximized &&
+        view &&
+        cardId &&
+        (view.threadOpen || view.advanced || canRestoreLonePanels) && (
+          <FoldedRailTabs
+            left={layout.left > 0}
+            right={layout.right > 0}
+            // The docks come back by giving up what folded them: the thread
+            // collapses, or a card folded for its width returns to regular.
+            onShow={() =>
+              view.advanced
+                ? setAdvancedOpen(advancedPlace, false)
+                : view.threadOpen
+                  ? showThread(false, false)
+                  : dragCard(cardId, THREAD_CARD_MAX)
+            }
+          />
+        )}
       {listPlace && lines && card && (
         <div
           ref={listColumn}
@@ -1456,7 +1503,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           style={{
             position: "fixed",
             top: STAGE_TOP,
-            left: `calc(50% + ${listPlace.left}px)`,
+            left: `calc(50% + var(--stage-shift, 0px) + ${listPlace.left}px)`,
             width: LIST_COLUMN,
             transform: "translateY(-50%)",
             outline: "none",
@@ -1502,7 +1549,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         style={
           {
             position: "fixed",
-            left: cardPlace ? `calc(50% + ${cardPlace.left + cardPlace.width / 2}px)` : "50%",
+            left: cardPlace
+              ? `calc(50% + ${cardPlace.left + cardPlace.width / 2}px)`
+              : "calc(50% + var(--stage-shift, 0px))",
             // Lifted by half the composer's growth (docs/composer.md); a
             // maximized card hangs under the top bar instead.
             top: maximized ? MAXIMIZED_TOP : STAGE_TOP,
@@ -1652,7 +1701,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           style={{
             position: "fixed",
             top: STAGE_TOP,
-            left: `calc(50% + ${conversationPlace.left}px)`,
+            left: `calc(50% + var(--stage-shift, 0px) + ${conversationPlace.left}px)`,
             width: CONVERSATION_COLUMN,
             transform: "translateY(-50%)",
             outline: "none",

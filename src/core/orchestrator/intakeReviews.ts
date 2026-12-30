@@ -127,6 +127,8 @@ export class IntakeReviews {
        * answered with that pass and no review starts (INF-8988).
        */
       passAnswers?: boolean;
+      /** The app's own start, on a change rated high risk (docs/delivery-rigor.md, "A high-risk change is reviewed first"). */
+      highRisk?: true;
     },
     reviewOf: string,
   ): Promise<{
@@ -139,7 +141,7 @@ export class IntakeReviews {
     const handle = builder.key || builder.id;
     if (builder.kind !== "work") {
       throw new Error(
-        `${handle} is not crewmate work, so there is no change to review. review_of names the task whose branch an independent reviewer should read.`,
+        `${handle} is not helper work, so there is no change to review. review_of names the task whose branch an independent reviewer should read.`,
       );
     }
     if (builder.status === "done" || builder.status === "dropped") {
@@ -219,11 +221,11 @@ export class IntakeReviews {
           brief: told,
           shape: leveled,
           route,
-          started: input.behind ? "first-mate" : "click",
+          started: input.behind ? "first-mate" : input.highRisk ? "risk" : "click",
         });
     if (pick?.mode === "wait") {
       throw new Error(
-        `${NOTHING_SPAWNED} A standing direction calls for ${pick.name} to review ${handle} and says to wait for it, and it cannot review now: ${pick.why}. Ask the captain whether to wait, such as until its allowance comes back, or to review on another model: the same call with override_model_id naming a model by its key, such as ${pick.usual ?? "one they choose"}, starts it on that model.`,
+        `${NOTHING_SPAWNED} A standing direction calls for ${pick.name} to review ${handle} and says to wait for it, and it cannot review now: ${pick.why}. Ask the user whether to wait, such as until its allowance comes back, or to review on another model: the same call with override_model_id naming a model by its key, such as ${pick.usual ?? "one they choose"}, starts it on that model.`,
       );
     }
     const shape = pick ? { ...leveled, review_model: pick.key } : leveled;
@@ -544,10 +546,10 @@ export class IntakeReviews {
     const useOn = limitWaitFor({ options: this.options }, builder, routed);
     if (useOn)
       throw new Error(
-        `${NOTHING_SPAWNED} The account that serves ${named} on ${handle}'s computer leaves its project out of its Use on. ${useOn.words} Ask the captain whether to allow it, or to review on another model: the same call without override_model_id starts it now.`,
+        `${NOTHING_SPAWNED} The account that serves ${named} on ${handle}'s computer leaves its project out of its Use on. ${useOn.words} Ask the user whether to allow it, or to review on another model: the same call without override_model_id starts it now.`,
       );
     throw new Error(
-      `${NOTHING_SPAWNED} No sign-in on ${handle}'s computer serves ${named}, the model named for this review, so it would run on another model. Ask the captain whether to wait for ${named}, such as until they sign in to it there, or to review on another model: the same call without override_model_id starts it now.`,
+      `${NOTHING_SPAWNED} No sign-in on ${handle}'s computer serves ${named}, the model named for this review, so it would run on another model. Ask the user whether to wait for ${named}, such as until they sign in to it there, or to review on another model: the same call without override_model_id starts it now.`,
     );
   }
 

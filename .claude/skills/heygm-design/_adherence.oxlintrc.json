@@ -19,10 +19,8 @@
               "components/cards/**",
               "components/core/**",
               "components/machines/**",
-              "components/mate/**",
               "components/quota/**",
-              "components/voice/**",
-              "ui_kits/firstmate/**"
+              "components/voice/**"
             ],
             "message": "Import design-system components from 'index.js', not component internals."
           }
@@ -42,14 +40,6 @@
       {
         "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Onest|Pixelify Sans|Handjet|JetBrains Mono))/i]",
         "message": "Font not provided by the design system. Available: Onest, Pixelify Sans, Handjet, JetBrains Mono."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='ActivityFeedEvent'] > JSXAttribute > JSXIdentifier[name!=/^(?:time|kind|text|key|ref|className|style|children)$/]",
-        "message": "<ActivityFeedEvent> doesn't accept that prop. Declared props: time, kind, text."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='ActivityFeedEvent'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:spawn|report|done)$/]",
-        "message": "<ActivityFeedEvent> kind must be one of 'spawn' | 'report' | 'done'."
       },
       {
         "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|mono|dot|children|style|key|ref|className|style|children)$/]",
@@ -84,26 +74,6 @@
         "message": "<CardStack> doesn't accept that prop. Declared props: index, count, pendingPage, unreadBefore, unreadAfter, unreadCurrent, onPrev, onNext, onNew, onSeeShown, newLeft, turn, prevKeys, nextKeys, newKeys, viewSwitch, pagerView, width, children, peekStyle, envelopeHeight, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='Crewmate'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|size|style|key|ref|className|style|children)$/]",
-        "message": "<Crewmate> doesn't accept that prop. Declared props: status, size, style."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Crewmate'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:working|idle)$/]",
-        "message": "<Crewmate> status must be one of 'working' | 'idle'."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='CrewStrip'] > JSXAttribute > JSXIdentifier[name!=/^(?:working|idle|queued|waiting|style|key|ref|className|style|children)$/]",
-        "message": "<CrewStrip> doesn't accept that prop. Declared props: working, idle, queued, waiting, style."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Firstmate'] > JSXAttribute > JSXIdentifier[name!=/^(?:state|size|style|key|ref|className|style|children)$/]",
-        "message": "<Firstmate> doesn't accept that prop. Declared props: state, size, style."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='Firstmate'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:idle|listening|working|thinking)$/]",
-        "message": "<Firstmate> state must be one of 'idle' | 'listening' | 'working' | 'thinking'."
-      },
-      {
         "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|keys|size|tone|disabled|off|children|onClick|onFocus|data-.*|aria-haspopup|aria-expanded|aria-disabled|aria-keyshortcuts|tabIndex|style|key|ref|className|style|children)$/]",
         "message": "<IconButton> doesn't accept that prop. Declared props: label, keys, size, tone, disabled, off, children, onClick, onFocus, data-*, aria-haspopup, aria-expanded, aria-disabled, aria-keyshortcuts, tabIndex, style."
       },
@@ -128,14 +98,6 @@
         "message": "<KeyCap> size must be one of 'sm' | 'md'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='MachineRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|detail|summary|state|tone|busy|action|style|key|ref|className|style|children)$/]",
-        "message": "<MachineRow> doesn't accept that prop. Declared props: name, detail, summary, state, tone, busy, action, style."
-      },
-      {
-        "selector": "JSXOpeningElement[name.name='MachineRow'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:ok|warn|idle)$/]",
-        "message": "<MachineRow> tone must be one of 'ok' | 'warn' | 'idle'."
-      },
-      {
         "selector": "JSXOpeningElement[name.name='QuotaMeter'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|percentRemaining|pace|resetText|style|key|ref|className|style|children)$/]",
         "message": "<QuotaMeter> doesn't accept that prop. Declared props: label, percentRemaining, pace, resetText, style."
       },
@@ -144,8 +106,8 @@
         "message": "<QuotaMeter> pace must be one of 'ahead' | 'on_pace' | 'behind' | 'unknown'."
       },
       {
-        "selector": "JSXOpeningElement[name.name='ResponseCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|kindChip|chrome|recordTaskId|title|titleWords|taskKey|reviewFinding|quick|theirs|meta|place|model|actions|attachment|comment|commentEnd|facts|factsLine|aside|closeRef|corner|pointAt|children|width|minHeight|surface|headExtra|revised|asked|unsafeData|footer|bare|style|bodyStyle|bodyRef|key|ref|className|style|children)$/]",
-        "message": "<ResponseCard> doesn't accept that prop. Declared props: kind, kindChip, chrome, recordTaskId, title, titleWords, taskKey, reviewFinding, quick, theirs, meta, place, model, actions, attachment, comment, commentEnd, facts, factsLine, aside, closeRef, corner, pointAt, children, width, minHeight, surface, headExtra, revised, asked, unsafeData, footer, bare, style, bodyStyle, bodyRef."
+        "selector": "JSXOpeningElement[name.name='ResponseCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|kindChip|chrome|recordTaskId|title|titleWords|taskKey|reviewFinding|quick|theirs|meta|place|model|actions|attachment|comment|commentEnd|footRow|facts|factsLine|aside|closeRef|corner|pointAt|children|width|minHeight|surface|headExtra|revised|asked|unsafeData|warning|teller|footer|bare|style|bodyStyle|bodyRef|key|ref|className|style|children)$/]",
+        "message": "<ResponseCard> doesn't accept that prop. Declared props: kind, kindChip, chrome, recordTaskId, title, titleWords, taskKey, reviewFinding, quick, theirs, meta, place, model, actions, attachment, comment, commentEnd, footRow, facts, factsLine, aside, warning, teller, closeRef, corner, pointAt, children, width, minHeight, surface, headExtra, revised, asked, unsafeData, footer, bare, style, bodyStyle, bodyRef."
       },
       {
         "selector": "JSXOpeningElement[name.name='ResponseCard'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:decision|note|attention|record|ended)$/]",
@@ -202,242 +164,5 @@
         "no-restricted-imports": "off"
       }
     }
-  ],
-  "x-omelette": {
-    "components": {
-      "ActivityFeedEvent": {
-        "replaces": []
-      },
-      "Badge": {
-        "replaces": []
-      },
-      "SlotBadge": {
-        "replaces": []
-      },
-      "Button": {
-        "replaces": []
-      },
-      "CardStack": {
-        "replaces": []
-      },
-      "Crewmate": {
-        "replaces": []
-      },
-      "CrewStrip": {
-        "replaces": []
-      },
-      "Firstmate": {
-        "replaces": []
-      },
-      "IconButton": {
-        "replaces": []
-      },
-      "Input": {
-        "replaces": []
-      },
-      "KeyCap": {
-        "replaces": []
-      },
-      "MachineRow": {
-        "replaces": []
-      },
-      "QuotaMeter": {
-        "replaces": []
-      },
-      "ResponseCard": {
-        "replaces": []
-      },
-      "SubscriptionCard": {
-        "replaces": []
-      },
-      "Switch": {
-        "replaces": []
-      },
-      "VoiceInput": {
-        "replaces": []
-      }
-    },
-    "tokens": [
-      "--accent",
-      "--accent-dim",
-      "--accent-glow",
-      "--accent-strong",
-      "--acrylic-bg",
-      "--acrylic-blur",
-      "--acrylic-border",
-      "--acrylic-shadow",
-      "--bg-0",
-      "--bg-1",
-      "--bg-2",
-      "--bg-3",
-      "--blur-overlay",
-      "--slot-premium",
-      "--slot-high",
-      "--slot-medium",
-      "--slot-low",
-      "--bucket-high",
-      "--bucket-low",
-      "--bucket-medium",
-      "--danger",
-      "--danger-dim",
-      "--dur-fast",
-      "--dur-med",
-      "--dur-slow",
-      "--ease-drift",
-      "--ease-out",
-      "--fg-1",
-      "--fg-2",
-      "--fg-3",
-      "--focus-ring",
-      "--font-mono",
-      "--font-ui",
-      "--glow-accent",
-      "--hot",
-      "--hot-dim",
-      "--hot-glow",
-      "--idle",
-      "--leading-body",
-      "--leading-tight",
-      "--line-1",
-      "--line-2",
-      "--ok",
-      "--ok-dim",
-      "--prompt-height",
-      "--prompt-radius",
-      "--radius-l",
-      "--radius-m",
-      "--radius-pill",
-      "--radius-s",
-      "--shadow-1",
-      "--shadow-2",
-      "--shadow-card",
-      "--space-1",
-      "--space-2",
-      "--space-3",
-      "--space-4",
-      "--space-5",
-      "--space-6",
-      "--space-7",
-      "--space-8",
-      "--space-9",
-      "--surface-card",
-      "--surface-input",
-      "--text-base",
-      "--text-body",
-      "--text-display",
-      "--text-faint",
-      "--text-lg",
-      "--text-md",
-      "--text-muted",
-      "--text-sm",
-      "--text-xl",
-      "--text-xs",
-      "--tracking-display",
-      "--tracking-label",
-      "--warn",
-      "--warn-dim",
-      "--weight-light",
-      "--weight-medium",
-      "--weight-regular",
-      "--weight-semibold",
-      "--wire-accent",
-      "--wire-boost",
-      "--wire-dim",
-      "--wire-hot"
-    ],
-    "tokenKinds": {
-      "--bg-0": "color",
-      "--bg-1": "color",
-      "--bg-2": "color",
-      "--bg-3": "color",
-      "--line-1": "color",
-      "--line-2": "color",
-      "--fg-1": "color",
-      "--fg-2": "color",
-      "--fg-3": "color",
-      "--accent": "color",
-      "--accent-strong": "color",
-      "--accent-dim": "color",
-      "--accent-glow": "color",
-      "--ok": "color",
-      "--ok-dim": "color",
-      "--hot": "color",
-      "--hot-dim": "color",
-      "--hot-glow": "color",
-      "--warn": "color",
-      "--warn-dim": "color",
-      "--danger": "color",
-      "--danger-dim": "color",
-      "--idle": "color",
-      "--slot-premium": "color",
-      "--slot-high": "color",
-      "--slot-medium": "color",
-      "--slot-low": "color",
-      "--bucket-high": "color",
-      "--bucket-medium": "color",
-      "--bucket-low": "color",
-      "--wire-accent": "color",
-      "--wire-hot": "color",
-      "--wire-dim": "color",
-      "--wire-boost": "other",
-      "--surface-card": "color",
-      "--surface-input": "color",
-      "--text-body": "font",
-      "--text-muted": "font",
-      "--text-faint": "font",
-      "--focus-ring": "color",
-      "--font-ui": "font",
-      "--font-mono": "font",
-      "--text-xs": "font",
-      "--text-sm": "font",
-      "--text-base": "font",
-      "--text-md": "font",
-      "--text-lg": "font",
-      "--text-xl": "font",
-      "--text-display": "font",
-      "--leading-tight": "font",
-      "--leading-body": "font",
-      "--tracking-label": "font",
-      "--tracking-display": "font",
-      "--weight-light": "font",
-      "--weight-regular": "font",
-      "--weight-medium": "font",
-      "--weight-semibold": "font",
-      "--space-1": "spacing",
-      "--space-2": "spacing",
-      "--space-3": "spacing",
-      "--space-4": "spacing",
-      "--space-5": "spacing",
-      "--space-6": "spacing",
-      "--space-7": "spacing",
-      "--space-8": "spacing",
-      "--space-9": "spacing",
-      "--prompt-height": "spacing",
-      "--radius-s": "radius",
-      "--radius-m": "radius",
-      "--radius-l": "radius",
-      "--radius-pill": "radius",
-      "--prompt-radius": "radius",
-      "--shadow-1": "shadow",
-      "--shadow-2": "shadow",
-      "--shadow-card": "shadow",
-      "--glow-accent": "color",
-      "--acrylic-bg": "color",
-      "--acrylic-blur": "other",
-      "--acrylic-border": "color",
-      "--acrylic-shadow": "shadow",
-      "--blur-overlay": "other",
-      "--ease-drift": "other",
-      "--ease-out": "other",
-      "--dur-fast": "other",
-      "--dur-med": "other",
-      "--dur-slow": "other"
-    },
-    "fontFamilies": [
-      "Handjet",
-      "JetBrains Mono",
-      "Onest",
-      "Pixelify Sans"
-    ]
-  }
+  ]
 }

@@ -109,7 +109,7 @@ describe("NamedTaskWakes", () => {
     h.emit(author.id, {
       id: "own",
       title: `Is ${author.key} still needed?`,
-      body: `<p>${author.key} waits for the captain.</p>`,
+      body: `<p>${author.key} waits for the user.</p>`,
       actions: CHOICES,
     });
     h.tick();
@@ -192,7 +192,7 @@ describe("NamedTaskWakes", () => {
       { change: "queued", at: moved + 1_000 },
     ]);
     expect(renderWake(h.heard[0]?.wake ?? "", { timeZone: "America/Los_Angeles" })).toContain(
-      `, ${named.key} was moved to the backlog: it waits for the captain's Start. You last revised`,
+      `, ${named.key} was moved to the backlog: it waits for the user's Start. You last revised`,
     );
   });
 

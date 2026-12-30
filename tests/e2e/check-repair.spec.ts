@@ -13,7 +13,7 @@ import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { expandDock } from "./rails";
+import { expandDock, openAdvancedTab } from "./rails";
 import {
   CI_REPAIR_CARD,
   CI_REPAIR_HEADS,
@@ -210,7 +210,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     await expect(await completionAction(app.page, CI_REPAIR_CARD)).toBeVisible();
     // The crewmate declared the merge alone, without a label, as it is told;
     // the host attached its own pair in its place (FI3-249), and, at Default
-    // care, Review carefully with no effect of its own (INF-562).
+    // care, Review first with no effect of its own (INF-562).
     const completion = (await app.page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.title === CI_REPAIR_CARD,
     );
@@ -225,6 +225,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     // In the open the checks say their one state; the counts of the reading
     // are the state's words on rest (INF-3709's plan).
     const reading = ledger()?.checks;
+    await openAdvancedTab(app.page, "ai");
     await expect(factsStrip(frame).checks).toHaveText(
       reading ? checkSnapshotState(reading) : "missing check reading",
     );
@@ -238,7 +239,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     expect(ledger()?.cardRefusal).toBeUndefined();
     // This is a served-instruction replay, not proof of a live model's judgment.
     const bodies = app.mockProvider?.requestBodies() ?? [];
-    expect(bodies.some((b) => b.includes("No captain card for these moves"))).toBe(true);
+    expect(bodies.some((b) => b.includes("No user card for these moves"))).toBe(true);
   } finally {
     writeFileSync(
       test.info().outputPath("check-repair-requests.json"),

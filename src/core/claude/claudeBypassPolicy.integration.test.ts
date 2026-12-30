@@ -76,7 +76,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 const ACCOUNT = "acct_claude";
 const MODEL = "claude-opus-5-5";
-const CREW_INSTRUCTION = "You are a crewmate checking the policy's hold on a crewmate.";
+const CREW_INSTRUCTION = "You are a helper checking the policy's hold on a helper.";
 const REVIEWER = "You are a security monitor";
 const BYPASS_OFF = { permissions: { disableBypassPermissionsMode: "disable" } } satisfies Settings;
 /** Both ways the client reads auto mode turned off: under `permissions`, and at the top level. */
@@ -157,7 +157,7 @@ async function seatCallsCrewStatus(b: ClaudeSeatBox, verdict = ALLOWS): Promise<
     tools,
   });
   const first = api.requests.filter((request) => !asksReviewer(request)).length;
-  await session.prompt("How is the crew?");
+  await session.prompt("How is the helpers?");
   const followUp = api.requests.filter((request) => !asksReviewer(request))[first + 1];
   expect(followUp).toBeDefined();
   return afterLastToolCall(followUp as NonNullable<typeof followUp>);
@@ -571,7 +571,7 @@ describe("a Claude Code policy that turns permission bypass and auto mode off", 
   // INF-10461's approved plan, part action-gate: "retire the bypass note (no bypass
   // and no auto runs ask)": a crewmate on this account works in ask-first mode.
   it.each(Object.entries(BOTH_OFF))(
-    "leaves the first mate's own tools running, and reports nothing (auto mode off %s)",
+    "leaves the GM's own tools running, and reports nothing (auto mode off %s)",
     async (_where, policy) => {
       const b = claudeSeatBox(api, undefined, policy);
       const result = await seatCallsCrewStatus(b);
@@ -584,7 +584,7 @@ describe("a Claude Code policy that turns permission bypass and auto mode off", 
   // The client asks a person's yes for each call there: the action gate holds a
   // command for the captain's yes on a consent card, and the turn goes on.
   it.each(Object.entries(BOTH_OFF))(
-    "holds a crewmate's command for the captain's yes, and reports nothing (auto mode off %s)",
+    "holds a helper's command for the user's yes, and reports nothing (auto mode off %s)",
     async (_where, policy) => {
       const b = claudeSeatBox(api, undefined, policy);
       const run = await crewRuns(b, "touch MARKER");
@@ -750,7 +750,7 @@ describe("a Claude Code policy's MCP server lists", () => {
   it.each([
     ["with permission bypass", {}],
     ["in ask-first mode", BYPASS_OFF],
-  ] as [string, Settings][])("leave the first mate's own tools running %s", async (_mode, base) => {
+  ] as [string, Settings][])("leave the GM's own tools running %s", async (_mode, base) => {
     const b = claudeSeatBox(api, undefined, {
       ...base,
       allowedMcpServers: [{ serverName: "another-server" }],
@@ -841,7 +841,7 @@ describe("the crew's approval mode with no Claude Code policy", () => {
     const b = claudeSeatBox(api);
     const run = await crewRuns(b, "touch MARKER", ALLOWS, undefined, { mode: "ask" });
     expect(run).toMatchObject({ failed: [], ran: false, reviewed: 0 });
-    expect(run.result).toContain("Crew actions is Ask first");
+    expect(run.result).toContain("Helper actions is Ask first");
     expect(b.withheld).toEqual([]);
   });
 });

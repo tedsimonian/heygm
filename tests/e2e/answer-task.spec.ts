@@ -11,9 +11,11 @@ import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
 import {
+  closeAdvanced,
   expandDock,
   expectRecordTaskStatus,
   nowFrame,
+  openRecordDetails,
   pressRow,
   recordCard,
   reportLine,
@@ -45,7 +47,6 @@ import {
   answerTask,
   MOCK_ANSWER_ACTION_LABEL,
   MOCK_ANSWER_CARD_TITLE,
-  MOCK_ANSWER_FINISHED_AGAIN,
   MOCK_ANSWER_LEAVE_LABEL,
   MOCK_ANSWER_REPORT,
 } from "./scenarios/answerTask";
@@ -127,7 +128,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
     .poll(
       () =>
         (mockProvider?.requestBodies() ?? []).find(
-          (body) => body.includes("You are a crewmate") && body.includes("Find out why the meter"),
+          (body) => body.includes("You are a helper") && body.includes("Find out why the meter"),
         ) ?? null,
       { timeout: 30_000 },
     )
@@ -135,7 +136,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
     .then(
       () =>
         (mockProvider?.requestBodies() ?? []).find(
-          (body) => body.includes("You are a crewmate") && body.includes("Find out why the meter"),
+          (body) => body.includes("You are a helper") && body.includes("Find out why the meter"),
         ) as string,
     );
   const servedBrief = providerMessages(served).find((message) => message.role === "user")?.text;
@@ -186,8 +187,12 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
   ).toBeVisible({ timeout: 30_000 });
   await pressRow(page, row.key);
   const pane = recordCard(page);
-  await expect(pane.getByText(row.key, { exact: true })).toBeVisible();
+  await expect(pane).toHaveAttribute("data-task-record", row.id);
   await expectRecordTaskStatus(page);
+  // The number people quote for a task stands in Advanced information.
+  const facts = await openRecordDetails(page);
+  await expect(facts.locator("[data-record-key]")).toContainText(row.key);
+  await closeAdvanced(page);
   // The record pane sizes to its content and only then clamps into the
   // window (`paneGeometry.ts`: a row near the bottom of a tall panel must
   // not push the pane off the window). Wait for that measurement to settle,
@@ -243,7 +248,7 @@ test("INF-1879: putting an answer plan away keeps its choices and task alive unt
     });
     expect(
       providerMessages((own.mockProvider?.requestBodies() ?? []).at(-1) ?? "{}").some((message) =>
-        message.text.includes("The captain closed your card"),
+        message.text.includes("The user closed your card"),
       ),
     ).toBe(false);
     const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), card.taskId!);
@@ -351,7 +356,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
     expect(
       (mockProvider?.requestBodies() ?? []).some(
         (body) =>
-          body.includes("You are a crewmate") &&
+          body.includes("You are a helper") &&
           providerMessages(body).some(
             (message) => message.role === "user" && message.text.includes(CONSENT_ALLOWED_STEER),
           ),

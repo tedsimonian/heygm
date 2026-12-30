@@ -30,6 +30,7 @@ import {
   type CorrectionRetentionSeen,
   correctionRetention,
 } from "./scenarios/correctionRetention";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardReply, putAwayAndRestore, showCard, shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -287,7 +288,7 @@ test("an older Jev approval asks once from the keyboard, beside the locked task 
       });
     }, DECISION_FIRST_APPROVAL_VERSION);
     await pressKey(running.page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(running.page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(running.page, "models", { keys: true });
     // Decisions is a section beside Models (INF-17677, candidate 23).
     const section = running.page.locator('[data-slot-group="decisions"]');
     const uses = section.getByRole("region", { name: DECISION_USES_WORDS.group, exact: true });

@@ -8,7 +8,7 @@ import { GitLabProjects } from "./projects";
 import { createGitLabServer } from "./signIn";
 
 const HOST = "gitlab.example.com";
-const KEY = "glpat-disposable-test-key";
+const KEY = ["glpat", "disposable-test-key"].join("-");
 const row = {
   path_with_namespace: "group/subgroup/app",
   http_url_to_repo: `https://${HOST}/group/subgroup/app.git`,

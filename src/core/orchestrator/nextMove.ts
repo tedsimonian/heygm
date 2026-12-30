@@ -471,12 +471,12 @@ export class NextMove {
       "captain",
       // i18n-exempt: the decision ledger's reason, read by no person
       found.stands === "filing"
-        ? "a crewmate's filing has no verdict, start, drop or stop from the captain after its report was handled; told the first mate once."
+        ? "a helper's filing has no verdict, start, drop or stop from the user after its report was handled; told the GM once."
         : found.firstmate
-          ? "a wait the first mate owns still stands; woke the first mate, which owns it, and asked the captain nothing."
+          ? "a wait the GM owns still stands; woke the GM, which owns it, and asked the user nothing."
           : unanswered > 0
-            ? "a part of begun work still stands after the first mate's wake with no outcome recorded; woke the first mate again."
-            : "a part of begun work waits for a start nobody gave, with no card up and no stop from the captain; woke the first mate.",
+            ? "a part of begun work still stands after the GM's wake with no outcome recorded; woke the GM again."
+            : "a part of begun work waits for a start nobody gave, with no card up and no stop from the user; woke the GM.",
       "next-move-wake",
       () => this.host.notifyOp(wake, "agent", record.id),
     );
@@ -532,7 +532,7 @@ export class NextMove {
       `host card ${id}: "${card.title}"`,
       "captain",
       // i18n-exempt: the decision ledger's reason, read by no person
-      "every other part of its parent closed after the captain stopped this one; the host asked the captain once.",
+      "every other part of its parent closed after the user stopped this one; the host asked the user once.",
       "last-part-card",
       () => {
         this.host.raiseCard(card);
@@ -604,7 +604,7 @@ export class NextMove {
       `host card ${id}: "${card.title}"`,
       "captain",
       // i18n-exempt: the decision ledger's reason, read by no person
-      "a part of begun work still stands after two wakes the first mate left with no outcome; the host raised its own card.",
+      "a part of begun work still stands after two wakes the GM left with no outcome; the host raised its own card.",
       "next-move-card",
       () => {
         this.host.raiseCard(card);

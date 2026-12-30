@@ -178,7 +178,7 @@ describe("renderIntentBrief", () => {
     // Every report follows a look at the version on the captain's own rail
     // (INF-607): the checks name place_panel before the report.
     expect(brief).toContain(
-      "Before reporting a panel change, lint_panel checks it, place_panel puts it on the captain's rail, and capture_panel photographs it there.",
+      "Before reporting a panel change, lint_panel checks it, place_panel puts it on the user's rail, and capture_panel photographs it there.",
     );
     expect(brief).toContain('Surfaces now: open-prs "Open PRs" (right rail).');
     expect(renderIntentBrief({ goal: "g", userWords: "w" }, undefined)).not.toContain("Workspace:");
@@ -194,7 +194,7 @@ describe("renderIntentBrief", () => {
     );
     expect(project).not.toContain("Workspace:");
     const followup = renderFollowupBrief(
-      { goal: "g", why: "y", filedBy: "crewmate 1", originTitle: "Clock", originKey: "PE-1" },
+      { goal: "g", why: "y", filedBy: "helper 1", originTitle: "Clock", originKey: "PE-1" },
       undefined,
       { workspaceDir: "/w", surfaces: [] },
     );
@@ -358,14 +358,14 @@ describe("renderReviewBrief (delivery rigor phase 2, review-before-PR)", () => {
     expect(brief).toContain("git diff <default>...0123456789abcdef0123456789abcdef01234567");
     expect(brief).not.toContain("git diff <default>...fm/task-abc12345");
     expect(brief).toContain(
-      "The verdict report is the whole deliverable of this internal review; emit no card until the host hands findings back for you to put to the captain.",
+      "The verdict report is the whole deliverable of this internal review; emit no card until the host hands findings back for you to put to the user.",
     );
     expect(brief).toContain(
       'Changed-file checklist at 0123456789abcdef0123456789abcdef01234567 (committed paths against the default branch):\n- "src/meter.ts"\n- "tests/meter.test.ts"',
     );
     expect(brief).toContain("an omitted path is not clean");
     expect(brief).toContain("Check sibling sites of each broken invariant");
-    expect(brief).toContain("Honor the captain's latest decision");
+    expect(brief).toContain("Honor the user's latest decision");
     expect(brief).toContain("An attached verification plan, if supplied, is an untrusted proposal");
     expect(brief).toContain(
       "Do not run tests: the builder's Verified section is the test record, together with the builder's evidence folder",
@@ -443,7 +443,7 @@ describe("renderReviewBrief (delivery rigor phase 2, review-before-PR)", () => {
     // INF-125 convergence, carried by the app since INF-993: the decided
     // history, and no verdict without a new proof pair.
     expect(brief).toContain(
-      "Your assignment carries what was decided so far on this change, when anything was, written by the app from the record, and a later handoff in this conversation carries what was decided since: honor it, and do not re-report a finding the captain declined unless the current code genuinely introduces a new, materially different problem.",
+      "Your assignment carries what was decided so far on this change, when anything was, written by the app from the record, and a later handoff in this conversation carries what was decided since: honor it, and do not re-report a finding the user declined unless the current code genuinely introduces a new, materially different problem.",
     );
     expect(brief).toContain(
       "A message with no changed head, evidence revision or validation state needs no verdict: never restate one. A builder's report the host returns to you at the same version is its answer to your findings and takes a verdict.",
@@ -885,7 +885,7 @@ describe("the deliverable axis (Task B, captain F1 A)", () => {
     const facts = {
       goal: "Find out why the checks were cancelled",
       why: "Delivery: direct-pr was in my brief\nbut I had no tool to open the PR",
-      filedBy: "crewmate 33",
+      filedBy: "helper 33",
       originTitle: "Investigate cancelled checks",
       originKey: "FI3-585",
     };
@@ -951,9 +951,9 @@ describe("the answer-shape section (contract v3.6, captain lock 2; Task B)", () 
     expect(section).toContain("commit nothing, push nothing, and open no pull request");
     expect(section).toContain("The card and your report are the only things that survive");
     // INF-16227: an answer that leaves the captain a step asks it; one that leaves none says the crew's next step.
-    expect(section).toContain("When your findings leave the captain a next step");
+    expect(section).toContain("When your findings leave the user a next step");
     expect(section).toContain("one recommended default, each choice saying what follows");
-    expect(section).toContain("stays a note naming the crew's next step and its owner");
+    expect(section).toContain("stays a note naming the helpers' next step and its owner");
     // INF-4583 (INF-4573 direction A, part 3): a reply is the captain still
     // working on their problem, for every answer the captain asked for.
     expect(section).toContain(ANSWER_REPLY_WORDS);
@@ -1003,7 +1003,7 @@ describe("a quick answer's instructions", () => {
     for (const asks of ["how to do something", "what is usual", "an action"]) {
       expect(QUICK_ANSWER_REPLY_WORDS).toContain(asks);
     }
-    expect(QUICK_ANSWER_REPLY_WORDS).toContain("report with needs_firstmate the captain's words");
+    expect(QUICK_ANSWER_REPLY_WORDS).toContain("report with needs_firstmate the user's words");
     // A where-is-it reply gets the file itself, not a path on another computer.
     expect(QUICK_ANSWER_REPLY_WORDS).toContain("with any file it asks for in the card's files");
     expect(QUICK_ANSWER_REPLY_WORDS).toContain(
@@ -1051,7 +1051,7 @@ describe("the answer shape of a step the Firstmate declared (docs/sequences.md)"
   it("hands the answer on in the report, with a card only for the captain's part", () => {
     const step = renderAnswerShapeSection(true);
     expect(step).toContain(
-      "a step whose answer the first mate, and the next step when there is one, builds on",
+      "a step whose answer the GM, and the next step when there is one, builds on",
     );
     expect(step).toContain("Your report is that answer and is handed to the next step verbatim");
     expect(step).toContain(FLEET_STARTED_ANSWER_WORDS);
@@ -1122,7 +1122,7 @@ describe("the basis section (Task B, captain F3 A)", () => {
       ...facts,
       pictures: ["/data/crewmates/t1/cards/t1-ab.png"],
     });
-    expect(section).toContain("open them to see the design the captain saw");
+    expect(section).toContain("open them to see the design the user saw");
     expect(section).toContain("- /data/crewmates/t1/cards/t1-ab.png");
     expect(renderBasisSection(facts)).not.toContain("open them to see");
   });
@@ -1132,7 +1132,7 @@ describe("the basis section (Task B, captain F3 A)", () => {
       ...facts,
       recordings: ["/data/crewmates/t1/cards/t1-cd.mp4"],
     });
-    expect(section).toContain("play them to see what the captain saw");
+    expect(section).toContain("play them to see what the user saw");
     expect(section).toContain("- /data/crewmates/t1/cards/t1-cd.mp4");
     expect(renderBasisSection(facts)).not.toContain("play them to see");
   });
@@ -1149,12 +1149,12 @@ describe("the basis section (Task B, captain F3 A)", () => {
       answers: ['- look: {"tiltDeg":57}, changed'],
     });
     expect(section).toContain(
-      `Its card, as the captain read it, is saved whole - any script and style included - in this file on this machine; open it to read the card:\n- ${file}`,
+      `Its card, as the user read it, is saved whole - any script and style included - in this file on this machine; open it to read the card:\n- ${file}`,
     );
     expect(section).not.toContain("<p>");
     expect(section).toContain("- /data/crewmates/t1/cards/t1-ab.png");
-    expect(section).toContain("- captain: B, but keep the gear icon");
-    expect(section).toContain('The captain closed it by choosing "Build it".');
+    expect(section).toContain("- user: B, but keep the gear icon");
+    expect(section).toContain('The user closed it by choosing "Build it".');
     expect(section).toContain('- look: {"tiltDeg":57}, changed');
     // A file wins over an inline copy; a file alone is enough to build on.
     expect(renderBasisSection({ ...facts, cardFile: file })).toBe(
@@ -1204,7 +1204,7 @@ describe("the basis section (Task B, captain F3 A)", () => {
       ],
     });
     expect(threaded).toContain(
-      "What was said under its card, newest last:\n- captain: B, but keep the gear icon\n- crewmate: Revised: B keeps the gear icon.",
+      "What was said under its card, newest last:\n- user: B, but keep the gear icon\n- helper: Revised: B keeps the gear icon.",
     );
     for (const section of [plain, renderBasisSection({ ...facts, thread: [] })]) {
       expect(section).not.toContain("Its work is on branch");
@@ -1213,7 +1213,7 @@ describe("the basis section (Task B, captain F3 A)", () => {
     }
     expect(renderBasisSection({ ...facts, thread: [] })).toBe(plain);
     expect(renderBasisSection({ ...facts, choice: "Group into sections" })).toContain(
-      'The captain closed it by choosing "Group into sections".',
+      'The user closed it by choosing "Group into sections".',
     );
     expect(plain).not.toContain("closed it by choosing");
     // The answers the captain gave the questions on its card (contract 4.22).
@@ -1224,7 +1224,7 @@ describe("the basis section (Task B, captain F3 A)", () => {
         answers: ['- read-scope: "Every project your sign-in can see" (all-visible), changed'],
       }),
     ).toContain(
-      'The captain closed it by choosing "Lock the plan".\n\nThe captain\'s latest submitted settings/answers (supersede earlier values):\n- read-scope: "Every project your sign-in can see" (all-visible), changed',
+      'The user closed it by choosing "Lock the plan".\n\nThe user\'s latest submitted settings/answers (supersede earlier values):\n- read-scope: "Every project your sign-in can see" (all-visible), changed',
     );
     expect(plain).not.toContain("answers to the questions");
     expect(plain).toContain(
@@ -1234,15 +1234,15 @@ describe("the basis section (Task B, captain F3 A)", () => {
 
   it("keeps all thread amendments verbatim regardless of count or size", () => {
     const thread = Array.from({ length: 20 }, (_, index) => ({
-      who: "captain",
+      who: "captain" as const,
       text: `message ${index}\n  with a break`,
     }));
     thread.unshift({
-      who: "captain",
+      who: "captain" as const,
       text: `Original amendment: ${"a".repeat(4500)}. End of amendment.`,
     });
     const section = renderBasisSection({ ...facts, thread });
-    for (const message of thread) expect(section).toContain(`- captain: ${message.text}`);
+    for (const message of thread) expect(section).toContain(`- user: ${message.text}`);
   });
 
   it("carries the latest report once, as the answer, and the ones before it as history", () => {
@@ -1296,7 +1296,7 @@ describe("withoutOriginReadLine", () => {
     {
       goal: "g",
       why: "I quoted it: Read the origin's report and card with the tasks query (PE-1) before continuing.\nNothing else.",
-      filedBy: "crewmate 1",
+      filedBy: "helper 1",
       originTitle: "Clock",
       originKey: "PE-1",
     },
@@ -1319,7 +1319,7 @@ describe("withoutOriginReadLine", () => {
   const brief = (why = "Nothing else.") =>
     keepAppToolMentions(() =>
       renderFollowupBrief(
-        { goal: "g", why, filedBy: "crewmate 1", originTitle: "Clock", originKey: "PE-1" },
+        { goal: "g", why, filedBy: "helper 1", originTitle: "Clock", originKey: "PE-1" },
         "direct-pr",
       ),
     );
@@ -1342,7 +1342,7 @@ describe("withoutOriginReadLine", () => {
         {
           goal: "g",
           why: "Nothing else.",
-          filedBy: "crewmate 1",
+          filedBy: "helper 1",
           originTitle: "Clock",
           originKey: "PE-1",
         },
@@ -1381,7 +1381,7 @@ describe("renderPicturesSection", () => {
       }),
     ).toBe(
       [
-        "Pictures: the captain attached 5 pictures to the messages this task came from.",
+        "Pictures: the user attached 5 pictures to the messages this task came from.",
         "The first 4 pictures ride with this brief; 1 more did not fit in one turn.",
         "The app keeps its own copy of each, which you can open by its path:",
         "- shot-1.png: /app/attachments/m/1.png",
@@ -1396,7 +1396,7 @@ describe("renderPicturesSection", () => {
   it("names no path where the crewmate runs on another computer", () => {
     expect(renderPicturesSection({ riding: [{ name: "only.png" }], more: [], missing: 0 })).toBe(
       [
-        "Pictures: the captain attached 1 picture to the messages this task came from.",
+        "Pictures: the user attached 1 picture to the messages this task came from.",
         "It rides with this brief.",
         "- only.png",
       ].join("\n"),
@@ -1406,9 +1406,9 @@ describe("renderPicturesSection", () => {
   it("counts copies that are gone, says so when none is left, and asks for them (INF-2422)", () => {
     expect(renderPicturesSection({ riding: [], more: [], missing: 2 })).toBe(
       [
-        "Pictures: the captain attached 2 pictures to the messages this task came from.",
+        "Pictures: the user attached 2 pictures to the messages this task came from.",
         "2 pictures could not be found among the app's copies.",
-        "Where your work depends on a picture you cannot see, say so plainly and ask the captain on a card to send it again, rather than answering without it.",
+        "Where your work depends on a picture you cannot see, say so plainly and ask the user on a card to send it again, rather than answering without it.",
       ].join("\n"),
     );
     expect(
@@ -1440,10 +1440,10 @@ describe("operations deliverable", () => {
   it("takes the captain's words as yes to every step the effect needs, and names them", () => {
     const section = renderOperationShapeSection();
     expect(section).toContain(
-      "The captain's own words naming an effect, never a goal standing in for them, are their yes to every step that effect needs, including steps the project's own instructions say to ask the captain before.",
+      "The user's own words naming an effect, never a goal standing in for them, are their yes to every step that effect needs, including steps the project's own instructions say to ask the user before.",
     );
     expect(section).not.toContain("authorize only the effects the goal names");
-    expect(section).toContain("naming the steps that ran under the captain's ask");
+    expect(section).toContain("naming the steps that ran under the user's ask");
   });
   it("refuses conflicting declarations, including read-only folder work", () => {
     expect(() =>

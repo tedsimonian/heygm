@@ -22,7 +22,7 @@ test("legacy repair and review caps no longer hold work after launch", async () 
       title: id === "ci-history" ? "Read the project checks" : "Review the meter fix",
       status: "completed",
       worktreeDir,
-      outcome: "The crewmate is reading the current evidence.",
+      outcome: "The helper is reading the current evidence.",
     });
     seedDelivery(tasks, id, {
       headSha: "93355db9d04e964513879db74d068a7789cb4c16",

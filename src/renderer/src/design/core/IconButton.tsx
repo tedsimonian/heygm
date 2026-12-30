@@ -5,7 +5,7 @@ import { useRestLabelWith } from "./restLabel";
 export type IconButtonTone = "neutral" | "accent" | "danger" | "ok" | "quiet";
 
 /** An icon button's side when its caller names none, in px. */
-export const ICON_BUTTON_SIZE = 32;
+export const ICON_BUTTON_SIZE = 36;
 
 export type IconButtonProps = {
   /**

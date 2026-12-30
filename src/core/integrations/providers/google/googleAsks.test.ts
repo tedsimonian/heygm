@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import { NOTICE_ACCEPTED } from "@shared/integrations";
 import { afterEach, describe, expect, it } from "vitest";
 import { type GoogleWorld, googleWorld } from "../../../../../tests/helpers/googleWorld";
@@ -27,7 +28,7 @@ const ARRIVING = {
   subject: "Invoice 2214 for the October shoot",
   text: "Hi Ada,\n\nThe invoice for the October shoot is attached. Payment is due by Nov 4.\n\nThanks,\nLena",
 };
-const REASON = "To file Lena's invoice, as the captain asked.";
+const REASON = "To file Lena's invoice, as the user asked.";
 
 async function signedIn(before?: (dir: string) => void): Promise<GoogleWorld> {
   const world = await googleWorld(cleanup, undefined, false, async (dir) => before?.(dir));
@@ -73,7 +74,7 @@ describe("Google asks alone before its reads and changes", () => {
     const [listed] = await task.list();
     expect(listed).toMatchObject({
       name: "Google",
-      asks: expect.stringContaining("Google asks the captain itself"),
+      asks: expect.stringContaining("Google asks the user itself"),
     });
 
     await task.call(
@@ -201,4 +202,29 @@ describe("Google asks alone before its reads and changes", () => {
     expect(held.sort()).toEqual(["label_message", "read_message"]);
     expect(world.google.mail.get(id)?.labelIds).toEqual(labels);
   });
+});
+
+/** A game's player messages (docs/game-path.md, "Player messages"): Gmail asks once, and the person's answer reads on. */
+it("hands Gmail's question about reading a mail to the app's own gathering, and takes the answer", async () => {
+  const world = await signedIn();
+  for (const tool of ["get_thread", "get_message"]) world.google.knobs.confirm.add(tool);
+  world.google.deliver(ARRIVING);
+  world.clock.now += 120_000;
+  const gather = (confirmed?: { state: string; choice: string }) =>
+    world.integrations.gather(
+      { id: "google", event: "message_received", filter: { search: "subject:invoice" } },
+      null,
+      { since: world.clock.now - 3_600_000, ...(confirmed ? { confirmed } : {}) },
+      null,
+    );
+  const asked = await gather();
+  expect(asked.told).toEqual([]);
+  const { state = "", options = [] } = asked.confirm ?? {};
+  const always = options.find(({ value }) => value.includes("ALWAYS"));
+  expect(always).toBeDefined();
+  const read = await gather({ state, choice: always?.value ?? "" });
+  expect(read.confirm).toBeUndefined();
+  expect(read.told).toMatchObject([{ words: expect.stringContaining(ARRIVING.subject) }]);
+  world.integrations.configure("google", { actions: { read_message: false } });
+  await expect(gather()).rejects.toThrow(m.gameMailPlaceOff());
 });

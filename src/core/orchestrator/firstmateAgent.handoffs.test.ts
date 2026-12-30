@@ -40,7 +40,7 @@ describe("FirstmateAgent", () => {
       return found;
     };
     const change = (action: string, value: unknown) =>
-      tool("app_change").run({ action, value, evidence: "the captain asked" });
+      tool("app_change").run({ action, value, evidence: "the user asked" });
 
     expect((await change("device-invite", { name: "MacBook Air" })).text).toMatch(
       /^Settings button offered on /,
@@ -158,7 +158,7 @@ describe("FirstmateAgent", () => {
     const app = specs[0]?.tools.find((entry) => entry.name === "app_change");
     if (!app) throw new Error("Missing app_change");
     const change = (action: string, value: unknown) =>
-      app.run({ action, value, evidence: "the captain asked" });
+      app.run({ action, value, evidence: "the user asked" });
     const card = (title: string) =>
       supervisor.cards.snapshot().find((entry) => entry.title === title) as Card;
 
@@ -239,11 +239,11 @@ describe("FirstmateAgent", () => {
       },
     });
     agent.bindAppDispatch(dispatch);
-    await agent.converse("stop Studio controlling my first mate");
+    await agent.converse("stop Studio controlling my GM");
     const appChange = specs[0]?.tools.find((entry) => entry.name === "app_change");
     if (!appChange) throw new Error("Missing app_change");
     const value = { deviceId: "studio-1", ability: "control", on: false };
-    await appChange.run({ action: "device-ability", value, evidence: "the captain asked" });
+    await appChange.run({ action: "device-ability", value, evidence: "the user asked" });
     const offered = supervisor.cards
       .snapshot()
       .find((card) => card.title === "Stop Studio controlling your GM?") as Card;
@@ -356,7 +356,7 @@ describe("FirstmateAgent", () => {
     const app = specs[0]?.tools.find((entry) => entry.name === "app_change");
     if (!app) throw new Error("Missing app_change");
     const change = (action: string, value: unknown) =>
-      app.run({ action, value, evidence: "the captain asked" });
+      app.run({ action, value, evidence: "the user asked" });
     const card = (title: string) =>
       supervisor.cards.snapshot().find((entry) => entry.title === title) as Card;
 
@@ -554,7 +554,7 @@ describe("FirstmateAgent", () => {
     await tick();
   });
 
-  it("hands signing a computer in to its own subscription to Settings -> Intelligence as one card the host writes", async () => {
+  it("hands signing a computer in to its own subscription to Settings -> AI and spending as one card the host writes", async () => {
     const { agent, session, specs, supervisor } = setup();
     const computers = [
       {

@@ -112,22 +112,22 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
     // #1318, INF-13176's plan part check-back-wakes-under-card: a check-back
     // due while a card waits on the captain says the card still waits.
     {
-      name: "under a card that waits on the captain",
+      name: "under a card that waits on the user",
       wake: {
         facts: {
           kind: "timed-wait-over",
-          reason: "the captain's see-it-later ask",
+          reason: "the user's see-it-later ask",
           captainCard: { title: "Run the Windows check on your runner?" },
         },
       },
       words:
-        'The time this task was waiting for has come (the captain\'s see-it-later ask). The card "Run the Windows check on your runner?" is still up and waits on the captain: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.',
+        'The time this task was waiting for has come (the user\'s see-it-later ask). The card "Run the Windows check on your runner?" is still up and waits on the user: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.',
     },
     {
-      name: "under an answer note the captain has not read",
+      name: "under an answer note the user has not read",
       wake: { facts: { kind: "timed-wait-over", captainCard: {} } },
       words:
-        "The time this task was waiting for has come. The task still waits on the captain: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.",
+        "The time this task was waiting for has come. The task still waits on the user: this wake is your own check-back, not their answer, and asks nothing of them, so put no new question to them about what still waits. Carry on from where you stopped.",
     },
   ],
   "check-back-ask": [
@@ -212,7 +212,7 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
   // for 2 and using 8".
   "heavy-run-over-ask": [
     {
-      name: "a Mac run whose crewmate waited on it",
+      name: "a Mac run whose helper waited on it",
       wake: {
         facts: {
           kind: "heavy-run-over-ask",
@@ -342,6 +342,36 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         "Your program `powershell.exe -NoProfile -File hog.ps1` asked for more memory on Windows PC than the system allows your task's programs: together they use 9.57 GB, at the 9.60 GB memory ceiling that every task's programs share there. The system refused the request instead of letting it starve the app, so a program may now fail or end with an out-of-memory error. Your other programs and the app keep running. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end, and say what you did in your next report. The app stopped nothing.",
     },
   ],
+  "editor-changed": [
+    {
+      name: "a change kept in the project's history",
+      wake: {
+        facts: {
+          kind: "editor-changed",
+          editor: "Powers",
+          files: ["data/powers.json"],
+          lines: ["Fire Ball: damage 10 -> 14"],
+          commit: "abc1234",
+        },
+      },
+      words:
+        'The person just changed their game on its editor "Powers", while you work:\n- Fire Ball: damage 10 -> 14\nCommit abc1234 on the project\'s own branch holds it, in `data/powers.json`. Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.',
+    },
+    {
+      name: "a change in a folder the person brought",
+      wake: {
+        facts: {
+          kind: "editor-changed",
+          editor: "Powers",
+          files: ["data/powers.json"],
+          lines: ["Fire Ball: damage 10 -> 14"],
+          commit: null,
+        },
+      },
+      words:
+        'The person just changed their game on its editor "Powers", while you work:\n- Fire Ball: damage 10 -> 14\nIt is in `data/powers.json` in the project\'s own folder, not committed yet. Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.',
+    },
+  ],
   // INF-17679: the app names a program it stopped for opening the microphone.
   "capture-stopped": [
     {
@@ -373,4 +403,4 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
   ],
 };
 
-pinWakeWords("every wake a crewmate hears, byte for byte", CASES);
+pinWakeWords("every wake a helper hears, byte for byte", CASES);

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { DECLINE_LABEL } from "../../src/shared/cardLeave";
+import { NEW_CHOICES_LABEL } from "../../src/shared/cardLeave";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -140,7 +140,7 @@ test("a decision the captain's reply settled loses its choices, stays ended with
     const thread = () => page.evaluate((id) => window.heygm.cards.thread(id), card.id);
     const choice = (label: string) =>
       shownCard(page, SETTLED_CARD_TITLE).getByRole("button", { name: label, exact: true });
-    for (const label of [...SETTLED_CHOICES, DECLINE_LABEL])
+    for (const label of [...SETTLED_CHOICES, NEW_CHOICES_LABEL])
       await expect(choice(label)).toBeVisible();
     await expectCardSeen(page, SETTLED_CARD_TITLE);
 
@@ -167,7 +167,7 @@ test("a decision the captain's reply settled loses its choices, stays ended with
       (entry) => entry.id === card.id,
     );
     expect(ended?.actions).toEqual([]);
-    for (const label of [...SETTLED_CHOICES, DECLINE_LABEL])
+    for (const label of [...SETTLED_CHOICES, NEW_CHOICES_LABEL])
       await expect(choice(label)).toHaveCount(0);
     // The card did not continue, so its answer task closes as answered.
     await expect.poll(detail, { timeout: 30_000 }).toMatchObject({
@@ -230,7 +230,7 @@ test("a decision the captain's reply asks to see later leaves Waiting on you, st
     const thread = () => page.evaluate((id) => window.heygm.cards.thread(id), card.id);
     const choice = (label: string) =>
       shownCard(page, PUT_OFF_CARD_TITLE).getByRole("button", { name: label, exact: true });
-    for (const label of [...PUT_OFF_CHOICES, DECLINE_LABEL])
+    for (const label of [...PUT_OFF_CHOICES, NEW_CHOICES_LABEL])
       await expect(choice(label)).toBeVisible();
     await expect.poll(async () => (await detail()).waitingCardId).toBe(card.id);
     await expectCardSeen(page, PUT_OFF_CARD_TITLE);
@@ -261,7 +261,7 @@ test("a decision the captain's reply asks to see later leaves Waiting on you, st
     const at = typeof fill === "object" && fill !== null && "time" in fill ? fill.time : NaN;
     expect(at).toBeGreaterThanOrEqual(asked + PUT_OFF_AHEAD_MS);
     expect(at).toBeLessThanOrEqual(Date.now() + PUT_OFF_AHEAD_MS);
-    for (const label of [...PUT_OFF_CHOICES, DECLINE_LABEL])
+    for (const label of [...PUT_OFF_CHOICES, NEW_CHOICES_LABEL])
       await expect(choice(label)).toHaveCount(0);
     // The card left Waiting on you, and its answer task stays open for the
     // card's return instead of closing as answered.

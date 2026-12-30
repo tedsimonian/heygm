@@ -16,6 +16,8 @@ import { allowIntegrationReads } from "../../../../../tests/helpers/integrationA
 import { GOOGLE_SCOPES, type IntegrationsService } from "../..";
 import { GoogleClientStore, GoogleSignInStore } from "./store";
 
+const GOOGLE_CLIENT_KEY = ["GOCSPX", "rotated-secret-9Kx1"].join("-");
+
 const cleanup: (() => void | Promise<void>)[] = [];
 afterEach(async () => {
   for (const run of cleanup.splice(0).reverse()) await run();
@@ -131,7 +133,7 @@ describe("the person's own Google client", () => {
 
     // The person made a new secret in Google Cloud, so the kept one is refused.
     google.knobs.deleted.delete(OWN_CLIENT_ID);
-    google.knobs.clients.set(OWN_CLIENT_ID, "GOCSPX-rotated-secret-9Kx1");
+    google.knobs.clients.set(OWN_CLIENT_ID, GOOGLE_CLIENT_KEY);
     clock.now += 60_000;
     expect((await search(integrations)).text).toContain(
       "Google no longer accepts your Google client (invalid_client)",
@@ -144,7 +146,7 @@ describe("the person's own Google client", () => {
     // Keeping the new secret and signing in again clears the refusal.
     await binding.keepClient({
       id: OWN_CLIENT_ID,
-      secret: Buffer.from("GOCSPX-rotated-secret-9Kx1", "utf8"),
+      secret: Buffer.from(GOOGLE_CLIENT_KEY, "utf8"),
     });
     await integrations.signIn("google", NOTICE_ACCEPTED);
     expect(new GoogleClientStore(dir).read()?.refused).toBeUndefined();
@@ -154,7 +156,7 @@ describe("the person's own Google client", () => {
     google.revokeElsewhere();
     clock.now += 3_600_000;
     expect((await search(integrations)).text).toContain(
-      "Sign in again in Settings -> Integrations",
+      "Sign in again in Settings -> Games and tools",
     );
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");
     expect(new GoogleClientStore(dir).read()?.refused).toBeUndefined();
@@ -164,7 +166,7 @@ describe("the person's own Google client", () => {
     const { google, dir, binding, integrations, keys } = await fixture();
     await binding.keepClient(ownClient());
     // The person made a new secret in Google Cloud after giving the app the old one.
-    google.knobs.clients.set(OWN_CLIENT_ID, "GOCSPX-rotated-secret-9Kx1");
+    google.knobs.clients.set(OWN_CLIENT_ID, GOOGLE_CLIENT_KEY);
     await expect(integrations.signIn("google", NOTICE_ACCEPTED)).rejects.toThrow(
       "Google did not finish the sign-in (invalid_client).",
     );
@@ -205,12 +207,12 @@ describe("the person's own Google client", () => {
     const { google, binding, clock, integrations } = await signedInOwn();
     await binding.keepClient({
       id: "730158442917-another-desktop.apps.googleusercontent.com",
-      secret: Buffer.from("GOCSPX-another-secret", "utf8"),
+      secret: Buffer.from(["GOCSPX", "another-secret"].join("-"), "utf8"),
     });
     clock.now += 3_600_000;
     const asked = google.tokens.length;
     expect((await search(integrations)).text).toContain(
-      "Sign in again in Settings -> Integrations",
+      "Sign in again in Settings -> Games and tools",
     );
     expect(google.tokens).toHaveLength(asked);
     expect(integrations.view().integrations[0]?.health).toBe("needs_reauth");

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { AutomationSpec } from "./automation";
+import { EDITORS_FOLDER } from "./editors/editor";
 import { GAME_MAP_FILE } from "./factory/gameMap";
 import { coversFile, GAME_NOTEBOOK_FOLDER } from "./game/notebook";
 import { dateTimeFormat } from "./i18n/format";
@@ -315,7 +316,11 @@ export const projectFileFaultSchema = z.discriminatedUnion("kind", [
 export type ProjectFileFault = z.infer<typeof projectFileFaultSchema>;
 
 /** What other parts of the app keep and read in the folder themselves, so it is never a stray here; a name ending in / is a whole folder. */
-const READ_BY_THEIR_OWNERS: readonly string[] = [GAME_MAP_FILE, `${GAME_NOTEBOOK_FOLDER}/`];
+const READ_BY_THEIR_OWNERS: readonly string[] = [
+  GAME_MAP_FILE,
+  `${GAME_NOTEBOOK_FOLDER}/`,
+  `${EDITORS_FOLDER}/`,
+];
 
 /** Whether another part of the app owns a file in the folder (docs/project-files.md, "Faults"). */
 export const hasItsOwnReader = (path: string): boolean => coversFile(READ_BY_THEIR_OWNERS, path);

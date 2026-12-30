@@ -1,8 +1,13 @@
 The projects picker: which projects a setting applies to, opened in place under the row it sets (`src/renderer/src/settings/ProjectsPicker.tsx`).
-It is built for a hundred projects, so it is never a dropdown; Settings → Panels uses it for a panel's projects (`PanelsSettings.prompt.md`, "A row's projects"), and an account's Use on uses it to choose the projects an account serves, under an account row, a Custom API connection, or a new account's one question (`src/renderer/src/accounts/UseOnPanel.tsx`), and a connection's Use on uses the same panel under its row in Settings → Integrations, or once under a second connection of one service (`components/integrations/IntegrationRow.prompt.md`).
+It is built for a hundred projects, so it is never a dropdown.
+Three places in Settings open it:
+
+- a panel's Projects, in Look and sound → Keep a list open (`PanelsSettings.prompt.md`, "A row's projects");
+- an account's Use on, in AI and spending → AI accounts: under an account row, a Custom API connection, or a new account's one question (`src/renderer/src/accounts/UseOnPanel.tsx`);
+- a connection's Use on, in Games and tools → Other connections: under its row, or once under a second connection of one service (`../integrations/IntegrationRow`).
 
 **The question.**
-A legend naming what it sets at `--text-sm` / `--fg-1` / 500 ("Show Tasks in"), over two radios on one line: "All projects", the default, and "Selected projects".
+A legend naming what it sets at `--text-sm` / `--fg-1` / 500 ("Show Activity in"), over two radios on one line: "All projects", the default, and "Selected projects".
 All projects is one click and covers projects added later too, so nobody ticks every project by hand.
 Focus lands on the checked radio's group when the picker opens.
 
@@ -16,7 +21,7 @@ Under the radios, indented 22 px to line up with their labels:
    A search that matches nothing says "No project matches".
 
 A chosen project stays chosen while the search hides it.
-A saved id of a project archived or removed since is not listed, is kept as saved, and counts nowhere; Use on alone drops a removed project's id on Save, as it always has.
+A saved id of a project archived or removed since is not listed, is kept as saved, and counts nowhere; Use on alone drops a removed project's id on Save.
 
 **Saving.**
 A primary `sm` "Save" and a ghost `sm` "Cancel" end the picker.
@@ -24,5 +29,5 @@ Save is off while Selected projects names no project, saying "Choose at least on
 Esc anywhere in the picker, or Cancel, closes it unsaved; focus goes back to where it was when the picker opened.
 
 **The tag.**
-A setting on Selected projects shows a quiet tag on its row: mono 11 px `--fg-3` in a `--line-1` hairline box with `--radius-s`, counting the listed projects it names ("2 projects"), and naming them on rest ("Shown only in acme-api and website").
+A setting on Selected projects shows a quiet tag on its row: mono 11 px `--fg-3` in a `--line-1` hairline box with `--radius-s`, counting the listed projects it names ("2 projects"), and naming them on rest ("Shown only in Moth Lantern and Reef Runner").
 A setting on All projects shows no tag.

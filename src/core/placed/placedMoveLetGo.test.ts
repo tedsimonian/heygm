@@ -148,7 +148,7 @@ describe("a task moving off a computer that runs work", () => {
       expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
       const lines = home.tasks.timeline("t-let-go").map((event) => event.text);
       expect(lines).toContain(
-        "the captain moved it from Mac mini to this computer; it keeps its key, branch, working copy and files",
+        "the user moved it from Mac mini to this computer; it keeps its key, branch, working copy and files",
       );
       expect(lines.filter((text) => text.includes("did not finish"))).toEqual([]);
     },

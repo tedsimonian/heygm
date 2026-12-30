@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { guardMatches, guardRefusal, type HeldIdentifier } from "./guard";
 
+const GITHUB_KEY = ["ghp", "A1b2C3d4E5f6G7h8I9j0"].join("_");
+const ANTHROPIC_KEY = ["sk-ant-api03", "abcdefghijklmnop"].join("-");
+
 /**
  * Intent: the approved /feedback plan's guard - a draft holding an
  * identifier the host knows about the person, or a closed personal pattern,
@@ -40,7 +43,7 @@ describe("the feedback guard", () => {
   });
 
   it.each([
-    ["account name", "The crewmate wrote mtorres in the title.", "mtorres"],
+    ["account name", "The helper wrote mtorres in the title.", "mtorres"],
     ["computer name", "It happens on marias-macbook-pro only.", "marias-macbook-pro"],
     ["device name", "Maria’s iPhone shows the card twice.", "Maria's iPhone"],
     // The draft's straight apostrophe still finds the name held with a curly one.
@@ -85,8 +88,8 @@ describe("the feedback guard", () => {
     ["network address", "The log said addr:fe80::1 twice.", "fe80::1"],
     ["network address", "It bound host:2001:db8::1 at start.", "2001:db8::1"],
     ["network address", "The router sits at 192.168.01.20 here.", "192.168.01.20"],
-    ["key", "The log printed ghp_A1b2C3d4E5f6G7h8I9j0 in full.", "ghp_A1b2C3d4E5f6G7h8I9j0"],
-    ["key", "It echoed sk-ant-api03-abcdefghijklmnop back.", "sk-ant-api03-abcdefghijklmnop"],
+    ["key", `The log printed ${GITHUB_KEY} in full.`, GITHUB_KEY],
+    ["key", `It echoed ${ANTHROPIC_KEY} back.`, ANTHROPIC_KEY],
   ] as const)("refuses an %s", (kind, text, matched) => {
     expect(guardMatches(text, [])).toContainEqual({ kind, text: matched });
   });

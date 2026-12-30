@@ -38,6 +38,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { themeFrameStyle } from "../app/colorTheme";
 import { available } from "../app/focusRecovery";
@@ -73,6 +74,7 @@ import {
   useKnowledgeLinks,
 } from "./knowledgeLinks";
 import {
+  type BodyPart,
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,
   cardBodyHtml,
@@ -82,6 +84,7 @@ import {
   escapeHtml,
   expandedStamp,
   INSET_SPACER,
+  pictureRoom,
 } from "./prototypeSrcdoc";
 import { type RevealBody, revealInCard, useRevisionNavigation } from "./RevisionNavigation";
 import { authorVoteState } from "./share/authorVotes";
@@ -126,6 +129,12 @@ export function cardBodyHeight(reported: number, floor = MIN_BODY_HEIGHT): numbe
 
 type BodyProps = {
   cardId?: string;
+  /** A long body shows its first look and folds the rest behind Read more (./bodyFold). */
+  folds?: boolean;
+  /** Only this half of a long body: what the card says, or the rest for Advanced information (`cutBody`). */
+  part?: BodyPart | undefined;
+  /** How tall a picture may stand now (`pictureRoom`), for a body on the stage. */
+  picture?: number;
   /** The card whose links' counts the body draws, whether or not it takes replies (docs/card-links.md). */
   linkCardId?: string;
   /** Translate original offer offsets past host facts removed into the footer. */
@@ -215,6 +224,8 @@ type BodyProps = {
   questionRef?: React.MutableRefObject<StepQuestions | null>;
   /** The body's own Enter stepped past its last question: focus goes to the card's buttons. */
   onQuestionEnd?: () => void;
+  /** A press on the list of answers asks for one question's page (./questionPaging.ts). */
+  onPage?: (page: number) => void;
   /**
    * Initialized drawing (or a usable error surface), for replacement
    * presentation: a page whose scripts have started, or that has none.
@@ -414,7 +425,8 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
   const navigation = useRevisionNavigation();
   // A shown card's part opens full screen where the stage offers it.
   const offered = useContext(ExpandPartContext);
-  const worded = useWordedBody(saved);
+  const picture = usePictureRoom();
+  const worded = useWordedBody(saved.folds ? { ...saved, picture } : saved);
   const trailed = trail ? trailBody(worded, trail) : worded;
   const led = lead ? leadBody(trailed, lead) : trailed;
   const input: BodyProps = led.expanded
@@ -525,6 +537,18 @@ function useWordedBody(
   };
 }
 
+/** How tall a picture may stand in the window as it is now, in steps, so a resize sends few messages. */
+function usePictureRoom(): number {
+  return useSyncExternalStore(
+    (changed) => {
+      window.addEventListener("resize", changed);
+      return () => window.removeEventListener("resize", changed);
+    },
+    () => Math.floor(pictureRoom(window.innerHeight) / 10) * 10,
+    () => pictureRoom(0),
+  );
+}
+
 /** The line over a body whose drawings are off, as markup in the body's own frame. */
 function drawingsOffLine(): string {
   // i18n-exempt: not shown (markup); its words are the catalog's
@@ -627,6 +651,7 @@ function cardFrameSpec(
     data: new Set(cardDataNames(props.body)),
     binary: new Set(cardLibraryNames(props.body).binary),
     ...(props.width ? { width: props.width } : {}),
+    ...(props.picture === undefined ? {} : { picture: props.picture }),
     ...(props.maximized
       ? { maximized: isPreviewBody(props.body) ? ("preview" as const) : ("reading" as const) }
       : {}),
@@ -777,6 +802,11 @@ function cardFrameSpec(
     // counts only from a frame that holds focus.
     onQuestioned: (where) => {
       if (!admitted()) return;
+      if ("page" in where) {
+        const { page } = where;
+        fromCaptain(() => props.onPage?.(page));
+        return;
+      }
       if (landed(frameRef.current, where) === "end") fromCaptain(() => props.onQuestionEnd?.());
     },
     ...(props.links
@@ -1042,6 +1072,8 @@ function SrcdocCardBody(props: SrcdocProps) {
   const [height, setHeight] = useState(MIN_BODY_HEIGHT);
   const [drawnDocument, setDrawnDocument] = useState("");
   const [reveal] = useState(props.reveal ?? false);
+  // Built once: a later size rides the bridge, so what the person opened in the body stays open.
+  const [room] = useState(usePictureRoom());
   const marksKey = props.marks?.join(",") ?? "";
   // A change of font builds the document again in the new fonts (docs/fonts.md).
   const fontsDrawn = useFontsDrawn();
@@ -1055,8 +1087,11 @@ function SrcdocCardBody(props: SrcdocProps) {
         props.marks,
         `${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
         shared,
+        props.folds
+          ? { readMore: m.cardReadMore(), pictureRoom: room, part: props.part }
+          : undefined,
       ),
-    [body, theme, marksKey, fontsDrawn, shared],
+    [body, theme, marksKey, fontsDrawn, shared, props.folds, props.part, room],
   );
 
   // A new frame keeps its first document until that document has loaded. A
@@ -1102,7 +1137,7 @@ function SrcdocCardBody(props: SrcdocProps) {
     shown,
   );
   useCollect(props.collectRef, controllerRef, frameRef);
-  useDraftFill(props.form ? props.cardId : undefined, controllerRef);
+  useDraftFill(props.form ? props.linkCardId : undefined, controllerRef, frameRef);
   useQuestions(props.questionRef, controllerRef, frameRef);
   useBodyReveal(props, controllerRef, frameRef);
   useAnnotationBridge(
@@ -1113,6 +1148,7 @@ function SrcdocCardBody(props: SrcdocProps) {
     props.admit,
     props.revisionStart,
     markedOpener(props, frameRef),
+    props.part,
   );
   // A page without a script holds only its animations, so its held drawing
   // is the one the card shows.
@@ -1273,7 +1309,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     documentKey,
   );
   useCollect(props.collectRef, controllerRef, frameRef);
-  useDraftFill(props.form ? props.cardId : undefined, controllerRef);
+  useDraftFill(props.form ? props.linkCardId : undefined, controllerRef, frameRef);
   useQuestions(props.questionRef, controllerRef, frameRef);
   useBodyReveal(props, controllerRef, frameRef);
   useAnnotationBridge(
@@ -1284,6 +1320,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     props.admit,
     props.revisionStart,
     markedOpener(props, frameRef),
+    props.part,
   );
   useActivation(controllerRef, active);
 

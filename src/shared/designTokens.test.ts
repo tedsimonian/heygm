@@ -89,7 +89,7 @@ describe("naming the nearest token", () => {
 
   it("rounds a raw size to the scale rung beside it", () => {
     expect(nearestTextSizeToken(13)).toBe("--text-sm");
-    expect(nearestTextSizeToken(14)).toBe("--text-base");
+    expect(nearestTextSizeToken(15)).toBe("--text-base");
     expect(nearestRadiusToken(9)).toBe("--radius-m");
     expect(nearestRadiusToken(4)).toBe("--radius-xs");
   });

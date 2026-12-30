@@ -13,6 +13,7 @@ const mate = (id: string, status: "working" | "idle", over: Partial<StateWordCre
   id,
   status,
   phase: "landed" as const,
+  asks: false,
   ...over,
 });
 
@@ -45,6 +46,14 @@ describe("a state word", () => {
   it("does not teach an idle word from unknown last-known remote activity", () => {
     const result = run(NO_STATE_WORD, 0, 8000, () => ({
       crew: [mate("remote", "idle", { activityUnknown: true })],
+    }));
+    expect(result.view).toBeNull();
+    expect(result.taught).toEqual([]);
+  });
+
+  it("does not call a crewmate idle that asks the person something", () => {
+    const result = run(NO_STATE_WORD, 0, 8000, () => ({
+      crew: [mate("a", "idle", { asks: true })],
     }));
     expect(result.view).toBeNull();
     expect(result.taught).toEqual([]);
@@ -107,8 +116,8 @@ describe("a state word", () => {
   it.each([
     ["a card covers the stage", { visible: false }],
     ["its color changes", { crew: [mate("a", "idle")] }],
-    ["the crewmate leaves", { crew: [mate("a", "working", { phase: "leaving" })] }],
-    ["the crewmate is gone", { crew: [] }],
+    ["the helper leaves", { crew: [mate("a", "working", { phase: "leaving" })] }],
+    ["the helper is gone", { crew: [] }],
     ["its summary opens", { summaryOf: "a" }],
   ] as const)("is cancelled and counts for nothing when %s", (_name, cut) => {
     const showing = run(NO_STATE_WORD, 0, 4000, () => ({}));

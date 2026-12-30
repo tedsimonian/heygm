@@ -1,6 +1,7 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
 import type { PresetId } from "../../src/shared/keyPresets";
 import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
@@ -9,9 +10,11 @@ import { takeTurn } from "./inputQueue";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { expandDock } from "./rails";
+import { settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   cardScroller,
+  clickInBody,
   noteDone,
   pager,
   pagerAt,
@@ -62,7 +65,7 @@ const CARDS = [
   { id: "tides", title: LONG_NOTE, body: lines, actions: [] },
   {
     id: "crew",
-    title: "Choose the crew",
+    title: "Choose the helpers",
     body: "<p>Both crews can sail on Friday.</p>",
     actions: [
       { id: "blue", label: "Blue crew", default: true },
@@ -150,10 +153,7 @@ test("Vim: paging, putting aside and answering chain from the shown card, with n
 
     await test.step("leaving Keyboard settings returns focus to the card", async () => {
       await pressWindowKey(app, "?", ["shift"]);
-      await expect(page.getByRole("tab", { name: "Keyboard", exact: true })).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      await expect(settingsTab(page, "keys")).toHaveAttribute("aria-selected", "true");
       await pressWindowKey(app, "Escape");
       await expect(pagerAt(page, 4, 4)).toBeVisible();
       await expectCardFocused(page);
@@ -270,6 +270,9 @@ test("Legacy: the next card takes the keys; typing and a side panel keep their f
       await expect(pagerAt(page, 2, 4)).toBeVisible();
       await expect(shownCard(page, LONG_NOTE)).toBeVisible();
       await expectCardFocused(page);
+      // A long note folds to its first lines; unfolded, the card has something to scroll.
+      await clickInBody(cardBody(page, LONG_NOTE).getByText(m.cardReadMore(), { exact: true }));
+      await focusOn(page.locator(SHOWN_ENTRY));
       const scroller = cardScroller(page);
       await expect
         .poll(() => scroller.evaluate((el) => el.scrollHeight > el.clientHeight + 40))

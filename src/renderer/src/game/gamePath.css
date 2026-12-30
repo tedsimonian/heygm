@@ -22,7 +22,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-width: thin;
   scrollbar-gutter: stable both-edges;
   display: flex;
   padding: var(--space-4) var(--space-5) var(--space-6);
@@ -59,8 +58,9 @@
   list-style: none;
 }
 .fm-game-title {
+  font-family: var(--font-title);
   font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
+  font-weight: 600;
   line-height: var(--leading-tight);
 }
 /* The heading takes focus only so it is read aloud; nothing there to press. */
@@ -69,8 +69,9 @@
   box-shadow: none;
 }
 .fm-game-subtitle {
-  font-size: var(--text-md);
-  font-weight: var(--weight-medium);
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 .fm-game-why {
   max-width: 64ch;
@@ -92,6 +93,17 @@
   border-radius: var(--game-box-corner);
   background: var(--game-mark-dim);
 }
+.fm-game-cost {
+  display: grid;
+  gap: var(--space-2);
+}
+.fm-game-cost p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
 .fm-game-error {
   color: var(--danger);
 }
@@ -103,77 +115,847 @@
   clip-path: inset(50%);
 }
 
-/* The step bar */
-.fm-game-bar {
+/* A step's page, under the row of steps */
+.fm-game-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(1240px, 100%);
+  margin: 0 auto auto;
+}
+.fm-road-desk > form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+/* The map beside the page. In a small or low window, and over a question, it is one strip on top. */
+.fm-road {
+  --map-board: linear-gradient(160deg, #5d4a49, #4a3b3d);
+  --map-foot: #2f2529;
+  --map-rim: #7a625e;
+  --map-hole: #2a2226;
+  --map-wire: #8a6f5a;
+  --map-lit: #7fd8b5;
+  --map-copper: #d8b98a;
+  --map-chip: #3a2f33;
+  --map-chip-over: #4a3d41;
+  --map-chip-line: #857069;
+  --map-chip-foot: #241c20;
+  --map-label: #241019;
+  --map-ink: #f6f0ea;
+  --map-soft: #d5c9cd;
+  --map-here: #ffc83d;
+
+  display: grid;
+  gap: var(--space-4);
+}
+.fm-road-desk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  animation: fm-road-in var(--dur-med) var(--ease-out);
+}
+@keyframes fm-road-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.fm-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding: 6px 0;
+  border-radius: 14px;
+  background: var(--map-board);
+  box-shadow:
+    0 6px 0 var(--map-foot),
+    inset 0 2px 0 var(--map-rim);
+  color: var(--map-ink);
+}
+.fm-map-wires,
+.fm-map-round {
+  display: none;
+}
+/* The wire of the strip: whole, then lit as far as the person has come. */
+.fm-map::before,
+.fm-map::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 32px;
+  inset-inline-start: 6.25%;
+  width: 87.5%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--map-wire);
+}
+.fm-map::after {
+  width: calc(var(--map-index) * 12.5%);
+  background: var(--map-lit);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.fm-map-step {
+  --map-size: 52px;
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  margin-inline: 3px;
+  padding: 0 1px 6px;
+  border: 2px solid transparent;
+  border-radius: var(--game-box-corner);
+  background: none;
+  color: var(--map-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+.fm-map-step b {
+  max-width: 100%;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.fm-map-step .fm-mark {
+  display: none;
+}
+.fm-map-step:hover {
+  background: var(--map-chip-over);
+}
+.fm-map-step[aria-pressed="true"] {
+  border-color: var(--map-ink);
+  background: var(--map-chip-over);
+}
+.fm-map-step[data-state="here"] {
+  border-color: var(--map-here);
+  background: var(--map-chip);
+}
+.fm-map-step:focus-visible {
+  outline: 2px solid var(--map-ink);
+  outline-offset: 2px;
+}
+.fm-map-cartridge {
+  position: relative;
+  display: block;
+  width: calc(var(--map-size) * 0.7);
+  margin-bottom: calc(var(--map-size) * 0.02);
+  background: url("../character/cartridge/art/shells.webp") no-repeat;
+}
+.fm-map-cartridge svg {
+  position: absolute;
+  background: var(--map-label);
+}
+.fm-map-cartridge path {
+  fill: var(--map-ink);
+}
+.fm-map-cartridge [data-ink="yellow"] {
+  fill: #ffc83d;
+}
+.fm-map-cartridge [data-ink="red"] {
+  fill: #ff7a66;
+}
+.fm-map-cartridge [data-ink="blue"] {
+  fill: #a3c2ff;
+}
+.fm-map-cartridge [data-ink="green"] {
+  fill: #7fd8b5;
+}
+.fm-map-cartridge [data-ink="pink"] {
+  fill: #ffb0a3;
+}
+.fm-map-step:is([data-state="not-started"], [data-state="skipped"]) .fm-map-cartridge {
+  filter: saturate(0.25) brightness(0.75);
+}
+/* The GM's console stands on the step the person is in, and moves with them. */
+.fm-map-gm {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-start: calc((var(--map-index) + 0.5) * 12.5%);
+  margin: -8px 0 0 -56px;
+  width: 44px;
+  pointer-events: none;
+  transition:
+    inset-inline-start var(--dur-slow) var(--ease-out),
+    inset-block-start var(--dur-slow) var(--ease-out);
+}
+.fm-map-gm:dir(rtl) {
+  margin: -8px -56px 0 0;
+}
+.fm-map-gm .fm-game-gm[data-small] {
+  display: block;
+  width: 100%;
+}
+
+@container (max-width: 700px) {
+  .fm-map {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fm-map::before,
+  .fm-map::after,
+  .fm-map-gm {
+    display: none;
+  }
+}
+@media (min-height: 700px) {
+  @container (min-width: 1000px) {
+    .fm-road:not([data-strip]) {
+      grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .fm-road:not([data-strip]) .fm-map {
+      position: sticky;
+      top: 0;
+      display: block;
+      aspect-ratio: 640 / 690;
+      padding: 0;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 16px 16px, var(--map-hole) 5px, transparent 6px),
+        radial-gradient(circle at calc(100% - 16px) 16px, var(--map-hole) 5px, transparent 6px),
+        radial-gradient(circle at 16px calc(100% - 16px), var(--map-hole) 5px, transparent 6px),
+        radial-gradient(
+          circle at calc(100% - 16px) calc(100% - 16px),
+          var(--map-hole) 5px,
+          transparent 6px
+        ),
+        var(--map-board);
+    }
+    .fm-road:not([data-strip]) .fm-map::before,
+    .fm-road:not([data-strip]) .fm-map::after {
+      display: none;
+    }
+    .fm-road:not([data-strip]) .fm-map-wires {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--map-wire);
+      stroke-width: 8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .fm-map-wires:dir(rtl) {
+      scale: -1 1;
+    }
+    .fm-map-wires [data-lit] {
+      stroke: var(--map-lit);
+      stroke-linecap: butt;
+      transition: stroke-dasharray var(--dur-slow) var(--ease-out);
+    }
+    .fm-map-wires [data-back] {
+      stroke: var(--map-copper);
+      stroke-width: 4;
+      stroke-dasharray: 2 9;
+    }
+    .fm-road:not([data-strip]) .fm-map-round {
+      position: absolute;
+      inset-inline: 0;
+      top: 35.4%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 2px 10px;
+      translate: 0 -50%;
+      border-radius: var(--radius-s);
+      background: var(--map-chip);
+      font-size: var(--text-sm);
+    }
+    .fm-road:not([data-strip]) .fm-map-step {
+      --map-size: 76px;
+
+      position: absolute;
+      inset-block-start: var(--map-y);
+      inset-inline-start: var(--map-x);
+      width: 132px;
+      min-height: 136px;
+      margin-inline: -66px 0;
+      padding: 0 4px 8px;
+      translate: 0 -50%;
+      border-color: var(--map-chip-line);
+      background: var(--map-chip);
+      box-shadow: 0 4px 0 var(--map-chip-foot);
+      font-size: var(--text-base);
+    }
+    .fm-road:not([data-strip]) .fm-map-step:hover,
+    .fm-road:not([data-strip]) .fm-map-step[aria-pressed="true"] {
+      background: var(--map-chip-over);
+    }
+    .fm-road:not([data-strip]) .fm-map-step:hover {
+      translate: 0 calc(-50% - 3px);
+    }
+    .fm-road:not([data-strip]) .fm-map-step:active {
+      translate: 0 calc(-50% + 3px);
+      box-shadow: none;
+    }
+    .fm-road:not([data-strip]) .fm-map-step[aria-pressed="true"] {
+      border-color: var(--map-ink);
+    }
+    .fm-road:not([data-strip]) .fm-map-step[data-state="here"] {
+      border-color: var(--map-here);
+    }
+    .fm-road:not([data-strip]) .fm-map-step .fm-mark {
+      display: inline-flex;
+      color: var(--map-soft);
+      background: var(--map-chip-foot);
+    }
+    .fm-road:not([data-strip]) .fm-map-step .fm-mark[data-tone="done"] {
+      color: var(--map-lit);
+    }
+    .fm-road:not([data-strip]) .fm-map-step .fm-mark[data-tone="need"] {
+      color: var(--map-here);
+    }
+    .fm-road:not([data-strip]) .fm-map-step[data-state="here"] .fm-mark {
+      color: var(--map-label);
+      background: var(--map-here);
+    }
+    .fm-road:not([data-strip]) .fm-map-gm {
+      inset-block-start: var(--map-y);
+      inset-inline-start: var(--map-x);
+      margin: -84px 0 0 -90px;
+      width: 56px;
+    }
+    .fm-road:not([data-strip]) .fm-map-gm:dir(rtl) {
+      margin: -84px -90px 0 0;
+    }
+  }
+}
+
+/* A step's head */
+.fm-step-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-2) var(--space-5);
 }
-.fm-game-bar button {
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
+.fm-step-head > div {
+  display: grid;
+  gap: var(--space-1);
+}
+@media (max-height: 699px) {
+  .fm-step-head .fm-game-gm {
+    display: none;
+  }
+}
+
+/* What the person decides now, its choices and its button in one box */
+.fm-now {
+  --now-line: var(--warn);
+
+  display: grid;
+  border: 2px solid var(--now-line);
+  border-radius: var(--game-panel-corner);
+  background: var(--game-box);
+}
+.fm-now[data-tone="work"] {
+  --now-line: var(--state-working, var(--accent));
+}
+.fm-now[data-tone="done"] {
+  --now-line: var(--ok);
+}
+.fm-now[data-tone="off"] {
+  --now-line: var(--control-line);
+
+  background: var(--game-panel);
+}
+.fm-now > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.fm-now > header > div {
+  flex: 1;
+  min-width: 0;
+}
+.fm-now-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+  color: var(--fg-2);
+}
+.fm-now > header > .fm-now-badge {
+  width: 40px;
+  height: 40px;
+  background: var(--now-line);
+  color: var(--bg-0);
+}
+.fm-now[data-tone="off"] > header > .fm-now-badge {
+  background: var(--bg-3);
+  color: var(--fg-2);
+}
+.fm-pixel-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+.fm-now-body {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
+.fm-now-foot {
+  /* A long box scrolls under its button, so the button never leaves the window. */
+  position: sticky;
+  bottom: calc(var(--space-6) * -1);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 2px solid var(--control-line);
+  border-radius: 0 0 14px 14px;
+  background: inherit;
+}
+.fm-game .fm-now-switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-2);
+}
+.fm-now-switches li {
+  padding: 10px var(--space-3);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+}
+.fm-now .fm-game-option {
+  background: var(--game-panel);
+}
+.fm-now .fm-game-option:hover {
+  background: var(--game-box-over);
+}
+
+/* The steps in each store: closed until pressed, then one row a step */
+.fm-store-guides {
+  display: grid;
+  gap: var(--space-2);
+}
+.fm-store-guide {
+  border: 2px solid var(--control-line);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+}
+.fm-store-guide > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 4px var(--space-3);
+  border-radius: var(--game-box-corner);
   cursor: pointer;
 }
-.fm-game-name {
+.fm-store-guide > summary:hover {
+  background: var(--game-box-over);
+}
+.fm-store-guide > summary > .fm-mark {
+  margin-inline-start: auto;
+}
+.fm-store-guide b {
+  font-weight: var(--weight-medium);
+}
+.fm-store-cut,
+.fm-store-guide li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-top: 2px solid var(--control-line);
+}
+.fm-store-cut {
+  font-size: var(--text-sm);
+  background: var(--game-box);
+}
+.fm-store-guide label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 32px;
+  cursor: pointer;
+}
+.fm-store-cut b,
+.fm-store-guide label b,
+.fm-store-guide label small {
+  display: block;
+}
+.fm-store-guide label small {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-store-guide li[data-done] b {
+  color: var(--fg-2);
+}
+
+/* A label that only tells something: flat, with a picture and a word */
+.fm-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+}
+.fm-mark .fm-pixel-icon {
+  width: 12px;
+  height: 12px;
+}
+.fm-mark[data-tone="done"] {
+  color: var(--ok);
+  background: var(--ok-dim);
+}
+.fm-mark[data-tone="need"] {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}
+.fm-mark[data-tone="work"] {
+  color: var(--state-working, var(--accent));
+  background: color-mix(in srgb, var(--state-working, var(--accent)) 14%, transparent);
+}
+.fm-mark[data-news] {
+  animation: fm-mark-pop 240ms var(--ease-out);
+}
+@keyframes fm-mark-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+
+/* Small rows: what is done, what waits, what comes */
+.fm-game-list {
+  display: grid;
+  gap: 6px;
+}
+.fm-game-list:empty {
+  display: none;
+}
+.fm-game-todo {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 4px 10px;
+  border: 2px solid var(--control-line);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+}
+.fm-game-todo[data-tone="done"] .fm-now-badge {
+  background: var(--ok-dim);
+  color: var(--ok);
+}
+.fm-game-todo[data-tone="work"] .fm-now-badge {
+  color: var(--state-working, var(--accent));
+}
+.fm-game-todo b,
+.fm-game-answer b {
+  display: block;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.fm-game-todo small,
+.fm-game-answer small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-game-todo[data-tone="off"] b {
+  color: var(--fg-2);
+}
+.fm-game-todo-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-game-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: var(--space-2) 0;
+  border-bottom: 2px solid var(--control-line);
+}
+.fm-game-answer b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.fm-game-more {
+  display: block;
+}
+.fm-game-label {
+  font-weight: var(--weight-medium);
+}
+.fm-game-more > summary {
+  width: fit-content;
+  padding: var(--space-2) 0;
+  font-weight: var(--weight-medium);
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.fm-game-more > summary:hover {
+  color: var(--fg-1);
+}
+.fm-game-more[open] > :not(summary) {
+  margin-top: var(--space-2);
+}
+.fm-game-form > button,
+.fm-road-desk > form > button {
+  align-self: flex-start;
+}
+.fm-road-desk > .fm-game-namer {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+.fm-game-namer .fm-game-box {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Files, each with its picture */
+.fm-game-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.fm-game-chips li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 4px 4px 6px;
+  border: 2px solid var(--control-line);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+  font-size: var(--text-base);
+}
+.fm-game-chips li:dir(rtl) {
+  padding: 4px 6px 4px 4px;
+}
+.fm-game-chips span {
   max-width: 24ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: var(--weight-medium);
 }
-.fm-game-steps {
+.fm-game-chips small {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-game-chips img {
+  width: 52px;
+  height: 30px;
+  border-radius: 4px;
+}
+.fm-game-paper {
+  flex: none;
+  width: 26px;
+  height: 30px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(var(--fg-2) 0 2px, transparent 2px 6px) 50% 6px / 14px 16px no-repeat,
+    var(--bg-3);
+}
+
+/* The start: one box, two ways */
+/* Home lets clicks through to the mate behind its layer; the start takes them back. */
+.fm-start {
+  pointer-events: auto;
+}
+.fm-start-hello {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  width: min(660px, 100%);
+  margin: auto;
+  text-align: center;
+}
+.fm-game .fm-start-title {
+  font-family: var(--font-title);
+  font-size: clamp(28px, 4cqw, 40px);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+.fm-start-talk {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: min(620px, 100%);
+}
+.fm-start-talk > .fm-game-box {
+  width: 100%;
+  text-align: start;
+}
+.fm-start-talk .fm-game-chips {
+  justify-content: center;
+}
+.fm-start-talk > [role="status"]:empty {
+  display: none;
+}
+.fm-start-two {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
 }
-.fm-game-bar .fm-game-step {
+.fm-start[data-drop="over"] .fm-game-box-row {
+  border-color: var(--accent);
+}
+.fm-game-gm {
+  width: min(300px, 60cqw);
+  aspect-ratio: 1.6;
+}
+.fm-game-gm[data-small] {
+  width: 112px;
+}
+/* A short window keeps the box and both ways in sight. */
+@media (max-height: 760px) {
+  .fm-start-hello .fm-game-gm {
+    width: 200px;
+  }
+}
+.fm-start-sheet.fm-game-panel {
+  width: min(760px, 100%);
+  margin: auto;
+  border: 2px solid var(--control-edge);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+}
+.fm-game .fm-start-quote {
+  margin: 0;
+  max-height: 30vh;
+  overflow-y: auto;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 4px solid var(--control-line);
+  color: var(--fg-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fm-start-games {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-4);
+  text-align: start;
+}
+
+/* Under the choices: your own words, or other choices */
+.fm-own-answer {
+  display: grid;
+  gap: var(--space-2);
+}
+.fm-game-fresh-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.fm-game-option-words > b,
+.fm-game-option-words > small {
+  display: block;
+}
+.fm-game-option-words > small {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--fg-2);
+}
+
+/* On Home, over the message box: one line, since the board keeps clear of one. A long name is cut. */
+.fm-go-on {
+  padding-bottom: var(--space-3);
+}
+.fm-go-on-row {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-width: 24px;
-  height: 28px;
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-pill);
 }
-.fm-game-step:disabled {
-  cursor: default;
+/* The quiet studio's row holds one button more, so it is wider than the
+   message box, as far as the room beside the side place lets it. */
+.fm-go-on[data-wide] {
+  --row: min(680px, 100vw - var(--stage-rails, 0px) - 32px);
+  width: var(--row);
+  margin-inline: calc((100% - var(--row)) / 2);
 }
-.fm-game-step[aria-current] {
-  font-weight: var(--weight-medium);
+.fm-go-on-apart {
+  flex: 1 0 var(--space-3);
 }
-.fm-game-step-number {
-  display: grid;
-  place-items: center;
-  min-width: 24px;
-  height: 24px;
-  border-radius: var(--radius-pill);
-  background: var(--game-mark);
-  color: var(--on-accent);
-}
-.fm-game-dot {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--fg-3);
-  border-radius: 50%;
-}
-.fm-game-step[data-state="passed"] .fm-game-dot {
-  border-color: var(--game-mark);
-  background: var(--game-mark);
-}
-.fm-game-step[data-state="needs-a-look"] .fm-game-dot {
-  border-color: var(--warn);
-}
-.fm-game-step[data-state="skipped"] .fm-game-dot {
-  border-style: dashed;
-}
-.fm-game-count {
+.fm-go-on-step {
+  flex: none;
+  margin-block: -6px;
+  margin-inline-end: -9px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--on-button-main);
+  color: var(--button-main);
   font-size: var(--text-sm);
-  color: var(--fg-2);
+  line-height: 24px;
+}
+/* Green in Dark and Light. The other themes' main button already has that
+   color, so there Play is only tinted and Resume stays the one main button. */
+.fm-play {
+  --play-bg: var(--accent);
+  --play-fg: var(--on-accent);
+  --play-line: transparent;
+}
+.fm-play:hover:enabled {
+  --play-bg: var(--accent-hover);
+}
+[data-color-theme] .fm-play {
+  --play-bg: var(--button-second-bg);
+  --play-fg: var(--accent);
+  --play-line: var(--accent);
+}
+[data-color-theme] .fm-play:hover:enabled {
+  --play-bg: var(--accent-dim);
+}
+.fm-go-on > .fm-game-error {
+  margin: var(--space-2) 0 0;
+  text-align: center;
+}
+.fm-go-on-words {
+  /* Room for the letters that hang under a line as tall as the button's. */
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fm-game-part {
@@ -210,7 +992,7 @@
   box-sizing: border-box;
   min-height: 60px;
   padding: var(--space-3) var(--space-4);
-  border: 2px solid transparent;
+  border: 2px solid var(--control-line);
   border-radius: var(--game-box-corner);
   background: var(--game-box);
   color: inherit;
@@ -243,12 +1025,24 @@
   opacity: 0;
   cursor: pointer;
 }
+.fm-game-option[data-low] {
+  min-height: 48px;
+}
+.fm-game-options > legend {
+  float: inline-start;
+  grid-column: 1 / -1;
+  padding: 0 0 var(--space-1);
+}
 .fm-game-option[data-picture] {
   justify-content: flex-start;
   padding: var(--space-2);
 }
 .fm-game-option[data-picture] .fm-game-option-words {
   padding: var(--space-1) var(--space-2);
+}
+/* Low, so the answers stand in the window together with their words. */
+.fm-game-fun svg {
+  height: 88px;
 }
 .fm-game-pick {
   align-self: flex-start;
@@ -325,18 +1119,24 @@
   cursor: pointer;
 }
 
-/* Words */
+/* Words: one frame round the text and its buttons */
 .fm-game-text {
   box-sizing: border-box;
   width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--game-line);
-  border-radius: var(--game-box-corner);
-  background: var(--game-box);
+  min-height: 40px;
+  padding: 8px 6px;
+  border: 0;
+  outline: 0;
+  background: none;
   color: inherit;
   font: inherit;
   font-size: var(--text-md);
-  resize: vertical;
+  line-height: 24px;
+  resize: none;
+}
+.fm-game-box .fm-game-text:focus-visible {
+  outline: 0;
+  box-shadow: none;
 }
 .fm-game-box {
   display: grid;
@@ -352,26 +1152,41 @@
 .fm-game-box-row {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  padding: 4px;
+  border: 2px solid var(--control-edge);
+  border-radius: var(--radius-l);
+  background: var(--surface-input);
+}
+.fm-game-box-row:focus-within {
+  border-color: var(--accent);
 }
 .fm-game-box .fm-game-text {
   flex: 1;
   min-width: 0;
-  max-height: 40vh;
-  /* The box grows with its words, then scrolls. */
+  /* The box grows with its words, then scrolls, so the buttons under it stay in sight. */
+  max-height: min(40vh, 208px);
   field-sizing: content;
+  /* A long web address or a word with no space wraps inside the box. */
+  overflow-wrap: anywhere;
 }
-.fm-game-box .fm-game-text[rows="1"] {
-  resize: none;
+.fm-game-box-row[data-big] {
+  flex-wrap: wrap;
 }
-.fm-game-box .fm-game-text:is([rows="3"], [rows="4"]) {
-  /* A big box says that a long text is welcome. */
-  min-height: 128px;
+.fm-game-box-row[data-big] .fm-game-text {
+  flex: 1 0 100%;
+  /* A big box says that a long text is welcome. With its row of buttons it stays as high as before. */
+  min-height: 84px;
+  max-height: calc(min(40vh, 208px) - 44px);
+  padding-inline: 10px;
+}
+.fm-game-box-row[data-big] [data-game-speak] {
+  margin-inline-start: auto;
 }
 .fm-game-box .fm-game-text:read-only {
   opacity: 0.6;
 }
-.fm-game-box[data-drop="over"] .fm-game-text {
+.fm-game-box[data-drop="over"] .fm-game-box-row {
   border-color: var(--accent);
 }
 .fm-game-actions {
@@ -385,15 +1200,6 @@
 }
 .fm-game-text::placeholder {
   color: var(--fg-3);
-}
-.fm-game-select {
-  min-height: 40px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--game-line);
-  border-radius: var(--game-box-corner);
-  background: var(--game-box);
-  color: inherit;
-  font: inherit;
 }
 .fm-game-form {
   display: flex;
@@ -451,9 +1257,6 @@
   min-width: 0;
   display: grid;
   gap: var(--space-2);
-}
-.fm-game-decision-form .fm-game-text {
-  background: var(--game-panel);
 }
 .fm-game-check {
   flex: none;
@@ -524,6 +1327,15 @@
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
+/* A long question scrolls under its buttons, so the way on is always in sight. */
+.fm-road[data-strip] .fm-game-foot {
+  position: sticky;
+  bottom: calc(var(--space-6) * -1);
+  z-index: 1;
+  margin-top: 0;
+  padding-block: var(--space-3) var(--space-4);
+  background: var(--bg-0);
+}
 .fm-game-grow {
   flex: 1;
 }
@@ -541,7 +1353,170 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fm-game-option {
+  .fm-road-desk,
+  .fm-mark[data-news] {
+    animation: none;
+  }
+  .fm-game-option,
+  .fm-map-step,
+  .fm-map-gm,
+  .fm-map::after,
+  .fm-map-wires [data-lit] {
     transition: none;
+  }
+}
+.fm-game-notes {
+  display: grid;
+  gap: var(--space-3);
+}
+.fm-game-notes > .fm-game-form > button {
+  justify-self: start;
+}
+@container (max-width: 760px) {
+  /* Three buttons need a line of their own under the player's words. */
+  .fm-game-notes .fm-game-todo {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .fm-game-notes .fm-game-todo-end {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}
+
+/* What the app gathers from players: its places, what came, and where to choose them */
+.fm-game-mail {
+  display: grid;
+  gap: var(--space-3);
+}
+.fm-game-mail :is(h3, h4, p, ul) {
+  margin: 0;
+}
+.fm-game-mail-new,
+.fm-game-mail-sheet {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-4);
+  border: 2px solid var(--control-line);
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+}
+.fm-game-mail-sheet {
+  justify-items: stretch;
+}
+.fm-game-mail-sheet > section {
+  display: grid;
+  gap: var(--space-2);
+}
+.fm-game-mail-places,
+.fm-game-mail-counts,
+.fm-game-mail-foot,
+.fm-game-mail-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.fm-game-mail-places {
+  display: grid;
+  gap: var(--space-2);
+}
+.fm-game-mail-places > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.fm-game-mail-places > li > small,
+.fm-game-mail-asks {
+  flex-basis: 100%;
+}
+.fm-game-mail-name {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.fm-game-mail-asks {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 2px solid var(--control-line);
+  border-radius: var(--game-box-corner);
+}
+.fm-game-mail-asks > p {
+  white-space: pre-line;
+}
+.fm-game-mail-asks > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.fm-game-mail-counts {
+  font-size: var(--text-sm);
+}
+.fm-game-mail-counts b {
+  font-size: var(--text-lg);
+}
+.fm-game-mail-sources {
+  display: grid;
+}
+.fm-game-mail-sources > li {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 2px solid var(--control-line);
+}
+.fm-game-mail-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.fm-game-mail-source small {
+  display: block;
+}
+.fm-game-mail-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+.fm-game-mail-fields label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--text-sm);
+}
+.fm-game-mail-fields select {
+  width: 100%;
+}
+.fm-game-mail-fields > button {
+  justify-self: start;
+}
+.fm-game-note-kind {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--fg-2);
+}
+.fm-game-note-kind[data-kind="crash"] {
+  color: var(--danger);
+}
+.fm-game-todo .fm-game-note-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+}
+.fm-game-note-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@container (max-width: 760px) {
+  .fm-game-mail-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

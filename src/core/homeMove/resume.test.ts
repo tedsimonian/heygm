@@ -407,7 +407,7 @@ describe("what an earlier move left, in every case up to two folders", () => {
           ]);
 
   it(`takes a file only with the same path, size and SHA-256 from a move that never reached the stop, and a cancel removes only those (${cases.length} cases)`, async () => {
-    const bytes = Buffer.from("the crewmate's conversation as the old home holds it\n");
+    const bytes = Buffer.from("the helper's conversation as the old home holds it\n");
     const file: RecordFile = {
       path: "crewmates/task-1/sessions/one.jsonl",
       size: bytes.length,
@@ -500,7 +500,7 @@ describe("what a later move leaves alone on the destination", () => {
       log: () => {},
     });
     to.incoming = incoming;
-    const bytes = Buffer.from("the crewmate's conversation as the copy kept here holds it\n");
+    const bytes = Buffer.from("the helper's conversation as the copy kept here holds it\n");
     const file: RecordFile = {
       path: "crewmates/task-1/sessions/one.jsonl",
       size: bytes.length,

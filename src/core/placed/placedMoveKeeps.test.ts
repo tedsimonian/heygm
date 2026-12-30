@@ -150,7 +150,7 @@ describe("a started task moving off a computer that runs work", () => {
       'Your task no longer runs on Mac mini, and the app closed its conversation there: job \\"the nightly backup\\" keeps running; stop \\"the dev server\\" ran.',
     );
     expect(heard.at(-1)).toContain(
-      "The job the captain asked you to keep keeps running on Mac mini and is listed under Kept running",
+      "The job the user asked you to keep keeps running on Mac mini and is listed under Kept running",
     );
     expect(home.placed.keptJobs.list()).toHaveLength(1);
   });

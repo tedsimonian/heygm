@@ -9,7 +9,7 @@ import { readBitbucketOpenChanges } from "./changes";
 // workspace access entries, the per-workspace pull request list for an
 // account, and a pull request's build statuses.
 const API = "https://api.bitbucket.org/2.0";
-const KEY = "ATATT3xFfGF0disposable_test-key=0A1B2C3D";
+const KEY = ["ATATT", "3xFfGF0disposable_test-key=0A1B2C3D"].join("");
 const ME = "557058:6f1c2a9b-e07d-4c55-a1e8-b2f06d9c4a7e";
 const FIELDS =
   "values.id,values.title,values.draft,values.updated_on,values.destination.repository.full_name,values.links.html.href";

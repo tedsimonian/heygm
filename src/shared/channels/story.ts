@@ -9,6 +9,9 @@ import {
   storyPageSaveSchema,
   storySavedSchema,
   storyShelfSchema,
+  storySortedSchema,
+  storyTasteAskSchema,
+  storyTastedSchema,
   storyWriteAskSchema,
   storyWriterViewSchema,
   storyWrittenSchema,
@@ -85,6 +88,22 @@ export const storyChannels = {
     reach: "views",
     request: z.tuple([id]),
     response: storyCheckedSchema,
+  },
+  /** Asks the writing model what a page's words hold to keep true or to find; each waits as a suggestion. */
+  "inf:story:sort": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([id]),
+    response: storySortedSchema,
+  },
+  /** Asks several models for the same short moment, so the person can pick a voice without the names. */
+  "inf:story:taste": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([storyTasteAskSchema]),
+    response: storyTastedSchema,
   },
   "inf:story:on-purpose": {
     effect: "change",

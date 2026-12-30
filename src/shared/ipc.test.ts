@@ -465,7 +465,7 @@ describe("ipc contract", () => {
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
       "inf:window:browser-menu",
       // The window's own buttons where the app draws them (design skill
-      // readme, "Linux desktop conventions").
+      // readme, "One window on every desktop").
       "inf:window:control",
       // The card's Copy beside Annotate (docs/card-threads.md, "Pointing at a card").
       "inf:window:copy",
@@ -724,11 +724,23 @@ describe("ipc contract", () => {
       "inf:forges:sign-out",
       "inf:game:change",
       "inf:game:decide",
+      "inf:game:diaries",
+      "inf:game:diary-picture",
+      "inf:game:editor",
+      "inf:game:editor-picture",
+      "inf:game:editor-save",
+      "inf:game:editors",
       "inf:game:first-version",
+      "inf:game:fix-note",
+      "inf:game:fresh-choices",
       "inf:game:list",
+      "inf:game:mail",
+      "inf:game:mail-gather",
+      "inf:game:mail-save",
       "inf:game:memory",
       "inf:game:notebook",
       "inf:game:open",
+      "inf:game:picture",
       "inf:game:remember",
       "inf:game:small-change",
       "inf:game:start",
@@ -794,6 +806,7 @@ describe("ipc contract", () => {
       "inf:playtest:answer",
       "inf:playtest:forget",
       "inf:playtest:get",
+      "inf:playtest:judge",
       "inf:playtest:look",
       "inf:playtest:place",
       // INF-6295: a phone draws the app's own panels the computer shows.
@@ -939,7 +952,9 @@ describe("ipc contract", () => {
       "inf:story:page:remove",
       "inf:story:page:save",
       "inf:story:shelf",
+      "inf:story:sort",
       "inf:story:suggestion:answer",
+      "inf:story:taste",
       "inf:story:write",
       "inf:story:writer:get",
       "inf:story:writer:set",
@@ -947,6 +962,7 @@ describe("ipc contract", () => {
       "inf:task:close-done",
       "inf:task:delete",
       "inf:task:interrupt",
+      "inf:task:leave-out",
       "inf:task:move",
       "inf:task:move-options",
       // INF-3127: a paired phone pins a task to the top of Tasks as the Mac does.

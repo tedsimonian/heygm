@@ -324,7 +324,7 @@ async function heavyRunCaller(
     JSON.stringify(caller.descentRuledOut) !== crew
   )
     throw new Error(
-      `${shell} heavy run payload did not read as the crew's from its run's own job: ${JSON.stringify({ pid, loadGroup, ...caller })}`,
+      `${shell} heavy run payload did not read as the helpers' from its run's own job: ${JSON.stringify({ pid, loadGroup, ...caller })}`,
     );
   return caller;
 }
@@ -564,7 +564,7 @@ export async function verifyPowerShellTaskCommands(options: {
         existsSync(join(axiBinDir, "heygm-axi.cmd")) ||
         existsSync(join(axiBinDir, "heygm-inbox-axi.cmd"))
       ) {
-        throw new Error(`${ps.name} unexpected captain .cmd launcher present in ${axiBinDir}`);
+        throw new Error(`${ps.name} unexpected user .cmd launcher present in ${axiBinDir}`);
       }
       const capCmd = await runPs(
         ps.exe,

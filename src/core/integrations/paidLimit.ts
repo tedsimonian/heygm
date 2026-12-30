@@ -54,5 +54,5 @@ export class PaidLimit {
 /** What the crew reads after a call that went under the limit, so the person still hears the cost. */
 export function underLimitWords(usd: number): string {
   // i18n-exempt: words served to the crew, which stay English
-  return `This paid call went without a card, since its listed price, about $${Math.max(usd, 0.01).toFixed(2)}, fits the captain's limit for paid jobs. Say so, with the price, in your report.`;
+  return `This paid call went without a card, since its listed price, about $${Math.max(usd, 0.01).toFixed(2)}, fits the user's limit for paid jobs. Say so, with the price, in your report.`;
 }

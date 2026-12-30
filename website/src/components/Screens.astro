@@ -1,0 +1,174 @@
+---
+// A window of the real app on the home page, with the console looking over its edge.
+// With more than one screen, the page moves on by itself until someone picks one.
+import { Image } from 'astro:assets';
+import { screens, type Screen } from '../look';
+
+interface Props {
+	/** One word for the group of screens; it names their switch. */
+	name: string;
+	show: { screen: Screen; label: string; alt: string }[];
+	/** Where the console looks over the edge, and how far it turns. */
+	side?: 'left' | 'right';
+	turn?: number;
+}
+const { name, show, side = 'right', turn = 0 } = Astro.props;
+const sizes = '(max-width: 40rem) 150vw, (max-width: 60rem) 92vw, 46rem';
+// A phone shows only the part of the screen that matters, so the words in it can be read. The studio stays whole.
+const focus: Partial<Record<Screen, string>> = { start: '50%', picked: '50%', runs: '50%', roadmap: '0%', story: '22%', editor: '100%', judge: '0%', keep: '100%', round: '30%', players: '100%', 'players-today': '50%' };
+---
+
+<div class="screens" data-screens>
+	{
+		show.length > 1 && (
+			<div class="switch" role="radiogroup" aria-label={show.map((s) => s.label).join(' / ')}>
+				{show.map((s, i) => (
+					<label>
+						<input type="radio" name={`screen-${name}`} value={i} checked={i === 0} />
+						<span>{s.label}</span>
+					</label>
+				))}
+			</div>
+		)
+	}
+	<div class="over">
+		<div class:list={['peek', side]} data-console={turn}></div>
+		<div class="frame">
+			{
+				show.map((s, i) => (
+					<div class:list={['one', focus[s.screen] && 'near']} data-at={i} style={{ '--focus': focus[s.screen] }}>
+						<Image src={screens[s.screen].dark} alt={s.alt} widths={[800, 1200, 1840]} sizes={sizes} class="dark" />
+						<Image src={screens[s.screen].light} alt={s.alt} widths={[800, 1200, 1840]} sizes={sizes} class="light" />
+					</div>
+				))
+			}
+		</div>
+	</div>
+</div>
+
+<style>
+	.over {
+		position: relative;
+	}
+	/* The console stands behind the window, so only its top looks over the edge. */
+	.peek {
+		display: none;
+		position: absolute;
+		inset-block-end: calc(100% - 4.1rem);
+		width: 15rem;
+		aspect-ratio: 6.4 / 4.6;
+	}
+	:global(.home.live) .peek {
+		display: block;
+	}
+	.left {
+		inset-inline-start: 7%;
+	}
+	.right {
+		inset-inline-end: 7%;
+	}
+	.frame {
+		display: grid;
+		overflow: hidden;
+		border: 2px solid var(--line);
+		border-radius: calc(var(--corner) * 1.1);
+		background: var(--page);
+		box-shadow: 0 0.5rem 0 var(--page-2);
+	}
+	.one {
+		grid-area: 1 / 1;
+	}
+	.one :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	:global([data-theme='light']) .one :global(.dark),
+	:global(:root:not([data-theme='light'])) .one :global(.light) {
+		display: none;
+	}
+	.one {
+		transition:
+			opacity 0.35s,
+			translate 0.5s cubic-bezier(0.2, 0.9, 0.2, 1),
+			visibility 0s 0.35s;
+	}
+	.screens:has(.switch) .one {
+		visibility: hidden;
+		opacity: 0;
+		translate: 1.5rem 0;
+	}
+	.screens:has([value='0']:checked) [data-at='0'],
+	.screens:has([value='1']:checked) [data-at='1'],
+	.screens:has([value='2']:checked) [data-at='2'] {
+		visibility: visible;
+		opacity: 1;
+		translate: none;
+		transition-delay: 0s;
+	}
+	.switch {
+		position: relative;
+		display: flex;
+		width: fit-content;
+		margin-bottom: 1rem;
+		padding: 0.25rem;
+		border: 2px solid var(--line);
+		border-radius: var(--corner-button);
+		background: var(--page);
+	}
+	.switch input {
+		position: absolute;
+		opacity: 0;
+	}
+	.switch span {
+		display: block;
+		padding: 0.4rem 1.1rem;
+		border-radius: calc(var(--corner-button) - 0.25rem);
+		color: var(--muted);
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.switch input:checked + span {
+		background: var(--ink);
+		color: var(--page);
+	}
+	.switch input:focus-visible + span {
+		outline: 3px solid var(--link);
+	}
+	@media (max-width: 60rem) {
+		.peek {
+			width: 10rem;
+			inset-block-end: calc(100% - 2.75rem);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.near :global(img) {
+			aspect-ratio: 1;
+			object-fit: cover;
+			object-position: var(--focus) 0;
+		}
+	}
+
+	/* The window tips up into place as it comes in, like a lid that opens. */
+	@keyframes open {
+		from {
+			opacity: 0.2;
+			transform: perspective(80rem) translateY(4rem) rotateX(18deg) scale(0.94);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.frame {
+				animation: open linear backwards;
+				animation-timeline: view();
+				animation-range: entry 0% entry 75%;
+			}
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.one {
+			transition: none;
+		}
+	}
+</style>

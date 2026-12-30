@@ -28,7 +28,7 @@ These cost nothing, so do them first. The ideas are from designer David Sirlin (
 4. **Is there a safety net** for strong things you have not found yet?
 5. **Are there too many choices to check?** Ten picks make 45 pairs. Twenty make 190. Start small.
 
-First empty the "breaks the game" group, then the "nobody uses it" group. Then bring the rest closer together. Prefer lifting weak picks over cutting loved ones, but cut a game-breaking one quickly.
+First empty the "breaks the game" group, then the "nobody uses it" group. Then bring the rest closer together. Prefer lifting weak picks over cutting loved ones, but cut a game-breaking one quickly (**Ours**).
 
 ## 3. Collect results
 

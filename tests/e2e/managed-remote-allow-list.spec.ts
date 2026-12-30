@@ -8,7 +8,7 @@ import { REMOTE_KIND_NOT_ALLOWED } from "../../src/shared/managedPolicy";
 import { answersAt } from "../helpers/answersAt";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
-import { openDevices } from "./deviceFixtures";
+import { openDevices, openDevicesPage, selectDevice } from "./deviceFixtures";
 import { launchApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
 import { windowShot } from "./pictures";
@@ -53,6 +53,7 @@ test("the organization's list keeps each kind of remote connection open or close
     await openDevices(page);
     const notice = page.locator("[data-devices-remote-policy]");
     const add = (kind: string) => page.locator(`[data-device-add="${kind}"]`);
+    await openDevicesPage(page, "add");
     await expect(add("mac")).toBeVisible();
     await expect(notice).toHaveCount(0);
 
@@ -71,8 +72,9 @@ test("the organization's list keeps each kind of remote connection open or close
     await expect(add("phone")).toHaveCount(0);
     await expect(add("user")).toHaveCount(0);
     // Another first mate would be reached as its window, so this app offers none.
+    await openDevicesPage(page, "gm");
     await expect(page.locator("[data-first-mates-add]")).toHaveCount(0);
-    await page.locator(`[data-device-select="${mac.deviceId}"]`).click();
+    await selectDevice(page, mac.deviceId);
     const control = page.locator(
       `[data-device-abilities="${mac.deviceId}"] [data-ability="control"]`,
     );
@@ -96,6 +98,7 @@ test("the organization's list keeps each kind of remote connection open or close
     const phoneBack = await connectClient(phone, asPhone);
     peers.push(phoneBack);
     writeFileSync(file, allow("phones"));
+    await openDevicesPage(page, "add");
     await expect(notice).toContainText(m.settingsPolicyRemoteKindPhones());
     expect(await work.closed).toBe(1006);
     await answers(phoneBack);
@@ -121,7 +124,9 @@ test("the organization's list keeps each kind of remote connection open or close
     // Windows only: the computer's window gets in again, and the phone stays out.
     writeFileSync(file, allow("computer-windows"));
     await expect(notice).toContainText(m.settingsPolicyRemoteKindWindows());
+    await openDevicesPage(page, "gm");
     await expect(page.locator("[data-first-mates-add]")).toBeVisible();
+    await openDevicesPage(page, "add");
     await expect(async () => {
       const back = await connectClient(mac, { as: "view" });
       await back.close();

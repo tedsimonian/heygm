@@ -57,5 +57,5 @@ export function resolveTakingWork(asked: string, computers: readonly DeviceView[
  */
 export function takesNoNewWorkWords(name: string): string {
   // i18n-exempt: served to the first mate, whose text stays English
-  return `${name} takes no new work: its Can take work is off in Settings → Devices. Only the captain turns it on there.`;
+  return `${name} takes no new work: its Can take work is off in Settings → Devices. Only the user turns it on there.`;
 }

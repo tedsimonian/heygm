@@ -57,7 +57,7 @@ export function watchSave(
     return {
       // i18n-exempt: served to the first mate in English
       refused:
-        "This read asks the captain before it runs, so a wait cannot watch it. Save an Automation rule instead, which the captain turns on in Settings, Automation, or ask the captain to set the read to Always allowed.",
+        "This read asks the user before it runs, so a wait cannot watch it. Save an Automation rule instead, which the user turns on in Settings, GM and helpers, or ask the user to set the read to Always allowed.",
     };
   return { draft: true };
 }
@@ -90,7 +90,7 @@ export function watchHeld(
     return {
       // i18n-exempt: served to the first mate in English; Settings shows it as the rule's newest answer
       failed:
-        "This read now asks before it runs, and the rule was not turned on for it in Settings, so it did not look. Save the rule in Settings, Automation to turn it on for this read.",
+        "This read now asks before it runs, and the rule was not turned on for it in Settings, so it did not look. Save the rule in Settings, GM and helpers to turn it on for this read.",
     };
   return undefined;
 }

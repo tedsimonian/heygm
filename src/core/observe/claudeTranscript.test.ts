@@ -54,7 +54,7 @@ describe("parseClaudeTranscript", () => {
           uuid: "u1",
           sessionId: "sess-1",
           timestamp: "2026-09-05T10:00:00.000Z",
-          message: { role: "user", content: "You are a crewmate.\n\n# Task\nfix the flaky test" },
+          message: { role: "user", content: "You are a helper.\n\n# Task\nfix the flaky test" },
         },
         assistant("a1", "msg_1", [{ type: "thinking", thinking: "hmm" }]),
         assistant("a2", "msg_1", [{ type: "text", text: "Looking at the timer." }]),

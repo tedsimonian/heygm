@@ -550,7 +550,7 @@ describe("one check over the kept typed yeses", () => {
     expect(asApi).toEqual({
       asks: true,
       keep: {
-        why: "it goes outside this task's own project, so it asks the captain",
+        why: "it goes outside this task's own project, so it asks the user",
         soft: false,
       },
       passedNothing: STANDING.card,

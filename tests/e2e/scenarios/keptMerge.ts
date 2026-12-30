@@ -63,16 +63,16 @@ function keptMergeMove(body: string, firstmate: boolean): ScenarioAnswer | undef
             ],
           };
     // The settle wake says the click is kept: steer the repair, ask nothing.
-    if (user.includes("do not ask the captain to merge again")) {
+    if (user.includes("do not ask the user to merge again")) {
       return results.length
-        ? { text: "The repair is steered; the captain's click stands." }
+        ? { text: "The repair is steered; the user's click stands." }
         : {
             calls: [
               { name: "steer_crewmate", args: { task_id: taskId, message: KEPT_MERGE_REPAIR } },
             ],
           };
     }
-    return { text: "Noted; nothing for the captain." };
+    return { text: "Noted; nothing for the user." };
   }
   if (user.includes(KEPT_MERGE_REPAIR)) {
     if (!results.length)
@@ -115,7 +115,7 @@ function keptMergeMove(body: string, firstmate: boolean): ScenarioAnswer | undef
           {
             name: "report",
             args: {
-              text: `${KEPT_MERGE_MARKER}: brought up to date with main and declared impact none; the host merges on the captain's kept click.`,
+              text: `${KEPT_MERGE_MARKER}: brought up to date with main and declared impact none; the host merges on the user's kept click.`,
             },
           },
         ],

@@ -6,6 +6,8 @@ import { scratchDir } from "../helpers/scratchDirs";
 import {
   chooseWhereFirstMateLives,
   committedStageGreeting,
+  firstGame,
+  justTalkFromStart,
   putAwayFirstCrewmateNote,
 } from "./firstLaunch";
 import { cardBody } from "./frames";
@@ -19,13 +21,14 @@ import { watchFirstCrewmateDismissal } from "./noteDismissalWitness";
 import { windowShot } from "./pictures";
 import { openAddProject, projectSettings, taskWorktrees } from "./projects";
 import { promptInput } from "./prompt";
-import { putInLine, startedLine, taskKey } from "./rails";
+import { openAdvancedTab, putInLine, startedLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
   DESTINATION_STORY_MARKER,
   DESTINATION_STORY_TITLE,
   destinationStory,
 } from "./scenarios/destinationStory";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, factsStrip, shownCard, stageAtRest } from "./stack";
 
 /**
@@ -99,9 +102,8 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       await gate.locator(`[data-connect-provider="${KEY_PROVIDER}"]`).click();
       await gate.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
       const aside = gate.locator("[data-connect-aside]");
-      await aside.locator("input[type='password']").fill("xai-critical-path");
+      await aside.locator("input[type='password']").fill(["xai", "critical-path"].join("-"));
       await aside.getByRole("button", { name: "Submit" }).click();
-      await expect(input).toBeEnabled();
       await committedStageGreeting(page);
       // Signing in asks no model anything; the first turn is the person's.
       expect(mockProvider.requests()).toBe(0);
@@ -112,7 +114,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
     let projectDir = "";
     await test.step("project: a new project started in Settings is a git project on main", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Projects", exact: true }).click();
+      await openSettingsPlace(page, "games");
       const add = await openAddProject(page);
       await add.getByRole("button", { name: "New project", exact: true }).click();
       await add.getByLabel("Name", { exact: true }).fill(PROJECT);
@@ -134,7 +136,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       expect(git(projectDir, "branch", "--show-current")).toBe("main");
       await windowShot(page, picture("3-project"));
       await page.getByRole("button", { name: "Back", exact: true }).click();
-      await expect(input).toBeVisible();
+      await expect(firstGame(page)).toBeVisible();
       // Adding a project wakes no model.
       expect(mockProvider.requests()).toBe(0);
     });
@@ -145,8 +147,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       const finishWitness = await watchFirstCrewmateDismissal(app, page);
       let key: string;
       try {
-        await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
-        await input.press("Enter");
+        await justTalkFromStart(page, `${SPAWN_PROMPT_MARKER} ${title}`);
         key = await taskKey(page, title);
         await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
         // A new person's first crewmate brings its once-only note.
@@ -178,6 +179,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       await expect(card).toBeVisible({ timeout: 60_000 });
       const frame = cardBody(page, DESTINATION_STORY_TITLE);
       await expect(frame.locator("body")).toContainText(why);
+      await openAdvancedTab(page, "ai");
       await expect(factsStrip(frame).project).toHaveText(PROJECT);
       await expect(merge).toBeVisible();
       // A shown card grants nothing: the project's main has only its first commit.

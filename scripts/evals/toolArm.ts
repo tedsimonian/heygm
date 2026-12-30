@@ -103,7 +103,7 @@ export function armMismatch(
           : "A fenced reader seat in the commands arm was not served its command tool";
     const typed = tools.filter((tool) => tool.name !== SEAT_COMMAND_TOOL_NAME).map((tool) => tool.name);
     if (typed.length === 0) return undefined;
-    return `A first mate seat in the commands arm was still served ${typed.join(", ")} as tools`;
+    return `A GM seat in the commands arm was still served ${typed.join(", ")} as tools`;
   }
   if (arm === "tools") return undefined;
   if (shell && own)
@@ -237,7 +237,7 @@ function firstmateInCommands<H extends ArmSeat>(host: H): H {
   const backend = (["claude", "antigravity", "pi"] as const).find((each) =>
     base.includes(buildFirstmateSystemPrompt(each)),
   );
-  if (!backend) throw new Error("The first mate's case host does not serve the app's own prompt");
+  if (!backend) throw new Error("The GM's case host does not serve the app's own prompt");
   const served = (host.spec.instructions as { served?: { text: string; sha: string } }).served;
   const instructions = {
     ...host.spec.instructions,

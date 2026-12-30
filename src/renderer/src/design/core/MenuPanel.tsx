@@ -1,5 +1,6 @@
 import type React from "react";
 import { forwardRef, useState } from "react";
+import { KeyCap } from "./KeyCap";
 
 /**
  * The row menu's panel and items (design skill RowMenu), shared by the
@@ -95,13 +96,13 @@ export const MenuPanel = forwardRef<
       style={{
         position: "fixed",
         zIndex: 4,
-        minWidth: 180,
+        minWidth: 200,
         maxWidth: `calc(100vw - ${EDGE * 2}px)`,
         boxSizing: "border-box",
         maxHeight: `calc(100vh - ${EDGE * 2}px)`,
         overflowY: "auto",
         background: "var(--bg-2)",
-        border: "1px solid var(--line-2)",
+        border: "2px solid var(--control-edge)",
         borderRadius: "var(--radius-m)",
         boxShadow: "var(--shadow-2)",
         padding: 6,
@@ -190,7 +191,8 @@ function MenuItem({
         background: (hover && !dim) || item.expanded ? "var(--bg-3)" : "transparent",
         border: 0,
         textAlign: "start",
-        padding: "7px 10px",
+        minHeight: 36,
+        padding: "6px 10px",
         borderRadius: "var(--radius-s)",
         fontFamily: "var(--font-ui)",
         fontSize: "var(--text-sm)",
@@ -231,16 +233,8 @@ function MenuItem({
           {opens && <MenuCaret />}
         </span>
       ) : item.keys ? (
-        <span
-          data-menu-keys=""
-          aria-hidden="true"
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
-            color: "var(--fg-3)",
-          }}
-        >
-          {item.keys}
+        <span data-menu-keys="" aria-hidden="true">
+          <KeyCap>{item.keys}</KeyCap>
         </span>
       ) : (
         item.trailing
@@ -337,12 +331,12 @@ function MenuSwitch({ on, dim }: { on: boolean; dim: boolean }) {
       style={{
         position: "relative",
         flexShrink: 0,
-        width: 28,
-        height: 16,
+        width: 32,
+        height: 18,
         boxSizing: "border-box",
-        borderRadius: "var(--radius-pill)",
-        background: on ? "var(--accent)" : "var(--bg-3)",
-        border: `1px solid ${on ? "transparent" : "var(--line-1)"}`,
+        borderRadius: 5,
+        background: on ? "var(--accent)" : "var(--surface-input)",
+        border: `2px solid ${on ? "var(--accent)" : "var(--control-edge)"}`,
         opacity: dim ? 0.4 : 1,
         transition: "background var(--dur-med) var(--ease-out)",
       }}
@@ -351,10 +345,10 @@ function MenuSwitch({ on, dim }: { on: boolean; dim: boolean }) {
         style={{
           position: "absolute",
           top: 2,
-          insetInlineStart: on ? 14 : 2,
+          insetInlineStart: on ? 16 : 2,
           width: 10,
           height: 10,
-          borderRadius: "50%",
+          borderRadius: 2,
           background: on ? "var(--on-accent)" : "var(--fg-2)",
           transition:
             "inset-inline-start var(--dur-med) var(--ease-out),background var(--dur-med) var(--ease-out)",

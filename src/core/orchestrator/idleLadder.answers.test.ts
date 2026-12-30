@@ -51,7 +51,7 @@ describe("a finished answer's one wake (INF-8358)", () => {
       finished: true,
     });
     expect(receipt).toContain("finished does not close your task while it is up");
-    expect(receipt).not.toContain("the first mate reads a finish once");
+    expect(receipt).not.toContain("the GM reads a finish once");
     await endTurn(crewmate, taskId);
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "captain-card" });
     expect(ops.slice(opsBefore)).toEqual([]);
@@ -82,7 +82,7 @@ describe("a finished answer's one wake (INF-8358)", () => {
     expect(note).toBeDefined();
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "answer-up" });
     const answerWakes = () =>
-      ops.filter((line) => line.includes("saved answer waits for the captain's Done"));
+      ops.filter((line) => line.includes("saved answer waits for the user's Done"));
     expect(answerWakes()).toHaveLength(1);
 
     for (const [question, answer] of [

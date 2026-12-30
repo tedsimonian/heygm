@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { CONTROL_REFUSED, WITH_LINK } from "../fixtures/tailscale-status/needsLoginLines";
 import { fakeBridge } from "./bridge";
-import { button, gone, openDevices, shown } from "./devicesTab";
+import { button, gone, openDevices, openDevicesPage, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -48,7 +48,7 @@ test("this computer's row waits for Tailscale's sign-in page, says when its serv
   await openSize();
   await openWindow(bridge);
   await openDevices();
-  await userEvent.click(page.getByRole("button", { name: "List", exact: true }));
+  await openDevicesPage("network");
 
   const waiting = await shown(`${HOME_ROW}[data-tailscale-sign-in-state="waiting"]`);
   expect(summaryOf(waiting)).toBe("Waiting for Tailscale's sign-in page…");

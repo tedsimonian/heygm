@@ -31,7 +31,7 @@ const plan: Card = {
   id: "card-bc46286c-large-files-plan",
   taskId: "large-files",
   author: "crewmate",
-  meta: "crewmate 1",
+  meta: "helper 1",
   priority: 20,
   title: "Plan: restructure the 39 files over 2,000 lines in 29 pieces",
   body: "<p>Six questions.</p>",

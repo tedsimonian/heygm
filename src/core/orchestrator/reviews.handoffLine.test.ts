@@ -106,7 +106,7 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
       // The served handoff stays whole on the steer, which the Crewmate tab reads.
       expect(served(taskId)).toEqual([expect.stringContaining(F1.text)]);
       expect(handoffRows(taskId).map((row) => row.text)).toEqual([
-        `Review round 1 at ${first.slice(0, 7)} found 2 things to fix; the app sent them to the crewmate.`,
+        `Review round 1 at ${first.slice(0, 7)} found 2 things to fix; the app sent them to the helper.`,
       ]);
       expect(handoffRows(taskId)[0]?.said).toEqual({
         m: "recordHandoffFix",
@@ -131,8 +131,8 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
       });
       await tick();
       expect(handoffRows(taskId).map((row) => row.text)).toEqual([
-        `Review round 1 at ${first.slice(0, 7)} found 2 things to fix; the app sent them to the crewmate.`,
-        `Review round 2 at ${second.slice(0, 7)} found 1 thing to fix; the app sent it to the crewmate.`,
+        `Review round 1 at ${first.slice(0, 7)} found 2 things to fix; the app sent them to the helper.`,
+        `Review round 2 at ${second.slice(0, 7)} found 1 thing to fix; the app sent it to the helper.`,
       ]);
       // The record names the reviewer the handoff came from.
       expect(
@@ -219,7 +219,7 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
         { added: 4, deleted: 0, generated: { added: 2, deleted: 0 } },
       ]);
       expect(activity(taskId)).toEqual([
-        `Review round 1 at ${first.slice(0, 7)} found 1 thing to fix; the app sent it to the crewmate. The change at ${first.slice(0, 7)} counts +4 −0 lines, and +2 −0 in generated files.`,
+        `Review round 1 at ${first.slice(0, 7)} found 1 thing to fix; the app sent it to the helper. The change at ${first.slice(0, 7)} counts +4 −0 lines, and +2 −0 in generated files.`,
       ]);
 
       // Round 2's version grows the meter by two lines and rewrites one.
@@ -245,7 +245,7 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
         { added: 6, deleted: 0, generated: { added: 2, deleted: 0 } },
       ]);
       expect(activity(taskId).at(-1)).toBe(
-        `Review round 2 at ${second.slice(0, 7)} found 1 thing to fix; the app sent it to the crewmate. The change at ${second.slice(0, 7)} counts +6 −0 lines, and +2 −0 in generated files.`,
+        `Review round 2 at ${second.slice(0, 7)} found 1 thing to fix; the app sent it to the helper. The change at ${second.slice(0, 7)} counts +6 −0 lines, and +2 −0 in generated files.`,
       );
       // Round 2's handoff carries the history, where round 1 keeps its own lines.
       expect(builder.promptCalls.at(-1)).toContain(

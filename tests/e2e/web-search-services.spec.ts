@@ -19,6 +19,7 @@ import {
 } from "./scenarios/webSearchCrew";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
@@ -110,10 +111,8 @@ const EXA_FREE_PAGES = {
 
 async function openIntelligence(app: LaunchedApp): Promise<Locator> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  const tab = app.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-  await focusOn(tab);
-  await pressKey(tab, "Enter");
-  const list = app.page.locator("[data-intelligence-block='web-search']");
+  await openSettingsPlace(app.page, "search", { keys: true });
+  const list = settingsPanel(app.page, "search");
   await expect(list).toBeVisible();
   return list;
 }
@@ -182,7 +181,7 @@ test("the person adds Brave Search and Exa with their keys by keyboard, a crewma
     await pressKey(field, "Escape");
     await expect(list.locator("[data-web-search-form]")).toHaveCount(0);
     await expect(add).toBeFocused();
-    await expect(app.page.locator("[data-intelligence-block='web-search']")).toBeVisible();
+    await expect(settingsPanel(app.page, "search")).toBeVisible();
   });
 
   await test.step("both services are added by keys, after the plans and before Exa Free", async () => {

@@ -44,7 +44,7 @@ describe("a conversation held on a computer that runs work", () => {
   it.each([
     { home: "lists the change", changes: ["job-stopped-by-owner"], stopped: "owner" },
     { home: "predates the change", changes: [], stopped: undefined },
-  ])("tells a home that $home a job its crewmate stopped", async ({ changes, stopped }) => {
+  ])("tells a home that $home a job its helper stopped", async ({ changes, stopped }) => {
     const at = await placed({ homeChanges: changes });
     await at.open();
     at.host().jobExit({
@@ -89,7 +89,7 @@ describe("a conversation held on a computer that runs work", () => {
               request_id: "cut-off-1",
               kind: "concept",
               title: "Idle ladder",
-              text: "How an idle crewmate is nudged.",
+              text: "How an idle helper is nudged.",
             },
           },
         ],

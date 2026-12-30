@@ -20,7 +20,13 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { forwardSocket } from "../helpers/socketForward";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
 import { endCommands } from "./commandRun";
-import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import {
+  abilitySwitch,
+  BUILDER,
+  openDevices,
+  openDevicesPage,
+  selectDevice,
+} from "./deviceFixtures";
 import { STUB_LOGIN, seedGitHubSignIn } from "./githubStub";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
@@ -264,6 +270,7 @@ test("existing work at the SSH destination of a home move", async () => {
     expect(existsSync(join(oldDir, "accounts"))).toBe(false);
     expect(existsSync(join(oldDir, "forges"))).toBe(false);
     await openDevices(home.page);
+    await openDevicesPage(home.page, "network");
     const map = home.page.locator("[data-device-topology]");
     await expect(map.locator('[data-device-select="this-mac"]')).toBeVisible();
     await expect(map.locator(`[data-device-select="${grant.deviceId}"]`)).toHaveCount(0);

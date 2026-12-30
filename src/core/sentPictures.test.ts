@@ -63,7 +63,7 @@ async function crewmateCard() {
   crewmate.finishPrompt();
   await tick();
   const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId);
-  if (!card) throw new Error("the crewmate's card did not go up");
+  if (!card) throw new Error("the helper's card did not go up");
   return { ...h, crewmate, taskId, card };
 }
 

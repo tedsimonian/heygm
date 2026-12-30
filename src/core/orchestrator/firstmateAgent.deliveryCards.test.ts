@@ -53,7 +53,7 @@ describe("FirstmateAgent answer delivery", () => {
     const tools = toolsOf(f.specs);
     const answer = {
       title: "PR 58 waits for your merge",
-      body: "<p>The crewmate finished it; its merge card is up.</p>",
+      body: "<p>The helper finished it; its merge card is up.</p>",
       related: ["t58"],
     };
     // Without the declaration the refusal names the value that passes.
@@ -81,7 +81,7 @@ describe("FirstmateAgent answer delivery", () => {
     notifyProse(
       f.db,
       f.agent,
-      '[fm-op] crewmate 2 reported on task t58 "Check if PR 58 merged": ready to merge.',
+      '[fm-op] helper 2 reported on task t58 "Check if PR 58 merged": ready to merge.',
       "crewmate-report",
       "t58",
     );
@@ -226,7 +226,7 @@ describe("FirstmateAgent answer delivery", () => {
     const notice = `card-ask-${ask?.id}`;
 
     // A later step names the message, its notice up, on the work it starts.
-    notifyProse(f.db, f.agent, "[fm-op] a crewmate reported on PR 58", "agent");
+    notifyProse(f.db, f.agent, "[fm-op] a helper reported on PR 58", "agent");
     await drained(f.session, 3);
     await toolsOf(f.specs).get("spawn_crewmate")?.execute("s1", {
       title: "Check whether PR 58 merged",
@@ -308,13 +308,13 @@ describe("FirstmateAgent answer delivery", () => {
       shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
     const first = idOf(await tools.get("emit_card")?.execute("c1", note("four", "Four")));
     const second = idOf(await tools.get("emit_card")?.execute("c2", note("still-four", "Four")));
-    const left = `The captain's message ${ask?.id} ("what is two plus two?") now has no answering card up`;
+    const left = `The user's message ${ask?.id} ("what is two plus two?") now has no answering card up`;
     // Another card that can answer it is still up: nothing to say.
     const kept = await tools.get("close_card")?.execute("x1", { card_id: first, reason: "twice" });
     expect(kept?.content[0]?.text).not.toContain(left);
     const closed = await tools.get("close_card")?.execute("x2", { card_id: second });
     expect(closed?.content[0]?.text).toContain(left);
-    expect(closed?.content[0]?.text).toContain("shows the captain a notice that it has no answer");
+    expect(closed?.content[0]?.text).toContain("shows the user a notice that it has no answer");
     await finish(f);
   });
 
@@ -470,7 +470,7 @@ describe("FirstmateAgent answer delivery", () => {
     await vi.waitFor(() => expect(noticeOf(f)).toBeDefined());
     const ask = f.tasks.capture.listAsks()[0];
 
-    notifyProse(f.db, f.agent, "[fm-op] a crewmate reported on PR 58", "agent");
+    notifyProse(f.db, f.agent, "[fm-op] a helper reported on PR 58", "agent");
     await drained(f.session, 3);
     await toolsOf(f.specs).get("spawn_crewmate")?.execute("s1", {
       title: "Check whether PR 58 merged",
@@ -554,7 +554,7 @@ describe("FirstmateAgent answer delivery", () => {
     const id = shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
     const closed = await tools.get("close_card")?.execute("x1", { card_id: id });
     expect(closed?.content[0]?.text).toContain(
-      `The captain's message ${ask?.id} ("what is two plus two?") now has no answering card up`,
+      `The user's message ${ask?.id} ("what is two plus two?") now has no answering card up`,
     );
     await finish(f);
   });
@@ -581,7 +581,7 @@ describe("FirstmateAgent answer delivery", () => {
     expect(states(f)).toEqual(["covered"]);
     expect(noticeOf(f)).toBeUndefined();
 
-    notifyProse(f.db, f.agent, "[fm-op] the captain is done with that card", "agent");
+    notifyProse(f.db, f.agent, "[fm-op] the user is done with that card", "agent");
     await drained(f.session, 3);
     await tools.get("close_card")?.execute("x1", { card_id: id });
     await finish(f);
@@ -611,13 +611,13 @@ describe("FirstmateAgent answer delivery", () => {
     expect(f.tasks.capture.getAsk(newer?.id ?? "")?.continues).toBeNull();
     const thread = f.supervisor.askEnding.thread(newer?.id ?? "");
     expect(thread && f.supervisor.askEnding.state(thread).kind).not.toBe("waiting");
-    notifyProse(f.db, f.agent, "[fm-op] a crewmate reported on PR 58", "agent");
+    notifyProse(f.db, f.agent, "[fm-op] a helper reported on PR 58", "agent");
     await vi.waitFor(() => expect(f.session.prompts.length).toBeGreaterThanOrEqual(3));
     const closed = await toolsOf(f.specs).get("close_card")?.execute("x1", { card_id: card });
     expect(closed?.content[0]?.text).toContain("Closed card");
     // The first message waited on the card in its own thread (INF-6115).
     expect(closed?.content[0]?.text).toContain(
-      `The captain's message ${first?.id} ("is PR 58 merged?") now has no answering card up`,
+      `The user's message ${first?.id} ("is PR 58 merged?") now has no answering card up`,
     );
     expect(closed?.content[0]?.text).not.toContain(newer?.id ?? "");
     await finish(f);
@@ -767,7 +767,7 @@ describe("FirstmateAgent answer delivery", () => {
       expect(lines).toHaveLength(1);
       expect(lines[0]?.answersMessage).toBe(asked);
       expect(receipt?.content[0]?.text).toBe(
-        `Card shown: ${card.title} (${cardId}). Your line is message ${lines[0]?.id}; it answers the captain's message ${asked} and ends that question.`,
+        `Card shown: ${card.title} (${cardId}). Your line is message ${lines[0]?.id}; it answers the user's message ${asked} and ends that question.`,
       );
 
       const again = await toolsOf(f.specs)
@@ -779,7 +779,7 @@ describe("FirstmateAgent answer delivery", () => {
           answers_message: asked,
         });
       expect(again?.content[0]?.text).toContain(
-        `added as a comment: your first mate had already answered the captain's message ${asked} ("It is more than cosmetic, but nothing is blocked.")`,
+        `added as a comment: your GM had already answered the user's message ${asked} ("It is more than cosmetic, but nothing is blocked.")`,
       );
     });
 
@@ -795,7 +795,7 @@ describe("FirstmateAgent answer delivery", () => {
       expect(f.session.prompts).toHaveLength(2);
       const line = firstmateLines(f, cardId)[0]?.id;
       expect(receipt?.content[0]?.text).toBe(
-        `Card shown: ${card.title} (${cardId}). Your line is message ${line}, a comment: it named no message in answers_message, so the captain's message ${asked} is still open.`,
+        `Card shown: ${card.title} (${cardId}). Your line is message ${line}, a comment: it named no message in answers_message, so the user's message ${asked} is still open.`,
       );
     });
 
@@ -827,7 +827,7 @@ describe("FirstmateAgent answer delivery", () => {
       expect(firstmateLines(f, cardId)[0]?.answersMessage).toBe(asked);
       expect(states(f)).toEqual(["covered", "covered"]);
       expect(retries(f)).toEqual([]);
-      expect(receipt?.content[0]?.text).toContain(`it answers the captain's message ${asked}`);
+      expect(receipt?.content[0]?.text).toContain(`it answers the user's message ${asked}`);
       expect(receipt?.content[0]?.text).toContain("The card itself is unchanged");
     });
 
@@ -945,7 +945,7 @@ it("shows a words-only answer as the reply line while another message's card is 
   await finish("Started the plan.");
   const plan = f.tasks.list().find((task) => task.title === "Plan the pull request comment flow");
   await f.crewSpecs[0]?.callbacks?.onCard?.({
-    title: "Plan: a crewmate answers comments on its pull request",
+    title: "Plan: a helper answers comments on its pull request",
     body: "<p>My plan.</p>",
     answering: true,
     actions: [
@@ -960,7 +960,7 @@ it("shows a words-only answer as the reply line while another message's card is 
     visibleCardId: planCard?.id ?? "",
   });
   await vi.waitFor(() => expect(f.tasks.capture.listAsks()).toHaveLength(2));
-  const answer = "Yes. A crewmate started fixing the failed cut.";
+  const answer = "Yes. A helper started fixing the failed cut.";
   await finish(answer);
   expect(f.tasks.capture.listAsks().at(-1)?.delivery).toBe("covered");
   expect(f.tasks.capture.lastTurn()).toMatchObject({

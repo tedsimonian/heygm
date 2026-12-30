@@ -29,6 +29,7 @@ import type {
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
 import type { GameNotebook } from "../game/gameNotebook";
+import type { KeepBuilding } from "../game/keepBuilding";
 import type { IntegrationAskTaken, TaskIntegrations } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -567,6 +568,10 @@ export type CrewSupervisorOptions = {
   story?: StoryService;
   /** Each game's notebook (docs/game-notebook.md): a crewmate on this computer reads and writes it. */
   gameNotebook?: GameNotebook;
+  /** Which games' plan parts follow each other (docs/game-path.md, "Keep building"). */
+  keepBuilding?: Pick<KeepBuilding, "isOn" | "suggests" | "planStarted">;
+  /** A game's plan was approved and filed, which ends its Plan step (docs/game-path.md, "Rounds"). */
+  gamePlanApproved?: (repoId: string) => void;
   /**
    * The agents' read-only query over the record's views (`sql`,
    * docs/ui-plugins.md, "Agents' queries"). Absent, no crewmate is served it.
@@ -764,7 +769,7 @@ export type CrewSupervisorOptions = {
   mergeReview?: (taskId: string, reviewId: string, guard?: MergeGuard) => Promise<PrOutcome>;
   /** Whether a stored review may be offered now. Absent in tests that publish unchecked. */
   reviewGate?: (taskId: string, reviewId: string) => Promise<string | undefined>;
-  /** HeyGM's own checks of a game with a map (docs/game-map.md), which a merge card waits for. */
+  /** HeyGM's own checks of a game (docs/game-map.md), which a merge card waits for. */
   gameChecks?: Pick<import("../factory/gameChecks").GameChecks, "applies">;
   /**
    * The captain's click on a `request_write` card (FI3-1571 piece 4): send
@@ -854,6 +859,7 @@ export type CrewSupervisorOptions = {
   mergeCardSteps?: (
     taskId: string,
     story?: import("@shared/changePresentation").StagedChangePresentation,
+    ask?: import("../factory/gameChecks").GameCheckAsk,
   ) => Promise<import("./mergeCardSteps").MergeCardWalk>;
   /**
    * The saved story as its merge card shows it. `pictures` are the copies

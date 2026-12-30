@@ -139,10 +139,10 @@ describe("when the host accepts a settles mark (bounded check)", () => {
       const crewmate = crewmateSettleRefusal({ ...facts, taskId: TASK, record });
       const firstmate = firstmateSettleRefusal(facts);
       const label = JSON.stringify(c);
-      expect(crewmate === undefined, `crewmate ${label}`).toBe(
+      expect(crewmate === undefined, `helper ${label}`).toBe(
         lineOk && cardOk && c.owner === "own" && c.active,
       );
-      expect(firstmate === undefined, `first mate ${label}`).toBe(
+      expect(firstmate === undefined, `GM ${label}`).toBe(
         lineOk && cardOk && c.owner === "firstmate",
       );
       if (crewmate === undefined) accepted += 1;

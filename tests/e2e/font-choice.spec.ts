@@ -9,7 +9,8 @@ import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { served } from "./providerRequest";
 import { settingRow } from "./settings";
-import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { focusOn, pickByArrows, pressWindowKey } from "./windowKeys";
 
 // The approved font plan (INF-3982), direction B as the captain chose it:
 // any installed font for the app, for reading and for code, chosen in
@@ -17,7 +18,7 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 // a card already open, and kept across a restart.
 
 const CARD_TITLE = "Fonts on a card";
-const CARD_WORDS = "What the crew writes reads in the reading font.";
+const CARD_WORDS = "What the helper writes reads in the reading font.";
 
 /** A note on the first mate's own card, through the real emitted-card interface. */
 async function emitCard(app: LaunchedApp): Promise<void> {
@@ -69,7 +70,7 @@ async function firstFont(element: Locator): Promise<string> {
 
 async function openAppearance(app: LaunchedApp): Promise<void> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  await pressKey(app.page.locator('[data-settings-tabs] [role="tab"]').first(), "ArrowDown");
+  await openSettingsPlace(app.page, "look", { keys: true });
 }
 
 test("Fonts: any installed font for the app, reading and code, chosen by keys, followed by an open card and kept across a restart", async () => {
@@ -104,10 +105,7 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
 
     await focusOn(code);
     await expect(code.locator("option").nth(1)).toHaveText(m.settingsFontComputer());
-    // A closed picker's arrow keys change its value only on Linux (and
-    // Windows); on the Mac they open the menu, so the Mac picks from it.
-    if (process.platform === "linux") await pressKey(code, "ArrowDown");
-    else await code.selectOption(COMPUTER_FONTS.code);
+    await pickByArrows(code, 1);
     await expect(code).toHaveValue(COMPUTER_FONTS.code);
     await expect
       .poll(() => windowToken(page, "--font-mono"))

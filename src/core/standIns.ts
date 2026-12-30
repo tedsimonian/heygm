@@ -125,6 +125,8 @@ export type StandIns = {
   pushRelayUrl?: string;
   /** The share service and page a test serves, for cards shared as links (docs/card-links.md). */
   shareServiceUrl?: string;
+  /** Where Steam's reviews are read instead of Steam (`steamReviews.ts`). */
+  steamUrl?: string;
   /**
    * The program that stands in for the system's opener of a terminal step,
    * called with the wrapper's path (docs/required-actions.md, "A step that runs in your terminal").
@@ -224,5 +226,6 @@ export function readStandIns(
     releaseNotesDir: text(env, "RELEASE_NOTES_DIR"),
     pushRelayUrl: text(env, "PUSH_RELAY_URL"),
     shareServiceUrl: text(env, "SHARE_SERVICE_URL"),
+    steamUrl: text(env, "STEAM_URL"),
   };
 }

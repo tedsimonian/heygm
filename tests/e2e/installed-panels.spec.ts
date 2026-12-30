@@ -10,12 +10,12 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody, frameIn, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
-
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { PERSONAL_REMOVE_PROMPT_MARKER, personalPanels } from "./scenarios/personalPanels";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
 import { runFromSearch } from "./windowKeys";
 
@@ -160,6 +160,7 @@ test.describe
       await test.step("the one switch takes it back with the captain's own panels, and brings it back", async () => {
         const panel = page.locator('[data-side-panel="token-meter"]');
         await page.getByRole("button", { name: "Settings", exact: true }).click();
+        await openSettingsPlace(page, "general", { item: "your-panels" });
         await expect(settingRow(page, "your-panels").getByText(YOUR_PANELS_WORDS.on)).toBeVisible();
         await panelsSwitch(page).click();
         await expect(panelsSwitch(page)).toHaveAttribute("aria-checked", "false");
@@ -168,6 +169,7 @@ test.describe
         await expect(panel).toHaveCount(0);
 
         await page.getByRole("button", { name: "Settings", exact: true }).click();
+        await openSettingsPlace(page, "general", { item: "your-panels" });
         await panelsSwitch(page).click();
         await expect(panelsSwitch(page)).toHaveAttribute("aria-checked", "true");
         await page.keyboard.press("Escape");
@@ -201,7 +203,7 @@ test.describe
         });
       });
 
-      await test.step("its Settings → Panels row asks by its maker, and Remove takes it away with its files", async () => {
+      await test.step("its Settings → Look and sound row asks by its maker, and Remove takes it away with its files", async () => {
         const row = page.locator('[data-panels-settings] [data-panels-row="token-meter"]');
         await runFromSearch(launched.app, page, "settings.panels");
         await row.locator("[data-panels-remove]").click();

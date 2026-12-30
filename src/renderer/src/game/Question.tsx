@@ -1,6 +1,8 @@
 import {
   ARTISTS,
   COMFORTS,
+  CROWDS,
+  DEVICES,
   FEATURES,
   FEELINGS,
   GAME_LANGUAGES,
@@ -24,24 +26,31 @@ import {
   WORK_WAYS,
 } from "@shared/game/answers";
 import { isBeginner } from "@shared/game/engineRules";
+import { freshWords, isFreshQuestion, isOwnAnswer, takesPlace } from "@shared/game/ownAnswers";
 import { pastChoice } from "@shared/game/pastChoices";
 import { type GameView, looksFor, type QuestionId, stylesFor, tellsStory } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useId, useState } from "react";
 import { useShellStore } from "../app/store";
+import { keepTyped, typedIn, useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
 import { openStory } from "../story/openStory";
+import type { AddedFile } from "./addedFiles";
+import { CostNote } from "./CostNote";
 import { EngineQuestion } from "./EngineQuestion";
 import { EngineReady } from "./EngineReady";
 import type { HeadingRef } from "./GamePath";
 import {
   addPicture,
-  askAbout,
+  askFresh,
+  askGm,
   attachFiles,
   buildFirstVersion,
   changeGame,
+  freshKey,
+  showArt,
   step as stepBy,
   useGamePath,
 } from "./gamePathStore";
@@ -49,6 +58,8 @@ import {
   ARTIST_WORDS,
   ASKS,
   COMFORT_WORDS,
+  CROWD_WORDS,
+  DEVICE_WORDS,
   FEATURE_WORDS,
   FEELING_WORDS,
   GENRE_WORDS,
@@ -71,6 +82,7 @@ import {
   WORK_WORDS,
 } from "./gameWords";
 import { IdeaBox } from "./IdeaBox";
+import { OwnAnswer } from "./OwnAnswer";
 import { PastChoiceLine } from "./PastChoices";
 import { SmallChange } from "./SmallChange";
 import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
@@ -91,6 +103,11 @@ export function Question({ question, game, heading }: QuestionProps) {
   return <PlainQuestion question={question} game={game} heading={heading} />;
 }
 
+/** Where an answer in words alone waits until it is saved (../app/typedWords.ts). */
+const answerBox = (game: GameView, question: QuestionId) => `answer:${game.repoId}/${question}`;
+/** The same for the person's own words beside the choices, as a page's own row keeps them. */
+export const ownBox = (game: GameView, question: string) => `own:${game.repoId}/${question}`;
+
 function PlainQuestion({
   question,
   game,
@@ -106,46 +123,78 @@ function PlainQuestion({
   const past = isPickedAgain(question)
     ? pastChoice(question, { repoId: game.repoId, answers }, games ?? [], memory)
     : null;
+  const ownId = isOwnAnswer(question) ? question : null;
+  const savedOwn = (ownId && game.journey.own[ownId]) ?? "";
+  const [own, setOwn] = useTyped(ownBox(game, question), savedOwn);
   // A remembered answer is picked but not saved: the person still presses Continue.
-  const [ready, setReady] = useState<Ready>(() =>
-    question !== "pictures" && answers[question] !== undefined
+  const [ready, setReady] = useState<Ready>(() => {
+    // Words typed before the window closed are still the answer.
+    const typed = typedIn(answerBox(game, question));
+    if (typed) return written(typed) ? { [question]: typed } : null;
+    if (ownId && takesPlace(ownId) && typedIn(ownBox(game, question))) return null;
+    return question !== "pictures" && answers[question] !== undefined
       ? { [question]: answers[question] }
-      : (past?.remembered ?? null),
-  );
+      : (past?.remembered ?? null);
+  });
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
   const words = QUESTION_WORDS[question];
-  const save = async () => {
-    if (ready && !(await changeGame({ set: ready }))) return;
-    stepBy(1);
+  // Words typed so far are kept on the way back too.
+  const leave = async (by: 1 | -1) => {
+    const change = {
+      ...(ready ? { set: ready } : {}),
+      ...(ownId && own.trim() !== savedOwn ? { own: { [ownId]: own.trim() || null } } : {}),
+    };
+    if (Object.keys(change).length > 0 && !(await changeGame(change))) return;
+    keepTyped(answerBox(game, question), "");
+    keepTyped(ownBox(game, question), "");
+    stepBy(by);
   };
-  const back = async () => {
-    // Words typed so far are kept on the way back too.
-    if (ready && !(await changeGame({ set: ready }))) return;
-    stepBy(-1);
+  const onlyWords = ownId !== null && takesPlace(ownId) && own.trim() !== "";
+  // One question, one answer: a pick ends the words, and words end the pick.
+  const pick = (next: Ready) => {
+    setReady(next);
+    if (next && ownId && takesPlace(ownId)) setOwn("");
   };
-  const answered = question === "pictures" ? game.journey.pictures.length > 0 : ready !== null;
+  const say = (words: string) => {
+    setOwn(words);
+    if (ownId && takesPlace(ownId) && words.trim()) setReady(null);
+  };
+  const value = { ...answers, ...ready };
+  if (onlyWords) delete value[ownId];
+  const answered =
+    question === "pictures"
+      ? game.journey.pictures.length > 0
+      : ready !== null || own.trim() !== "";
+  const right = fits(own, GAME_PITCH_MAX);
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (answered && !talking) void save();
+        if (answered && right && !talking) void leave(1);
       }}
     >
       <QuestionHead title={words.title()} why={words.why()} heading={heading} />
       {past && isPickedAgain(question) && (
-        <PastChoiceLine id={question} past={past} ready={ready} onUse={setReady} />
+        <PastChoiceLine id={question} past={past} ready={ready} onUse={pick} />
       )}
-      <Body question={question} game={game} value={{ ...answers, ...ready }} onReady={setReady} />
+      <Body question={question} game={game} value={value} onReady={pick} />
+      <More
+        question={question}
+        game={game}
+        title={words.title()}
+        own={ownId ? own : (value.retry ?? "")}
+        onOwn={ownId ? say : (text) => pick({ retry: text })}
+      />
       <div className="fm-game-foot">
-        <Button type="button" variant="ghost" size="lg" onClick={() => void back()}>
+        <Button type="button" variant="secondary" size="lg" onClick={() => void leave(-1)}>
           {m.gameBack()}
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="lg"
-          onClick={() => askAbout(helpDraft(game, words.title()))}
+          onClick={() => askGm(helpDraft(game, words.title()))}
         >
           {m.gameAskHelp()}
         </Button>
@@ -164,7 +213,7 @@ function PlainQuestion({
         <Button
           type="submit"
           size="lg"
-          disabled={!answered || talking}
+          disabled={!answered || !right || talking}
           pending={busy}
           data-game-continue=""
         >
@@ -175,8 +224,12 @@ function PlainQuestion({
   );
 }
 
+/** Where the game's pages are, as a message says it: the project and its folder, never this computer's own path. */
+export const folderWords = (game: Pick<GameView, "folder">) =>
+  game.folder.split(/[\\/]/).slice(-2).join("/");
+
 export const helpDraft = (game: GameView, question: string) =>
-  m.gameDraftHelp({ name: game.journey.name, question, folder: game.folder });
+  m.gameDraftHelp({ name: game.journey.name, question, folder: folderWords(game) });
 
 export function QuestionHead({
   title,
@@ -209,14 +262,14 @@ function AskFirst({
 }) {
   if (done) return null;
   const { button, draft } = ASKS[question];
-  const { journey, folder } = game;
+  const { journey } = game;
   return (
     <div>
       <Button
         type="button"
         size="lg"
         data-game-ask={question}
-        onClick={() => askAbout(draft({ name: journey.name, folder }))}
+        onClick={() => askGm(draft({ name: journey.name, folder: folderWords(game) }))}
       >
         {button()}
       </Button>
@@ -225,21 +278,24 @@ function AskFirst({
 }
 
 /** Once it was played, what to change goes to the GM in the person's own words. */
-function BuildFirst({ played }: { played: PathAnswers["roughGame"] }) {
+function BuildFirst({ game, played }: { game: GameView; played: PathAnswers["roughGame"] }) {
   const busy = useGamePath((state) => state.busy);
   if (played === "yes" || played === "change") return null;
   return (
-    <div>
-      <Button
-        type="button"
-        size="lg"
-        pending={busy}
-        data-game-ask="roughGame"
-        onClick={() => void buildFirstVersion()}
-      >
-        {m.gameRoughBuild()}
-      </Button>
-    </div>
+    <>
+      <CostNote repoId={game.repoId} first />
+      <div>
+        <Button
+          type="button"
+          size="lg"
+          pending={busy}
+          data-game-ask="roughGame"
+          onClick={() => void buildFirstVersion()}
+        >
+          {m.gameRoughBuild()}
+        </Button>
+      </div>
+    </>
   );
 }
 
@@ -263,6 +319,115 @@ function StoryFirst({ game, done }: { game: GameView; done: boolean }) {
     </>
   );
 }
+
+/** What stands under the answers of a question: the new choices, and the person's own words. */
+function More({
+  question,
+  game,
+  title,
+  own,
+  onOwn,
+}: {
+  question: BodyProps["question"];
+  game: GameView;
+  title: string;
+  own: string;
+  onOwn: (words: string) => void;
+}) {
+  const key = freshKey(game, question);
+  const fresh = useGamePath((s) => s.fresh[key]);
+  const thinking = useGamePath((s) => s.thinking);
+  const missed = useGamePath((s) => (s.missed?.key === key ? s.missed.why : null));
+  const listed = LISTED[question];
+  const ask = isFreshQuestion(question)
+    ? () =>
+        void askFresh(question, {
+          asked: title,
+          seen: [
+            ...(listed?.(game.journey.answers) ?? []),
+            ...(fresh ?? []).map((choice) => choice.title),
+          ],
+          words: own.slice(0, GAME_PITCH_MAX),
+        })
+    : undefined;
+  if (!ask && !isOwnAnswer(question)) return null;
+  return (
+    <>
+      <div role="status" aria-live="polite">
+        {thinking === key && <p className="fm-game-small">{m.gameFreshThinking()}</p>}
+        {missed && (
+          <p className="fm-game-error" data-game-missed="">
+            {missed}
+          </p>
+        )}
+      </div>
+      {fresh && (
+        <fieldset
+          className="fm-game-options"
+          data-columns={fresh.some((choice) => choice.picture) ? 4 : 2}
+          data-game-fresh=""
+        >
+          <legend className="fm-game-small">{m.gameFreshTitle()}</legend>
+          {fresh.map((choice, at) => (
+            <Option
+              key={choice.title}
+              type="radio"
+              name={question}
+              id={`fresh-${at + 1}`}
+              checked={own === freshWords(choice)}
+              picture={
+                choice.picture && (
+                  <img
+                    className="fm-game-fresh-picture"
+                    src={`data:image/svg+xml,${encodeURIComponent(choice.picture)}`}
+                    alt=""
+                  />
+                )
+              }
+              onChange={() => onOwn(freshWords(choice))}
+            >
+              <b>{choice.title}</b>
+              <small>{choice.about}</small>
+            </Option>
+          ))}
+        </fieldset>
+      )}
+      {isOwnAnswer(question) ? (
+        <OwnAnswer
+          value={own}
+          max={GAME_PITCH_MAX}
+          onChange={onOwn}
+          onNewOptions={ask}
+          onAttach={attach}
+          busy={thinking === key}
+        />
+      ) : (
+        <div>
+          <Button
+            type="button"
+            variant="secondary"
+            pending={thinking === key}
+            data-own-new=""
+            onClick={ask}
+          >
+            {m.gameFreshIdeas()}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** What a question lists, in the person's language, so new choices are never those. */
+const LISTED: Partial<Record<QuestionId, (answers: PathAnswers) => string[]>> = {
+  genre: () => GENRES.map((id) => GENRE_WORDS[id]()),
+  feelings: () => FEELINGS.map((id) => FEELING_WORDS[id]()),
+  features: () => FEATURES.map((id) => FEATURE_WORDS[id]()),
+  size: () => SIZES.map((id) => SIZE_WORDS[id]()),
+  look: (answers) => looksFor(answers).map((id) => LOOK_WORDS[id]()),
+  style: (answers) => stylesFor(answers).map((id) => STYLE_WORDS[id]()),
+  palette: () => PALETTES.map((id) => PALETTE_WORDS[id]()),
+};
 
 type BodyProps = {
   question: Exclude<QuestionId, "engine" | "engineReady">;
@@ -363,7 +528,37 @@ function Body({ question, game, value, onReady }: BodyProps) {
         </>
       );
     case "retry":
-      return <Retry game={game} value={value.retry ?? ""} onReady={onReady} />;
+    case "promises":
+      return (
+        <Written
+          key={question}
+          game={game}
+          question={question}
+          value={value[question] ?? ""}
+          onReady={onReady}
+        />
+      );
+    case "weakest":
+      return (
+        <Choices
+          name={question}
+          columns={3}
+          options={DEVICES}
+          value={value.weakest}
+          words={(id) => DEVICE_WORDS[id]()}
+          onPick={(id) => one("weakest", id)}
+        />
+      );
+    case "busiest":
+      return (
+        <Choices
+          name={question}
+          options={CROWDS}
+          value={value.busiest}
+          words={(id) => CROWD_WORDS[id]()}
+          onPick={(id) => one("busiest", id)}
+        />
+      );
     case "size":
       return (
         <Choices
@@ -401,7 +596,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
                 game={game}
                 done={value.roughGame === "yes" || value.roughGame === "change"}
               />
-              <BuildFirst played={value.roughGame} />
+              <BuildFirst game={game} played={value.roughGame} />
             </>
           ) : (
             <AskFirst question={question} game={game} done={value[question] === "yes"} />
@@ -505,14 +700,16 @@ function Body({ question, game, value, onReady }: BodyProps) {
       );
     case "artist":
       return (
-        <Choices
-          name={question}
-          columns={3}
-          options={ARTISTS}
-          value={value.artist}
-          words={(id) => ARTIST_WORDS[id]()}
-          onPick={(id) => one("artist", id)}
-        />
+        <>
+          <Choices
+            name={question}
+            options={ARTISTS}
+            value={value.artist}
+            words={(id) => ARTIST_WORDS[id]()}
+            onPick={(id) => one("artist", id)}
+          />
+          {value.artist === "have" && <OwnArt game={game} />}
+        </>
       );
     case "work":
       return (
@@ -802,35 +999,78 @@ function AddedFiles({ game }: { game: GameView }) {
   );
 }
 
-const attach = (paths: string[]) => void attachFiles(paths);
+const attach = (files: AddedFile[]) => void attachFiles(files);
 const written = (text: string) => text.trim() !== "" && fits(text, GAME_PITCH_MAX);
 
-function Retry({
+/** Art the person has already: the GM is shown its folder, which never goes into the game's own files. */
+function OwnArt({ game }: { game: GameView }) {
+  const view = useShellStore((s) => isView(s.thisMac));
+  const show = async () => {
+    const path = await window.heygm.app.chooseFolder();
+    if (path) await showArt(game, path);
+  };
+  return (
+    <>
+      <p className="fm-game-note">{m.gameArtistHaveWhy()}</p>
+      {/* A folder on another computer cannot be picked from this one. */}
+      {view ? (
+        <p className="fm-game-small">{m.gameArtistHaveOther()}</p>
+      ) : (
+        <div>
+          <Button
+            type="button"
+            variant="secondary"
+            data-game-art-folder=""
+            onClick={() => void show()}
+          >
+            {m.gameArtistHaveFolder()}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
+const WRITTEN = {
+  retry: { title: m.gameRetryTitle, hint: m.gameRetryHint },
+  promises: { title: m.gamePromisesTitle, hint: m.gamePromisesHint },
+};
+
+/** A question answered in the person's own words alone. */
+function Written({
   game,
+  question,
   value,
   onReady,
 }: {
   game: GameView;
+  question: keyof typeof WRITTEN;
   value: string;
   onReady: (ready: Ready) => void;
 }) {
   const id = useId();
-  const [text, setText] = useState(value);
+  const [text, setText] = useTyped(answerBox(game, question), game.journey.answers[question] ?? "");
+  // A new idea picked below fills the box from outside.
+  const [from, setFrom] = useState(value);
+  if (from !== value) {
+    setFrom(value);
+    if (value) setText(value);
+  }
   return (
     <>
       <label htmlFor={id} className="fm-game-hidden">
-        {m.gameRetryTitle()}
+        {WRITTEN[question].title()}
       </label>
       <TextBox
         id={id}
-        marker="retry"
+        marker={question}
         rows={3}
         max={GAME_PITCH_MAX}
-        hint={m.gameRetryHint()}
+        hint={WRITTEN[question].hint()}
         value={text}
         onChange={(next) => {
           setText(next);
-          onReady(written(next) ? { retry: next } : null);
+          onReady(written(next) ? { [question]: next } : null);
         }}
         onAttach={attach}
       />
@@ -849,7 +1089,7 @@ function Pitch({
   onReady: (ready: Ready) => void;
 }) {
   const id = useId();
-  const [text, setText] = useState(value.pitch ?? "");
+  const [text, setText] = useTyped(answerBox(game, "pitch"), game.journey.answers.pitch ?? "");
   return (
     <>
       <label htmlFor={id} className="fm-game-hidden">

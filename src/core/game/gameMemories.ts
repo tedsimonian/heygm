@@ -17,6 +17,9 @@ import { replaceFile } from "../gameAssets/records";
 export class GameMemories {
   private tail: Promise<unknown> = Promise.resolve();
 
+  /** What was last read, for a reader that cannot wait. */
+  last: GameMemory = newGameMemory();
+
   constructor(private readonly file: string) {}
 
   async read(): Promise<GameMemory> {
@@ -28,7 +31,8 @@ export class GameMemories {
       throw new Error(m.gameMemoryUnreadable());
     }
     try {
-      return gameMemorySchema.parse(JSON.parse(text));
+      this.last = gameMemorySchema.parse(JSON.parse(text));
+      return this.last;
     } catch {
       throw new Error(m.gameMemoryUnreadable());
     }
@@ -38,6 +42,7 @@ export class GameMemories {
     const changed = this.tail.then(async () => {
       const next = changeMemory(await this.read(), change);
       await replaceFile(this.file, `${JSON.stringify(next, null, 2)}\n`);
+      this.last = next;
       return next;
     });
     this.tail = changed.catch(() => {});

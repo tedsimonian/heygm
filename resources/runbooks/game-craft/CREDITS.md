@@ -1,14 +1,18 @@
 # Credits
 
-The files under `skills` and `reference` are copied from gamedev-craft by Nemanja Dragun, except `skills/game-balance`, `skills/game-languages`, `skills/game-map` and `skills/game-multiplayer`, which are HeyGM's own.
+The skills under `skills` are HeyGM's own. `guide.md` adapts parts of the director skill from gamedev-craft by Nemanja Dragun.
 
 - Source: https://github.com/ndragun92/gamedev-craft
 - Version: commit 7a85bc1, 23 December 2026
-- License: MIT, copyright (c) 2026 Nemanja Dragun. The full text is in `LICENSE.txt` here and beside each skill.
-- Changes: HeyGM added rules from its own record of an 18-week game (https://github.com/tedsimonian/heygm/issues/4) to the audit, concept, controls, frame-pacing, level-design, loading, onboarding, playtesting, shipping and vertical-slice skills, and rows and cases to `reference/lessons.md` and `reference/evaluations.md`. Every other copied file is unchanged. The director skill is kept as `reference/director-original.md`, so no helper is told to lead the work. `guide.md`, `crew.md` and `runbook.json` are ours, and `guide.md` adapts parts of the director skill.
-- Left out: the three game screenshots, which the MIT license does not cover, and the installer, its tests and the readme.
+- License: MIT, copyright (c) 2026 Nemanja Dragun. The full text is in `LICENSE.txt` here.
+- Not included: the library's own skills. In blind tests against plain AI they did not earn their extra tokens (`scripts/bench/race/README.md`, "nineteen copied game skills").
 
-When you change a copied file, keep `LICENSE.txt` beside it and add a line here saying what changed.
+The way of working it describes, small rough versions first, watching people play, and more work only once the fun is proved, is how these studios describe their own work:
+
+- Valve on Half-Life 2, GDC 2006: https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf
+- Riot Games on prototypes: https://www.riotgames.com/en/r-and-d-office/prototype-building-a-games-substance
+- Ubisoft on how it makes games: https://www.ubisoft.com/en-us/company/how-we-make-games/creative-process
+- Unity on first playtests: https://unity.com/blog/how-to-playtest-your-first-video-game
 
 The game map and the four answers a check can give are adapted from pstack by Lauren Tan, in Cursor's plugins.
 

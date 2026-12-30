@@ -159,7 +159,7 @@ export async function crewRoster(count: number, options: CrewRosterOptions = {})
   if (options.routing) {
     seedTask(tasks, {
       id: `${idPrefix}-basis`,
-      title: "The work the crew builds on",
+      title: "The work the helpers build on",
       status: "idle",
       outcome: "Reproduced and understood.",
       createdAt: Date.now() - (count + 1),
@@ -168,7 +168,7 @@ export async function crewRoster(count: number, options: CrewRosterOptions = {})
   }
   for (let i = 0; i < count; i++) {
     const model = models[i % models.length];
-    if (!model) throw new Error("Crew model example is missing");
+    if (!model) throw new Error("Helper model example is missing");
     const worktreeDir = join(userDataDir, "crew", String(i));
     mkdirSync(worktreeDir, { recursive: true });
     const routing = options.routing?.(i);
@@ -192,7 +192,7 @@ export async function crewRoster(count: number, options: CrewRosterOptions = {})
             shape: { kind: "review" as const, kind_source: "host:review" },
           }
         : {}),
-      outcome: "Preview crew waiting for the captain.",
+      outcome: "Preview crew waiting for the user.",
       // In roster order, and before each row's own dispatch and report.
       createdAt: Date.now() - (count - i),
     });

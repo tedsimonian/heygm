@@ -199,7 +199,7 @@ it("answers a browser whose return the first mate's computer did not take with w
   expect(back.status).toBe(502);
   const page = await back.text();
   expect(page).toContain("MacBook Pro &#60;is&#62; out of reach.");
-  expect(page).toContain("copy this page's address and paste it in Settings, Integrations");
+  expect(page).toContain("copy this page's address and paste it in Settings, Games and tools");
   expect(pro.asked).toEqual([
     {
       channel: "inf:integrations:sign-in-return",
@@ -294,16 +294,16 @@ it.each<{
     says: "Update HeyGM on MacBook Pro before checking for new models here.",
   },
   {
-    what: "a file from the Crewmate tab",
+    what: "a file from the Helper tab",
     channel: "inf:task:steer",
     change: "crewmate-tab-files",
     args: ["t1", "", { files: [{ name: "notes.md", text: "# Notes" }] }],
     plain: ["t1", "Carry on", {}],
-    says: "before pictures or files go from the Crewmate tab.",
+    says: "before pictures or files go from the Helper tab.",
   },
   {
     // docs/composer.md, "Files": only a home that takes a whole set reads a line longer than one frame.
-    what: "a Crewmate tab line longer than one frame of the link",
+    what: "a Helper tab line longer than one frame of the link",
     channel: "inf:task:steer",
     change: "message-picture-sets",
     args: ["t1", "a".repeat(64 * MB), {}],

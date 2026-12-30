@@ -61,16 +61,12 @@ const STACK: readonly (readonly [key: string, title: string, task: string])[] = 
     "chore(android): publish Android builds to Google Play's test tracks",
     "Android release to Google Play",
   ],
-  [
-    "INF-16111",
-    "feat(devices): hear every kept first mate's cards on a computer",
-    "Cards from every first mate",
-  ],
+  ["INF-16111", "feat(devices): hear every kept GM's cards on a computer", "Cards from every GM"],
   ["INF-16112", "Which iPad keyboard shortcuts ship first?", "iPad hardware keyboard"],
   [
     "INF-16113",
-    "fix(phone): keep the first mate where it was dragged when a card closes",
-    "First mate jumps back after a drag",
+    "fix(phone): keep the GM where it was dragged when a card closes",
+    "GM jumps back after a drag",
   ],
   [
     "INF-16114",
@@ -127,8 +123,8 @@ const STACK: readonly (readonly [key: string, title: string, task: string])[] = 
   ],
   [
     "INF-16131",
-    "Bending round corners on the crew animation: which radius?",
-    "Rounded corners for the crew animation",
+    "Bending round corners on the helpers animation: which radius?",
+    "Rounded corners for the helpers animation",
   ],
   [
     "INF-16132",
@@ -154,7 +150,7 @@ const STACK: readonly (readonly [key: string, title: string, task: string])[] = 
     "fix(secrets): say the keyring is locked before asking for a key",
     "Keyring locked message",
   ],
-  ["INF-16144", "Activity lines in the captain's language?", "Language for activity lines"],
+  ["INF-16144", "Activity lines in the user's language?", "Language for activity lines"],
   ["INF-16145", "feat(i18n): write activity lines in each language", "Activity line translations"],
   ["INF-16146", "Sign-ins for the replay set?", "Replay sign-ins"],
   ["INF-16147", "chore(tests): refresh test-times weights from main", "Test weights refresh"],

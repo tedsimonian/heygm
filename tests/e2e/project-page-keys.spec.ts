@@ -2,14 +2,8 @@ import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { projectSettings } from "./projects";
-import {
-  focusOn,
-  pressKey,
-  pressWindowKey,
-  runFromSearch,
-  typeInto,
-  untilFocused,
-} from "./windowKeys";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
+import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
  * The captain's ask: a project's settings open on a page of their own, not
@@ -32,9 +26,7 @@ test("a project's page opens, moves between its repositories and goes back by ke
     );
 
     await pressWindowKey(app, ",", ["meta"]);
-    const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-    await focusOn(projectsTab);
-    await pressKey(projectsTab, "Enter");
+    await openSettingsPlace(page, "projects", { keys: true });
 
     const line = page.locator('[data-project-group="WAL"]').getByRole("button");
     await pressKey(line, "Enter");
@@ -118,7 +110,7 @@ test("a project's page opens, moves between its repositories and goes back by ke
     await expect(line).toBeFocused();
 
     await pressKey(line, "Escape");
-    await expect(projectsTab).toHaveCount(0);
+    await expect(settingsTab(page, "projects")).toHaveCount(0);
   } finally {
     await launched.close();
   }

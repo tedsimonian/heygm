@@ -124,7 +124,7 @@ export async function openCrewWindow(): Promise<CrewWindow> {
 export async function openCrewOnComputers(count: number, crewed: string[]): Promise<void> {
   const { crewed: board } = inject("crewStory");
   const [task] = board.tasks;
-  if (!task) throw new Error("The crew story's board holds no crewmate");
+  if (!task) throw new Error("The helpers story's board holds no helper");
   const devices = Array.from({ length: count }, (_, at): DeviceView => {
     const id = `computer-${at + 1}`;
     return {

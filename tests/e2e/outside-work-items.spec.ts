@@ -160,7 +160,7 @@ async function rowTitled(page: Page, title: string): Promise<string> {
 function crewRequest(words: string): string {
   return (
     (launched?.mockProvider?.requestBodies() ?? []).find(
-      (body) => body.includes("You are a crewmate") && body.includes(words),
+      (body) => body.includes("You are a helper") && body.includes(words),
     ) ?? ""
   );
 }

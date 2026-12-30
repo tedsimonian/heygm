@@ -2,6 +2,7 @@ import { GAME_NOTEBOOK_LIMITS, type GameFact } from "@shared/game/notebook";
 import * as m from "@shared/i18n/messages.generated";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { keepTyped, useTyped } from "../app/typedWords";
 import { Button } from "../design";
 import type { HeadingRef } from "./GamePath";
 import { decide, useGamePath } from "./gamePathStore";
@@ -14,6 +15,7 @@ import { fits, TextBox, useTalking } from "./TextBox";
  */
 export function Decisions({ heading }: { heading: HeadingRef }) {
   const notebook = useGamePath((s) => s.notebook);
+  const game = useGamePath((s) => s.game?.repoId ?? "");
   const [open, setOpen] = useState<string | null>(null);
   const shown = notebook?.filter(({ page }) => !page || page.facts.length > 0);
   const close = (left?: HTMLElement | null) => {
@@ -41,6 +43,7 @@ export function Decisions({ heading }: { heading: HeadingRef }) {
                   <Decision
                     key={key}
                     fact={fact}
+                    box={`decision:${game}/${key}`}
                     open={open === key}
                     onOpen={() => setOpen(key)}
                     onClose={close}
@@ -62,12 +65,15 @@ export function Decisions({ heading }: { heading: HeadingRef }) {
 
 function Decision({
   fact,
+  box,
   open,
   onOpen,
   onClose,
   onSave,
 }: {
   fact: GameFact;
+  /** Where its new words wait until they are saved or cancelled. */
+  box: string;
   open: boolean;
   onOpen: () => void;
   onClose: (left?: HTMLElement | null) => void;
@@ -75,14 +81,24 @@ function Decision({
 }) {
   const row = useRef<HTMLLIElement>(null);
   const busy = useGamePath((s) => s.busy);
+  const forget = () => {
+    keepTyped(`${box}/says`, "");
+    keepTyped(`${box}/why`, "");
+  };
   return (
     <li ref={row} data-game-decision={fact.id}>
       {open ? (
         <DecisionForm
           fact={fact}
-          onCancel={() => onClose(row.current)}
+          box={box}
+          onCancel={() => {
+            forget();
+            onClose(row.current);
+          }}
           onSave={async (words) => {
-            if (await onSave(words)) onClose(row.current);
+            if (!(await onSave(words))) return;
+            forget();
+            onClose(row.current);
           }}
         />
       ) : (
@@ -95,7 +111,7 @@ function Decision({
             </p>
           </div>
           <Button
-            variant="ghost"
+            variant="secondary"
             size="sm"
             disabled={busy}
             aria-label={m.gameDecisionChangeLabel({ decision: fact.says })}
@@ -111,18 +127,20 @@ function Decision({
 
 function DecisionForm({
   fact,
+  box,
   onCancel,
   onSave,
 }: {
   fact: GameFact;
+  box: string;
   onCancel: () => void;
   onSave: (words: { says?: string; why?: string }) => Promise<void>;
 }) {
   const busy = useGamePath((s) => s.busy);
   // What the person started from: a helper may write a newer one while this is open.
   const [from] = useState(fact.says);
-  const [says, setSays] = useState(fact.says);
-  const [why, setWhy] = useState(fact.why ?? "");
+  const [says, setSays] = useTyped(`${box}/says`, from);
+  const [why, setWhy] = useTyped(`${box}/why`, fact.why ?? "");
   const id = useId();
   const talking = useTalking();
   const max = GAME_NOTEBOOK_LIMITS.says;
@@ -175,7 +193,7 @@ function DecisionForm({
         <span className="fm-game-grow" />
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="sm"
           disabled={busy}
           data-game-decision-remove=""

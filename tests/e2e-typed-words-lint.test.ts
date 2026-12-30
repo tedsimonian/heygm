@@ -146,7 +146,7 @@ describe("the e2e typed-words lint", () => {
     writeFileSync(
       mock,
       [
-        'export const SPAWN_PROMPT_MARKER = "commission a crewmate:";',
+        'export const SPAWN_PROMPT_MARKER = "commission a helper:";',
         'export const SHORT_MARKER = "Leave waiting";',
         'const UNEXPORTED = "Await the job queue";',
       ].join("\n"),
@@ -155,24 +155,24 @@ describe("the e2e typed-words lint", () => {
     writeFileSync(scenarioTest, 'export const OWN = "a unit test owns nothing here";');
     const standIns = standInWords([mock, scenario, scenarioTest]);
     expect([...standIns]).toEqual([
-      ["commission a crewmate:", { name: "SPAWN_PROMPT_MARKER", file: mock }],
+      ["commission a helper:", { name: "SPAWN_PROMPT_MARKER", file: mock }],
       ["Merge the release pull request", { name: "RELEASE_CARD_TITLE", file: scenario }],
     ]);
     const spec = join(dir, "journey.spec.ts");
     const helper = join(dir, "journeyHelper.ts");
     const body = [
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
-      "await input.fill(`commission a crewmate: ${TITLE}`);",
+      "await input.fill(`commission a helper: ${TITLE}`);",
       'const card = shownCard(page, "Merge the release pull request");',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
       "await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);",
       'await card.getByRole("button", { name: "Leave waiting" }).click();',
       'await card.getByRole("button", { name: "Await the job queue" }).click();',
-      'test("commission a crewmate: and Merge the release pull request", async () => {});',
+      'test("commission a helper: and Merge the release pull request", async () => {});',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
-      "await test.step(`commission a crewmate: ${TITLE}`, async () => {});",
+      "await test.step(`commission a helper: ${TITLE}`, async () => {});",
       "// e2e-typed-words: the captain's own words, which only share the stand-in's",
-      'await say(page, "please commission a crewmate: now");',
+      'await say(page, "please commission a helper: now");',
     ];
     const lines = (file: string, imports: string[]) => {
       writeFileSync(file, [...imports, ...body].join("\n"));

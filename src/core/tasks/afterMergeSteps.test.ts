@@ -603,7 +603,7 @@ describe("after-merge steps at the merge", () => {
   it("refuses a first mate's step that names a task or a project, and takes its wait as a link", () => {
     const { tasks, origin, split } = setup();
     const refusal = (step: AfterMergeStep) => tasks.delivery.afterMergeRefusal(origin.id, [step]);
-    const firstMates = "is the first mate's change in the app";
+    const firstMates = "is the GM's change in the app";
     expect(refusal({ doer: "firstmate", task: split.key })).toContain(firstMates);
     expect(refusal({ ...INF2959_RULE_STEP, project: "INF" })).toContain(firstMates);
     expect(refusal({ ...INF2959_RULE_STEP, blockedBy: [split.key] })).toBeUndefined();
@@ -860,7 +860,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
       "nothing could ever start",
     );
     expect(refusal({ doer: "firstmate", ...STORAGE_STEP, holds: [move.key] })).toContain(
-      "is the first mate's change in the app",
+      "is the GM's change in the app",
     );
   });
 });
@@ -1025,6 +1025,6 @@ describe("a step the app files at a merge", () => {
       tasks.delivery.afterMergeRefusal(origin.id, [
         { doer: "firstmate", ...CLEANUP_STEP, uses: PULL_STEP.uses },
       ]),
-    ).toContain("is the first mate's change in the app");
+    ).toContain("is the GM's change in the app");
   });
 });

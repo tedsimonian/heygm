@@ -1,6 +1,6 @@
 ---
 name: github-prs
-description: Put the captain's open proposed changes (GitHub pull requests and GitLab merge requests) in a personal panel - the app's own forge.changes read, the checks as one status dot, and what the panel shows when there are none or the app is not signed in. Read with the personal-panel skill.
+description: Put the user's open proposed changes (GitHub pull requests and GitLab merge requests) in a personal panel - the app's own forge.changes read, the checks as one status dot, and what the panel shows when there are none or the app is not signed in. Read with the personal-panel skill.
 ---
 
 # Proposed changes in a panel
@@ -29,8 +29,8 @@ export default function Panel({ reads }: PanelProps) {
 
 Things that save a round trip:
 
-- The app reads the changes with the captain's own sign-in where his projects
-  live (Settings -> Projects). The panel never reaches the network, never
+- The app reads the changes with the user's own sign-in where his projects
+  live (Settings -> Games and tools). The panel never reaches the network, never
   holds a sign-in, never reads one out of a file, and never shells out to a
   program for it - the read is the whole data source.
 - The rows arrive already shaped and newest first, from every host he signed
@@ -38,10 +38,10 @@ Things that save a round trip:
   `group/subgroup/name`), `number`, `label` (the host's own name for it:
   `#12` for a GitHub pull request, `!4` for a GitLab merge request), `title`,
   `url`, `draft`, `checks`, `updatedAt`. Render them; do not re-sort unless
-  the captain asked.
+  the user asked.
 - The read re-arrives on its own - when the sign-in changes and every few
   minutes while the panel is on a rail - so a panel needs no timer of its own.
-- `signedIn: false` is not a failure: the captain keeps his projects on this
+- `signedIn: false` is not a failure: the user keeps his projects on this
   computer, or has not signed in yet. `reachable: false` means the host could not
   be read this time; the rows are empty until it can. Neither is an error
   state with a red colour.
@@ -81,11 +81,11 @@ author and the age as well.
 Render the fact with `<Empty>`: "No open proposed changes". When `signedIn`
 is false, one calm line that says where the sign-in lives ("Sign in where
 your projects live, in Settings") - never a button, never a warning, never
-anything that suggests the captain must keep his projects anywhere but this
+anything that suggests the user must keep his projects anywhere but this
 computer.
 
 ## What not to build
 
 No merge, close or approve control. A panel is display and pointing; putting
-work in happens by talking to the first mate, which knows the task, the posture
+work in happens by talking to the GM, which knows the task, the posture
 and the checks.

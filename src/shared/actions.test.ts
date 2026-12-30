@@ -146,7 +146,7 @@ describe("action permissions and channel parity", () => {
       cardId: "app-integration-add-gitlab",
       title: "Connect GitLab",
       paragraphs: [
-        "Your GM and your crew can then reach GitLab with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.",
+        "Your GM and your helpers can then reach GitLab with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.",
         "Open Integrations to sign in to GitLab.",
       ],
       label: "Open Integrations",
@@ -155,7 +155,7 @@ describe("action permissions and channel parity", () => {
     expect(inLanguage("ja", connect)).toMatchObject({
       title: "GitLab に接続",
       paragraphs: [
-        "その後、GMと乗組員はあなたのサインインで GitLab を利用できます。読み取りも含め、どの操作も「常に許可」を選ぶまでカードで確認します。",
+        "その後、GMとヘルパーはあなたのサインインで GitLab を利用できます。読み取りも含め、どの操作も「常に許可」を選ぶまでカードで確認します。",
         "連携を開いて GitLab にサインインしてください。",
       ],
       label: "連携を開く",
@@ -167,7 +167,7 @@ describe("action permissions and channel parity", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "google", name: "Google" }] };
     expect(add.offer?.({ kind: "google" }, view, { platform: "darwin" })?.paragraphs).toEqual([
-      "Your GM and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and HeyGM asks you on a card before each message they send.",
+      "Your GM and your helpers can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and HeyGM asks you on a card before each message they send.",
       "Open Integrations to sign in to Google.",
     ]);
   });
@@ -570,7 +570,7 @@ describe("action permissions and channel parity", () => {
     // "The captain's click" alone is no ground (INF-5354).
     expect(
       groundlessExcuses({
-        "inf:app:quit": ["the captain's click", "Ends the window's program"],
+        "inf:app:quit": ["the user's click", "Ends the window's program"],
         "inf:app:start-here": ["destructive", " "],
       }),
     ).toEqual(["inf:app:quit", "inf:app:start-here"]);

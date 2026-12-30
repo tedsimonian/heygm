@@ -1,3 +1,4 @@
+import { GAME_LIMITS } from "./limits-ledger-game.ts";
 import type { LimitEntry } from "./limits.ts";
 
 const record = (way: string): LimitEntry => ({ rests: "record", way });
@@ -6,6 +7,7 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 
 /** Each limit that rests on a fact, consent or a physical limit, by file, with its way out. */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  ...GAME_LIMITS,
   // A person's hooks cross the connection with each prompt and their kept
   // copies travel in the personal set (docs/hooks.md); the list and each
   // copy stay inside one message and one set.
@@ -1302,26 +1304,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     // One page's rounds, each read with its card and answer, in one message to the window.
     CONVERSATION_PAGE_MAX: physical("refused by the channel; read the next page from the last round"),
   },
-  "src/core/gameAssets/assetFacts.ts": {
-    PIXELS_READ_MAX: physical(
-      "past 40 million pixels only the header is read, and the check says the pixels were not; the crewmate splits the sheet or looks at it",
-    ),
-  },
-  "src/core/gameAssets/checks.ts": {
-    ASSET_BYTES_MAX: physical(
-      "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
-    ),
-  },
-  "src/core/gameAssets/lineup.ts": {
-    LINEUP_MAX: physical(
-      "past 40 sprites one sheet no longer fits a card at play size; it refuses, saying so, and the crewmate draws one family at a time",
-    ),
-  },
-  "src/core/gameAssets/packs.ts": {
-    PACK_FILES_MAX: physical(
-      "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the crewmate scans one folder inside at a time",
-    ),
-  },
   "src/shared/paidJobs.ts": {
     PAID_JOB_LIMIT_DEFAULT_USD: {
       rests: "consent",
@@ -1681,40 +1663,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     UNTOLD_MAX: physical(
       "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
     ),
-  },
-  // The game's saved answers and pictures (docs/game-path.md); the answers cross
-  // to the window whole on every read.
-  "src/core/game/gameNotebook.ts": {
-    PAGE_MAX_BYTES: physical(
-      "a page over 256 KiB is not read or written over, and the answer says so; a full page the app writes is far smaller, so the person takes out what was added by hand",
-    ),
-  },
-  "src/shared/game/notebook.ts": {
-    GAME_NOTEBOOK_LIMITS: physical(
-      "a write past a size is refused with what passes: merge facts that say one thing, or start another area",
-    ),
-  },
-  "src/core/game/gamePaths.ts": {
-    JOURNEY_MAX_BYTES: physical(
-      "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",
-    ),
-    PICTURE_MAX_BYTES: physical(
-      "a picture over 50 MiB is refused in words; the person adds a smaller copy",
-    ),
-  },
-  "src/shared/game/answers.ts": {
-    GAME_LANGUAGES_MAX: physical(
-      "the 61st language is refused; the person names the rest to the GM, who can write them in the game's own pages",
-    ),
-    GAME_PITCH_MAX: physical(
-      "the field stops taking letters; the person writes the longer idea in the game's own pages or tells the GM",
-    ),
-  },
-  "src/shared/game/path.ts": {
-    GAME_PICTURES_MAX: physical(
-      "the 41st picture is refused in words; the person removes one, or keeps the rest in the game's own folder",
-    ),
-    GAME_NAME_MAX: physical("a longer name is refused; the person shortens it"),
   },
   // A game prints as much as it likes; its log is held in memory while it is played.
   "src/core/playtest/logLines.ts": {

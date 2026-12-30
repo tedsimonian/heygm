@@ -94,7 +94,7 @@ describe("ordinary merge clicks are not general consent (INF-3284)", () => {
     });
     h.supervisor.cardActions.act(card, "accept-gap");
     const citation = h.supervisor.overrides.citedCaptainWords(h.taskId, card);
-    if (!citation.ok) throw new Error("Expected the captain's exception choice");
+    if (!citation.ok) throw new Error("Expected the user's exception choice");
     expect(citation.mergeClick).toBeUndefined();
     expect(
       h.supervisor.overrides.declareOverride(h.taskId, {
@@ -112,7 +112,7 @@ describe("ordinary merge clicks are not general consent (INF-3284)", () => {
     h.supervisor.settling.approvals.endAuthorization(
       h.taskId,
       "revoked",
-      "The captain withdrew approval",
+      "The user withdrew approval",
     );
     seedDelivery(h.tasks, h.taskId, { override: h.legacy });
     const record = h.tasks.get(h.taskId);
@@ -144,7 +144,7 @@ describe("ordinary merge clicks are not general consent (INF-3284)", () => {
       // Neither a new asks-first reason with autonomy on, nor autonomy off,
       // can borrow the historical ordinary click.
       expect(
-        mergeGate(host, candidate, "merge-pr", "firstmate", "The captain decides this new merge")
+        mergeGate(host, candidate, "merge-pr", "firstmate", "The user decides this new merge")
           ?.refused,
       ).toBe("autonomy-off");
       expect(

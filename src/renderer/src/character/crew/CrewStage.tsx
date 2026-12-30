@@ -1,8 +1,8 @@
-import { awayWord } from "@shared/devices";
 import type { CrewWord } from "@shared/firstRun";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { Theme } from "@shared/preferences";
+import { TOP_BAR_HEIGHT } from "@shared/topBar";
 import type React from "react";
 import {
   useCallback,
@@ -33,20 +33,34 @@ import { prefersReducedMotion } from "../reducedMotion";
 import { stageClock, stageRateTarget } from "../stageClock";
 import "./computers.css";
 import "./scene.css";
+import { ViewControls } from "../../design/core/ViewControls";
+import type { SpotFrame } from "../cartridge/spots";
 import { ComputerPages } from "./ComputerPages";
+import { CrewCloser } from "./CrewCloser";
+import { CrewPlaces, NOTHING_SAID, placeSpots, type TableSaid } from "./CrewPlaces";
 import { CrewSummary } from "./CrewSummary";
-import { type CanvasBox, layerOf } from "./crewCanvas";
+import { closerPlace, HOLE_AIR } from "./closerPlace";
+import { type CanvasBox, CLOSEST, layerOf } from "./crewCanvas";
 import { followCrewPointer, GLYPH_TARGET_CLASS } from "./crewPointer";
 import { type FocusLightInput, type FocusLightState, lightFrame, restedLight } from "./focusLight";
 import { type Box, CREW_HOVER, inCrewZone, placeCrewSummary, type SummaryRoom } from "./hover";
-import { CREW_MODEL_LABEL, crewNameWidth } from "./modelLabels";
-import { type CrewRoster, HOME_COMPUTER } from "./roster";
-import { type Camera, type CameraFrame, keepCameraPoint, sameRoom } from "./sceneCamera";
+import type { CrewRoster } from "./roster";
+import { savedView, saveView } from "./savedView";
+import {
+  boundCamera,
+  type Camera,
+  type CameraFrame,
+  keepCameraPoint,
+  sameRoom,
+} from "./sceneCamera";
+import type { SceneCamera } from "./sceneCameraInput";
 import {
   CREW_FIT,
   FRAME_SCENE_OFFSET_CSS,
   frameScene,
   frameSceneScaleCss,
+  LANE_CSS,
+  reservedIn,
   roomKeyOf,
   sceneGlide,
   sceneHeightFit,
@@ -86,6 +100,10 @@ import "./stateWords.css";
 // watches the pointer for it: near a crewmate the stage slows, and on one it
 // pauses and that crewmate's summary opens beside it (./crewPointer.ts).
 
+/** Whether the view left the whole board, and what it can still do. */
+type ViewState = { moved: boolean; canZoomIn: boolean; canZoomOut: boolean };
+const WHOLE_VIEW: ViewState = { moved: false, canZoomIn: true, canZoomOut: false };
+
 export type CrewStageProps = {
   model: CrewRoster;
   /** The stage's square round the GM, px. */
@@ -100,6 +118,14 @@ export type CrewStageProps = {
   facts?: Readonly<Record<string, CrewFacts>>;
   /** A click on the crewmate being read. */
   onOpen?: (taskId: string) => void;
+  /** Starts a message to the GM about an area nobody works in yet. */
+  onAskGm?: (place: string) => void;
+  /** Where a computer that is away can be looked after. */
+  onDevices?: () => void;
+  /** Where the view's own buttons are drawn: over the stage, not in the scene that moves. */
+  viewHost?: HTMLElement | null | undefined;
+  /** Whether the view comes closer than full size, or leaves it. */
+  onNear?: ((near: boolean) => void) | undefined;
   /** Where a summary may sit, in window coordinates; anywhere in the window when absent. */
   summaryRoom?: () => SummaryRoom;
   /** Room changes need placement even when neither the summary nor window resizes. */
@@ -143,11 +169,15 @@ function writeStyle(element: HTMLElement, property: string, value: string): void
     element.style.setProperty(property, value);
 }
 
-/** A group's name on its mat, counter-scaled like every label. */
-function groupNameTransform(place: { x: number; labelY: number }, extent: number): string {
-  const px = (value: number) => `${Math.round(value * 10) / 10}px`;
-  return `translate(${px(extent / 2 + place.x)}, ${px(extent / 2 + place.labelY)}) translateX(-50%) scale(calc(1 / var(--crew-fit-scale)))`;
-}
+/** Holds what reaches past the stage's square, as ink: no box round it has more to hold. */
+const PAINTED: React.CSSProperties = {
+  position: "absolute",
+  left: 0,
+  top: 0,
+  width: 0,
+  height: 0,
+  contain: "layout",
+};
 
 export function CrewStage({
   model,
@@ -157,6 +187,10 @@ export function CrewStage({
   labelsInMono = false,
   facts,
   onOpen,
+  onAskGm,
+  onDevices,
+  viewHost,
+  onNear,
   summaryRoom,
   observeSummaryRoom,
   interactive = true,
@@ -176,6 +210,14 @@ export function CrewStage({
   const camera = useRef<Camera | null>(null);
   const cameraIntent = useRef<{ camera: Camera; room: CameraFrame["room"] } | null>(null);
   const paintedCenter = useRef<{ x: number; y: number } | null>(null);
+  // The view's own buttons, and what they can still do.
+  const sceneRef = useRef<SceneCamera | null>(null);
+  const [view, setView] = useState<ViewState>(WHOLE_VIEW);
+  const onNearRef = useRef(onNear);
+  onNearRef.current = onNear;
+  const kept = useRef(false);
+  // A still frame is drawn again for the view it is seen from.
+  const [stillFrom, setStillFrom] = useState("");
   const applyCamera = useCallback((next: Camera | null) => {
     camera.current = next;
     const wrap = wrapRef.current;
@@ -184,6 +226,15 @@ export function CrewStage({
     const center = next ?? frame.rest;
     paintedCenter.current = center;
     if (viewRef.current) viewRef.current.scale = center.scale;
+    const state = {
+      moved: next !== null,
+      canZoomIn: center.scale < frame.closest * 0.998,
+      canZoomOut: center.scale > frame.rest.scale * 1.002,
+    };
+    setView((was) => (JSON.stringify(was) === JSON.stringify(state) ? was : state));
+    document.documentElement.toggleAttribute("data-crew-closer-view", state.moved);
+    onNearRef.current?.(center.scale > 1);
+    if (prefersReducedMotion()) setStillFrom(next ? `${next.scale}:${next.x}:${next.y}` : "");
     const parent = wrap.parentElement;
     if (next) {
       writeStyle(wrap, "--crew-camera-scale", String(next.scale));
@@ -202,6 +253,7 @@ export function CrewStage({
   const chooseCamera = useCallback(
     (next: Camera | null, frame = cameraFrame.current) => {
       cameraIntent.current = next && frame ? { camera: next, room: frame.room } : null;
+      if (frame) saveView(next, frame.room);
       applyCamera(next);
     },
     [applyCamera],
@@ -210,10 +262,17 @@ export function CrewStage({
   const farRef = useRef<HTMLCanvasElement>(null);
   const nearRef = useRef<HTMLCanvasElement>(null);
   const nameRefs = useRef(new Map<string, HTMLButtonElement>());
-  const clusterRefs = useRef(new Map<string, HTMLDivElement>());
-  // The crew who share a place, whose names would run into each other.
-  const sharedRef = useRef("");
-  const [shared, setShared] = useState("");
+  // Where the table's names and buttons are, and what they say.
+  const spotRefs = useRef(new Map<string, HTMLElement>());
+  const spotsRef = useRef<SpotFrame[]>([]);
+  const saidRef = useRef("");
+  const [said, setSaid] = useState<TableSaid>(NOTHING_SAID);
+  // The area or computer whose list is open: it stays lit while the rest goes dim.
+  const [openPlace, setOpenPlace] = useState<string | null>(null);
+  const closerRef = useRef<HTMLDivElement>(null);
+  const holeRef = useRef<HTMLDivElement>(null);
+  const openRef = useRef(openPlace);
+  openRef.current = openPlace;
   // The crewmate the pointer is on, and the one whose name has the keyboard.
   const [hovered, setHoveredState] = useState<string | null>(null);
   const hoveredRef = useRef<string | null>(null);
@@ -426,8 +485,8 @@ export function CrewStage({
       right: anchor.x + reach,
       bottom: anchor.y + reach,
     };
-    const name = nameRefs.current.get(cm.id);
-    if (name && name.getClientRects().length > 0) {
+    const name = nameRefs.current.get(cm.id)?.parentElement?.querySelector("[data-crew-job]");
+    if (name) {
       const label = local(name.getBoundingClientRect(), 0);
       clear.left = Math.min(clear.left, label.left);
       clear.top = Math.min(clear.top, label.top);
@@ -486,8 +545,10 @@ export function CrewStage({
     const view = viewRef.current;
     const root = rootRef.current;
     const target = litTargetRef.current;
-    const cm = view && markOf(view.frame.crew, litCrewRef.current);
-    const present = Boolean(cm && cm.phase !== "leaving");
+    const shownCrew = view && markOf(view.frame.crew, litCrewRef.current);
+    // One inside a closed console lights the console.
+    const cm = shownCrew ?? (litCrewRef.current ? table.insideAt(litCrewRef.current) : null);
+    const present = Boolean(cm && shownCrew?.phase !== "leaving");
     if (root) {
       if (present && root.getAttribute("data-crew-lit") !== litCrewRef.current)
         root.setAttribute("data-crew-lit", litCrewRef.current ?? "");
@@ -506,12 +567,105 @@ export function CrewStage({
       "transform",
       `translate(${px(cm.x * view.scale - reach)}, ${px(cm.y * view.scale - reach)})`,
     );
-  }, []);
+  }, [table]);
   // Under reduced motion no frame would place it.
   // biome-ignore lint/correctness/useExhaustiveDependencies: litCrewId is the thing to place for
   useLayoutEffect(() => {
     placeLit();
   }, [litCrewId, placeLit]);
+
+  // The open list and the light on what it belongs to follow the table.
+  const placeCloser = useCallback(() => {
+    const wrap = wrapRef.current;
+    const view = viewRef.current;
+    const panel = closerRef.current;
+    const hole = holeRef.current;
+    const spot = spotsRef.current.find(({ key }) => key === openRef.current);
+    if (!wrap || !view || !panel || !hole || !spot) return;
+    const rect = wrap.getBoundingClientRect();
+    const middle = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    const box = {
+      left: middle.x + spot.x * view.scale,
+      top: middle.y + spot.y * view.scale,
+      right: middle.x + (spot.x + spot.width) * view.scale,
+      bottom: middle.y + (spot.y + spot.height) * view.scale,
+    };
+    const room = roomRef.current?.() ?? {
+      within: { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight },
+      avoid: [],
+    };
+    const px = (value: number) => `${Math.round(value)}px`;
+    writeStyle(hole, "width", px(box.right - box.left + HOLE_AIR * 2));
+    writeStyle(hole, "height", px(box.bottom - box.top + HOLE_AIR * 2));
+    writeStyle(
+      hole,
+      "transform",
+      `translate(${px(box.left - middle.x - HOLE_AIR)}, ${px(box.top - middle.y - HOLE_AIR)})`,
+    );
+    const size = { width: panel.offsetWidth, height: panel.scrollHeight + 4 };
+    const at = closerPlace(box, size, room);
+    writeStyle(panel, "max-height", px(at.most));
+    writeStyle(panel, "transform", `translate(${px(at.x - middle.x)}, ${px(at.y - middle.y)})`);
+    if (panel.hasAttribute("data-placed")) return;
+    panel.setAttribute("data-placed", "");
+    // Shown now, so it can take the focus: its first Tab is its first control.
+    panel.querySelector("h2")?.focus({ preventScroll: true });
+  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: what the list shows sets its size
+  useLayoutEffect(() => {
+    if (!openPlace) return;
+    placeCloser();
+    const panel = closerRef.current;
+    if (!panel) return;
+    const observer = new ResizeObserver(placeCloser);
+    for (const part of panel.children) observer.observe(part);
+    const stopObservingRoom = observeSummaryRoom?.(placeCloser);
+    return () => {
+      observer.disconnect();
+      stopObservingRoom?.();
+    };
+  }, [openPlace, said, placeCloser, observeSummaryRoom]);
+  const closePlace = useCallback(() => {
+    const key = openRef.current;
+    const held = closerRef.current?.contains(document.activeElement);
+    setOpenPlace(null);
+    if (key && held) spotRefs.current.get(key)?.focus({ preventScroll: true });
+  }, []);
+  const backTo = useRef<string | null>(null);
+  useEffect(() => {
+    if (!interactive || !backTo.current) return;
+    const key = backTo.current;
+    // After the message box, which takes the keyboard as a card goes.
+    const frame = requestAnimationFrame(() => {
+      backTo.current = null;
+      const { activeElement } = document;
+      if (activeElement === document.body || activeElement?.closest("[data-prompt-dock]"))
+        spotRefs.current.get(key)?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [interactive]);
+  // Escape closes it wherever the focus is, and so does a press anywhere else;
+  // a press on another area opens that one's.
+  useEffect(() => {
+    if (!openPlace) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closePlace();
+    };
+    const onDown = (event: PointerEvent) => {
+      const { target } = event;
+      if (!(target instanceof Element) || closerRef.current?.contains(target)) return;
+      if (!target.closest("[data-crew-place]")) setOpenPlace(null);
+    };
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("pointerdown", onDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("pointerdown", onDown, true);
+    };
+  }, [openPlace, closePlace]);
 
   // Placed before its first paint, and again whenever its text changes its
   // size or the window changes; under reduced motion no frame would do it.
@@ -566,6 +720,7 @@ export function CrewStage({
       viewRef,
       cameraFrame,
       camera,
+      sceneRef,
       paintedCenter,
       chooseCamera,
       pointerRef,
@@ -588,6 +743,7 @@ export function CrewStage({
     dismissedRef.current = null;
     setHovered(null);
     setFocused(null);
+    setOpenPlace(null);
   }, [interactive, setHovered]);
 
   // The project focus's light per crewmate, eased in real time over the
@@ -612,6 +768,7 @@ export function CrewStage({
     duration: null,
   });
 
+  const paged = (computers?.pages ?? 1) > 1;
   const step = useAnimationLoop(
     (real, paint, resumed) => {
       const reducedMotion = prefersReducedMotion();
@@ -625,6 +782,11 @@ export function CrewStage({
       steppedRef.current = now;
       const light = lightRef.current;
       light.duration ??= motionToken(document.documentElement, "--dur-med");
+      const { rails: railsNow, lane } = sceneGlide(wrapRef.current);
+      table.room = {
+        width: Math.max(1, viewportWidth - railsNow.left - railsNow.right),
+        height: Math.max(1, viewportHeight - reservedIn(viewportHeight, paged) - lane),
+      };
       const frame = lightFrame(
         table.arrange(crewFrame, model.clusters(), now, reducedMotion),
         focusRef.current,
@@ -664,16 +826,11 @@ export function CrewStage({
         writeStyle(canvas, "left", `${extent / 2 - middle.x}px`);
         writeStyle(canvas, "top", `${extent / 2 - middle.y}px`);
       }
-      const near = layerOf(nearRef.current, box);
-      const far = layerOf(farRef.current, box);
+      const scaleNow = camera.current?.scale ?? 0;
+      const near = layerOf(nearRef.current, box, scaleNow);
+      const far = layerOf(farRef.current, box, scaleNow);
       if (!near || !far) return;
       pictureRef.current = true;
-      const sharedIds = table.shown().shared;
-      const sharedKey = [...sharedIds].sort().join(",");
-      if (sharedRef.current !== sharedKey) {
-        sharedRef.current = sharedKey;
-        setShared(sharedKey);
-      }
       // The scene fits the room the open panels leave and slides into it
       // (./sceneFrame.ts). The stylesheet glides the room and the reach and
       // holds the same rule over them, so the scale here is read from the
@@ -681,12 +838,13 @@ export function CrewStage({
       const wrapNow = wrapRef.current;
       if (wrapNow) {
         const reach = table.reach();
+        writeStyle(wrapNow, "--crew-console-y", `${table.consoleY()}px`);
         writeStyle(wrapNow, "--crew-reach-left", `${reach.left}px`);
         writeStyle(wrapNow, "--crew-reach-right", `${reach.right}px`);
         writeStyle(
           wrapNow,
           "--crew-rest-scale",
-          frameSceneScaleCss(sceneHeightFitCss(frame.scene)),
+          frameSceneScaleCss(sceneHeightFitCss(frame.scene, paged)),
         );
       }
       const glide = sceneGlide(wrapNow);
@@ -697,18 +855,27 @@ export function CrewStage({
         width: viewportWidth,
         rails: glide.rails,
         reach: glide.reach,
-        heightFit: sceneHeightFit(frame.scene, viewportHeight),
+        heightFit: sceneHeightFit(frame.scene, viewportHeight, paged, glide.lane),
       });
       if (wrapNow) {
         const parent = wrapNow.parentElement?.getBoundingClientRect();
         const intent = cameraIntent.current;
         const halfHeight = Math.max(extent / 2, frame.scene.halfHeight);
-        const roomHeight = Math.max(0, viewportHeight - CREW_FIT.reservePx);
-        // The moved room keeps its vertical origin; only the viewport changes its height.
+        const roomHeight = Math.max(
+          0,
+          viewportHeight - reservedIn(viewportHeight, paged) - glide.lane,
+        );
+        // The moved room keeps its vertical origin; only the viewport and the messages change its height.
         const top = intent
           ? intent.room.top
           : (parent ? parent.top + parent.height / 2 : viewportHeight / 2) - roomHeight / 2;
         const y = top + roomHeight / 2;
+        if (wrapNow.parentElement)
+          writeStyle(
+            wrapNow.parentElement,
+            "--crew-top-least",
+            table.alone ? "0px" : `${TOP_BAR_HEIGHT + frame.scene.halfHeight * fit}px`,
+          );
         const next: CameraFrame = {
           rest: { x: viewportWidth / 2 + offset, y, scale: fit },
           room: {
@@ -723,12 +890,26 @@ export function CrewStage({
             top: -halfHeight,
             bottom: halfHeight,
           },
+          closest: CLOSEST,
         };
         const previous = cameraFrame.current;
         cameraFrame.current = next;
+        if (!kept.current) {
+          // The board opens as it was left.
+          kept.current = true;
+          const own = savedView(next.room);
+          if (own) {
+            cameraIntent.current = { camera: own, room: next.room };
+            applyCamera(boundCamera(next, own));
+          }
+        }
         const current = camera.current;
-        // Rebounding during a resize or panel glide must not discard the chosen scene point.
-        if (intent && previous && !sameRoom(previous.room, next.room)) {
+        // Rebounding during a resize, a panel's glide or the board's growth must not discard the chosen scene point.
+        if (
+          intent &&
+          previous &&
+          !(sameRoom(previous.room, next.room) && sameRoom(previous.scene, next.scene))
+        ) {
           applyCamera(keepCameraPoint(next, intent.camera, intent.room));
         } else if (current) applyCamera(current);
         const root = document.documentElement;
@@ -768,6 +949,32 @@ export function CrewStage({
         "crewArrows",
         frame.links.map((link) => `${link.kind}:${link.fromId}>${link.toId}`).join(" "),
       );
+      const spots = table.spots(scale);
+      spotsRef.current = spots;
+      const { boards, piles } = table.shown();
+      const saidNow: TableSaid = {
+        places: table.said(),
+        boards: boards.map(({ id, side, closed, working, asks, on }) => ({
+          id,
+          side,
+          closed,
+          working,
+          asks,
+          dark: on < 0.5,
+        })),
+        piles: [...piles],
+      };
+      const saidKey = JSON.stringify(saidNow);
+      if (saidRef.current !== saidKey) {
+        saidRef.current = saidKey;
+        setSaid(saidNow);
+      }
+      placeSpots(spotRefs.current, spots, extent);
+      if (openRef.current) {
+        // A computer that was unplugged, or a tray nobody rests in, takes their list with them.
+        if (spots.some(({ key }) => key === openRef.current)) placeCloser();
+        else setOpenPlace(null);
+      }
       if (shownRef.current) placeSummary();
       placeLit();
       const present = new Set<string>();
@@ -777,17 +984,13 @@ export function CrewStage({
         if (element.parentElement && !element.parentElement.hasAttribute("data-painted"))
           element.parentElement.setAttribute("data-painted", "");
         present.add(cm.id);
-        const glyphTarget = sharedIds.has(cm.id) || !names?.[cm.id];
-        const y = glyphTarget ? cm.y : (table.nameTop(cm.id, scale) ?? cm.y);
-        const transform = `translate(${extent / 2 + cm.x}px, ${extent / 2 + y}px)`;
+        const transform = `translate(${extent / 2 + cm.x}px, ${extent / 2 + cm.y}px)`;
         if (element.parentElement?.style.transform !== transform)
           element.parentElement?.style.setProperty("transform", transform);
-        const width = `${glyphTarget ? Math.max(24, cm.size) : crewNameWidth(cm, scale, table.reach().right)}px`;
-        if (element.style.width !== width) element.style.width = width;
-        const height = glyphTarget ? `${Math.max(24, cm.size)}px` : "";
-        if (element.style.height !== height) element.style.height = height;
-        if (element.classList.contains(GLYPH_TARGET_CLASS) !== glyphTarget)
-          element.classList.toggle(GLYPH_TARGET_CLASS, glyphTarget);
+        const size = `${Math.max(24 / scale, cm.size)}px`;
+        if (element.style.width !== size) element.style.width = size;
+        if (element.style.height !== size) element.style.height = size;
+        if (element.parentElement) writeStyle(element.parentElement, "--crew-mate-size", size);
         if (cm.computerId && element.dataset.crewComputer !== cm.computerId)
           element.dataset.crewComputer = cm.computerId;
         else if (!cm.computerId && element.dataset.crewComputer)
@@ -798,15 +1001,11 @@ export function CrewStage({
           element.parentElement?.style.setProperty("opacity", opacity);
       }
       for (const [id, element] of nameRefs.current) if (!present.has(id)) element.hidden = true;
-      for (const [id, element] of clusterRefs.current) {
-        const place = table.boardName(id);
-        if (place) writeStyle(element, "transform", groupNameTransform(place, extent));
-      }
       if (wordRef.current) placeWord();
       publishTable(near.canvas, table);
       paintTable(near, far, box, table, now, reducedMotion);
     },
-    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}`,
+    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${paged}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}:${stillFrom}`,
     { followsCards: true },
   );
   // While the loop is stopped, each change to the crew steps it once, so the
@@ -826,8 +1025,8 @@ export function CrewStage({
         const view = viewRef.current;
         // Given-back layers hold no picture; their first frame seen draws the still.
         if (!view || figuresGiveBack(true)) return;
-        const near = layerOf(nearRef.current, view.box);
-        const far = layerOf(farRef.current, view.box);
+        const near = layerOf(nearRef.current, view.box, view.scale);
+        const far = layerOf(farRef.current, view.box, view.scale);
         if (!near || !far) return;
         paintTable(near, far, view.box, table, view.now, true);
       });
@@ -849,7 +1048,6 @@ export function CrewStage({
     display: "block",
     pointerEvents: "none",
   };
-  const sharedNames = new Set(shared.split(",").filter(Boolean));
   // One mounted summary, brackets and hairline move with their container.
   // Only a no-clear-placement summary uses the root beside PeekSummary.
   const summaryLayer =
@@ -889,6 +1087,7 @@ export function CrewStage({
           // writes the scene's reach and, with several computers, its fit.
           "--crew-room-left": "var(--crew-stage-rail-left)",
           "--crew-room-right": "var(--crew-stage-rail-right)",
+          "--crew-lane": LANE_CSS,
           "--crew-reach-left": "0px",
           "--crew-reach-right": "0px",
           "--crew-rest-scale": frameSceneScaleCss("1"),
@@ -907,14 +1106,16 @@ export function CrewStage({
             width: extent,
             height: extent,
             pointerEvents: "none",
+            contain: "layout",
             // The scene's fit is declared on the wrap above, so the slide
             // and every counter-scaled label read the same one.
-            "--crew-name-gap": `${CREW_MODEL_LABEL.gapPx}px`,
             transform: "scale(var(--crew-fit-scale))",
           } as React.CSSProperties
         }
       >
-        <canvas ref={farRef} data-crew-layer="far" style={layerStyle} />
+        <div style={PAINTED}>
+          <canvas ref={farRef} data-crew-layer="far" style={layerStyle} />
+        </div>
         <div
           style={{
             position: "absolute",
@@ -926,24 +1127,29 @@ export function CrewStage({
         >
           {children}
         </div>
-        <canvas
-          ref={nearRef}
-          data-crew-layer="near"
-          role="img"
-          aria-label={m.crewOrbitLabel({ working: formatNumber(0), idle: formatNumber(0) })}
-          style={layerStyle}
-        />
+        <div style={PAINTED}>
+          <canvas
+            ref={nearRef}
+            data-crew-layer="near"
+            role="img"
+            aria-label={m.crewOrbitLabel({ working: formatNumber(0), idle: formatNumber(0) })}
+            style={layerStyle}
+          />
+        </div>
         <fieldset
           className="fm-crew-model-names"
           aria-label={m.crewLabels()}
           data-crew-labels-mono={labelsInMono ? "" : undefined}
         >
+          {/* The console alone shows no cartridge, so none can be reached. */}
           {Object.entries(
-            computers
-              ? Object.fromEntries(
-                  model.present().map((id) => [id, names?.[id] ?? facts?.[id]?.task.title ?? id]),
-                )
-              : (names ?? {}),
+            table.alone
+              ? {}
+              : computers
+                ? Object.fromEntries(
+                    model.present().map((id) => [id, names?.[id] ?? facts?.[id]?.task.title ?? id]),
+                  )
+                : (names ?? {}),
           ).map(([id, name]) => (
             <div className="fm-crew-model-anchor" data-crew-model-anchor={id} key={id}>
               <button
@@ -952,7 +1158,7 @@ export function CrewStage({
                   else nameRefs.current.delete(id);
                 }}
                 type="button"
-                className="fm-crew-model-name"
+                className={`fm-crew-model-name ${GLYPH_TARGET_CLASS}`}
                 data-crew-model-name={id}
                 aria-label={name}
                 aria-expanded={inspecting === id}
@@ -965,45 +1171,32 @@ export function CrewStage({
                   if (event.key === "Escape") event.currentTarget.blur();
                 }}
               >
-                {sharedNames.has(id) || !names?.[id] ? (
-                  <span className="fm-computer-crew-accessible">{name}</span>
-                ) : (
-                  name
-                )}
+                <span className="fm-computer-crew-accessible">{name}</span>
               </button>
+              {inspecting === id && names?.[id] && (
+                <span className="fm-crew-job" data-crew-job="" aria-hidden="true">
+                  {name}
+                </span>
+              )}
             </div>
           ))}
         </fieldset>
-        {clusters.map((cluster) => (
-          <div
-            key={cluster.id}
-            ref={(node) => {
-              if (node) clusterRefs.current.set(cluster.id, node);
-              else clusterRefs.current.delete(cluster.id);
-            }}
-            className="fm-computer-name"
-            data-computer-cluster={cluster.id}
-            data-computer-reachable={cluster.reachable}
-            style={{
-              left: 0,
-              top: 0,
-              transform: groupNameTransform(
-                table.boardName(cluster.id) ?? { x: 0, labelY: 0 },
-                extent,
-              ),
-            }}
-          >
-            <span>{cluster.name}</span>
-            {!cluster.reachable &&
-              (cluster.away ? (
-                <span className="fm-computer-away">
-                  {awayWord(cluster.away === "connecting", cluster.away === "updating")}
-                </span>
-              ) : (
-                <span className="fm-computer-unreachable">{m.crewOutOfReach()}</span>
-              ))}
-          </div>
-        ))}
+        <CrewPlaces
+          said={said}
+          clusters={clusters}
+          homeNamed={byProject}
+          open={openPlace}
+          interactive={interactive}
+          onPress={(key) => setOpenPlace((now) => (now === key ? null : key))}
+          hold={(key, node) => {
+            if (!node) {
+              spotRefs.current.delete(key);
+              return;
+            }
+            spotRefs.current.set(key, node);
+            placeSpots(new Map([[key, node]]), spotsRef.current, extent);
+          }}
+        />
         <div className="fm-crew-state-words" aria-live="off">
           <div className="fm-crew-state-word-anchor">
             {word && (
@@ -1027,7 +1220,7 @@ export function CrewStage({
           </div>
         </div>
       </div>
-      {computers && computers.pages > 1 && (
+      {computers && paged && (
         <ComputerPages
           computers={computers}
           byProject={byProject}
@@ -1035,6 +1228,37 @@ export function CrewStage({
           extent={extent}
           viewportHeight={viewportHeight}
         />
+      )}
+      {openPlace && (
+        <>
+          <div ref={holeRef} className="fm-crew-lit" aria-hidden="true" />
+          <CrewCloser
+            ref={closerRef}
+            key={openPlace}
+            place={openPlace}
+            said={said}
+            clusters={clusters}
+            facts={facts}
+            onOpen={(id) => {
+              // Reached from the keyboard, the place takes the focus back once the card has gone.
+              backTo.current = closerRef.current?.querySelector(":focus-visible")
+                ? openPlace
+                : null;
+              setOpenPlace(null);
+              onOpen?.(id);
+            }}
+            onClose={closePlace}
+            onAskGm={
+              onAskGm &&
+              ((place) => {
+                setOpenPlace(null);
+                onAskGm(place);
+              })
+            }
+            // Only a computer has a row in Devices; a project's group has none.
+            onDevices={byProject ? undefined : onDevices}
+          />
+        </>
       )}
       {/* The lit crewmate's brackets (INF-237): the summary's brackets alone. */}
       {litCrewId && (
@@ -1055,6 +1279,26 @@ export function CrewStage({
       {/* A permanent last slot keeps the summary above later-mounted stage
           controls, outside the fitted formation so its type is never scaled. */}
       <div ref={summaryStageRef} style={{ display: "contents" }} />
+      {viewHost &&
+        interactive &&
+        createPortal(
+          <>
+            {/* The board, closer up, goes under the top bar; the bar's words stay readable. */}
+            <div className="fm-crew-view-top" data-shown={view.moved} aria-hidden="true" />
+            <div className="fm-crew-view" data-crew-view="">
+              <ViewControls
+                {...view}
+                onZoom={(way) => sceneRef.current?.zoom(way)}
+                onReset={() => {
+                  // The buttons go once the view is back, so the keyboard stays on the stage.
+                  wrapRef.current?.focus({ preventScroll: true });
+                  sceneRef.current?.reset();
+                }}
+              />
+            </div>
+          </>,
+          viewHost,
+        )}
       {summaryLayer && summaryHost ? createPortal(summaryLayer, summaryHost) : null}
     </div>
   );

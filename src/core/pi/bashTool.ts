@@ -24,7 +24,7 @@ const BASH_PARAMETERS = Type.Object({
   description: Type.Optional(
     Type.String({
       description:
-        'What the command does, in one short line of plain words in the active voice, such as "Run the unit tests". The task\'s record shows it to the captain.',
+        'What the command does, in one short line of plain words in the active voice, such as "Run the unit tests". The task\'s record shows it to the user.',
     }),
   ),
 });

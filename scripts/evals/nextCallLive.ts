@@ -354,7 +354,7 @@ export async function nextCallLive<C extends NextCallCase>(
   deps: { underClient?: () => boolean; crewFolder?: string; once?: typeof nextCallOnce } = {},
 ): Promise<"finished" | "failed" | typeof CLIENT_ENDED> {
   const underClient = deps.underClient ?? claudeCrewClient();
-  if (!underClient()) throw new Error("A live next-call round must run under the Claude crewmate's own client");
+  if (!underClient()) throw new Error("A live next-call round must run under the Claude helper's own client");
   const configDir = claudeAccountFolder(input.userData, input.account, deps.crewFolder ?? claudeCrewFolder());
   const once = deps.once ?? nextCallOnce;
   sweepForks(configDir, input.scratchRoot);

@@ -60,7 +60,9 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
   await test.step("it says its version", async () => {
     const version = work(["version"], me.env);
     expect(await version.exited, version.error()).toBe(0);
-    expect(version.lines()).toEqual([expect.stringMatching(/^HeyGM \d+\.\d+\.\d+ · contract /)]);
+    expect(version.lines()).toEqual([
+      expect.stringMatching(/^HeyGM \d+\.\d+\.\d+(-beta\.\d+)? · contract /),
+    ]);
   });
 
   await test.step("it joins only once the person types yes, as its own macOS user", async () => {

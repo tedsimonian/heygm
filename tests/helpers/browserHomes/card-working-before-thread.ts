@@ -18,6 +18,8 @@ type Input = {
   firstmateTitle: string;
   /** What the crewmate wrote on its timeline during the turn that runs. */
   doing: string;
+  /** The crewmate's card only tells, so it has no choices to look at. */
+  note?: boolean;
 };
 
 /** Each card's thread and the crewmate's record, read while its card shows. */
@@ -33,7 +35,7 @@ export const asked: HomeRead[] = [
  */
 export default function seed(
   userDataDir: string,
-  { theme, title, firstmateTitle, doing }: Input,
+  { theme, title, firstmateTitle, doing, note = false }: Input,
 ): void {
   const db = openDatabase(userDataDir);
   try {
@@ -56,10 +58,12 @@ export default function seed(
       body: "<p>Draw the preview at 1280 px so its words read at their real size.</p>",
       status: "ready",
       createdAt: Date.now(),
-      actions: [
-        { id: "later", label: "Save and defer", variant: "secondary" },
-        { id: "build", label: "Approve and build", variant: "primary", default: true },
-      ],
+      actions: note
+        ? []
+        : [
+            { id: "later", label: "Save and defer", variant: "secondary" },
+            { id: "build", label: "Approve and build", variant: "primary", default: true },
+          ],
     });
     cards.upsert({
       id: FIRSTMATE_CARD,

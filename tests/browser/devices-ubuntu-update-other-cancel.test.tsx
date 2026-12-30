@@ -11,6 +11,7 @@ import {
   held,
   MINI,
   openDevices,
+  openDevicesPage,
   STUDIO,
   selectDevice,
   shown,
@@ -51,7 +52,7 @@ test("canceling another update's question while the Ubuntu worker's corrected ad
   await openWindow(bridge);
   await openDevices();
 
-  // An ordinary Remote Login update of the Studio asks for its password.
+  // An ordinary Remote Login update of the Studio starts and is still waiting.
   await selectDevice(studio.id);
   await userEvent.click(
     button(
@@ -59,13 +60,6 @@ test("canceling another update's question while the Ubuntu worker's corrected ad
       m.settingsDevicesMatchNamed({ device: "Mac Studio" }),
     ),
   );
-  studioAnswer.resolve({
-    asks: "password",
-    address: studioAddress,
-    for: "update",
-    deviceId: studio.id,
-  });
-  const studioQuestion = await shown(`[data-device-password-question="${studioAddress}"]`);
 
   // The worker's saved address reaches another account: its form opens prefilled, saying why.
   await selectDevice(worker.id);
@@ -89,10 +83,18 @@ test("canceling another update's question while the Ubuntu worker's corrected ad
   await expect
     .poll(() => bridge.requests("inf:devices:update").at(-1))
     .toEqual([worker.id, { address: corrected }]);
+  await openDevicesPage("list");
+  studioAnswer.resolve({
+    asks: "password",
+    address: studioAddress,
+    for: "update",
+    deviceId: studio.id,
+  });
+  const studioQuestion = await shown(`[data-device-password-question="${studioAddress}"]`);
   await userEvent.click(button(studioQuestion, "Cancel"));
   await gone(`[data-device-password-question="${studioAddress}"]`);
 
-  // The worker's answer to the corrected address still arrives beneath it.
+  // The worker's answer to the corrected address still opens on its own page.
   workerAnswer.resolve({
     asks: "password",
     address: corrected,

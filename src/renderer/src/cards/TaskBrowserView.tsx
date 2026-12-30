@@ -8,7 +8,6 @@ import {
   attachmentStanding,
   blockedWords,
   browserDriverOf,
-  CLOSE_PAGE_LABEL,
   canOpenAgain,
   googleRefusedWords,
   heldHttpOffer,
@@ -17,15 +16,12 @@ import {
   OPEN_AGAIN_LABEL,
   onTypedHttps,
   REPORT_PROBLEM_DRAFT,
-  RETURN_CONTROL_LABEL,
-  RETURN_CONTROL_NOTICE,
   SHOW_CHROME_WINDOW_LABEL,
   STALE_ATTACHMENT_WORDS,
   signInCaption,
   signInPlace,
   signInRuleLegend,
   stopViewWords,
-  TAKE_CONTROL_LABEL,
   TASK_BROWSER_PAGE,
   TASK_BROWSER_PAGE_MAX,
   TASK_BROWSER_PAGE_MIN,
@@ -39,7 +35,7 @@ import {
   USE_PASSKEY_LABEL,
   USE_WITHOUT_ASKING_LABEL,
   unansweredWords,
-  VIEW_DRIVER_WORDS,
+  viewDriverWords,
 } from "@shared/taskBrowser";
 import { taskFactsOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
@@ -58,6 +54,7 @@ import { pressesSoFar } from "../app/presses";
 import { openSavedSignIns } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
 import { useModelNames } from "../app/useModelNames";
+import { useHelperOf } from "../character/cartridge/useHelperOf";
 import { Button, IconButton, RowMenu, StatusDot } from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
 import { CARD_MAX_HEIGHT, cardFloor } from "../design/cards/ResponseCard";
@@ -835,7 +832,8 @@ export function TaskBrowserView({
   const fact = detail?.browser;
   const room = usePageRoom(taskId, maximized, fact?.state === "open");
   const driver: TaskBrowserDriver = detail ? browserDriverOf(detail, fact) : "nobody";
-  const who = VIEW_DRIVER_WORDS[driver];
+  const helper = useHelperOf(taskId) ?? m.helperNamePlain();
+  const who = viewDriverWords(driver, helper);
   const captain = fact?.state === "open" && driver === "captain";
   // With Point at on the pointer and the keys mark, and none reaches the page.
   const takesKeys = captain && offWords === null && !point.on;
@@ -1021,7 +1019,7 @@ export function TaskBrowserView({
 
   if (there !== null || !fact || fact.state === "stopped") {
     const stopped = fact?.state === "stopped" ? fact : null;
-    const words = there ?? (stopped ? stopViewWords(stopped) : null);
+    const words = there ?? (stopped ? stopViewWords(stopped, helper) : null);
     const again = there === null && stopped !== null && canOpenAgain(stopped);
     const openAgain = async () => {
       setOpening(true);
@@ -1207,9 +1205,9 @@ export function TaskBrowserView({
     driver === "captain" ? (
       // A browser his own click opened has no crewmate to hand to: it closes.
       fact.own ? (
-        controlButton(CLOSE_PAGE_LABEL, () => void handOver("return"), "primary", false)
+        controlButton(m.cardPageClose(), () => void handOver("return"), "primary", false)
       ) : (
-        controlButton(RETURN_CONTROL_LABEL, () => void handOver("return"), "primary", true)
+        controlButton(m.cardPageGive(), () => void handOver("return"), "primary", true)
       )
     ) : driver === "taking" ? (
       // The crewmate's current action finishes first: the place shows that, with no button.
@@ -1230,7 +1228,7 @@ export function TaskBrowserView({
       </span>
     ) : (
       controlButton(
-        TAKE_CONTROL_LABEL,
+        m.cardPageTake(),
         () => void handOver("take"),
         driver === "waiting" ? "primary" : "secondary",
         true,
@@ -1491,7 +1489,7 @@ export function TaskBrowserView({
               }}
             >
               <p style={{ margin: 0, lineHeight: "var(--leading-normal)" }}>
-                {m.cardBrowserCrewmateCannotSee()} {RETURN_CONTROL_NOTICE}
+                {m.cardPageCannotSee({ helper })} {m.cardPageGiveNotice({ helper })}
               </p>
               {kept && (
                 <fieldset
@@ -1566,7 +1564,7 @@ export function TaskBrowserView({
                     onChange={(event) => setHidePage(event.target.checked)}
                     style={{ margin: 0, flex: "none", accentColor: "var(--accent)" }}
                   />
-                  {m.cardBrowserHidePage()}
+                  {m.cardPageHide({ helper })}
                 </label>
               )}
             </div>

@@ -95,7 +95,7 @@ export async function checkInstallTree(
   }
   if ((await options.reservedIds()).includes(id)) {
     return {
-      refusal: `"${id}" is already one of the app's panels or one of the captain's own.`,
+      refusal: `"${id}" is already one of the app's panels or one of the user's own.`,
       file: ".",
       fix: "Give the panel's folder another name, or the repository when the panel is at its top.",
     };

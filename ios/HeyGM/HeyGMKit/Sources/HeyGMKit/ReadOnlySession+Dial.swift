@@ -17,6 +17,11 @@ extension ReadOnlySession {
         let overTailscale: Bool
     }
 
+    /// The Tailscale transports a round made, held in a class so its tasks and the session can share the list.
+    private final class CreatedTransports: Sendable {
+        let list = Mutex<[PinnedTransport]>([])
+    }
+
     private nonisolated static func open(_ attempt: Attempt) async -> Dial {
         if attempt.delay > .zero { try? await Task.sleep(for: attempt.delay) }
         if Task.isCancelled { attempt.transport.close(); return .failed(status: nil) }
@@ -94,11 +99,11 @@ extension ReadOnlySession {
         guard !directAttempts.isEmpty || !tailscaleSteps.isEmpty else { return nil }
         let pin = mac.pin
         let proxyProvider = tailscaleProxyProvider
-        let createdTailscale = Mutex<[PinnedTransport]>([])
+        let createdTailscale = CreatedTransports()
         var kept: PinnedTransport?
         defer {
             for attempt in directAttempts where attempt.transport !== kept { attempt.transport.close() }
-            for transport in createdTailscale.withLock({ $0 }) where transport !== kept { transport.close() }
+            for transport in createdTailscale.list.withLock({ $0 }) where transport !== kept { transport.close() }
         }
         return await withTaskGroup(of: Dial.self) { group in
             for attempt in directAttempts { group.addTask { await Self.open(attempt) } }
@@ -107,7 +112,7 @@ extension ReadOnlySession {
                     if delay > .zero { try? await Task.sleep(for: delay) }
                     guard !Task.isCancelled, let proxy = await proxyProvider?() else { return .failed(status: nil) }
                     return await Self.openTailscale(tsAddresses, pin: pin, phone: phone, proxy: proxy) { transport in
-                        createdTailscale.withLock { $0.append(transport) }
+                        createdTailscale.list.withLock { $0.append(transport) }
                     }
                 }
             }

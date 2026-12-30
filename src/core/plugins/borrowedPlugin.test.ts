@@ -54,13 +54,13 @@ describe("skills and plugins made for other tools", () => {
       });
 
       const said = await h.installer.install({ source: "path", spec: source });
-      expect(said).toContain("Only the captain's consent card adds it");
+      expect(said).toContain("Only the user's consent card adds it");
       expect(cardOf(h, "boss-fights")).toBeUndefined();
       const card = cardOf(h, "my-skills");
       expect(card?.title).toBe("Add my-skills?");
       expect(card?.body).toContain("<dd>boss-fights, jump-feel</dd>");
-      expect(card?.body).toContain("each time a crewmate starts");
-      expect(card?.body).toContain("Your GM and crew will follow its guidance.");
+      expect(card?.body).toContain("each time a helper starts");
+      expect(card?.body).toContain("Your GM and helpers will follow its guidance.");
       expect(addedSkills(h)).not.toContain("boss-fights");
 
       h.supervisor.cardActions.act(consentCardId("my-skills"), "add");
@@ -162,7 +162,7 @@ describe("skills and plugins made for other tools", () => {
       await h.installer.install({ source: "path", spec: source });
       const card = cardOf(h, "game-languages");
       expect(card?.body).toContain("yours stay in use: game-languages");
-      expect(card?.body).not.toContain("each time a crewmate starts");
+      expect(card?.body).not.toContain("each time a helper starts");
     }));
 
   it("counts only the skills against the size limit, not the rest of the repository", () =>

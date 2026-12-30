@@ -45,8 +45,7 @@ describe("the size check", () => {
       "scripts/bench/data/empty-patch-sweep.json",
       "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js",
       "android/kit/src/main/kotlin/com/heygm/kit/PhoneMessages.generated.kt",
-      ".claude/skills/heygm-design/vendor/react-dom.development.js",
-      ".claude/skills/heygm-design/_ds_bundle.js",
+      "packaging/vendor/react-dom.development.js",
       "tests/fixtures/replay/fleet-captain-only/tables.json",
     ])
       expect(isCodeFile(path), path).toBe(false);

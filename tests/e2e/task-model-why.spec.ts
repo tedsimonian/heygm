@@ -23,6 +23,7 @@ import {
   expandDock,
   nowRow,
   openGroup,
+  openRecordDetails,
   recordCard,
   restOnRow,
   rowSummaryBody,
@@ -205,7 +206,7 @@ function startCrewTask(userDataDir: string): string {
 async function openRecord(app: LaunchedApp, key: string): Promise<Locator> {
   await pressKey(nowRow(app.page, key), "Enter");
   await expect(recordCard(app.page)).toBeVisible();
-  return taskFact(recordCard(app.page), "why");
+  return taskFact(await openRecordDetails(app.page), "why");
 }
 
 /**

@@ -324,6 +324,14 @@ class Bench {
     this.reach({ ...reading, fastestNs: 6_000, ...(before ? { before } : {}) });
   }
 
+  /** A heartbeat of a main thread at rest, which posts nothing: the watchdog only finds its stamp. */
+  quietBeat(): void {
+    const at = process.hrtime.bigint();
+    Atomics.store(this.beatClock, 0, at);
+    if (this.before) this.before = { ...this.before, at };
+    this.beatAt = Date.now();
+  }
+
   /** The main thread answers a stall's request with the JavaScript it runs then. */
   answer(stall: number): void {
     const answer = this.paths.get(stall);
@@ -497,6 +505,39 @@ function useBenchClock(): void {
 // it goes on, even when its own write of the record waits on the disk."
 describe("a stall's call path", () => {
   useBenchClock();
+
+  // INF-15537: heartbeats at rest post nothing, and the watchdog sleeps
+  // between looks. The spins of freezeRecorder.integration.test.ts have the
+  // same lengths on the real clock, where a busy computer decides when each
+  // thread runs. Here each look comes exactly when it is set.
+  it("is asked for the moment the silence reaches the line, wherever the watchdog's last look fell", () => {
+    for (let atRest = 0; atRest <= 12; atRest += 1) {
+      vi.clearAllTimers();
+      const bench = new Bench(new Map());
+      bench.beat();
+      const spins = [150, 80, 60, 40];
+      for (const ms of spins) {
+        for (let beat = 0; beat < atRest; beat += 1) {
+          vi.advanceTimersByTime(10);
+          bench.quietBeat();
+        }
+        const stall = bench.ended;
+        const words = `${ms} ms after ${atRest} heartbeats at rest`;
+        vi.advanceTimersByTime(Math.min(ms, LINE_MS - 1));
+        expect(bench.asked.has(stall), words).toBe(false);
+        if (ms >= LINE_MS) {
+          vi.advanceTimersByTime(1);
+          expect(bench.asked.has(stall), words).toBe(true);
+          bench.answer(stall);
+          vi.advanceTimersByTime(ms - LINE_MS);
+        }
+        bench.beat();
+      }
+      const lines = counted(bench.posted);
+      expect(lines.map((line) => ("wallMs" in line ? line.wallMs : null))).toEqual([150, 80, 60]);
+      expect(lines.every((line) => "frames" in line && line.frames.length)).toBe(true);
+    }
+  });
 
   /** A stall whose request the main thread has yet to answer, though it has run JavaScript since. */
   const owed = ({ bench }: Order) => [...bench.paths.keys()].find((stall) => stall < bench.ended);

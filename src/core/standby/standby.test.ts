@@ -320,7 +320,7 @@ describe("keeping a copy on other computers", () => {
 
     for (let index = 0; index < 20; index++)
       seedTask(at.tasks, { id: `task-${index}`, title: `Task ${index}`, status: "queued" });
-    at.knowledge.prepare("INSERT INTO notes (text) VALUES (?)").run("the captain likes tea");
+    at.knowledge.prepare("INSERT INTO notes (text) VALUES (?)").run("the user likes tea");
     appendFileSync(join(at.userData, "crewmates", "t1", "transcript.jsonl"), '{"line":2}\n');
     mkdirSync(join(at.userData, "crewmates", "t2"), { recursive: true });
     writeFileSync(join(at.userData, "crewmates", "t2", "card.html"), "<p>hello</p>");
@@ -1005,7 +1005,7 @@ describe("a full copy of a database larger than one read holds", () => {
     const at = home();
     at.knowledge
       .prepare("INSERT INTO notes (text) VALUES (?)")
-      .run("the captain keeps a copy on the Mac mini");
+      .run("the user keeps a copy on the Mac mini");
     seedTask(at.tasks, { id: "task-1", title: "Task 1", status: "queued" });
     const one = computer("one");
     const { s, state } = stream(at, [one]);
@@ -1022,9 +1022,7 @@ describe("a full copy of a database larger than one read holds", () => {
     // About 16 MB, so its copy takes several of the home's turns.
     at.knowledge.transaction(() => {
       for (let index = 0; index < 4_000; index++)
-        note.run(
-          `Note ${index}: ${"what the captain told the first mate about the project. ".repeat(70)}`,
-        );
+        note.run(`Note ${index}: ${"what the user told the GM about the project. ".repeat(70)}`);
     })();
     const pages = Number(at.knowledge.pragma("page_count", { simple: true }));
     const pageSize = Number(at.knowledge.pragma("page_size", { simple: true }));
@@ -1262,7 +1260,7 @@ describe("taking over from a copy", () => {
       () =>
         readTakeOverAnswer(one.workDir)?.id === second &&
         readTakeOverAnswer(one.workDir)?.state === "refused",
-      "refused for the first mate here",
+      "refused for the GM here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
       "A GM of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",

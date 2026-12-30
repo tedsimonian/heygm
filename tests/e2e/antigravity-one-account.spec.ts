@@ -7,8 +7,10 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { ANTIGRAVITY_ONE_ACCOUNT, agyHome, standInAgy } from "./agyStandIn";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
+import { showEveryAi } from "./connectList";
 import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -150,12 +152,13 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
     await expectClaudeConnected(page, CLAUDE);
     await resizeWindow(app, page, { width: 1280, height: 1000 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);
 
     await test.step("the terms say HeyGM uses agy's sign-in, and Sign in with Google runs agy's own", async () => {
+      await showEveryAi(list);
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await pressKey(chip, "Enter");
       await expect(warning).toContainText(m.accountsAntigravityWarningSignIn());
@@ -190,6 +193,7 @@ test("connecting Antigravity runs agy's own sign-in, and the chip and row offer 
     });
 
     await test.step("the chip adds no second account, and the row menu offers no other Google account", async () => {
+      await showEveryAi(list);
       await expect(chip).toHaveAttribute("aria-disabled", "true");
       await expect(chip).toHaveAttribute(
         "aria-label",

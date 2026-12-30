@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useShellStore } from "../../app/store";
 import { Button } from "../../design";
+import { VISUALLY_HIDDEN } from "../../design/core/visuallyHidden";
 import { useCardLinkCounts, useCardLinkInput } from "./cardLinkInputView";
 import { useLinkInputPanel } from "./linkInputPanelStore";
 
@@ -31,16 +32,6 @@ const HEADING: React.CSSProperties = {
   fontSize: "var(--text-sm)",
   fontWeight: 500,
   color: "var(--fg-1)",
-};
-
-/** Words a screen reader says in place of a count the eye reads. */
-const VISUALLY_HIDDEN: React.CSSProperties = {
-  position: "absolute",
-  width: 1,
-  height: 1,
-  overflow: "hidden",
-  clip: "rect(0 0 0 0)",
-  whiteSpace: "nowrap",
 };
 
 const COUNT: React.CSSProperties = {

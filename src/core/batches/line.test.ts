@@ -781,7 +781,7 @@ describe("a change stacked on the branch of another change in line", () => {
     branch: "inf/delete-all-tasks-stops-at-enotempty-while-a-0f01",
     head: "3618fe1032d629233b507d76b5f135362207854d",
     title: "fix(tasks): remove a still-closing session's folder at the end of the purge's wait",
-    body: "- Delete all tasks no longer stops at ENOTEMPTY while a crewmate writes.",
+    body: "- Delete all tasks no longer stops at ENOTEMPTY while a helper writes.",
     // Dec 19, 5:43 PM Pacific.
     at: Date.UTC(2026, 11, 20, 1, 43),
   };

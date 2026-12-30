@@ -3,6 +3,103 @@
 Renderer-side rules that keep the character and the card stack cheap and correct.
 The crew orbit is `docs/crew-stage.md`.
 
+## The studio
+
+Home shows one thing at a time: a question or a problem as a card, else the studio with one line and one row of buttons under the board.
+Nothing stands beside it until the person opens it, and then it opens in one spot, the side place.
+
+### The side place
+
+The side place (`app/side/SidePlace.tsx`,
+its state `app/side/sideStore.ts`) stands on the right,
+380 px wide and 310 px in a small window,
+and holds the chat and every panel as tabs:
+Chat,
+Activity,
+Tasks,
+and More for the rest.
+It shows one of them, or two under each other with Show two: the tasks under the one chosen, or Activity under the tasks.
+Panels in the top bar opens the tab shown last and closes the place, and stays marked while the place shows; Escape inside it and its ✕ close it too, and the keyboard goes back to Talk to your GM.
+A panel stays mounted once opened, so its page comes back as it was.
+A panel the GM is asked to show opens here.
+
+The chat is the conversation (`ConversationCard`,
+`bare`) with the message box at its foot:
+`HomePrompt` owns the box as always and draws it there (`useSide.foot`),
+so a draft,
+a recording,
+a call and files live on while the chat is closed.
+Talk to your GM,
+in the row under the board after Resume and Play,
+opens it,
+as does everything that asks for the message box:
+its key,
+a draft another part starts,
+a recording,
+a call,
+a dropped file.
+Four buttons over an empty box each start a message for the person to finish.
+
+The row under the board (`game/GoOn.tsx`) keeps this game's own buttons together at its start:
+Resume with the game's name and its step as a badge, Play once there is something to play, and Talk to your GM.
+New Game stands apart at its end.
+With the message box under it the row is as wide as the box.
+
+The board, the row under it and a card stand in the middle of what the place leaves (`--stage-rails`, `--stage-shift` in `design/styles.css`).
+A card that needs the whole window folds the place away as it folds the rails, unless the person is in the place or opens it over the card; it comes back once the card gives the room back.
+
+`keepStudioOpen` in the layout (Settings,
+Appearance,
+"Keep everything open on the studio") keeps the message box and the last turn under the board and the panels on the two rails instead;
+the sections about rails,
+headers and the input's room below describe that studio.
+There every panel stands on its rail unless it is switched off.
+
+### What the GM says
+
+`app/side/GmSays.tsx` says in two or three words beside the GM what it does with a message: Reading your message, Working, Writing back, then Answered you until the answer was seen (`useSide.readTo`).
+The words change in place, never hold the answer, and a press opens the chat, so nothing long lies over the board.
+A light on Talk to your GM says the same.
+
+### The top bar
+
+`TopBar.tsx` holds the game in use, or Back away from Home, and a new version's button at the start;
+Studio, Roadmap, Story and Editors in the middle of the window;
+Panels, Find and Settings at the end.
+Find and Settings are a magnifying glass and a gear, which say their name and key on rest; the rest are words.
+The parts beside the words are equally wide, the window's own buttons counted in (`topBar.css`), so the words stand in the middle and move over only when the end needs more than its half.
+The game's name opens a menu with Start another game.
+The sound button shows only while music plays or once it has, and Wrapped only in December.
+
+### The three facts
+
+`src/shared/studioCards.ts` sorts every card into a question, a problem or news, from its typed fields and never from its words.
+A question or a problem comes forward as a card.
+News waits in Finished (`waitsInFinished`, held by `holdOf` in `stackActions.ts`), unless it answers what the person just asked or its author keeps it in front.
+News that was read and put aside, or cleared, leaves Finished; its card stays with the cards put aside.
+Finished also lists work that ended with no card to tell of it, once, until it is opened or cleared (`finishedFacts` in `app/work/studioCount.ts`, `finishedSeen.ts`).
+The GM's note about work that still goes on is not finished work: it stands in the Working list under the helpers and no count holds it, while a helper's own report is news as before.
+A host note with no button, and a host card whose button gets stopped work going, is a problem.
+
+The line under the board (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.
+One question or one problem opens its card; several open a tray that lists them, so each is one press away.
+The others open a tray too, always over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
+A game being built stands last, with its newest picture (`app/work/GameDiary.tsx`; `docs/game-path.md`, "The picture diary").
+`newsAsCards` in the layout brings news forward as cards instead.
+
+### All work
+
+`app/work/WorkScreen.tsx` is a view of its own (`work`), opened from a tray, by `work.open`, or by `openWork(area)` on one area of the studio.
+It lists each task once,
+under the one word that says what it needs (`workList`),
+finished work the game does not have under a word of its own,
+then the log of everything that happened and the door to the task board.
+
+### Find
+
+Find puts the closest name first (`closestFirst`, `commandRows.ts`): the same name, then one that starts with the words, then a word in it that does, then the rest.
+Typed words show at most six rows of each kind, so one kind never hides the next.
+
 ## Card body sizing
 
 `ResponseCard` owns the outer scroll surface; the body frame follows the full height reported by the shared bridge.
@@ -579,7 +676,13 @@ An expanded panel stands on its rail's floor, so there it would run under the in
 `usePromptFoot` marks each rail with an expanded panel whose columns the input shares, with `--space-4` of air to either side, as `data-rail-lifted`; a folded rail is drawn nowhere and shares nothing.
 A held panel ("The header-only fallback") counts as expanded: unmarking the rail for its fold would bring the panel back and mark it again.
 With a 300px rail that is a page narrower than 1,192px (twice the rail, the 560px input and the air): a window under 1,192px wide at 100%, about 1,311px at 110%, 1,490px at 125% and 1,788px at 150%.
-A marked rail ends `--space-4` above the input's top, less the last turn's whole 108px lane (`LAST_TURN_LANE`): its bottom padding is `--prompt-floor` plus `--prompt-height`, the lane and the air (`design/styles.css`).
+A marked rail ends `--space-4` above the input's top,
+less the whole lane of what stands over the input (`--rail-lane`:
+the last turn's 108px `LAST_TURN_LANE`,
+the three facts' row,
+and the start button's row while it shows):
+its bottom padding is `--prompt-floor` plus `--prompt-height`,
+the lane and the air (`design/styles.css`).
 The lane is kept whether a turn shows or not, so a message coming or fading never moves the panel.
 The padding eases with the rail's own transition, a cut under reduced motion, so a resize that brings the mark moves the panel smoothly; the composer's growth, published alone as `--prompt-growth`, is the rail's bottom margin, which no transition eases, so the panel moves with each new line at once.
 The input keeps its place; a panel that no longer fits above it folds to its header.

@@ -57,7 +57,9 @@
   width: 100%;
   height: 100%;
   border-radius: var(--radius-l);
-  box-shadow: var(--shadow-2);
+  box-shadow:
+    0 0 0 2px var(--line-2),
+    var(--shadow-2);
 }
 
 .fm-wrapped-place {
@@ -81,8 +83,7 @@
   box-shadow: var(--focus-ring);
 }
 
-/* The menu floats over the picture, so it keeps the theme's opaque fill on
-   the see-through window too (settingsScreen.css). */
+/* The menu floats over the picture, so it keeps the theme's opaque fill. */
 .fm-wrapped-menu {
   position: absolute;
   z-index: 2;
@@ -94,7 +95,7 @@
   padding: var(--space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--settings-solid-bg-2, var(--bg-2));
+  background: var(--bg-2);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-2);
@@ -172,9 +173,9 @@
   font-size: var(--text-sm);
   color: var(--fg-1);
   background: var(--bg-2);
-  border: 1px solid var(--line-1);
+  border: var(--control-line) solid var(--line-2);
   border-radius: var(--radius-m);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-3);
 }
 
 .fm-wrapped-name:focus-visible {

@@ -361,10 +361,10 @@ Its retrieval line follows INF-1441: a fact or how/why answer from what the app 
 Programs has its own switch, so turning Common workflows off does not remove the programs guidance.
 Its first-mate guide sends a programs ask to one crewmate nudged to use `start_program`, and its `programs` skill holds the dialect, the shapes and the bound for that crewmate; turning it off serves neither, and no crewmate is served `start_program` (`docs/programs.md`, "Starting a program").
 Casual projects holds the small-project setup guidance.
-Game craft holds the guide that picks a game development skill for each job,
-and 19 skills copied from gamedev-craft under its MIT license,
-ten of them with rules HeyGM added (`resources/runbooks/game-craft/CREDITS.md`).
+Game craft holds the guide for the GM, which names one of our own game skills when a job needs one.
+Parts of that guide are adapted from gamedev-craft under its MIT license (`resources/runbooks/game-craft/CREDITS.md`).
 Its crew section and its `game-map` skill hold what a crewmate does with a game's own checks (`docs/game-map.md`).
+Its `game-editors` skill holds how a crewmate makes a screen for one of a game's own systems (`docs/game-editors.md`).
 Its `game-code` skill holds the facts for choosing a game's coding language.
 Game art and sound holds how a game's assets are chosen, made, checked and imported, and its `game-assets` skill names the `heygm-assets-axi` command (`docs/game-assets.md`).
 Its `game-techniques` skill holds how to choose the way a system works, and `scripts/sketch.mjs` in it draws what each choice gives the player.

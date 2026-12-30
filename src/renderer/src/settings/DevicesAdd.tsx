@@ -311,7 +311,7 @@ function AddressForm(props: DevicesTabViewProps) {
 }
 
 /**
- * The check line, before anything is sent (design skill AddAMac, "Your yes").
+ * The check line, before anything is sent (design skill AddAMac, "The check line").
  * Cancel holds the focus so Enter never says this is the Mac.
  */
 export function ConfirmQuestion({
@@ -420,7 +420,7 @@ export function PasswordQuestion({
 
 /**
  * Add it's one question for a Mac whose user runs another Firstmate's work
- * (design skill `components/devices/AddAMac`, "Another first mate's Mac"),
+ * (design skill `components/devices/AddAMac`, "Another GM's Mac"),
  * with Cancel focused so Enter never leaves it.
  */
 export function LeaveQuestion({

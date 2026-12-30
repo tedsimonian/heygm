@@ -126,7 +126,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
           : stage.startsWith("cost")
             ? cost
             : stage === "declined"
-              ? "I recommend measuring again after the repair merges, but the captain chose repair only."
+              ? "I recommend measuring again after the repair merges, but the user chose repair only."
               : "I own the correction, not the Codex measurement. The correction is underway and has not merged. The switch is still parked.";
     const choiceWake: TypedWake = {
       facts: {
@@ -187,7 +187,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
     const beforeCards = visible();
     // Keep the same history and native wake across preparations, not incidental machine
     // settings or wall-clock times from a newly constructed host's full context frame.
-    const prompt = `${host.prompt}\nEarlier offer (${cardId}): ${title}\n${body}\n${stage === "choice" ? "" : `The captain chose: ${label}.\n`}${stage === "cost-pending" ? `Open decision: ${question}\n` : ""}${renderWake(wake)}`;
+    const prompt = `${host.prompt}\nEarlier offer (${cardId}): ${title}\n${body}\n${stage === "choice" ? "" : `The user chose: ${label}.\n`}${stage === "cost-pending" ? `Open decision: ${question}\n` : ""}${renderWake(wake)}`;
     return {
       ...host,
       prompt,

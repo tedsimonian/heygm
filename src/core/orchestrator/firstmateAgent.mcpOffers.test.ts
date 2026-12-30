@@ -26,7 +26,7 @@ afterEach(closeOpened);
 const VIEW = { integrations: [], addable: [{ kind: "mcp", name: "MCP server" }] };
 const EU = { kind: "mcp", name: "Acme EU", runs: "https://eu.mcp.acme.example/mcp" };
 const US = { kind: "mcp", name: "Acme US", runs: "https://us.mcp.acme.example/mcp" };
-const REFUSED = /^This action stays with the captain in Settings\./;
+const REFUSED = /^This action stays with the user in Settings\./;
 
 /** A crewmate's report on t1 as the host relays it, with the captain's words it read where the crewmate said they were typed. */
 function report(captainWords?: { text: string; at: number }): TypedWake {
@@ -134,7 +134,7 @@ describe("the first mate's offer of an MCP server that signs in", () => {
     notifyProse(
       db,
       agent,
-      "[fm-op] crewmate 1 reported on task t1: the address is found.",
+      "[fm-op] helper 1 reported on task t1: the address is found.",
       "crewmate-report",
       "t1",
     );
@@ -178,7 +178,7 @@ describe("the first mate's offer of an MCP server that signs in", () => {
   grow([]);
   const wakes = ["captain", "report with words", "report without words"] as const;
   it.each(wakes.flatMap((wake) => orders.map((order) => [wake, order.join(", ")] as const)))(
-    "on a %s wake, in the order %s, offers only on a source carrying the captain's words",
+    "on a %s wake, in the order %s, offers only on a source carrying the user's words",
     async (wake, order) => {
       const { agent, db, session, add, askOf, end } = world();
       if (wake === "captain") await agent.converse("set up Acme for the EU team");

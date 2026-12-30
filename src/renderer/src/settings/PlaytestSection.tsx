@@ -9,7 +9,7 @@ import { useShellStore } from "../app/store";
 import { usePlaytest } from "../app/usePlaytest";
 import { Button, Switch } from "../design";
 import { isView } from "../devices/viewWords";
-import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
+import { ROW_GAP, SettingRow } from "./settingRows";
 
 const RESULT_WORDS: Record<PlaytestResult, () => string> = {
   passed: m.playtestPassed,
@@ -71,8 +71,7 @@ export function PlaytestSection() {
     </div>
   );
   return (
-    <section style={{ marginTop: SECTION_GAP }} aria-label={m.playtestSection()}>
-      <SectionLabel>{m.playtestSection()}</SectionLabel>
+    <section aria-label={m.playtestSection()}>
       <div style={{ display: "grid", gap: ROW_GAP }}>
         <SettingRow
           id="playtest"

@@ -45,7 +45,6 @@ See [Your other computers](/your-other-computers/).
 ## General
 
 - **Start at login** starts your first mate when you sign in to the computer where it lives.
-- **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
   It covers only your computers: phones and tablets follow their own notification settings.
   HeyGM's own notes, such as What's new after an update, never notify on any device when they arrive; an answer to your reply under one still does.
@@ -106,8 +105,6 @@ Nothing there can be changed in the app; see [Manage HeyGM in your organization]
 - **Group crew animation** seats the crew in the crew animation **By computer**, the default, **By project**, each project's crew together whichever computer runs them, or with **No grouping**, every crewmate around your first mate.
   It is set on this computer only, so your other computers and phones keep their own choice.
   It shows once you have two projects or more or a second computer that runs work, and command search and your first mate can change it too.
-- **Window wash**, on a Mac, sets how much of the theme color covers the blurred background.
-  40% is the default, which keeps words readable over a bright desktop.
 - **Theme** is **Dark**, **Light**, or one of thirteen themes under their makers' names, such as **Dracula**, **Catppuccin Mocha** or **Rosé Pine Dawn**.
   The row shows a few of them; press **Show all 15 themes** for the rest.
   A pick recolors the window, its cards and its panels at once, and the arrow keys move between the choices.

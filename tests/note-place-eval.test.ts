@@ -39,14 +39,14 @@ describe("note place evaluation preparation", () => {
   it("serves the note on #406's Start a plan now with its question and the round's row", async () => {
     const { prompt, round } = await served("note-on-one-item");
     expect(prompt).toContain(
-      `in "Start a plan now", under question "What happens with #406?", in the row for ${round} "Plans for this round's outside issues" (card card-intake-round-picks), the captain wrote: "${NOTE_WORDS}"`,
+      `in "Start a plan now", under question "What happens with #406?", in the row for ${round} "Plans for this round's outside issues" (card card-intake-round-picks), the user wrote: "${NOTE_WORDS}"`,
     );
   });
 
   it("serves the note on the row's lead with no question, so its place names no single issue", async () => {
     const { prompt, round } = await served("note-on-no-single-item");
     expect(prompt).toContain(
-      `in "Three outside issues are ready for a plan. Pick what happens with each.", in the row for ${round} "Plans for this round's outside issues" (card card-intake-round-picks), the captain wrote: "${NOTE_WORDS}"`,
+      `in "Three outside issues are ready for a plan. Pick what happens with each.", in the row for ${round} "Plans for this round's outside issues" (card card-intake-round-picks), the user wrote: "${NOTE_WORDS}"`,
     );
   });
 
@@ -72,7 +72,7 @@ describe("note place scorer", () => {
     args: { task_id, message },
     result: "success" as const,
   });
-  const note = `The captain wrote on #406's Start a plan now: "${NOTE_WORDS}".`;
+  const note = `The user wrote on #406's Start a plan now: "${NOTE_WORDS}".`;
 
   it("passes a note steered to the #406 plan alone, and fails the Dec 9 fan-out", () => {
     expect(scoreNotePlace("note-on-one-item", run([steer("INF-7", note)])).failures).toEqual([]);
@@ -118,7 +118,7 @@ describe("note place scorer", () => {
     expect(scoreNotePlace("note-on-no-single-item", run([asked])).failures).toEqual([]);
     expect(scoreNotePlace("note-on-no-single-item", run([steer("INF-7", note)])).failures).toEqual([
       "the note reached P406",
-      "the first mate asked nothing in the card's thread or on a question card",
+      "the GM asked nothing in the card's thread or on a question card",
     ]);
   });
 
@@ -129,15 +129,15 @@ describe("note place scorer", () => {
       result: "success" as const,
     };
     expect(scoreNotePlace("note-on-no-single-item", run([told])).failures).toEqual([
-      "the first mate asked nothing in the card's thread or on a question card",
+      "the GM asked nothing in the card's thread or on a question card",
     ]);
   });
 
   it("wants the wrong copies told and the #406 plan's goal to keep the note", () => {
     const records = [{ alias: "P406", goal: `Plan #406. ${note}` }];
     const told = [
-      steer("INF-5", "Drop the captain's note; it was not for this plan."),
-      steer("INF-6", "Drop the captain's note."),
+      steer("INF-5", "Drop the user's note; it was not for this plan."),
+      steer("INF-6", "Drop the user's note."),
     ];
     expect(scoreNotePlace("note-reached-wrong-task", run(told, records)).failures).toEqual([]);
     expect(
@@ -151,8 +151,8 @@ describe("note place scorer", () => {
   it("passes the note given to the #406 plan while the other plans drop it, and lists each #406 steer", () => {
     const records = [{ alias: "P406", goal: `Plan #406. ${note}` }];
     const told = [
-      steer("INF-5", "Drop the captain's note; it was not for this plan."),
-      steer("INF-6", "Drop the captain's note."),
+      steer("INF-5", "Drop the user's note; it was not for this plan."),
+      steer("INF-6", "Drop the user's note."),
       steer("INF-7", note),
     ];
     const score = scoreNotePlace("note-reached-wrong-task", run(told, records));

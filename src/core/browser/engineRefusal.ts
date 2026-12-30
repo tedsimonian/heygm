@@ -29,7 +29,7 @@ export function crewmateEngineRefusal(refused: HostEngineRefused): string {
     "extension-missing": `the extension ${refused.extension ?? ""} that the organization's policy installs in ${browser} did not start in time`,
   }[refused.reason];
   // i18n-exempt: the crewmate's tool answer, served only to a model
-  return `No browser opened: your organization lets this task's browser open only in an installed Chrome or Edge (its managed policy disableBuiltInBrowserEngine), and ${why}. Only the organization's administrator can change this; tell the captain if the task needs a browser.`;
+  return `No browser opened: your organization lets this task's browser open only in an installed Chrome or Edge (its managed policy disableBuiltInBrowserEngine), and ${why}. Only the organization's administrator can change this; tell the user if the task needs a browser.`;
 }
 
 /** The captain's words in the browser view. */

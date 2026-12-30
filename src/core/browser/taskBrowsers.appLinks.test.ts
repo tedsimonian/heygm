@@ -67,7 +67,7 @@ describe("a page's move to another app while the captain holds the browser", () 
     expect(browsers.fact("t1")).not.toHaveProperty("toldApp");
     const look = (await browser.inspect({})).text;
     expect(look).toContain(
-      "While the captain held this page, login.example.com asked to open another app, which this browser never opens. If the sign-in did not finish, look on the page for another way, such as a code or a password, or ask the captain on a card.",
+      "While the user held this page, login.example.com asked to open another app, which this browser never opens. If the sign-in did not finish, look on the page for another way, such as a code or a password, or ask the user on a card.",
     );
     for (const kept of ["msauth", "code=secret", "approve", "Welcome back"]) {
       expect(look).not.toContain(kept);
@@ -96,6 +96,6 @@ describe("a page's move to another app while the crewmate drives", () => {
     expect(browsers.fact("t1")).not.toHaveProperty("toldApp");
     const look = (await browser.inspect({})).text;
     expect(look).toContain("Blocked what the page asked for that is not a web address: msauth");
-    expect(look).not.toContain("While the captain held this page");
+    expect(look).not.toContain("While the user held this page");
   });
 });

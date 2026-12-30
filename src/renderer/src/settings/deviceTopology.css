@@ -67,7 +67,7 @@
 }
 .fm-topology-stage[data-layout="map"] {
   position: relative;
-  block-size: 380px;
+  block-size: 480px;
   background: radial-gradient(
     ellipse at center,
     color-mix(in srgb, var(--accent) 9%, var(--bg-0)),
@@ -80,10 +80,6 @@
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
-}
-.fm-topology-edges ellipse {
-  stroke: var(--line-1);
-  fill: none;
 }
 .fm-topology-edge {
   stroke: var(--fg-3);
@@ -230,14 +226,6 @@
   block-size: 48px;
   flex: none;
   fill: var(--accent);
-}
-.fm-topology-home[data-pressed="true"] {
-  animation: fm-topology-press var(--dur-slow) ease-out;
-}
-@keyframes fm-topology-press {
-  30% {
-    transform: translateY(3px);
-  }
 }
 .fm-topology-stage[data-layout="list"] {
   display: grid;

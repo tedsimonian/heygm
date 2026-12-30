@@ -349,7 +349,7 @@ export function createOwnBatches(owners: {
               ? // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
                 `${approvalOwner(front.issuer, true)} merge approval is kept and covers ${candidateHead(front)}: impact none keeps it, with no new card.`
               : // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
-                "No merge approval of the captain's covers this version any more: once the new version's own checks pass, show a new merge card.",
+                "No merge approval of the user's covers this version any more: once the new version's own checks pass, show a new merge card.",
         },
       });
     },

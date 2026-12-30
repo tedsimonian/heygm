@@ -9,7 +9,7 @@
  * tool, and the test reads the card as shown, the record and what the
  * crewmate heard.
  */
-import { CARD_LEAVE, DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
+import { CARD_LEAVE, DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import {
@@ -21,7 +21,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
-import { DECLINE_WORDS } from "./captainWakes";
+import { NEW_CHOICES_WORDS } from "./captainWakes";
 import type { CrewmateSpec } from "./crewSession";
 
 fakeCrewTimersEachTest();
@@ -86,7 +86,7 @@ describe("the app's Decline", () => {
     // The default sits last among the author's choices, and Decline after them.
     expect(card.actions.map((action) => action.id)).toEqual(["short", "full", DECLINE_ACTION_ID]);
     expect(card.actions.at(-1)).toMatchObject({
-      label: DECLINE_LABEL,
+      label: NEW_CHOICES_LABEL,
       variant: "ghost",
       declines: true,
     });
@@ -101,7 +101,8 @@ describe("the app's Decline", () => {
     expect(h.crewmate.steer.mock.calls.length).toBe(steers);
     const heard = h.crewmate.promptCalls.slice(prompts);
     expect(heard).toHaveLength(1);
-    expect(heard[0]).toContain(DECLINE_WORDS);
+    // Several choices: the crewmate is asked for new ones, not told a plain no.
+    expect(heard[0]).toContain(NEW_CHOICES_WORDS);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", closedReason: null });
   });
 
@@ -122,7 +123,7 @@ describe("the app's Decline", () => {
       /Decline or a choice[\s\S]*reply[\s\S]*Decline ends it/,
     );
     expect(() => h.supervisor.cards.close(card.id, { kind: "firstmate" })).not.toThrow(
-      /captain dismisses/i,
+      /user dismisses/i,
     );
     const prompts = h.crewmate.promptCalls.length;
     const words = "INF-9001 already moved the launch to the full checklist";

@@ -1,10 +1,12 @@
 import { type ManagedPolicy, NO_POLICY } from "@shared/managedPolicy";
+import type { SettingsPageId } from "@shared/settingsLayout";
 import type { ThisMac } from "@shared/thisMac";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, held } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -76,9 +78,9 @@ test("the saved switch comes back once a policy lifts, however the window hears 
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
 
-  await expect.element(page.getByRole("tab", { name: "Intelligence", exact: true })).toBeVisible();
-  const tab = (name: string) =>
-    page.getByRole("tab", { name, exact: true }).element() as HTMLButtonElement;
+  await openSettingsPlace("subscriptions", "personal-resources");
+  const tab = (page: SettingsPageId) =>
+    document.querySelector<HTMLButtonElement>(`[data-settings-tab="${page}"]`)?.click();
   const row = () => document.querySelector('[data-setting="personal-resources"]');
   const shown = () => {
     const toggle = row()?.querySelector<HTMLButtonElement>('[role="switch"]');
@@ -90,13 +92,13 @@ test("the saved switch comes back once a policy lifts, however the window hears 
   };
 
   for (const { arrivals, policyReadAfter, switchReadAfter, drawn } of ORDERS) {
-    tab("General").click();
+    tab("basics");
     await expect.poll(row, { interval: 5 }).toBeNull();
     lifted = false;
     policyReads = [];
     switchReads = [];
     opening = true;
-    tab("Intelligence").click();
+    tab("helpers");
     await expect
       .poll(() => policyReads.length > 0 && switchReads.length > 0, { interval: 5 })
       .toBe(true);

@@ -4,9 +4,11 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { launchApp } from "./launch";
 import { claudeOwnFolderLogins, writeMockClaudeClient } from "./mockClaudeClient";
 import { openAddProject } from "./projects";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 const logins = [
@@ -43,15 +45,16 @@ test("INF-8793: the next account asks once, with All projects selected and a key
     const { page } = launched;
     await page.evaluate(() => window.heygm.repos.setup({ kind: "init", name: "studio-site" }));
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    const intelligence = page.getByRole("tab", { name: "Intelligence", exact: true });
-    await pressKey(intelligence, "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`);
     const asked = list.locator("[data-use-on]");
+    await showEveryAi(list);
     await pressKey(chip, "Enter");
     await expect(list.locator("[data-account-row]")).toHaveCount(1);
     await expect(asked).toHaveCount(0);
 
+    await showEveryAi(list);
     await pressKey(chip, "Enter");
     await expect(list.locator("[data-account-row]")).toHaveCount(2);
     const added = list.locator("[data-account-row]").nth(1);
@@ -117,8 +120,8 @@ test("INF-8793: the next account asks once, with All projects selected and a key
     await page.keyboard.press("Enter");
     await expect(added).toContainText("Studio Claude");
     await expect(added.locator("[data-use-on-tag]")).toBeVisible();
-    await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
-    await pressKey(intelligence, "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
+    await openSettingsPlace(page, "accounts", { keys: true });
     await expect(list.locator("[data-account-row]")).toHaveCount(2);
     await expect(asked).toHaveCount(0);
   } finally {
@@ -139,7 +142,7 @@ test("INF-8793: Add project asks only about limited accounts, with no permission
       return project.id;
     });
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Projects", exact: true }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     const add = await openAddProject(page);
     const choices = add.getByRole("group", { name: m.settingsAddProjectLimitedAccounts() });
     await expect(add.getByRole("button", { name: "New project", exact: true })).toBeVisible();

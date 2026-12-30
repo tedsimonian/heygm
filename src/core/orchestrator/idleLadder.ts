@@ -1317,8 +1317,8 @@ export class IdleLadder {
       nudge,
       "routine",
       threadUnanswered
-        ? "the captain wrote under its card and nothing will deliver an answer; nudged the crewmate."
-        : `idle with nothing running, nothing queued and ${note ? "only a note" : "no card"} up; nudged the crewmate.`,
+        ? "the user wrote under its card and nothing will deliver an answer; nudged the helper."
+        : `idle with nothing running, nothing queued and ${note ? "only a note" : "no card"} up; nudged the helper.`,
       "idle-nudge",
       () => {
         void this.host.steer(record.id, nudge).catch((caught: unknown) => {
@@ -1376,17 +1376,17 @@ export class IdleLadder {
       "captain",
       turn === "asked"
         ? count >= ASKED_WAKES
-          ? "the first mate has not acted on its crewmate's request since the first reminder; reminded it a last time."
+          ? "the GM has not acted on its helper's request since the first reminder; reminded it a last time."
           : count <= 1
-            ? "its crewmate declared its work finished and the captain read its card; woke the first mate for its close."
-            : "the first mate has not acted on its crewmate's request since the report that asked woke it; reminded it."
+            ? "its helper declared its work finished and the user read its card; woke the GM for its close."
+            : "the GM has not acted on its helper's request since the report that asked woke it; reminded it."
         : turn === "owed"
           ? count >= 2
-            ? "the first wake about this held task went ignored; woke the first mate again."
-            : "held for the captain with no card up; woke the first mate for the card."
+            ? "the first wake about this held task went ignored; woke the GM again."
+            : "held for the user with no card up; woke the GM for the card."
           : count >= 2
-            ? "the first wake about this idle crewmate went ignored; woke the first mate again."
-            : `idle with nothing running, nothing queued and ${note ? "only a note" : "no card"} up, ${wait ? "after reporting a wait with an end, which takes no nudge" : "after a nudge"}; woke the first mate.`,
+            ? "the first wake about this idle helper went ignored; woke the GM again."
+            : `idle with nothing running, nothing queued and ${note ? "only a note" : "no card"} up, ${wait ? "after reporting a wait with an end, which takes no nudge" : "after a nudge"}; woke the GM.`,
       count >= 2 ? "idle-repeat" : "idle-wake",
       () => this.host.notifyOp(wake, "agent", record.id),
     );

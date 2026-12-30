@@ -17,7 +17,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
-import { BUILDER, openDevices } from "./deviceFixtures";
+import { BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { appVersion, MACBOOK, moveNow } from "./homeMoveFixtures";
@@ -165,7 +165,7 @@ test("a first mate started by a command moves from the window beside it: the com
   });
 
   await test.step("the window opens as a window of the new home, and the work mode there ended", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     // The work mode's own run ends once the first mate took its work over.
     let ended: string | undefined;
     void home.run.ended.then((how) => {
@@ -184,7 +184,7 @@ test("a first mate started by a command moves from the window beside it: the com
     );
     await expect.poll(() => ended, { timeout: 90_000 }).toBe("stopped");
     await openDevices(again.page);
-    await expect(again.page.locator('[data-device-row="this-mac"]')).toContainText(
+    await expect(await selectDevice(again.page, "this-mac")).toContainText(
       m.settingsDevicesLivesThere(),
     );
   });

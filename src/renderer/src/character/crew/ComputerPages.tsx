@@ -1,8 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useCommandKeys } from "../../app/keyHints";
+import { KeyCap } from "../../design/core/KeyCap";
 import type { CrewRoster } from "./roster";
-import { CREW_FIT } from "./sceneFrame";
+import { pagerUnder } from "./sceneFrame";
 
 /** The pager under the crew when its computers, or its projects, fill more than one page. */
 export function ComputerPages({
@@ -22,7 +23,7 @@ export function ComputerPages({
     <nav
       className="fm-computer-pages"
       aria-label={byProject ? m.crewProjectGroups() : m.crewWorkComputers()}
-      style={{ top: extent / 2 + Math.min(248, (viewportHeight - CREW_FIT.reservePx) / 2) }}
+      style={{ top: `calc(${extent / 2 + pagerUnder(viewportHeight)}px - var(--crew-lane) / 2)` }}
     >
       <ComputerPageButton
         command="computers.previous"
@@ -77,7 +78,7 @@ function ComputerPageButton({
       {children}
       {keys && (
         <span className="fm-computer-pages-key" data-button-key="" aria-hidden="true">
-          {keys}
+          <KeyCap>{keys}</KeyCap>
         </span>
       )}
     </button>

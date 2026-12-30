@@ -5,8 +5,10 @@ import {
   isPaidTool,
   isPlainKey,
   needsFolder,
+  PLAYER_TOOLS,
   paidJobOf,
   toolStartsOff,
+  withFolder,
 } from "./gameTools";
 import { paidJobEstimate } from "./paidJobs";
 
@@ -55,9 +57,27 @@ describe("the game tools", () => {
     expect(toolStartsOff(gameToolOf({ command: ["godot-ai"] }), "scene_save")).toBe(false);
   });
 
+  it("know the crash tools too, with the actions that write there switched off", () => {
+    expect(PLAYER_TOOLS.map(({ id }) => id)).toEqual(["sentry", "bugsplat", "crashlytics"]);
+    expect(idOf({ url: "https://mcp.sentry.dev/mcp" })).toBe("sentry");
+    expect(idOf({ url: "https://api.bugsplat.com/mcp" })).toBe("bugsplat");
+    expect(
+      idOf({ command: ["npx", "-y", "firebase-tools@16.0.1", "mcp", "--only", "crashlytics"] }),
+    ).toBe("crashlytics");
+    expect(idOf({ url: "https://mcp.sentry.dev.example.com/mcp" })).toBeUndefined();
+    for (const tool of PLAYER_TOOLS) expect(tool.startsOff?.length).toBeGreaterThan(0);
+  });
+
   it("wait for the person's own folder, and take only a key a program line cannot misread", () => {
     expect(needsFolder('unity mcp --project-path "<project folder>"')).toBe(true);
     expect(needsFolder('unity mcp --project-path "/home/me/My Game"')).toBe(false);
+    const unity = 'unity mcp --project-path "<project folder>"';
+    expect(withFolder(unity, "/home/me/My Game")).toBe(
+      'unity mcp --project-path "/home/me/My Game"',
+    );
+    expect(withFolder(unity, "C:\\Users\\me\\My Game")).toBe(
+      'unity mcp --project-path "C:/Users/me/My Game"',
+    );
     expect(isPlainKey("sk_0aB-9.~+/=")).toBe(true);
     for (const key of ["", "two words", 'a"b', "$(x)", "a;b"]) expect(isPlainKey(key)).toBe(false);
   });

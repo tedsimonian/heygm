@@ -199,7 +199,7 @@ export const REF_FROM_EARLIER_PAGE =
   "is from a page this browser showed before it moved to a new address or closed";
 
 export const REF_FROM_BEFORE_HANDBACK =
-  "is from before the captain handed this browser back, and refs from then are gone";
+  "is from before the user handed this browser back, and refs from then are gone";
 
 const REF_LOOK_AGAIN = `Use a ref from the latest answer, or run ${browserCommand("snapshot")} for the page's refs now.`;
 
@@ -773,7 +773,7 @@ export function humanCheckOf(url: string | undefined): string | undefined {
 
 // i18n-exempt: served to a crewmate model, not shown to a person
 export const HUMAN_CHECK_WORDS =
-  "a human check, which only the captain answers; on a search engine's page, search another way instead";
+  "a human check, which only the user answers; on a search engine's page, search another way instead";
 
 /** One line of the outline, and what a window needs to know of it (`window.ts`). */
 export type OutlineLine = {

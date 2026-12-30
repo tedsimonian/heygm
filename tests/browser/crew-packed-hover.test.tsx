@@ -1,14 +1,15 @@
 import type { DeviceView } from "@shared/devices";
+import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
-import { commands, userEvent } from "vitest/browser";
+import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { crewOnTable } from "./crew";
 import { seededHome, subscribed } from "./freshHome";
-import { openSize, openWindow } from "./window";
+import { openWindow } from "./window";
 
 /**
  * Hover targets follow the drawn size (INF-10492). Ninety-six resting crew
- * lie packed in the open case, closer together than their keyboard targets of
+ * fill the tray, whose cartridges lie closer together than their keyboard targets of
  * at least 24 px, so a neighbour's target can cover a cartridge's painted
  * middle. Pointing or pressing there reads the crewmate drawn there.
  *
@@ -21,6 +22,8 @@ import { openSize, openWindow } from "./window";
  */
 
 const CREW = 96;
+/** The tray shows this many of them, and a number counts the others. */
+const SHOWN = 8;
 const PEER: DeviceView = {
   id: "mini",
   kind: "mac",
@@ -51,14 +54,14 @@ async function openPacked() {
   await commands.emulateReducedMotion("reduce");
   const bridge = fakeBridge(subscribed(await seededHome({ crew: CREW })));
   bridge.answer("inf:devices:list", () => [PEER]);
-  await openSize();
+  await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
   await expect
     .poll(crewOnTable, {
       timeout: 30_000,
     })
     .toBe(CREW);
-  await expect.poll(() => glyphTargets().length, { timeout: 30_000 }).toBe(CREW);
+  await expect.poll(() => glyphTargets().length, { timeout: 30_000 }).toBe(SHOWN);
 }
 
 // The focus brackets surround the painted glyph independently of its offset name button.
@@ -80,7 +83,7 @@ async function coveredCrewmate() {
       ?.dataset.crewModelName;
     if (id && owner && owner !== id) return { id, x, y };
   }
-  throw new Error("no painted crewmate's centre is under a neighbour's target");
+  throw new Error("no painted helper's centre is under a neighbour's target");
 }
 
 test("pressing a covered crewmate in the packed case focuses and opens the painted task", async () => {

@@ -53,7 +53,7 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-export const CREW_REFUSED = `${HEYGM_COMMAND} is for you, never for the crew, and a program HeyGM started asked, so nothing was sent.`;
+export const CREW_REFUSED = `${HEYGM_COMMAND} is for you, never for the helpers, and a program HeyGM started asked, so nothing was sent.`;
 
 const CALLER_UNREAD = `HeyGM could not tell which program asked, so nothing was sent.`;
 
@@ -239,12 +239,12 @@ export class CommandDoor {
             (inbox.on
               ? { captain: this.tool, inbox: inbox.door }
               : {
-                  refused: `${HEYGM_COMMAND} is off in Settings → Integrations.`,
+                  refused: `${HEYGM_COMMAND} is off in Settings → Games and tools.`,
                   // Notes stay only while they are kept: never before the first
                   // turn-on, nor after Delete in Data (the captain's answer on F17).
                   help: inbox.kept
-                    ? "Turn it on in Settings → Integrations; your saved notes stay"
-                    : "Turn it on in Settings → Integrations",
+                    ? "Turn it on in Settings → Games and tools; your saved notes stay"
+                    : "Turn it on in Settings → Games and tools",
                 }),
         );
       });

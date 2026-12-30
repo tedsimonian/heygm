@@ -2,6 +2,7 @@ import { COMPUTER_FONTS, FONT_SLOTS, type FontSlot, OWN_FONTS } from "@shared/fo
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
+import { SelectGroup } from "../design/core/SelectGroup";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { SettingRow } from "./settingRows";
 
@@ -85,13 +86,13 @@ function FontRow({ slot, families }: { slot: FontSlot; families: string[] | null
           <option value={computer}>{m.settingsFontComputer()}</option>
           {missing && <option value={missing}>{m.settingsFontMissing({ font: missing })}</option>}
           {families && families.length > 0 && (
-            <optgroup label={m.settingsFontInstalled()}>
+            <SelectGroup label={m.settingsFontInstalled()}>
               {families.map((family) => (
                 <option key={family} value={family}>
                   {family}
                 </option>
               ))}
-            </optgroup>
+            </SelectGroup>
           )}
           {/* Until the list is read, a saved font still shows as chosen. */}
           {families === null && chosen && chosen !== computer && (

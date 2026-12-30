@@ -91,7 +91,7 @@ describe("a put-off card after its task moves on its own (#346)", () => {
       await settle();
     };
 
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Ask the captain before shipping.");
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Ask the user before shipping.");
     await settle();
     await h.specs[0]?.onCard?.({
       title: "Ship the settings change now?",
@@ -107,7 +107,7 @@ describe("a put-off card after its task moves on its own (#346)", () => {
     });
     await settle();
     await beforeClick?.(jobFails, job);
-    await endTurn(h.crewmate, h.taskId, "Asked the captain.");
+    await endTurn(h.crewmate, h.taskId, "Asked the user.");
     const card = h.cards().find((entry) => entry.title === "Ship the settings change now?") as Card;
     clock.now += minutes(5);
     // The host's real clock moves while the click is carried out, so the

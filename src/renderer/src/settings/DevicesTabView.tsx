@@ -11,13 +11,15 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { RemoteKind } from "@shared/remoteAccess";
 import { remoteAllowsLine } from "@shared/remoteAccessWords";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { PHONE_APPS_LISTED } from "@shared/sitePages";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { MacPrompt } from "../devices/MacPrompt";
 import { addOpen, RemoteAllowsNotice } from "./remoteAllows";
 import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
-import { RowMenu } from "../design";
+import { Button, RowMenu } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { focusMoved, focusShowsRing } from "../design/focus";
 import { AdminStep } from "../devices/AdminStep";
 import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
 import { changesOff, isView } from "../devices/viewWords";
@@ -41,6 +43,7 @@ import {
 } from "./DevicesLinks";
 import { DeviceTopology } from "./DeviceTopology";
 import { DirectedLine } from "./DirectedLine";
+import { deviceStatus } from "./devicesWords";
 import { readTailnets } from "./deviceTailnet";
 import { HomeMoveQuestion, useHomeMove } from "./HomeMove";
 import { ThisComputerAlone } from "./LocalTailscaleRow";
@@ -52,7 +55,8 @@ import "./devices.css";
 import { AddedAddresses } from "./AddedAddresses";
 import type { DevicesTabViewProps } from "./devicesState";
 import { thisFacts, useOwnComputerNames } from "./ownComputerNames";
-import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+import { MoreOptions, PlaceHead } from "./pages/pageParts";
+import { SettingError, SettingRow } from "./settingRows";
 import { WhileItWorks } from "./WhileItWorks";
 
 /**
@@ -77,6 +81,13 @@ const plusIcon = (
   </svg>
 );
 
+/**
+ * The places Devices keeps behind its rows, each shown alone under a way back
+ * (docs/devices.md, "Your devices"). One computer's own is not here: it is
+ * shown while that computer is the selected one.
+ */
+export type DevicesPlace = "list" | "here" | "add" | "network" | "gm";
+
 export function canEditAddress(device: DeviceView): boolean {
   return Boolean(device.remoteLogin || device.heldOnLocalNetwork);
 }
@@ -90,6 +101,10 @@ export function DevicesTabView(
     policyFailed?: boolean;
     selection?: string | null;
     onSelect?: (id: string | null) => void;
+    place?: DevicesPlace;
+    onPlace?: (place: DevicesPlace) => void;
+    /** What a computer that controls another's GM says of that one, over the list. */
+    controlling?: ReactNode;
   },
 ) {
   // One the home follows the update of reads as one updating at a click here,
@@ -140,7 +155,7 @@ export function DevicesTabView(
   const packageOwner = devices.find((device) => device.id === props.packageUpdate?.id)?.id;
   const cancelWorker = () => props.onCancelWorkerUpdate?.();
   const carryRow = props.carrying?.row;
-  const question = [
+  const asked = [
     packageOwner,
     props.removing,
     carryRow,
@@ -149,8 +164,36 @@ export function DevicesTabView(
     canMove ? homeMove.asking : null,
     renaming,
   ].find((id) => id === THIS_ROW || devices.some((device) => device.id === id));
-  const selected = devices.find((device) => device.id === (question ?? props.selection));
+  // A question the person went back from while its work goes on, which no longer holds the page.
+  const [left, setLeft] = useState<string | null>(null);
+  // Work that stops to ask holds the page again, so its question is never missed.
+  const workerAsks =
+    !!props.workerAskingAddress || !!props.workerConfirming || !!props.workerPasswording;
+  const asksAgain = asked === packageOwner ? workerAsks : !homeMove.progress;
+  if (left !== null && (asked !== left || asksAgain)) setLeft(null);
+  const question = asked === left ? undefined : asked;
+  // An update's password is asked on the page of the computer it updates; any
+  // other password belongs to a computer being added.
+  const passwordOwner = devices.find((device) => device.id === props.passwording?.deviceId)?.id;
+  // A computer being added asks on the Add page, also when the add began on another computer's own page.
+  const addAsks =
+    (props.askingAddress && !props.packageUpdate) ||
+    !!props.confirming ||
+    (!!props.passwording && !passwordOwner) ||
+    !!props.leaving;
+  const selected = devices.find(
+    (device) =>
+      device.id === (question ?? (addAsks ? undefined : props.selection) ?? passwordOwner),
+  );
   const selectedPeer = selected && !localUsers.includes(selected) ? selected : null;
+  // A question opens the place that asks it, whoever asked.
+  const place: DevicesPlace | "peer" = selectedPeer
+    ? "peer"
+    : question || selected
+      ? "here"
+      : addAsks
+        ? "add"
+        : (props.place ?? "list");
   const inspector = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   // The row whose ⋯ opened the question: a rename redraws that ⋯ under a new label.
@@ -218,6 +261,46 @@ export function DevicesTabView(
       onReady: () => ask(setStandbyAsking)(device.id),
     };
   };
+  /** Closes the open question, as its own Cancel does; false when none is open or its work goes on. */
+  const closeQuestion = (): boolean => {
+    if (!question || (question === homeMove.asking && homeMove.progress)) return false;
+    if (question === packageOwner) {
+      if (!workerAsks) return false;
+      cancelWorker();
+    } else if (question === props.removing) props.onAskRemove(null);
+    else if (question === carryRow) props.onAskCarry?.(null);
+    else if (question === changing) props.onAskChangeAddress(null);
+    else if (question === standbyAsking) setStandbyAsking(null);
+    else if (question === renaming) setRenaming(null);
+    else homeMove.ask(null);
+    return true;
+  };
+  const back = () => {
+    if (props.leaving) props.onCancelLeave();
+    // Only a question this page shows ends with it.
+    const asksHere = !props.passwording || !passwordOwner || passwordOwner === selected?.id;
+    if (
+      asksHere &&
+      (props.confirming || props.passwording || (props.askingAddress && !props.packageUpdate))
+    )
+      props.onCancelAddress();
+    if (question && !closeQuestion()) setLeft(question);
+    trigger.current = null;
+    returnTo.current = { id: selectedPeer ? selectedPeer.id : place, ring: focusShowsRing() };
+    props.onSelect?.(null);
+    props.onPlace?.("list");
+  };
+  // Back in the list, focus is on the row that opened the place.
+  const returnTo = useRef<{ id: string; ring: boolean } | null>(null);
+  useEffect(() => {
+    const from = returnTo.current;
+    if (place !== "list" || from === null) return;
+    returnTo.current = null;
+    const row = reveal.tab.current?.querySelector<HTMLElement>(
+      `[data-devices-open="${CSS.escape(from.id)}"]`,
+    );
+    if (row) focusMoved(row, from.ring);
+  }, [place, reveal.tab]);
   // Its own name, never "This computer": each language's sentences take a name in place.
   const ownLabel = ownNames ? (ownNames.chosen ?? ownNames.name) : home;
   const ownWhile = (
@@ -270,7 +353,6 @@ export function DevicesTabView(
   if (given.remoteOff)
     return (
       <div data-devices="" ref={reveal.tab}>
-        <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
         {(!given.policyPending || given.policyFailed) && (
           <div className="fm-devices-say" data-devices-remote-policy="" role="status">
             {given.policyFailed ? m.settingsPolicyUnreadable() : remoteAllowsLine([])}
@@ -315,8 +397,66 @@ export function DevicesTabView(
         candidates: moveCandidates(devices),
         onMove: moveTo,
       };
+  const progressFor = (device: DeviceView): string | null => {
+    const adding = props.adding.find((each) => each.deviceId === device.id);
+    const download = (adding?.copy ?? props.updateCopy?.[device.id])?.download;
+    if (download?.total && download.total > 0)
+      return m.settingsDevicesMapDownloading({
+        percent: formatNumber(Math.min(1, download.received / download.total), {
+          style: "percent",
+        }),
+      });
+    if (device.restarting) return m.settingsDevicesMapRestarting();
+    if (props.updating.includes(device.id)) return m.settingsDevicesMapUpdating();
+    if (
+      adding ||
+      props.moving.some((each) => each.deviceId === device.id) ||
+      device.workSetup?.state === "starting"
+    )
+      return m.settingsDevicesSettingUp();
+    return null;
+  };
+  const peerAbout = (device: DeviceView): string =>
+    progressFor(device) ??
+    (device.removal ? m.settingsDevicesShowProgress() : deviceStatus(device, props.now).text);
+  const open = (id: string, title: string, about: ReactNode, onOpen: () => void) => (
+    <SettingRow
+      key={id}
+      id={`open-${id}`}
+      title={title}
+      description={about}
+      control={
+        <Button
+          variant="secondary"
+          data-devices-open={id}
+          aria-label={m.settingsOpenNamed({ name: title })}
+          onClick={onOpen}
+        >
+          {m.settingsCommunityOpen()}
+        </Button>
+      }
+    />
+  );
+  const goTo = (next: DevicesPlace) => () => props.onPlace?.(next);
+  const heads: Record<Exclude<typeof place, "list" | "gm">, { title: string; about: string }> = {
+    here: { title: home, about: m.settingsDevicesHereAbout() },
+    peer: {
+      title: selectedPeer ? wordedDeviceLabel(selectedPeer) : "",
+      about: selectedPeer ? peerAbout(selectedPeer) : "",
+    },
+    add: { title: m.settingsDevicesAddTitle(), about: m.settingsDevicesAddAbout() },
+    network: { title: m.settingsDevicesNetwork(), about: m.settingsDevicesNetworkAbout() },
+  };
   return (
-    <div data-devices="" ref={reveal.tab}>
+    <div data-devices={place} ref={reveal.tab}>
+      {place !== "list" && place !== "gm" && (
+        <PlaceHead
+          key={selectedPeer?.id ?? place}
+          page={m.settingsPageDevices()}
+          {...heads[place]}
+          onBack={back}
+        />
+      )}
       <LinkPanelView {...props} />
       {problem && (
         <div style={{ marginBottom: 16 }}>
@@ -324,143 +464,145 @@ export function DevicesTabView(
         </div>
       )}
       {canMove && standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} />}
-      <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
-      {props.remoteAllows && <RemoteAllowsNotice allows={props.remoteAllows} />}
-      <div className="fm-devices-say" data-devices-intro="">
-        {here(devicesIntro(fromAView))}
-      </div>
-      <MacPrompt />
-      <DeviceTopology
-        home={home}
-        peers={peers}
-        selected={selectedPeer?.id ?? null}
-        tailnets={props.tailnets ?? readTailnets(null, false, undefined)}
-        progressFor={(device) => {
-          const adding = props.adding.find((each) => each.deviceId === device.id);
-          const download = (adding?.copy ?? props.updateCopy?.[device.id])?.download;
-          if (download?.total && download.total > 0)
-            return m.settingsDevicesMapDownloading({
-              percent: formatNumber(Math.min(1, download.received / download.total), {
-                style: "percent",
-              }),
-            });
-          if (device.restarting) return m.settingsDevicesMapRestarting();
-          if (props.updating.includes(device.id)) return m.settingsDevicesMapUpdating();
-          if (
-            adding ||
-            props.moving.some((each) => each.deviceId === device.id) ||
-            device.workSetup?.state === "starting"
-          )
-            return m.settingsDevicesSettingUp();
-          return null;
-        }}
-        onSelect={select}
-      />
-      <div className="fm-devices-box" data-devices-list="" style={{ marginBottom: SECTION_GAP }}>
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the inspector controls. */}
-        <div
-          ref={inspector}
-          data-device-inspector=""
-          onKeyDown={(event) => {
-            if (event.key !== "Escape" || (question === homeMove.asking && homeMove.progress))
-              return;
-            // A row's ⋯ menu owns its own Escape: it closes the menu, never the question beside it.
-            const from = event.target as HTMLElement;
-            if (from.closest('[role="menu"]') || from.getAttribute("aria-expanded") === "true")
-              return;
-            const approval = inspector.current?.querySelector<HTMLButtonElement>(
-              '[data-secret-question="device"] button',
-            );
-            if (question === packageOwner && packageOwner) {
-              if (!props.workerAskingAddress && !props.workerConfirming && !props.workerPasswording)
-                return;
-              event.stopPropagation();
-              props.onCancelWorkerUpdate?.();
-              return;
-            }
-            if (!question && !approval) return;
-            event.stopPropagation();
-            if (approval) {
-              approval.click();
-              return;
-            }
-            if (question === props.removing) props.onAskRemove(null);
-            else if (question === carryRow) props.onAskCarry?.(null);
-            else if (question === changing) props.onAskChangeAddress(null);
-            else if (question === standbyAsking) setStandbyAsking(null);
-            else if (question === renaming) setRenaming(null);
-            else homeMove.ask(null);
-          }}
-        >
-          {!selectedPeer && (
-            <>
-              {ownRow}
-              {renaming !== THIS_ROW && (
-                <DeviceAbilities abilities={HOME_ABILITIES} firstMate={homeFirstMate} />
-              )}
-              {renaming !== THIS_ROW && (
-                <WorkHoursLine
-                  computerId={null}
-                  device={ownLabel}
-                  hours={ownNames?.workHours}
-                  onSaved={readOwnNames}
-                />
-              )}
-              {renaming !== THIS_ROW && ownWhile}
-              <AdminStep source={{ kind: "linger" }} />
-              <WaysSection {...props} />
-              {firewall && !panelForAnotherComputer(props.panel) && (
-                <FirewallLine firewall={firewall} under="address" />
-              )}
-              <AddedAddresses addresses={addresses} />
-              {localUsers.length > 0 && (
-                <div className="fm-devices-local-users">{m.settingsDevicesLocalUsers()}</div>
-              )}
-              {props.thisComputerAlone && <ThisComputerAlone home={home} />}
-            </>
+      {place === "list" && (
+        <div data-settings-rows="" data-devices-list="">
+          <MacPrompt />
+          {props.controlling}
+          {open("here", home, m.settingsDevicesHereAbout(), goTo("here"))}
+          {peers.map((device) =>
+            open(device.id, wordedDeviceLabel(device), peerAbout(device), () => {
+              setLeft(null);
+              props.onSelect?.(device.id);
+            }),
           )}
-          {(selectedPeer ? [selectedPeer] : localUsers).map((device) => (
-            <Fragment key={device.id}>
-              {props.removing === device.id ? (
-                <RemoveQuestion device={device} {...props} />
-              ) : props.carrying && carryRow === device.id ? (
-                <CarryQuestion {...props} ask={props.carrying} />
-              ) : changing === device.id ? (
-                <AddressChange device={device} {...props} />
-              ) : renaming === device.id ? (
-                <RenameQuestion
-                  row={device.id}
-                  ownName={wordedDeviceLabel({
-                    ...device,
-                    name: ownNameOf(device),
-                    ownName: undefined,
-                  })}
-                  shown={wordedDeviceLabel(device)}
-                  onClose={() => setRenaming(null)}
-                />
-              ) : (
-                <>
-                  <DeviceRow
-                    {...props}
-                    device={device}
-                    busy={packageOwner ? "link" : props.busy}
-                    onAskRemove={ask(props.onAskRemove)}
-                    onAskCarry={props.onAskCarry ? ask(props.onAskCarry) : undefined}
-                    onAskChangeAddress={ask(props.onAskChangeAddress)}
-                    standby={standbys.get(device.id)}
-                    firstMate={firstMateOf(device)}
-                    onAskRename={ownNames ? ask(setRenaming) : undefined}
-                    askAbility={
-                      props.abilityAsk?.deviceId === device.id
-                        ? props.abilityAsk.ability
-                        : undefined
-                    }
-                    onAbilityAsked={props.onAbilityAsked}
+          {props.adding
+            .filter((mac) => !props.devices.some((device) => device.id === mac.deviceId))
+            .map((mac) => (
+              <AddingRow key={mac.address} mac={mac} />
+            ))}
+          {open("add", m.settingsDevicesAddTitle(), m.settingsDevicesAddAbout(), goTo("add"))}
+          <MoreOptions>
+            {open(
+              "gm",
+              m.settingsDevicesAnotherGm(),
+              m.settingsDevicesAnotherGmAbout(),
+              goTo("gm"),
+            )}
+            {open(
+              "network",
+              m.settingsDevicesNetwork(),
+              m.settingsDevicesNetworkAbout(),
+              goTo("network"),
+            )}
+          </MoreOptions>
+        </div>
+      )}
+      {place === "network" && (
+        <div data-devices-network="">
+          <DeviceTopology
+            home={home}
+            peers={peers}
+            tailnets={props.tailnets ?? readTailnets(null, false, undefined)}
+            progressFor={progressFor}
+            onSelect={(id) => (id === null ? props.onPlace?.("here") : select(id))}
+          />
+          <div className="fm-devices-box">
+            <WaysSection {...props} />
+            {firewall && !panelForAnotherComputer(props.panel) && (
+              <FirewallLine firewall={firewall} under="address" />
+            )}
+            <AddedAddresses addresses={addresses} />
+          </div>
+        </div>
+      )}
+      {(place === "here" || place === "peer") && (
+        <div className="fm-devices-box">
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the inspector controls. */}
+          <div
+            ref={inspector}
+            data-device-inspector=""
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || (question === homeMove.asking && homeMove.progress))
+                return;
+              // A row's ⋯ menu owns its own Escape: it closes the menu, never the question beside it.
+              const from = event.target as HTMLElement;
+              if (from.closest('[role="menu"]') || from.getAttribute("aria-expanded") === "true")
+                return;
+              const approval = inspector.current?.querySelector<HTMLButtonElement>(
+                '[data-secret-question="device"] button',
+              );
+              if (approval) {
+                event.stopPropagation();
+                approval.click();
+                return;
+              }
+              if (closeQuestion()) event.stopPropagation();
+            }}
+          >
+            {!selectedPeer && (
+              <>
+                {ownRow}
+                {renaming !== THIS_ROW && (
+                  <DeviceAbilities abilities={HOME_ABILITIES} firstMate={homeFirstMate} />
+                )}
+                {renaming !== THIS_ROW && (
+                  <WorkHoursLine
+                    computerId={null}
+                    device={ownLabel}
+                    hours={ownNames?.workHours}
+                    onSaved={readOwnNames}
                   />
-                  {props.packageUpdate?.id === device.id &&
-                    (props.workerAskingAddress ||
-                      props.workerConfirming ||
-                      props.workerPasswording) && (
+                )}
+                {renaming !== THIS_ROW && ownWhile}
+                <AdminStep source={{ kind: "linger" }} />
+                {localUsers.length > 0 && (
+                  <div className="fm-devices-local-users">{m.settingsDevicesLocalUsers()}</div>
+                )}
+                {props.thisComputerAlone && <ThisComputerAlone home={home} />}
+              </>
+            )}
+            {(selectedPeer ? [selectedPeer] : localUsers).map((device) => (
+              <Fragment key={device.id}>
+                {props.removing === device.id ? (
+                  <RemoveQuestion device={device} {...props} />
+                ) : props.carrying && carryRow === device.id ? (
+                  <CarryQuestion {...props} ask={props.carrying} />
+                ) : changing === device.id ? (
+                  <AddressChange device={device} {...props} />
+                ) : renaming === device.id ? (
+                  <RenameQuestion
+                    row={device.id}
+                    ownName={wordedDeviceLabel({
+                      ...device,
+                      name: ownNameOf(device),
+                      ownName: undefined,
+                    })}
+                    shown={wordedDeviceLabel(device)}
+                    onClose={() => setRenaming(null)}
+                  />
+                ) : (
+                  <>
+                    <DeviceRow
+                      {...props}
+                      device={device}
+                      busy={packageOwner ? "link" : props.busy}
+                      onAskRemove={ask(props.onAskRemove)}
+                      onAskCarry={props.onAskCarry ? ask(props.onAskCarry) : undefined}
+                      onAskChangeAddress={ask(props.onAskChangeAddress)}
+                      standby={standbys.get(device.id)}
+                      firstMate={firstMateOf(device)}
+                      onAskRename={ownNames ? ask(setRenaming) : undefined}
+                      askAbility={
+                        props.abilityAsk?.deviceId === device.id
+                          ? props.abilityAsk.ability
+                          : undefined
+                      }
+                      onAbilityAsked={props.onAbilityAsked}
+                    />
+                    {props.passwording && passwordOwner === device.id && (
+                      <PasswordQuestion {...props} question={props.passwording} />
+                    )}
+                    {props.packageUpdate?.id === device.id && workerAsks && (
                       <div className="fm-devices-worker-update" data-worker-update={device.id}>
                         {props.workerAskingAddress && (
                           <AddressQuestion
@@ -489,101 +631,94 @@ export function DevicesTabView(
                         )}
                       </div>
                     )}
-                  {canMove && standbyAsking === device.id && (
-                    <StandbyQuestion
-                      device={device}
-                      view={standbys.get(device.id)}
-                      onClose={() => setStandbyAsking(null)}
-                    />
-                  )}
-                  {canMove && homeMove.asking === device.id && (
-                    <HomeMoveQuestion
-                      device={device}
-                      leave={homeMove.leave}
-                      progress={homeMove.progress}
-                      onClose={() => homeMove.ask(null)}
-                    />
-                  )}
-                </>
-              )}
-              {selectedPeer && !fromAView && standbys.has(device.id) && (
-                <TakeoverAddresses key={device.id} deviceId={device.id} observed={standbyViews} />
-              )}
-            </Fragment>
-          ))}
+                    {canMove && standbyAsking === device.id && (
+                      <StandbyQuestion
+                        device={device}
+                        view={standbys.get(device.id)}
+                        onClose={() => setStandbyAsking(null)}
+                      />
+                    )}
+                    {canMove && homeMove.asking === device.id && (
+                      <HomeMoveQuestion
+                        device={device}
+                        leave={homeMove.leave}
+                        progress={homeMove.progress}
+                        onClose={() => homeMove.ask(null)}
+                      />
+                    )}
+                  </>
+                )}
+                {selectedPeer && !fromAView && standbys.has(device.id) && (
+                  <TakeoverAddresses key={device.id} deviceId={device.id} observed={standbyViews} />
+                )}
+              </Fragment>
+            ))}
+          </div>
         </div>
-        {peers
-          .filter(
-            (device) =>
-              device.id !== selectedPeer?.id &&
-              (props.adding.some((mac) => mac.deviceId === device.id) ||
-                props.updating.includes(device.id) ||
-                props.moving.some((mac) => mac.deviceId === device.id) ||
-                device.removal === "bringing-work" ||
-                device.removal === "cleaning-up"),
-          )
-          .map((device) => (
-            <button
-              type="button"
-              className="fm-device-progress-link"
-              key={device.id}
-              onClick={() => select(device.id)}
-            >
-              {wordedDeviceLabel(device)} · {m.settingsDevicesShowProgress()}
-            </button>
-          ))}
-        {props.adding
-          .filter((mac) => !props.devices.some((device) => device.id === mac.deviceId))
-          .map((mac) => (
-            <AddingRow key={mac.address} mac={mac} />
-          ))}
-        <div className="fm-devices-foot">
-          <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
-          {addOpen(props.remoteAllows, "mac") && (
-            <button
-              type="button"
-              className="fm-connect-chip"
-              data-device-add="mac"
-              aria-expanded={props.askingAddress && !props.packageUpdate}
-              disabled={busy === "link" || !!packageOwner}
-              onClick={props.onAddMac}
-            >
-              {plusIcon}
-              <span>{m.settingsDevicesAddComputer()}</span>
-            </button>
-          )}
-          {addOpen(props.remoteAllows, "phone") && (
-            <button
-              type="button"
-              className="fm-connect-chip"
-              data-device-add="phone"
-              disabled={busy === "link" || !!packageOwner}
-              onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
-            >
-              {plusIcon}
-              <span>{m.settingsDevicesAddPhone()}</span>
-            </button>
-          )}
-          {addOpen(props.remoteAllows, "user") && (
-            <button
-              type="button"
-              className="fm-connect-chip"
-              data-device-add="user"
-              disabled={busy === "link" || !!packageOwner}
-              onClick={() => reveal.onMake("user-command")}
-            >
-              {plusIcon}
-              <span>{m.settingsDevicesAddUser()}</span>
-            </button>
-          )}
+      )}
+      {place === "add" && (
+        <div data-devices-add="">
+          {props.remoteAllows && <RemoteAllowsNotice allows={props.remoteAllows} />}
+          <div className="fm-devices-say" data-devices-intro="">
+            {here(devicesIntro(fromAView))}
+          </div>
+          <div className="fm-devices-box">
+            {props.adding
+              .filter((mac) => !props.devices.some((device) => device.id === mac.deviceId))
+              .map((mac) => (
+                <AddingRow key={mac.address} mac={mac} />
+              ))}
+            <div className="fm-devices-foot">
+              {addOpen(props.remoteAllows, "mac") && (
+                <button
+                  type="button"
+                  className="fm-connect-chip"
+                  data-device-add="mac"
+                  aria-expanded={props.askingAddress && !props.packageUpdate}
+                  disabled={busy === "link" || !!packageOwner}
+                  onClick={props.onAddMac}
+                >
+                  {plusIcon}
+                  <span>{m.settingsDevicesAddComputer()}</span>
+                </button>
+              )}
+              {addOpen(props.remoteAllows, "phone") &&
+                (PHONE_APPS_LISTED || props.devices.some(isPhone)) && (
+                  <button
+                    type="button"
+                    className="fm-connect-chip"
+                    data-device-add="phone"
+                    disabled={busy === "link" || !!packageOwner}
+                    onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
+                  >
+                    {plusIcon}
+                    <span>{m.settingsDevicesAddPhone()}</span>
+                  </button>
+                )}
+              {addOpen(props.remoteAllows, "user") && (
+                <button
+                  type="button"
+                  className="fm-connect-chip"
+                  data-device-add="user"
+                  disabled={busy === "link" || !!packageOwner}
+                  onClick={() => reveal.onMake("user-command")}
+                >
+                  {plusIcon}
+                  <span>{m.settingsDevicesAddUser()}</span>
+                </button>
+              )}
+            </div>
+            {props.askingAddress && !props.packageUpdate && (
+              <AddressQuestion {...props} onMake={reveal.onMake} />
+            )}
+            {props.confirming && <ConfirmQuestion question={props.confirming} {...props} />}
+            {props.passwording && !passwordOwner && (
+              <PasswordQuestion question={props.passwording} {...props} />
+            )}
+            {props.leaving && <LeaveQuestion question={props.leaving} {...props} />}
+          </div>
         </div>
-        {props.askingAddress && !props.packageUpdate && (
-          <AddressQuestion {...props} onMake={reveal.onMake} />
-        )}
-        {props.confirming && <ConfirmQuestion question={props.confirming} {...props} />}
-        {props.passwording && <PasswordQuestion question={props.passwording} {...props} />}
-        {props.leaving && <LeaveQuestion question={props.leaving} {...props} />}
-      </div>
+      )}
     </div>
   );
 }

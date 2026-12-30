@@ -1,6 +1,7 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { FIRST_CREWMATE_TITLE } from "@shared/firstCrewmateNote";
 import { WELCOME_TITLE } from "@shared/welcome";
+import { showEveryAi } from "./connectList";
 import { TASK_PROMPT_SELECTOR } from "./prompt";
 import { expectNoCard, noteDone, shownCard } from "./stack";
 
@@ -58,8 +59,23 @@ export async function reloadTypingEarly(page: Page): Promise<void> {
   await page.reload();
 }
 
+/** The start of a first game, in the message box's place on Home (docs/first-launch.md, "The first game"). */
+export const firstGame = (page: Page): Locator =>
+  page.locator('[data-stage] [data-game-start-screen="home"]');
+
+/** The box of the first game's start, where a new person's first words go. */
+export const firstGameBox = (page: Page): Locator =>
+  firstGame(page).locator('[data-game-text="pitch"]');
+
+/** Sends a new person's first words to the GM as a plain message, not as a game. */
+export async function justTalkFromStart(page: Page, words: string): Promise<void> {
+  await firstGameBox(page).fill(words);
+  await firstGameBox(page).press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
+}
+
 export async function committedStageGreeting(page: Page) {
-  await expect(page.locator("[data-stage-greeting]")).toBeVisible({ timeout: 20_000 });
+  await expect(firstGame(page)).toBeVisible({ timeout: 20_000 });
   const state = await page.evaluate(async () => ({
     record: await window.heygm.app.firstRun(),
     cards: await window.heygm.cards.list(),
@@ -105,14 +121,21 @@ export async function putAwayFirstCrewmateNote(page: Page): Promise<void> {
 }
 
 /**
- * Presses one of the first launch's three choices of where the first mate
- * lives (docs/first-launch.md): This computer opens the subscription chips,
- * One already running the chips that join a first mate on another computer.
- * A journey reaching either from a fresh profile presses its choice first.
+ * Goes where a person goes from the first launch's start (docs/first-launch.md):
+ * `here` opens the list of AIs for this computer, whole; the other two press
+ * Use another computer and one of its choices, `running` the ways to join a
+ * GM on another computer.
  */
 export async function chooseWhereFirstMateLives(
   page: Page,
   choice: "here" | "another" | "running",
 ): Promise<void> {
-  await page.locator(`[data-first-run-gate="open"] [data-gate-choice="${choice}"]`).click();
+  const gate = page.locator('[data-first-run-gate="open"]');
+  if (choice === "here") {
+    await gate.locator('[data-gate-another-ai], [data-gate-main="choose"]').first().click();
+    await showEveryAi(gate);
+    return;
+  }
+  await page.locator("[data-gate-where-open]").click();
+  await gate.locator(`[data-gate-choice="${choice}"]`).click();
 }

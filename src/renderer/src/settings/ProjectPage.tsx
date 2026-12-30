@@ -425,8 +425,8 @@ function RepositoryPanel({
             flexWrap: "wrap",
             columnGap: "var(--space-1)",
             padding: "var(--space-1) var(--space-3) 0",
-            // Settings scroll under this strip, so it stays solid where the boxes are see-through.
-            background: "var(--settings-solid-bg-1, var(--bg-1))",
+            // Settings scroll under this strip.
+            background: "var(--bg-1)",
             borderBottom: "1px solid var(--line-1)",
             borderRadius: "var(--radius-m) var(--radius-m) 0 0",
           }}
@@ -1192,7 +1192,7 @@ function BatchGapPicker({
       onChange={(event) =>
         onChange(event.target.value === NO_GAP ? null : Number(event.target.value))
       }
-      style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+      style={FIRSTMATE_SELECT_STYLE}
     >
       <option value={NO_GAP}>{BATCH_GAP_WORDS.label(null)}</option>
       {choices.map((choice) => (
@@ -1316,7 +1316,7 @@ function ForgeAccountField({
           data-forge-account=""
           value={current}
           onChange={(event) => onPatch({ forgeAccount: event.target.value })}
-          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+          style={FIRSTMATE_SELECT_STYLE}
         >
           {repo.forgeAccount && !accounts.some((entry) => entry.user === repo.forgeAccount) && (
             <option value={repo.forgeAccount}>{m.settingsProjectsForgeAccountSignedOut()}</option>

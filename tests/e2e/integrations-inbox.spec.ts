@@ -16,7 +16,8 @@ import type { Card } from "../../src/shared/cards";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type AutomationEventsSeen, automationEvents } from "./scenarios/automationEvents";
-import { settingRow, settingsSection } from "./settings";
+import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -85,7 +86,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   const { app, page } = launched;
 
   await runFromSearch(app, page, "settings.integrations");
-  const tab = settingsSection(page, "integrations");
+  const tab = await openSettingsPlace(page, "integrations", { item: "inbox", keys: true });
   const section = tab.locator("[data-inbox-section]");
   await expect(section).toHaveAttribute("data-inbox-section", "off");
   await expect(section).toContainText(INBOX_WORDS.intro);
@@ -240,6 +241,8 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   await expect(ruleLine).toHaveAttribute("data-inbox-rule", "none");
   await expect(ruleLine).toContainText(INBOX_WORDS.noRule);
 
+  // The notes are deleted with everything else that is kept, on Privacy.
+  await openSettingsPlace(page, "integrations", { item: "delete-inbox-notes", keys: true });
   const remove = settingRow(page, "delete-inbox-notes");
   await expect(remove).toContainText(INBOX_WORDS.deleteTitle);
   const deleteButton = remove.getByRole("button", { name: INBOX_WORDS.delete });
@@ -248,10 +251,11 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   const confirm = remove.getByRole("button", { name: INBOX_WORDS.confirm });
   await focusOn(confirm);
   await pressKey(confirm, "Enter");
+  await expect(remove).toHaveCount(0);
   // Off with nothing kept, it says nothing but what it does (INF-17677, candidate 19).
+  await openSettingsPlace(page, "integrations", { item: "inbox", keys: true });
   await expect(section).toHaveAttribute("data-inbox-section", "off");
   await expect(section.locator("[data-inbox-off]")).toHaveCount(0);
-  await expect(remove).toHaveCount(0);
   const gone = await sh(noteLine, process.env.PATH ?? "");
   expect(gone.exitCode).not.toBe(0);
 });

@@ -1265,7 +1265,7 @@
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3108 again? Its crewmate carries on in the same conversation and spends your plan's allowance.",
+          "sentence": "Start INF-3108 again? Its helper carries on in the same conversation and spends your plan's allowance.",
           "confirm": "Start"
         },
         "landed": {
@@ -1432,7 +1432,7 @@
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3109 again? Its crewmate carries on in the same conversation and spends your plan's allowance.",
+          "sentence": "Start INF-3109 again? Its helper carries on in the same conversation and spends your plan's allowance.",
           "confirm": "Start"
         },
         "landed": {
@@ -3485,19 +3485,19 @@
           },
           "start-task": {
             "ok": false,
-            "text": "This action waits for you, not a crewmate."
+            "text": "This action waits for you, not a helper."
           },
           "start-again": {
             "ok": false,
-            "text": "This action waits for you, not a crewmate."
+            "text": "This action waits for you, not a helper."
           },
           "stop-task": {
             "ok": false,
-            "text": "This action waits for you, not a crewmate."
+            "text": "This action waits for you, not a helper."
           },
           "continue-task": {
             "ok": false,
-            "text": "This action waits for you, not a crewmate."
+            "text": "This action waits for you, not a helper."
           },
           "drop-task": {
             "ok": false,
@@ -3505,11 +3505,11 @@
           },
           "queue-task": {
             "ok": false,
-            "text": "This action waits for you, not a crewmate."
+            "text": "This action waits for you, not a helper."
           },
           "unqueue-task": {
             "ok": false,
-            "text": "This action waits for you, not a crewmate."
+            "text": "This action waits for you, not a helper."
           },
           "show-card": {
             "ok": true
@@ -3567,7 +3567,7 @@
       },
       "rowStart": {
         "label": "Start",
-        "reason": "This action waits for you, not a crewmate."
+        "reason": "This action waits for you, not a helper."
       },
       "group": "waiting",
       "home": null,

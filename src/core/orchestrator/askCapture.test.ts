@@ -23,7 +23,7 @@ describe("AskCapture", () => {
     const { tasks, capture } = setup();
     seedTask(tasks, { id: "t1", title: "Add pagination", status: "running" });
     const read = capture.open({ text: "how is pagination going?" });
-    const parked = capture.open({ text: "and tell the crew to use cursors" });
+    const parked = capture.open({ text: "and tell the helpers to use cursors" });
     capture.beginTurn();
     capture.endTurn({ asks: [read.id], failed: false, closingText: "ok" });
     expect(tasks.capture.getAsk(read.id)?.turnState).toBe("closed");
@@ -170,7 +170,7 @@ describe("AskCapture", () => {
 
   it("files a message a quit cut mid-turn as closed by the app, not an unknown error (FI3-1691)", () => {
     const { db, tasks, capture } = setup();
-    const stranded = capture.open({ text: "how is the crew doing?" });
+    const stranded = capture.open({ text: "how is the helpers doing?" });
     capture.beginTurn();
     capture.select(stranded.id);
     const rebooted = new AskCapture(new TaskService({ db, strict: true, now: () => 2_000 }));

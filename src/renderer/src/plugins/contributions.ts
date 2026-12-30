@@ -28,6 +28,8 @@ export type SettingsSectionBinding = {
   | { Component: ComponentType; frame?: undefined }
   /** Tier 2: a template mounted in the frame vehicle, fed by declared reads. */
   | { frame: FrameTemplate; Component?: undefined }
+  /** One of the app's own whose rows stand on Settings' pages (`settings/pages/bodies.tsx`). */
+  | { onPages: true; Component?: undefined; frame?: undefined }
 );
 
 export type SettingsSectionContribution = Contribution &

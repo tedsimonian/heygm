@@ -170,7 +170,7 @@ function olderHomeStoryRefusal(
     return `Refused: ${HOME.the} must be updated before it can keep the story’s squash message. Nothing was sent.`;
   if (story?.sections?.length && !listsChange(homeChanges, STORY_SECTIONS))
     // i18n-exempt: served to the crewmate as a tool answer
-    return `Refused: ${HOME.the} runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.`;
+    return `Refused: ${HOME.the} runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the GM.`;
   if (
     story &&
     storyBodies(story).some((body) => ownCardLibraries(task, body).length > 0) &&
@@ -180,7 +180,7 @@ function olderHomeStoryRefusal(
     return `Refused: ${HOME.the} runs an older HeyGM that cannot keep a story's code library or binary file. Nothing was sent; write the part's own code in its markup until it is updated.`;
   if (!story?.files?.length || listsChange(homeChanges, MERGE_CARD_FILES)) return undefined;
   // i18n-exempt: served to the crewmate as a tool answer
-  return `Refused: ${HOME.the} runs an older HeyGM whose merge card cannot carry files. Nothing was sent; prepare the story without files, or report the gap to the first mate.`;
+  return `Refused: ${HOME.the} runs an older HeyGM whose merge card cannot carry files. Nothing was sent; prepare the story without files, or report the gap to the GM.`;
 }
 
 /**
@@ -288,7 +288,7 @@ export function toolCallbacks(
             !listsChange(options.homeChanges?.() ?? null, CARD_STEPS_NOW)
           ) {
             throw new Error(
-              `Card refused: ${HOME.the} runs an older HeyGM that cannot file a step now, so step ${card.stepsNow[0]} would wait for an approval instead. Leave now out and say in the card's words what the captain runs, or wait until it is updated.`,
+              `Card refused: ${HOME.the} runs an older HeyGM that cannot file a step now, so step ${card.stepsNow[0]} would wait for an approval instead. Leave now out and say in the card's words what the user runs, or wait until it is updated.`,
             );
           }
           const newKind = card.planParts?.find(
@@ -388,7 +388,7 @@ export function toolCallbacks(
       if (!listsChange(options.homeChanges?.() ?? null, REVIEW_WINDOW_READS))
         // i18n-exempt: served to the crewmate as a tool error
         throw new Error(
-          `${HOME.the} runs an older HeyGM that cannot read the captain's conversation. Update HeyGM there, or ask the first mate with report --needs-firstmate what the captain said.`,
+          `${HOME.the} runs an older HeyGM that cannot read the user's conversation. Update HeyGM there, or ask the GM with report --needs-firstmate what the user said.`,
         );
       return (
         forwarded.onReadConversation?.(input, signal) ??

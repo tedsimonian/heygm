@@ -203,7 +203,7 @@ test("an escalate_from on an [fm-op] wake is refused and creates nothing", async
   // this test starts. It is not an escalation; only another routed work row
   // would violate this boundary.
   expect(created.filter((task) => task.difficulty !== null)).toEqual([blocked]);
-  if (!blocked) throw new Error("blocked crewmate row did not land");
+  if (!blocked) throw new Error("blocked helper row did not land");
   expect(blocked.title).toContain(BLOCKED_REPORT_PROMPT_MARKER);
   expect(blocked.status).toBe("active");
   expect(blocked.closed_reason).toBeNull();

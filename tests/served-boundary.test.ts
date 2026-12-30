@@ -59,7 +59,7 @@ const WAKES: WakeFacts[] = [
     kind: "review-verdict",
     task: { id: "r1", title: "Review: Fix the pin" },
     builder: BUILDER,
-    crewmate: "crewmate 2",
+    crewmate: "helper 2",
     verdict: "findings",
     excerpt: "verdict: findings",
     cards: [],
@@ -77,28 +77,28 @@ async function servedTexts(): Promise<Served[]> {
   for (const runtime of RUNTIMES) {
     for (const kind of KINDS) {
       served.push({
-        surface: `crewmate prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
+        surface: `helper prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
         text: buildCrewmateSystemPrompt(runtime, undefined, undefined, undefined, kind),
       });
     }
   }
-  served.push({ surface: "crewmate card bodies note", text: crewmateCardBodiesNote("/tmp/cards") });
+  served.push({ surface: "helper card bodies note", text: crewmateCardBodiesNote("/tmp/cards") });
   for (const tool of CREWMATE_TOOLS) {
-    served.push({ surface: `crewmate tool ${tool.name}`, text: tool.description });
+    served.push({ surface: `helper tool ${tool.name}`, text: tool.description });
     served.push({
-      surface: `crewmate tool ${tool.name} parameters`,
+      surface: `helper tool ${tool.name} parameters`,
       text: JSON.stringify(tool.parameters),
     });
   }
   for (const tier of ["quick", "standard", "reviewed"] as const) {
     served.push({ surface: `rigor section ${tier}`, text: renderRigorSection(tier) });
   }
-  served.push({ surface: "first mate prompt", text: buildFirstmateSystemPrompt() });
+  served.push({ surface: "GM prompt", text: buildFirstmateSystemPrompt() });
   served.push({ surface: "sequences seed", text: SEQUENCES_SEED });
   for (const tool of piToolsOf(await firstmateTools())) {
-    served.push({ surface: `first mate tool ${tool.name}`, text: tool.description });
+    served.push({ surface: `GM tool ${tool.name}`, text: tool.description });
     served.push({
-      surface: `first mate tool ${tool.name} parameters`,
+      surface: `GM tool ${tool.name} parameters`,
       text: JSON.stringify(tool.parameters),
     });
   }

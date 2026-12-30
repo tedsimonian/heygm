@@ -3,9 +3,9 @@ import {
   appPanelHeaderWords,
   appPanelTitleWords,
 } from "@shared/appPanelWords";
-import * as m from "@shared/i18n/messages.generated";
 import { BUILTIN_PLUGIN_ID, GATED_PLUGIN_ID } from "@shared/plugins/appPlugin";
 import { type PluginManifest, parsePluginManifest } from "@shared/plugins/manifest";
+import { settingsSpotName, settingsSpotOf } from "@shared/settingsLayout";
 import {
   APP_PANEL_FOLDERS,
   type AppPanelFolder,
@@ -78,32 +78,20 @@ function readsOf(folders: readonly AppPanelFolder[]): string[] {
 }
 
 /**
- * Each settings section's tab words, from the catalog (docs/i18n.md). The
- * manifest's parse needs a label, so it holds the words as they read when
- * this module loads, and `wordSectionLabels` then words each one when the
- * tab draws it, so a language change is followed.
+ * Each settings section's words: the name of the page it opens on
+ * (`settingsLayout.ts`). The manifest's parse needs a label, so it holds the
+ * words as they read when this module loads, and `wordSectionLabels` then
+ * words each one when it is drawn, so a language change is followed.
  */
-const SECTION_LABELS = {
-  general: m.panelSettingsGeneral,
-  appearance: m.panelSettingsAppearance,
-  panels: m.panelSettingsPanels,
-  keyboard: m.panelSettingsKeyboard,
-  projects: m.panelSettingsProjects,
-  subscriptions: m.panelSettingsIntelligence,
-  runbooks: m.panelSettingsRunbooks,
-  usage: m.panelSettingsUsage,
-  automation: m.panelSettingsAutomation,
-  integrations: m.panelSettingsIntegrations,
-  secrets: m.panelSettingsSecrets,
-  devices: m.panelSettingsDevices,
-  community: m.panelSettingsCommunity,
-  observe: m.panelSettingsObserve,
-} satisfies Record<string, () => string>;
+function labelOf(section: string): string {
+  const spot = settingsSpotOf(section);
+  return spot ? settingsSpotName(spot) : section;
+}
 
 function wordSectionLabels(manifest: PluginManifest): PluginManifest {
   for (const section of manifest.contributes.settingsSections) {
-    const word = (SECTION_LABELS as Record<string, (() => string) | undefined>)[section.id];
-    if (word) Object.defineProperty(section, "label", { get: word, enumerable: true });
+    const { id } = section;
+    Object.defineProperty(section, "label", { get: () => labelOf(id), enumerable: true });
   }
   return manifest;
 }
@@ -148,36 +136,32 @@ export const builtinManifest: PluginManifest = wordAppPanels(
           { kind: "task-record", chrome: "record", body: { streaming: "html" } },
         ],
         settingsSections: [
-          { id: "general", label: SECTION_LABELS.general(), order: 10, width: "wide" },
-          { id: "appearance", label: SECTION_LABELS.appearance(), order: 12, width: "wide" },
+          { id: "general", label: labelOf("general"), order: 10, width: "wide" },
+          { id: "appearance", label: labelOf("appearance"), order: 12, width: "wide" },
           // Where each panel sits on the rails, in order (INF-2344; docs/ui-plugins.md).
-          { id: "panels", label: SECTION_LABELS.panels(), order: 13, width: "wide" },
+          { id: "panels", label: labelOf("panels"), order: 13, width: "wide" },
           // Every command's keys, and the way to change them (docs/keyboard.md).
-          { id: "keyboard", label: SECTION_LABELS.keyboard(), order: 14, width: "wide" },
-          { id: "projects", label: SECTION_LABELS.projects(), order: 15, width: "wide" },
-          // "Intelligence", not "Subscriptions" (the captain's Q1 note, S7):
-          // the tab holds the accounts, the model board and the Decisions
-          // group, and only some of that is a subscription. The id, the
-          // `open subscriptions` card effect and the e2e ids are unchanged.
-          { id: "subscriptions", label: SECTION_LABELS.subscriptions(), order: 20, width: "wide" },
-          { id: "runbooks", label: SECTION_LABELS.runbooks(), order: 21, width: "wide" },
+          { id: "keyboard", label: labelOf("keyboard"), order: 14, width: "wide" },
+          { id: "projects", label: labelOf("projects"), order: 15, width: "wide" },
+          { id: "subscriptions", label: labelOf("subscriptions"), order: 20, width: "wide" },
+          { id: "runbooks", label: labelOf("runbooks"), order: 21, width: "wide" },
           // Recorded model usage across the fleet, in tokens or estimated
           // dollars (docs/usage.md). This Mac's own: a Mac that controls it has none.
-          { id: "usage", label: SECTION_LABELS.usage(), order: 22, width: "wide" },
+          { id: "usage", label: labelOf("usage"), order: 22, width: "wide" },
           // The schedules Firstmate runs, as rules (docs/automation.md). A Mac
           // that controls it reads and changes the same rules.
-          { id: "automation", label: SECTION_LABELS.automation(), order: 23, width: "wide" },
+          { id: "automation", label: labelOf("automation"), order: 23, width: "wide" },
           // What the first mate and the crew reach outside the projects, signed
           // in as the person (docs/integrations.md); GitHub's sign-in lives here.
-          { id: "integrations", label: SECTION_LABELS.integrations(), order: 24, width: "wide" },
-          { id: "secrets", label: SECTION_LABELS.secrets(), order: 25, width: "wide" },
+          { id: "integrations", label: labelOf("integrations"), order: 24, width: "wide" },
+          { id: "secrets", label: labelOf("secrets"), order: 25, width: "wide" },
           // Your devices (docs/devices.md): what was added, each with Remove,
           // the link that adds a Mac, and the address a link sends it to.
-          { id: "devices", label: SECTION_LABELS.devices(), order: 26, width: "wide" },
+          { id: "devices", label: labelOf("devices"), order: 26, width: "wide" },
           // The project on GitHub, Discord and X (docs/release-notes.md "The star ask").
-          { id: "community", label: SECTION_LABELS.community(), order: 28, width: "wide" },
+          { id: "community", label: labelOf("community"), order: 28, width: "wide" },
           // Development and alpha builds (docs/dev-observe.md); the binding's gate decides.
-          { id: "observe", label: SECTION_LABELS.observe(), order: 30, width: "wide" },
+          { id: "observe", label: labelOf("observe"), order: 30, width: "wide" },
         ],
         // Declared once for the renderer and the core alike (src/shared/
         // surfaces.ts): the Firstmate's "your surfaces" section and its

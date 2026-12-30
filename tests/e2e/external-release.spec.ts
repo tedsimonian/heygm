@@ -62,7 +62,7 @@ test("a verified external release closes reported work, not a dismissed note, an
     author: "crewmate",
     priority: 30,
     title: RELEASE_NOTE_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>Version v1.2.3 is available.</p>",
     status: "ready",
     createdAt: Date.now(),

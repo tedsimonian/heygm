@@ -58,7 +58,6 @@ import { LINK_WORDS } from "../../src/main/linkCommand";
 import { PERSON_WORD_ARG, WORD_TEMP_DIR } from "../../src/main/personWordArg";
 import { commandPipe, commandPipeHeld, RUN_LAST_STOP, RUN_MARKER } from "../../src/main/runCommand";
 import { BOOT_WORDS } from "../../src/main/startAtBoot";
-import { GIT_SETUP_WORDS } from "../../src/main/windowsGitSetup";
 import { windowsAppUserModelId } from "../../src/main/windowsStartup";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
@@ -376,7 +375,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
         () =>
           pressDialogButton(
             opened.pid,
-            GIT_SETUP_WORDS.ask.buttons[0],
+            m.gitSetupInstall(),
             evidence && join(evidence, "git-offer-tree.json"),
           ),
         {
@@ -878,7 +877,6 @@ test("the Windows installer installs for this person, offers Git, starts the com
       const { page, mockProvider } = launched;
       const health = await page.evaluate(() => window.heygm.app.healthcheck());
       expect(health.platform).toBe("win32");
-      // The 40% default wash leaves a shown Windows window opaque.
       await expectOpaqueVoid(page);
       const repo = nodeProject(join(gitRoot, "cmd", "git.exe"));
       const { repo: project } = await page.evaluate(

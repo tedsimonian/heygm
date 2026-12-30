@@ -974,13 +974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
       <key>few</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
       <key>many</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
       <key>other</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>nastavení · %1$ld hodnota</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>few</key>
-      <string>nastavení · %1$ld hodnoty</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>many</key>
-      <string>nastavení · %1$ld hodnoty</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>other</key>
-      <string>nastavení · %1$ld hodnot</string>
+      <string>tvé dosavadní volby · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1681,6 +1681,86 @@
       <string>%1$ld řádku</string>
       <key>other</key>
       <string>%1$ld řádků</string>
+    </dict>
+  </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld věc k prohlédnutí</string>
+      <key>few</key>
+      <string>%1$ld věci k prohlédnutí</string>
+      <key>many</key>
+      <string>%1$ld věci k prohlédnutí</string>
+      <key>other</key>
+      <string>%1$ld věcí k prohlédnutí</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Změna %2$@ se dotkne %1$ld další věci.</string>
+      <key>few</key>
+      <string>Změna %2$@ se dotkne %1$ld dalších věcí.</string>
+      <key>many</key>
+      <string>Změna %2$@ se dotkne %1$ld další věci.</string>
+      <key>other</key>
+      <string>Změna %2$@ se dotkne %1$ld dalších věcí.</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld pomocník</string>
+      <key>few</key>
+      <string>%2$@, %1$ld pomocníci</string>
+      <key>many</key>
+      <string>%2$@, %1$ld pomocníka</string>
+      <key>other</key>
+      <string>%2$@, %1$ld pomocníků</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zobrazit %1$ld</string>
+      <key>few</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+      <key>many</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+      <key>other</key>
+      <string>Zobrazit všechny (%1$ld)</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -1754,13 +1834,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.</string>
       <key>few</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
       <key>many</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
       <key>other</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
     </dict>
   </dict>
   <key>devicesCarryStayed</key>
@@ -1881,6 +1961,86 @@
       <string>%1$ld projektu</string>
       <key>other</key>
       <string>%1$ld projektů</string>
+    </dict>
+  </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld změna zatím není ve hře</string>
+      <key>few</key>
+      <string>%1$ld změny zatím nejsou ve hře</string>
+      <key>many</key>
+      <string>%1$ld změny zatím není ve hře</string>
+      <key>other</key>
+      <string>%1$ld změn zatím není ve hře</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Uložit %1$ld změnu</string>
+      <key>few</key>
+      <string>Uložit %1$ld změny</string>
+      <key>many</key>
+      <string>Uložit %1$ld změny</string>
+      <key>other</key>
+      <string>Uložit %1$ld změn</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Do hry uložena %1$ld změna. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+      <key>few</key>
+      <string>Do hry uloženy %1$ld změny. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+      <key>many</key>
+      <string>Do hry uloženo %1$ld změny. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+      <key>other</key>
+      <string>Do hry uloženo %1$ld změn. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld neuložená změna</string>
+      <key>few</key>
+      <string>%1$ld neuložené změny</string>
+      <key>many</key>
+      <string>%1$ld neuložené změny</string>
+      <key>other</key>
+      <string>%1$ld neuložených změn</string>
     </dict>
   </dict>
   <key>feedBatchAnswerSendBack</key>
@@ -2081,6 +2241,26 @@
       <string>Přidáno %1$ld cesty k souborům jako text</string>
       <key>other</key>
       <string>Přidáno %1$ld cest k souborům jako text</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld hráč</string>
+      <key>few</key>
+      <string>%1$ld hráči</string>
+      <key>many</key>
+      <string>%1$ld hráče</string>
+      <key>other</key>
+      <string>%1$ld hráčů</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3443,6 +3623,26 @@
       <string>%1$ld v práci</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jak chcete postavit tuto část?</string>
+      <key>few</key>
+      <string>Jak chcete postavit tyto %1$ld části?</string>
+      <key>many</key>
+      <string>Jak chcete postavit tyto %1$ld části?</string>
+      <key>other</key>
+      <string>Jak chcete postavit těchto %1$ld částí?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3794,13 +3994,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jeho soubory přinášejí %1$ld panel ve vypnutém stavu; zapnete ho v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panel ve vypnutém stavu; zapnete ho v Nastavení v části Vzhled a zvuk.</string>
       <key>few</key>
-      <string>Jeho soubory přinášejí %1$ld panely ve vypnutém stavu; každý zapnete v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panely ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.</string>
       <key>many</key>
-      <string>Jeho soubory přinášejí %1$ld panelu ve vypnutém stavu; každý zapnete v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panelu ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.</string>
       <key>other</key>
-      <string>Jeho soubory přinášejí %1$ld panelů ve vypnutém stavu; každý zapnete v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panelů ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3814,13 +4014,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jeho soubory přinášejí %1$ld postup ve vypnutém stavu; zapnete ho v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postup ve vypnutém stavu; zapnete ho v Nastavení v části GM a pomocníci.</string>
       <key>few</key>
-      <string>Jeho soubory přinášejí %1$ld postupy ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postupy ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.</string>
       <key>many</key>
-      <string>Jeho soubory přinášejí %1$ld postupu ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postupu ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.</string>
       <key>other</key>
-      <string>Jeho soubory přinášejí %1$ld postupů ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postupů ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4034,13 +4234,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věc k opravě; aplikace ji poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věc k opravě; aplikace ji poslala pomocníkovi.</string>
       <key>few</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala pomocníkovi.</string>
       <key>many</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala pomocníkovi.</string>
       <key>other</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věcí k opravě; aplikace je poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věcí k opravě; aplikace je poslala pomocníkovi.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -4294,13 +4494,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>zbylé soubory odstraněny: %1$ld věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>zbylé soubory odstraněny: %1$ld věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -4314,13 +4514,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld dalších věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld dalších věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -4694,13 +4894,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
       <key>few</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
       <key>many</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
       <key>other</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -5594,13 +5794,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službě %2$@ přes toto přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službě %2$@ přes toto přihlášení.</string>
       <key>few</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
       <key>many</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
       <key>other</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -6254,13 +6454,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Vzhled %2$@ ukazuje %1$ld číslo a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld číslo a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
       <key>few</key>
-      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
       <key>many</key>
-      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
       <key>other</key>
-      <string>Vzhled %2$@ ukazuje %1$ld čísel a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld čísel a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -6403,6 +6603,26 @@
       <string>%1$ld min</string>
     </dict>
   </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld řádek k prohlédnutí</string>
+      <key>few</key>
+      <string>%1$ld řádky k prohlédnutí</string>
+      <key>many</key>
+      <string>%1$ld řádku k prohlédnutí</string>
+      <key>other</key>
+      <string>%1$ld řádků k prohlédnutí</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6483,6 +6703,46 @@
       <string>Zatím %1$ld hlasů. Hlasujte a uvidíte, jak se rozdělily.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Čeká na vás: %1$ld</string>
+      <key>few</key>
+      <string>Čeká na vás: %1$ld</string>
+      <key>many</key>
+      <string>Čeká na vás: %1$ld</string>
+      <key>other</key>
+      <string>Čeká na vás: %1$ld</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Problémy: %1$ld</string>
+      <key>few</key>
+      <string>Problémy: %1$ld</string>
+      <key>many</key>
+      <string>Problémy: %1$ld</string>
+      <key>other</key>
+      <string>Problémy: %1$ld</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6561,6 +6821,46 @@
       <string>Žádný rozpor nenalezen. Přečteno %1$ld schválené stránky.</string>
       <key>other</key>
       <string>Žádný rozpor nenalezen. Přečteno %1$ld schválených stránek.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Tato vyhrála, protože sedí %1$ld věc. Vyhraje replika, která jich má nejvíc.</string>
+      <key>few</key>
+      <string>Tato vyhrála, protože sedí %1$ld věci. Vyhraje replika, která jich má nejvíc.</string>
+      <key>many</key>
+      <string>Tato vyhrála, protože sedí %1$ld věci. Vyhraje replika, která jich má nejvíc.</string>
+      <key>other</key>
+      <string>Tato vyhrála, protože sedí %1$ld věcí. Vyhraje replika, která jich má nejvíc.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jen %1$ld střípek. Snadno se přehlédne.</string>
+      <key>few</key>
+      <string>%1$ld střípky ve hře</string>
+      <key>many</key>
+      <string>%1$ld střípku ve hře</string>
+      <key>other</key>
+      <string>%1$ld střípků ve hře</string>
     </dict>
   </dict>
   <key>storyWaiting</key>
@@ -6894,13 +7194,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>složka s důkazy a %1$ld další věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld další věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>složka s důkazy a %1$ld dalších věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld dalších věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6914,13 +7214,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>%1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>%1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>%1$ld věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

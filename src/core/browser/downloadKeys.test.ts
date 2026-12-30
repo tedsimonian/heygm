@@ -230,7 +230,7 @@ const SHAPES: { name: string; secret: () => string; file: (secret: string) => st
 ];
 
 describe("a key in a downloaded file", () => {
-  it.each(SHAPES)("is never in what the crewmate reads: $name", ({ secret, file }) => {
+  it.each(SHAPES)("is never in what the helper reads: $name", ({ secret, file }) => {
     for (let at = 0; at < 500; at += 1) {
       const key = secret();
       const shown = read(file(key)).join("\n");

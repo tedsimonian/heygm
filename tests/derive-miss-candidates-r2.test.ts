@@ -166,7 +166,7 @@ function buildBase(): {
   for (const id of ["t-card", "t-tool", "t-abort", "t-quiet", "t-escalated"]) {
     insertOutcome(db, {
       taskId: id,
-      wake: `[fm-op] crewmate 1 reported on task ${id} "${id}": progress.`,
+      wake: `[fm-op] helper 1 reported on task ${id} "${id}": progress.`,
       verdict: "routine",
       summary: "Progressing.",
       at: T0,
@@ -180,7 +180,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     const { db } = buildBase();
     insertOutcome(db, {
       taskId: "t-escalated",
-      wake: '[fm-op] crewmate 1 reported on task t-escalated "t-escalated": red CI.',
+      wake: '[fm-op] helper 1 reported on task t-escalated "t-escalated": red CI.',
       verdict: "captain",
       summary: "CI is red.",
       at: T0 + 10 * MINUTE,
@@ -291,7 +291,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     // which a Firstmate decision consumed by raising a card.
     const captainId = insertOutcome(db, {
       taskId: "t-escalated",
-      wake: '[fm-op] crewmate 1 reported on task t-escalated "t-escalated": red CI.',
+      wake: '[fm-op] helper 1 reported on task t-escalated "t-escalated": red CI.',
       verdict: "captain",
       summary: "CI is red.",
       at: T0 + 10 * MINUTE,
@@ -322,7 +322,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     setNow(T0 + 20 * MINUTE);
     const steeredId = insertOutcome(db, {
       taskId: "t-tool",
-      wake: "[fm-op] crewmate 1 reported on task t-tool: stuck.",
+      wake: "[fm-op] helper 1 reported on task t-tool: stuck.",
       verdict: "captain",
       summary: "Stuck.",
       at: T0 + 20 * MINUTE,
@@ -359,7 +359,7 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     });
     const pendingId = insertOutcome(db, {
       taskId: "t-card",
-      wake: "[fm-op] crewmate 1 reported on task t-card: help.",
+      wake: "[fm-op] helper 1 reported on task t-card: help.",
       verdict: "captain",
       summary: "Help.",
       at: T0 + 30 * MINUTE,
@@ -487,9 +487,9 @@ describe("miss deriver - R2 direct-control evidence and the escalation chain", (
     const { db, tasks, setNow } = buildBase();
     const captainId = insertOutcome(db, {
       taskId: "t-escalated",
-      wake: "[fm-op] crewmate reported a retryable failure.",
+      wake: "[fm-op] helper reported a retryable failure.",
       verdict: "captain",
-      summary: "Needs Firstmate handling.",
+      summary: "Needs GM handling.",
       at: T0 + 10 * MINUTE,
     });
     tasks.turns.recordDecision(

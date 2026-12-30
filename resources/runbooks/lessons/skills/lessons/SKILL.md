@@ -64,7 +64,7 @@ Each item has one or two hints that are one step each, and a worked example. The
 
 When the learner presses a footer button, you receive a `round` answer: `n`, `done`, `firstTry`, and per item `[id, firstTry, misses, hints]`. Update `progress.md` from it, then act:
 
-- `Next round`: write the next round and put it up as a new card under the next id. Do not report to the first mate between rounds.
+- `Next round`: write the next round and put it up as a new card under the next id. Do not report to the GM between rounds.
 - `Stop for today`: update `progress.md`, then put up the welcome-back card (below) and end your turn.
 
 A question typed under the card arrives as a reply: answer in the thread in a sentence or two, or revise the card (same id, `holds_place` true again) when the card should change.

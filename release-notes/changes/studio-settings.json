@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "id": "usage-this-week",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "What you used, this week first",
+      "body": "Usage opens on this week: how much you used, what it went to and what stands out. All other numbers wait behind one click.",
+      "picture": {
+        "dark": "usage-this-week-dark.webp",
+        "light": "usage-this-week-light.webp",
+        "alt": "The Usage page with this week's total, a short list of what it went to, and a closed row for all numbers"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "automatic-jobs-list",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Automatic jobs in one simple list",
+      "body": "Each job has a switch to turn it on or off. A job's page asks two things: when, and what your GM should do. You can type, talk or add files, and words you did not save yet are still there when you come back.",
+      "picture": {
+        "dark": "automatic-jobs-list-dark.webp",
+        "light": "automatic-jobs-list-light.webp",
+        "alt": "A list of three automatic jobs, each with when it runs and a switch"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

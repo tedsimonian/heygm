@@ -126,12 +126,12 @@ describe("the app's own merge of a pull request that a hold refuses", () => {
       "Zusammenführen nicht möglich: eine Frage dazu wartet auf deine Antwort – beantworte sie oder führe sie selbst zusammen",
     ],
     [
-      "its crewmate started working",
+      "its helper started working",
       (world) => {
         world.live.runtime = "streaming";
       },
-      "Cannot merge: its crewmate is still working - press Merge once it finishes",
-      "Zusammenführen nicht möglich: ihr Crewmitglied arbeitet noch – führe sie zusammen, sobald es fertig ist",
+      "Cannot merge: its helper is still working - press Merge once it finishes",
+      "Zusammenführen nicht möglich: ihr Helfer arbeitet noch – führe sie zusammen, sobald er fertig ist",
     ],
     [
       "its project's settings changed",
@@ -238,10 +238,10 @@ describe("a refused merge's remaining reasons", () => {
       "Zusammenführen nicht möglich: sie wurde aus der Merge-Warteschlange entfernt, ohne zusammengeführt zu werden",
     ],
     [
-      "newer words wait for its crewmate",
-      () => guidanceOutcome("the captain's newer words wait for the crewmate's declaration"),
-      "Cannot merge: its crewmate has not answered your newer message yet",
-      "Zusammenführen nicht möglich: ihr Crewmitglied hat noch nicht auf deine neuere Nachricht geantwortet",
+      "newer words wait for its helper",
+      () => guidanceOutcome("the user's newer words wait for the helper's declaration"),
+      "Cannot merge: its helper has not answered your newer message yet",
+      "Zusammenführen nicht möglich: ihr Helfer hat noch nicht auf deine neuere Nachricht geantwortet",
     ],
     [
       "its batch left it out",
@@ -316,18 +316,18 @@ describe("a refused merge's remaining reasons", () => {
     const german = read("de");
     expect(read("en")).toEqual(
       expect.arrayContaining([
-        "Noted: The user's kept merge approval ended: the user interrupted the crewmate.",
-        `Noted: The kept merge approvals of #${PR + 1} ended too: the user interrupted the crewmate.`,
+        "Noted: The user's kept merge approval ended: the user interrupted the helper.",
+        `Noted: The kept merge approvals of #${PR + 1} ended too: the user interrupted the helper.`,
       ]),
     );
     expect(german).toContain(
       "Zusammenführen nicht möglich: die Bestätigung zum Zusammenführen ist beendet",
     );
     expect(german).toContain(
-      "Notiert: Die vorgemerkte Bestätigung des Nutzers zum Zusammenführen ist beendet: der Nutzer hat das Crewmitglied unterbrochen.",
+      "Notiert: Die vorgemerkte Bestätigung des Nutzers zum Zusammenführen ist beendet: der Nutzer hat den Helfer unterbrochen.",
     );
     expect(german).toContain(
-      `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Nutzer hat das Crewmitglied unterbrochen.`,
+      `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von #${PR + 1} sind ebenfalls beendet: der Nutzer hat den Helfer unterbrochen.`,
     );
   });
 });

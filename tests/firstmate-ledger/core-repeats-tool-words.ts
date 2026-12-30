@@ -5,7 +5,7 @@ export default [
   {
     rule: "a spawn returns at once and its results arrive later",
     home: { tool: "spawn_crewmate" },
-    says: "Returns the task id immediately; the crewmate's results arrive later as [fm-op] messages, so end your turn.",
+    says: "Returns the task id immediately; the helper's results arrive later as [fm-op] messages, so end your turn.",
   },
   {
     rule: "what a spawn's intent carries",
@@ -30,10 +30,10 @@ export default [
   {
     rule: "a personal_ui spawn passes no repo_id and names the surface it changes",
     home: { tool: "spawn_crewmate" },
-    says: "the host binds the personal workspace itself (no repo_id) and the crewmate builds in place, so name an existing surface's id in the goal for a change",
+    says: "the host binds the personal workspace itself (no repo_id) and the helper builds in place, so name an existing surface's id in the goal for a change",
   },
   {
-    rule: "lessons and the captain's panels use personal_ui",
+    rule: "lessons and the user's panels use personal_ui",
     home: { tool: "spawn_crewmate" },
     says: "Lessons and the user's own panels on the rails use personal_ui true",
   },

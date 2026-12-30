@@ -363,7 +363,7 @@ function refusalWords(
   const detail = typeof answer?.detail === "string" ? answer.detail : "";
   if (status === 403)
     // i18n-exempt: words served to the agents, which stay English
-    return `X refused ${name}'s ${path}${title ? `: ${title}` : ""}${detail ? ` (${detail})` : ""}. The app needs the Pay-per-use package and the tweet.read and users.read permissions; sign in again in Settings → Integrations.`;
+    return `X refused ${name}'s ${path}${title ? `: ${title}` : ""}${detail ? ` (${detail})` : ""}. The app needs the Pay-per-use package and the tweet.read and users.read permissions; sign in again in Settings → Games and tools.`;
   // i18n-exempt: words served to the agents, which stay English
   if (title) return `X refused ${path}: ${title}${detail ? ` (${detail})` : ""}.`;
   // i18n-exempt: words served to the agents, which stay English

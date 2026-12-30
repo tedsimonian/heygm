@@ -48,8 +48,8 @@ const KINDS: Kind[] = [
   { name: "own note", own: true, marked: false, filed: true },
   { name: "own decision", own: true, marked: false, filed: true },
   { name: "own decision on a task", own: true, marked: false, filed: true },
-  { name: "crewmate's note", own: false, marked: false, filed: true },
-  { name: "crewmate's answer", own: false, marked: true, filed: true },
+  { name: "helper's note", own: false, marked: false, filed: true },
+  { name: "helper's answer", own: false, marked: true, filed: true },
   { name: "app's note", own: false, marked: false, filed: false },
   { name: "automation's closed card", own: false, marked: false, filed: false, closed: true },
 ];
@@ -107,8 +107,8 @@ async function cardOf(f: Fixture, kind: Kind): Promise<string> {
     "own decision": () => shown(f, { ...DECISION, title: "Which project gets the report?" }),
     "own decision on a task": () =>
       shown(f, { ...DECISION, title: "Shorten the first step now?", task_id: ON_TASK.id }),
-    "crewmate's note": async () => "card-a1000004-step",
-    "crewmate's answer": async () => "card-a1000005-checks",
+    "helper's note": async () => "card-a1000004-step",
+    "helper's answer": async () => "card-a1000005-checks",
     "app's note": async () => {
       const id = "card-claude-bypass";
       f.supervisor.cards.hostCards.addSystemNoteCard(id, note.title, note.body);
@@ -210,7 +210,7 @@ describe("a first mate's line without a body that names a task or an answer", ()
                   ? ["this card has no task record to link related to"]
                   : []),
                 ...(answering && !answers && kind.own && !kind.marked
-                  ? ["answering marks a card as the captain's answer"]
+                  ? ["answering marks a card as the user's answer"]
                   : []),
               ];
               const where = `${kind.name}: task_id ${taskId}, related ${related}, answering ${answering}, answers_message ${answers}`;
@@ -237,7 +237,7 @@ describe("a first mate's line without a body that names a task or an answer", ()
                 expect(said, where).toContain(
                   kind.closed
                     ? "a dated clarification on the closed card"
-                    : `it answers the captain's message ${asked} and ends that question.`,
+                    : `it answers the user's message ${asked} and ends that question.`,
                 );
               expect(
                 said.includes(
@@ -295,7 +295,7 @@ describe("a first mate's line without a body that names a task or an answer", ()
 
 /** A crewmate's card that closed: its task's record stays, and its thread still takes lines. */
 const CLOSED_NOTE: Kind = {
-  name: "crewmate's closed note",
+  name: "helper's closed note",
   own: false,
   marked: false,
   filed: true,
@@ -370,7 +370,7 @@ describe("a first mate's write with a body on a card it did not write", () => {
                 ...(revises && kind.closed ? ["the card is closed"] : []),
                 ...(revises && !kind.closed && !kind.filed ? ["the app wrote this card"] : []),
                 ...(revises && answering && !answersThem && !kind.marked
-                  ? ["answering marks a card of your own as the captain's answer"]
+                  ? ["answering marks a card of your own as the user's answer"]
                   : []),
               ];
               const where = `${kind.name}: ${revises ?? "a line"}, reply ${reply}, answers_message ${answers}, related ${related}, answering ${answering}, ${JSON.stringify(call)}`;

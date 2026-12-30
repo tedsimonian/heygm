@@ -277,7 +277,7 @@ It shows whether tasks in a project take more work than before, as complexity or
   Median now is the window ending now, At the start the period's first window with a median, and Change the one against the other as a whole percent.
 - **Filters.**
   Projects and Kinds pick from the projects and kinds the period's tasks name, most tasks first; no box ticked is All.
-  Each opens a solid menu under its row, even on the see-through window, and only one is open at a time: a press anywhere outside it, or focus moving past it, closes it.
+  Each opens a solid menu under its row and only one is open at a time: a press anywhere outside it, or focus moving past it, closes it.
   They start at All on every opening of the tab and stay through a new period, work or unit.
 - The section shows when the work is all or task work, since the first mate and other work have no finished tasks.
 - The medians are `costSeries` in `src/shared/usage.ts`, pure math over the read; Values gives each local day's window, today ending now.
@@ -365,7 +365,13 @@ A number nothing in the record feeds is absent, never 0, a count of none include
 
 Usage's Wrapped button, at the end of the tab's header from the first finished task, the top bar's December door, a first mate card's Open Wrapped and Open Wrapped (`usage.wrapped`) in command search open the Wrapped view in place of the tab (`UsageWrapped.tsx`; the design skill's `components/usage/Wrapped.prompt.md`).
 Each door asks for the view before the tab draws (`wrappedAsk.ts`), so it never waits on the usage summary.
-The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`), the same pixels it shows, copies and saves; nothing is uploaded or posted for the person.
+The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`),
+the same pixels it shows,
+copies and saves,
+in the studio's own look:
+the title font,
+square tiles and heygm.dev at the foot;
+nothing is uploaded or posted for the person.
 Its options are Look (Tiles,
 Year ring,
 Crew table),
@@ -423,6 +429,16 @@ The window learns whether a task ever finished from Usage's own summary (`finish
 The door is hidden while Settings is open, and in a window whose first mate is too old for Wrapped.
 The first mate can answer an ask to see Wrapped with a card whose action opens it (`{ kind: "open", target: "wrapped" }`); a view or phone whose hello does not list `card-open-wrapped` gets the card without that button.
 
+## This week
+
+Usage opens on one question, what the last seven days cost, and answers it before any other number (`UsageGlance.tsx`).
+It shows the week's total beside the seven days before, one bar for each day, where it went by game, by work or by tool, and the one way to spend less that touches the most.
+Each breakdown names its three largest rows and gathers the rest as Everything else, so its rows add up to the week.
+By work needs a home that sorts tasks by cost, and by tool needs one counted tool call; each is offered only then.
+A week nothing priced shows tokens, whatever unit is chosen.
+A week with nothing recorded says so in one line there.
+The unit switch and Wrapped stay above it, and everything under "The tab" waits behind All the numbers.
+
 ## The tab
 
 The captain's design (FI3-925,
@@ -461,7 +477,7 @@ INF-6217's plan added Cost per task, which is one line until a week of the perio
 
 A task, and everything under it, that passes its cost limit stops at a safe point and asks the captain before it spends more (INF-3112's plan, built by INF-3131).
 The limit is an amount in the same estimated dollars the ledger keeps, or no limit, and it is a ceiling, never a forecast.
-The first explicit answer wins, read live: the task itself, the nearest task above it, its project, then the app (`CostLimitStore.taskLimit` and `effectiveCostLimit`).
+The first explicit answer wins, read live: the task itself, the nearest task above it (`CostLimitStore.line`), its project, then the app (`CostLimitStore.taskLimit` and `effectiveCostLimit`).
 A raised amount or No limit on a task covers its parts unless a part has its own answer.
 The app's own limit starts at $50, the captain's choice drawn from their own ledger, and lives in Settings → Intelligence (`CostLimitRow.tsx`), whose row also says how many of the task families that spent anything in the last 30 days would have asked under it (`CostLimitStore.recent`, counted in the record process: "Off the main thread").
 Settings → Projects adds Cost limit to the Tasks group of each repository's settings on its project's page: Follow app, Own amount or No limit, saved through `project-settings` as `costLimit` (`null`, `{ usd }`, or `{ none: true }`).
@@ -480,16 +496,32 @@ An open record refreshes after model responses (including a part's), project con
 | The crossing, the card and its answers | `CostLimits` (`src/core/orchestrator/costLimits.ts`) |
 
 - What a task spends is its own ledger records and those of every task under it, its parts, pieces and review included (`CostLimitStore.familySpend`); the first mate's own conversation counts against no task.
+  An answer the captain accepted, such as a plan, also counts the work built on it: the first mate files a plan's rounds beside the plan with the plan as their `basis`, not under it.
+  That is a `basis` reference naming a task closed as `answered`,
+  read by id or key in one owner (`COUNTS_UNDER_ANSWER`,
+  `src/core/storage/costLimitStore.ts`);
+  work built on merged work starts a budget of its own.
+  A task built on an answer and filed under another task counts for both.
 - After each model response is recorded, `CostLimits.recorded` walks from the outermost task down and holds the first whose family spend reached its limit.
   A closed task counts too, such as a plan closed once it was approved, so its rounds share one limit with it.
-  A closed task takes no answer, so the outermost open task under it is held in its place, and the card names the closed one.
+  A round that starts when its plan alone passed the limit is held at its first priced response.
+  A closed task takes no answer, so the outermost open task it counts is held in its place, and the card names the closed one.
   Allow more, or an amount in the captain's words, then sets the closed task's limit, so the next round asks only past the new one; No limit covers the held task alone.
   A task whose limit is no limit, or whose captain's words passed the `cost-limit` hold (`docs/delivery-rigor.md`, "The holds"), is skipped.
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).
   This Mac cannot ask a crewmate on another computer for its safe stop, so its turn stops as Interrupt stops it: a request still waiting on this Mac ends at once, and a change it had sent reports that it may already be done (`docs/helper.md`, "Lost contact").
   A turn already past its limit when the response arrives can spend up to one more turn's cost before it stops, and the card says so.
-- The host raises one card, `card-cost-<task>`, which the first mate answers: Allow more raises the task's own limit by one step, the nearest answer above it or its project's or the app's limit, past what it has spent; No limit for this task lifts it; Stop here sends the family's started work to the backlog with its work kept.
+- The host raises one card,
+  `card-cost-<task>`,
+  which the first mate answers:
+  Allow more raises the task's own limit by one step,
+  the nearest answer above it or its project's or the app's limit,
+  and never more than the limit it passed,
+  past what it has spent;
+  No limit for this task lifts it once the person says yes to the question that press opens (`liftsLimit` in `StackedCard.tsx`);
+  Stop here sends the family's started work to the backlog with its work kept.
   The first two resume each stopped turn with a `turn-resumed` row.
+  Until then a merge card the task already had up refuses its press and says why, when the limit stopped a turn part way (`CostLimits.stoppedPartWay`): the change is not finished.
 - The captain's words move it too: `update_task`'s `cost_limit` sets the task's own limit, `none` lifts it and `follow` returns it to the nearest answer above it, then its project's or the app's, and the `override` passes the hold for the task's current version.
 - Responses the ledger could not price add nothing to the spend, and the card counts them.
 - The card comes down with its task's close, as every card of a closed task does (`CardService.retireTaskCards`), a program's own close included (`CrewPrograms.finishProgram`): once its task is closed, none of its choices can be taken (`CardActions.act`).
@@ -586,7 +618,12 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
   With the window's clock in December, the top bar shows Wrapped 2027, Enter on it opens Wrapped, Escape comes back to it as an icon that stays one after a reload, Usage's header holds the Wrapped button and the milestone strip none, a card's Open Wrapped opens the view, and with the clock in November the door is gone; a home with nothing finished shows no door in December.
   `tests/e2e/usage.ts` holds its hooks and the seeded ledgers.
   Over a seeded record, Ways to spend less opens a task's tools, Tools and skills narrows to a project, a recent task shows its own, and Ask the GM starts a message, all by keys.
-- `tests/browser/usage-cost-filters.test.tsx`: over the same five seeded weeks, Cost per task's Projects and Kinds menus close on a press outside, on opening the other and on Tab past the last choice, stay open for a choice ticked inside, and paint solid where the see-through window gives the section's boxes 55% fills.
+- `tests/browser/usage-cost-filters.test.tsx`:
+  over the same five seeded weeks,
+  Cost per task's Projects and Kinds menus close on a press outside,
+  on opening the other and on Tab past the last choice,
+  stay open for a choice ticked inside,
+  and paint solid.
 
 ## Historical context-shortening records
 

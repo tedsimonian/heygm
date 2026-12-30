@@ -12,7 +12,7 @@ import { openInEngine } from "./engineChoice";
 
 const site = "http://localhost:5173/";
 const disabledWords =
-  "Your organization disabled task browsers with the disableBrowser policy. Integrations, files, stops and Secrets remain available where granted. Links the captain clicks and their sign-ins still open in the default browser.";
+  "Your organization disabled task browsers with the disableBrowser policy. Integrations, files, stops and Secrets remain available where granted. Links the user clicks and their sign-ins still open in the default browser.";
 
 const engines = ["built-in", "chrome", "edge"] as const;
 
@@ -179,7 +179,7 @@ it("the enterprise controls plan closes a project server that finishes after pol
     ready.resolve({ origin: "http://127.0.0.1:5174", folder: dir, close });
     expect(await open).toEqual({
       ok: false,
-      text: "Off. The crew opens no web page in a browser of its own.",
+      text: "Off. Your helpers open no web page in a browser of their own.",
     });
     expect(close).toHaveBeenCalledOnce();
   } finally {

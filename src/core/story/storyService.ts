@@ -5,6 +5,7 @@ import {
   searchStory,
   storyPack,
   textProblems,
+  writersStory,
 } from "@shared/story/pack";
 import {
   emptyContent,
@@ -16,6 +17,10 @@ import {
   type StoryPageSave,
   type StorySaved,
   type StoryShelf,
+  type StorySorted,
+  type StoryTasteAsk,
+  type StoryTasted,
+  type StoryToolId,
   type StoryWriteAsk,
   type StoryWritten,
   SUGGESTED_PAGE_KINDS,
@@ -143,7 +148,7 @@ export class StoryService {
     const page = input.pageId === undefined ? undefined : store.page(input.pageId);
     const draft = page?.draft ?? emptyContent(input.kind ?? "lore", untitled);
     const written = await writer.write({
-      story: approvedStory(store.book(input.projectId)),
+      story: writersStory(store.book(input.projectId)),
       draft,
       pageId: page?.id,
       ask: input.ask,
@@ -183,6 +188,72 @@ export class StoryService {
         .map((said) => said.key),
     );
     return { ...checked, clashes: checked.clashes.filter((clash) => !fine.has(clash.key)) };
+  }
+
+  /**
+   * Looks through a page's words for what must stay true and what a player can
+   * find. Each one waits as a suggestion of its own, so what was found is
+   * still there tomorrow, and one that already waits or stands is not asked twice.
+   */
+  async sort(pageId: string): Promise<StorySorted> {
+    const { store, writer, now, changed } = this.options;
+    const page = store.page(pageId);
+    if (!page || page.draft.kind === "note") return { found: 0 };
+    const pages = store.pages(page.projectId).map(({ id, draft }) => ({ id, content: draft }));
+    const sorted = await writer.sort({
+      pages,
+      page: { id: pageId, content: page.draft },
+      signal: new AbortController().signal,
+    });
+    if ("failed" in sorted) return sorted;
+    const waiting = new Set(
+      store
+        .suggestions(page.projectId)
+        .flatMap(({ pageId: on, change }) =>
+          [...(change.addFacts ?? []), ...(change.addClues ?? [])].map(
+            (one) => `${on} ${one.text.trim().toLowerCase()}`,
+          ),
+        ),
+    );
+    const stands = (on: string, text: string) => {
+      const draft = store.page(on)?.draft;
+      return [...(draft?.facts ?? []), ...(draft?.clues ?? [])].some(
+        (one) => one.text.trim().toLowerCase() === text.toLowerCase(),
+      );
+    };
+    const fresh = [
+      ...sorted.keep.map((text) => ({
+        on: pageId,
+        text,
+        change: { addFacts: [{ text, truth: "true" as const }] },
+      })),
+      ...sorted.finds.map(({ pageId: on, text, tells }) => ({
+        on,
+        text,
+        change: { addClues: [{ text, tells, wrong: false }] },
+      })),
+    ].filter(({ on, text }) => !waiting.has(`${on} ${text.toLowerCase()}`) && !stands(on, text));
+    store.together(() => {
+      for (const { on, change } of fresh)
+        store.suggest(
+          page.projectId,
+          { by: "writer", model: sorted.model, note: "", pageId: on, change },
+          now(),
+        );
+    });
+    changed();
+    return { found: fresh.length };
+  }
+
+  /** The same moment from each model the person ticked, in an order that says nothing about who wrote it. */
+  async taste({ projectId, moment, models }: StoryTasteAsk): Promise<StoryTasted> {
+    this.projectOf(projectId);
+    return this.options.writer.taste({
+      story: writersStory(this.options.store.book(projectId)),
+      moment,
+      models,
+      signal: new AbortController().signal,
+    });
   }
 
   /** How many approved pages a project has: what a brief says before a helper reads any. */
@@ -237,8 +308,22 @@ export class StoryService {
       : text;
   }
 
+  /** Shows the tools a helper says this game needs, as long as nobody has picked any. */
+  private showTools(projectId: string, tools: StoryToolId[]): string {
+    const { store, now, changed } = this.options;
+    const { outline, revision } = store.book(projectId);
+    if (outline.tools)
+      // i18n-exempt: a tool answer served to a model
+      return `The Story screen already shows: ${outline.tools.join(", ") || "no tool"}. The person changes this there, under Change tools.`;
+    store.saveOutline(projectId, { ...outline, tools }, revision, now());
+    changed();
+    // i18n-exempt: a tool answer served to a model
+    return `The Story screen now shows: ${tools.join(", ")}. The person can change this under Change tools.`;
+  }
+
   private suggest(reader: Reader, story: ApprovedStory, input: StoryToolInput): string {
     const { store, now, changed } = this.options;
+    if (input.tells?.length) return this.showTools(reader.projectId, input.tells);
     const pageId = input.page === undefined ? undefined : pageNamed(story.pages, input.page);
     if (input.page !== undefined && pageId === undefined)
       // i18n-exempt: a tool answer served to a model
@@ -247,6 +332,9 @@ export class StoryService {
     if (pageId === undefined && (!kind || !input.title?.trim()))
       // i18n-exempt: a tool answer served to a model
       return `A new page needs title and kind, one of ${SUGGESTED_PAGE_KINDS.join(", ")}.`;
+    if (pageId === undefined && this.nameWaits(reader.projectId, input.title ?? ""))
+      // i18n-exempt: a tool answer served to a model
+      return `A page called "${input.title?.trim()}" already waits for the person's approval, so no second one was added. You can't change a page that waits, so don't offer to: the person can edit or approve it on the Story screen, and once it is approved you can suggest a change.`;
     const links = (input.links ?? []).map((name) => ({ name, to: pageNamed(story.pages, name) }));
     const unknown = links.filter(({ to }) => to === undefined).map(({ name }) => name);
     const facts = [
@@ -261,6 +349,10 @@ export class StoryService {
       ...(input.beats !== undefined ? { beats: input.beats } : {}),
       ...(input.aliases?.length ? { addAliases: input.aliases } : {}),
       ...(facts.length ? { addFacts: facts } : {}),
+      ...(input.finds?.length
+        ? { addClues: input.finds.map((text) => ({ text, tells: "", wrong: false })) }
+        : {}),
+      ...(input.lines?.length ? { addLines: input.lines.map((text) => ({ text, when: [] })) } : {}),
       ...(links.some(({ to }) => to !== undefined)
         ? { addLinks: links.flatMap(({ to }) => (to === undefined ? [] : [{ to, label: "" }])) }
         : {}),
@@ -292,6 +384,20 @@ export class StoryService {
       : "";
     // i18n-exempt: a tool answer served to a model
     return `Suggested. It waits for the person on the Story screen, and it is not part of the story until they use and approve it, so keep building on what is approved.${lost}`;
+  }
+
+  /** Whether a page or a suggested page of this name waits for the person; a private note never counts. */
+  private nameWaits(projectId: string, title: string): boolean {
+    const { store } = this.options;
+    const wanted = title.trim().toLowerCase();
+    const pages = store
+      .pages(projectId)
+      .filter(({ approved, draft }) => !approved && draft.kind !== "note")
+      .map(({ draft }) => draft.title);
+    const asked = store
+      .suggestions(projectId)
+      .flatMap(({ pageId, change }) => (pageId === undefined ? [change.title ?? ""] : []));
+    return [...pages, ...asked].some((name) => name.trim().toLowerCase() === wanted);
   }
 
   private approved(projectId: string): ApprovedStory {

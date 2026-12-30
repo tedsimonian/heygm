@@ -31,11 +31,11 @@ describe("emote marks", () => {
     // INF-772's plan, the captain's "drop them": what happened is the
     // turn's closing sentence, never an emote's words. INF-10096: the mark
     // rides that sentence's answer, and the host strips it.
-    expect(withoutEmoteMarks("Hello, captain. What shall we work on?\n<emote>greet</emote>")).toBe(
-      "Hello, captain. What shall we work on?",
+    expect(withoutEmoteMarks("Hello, user. What shall we work on?\n<emote>greet</emote>")).toBe(
+      "Hello, user. What shall we work on?",
     );
-    expect(withoutEmoteMarks("On it <emote>salute</emote> - sent to a crewmate.")).toBe(
-      "On it - sent to a crewmate.",
+    expect(withoutEmoteMarks("On it <emote>salute</emote> - sent to a helper.")).toBe(
+      "On it - sent to a helper.",
     );
     expect(withoutEmoteMarks("First.\n\n<emote>nod</emote>\n\nSecond.")).toBe("First.\n\nSecond.");
     // An unknown name plays nothing and still never reaches the captain.
@@ -47,10 +47,10 @@ describe("emote marks", () => {
 
   it("plays each mark of a request once: as it completes in the stream, or at the close", () => {
     const reader = new EmoteMarkReader();
-    expect(reader.streamed("Hello, captain. <emo")).toEqual([]);
+    expect(reader.streamed("Hello, user. <emo")).toEqual([]);
     expect(reader.streamed("te>gre")).toEqual([]);
     expect(reader.streamed("et</emote> And")).toEqual(["greet"]);
-    expect(reader.closed("Hello, captain. <emote>greet</emote> And")).toEqual([]);
+    expect(reader.closed("Hello, user. <emote>greet</emote> And")).toEqual([]);
     // A backend that sends its words only at the close plays them there.
     reader.restart();
     expect(reader.closed("Sent. <emote>salute</emote>")).toEqual(["salute"]);
@@ -62,9 +62,9 @@ describe("emote marks", () => {
   // The task's ask: the reply line shows the words as they arrive, and a
   // person never reads a mark, whole or half-written.
   it("shows words still arriving without a mark, holding back one still being written", () => {
-    expect(wordsSoFar("Hello, captain. <emo")).toBe("Hello, captain.");
-    expect(wordsSoFar("Hello, captain. <emote>gre")).toBe("Hello, captain.");
-    expect(wordsSoFar("Hello, captain. <emote>greet</emote> And")).toBe("Hello, captain. And");
+    expect(wordsSoFar("Hello, user. <emo")).toBe("Hello, user.");
+    expect(wordsSoFar("Hello, user. <emote>gre")).toBe("Hello, user.");
+    expect(wordsSoFar("Hello, user. <emote>greet</emote> And")).toBe("Hello, user. And");
     expect(wordsSoFar("<emote>salute</emote>")).toBe("");
     // A `<` that cannot open a mark is the model's own words.
     expect(wordsSoFar("Use a <b> tag")).toBe("Use a <b> tag");

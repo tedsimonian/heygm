@@ -23,12 +23,19 @@ function shownParts(change: StoryChange, draft: StoryContent | undefined): Shown
       draft?.body,
     ),
     ...added(
-      m.storyFacts(),
+      m.storyKeep(),
       change.addFacts?.map((fact) =>
         fact.truth === "believed" ? `${fact.text} (${m.storyBelieved()})` : fact.text,
       ),
     ),
-    ...added(m.storyClues(), change.addClues),
+    ...added(
+      m.storyFindsOn(),
+      change.addClues?.map(({ text }) => text),
+    ),
+    ...added(
+      m.storyLinesSaid(),
+      change.addLines?.map(({ text }) => text),
+    ),
   ];
 }
 
@@ -48,7 +55,7 @@ export function SuggestionCard({
     void onAnswer(use).finally(() => setBusy(false));
   };
   return (
-    <section data-story-suggestion={suggestion.id} aria-label={m.storySuggestion()}>
+    <section data-story-suggestion={suggestion.id} aria-label={m.storySuggestion()} tabIndex={-1}>
       <div data-story-hint="">
         {suggestion.by === "writer"
           ? m.storyFromWriter({ model: modelWord(suggestion.model ?? "") })

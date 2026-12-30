@@ -149,7 +149,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const was = await appearance();
     const grouped = await asked("crew-grouping", { grouping: "project" });
     expect(await appearance()).toEqual({ ...was, crewGrouping: "project" });
-    expect(grouped.lines).toEqual(["Crew animation grouped by project"]);
+    expect(grouped.lines).toEqual(["Helper animation grouped by project"]);
     const before = new Set(operations().map((task) => task.id));
     expect(
       await core.dispatch("inf:settings:crew-grouping:set", [{ grouping: "computer" }]),
@@ -164,7 +164,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       operations()
         .filter((task) => !before.has(task.id))
         .map((task) => task.title),
-    ).toEqual(["Crew animation grouped by computer"]);
+    ).toEqual(["Helper animation grouped by computer"]);
   });
 
   // INF-14053's plan, the captain's "an option for this setting to do no
@@ -174,7 +174,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const was = await appearance();
     const none = await asked("crew-grouping", { grouping: "none" });
     expect(await appearance()).toEqual({ ...was, crewGrouping: "none" });
-    expect(none.lines).toEqual(["Crew animation not grouped"]);
+    expect(none.lines).toEqual(["Helper animation not grouped"]);
     expect(await core.dispatch("inf:settings:crew-grouping:get", [])).toEqual({ grouping: "none" });
     await asked("crew-grouping", { grouping: "computer" });
   });
@@ -466,7 +466,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         action: "decision-use-off",
         evidence: "Turn it on.",
       }),
-    ).rejects.toThrow("stays with the captain");
+    ).rejects.toThrow("stays with the user");
     expect(
       (await core.dispatch("inf:settings:decisions", [])).uses?.find((each) => each.id === use.id)
         ?.on,
@@ -652,7 +652,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       ["copy-stop", { deviceId: "mini" }],
     ] as const) {
       const answer = await change.run({ action, value });
-      expect(answer.text, action).toContain("Give the captain's words");
+      expect(answer.text, action).toContain("Give the user's words");
     }
     for (const [channel, args, action] of [
       ["inf:secrets:action", [{ kind: "delete-history" }], "secret-end-read"],
@@ -665,7 +665,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           action,
           evidence: "Please.",
         }),
-      ).rejects.toThrow("stays with the captain");
+      ).rejects.toThrow("stays with the user");
   });
 
   it("leaves the captain's own clicks on newly claimed requests as they were", async () => {
@@ -1700,7 +1700,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           computer: "Studio",
         }),
       ).rejects.toThrow(
-        "Reads answer the first mate's computer; computer names a window only for a window's own setting.",
+        "Reads answer the GM's computer; computer names a window only for a window's own setting.",
       );
     } finally {
       window.mockRestore();

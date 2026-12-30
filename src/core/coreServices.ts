@@ -58,9 +58,14 @@ import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
+import type { FreshChoices } from "./game/freshChoices";
+import type { GameDiaries } from "./game/gameDiary";
+import type { GameEditors } from "./game/gameEditors";
 import type { GameMemories } from "./game/gameMemories";
 import type { GameNotebook } from "./game/gameNotebook";
 import type { GamePaths } from "./game/gamePaths";
+import type { GamePlay } from "./game/gamePlay";
+import type { PlayerMail } from "./game/playerMail";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
@@ -301,6 +306,14 @@ export type CoreServices = {
   repos: RepoRegistry;
   /** Each game's path from an idea to a release (docs/game-path.md). */
   gamePaths: GamePaths;
+  /** The editors of each game's own systems (docs/game-editors.md). */
+  gameEditors: GameEditors;
+  gamePlay: GamePlay;
+  /** Pictures of each game while it is built (docs/game-path.md, "The picture diary"). */
+  gameDiaries: GameDiaries;
+  /** New answers to a question of the path, when none it lists fits (docs/game-path.md, "Your own answer"). */
+  freshChoices: FreshChoices;
+  playerMail: PlayerMail;
   gameMemories: GameMemories;
   /** Each game's notebook of decisions (docs/game-notebook.md). */
   gameNotebook: GameNotebook;

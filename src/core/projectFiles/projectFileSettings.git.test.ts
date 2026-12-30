@@ -319,7 +319,7 @@ describe("settings from a repository's own files", () => {
     repo.push({ rigor: "reviewed" });
     await read(repo);
     expect(lines).toEqual([
-      `Project harbour · its .heygm/settings.json changed at ${changed} in a change you did not merge. Apply it in Settings → Projects.`,
+      `Project harbour · its .heygm/settings.json changed at ${changed} in a change you did not merge. Apply it in Settings → Games and tools.`,
     ]);
     expect(view(repo).fileSettings?.pending?.commit).toBe(repo.head());
     await reader.applySettings(repo.id, repo.head());

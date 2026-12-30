@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { StoryBook, StoryChoice, StoryScene } from "@shared/story/types";
 import { Button, Input } from "../design";
 import { Field, GlyphButton, LinesField } from "./fields";
+import { landInNew } from "./landInNew";
 import { NamedTextArea } from "./StoryNames";
 
 /** What only a scene has: what happens, step by step, when it plays, what it changes and the player's choices. */
@@ -128,12 +129,14 @@ export function SceneFields({
                 size="sm"
                 variant="secondary"
                 onClick={() =>
-                  set({
-                    choices: [
-                      ...choices,
-                      { label: "", to: "", condition: "", effects: [], noticed: "" },
-                    ],
-                  })
+                  landInNew(() =>
+                    set({
+                      choices: [
+                        ...choices,
+                        { label: "", to: "", condition: "", effects: [], noticed: "" },
+                      ],
+                    }),
+                  )
                 }
               >
                 {m.storyAddChoice()}

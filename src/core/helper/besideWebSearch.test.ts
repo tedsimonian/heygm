@@ -261,7 +261,7 @@ describe("a search with a service the person added, from a computer that runs wo
       model: { provider: "xai", id: "grok-5" },
     })({ query: "electron showInactive" });
     expect(text).toContain("Brave Search refused the key in Settings");
-    expect(text).toContain("Exa failed (the first mate's computer did not answer)");
+    expect(text).toContain("Exa failed (the GM's computer did not answer)");
     expect(there.services.map((each) => each.service)).toEqual(["brave", "exa-key"]);
     expect(there.fetched).toHaveLength(1);
   });

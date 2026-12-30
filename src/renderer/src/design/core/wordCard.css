@@ -1,0 +1,19 @@
+/* The card a word in a text opens (WordCard.tsx): Story's names and HeyGM's own words. */
+[data-word-card] {
+  position: fixed;
+  /* Over the stage and Settings, under a dialog. */
+  z-index: 90;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 16px));
+  max-height: min(480px, calc(100vh - 16px));
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}

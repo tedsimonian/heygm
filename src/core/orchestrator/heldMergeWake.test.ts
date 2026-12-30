@@ -33,7 +33,7 @@ it.each([
     },
   });
   expect(words).toContain(expected);
-  expect(words).not.toContain("the captain's approval");
+  expect(words).not.toContain("the user's approval");
 });
 
 function heldFact(f: ReturnType<typeof setup>, taskId: string) {
@@ -58,8 +58,8 @@ it.each(["autonomy", "captain"] as const)(
     for (const words of [crew, mate]) {
       expect(words).toContain(
         issuer === "captain"
-          ? "The captain's merge approval"
-          : "Autonomy approved the merge, not the captain",
+          ? "The user's merge approval"
+          : "Autonomy approved the merge, not the user",
       );
       if (issuer === "autonomy") expect(words).toContain("story note held off the stack");
     }
@@ -67,7 +67,7 @@ it.each(["autonomy", "captain"] as const)(
       if (issuer === "autonomy") {
         expect(words).toContain("needs_firstmate");
         expect(words).toContain("to ask first");
-        expect(words).not.toContain("records the captain's override");
+        expect(words).not.toContain("records the user's override");
       } else expect(words).not.toContain("needs_firstmate");
     }
     expect(coveredNextStep(approval, "batch")).toContain("no checks override passes a batch");
@@ -185,7 +185,7 @@ it("puts the held note and the approved head's red reading on a real idle-stall 
   f.supervisor.watch.reconcileIdle(now);
   await tick();
   const stall = awake(f).find((line) => line.includes("has been idle"));
-  expect(stall).toContain(`Its story note ${card} is held off the captain's stack.`);
+  expect(stall).toContain(`Its story note ${card} is held off the user's stack.`);
   expect(stall).toContain("checks for that version are red");
   expect(stall).toContain("update_task autonomy off");
   seedDelivery(f.tasks, task.id, { headSha: repaired });
@@ -215,8 +215,8 @@ it("keeps the held merge facts on an unanswered request reminder", async () => {
   f.supervisor.watch.reconcileIdle(asked + IDLE_IGNORED_MS);
   await tick();
   const reminder = awake(f).find((line) => line.includes("ago to act"));
-  expect(reminder).toContain(`Autonomy approved ${head}, not the captain.`);
-  expect(reminder).toContain(`Its story note ${card} is held off the captain's stack.`);
+  expect(reminder).toContain(`Autonomy approved ${head}, not the user.`);
+  expect(reminder).toContain(`Its story note ${card} is held off the user's stack.`);
   expect(reminder).toContain("checks for that version are red");
   expect(reminder).toContain("update_task autonomy off");
 });
@@ -233,25 +233,25 @@ it("replays the crewmate's report and the first mate setting the held self-merge
   await tick();
   const { card, head } = failedStory(f, taskId);
   const report = f.crewSpecs[0]?.tools.find((tool) => tool.name === "report");
-  if (!report) throw new Error("Missing crewmate report tool");
+  if (!report) throw new Error("Missing helper report tool");
   await report.run({
     text: evidence,
     needs_firstmate:
-      "Only the captain can decide whether to proceed with the failed integration check.",
+      "Only the user can decide whether to proceed with the failed integration check.",
   });
   await tick();
   expect(f.supervisor.cards.place(card)).toEqual({ place: "waiting", wait: { for: "merge" } });
   const heldMerge = heldFact(f, taskId);
   expect(heldMerge).toEqual({ issuer: "autonomy", heldNote: card, head, checks: "red" });
   const wake = awake(f).find((line) =>
-    line.includes("Only the captain can decide whether to proceed"),
+    line.includes("Only the user can decide whether to proceed"),
   );
-  expect(wake).toContain(`Its story note ${card} is held off the captain's stack.`);
+  expect(wake).toContain(`Its story note ${card} is held off the user's stack.`);
   expect(wake).toContain("checks for that version are red");
-  expect(wake).not.toContain(`on the captain's screen: ${card}`);
+  expect(wake).not.toContain(`on the user's screen: ${card}`);
   expect(wake).toContain("update_task autonomy off");
   expect(wake).toContain(
-    "steer its crewmate to revise the held story note under the same id as the usual Merge card",
+    "steer its helper to revise the held story note under the same id as the usual Merge card",
   );
   expect(f.supervisor.facts.taskAutonomy(taskId)).toBe(true);
   const reply = await toolsOf(f.specs)
@@ -264,9 +264,7 @@ it("replays the crewmate's report and the first mate setting the held self-merge
   const enable = await toolsOf(f.specs)
     .get("update_task")
     ?.execute("enable-without-captain-words", { task: taskId, autonomy: "on" });
-  expect(enable?.content[0]?.text).toContain(
-    "Enable autonomy only on the captain's explicit words",
-  );
+  expect(enable?.content[0]?.text).toContain("Enable autonomy only on the user's explicit words");
   expect(f.supervisor.facts.taskAutonomy(taskId)).toBe(false);
   const steer = `Revise your held story note ${card} as the usual Merge card. Keep its id.`;
   await toolsOf(f.specs)
@@ -279,7 +277,7 @@ it("replays the crewmate's report and the first mate setting the held self-merge
       .some((message) => message.text.includes(steer)),
   ).toBe(true);
   const emit = f.crewSpecs[0]?.tools.find((tool) => tool.name === "emit_card");
-  if (!emit) throw new Error("Missing crewmate card tool");
+  if (!emit) throw new Error("Missing helper card tool");
   const answer = await emit.run({
     id: "merge-meter",
     title: storyFixture().title,

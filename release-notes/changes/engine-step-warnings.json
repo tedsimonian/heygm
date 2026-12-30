@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "engine-step-warnings",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Know more before you pick an engine",
+      "body": "When you choose an engine for your game, HeyGM now says if its editor does not run on your computer. If you are new to code and want realistic 3D, it suggests one small level first. You can still pick any engine.",
+      "noPicture": "Two short lines of text on a page that looks the same.",
+      "noDocsSite": "The website does not describe the engine question in this detail.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -910,15 +910,15 @@ describe("a merge card's strip in the reader's language", () => {
 
   it("carries the facts the host's own buttons are worded from", () => {
     const html = strip();
-    const labels = ["Not now", "Review carefully", "Merge anyway"];
+    const labels = ["Not now", "Review first", "Merge anyway"];
     expect(inLanguage("de", () => labels.map((label) => wordedCardText(label, html)))).toEqual([
       "Nicht jetzt",
-      "Sorgfältig prüfen",
+      "Zuerst prüfen",
       "Trotzdem zusammenführen",
     ]);
     expect(inLanguage("ja", () => labels.map((label) => wordedCardText(label, html)))).toEqual([
       "今はしない",
-      "慎重にレビュー",
+      "先にレビュー",
       "そのままマージ",
     ]);
     expect(inLanguage("en", () => labels.map((label) => wordedCardText(label, html)))).toEqual(
@@ -1306,7 +1306,7 @@ describe("a merge card's project files line", () => {
     ).toEqual([
       "Merging adds the deploys runbook to Harbour; it arrives off.",
       "Merging removes the old runbook.",
-      "Merging changes the Release runbook's GM guide and crew sections.",
+      "Merging changes the Release runbook's GM guide and helper sections.",
     ]);
   });
 

@@ -30,7 +30,7 @@ const toneColors: Record<FeedLineTone, string> = {
 
 /**
  * One line of a chromeless event log (design skill
- * `components/mate/ActivityFeed`): a semantic kind dot at the far left, the
+ * `components/gm/ActivityFeed`): a semantic kind dot at the far left, the
  * text, and relative age at the right. No container or background - a feed
  * is a thread, not a list of cards. Stack lines oldest to newest with the
  * newest at the bottom.

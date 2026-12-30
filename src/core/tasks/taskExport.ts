@@ -88,6 +88,7 @@ const deliverySchema = z.object({
   ciAt: z.number().optional(),
   checks: checkSnapshotSchema.optional(),
   landedMode: z.enum(["fast-forward", "merge", "pr"]).optional(),
+  unjoined: z.enum(["waiting", "left"]).optional(),
   closedPolicies: effectiveTaskPoliciesSchema.optional(),
   result: z.object({ at: z.number(), value: z.record(z.string(), z.unknown()) }).optional(),
 });

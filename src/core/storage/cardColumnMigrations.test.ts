@@ -203,7 +203,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: 2,
   },
   {
-    describe: "migration 55 (how wide a card is, the captain's Q5 to Q7 A)",
+    describe: "migration 55 (how wide a card is, the user's Q5 to Q7 A)",
     it: "adds the nullable column, keeps every earlier card regular, reads a width back after a restart, and reverses",
     from: 54,
     added: "width",
@@ -258,7 +258,7 @@ const CARD_COLUMNS: CardColumnCase[] = [
     rows: 1,
   },
   {
-    describe: "migration 67 (where a crewmate card's task runs, FI3-1019)",
+    describe: "migration 67 (where a helper card's task runs, FI3-1019)",
     it: "adds the nullable column, keeps an older card's meta whole, records the place, and reverses",
     from: 66,
     added: "place",

@@ -33,7 +33,6 @@ import {
   windowsHandOverScript,
 } from "../../src/core/update/windowsInstall";
 import { GIT_FOR_WINDOWS } from "../../src/core/windowsGit";
-import { GIT_SETUP_WORDS } from "../../src/main/windowsGitSetup";
 import {
   type MockProviderServer,
   SPAWN_PROMPT_MARKER,
@@ -48,6 +47,7 @@ import {
   UPDATE_RESUME_MARKER,
   updateResume,
 } from "../e2e/scenarios/updateResume";
+import { openSettingsPlace } from "../e2e/settingsPlaces";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type InstalledApp, launchInstalled } from "../installed/installedApp";
 import {
@@ -157,7 +157,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       const [opened] = topAppProcesses();
       if (!opened) throw new Error("the app is not running");
       await expect
-        .poll(() => pressDialogButton(opened.pid, GIT_SETUP_WORDS.ask.buttons[0]), {
+        .poll(() => pressDialogButton(opened.pid, m.gitSetupInstall()), {
           timeout: 60_000,
           intervals: [500],
         })
@@ -294,7 +294,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       const row = page().locator('[data-setting="version"]').locator("..");
       if (!(await row.isVisible())) {
         await page().getByRole("button", { name: "Settings", exact: true }).click();
-        await page().getByRole("tab", { name: "General", exact: true }).click();
+        await openSettingsPlace(page(), "version");
       }
       await expect(row).toBeVisible();
       return row;
