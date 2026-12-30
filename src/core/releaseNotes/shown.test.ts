@@ -40,7 +40,7 @@ describe("the release notes the app showed", () => {
     const view = releaseNotesView(tracking, "0.1.28-alpha.1");
     expect(view.name).toBe("0.1.28-alpha.1");
     expect(view.notes).toEqual([
-      { version: "0.1.27", name: "stable 0.1.27", cardId: "card-27", listed: false, shownAt: 300 },
+      { version: "0.1.27", name: "0.1.27", cardId: "card-27", listed: false, shownAt: 300 },
       {
         version: "0.1.27-alpha.2",
         name: "0.1.27-alpha.2",
@@ -48,7 +48,7 @@ describe("the release notes the app showed", () => {
         listed: true,
         shownAt: 200,
       },
-      { version: "0.1.26", name: "stable 0.1.26", cardId: "card-26", listed: true, shownAt: 100 },
+      { version: "0.1.26", name: "0.1.26", cardId: "card-26", listed: true, shownAt: 100 },
     ]);
   });
 
