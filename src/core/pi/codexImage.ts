@@ -26,16 +26,14 @@ import {
  * the reference pictures go into the session.
  */
 
-/** OpenAI's picture model the hosted tool is asked to use. */
-export const CODEX_IMAGE_MODEL = "gpt-image-2";
-
 /**
- * Where Pi's catalog lists that model's prices: only among OpenRouter's
- * image models, at OpenAI's own rates. A Codex plan bills no dollars, so
- * these only estimate a picture's cost for the Usage tab and a task's cost
- * limit, as listed prices estimate every plan turn.
+ * Where Pi's catalog lists the prices of OpenAI's current picture model:
+ * only among OpenRouter's image models, at OpenAI's own rates. A Codex plan
+ * bills no dollars, so these only estimate a picture's cost for the Usage
+ * tab and a task's cost limit, as listed prices estimate every plan turn.
+ * It never picks the model that draws: the Codex backend does.
  */
-const IMAGE_PRICE_LISTING = { provider: "openrouter", id: `openai/${CODEX_IMAGE_MODEL}` };
+const IMAGE_PRICE_LISTING = { provider: "openrouter", id: "openai/gpt-image-2.6-sunburst" };
 
 export const IMAGE_SIZES = ["auto", "1024x1024", "1536x1024", "1024x1536"] as const;
 export type ImageSize = (typeof IMAGE_SIZES)[number];
@@ -84,7 +82,9 @@ export type ImageOutcome = {
 /**
  * The picture session's request body: the hosted image tool as its one
  * tool, which it must call, a picture in the asked format at the asked size
- * and background, and nothing stored with the provider.
+ * and background, and nothing stored with the provider. It names no picture
+ * model: the Codex backend picks its own, and refuses some of the names the
+ * API takes, so a name here could stop pictures when that model retires.
  */
 export function imagePayload(
   body: unknown,
@@ -97,7 +97,6 @@ export function imagePayload(
     tools: [
       {
         type: "image_generation",
-        model: CODEX_IMAGE_MODEL,
         output_format: request.format === "png" ? "png" : "jpeg",
         background: request.background,
         size: request.size,

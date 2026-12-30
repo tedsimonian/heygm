@@ -60,7 +60,19 @@ To change it, the crewmate calls again with it as a reference and a new path.
 ## The picture session
 
 `runCodexImage` opens a one-turn Pi session with no tools of its own, from the drive's root so no path of a working copy leaves with it, told only `IMAGE_INSTRUCTION`; its one prompt is the crewmate's prompt, with the reference pictures attached.
-The session, its runtime proxy and its run are the ones Codex web search uses (`src/core/pi/hostedToolSession.ts`); the proxy rewrites each request body (`imagePayload`): the hosted `image_generation` tool as its one tool, with model `gpt-image-2`, `output_format` `png` or `jpeg` as the path names and the asked background and size, which the backend may answer with another size; `tool_choice` `required`; and `store` false, so nothing is kept with the provider.
+The session,
+its runtime proxy and its run are the ones Codex web search uses (`src/core/pi/hostedToolSession.ts`);
+the proxy rewrites each request body (`imagePayload`):
+the hosted `image_generation` tool as its one tool,
+with `output_format` `png` or `jpeg` as the path names and the asked background and size,
+which the backend may answer with another size;
+`tool_choice` `required`;
+and `store` false,
+so nothing is kept with the provider.
+The tool names no picture model: the Codex backend picks its own, so a picture model that OpenAI retires in its API needs no change here.
+Never add a name:
+OpenAI's API takes `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare`,
+but the Codex backend has refused both in this tool ([openai/codex#59890](https://github.com/openai/codex/issues/59890)).
 Pi drops hosted-tool items from the assistant message, so the proxy reads the provider's own stream events (`ImageCapture`): the picture is the base64 `result` of the finished `image_generation_call` item.
 An error in the stream is read by its code only: a moderation refusal, a limit, an unsupported request or a plan without image generation each have fixed words.
 A call takes at most 5 minutes (`IMAGE_TIMEOUT_MS`).
@@ -80,7 +92,13 @@ Only the prompt and the reference pictures leave the computer, to xAI.
 
 What a picture session spent is booked on the account it ran on, under the task that asked (`recordUsage`, `docs/usage.md`): its turns' usage, with the image tool's own tokens, which the Responses API reports apart (`response.tool_usage.image_gen`), added to its input and output.
 A Grok request is booked with the cost xAI reports in its answer's `usage.cost_in_usd_ticks` (ten billion ticks to the dollar, `grokUsage`).
-A Codex picture's image tokens' estimated cost is priced at `gpt-image-2`'s listed rates, which Pi's catalog keeps only among OpenRouter's image models (`openrouter`, `openai/gpt-image-2`), with output picture tokens at its picture rate; when that listing is missing they add no cost, and the turns keep their own model's prices.
+A Codex picture's image tokens' estimated cost is priced at the listed rates of `gpt-image-2.6-sunburst`,
+the API's default picture model,
+which Pi's catalog keeps only among OpenRouter's image models (`openrouter`,
+`openai/gpt-image-2.6-sunburst`),
+with output picture tokens at its picture rate;
+when that listing is missing they add no cost,
+and the turns keep their own model's prices.
 Its Activity line reads `Made a picture: <path>` once the call's answer says the picture was written (`CrewActions`, `src/core/tasks/crewActions.ts`); a refused or unfinished call reads as nothing.
 
 ## Where it runs
