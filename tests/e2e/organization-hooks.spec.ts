@@ -1,10 +1,10 @@
-import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import type { GateRecord } from "@shared/actionGate";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { userHooksHome } from "./hooksFixtures";
+import { userHooksHome, writeHookProgram } from "./hooksFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -78,9 +78,10 @@ test("an organization's hook stops a Pi crewmate with Hooks off and runs before 
   const scratch = scratchDir("heygm-organization-hooks-");
   const proof = join(scratch, "ran.txt");
   const order = join(scratch, "order.log");
-  const installed = join(scratch, "company-guard.sh");
-  writeFileSync(installed, `#!/bin/sh\n${guard("organization", order, "ORG-DENY", ORG_WORDS)}\n`);
-  chmodSync(installed, 0o755);
+  const installed = writeHookProgram(
+    join(scratch, "company-guard.sh"),
+    guard("organization", order, "ORG-DENY", ORG_WORDS),
+  );
   const policyDir = scratchDir("heygm-organization-hooks-policy-");
   const policyFile = join(policyDir, "managed-policy.json");
   const hooks = {
