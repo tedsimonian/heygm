@@ -1,10 +1,10 @@
 /* The Cartridge: soft plastic greys, pixel letters for titles, and yellow for the main button only. */
 :root {
-	--display: 'Pixelify Sans', 'Onest Variable', system-ui, sans-serif;
+	--display: 'Pixelify Sans', 'Onest Variable', var(--script, system-ui), system-ui, sans-serif;
 	--display-weight: 600;
 	--title-spacing: 0;
 	font-variant-ligatures: none; /* These letters join "fi" into something that reads as "A". */
-	--sl-font: 'Onest Variable';
+	--sl-font: 'Onest Variable', var(--script, system-ui);
 	--type-scale: 1;
 	--corner: 1rem;
 	--corner-small: 0.5rem;
@@ -40,4 +40,33 @@
 	--work: #2557a8;
 	--error: #b3261a;
 	--idle: #62586a;
+}
+
+/* Letters our own typefaces do not draw come from the reader's computer, the same faces the app names (its design skill, tokens/typography.css). */
+:root:lang(zh-Hans) {
+	--script: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei';
+}
+:root:lang(zh-Hant) {
+	--script: 'PingFang TC', 'Noto Sans CJK TC', 'Microsoft JhengHei';
+}
+:root:lang(ja) {
+	--script: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Yu Gothic UI';
+}
+:root:lang(ko) {
+	--script: 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Malgun Gothic';
+}
+:root:lang(ar) {
+	--script: 'Geeza Pro', 'SF Arabic', 'Noto Sans Arabic', 'Segoe UI';
+}
+/* Pixelify Sans draws no Vietnamese */
+:root:lang(vi) {
+	--display: 'Handjet', 'Onest Variable', system-ui, sans-serif;
+}
+/* Korean keeps its words whole at the end of a line. */
+:root:lang(ko) {
+	word-break: keep-all;
+}
+/* Japanese titles break between phrases, where the browser knows how. */
+:lang(ja):is(h1, h2, h3, h1 span) {
+	word-break: auto-phrase;
 }

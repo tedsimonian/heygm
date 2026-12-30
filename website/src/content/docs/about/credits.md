@@ -66,4 +66,4 @@ It also stands on the work of everyone below. Thank you.
 | [three.js](https://threejs.org/) | The moving scene on the home page | MIT |
 | Pixelify Sans and Onest | Titles and text | OFL 1.1 |
 
-The full license texts for this site: [software](../../licenses/website.txt), [Pixelify Sans](../../font-licenses/pixelifysans.txt) and [Onest](../../font-licenses/onest.txt). The app's own notices are in the [NOTICE file](https://github.com/tedsimonian/heygm/blob/main/NOTICE) on GitHub.
+The full license texts for this site: [software](/licenses/website.txt), [Pixelify Sans](/font-licenses/pixelifysans.txt), [Onest](/font-licenses/onest.txt) and [Handjet](/font-licenses/handjet.txt). The app's own notices are in the [NOTICE file](https://github.com/tedsimonian/heygm/blob/main/NOTICE) on GitHub.
