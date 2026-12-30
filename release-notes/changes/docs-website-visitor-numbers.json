@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-visitor-numbers",
+      "reason": "Docs website only: it counts visits without cookies and has a page about privacy. Nothing in the app changes."
+    }
+  ]
+}
