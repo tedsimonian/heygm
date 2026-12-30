@@ -176,6 +176,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person asks to fix what a player said about their game, which starts a task (docs/game-path.md), not an app setting",
   ],
+  "inf:game:round-answer": [
+    "not-a-setting",
+    "The person answers the card about a round of building, which may start a task (docs/game-path.md), not an app setting",
+  ],
   "inf:game:mail-save": [
     "not-a-setting",
     "The person chooses where their own game's player messages come from (docs/game-path.md), not an app setting",

@@ -2263,6 +2263,26 @@
       <string>%1$ld gracza</string>
     </dict>
   </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Sędzia znalazł %1$ld część sprzeczną z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+      <key>few</key>
+      <string>Sędzia znalazł %1$ld części sprzeczne z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+      <key>many</key>
+      <string>Sędzia znalazł %1$ld części sprzecznych z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+      <key>other</key>
+      <string>Sędzia znalazł %1$ld części sprzecznej z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

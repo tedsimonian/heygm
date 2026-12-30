@@ -1,3 +1,4 @@
+import { formatUsd } from "@shared/costLimit";
 import { COMFORTS, GAME_PITCH_MAX, type PathAnswers, SAFE, STORES } from "@shared/game/answers";
 import { type KeepBuildingView, stopSaid } from "@shared/game/keepBuilding";
 import {
@@ -10,8 +11,10 @@ import {
   type QuestionId,
   questionsOf,
   stateOf,
+  stepStart,
   tellsStory,
 } from "@shared/game/path";
+import { type RoundCard, usdPerPart } from "@shared/game/rounds";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { saidLine, wordedLine } from "@shared/i18n/said";
@@ -27,6 +30,7 @@ import { CostNote } from "./CostNote";
 import type { HeadingRef } from "./GamePath";
 import { GmPicture } from "./GmPicture";
 import {
+  answerRound,
   askGm,
   askQuestions,
   attachFiles,
@@ -121,8 +125,8 @@ export function StepPage({
       (here &&
         (step === "build"
           ? // A plan's parts were filed before this step began, so what counts is what is not over yet.
-            one.state !== "finished" || (one.task.closedAt ?? 0) >= startOf(step, game)
-          : one.state !== "next" && one.task.createdAt >= startOf(step, game))),
+            one.state !== "finished" || (one.task.closedAt ?? 0) >= stepStart(step, journey)
+          : one.state !== "next" && one.task.createdAt >= stepStart(step, journey))),
   );
   return (
     <>
@@ -137,15 +141,21 @@ export function StepPage({
         </div>
         <GmPicture face={work.some(({ state }) => state === "working") ? "work" : "rest"} small />
       </header>
-      {here || step === "idea" ? (
+      {here && game.roundDone ? (
+        <RoundDone
+          repoId={game.repoId}
+          card={game.roundDone}
+          onAnswered={() => heading.current?.focus()}
+        />
+      ) : here || step === "idea" ? (
         <Page step={step} game={game} work={work.slice(-6)} all={all} />
       ) : (
         <Elsewhere step={step} state={state} />
       )}
-      {isOpenStep(step) && (here || state !== "not-started") && (
+      {isOpenStep(step) && !(here && game.roundDone) && (here || state !== "not-started") && (
         <Answers step={step} game={game} open={step === "idea"} />
       )}
-      {here && isOpenStep(step) && step !== "idea" && (
+      {here && !game.roundDone && isOpenStep(step) && step !== "idea" && (
         <div>
           <Button
             variant="secondary"
@@ -158,14 +168,6 @@ export function StepPage({
       )}
     </>
   );
-}
-
-/** When the person came to a step: the last time another one was finished, or its own new round began. */
-function startOf(step: PathStepId, { journey }: GameView): number {
-  const ends = Object.entries(journey.steps).flatMap(([id, record]) =>
-    record?.at && (id !== step || record.state === "active") ? [Date.parse(record.at)] : [],
-  );
-  return Math.max(0, ...ends);
 }
 
 function Page({ step, ...rest }: PageProps & { step: PathStepId }) {
@@ -187,6 +189,94 @@ function Page({ step, ...rest }: PageProps & { step: PathStepId }) {
     case "live":
       return <LivePage {...rest} />;
   }
+}
+
+/**
+ * How the round that just ended went (docs/game-path.md, "How a round went").
+ * It stands alone on the page until the person answers it, so its one yellow
+ * button is the only one there.
+ */
+function RoundDone({
+  repoId,
+  card: { round, parts, passedFirst, sentBack, usd, usdBefore, fix },
+  onAnswered,
+}: {
+  repoId: string;
+  card: RoundCard;
+  onAnswered: () => void;
+}) {
+  const busy = useGamePath((s) => s.busy);
+  const answer = (addCheck: boolean) =>
+    void answerRound(round, addCheck).then((saved) => saved && onAnswered());
+  const each = usdPerPart({ usd, parts });
+  const cost = each === null ? null : formatUsd(each);
+  const before = usdBefore === undefined ? undefined : formatUsd(usdBefore);
+  const costWords =
+    before === undefined || before === cost
+      ? m.gameRoundCost()
+      : (each ?? 0) < (usdBefore ?? 0)
+        ? m.gameRoundCostDown({ before })
+        : m.gameRoundCostUp({ before });
+  const numbers: [id: string, value: string, words: string][] = [
+    [
+      "first",
+      m.uiTaskFactsPlanCount({ done: formatNumber(passedFirst), total: formatNumber(parts) }),
+      m.gameRoundFirst(),
+    ],
+    ["judge", formatNumber(sentBack.judge), m.gameRoundJudge()],
+    ...(cost ? [["cost", cost, costWords] as [string, string, string]] : []),
+  ];
+  return (
+    <Now
+      icon="tick"
+      tone="done"
+      name="round-done"
+      title={m.gameRoundDone({ number: formatNumber(round) })}
+      foot={
+        fix ? (
+          <>
+            <Button size="lg" pending={busy} data-game-round="add" onClick={() => answer(true)}>
+              {m.gameRoundFixAdd()}
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              disabled={busy}
+              data-game-round="no"
+              onClick={() => answer(false)}
+            >
+              {m.gameMailCardLater()}
+            </Button>
+          </>
+        ) : (
+          <Button size="lg" pending={busy} data-game-round="no" onClick={() => answer(false)}>
+            {m.gameContinue()}
+          </Button>
+        )
+      }
+    >
+      <dl className="fm-round-numbers">
+        {numbers.map(([id, value, words]) => (
+          <div key={id} data-round-number={id}>
+            <dt>{words}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {fix && (
+        <div className="fm-round-fix" data-round-fix={fix.by}>
+          <h3>{m.gameRoundFixTitle()}</h3>
+          <blockquote>{fix.words}</blockquote>
+          <p className="fm-game-small">
+            {fix.by === "judge"
+              ? m.gameRoundFixJudge({ count: fix.parts })
+              : m.gameRoundFixPerson()}
+          </p>
+        </div>
+      )}
+      {fix && <CostNote repoId={repoId} />}
+    </Now>
+  );
 }
 
 /** A step the person is not in: how it stands, and a way to work on it. */
