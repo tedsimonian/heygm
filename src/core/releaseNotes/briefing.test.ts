@@ -206,9 +206,7 @@ describe("other moments", () => {
       unresolved: [{ from: "0.1.25", to: "0.1.26", reason: "unavailable" }],
     });
     const summaries = all(body, "summary");
-    const at = summaries.indexOf(
-      "Earlier, now verified: 0.1.25 to 0.1.26 · 1 change",
-    );
+    const at = summaries.indexOf("Earlier, now verified: 0.1.25 to 0.1.26 · 1 change");
     expect(at).toBeGreaterThan(0);
     expect(summaries.slice(at + 1)).toEqual(["Cards · 1 change"]);
   });
