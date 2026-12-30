@@ -7,7 +7,7 @@
 //   node scripts/journey-groups.ts --platform <linux|mac|mac-hosted> --lane <parallel|desktop>
 //     --group <index>/<count> [--jobs <job>,...] -- <playwright test arguments>
 //
-// runs `pnpm exec playwright test <arguments>` over the group's files, and
+// runs `playwright test <arguments>` over the group's files, and
 // nothing when the group holds none. `--jobs` names the Mac job each group
 // runs in, in group order: a group starts with the seconds its job spends
 // outside the journeys (the record's `macJobs`), so the job with other work
@@ -207,9 +207,10 @@ function main(): void {
 function runFiles(files: string[], playwright: string[]): void {
   for (const file of files) console.log(`  ${file}`);
   if (files.length === 0) return;
+  // Playwright's own program, since Windows starts pnpm only through a shell.
   const result = spawnSync(
-    "pnpm",
-    ["exec", "playwright", "test", ...playwright, ...files.map(fileArgument)],
+    process.execPath,
+    [`${root}node_modules/@playwright/test/cli.js`, "test", ...playwright, ...files.map(fileArgument)],
     { stdio: "inherit" },
   );
   process.exit(result.status ?? 1);
