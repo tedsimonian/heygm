@@ -80,6 +80,16 @@ function diskShare(wall: () => number, waited: (() => number) | undefined): () =
 }
 
 /**
+ * The load the clock takes for each processor on Windows, whose `loadavg` always
+ * answers 0: a journey there took about three to five times as long as on
+ * Linux, so each wait there may take three times its budget.
+ */
+const WINDOWS_LOAD = 3;
+
+const computerLoad = (): number =>
+  process.platform === "win32" ? availableParallelism() * WINDOWS_LOAD : (loadavg()[0] ?? 0);
+
+/**
  * A Node process's load clock (`loadClock.ts`), ticked by a timer of its own
  * every `LOAD_CLOCK_TICK_MS`, at the share of a processor this computer's
  * one-minute load leaves, times the share of the time its work did not wait
@@ -88,7 +98,7 @@ function diskShare(wall: () => number, waited: (() => number) | undefined): () =
  */
 export function startLoadClock(
   wall: () => number = performance.now.bind(performance),
-  load: () => number = () => loadavg()[0] ?? 0,
+  load: () => number = computerLoad,
   processors = availableParallelism(),
   diskWaits?: () => number,
 ): LoadClock & { tick(): void; stop(): void } {

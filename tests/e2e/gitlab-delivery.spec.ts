@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { presentationCommitMessage } from "../../src/core/forge";
@@ -28,6 +28,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
+import { expectPrivate } from "./privateFile";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { addedProjects } from "./projects";
 import { promptInput } from "./prompt";
@@ -367,7 +368,7 @@ for (const host of HOSTS) {
       );
       const archive = join(row.cwd, ".heygm-artifacts/run-101/artifact-101001.zip");
       expect(readFileSync(archive)).toEqual(readFileSync("tests/fixtures/forge/measurement.zip"));
-      expect(statSync(archive).mode & 0o777).toBe(0o600);
+      await expectPrivate(archive);
       const project = `/api/v4/projects/${encodeURIComponent(GITLAB_STUB_PROJECT)}`;
       expect(gitlab.requests()).toEqual(
         expect.arrayContaining([

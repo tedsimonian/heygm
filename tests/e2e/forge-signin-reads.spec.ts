@@ -1,4 +1,4 @@
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { parseApiRequest } from "../../src/core/forge";
@@ -48,6 +48,7 @@ import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot } from "./pictures";
+import { expectPrivate } from "./privateFile";
 import {
   approveBuildRowLater,
   copiesOf,
@@ -633,7 +634,7 @@ test("a crewmate reads a failed job and downloads measurement evidence with the 
   );
   const archive = join(row.cwd, ".heygm-artifacts/run-10/artifact-30.zip");
   expect(readFileSync(archive)).toEqual(readFileSync("tests/fixtures/forge/measurement.zip"));
-  expect(statSync(archive).mode & 0o777).toBe(0o600);
+  await expectPrivate(archive);
   expect(github.requests()).toEqual(
     expect.arrayContaining([
       "GET /repos/octo/meterlab/actions/runs",

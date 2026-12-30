@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { cardLabelKey, parsePlainLabelRows } from "../../scripts/interaction-metrics";
@@ -39,6 +39,7 @@ import {
 } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { expectPrivate } from "./privateFile";
 import { addedProjects, openProject, projectLine } from "./projects";
 import { openAdvancedTab, putInLine, reportLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
@@ -388,7 +389,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
     kind: "github",
     gitUser: "x-access-token",
   });
-  expect(statSync(file).mode & 0o777).toBe(0o600);
+  await expectPrivate(file);
   expect(JSON.stringify(await page.evaluate(() => window.heygm.forges.list()))).not.toContain(
     ENTERPRISE_KEY,
   );

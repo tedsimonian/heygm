@@ -1,1 +1,2 @@
 1: today's main with the screen, folder and recorder fixes
+2: with longer waits on Windows, private files and the first repairs

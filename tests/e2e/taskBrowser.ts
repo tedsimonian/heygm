@@ -336,6 +336,17 @@ export async function closeSite(server: {
   await closed;
 }
 
+/** A file's bytes; none for one that Windows lets only its open program read, as Chromium's lock files. */
+function bytesOf(path: string): Buffer {
+  try {
+    return readFileSync(path);
+  } catch (error) {
+    if (process.platform === "win32" && (error as NodeJS.ErrnoException).code === "EBUSY")
+      return Buffer.alloc(0);
+    throw error;
+  }
+}
+
 /** Every file under a folder that holds these bytes: what the captain typed must be in none. */
 export function filesHolding(root: string, needle: string): string[] {
   const found: string[] = [];
@@ -346,7 +357,7 @@ export function filesHolding(root: string, needle: string): string[] {
       const stat = statSync(path, { throwIfNoEntry: false });
       if (!stat) continue;
       if (stat.isDirectory()) walk(path);
-      else if (stat.isFile() && stat.size < 64 * 1024 * 1024 && readFileSync(path).includes(bytes))
+      else if (stat.isFile() && stat.size < 64 * 1024 * 1024 && bytesOf(path).includes(bytes))
         found.push(path);
     }
   };

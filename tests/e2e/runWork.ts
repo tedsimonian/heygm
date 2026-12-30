@@ -90,7 +90,7 @@ function startedCommand(label: string, child: ChildProcess, env: NodeJS.ProcessE
     dataDir: env.HEYGM_HELPER_DATA_DIR,
   };
   const heard = (stream: "stdout" | "stderr") => (chunk: unknown) => {
-    for (const line of String(chunk).split("\n").filter(Boolean))
+    for (const line of String(chunk).split(/\r?\n/).filter(Boolean))
       command.said.push(`+${Date.now() - command.startedAt} ms ${stream}: ${line}`);
   };
   child.stdout?.on("data", heard("stdout"));
@@ -384,7 +384,7 @@ export function work(
   });
   child.stdin.end(input);
   const exited = new Promise<number | null>((resolve) => child.once("exit", resolve));
-  return { child, lines: () => out.split("\n").filter(Boolean), error: () => error, exited };
+  return { child, lines: () => out.split(/\r?\n/).filter(Boolean), error: () => error, exited };
 }
 
 /**
@@ -411,7 +411,7 @@ export function terminal(command: string, env: NodeJS.ProcessEnv, input: string)
   });
   child.stdin.end(input);
   const exited = new Promise<number | null>((resolve) => child.once("exit", resolve));
-  return { lines: () => out.split("\n").filter(Boolean), error: () => error, exited };
+  return { lines: () => out.split(/\r?\n/).filter(Boolean), error: () => error, exited };
 }
 
 /**

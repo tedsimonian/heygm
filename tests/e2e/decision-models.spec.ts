@@ -1,4 +1,4 @@
-import { existsSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -34,6 +34,7 @@ import {
 } from "./mockProvider";
 import { modelsSection } from "./modelsBoard";
 import { regionShot } from "./pictures";
+import { expectPrivate } from "./privateFile";
 import { promptInput } from "./prompt";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { feedLine, startedLine, taskKey } from "./rails";
@@ -430,8 +431,8 @@ test.describe("the surface", () => {
       // settings row, which is read, exported and pushed.
       const keyFile = join(userDataDir, "decisions", "jev", "key");
       await expect.poll(() => existsSync(keyFile), { timeout: 10_000 }).toBe(true);
-      expect(statSync(keyFile).mode & 0o777).toBe(0o600);
-      expect(statSync(join(userDataDir, "decisions", "jev")).mode & 0o777).toBe(0o700);
+      await expectPrivate(keyFile);
+      await expectPrivate(join(userDataDir, "decisions", "jev"), 0o700);
       const row = readSavedData(
         userDataDir,
         (db) =>
@@ -499,7 +500,7 @@ test.describe("the surface", () => {
     expect(egress.gemini).toEqual({ enabled: true, consentedVersion: DECISION_APPROVAL_VERSION });
     expect(egress.jev).toBeUndefined();
     expect(row?.value ?? "").not.toContain("AIza-e2e-stand-in-0000");
-    expect(statSync(join(userDataDir, "decisions", "gemini", "key")).mode & 0o777).toBe(0o600);
+    await expectPrivate(join(userDataDir, "decisions", "gemini", "key"));
 
     await group
       .getByRole("button", { name: m.settingsDecisionsKeyActions({ vendor: "Google" }) })
@@ -1643,7 +1644,7 @@ test.describe("Gemini Decision 1", () => {
       model: "gemini-decision-1",
     });
     const keyFile = join(userDataDir, "decisions", "gemini", "key");
-    expect(statSync(keyFile).mode & 0o777).toBe(0o600);
+    await expectPrivate(keyFile);
   });
 
   test("a 403 is a passing state: your own models answer and the row keeps saying ready", async () => {

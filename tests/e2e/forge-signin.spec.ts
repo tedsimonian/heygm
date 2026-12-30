@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { presentationCommitMessage, presentationMarkdown } from "../../src/core/forge";
@@ -27,6 +27,7 @@ import type { LaunchedApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
+import { expectPrivate } from "./privateFile";
 import { openAdvancedTab, openCardRest, putInLine } from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
@@ -172,8 +173,8 @@ test("Settings -> Games and tools offers the GitHub sign-in as optional, and eac
   // The sign-in lives in its own 0700 folder and 0600 file, and no surface
   // the window reads ever carries it.
   const dir = join(userDataDir, "forges", "github.com");
-  expect(statSync(dir).mode & 0o777).toBe(0o700);
-  expect(statSync(join(dir, "sign-in.json")).mode & 0o777).toBe(0o600);
+  await expectPrivate(dir, 0o700);
+  await expectPrivate(join(dir, "sign-in.json"));
   expect(readFileSync(join(dir, "sign-in.json"), "utf8")).toContain("gho_e2e_sign_in");
   const view = await page.evaluate(() => window.heygm.forges.list());
   expect(JSON.stringify(view)).not.toContain("gho_");
