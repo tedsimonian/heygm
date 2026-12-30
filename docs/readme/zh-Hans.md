@@ -182,7 +182,8 @@ HeyGM 分得清什么是核心循环，什么是无聊刷怪。它自带关于�
 
 ## 致谢
 
-没有最初的那个项目，就不会有 HeyGM。它基于 Infinitary Labs, Inc. 的 [Infinitary](https://github.com/infinitary-labs/infinitary-apps)，依照 MIT 许可证使用。HeyGM 是一个独立的项目。Infinitary Labs 不制作它，不为它提供支持，也不为它背书。改动列在 [FORK.md](../../FORK.md) 里。
+没有最初的那个项目，就不会有 HeyGM。它基于 Infinitary Labs,
+Inc. 的 [Infinitary](https://github.com/infinitary-labs/infinitary-apps)，依照 MIT 许可证使用。HeyGM 是一个独立的项目。Infinitary Labs 不制作它，不为它提供支持，也不为它背书。改动列在 [FORK.md](../../FORK.md) 里。
 
 GM 遵循的指南有一部分改编自 Nemanja Dragun 的 [gamedev-craft](https://github.com/ndragun92/gamedev-craft)，依照 MIT 许可证使用。
 

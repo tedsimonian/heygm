@@ -182,7 +182,8 @@ HeyGM は、コアループとただの作業の違いがわかります。バ�
 
 ## クレジット
 
-HeyGM は、出発点になったプロジェクトがなければ存在しませんでした。Infinitary Labs, Inc. の [Infinitary](https://github.com/infinitary-labs/infinitary-apps) をベースにし、MIT ライセンスのもとで使用しています。HeyGM は別のプロジェクトです。Infinitary Labs は HeyGM の制作、サポート、推奨を行っていません。変更点は [FORK.md](../../FORK.md) にあります。
+HeyGM は、出発点になったプロジェクトがなければ存在しませんでした。Infinitary Labs,
+Inc. の [Infinitary](https://github.com/infinitary-labs/infinitary-apps) をベースにし、MIT ライセンスのもとで使用しています。HeyGM は別のプロジェクトです。Infinitary Labs は HeyGM の制作、サポート、推奨を行っていません。変更点は [FORK.md](../../FORK.md) にあります。
 
 GM が従うガイドの一部は、Nemanja Dragun の [gamedev-craft](https://github.com/ndragun92/gamedev-craft) を MIT ライセンスのもとで改変したものです。
 

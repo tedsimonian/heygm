@@ -182,7 +182,8 @@ HeyGM 分得清什麼是核心循環，什麼是無聊農怪。它自帶關於�
 
 ## 致謝
 
-沒有最初的那個專案，就不會有 HeyGM。它以 Infinitary Labs, Inc. 的 [Infinitary](https://github.com/infinitary-labs/infinitary-apps) 為基礎，依照 MIT 授權條款使用。HeyGM 是一個獨立的專案。Infinitary Labs 不製作它，不為它提供支援，也不為它背書。變更列在 [FORK.md](../../FORK.md) 裡。
+沒有最初的那個專案，就不會有 HeyGM。它以 Infinitary Labs,
+Inc. 的 [Infinitary](https://github.com/infinitary-labs/infinitary-apps) 為基礎，依照 MIT 授權條款使用。HeyGM 是一個獨立的專案。Infinitary Labs 不製作它，不為它提供支援，也不為它背書。變更列在 [FORK.md](../../FORK.md) 裡。
 
 GM 遵循的指南有一部分改編自 Nemanja Dragun 的 [gamedev-craft](https://github.com/ndragun92/gamedev-craft)，依照 MIT 授權條款使用。
 

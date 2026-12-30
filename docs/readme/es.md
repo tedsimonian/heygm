@@ -48,42 +48,64 @@
   </picture>
 </p>
 
-HeyGM es una aplicación de escritorio gratuita y de código abierto: un harness de agentes y una fábrica de software creados para una sola cosa, hacer juegos. Trae tu idea y la suscripción de IA que ya tienes, y todo un equipo de agentes de IA diseña, construye y prueba tu juego contigo, desde el primer boceto hasta el día del lanzamiento.
+HeyGM es una aplicación de escritorio gratuita y de código abierto: un harness de agentes y una fábrica de software creados para una sola cosa, hacer juegos.
+Trae tu idea y la suscripción de IA que ya tienes, y todo un equipo de agentes de IA diseña, construye y prueba tu juego contigo, desde el primer boceto hasta el día del lanzamiento.
 
-**Descarga disponible pronto para Windows, Mac y Linux.** Dale una estrella al repositorio para enterarte antes que nadie.
+**Descarga disponible pronto para Windows, Mac y Linux.**
+Dale una estrella al repositorio para enterarte antes que nadie.
 
 ## Por qué hice esto
 
-He probado cientos de herramientas: harness comerciales, harness gratuitos, skills, plugins, stacks, lo que se te ocurra. Cada una tiene su propia filosofía, y cada una sirve en situaciones distintas. Lo único que nunca encontré fue algo hecho específicamente para desarrollar juegos.
+He probado cientos de herramientas: harness comerciales, harness gratuitos, skills, plugins, stacks, lo que se te ocurra.
+Cada una tiene su propia filosofía, y cada una sirve en situaciones distintas.
+Lo único que nunca encontré fue algo hecho específicamente para desarrollar juegos.
 
-Hay muchos skills, herramientas y agentes buenos, pero lograr que trabajen juntos cuesta un esfuerzo real. Nada se sentía como un todo, y nada lo hacía fácil sin más. Si eres nuevo en el desarrollo de juegos, o en la tecnología en general, abruma.
+Hay muchos skills, herramientas y agentes buenos, pero lograr que trabajen juntos cuesta un esfuerzo real.
+Nada se sentía como un todo, y nada lo hacía fácil sin más.
+Si eres nuevo en el desarrollo de juegos, o en la tecnología en general, abruma.
 
-Así que hice HeyGM. Se basa en [Infinitary](https://github.com/infinitary-labs/infinitary-apps), un producto que me gustó mucho, en el que traes tus propias suscripciones y el harness se encarga de todo por ti. Quería lo mismo para hacer juegos.
+Así que hice HeyGM.
+Se basa en [Infinitary](https://github.com/infinitary-labs/infinitary-apps), un producto que me gustó mucho, en el que traes tus propias suscripciones y el harness se encarga de todo por ti.
+Quería lo mismo para hacer juegos.
 
-Lo único en lo que deberías tener que pensar es en tu juego: cómo fluye, cómo está diseñado y qué se siente al jugarlo. Deja que HeyGM se encargue del resto.
+Lo único en lo que deberías tener que pensar es en tu juego: cómo fluye, cómo está diseñado y qué se siente al jugarlo.
+Deja que HeyGM se encargue del resto.
 
 ## Cómo funciona
 
-Hablas con el GM, abreviatura de «game master». Él planifica el trabajo y le pasa cada tarea al «crack» adecuado: el crack del arte, el crack del código, el crack del sonido. Cada uno es un cartucho, conectado a la placa en el lugar donde trabaja, y puedes pulsar cualquiera para ver qué está haciendo. El GM llama a tantos como necesite la tarea, hasta donde lleguen tu computadora y tu plan de IA.
+Hablas con el GM, abreviatura de «game master».
+Él planifica el trabajo y le pasa cada tarea al «crack» adecuado: el crack del arte, el crack del código, el crack del sonido.
+Cada uno es un cartucho, conectado a la placa en el lugar donde trabaja, y puedes pulsar cualquiera para ver qué está haciendo.
+El GM llama a tantos como necesite la tarea, hasta donde lleguen tu computadora y tu plan de IA.
 
 El trabajo terminado vuelve a ti con imágenes y resultados de pruebas, listo para que juegues y decidas.
 
 Ocho pasos te llevan de la idea al lanzamiento:
 
-1. **Idea.** Describe tu juego y denle forma juntos.
-2. **Prototipo.** Construye la parte que lo hace único, y descubre si es divertida.
-3. **Plan.** Decide qué entra, qué se queda fuera y qué reciben los jugadores el día del lanzamiento.
-4. **Construir.** Haz una parte a la vez, y juega cada una.
-5. **Demo.** Ponlo delante de los jugadores, y luego vuelve y construye la siguiente parte.
-6. **Pulir.** Arregla, equilibra y prueba.
-7. **Lanzamiento.** Sigue la guía de tu tienda, y pulsa tú el botón.
-8. **New Game+.** Escucha a tus jugadores y mejora con cada actualización.
+1. **Idea.**
+   Describe tu juego y denle forma juntos.
+2. **Prototipo.**
+   Construye la parte que lo hace único, y descubre si es divertida.
+3. **Plan.**
+   Decide qué entra, qué se queda fuera y qué reciben los jugadores el día del lanzamiento.
+4. **Construir.**
+   Haz una parte a la vez, y juega cada una.
+5. **Demo.**
+   Ponlo delante de los jugadores, y luego vuelve y construye la siguiente parte.
+6. **Pulir.**
+   Arregla, equilibra y prueba.
+7. **Lanzamiento.**
+   Sigue la guía de tu tienda, y pulsa tú el botón.
+8. **New Game+.**
+   Escucha a tus jugadores y mejora con cada actualización.
 
 ## Qué obtienes
 
 ### El juego que tenías en mente
 
-Describe tu idea en una línea. HeyGM hace unas pocas preguntas cortas y dibuja las respuestas, para que señales la que te convence. ¿Dudas? Deja que sugiera una, o contesta con tus propias palabras.
+Describe tu idea en una línea.
+HeyGM hace unas pocas preguntas cortas y dibuja las respuestas, para que señales la que te convence. ¿Dudas?
+Deja que sugiera una, o contesta con tus propias palabras.
 
 <p align="center">
   <picture>
@@ -94,7 +116,10 @@ Describe tu idea en una línea. HeyGM hace unas pocas preguntas cortas y dibuja 
 
 ### Encuentra los bugs antes que tú
 
-HeyGM toma los controles y juega cada versión nueva, y las builds rotas vuelven directo al crack que las hizo. Después el juez, una IA fuera del estudio, la compara con tu visión y señala cualquier línea que ya no encaja. Si algo no se pudo probar bien, lo sabrás. Si es divertido, lo decides tú.
+HeyGM toma los controles y juega cada versión nueva, y las builds rotas vuelven directo al crack que las hizo.
+Después el juez, una IA fuera del estudio, la compara con tu visión y señala cualquier línea que ya no encaja.
+Si algo no se pudo probar bien, lo sabrás.
+Si es divertido, lo decides tú.
 
 <p align="center">
   <picture>
@@ -105,7 +130,8 @@ HeyGM toma los controles y juega cada versión nueva, y las builds rotas vuelven
 
 ### Todo tu estudio va al mismo ritmo
 
-Cámbiale el nombre al villano o reduce una probabilidad de drop a la mitad, y los cracks que trabajan en eso se enteran al momento. Cada decisión guarda su motivo, así que nadie trae de vuelta la idea que descartaste la semana pasada.
+Cámbiale el nombre al villano o reduce una probabilidad de drop a la mitad, y los cracks que trabajan en eso se enteran al momento.
+Cada decisión guarda su motivo, así que nadie trae de vuelta la idea que descartaste la semana pasada.
 
 <p align="center">
   <picture>
@@ -116,7 +142,9 @@ Cámbiale el nombre al villano o reduce una probabilidad de drop a la mitad, y l
 
 ### Editores a medida para los sistemas de tu juego
 
-HeyGM construye editores en torno a los datos de tu juego: probabilidades de drop, tablas de botín, poderes, árboles pasivos, habilidades y destrezas. Cambia un valor, haz una prueba y compara. Al guardar, los cracks que trabajan en ese sistema reciben las notas del parche.
+HeyGM construye editores en torno a los datos de tu juego: probabilidades de drop, tablas de botín, poderes, árboles pasivos, habilidades y destrezas.
+Cambia un valor, haz una prueba y compara.
+Al guardar, los cracks que trabajan en ese sistema reciben las notas del parche.
 
 <p align="center">
   <picture>
@@ -127,7 +155,9 @@ HeyGM construye editores en torno a los datos de tu juego: probabilidades de dro
 
 ### Tus jugadores, en una sola lista corta
 
-Conecta Discord, las reseñas de Steam, Sentry y otros lugares donde los jugadores hablan y llegan los fallos. HeyGM ordena lo que entra, convierte muchos avisos del mismo problema en una sola nota y te trae una vez al día lo que más importa. Arréglalo, guárdalo para la próxima ronda o déjalo.
+Conecta Discord, las reseñas de Steam, Sentry y otros lugares donde los jugadores hablan y llegan los fallos.
+HeyGM ordena lo que entra, convierte muchos avisos del mismo problema en una sola nota y te trae una vez al día lo que más importa.
+Arréglalo, guárdalo para la próxima ronda o déjalo.
 
 <p align="center">
   <picture>
@@ -138,7 +168,8 @@ Conecta Discord, las reseñas de Steam, Sentry y otros lugares donde los jugador
 
 ### Sin sorpresas en la factura
 
-Mira más o menos cuánto consumirá una primera versión antes de empezar, y la cantidad en la que HeyGM se detiene y te consulta. Los extras de pago por encima de tu límite siempre preguntan antes.
+Mira más o menos cuánto consumirá una primera versión antes de empezar, y la cantidad en la que HeyGM se detiene y te consulta.
+Los extras de pago por encima de tu límite siempre preguntan antes.
 
 <p align="center">
   <picture>
@@ -149,43 +180,73 @@ Mira más o menos cuánto consumirá una primera versión antes de empezar, y la
 
 ## Domina el diseño de juegos
 
-HeyGM distingue un buen bucle de un grindeo. Trae sus propias guías sobre equilibrio, netcode, partidas guardadas, niveles aleatorios, IA enemiga, dirección de arte y sonido, así que con un «es medio aburrido» ya puede trabajar. Tú pones la corazonada, y él vuelve con unas cuantas soluciones para elegir.
+HeyGM distingue un buen bucle de un grindeo.
+Trae sus propias guías sobre equilibrio, netcode, partidas guardadas, niveles aleatorios, IA enemiga, dirección de arte y sonido, así que con un «es medio aburrido» ya puede trabajar.
+Tú pones la corazonada, y él vuelve con unas cuantas soluciones para elegir.
 
-¿Quieres subir de nivel tú también? [Nueve lecciones cortas](https://heygm.dev/es/learn/) tratan los pilares de diseño, los ocho tipos de diversión, el equilibrio, la dirección de arte y más, en unos dos minutos cada una. ¿Ya tienes tu propio estilo? HeyGM seguirá el tuyo.
+¿Quieres subir de nivel tú también?
+[Nueve lecciones cortas](https://heygm.dev/es/learn/) tratan los pilares de diseño,
+los ocho tipos de diversión,
+el equilibrio,
+la dirección de arte y más,
+en unos dos minutos cada una. ¿Ya tienes tu propio estilo?
+HeyGM seguirá el tuyo.
 
 ## Trae tu propio equipo
 
-Conecta la IA que ya pagas: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenCode Go, OpenRouter o Amazon Bedrock. ¿Tienes tu propio servidor? También funciona.
+Conecta la IA que ya pagas: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenCode Go, OpenRouter o Amazon Bedrock. ¿Tienes tu propio servidor?
+También funciona.
 
-Tu trabajo va directo de tu computadora al proveedor de IA que elegiste, y a GitHub, GitLab o Bitbucket si tu proyecto vive ahí. Nada de eso llega a mí.
+Tu trabajo va directo de tu computadora al proveedor de IA que elegiste, y a GitHub, GitLab o Bitbucket si tu proyecto vive ahí.
+Nada de eso llega a mí.
 
-- **El modelo adecuado para cada trabajo.** Tu mejor modelo guarda su energía para los jefes finales.
-- **Tus herramientas favoritas.** Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs y Meshy.
-- **Más computadoras, más manos.** Vincula tus otras máquinas y reparte el trabajo.
-- **Una segunda opinión.** Los cambios pueden pasar por una revisión independiente, y HeyGM te pregunta antes de fusionar, a menos que le digas otra cosa.
-- **Sigue construyendo.** Actívalo, y las partes aprobadas van una tras otra hasta que algo te necesite. Después de cada ronda, tu GM elige una cosa que mejorar.
-- **Recuerda.** Dile una vez cómo te gustan las cosas.
-- **Misiones diarias, hechas.** Programa las tareas de rutina y revisa el botín más tarde.
+- **El modelo adecuado para cada trabajo.**
+  Tu mejor modelo guarda su energía para los jefes finales.
+- **Tus herramientas favoritas.**
+  Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs y Meshy.
+- **Más computadoras, más manos.**
+  Vincula tus otras máquinas y reparte el trabajo.
+- **Una segunda opinión.**
+  Los cambios pueden pasar por una revisión independiente, y HeyGM te pregunta antes de fusionar, a menos que le digas otra cosa.
+- **Sigue construyendo.**
+  Actívalo, y las partes aprobadas van una tras otra hasta que algo te necesite.
+  Después de cada ronda, tu GM elige una cosa que mejorar.
+- **Recuerda.**
+  Dile una vez cómo te gustan las cosas.
+- **Misiones diarias, hechas.**
+  Programa las tareas de rutina y revisa el botín más tarde.
 
 <a id="contribute"></a>
 
 ## Colaborar
 
-Las ideas y los informes de errores son bienvenidos. Cualquiera puede sugerir un cambio, pero **nada se fusiona sin mi aprobación**.
+Las ideas y los informes de errores son bienvenidos.
+Cualquiera puede sugerir un cambio, pero **nada se fusiona sin mi aprobación**.
 
-1. **Abre primero un issue.** Cuéntame qué está mal o qué te gustaría añadir.
-2. **Espera un sí.** Envía un pull request cuando yo haya marcado el issue como aceptado.
-3. **Demuéstralo.** Un arreglo necesita una prueba que falle antes del cambio y pase después. Un cambio en un skill o una guía tiene que dar mejores resultados que antes, con un costo de tokens razonable.
-4. **Usa IA si quieres.** Solo tienes que entender y probar cada línea que envías. Decirme qué IA usaste es opcional.
+1. **Abre primero un issue.**
+   Cuéntame qué está mal o qué te gustaría añadir.
+2. **Espera un sí.**
+   Envía un pull request cuando yo haya marcado el issue como aceptado.
+3. **Demuéstralo.**
+   Un arreglo necesita una prueba que falle antes del cambio y pase después.
+   Un cambio en un skill o una guía tiene que dar mejores resultados que antes, con un costo de tokens razonable.
+4. **Usa IA si quieres.**
+   Solo tienes que entender y probar cada línea que envías.
+   Decirme qué IA usaste es opcional.
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) tiene todas las reglas (en inglés).
 
 ## Créditos
 
-HeyGM no existiría sin el proyecto del que partió. Se basa en [Infinitary](https://github.com/infinitary-labs/infinitary-apps), de Infinitary Labs, Inc., usado bajo la licencia MIT. HeyGM es un proyecto independiente. Infinitary Labs no lo hace, no le da soporte ni lo respalda. [FORK.md](../../FORK.md) enumera lo que cambió.
+HeyGM no existiría sin el proyecto del que partió.
+Se basa en [Infinitary](https://github.com/infinitary-labs/infinitary-apps), de Infinitary Labs, Inc., usado bajo la licencia MIT.
+HeyGM es un proyecto independiente.
+Infinitary Labs no lo hace, no le da soporte ni lo respalda.
+[FORK.md](../../FORK.md) enumera lo que cambió.
 
 Partes de la guía que sigue el GM están adaptadas de [gamedev-craft](https://github.com/ndragun92/gamedev-craft), de Nemanja Dragun, usado bajo la licencia MIT.
 
 ## Licencia
 
-[MIT](../../LICENSE). [NOTICE](../../NOTICE) enumera las partes que tienen sus propias licencias y créditos.
+[MIT](../../LICENSE).
+[NOTICE](../../NOTICE) enumera las partes que tienen sus propias licencias y créditos.
