@@ -1,0 +1,39 @@
+---
+title: Fragen mit Bildern
+description: Mach aus dem Spiel in deinem Kopf Entscheidungen, die ein Studio bauen kann.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Du weißt genau, wie sich der Sprung anfühlen soll. Es zu erklären ist das Schwere. Deshalb fragt HeyGM nach einer Sache auf einmal und zeichnet die Antworten.
+
+<Try
+	scene="jump"
+	title="Wie soll der Held springen?"
+	alt="Ein kleiner Held mit Kapuze springt nachts über eine Lücke. Die Flugbahn ändert sich mit dem Knopf, den du drückst."
+	pick={{ key: 'kind', options: ['Ein langer Sprung', 'Zwei Sprünge in der Luft', 'Ein langsames Schweben'] }}
+/>
+
+Du hast gerade eine Design-Entscheidung getroffen, ohne ein einziges Fachwort. In HeyGM sieht das so aus:
+
+<Look
+	alt="HeyGM fragt, wie der Held springen soll, mit drei Zeichnungen zur Wahl."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Dein eigenes Spiel', text: 'Die Zeichnungen zeigen deinen Helden, deine Orte und deine Regeln. Bei einem Platformer geht es ums Springen. Bei einem Horrorspiel geht es darum, was der Spieler nicht sehen kann.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'Ein Vorschlag', text: 'Zu jeder Frage gibt es die Antwort, die HeyGM für dein Spiel nehmen würde. Nimm sie, oder lass es.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Deine Worte', text: 'Schreib deine eigene Antwort oder sprich sie laut aus. Das Studio bekommt sie genau so, wie du sie sagst.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'Neue', text: 'Drück auf <b>Nichts davon</b> für neue Vorschläge oder auf <b>Hilf mir wählen</b>, um mit dem GM darüber zu reden.' },
+	]}
+/>
+
+## Deine Antworten bleiben
+
+Jede Antwort wird in deinen Worten Teil der Vision für dein Spiel, und jeder Typ liest sie, bevor er anfängt. Widerspricht ihr später eine Bitte, sagt HeyGM das, und du entscheidest, was gilt.
+
+Auch dein Geschmack zieht mit um. Beginnst du ein zweites Spiel, kann HeyGM dir die Entscheidungen vom letzten Mal anbieten. Was es sich merkt, bestimmst du.
+
+## Nächste Schritte
+
+- [Eine Entscheidung ausprobieren, bevor sie gebaut ist](../try-first/), wenn man sie fühlen muss
+- [Sehen, wo deine Antworten liegen](../one-record/)
+- [Auf ein Gefühl zielen](../../learn/kinds-of-fun/), dann fallen die Antworten leichter

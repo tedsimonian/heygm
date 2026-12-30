@@ -3,10 +3,10 @@
 import { Image } from 'astro:assets';
 import { pagePictures } from '../look';
 
-const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const { entry, id, locale, sidebar } = Astro.locals.starlightRoute;
 const { title, description } = entry.data;
 const chapter = sidebar.find((g) => g.type === 'group' && g.entries.some((e) => e.type === 'link' && e.isCurrent));
-const page = entry.id.replace(/\/index$/, '').replace(/^index$/, '');
+const page = entry.id.replace(/\/index$/, '').replace(/^index$/, '').replace(locale ? `${locale}/` : '', '');
 const { images, shape } = pagePictures(page || id);
 ---
 

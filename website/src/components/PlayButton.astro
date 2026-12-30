@@ -1,0 +1,6 @@
+---
+// The play and pause button of a moving picture. The page's script shows it and names it.
+const { t } = Astro.locals;
+---
+
+<button type="button" class="play-button" data-play data-play-word={t('demo.play')} data-pause-word={t('demo.pause')} data-again-word={t('demo.again')} hidden></button>
