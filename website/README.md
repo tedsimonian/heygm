@@ -26,6 +26,7 @@ The site speaks the languages the app speaks. English is at the root of the site
 
 - **Words of the home page and the menu:** `src/content/i18n/<language>.json`. When you change an English word, change it in every file. Follow the language's glossary in `.claude/skills/heygm-design/copy/glossary/` and use the names the app uses, such as those of the eight steps.
 - **Pages:** `src/content/docs/<folder>/`, with the same file names as the English ones.
+- **The README:** `docs/readme/<language>.md`. When you change `README.md`, change these too.
 
 To add one, for example Italian:
 
@@ -33,5 +34,6 @@ To add one, for example Italian:
 2. Copy `src/content/i18n/en.json` to `src/content/i18n/it.json`, named after `lang`, and translate the words on the right.
 3. Translate pages into `src/content/docs/it/`. Start with `index.mdx`, which holds the title and description of the home page.
 4. If our own letters do not cover the language, name typefaces for it at the end of `src/look/look.css`.
+5. Add its README to `docs/readme/`, and its name to the line of languages in `README.md` and in every file there.
 
 Links to a `#section` use the heading's words, so a translated heading changes its link. `npm run build` tells you which links to fix.
