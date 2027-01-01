@@ -3,12 +3,12 @@
  * Dresses the whole app in the look one JSON file describes: colors, fonts,
  * text sizes, corners and buttons.
  *
- *   node rebrand/apply-look.mjs rebrand/looks/overworld.json
- *   node rebrand/apply-look.mjs --read > rebrand/looks/<name>.json
+ *   node look/apply-look.mjs look/overworld.json
+ *   node look/apply-look.mjs --read > look/<name>.json
  *
  * The first form writes the look into every place that keeps a copy, then runs
  * the generators, so the computer, cards, iPhone and Android agree. `--read`
- * prints the look the app wears now. `rebrand/looks/README.md` explains the file.
+ * prints the look the app wears now. `look/README.md` explains the file.
  */
 import { execFile } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -200,8 +200,8 @@ else if (first && existsSync(first)) {
   await Promise.all(
     GENERATORS.map((name) => promisify(execFile)(process.execPath, [join(root, `scripts/generate-${name}.ts`)], { cwd: root })),
   );
-  console.log("Applied. Next: node rebrand/check-look.mjs, then pnpm build and look at it.");
+  console.log("Applied. Next: node look/check-look.mjs, then pnpm build and look at it.");
 } else {
-  console.error("Usage: node rebrand/apply-look.mjs <look.json> | --read");
+  console.error("Usage: node look/apply-look.mjs <look.json> | --read");
   process.exit(2);
 }

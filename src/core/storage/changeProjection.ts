@@ -63,7 +63,7 @@ export function mergingClose(reason: string | null | undefined): boolean {
 }
 
 /**
- * The task's current change (INF-2490, `primitives/changes.md`): the pull
+ * The task's current change (INF-2490, `docs/primitives/changes.md`): the pull
  * request a review selected on another branch, else the task's own. The
  * slot's readings follow it, and every merge card is shown for it and
  * merges it.

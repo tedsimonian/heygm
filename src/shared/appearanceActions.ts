@@ -39,7 +39,7 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
 /**
  * Settings → Appearance's lines past the theme and fonts, and Usage's unit:
  * each changes its own fields of the one appearance request
- * (primitives/app-actions.md).
+ * (docs/primitives/app-actions.md).
  */
 export const appearanceLines = {
   "window-wash": {

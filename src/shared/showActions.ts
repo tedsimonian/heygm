@@ -52,7 +52,7 @@ export const settingsShowSchema = z.strictObject({
 export type SettingsShow = z.infer<typeof settingsShowSchema>;
 
 /**
- * Pointing, as `show-card` points at a card (primitives/app-actions.md):
+ * Pointing, as `show-card` points at a card (docs/primitives/app-actions.md):
  * the first mate opens what a panel already can with `point.openTask` and
  * `point.openSettings`. Each changes nothing, and each leaves one feed line
  * saying what it showed.

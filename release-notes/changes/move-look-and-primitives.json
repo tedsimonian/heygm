@@ -1,0 +1,9 @@
+{
+  "bump": "patch",
+  "exclusions": [
+    {
+      "id": "move-look-and-primitives",
+      "reason": "Removes the tool that renamed the original project into HeyGM, and moves the look file to look/ and the building-block pages to docs/primitives/. Nothing in the app changes."
+    }
+  ]
+}

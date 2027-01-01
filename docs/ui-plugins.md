@@ -431,7 +431,12 @@ A card's `maxHeight` keeps its top clear of the 52px top bar at the shortest win
 **The views** (`src/core/storage/views.ts`, their one writer) are the contract; the tables keep migrating underneath.
 Seventeen in v1: `v_version_v1`, `v_tasks_v1`, `v_task_events_v1`, `v_usage_v1`, `v_feed_v1`, `v_quota_windows_v1`, `v_routing_v1`, `v_placements_v1`, `v_projects_v1`, `v_repos_v1`, `v_task_time_v1`, `v_task_links_v1`, `v_task_tags_v1`, `v_cards_v1`, `v_card_answers_v1`, `v_card_threads_v1`, `v_captain_messages_v1`.
 Not published: card bodies, memories, settings, the inbox, the first mate's own side of the conversation, jobs, schedules - and no view carries an account id or a path.
-Settings reach a panel through the typed read `settings.current` instead, never a view: each action catalog line with a panel value, cut to that value (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`; primitives/live-reads.md).
+Settings reach a panel through the typed read `settings.current` instead,
+never a view:
+each action catalog line with a panel value,
+cut to that value (`PANEL_SETTINGS`,
+`src/shared/panelSettings.ts`;
+docs/primitives/live-reads.md).
 The honesty the typed reads carried lives in the columns (B4 b): a count nobody recorded stays null, `v_quota_windows_v1` carries `status`, `stale`, `measured_at` and a nullable `percent_remaining`, the first mate's own usage is keyed `FIRSTMATE`, and an account is named as `quota.snapshot` names it to a panel, from the latest quota reading's `panelAccountLabel`: its label, or for a Claude account its place among the Claude accounts, never a sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
 `v_feed_v1`'s lines are authored by the feed's own function (`taskFeedLine`, registered as the SQL functions `fm_feed_text` / `fm_feed_kind` on every connection that reads the views), so it says what `feed.recent` says (`views.test.ts` compares them), save one thing.
 A line in `v_feed_v1` or `v_task_events_v1` that names a Claude account by its sign-in email names it as `v_quota_windows_v1` does ("Account 2"), through the SQL function `fm_panel_names` and the latest quota reading's `panelSignInNames`, so no view hands a panel a Claude sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
@@ -690,7 +695,7 @@ A panel that reads `tasks.board` gets `PanelProps.point` (`src/renderer/src/plug
   The Automation panel's rows use it to open a rule's page, and its header's Open Automation, an ask, to open the full list (`docs/automation.md`).
   The sections that read an `item`: Projects opens a project's page by the project's id or key or a repository's id, Devices chooses a computer's row by its id, Secrets opens Manage on a page (`decisions`, `phone`, `history` or `copy`), Integrations focuses the HeyGM command's switch for `inbox`, and Automation opens a rule's page by its id or a kept job by `kept:<id>`.
   Any section also takes a row the shared list of places names (`src/shared/settingsPlaces.ts`), such as `notifications` in General: Settings lands on that row, in view, its control ringed and the row marked until focus leaves it (`src/renderer/src/settings/settingsLanding.ts`), or says in one line that this computer has no such setting.
-  An item only chooses and shows; every control there stays the captain's, and the first mate's hand-over cards and `show-settings` name the same items (`primitives/app-actions.md`).
+  An item only chooses and shows; every control there stays the captain's, and the first mate's hand-over cards and `show-settings` name the same items (`docs/primitives/app-actions.md`).
   On the phone both `draft` and `openSettings` work the same way from the captain's own tap, over the phone's own message box and Settings (`docs/ios.md`, "Panels").
 - `focusProject(projectId)` focuses the window on a project the board lists, or on every project with null: the same focus as the top bar's project pill, saved with this computer's layout (`docs/project-focus.md`).
   It counts only from the captain's own click or key; the Tasks panel's and the board's project chips use it.
@@ -734,7 +739,7 @@ Each live or dropped work row of the board says which lifecycle moves it allows 
 
 ### Changing settings
 
-A panel can change the captain's settings through the same lines the first mate uses: the action catalog (`ACTIONS`, `src/shared/actions.ts`; primitives/app-actions.md).
+A panel can change the captain's settings through the same lines the first mate uses: the action catalog (`ACTIONS`, `src/shared/actions.ts`; docs/primitives/app-actions.md).
 `manifest.json` `"actions": ["theme", "window-size"]` names the catalog lines a panel may change, a grant like `moves` (`capabilitiesSchema.actions`, `PLUGIN_HOST_SUPPORT.actions`).
 The host serves only lines on its allowlist, `PANEL_CHANGES` (`src/shared/panelChanges.ts`), where every catalog line answers yes or gives an excuse from the catalog's closed set of grounds.
 The allowlist covers how the app looks and sounds and how work runs: projects, models, accounts and automations.
@@ -961,7 +966,11 @@ Every outcome is one `personalized` FmEvent - the feed line's text verbatim (`sw
 Refusals are text, never throws.
 
 **Panel instructions are standing directions** (INF-1054): "always use compact rows in my panels" is one `app_change` `direction` add scoped to the personal workspace, which is registered as a project at startup.
-Every crewmate working there, building a panel or teaching a lesson, receives it on its first turn and again when it changes, and the captain sees, revises or retires it in the Knowledge browser like any direction (`primitives/standing-directions.md`).
+Every crewmate working there,
+building a panel or teaching a lesson,
+receives it on its first turn and again when it changes,
+and the captain sees,
+revises or retires it in the Knowledge browser like any direction (`docs/primitives/standing-directions.md`).
 The seeded `AGENTS.md` and both personal briefs tell the crewmate to follow the directions its turns carry.
 An older build kept these lines in `.claude/skills/captain/SKILL.md`; `carryPanelInstructions` (`src/core/personal/panelInstructions.ts`) carries them to directions once at startup and removes the file.
 

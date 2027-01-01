@@ -132,7 +132,7 @@ It has no sign-in, and a packaged build never connects it.
 
 ## The rules
 
-Which yes lets a call go without a card is decided by the one check every outside write passes (`primitives/cards-and-consent.md`, "What a yes covers").
+Which yes lets a call go without a card is decided by the one check every outside write passes (`docs/primitives/cards-and-consent.md`, "What a yes covers").
 Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself or the action follows its group's standing rule ("Group rules").
 Always allowed (`allow`) runs it without a card; Off (`never`) refuses it.
 A binding whose place puts its own question to the person before reading or changing what others own or see declares it (`IntegrationBinding.asksItself`: the place's name and the effects it asks about); Google does, with reads and changes, and GitHub and MCP servers do not, since no MCP server's question is relayed (INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends").
@@ -1085,7 +1085,13 @@ The host authors it with one button, Got it, so it wears the red attention badge
 Only a run that worked is recorded, so a script refused because the inbox is off, which the removal changes nothing for, raises nothing.
 The card goes up once per folder, under an id the folder names: the inbox keeps each folder it warned about (`old-name-warned.json`, 0600), so the same folder never raises it again and a run from another folder does; a run an earlier version recorded raises it at the next start (`Inbox.warnOldNameThrough`, wired in `services.ts`).
 Pausing or deleting the rule in Automation stops the wakes, and the inbox still records.
-Asked to turn the inbox on, the first mate's `integration-add` with the kind `inbox` offers one card, "Turn on the HeyGM command", whose Open Integrations opens Settings -> Integrations with the box's switch focused (`item` `inbox`, `primitives/app-actions.md`), where only the captain's own switch turns it on; it is refused while the inbox is already on.
+Asked to turn the inbox on,
+the first mate's `integration-add` with the kind `inbox` offers one card,
+"Turn on the HeyGM command",
+whose Open Integrations opens Settings -> Integrations with the box's switch focused (`item` `inbox`,
+`docs/primitives/app-actions.md`),
+where only the captain's own switch turns it on;
+it is refused while the inbox is already on.
 The switch is the inbox's pause (INF-1567, the captain's direction C: "the switch is the pause, and Delete moves to Data"): off sets the connection's `paused` setting, the same one a row's Pause sets, so the command refuses every verb with "heygm-axi is off", the rule's look is refused and it is told nothing, and the key and the log stay; on clears it, and the same line works again.
 Deleting it, in the tab's Data section, deletes the key, the log, the old name's last run and the folders it warned about (`inf:integrations:remove`), and the command is off until it is turned on again.
 A development or test run may name the link's folder with `HEYGM_INBOX_LINK_DIR`, so nothing touches the real `/usr/local/bin`.

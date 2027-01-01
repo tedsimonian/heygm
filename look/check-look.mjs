@@ -4,7 +4,7 @@
  * (`FLOORS` and `APART` in src/shared/colorThemes.ts): words a person can read,
  * and done, working and error told apart. Ends with 1 when a rule is missed.
  *
- *   node rebrand/check-look.mjs
+ *   node look/check-look.mjs
  */
 import { openModuleRunner } from "../scripts/moduleRunner.ts";
 

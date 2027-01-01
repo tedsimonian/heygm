@@ -6,7 +6,7 @@ type HostInvokeChannel = Exclude<InvokeChannel, CoreInvokeChannel>;
 
 /**
  * Why the first mate does not run a request or a setting itself, from a
- * closed set (primitives/app-actions.md, "What stays outside the
+ * closed set (docs/primitives/app-actions.md, "What stays outside the
  * catalog"): a credential (a sign-in, key, secret value or joining link),
  * the captain's consent the app holds for their own click, an act that
  * cannot be undone or ends running work (destructive), another computer's

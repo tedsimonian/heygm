@@ -455,7 +455,13 @@ A reading of its checks - state, snapshot and times - replaces the last whole, s
 A component the slot no longer names at it - the checks of a head a newer push replaced, the publication the next story moved past, the click a later approval superseded - is kept, and the story's revisions accumulate; a handle, base or override the task no longer names is kept the same way, so the record accumulates what the delivery facts forget.
 A task's hard delete takes its change with it, and a project removed keeps what its changes recorded.
 The tools name the change (INF-1868 piece 2, INF-1873): `open_change` takes a `repository`, the task's own project or another project the app manages (INF-2510), and a `base`, the branch the change targets when not the default one, such as another change's branch for a stacked change; `check_change` takes the change's id and refuses another's, and its facts name the change and its base.
-The one card and note, and a review, belong to the change by its id; the delivery fields stay its writers' and its readers' slot, and the change record stays their projection, so the record keeps no second source (INF-1868 piece 5; `primitives/changes.md`).
+The one card and note,
+and a review,
+belong to the change by its id;
+the delivery fields stay its writers' and its readers' slot,
+and the change record stays their projection,
+so the record keeps no second source (INF-1868 piece 5;
+`docs/primitives/changes.md`).
 
 ## Specification delivery and history
 

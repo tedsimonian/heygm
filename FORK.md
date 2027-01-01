@@ -6,7 +6,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 ## What changed
 
-- **Name.** Every use of the original name became HeyGM, except in the license files and `rebrand/`.
+- **Name.** Every use of the original name became HeyGM, except in the license files.
 - **Web addresses.** The original addresses became addresses that end in `.invalid`, which can never open. So this app cannot call the original developer's servers by mistake.
 - **Import from the First Mate terminal tool.** Removed.
 - **Community links and translated readmes.** Removed, because they led to the original project's pages.
@@ -17,7 +17,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Requests from outside.** The original's tools that answered strangers' issues and pull requests are removed. Our own rules are in `CONTRIBUTING.md`.
 - **Docs website.** `website/` is new and belongs to HeyGM. The original's own docs website is removed.
 - **Words and links.** The agents that work for the GM are called helpers wherever a person reads about them. Settings, Community shows our GitHub page; its Discord and X rows are kept in the code and appear once `src/shared/releaseTracking.ts` has an address for them.
-- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes. The logo, the app icon and the picture behind the Mac installer are our own drawings.
+- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`look/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes. The logo, the app icon and the picture behind the Mac installer are our own drawings.
 - **Game craft.** Added a runbook with our own game skills and a guide for the GM. Parts of the guide are adapted from gamedev-craft.
 - **Game notebook.** Added a notebook for each game, kept in the game's own folder. Helpers read the newest version, and a change is told only to those at work on that part (`docs/game-notebook.md`).
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
@@ -66,12 +66,4 @@ The quick tests and the `tests/browser/` tests have each run once in full. Of th
 
 ## How to change the look
 
-One file sets the colors, fonts, text sizes, corners and buttons for the whole app. See [rebrand/looks/README.md](rebrand/looks/README.md).
-
-## How to rename it
-
-```sh
-node rebrand/rename.mjs --from rebrand/brand.json --to rebrand/<new>.json --dry-run
-```
-
-Copy `rebrand/brand.json` to the new file, change its values, then run the command again without `--dry-run`.
+One file sets the colors, fonts, text sizes, corners and buttons for the whole app. See [look/README.md](look/README.md).

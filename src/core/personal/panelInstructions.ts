@@ -7,7 +7,7 @@ import { WORKSPACE_SKILLS_DIR } from "./workspaceSkills";
 
 /**
  * The captain's panel instructions are ordinary standing directions scoped
- * to the personal workspace (primitives/standing-directions.md; INF-1054,
+ * to the personal workspace (docs/primitives/standing-directions.md; INF-1054,
  * option A). Before that, `personalize instruction` appended each one as a
  * `- ` line to a `captain` skill in the workspace. This module only carries
  * what an older build left there, once, at startup: each listed line

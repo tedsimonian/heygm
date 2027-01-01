@@ -6,7 +6,7 @@ import { changeBase } from "./check-changed.ts";
 import { printErrors } from "./github-errors.ts";
 
 /**
- * One sentence per line for the project's prose: `docs/`, `primitives/` and the design
+ * One sentence per line for the project's prose: `docs/` and the design
  * skill. Git merges line by line, so a paragraph kept on one line made two
  * edits to different sentences of it collide; with a line per sentence they
  * merge. Markdown renders a line break inside a paragraph as a space, so
@@ -14,7 +14,7 @@ import { printErrors } from "./github-errors.ts";
  *
  * A sentence can still be long enough that two changes meet on it, so a
  * line over `LONG_LINE` characters that a change adds or edits under
- * `docs/` or `primitives/` is also broken after its commas, semicolons and
+ * `docs/` is also broken after its commas, semicolons and
  * colons, and a break there is kept. Only the changed lines are asked:
  * breaking whole pages would clash with every change still waiting to merge,
  * and a merge batch is not asked at all, since a change approved before this
@@ -32,9 +32,9 @@ import { printErrors } from "./github-errors.ts";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
-export const SENTENCE_LINE_ROOTS = ["docs", "primitives", ".claude/skills/heygm-design"] as const;
+export const SENTENCE_LINE_ROOTS = ["docs", ".claude/skills/heygm-design"] as const;
 
-const LONG_LINE_ROOTS = ["docs", "primitives"] as const;
+const LONG_LINE_ROOTS = ["docs"] as const;
 
 export const LONG_LINE = 200;
 
@@ -368,7 +368,7 @@ export function reflowMarkdown(markdown: string, options: ReflowOptions = {}): s
   return out.join("\n");
 }
 
-/** The lines (from 0) each Markdown file under `docs/` and `primitives/` added or edited since `base`. */
+/** The lines (from 0) each Markdown file under `docs/` added or edited since `base`. */
 export function changedLines(root: string, base: string): Map<string, Set<number>> {
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "core.quotepath=off", ...args], {

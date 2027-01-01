@@ -466830,7 +466830,7 @@ ${startersHtml()}`;
       invalidate: { valueFromPush: "inf:shell:preferences" },
       description: "The theme, the rail layout, and the panels switch the host applies for the user."
     }),
-    // The app settings a panel may read (primitives/live-reads.md,
+    // The app settings a panel may read (docs/primitives/live-reads.md,
     // "settings.current"): each named action catalog line's panel value, and
     // never a line without one. A look change pushes the whole preferences;
     // every other catalog change leaves a `personalized` line.

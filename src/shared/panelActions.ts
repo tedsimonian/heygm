@@ -12,7 +12,7 @@ import { isPanelHidden, type Layout, PANEL_PROJECTS_MAX } from "./preferences";
 
 /**
  * Settings → Panels' move, hide, show, More pick and reset of one panel: one
- * line over the one saved arrangement (primitives/app-actions.md, INF-2344).
+ * line over the one saved arrangement (docs/primitives/app-actions.md, INF-2344).
  */
 export const panelLines = {
   panel: {
