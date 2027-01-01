@@ -1525,10 +1525,11 @@ export class CrewmateCards {
    *
    * `confirm` is deliberately NOT host-set. It means "the body already says
    * this branch has unlanded commits or uncommitted edits", which is a claim
-   * about the body, not a fact the host holds - and setting it would discard
-   * real work without the captain choosing. Left off, a discard that would
-   * destroy something returns the structured `unlanded-work` refusal and its
-   * ways out, which is the captain's confirmation (WI-12).
+   * about the body, not a fact the host holds. It asks the captain nothing:
+   * the `unlanded-work` refusal it passes holds only the first mate's own
+   * discard, never a card's press (`taskDrop.ts`). What asks the captain is
+   * the `confirmDiscard` mark every discard gets as its card is written
+   * (`discardsAsk`).
    *
    * The crewmate declares the merge without a label, as it is told
    * (FI3-249): every action the host keeps as declared needs words of its
@@ -1692,7 +1693,6 @@ export class CrewmateCards {
           {
             id: "discard",
             label: "Discard",
-            confirmDiscard: true,
             danger: true,
             effect: { kind: "settle", mode: "discard" },
           },

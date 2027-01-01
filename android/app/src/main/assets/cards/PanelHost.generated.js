@@ -441840,7 +441840,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * card it words; no agent declares it, and a body's script cannot press it.
      */
     care: rigorSchema.optional(),
-    /** Only the host marks its merge card’s Discard for inline confirmation. */
+    /** The press asks inline before it is sent. The host marks every discard (`discardsAsk`); no agent declares it. */
     confirmDiscard: literal(true).optional(),
     /**
      * The soft hold the captain's click passes at the card's version before
