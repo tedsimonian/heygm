@@ -20,14 +20,20 @@ The public docs site. It is built with [Starlight](https://starlight.astro.build
 - **Moving scene:** `src/stage/` draws the console and cartridges behind the home page. The page decides where they stand: `data-console` marks a place for the console and `data-cell` a place for a cartridge. People who ask for less motion, or have no 3D, see the pictures instead.
 - **Look:** `src/look/` holds the colors and letters (`look.css`) and the pictures (`art/`). After changing `art/map.jpg`, run `node scripts/cut-pictures.mjs`. The layout is in `src/styles/site.css`. The logo and the browser tab icon are one file, `public/favicon.svg`.
 
-## Add a language
+## Languages
 
-English is at the root of the site. Every other language gets its own folder, such as `/fr/`. For French:
+The site speaks the languages the app speaks. English is at the root of the site. Every other language gets its own folder, such as `/fr/`. The globe at the top lists them, and a page that is not translated yet shows in English.
 
-1. In `site.config.mjs`, add `fr: { label: 'Français', lang: 'fr' }` to `languages`. A language written from right to left also needs `dir: 'rtl'`.
-2. Copy `src/content/i18n/en.json` to `src/content/i18n/fr.json` and translate the words on the right. They cover the home page and the menu headings.
-3. Translate pages into `src/content/docs/fr/`, with the same file names as the English ones. Start with `index.mdx` for the page title.
+- **Words of the home page and the menu:** `src/content/i18n/<language>.json`. When you change an English word, change it in every file. Follow the language's glossary in `.claude/skills/heygm-design/copy/glossary/` and use the names the app uses, such as those of the eight steps.
+- **Pages:** `src/content/docs/<folder>/`, with the same file names as the English ones.
+- **The README:** `docs/readme/<language>.md`. When you change `README.md`, change these too.
 
-A language menu appears by itself once there are two languages. A missing word or page shows in English, so you can translate a little at a time.
+To add one, for example Italian:
+
+1. In `site.config.mjs`, add `it: { label: 'Italiano', lang: 'it' }` to `languages`. A folder name has small letters only. A language written from right to left also needs `dir: 'rtl'`.
+2. Copy `src/content/i18n/en.json` to `src/content/i18n/it.json`, named after `lang`, and translate the words on the right.
+3. Translate pages into `src/content/docs/it/`. Start with `index.mdx`, which holds the title and description of the home page.
+4. If our own letters do not cover the language, name typefaces for it at the end of `src/look/look.css`.
+5. Add its README to `docs/readme/`, and its name to the line of languages in `README.md` and in every file there.
 
 Links to a `#section` use the heading's words, so a translated heading changes its link. `npm run build` tells you which links to fix.

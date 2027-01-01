@@ -321,7 +321,28 @@ A Pi-served session - the seat, a crewmate or a question - is a Pi `AgentSession
 - **Auth (decision D-5, generalized by rev-7)**: **app-scoped auth stores under `userData`, using Pi's own `login()` flows** via `ModelRuntime.create({ authPath })` - Pi implements the OAuth dance (external browser + loopback callback) per provider; auto-refresh is Pi's.
   We hand-roll nothing.
   Since the account broker (§16) there is one store *per account* under `userData/accounts/`, each with its own `ModelRuntime`; the base `userData/auth/` runtime serves custom providers (models.json) and account-less sessions.
-- **Provider set (current offering)**: **Codex, xAI, Kimi Code, GitHub Copilot and OpenCode Go** are Pi subscriptions (OpenCode Go signs in only with a pasted key); a key sign-in to any of them or to OpenRouter is read from the account's own store and never from a variable on the computer such as `XAI_API_KEY`, `OPENROUTER_API_KEY`, `KIMI_API_KEY`, `COPILOT_GITHUB_TOKEN` or `OPENCODE_API_KEY`, so such a variable signs no account in and lends no account's runtime that provider's models (`storedKeyOnly`, registered for every catalog Pi provider but Amazon Bedrock in `src/core/pi/modelRuntime.ts`); every runtime, the catalog runtime included, also registers HeyGM's own `google-ai-plan` and `google-ai-ultra` providers with no sign-in and no models in place of Pi's, so no runtime offers a Google sign-in through Pi's own Google client (`googleAiPlanGuards`); **Claude** runs on its own client and serves the first mate as well as crew (rev-9), and **Antigravity** runs crewmates only on the person's installed program (`docs/antigravity-client.md`); **OpenRouter** connects either by signing in with a browser or with an API key (labeled "API key", the same words as every other API-key sign-in).
+- **Provider set (current offering)**:
+  **Codex,
+  xAI,
+  Kimi Code,
+  GitHub Copilot and OpenCode Go** are Pi subscriptions (OpenCode Go signs in only with a pasted key);
+  a key sign-in to any of them or to OpenRouter is read from the account's own store and never from a variable on the computer such as `XAI_API_KEY`,
+  `OPENROUTER_API_KEY`,
+  `KIMI_API_KEY`,
+  `COPILOT_GITHUB_TOKEN` or `OPENCODE_API_KEY`,
+  so such a variable signs no account in and lends no account's runtime that provider's models (`storedKeyOnly`,
+  registered in `src/core/pi/modelRuntime.ts` for every provider Pi builds in but Amazon Bedrock);
+  a provider Pi builds in and HeyGM does not offer,
+  such as OpenAI with `OPENAI_API_KEY`,
+  takes the computer's variable only while the app's `models.json` defines it;
+  every runtime,
+  the catalog runtime included,
+  also registers HeyGM's own `google-ai-plan` and `google-ai-ultra` providers with no sign-in and no models in place of Pi's,
+  so no runtime offers a Google sign-in through Pi's own Google client (`googleAiPlanGuards`);
+  **Claude** runs on its own client and serves the first mate as well as crew (rev-9),
+  and **Antigravity** runs crewmates only on the person's installed program (`docs/antigravity-client.md`);
+  **OpenRouter** connects either by signing in with a browser or with an API key (labeled "API key",
+  the same words as every other API-key sign-in).
   Amazon Bedrock serves Claude models through the built-in agent after connecting a named AWS profile or a Bedrock API key with an AWS region, sent straight to AWS or through the organization's own address; with that address it may connect with no key (§1).
   Browser sign-in opens `openrouter.ai/auth`, exchanges the returned authorization with `POST openrouter.ai/api/v1/auth/keys`, and listens on a local loopback callback while sign-in is underway.
   The standing rule (captain, 2026-09-24, widened 2026-11-11 and 2026-12-11): supported subscriptions are only those that run through Pi; Claude, Antigravity and Cursor (through Grok Build, crew only) are the three exceptions (`docs/principles.md`).
@@ -846,6 +867,10 @@ A Claude subscription is reachable only through Claude's own client - its OAuth 
   `resolveModel` (`firstmateModelPick.ts`) derives only a model that can answer the first mate (its role, and an account the seat can stand on), and ranks high → medium → premium → low across Pi and Claude without provider preference; within a level a model whose description says it reads pictures goes first, so a pasted picture reaches a first mate that can read it, while the level still outranks pictures.
   An Auto derivation may choose Claude, while a later cross-provider move still asks the captain.
   A saved model on a provider that no longer serves the first mate is replaced at the next attach by the Auto pick, which is saved; when the build still offers that provider for crewmates only (Antigravity), one card also names the new model and the first turn gets the `seat-moved` wake carrying the recent turns (`crewOnlyFirstmate`, `firstmateCrewOnlyCard`, `FirstmateSeat.leaveCrewOnly`); with no other model, the first-run gate asks for a subscription.
+  A saved model of a provider Pi builds in and HeyGM does not offer is replaced the same way, with no card, when only a key set on the computer could ever have served it (`savedPick`).
+  That is so when no sign-in to the provider is stored and `models.json` was read and does not define it (`onlyComputerKeyServed`).
+  A saved model its definition or sign-in cannot serve right now stays, such as one whose variable is unset or whose `models.json` cannot be read for one start.
+  The bare `anthropic` provider is the exception: a saved model on it is replaced even when `models.json` defines it (`resolveModel`).
   The first-run gate counts the same models, and stays down while an account the seat could stand on is only paused by a typed cut-off (`Flagship.standsOnCutOff`): the pause card speaks for it.
   Before rev-9 the same gate made Claude crewmate-only.
   Asserted in `flagship.test.ts` and e2e.

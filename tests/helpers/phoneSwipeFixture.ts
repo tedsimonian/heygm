@@ -410,7 +410,6 @@ export async function phoneSwipeCommand(core: Core, route: string): Promise<unkn
             id: "discard",
             label: "Discard",
             danger: true,
-            confirmDiscard: true,
             effect: { kind: "settle", mode: "discard" },
           },
           {
