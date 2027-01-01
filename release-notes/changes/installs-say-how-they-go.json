@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "installs-say-how-they-go",
+      "kind": "improvement",
+      "area": "other",
+      "title": "See how an install is going",
+      "body": "When HeyGM installs Claude Code or the Codex CLI for you, it now shows each step and the time so far, then says if it worked or what went wrong. You also get a notification if you are in another app. The welcome page can now install them too, and explains why Windows needs its own Claude Code when yours is inside WSL.",
+      "noPicture": "A few lines of text under the sign-in buttons.",
+      "noDocsSite": "The page itself says all there is to know.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

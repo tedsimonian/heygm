@@ -28,7 +28,7 @@ import {
   askedWithoutEvidence,
 } from "./scenarios/askedWithoutEvidence";
 import { launchSecrets } from "./secretsHarness";
-import { settingsSection } from "./settings";
+import { settingRow, settingsSection } from "./settings";
 import { expectNoCard, showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -101,14 +101,14 @@ async function pointAt(page: Page, section: string, item: string): Promise<Locat
 const INBOX_ASK = {
   title: "Turn on the HeyGM Inbox",
   label: "Open Settings",
-  place: "Settings › Integrations › HeyGM command",
+  place: "Settings › Games and tools › HeyGM command",
 };
 
 function seedInboxAsk(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "inbox-ask",
-    title: "Send build results to the first mate",
+    title: "Send build results to the GM",
     status: "running",
   });
   new CardStore(db).upsert({
@@ -117,7 +117,7 @@ function seedInboxAsk(userDataDir: string): void {
     author: "crewmate",
     priority: 30,
     title: INBOX_ASK.title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>I need the Inbox switch on so your scripts can send me notes.</p>",
     status: "ready",
     createdAt: Date.now(),
@@ -141,7 +141,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
   const launched = await launchSecrets({ userDataDir });
   try {
     const { page } = launched;
-    const inbox = () => settingsSection(page, "integrations").locator('[data-setting="inbox"]');
+    const inbox = () => settingRow(page, "inbox");
 
     await test.step("#385: a crewmate's card names the HeyGM command's place, then lands on its switch, marked and still off", async () => {
       const card = shownCard(page, INBOX_ASK.title);
@@ -166,10 +166,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
       );
       const card = await handoverCard(page, offer);
       await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
-      const integrations = settingsSection(page, "integrations");
-      const toggle = integrations
-        .locator("[data-inbox-section]")
-        .getByRole("switch", { name: INBOX_WORDS.toggle });
+      const toggle = inbox().getByRole("switch", { name: INBOX_WORDS.toggle });
       await expect(toggle).toBeFocused();
       await expect(inbox()).toHaveAttribute("data-setting-landed", "on");
       // Turning it on stays the captain's own switch.
@@ -267,7 +264,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     const linksMade = await countLinksMade(launched.app);
 
     const phone =
-      await test.step("the phone card makes no link before its click or after Not now, and with no phone yet opens at Get the app", async () => {
+      await test.step("the phone card makes no link before its click or after Not now, and while no store lists the app opens at that one link", async () => {
         const offer = offeredCard("device-invite", { how: "phone" }, []);
         await ask(page, "device-invite", { how: "phone" });
         let card = await handoverCard(page, offer);
@@ -280,19 +277,11 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
         await ask(page, "device-invite", { how: "phone" });
         card = await handoverCard(page, offer);
         await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
-        // The card follows + A phone's rule, so a first phone gets the app
-        // before any link exists.
-        const getApp = page.locator('[data-panel-state="app"]');
-        await expect(
-          getApp.getByRole("img", { name: m.settingsDevicesPhoneAppCodeLabel(), exact: true }),
-        ).toBeVisible();
-        expect(await linksMade()).toBe(0);
-        await pressKey(
-          getApp.getByRole("button", { name: m.settingsDevicesPanelPhoneHaveApp(), exact: true }),
-          "Enter",
-        );
+        // No store lists the phone app (`PHONE_APPS_LISTED`, src/shared/sitePages.ts), so even a
+        // first phone gets its link at once, with no step that sends anyone to a store.
         const panel = page.locator('[data-panel-state="open"]');
         await expect(panel.locator("[data-phone-code]")).toBeVisible();
+        await expect(page.locator('[data-panel-state="app"], [data-phone-steps]')).toHaveCount(0);
         // The one link the first mate's own computer made is the captain's click's.
         expect(await linksMade()).toBe(1);
         const link = await panel.locator("[data-device-link]").innerText();

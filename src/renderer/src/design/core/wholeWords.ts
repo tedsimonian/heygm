@@ -97,12 +97,13 @@ export function cutAtWholeWord(node: HTMLElement): void {
     if (widthTo(words.length) <= room + LAYOUT_UNIT_PX) return;
     const ends = wordEnds(words);
     const ellipsis = ellipsisWidth(node);
-    // How many cuts fit: the widths only grow along the line.
+    // How many cuts fit: the widths only grow along the line. The browser rounds the ellipsis
+    // and the words to its layout units, so a cut that fits by less than that does not.
     let low = 0;
     let high = ends.length;
     while (low < high) {
       const middle = (low + high) >> 1;
-      if (widthTo(ends[middle] ?? 0) + ellipsis <= room) low = middle + 1;
+      if (widthTo(ends[middle] ?? 0) + ellipsis <= room - 2 * LAYOUT_UNIT_PX) low = middle + 1;
       else high = middle;
     }
     const end = ends[low - 1];

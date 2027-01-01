@@ -288,23 +288,23 @@ export const TRACKED_FAMILIES: Readonly<
 export const HELD_BACK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "anthropic-claude": {
     "claude-opus-5-5":
-      "Claude Code 2.1.356 serves claude-opus-5-6, but moving the high starter to it is a captain call, not part of a catalog update, and the served starter list still names claude-opus-5-5",
+      "Claude Code 2.1.356 serves claude-opus-5-6, but moving the high starter to it is a user call, not part of a catalog update, and the served starter list still names claude-opus-5-5",
     "claude-sonnet-5-5":
-      "Claude Code 2.1.356 serves claude-sonnet-5-6, but moving the medium starter to it is a captain call, not part of a catalog update, and the served starter list still names claude-sonnet-5-5",
+      "Claude Code 2.1.356 serves claude-sonnet-5-6, but moving the medium starter to it is a user call, not part of a catalog update, and the served starter list still names claude-sonnet-5-5",
   },
   "openai-codex": {
     "gpt-6.1-sol":
-      "Pi 1.10.0 bundles gpt-6.2-sol, but moving the high starter to it is a captain call, not part of a Pi update",
+      "Pi 1.10.0 bundles gpt-6.2-sol, but moving the high starter to it is a user call, not part of a Pi update",
     "gpt-6-astra":
-      "Pi 1.10.0 bundles gpt-6.3-astra, but moving the premium starter to it is a captain call, not part of a Pi update",
+      "Pi 1.10.0 bundles gpt-6.3-astra, but moving the premium starter to it is a user call, not part of a Pi update",
   },
   "github-copilot": {
     "claude-fable-5.1":
-      "Pi 1.10.0 bundles claude-fable-5.2 for Copilot, but moving the premium starter to it is a captain call, not part of a Pi update",
+      "Pi 1.10.0 bundles claude-fable-5.2 for Copilot, but moving the premium starter to it is a user call, not part of a Pi update",
     "claude-opus-5.5":
-      "pi.dev's overlay serves claude-opus-5.6 for Copilot, but moving the high starter to it is a captain call, not part of a catalog update",
+      "pi.dev's overlay serves claude-opus-5.6 for Copilot, but moving the high starter to it is a user call, not part of a catalog update",
     "claude-sonnet-5.5":
-      "pi.dev's overlay serves claude-sonnet-5.6 for Copilot, but moving the medium starter to it is a captain call, not part of a catalog update",
+      "pi.dev's overlay serves claude-sonnet-5.6 for Copilot, but moving the medium starter to it is a user call, not part of a catalog update",
   },
 };
 

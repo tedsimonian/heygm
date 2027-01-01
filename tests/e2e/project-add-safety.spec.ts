@@ -9,6 +9,7 @@ import { launchApp } from "./launch";
 
 import { addFromSetupCard, projectLine } from "./projects";
 import { ADOPT_REPO_PROMPT_MARKER, projectSetup } from "./scenarios/projectSetup";
+import { openSettingsPlace } from "./settingsPlaces";
 
 // Each journey owns a disposable folder and app. The real agent setup tool,
 // registry, history and Settings result are exercised without a real account.
@@ -89,7 +90,7 @@ for (const initialized of [true, false]) {
         ).toHaveLength(1);
 
         await page.getByRole("button", { name: "Settings" }).click();
-        await page.getByRole("tab", { name: "Projects" }).click();
+        await openSettingsPlace(page, "games");
         await expect(projectLine(page, repo.id)).toBeVisible();
         await page.screenshot({ path: testInfo.outputPath("project-settings.png") });
         const evidence = testInfo.outputPath("project-state.json");

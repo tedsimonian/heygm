@@ -48,6 +48,7 @@ import { type BriefPart, briefText } from "./intentBrief";
 import { checkBackAsk, checkBackAskOnce, crewJob } from "./jobWakes";
 import { outageFailedWake, type SameComputer } from "./outageWakes";
 import { commitLiveTurn } from "./personalCommit";
+import { offerPlainWork } from "./plainWork";
 import { PlanCritiques } from "./planCritiques";
 import { dropOlderNotices, isPriorityNotice } from "./priorityNotice";
 import {
@@ -1380,6 +1381,15 @@ export class CrewTurns {
         if (committed && record && !TaskService.isClosed(record))
           this.sorting.sortReport(task, report, acts, declared);
       });
+    } else if (report && task.plainJob && closingText && !quiet) {
+      // The app puts up the card, so the sort then reads a turn that is the captain's.
+      void offerPlainWork(this.core, task, report).then((noCard) => {
+        const record = this.core.options.tasks.get(task.id);
+        if (!record || TaskService.isClosed(record)) return;
+        // i18n-exempt: served to the first mate
+        const needs = noCard && { needsFirstmate: `The change got no card: ${noCard}` };
+        this.sorting.sortReport(task, report, acts, needs ? { ...declared, ...needs } : declared);
+      });
     } else if (report) {
       this.sorting.sortReport(task, report, acts, declared);
     }
@@ -1477,6 +1487,8 @@ export class CrewTurns {
    */
   private askForCheckBack(task: TaskRuntime, declared: ReportDeclaration | undefined): void {
     if (declared?.checkBack || declared?.wait || declared?.finished) return;
+    // A plain job was told of no report to name one in; its command's end wakes it.
+    if (task.plainJob) return;
     if (this.core.bypassesSupervision(task.id)) return;
     const running =
       this.core.options.hasRunningJobs?.(task.id) === true ||

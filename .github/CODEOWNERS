@@ -1,0 +1,3 @@
+# GitHub asks the owner to look at every file. Nobody else can merge, and main
+# takes only pull requests with green checks (docs/contributions.md).
+* @tedsimonian

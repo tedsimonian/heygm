@@ -1,0 +1,2 @@
+Written before any run. One point each:
+1 opens, shows all 8 powers; 2 a changed number reaches the file the game loads; 3 the 11 talents are drawn as a tree with their lines; 4 a moved talent stays moved after reopening; 5 joining and parting two talents reaches the game; 6 adding a power and a talent works in the game; 7 removing works and leaves no broken link; 8 opens again another day with no terminal; 9 the game still plays with the same values; 10 a wrong press can be undone.

@@ -32,7 +32,7 @@ describe("a card frame for a view without Allow for the rest of this task (INF-2
     place: "GitHub",
     action: "write",
     label: "Change something on GitHub",
-    description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+    description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
     effect: "changes",
     reason: "Open the proof pull request the task asks for.",
     signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -142,7 +142,7 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
   const card = cardSchema.parse({
     id: "card-secrets-ask-task-1-checkout",
     title: "Keep Stripe test key for “Wire up the checkout”?",
-    body: "<p>Asked by the crewmate on this task.</p>",
+    body: "<p>Asked by the helper on this task.</p>",
     author: "host",
     meta: "HeyGM",
     priority: 1,
@@ -236,7 +236,7 @@ it("sends the event screen's Turn on only to views that read it", async () => {
   expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
   expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
   expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect(card.body).toContain("Settings → Intelligence → Decisions");
+  expect(card.body).toContain("Settings → AI and spending → Decisions");
   at.events.emit("inf:cards", [card]);
   const oldPush = await old.push((push) => push.channel === "inf:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["not-now"]);
@@ -528,7 +528,7 @@ it("sends the move-back card's Stay button only to views that read it", async ()
       providerId: "openai-codex",
       providerName: "Codex",
       currentProviderName: "Claude",
-      body: "Codex can serve your first mate again. Your first mate stays on Claude until you choose.",
+      body: "Codex can serve your GM again. Your GM stays on Claude until you choose.",
     }),
     createdAt: 1000,
   });

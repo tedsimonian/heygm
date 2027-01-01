@@ -178,7 +178,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
       ]);
       expect(refused).not.toEqual({ ok: true });
 
-      const typed = "/feedback the crewmate tab lost my words";
+      const typed = "/feedback the helper tab lost my words";
       const before = mock.requestBodies().length;
       expect(await phone.invoke("inf:task:steer", ["feedback-intake-task", typed])).toEqual({
         ok: true,
@@ -234,12 +234,12 @@ describe("a /feedback message reaches the first mate from every message box", ()
       );
     }, 90_000);
 
-    const typed = "/feedback my first mate keeps cutting its answers after the first line";
+    const typed = "/feedback my GM keeps cutting its answers after the first line";
     await core.dispatch("inf:converse", [typed]);
     const task = await startedFor(typed);
     expectStartedByApp(task, typed, "in the main message box");
     expect(task.intent?.constraints?.map((each) => each.text).join("\n")).toContain(
-      "Your first mate may have missed your message",
+      "Your GM may have missed your message",
     );
     expect(core.services.tasks.capture.lastTurn()?.reply?.text).toBe(`Started: ${task.title}`);
 
@@ -281,7 +281,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
       const grant = await claimLink(link, { ...AT_FIRST_LAUNCH, name: "iPhone" });
       const phone = await connectClient(grant, { system: { system: "ios" } });
       try {
-        const fromPhone = "/feedback the crewmate tab cannot reach anyone";
+        const fromPhone = "/feedback the helper tab cannot reach anyone";
         expect(await phone.invoke("inf:task:steer", ["feedback-stuck-task", fromPhone])).toEqual({
           ok: true,
         });

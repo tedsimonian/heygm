@@ -25,7 +25,7 @@ describe("evaluation host guidance", () => {
 
   it("serves the first mate the app's runbook guidance", async () => {
     const test = approvalCases.find(({ role }) => role === "firstmate");
-    if (!test) throw new Error("Missing first mate case");
+    if (!test) throw new Error("Missing GM case");
     const host = await approvalHost(test, scratchDir("eval-runbooks-firstmate-"), model, []);
     try {
       expect(host.spec.instructions.served).toMatchObject(app().firstmate());
@@ -62,12 +62,12 @@ describe("evaluation host guidance", () => {
   it.each([
     ["no reads or actions", approvalCases.find(({ role }) => role === "firstmate")],
     ["app actions connected", readerOfferCases[0]],
-  ])("answers a first mate's guide read with %s", async (_label, test) => {
-    if (!test) throw new Error("Missing first mate case");
+  ])("answers a GM's guide read with %s", async (_label, test) => {
+    if (!test) throw new Error("Missing GM case");
     const host = await approvalHost(test, scratchDir("eval-guide-read-"), model, []);
     try {
       const appState = host.spec.tools.find((tool) => tool.name === "app_state");
-      if (!appState) throw new Error("The evaluated first mate has no app_state");
+      if (!appState) throw new Error("The evaluated GM has no app_state");
       const answer = await appState.run({ read: GUIDE_READ, args: { name: "plans" } });
       expect(JSON.parse(answer.text).value.text).toBe(FIRSTMATE_PLANS_GUIDE);
     } finally {

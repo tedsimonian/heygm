@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { CONSOLE_EYES, CONSOLE_GRID, CONSOLE_SHELL } from "../design/core/consoleMark";
 import { focusWithRing } from "../design/focus";
 import { useFirstMateName } from "../devices/useFirstMatePlace";
 import "./deviceTopology.css";
@@ -55,7 +56,7 @@ const seats: Record<number, Point[]> = {
     [0.5, 0.82],
   ],
 };
-const height = 380;
+const height = 480;
 
 export function deviceContact(device: DeviceView) {
   if (device.controlling) return "live";
@@ -218,14 +219,12 @@ function placeWords(
 export function DeviceTopology({
   home,
   peers,
-  selected,
   progressFor,
   onSelect,
   tailnets,
 }: {
   home: string;
   peers: readonly DeviceView[];
-  selected: string | null;
   progressFor: (device: DeviceView) => string | null;
   onSelect: (id: string | null) => void;
   tailnets: Tailnets;
@@ -257,7 +256,6 @@ export function DeviceTopology({
   const [width, setWidth] = useState(0);
   const [layout, setLayout] = useState<"map" | "list">("map");
   const [pageStart, setPageStart] = useState(0);
-  const [turn, setTurn] = useState(false);
   const [placed, setPlaced] = useState<Record<string, Placed>>({});
   useEffect(() => {
     const node = root.current;
@@ -270,15 +268,12 @@ export function DeviceTopology({
     observer.observe(node);
     return () => observer.disconnect();
   }, [moveControlFocus]);
-  const size = width >= 710 ? 8 : width >= 530 ? 6 : width >= 370 ? 4 : 2;
+  const roomy = width >= 710 ? 8 : width >= 530 ? 6 : width >= 370 ? 4 : 2;
+  // Words too long for this many computers leave fewer on a page, before the map gives up.
+  const [crowded, setCrowded] = useState<{ width: number; size: number } | null>(null);
+  const size = crowded?.width === width ? Math.min(roomy, crowded.size) : roomy;
   const last = Math.max(0, Math.ceil(peers.length / size) - 1);
   const page = Math.min(last, Math.floor(pageStart / size));
-  const active = peers.findIndex((peer) => peer.id === selected);
-  // Follow a selection made in List or from a card. Browsing a different page
-  // does not change the inspector or implicitly select a different computer.
-  useEffect(() => {
-    if (active >= 0) setPageStart(active);
-  }, [active]);
   const pagePeers = peers.slice(page * size, (page + 1) * size);
   const homeGap = tailnetGap(tailnets.home);
   const mapKey = JSON.stringify([
@@ -297,7 +292,7 @@ export function DeviceTopology({
   const map = layout === "map" && mapFits;
   const shown = map ? pagePeers : peers;
   useLayoutEffect(() => {
-    if (width < 190 || blockedMap !== mapKey) return;
+    if (width < 190 || (blockedMap !== mapKey && !crowded)) return;
     const list = listButton.current;
     if (!list) return;
     const fonts = list.ownerDocument.fonts;
@@ -315,6 +310,7 @@ export function DeviceTopology({
       )
         focusWithRing(list, { preventScroll: true });
       setBlockedMap("");
+      setCrowded(null);
     };
     fonts.addEventListener("loadingdone", remeasure);
     fonts.addEventListener("loadingerror", remeasure);
@@ -322,7 +318,7 @@ export function DeviceTopology({
       fonts.removeEventListener("loadingdone", remeasure);
       fonts.removeEventListener("loadingerror", remeasure);
     };
-  }, [blockedMap, layout, mapKey, pagePeers, width]);
+  }, [blockedMap, crowded, layout, mapKey, pagePeers, width]);
   useLayoutEffect(() => {
     // A rejection applies only to the current map. If it returns later,
     // measure again so fallback can hand off focus before disabling Map.
@@ -356,6 +352,10 @@ export function DeviceTopology({
               ),
         )
       ) {
+        if (size > 2) {
+          setCrowded({ width, size: size - 2 });
+          return;
+        }
         moveControlFocus(true);
         setBlockedMap(mapKey);
         return;
@@ -366,7 +366,7 @@ export function DeviceTopology({
     const observer = new ResizeObserver(check);
     for (const node of [...nodes, ...labels]) observer.observe(node);
     return () => observer.disconnect();
-  }, [blockedMap, map, mapKey, moveControlFocus, width]);
+  }, [blockedMap, map, mapKey, moveControlFocus, size, width]);
   const positions = seats[size] ?? wide;
   const shiftFocus = (event: KeyboardEvent<HTMLButtonElement>) => {
     const step =
@@ -384,10 +384,6 @@ export function DeviceTopology({
     event.preventDefault();
     const next = buttons[(index + step + buttons.length) % buttons.length];
     if (next) focusWithRing(next);
-  };
-  const select = (id: string | null) => {
-    if (id === null) setTurn(true);
-    onSelect(id);
   };
   const node = (device: DeviceView | null, point: Point) => {
     const contact = device ? deviceContact(device) : null;
@@ -425,16 +421,11 @@ export function DeviceTopology({
         data-says-this-computer={(!device && firstMateName === null) || undefined}
         data-line-tone={line?.tone}
         data-tailscale-gap={(device ? line?.tone === "warn" : homeGap) || undefined}
-        aria-pressed={selected === (device?.id ?? null)}
         title={label}
         onKeyDown={shiftFocus}
-        onClick={() => select(device?.id ?? null)}
+        onClick={() => onSelect(device?.id ?? null)}
       >
-        {device ? (
-          <DeviceGlyph phone={isPhoneSystem(device.system)} />
-        ) : (
-          <HomeGlyph turning={turn} onEnd={() => setTurn(false)} />
-        )}
+        {device ? <DeviceGlyph phone={isPhoneSystem(device.system)} /> : <HomeGlyph />}
         <span className="fm-topology-name" dir="auto">
           {label}
         </span>
@@ -509,8 +500,6 @@ export function DeviceTopology({
       <div ref={stage} className="fm-topology-stage" data-layout={map ? "map" : "list"}>
         {map && width > 0 && (
           <svg className="fm-topology-edges" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-            <ellipse cx={width / 2} cy={height / 2} rx={width * 0.38} ry={129} />
-            <ellipse cx={width / 2} cy={height / 2} rx={width * 0.29} ry={95} />
             {shown.map((peer, i) => (
               <Edge
                 key={peer.id}
@@ -632,58 +621,19 @@ function DeviceGlyph({ phone }: { phone: boolean }) {
   );
 }
 
-// An oblique projection of the two cubes and eight joins of a tesseract.
-const corners: Point[] = [
-  [-1, -1],
-  [1, -1],
-  [1, 1],
-  [-1, 1],
-];
-const vertices = [13, 7].flatMap((radius) =>
-  [0, 1].flatMap((rear) =>
-    corners.map(
-      ([x, y]) =>
-        [
-          32 + x * radius + (rear ? 7 : -7),
-          29 + y * radius + (rear ? -6 : 6) + x * radius * 0.16,
-        ] as Point,
-    ),
-  ),
-);
-const wires = vertices.flatMap((_, i) =>
-  [(i & ~3) + ((i + 1) % 4), ...(i % 8 < 4 ? [i + 4] : []), ...(i < 8 ? [i + 8] : [])].map(
-    (j) => [i, j] as const,
-  ),
-);
-
 function line(start: Point, end: Point) {
   return `M${start[0]},${start[1]}L${end[0]},${end[1]}`;
 }
-function HomeGlyph({ turning, onEnd }: { turning: boolean; onEnd: () => void }) {
+/** The GM's console. */
+function HomeGlyph() {
   return (
     <svg
       className="fm-topology-home"
-      data-turn={turning}
-      onAnimationEnd={onEnd}
-      viewBox="0 0 64 58"
+      viewBox={`0 0 ${CONSOLE_GRID} ${CONSOLE_GRID}`}
       aria-hidden="true"
     >
-      {wires.map(([i, j]) => (
-        <path
-          key={`${i}-${j}`}
-          opacity={i % 8 >= 4 ? 0.45 : 0.82}
-          d={line(vertices[i] ?? center, vertices[j] ?? center)}
-        />
-      ))}
-      {vertices.map(([x, y], i) => (
-        <circle
-          key={`${x}-${y}`}
-          cx={x}
-          cy={y}
-          r={i < 4 ? 1.45 : 1.1}
-          opacity={i % 8 >= 4 ? 0.55 : 1}
-        />
-      ))}
+      <path d={CONSOLE_SHELL} fillRule="evenodd" />
+      <path d={CONSOLE_EYES} />
     </svg>
   );
 }

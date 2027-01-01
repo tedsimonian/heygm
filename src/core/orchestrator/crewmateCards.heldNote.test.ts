@@ -53,12 +53,12 @@ describe("a held story note while another approval stands in the ended one's pla
     (
       [
         ["nothing", true],
-        ["the direction revised in the captain's words", true],
-        ["the direction revised without the captain's words", false],
+        ["the direction revised in the user's words", true],
+        ["the direction revised without the user's words", false],
         ["the direction retired", false],
         ["the merge question turned off", false],
         ["the task set to ask first", false],
-        ["the captain withdrawing the other approval", false],
+        ["the user withdrawing the other approval", false],
       ] as const
     ).map(([change, held]) => ({ first, change, held })),
   );
@@ -74,8 +74,8 @@ describe("a held story note while another approval stands in the ended one's pla
       await h.run();
       if (!given.first) await h.approveLabel();
       expect(h.approval()).toMatchObject({ status: "standing", target: { prNumber: 8 } });
-      if (given.change === "the captain withdrawing the other approval")
-        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the captain withdrew it");
+      if (given.change === "the user withdrawing the other approval")
+        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the user withdrew it");
       else
         changeAfter(h, given.change, () => {
           use = false;

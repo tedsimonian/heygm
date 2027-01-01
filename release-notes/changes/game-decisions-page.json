@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-decisions-page",
+      "kind": "feature",
+      "title": "See and change every decision about your game",
+      "body": "Open your game and press Show the decisions. You see each decision, who made it and why. Change or remove one, and the helpers working on that part are told.",
+      "area": "projects",
+      "noPicture": "It is a plain list on the game's page.",
+      "noDocsSite": "The docs site does not cover Make a game yet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

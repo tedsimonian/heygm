@@ -2,13 +2,13 @@ import type { FirstMatesView } from "@shared/firstMates";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { fakeBridge } from "./bridge";
-import { ADDRESSES, openDevices, shown, unansweredOf } from "./devicesTab";
+import { ADDRESSES, openDevices, openDevicesPage, shown, unansweredOf } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Settings -> Devices, Your first mates (design skill components/devices/
- * DevicesTab, "Your first mates"). The captain's asks: "make the distinction
+ * Settings -> Devices, Your GMs (design skill components/devices/
+ * DevicesTab, "Your GMs"). The captain's asks: "make the distinction
  * between the active one and inactive one more clear", then "the active one
  * should remain normal, while inactive ones use gray" and "the show button
  * should say switch". The shown row keeps its bright name and the only
@@ -81,15 +81,16 @@ test("the shown first mate keeps its look, and every other one is gray with Swit
   await openSize();
   await openWindow(bridge);
   await openDevices();
+  await openDevicesPage("gm");
   await shown('[data-first-mate-row="studio"]');
 
   expect(nameColor("own"), "the shown name stays bright").toBe(token("color", "--fg-1"));
-  expect(nameColor("pro"), "an answering first mate's name is gray").toBe(token("color", "--fg-3"));
+  expect(nameColor("pro"), "an answering GM's name is gray").toBe(token("color", "--fg-3"));
   expect(nameColor("studio"), "one not answering is gray too").toBe(token("color", "--fg-3"));
 
   expect(dot("own").backgroundColor, "the shown dot").toBe(token("background-color", "--ok"));
   expect(dot("own").boxShadow, "the shown dot glows").not.toBe("none");
-  expect(dot("pro").backgroundColor, "an answering first mate's dot is gray").toBe(
+  expect(dot("pro").backgroundColor, "an answering GM's dot is gray").toBe(
     token("background-color", "--idle"),
   );
   expect(dot("pro").boxShadow, "and does not glow").toBe("none");
@@ -98,7 +99,7 @@ test("the shown first mate keeps its look, and every other one is gray with Swit
   );
   expect(dot("studio").boxShadow, "and does not glow").toBe("none");
 
-  expect(buttons("own"), "the shown own first mate has no button").toEqual([]);
+  expect(buttons("own"), "the shown own GM has no button").toEqual([]);
   expect(buttons("pro")).toEqual([
     {
       text: m.settingsFirstMatesSwitch(),

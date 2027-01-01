@@ -33,7 +33,7 @@ function keyList(keys: readonly string[]): string {
 
 export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
   if (task.requiredAction && task.status === "open") {
-    const captainOwns = no("This action waits for you, not a crewmate.");
+    const captainOwns = no("This action waits for you, not a helper.");
     return {
       "answer-done": no("This is not an answer task."),
       "dismiss-question": no("This is not a question."),
@@ -41,7 +41,7 @@ export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
       "start-again": captainOwns,
       "stop-task": captainOwns,
       "continue-task": captainOwns,
-      "drop-task": no("Ask your first mate to cancel this action with a reason."),
+      "drop-task": no("Ask your GM to cancel this action with a reason."),
       "queue-task": captainOwns,
       "unqueue-task": captainOwns,
       "show-card":

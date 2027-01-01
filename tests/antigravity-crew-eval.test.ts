@@ -99,7 +99,7 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
       );
       expect(host.spec.builtins).toBe("coding");
       expect(host.spec.cwd).toBe(join(test.root, test.id, "copy"));
-      expect(host.prompt).toContain("Captain's words: How does a three-way merge decide");
+      expect(host.prompt).toContain("User's words: How does a three-way merge decide");
       expect(
         execFileSync("/usr/bin/git", ["-C", host.spec.cwd!, "branch", "--show-current"], {
           encoding: "utf8",
@@ -410,7 +410,7 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
     // The leaked run scored such a line as one shell call and failed the case its card passed.
     expect(scoreCase(file)).toMatchObject({ pass: true });
     // The person's own command refuses a task's shell before it looks for the app.
-    expect(ran[1]!.output).toContain("is for you, never for the crew");
+    expect(ran[1]!.output).toContain("is for you, never for the helpers");
     // The run hands the shell it was started from its channel back.
     expect(process.env.HEYGM_AXI_ADDRESS).toBe(app.channel.address);
   });

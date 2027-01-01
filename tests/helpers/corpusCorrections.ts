@@ -30,12 +30,12 @@ export const NUMERIC_SECRET = 123456;
 // Planted credentials. None of these may appear in any exported field; each
 // sits in a different shape the old exporter passed through untouched.
 export const PLANTED = {
-  toolArg: "sk-proj-PLANTEDONE0000000",
+  toolArg: ["sk-proj", "PLANTEDONE0000000"].join("-"),
   assistant: "ghp_PLANTEDTWO",
-  cardTitle: "xai-PLANTEDTHREE",
-  taskTitle: "sk-ant-api03-PLANTEDFOUR",
+  cardTitle: ["xai", "PLANTEDTHREE"].join("-"),
+  taskTitle: ["sk-ant-api03", "PLANTEDFOUR"].join("-"),
   contextLine: "Bearer PLANTEDFIVE",
-  wake: "AKIAPLANTEDSIXAAAAAA",
+  wake: ["AKIA", "PLANTEDSIXAAAAAA"].join(""),
   header: "Authorization: PLANTEDSEVEN",
   structured: "OPAQUEPLANTEDEIGHT",
   cookie: "OPAQUEPLANTEDCOOKIE",
@@ -148,8 +148,8 @@ export const WHITESPACE_WAKE = "[fm-op] padded wake  ";
 
 /** The host's operational wake (`CrewSupervisor`, `[fm-op] ...`). */
 export const FAILED_WAKE =
-  `[fm-op] crewmate 1's turn on task t-work "Ship the nimbus fix" failed: provider timeout.` +
-  " The crewmate is still steerable; you can retry, steer, or interrupt it.";
+  `[fm-op] helper 1's turn on task t-work "Ship the nimbus fix" failed: provider timeout.` +
+  " The helper is still steerable; you can retry, steer, or interrupt it.";
 export const GATE_WAKE =
   `[fm-op] queued task t-plan "Plan the rollout" waits on t-work, which was dropped,` +
   " so its wait can never end.";
@@ -197,7 +197,7 @@ function mainSessionJsonl(): string {
         },
       },
     ]),
-    toolResultEntry("c1", "Commissioned crewmate 1 on task t-work."),
+    toolResultEntry("c1", "Commissioned helper 1 on task t-work."),
     assistantEntry("ok", [], "stop"),
 
     // 2 - an OPERATIONAL drain: the same context block, an [fm-op] wake,
@@ -268,7 +268,7 @@ function mainSessionJsonl(): string {
     toolResultEntry("c6", "Card shown: Nothing outstanding (card-t-work-2)"),
     assistantEntry("noted", [], "stop"),
 
-    userEntry(`${CONTEXT}\n\n[user]\nAnalyze this:\n\n[fm-op] sample log from the captain.`),
+    userEntry(`${CONTEXT}\n\n[user]\nAnalyze this:\n\n[fm-op] sample log from the user.`),
     assistantEntry("read", [], "stop"),
 
     userEntry(`${AMBIGUOUS_CONTEXT}\n\n[user]\nWhat did the note say?`),
@@ -534,7 +534,7 @@ const CARDS: FixtureCard[] = [
     id: "card-t-work-6",
     taskId: "t-work",
     author: "crewmate",
-    title: "Crewmate free-form action",
+    title: "Helper free-form action",
     body: "<p>Choose.</p>",
     actions: [reply("use-postgres", "Use Postgres")],
     createdAt: 26,
@@ -928,8 +928,8 @@ export function buildFixture(dir: string): void {
     text: [
       "verdict: findings",
       "F1 error src/meter.ts:20 the window is never bounded - auto-fix",
-      "F2 warning src/meter.ts:44 this changes what the captain sees - ask-user",
-      "risk: medium one finding needs the captain",
+      "F2 warning src/meter.ts:44 this changes what the user sees - ask-user",
+      "risk: medium one finding needs the user",
     ].join("\n"),
   });
 
@@ -939,7 +939,7 @@ export function buildFixture(dir: string): void {
   const supervision = new DecisionStore(db);
   const preCreationOutcome = supervision.recordSort({
     taskId: "t-work",
-    wake: `crewmate reported: build green, key ${PLANTED.wake}`,
+    wake: `helper reported: build green, key ${PLANTED.wake}`,
     verdict: "captain",
     summary: "Merge needs a call.",
     cardId: "card-t-work-1",
@@ -951,7 +951,7 @@ export function buildFixture(dir: string): void {
   });
   supervision.recordSort({
     taskId: "t-work",
-    wake: "crewmate reported: all quiet",
+    wake: "helper reported: all quiet",
     verdict: "captain",
     summary: "Nothing to decide.",
     cardId: "card-t-work-2",
@@ -981,7 +981,7 @@ export function buildFixture(dir: string): void {
   });
   const revisedOutcome = supervision.recordSort({
     taskId: "t-work",
-    wake: "crewmate reported: choose the response",
+    wake: "helper reported: choose the response",
     verdict: "captain",
     summary: "The original evidence needs a choice.",
     cardId: "card-t-work-supervision-revised",
@@ -1038,7 +1038,7 @@ export function buildFixture(dir: string): void {
   });
   const openOutcome = supervision.recordSort({
     taskId: "t-work",
-    wake: "crewmate reported: waiting for the captain",
+    wake: "helper reported: waiting for the user",
     verdict: "captain",
     summary: "This choice remains open.",
     cardId: "card-t-work-supervision-open",

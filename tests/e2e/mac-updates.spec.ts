@@ -2,8 +2,12 @@ import { expect, test } from "@playwright/test";
 import { COMPUTER_LOCALE_ATTRIBUTE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { appPathsFor } from "../../src/core/paths";
-import { homebrewInstallationReceipt } from "../../src/core/update/macInstallation";
+import {
+  DIRECT_MAC_INSTALLATION,
+  homebrewInstallationReceipt,
+} from "../../src/core/update/macInstallation";
 import { UpdateFailureRecord } from "../../src/core/update/macUpdateFailures";
+import { releaseSource } from "../../src/core/update/releaseSource";
 import { HEYGM_TAP, upgradeCommandFor } from "../../src/core/update/updateChannels";
 import {
   UPDATE_LATER,
@@ -18,6 +22,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { arrangeMacUpdates } from "./macUpdateFixture";
 import { heroShot, regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { focusOn, pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
@@ -35,15 +40,16 @@ test("a saved channel survives restart and stable never downgrades an ahead alph
     const { page } = launched;
     await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-    await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
+    await pressKey(choice.getByRole("radio", { name: "Beta", exact: true }), "ArrowLeft");
     await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
     await expect
       .poll(() => page.evaluate(() => window.heygm.update.status()))
       .toMatchObject({ channel: "stable", updateAvailable: false, latestVersion: STABLE_TARGET });
     for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme, { close: false });
+      await openSettingsPlace(page, "version");
       await regionShot(
         page.locator('[data-setting="update-channel"]'),
         test.info().outputPath(`channel-${theme}.png`),
@@ -59,6 +65,62 @@ test("a saved channel survives restart and stable never downgrades an ahead alph
     expect(await launched.app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
   } finally {
     await launched.close();
+  }
+});
+
+// A copy with no paid Apple certificate cannot replace itself (docs/releases.md, "Mac").
+// The fixture stands in the builds file and the browser; no Mac, download or install is exercised.
+test("a Mac copy with no certificate leads to the new version's page and installs nothing", async () => {
+  const demo = await startDemo({ withMockProvider: true, size: { width: 1280, height: 800 } });
+  const { page, app } = demo.launched;
+  const next = "0.2.0-beta.2";
+  try {
+    await arrangeMacUpdates(
+      demo.launched,
+      "0.2.0-beta.1",
+      { stable: null, alpha: next },
+      DIRECT_MAC_INSTALLATION,
+      true,
+    );
+    await pressKey(page.getByRole("button", { name: /Update available/ }), "Enter");
+    const panel = page.locator("[data-update-channel]");
+    await expect(panel).toContainText(UPDATE_STEP_WORDS.byHand);
+    await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toHaveCount(0);
+    const get = panel.getByRole("button", { name: UPDATE_WORDS.getNewVersion });
+    await expect(get).toBeVisible();
+    for (const theme of ["light", "dark"] as const) {
+      await page.evaluate(
+        (name) => document.documentElement.setAttribute("data-theme", name),
+        theme,
+      );
+      await regionShot(panel, test.info().outputPath(`mac-by-hand-${theme}.png`));
+    }
+    await pressKey(get, "Enter");
+    await expect
+      .poll(() => app.evaluate(() => globalThis.__macUpdateFixture.opened))
+      .toEqual([releaseSource.releaseUrl(next)]);
+
+    // With nothing newer the note stays, in Settings, so nobody waits for an Update button.
+    await app.evaluate(() => {
+      globalThis.__macUpdateFixture.targets.alpha = "0.2.0-beta.1";
+    });
+    await panel.getByText(m.settingsAutomationDetails(), { exact: true }).click();
+    await panel.getByRole("button", { name: UPDATE_WORDS.check }).click();
+    await expect(get).toHaveCount(0);
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    const note = page.getByText(UPDATE_STEP_WORDS.byHand);
+    for (const theme of ["dark", "light"] as const) {
+      await setThemeViaSettings(page, theme, { close: false });
+      await openSettingsPlace(page, "version");
+      await expect(note).toBeVisible();
+      await regionShot(
+        page.locator("[data-setting]").filter({ has: note }),
+        test.info().outputPath(`mac-by-hand-settings-${theme}.png`),
+      );
+    }
+    expect(await app.evaluate(() => globalThis.__macUpdateFixture.installations)).toBe(0);
+  } finally {
+    await demo.launched.close();
   }
 });
 
@@ -102,7 +164,7 @@ test("update consent exposes progress, and an installation error offers the rele
           await app.evaluate(() => globalThis.__macUpdateFixture.progress(42));
           await expect(
             panel.getByRole("progressbar", { name: UPDATE_WORDS.progress }),
-          ).toHaveAttribute("value", "42");
+          ).toHaveAttribute("aria-valuetext", "42%");
         });
         await regionShot(panel, test.info().outputPath("update-progress-dark.png"));
         await demo.step(async () => {
@@ -138,10 +200,12 @@ test("switching channels cancels a pending download without installing it", asyn
     await pressKey(page.getByRole("button", { name: /Update available/ }), "Enter");
     await pressKey(page.getByRole("button", { name: UPDATE_WORDS.restart }), "Enter");
     await expect.poll(() => app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(1);
+    // The update's tray lies over the whole window, so it closes before Settings opens.
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const group = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-    await pressKey(group.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
+    await pressKey(group.getByRole("radio", { name: "Beta", exact: true }), "ArrowLeft");
     await expect
       .poll(() => page.evaluate(() => window.heygm.update.status()))
       .toMatchObject({ channel: "stable", latestVersion: STABLE_TARGET, phase: "idle" });
@@ -168,10 +232,9 @@ test("a direct stable installation offers keyboard update consent", async () => 
       await setThemeViaSettings(launched.page, theme);
       await runFromSearch(launched.app, launched.page, "updates.show");
       const panel = launched.page.locator("[data-update-channel]");
-      // INF-3405, the captain's direction B: Check for updates comes first, then the next step.
-      await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeFocused();
-      await launched.page.keyboard.press("Tab");
+      // The next step comes first; another check waits under Details.
       await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toBeFocused();
+      await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeHidden();
       expect(await launched.app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
       await regionShot(panel, test.info().outputPath(`update-after-${theme}.png`));
       if (theme === "dark")
@@ -181,7 +244,7 @@ test("a direct stable installation offers keyboard update consent", async () => 
         });
       await launched.page.keyboard.press("Escape");
       await launched.page.getByRole("button", { name: "Settings", exact: true }).click();
-      await launched.page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(launched.page, "general", { item: "version" });
       await regionShot(
         launched.page.locator('[data-setting="version"]').locator(".."),
         test.info().outputPath(`version-after-${theme}.png`),
@@ -212,10 +275,11 @@ test("a staged update offers a keyboard restart retry and locks channel changes"
     ).toBeVisible();
     await expect(panel.getByRole("alert")).toHaveText(UPDATE_PROBLEMS.staged);
     await regionShot(panel, test.info().outputPath("update-ready-dark.png"));
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-    for (const name of ["Stable", "Alpha"])
+    for (const name of ["Stable", "Beta"])
       await expect(choice.getByRole("radio", { name, exact: true })).toBeDisabled();
     // INF-2670: the Version row offers the same Restart; the channel row keeps only its own problem.
     const version = page.locator('[data-setting="version"]');
@@ -296,8 +360,11 @@ test("an update saves running work first, and Update later installs nothing, by 
     );
     await regionShot(panel, test.info().outputPath("update-saving-dark.png"));
 
-    await focusOn(page.getByRole("button", { name: /Update available/ }));
+    // The tray holds the keyboard while it is open: Tab away from Update later and back to it.
+    await focusOn(panel.getByRole("button", { name: UPDATE_WORDS.later }));
     await page.keyboard.press("Tab");
+    await expect(panel.getByRole("button", { name: UPDATE_WORDS.later })).not.toBeFocused();
+    await page.keyboard.press("Shift+Tab");
     await untilFocused(panel.getByRole("button", { name: UPDATE_WORDS.later }));
     await page.keyboard.press("Enter");
     await expect(panel.locator("[data-update-line]")).toContainText(UPDATE_LATER);
@@ -308,6 +375,7 @@ test("an update saves running work first, and Update later installs nothing, by 
     // Update later from command search lets the next save go too.
     await update(2);
     await expect(panel.locator("[data-update-waiting]")).toBeVisible();
+    await page.keyboard.press("Escape");
     await runFromSearch(app, page, "updates.later");
     await expect.poll(() => fixture("saves")).toBe(2);
     await runFromSearch(app, page, "updates.show");
@@ -323,7 +391,7 @@ test("an update saves running work first, and Update later installs nothing, by 
     await regionShot(panel, test.info().outputPath("update-updating-dark.png"));
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "general", { item: "version" });
     const version = page.locator('[data-setting="version"]').locator("..");
     await expect(version).toContainText(UPDATE_WORK_WORDS.updating);
     await regionShot(version, test.info().outputPath("version-updating-dark.png"));
@@ -373,7 +441,7 @@ test("a Homebrew installation keeps its upgrade command and never offers native 
       await regionShot(panel, test.info().outputPath(`homebrew-update-${theme}.png`));
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "version");
       await expect(page.getByRole("radiogroup", { name: UPDATE_WORDS.channel })).toHaveCount(0);
       const version = page.locator('[data-setting="version"]');
       await expect(version.getByText(command, { exact: true })).toBeVisible();
@@ -392,7 +460,7 @@ test("unknown installation ownership explains the refusal without offering repla
     await resizeWindow(app, page, { width: 1280, height: 800 });
     await arrangeMacUpdates(launched, "0.1.30", { stable: "0.1.31" }, "");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     await expect(
       page.getByText(UPDATE_PROBLEMS.unknownInstallation, { exact: true }),
     ).toBeVisible();
@@ -411,6 +479,7 @@ test("unknown installation ownership explains the refusal without offering repla
       .toBe(1);
     for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme, { close: false });
+      await openSettingsPlace(page, "version");
       await regionShot(
         page.locator('[data-setting="version"]').locator(".."),
         test.info().outputPath(`unknown-installation-${theme}.png`),
@@ -443,11 +512,8 @@ test("Check for updates finds a release published within the same four hours, by
     await expect(line).toHaveText(`${UPDATE_NOTICES.latest("stable")} ${m.updateCheckedNow()}`);
     await untilFocused(button);
     expect(await button.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-    // Tab reaches it: away and back again, once the stops before it hold still. The local
-    // model section right above the row, which every source checkout draws, draws only when
-    // its own read answers, after the button already took focus; drawn between the two keys,
-    // its switch took the Tab (INF-2840, alpha run 42224755343).
-    await expect(page.locator("[data-local-seat]")).toBeVisible();
+    // Tab reaches it: away and back again. The version has a page of its own, so no setting
+    // drawn late stands before the button to take the Tab.
     await page.keyboard.press("Shift+Tab");
     await expect(button).not.toBeFocused();
     await page.keyboard.press("Tab");
@@ -475,16 +541,16 @@ test("Check for updates finds a release published within the same four hours, by
     const panel = page.locator("[data-update-channel]");
     await expect(panel.locator("[data-update-line]")).toHaveText(await line.innerText());
     await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toBeVisible();
+    await pressKey(panel.locator("summary"), "Enter");
     await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeVisible();
     expect(await app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
     await page.keyboard.press("Escape");
 
     // An even newer release: the row's Check for updates finds it, and nothing downloads.
-    // The notice opened from the main window, so Settings opens again by its command.
+    // The notice opened over Settings, so the row is still there once it closes.
     await app.evaluate(() => {
       globalThis.__macUpdateFixture.targets.stable = "0.1.32";
     });
-    await runFromSearch(app, page, "settings.open");
     await expect(button).toBeVisible();
     await pressKey(button, "Enter");
     await expect(line).toHaveText(
@@ -534,8 +600,8 @@ test("a download the network ended says it stopped, keeps its error in the updat
     await expect.poll(() => app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(1);
     await app.evaluate(() => globalThis.__macUpdateFixture.progress(42));
     await expect(panel.getByRole("progressbar", { name: UPDATE_WORDS.progress })).toHaveAttribute(
-      "value",
-      "42",
+      "aria-valuetext",
+      "42%",
     );
     await app.evaluate(() => globalThis.__macUpdateFixture.drop("net::ERR_CONNECTION_RESET"));
     await expect(panel.getByRole("alert")).toContainText(m.updateDownloadStopped());

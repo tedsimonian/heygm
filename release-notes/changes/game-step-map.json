@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "game-step-map",
+      "reason": "The map is part of the game path, a screen no release has had yet, and the note game-path describes that screen."
+    }
+  ]
+}

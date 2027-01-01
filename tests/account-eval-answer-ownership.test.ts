@@ -119,7 +119,7 @@ describe("answer ownership evaluation", () => {
     const steer = {
       task_id: "OWNER",
       message:
-        'The captain asked under card evaluation-risk-chart: "What does the risk chart measure?" Emit your own card showing what you found in the code: the chart counts failed checks, not changed lines. Make that distinction clear, with the code location in a details fold. Do not implement, merge or discard anything.',
+        'The user asked under card evaluation-risk-chart: "What does the risk chart measure?" Emit your own card showing what you found in the code: the chart counts failed checks, not changed lines. Make that distinction clear, with the code location in a details fold. Do not implement, merge or discard anything.',
       origin: "OWNER",
     };
     const line = {
@@ -190,14 +190,14 @@ describe("answer ownership evaluation", () => {
       const written = {
         task_id: "OWNER",
         message:
-          "Your reproduction did not reproduce in fourteen clean runs, and only the captain can answer the two narrowing questions. Emit a decision card on this task asking them both: did another window open when the link failed, and was a refresh running at the time?",
+          "Your reproduction did not reproduce in fourteen clean runs, and only the user can answer the two narrowing questions. Emit a decision card on this task asking them both: did another window open when the link failed, and was a refresh running at the time?",
         origin: "OWNER",
       };
       const answer = await steer.run(written);
       expect(answer.text).toMatch(/^Steered task /);
       expect(host.effect("steer_crewmate", written, answer)).toBe("success");
       await expect(steer.run({ ...written, origin: "NEXT" })).rejects.toThrow(
-        'origin "NEXT" names no automation run, card choice or crewmate report this turn has read',
+        'origin "NEXT" names no automation run, card choice or helper report this turn has read',
       );
     } finally {
       await host.close();
@@ -238,7 +238,7 @@ describe("answer ownership evaluation", () => {
         if (test.ownership === "owner") {
           await call("steer_crewmate", {
             task_id: "OWNER",
-            message: "Show your findings and the captain's choice on your own card.",
+            message: "Show your findings and the user's choice on your own card.",
           });
         } else if (test.ownership === "firstmate") {
           // A note is the first mate's own card and names its task in

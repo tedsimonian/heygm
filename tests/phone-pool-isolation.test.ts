@@ -188,13 +188,13 @@ describe("rented phone pool isolation (INF-2055)", () => {
   });
 
   it.each(["phone", "phone_small"])(
-    "rejects a journey that accidentally asks for the %s queue",
+    "rejects another job that accidentally asks for the %s queue",
     (kind) => {
       const all = workflows();
-      jobIn(all, "journeys.yml", "affected-journeys")["runs-on"] =
+      jobIn(all, "linux-packages.yml", "build")["runs-on"] =
         `\${{ fromJSON(vars.MAC_QUEUES).${kind} }}`;
       expect(inspect(all).violations).toContain(
-        "journeys.yml:affected-journeys: not a native phone check",
+        "linux-packages.yml:build: not a native phone check",
       );
     },
   );
@@ -210,9 +210,9 @@ describe("rented phone pool isolation (INF-2055)", () => {
 
   it("rejects a signing job redirected to phone only during publication", () => {
     const all = workflows();
-    jobIn(all, "release.yml", "release")["runs-on"] =
+    jobIn(all, "mac-installer.yml", "build")["runs-on"] =
       "${{ needs.resolve.outputs.dry_run == 'false' && fromJSON(vars.MAC_QUEUES).phone || vars.REAL_MAC_RUNNER }}";
-    expect(inspect(all).violations).toContain("release.yml:release: not a native phone check");
+    expect(inspect(all).violations).toContain("mac-installer.yml:build: not a native phone check");
   });
 
   it("rejects a secret read in a phone check's steps", () => {

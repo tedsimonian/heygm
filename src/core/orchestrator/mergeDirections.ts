@@ -4,7 +4,6 @@ import { automationWhenWords } from "@shared/automationWords";
 import type { RiskDeclaration } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
-import type { DecisionAnswer } from "@shared/decisions";
 import { inLanguage } from "@shared/i18n/current";
 import { formatList } from "@shared/i18n/format";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
@@ -19,6 +18,7 @@ import {
   currentMergeVersion,
   MERGE_DECISION_DEADLINE_MS,
   MERGE_QUESTION_VERSION,
+  type MergeChoice,
   type MergeDirection,
   mergeAnswerVersion,
   readMergeQuestion,
@@ -27,7 +27,12 @@ import {
 } from "../decisions/mergeQuestion";
 import { MergeReadings } from "../decisions/mergeReadings";
 import { currentChange } from "../storage/changeProjection";
-import type { DecisionStore, MergeFactsDigest, MergeReceipt } from "../storage/decisionStore";
+import {
+  answerAsks,
+  type DecisionStore,
+  type MergeFactsDigest,
+  type MergeReceipt,
+} from "../storage/decisionStore";
 import type { DirectionApproval, MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { MergeQuestionReads, type MergeReadsAhead } from "./mergeQuestionReads";
@@ -96,7 +101,8 @@ export function mergeAnswerWords(receipt: MergeReceipt) {
     if (start.hold === "changed") return saidPart("mergeStartHoldChanged", { id });
     if (start.hold === "unread") return saidPart("mergeStartHoldUnread", { id });
     if (start.hold === "risk") return saidPart("mergeStartHoldRisk", { id });
-    if (start.hold === "ask") return saidPart("mergeDirectionAsk", { id });
+    if (start.hold === "ask") return saidPart("mergeDirectionAsk");
+    if (answerAsks(receipt)) return saidPart("mergeUnsureAsks");
     return startSetWords(start);
   }
   if (receipt.choice === "unsure" && receipt.stoppedBy)
@@ -108,8 +114,7 @@ export function mergeAnswerWords(receipt: MergeReceipt) {
     );
   if (d && receipt.choice === `merge:d:${d.id}`)
     return saidPart("mergeDirectionSource", { id: `d:${d.id}`, words: d.words });
-  if (d && receipt.choice === `ask:d:${d.id}`)
-    return saidPart("mergeDirectionAsk", { id: `d:${d.id}` });
+  if (d && receipt.choice === `ask:d:${d.id}`) return saidPart("mergeDirectionAsk");
   return receipt.choice === "none"
     ? saidPart("mergeDirectionNone")
     : saidPart("mergeDirectionUnsure");
@@ -428,17 +433,17 @@ export class MergeDirections {
   /**
    * Why a start-set task's merge waits for the person, read from the cited
    * direction as it stands now, its kept reading - never one read for this
-   * offer only - and the question's own answer, whatever its outcome.
+   * offer only - and the question's choice, whatever its outcome.
    */
   private startHeld(
     cited: StartDirection,
     directions: readonly MergeDirection[],
-    result: { answer?: Pick<DecisionAnswer, "outcome" | "value"> },
+    choice: MergeChoice,
     risk: RiskDeclaration | undefined,
   ): { hold?: StartHold } {
     const current = directions.find((d) => d.id === cited.id);
     const kept = current ? this.readings.kept([current])[current.id] : undefined;
-    const hold = startHold(cited, current, kept, result.answer, risk);
+    const hold = startHold(cited, current, kept, choice, risk);
     return hold ? { hold } : {};
   }
 
@@ -564,7 +569,7 @@ export class MergeDirections {
                   ...this.startHeld(
                     facts.start,
                     facts.directions,
-                    "answer" in result ? result : {},
+                    result.choice as MergeChoice,
                     offeredCard.risk,
                   ),
                 },

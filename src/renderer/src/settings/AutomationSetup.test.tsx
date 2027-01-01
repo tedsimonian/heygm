@@ -91,7 +91,7 @@ describe("Save for an unchanged rule that waits", () => {
   it("keeps Save off for a rule Use on keeps out until it is edited", () => {
     const button = save(
       waiting(
-        "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+        "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Games and tools.",
         "use-on",
       ),
     );
@@ -123,6 +123,6 @@ it("says a clock rule's first mate turns under When", () => {
     />,
   );
   expect(markup).toMatch(
-    /<span data-automation-when-cost[^>]*>Runs about 96 times a day\. Each run is a first mate turn, even when nothing changed\.<\/span>/,
+    /<span data-automation-when-cost[^>]*>Runs about 96 times a day\. Each run is a GM turn, even when nothing changed\.<\/span>/,
   );
 });

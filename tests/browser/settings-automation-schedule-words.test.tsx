@@ -6,6 +6,7 @@ import { inLanguage } from "../../src/shared/i18n/current";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Settings → Automation said a rule's schedule ("Mondays at 9:30 AM",
@@ -65,7 +66,7 @@ const chips = () =>
 const chipsFor = (ids: readonly string[]) =>
   say(() => SCHEDULE_DETAILS.filter((one) => ids.includes(one.id)).map((one) => one.label));
 
-test("Settings → Automation says a rule's schedule and the prompt's insert chips in the app's language", async () => {
+test("Settings → GM and helpers says a rule's schedule and the prompt's insert chips in the app's language", async () => {
   await openSize();
   const home = freshHome();
   const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
@@ -84,21 +85,28 @@ test("Settings → Automation says a rule's schedule and the prompt's insert chi
   await userEvent.click(
     page.getByRole("button", { name: say(m.shellTopBarSettings), exact: true }),
   );
-  await userEvent.click(
-    page.getByRole("tab", { name: say(m.panelSettingsAutomation), exact: true }),
-  );
+  await openSettingsPlace("jobs");
 
-  await userEvent.click(page.getByText("Check for outdated packages", { exact: true }));
+  /** A job opens from the list; its insert chips wait behind More options. */
+  const openJob = async (name: string) => {
+    const back = document.querySelector<HTMLElement>("[data-automation-back]");
+    if (back) await userEvent.click(back);
+    await userEvent.click(page.getByText(name, { exact: true }));
+    const more = document.querySelector<HTMLElement>("[data-automation-more] > summary");
+    if (!more) throw new Error("the job's page has no More options");
+    await userEvent.click(more);
+  };
+  await openJob("Check for outdated packages");
   await expect.poll(header).toContain(say(m.automationDaysMondays));
   expect(header()).not.toContain("Mondays at");
   await expect.poll(chips).toEqual(chipsFor(["time", "zone", "missed"]));
   expect(chips()).not.toContain("Missed runs");
 
-  await userEvent.click(page.getByText("Inbox sweep", { exact: true }));
+  await openJob("Inbox sweep");
   await expect.poll(header).toContain(say(() => m.automationWhenEveryHours({ count: 2 })));
   expect(header()).not.toContain("Every 2 hours");
 
-  await userEvent.click(page.getByText("Triage new issues", { exact: true }));
+  await openJob("Triage new issues");
   await expect.poll(header).toContain(say(m.automationWhenEventUnknown));
   expect(header()).not.toContain("When something happens");
   await expect.poll(chips).toEqual(chipsFor(["time", "zone", "events"]));

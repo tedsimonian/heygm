@@ -154,7 +154,11 @@ On a computer that runs work, a sign-in held as spent there until its reset coun
 Any other cause keeps its words: a computer holding no sign-in that can take the work is still told to sign one in.
 A premium ask or an escalation still waits on its level's reset instead, with the first mate's `reasoning-wait` wake; an ordinary start never begins to wait silently.
 
-Such failures are grouped by computer and level until the allowance resets (`SpentStarts`), whatever started them: a queued start, the first mate's spawn or a Review carefully press, whose failed record goes and whose card then lists no task.
+Such failures are grouped by computer and level until the allowance resets (`SpentStarts`),
+whatever started them:
+a queued start,
+the first mate's spawn or a Review first press,
+whose failed record goes and whose card then lists no task.
 The first one raises one card of the app's own, revised in place as later failures join it, listing the stopped tasks, when the allowance resets and a button for each of the first two models with room, "Run on GPT-6.2 Sol", beside "Wait for Claude", naming the spent provider, and says the choice covers later work it stops there until the reset, and that Wait keeps the listed tasks stopped until the reset, when the first mate starts them; with no model that has room it is a note.
 With no reading of when the allowance resets, the card says so: a Run on choice covers only the tasks it lists, while Wait also holds later work it stops there until a reading shows the allowance back.
 A note with no reset to wait for asks nothing more once the first mate hears, so a later stop, even of the same task, opens a group of its own and is told again; until then the note still goes once its work starts or a reading shows the allowance back.
@@ -164,7 +168,13 @@ A card with nothing to choose sits at a note's priority, below every decision.
 The first mate hears once per group (`spent-start`, docs/inbox.md), a few seconds after its first failure so starts the queue makes one after another are listed together, and no failure in the group sends its own `queued-start-failed`.
 The captain's model is kept as the group's typed answer: every listed task still open with nothing running whose own stop found room on that model, among all its models with room and not only the three it names, is named it on its record, as the captain's, and started as the captain's Start.
 A listed task whose own stop did not, such as one whose project's Use on leaves out the account serving that model (`docs/subscriptions-tab.md`, "Use on"), stays on its usual route, unnamed, and the same wake with `notOn` tells the Firstmate which tasks those are and that it hears again at the reset.
-Until the reset, model selection holds that answer for every later start the allowance would stop there (`decideHeld`): a queued start, a spawn, a Review carefully press and a repair's assessment route to the captain's model, as a one-off pin, without a card.
+Until the reset,
+model selection holds that answer for every later start the allowance would stop there (`decideHeld`):
+a queued start,
+a spawn,
+a Review first press and a repair's assessment route to the captain's model,
+as a one-off pin,
+without a card.
 A premium ask or an escalation keeps its own route and waits for its level's reset, as above.
 Work that names a model keeps its own route too and waits for that model, as a named model does (below), since a pin to the captain's model would read as the named one served.
 After Wait, each later start the allowance stops there is told on its own (`spent-start` with `left`), naming the captain's choice so the first mate neither asks again nor retries it before the reset, and joins the tasks the reset wake lists; no start begins to wait silently.
@@ -280,7 +290,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Otherwise, including when the withheld model's own allowance is spent, the line says that slot's models have used up their allowance.
 - **A move leaves a provider out** (INF-849): `withoutProvider` removes one provider from what may serve - the available models, a computer's unlisted ones and the pins - with no fallback to it, unlike R9's `avoidProvider`, and adds a reason line naming it.
   A started task moving off the provider that failed it routes this way on its own shape, and finds nothing when only that provider serves (`docs/task-record.md`, "Moving a started task to another provider").
-- **Why this model** (FI3-427, captain's pick 2026-10-01): the task record says why its model was chosen, under its Why this model disclosure since INF-1714 (`docs/crew-orbits.md` "The summary").
+- **Why this model** (FI3-427, captain's pick 2026-10-01): the task record says why its model was chosen, under its Why this model disclosure since INF-1714 (`docs/crew-stage.md` "The summary").
   `modelReasonOf` (`src/core/routing/modelReason.ts`) builds `TaskDetail.modelReason` from the TYPED columns of the task's newest routing decision that chose something - `rule`, `bucket`, `served` - beside the shape it was made from (the kind for R2, the basis key for R4/R6, the rejected attempt for R1b, the builder for a review, whether another provider than the builder's served an R9 review, read off the builder's own decision at that time, and `kept` when the decision's saved `selection.reviewer` says the review stayed on the builder's provider for allowance).
   It never reads the reasons prose.
   Two facts are derived at the read because the row has no column for them: `named` (R0, and the served model is the one the shape named) and `pinned` (the served model is a current Settings pin, which outranks every slot).

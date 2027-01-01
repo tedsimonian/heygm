@@ -167,7 +167,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
             kind: "review-unstated",
             task: { id: reviewId, title: "Review: Fix the meter test" },
             builder: { id: builderId, title: "Fix the meter test" },
-            crewmate: "crewmate 2",
+            crewmate: "helper 2",
             excerpt: words,
           },
         });
@@ -876,7 +876,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
         writeFileSync(join(h.kept, "notes.md"), "The drain is missing.\n");
         return () => expect(h.git(h.kept, "status", "--porcelain")).toBe("?? notes.md");
       },
-      "Failed: its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told",
+      "Failed: its working copy has edits not committed yet, so it could not move to the builder's newer version - your GM is told",
       "The working copy has edits; nothing was replaced.",
     ],
     [
@@ -885,7 +885,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
         const own = h.commit(h.kept, "test: pin the drain", { "drain.test.ts": "drain();\n" });
         return () => expect(h.git(h.kept, "rev-parse", "HEAD")).toBe(own);
       },
-      "Failed: its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told",
+      "Failed: its working copy has commits of its own, so it could not move to the builder's newer version - your GM is told",
       "The working copy has other commits; nothing was replaced.",
     ],
     [
@@ -895,7 +895,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
         h.git(h.repo.dir, "worktree", "remove", h.kept);
         return () => expect(h.git(h.repo.dir, "rev-parse", branch)).toBe(h.first);
       },
-      "Failed: its branch holds another commit, so it could not move to the builder's newer version - your first mate is told",
+      "Failed: its branch holds another commit, so it could not move to the builder's newer version - your GM is told",
       "The task's branch holds another commit; nothing was replaced.",
     ],
   ])(

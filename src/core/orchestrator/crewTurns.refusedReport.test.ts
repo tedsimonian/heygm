@@ -94,11 +94,11 @@ describe("a provider's refusal in a crewmate's report", () => {
 
     expect(answer.ok).toBe(true);
     expect(answer.text).toContain(
-      "Held Antigravity account Work Google account for crew work until the captain resumes it",
+      "Held Antigravity account Work Google account for helper work until the user resumes it",
     );
     expect(holds).toEqual([["acct_agy", true]]);
     const shown = card();
-    expect(shown?.title).toBe("Antigravity refused crew work on Work Google account");
+    expect(shown?.title).toBe("Antigravity refused helper work on Work Google account");
     expect(shown?.body).toContain(`<blockquote>${NOTICE}</blockquote>`);
     expect(shown?.body).toContain(
       `read ${key}'s report as Antigravity refusing this account, and moved the task to another provider`,

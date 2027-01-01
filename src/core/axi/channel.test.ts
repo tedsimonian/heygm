@@ -301,7 +301,7 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     release?.();
     const look = await shell(granted, [], limit);
     expect(look.exitCode).toBe(0);
-    expect(look.stdout).not.toContain("The captain has control");
+    expect(look.stdout).not.toContain("The user has control");
     expect(look.stdout).toContain("title: Sign in");
     expect(browser.inspect).toHaveBeenCalledTimes(2);
   });
@@ -821,7 +821,7 @@ describe("the heygm-files-axi command", () => {
           computers: [
             {
               name: "home",
-              role: "the computer where your first mate lives",
+              role: "the computer where your GM lives",
               reach: "in reach",
               thisTask: false,
             },

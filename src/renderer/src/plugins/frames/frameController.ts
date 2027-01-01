@@ -25,8 +25,8 @@ import {
   type FrameEntryRef,
   type FrameError,
   type FrameLog,
+  type FramePart,
   type FramePicture,
-  type FramePrivacy,
   type FrameQuestioned,
   type FrameRequest,
   type FrameSound,
@@ -34,15 +34,18 @@ import {
   frameMessageSchema,
   frameRequestSchema,
   type HostMessage,
+  questionedPlace,
 } from "@shared/plugins/bridge";
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
+import { type FrameLook, type FrameWord, lookMessage } from "./frameLook";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { type CardFileRequest, namedCardFile } from "./namedCardFile";
 import { StoreSeen } from "./storeSeen";
+import { type Maximized, widthMessage } from "./widthMessage";
 
 /**
  * The host side of bridge v2 (docs/ui-plugins.md, phase 1): one controller
@@ -262,6 +265,8 @@ export type FrameMountSpec = {
   onPrivateShown?: (document: string, shown: boolean) => void;
   /** The document's Esc hid the details a press showed there; the mount checks focus before hiding the rest. */
   onPrivateHide?: () => void;
+  /** The word of HeyGM the pointer is on in the document, or null as it leaves (docs/words.md). */
+  onWord?: (word: FrameWord) => void;
   /**
    * View state pushed down to the frame, re-pushed on every document birth
    * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
@@ -280,6 +285,8 @@ export type FrameMountSpec = {
    * with the width as the document's `data-inf-maximized`.
    */
   maximized?: Maximized;
+  /** How tall a picture may stand in a card on the stage, pushed with the width. */
+  picture?: number;
   /**
    * The box the card's chrome holds over the top right of the document, in
    * CSS pixels from its top and right edges (a merge card's risk chart,
@@ -356,6 +363,8 @@ export type FrameMountSpec = {
      * demo's Play button, which only opens the viewer.
      */
     readOnly?: true;
+    /** The page to open at, where the host draws the buttons around one question at a time. */
+    page?: () => number | "all";
   };
 };
 
@@ -438,13 +447,6 @@ export type FrameControllerDeps = {
 
 const V = FRAME_BRIDGE_VERSION;
 
-/** How a maximized card's body lays out: a centered reading column, or a preview's own measure. */
-export type Maximized = "reading" | "preview";
-
-function widthMessage(width: CardWidth, maximized: Maximized | undefined): HostMessage {
-  return { fm: V, type: "width", width, ...(maximized ? { maximized } : {}) };
-}
-
 const hostUpdates = new Set<(controller: FrameController) => void>();
 
 /**
@@ -495,11 +497,7 @@ export type FrameRevealed = {
 
 export class FrameController {
   private spec: FrameMountSpec;
-  private theme: FrameTheme;
-  /** The window's choice on personal details, sent with every theme; none until a host gives one. */
-  private privacy: FramePrivacy | undefined;
-  /** The color theme's rule last given, sent with every theme; none until a host gives one. */
-  private colors: string | undefined;
+  private look: FrameLook;
   private ready = false;
   private reuseReads = false;
   private documentId: string | undefined;
@@ -563,7 +561,7 @@ export class FrameController {
     private readonly port: FramePort,
   ) {
     this.spec = spec;
-    this.theme = theme;
+    this.look = { theme };
     this.subscriptions = new FrameSubscriptions(
       deps.executor,
       (message) => this.port.post(message),
@@ -599,25 +597,13 @@ export class FrameController {
 
   /** Dark or Light, and the rule that lays the window's color theme over it (docs/themes.md). */
   setTheme(theme: FrameTheme, colors?: string): void {
-    this.theme = theme;
-    this.colors = colors;
-    if (this.ready) this.port.post(this.themeMessage());
+    this.setLook({ theme, colors });
   }
 
-  /** Whether the page hides personal details, sent with the theme as part of the window's look. */
-  setPrivacy(privacy: FramePrivacy): void {
-    this.privacy = privacy;
-    if (this.ready) this.port.post(this.themeMessage());
-  }
-
-  private themeMessage(): HostMessage {
-    return {
-      fm: V,
-      type: "theme",
-      theme: this.theme,
-      ...(this.colors === undefined ? {} : { colors: this.colors }),
-      ...(this.privacy === undefined ? {} : { private: this.privacy }),
-    };
+  /** The theme, whether personal details hide, or the words underlined: the page hears its whole look. */
+  setLook(look: Partial<FrameLook>): void {
+    this.look = { ...this.look, ...look };
+    if (this.ready) this.port.post(lookMessage(this.look));
   }
 
   /** Hands a part back its state from the full-screen copy (`inf-expanded`). */
@@ -643,9 +629,9 @@ export class FrameController {
   }
 
   /** Pushes a card's shown size; a document not yet born gets it on its `ready`. */
-  setWidth(width: CardWidth | undefined, maximized?: Maximized): void {
-    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized };
-    if (this.ready && width) this.port.post(widthMessage(width, maximized));
+  setWidth(width: CardWidth | undefined, maximized?: Maximized, picture?: number): void {
+    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized, picture };
+    if (this.ready && width) this.port.post(widthMessage(width, maximized, picture));
   }
 
   /** Pushes the chrome's box over the document; a document not yet born gets it on its `ready`. */
@@ -748,7 +734,7 @@ export class FrameController {
         this.ready = true;
         this.reuseReads = message.reuseReads === true;
         this.documentId = message.document;
-        this.port.post(this.themeMessage());
+        this.port.post(lookMessage(this.look));
         if (this.spec.state !== undefined) {
           this.port.post({ fm: V, type: "state", state: this.spec.state });
         }
@@ -758,9 +744,11 @@ export class FrameController {
             type: "form",
             fill: this.spec.form.fill() ?? null,
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
+            ...(this.spec.form.page ? { page: this.spec.form.page() } : {}),
           });
         }
-        if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
+        if (this.spec.width)
+          this.port.post(widthMessage(this.spec.width, this.spec.maximized, this.spec.picture));
         if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
           this.port.post({ fm: V, type: "markup", html: this.spec.markup });
@@ -874,12 +862,7 @@ export class FrameController {
       }
       case "questioned": {
         if (message.document !== this.documentId) return;
-        const where: FrameQuestioned =
-          message.end === true
-            ? { end: true }
-            : message.top !== undefined && message.height !== undefined
-              ? { top: message.top, height: message.height }
-              : {};
+        const where = questionedPlace(message);
         if (message.seq === undefined) {
           this.spec.onQuestioned?.(where);
           return;
@@ -932,6 +915,9 @@ export class FrameController {
         return;
       case "private-hide":
         if (message.document === this.documentId) this.spec.onPrivateHide?.();
+        return;
+      case "word":
+        if (message.document === this.documentId) this.spec.onWord?.(message);
         return;
       case "key":
         if (message.document === this.documentId) this.spec.onKey?.(message.press);
@@ -1004,19 +990,18 @@ export class FrameController {
       }
       case "answers": {
         if (!this.spec.form) return;
-        const { answered, of, changed, picked, defaults, steps, answers, seq } = message;
-        if (answered > of || changed > of || picked > of || answers.length !== of) return;
-        if (steps !== undefined && steps > of) return;
-        if (defaults !== undefined && defaults > of) return;
-        const reading = {
-          answered,
-          of,
-          changed,
-          picked,
-          ...(defaults ? { defaults } : {}),
-          ...(steps !== undefined ? { steps } : {}),
-          answers,
-        };
+        // `questions` is what a footer click collects: a plain reading carries none.
+        const {
+          fm: _fm,
+          type: _type,
+          seq,
+          questions: _q,
+          questionsGap: _gap,
+          ...reading
+        } = message;
+        const { answered, of, changed, picked, defaults = 0, steps = 0, answers } = reading;
+        if ([answered, changed, picked, steps, defaults].some((count) => count > of)) return;
+        if (answers.length !== of) return;
         this.spec.form.onAnswers(reading);
         if (seq !== undefined) {
           this.collecting.get(seq)?.({ ...reading, ...questionsOf(message) });
@@ -1229,6 +1214,14 @@ export class FrameController {
     if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
     this.port.post({ fm: V, type: "fill", answers });
     return true;
+  }
+
+  page(page: number | "all", focus: boolean): void {
+    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "page", page, focus });
+  }
+
+  part(part: FramePart): void {
+    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "part", part });
   }
 
   /**

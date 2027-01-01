@@ -32,7 +32,7 @@ describe("what a device is called (the captain's computer everywhere)", () => {
       expect(deviceNoun({ system })).toBe(COMPUTER.one);
     }
     expect(HERE).toEqual({ this: "this computer", This: "This computer" });
-    expect(HOME.the).toBe("the computer where your first mate lives");
+    expect(HOME.the).toBe("the computer where your GM lives");
     expect(COMPUTER).toEqual({
       one: "computer",
       One: "Computer",

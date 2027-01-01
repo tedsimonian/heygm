@@ -54,7 +54,7 @@ describe("the first mate's move when its account runs out mid-turn", () => {
     // The note follows the new session's opening, which the fake clock does not drive.
     await vi.waitFor(() =>
       expect(notes(t.events)).toContain(
-        "Your first mate moved to Personal 2 - Personal has used up its allowance (resets Fri).",
+        "Your GM moved to Personal 2 - Personal has used up its allowance (resets Fri).",
       ),
     );
     vi.setSystemTime(Date.now() + 20 * 60_000);

@@ -152,7 +152,7 @@ async function keepNamedFile(
 
 function checkSize(path: string, size: number, { prefix }: Refused): void {
   if (size === 0)
-    throw new Error(`${prefix} ${path} is empty, so there is nothing for the captain to save.`);
+    throw new Error(`${prefix} ${path} is empty, so there is nothing for the user to save.`);
   if (size > HANDOVER_FILE_BYTES)
     throw new Error(`${prefix} ${path} is larger than 1 GB, the most one card file may be.`);
 }
@@ -160,7 +160,7 @@ function checkSize(path: string, size: number, { prefix }: Refused): void {
 function checkName(name: string, kept: readonly CardFile[], { prefix }: Refused): void {
   if (kept.some((file) => file.name === name))
     throw new Error(
-      `${prefix} two files are named ${name}; the captain's Downloads takes one file of a name, so rename one.`,
+      `${prefix} two files are named ${name}; the user's Downloads takes one file of a name, so rename one.`,
     );
 }
 

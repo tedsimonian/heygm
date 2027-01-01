@@ -169,7 +169,7 @@ export class ReaderWebService {
       return done({ kind: "refused", why: "it is not a web page, so it was not opened" });
     if (choice === "deny")
       // i18n-exempt: served to the crewmate as a write-answered outcome
-      return done({ kind: "refused", why: "The captain chose Not now. Nothing was opened." });
+      return done({ kind: "refused", why: "The user chose Not now. Nothing was opened." });
     if (choice !== "once")
       return done({
         kind: "refused",
@@ -236,7 +236,7 @@ export class ReaderWebService {
     );
     if (waiting)
       // i18n-exempt: served to the crewmate as a tool answer
-      return `Not opened: ${url.href} already waits for the captain as ask ${waiting.id} on the app's approval card. You hear what came of it (write-answered); do not ask again or emit a card for it.`;
+      return `Not opened: ${url.href} already waits for the user as ask ${waiting.id} on the app's approval card. You hear what came of it (write-answered); do not ask again or emit a card for it.`;
     const ask: WebReadAsk = {
       id: `wa${randomUUID().replace(/-/g, "").slice(0, 12)}`,
       kind: "web",
@@ -248,11 +248,11 @@ export class ReaderWebService {
     this.options.presentAsk?.(taskId, ask);
     return [
       // i18n-exempt: served to the crewmate as a tool answer
-      `Not opened: this task holds ${held}, so a web address its brief does not name waits for the captain: an address can carry what you read to whoever runs its site. Kept as ask ${ask.id}: GET ${url.href}.`,
+      `Not opened: this task holds ${held}, so a web address its brief does not name waits for the user: an address can carry what you read to whoever runs its site. Kept as ask ${ask.id}: GET ${url.href}.`,
       // i18n-exempt: served to the crewmate as a tool answer
-      "The app put it on its own approval card for the captain, with its whole address, joined with this task's other waiting asks. Do not emit a card for it.",
+      "The app put it on its own approval card for the user, with its whole address, joined with this task's other waiting asks. Do not emit a card for it.",
       // i18n-exempt: served to the crewmate as a tool answer
-      "Only the captain's click opens it, once, and you then hear its first part (write-answered); after that this address opens at once. Never open it another way.",
+      "Only the user's click opens it, once, and you then hear its first part (write-answered); after that this address opens at once. Never open it another way.",
     ].join("\n");
   }
 

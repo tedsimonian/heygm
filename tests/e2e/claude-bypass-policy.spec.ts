@@ -8,6 +8,7 @@ import type { LaunchedApp } from "./launch";
 import { sdkBundledClaudeClient } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards } from "./stack";
 import { pressWindowKey } from "./windowKeys";
 
@@ -54,7 +55,7 @@ function openCount(page: Page, title: string): Promise<number> {
 
 // INF-10461's approved plan, part action-gate: "retire the bypass note (no bypass and no
 // auto runs ask)": Claude crewmates work in ask-first mode there, so no note goes up.
-test("a Claude first mate under a policy without permission bypass or auto mode answers with no note, and Settings names ask-first mode for the crew", async () => {
+test("a Claude GM under a policy without permission bypass or auto mode answers with no note, and Settings names ask-first mode for the crew", async () => {
   const mockProvider = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {
@@ -68,6 +69,7 @@ test("a Claude first mate under a policy without permission bypass or auto mode 
 
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
+    await openSettingsPlace(page, "general", { item: "claude-policy-crew" });
     const crew = settingRow(page, "claude-policy-crew");
     await expect(crew.locator("[data-claude-policy-value]")).toHaveAttribute(
       "data-claude-policy-value",
@@ -81,7 +83,7 @@ test("a Claude first mate under a policy without permission bypass or auto mode 
   }
 });
 
-test("a Claude first mate under a policy without permission bypass answers with no note, and Settings names auto mode for the crew", async () => {
+test("a Claude GM under a policy without permission bypass answers with no note, and Settings names auto mode for the crew", async () => {
   const mockProvider = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {
@@ -95,6 +97,7 @@ test("a Claude first mate under a policy without permission bypass answers with 
 
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
+    await openSettingsPlace(page, "general", { item: "claude-policy-crew" });
     const section = settingsSection(page, "general").locator("[data-claude-policy-section]");
     await expect(section).toBeVisible();
     await expect(section).toContainText(m.settingsClaudePolicyHeading());

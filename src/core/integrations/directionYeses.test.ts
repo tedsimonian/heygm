@@ -2,7 +2,7 @@
  * INF-8232's plan, part 3: Settings -> Integrations lists "one line per
  * project whose heard directions pass writes, plus one for Everywhere". Only
  * the captain's own directions heard from them count, as a crewmate is
- * served them (`keptYeses`); a First mate only one, an unheard one and a
+ * served them (`keptYeses`); a GM only one, an unheard one and a
  * retired one let no write go.
  */
 import { describe, expect, it } from "vitest";
@@ -24,7 +24,7 @@ describe("the directions Settings lists as letting a write go", () => {
         id,
         scope,
         text: `Reply on issues in ${scope} once a fix merged.`,
-        reason: "The captain said so in their own words.",
+        reason: "The user said so in their own words.",
         ...(heard ? { heard: { from: "turn" as const } } : {}),
       });
     add("meter-replies", METER.id, true);

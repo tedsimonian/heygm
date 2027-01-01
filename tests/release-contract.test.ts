@@ -519,6 +519,8 @@ describe("electron-builder configuration", () => {
       "heygm-files-axi",
       // INF-6172's feedback command, which drafts a /feedback report for the captain's click.
       "heygm-feedback-axi",
+      // A game's art and sound (docs/game-assets.md).
+      "heygm-assets-axi",
       // INF-1214's inbox command, now heygm-axi's old name for one release (INF-1894).
       "heygm-inbox-axi",
       "heygm-secrets-axi",
@@ -546,6 +548,7 @@ describe("electron-builder configuration", () => {
     expect(statSync(winLaunch).mode & 0o111, "heygm-win-launch").toBe(0o111);
     const cmdLauncher = readFileSync(join(root, "resources/axi-bin/heygm-load-axi.cmd"));
     for (const name of [
+      "heygm-assets-axi",
       "heygm-browser-axi",
       "heygm-card-axi",
       "heygm-change-axi",
@@ -622,7 +625,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   it("asks for the microphone in our own words, naming dictation and calls, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     expect((release.extendInfo as Record<string, unknown>).NSMicrophoneUsageDescription).toBe(
-      "HeyGM hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. HeyGM never keeps the sound.",
+      "HeyGM hears you only while you dictate or are on a call with your GM. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. HeyGM never keeps the sound.",
     );
     expect(dev.extends).toBe("./electron-builder.yml");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
@@ -657,7 +660,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     const info = release.extendInfo as Record<string, unknown>;
     expect(info.NSAppDataUsageDescription).toBe(
-      "A crewmate's search reached files that another app keeps. HeyGM's work rarely needs them, so Don't Allow is usually fine.",
+      "A helper's search reached files that another app keeps. HeyGM's work rarely needs them, so Don't Allow is usually fine.",
     );
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(
       "NSAppDataUsageDescription",
@@ -1395,7 +1398,7 @@ describe("the alpha (roadmap 1.2)", () => {
       const disclosure = (first ?? "").replace(/\s+/g, " ").trim();
       expect(disclosure).toContain("so HeyGM contributors can see");
       expect(disclosure).toMatch(
-        /Feedback is welcome on Discord: https:\/\/discord\.gg\/Wsy2NpnZDu$/,
+        /Feedback is welcome on Discord: https:\/\/heygm\.invalid\/community$/,
       );
     }
     expect(notice).toMatch(/^HeyGM is in alpha: a pre-release build/);
@@ -1407,7 +1410,7 @@ describe("the alpha (roadmap 1.2)", () => {
     // Diagnostics is disclosed - the events, the install ID and its reset -
     // with its opt-out (docs/sharing.md).
     expect(notice).toContain(
-      "the app opening, a first mate turn finishing or failing, a card being shared as a link, and how far first-time setup has come",
+      "the app opening, a GM turn finishing or failing, a card being shared as a link, and how far first-time setup has come",
     );
     // A paired phone's events go through its computer (INF-2631, the captain:
     // "update the notice, Settings summary, alpha notice and draft terms").

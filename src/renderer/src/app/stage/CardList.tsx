@@ -6,6 +6,7 @@ import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "re
 import { useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
+import { helperTitle } from "../../character/cartridge/helperOf";
 import { CARD_MAX_HEIGHT, cardKindChip } from "../../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../../design/core/Badge";
 import { IconButton } from "../../design/core/IconButton";
@@ -79,7 +80,8 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
-  if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
+  if (entry.crewmateTaskId)
+    return of(helperTitle(task(entry.crewmateTaskId)), entry.crewmateTaskId);
   if (entry.restartLock)
     return of(m.secretsRestartTitle({ computer: entry.restartLock.computer }), undefined);
   if (entry.panelCard) return of(panelCardTitle(entry.panelCard), undefined);
@@ -230,7 +232,7 @@ export function CardList({
           // the pager under it.
           maxHeight: `min(60vh, 528px, ${CARD_MAX_HEIGHT})`,
           background: "var(--acrylic-bg)",
-          border: "1px solid var(--acrylic-border)",
+          border: "var(--acrylic-line) solid var(--acrylic-border)",
           borderRadius: "var(--radius-l)",
           boxShadow: "var(--acrylic-shadow)",
           overflow: "hidden",
@@ -341,7 +343,8 @@ export function CardList({
 }
 
 type RowFacts = {
-  chip: { label: string; tone: BadgeTone };
+  /** What the card is; a plain card (a note) says nothing. */
+  chip: { label: string; tone: BadgeTone } | null;
   key: string;
   /** A first mate card's projects' keys, read before its key (#311). */
   projects?: readonly string[];
@@ -357,8 +360,9 @@ type RowFacts = {
 function useCardRow(card: Card): RowFacts {
   const task = useCardTask(card);
   const firstmate = firstmateOwnCard(card);
+  const kind = card.ended ? "ended" : cardPresentation(card);
   return {
-    chip: cardKindChip(card.ended ? "ended" : cardPresentation(card)),
+    chip: kind === "note" ? null : cardKindChip(kind),
     key: firstmate ? m.crewmateFirstmate() : (task?.key ?? ""),
     ...(firstmate && card.projects
       ? { projects: card.projects.map((project) => project.key) }
@@ -600,7 +604,7 @@ function ListRow({
         />
       )}
       <span style={{ display: "inline-flex" }}>
-        {!held && (
+        {!held && card.chip && (
           <Badge tone={card.chip.tone} dot>
             {card.chip.label}
           </Badge>
@@ -649,6 +653,7 @@ function ListRow({
               fontSize: "var(--text-xs)",
               color: "var(--fg-3)",
               fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
             }}
           >
             {arrived(entry.createdAt)}
@@ -723,9 +728,11 @@ function AsideRow({
     >
       {working ? <WorkingDot id={workingId} /> : <span style={DOT_CELL} />}
       <span style={{ display: "inline-flex" }}>
-        <Badge tone={row.chip.tone} dot>
-          {row.chip.label}
-        </Badge>
+        {row.chip && (
+          <Badge tone={row.chip.tone} dot>
+            {row.chip.label}
+          </Badge>
+        )}
       </span>
       <span
         data-list-row-key=""

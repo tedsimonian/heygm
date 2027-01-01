@@ -288,7 +288,7 @@ function confirmOf(
 ): GoogleConfirm {
   const entries = Object.entries(result.inputRequests ?? {});
   const cannot = new Error(
-    `${label} asked for something the app cannot put to the captain, so nothing ran.`,
+    `${label} asked for something the app cannot put to the user, so nothing ran.`,
   );
   if (entries.length !== 1) throw cannot;
   const [key, request] = entries[0] as [string, { method?: unknown; params?: unknown }];
@@ -423,7 +423,7 @@ export function googleMcp(options: GoogleMcpOptions): {
       if (response.status === 401) {
         options.heard(options.service, { kind: "agent" });
         throw new GoogleStopped(
-          `Google refused this Google client for ${options.label}: it is not marked for an AI-powered agent. The captain ticks "Use this client for an AI-powered agent" on the client in Google Cloud; Settings -> Integrations links to it.`,
+          `Google refused this Google client for ${options.label}: it is not marked for an AI-powered agent. The user ticks "Use this client for an AI-powered agent" on the client in Google Cloud; Settings -> Games and tools links to it.`,
           false,
         );
       }
@@ -434,7 +434,7 @@ export function googleMcp(options: GoogleMcpOptions): {
         options.heard(options.service, { kind: "service", link });
         // i18n-exempt: words served to the crew, which stay English
         throw new GoogleStopped(
-          `${options.label}'s MCP service is off in the captain's Google Cloud project. The captain turns it on there; Settings -> Integrations links to it.`,
+          `${options.label}'s MCP service is off in the user's Google Cloud project. The user turns it on there; Settings -> Games and tools links to it.`,
           false,
         );
       }
@@ -506,7 +506,7 @@ export function googleMcp(options: GoogleMcpOptions): {
       if (link) {
         options.heard(options.service, { kind: "service", link });
         throw new Error(
-          `${options.label}'s MCP service is off in the captain's Google Cloud project. The captain turns it on there; Settings -> Integrations links to it.`,
+          `${options.label}'s MCP service is off in the user's Google Cloud project. The user turns it on there; Settings -> Games and tools links to it.`,
         );
       }
       // Google failed while it held a change: whether it happened is not known.

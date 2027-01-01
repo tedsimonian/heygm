@@ -20,7 +20,7 @@ import {
 } from "@shared/phoneLink";
 import { NETWORK_KINDS, type RemotePolicy, someRemoteAllowed } from "@shared/remoteAccess";
 import { remotePolicyLine } from "@shared/remoteAccessWords";
-import { phoneAppStores } from "@shared/sitePages";
+import { PHONE_APPS_LISTED, phoneAppStores } from "@shared/sitePages";
 import { lockHolder, processAlive } from "./runCommand";
 import { commandWords } from "./workCommand";
 
@@ -53,7 +53,7 @@ export const LINK_WORDS = {
     "Quit it and start it again, then run this again.",
   ],
   controls: [
-    `HeyGM here controls your first mate on another ${COMPUTER.one}.`,
+    `HeyGM here controls your GM on another ${COMPUTER.one}.`,
     `Make the link on that ${COMPUTER.one} instead.`,
   ],
   refused: (reason: string) => [`HeyGM here could not make a link: ${reason}`],
@@ -197,7 +197,7 @@ export function linkOutput(
   answer: LinkAnswer,
   now: number,
   firewall: HomeFirewall | null = null,
-  stores = phoneAppStores(),
+  stores = PHONE_APPS_LISTED ? phoneAppStores() : [],
 ): LinkOutput {
   const fail = (lines: readonly string[]): LinkOutput => ({
     code: 1,

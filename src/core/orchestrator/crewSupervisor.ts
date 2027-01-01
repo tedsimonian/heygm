@@ -68,6 +68,7 @@ import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
+import { unnamedAreaRefusal } from "./namedArea";
 import { endCritiqueAway } from "./planCritiques";
 import {
   checkPlanDeclaration,
@@ -749,8 +750,11 @@ export class CrewSupervisor {
       deliverHandover: (taskId, path, name, sha256) =>
         this.sessions.deliverHandover(taskId, path, name, sha256),
       knowledgeFor: (taskId) => this.toolHooks.knowledgeFor(taskId),
+      approvedStoryPages: (taskId) => this.toolHooks.approvedStoryPages(taskId),
+      gameNotebookAreas: (taskId) => this.toolHooks.gameNotebookAreas(taskId),
       backendOf: (taskId) => this.tasks.get(taskId)?.backend,
       wordsOf: (taskId) => this.appToolWordsOf(taskId),
+      plainJobTools: (taskId) => this.tasks.get(taskId)?.plainJob?.tools,
       ruleNotesSection: (taskId) =>
         this.ruleNotes?.briefSection(taskId) ?? Promise.resolve(undefined),
     });
@@ -779,6 +783,7 @@ export class CrewSupervisor {
       isPersonalTask: (taskId) => this.facts.isPersonalTask(taskId),
       worksInPlace: (taskId) => this.facts.worksInPlace(taskId),
       mergeModeFor: (taskId) => this.cardActions.merges.mergeModeFor(taskId),
+      reviewFirst: (taskId, risks) => this.cardActions.merges.reviewFirst(taskId, risks),
       machineOf: (taskId) => this.facts.machineOf(taskId),
       validationHead: (record) => this.reportIntake.validationHead(record),
       keepOffer: (taskId, offers, offer) => this.keepOffer(taskId, offers, offer),
@@ -1413,7 +1418,7 @@ export class CrewSupervisor {
         if (card.taskId !== taskId || !isRoutineMergeCard(card)) continue;
         this.cards.takeDown(
           card.id,
-          `The captain made this task ${RIGOR_WORDS[policies.rigor.value]}.`,
+          `The user made this task ${RIGOR_WORDS[policies.rigor.value]}.`,
         );
         if (record.delivery?.captainWait?.cardId === card.id)
           this.options.tasks.delivery.clearCaptainWait(taskId);
@@ -1475,9 +1480,14 @@ export class CrewSupervisor {
     return ended
       ? {
           ok: true,
-          text: `Withdrew ${approvalOwner(standingAuthorization(record.delivery)?.issuer)} kept merge approval on ${handle}. Its work stays; only the captain's new merge click merges it.`,
+          text: `Withdrew ${approvalOwner(standingAuthorization(record.delivery)?.issuer)} kept merge approval on ${handle}. Its work stays; only the user's new merge click merges it.`,
         }
       : { ok: false, text: `${handle} has no kept merge approval to withdraw.` };
+  }
+
+  /** Why work the first mate files names no area it needs (`unnamedAreaRefusal`). */
+  unnamedArea(work: Parameters<typeof unnamedAreaRefusal>[1]): string | undefined {
+    return unnamedAreaRefusal(this.options, work);
   }
 
   escalationEligible(taskId: string): boolean {

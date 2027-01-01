@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "game-lessons",
+      "reason": "Guidance added to copied game skills that were taken out again before any release, so nobody ever had it."
+    }
+  ]
+}

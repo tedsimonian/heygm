@@ -355,7 +355,7 @@ async function askClose(w: ReturnType<typeof world>, ask: Ask) {
       title: "Correct the meter units again",
       intent: { goal: "Correct the meter units", userWords: "try it again on a stronger model" },
       shape: { escalate_from: TASK },
-      startAfter: { at: Date.now() + 3_600_000, reason: "the captain starts it later" },
+      startAfter: { at: Date.now() + 3_600_000, reason: "the user starts it later" },
     });
   if (ask === "cancel task") return w.h.supervisor.sessions.interruptCrewmate(TASK, "cancel");
   return w.h.supervisor.settling.closing.closeTask(TASK, {
@@ -710,7 +710,7 @@ async function goingOnWhereItLanded(w: ReturnType<typeof world>) {
   expect(w.owner()).toBe(DESTINATION);
   expect(w.live()).toEqual([DESTINATION]);
   const landed = w.latestClient();
-  if (!landed?.isStreaming()) throw new Error("the crewmate did not go on where it landed");
+  if (!landed?.isStreaming()) throw new Error("the helper did not go on where it landed");
   return landed;
 }
 

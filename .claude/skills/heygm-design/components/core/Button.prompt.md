@@ -1,18 +1,17 @@
-The standard action button; primary is an ice-cyan fill with dark text, everything else is quiet.
+The standard action button; primary is a gold fill with dark text (`--button-main`, `--on-button-main`), everything else is quiet.
 ```jsx
 <Button variant="primary" onClick={go}>Submit</Button>
 <Button variant="ghost">Not now</Button>
 ```
-Variants: primary / secondary (hairline) / ghost / danger (outline).
-Under the pointer a primary fills `--accent-hover`, on which its `--on-accent` words still read at least 4.5:1; never `--accent-strong`, which drops Light's dark words below that (`docs/themes.md`, "Words on the accent").
-Sizes sm/md/lg.
+Variants: primary / secondary (`--button-second-bg` with a 2px `--button-second-line` outline) / ghost / danger (outline in `--danger`).
+Under the pointer a primary fills `--button-main-hover`, a danger `--danger-dim`, and a secondary or ghost `--bg-3` with its words in `--fg-1`.
+A view has one primary.
+Sizes sm/md/lg: 34, 40 and 52px high.
 Sentence case labels, never uppercase.
 
-A button may show the key that presses it (`keys`), inside the button after its label: quiet mono at `--text-sm`, in the button's own text color at six tenths, with no keycap, border or extra padding.
-The key sits on the label's own baseline near the button's right edge; the label moves left to make most of the room, and the button widens by six pixels, the air the key needs: ten before the label, six before the key and eight after it.
-A key too long for that room, such as Ctrl+1 on Linux, widens the button only by what it still needs.
-It is not a control and is hidden from assistive technology; the button names the key in `aria-keyshortcuts`.
-A button opts in where a command does what it does: a card's footer choices, and text buttons such as Pause all, Refresh, Done, and the task board's Backlog, Done · 7d and Dropped (`TaskBoard.prompt.md`).
+A button holds its words alone.
+The key that presses it (`keys`) shows on rest and on the keyboard's focus, in the same label an icon button has, and the button names the key in `aria-keyshortcuts`.
+A button opts in where a command does what it does: a card's footer choices, and text buttons such as Pause all, Refresh, Done, and the task board's Backlog, Done · 7d and Dropped (`../now/TaskBoard`).
 A button no command matches stays bare, and one whose command has no key shows none.
 The key reads the installed map, in this computer's key words.
 A pending button shows its pending label alone.
@@ -41,7 +40,7 @@ Only opt in where an asynchronous wait actually exists, not on local toggles or 
 ```
 
 Pending acknowledges the request, never its success.
-Card work that continues after dismissal must report its result or refusal through the persistent activity feed.
+Card work that continues after dismissal must report its result or refusal in Activity.
 An unaccepted request leaves its card available with a concise inline error (`--danger`, `--text-sm`, `role="alert"`) right above its action row (`ResponseCard.prompt.md`, "A refused press").
 Settings requests keep failures beside the control in the existing error/description area.
 Never drop rejected promises.

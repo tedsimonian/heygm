@@ -3,7 +3,7 @@
 This file is read by anyone who uses HeyGM in Spanish, in Latin America, Spain or anywhere else, most of whom have never opened a terminal.
 The register is calm, plain and warm neutral international Spanish, the way a careful colleague talks, with no regionalisms, never cute and never salesy.
 The person is addressed as "tú" ("tu proyecto", "elige", "puedes"), never "usted" and never "vos".
-Where grammar forces a gender for the person, the masculine default is used ("capitán", "despierto"), and a neutral form is preferred where one reads naturally ("Te damos la bienvenida" rather than "Bienvenido").
+Where grammar forces a gender for the person, the masculine default is used ("ayudante", "despierto"), and a neutral form is preferred where one reads naturally ("Te damos la bienvenida" rather than "Bienvenido").
 Questions open with ¿ and close with ?, quotation marks are « », a decimal comma is used ("1,6 GB"), and a space sits between a number and its unit or "%" ("3 min", "1,6 GB", "40 %").
 The plural forms are "one", "many" and "other"; "many" takes "de" before a noun ("1.000.000 de líneas"), as Spanish reads a round million, and repeats the "other" wording before an adjective ("1.000.000 nuevas").
 A count in a message without a plural form sits after a colon ("nuevos: 3", "eliminadas: 2") so the words agree with any number.
@@ -29,16 +29,16 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Always allow (secrets approval button) | Permitir siempre | Sets the secrets its run names to Always allowed. |
 | Always allowed (a secret's or an integration action's setting) | «Siempre permitida» | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Apariencia | |
-| approval mode (`allowedApprovalModes`) | modo de aprobación | One of the Crew actions modes an organization's policy allows. |
+| approval mode (`allowedApprovalModes`) | modo de aprobación | One of the Helper actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | pantalla de aprobación | |
 | Approves secret uses (switch) | Aprueba usos de secretos | The computer's Settings → Devices should show the same words. |
-| Ask first | Preguntar antes | a Crew actions mode |
+| Ask first | Preguntar antes | a Helper actions mode |
 | Asks you (the other choice of that setting) | «Te pregunta» | |
 | assessment (a repair's) | evaluación |  |
 | audit event | evento de auditoría | Plural "eventos de auditoría". |
 | audit log (sent to an organization's collector) | registro de auditoría | |
-| Automatic review | Revisión automática | a Crew actions mode |
-| automation | automatización | The Settings section and each scheduled prompt in it; feminine ("creada por tu primer oficial"). |
+| Automatic review | Revisión automática | a Helper actions mode |
+| automation | automatización | The Settings section and each scheduled prompt in it; feminine ("creada por tu GM"). |
 | AWS profile (what an Amazon Bedrock sign-in uses) | perfil de AWS | |
 | backlog | pendientes | |
 | batch (your approved changes, combined) | lote | As in "la comprobación del lote"; masculine. |
@@ -46,15 +46,14 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | bot (a Discord bot) | bot | Masculine, «el bot»; Discord's own word. |
 | branch | rama | GitHub's Spanish docs say "rama"; "la rama principal". |
 | bring up to date | poner al día | "lo haya puesto al día"; used where English says rebase or resolve a conflict. |
-| builder (the crewmate whose change a review reads) | quien construyó el cambio | The crewmate whose change a review reads; "el proveedor de quien construyó el cambio". |
+| builder (the helper whose change a review reads) | quien construyó el cambio | The helper whose change a review reads; "el proveedor de quien construyó el cambio". |
 | built in place, builds in place | construido en el lugar, construye en el lugar | Delivery with no working copy and no pull request. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | marca de caché | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Calendar, Drive, Documentos, Hojas de cálculo | Google's own Spanish names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | llamada | Feminine; the same word as an integration's call, told apart by context ("llamada de prueba", "colgar"). |
+| call (a voice call with the GM) | llamada | Feminine; the same word as an integration's call, told apart by context ("llamada de prueba", "colgar"). |
 | call (one request an integration action sends) | llamada | "{place} detuvo la llamada". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Puede ejecutar a tu primer oficial; Ejecuta a tu primer oficial | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | Puede ejecutar a tu GM; Ejecuta a tu GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Cancelar la mudanza | The record's button while the move waits. |
-| captain | capitán | The usual word a crew uses for a ship's captain; masculine default form, see the register lines above; lowercase in the middle of a sentence, also as a form of address. |
 | card | tarjeta | Feminine: "Revisada", "Escrita". |
 | Chat (card button) | Conversar | A verb, as buttons are; pages name it as the button shows, never "Chat". |
 | CI's queue (where a check run waits) | cola de su CI | As the app says it: «esperando en la cola de su CI». |
@@ -71,16 +70,11 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | configuration profile (Mac) | perfil de configuración | As macOS Spanish names it; its settings payload is the "carga de ajustes". |
 | connection (to a server) | conexión | Feminine, so its status agrees: "Lista", "Comprobada", "En pausa". |
 | connection file | archivo de conexiones | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
-| conversation | conversación | A crewmate's session is "las notas del tripulante". |
+| conversation | conversación | A helper's session is "las notas del tripulante". |
 | cost limit | límite de costo | A project's estimated-dollar cap; kept apart from the plan's allowance, which never says "límite". |
 | could not start (the Tasks count) | inicio fallido | "inicios fallidos: 2": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
 | credits (a provider's, paid past the allowance) | créditos | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | créditos | The same word as a provider's credits; «créditos de pago por uso» where the sense matters. |
-| crew | tripulación | |
-| Crew actions | Acciones de la tripulación | Settings → General's setting |
-| crew section (a runbook's guidance for crewmates) | sección de la tripulación | Feminine. |
-| Crew use (a secret's label for Always allowed or Asks you) | Uso por la tripulación | |
-| crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
 | critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "una API personalizada"; a connection the person adds to a server of their own. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
@@ -112,30 +106,34 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | file (to the backlog) | anotar | "Por qué se anotó"; only for the backlog, never for work that starts now. |
 | file picker (the computer's own) | selector de archivos | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | huella digital |  |
-| first mate | primer oficial | The ship's officer who is second-in-command; a common noun, lowercase: "tu primer oficial", "Primer oficial" only as a short label; "oficial" alone in the thread's short author tag. |
-| first-mate guide (a runbook's guidance for the first mate) | guía del primer oficial | Feminine; "guías" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | el pliegue | |
 | folder picker (the computer's own) | selector de carpetas | What Work in a folder on my computer opens: "el selector de carpetas de tu computadora". |
 | font (Settings → Appearance) | fuente | |
-| frame (a frame inside a web page) | marco | In the administrator guide's section on the crew's browser. |
-| Full access | Acceso total | a Crew actions mode |
+| frame (a frame inside a web page) | marco | In the administrator guide's section on the helpers' browser. |
+| Full access | Acceso total | a Helper actions mode |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | guía del GM | Feminine; "guías" as the card's consent rows already say. |
 | Group Policy (Windows) | directiva de grupo | Windows' own Spanish word. |
 | guest (an anonymous viewer of a shared card) | invitado | "Invitado 3"; masculine default. |
-| guidance (words held for a crewmate) | orientación |  |
+| guidance (words held for a helper) | orientación |  |
 | hand-over folder | carpeta de entrega |  |
-| harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "HeyGM es su propio entorno de ejecución". |
+| harness (the program the helpers run in, which enforces its rules) | entorno de ejecución | "HeyGM es su propio entorno de ejecución". |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | ejecución pesada | As in "la cola de ejecuciones pesadas", the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | ejecución pesada | As in "la cola de ejecuciones pesadas", the heavy-run line. |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |
-| held button (a card button held for the captain's click) | botón que espera tu clic | A live voice confirms it by voice or leaves it to the click. |
+| held button (a card button held for the person's click) | botón que espera tu clic | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | ayudante | Each does one kind of work. |
+| Helper actions | Acciones de los ayudantes | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | secciones de los ayudantes | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | Uso por los ayudantes | |
 | HeyGM | HeyGM | Never translated. |
 | hold (on a task) | retención | "está retenida", "cuando termine su retención"; as in "lo retiene" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: la consulta previa; the open decisions: las decisiones abiertas; the waits: las esperas; the open parts: las partes abiertas; the checks: las comprobaciones; the delivery proof: la prueba de entrega; the saved story: la historia guardada; the heavy-run line: la cola de ejecuciones pesadas; the cost limit: el límite de costo; a retired hold: una retención que ya no existe | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's Spanish docs keep it; the setting is «Hooks». |
 | hours (a computer's, for work the app sends it on its own) | horario | "el horario en que acepta el trabajo que la app le envía por su cuenta"; one set of hours is "Horario 1". |
-| How to get it (an ask for a secret) | Cómo conseguirlo | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | Cómo conseguirlo | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | en reposo | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | intake round (a docs site guide) | ronda de recepción | A scheduled task that reads new issues and pull requests and drafts replies. |
@@ -209,7 +207,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baja | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | proyecto | |
 | project files (a repository's `.heygm` folder) | archivos del proyecto | The docs page and glossary entry for the folder. |
-| prompt (an automation's) | indicación | What the first mate is told on a schedule, as in "Indicación de la tarea"; never "prompt". |
+| prompt (an automation's) | indicación | What the GM is told on a schedule, as in "Indicación de la tarea"; never "prompt". |
 | provider | proveedor | |
 | pull request | solicitud de incorporación de cambios | GitHub's own Spanish docs say "solicitud de incorporación de cambios"; feminine; kept whole even in labels so one thing keeps one name. |
 | purge (task data) | eliminar | "Eliminar los datos de las tareas", "{count} tareas eliminadas"; plainer than "purgar". |
@@ -230,14 +228,14 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | repair (the task repairing a held batch) | reparación | "{key} lo está reparando" for the task at work; the change it makes stays corrección. |
 | repo (never said) | proyecto | The app's noun for what work belongs to stays proyecto. |
 | report | informar, informe | "Informó: …". |
-| report (flag a model's words, the phone's Report) | denunciar, denuncia | "Denunciar esta tarjeta", "Enviar denuncia". Not a crewmate's report (informe). |
-| report (of a shared page, to HeyGM) | denunciar, denuncia | "Denunciar esta página"; kept apart from "informe", a crewmate's report. |
+| report (flag a model's words, the phone's Report) | denunciar, denuncia | "Denunciar esta tarjeta", "Enviar denuncia". Not a helper's report (informe). |
+| report (of a shared page, to HeyGM) | denunciar, denuncia | "Denunciar esta página"; kept apart from "informe", a helper's report. |
 | repository (one of a project's) | repositorio | "Agregar un repositorio", "2 repositorios". Names one of a project's repositories, or the thing on GitHub. |
 | reset (HeyGM on this computer) | restablecer | Settings → General's row that deletes everything the app keeps on this computer; apart from "eliminar", which clears tasks only. |
 | resets (an allowance) | se renueva | "se renueva: 14:32". |
 | review | revisión | "Superó su revisión"; feminine, so its verdict agrees: "superada", "bloqueada". |
 | Review carefully (a merge card's button) | Revisar con cuidado | |
-| reviewer (the one Automatic review uses) | revisor | As Settings' Crew actions description says it. |
+| reviewer (the one Automatic review uses) | revisor | As Settings' Helper actions description says it. |
 | revision (of a knowledge record) | versión | Kept apart from "revisión", which is review. |
 | rigor levels: Quick, Default, Careful | Rápido, Predeterminado, Cuidadoso | Masculine, agreeing with "cuidado": "Cuidado: Rápido". |
 | rule set (the host's own) | conjunto de reglas | GitHub's Spanish docs. |
@@ -257,8 +255,8 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Set by your organization (Settings → General) | Establecido por tu organización |  |
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |
 | sign-in / sign in | inicio de sesión / iniciar sesión | "tu inicio de sesión", "vuelve a iniciar sesión". |
-| skill (a runbook's, for crewmates) | habilidad | Feminine, as the Runbooks examples already say. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | presupuesto de gasto | "Presupuesto" alone on the button, the row and the task's facts; the crew "reparte su trabajo" (paces) according to it. |
+| skill (a runbook's, for helpers) | habilidad | Feminine, as the Runbooks examples already say. |
+| spending budget (a pay-per-use account's own amount per day, week or month) | presupuesto de gasto | "Presupuesto" alone on the button, the row and the task's facts; the helpers pace their work according to it. |
 | squash (the host's merge method) | squash | Kept as GitHub's method name, as its Spanish docs say "fusión con squash". |
 | Stable, Alpha (the update channels) | Estable, Alfa | Quoted in a sentence, as in: en el canal «Estable». |
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
@@ -277,7 +275,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | tag (a project's name for a kind of task) | etiqueta | The app's own word ("Etiquetas", "Por etiqueta"), the usual Spanish for a label that sorts things; feminine, plural "etiquetas"; the verb is "etiquetar" and a task "lleva" a tag ("las tareas que la llevan"). |
 | task | tarea | Feminine, so feed lines agree: "Iniciada", "Terminada", "Fusionada". |
 | task board / its lanes | tablero de tareas / Esperándote, Pendientes, En cola, Trabajando, Terminadas · 7 d | |
-| tenant (a Microsoft Entra tenant) | inquilino | Microsoft's own Spanish word ("restricciones de inquilino"); in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | inquilino | Microsoft's own Spanish word ("restricciones de inquilino"); in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's check) | llamada de prueba | "una breve llamada de prueba". |
 | Text size; Text Size, Control Center (iOS's own names) | Tamaño del texto; Tamaño del texto, Centro de control | iOS's own Spanish names for the control. |
 | the checks | las comprobaciones | GitHub's Spanish docs say "comprobaciones"; "Las comprobaciones se superaron", "Las comprobaciones fallaron", "Comprobaciones: en curso". |
@@ -285,7 +283,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | the record (a task's record) | el registro, registro de la tarea | |
 | Theme: Device / Dark / Light | Dispositivo / Oscuro / Claro |  |
 | this computer | esta computadora | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's) | hilo | |
 | time zone | zona horaria | As Settings → Automation names it; "hora de {zone}" for times in a zone. |
 | token (a Discord bot's) | token | «el token del bot»; kept because the person copies it with Discord's Reset Token button. |
@@ -294,7 +292,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | turn (one answer a model serves) | turno | «atender este turno». |
 | Turn on… / Turn on | Activar… / Activar | "Activar…" opens the review whose button is "Activar"; "Turn off" is "Desactivar". |
 | unmerged work | trabajo sin fusionar | What another computer still holds when it is removed: "Su trabajo sin fusionar viene primero a esta computadora". |
-| unsafe data reader | lector de datos no seguros | A crewmate that reads words anyone can write. |
+| unsafe data reader | lector de datos no seguros | A helper that reads words anyone can write. |
 | Usage | Uso | |
 | Use on (an account's setting) | Usar en | Which projects an account may serve; «Todos los proyectos» or «Proyectos elegidos». |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | «Use this client for an AI-powered agent» | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -303,7 +301,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | vote (on a shared card's options) | voto, votar | Voting is "la votación". |
 | waiting on others (sub-line under Working) | esperando a otros | |
 | warm working copy | copia de trabajo ya preparada |  |
-| watch (on a crewmate's change while its checks run) | vigilancia, vigilar | "El cambio se vigila", "la vigilancia termina". |
+| watch (on a helper's change while its checks run) | vigilancia, vigilar | "El cambio se vigila", "la vigilancia termina". |
 | web search (Settings > Intelligence list) | búsqueda web | Exa Free keeps its own name. |
 | where the project lives | donde se aloja el proyecto | |
 | window wash | velo de la ventana | The theme color laid over the blurred background. |

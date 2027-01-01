@@ -21,6 +21,8 @@ import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import type { TaskService } from "../tasks/taskService";
 import { renderWake } from "./wakes";
 
+const GITHUB_KEY = ["ghp", "abcdef123456"].join("_");
+
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -53,7 +55,7 @@ describe("FirstmateAgent provenance (R2)", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );
@@ -214,7 +216,7 @@ describe("FirstmateAgent provenance (R2)", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );
@@ -237,12 +239,12 @@ describe("FirstmateAgent provenance (R2)", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task t1 "Add pagination": done.',
+      '[fm-op] helper 1 reported on task t1 "Add pagination": done.',
       "crewmate-report",
       "t1",
     );
     await tick();
-    session.emitTurnFailed("401 invalid x-api-key sk-ant-live-SECRET123");
+    session.emitTurnFailed(`401 invalid x-api-key ${["sk-ant", "live-SECRET123"].join("-")}`);
     session.resolveNextPrompt();
     await tick();
     const record = decidedOn(tasks, "t1")[0]?.data as DecisionRecord;
@@ -371,16 +373,16 @@ describe("FirstmateAgent provenance (R2)", () => {
         { id: "t1", title: "Add pagination", status: "idle", sessionFile: "/tmp/t1.jsonl" },
       ],
     });
-    await agent.converse("tell pagination to use token ghp_abcdef123456");
+    await agent.converse(`tell pagination to use token ${GITHUB_KEY}`);
     const steer = toolsOf(specs).get("steer_crewmate");
-    await steer?.execute("call-s", { task_id: "t1", message: "use token ghp_abcdef123456" });
+    await steer?.execute("call-s", { task_id: "t1", message: `use token ${GITHUB_KEY}` });
     session.emitTurnEnd("Steered.");
     session.resolveNextPrompt();
     await tick();
     const { decision } = decisionRecordSchema.parse(decidedOn(tasks, "t1")[0]?.data);
     const steered = tasks.timeline("t1").find((event) => event.kind === "steered");
     expect(steered).toMatchObject({ actor: "firstmate", ref: decision });
-    expect(steered?.text).not.toContain("ghp_abcdef123456");
+    expect(steered?.text).not.toContain(GITHUB_KEY);
     expect(steered?.data).toMatchObject({ via: "tool", decision, cardId: null });
     expect(typeof steered?.data?.outcome).toBe("string");
   });

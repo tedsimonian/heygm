@@ -1,0 +1,16 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "releases-on-every-merge",
+      "kind": "feature",
+      "area": "settings",
+      "title": "HeyGM tells you when a new version is ready",
+      "body": "On Windows and Linux, press Update and HeyGM gets the new version for you, with no new install. On a Mac, HeyGM tells you when a new version is out and opens the page to download it, because it can’t update itself there yet. Your games and settings stay.",
+      "noPicture": "It adds a sentence and a button to a row that is already there.",
+      "noDocsSite": "The product page's own work adds the download and update help.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -36,11 +36,12 @@ export function createInstallPluginTool(delegate: InstallPluginDelegate) {
     name: "install_plugin",
     label: "Add a panel or runbook",
     description: [
-      `Add a panel or runbook on the captain's word: from npm (a package, optionally @version), a git address (optionally #tag, branch or commit), a folder on ${HERE.this}, or listed (one people shared, by its listing id).`,
-      `When the captain asks to find or build a panel or runbook, search the shared ones first with app_state read ${LISTINGS_READ}, args {"text": "<words>"}, and offer a match before starting work on a new one; never add one they did not ask for.`,
-      "The host fetches, pins and checks it; only the captain's consent card adds it.",
+      `Add a panel or runbook on the user's word: from npm (a package, optionally @version), a git address (optionally #tag, branch or commit), a folder on ${HERE.this}, or listed (one people shared, by its listing id).`,
+      `When the user asks to find or build a panel or runbook, search the shared ones first with app_state read ${LISTINGS_READ}, args {"text": "<words>"}, and offer a match before starting work on a new one; never add one they did not ask for.`,
+      "A runbook can also be an Agent Skills folder or a plugin made for another AI tool, given as it is; the host fits it.",
+      "The host fetches, pins and checks it; only the user's consent card adds it.",
       "A panel inside stays inert: add its folder separately for consent. Runbook updates always ask.",
-      "Acts only on the captain's own turn.",
+      "Acts only on the user's own turn.",
     ].join(" "),
     parameters: Type.Object({
       from: Type.Optional(stringEnum(["npm", "git", "path", "listed"])),
@@ -49,13 +50,13 @@ export function createInstallPluginTool(delegate: InstallPluginDelegate) {
         description:
           "The package, git address, full folder path or listing id to add; with action remove, the added runbook id",
       }),
-      evidence: Type.String({ description: "The captain's words that asked for this" }),
+      evidence: Type.String({ description: "The user's words that asked for this" }),
     }),
     run: async (params) => {
       const { from = "path", spec, action } = params as Params;
       if (!delegate.isCaptainTurn()) {
         return {
-          text: "Only the captain's own turn adds or removes a panel or runbook from elsewhere. Surface it to the captain instead.",
+          text: "Only the user's own turn adds or removes a panel or runbook from elsewhere. Surface it to the user instead.",
         };
       }
       if (from !== "npm" && from !== "git" && from !== "path" && from !== "listed") {

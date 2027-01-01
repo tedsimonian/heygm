@@ -59,7 +59,7 @@ describe("a carry-on move", () => {
     expect(h.opens[1]?.model).toEqual(sol);
     const routed = newestRouting(h, h.taskId);
     expect(routed).toMatchObject({ model: offeringKey(sol), served: "high" });
-    expect(routed.reasons).toContain("moved by the first mate to carry on at its level");
+    expect(routed.reasons).toContain("moved by the GM to carry on at its level");
   });
 
   // Plan: "refuse in words when the served level is below the level its newest routing row served, naming the reset".
@@ -227,7 +227,7 @@ describe("a carry-on move", () => {
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sol)));
     expect(h.tasks.get(h.taskId)?.accountId).not.toBe("acct-grok-2");
     expect(newestRouting(h, h.taskId).reasons).toContain(
-      "moved by the first mate to carry on at its level",
+      "moved by the GM to carry on at its level",
     );
   });
 
@@ -253,7 +253,7 @@ describe("a carry-on move", () => {
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(sonnet)));
     const routed = newestRouting(h, h.taskId);
     expect(routed).toMatchObject({ served: "high" });
-    expect(routed.reasons).toContain("moved by the first mate to carry on at its level");
+    expect(routed.reasons).toContain("moved by the GM to carry on at its level");
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toBeUndefined();
   });
 

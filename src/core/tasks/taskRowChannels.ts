@@ -21,6 +21,7 @@ export function taskRowChannels(hostOps: () => HostOps, tasks: TaskService) {
     },
     "inf:task:pin": (taskId: string, pinned: boolean, from?: TaskMoveFrom) =>
       tasks.setPinned(taskId, pinned, { actor: "captain", panel: from?.panel }),
+    "inf:task:leave-out": (taskId: string) => tasks.leaveOut(taskId),
     // Edit tags on the record (docs/task-tags.md): the captain's own tags.
     "inf:task:tags": (taskId: string, tagIds: string[]) => {
       try {

@@ -11,7 +11,7 @@ describe("pastEndingWords", () => {
       "You chose Approve and build",
     );
     expect(pastEndingWords({ how: "chose", at, label: "Merge", by: "crewmate" })).toBe(
-      "Its crewmate chose Merge",
+      "Its helper chose Merge",
     );
     expect(pastEndingWords({ how: "dismissed", at })).toBe("Closed without choosing");
     expect(pastEndingWords({ how: "author-withdrawal", at })).toBe("Withdrawn by its author");
@@ -37,13 +37,13 @@ describe("pastCardEndingWords", () => {
   };
 
   it("credits a body script's choice to its card's author, never the captain", () => {
-    expect(pastCardEndingWords(scripted)).toBe("Your first mate chose Keep this chart");
+    expect(pastCardEndingWords(scripted)).toBe("Your GM chose Keep this chart");
     expect(pastCardEndingWords({ ...scripted, author: "crewmate" })).toBe(
-      "Its crewmate chose Keep this chart",
+      "Its helper chose Keep this chart",
     );
     // A host card's script chooses for the first mate, as its resolution does.
     expect(pastCardEndingWords({ ...scripted, author: "host" })).toBe(
-      "Your first mate chose Keep this chart",
+      "Your GM chose Keep this chart",
     );
   });
 

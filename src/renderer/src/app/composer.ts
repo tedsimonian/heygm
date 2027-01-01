@@ -90,8 +90,6 @@ export type ComposerSlice = {
    * by Esc, a send or an emptied box. Its send takes that message back.
    */
   replacing: string | null;
-  /** Monotonic counter of keystrokes, read by the character's drawing frame; the listening rings stand still, so it draws nothing today. */
-  kick: number;
   /** Monotonic counter; each sent turn plays the character's intake. */
   submitted: number;
   /**
@@ -125,7 +123,6 @@ export type ComposerSlice = {
    */
   focusMainMessage: (options?: { yields?: boolean }) => void;
   setInputText: (text: string) => void;
-  keystroke: () => void;
   submit: () => void;
   /** Takes pictures that fit a message (`takePictures`); the rest are refused out loud. */
   attachImages: (items: ImageAttachment[]) => void;
@@ -306,7 +303,6 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
     composerNotice: null,
     lastSent: null,
     replacing: null,
-    kick: 0,
     submitted: 0,
     sendWaiting: false,
     focusRequest: 0,
@@ -432,7 +428,6 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
       }),
     showComposerNotice: (composerNotice) => set({ composerNotice }),
     dismissComposerNotice: () => set({ composerNotice: null }),
-    keystroke: () => set((s) => ({ kick: s.kick + 1 })),
     submit: () => {
       // Attachments are read at send time, not submit time: a paste that
       // lands while a recording transcribes still rides the turn.

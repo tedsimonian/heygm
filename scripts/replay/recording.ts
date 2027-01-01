@@ -103,10 +103,18 @@ function splitPayloads(text: string): string[] {
     .filter(Boolean);
 }
 
-/** Wording that differs run to run and carries no meaning for matching. */
+/**
+ * Wording that differs run to run and carries no meaning for matching. The
+ * recordings call the user the captain, the GM the first mate and a helper a
+ * crewmate; the served text no longer does, so both read as today's words.
+ */
 export function normalizeWording(text: string): string {
   return withoutWordsMarks(text)
-    .replace(/crewmate \d+/g, "crewmate")
+    .replace(/\bcaptain\b/gi, "user")
+    .replace(/\bfirst ?mate\b/gi, "GM")
+    .replace(/\bcrewmate(s?)\b/gi, "helper$1")
+    .replace(/\bcrew\b/gi, "helpers")
+    .replace(/helper \d+/g, "helper")
     .replace(/\b[A-Z][A-Z0-9]{1,9}-\d+\b/g, "KEY")
     .replace(/\s+/g, " ")
     .trim();

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { observeBody, observeElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Frame vehicle v2 against the built app (docs/ui-plugins.md, phase 1).
@@ -36,7 +37,7 @@ test.beforeAll(async () => {
   launched = await launchApp();
   const { page } = launched;
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Observe" }).click();
+  await openSettingsPlace(page, "observe");
   await expect(observeElement(launched.page)).toBeVisible();
 });
 
@@ -108,7 +109,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
       fetchBlocked,
       imgBlocked,
       injectedScriptRan,
-      uiFontLoaded: loaded("Space Grotesk"),
+      uiFontLoaded: loaded("Onest"),
       monoFontLoaded: loaded("JetBrains Mono"),
       href: location.href,
       sessions,
@@ -144,8 +145,8 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
   // row: the read serves what exists, never a placeholder.
   expect(probe.sessions).not.toContain("supervision");
 
-  await page.getByRole("tab", { name: "General" }).click();
+  await openSettingsPlace(page, "basics");
   await expect(iframe).toHaveCount(0);
-  await page.getByRole("tab", { name: "Observe" }).click();
+  await openSettingsPlace(page, "observe");
   await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
 });

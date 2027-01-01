@@ -278,7 +278,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
               action: "Cut a signed alpha",
               hold: "asks-first",
               evidence: "The host fix is merged",
-              nextFact: "The captain authorizes signing",
+              nextFact: "The user authorizes signing",
             },
           ],
         },
@@ -326,11 +326,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       async function waited(extras: SetupExtras = {}) {
         const h = await stopped(extras);
         // A verdict from before the wait is not an attempt at it.
-        h.tasks.updateFields(
-          h.taskId,
-          { verdict: "Let the crewmate finish step one." },
-          "firstmate",
-        );
+        h.tasks.updateFields(h.taskId, { verdict: "Let the helper finish step one." }, "firstmate");
         clock.now += 1;
         await h.supervisor.steer.steerCrewmate(h.taskId, "Name the wait.");
         await settle();
@@ -358,12 +354,12 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         await h.at(h.base + minutes(80));
         const body = backstop(h)?.body;
         expect(body).toContain(
-          "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>",
+          "<p>It stopped with nothing running and no question for you. It was nudged once, and your GM was told twice, and nothing has moved since.</p>",
         );
         expect(body).toContain(
-          "<p>It is still waiting: No alpha is being cut</p><p>Your first mate recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
+          "<p>It is still waiting: No alpha is being cut</p><p>Your GM recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
         );
-        expect(body).not.toContain("Let the crewmate finish step one.");
+        expect(body).not.toContain("Let the helper finish step one.");
         expect(backstop(h)?.actions.map((action) => action.label)).toEqual([
           "Nudge",
           "Back to backlog",
@@ -467,7 +463,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       { name: "exactly the two-hour bound", wait: 120, ticks: [119, 120] },
       { name: "two and a half hours, its first tick late", wait: 150, ticks: [155] },
     ])(
-      "INF-7775 B: a crewmate's own timer with nothing running is steered once at its time on the watchdog's tick ($name)",
+      "INF-7775 B: a helper's own timer with nothing running is steered once at its time on the watchdog's tick ($name)",
       async ({ wait, ticks }) => {
         const h = await stopped();
         clock.now += 1;
@@ -540,7 +536,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await tick(120);
       expect(bound()).toEqual([
         expect.stringContaining(
-          `has waited 2 hours on its crewmate's own check-back, with nothing of its running: "the vendor's sandbox to reset", due in 1h. It no longer counts as the task moving, so the idle ladder now watches the task.`,
+          `has waited 2 hours on its helper's own check-back, with nothing of its running: "the vendor's sandbox to reset", due in 1h. It no longer counts as the task moving, so the idle ladder now watches the task.`,
         ),
       ]);
       expect(h.sorts.filter(({ rule }) => rule === "job-bound")).toHaveLength(1);
@@ -703,9 +699,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       "Discard",
     ]);
     expect(card?.body).toBe(
-      "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>" +
+      "<p>It stopped with nothing running and no question for you. It was nudged once, and your GM was told twice, and nothing has moved since.</p>" +
         "<p>What it last said: Done with step one.</p>" +
-        "<p>Nudge tells it to finish or say what is in its way. Back to backlog parks it with its work kept until you start it, and your first mate hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>",
+        "<p>Nudge tells it to finish or say what is in its way. Back to backlog parks it with its work kept until you start it, and your GM hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>",
     );
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "idle-card" });
     // The card's row records what went up, a line with no wake to type.
@@ -740,7 +736,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ["Discard", false],
     ]);
     expect(card?.body).toContain(
-      "<p>It stopped with nothing running and no question for you. Your first mate was told twice, and nothing has moved since.</p>",
+      "<p>It stopped with nothing running and no question for you. Your GM was told twice, and nothing has moved since.</p>",
     );
     expect(card?.body).toContain("there is no Nudge");
 
@@ -1026,11 +1022,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       arrange?: (harness: Harness) => void | Promise<void>;
     }> = [
       {
-        name: "a crewmate's decision card",
+        name: "a helper's decision card",
         arrange: ({ specs }) => {
           specs[0]?.onCard?.({
             title: "Pick a course",
-            body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+            body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
             actions: [
               { id: "hold", label: "Hold course" },
               { id: "change", label: "Plot new course", default: true },
@@ -1053,11 +1049,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           }),
       },
       {
-        name: "the crewmate's sign-in card",
+        name: "the helper's sign-in card",
         arrange: ({ supervisor, taskId }) =>
           supervisor.cards.hostCards.addAuthDecisionCard(
             `card-auth-${taskId}`,
-            "crewmate 1",
+            "helper 1",
             "Sign in.",
             {
               taskId,
@@ -1121,7 +1117,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     const named = await stopped();
     named.supervisor.cards.hostCards.addAuthDecisionCard(
       `card-auth-${named.taskId}`,
-      "crewmate 1",
+      "helper 1",
       "Sign in.",
     );
     await named.at(minutes(10));
@@ -1146,7 +1142,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     await endTurn(crewmate, taskId);
     await at(minutes(20));
     expect(idleWakes(ops).map((wake) => wake.split("\n")[0])).toEqual([
-      `[fm-op] crewmate 1 on task ${taskId} "Job" has been idle for 20m with nothing running, nothing queued and only the note "Released 0.1.30" (${note.id}) up, which asks the captain nothing; the host's nudge did not move it. If that note is its outcome, steer it to report waiting on the captain naming the note, never to post it again. Its last report: Done with step one.`,
+      `[fm-op] helper 1 on task ${taskId} "Job" has been idle for 20m with nothing running, nothing queued and only the note "Released 0.1.30" (${note.id}) up, which asks the user nothing; the host's nudge did not move it. If that note is its outcome, steer it to report waiting on the user naming the note, never to post it again. Its last report: Done with step one.`,
     ]);
     expect(ledgerFacts.at(-1)).toMatchObject({ kind: "idle-stall", note });
 

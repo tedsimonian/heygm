@@ -1685,7 +1685,7 @@ const VIEW_COMMANDS: Partial<Record<BoardView, string>> = {
 function CommandKey({ target, drawn }: { target: string; drawn: string }) {
   return (
     <span className="fm-board-key" data-board-command-key={target} aria-hidden="true">
-      {drawn}
+      <KeyCap>{drawn}</KeyCap>
     </span>
   );
 }

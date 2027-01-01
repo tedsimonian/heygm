@@ -143,7 +143,7 @@ describe("a paired window controls the first mate's settings after a safe-mode b
             action: "panels-switch",
             evidence: "Turn my panels back on",
           }),
-        ).rejects.toThrow("stays with the captain");
+        ).rejects.toThrow("stays with the user");
         expect((await core.dispatch("inf:shell:preferences", [])).panels.enabled).toBe(!enabled);
       }
       expect((await view.invoke("inf:settings:panels:set", [enabled])).enabled).toBe(enabled);

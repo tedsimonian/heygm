@@ -5,8 +5,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { makeBoard } from './board';
+import { makeCircuit } from './circuit';
 import { cartridge, makeConsole } from './models';
-import { TRY, coin, face, games, jump, party, wake } from './pixels';
+import { TRY, coin, effort, face, games, jump, jumpGame, party, stepFace, wake } from './pixels';
 
 const UNIT = 100; // pixels of the page in one unit of the scene
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -50,7 +51,9 @@ const REST_PHONE = [
 	[0.16, 0.97, 0.62, -0.16],
 	[0.85, 0.965, 0.62, 0.16],
 ];
+const PLUG = 0.7; // the part of each step in which its cartridge travels. The rest is time to read.
 const TURN = 7.5; // seconds for one cartridge to go in, play and come back
+const PACE = 2.4; // steps in a second, at most, where the steps are a list that scrolls by
 
 export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -80,19 +83,18 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 
 	const gm = makeConsole();
 	const cells = [...home.querySelectorAll<HTMLElement>('[data-cell]')];
-	const carts = Array.from({ length: Math.max(cells.length, REST.length) }, (_, i) => cartridge(i, i === cells.length - 1));
-	const helper = cartridge(5);
-	const sockets = cells.map(() => new THREE.Mesh(socketShape(), new THREE.MeshBasicMaterial({ transparent: true })));
-	const track = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true }));
-	const spark = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.13), new THREE.MeshBasicMaterial({ color: '#ffbe2e', toneMapped: false }));
-	scene.add(gm.group, ...carts, helper, ...sockets, track, spark);
+	const carts = Array.from({ length: Math.max(cells.length, REST.length) }, (_, i) => cartridge(Number(cells[i]?.dataset.cell ?? i), i));
+	const helper = cartridge(5, 2);
+	const circuit = makeCircuit(cells.length);
+	circuit.group.position.z = -0.45;
+	scene.add(gm.group, ...carts, helper, circuit.group);
 
 	// The places on the page
 	const find = <T extends HTMLElement>(q: string) => home.querySelector<T>(q)!;
 	const hero = find('.top');
 	const talk = find('.talk');
 	const map = find('.map');
-	const list = find('.map nav');
+	const tell = [...find('.map .tell').children]; // the opening words, then the words of each step
 	const pay = find('.pay');
 	const end = find('.end');
 	const stops = [...home.querySelectorAll<HTMLElement>('[data-console]')].map((el) => ({
@@ -102,33 +104,54 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	}));
 	const shots = [...home.querySelectorAll<HTMLInputElement>('[name=shot]')];
 
+	// A finger moves the page before the scene can follow, so what stood on the page shook beside its words. There the
+	// canvas lies on the page and scrolls with it, a little taller than the screen, and only its place is set again here.
+	const onPage = matchMedia('(pointer: coarse)').matches;
+	const sheet = canvas.parentElement!;
+	const screen = document.createElement('i');
+	if (onPage) {
+		sheet.classList.add('on-page');
+		screen.className = 'screen';
+		sheet.append(screen);
+	}
+	// The styles hold the steps still on a wide window, and let them scroll by as a list on the others.
+	const holds = matchMedia('(min-width: 60.01rem) and (min-height: 40rem)');
+
 	let w = 0;
 	let h = 0;
+	let spare = 0; // how much taller the canvas is than the screen, above and below
 	let deep = 1;
 	let detail = 2;
 	let phone = false;
 	function resize() {
-		const nw = canvas.clientWidth;
-		const nh = canvas.clientHeight;
+		const nw = onPage ? sheet.clientWidth : canvas.clientWidth;
+		const nh = onPage ? screen.clientHeight : canvas.clientHeight;
 		if (nw === w && nh === h) return;
 		w = nw;
 		h = nh;
 		phone = w < 960;
 		renderer.setPixelRatio(Math.min(devicePixelRatio, detail < 2 ? 1 : w * h > 2.5e6 ? 1.25 : phone ? 2 : 1.75));
-		renderer.setSize(w, h, false);
+		spare = onPage ? Math.round(h * 0.2) : 0;
+		renderer.setSize(w, h + spare * 2, false);
+		if (onPage) {
+			canvas.style.height = `${h + spare * 2}px`;
+			// It reaches up behind the header of the page.
+			sheet.style.top = `${-home.getBoundingClientRect().top - scrollY}px`;
+		}
 		deep = h / UNIT / 2 / Math.tan((camera.fov * Math.PI) / 360);
 		camera.aspect = w / h;
 		camera.position.z = deep;
 		camera.near = 1;
 		camera.far = deep + 20;
+		if (onPage) camera.setViewOffset(w, h, 0, -spare, w, h + spare * 2);
 		camera.updateProjectionMatrix();
 		sun.position.set(-3.5, 6, 11);
 		const across = w / UNIT / 2 + 1;
-		const down = h / UNIT / 2 + 1;
+		const down = (h / 2 + spare) / UNIT + 1;
 		Object.assign(sun.shadow.camera, { left: -across, right: across, top: down, bottom: -down, near: 0.5, far: 40 });
 		sun.shadow.camera.updateProjectionMatrix();
 		const far = 1 + 1.6 / deep;
-		board.resize((w / UNIT) * far, (h / UNIT) * far);
+		board.resize((w / UNIT) * far, ((h + spare * 2) / UNIT) * far);
 	}
 	function repaint() {
 		const css = getComputedStyle(document.documentElement);
@@ -136,8 +159,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		const color = (name: string) => css.getPropertyValue(name).trim();
 		board.paint(color(dark ? '--panel' : '--line'), dark);
 		shade.material.opacity = dark ? 0.5 : 0.2;
-		track.material.color.set(dark ? '#6d5a35' : '#c9ab6b');
-		for (const s of sockets) s.material.color.set(color('--page-2'));
+		circuit.paint(dark);
 		scene.environmentIntensity = dark ? 0.3 : 0.38;
 	}
 
@@ -150,10 +172,15 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	const tilt = { x: 0, y: 0 };
 	let clock = 0;
 	let hop = 0; // jumps to 1 when a cartridge clicks in, then falls back to 0
+	let come = 0; // how many steps the scene has shown, where they scroll by
 	let lastIn = '';
 	let talkStart = -1;
 	let played = false; // the person chose Before or After
+	const mine = jumpGame();
+	let playing = false; // the person plays the jump themselves
 	let shown = 0;
+	let lastTold = 0;
+	let toldFor = 9; // seconds since the words of the steps changed
 
 	/** Moves a cartridge between its own place and the slot of the console. `k` is 0 at its place and 1 in the slot. */
 	function travel(o: THREE.Object3D, from: Pose, home: Pose, k: number, out = 0) {
@@ -173,6 +200,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		clock += dt;
 		const t = clock;
 		const scroll = scrollY / UNIT;
+		if (onPage) canvas.style.transform = `translateY(${scrollY - spare}px)`;
 		const box = (el: Element) => el.getBoundingClientRect();
 		const rHero = box(hero);
 		const rTalk = box(talk);
@@ -180,7 +208,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		const rPay = box(pay);
 		const rEnd = box(end);
 
-		board.update(t, scroll);
+		board.update(t, scroll, onPage ? 1 + 1.6 / deep : 0);
 
 		// Where the console is: at its place in this part of the page, or on its way to the next one.
 		const middle = h / 2;
@@ -224,7 +252,7 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		const mapOn = rMap.top < h * 1.2 && rMap.bottom > -h * 0.2;
 		let inside = -1; // which cartridge plays on the screen
 		const clicked = (name: string) => {
-			if (name && name !== lastIn) hop = 1;
+			if (name && name !== lastIn && (holds.matches || hop === 0)) hop = 1;
 			lastIn = name;
 		};
 		let slot = '';
@@ -260,40 +288,61 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			travel(o, at, pose, k);
 		});
 
-		// The steps: one cartridge after another leaves the console and clicks into its place.
-		for (const s of sockets) s.visible = mapOn;
-		track.visible = spark.visible = mapOn;
+		// The steps: one cartridge after another leaves the console and plugs into the board.
+		// Its signal runs on to the next connector, and its words appear.
+		circuit.group.visible = mapOn;
+		let told = 0; // the step that the words are about, counted from 1
+		let plugged = 0;
+		let carried = 0; // from 0 to 1 while a cartridge is on its way
 		if (mapOn) {
-			const rList = box(list);
-			const pinned = rMap.height > h * 1.4;
-			const done = pinned ? clamp(-rMap.top / (rMap.height - h)) / 0.86 : (h * 0.82 - rList.top) / (rList.height + h * 0.1);
-			const places = cells.map((c) => {
-				const r = box(c);
-				return { x: px(r.left + r.width / 2), y: py(r.top + r.height / 2), s: Math.min(r.width / 1.75, r.height / 2.05) / UNIT };
+			const places = cells.map(box);
+			let due: number; // how far the page has come
+			if (holds.matches) come = due = (clamp(-rMap.top / (rMap.height - h)) / 0.76) * cells.length;
+			else {
+				// Each cartridge comes with its own row. After a quick swipe the scene takes its time for the last one,
+				// and the ones before it are in their places already.
+				due = places.reduce((sum, r) => sum + clamp((h * 0.92 - r.top) / (h * 0.3)), 0);
+				come = clamp(come, due - 1, due + 1);
+				come += clamp(due - come, -dt * PACE, dt * PACE);
+			}
+			const steps = come;
+			plugged = clamp(Math.floor(steps + 1 - PLUG), 0, cells.length);
+			const named = clamp(Math.floor(due + 1 - PLUG), 0, cells.length);
+			told = plugged;
+			const spots = places.map((r) => {
+				const s = (Math.min(r.width / 1.75, r.height / 2.2) / UNIT) * 0.98;
+				return { x: px(r.left + r.width / 2), y: py(r.top + r.height / 2) + s * 0.06, s, top: py(r.top) };
 			});
-			layTrack(track, places);
-			const steps = done * places.length;
-			places.forEach((p, i) => {
-				sockets[i].position.set(p.x, p.y, -0.42);
-				sockets[i].scale.setScalar(p.s);
-				const k = 1 - clamp(steps - i);
+			spots.forEach((p, i) => {
 				const o = carts[i];
-				o.visible = k < 1;
-				const over = cells[i].parentElement!.matches(':hover, :focus-within') ? 1 : 0;
+				const li = cells[i].closest('li')!;
+				const go = clamp((steps - i) / PLUG); // 0 in the console, 1 in the board
+				o.visible = go > 0;
+				if (go > 0 && go < 1) carried = go;
+				const over = go === 1 && li.matches(onPage ? ':focus-within' : ':hover, :focus-within') ? 1 : 0;
+				if (over) told = i + 1;
 				o.userData.up = mix(o.userData.up ?? 0, over, Math.min(1, dt * 12));
 				const up = o.userData.up as number;
-				travel(o, { x: p.x, y: p.y + up * 0.16, z: -0.2 + up * 0.5, s: p.s * (1 + up * 0.1), rx: -0.16 + up * 0.1, ry: up * Math.sin(t * 5) * 0.16, rz: 0 }, pose, k * 0.72);
-				cells[i].parentElement!.classList.toggle('on', k < 0.12);
+				// One that never flew, because the page went by too fast, grows in its place.
+				o.userData.grown = go === 0 ? 0 : go < 1 || dt === 0 ? 1 : Math.min(1, (o.userData.grown ?? 0) + dt * 4);
+				p.s *= 0.6 + 0.4 * ease(o.userData.grown);
+				const high = 0.75 * p.s * (1 - click(clamp((go - 0.84) / 0.16)));
+				const at: Pose = { x: p.x, y: p.y + high, z: 0.1, s: p.s * (1 + up * 0.05), rx: -0.1, ry: up * Math.sin(t * 5) * 0.12, rz: 0 };
+				if (holds.matches) travel(o, at, pose, (1 - clamp(go / 0.8)) * 0.72);
+				else {
+					// The console is far away up the page, so the cartridge comes in from the edge beside its row, clear of the words.
+					const off = 1 - ease(clamp(go / 0.8));
+					put(o, { ...at, x: mix(at.x, -w / UNIT / 2 - p.s * 1.2, off), y: at.y + off * 0.3, z: at.z + off * 0.8, rz: off * 0.5 });
+				}
+				li.classList.toggle('in', i < named);
 			});
-			// A light runs along the steps that are done.
-			const reach = clamp(steps, 0, places.length - 1);
-			const s = (t * 2.2) % Math.max(1, reach + 1);
-			const a = places[Math.min(Math.floor(s), places.length - 2)];
-			const b = places[Math.min(Math.floor(s), places.length - 2) + 1];
-			const along = ease(s % 1);
-			spark.visible = reach > 0.9 && s < reach && Math.abs(a.y - b.y) < 0.2;
-			spark.position.set(mix(a.x, b.x, along), mix(a.y, b.y, along), -0.36);
+			const again = circuit.update(spots, plugged, dt);
+			cells.forEach((c, i) => c.closest('li')!.classList.toggle('now', i === told - 1 || i === again));
+			tell.forEach((el, i) => el.classList.toggle('on', i === told));
+			if (plugged > 0) slot = `step${plugged}`;
 		}
+		toldFor = told === lastTold ? toldFor + dt : 0;
+		lastTold = told;
 
 		// "The first jump is too hard": the jump fails, a helper goes in, and the jump works.
 		const talking = rTalk.top < h * 0.55 && rTalk.bottom > h * 0.45;
@@ -336,17 +385,20 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		else if (talkStart >= 0 && !heroOnly(rTalk)) {
 			if (after !== (shown === 1)) shown = after ? 1 : 0;
 			const since = after ? Math.max(0, lap - TRY * 2 - 1.5) : lap > TRY * 5 ? lap - TRY * 5 - 1.6 : lap;
-			jump(p, played ? t : since, after);
+			if (playing) mine.draw(p, dt, t, after);
+			else jump(p, played ? t : since, after);
 		} else if (inside >= 0) games[inside % games.length](p, t);
 		else if (paying) t % 6 < 4.6 ? (t % 3 < 1.7 ? coin(p, t) : face(p, t, 0, 0, 'asking')) : face(p, t, 0, 0, 'proud');
+		else if (mapOn && carried > 0.5) effort(p, t, 1);
+		else if (mapOn && told > 0) stepFace(p, t, told - 1, toldFor);
 		else if (endOn && t % 8 > 4) party(p, t);
-		else face(p, t, lookX, lookY, hop > 0 || (mapOn && t % 5 > 3.8) ? 'proud' : 'happy');
+		else face(p, t, lookX, lookY, hop > 0 ? 'proud' : 'happy');
 		gm.texture.needsUpdate = true;
 
 		// Buttons go down while a game plays.
-		const playing = inside >= 0 || talkStart >= 0;
-		gm.buttons.forEach((b, i) => (b.position.z = playing && Math.sin(t * 7 + i * 2.1) > 0.75 ? -0.07 : 0));
-		gm.pad.position.z = playing && Math.sin(t * 5) > 0.6 ? -0.05 : 0;
+		const busy = inside >= 0 || talkStart >= 0;
+		gm.buttons.forEach((b, i) => (b.position.z = busy && Math.sin(t * 7 + i * 2.1) > 0.75 ? -0.07 : 0));
+		gm.pad.position.z = busy && Math.sin(t * 5) > 0.6 ? -0.05 : 0;
 
 		renderer.render(scene, camera);
 	}
@@ -369,7 +421,8 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			slow = 0;
 			detail--;
 			if (detail === 0) sun.castShadow = false;
-			w = 0;
+			w = 0; // Makes resize() set the new number of pixels
+			resize();
 		}
 		frame(paused ? 0 : dt);
 	};
@@ -385,7 +438,11 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 		look.ty = clamp((e.clientY - h / 2 + gm.group.position.y * UNIT) / (h / 2), -1, 1);
 		look.seen = clock;
 	});
-	for (const s of shots) s.addEventListener('change', () => (played = true));
+	for (const s of shots) 
+		s.addEventListener('change', () => {
+			played = true;
+			mine.again();
+		});
 	new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 	repaint();
 	resize();
@@ -393,11 +450,17 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 	run();
 
 	return {
+		/** The person holds the jump button, or lets it go. */
+		jump(down: boolean) {
+			playing = played = true;
+			mine.hold(down);
+		},
 		pause(yes: boolean) {
 			paused = yes;
 		},
 		stop() {
 			cancelAnimationFrame(raf);
+			sheet.classList.remove('on-page');
 			document.removeEventListener('visibilitychange', run);
 			renderer.dispose();
 		},
@@ -405,47 +468,4 @@ export function startStage(home: HTMLElement, canvas: HTMLCanvasElement) {
 			canvas.addEventListener('webglcontextlost', what, { once: true });
 		},
 	};
-}
-
-/** A soft square hole for a cartridge, 1.75 wide. */
-function socketShape() {
-	const s = new THREE.Shape();
-	const [x, y, r] = [0.88, 1.02, 0.16];
-	s.moveTo(-x + r, -y).lineTo(x - r, -y).quadraticCurveTo(x, -y, x, -y + r).lineTo(x, y - r).quadraticCurveTo(x, y, x - r, y);
-	s.lineTo(-x + r, y).quadraticCurveTo(-x, y, -x, y - r).lineTo(-x, -y + r).quadraticCurveTo(-x, -y, -x + r, -y);
-	return new THREE.ShapeGeometry(s, 6);
-}
-
-/** Three gold lines from each step to the next one, also around the corner to the next row. */
-function layTrack(track: THREE.Mesh, places: { x: number; y: number; s: number }[]) {
-	const v: number[] = [];
-	const bar = (ax: number, ay: number, bx: number, by: number) => {
-		const [x0, x1] = [Math.min(ax, bx) - 0.012, Math.max(ax, bx) + 0.012];
-		const [y0, y1] = [Math.min(ay, by) - 0.012, Math.max(ay, by) + 0.012];
-		v.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0);
-	};
-	for (let i = 0; i < places.length - 1; i++) {
-		const a = places[i];
-		const b = places[i + 1];
-		for (const o of [-0.09, 0, 0.09]) {
-			if (Math.abs(a.y - b.y) < 0.2) bar(a.x, a.y + o, b.x, b.y + o);
-			else {
-				const right = a.x + a.s * 1.15 + o;
-				const left = b.x - b.s * 1.15 + o;
-				const mid = (a.y + b.y) / 2 + o * 0.6;
-				bar(a.x, a.y + o, right, a.y + o);
-				bar(right, a.y + o, right, mid);
-				bar(right, mid, left, mid);
-				bar(left, mid, left, b.y + o);
-				bar(left, b.y + o, b.x, b.y + o);
-			}
-		}
-	}
-	const old = track.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
-	if (old?.array.length === v.length) {
-		(old.array as Float32Array).set(v);
-		old.needsUpdate = true;
-	} else track.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-	track.frustumCulled = false;
-	track.position.z = -0.45;
 }

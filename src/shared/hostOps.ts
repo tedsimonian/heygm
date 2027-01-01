@@ -1,3 +1,4 @@
+import { FIX_PLAYER_NOTE_OP } from "./game/playerNoteOp.ts";
 import { CHANGE_SETTING_OP } from "./settingPress.ts";
 import { TERMINAL_STEP_OP } from "./terminalStep.ts";
 
@@ -96,6 +97,8 @@ export const HOST_OPS = [
   "secrets-decision",
   "secrets-keep",
   "turn-on-event-screen",
+  // Starts the work on one of a game's player notes (`arg` = the game's folder id and the note's, joined by a colon).
+  FIX_PLAYER_NOTE_OP,
   "secrets-bring",
   CHANGE_SETTING_OP,
   "answer-run-card",

@@ -1,5 +1,14 @@
-import { chmodSync, mkdirSync, readlinkSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
+import Database from "better-sqlite3";
 import { describe, expect, it } from "vitest";
 import { LINK_ROWS, outside, snapshot, writeFiles } from "../../../tests/helpers/folderTrip";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -53,6 +62,60 @@ describe("handing a task's folders over to the first mate", () => {
     expect(snapshot(join(folders.aside, ...STAGED_SKILLS, "design"))).toEqual({
       "SKILL.md": "file content of SKILL.md\n",
     });
+  });
+
+  // SQLite finds a log by its name alone: an older copy's log left beside the database that landed
+  // was read into it, and both conversations lost steps.
+  it("keeps each side's database with its own log", async () => {
+    const root = scratchDir("heygm-hand-over-database-");
+    const folders = taskFolders(root);
+    const at = (folder: string) => join(folder, "sessions", "conversation.db");
+    const steps = (file: string) => {
+      const db = new Database(file);
+      try {
+        return db.prepare("SELECT name FROM steps ORDER BY rowid").pluck().all();
+      } finally {
+        db.close();
+      }
+    };
+    const older = new Database(at(folders.home));
+    older.pragma("journal_mode = WAL");
+    older.pragma("wal_autocheckpoint = 0");
+    older.exec("CREATE TABLE steps (name TEXT)");
+    older.pragma("wal_checkpoint(TRUNCATE)");
+    older.exec("INSERT INTO steps VALUES ('older, only in its log')");
+    // What a program that was killed leaves: the database and its log, never folded together.
+    const killed = join(root, "killed");
+    mkdirSync(killed);
+    for (const suffix of ["", "-wal"])
+      copyFileSync(`${at(folders.home)}${suffix}`, join(killed, `db${suffix}`));
+    older.close();
+    for (const suffix of ["", "-wal"])
+      copyFileSync(join(killed, `db${suffix}`), `${at(folders.home)}${suffix}`);
+    const newer = new Database(at(folders.work));
+    newer.exec("CREATE TABLE steps (name TEXT); INSERT INTO steps VALUES ('newer')");
+    newer.close();
+
+    await handOver(root, folders);
+
+    expect(existsSync(`${at(folders.home)}-wal`)).toBe(false);
+    expect(steps(at(folders.home))).toEqual(["newer"]);
+    expect(steps(at(folders.aside))).toEqual(["older, only in its log"]);
+  });
+
+  it("keeps the log that came with the service's database, whichever of the two lands first", async () => {
+    const root = scratchDir("heygm-hand-over-both-logs-");
+    const folders = taskFolders(root);
+    for (const [name, folder] of Object.entries({ work: folders.work, home: folders.home }))
+      for (const file of ["a.db", "a.db-wal"])
+        writeFileSync(join(folder, "sessions", file), `${name} ${file}`);
+
+    await handOver(root, folders);
+
+    for (const file of ["a.db", "a.db-wal"]) {
+      expect(readFileSync(join(folders.home, "sessions", file), "utf8")).toBe(`work ${file}`);
+      expect(readFileSync(join(folders.aside, "sessions", file), "utf8")).toBe(`home ${file}`);
+    }
   });
 
   /**

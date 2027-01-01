@@ -262,7 +262,7 @@ export function queueWaitOf(
     };
   }
   if (record.startPolicy === "on-request" || awaitsGo)
-    return dated("Waiting for the first mate’s go", since);
+    return dated("Waiting for the GM’s go", since);
   const placement = record.shape?.placement_wait;
   if (placement) {
     const at = placement.since === undefined ? undefined : Math.max(since, placement.since);

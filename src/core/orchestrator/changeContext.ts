@@ -20,6 +20,8 @@ import { seatTool } from "../axi/appToolWords";
 import type { Batches } from "../batches/batches";
 import { fixBase } from "../batches/combine";
 import { declarationOf, heldVersions } from "../batches/line";
+import type { GameChecksHost } from "../factory/gameChecks";
+import type { JudgeAsker } from "../factory/gameJudge";
 import {
   type Forge,
   ForgeBranchMissing,
@@ -31,6 +33,7 @@ import {
   isForkReview,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
+import type { Playtests } from "../playtest/playtests";
 import { currentChange, openedByTask, storyNumberOf } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
@@ -128,6 +131,12 @@ export type ChangeDeliveryOptions = {
    * to act on. A wake with `once` goes out once per task and name.
    */
   steer?: (taskId: string, wake: TypedWake) => void;
+  /** The playtester HeyGM's checks of a game run through (docs/game-map.md). */
+  playtests?: Pick<Playtests, "run" | "watch"> | undefined;
+  /** What the checks of a game know of the project and its helpers. */
+  games?: Pick<GameChecksHost, "isGame" | "teachesMaps">;
+  /** Who judges a version of a game against the person's vision; read late, since the models come after. */
+  judge?: () => JudgeAsker | undefined;
   /**
    * Whether an enabled runbook asks for the comment wake (docs/forge.md,
    * "Comments on a pull request"), read at each use. Absent or false, no
@@ -841,5 +850,5 @@ export function placeWords(forge: Forge): string {
 }
 
 export function crewSignInText(fact: SignInFact): string {
-  return `${notSignedInText(fact.name, fact.host)}. Report this as a blocker: the captain signs in to ${fact.name} in the app's Settings. Do not sign in yourself, and do not look for another way in.`;
+  return `${notSignedInText(fact.name, fact.host)}. Report this as a blocker: the user signs in to ${fact.name} in the app's Settings. Do not sign in yourself, and do not look for another way in.`;
 }

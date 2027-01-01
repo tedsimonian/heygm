@@ -104,14 +104,14 @@ test("the card list keeps within the stage's room and sizes its key column to th
   await expect.poll(overPager).toBe(0);
 
   // Section: the folded first mate card widens nothing: every drawn key cell
-  // is as wide as the others, and the column grows only once its row draws.
+  // is as wide as the others.
   const folded = keyWidths();
   expect(new Set(folded).size, "every waiting row's key column is one width").toBe(1);
 
   // Section: open, the fold still ends above the pager, the first mate row's
   // key is whole, and every row, waiting or put aside, keeps one key column.
   await userEvent.click(asideLine() as HTMLButtonElement);
-  await expect.poll(() => firstmateKey()?.textContent).toMatch(/ · First mate$/);
+  await expect.poll(() => firstmateKey()?.textContent).toMatch(/ · GM$/);
   const asideWords = [
     ...document.querySelectorAll<HTMLElement>("[data-card-list-resting] [data-list-aside-row]"),
   ].map((row) => row.textContent ?? "");
@@ -119,13 +119,14 @@ test("the card list keeps within the stage's room and sizes its key column to th
     expect(asideWords.filter((words) => words.includes(title))).toHaveLength(1);
   expect(asideWords.filter((words) => words.includes(TASK_WORDS))).toEqual([]);
   const key = firstmateKey();
-  if (!key) throw new Error("The open fold drew no first mate row");
-  expect(key.scrollWidth, "the first mate row's key is drawn whole").toBeLessThanOrEqual(
-    key.clientWidth,
-  );
+  if (!key) throw new Error("The open fold drew no GM row");
+  expect(key.scrollWidth, "the GM row's key is drawn whole").toBeLessThanOrEqual(key.clientWidth);
   const open = keyWidths();
   expect(new Set(open).size, "every row's key column is one width").toBe(1);
-  expect(open[0], "the drawn first mate row widens the column").toBeGreaterThan(folded[0] ?? 0);
+  // "GM" fits the column's smallest width, so its row may leave the width as it was.
+  expect(open[0], "the drawn GM row never narrows the column").toBeGreaterThanOrEqual(
+    folded[0] ?? 0,
+  );
   expect(overPager()).toBe(0);
 
   // Section: folding it again gives the room back.

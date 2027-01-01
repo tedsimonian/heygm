@@ -146,7 +146,7 @@ export class ProjectChanges {
       body:
         found === "folder-address"
           ? `${saidMark(said("projectsAddressDiffers"), "p")}${changeRows(offer, this.options.devices())}${saidMark(said("projectsAddressKept"), "p")}`
-          : `<p>Your first mate asks for this project change. Nothing changes until you click Apply change.</p>${changeRows(offer, this.options.devices())}<p>Your project keeps its history and key.</p>`,
+          : `<p>Your GM asks for this project change. Nothing changes until you click Apply change.</p>${changeRows(offer, this.options.devices())}<p>Your project keeps its history and key.</p>`,
       actions: [
         {
           id: `apply-${offer.token}`,
@@ -165,7 +165,7 @@ export class ProjectChanges {
     });
     return {
       cardId,
-      text: `The app's exact-change card is up (${cardId}). Nothing changes until the captain clicks Apply change. Do not write another card or start work that needs the change; you hear how they answered.`,
+      text: `The app's exact-change card is up (${cardId}). Nothing changes until the user clicks Apply change. Do not write another card or start work that needs the change; you hear how they answered.`,
     };
   }
 
@@ -299,7 +299,7 @@ export class ProjectChanges {
     });
     return {
       cardId,
-      text: `The app's move card is up (${cardId}). Nothing moves until the captain clicks Apply move. Do not write another card or start work that needs the move; you hear how they answered.`,
+      text: `The app's move card is up (${cardId}). Nothing moves until the user clicks Apply move. Do not write another card or start work that needs the move; you hear how they answered.`,
     };
   }
 

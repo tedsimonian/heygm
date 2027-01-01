@@ -6,6 +6,7 @@ import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import {
   ADDRESSES,
+  afterNextFrame,
   button,
   gone,
   held,
@@ -89,9 +90,9 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
     for: "update",
     deviceId: studio.id,
   });
-  const studioQuestion = await shown(`[data-device-password-question="${studioAddress}"]`);
+  await afterNextFrame();
   expect(workerQuestion.isConnected).toBe(true);
-  expect(studioQuestion.closest("[data-worker-update]")).toBeNull();
+  expect(document.querySelector(`[data-device-password-question="${studioAddress}"]`)).toBeNull();
 
   // Each reply goes to the flow that asked it, and the worker's ending leaves the Studio's.
   workerAnswer = held<UpdateAnswer>();
@@ -102,7 +103,10 @@ test("an earlier update's password question and the Ubuntu worker's each stay wi
     .toEqual([worker.id, { password: "worker-pw", address }]);
   workerAnswer.resolve(worker);
   await gone('[data-worker-update="mini"]');
-  expect(studioQuestion.isConnected).toBe(true);
+  // The Studio's stands on its own page, which is next as the worker's is left.
+  await userEvent.click(await shown("[data-settings-back] button"));
+  const studioQuestion = await shown(`[data-device-password-question="${studioAddress}"]`);
+  await shown('[data-device-row="studio"]');
   await userEvent.type(studioQuestion.querySelector("input") as HTMLInputElement, "studio-pw");
   await userEvent.click(button(studioQuestion, "Update"));
   await expect

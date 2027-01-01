@@ -5,9 +5,10 @@
 .fm-gate {
   /* A window overlay like the card layer: the character and the input are
      window-centred, so the caption must be too - never the stage's centre,
-     which an unpaired rail shifts. The width still follows the stage. */
+     which an unpaired rail shifts. Beside an open side place all of them stand
+     in the middle of what is left. The width still follows the stage. */
   position: fixed;
-  left: 50%; /* physical: centred on the window, which mirrors to itself */
+  left: calc(50% + var(--stage-shift, 0px)); /* physical: the side place is on the right */
   /* A refused notice can lift the input's foot. Keep setup above it, with at
      least one scrollable band even in the smallest window. */
   top: min(
@@ -33,7 +34,6 @@
   /* The band is bounded: content that does not fit scrolls inside it and
      never reaches what stands below. */
   overflow-y: auto;
-  scrollbar-width: thin;
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
@@ -54,8 +54,9 @@
 
 .fm-gate-display {
   margin: 0;
+  font-family: var(--font-title);
   font-size: var(--text-xl);
-  font-weight: var(--weight-light);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-tight);
   color: var(--fg-1);
@@ -68,33 +69,25 @@
   color: var(--fg-2);
 }
 
-/* Where the first mate lives (INF-6207): three equal cards in one row,
-   each a button whose line says what happens before it is pressed. Each card
-   keeps a third of the row, so the fewer an organization's policy leaves
-   stay that size, centred. */
+/* Where the first mate lives (INF-6207): equal cards, one under the other,
+   each a button whose line says what happens before it is pressed. */
 .fm-gate-choices {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-3);
-  width: min(720px, 100%);
+  display: grid;
+  gap: 8px;
+  width: min(440px, 100%);
 }
 
 .fm-gate-choice {
-  flex: 0 0 calc((100% - 2 * var(--space-3)) / 3);
   min-width: 0;
-  /* A run with no space breaks at the card's edge. A scrollbar that takes
-     room, as on Linux and on a Mac set to always show them, narrows every
-     card, so whether a run fits must not depend on that setting. */
   overflow-wrap: anywhere;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 2px;
-  padding: var(--space-2) var(--space-3);
+  padding: 10px 16px;
   text-align: start;
   font: inherit;
   color: var(--fg-2);
   background: var(--bg-1);
-  border: 1px solid var(--line-1);
+  border: 2px solid var(--line-1);
   border-radius: var(--radius-m);
   cursor: pointer;
   transition:
@@ -103,13 +96,13 @@
 }
 
 .fm-gate-choice:hover {
-  background: var(--bg-2);
-  border-color: var(--line-2);
+  background: var(--bg-3);
+  border-color: var(--acrylic-border);
 }
 
 .fm-gate-choice-name {
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--fg-1);
 }
 
@@ -119,43 +112,114 @@
   overflow-wrap: anywhere;
 }
 
-/* The question reads as the introduction's second line, so the choices and
-   the move line fit the band at the usual window size. */
-.fm-gate-sub[data-mac-choice] + .fm-gate-sub[data-gate-where] {
-  margin-top: calc(-1 * var(--space-2));
-}
-
-/* A narrow stage stacks the cards; they stay equal. */
-@media (max-width: 640px) {
-  .fm-gate-choices {
-    flex-direction: column;
-  }
-
-  .fm-gate-choice {
-    flex-basis: auto;
-  }
-}
-
 .fm-gate-later {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
-/* Back to the three choices from an opened one. */
-.fm-gate-back {
-  padding: var(--space-1) var(--space-2);
-  font: inherit;
-  font-size: var(--text-sm);
-  color: var(--fg-2);
-  background: none;
-  border: 0;
-  border-radius: var(--radius-s);
-  cursor: pointer;
+/* The page's one main button, and the quiet one under it. */
+.fm-gate-acts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-2);
 }
 
-.fm-gate-back:hover {
-  color: var(--fg-1);
+.fm-gate-install {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(420px, 100%);
+}
+
+/* Where the GM lives, asked only of whoever looks for it: under the top bar, at the far end. */
+.fm-gate-corner {
+  position: fixed;
+  top: 56px;
+  inset-inline-end: 16px;
+  pointer-events: auto;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+/* An open side place keeps its tabs and its close button to itself. */
+html:has([data-side-place]) .fm-gate-corner:dir(ltr) {
+  inset-inline-end: calc(var(--occupied-rail-right) + 16px);
+}
+
+/* So does a panel at that end, collapsed too: its header and buttons stand up there. */
+html:not([data-rails-folded]):has(
+  [data-rail="right"]:not([data-side-place])
+    > [data-side-panel]:not([data-side-panel-off-rail], [hidden])
+) .fm-gate-corner:dir(ltr) {
+  inset-inline-end: calc(var(--rail-width) + 16px);
+}
+
+.fm-gate-corner[data-open="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The ways to a GM that runs already, as the same rows the AIs have. */
+.fm-gate[data-gate-step="running"] .fm-join-group {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fm-gate[data-gate-step="running"] .fm-join-row,
+.fm-gate[data-gate-step="running"] .fm-join-row .fm-connect-chips {
+  display: grid;
+  width: 100%;
+  max-width: 440px;
+}
+
+.fm-gate[data-gate-step="running"] .fm-join-row {
+  justify-items: stretch;
+}
+
+.fm-gate-install .fm-setup-progress {
+  margin: var(--space-2) 0;
+}
+
+.fm-gate[data-gate-step="running"] .fm-connect-chip {
+  min-height: 52px;
+  padding: 6px 16px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  border: 2px solid var(--line-1);
+  border-radius: var(--radius-m);
+}
+
+.fm-gate[data-gate-step="running"] .fm-connect-chip svg {
+  display: none;
+}
+
+/* The board is away while the gate asks, so the console stands high and the page under
+   it has the room its longest list needs. */
+html:has(.fm-gate[data-first-run-gate="open"]):has(.fm-cartridge-gm[data-alone="true"]) {
+  --gate-console: clamp(140px, 27vh, 250px);
+}
+
+html:has(.fm-gate[data-first-run-gate="open"]):has(.fm-cartridge-gm[data-alone="true"])
+  [data-character-frame] {
+  /* biome-ignore lint/complexity/noImportantStyles: the frame sets its top inline (HomeMate.tsx), which only !important outranks */
+  top: var(--gate-console) !important;
+}
+
+html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open"] {
+  top: calc(var(--gate-console) + clamp(62px, 10vh, 88px));
+}
+
+@media (min-height: 720px) {
+  .fm-gate[data-gate-step] .fm-gate-display {
+    font-size: var(--text-display);
+  }
+}
+
+html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open"] .fm-gate-inner {
+  margin-block: 0 auto;
 }
 
 /* Another computer by commands: numbered steps, each command with its Copy. */
@@ -219,17 +283,14 @@
 /* Short windows keep the Mac choice and a fresh check's cost visible in
    the scrolling band. Other subscription guidance can yield to the chips. */
 @media (max-height: 719px) {
+  .fm-gate .fm-ai-row {
+    min-height: 44px;
+  }
   .fm-gate-inner,
   .fm-gate-check {
     gap: var(--space-2);
   }
-  .fm-gate-sub:not(
-    [data-connecting],
-    [data-fresh-check-line],
-    [data-mac-choice],
-    [data-gate-where],
-    [data-stage-greeting-sub]
-  ) {
+  .fm-gate-sub:not([data-connecting], [data-fresh-check-line], [data-mac-choice]) {
     display: none;
   }
 }
@@ -264,71 +325,8 @@ html:has(.fm-gate[data-open="true"]) [data-prompt-dock] > :not([data-last-turn-s
   }
 }
 
-/* The empty-stage greeting (INF-9573; docs/first-launch.md): sits in the
-   gate caption's band under the first mate, with four outcome starters. No last
-   turn exists while firstTurnAt is null, so the band uses that room too. */
-.fm-stage-greeting {
-  bottom: calc(var(--prompt-floor) + var(--prompt-height) + var(--space-3));
-}
-
-.fm-stage-greeting-inner {
-  gap: var(--space-2);
-}
-
-.fm-stage-greeting-lead {
-  margin: var(--space-1) 0 0;
-  font-size: var(--text-sm);
-  color: var(--fg-3);
-}
-
-.fm-stage-greeting-starters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-  max-width: 100%;
-}
-
-.fm-stage-greeting-starter {
-  padding: var(--space-2) var(--space-3);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--fg-1);
-  background: var(--bg-1);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-m);
-  cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-.fm-stage-greeting-starter:hover:not(:disabled) {
-  background: var(--bg-2);
-  border-color: var(--accent);
-}
-
-.fm-stage-greeting-starter:disabled,
-
-
-
-
-@media (max-height: 719px) {
-  .fm-stage-greeting-inner {
-    gap: var(--space-1);
-  }
-  .fm-stage-greeting .fm-gate-display {
-    font-size: var(--text-lg);
-  }
-  .fm-stage-greeting-lead {
-    margin-block-start: 2px;
-  }
-  .fm-stage-greeting-starter {
-    padding: var(--space-1) var(--space-2);
-    font-size: var(--text-xs);
-  }
-  .fm-stage-greeting-firstmate-btn {
-    font-size: var(--text-xs);
-  }
+/* A choice sinks onto its edge while it is pressed, as the app's buttons do. */
+.fm-gate-choice:active {
+  translate: 0 var(--button-press);
+  box-shadow: none;
 }

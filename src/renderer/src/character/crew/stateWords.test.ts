@@ -12,8 +12,8 @@ import {
 const mate = (id: string, status: "working" | "idle", over: Partial<StateWordCrew> = {}) => ({
   id,
   status,
-  phase: "orbiting" as const,
-  work: status === "working" ? 1 : 0,
+  phase: "landed" as const,
+  asks: false,
   ...over,
 });
 
@@ -22,7 +22,6 @@ const base: Omit<StateWordInput, "now"> = {
   taught: { working: false, idle: false },
   visible: true,
   summaryOf: null,
-  reducedMotion: false,
 };
 
 function run(
@@ -47,6 +46,14 @@ describe("a state word", () => {
   it("does not teach an idle word from unknown last-known remote activity", () => {
     const result = run(NO_STATE_WORD, 0, 8000, () => ({
       crew: [mate("remote", "idle", { activityUnknown: true })],
+    }));
+    expect(result.view).toBeNull();
+    expect(result.taught).toEqual([]);
+  });
+
+  it("does not call a crewmate idle that asks the person something", () => {
+    const result = run(NO_STATE_WORD, 0, 8000, () => ({
+      crew: [mate("a", "idle", { asks: true })],
     }));
     expect(result.view).toBeNull();
     expect(result.taught).toEqual([]);
@@ -95,11 +102,7 @@ describe("a state word", () => {
     expect(gone.taught).toEqual([]);
   });
 
-  it("waits for the blend to settle and never shows on a spawning crewmate", () => {
-    const warming = run(NO_STATE_WORD, 0, 3000, () => ({
-      crew: [mate("a", "working", { work: 0.5 })],
-    }));
-    expect(warming.view).toBeNull();
+  it("never shows on a spawning crewmate", () => {
     const spawning = run(NO_STATE_WORD, 0, 3000, () => ({
       crew: [mate("a", "working", { phase: "spawning" })],
     }));
@@ -113,8 +116,8 @@ describe("a state word", () => {
   it.each([
     ["a card covers the stage", { visible: false }],
     ["its color changes", { crew: [mate("a", "idle")] }],
-    ["the crewmate leaves", { crew: [mate("a", "working", { phase: "leaving" })] }],
-    ["the crewmate is gone", { crew: [] }],
+    ["the helper leaves", { crew: [mate("a", "working", { phase: "leaving" })] }],
+    ["the helper is gone", { crew: [] }],
     ["its summary opens", { summaryOf: "a" }],
   ] as const)("is cancelled and counts for nothing when %s", (_name, cut) => {
     const showing = run(NO_STATE_WORD, 0, 4000, () => ({}));
@@ -143,13 +146,5 @@ describe("a state word", () => {
       taught: { working: true, idle: false },
     }));
     expect(second.taught).toEqual(["idle"]);
-  });
-
-  it("settles by state alone under reduced motion", () => {
-    const still = run(NO_STATE_WORD, 0, 8000, () => ({
-      crew: [mate("a", "working", { work: 0.2 })],
-      reducedMotion: true,
-    }));
-    expect(still.taught).toEqual(["working"]);
   });
 });

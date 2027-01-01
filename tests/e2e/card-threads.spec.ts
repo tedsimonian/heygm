@@ -326,7 +326,8 @@ test("the thread collapses into its card and opens again, by keys, its controls 
   // of the default on the same line, and the field's own row holds no Chat.
   const buttons = slot.locator("[data-card-actions] button");
   const last = buttons.last();
-  await expect(last).toHaveAccessibleName(new RegExp(`^${CARD_CHAT_LABEL}`));
+  // Words typed in the field turn Chat into Send, at the same place.
+  await expect(last).toHaveAccessibleName(new RegExp(`^(${CARD_CHAT_LABEL}|Send)`));
   await expect(slot.locator("[data-card-reply] [data-card-chat]")).toHaveCount(0);
   const chat = await last.boundingBox();
   const chosen = await slot
@@ -740,7 +741,7 @@ test("INF-1879: a lone replied-under card stays open while put away and returns 
             (await window.heygm.tasks.board()).tasks.find((task) => task.id === id)?.activity,
           taskId,
         ),
-      { message: "the crewmate's answering turn has ended", timeout: 30_000 },
+      { message: "the helper's answering turn has ended", timeout: 30_000 },
     )
     .toBe("idle");
   await windowCaughtUp(page, cardId);

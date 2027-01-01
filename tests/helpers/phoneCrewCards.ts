@@ -118,7 +118,7 @@ export async function raiseDefaultCard(
     title,
     body: `${preview ? '<figure aria-label="Harbour chart"><canvas width="240" height="40"></canvas></figure>' : ""}<p>The harbour report is ready once these two calls are made.</p>
               <fieldset data-inf-options-only><legend>Who reads the report?</legend>
-              <label><input type="radio" name="audience" required value="crew" data-inf-recommended> The crew</label>
+              <label><input type="radio" name="audience" required value="crew" data-inf-recommended> The helpers</label>
               <label><input type="radio" name="audience" required value="harbour"> The harbour office</label></fieldset>
               <label for="send">When should it go out?</label><select id="send" name="send" data-inf-options-only><option value="">Choose</option><option value="friday" data-inf-recommended>Friday</option><option value="monday">Monday</option></select>`,
     actions: [
@@ -240,7 +240,7 @@ async function raiseTheirCard(
       body: long
         ? `${opening}<details><summary>${fold}</summary>${checks}</details>${soundings}`
         : opening,
-      // The host words Review carefully only for a task whose project names its care; this task has no project, so
+      // The host words Review first only for a task whose project names its care; this task has no project, so
       // the card carries the button as the host words it (INF-562), as the swipe fixture carries its Discard.
       actions: [
         { id: "review-carefully", label: REVIEW_CAREFULLY_WORDS, care: "reviewed" },
@@ -355,13 +355,13 @@ async function raiseSurveyQuestions(core: Core, preview: boolean) {
   const questions = [
     "Which day should the survey run?",
     "Which boat goes out?",
-    "What should the crew measure first?",
+    "What should the helpers measure first?",
   ];
   const reading = (text: string) => `<p>${text}</p>`.repeat(6);
   core.services.supervisor.addFirstmateCard({
     id: preview ? "phone-preview-question-card" : "phone-question-card",
     title,
-    body: `${preview ? '<figure aria-label="Harbour chart"><canvas width="240" height="40"></canvas></figure>' : ""}<p>The harbour survey needs three answers before the crew books the boat.</p>
+    body: `${preview ? '<figure aria-label="Harbour chart"><canvas width="240" height="40"></canvas></figure>' : ""}<p>The harbour survey needs three answers before the helpers book the boat.</p>
       ${reading("Tuesday has the calmest forecast. Thursday has the lowest tide, which shows more of the north wall.")}
       <fieldset data-inf-options-only><legend>${questions[0]}</legend>
       <label><input type="radio" name="day" required value="tuesday" data-inf-recommended> Tuesday</label>

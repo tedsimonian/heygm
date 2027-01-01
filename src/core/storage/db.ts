@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
 import {
   repairForeignHomePaths,
@@ -131,6 +131,42 @@ export const PLAN_CHAIN_TICKS_VERSION = MIGRATIONS.indexOf(stampPlanChainTicks) 
 /** The migration that published the views; every later one re-creates them. */
 const VIEWS_VERSION = MIGRATIONS.indexOf(migratePublishedViews) + 1;
 
+const SNAPSHOT_FILE = "snapshot.db";
+
+/** The copy could not be made at all, which says nothing about the database itself. */
+export class SnapshotCopyError extends Error {
+  constructor(path: string, cause: unknown) {
+    const why = cause instanceof Error ? cause.message : String(cause);
+    // i18n-exempt: a developer's line, shown as the reason a start failed.
+    super(`Could not copy ${path} to check it, in ${tmpdir()} or beside it: ${why}`, { cause });
+  }
+}
+
+const discard = (folder: string) => rmSync(folder, { recursive: true, force: true });
+
+/**
+ * A folder of its own holding a copy of a database and its log: in the
+ * system's temporary folder, or beside the database when that one is missing,
+ * full or closed to this app.
+ */
+function snapshotOf(path: string): string {
+  let failed: unknown;
+  for (const parent of [tmpdir(), dirname(path)]) {
+    let snapshot: string | undefined;
+    try {
+      snapshot = mkdtempSync(join(parent, "fm-saved-data-check-"));
+      const copy = join(snapshot, SNAPSHOT_FILE);
+      privateCopy(path, copy);
+      if (existsSync(`${path}-wal`)) privateCopy(`${path}-wal`, `${copy}-wal`);
+      return snapshot;
+    } catch (error) {
+      failed = error;
+      if (snapshot) discard(snapshot);
+    }
+  }
+  throw new SnapshotCopyError(path, failed);
+}
+
 /**
  * Read a SQLite file through a private, read-only copy of it and its WAL.
  * Even a readonly SQLite connection can create WAL/SHM sidecars, so
@@ -141,17 +177,14 @@ const VIEWS_VERSION = MIGRATIONS.indexOf(migratePublishedViews) + 1;
  * reaches the caller; the copy is removed either way.
  */
 export function readDatabaseSnapshot<T>(path: string, read: (db: AppDatabase) => T): T {
-  const snapshot = mkdtempSync(join(tmpdir(), "fm-saved-data-check-"));
+  const snapshot = snapshotOf(path);
   let db: AppDatabase | undefined;
   try {
-    const copy = join(snapshot, "snapshot.db");
-    privateCopy(path, copy);
-    if (existsSync(`${path}-wal`)) privateCopy(`${path}-wal`, `${copy}-wal`);
-    db = new Database(copy, { readonly: true, fileMustExist: true });
+    db = new Database(join(snapshot, SNAPSHOT_FILE), { readonly: true, fileMustExist: true });
     return read(db);
   } finally {
     db?.close();
-    rmSync(snapshot, { recursive: true, force: true });
+    discard(snapshot);
   }
 }
 
@@ -183,7 +216,8 @@ export function assertSavedDataCompatible(userDataDir: string): void {
   let known: boolean;
   try {
     known = readDatabaseSnapshot(path, (db) => schemaHistoryKnown(db, DATABASE_VERSION));
-  } catch {
+  } catch (error) {
+    if (error instanceof SnapshotCopyError) throw error;
     // Unreadable/corrupt or unrecognized history is not permission to migrate.
     throw new UnsupportedSavedDataError("database");
   }

@@ -78,7 +78,7 @@ export const CLAUDE_ACCESS_PAUSED_SENTENCE: Record<ClaudeAccessSource, string> =
 export const CLAUDE_ACCESS_SIGN_IN_TITLE = "Claude refused the sign-in set up for Claude Code";
 
 /** The first mate's pause card's title on a refused access. */
-export const CLAUDE_ACCESS_PAUSE_TITLE = "Your first mate's Claude sign-in was refused";
+export const CLAUDE_ACCESS_PAUSE_TITLE = "Your GM's Claude sign-in was refused";
 
 /**
  * The plain line when Claude refused the access - under the first mate's
@@ -112,6 +112,6 @@ export function claudeAccessRefusedText(
 ): string {
   const there = where ? ` ${where}` : "";
   return source === "organization"
-    ? `${who} could not reach Claude because your organization's Claude sign-in was refused${there}. Renew it the way your organization asks, then press Try again on Claude in Settings → Intelligence.`
-    : `${who} could not reach Claude because the Claude sign-in in your Claude Code settings was refused${there}. Renew it, then press Try again on Claude in Settings → Intelligence.`;
+    ? `${who} could not reach Claude because your organization's Claude sign-in was refused${there}. Renew it the way your organization asks, then press Try again on Claude in Settings → AI and spending.`
+    : `${who} could not reach Claude because the Claude sign-in in your Claude Code settings was refused${there}. Renew it, then press Try again on Claude in Settings → AI and spending.`;
 }

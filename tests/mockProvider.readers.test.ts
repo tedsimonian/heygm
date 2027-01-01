@@ -242,7 +242,7 @@ describe("calledTool reads a first mate's command as a call of the tool it runs"
 
 // Intent: INF-15554's brief: "Make providerToolCalls in tests/e2e/providerRequest.ts read a first
 // mate's command lines as the calls they run, as firstmateToolNames and calledTool do", since a
-// release build now serves a Claude first mate commands (docs/axi-commands.md, "The switch").
+// release build now serves a Claude GM commands (docs/axi-commands.md, "The switch").
 describe("providerToolCalls reads a first mate's command as the call it runs", () => {
   const ask = { role: "user", content: "file the gauge repair" };
   const line = (command: string, id: string) => [
@@ -371,7 +371,7 @@ describe("firstmateToolNames reads the tools a first mate holds, typed or as com
     const offered = [`${prefix}${SEAT_COMMAND_TOOL_NAME}`, `${prefix}read_more`];
     const body = JSON.stringify({
       tools: offered.map((name) => ({ name, input_schema: { type: "object" } })),
-      ...instructions(`You are the first mate.\n\n${seatCommandsNote(held)}\n\n- Stay brief.`),
+      ...instructions(`You are the GM.\n\n${seatCommandsNote(held)}\n\n- Stay brief.`),
     });
     const names = firstmateToolNames(body);
     expect(names).toEqual(expect.arrayContaining(["knowledge", "record_knowledge"]));
@@ -393,7 +393,7 @@ describe("sinceLastUser reads the newest words and the results after them", () =
   it("on Pi's completions wire", () => {
     const body = JSON.stringify({
       messages: [
-        { role: "system", content: "You are a crewmate." },
+        { role: "system", content: "You are a helper." },
         { role: "user", content: "older words" },
         { role: "assistant", content: "Done." },
         {
@@ -530,7 +530,7 @@ describe("a task's id, read the way a first mate finds it", () => {
       title,
       project: "INF",
       priority: 2,
-      waiting: "Waiting for the first mate’s go · since Dec 5, 9:39 AM",
+      waiting: "Waiting for the GM’s go · since Dec 5, 9:39 AM",
       updated_at: "2026-12-05T17:39:12.418Z",
     });
     const tasks = createTasksQueryTool(() => ({
@@ -642,8 +642,8 @@ describe("a crewmate's browser answers, as the browser scripts read them", () =>
     expect(firstSentence('did: Clicked button "Send now" [g2:e4]. The page moved.')).toBe(
       'Clicked button "Send now" [g2:e4].',
     );
-    expect(firstSentence("exit 0\nThe captain returned control. Take a fresh look.")).toBe(
-      "The captain returned control.",
+    expect(firstSentence("exit 0\nThe user returned control. Take a fresh look.")).toBe(
+      "The user returned control.",
     );
     expect(firstSentence(undefined)).toBe("");
   });
@@ -750,7 +750,7 @@ describe("newestOpenAsk names the message the served turn carries", () => {
   const earlier = { ask_id: "63871d90", sent: "2026-12-10T21:16:34.792Z", state: "working" };
   const earlierRunning = { ...earlier, running: ["SCR-1: Read the gas meter"] };
   const note =
-    "open_asks lists the captain's messages not yet answered on a card they accepted, one per row by ask_id, at most the newest 12, by when each was sent; their words are in your conversation. A row leaves when its message ends or newer ones push it past the listed few. Each ends on its own accepted answering card; two messages about one task can end on the same card. open_work reads every one, with its words.";
+    "open_asks lists the user's messages not yet answered on a card they accepted, one per row by ask_id, at most the newest 12, by when each was sent; their words are in your conversation. A row leaves when its message ends or newer ones push it past the listed few. Each ends on its own accepted answering card; two messages about one task can end on the same card. open_work reads every one, with its words.";
   /** The contexts as the stand-in reads them: user turns inside a chat request's JSON body. */
   const served = (...contexts: Record<string, unknown>[]) =>
     JSON.stringify({
@@ -782,7 +782,7 @@ describe("newestOpenAsk names the message the served turn carries", () => {
     // The journey's conversation: the reader's start, answered and gone; the
     // carry question and the meter message; then only the carry row changes.
     const started = { ask_id: "aa009ef0", sent: "2026-12-10T21:16:30.112Z", state: IN_TURN };
-    const waiting = { ...earlier, state: "waiting on the captain: card card-fm-1-07831d" };
+    const waiting = { ...earlier, state: "waiting on the user: card card-fm-1-07831d" };
     expect(
       newestOpenAsk(
         served(

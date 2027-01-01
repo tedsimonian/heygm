@@ -11,6 +11,15 @@
   "planNeedTaskDone": "{key}「{title}」完成",
   "planNeedTaskMerged": "{key}「{title}」合併",
   "planNeedTaskMergedFor": "{key}「{title}」合併（為了{why}）",
+  "planNeedYourYes": "你玩過並同意",
+  "planPaceAsk": {
+    "plural": "count",
+    "other": "這 {count} 個部分，你想怎麼做？"
+  },
+  "planPaceKeep": "繼續製作",
+  "planPaceKeepWhy": "各部分一個接一個地做。每完成一個你都會看到圖片，需要你時它會停下來。",
+  "planPaceWithMe": "每個部分都和我一起玩",
+  "planPaceWithMeWhy": "每做完一個部分，HeyGM 就停下來，讓你試玩，也可以改主意。",
   "planPartAnswers": "找出答案，不做任何變更",
   "planPartCareful": "以謹慎審查建置第 {part} 部分",
   "planPartOnlyIf": "只有在你選擇「{choice}」時",

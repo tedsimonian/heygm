@@ -96,7 +96,7 @@ async function serveReads(
   const turn = host.served.at(-1);
   if (host.served.length === before || !turn) {
     await host.close();
-    throw new Error("The case served the first mate no turn");
+    throw new Error("The case served the GM no turn");
   }
   // The stand-in seat answers the served turn at once without ending it, so its messages stay
   // waiting for their step and the answer card's ask_id is refused. In the app the turn answering

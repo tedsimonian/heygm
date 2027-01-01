@@ -11,6 +11,7 @@ import { seedClockPanels } from "./personalFixtures";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { promptInput } from "./prompt";
 import {
+  dockTitle,
   expandDock,
   expectRailsDrawn,
   expectRecordBody,
@@ -47,7 +48,7 @@ async function stageAnchors(page: Page) {
       const hit = document.elementFromPoint(point.x, point.y);
       if (hit?.closest("[data-rail]")) return [];
       const id = element.getAttribute("data-crew-model-anchor");
-      if (!id) throw new Error("The painted crewmate anchor has no task");
+      if (!id) throw new Error("The painted helper anchor has no task");
       // Another crewmate's name can cover this glyph. Point only where
       // the browser can deliver input to this task, not that other name.
       const named = hit?.closest("[data-crew-model-name], [data-crew-mark]");
@@ -66,7 +67,7 @@ async function prepare(launched: LaunchedApp, expandActivity = true) {
   await expandDock(page, "now");
   if (expandActivity) await expandDock(page, "activity");
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible();
-  await expect(page.locator("[data-computer-cluster]")).toHaveCount(HOVER_COUNTS.length);
+  await expect(page.locator("[data-computer-cluster]")).toHaveCount(HOVER_COUNTS.length - 1);
   await expect(page.locator("[data-card-stack-open]")).toHaveCount(0);
 }
 
@@ -220,7 +221,7 @@ async function expectRetainedPlan(
   }
   const point = await target.evaluate((element) => {
     const anchor = element.parentElement;
-    if (!anchor) throw new Error("The crewmate has no model-name anchor");
+    if (!anchor) throw new Error("The helper has no model-name anchor");
     const { x, y } = anchor.getBoundingClientRect();
     return { x, y: y + 6 };
   });
@@ -342,13 +343,14 @@ test("a held summary clears a growing prompt under reduced motion", async () => 
     await prepare(launched);
     const { page, app } = launched;
     await placeTasks(page, "right");
-    await resizeWindow(app, page, { width: SMALLEST_WINDOW.width, height: 800 });
+    await resizeWindow(app, page, { width: SMALLEST_WINDOW.width, height: 960 });
     await nextFrame(page);
     const middle = await page.evaluate(() => innerHeight / 2);
+    // The lowest one the grown message will not cover: under it, a summary has let go.
     const lower = (await stageAnchors(page))
-      .filter((point) => point.x < SMALLEST_WINDOW.width / 2 && point.y > middle)
-      .sort((a, b) => a.x - b.x)[0];
-    if (!lower) throw new Error("No lower crewmate beside the prompt");
+      .filter((point) => point.y < middle)
+      .sort((a, b) => b.y - a.y || a.x - b.x)[0];
+    if (!lower) throw new Error("No helper clear of the prompt");
     await page.mouse.move(lower.x, lower.y);
     const summary = page.locator(summarySelector);
     await expect(summary).toHaveAttribute("data-crew-summary", lower.id);
@@ -467,6 +469,15 @@ for (const kind of ["create-slot", "more"] as const) {
     const launched = await launchApp({ ...fixture, withMockProvider: true });
     try {
       await prepare(launched, kind !== "more");
+      // Every panel beside More is folded to its header and reserves no room
+      // (docs/crew-stage.md, "The room the panels leave"). Tasks folds too, so
+      // the board stands in the middle and some of it is clear of this rail;
+      // beside an open Tasks it slides under the headers, out of the pointer's reach.
+      if (kind === "more") {
+        const tasks = launched.page.locator('[data-side-panel="now"]');
+        await tasks.getByRole("button", { name: `Collapse ${dockTitle("now")}` }).click();
+        await expect(tasks).toHaveAttribute("data-side-panel-collapsed", "");
+      }
       await resizeWindow(launched.app, launched.page, SMALLEST_WINDOW);
       await expect(
         launched.page.locator(kind === "more" ? "[data-rail-more]" : "[data-create-panel-slot]"),

@@ -1,0 +1,19 @@
+# The Mac app without an Apple developer account (docs/mac-app.md):
+# electron-builder.yml signs with a paid certificate, and this file signs
+# "ad hoc" instead, with no certificate at all. Apple silicon refuses to run
+# a program with no signature, so the ad hoc one stays; macOS still asks the
+# person to allow the app the first time (docs/mac-app.md, "Opening it
+# the first time").
+extends: ./electron-builder.yml
+artifactName: HeyGM-${version}-mac-${arch}.${ext}
+npmRebuild: false
+mac:
+  identity: "-"
+  # Replaces electron-builder.yml's release signer.
+  sign: null
+  notarize: false
+  # Hardened runtime checks that every library carries the same Apple team,
+  # which an ad hoc signature has none of, so the app could not load its own.
+  hardenedRuntime: false
+dmg:
+  sign: false

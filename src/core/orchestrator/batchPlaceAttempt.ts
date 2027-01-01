@@ -89,7 +89,7 @@ export function batchPlaceAttempt(
   if (place?.state === "left-out" && place.rebuild)
     return {
       ok: false,
-      text: `Cannot merge yet: the change was left out of its batch because ${place.reason}. Its crewmate was told to rebuild it on its batch's version ${place.rebuild.head} (branch ${place.rebuild.branch}) and declare that push with check_change conflictRepair, giving ${place.rebuild.head} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
+      text: `Cannot merge yet: the change was left out of its batch because ${place.reason}. Its helper was told to rebuild it on its batch's version ${place.rebuild.head} (branch ${place.rebuild.branch}) and declare that push with check_change conflictRepair, giving ${place.rebuild.head} as newBase; the rebuilt version then goes in line behind that batch's changes and those already waiting, for the next batch.`,
       plain: place.reason,
       plainSaid: saidPart("settleHoldBatchLeftOut"),
       stop: "queue",
@@ -117,7 +117,7 @@ export function batchPlaceAttempt(
   if (place?.state === "sent-back")
     return {
       ok: false,
-      text: `Cannot merge yet - the change was sent back from its batch${place.number === undefined ? "" : ` ${numberLabel(forge, place.number)}`}: ${place.reason.trim()}${/[.!?]$/.test(place.reason.trim()) ? "" : "."} Its crewmate repairs it in a new version.`,
+      text: `Cannot merge yet - the change was sent back from its batch${place.number === undefined ? "" : ` ${numberLabel(forge, place.number)}`}: ${place.reason.trim()}${/[.!?]$/.test(place.reason.trim()) ? "" : "."} Its helper repairs it in a new version.`,
       ...reasonOf(saidPart("settleHoldBatchSentBack")),
       notGreen: true,
       stop: "checks",
@@ -125,7 +125,7 @@ export function batchPlaceAttempt(
   if (place?.state === "failed")
     return {
       ok: false,
-      text: `Cannot merge yet - the checks of its batch${place.number === undefined ? "" : `, ${numberLabel(forge, place.number)},`} failed${place.checks.length ? `: ${place.checks.join(", ")}` : ""}. Its crewmate reads them there and repairs the change in a new version.`,
+      text: `Cannot merge yet - the checks of its batch${place.number === undefined ? "" : `, ${numberLabel(forge, place.number)},`} failed${place.checks.length ? `: ${place.checks.join(", ")}` : ""}. Its helper reads them there and repairs the change in a new version.`,
       ...reasonOf(saidPart("settleHoldBatchChecksFailed")),
       notGreen: true,
       stop: "checks",

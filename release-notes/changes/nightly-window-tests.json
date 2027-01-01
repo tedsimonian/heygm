@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "nightly-window-tests",
+      "reason": "Only how the project tests itself: every window test now runs once a night on GitHub. The app does not change."
+    }
+  ]
+}

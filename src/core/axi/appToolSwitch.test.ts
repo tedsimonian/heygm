@@ -51,7 +51,7 @@ describe("appToolCommandsOn", () => {
   // everything in alpha, but off in release builds"; INF-14533's answer `claude-release` then
   // turned Claude crewmates on in release builds, INF-15568's answer "Start the release change"
   // Antigravity crewmates and INF-15109's answer `release` Pi crewmates; INF-15553's answer
-  // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude first mate,
+  // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude GM,
   // and a Pi one once INF-16711's rerun passed. Antigravity seats no first mate.
   it("serves commands on every runtime in an alpha build, and in a release build to every crewmate and a Claude or Pi first mate", () => {
     for (const seat of ["crewmate", "firstmate"] as const)
@@ -188,8 +188,8 @@ describe("appCommandLines", () => {
         '  - `heygm-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--text "<Substring over title and goal>"] [--limit <1-100 list rows (default 30) or history entries>]`',
       ].join("\n"),
       [
-        "- `heygm-card-axi`: Show cards to the captain.",
-        '  - `heygm-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`',
+        "- `heygm-card-axi`: Show cards to the user.",
+        '  - `heygm-card-axi emit --title "<Sentence-case title of at most 8 everyday words>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`',
         "    A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.",
         '    A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.',
       ].join("\n"),

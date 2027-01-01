@@ -21,7 +21,7 @@ const ask: IntegrationAsk = {
   label: "Draft an email",
   description: "Saves a draft in Gmail without sending it.",
   effect: "changes",
-  reason: "The captain asked for a reply to the venue.",
+  reason: "The user asked for a reply to the venue.",
   signature: "gmail_draft:changes",
   input: JSON.stringify({ to: "events@venue.example", subject: "Saturday" }),
   at: 1,
@@ -36,7 +36,7 @@ describe("the account on an integration approval card", () => {
       account: "sam@studio.example",
     }).body;
     expect(body).toContain(
-      `<p>Your first mate wants to use this action. It changes something outside your project.</p>${ACCOUNT_LINE}`,
+      `<p>Your GM wants to use this action. It changes something outside your project.</p>${ACCOUNT_LINE}`,
     );
   });
 

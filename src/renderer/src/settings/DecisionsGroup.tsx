@@ -765,6 +765,8 @@ export function DecisionsGroup({
                     data: { "data-decision-unlock": entry.provider },
                     onPress: () =>
                       useShellStore.setState({
+                        // The accounts stand on a page of their own.
+                        settingsSection: "subscriptions",
                         accountArrival: arrivalOf({
                           target: "subscriptions",
                           addAccount: entry.provider,

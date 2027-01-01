@@ -114,3 +114,19 @@ describe("a watch on an MCP server's read-only tool (outside request #422)", () 
     expect(told).not.toContain("went");
   });
 });
+
+it("answers a tool's whole list to the app's own gathering, and nothing where the tool is off", async () => {
+  const h = await setup();
+  const gather = () =>
+    h.service.gather(
+      { id: h.id, event: "answer_changed", filter: { read: "list_notes", input: "{}" } },
+      null,
+      { since: 0 },
+      null,
+    );
+  const { told = [] } = await gather();
+  expect(told).toHaveLength(1);
+  for (const note of SAMPLE_NOTES) expect(told[0]?.words).toContain(note);
+  h.service.configure(h.id, { actions: { list_notes: false } });
+  await expect(gather()).rejects.toThrow("is off");
+});

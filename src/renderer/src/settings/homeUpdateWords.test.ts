@@ -75,7 +75,7 @@ describe("the first mate's computer's update row", () => {
     expect(one.list).toEqual({ tasks: ["Fix the footer"], jobsBy: [] });
     const idle = homeUpdateConfirm({ ...OFFERED, stops: { tasks: [], jobs: 0 } }, "Mac mini");
     expect(idle.lines).toEqual([
-      "No crewmate is running work there now.",
+      "No helper is running work there now.",
       "If the new version does not start, someone needs to be at Mac mini. It cannot be undone from here.",
     ]);
     expect(idle.list).toBeNull();
@@ -166,7 +166,7 @@ describe("the first mate's computer's row, leading the update area", () => {
   it("says up to date on its channel with Check alone, and a failed check without calling it up to date", () => {
     const current: HomeUpdate = { ...CHECKED, offered: null, step: "current" };
     expect(homeUpdateView(current, FACTS)).toEqual({
-      line: "Up to date on Alpha. Checked just now.",
+      line: "Up to date on Beta. Checked just now.",
       tone: "plain",
       check: { label: "Check for updates", disabled: false, beside: false },
       primary: null,

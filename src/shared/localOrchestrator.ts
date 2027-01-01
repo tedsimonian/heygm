@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
 
 /**
@@ -11,7 +12,7 @@ import { z } from "zod";
  */
 
 export const localOrchestratorSettingSchema = z.strictObject({
-  /** On: the Firstmate seat moves to the endpoint below; crewmates route as usual. */
+  /** On: the Firstmate seat moves to the endpoint below; helpers route as usual. */
   enabled: z.boolean(),
   /** An OpenAI-compatible base URL, e.g. Ollama's `http://localhost:11434/v1`. */
   baseUrl: z.string(),
@@ -52,10 +53,10 @@ export function localSeatDescription(view: LocalOrchestratorView): string {
   if (view.problem) return view.problem;
   const active = view.active;
   if (active?.source === "setting") {
-    return `Your first mate runs on ${active.model} at ${active.host}; crewmates route as usual. A change binds at the next idle moment.`;
+    return `Your GM runs on ${active.model} at ${active.host}; helpers route as usual. A change binds at the next idle moment.`;
   }
   if (active?.source === "environment") {
     return `Set by the environment for this run: ${active.model} at ${active.host}. Turn this on to use the fields below instead.`;
   }
-  return "Only this dev checkout: the first mate's seat alone moves to the endpoint below; crewmates route as usual. A packaged build has no such control.";
+  return m.settingsLocalSeatOff();
 }

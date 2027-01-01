@@ -33,7 +33,14 @@ import {
 } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { reportLine, startedLine, taskKey } from "./rails";
+import {
+  expectCardHeadings,
+  openAdvancedTab,
+  openCardRest,
+  reportLine,
+  startedLine,
+  taskKey,
+} from "./rails";
 import { readSavedData } from "./savedData";
 import {
   MOCK_STANDARD_CARD_TITLE,
@@ -109,17 +116,21 @@ test("a standard-tier crewmate's completion card renders the completion outline 
 
   // The completion outline opens the body: no answer line ahead of Why.
   const frame = cardBody(page, MOCK_STANDARD_CARD_TITLE);
-  await expect(frame.locator("h3")).toHaveText([...COMPLETION_CARD_HEADINGS]);
+  await expectCardHeadings(page, frame, COMPLETION_CARD_HEADINGS);
   await expect(authoredFirst(frame)).toHaveText(COMPLETION_CARD_HEADINGS[0]);
+  const rest = await openCardRest(page);
   for (const heading of COMPLETION_CARD_HEADINGS) {
+    const place = (await frame.getByRole("heading", { name: heading, exact: true }).count())
+      ? frame
+      : rest;
     await expect(
-      frame
+      place
         .getByRole("heading", { name: heading, exact: true })
         .locator("xpath=following-sibling::p[1]"),
     ).not.toBeEmpty();
   }
   await expect(
-    frame
+    rest
       .getByRole("heading", { name: COMPLETION_CARD_HEADINGS[3], exact: true })
       .locator("xpath=following-sibling::p[1]"),
   ).toContainText(MOCK_STANDARD_AFTER);
@@ -127,6 +138,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
   // strip at v2.7): the body never repeats the project's care, and the
   // strip names a rigor level only when it is not Default (INF-3709's plan,
   // the captain's answer 3).
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(frame);
   await expect(facts.project).toHaveText(DEFAULT_WORKSPACE_WORD);
   await expect(facts.care).toHaveCount(0);
@@ -192,7 +204,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
   );
   const bodies = mockProvider?.requestBodies() ?? [];
   const crewmate = bodies.filter(
-    (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes("You are a crewmate"),
+    (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes("You are a helper"),
   );
   expect(crewmate.length).toBeGreaterThan(0);
   for (const body of crewmate) {
@@ -201,7 +213,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
     const request = JSON.parse(body) as { messages: { content: unknown }[] };
     const served = request.messages.find(
       (message) =>
-        typeof message.content === "string" && message.content.includes("You are a crewmate"),
+        typeof message.content === "string" && message.content.includes("You are a helper"),
     )?.content;
     expect(served).toContain(prompt);
     await test.info().attach("served-crewmate-prompt", {
@@ -241,7 +253,7 @@ test("the host attaches completion buttons and facts after the outline", async (
     .toEqual([MOCK_STANDARD_HOST_BUTTONS_CARD_TITLE]);
   await expect(shownCard(page, MOCK_STANDARD_HOST_BUTTONS_CARD_TITLE)).toBeVisible();
   const frame = cardBody(page, MOCK_STANDARD_HOST_BUTTONS_CARD_TITLE);
-  await expect(frame.locator("h3")).toHaveText([...COMPLETION_CARD_HEADINGS]);
+  await expectCardHeadings(page, frame, COMPLETION_CARD_HEADINGS);
   await expect(authoredFirst(frame)).toHaveText(COMPLETION_CARD_HEADINGS[0]);
   await expect(frame.locator("figure svg")).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("completion-outline-after.png") });
@@ -253,6 +265,7 @@ test("the host attaches completion buttons and facts after the outline", async (
   await expect(page.getByRole("button", { name: "Discard" })).toBeVisible();
   await expect(page.getByRole("button", { name: MOCK_STANDARD_INVENTED_LABEL })).toHaveCount(0);
 
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(frame);
   await expect(facts.project).toHaveText(REPO_NAME);
   await expect(facts.checks).toHaveText(CHECK_WORDS.green);
@@ -275,7 +288,7 @@ test("a missing completion heading is refused and the corrected outline publishe
   await input.press("Enter");
   await expect(shownCard(page, MOCK_STANDARD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   const frame = cardBody(page, MOCK_STANDARD_CARD_TITLE);
-  await expect(frame.locator("h3")).toHaveText([...COMPLETION_CARD_HEADINGS]);
+  await expectCardHeadings(page, frame, COMPLETION_CARD_HEADINGS);
   await expect(authoredFirst(frame)).toHaveText(COMPLETION_CARD_HEADINGS[0]);
   const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards).toHaveLength(1);

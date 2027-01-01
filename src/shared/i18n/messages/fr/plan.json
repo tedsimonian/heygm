@@ -11,6 +11,17 @@
   "planNeedTaskDone": "{key} « {title} » est terminée",
   "planNeedTaskMerged": "{key} « {title} » est fusionnée",
   "planNeedTaskMergedFor": "{key} « {title} » est fusionnée (pour {why})",
+  "planNeedYourYes": "vous y avez joué et dit oui",
+  "planPaceAsk": {
+    "plural": "count",
+    "one": "Comment veux-tu construire cette partie ?",
+    "many": "Comment veux-tu construire ces {count} de parties ?",
+    "other": "Comment veux-tu construire ces {count} parties ?"
+  },
+  "planPaceKeep": "Continuer à construire",
+  "planPaceKeepWhy": "Les parties se suivent. Tu reçois des images quand elles sont prêtes, et tout s’arrête quand on a besoin de toi.",
+  "planPaceWithMe": "Jouer chaque partie avec moi",
+  "planPaceWithMeWhy": "HeyGM s’arrête après chaque partie pour que tu y joues et puisses changer d’avis.",
   "planPartAnswers": "Trouve la réponse et ne modifie rien",
   "planPartCareful": "Construire la partie {part} avec une revue minutieuse",
   "planPartOnlyIf": "Seulement si vous choisissez « {choice} »",

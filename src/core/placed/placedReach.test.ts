@@ -324,10 +324,10 @@ describe("a task that runs on a computer that runs work", () => {
       event.type === "firstmate_note" && event.text.startsWith("Mac mini") ? [event.text] : [],
     );
     expect(lines).toEqual([
-      "Mac mini runs work for another first mate now. Its work on website stops when you remove it here.",
+      "Mac mini runs work for another GM now. Its work on website stops when you remove it here.",
     ]);
-    expect(feedNamedThere(home, "another first mate", "MacBook Pro")).toBe(
-      "Mac mini runs work for another first mate now. Its work on website stops when you remove it on MacBook Pro.",
+    expect(feedNamedThere(home, "another GM", "MacBook Pro")).toBe(
+      "Mac mini runs work for another GM now. Its work on website stops when you remove it on MacBook Pro.",
     );
   });
 
@@ -811,7 +811,7 @@ describe("a task that runs on a computer that runs work", () => {
   // computer first, and raises the quiet alert only on its answer that the
   // turn still works, or on no answer.
   it.each(["working", "no answer"] as const)(
-    "keeps a quiet turn its crewmate really carries on by itself, alerting only after the computer's answer (%s), and its words arrive when it ends (INF-2332)",
+    "keeps a quiet turn its helper really carries on by itself, alerting only after the computer's answer (%s), and its words arrive when it ends (INF-2332)",
     async (answer) => {
       const heldCall = gate();
       const claude = await scriptedClaudeWorld({ beforeToolRecord: () => heldCall.held });
@@ -1244,7 +1244,7 @@ describe("a task that runs on a computer that runs work", () => {
         .find((served) => served.said.includes(answered));
       expect(goesOn?.said).toContain("Check the header too.");
       expect(home.tasks.timeline(taskId).map((event) => event.text)).toContainEqual(
-        expect.stringContaining('answered tasks "ask again" for the crewmate'),
+        expect.stringContaining('answered tasks "ask again" for the helper'),
       );
       expect(
         home.tasks.timeline(taskId).some((event) => event.text?.includes("may be stuck")),

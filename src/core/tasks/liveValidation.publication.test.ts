@@ -54,7 +54,7 @@ const at = (head: string, publication: typeof branch | null = branch) => ({
 function plan(): LiveValidation {
   return recordValidation(
     undefined,
-    { kind: "plan", previousRevision: 0, reason: "The captain's switch.", scenarios: [scenario] },
+    { kind: "plan", previousRevision: 0, reason: "The user's switch.", scenarios: [scenario] },
     at(first),
   );
 }
@@ -70,7 +70,7 @@ function clear(state: LiveValidation, head: string): LiveValidation {
       revision: 0,
       code: "clear",
       coverage: "complete",
-      coverageReason: "The scenario covers the captain's switch.",
+      coverageReason: "The scenario covers the user's switch.",
       effects,
       omitted: [],
       verdict: "inconclusive",
@@ -84,7 +84,7 @@ function clear(state: LiveValidation, head: string): LiveValidation {
   );
 }
 
-/** The captain's click on the exact-action card at the first version. */
+/** The user's click on the exact-action card at the first version. */
 function approved(): LiveValidation {
   const asked = clear(
     recordValidation(plan(), { kind: "request", request: publish }, at(first)),

@@ -1,7 +1,7 @@
 import { mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { replyWithSettings } from "@shared/cardAnswerLines";
-import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
+import { DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import type { LoadRun } from "@shared/load";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
@@ -618,7 +618,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       op: "add",
       id: "squash",
       text: "Always squash-merge.",
-      reason: "the captain said so",
+      reason: "the user said so",
     });
 
     const first = await turn(fixture, "what is going on?");
@@ -644,7 +644,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     knowledge.directions.change({
       op: "retire",
       id: "squash",
-      reason: "the captain took it back",
+      reason: "the user took it back",
     });
     const fourth = await turn(fixture, "still squash?");
     expect(fourth.directions === undefined && fourth.removed_sections === undefined).toBe(false);
@@ -777,7 +777,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
         op: "add",
         id: "squash",
         text: "Always squash-merge.",
-        reason: "the captain said so",
+        reason: "the user said so",
       });
     const history = setup(seats);
     direct(history);
@@ -1261,7 +1261,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       op: "add",
       id: "squash",
       text: "Always squash-merge.",
-      reason: "the captain said so",
+      reason: "the user said so",
     });
     await turn(fixture, "hello");
     session.holdSteers();
@@ -1270,13 +1270,13 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       op: "add",
       id: "rebase",
       text: "Rebase before review.",
-      reason: "the captain said so",
+      reason: "the user said so",
     });
     await agent.converse("and one more thing");
     await tick();
     const captain = session.steers.at(-1) as string;
     expect(String(decodeContext(captain).directions)).toContain("Rebase before review.");
-    knowledge.directions.change({ op: "retire", id: "rebase", reason: "the captain took it back" });
+    knowledge.directions.change({ op: "retire", id: "rebase", reason: "the user took it back" });
     session.emit({ type: "context_compacted", turn: "goes-on" });
     await tick();
     const recovery = session.steers.at(-1) as string;
@@ -1385,7 +1385,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       actions: [
         { id: "fast", label: "Retry fast", default: true },
         { id: "slow", label: "Retry slow" },
-        { id: DECLINE_ACTION_ID, label: DECLINE_LABEL },
+        { id: DECLINE_ACTION_ID, label: NEW_CHOICES_LABEL },
       ],
       waits_on: "its author's answer",
       unanswered: replied,

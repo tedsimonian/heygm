@@ -11,6 +11,17 @@
   "planNeedTaskDone": "{key} «{title}» esté terminada",
   "planNeedTaskMerged": "{key} «{title}» se fusione",
   "planNeedTaskMergedFor": "{key} «{title}» se fusione (para {why})",
+  "planNeedYourYes": "lo juegues y digas que sí",
+  "planPaceAsk": {
+    "plural": "count",
+    "one": "¿Cómo quieres construir esta parte?",
+    "many": "¿Cómo quieres construir estas {count} de partes?",
+    "other": "¿Cómo quieres construir estas {count} partes?"
+  },
+  "planPaceKeep": "Seguir construyendo",
+  "planPaceKeepWhy": "Las partes van una tras otra. Recibes imágenes cuando se terminan, y se detiene cuando te necesita.",
+  "planPaceWithMe": "Jugar cada parte conmigo",
+  "planPaceWithMeWhy": "HeyGM se detiene después de cada parte para que la juegues y puedas cambiar de idea.",
   "planPartAnswers": "Encuentra la respuesta y no cambia nada",
   "planPartCareful": "Construir la parte {part} con una revisión cuidadosa",
   "planPartOnlyIf": "Solo si eliges «{choice}»",

@@ -12,7 +12,6 @@ import {
   INTEGRATION_RULE_WORDS,
   INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
   INTEGRATIONS_MCP_WORDS,
-  INTEGRATIONS_WORDS,
   integrationApprovalsTitle,
   integrationApprovalTitle,
   MCP_RUNS_MAX,
@@ -32,7 +31,7 @@ import { resizeWindow } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
-import { feedLineOf } from "./rails";
+import { feedLineOf, openCardRest } from "./rails";
 import {
   MCP_NOTES_ACTION,
   MCP_NOTES_CHANGE_MARKER,
@@ -137,9 +136,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
   await test.step("the chip's form adds the server and opens its row on its tools", async () => {
     await runFromSearch(app, page, "settings.integrations");
     const tab = settingsSection(page, "integrations");
-    // Nothing is connected yet, so nothing says what a connection does (INF-17677, candidate 19).
-    await expect(tab).toContainText(INTEGRATIONS_WORDS.title);
-    await expect(tab).not.toContainText(INTEGRATIONS_WORDS.intro);
+    await expect(tab).toContainText(m.settingsInnerLinks());
     await pressKey(tab.locator('[data-integration-add="mcp"] button'), "Enter");
     const form = tab.locator("[data-integration-mcp-form]");
     const name = form.getByLabel(INTEGRATIONS_MCP_WORDS.name);
@@ -416,7 +413,7 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
   const card = await approval(page, title);
   // An MCP server's action is covered whole (src/core/integrations/scopes.ts).
   await expect(
-    cardBody(page, title)
+    (await openCardRest(page))
       .locator("[data-inf-ask-reach] dt")
       .filter({ hasText: new RegExp(`^${INTEGRATION_APPROVAL_WORDS.task}$`) })
       .locator("xpath=following-sibling::dd[1]"),

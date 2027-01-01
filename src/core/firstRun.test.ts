@@ -246,7 +246,7 @@ describe("stage greeting", () => {
     for (const [id, title] of [
       ["saved", "custom connection saved"],
       ["slot", "custom/operator-model added to medium"],
-      ["seat", "First mate model custom/operator-model"],
+      ["seat", "GM model custom/operator-model"],
     ] as const)
       f.tasks.capture.fileOperation({
         id,
@@ -715,7 +715,7 @@ describe("the first crewmate's note", () => {
                     kind: "text",
                     key: "p0",
                     start: 0,
-                    excerpt: "A crewmate works",
+                    excerpt: "A helper works",
                     comment: "Question about this",
                     line: 1,
                   },

@@ -173,7 +173,7 @@ describe("refreshManagedCheckout", () => {
 
     it("edits of its own", async () => {
       const { workspace, local, merged } = await behindOrigin();
-      writeFileSync(join(local, "draft.txt"), "the captain's draft\n");
+      writeFileSync(join(local, "draft.txt"), "the user's draft\n");
       expect(await workspace.refreshManagedCheckout(local)).toEqual({
         refreshed: false,
         cause: "dirty",
@@ -239,14 +239,14 @@ describe("refreshManagedCheckout", () => {
       // A folder repair starts in the project's own folder (INF-549); a
       // failed start hands that folder back as its "worktree".
       const { workspace, local } = await behindOrigin();
-      writeFileSync(join(local, "draft.txt"), "the captain's draft\n");
+      writeFileSync(join(local, "draft.txt"), "the user's draft\n");
       await workspace.removeTaskWorktree({
         taskId: "fold1111",
         cwd: local,
         branch: "",
         repoDir: local,
       });
-      expect(readFileSync(join(local, "draft.txt"), "utf8")).toBe("the captain's draft\n");
+      expect(readFileSync(join(local, "draft.txt"), "utf8")).toBe("the user's draft\n");
       expect(await git(local, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("main");
     });
 
@@ -254,7 +254,7 @@ describe("refreshManagedCheckout", () => {
       const { workspace, local, merged } = await behindOrigin();
       expect(await workspace.folderCurrent(local, "main", merged)).toBe(false);
       await git(local, ["merge", "--ff-only", merged]);
-      writeFileSync(join(local, "draft.txt"), "the captain's draft\n");
+      writeFileSync(join(local, "draft.txt"), "the user's draft\n");
       expect(await workspace.folderCurrent(local, "main", merged)).toBe(false);
       rmSync(join(local, "draft.txt"));
       expect(await workspace.folderCurrent(local, "main", merged)).toBe(true);
@@ -358,7 +358,7 @@ describe("refreshManagedCheckout", () => {
 
     it("refuses one with edits or its own commits, and leaves it as it is", async () => {
       const { workspace, local, merged, before, commit } = await behind();
-      writeFileSync(join(local, "draft.txt"), "the captain's draft\n");
+      writeFileSync(join(local, "draft.txt"), "the user's draft\n");
       expect(await workspace.refreshAtStart(local)).toEqual({
         outcome: "refused",
         refusal: { refreshed: false, cause: "dirty", branch: "main", remote: merged },

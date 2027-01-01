@@ -18,12 +18,10 @@ const VERSION = "4c7e2a91d05b3f68e1a9c2d7b4f0e6a3c8d1b5f2";
 // cells wrap, the table stays wider than the card at both sizes.
 const row = ([part, test, longest]: string[]) =>
   `<tr><td><code>${part}</code></td><td><code>${test}</code></td><td>iPhone 16</td><td>iOS 27.1</td><td>3</td><td>${longest}</td><td><code>${VERSION}</code></td><td><code>phone-logs/${part}-iphone-attempt-1.log</code></td><td><code>phone-pictures/${part}/iphone-16-light.png</code></td></tr>`;
-const BODY = `<p>Every card part passed three runs on the iPhone simulator.</p>
-<table>
+const BODY = `<table>
 <thead><tr><th>Part</th><th>Test</th><th>Device</th><th>System</th><th>Runs</th><th>Longest run</th><th>Version</th><th>Log</th><th>Pictures</th></tr></thead>
 <tbody>${PARTS.map(row).join("")}</tbody>
 </table>
-<p>Two parts stayed out of the run.</p>
 <table>
 <thead><tr><th>Part</th><th>Why</th></tr></thead>
 <tbody><tr><td><code>homes</code></td><td>Reads no card</td></tr><tr><td><code>secrets</code></td><td>Reads no card</td></tr></tbody>

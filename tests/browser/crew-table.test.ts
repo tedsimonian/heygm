@@ -1,0 +1,61 @@
+import type { TaskView } from "@shared/tasks";
+import { expect, inject, test } from "vitest";
+import { commands, page } from "vitest/browser";
+import { fakeBridge } from "./bridge";
+import { nearCrew } from "./crew";
+import { freshHome, subscribed } from "./freshHome";
+import { openWindow } from "./window";
+
+/**
+ * The crew as cartridges on the GM's table (src/renderer/src/character/cartridge/),
+ * from the board's own rows to the painted stage.
+ */
+
+const tag = (name: string) => [{ id: name, name, by: "captain" as const }];
+
+test("each crewmate's cartridge stands at its kind of job, and goes home when its task is done", async () => {
+  await commands.emulateReducedMotion("reduce");
+  const { crewed } = inject("crewStory");
+  const [task] = crewed.tasks;
+  if (!task) throw new Error("The helpers story's board holds no helper");
+  const busy = {
+    activity: "running",
+    workPosture: { state: "active", reason: "turn" },
+  } as const;
+  const tasks: TaskView[] = [
+    { ...task, ...busy, id: "hero", title: "Hero walk cycle", tags: tag("art"), tier: "high" },
+    { ...task, ...busy, id: "tune", title: "Cave music", tags: tag("sound"), tier: "low" },
+    { ...task, ...busy, id: "check", title: "Check the jump", reviewOf: "jump" },
+    {
+      ...task,
+      id: "map",
+      title: "First level",
+      tags: tag("levels"),
+      activity: "idle",
+      workPosture: { state: "idle", reason: "guidance" },
+      answerNoteId: "note-1",
+      tier: "premium",
+    },
+    {
+      ...task,
+      id: "jump",
+      title: "Double jump",
+      activity: "idle",
+      workPosture: { state: "idle", reason: "inactive" },
+    },
+  ];
+  let board = { ...crewed, tasks };
+  const bridge = fakeBridge({ ...subscribed(freshHome()), "inf:tasks:board": () => board });
+  await page.viewport(1440, 900);
+  await openWindow(bridge);
+  await expect
+    .poll(() => nearCrew().dataset.cartridges)
+    .toBe(
+      "check:tests:checking hero:art:working jump:tray:resting map:levels:asking tune:sound:working",
+    );
+
+  if (import.meta.env.VITE_SHOT) await page.screenshot({ path: "/tmp/table-dark.png" });
+  board = { ...board, seq: board.seq + 10, tasks: tasks.filter((row) => row.id !== "hero") };
+  bridge.push("inf:tasks", board);
+  await expect.poll(() => nearCrew().dataset.cartridges).not.toContain("hero");
+});

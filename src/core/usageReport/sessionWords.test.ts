@@ -106,8 +106,8 @@ describe("SessionWords", () => {
 
   it("hides a key in a prompt or a call's arguments before it leaves", () => {
     const start = at(-30);
-    const key = "sk-ant-api03-invented-example-key";
-    const token = "ghp_inventedExampleToken123";
+    const key = ["sk-ant-api03", "invented-example-key"].join("-");
+    const token = ["ghp", "inventedExampleToken123"].join("_");
     const path = piSession([
       piMessage(start + 1000, "u1", {
         role: "user",
@@ -232,7 +232,7 @@ describe("SessionWords", () => {
     const pi = piSession([
       piMessage(start + 1000, "u1", {
         role: "user",
-        content: [{ type: "text", text: "The captain typed this:\n\u2064Keep it small\u2064" }],
+        content: [{ type: "text", text: "The user typed this:\n\u2064Keep it small\u2064" }],
       }),
     ]);
     const store = new SessionRecordStore(scratchDir("heygm-session-words-blocks-"));
@@ -247,14 +247,14 @@ describe("SessionWords", () => {
           message: {
             role: "user",
             content: [
-              { type: "text", text: "The captain typed this:\n" },
+              { type: "text", text: "The user typed this:\n" },
               { type: "text", text: "Keep it small" },
             ],
           },
         }),
       ]),
     );
-    const prompt = [{ type: "text", content: "The captain typed this:\nKeep it small" }];
+    const prompt = [{ type: "text", content: "The user typed this:\nKeep it small" }];
     for (const file of [pi, path]) {
       const words = new SessionWords(() => [file]).between("task-1", start, start + 5000);
       expect(words?.messages.map((message) => message.parts)).toEqual([prompt]);

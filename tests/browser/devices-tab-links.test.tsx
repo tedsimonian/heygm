@@ -2,17 +2,19 @@ import { deviceJoinedLine } from "@shared/deviceJoined";
 import { COMPUTER } from "@shared/deviceNames";
 import type { DeviceInvite, DeviceInviteRequest } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { PANEL_WORDS, WAYS_WORDS } from "../../src/renderer/src/settings/devicesWords";
 import { fakeBridge } from "./bridge";
 import {
   ADDRESSES,
+  addDevice,
   afterNextFrame,
   button,
   clipboard,
   gone,
   openDevices,
+  openDevicesPage,
   problemLine,
   refusedAs,
   shown,
@@ -20,6 +22,12 @@ import {
 } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
+
+// The phone's two steps wait for a store to list the app; this draws them as they will show then.
+vi.mock("@shared/sitePages", async (original) => ({
+  ...(await original<typeof import("@shared/sitePages")>()),
+  PHONE_APPS_LISTED: true,
+}));
 
 /**
  * The link panel in Settings -> Devices (docs/devices.md, "The link"; design
@@ -96,7 +104,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
 
   // Section: + A computer, then a link to paste there under its address form, opens the panel with it.
   {
-    await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
+    await addDevice("mac");
     const ways = await shown("[data-device-other-ways]");
     await userEvent.click(button(ways, m.settingsDevicesAddByLink()));
     const panel = await shown('[data-panel-state="open"]');
@@ -138,7 +146,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   // Store listing; I have the app makes the phone's link.
   {
     const made = bridge.requests("inf:devices:invite").length;
-    await userEvent.click(devices.querySelector('[data-device-add="phone"]') as HTMLElement);
+    await addDevice("phone");
     const panel = await shown('[data-panel-state="app"]');
     await expect.poll(() => bridge.requests("inf:devices:stop")).toEqual([["link-1"]]);
     expect(bridge.requests("inf:devices:invite").length).toBe(made);
@@ -191,7 +199,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   // Section: another user's command turns to the joined note when that user
   // joins, and the note goes once that user signs in to a subscription.
   {
-    await userEvent.click(devices.querySelector('[data-device-add="user"]') as HTMLElement);
+    await addDevice("user");
     const panel = await shown('[data-panel-state="open"]');
     expect(bridge.requests("inf:devices:invite").at(-1)).toEqual([
       { kind: "work", command: "another-user" },
@@ -231,7 +239,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
 
   // Section: Done puts away a joined note of a Mac that found this one again.
   {
-    await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
+    await addDevice("mac");
     await userEvent.click(
       button(await shown("[data-device-other-ways]"), m.settingsDevicesAddByCommand()),
     );
@@ -260,7 +268,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     // A link whose thirty minutes ran out before the panel reads it: the
     // panel compares its end with the clock as it opens, so no time passes.
     lives = -THIRTY_MINUTES;
-    await userEvent.click(devices.querySelector('[data-device-add="phone"]') as HTMLElement);
+    await addDevice("phone");
     await userEvent.click(
       button(await shown('[data-panel-state="app"]'), m.settingsDevicesPanelPhoneHaveApp()),
     );
@@ -278,6 +286,8 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
   // Section: Copy a command under where devices find this computer makes
   // one, copies it, and opens the panel already reading Copied.
   {
+    await userEvent.click(button(await shown('[data-panel-state="open"]'), "Stop it"));
+    await openDevicesPage("network");
     const ways = await shown("[data-device-ways]");
     await userEvent.click(button(ways, WAYS_WORDS.copyCommand));
     await expect
@@ -289,7 +299,7 @@ test("the link panel makes, copies, stops, joins and expires one link at a time"
     expect(panel.textContent).toContain(PANEL_WORDS.command.label);
   }
   refuseNext = `Could not make a link: ${COMPUTER.one} has no address on any network.`;
-  await userEvent.click(devices.querySelector('[data-device-add="phone"]') as HTMLElement);
+  await addDevice("phone");
   await userEvent.click(
     button(await shown('[data-panel-state="app"]'), m.settingsDevicesPanelPhoneHaveApp()),
   );

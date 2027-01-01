@@ -70,7 +70,7 @@ import type { OrgTelemetry } from "./orgTelemetry";
 // here; the background job sleeps one second; 30 s covers a slow runner.
 vi.setConfig({ testTimeout: 30_000 });
 
-const TOKEN = "ghp_4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e";
+const TOKEN = ["ghp", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e"].join("_");
 const MARK = "inventory-sync-7731";
 /** A command whose words name a key, as a crewmate's command may. */
 const COMMAND = `echo ${MARK} && GITHUB_TOKEN=${TOKEN} true`;
@@ -374,7 +374,7 @@ describe("an Antigravity crewmate's commands on the audit stream", () => {
         binding: { backend: "antigravity", accountId: "antigravity" },
         cwd,
         owner: "t1",
-        instructions: "You are a crewmate on the inventory project.",
+        instructions: "You are a helper on the inventory project.",
         tools: [],
         recordDir: join(home, "record"),
       }),

@@ -14,6 +14,7 @@ import {
   forkContribution,
   READ_CONTRIBUTION_STATUS,
 } from "./scenarios/forkContribution";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -103,7 +104,7 @@ test("an imported owned fork asks its destination and the target setting works f
       )
       .toBe("upstream");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const row = await openProject(page, world.repo.id);
     const original = row.getByRole("radio", { name: CONTRIBUTION_WORDS.upstream, exact: true });
     const fork = row.getByRole("radio", { name: CONTRIBUTION_WORDS.fork, exact: true });

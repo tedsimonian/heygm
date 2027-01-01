@@ -23,7 +23,7 @@
 <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
 <key>UISupportedInterfaceOrientations~ipad</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
 <key>NSLocalNetworkUsageDescription</key><string>HeyGM finds your computer and reads its cards and Activity on your network, and lists the computers here that accept SSH sign-ins when you join by an address.</string>
-<key>NSMicrophoneUsageDescription</key><string>While you are on a call with your first mate, HeyGM sends what you say to your computer, and on to the live voice model you picked.</string>
+<key>NSMicrophoneUsageDescription</key><string>While you are on a call with your GM, HeyGM sends what you say to your computer, and on to the live voice model you picked.</string>
 <key>NSFaceIDUsageDescription</key><string>HeyGM asks for Face ID before each use of your secrets you allow from this device.</string>
 <key>NSPhotoLibraryAddUsageDescription</key><string>HeyGM saves a picture or video from a card’s file to your photos when you choose to.</string>
 <key>NSCameraUsageDescription</key><string>HeyGM scans the code you open in Devices on your computer so this phone can join it, and takes the photos you add to a reply.</string>

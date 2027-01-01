@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-steps",
+      "reason": "Docs website only: the home page explains each of the 8 steps as its cartridge moves; app behavior is unchanged."
+    }
+  ]
+}

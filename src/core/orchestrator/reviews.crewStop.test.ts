@@ -38,7 +38,7 @@ const F1 = {
   severity: "warning" as const,
   file: "src/core/orchestrator/batchRepair.ts",
   line: 214,
-  text: "The held batch's coordination with the other repair belongs to the first mate, not this change.",
+  text: "The held batch's coordination with the other repair belongs to the GM, not this change.",
   action: "auto-fix" as const,
 };
 const STOP = {
@@ -131,7 +131,7 @@ async function reviewedBuilder(builder = fakeCrewmate()) {
     head,
     inBacklog: () => tasks.get(taskId)?.backlogSince != null,
     rereads: () => handoffs(reviewer, REVIEW_HANDOFF_NEXT.reread),
-    choices: () => handoffs(builder, "The captain chose"),
+    choices: () => handoffs(builder, "The user chose"),
     fixes,
     builderTurn,
     builderReports,
@@ -203,7 +203,7 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
           from: review?.key || env.reviewId,
           head: review?.delivery?.headSha ?? "the reviewed version",
           stage: "decision" as const,
-          excerpt: `The captain chose "${label}" on "F1 needs a hand-over".`,
+          excerpt: `The user chose "${label}" on "F1 needs a hand-over".`,
         },
         once: `review-decision:${card}:`,
       });
@@ -221,9 +221,9 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
       expect(env.choices()).toEqual([]);
       await env.start();
       await vi.waitFor(() =>
-        expect(env.choices().join("\n")).toContain('The captain chose "Split the batch"'),
+        expect(env.choices().join("\n")).toContain('The user chose "Split the batch"'),
       );
-      expect(env.choices().join("\n")).toContain('The captain chose "Keep the batch together"');
+      expect(env.choices().join("\n")).toContain('The user chose "Keep the batch together"');
     } finally {
       env.repo.dispose();
     }
@@ -249,7 +249,7 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
             from: review?.key || env.reviewId,
             head,
             stage: "decision",
-            excerpt: 'The captain chose "Keep the batch together" on "F1 needs a hand-over".',
+            excerpt: 'The user chose "Keep the batch together" on "F1 needs a hand-over".',
           },
           once: "review-decision:card-marked:",
         },
@@ -264,7 +264,7 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
       expect(env.choices()).toEqual([]);
       await env.start();
       await vi.waitFor(() =>
-        expect(env.choices().join("\n")).toContain('The captain chose "Keep the batch together"'),
+        expect(env.choices().join("\n")).toContain('The user chose "Keep the batch together"'),
       );
     } finally {
       env.repo.dispose();
@@ -363,8 +363,8 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
         .filter((row) => row.kind === "steered" && row.said?.m?.startsWith("recordHandoff"))
         .map((row) => row.text);
       expect(handoffLines).toEqual([
-        `Review round 1 at ${env.head.slice(0, 7)} found 1 thing to fix; the app sent it to the crewmate.`,
-        `The app held a review handoff at ${env.head.slice(0, 7)} until the crewmate could take it.`,
+        `Review round 1 at ${env.head.slice(0, 7)} found 1 thing to fix; the app sent it to the helper.`,
+        `The app held a review handoff at ${env.head.slice(0, 7)} until the helper could take it.`,
       ]);
     } finally {
       env.repo.dispose();

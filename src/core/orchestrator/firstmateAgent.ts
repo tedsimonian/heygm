@@ -710,7 +710,7 @@ export class FirstmateAgent {
     this.witnessAcceptance();
     const unavailable = this.options.knowledge?.availability();
     if (unavailable?.state === "unavailable") {
-      const problem = `Your first mate has paused new work because standing directions could not be read. ${unavailable.reason}`;
+      const problem = `Your GM has paused new work because standing directions could not be read. ${unavailable.reason}`;
       this.steers.park(accepted);
       this.replyToLastMessage([ask.id], plainProblem(problem));
       this.settleTurn({ trigger: "captain", failed: true, reason: "error" });
@@ -933,9 +933,9 @@ export class FirstmateAgent {
    * is waiting out a provider outage (docs/inbox.md). A busy turn is neither.
    */
   private cannotAnswerNow(): string | undefined {
-    if (this.seat.paused) return "your first mate is paused";
+    if (this.seat.paused) return "your GM is paused";
     if (this.options.inbox.outage(FIRSTMATE_RECIPIENT).failures > 0)
-      return "your first mate is waiting out a provider outage";
+      return "your GM is waiting out a provider outage";
     return undefined;
   }
 
@@ -1144,6 +1144,11 @@ export class FirstmateAgent {
   /** A custom connection is removed without changing the saved seat choice. */
   disconnectAccount(accountId: string): Promise<void> {
     return this.seat.disconnectAccount(accountId);
+  }
+
+  /** The first launch says whether its gate is up, which asks for a first sign-in itself. */
+  readsGate(gateUp: () => boolean): void {
+    this.seat.gateUp = gateUp;
   }
 
   /** Local preflight's chosen model, or its normal initial Auto choice; never opens a session. */
@@ -1512,7 +1517,7 @@ export class FirstmateAgent {
           // is said once in the feed instead of staying invisible.
           this.options.broadcastEvent({
             type: "firstmate_note",
-            text: `Operational updates could not be handled after ${INBOX_ATTEMPT_MAX} attempts; they retry when your first mate recovers.`,
+            text: `Operational updates could not be handled after ${INBOX_ATTEMPT_MAX} attempts; they retry when your GM recovers.`,
           });
         }
       } else {
@@ -1623,7 +1628,7 @@ export class FirstmateAgent {
       this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
       this.options.broadcastEvent({
         type: "firstmate_note",
-        text: "Your first mate reached the conversation limit and is continuing with recent context in a new conversation.",
+        text: "Your GM reached the conversation limit and is continuing with recent context in a new conversation.",
       });
     }
     this.settleTurn(

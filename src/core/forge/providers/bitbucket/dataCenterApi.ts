@@ -25,7 +25,7 @@ import { dataCenterProjectKey } from "./dataCenterProjects";
 
 const SCOPE =
   // i18n-exempt: served to the crewmate in the gateway's answer
-  "A path is the part after the server's address, starting with /rest/. A read reaches whatever the token may read through the REST API; a write to this task's own repository goes at once, and any other waits on the captain's click.";
+  "A path is the part after the server's address, starting with /rest/. A read reaches whatever the token may read through the REST API; a write to this task's own repository goes at once, and any other waits on the user's click.";
 
 /** A repository's path as the served words write it. */
 const REPOSITORY_PATH = "/rest/api/latest/projects/{KEY}/repos/{slug}";

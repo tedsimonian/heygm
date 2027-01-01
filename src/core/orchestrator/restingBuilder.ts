@@ -166,8 +166,8 @@ export function longChecksWake(
   // i18n-exempt: served to the first mate's model, never shown to a person
   const outcome =
     forBatch && running.length === 0
-      ? `${owner} kept merge approval waits at ${facts.head}, whose own checks have finished: only its place in the batch line (${BATCH_CHECK}, the app's own mark, not a check that runs) is still open, so the change waits for a batch to take it, and its crewmate's conversation has ended while it waits. Batches form on their own, so nothing is needed unless a batch forms without it; if one does, steer the crewmate to read its batch check, or tell the captain.`
-      : `${owner} kept merge approval waits on the checks of ${facts.head}, which still run${running.length > 0 ? ` (${running.join(", ")})` : ""} past the host's watch of them${forBatch ? ", and then waits for a batch to take it" : ""}, and its crewmate's conversation has ended while the change waits. The host reads those checks again on its own every 10 to 30 minutes and merges once they pass, so nothing is needed unless they look stuck; if they do, steer the crewmate to read them, or tell the captain.`;
+      ? `${owner} kept merge approval waits at ${facts.head}, whose own checks have finished: only its place in the batch line (${BATCH_CHECK}, the app's own mark, not a check that runs) is still open, so the change waits for a batch to take it, and its helper's conversation has ended while it waits. Batches form on their own, so nothing is needed unless a batch forms without it; if one does, steer the helper to read its batch check, or tell the user.`
+      : `${owner} kept merge approval waits on the checks of ${facts.head}, which still run${running.length > 0 ? ` (${running.join(", ")})` : ""} past the host's watch of them${forBatch ? ", and then waits for a batch to take it" : ""}, and its helper's conversation has ended while the change waits. The host reads those checks again on its own every 10 to 30 minutes and merges once they pass, so nothing is needed unless they look stuck; if they do, steer the helper to read them, or tell the user.`;
   return {
     facts: {
       kind: "settled",

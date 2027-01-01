@@ -41,8 +41,8 @@ export function cardMutationText(mutation: CardMutation): string {
         mutation.unchanged?.length ? `Kept as they were: ${mutation.unchanged.join(", ")}.` : "",
         lineWords(mutation),
         mutation.display === "held"
-          ? "The captain sees the new version when your turn ends."
-          : "The captain can see it now.",
+          ? "The user sees the new version when your turn ends."
+          : "The user can see it now.",
       ]);
     case "reply-only":
       return tail([
@@ -64,15 +64,13 @@ export function cardMutationText(mutation: CardMutation): string {
  */
 export function lineWriterWords(line: CardMessage): string {
   // i18n-exempt: served only to the agent reading the receipt or refusal
-  return (
-    line.contributor?.label ?? (line.who === "firstmate" ? "your first mate" : "the card's author")
-  );
+  return line.contributor?.label ?? (line.who === "firstmate" ? "your GM" : "the card's author");
 }
 
 export function heldLineWords(mutation: CardMutation): string {
   // i18n-exempt: a receipt served only to the agent that wrote the line
   return mutation.display === "held"
-    ? " The captain cannot see your line until the card shows on their stack."
+    ? " The user cannot see your line until the card shows on their stack."
     : "";
 }
 
@@ -110,7 +108,7 @@ export function answeringOnCommentWords(open: readonly { id: string; excerpt: st
   const left = open.map(
     (ask) =>
       // i18n-exempt: a receipt served only to the first mate
-      ` Your line does not answer the captain's message ${ask.id} ("${ask.excerpt}"), typed to you in the main message box, which is still open: send your own card with answering true to answer it.`,
+      ` Your line does not answer the user's message ${ask.id} ("${ask.excerpt}"), typed to you in the main message box, which is still open: send your own card with answering true to answer it.`,
   );
   return `${mark}${left.join("")}`;
 }
@@ -126,19 +124,19 @@ function lineWords(
   if (mutation.replyId === undefined) return "";
   const line = `Your line is message ${mutation.replyId}`;
   const response = mutation.responseId
-    ? ` It carries response ${mutation.responseId}; the first mate hears it once.`
+    ? ` It carries response ${mutation.responseId}; the GM hears it once.`
     : "";
   if (mutation.clarification) {
     return `${line}, a dated clarification on the closed card; it reopens nothing and changes no choice.${response}`;
   }
   if (mutation.answered !== undefined) {
-    return `${line}; it answers the captain's message ${mutation.answered} and ends that question.${response}`;
+    return `${line}; it answers the user's message ${mutation.answered} and ends that question.${response}`;
   }
   if (mutation.alreadyAnswered) {
-    return `${line}, added as a comment: ${mutation.alreadyAnswered.by} had already answered the captain's message ${mutation.alreadyAnswered.messageId} ("${mutation.alreadyAnswered.text}").${response}`;
+    return `${line}, added as a comment: ${mutation.alreadyAnswered.by} had already answered the user's message ${mutation.alreadyAnswered.messageId} ("${mutation.alreadyAnswered.text}").${response}`;
   }
   if (stillOpen !== undefined) {
-    return `${line}, a comment: it named no message in answers_message, so the captain's message ${stillOpen} is still open.${response}`;
+    return `${line}, a comment: it named no message in answers_message, so the user's message ${stillOpen} is still open.${response}`;
   }
   return `${line}, a comment; it ends no question.${response}`;
 }

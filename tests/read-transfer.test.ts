@@ -35,7 +35,7 @@ function fixture() {
     emit: () => {},
     now: () => now,
   });
-  seedTask(tasks, { id: "writing", title: "Check typing while crew writes", status: "idle" });
+  seedTask(tasks, { id: "writing", title: "Check typing while helper writes", status: "idle" });
   seedTask(tasks, { id: "earlier", title: "Review task navigation", status: "completed" });
   tasks.close("earlier", { status: "done", reason: "merged", actor: "host" });
   return {

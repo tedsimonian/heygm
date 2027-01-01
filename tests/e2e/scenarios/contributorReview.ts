@@ -42,7 +42,7 @@ export const contributorReviewAfter =
                     kind: "merge",
                     review,
                     after,
-                    asks_first: "The captain decides whether reviewed contributor code merges.",
+                    asks_first: "The user decides whether reviewed contributor code merges.",
                   },
                 },
               ],
@@ -50,7 +50,7 @@ export const contributorReviewAfter =
           },
         ],
       };
-    return { text: "The contribution waits for the captain's merge click." };
+    return { text: "The contribution waits for the user's merge click." };
   };
 
 export const contributorReview: Scenario = contributorReviewAfter("continue");

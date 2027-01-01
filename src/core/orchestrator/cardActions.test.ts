@@ -84,7 +84,7 @@ async function askedWrite(extras: SetupExtras = {}) {
   // A card asked mid-turn goes up when its turn ends.
   await endTurn(crewmate, taskId, "The bug report is ready to file.");
   const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
-  if (!card) throw new Error(`the crewmate's card did not go up: ${JSON.stringify(emitted)}`);
+  if (!card) throw new Error(`the helper's card did not go up: ${JSON.stringify(emitted)}`);
   return { ...h, crewmate, taskId, cardId: card.id };
 }
 
@@ -237,7 +237,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
       place: "GitHub",
       action: "write",
       label: "Change something on GitHub",
-      description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+      description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
       effect: "changes",
       reason: `Open ${id} for the proof the task asks for.`,
       signature: SIGNATURE,
@@ -311,7 +311,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
       h.tasks.delivery.keepWriteAsk(taskId, ask);
       h.supervisor.cards.put(integrationApprovalCard(ask, task));
     }
-    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
     const prompts = crewmate.promptCalls.length;
 
     expect(
@@ -336,7 +336,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
         .filter((event) => event.kind === "note")
         .map((event) => event.text),
     ).toContain(
-      "The captain allowed write on GitHub for the rest of this task, for adds and changes in octo/queue-proof-4ca5.",
+      "The user allowed write on GitHub for the rest of this task, for adds and changes in octo/queue-proof-4ca5.",
     );
     // One click, one message naming both outcomes.
     const heard = crewmate.promptCalls.slice(prompts);
@@ -363,7 +363,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
       h.tasks.delivery.keepWriteAsk(taskId, ask);
       h.supervisor.cards.put(integrationApprovalCard(ask, task));
     }
-    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
 
     h.supervisor.cardActions.act("integration-ask-pulls", "task", "chrome", undefined, {
       id: "gesture-0001",
@@ -395,7 +395,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     const other = { ...integrationAsk("notes", "/x", SCOPE, 4), connection: "c-notes" };
     h.tasks.delivery.keepWriteAsk(taskId, other);
     expect(h.supervisor.integrationAsks.askIntegration(taskId, other)).toBe(false);
-    await endTurn(crewmate, taskId, "The proof pull requests wait on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull requests wait on the user's click.");
     const cards = h.supervisor.cards.snapshot().filter((card) => card.taskId === taskId);
     expect(cards.map((card) => card.id).sort()).toEqual([
       "integration-ask-notes",
@@ -506,7 +506,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
       h.tasks.delivery.keepWriteAsk(taskId, ask);
       h.supervisor.integrationAsks.askIntegration(taskId, ask);
     }
-    await endTurn(crewmate, taskId, "The proof pull requests wait on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull requests wait on the user's click.");
     const card = h.supervisor.cards.get("integration-ask-pr-a");
     const version = `${card?.offerId ?? ""}/${card?.lifecycleId ?? ""}`;
     const command = theCommand(h);
@@ -572,7 +572,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     const later = integrationAsk("pr-b", "/repos/octo/queue-proof-4ca5/pulls", SCOPE, 2);
     h.tasks.delivery.keepWriteAsk(taskId, later);
     expect(h.supervisor.integrationAsks.askIntegration(taskId, later)).toBe(false);
-    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
 
     expect(
       h.supervisor.cardActions.act("integration-ask-pr-b", "task", "chrome", undefined, {
@@ -600,7 +600,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     const ask = integrationAsk("pr-a", "/repos/octo/queue-proof-4ca5/pulls", SCOPE, 1);
     h.tasks.delivery.keepWriteAsk(taskId, ask);
     h.supervisor.integrationAsks.askIntegration(taskId, ask);
-    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
     const shown = h.supervisor.cards.get("integration-ask-pr-a");
     expect(shown?.meta).toBe("Open the proof pull request");
     expect(shown && cardAnswerer(shown)).toBe("crewmate");
@@ -629,7 +629,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     expect(ran(send)).toEqual([]);
     expect(h.tasks.get(taskId)?.delivery?.writeAsks?.[0]?.outcome).toEqual({
       kind: "refused",
-      why: "The captain chose Not now. Nothing ran.",
+      why: "The user chose Not now. Nothing ran.",
       declined: true,
     });
     const heard = heardAll();
@@ -647,7 +647,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     const ask = integrationAsk("pr-a", "/repos/octo/queue-proof-4ca5/pulls", SCOPE, 1);
     h.tasks.delivery.keepWriteAsk(taskId, ask);
     h.supervisor.integrationAsks.askIntegration(taskId, ask);
-    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
     const shown = h.supervisor.cards.get("integration-ask-pr-a");
 
     expect(
@@ -674,7 +674,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     const first = integrationAsk("pr-a", "/repos/octo/queue-proof-4ca5/pulls", SCOPE, 1);
     h.tasks.delivery.keepWriteAsk(taskId, first);
     h.supervisor.integrationAsks.askIntegration(taskId, first);
-    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+    await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
     const shown = h.supervisor.cards.get("integration-ask-pr-a");
     const second = integrationAsk("pr-b", "/repos/octo/queue-proof-4ca5/pulls", SCOPE, 2);
     h.tasks.delivery.keepWriteAsk(taskId, second);
@@ -740,7 +740,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
     });
     await endTurn(crewmate, taskId, "The reply waits on your click.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
-    if (!card) throw new Error(`the crewmate's card did not go up: ${JSON.stringify(emitted)}`);
+    if (!card) throw new Error(`the helper's card did not go up: ${JSON.stringify(emitted)}`);
     return { ...h, taskId, card };
   }
 
@@ -831,7 +831,7 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
         id,
         scope,
         text: "Post replies to reporters",
-        reason: "The captain said so.",
+        reason: "The user said so.",
         heard: { from: "turn" },
       });
     h.supervisor.cardActions.act(h.card.id, STANDING_YES_ACTION_ID);

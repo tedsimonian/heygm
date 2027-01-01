@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isAlphaVersion } from "./semver";
+import { isStableVersion } from "./semver";
 
 /**
  * Which app version this profile last ran, and what it has been told about
@@ -58,11 +58,15 @@ export type StarAskRecord = z.infer<typeof starAskRecordSchema>;
 export const STAR_PROJECT = "tedsimonian/heygm";
 /** The project's page, where the person stars it themselves. */
 export const STAR_PAGE_URL = `https://github.com/${STAR_PROJECT}`;
-/** The project's account on X, which a note that lists changes closes on. */
+/**
+ * The project's account on X, which a note that lists changes closes on. Null
+ * until HeyGM has an account: every place that would link to it then leaves
+ * it out, and setting the address brings them all back.
+ */
 export const X_HANDLE = "@heygm";
-export const X_PAGE_URL = "https://heygm.invalid/news";
-/** The invite to the project's Discord server. */
-export const DISCORD_INVITE_URL = "https://heygm.invalid/community";
+export const X_PAGE_URL = null as string | null;
+/** The invite to the project's Discord server; null until there is one, as for X. */
+export const DISCORD_INVITE_URL = null as string | null;
 export const STAR_ASKS_MAX = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const STAR_ASK_SPACING_MS = 30 * DAY_MS;
@@ -109,12 +113,13 @@ export const starViewSchema = z.object({ starred: z.boolean() });
 export type StarView = z.infer<typeof starViewSchema>;
 
 /**
- * "stable 0.1.27", "alpha 0.1.28-alpha.3": one name for each, in a sentence.
+ * "0.3.0", "0.2.0-beta.3", "stable 1.0.0": one name for each, in a sentence.
+ * Everything below 1.0 is a beta, so its number stands alone (docs/releases.md, "Beta").
  * The core names each note by it, and Settings names the version running
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
-  return `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
+  return `${isStableVersion(version) && !version.startsWith("0.") ? "stable " : ""}${version}`;
 }
 
 /**
@@ -124,7 +129,7 @@ export function versionName(version: string): string {
  */
 export const shownReleaseNoteSchema = z.object({
   version: z.string(),
-  /** The version as a sentence names it, with its channel: "stable 0.1.27", "alpha 0.1.28-alpha.3". */
+  /** The version as a sentence names it, such as "0.3.0" or "0.2.0-beta.3". */
   name: z.string(),
   cardId: z.string(),
   /** It listed changes; false for a note that said nothing was new or that the notes could not be read. */

@@ -60,7 +60,7 @@ A page's videos are silent H.264 MP4 files under `docs-site/public/videos/`, eac
 A video shows the app as it was recorded, so one file serves both themes and every language: a translated page names the English page's file and poster ("The languages check") and words only its `aria-label` in its language.
 The site's security policy plays media only from the site's own files ("Publishing").
 
-`join-your-computer.mp4`, on the iPhone and iPad page, is the pairing video the App Store review notes send reviewers to (`docs/ios.md`, "App Store releases").
+`join-your-computer.mp4`, on the iPhone and iPad page, is the pairing video the App Store review notes send reviewers to.
 It sets the desktop app, launched through `tests/e2e/launch.ts` with a made-up computer name and one seeded card, beside the phone app in an iOS simulator in dark appearance, on a 1920 by 1080 frame with no words of its own.
 On the desktop, **+ A phone** opens **Get the app** with the App Store code, then **I have the app** opens **Join** with the joining code.
 The phone joins through **Paste its link**, because a simulator has no camera, with the link placed on the simulator's own pasteboard, then answers the card, which leaves the computer too.
@@ -170,7 +170,6 @@ It also opens the home page with the system asking for dark and then for light, 
 `.github/upstream-workflows/docs-site.yml` runs the build, the check, the site's tests and a publish rehearsal.
 The tests are `pnpm --dir docs-site test`: the publish checks' and the Markdown step's.
 It runs, with the full history the What's new page reads, on each pushed task branch and pull request whose own changes are on the workflow's list.
-`docs/testing/own-files-checks.md` says how.
 The list holds `docs-site/`, the token and font files the site reads, the app icon, the What's new script, the language list, the release-notes ledger and the workflow itself.
 A catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`.
 A pushed branch's run, and the publish, fetch only `main`'s history, every release tag (`v*`, stable and alpha) and the commit they check, with plain `git fetch` as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches; a pull request's run checks out its merge commit with every branch and tag.

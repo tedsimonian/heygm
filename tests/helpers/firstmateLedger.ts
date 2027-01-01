@@ -32,7 +32,7 @@ const verdictFacts = (): WakeFacts => ({
   kind: "review-verdict",
   task: REVIEW,
   builder: BUILDER,
-  crewmate: "crewmate 2",
+  crewmate: "helper 2",
   verdict: "findings",
   excerpt: "verdict: findings",
   cards: [],
@@ -69,7 +69,7 @@ export const WAKES = {
   "builder report": {
     kind: "report",
     task: BUILDER,
-    crewmate: "crewmate 1",
+    crewmate: "helper 1",
     excerpt: "Fixed F1.",
     filed: [],
     cards: [],
@@ -79,7 +79,7 @@ export const WAKES = {
     kind: "review-unstated",
     task: REVIEW,
     builder: BUILDER,
-    crewmate: "crewmate 2",
+    crewmate: "helper 2",
     excerpt: "Standing by.",
   },
   pass: {
@@ -90,13 +90,13 @@ export const WAKES = {
     excerpt: "verdict: pass",
   },
   // INF-490: the wakes that carry what the core no longer repeats.
-  "captain start": {
+  "user start": {
     kind: "captain-start",
     task: { ...BUILDER, key: "FI3-8" },
     move: "start",
     at: 0,
   },
-  "captain queue": {
+  "user queue": {
     kind: "captain-start",
     task: { ...BUILDER, key: "FI3-8" },
     move: "queue",
@@ -117,7 +117,7 @@ export const WAKES = {
   "provider stuck": {
     kind: "provider-stuck",
     task: BUILDER,
-    crewmate: "crewmate 61",
+    crewmate: "helper 61",
     key: "INF-3570",
     error: "Bad Request",
     since: Date.UTC(2026, 10, 11, 0, 55),
@@ -149,11 +149,11 @@ export const WAKES = {
  */
 export const REFUSALS = {
   "a note naming a task": NOTE_NAMES_TASK_REFUSAL,
-  "a second card beside a crewmate's": steerNotAnswerRefusal(BUILDER.id, {
+  "a second card beside a helper's": steerNotAnswerRefusal(BUILDER.id, {
     id: "card-t1",
     title: "Fixed the pin",
   }),
-  "a merge card its crewmate owes": crewmateOwesCompletionRefusal(BUILDER.id),
+  "a merge card its helper owes": crewmateOwesCompletionRefusal(BUILDER.id),
 };
 
 /** One moved rule: what it governed, the text that still serves it and the words that carry it. */

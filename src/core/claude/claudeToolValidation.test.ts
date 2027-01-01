@@ -230,7 +230,7 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
     const card = { title: "What changed in the meter", body: "<p>The meter reads tokens.</p>" };
     const withId = { ...card, answers_message: "cd2762b0" };
     const expected =
-      "emit_card refused: answers_message is text (8 characters), and a number passes. answers_message takes only the number of the captain's line it answers, as a wake or the card's thread gives it, such as 5897, never a message's id. A message with no such number, such as one typed outside any card, takes none: leave answers_message out. Nothing was shown.";
+      "emit_card refused: answers_message is text (8 characters), and a number passes. answers_message takes only the number of the user's line it answers, as a wake or the card's thread gives it, such as 5897, never a message's id. A message with no such number, such as one typed outside any card, takes none: leave answers_message out. Nothing was shown.";
 
     // Pi boundary
     const pi = piToolOf(emitCard);
@@ -295,7 +295,7 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
   it("serves the first mate what answers_message takes before any call, on all three seats", async () => {
     const emitCard = createEmitCardTool(() => "card-fm-meter", undefined, { role: "firstmate" });
     const expected =
-      "The captain's line number it answers, as a wake or the card's thread gives it, such as 5897; a message's id goes in ask_id. A message typed outside any card has none: leave this out.";
+      "The user's line number it answers, as a wake or the card's thread gives it, such as 5897; a message's id goes in ask_id. A message typed outside any card has none: leave this out.";
     type Served = { properties?: Record<string, { description?: string }> };
 
     // Pi boundary

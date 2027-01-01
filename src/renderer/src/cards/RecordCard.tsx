@@ -8,21 +8,19 @@ import { recordOffersCloseDone } from "@shared/recordCloseDone";
 import { recordProofDemo, recordProofPictures } from "@shared/recordProof";
 import { recordStartOf } from "@shared/recordStart";
 import { browserDriverOf } from "@shared/taskBrowser";
-import { taskFactsOf, taskPriorityWords } from "@shared/taskFacts";
+import { taskFactsOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";
-import { RIGOR_LABELS } from "@shared/vocabulary";
 import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { bringForwardHeld } from "../app/bringForwardHeld";
 import { focusPanelCard } from "../app/shellCommands";
 import type { RecordView } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { useModelNames } from "../app/useModelNames";
-import { useProjectFact } from "../character/crew/useCrewBoard";
+import { NotJoined } from "../app/work/NotJoined";
 import { ResponseCard } from "../design/cards/ResponseCard";
-import { RecordCell, TaskFactRows, TaskFactStrip, useMinute } from "../design/core/TaskFacts";
-import { TaskResourceUse } from "../design/core/TaskResourceUse";
+import { useMinute } from "../design/core/TaskFacts";
 import { MacPrompt } from "../devices/MacPrompt";
 import { recordTemplate } from "../plugins/builtin";
 import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
@@ -36,19 +34,17 @@ import {
   useKnowledgeHere,
 } from "../plugins/point/openKnowledge";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { AdvancedButton } from "./AdvancedButton";
 import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
+import { JobQuest } from "./JobQuest";
 import type { HtmlCardBody } from "./PrototypeBody";
-import { RecordCost } from "./RecordCost";
-import { RecordAttention, RecordDelivered, RecordGoal, RecordRelations } from "./RecordHead";
-import { RecordModelValue, RecordTierValue } from "./RecordModelMenu";
+import { RecordAttention, RecordDelivered, RecordRelations } from "./RecordHead";
 import { RecordPaneChrome, RecordPaneFooter } from "./RecordPaneChrome";
-import { RecordTags } from "./RecordTags";
 import { recordPillToneOf } from "./recordFooter";
 import { useStageRole } from "./SurfaceReveal";
 import { TaskFilesView } from "./TaskFilesView";
-import { KeyedText, RecordTaskKey } from "./TaskKey";
 import { TaskTabStrip } from "./TaskTabStrip";
 import { TaskTimelineView } from "./TaskTimelineView";
 import { taskKeyGesture, useTaskLinks } from "./taskLinks";
@@ -91,42 +87,10 @@ function recordWords(detail: TaskDetail | null, parentKey: string | undefined): 
   return words.join("\n");
 }
 
-/** The name the window keeps the fold under the goal by, among the record's remembered rows. */
-const WORDS_SECTION = "words";
 /** The name the window keeps a folded parts list by; the list starts unfolded. */
 const PARTS_FOLDED = "parts-folded";
 /** The remembered rows the window draws itself, which the frame never reports. */
-const WINDOW_SECTIONS: readonly string[] = [WORDS_SECTION, PARTS_FOLDED];
-
-const DELIVERY_WORDS: Record<string, string> = {
-  get "direct-pr"() {
-    return m.cardRecordDeliveryDirectPr();
-  },
-  get "queue-pr"() {
-    return m.cardRecordDeliveryQueuePr();
-  },
-  get "local-only"() {
-    return m.cardRecordDeliveryLocalOnly();
-  },
-  get "in-place"() {
-    return m.cardRecordDeliveryInPlace();
-  },
-};
-
-/**
- * The Delivery cell (INF-2261: "Pull request · Default care"): how the work
- * reaches the project and the care it takes, from the task's live policies,
- * or what its delivery recorded where it has none. Where each came from is
- * the More row's.
- */
-function deliveryWordsOf(detail: TaskDetail): string {
-  const mode = detail.policies?.delivery.value ?? detail.delivery?.mode;
-  const care = detail.policies?.rigor.value ?? detail.rigor;
-  return [
-    ...(mode ? [DELIVERY_WORDS[mode] ?? mode] : []),
-    ...(care ? [m.cardRecordCare({ care: RIGOR_LABELS[care] ?? care })] : []),
-  ].join(" · ");
-}
+const WINDOW_SECTIONS: readonly string[] = [PARTS_FOLDED];
 
 /** The key of the task `id` is part of, as its own record says it; undefined until read. */
 function useParentKey(id: string | null): string | undefined {
@@ -179,7 +143,10 @@ export function RecordCard({
   onDrawn,
   onPicture,
   view = "info",
+  advancedOpen,
 }: {
+  /** Whether Advanced information stands beside it. */
+  advancedOpen: boolean;
   taskId: string;
   /** Which of the record's own tabs is shown: Info, Timeline, Cards, Files or Activity (INF-2261). */
   view?: RecordView;
@@ -335,9 +302,6 @@ export function RecordCard({
     }
     return { ...detail, startAttempt: { phase: "preparing" as const, since: Date.now() } };
   }, [detail, optimisticStart]);
-  // Its project, with the repository beside it in a project of several (INF-4220).
-  const projectFactWords = useProjectFact(shown?.projectId, shown?.repo?.name);
-  const projectWords = shown?.repo ? projectFactWords : "";
   // The record's own reading of the start replaces the pressed copy.
   useEffect(() => {
     if (detail?.startAttempt || detail?.status === "active") setOptimisticStart(false);
@@ -387,15 +351,6 @@ export function RecordCard({
   // changes back; the shown tab follows the record's stack entry.
   const openAtBirth = useMemo(() => recordOpenSections.get(taskId) ?? [], [taskId]);
   const frameState = useMemo(() => ({ openSections: openAtBirth, view }), [openAtBirth, view]);
-  const [wordsOpen, setWordsOpen] = useState(() => openAtBirth.includes(WORDS_SECTION));
-  useEffect(() => {
-    setWordsOpen((recordOpenSections.get(taskId) ?? []).includes(WORDS_SECTION));
-  }, [taskId]);
-  const toggleWords = (open: boolean) => {
-    setWordsOpen(open);
-    const rest = (recordOpenSections.get(taskId) ?? []).filter((n) => n !== WORDS_SECTION);
-    recordOpenSections.set(taskId, open ? [WORDS_SECTION, ...rest] : rest);
-  };
   const [partsOpen, setPartsOpen] = useState(() => !openAtBirth.includes(PARTS_FOLDED));
   useEffect(() => {
     setPartsOpen(!(recordOpenSections.get(taskId) ?? []).includes(PARTS_FOLDED));
@@ -408,9 +363,13 @@ export function RecordCard({
   // A parent that never runs leaves out the facts of a run: Now, Delivery,
   // Runs on and Use; Spend stays (INF-6805's plan, run_facts: hidden).
   const quiet = shown ? partsDoTheWork(shown) : false;
-  const bodyUnseen = ownView || unread;
+  // Info's one frame row, the job's own papers, is for someone who looks closer.
+  const bodyUnseen = ownView || unread || (view === "info" && !advancedOpen);
   return (
     <ResponseCard
+      // One column of the pair's one container, which holds the surface and the floor.
+      surface={false}
+      minHeight={0}
       bodyRef={bodyRef}
       attachment={
         refusedLink !== null ? (
@@ -426,7 +385,6 @@ export function RecordCard({
           pillTone={shown ? recordPillToneOf(shown) : "neutral"}
           failures={failures}
           taskKey={shown?.key ?? null}
-          keyLink={shown?.key ? <RecordTaskKey task={shown} /> : undefined}
           title={facts?.title ?? ""}
           pin={
             shown?.key
@@ -442,6 +400,7 @@ export function RecordCard({
           tabs={
             shown && (
               <TaskTabStrip
+                quiet={view === "info" && !advancedOpen}
                 taskId={taskId}
                 shown={view}
                 browser={shown.browser}
@@ -454,51 +413,61 @@ export function RecordCard({
       }
       footer={
         shown && (
-          <RecordPaneFooter
-            bar={recordBarOf(shown)}
-            effects={shown.dropEffects ?? null}
-            taskId={taskId}
-            taskKey={shown.key}
-            revision={shown}
-            notice={start?.notice ?? undefined}
-            onRun={runOp}
-            onShowCard={() => void showCard().catch(() => {})}
-            move={{
-              ...(shown.movable ? { movable: shown.movable } : {}),
-              ...(shown.computerMove ? { computerMove: shown.computerMove } : {}),
-              options: () => window.heygm.task.moveOptions(taskId),
-              move: (to, leaveBehind) =>
-                leaveBehind
-                  ? window.heygm.task.move(taskId, to, { leaveBehind: true })
-                  : window.heygm.task.move(taskId, to),
-            }}
-            closeDone={{
-              offered: recordOffersCloseDone(shown),
-              close: () => window.heygm.task.closeDone(taskId),
-            }}
-            {...(shown.modelSwitch
-              ? {
-                  modelSwitch: {
-                    view: shown.modelSwitch,
-                    keep: () => window.heygm.task.switchModel(taskId, null),
-                    switchNow: () => window.heygm.task.switchModel(taskId, "now"),
-                  },
-                }
-              : {})}
-            {...(shown.effortSwitch
-              ? {
-                  effortSwitch: {
-                    view: shown.effortSwitch,
-                    keep: () => window.heygm.task.switchEffort(taskId, null),
-                    changeNow: () => window.heygm.task.switchEffort(taskId, "now"),
-                  },
-                }
-              : {})}
-          />
+          <>
+            {(view !== "info" || quiet) && (
+              <div className="fm-record-advanced">
+                <AdvancedButton place="job" open={advancedOpen} />
+              </div>
+            )}
+            <RecordPaneFooter
+              bar={recordBarOf(shown)}
+              effects={shown.dropEffects ?? null}
+              taskId={taskId}
+              taskKey={shown.key}
+              revision={shown}
+              notice={start?.notice ?? undefined}
+              onRun={runOp}
+              onShowCard={() => void showCard().catch(() => {})}
+              move={{
+                ...(shown.movable ? { movable: shown.movable } : {}),
+                ...(shown.computerMove ? { computerMove: shown.computerMove } : {}),
+                options: () => window.heygm.task.moveOptions(taskId),
+                move: (to, leaveBehind) =>
+                  leaveBehind
+                    ? window.heygm.task.move(taskId, to, { leaveBehind: true })
+                    : window.heygm.task.move(taskId, to),
+              }}
+              closeDone={{
+                offered: recordOffersCloseDone(shown),
+                close: () => window.heygm.task.closeDone(taskId),
+              }}
+              {...(shown.modelSwitch
+                ? {
+                    modelSwitch: {
+                      view: shown.modelSwitch,
+                      keep: () => window.heygm.task.switchModel(taskId, null),
+                      switchNow: () => window.heygm.task.switchModel(taskId, "now"),
+                    },
+                  }
+                : {})}
+              {...(shown.effortSwitch
+                ? {
+                    effortSwitch: {
+                      view: shown.effortSwitch,
+                      keep: () => window.heygm.task.switchEffort(taskId, null),
+                      changeNow: () => window.heygm.task.switchEffort(taskId, "now"),
+                    },
+                  }
+                : {})}
+            />
+          </>
         )
       }
     >
-      <div data-record-card={taskId}>
+      <div
+        data-record-card={taskId}
+        data-model-switchable={shown?.modelSwitchable === true || undefined}
+      >
         {/* Info (INF-2261), shaped like the hover preview: the attention
             sentence, the relations and the goal with the captain's words
             folded under it, the project, Now, Progress and the browser, then
@@ -508,79 +477,20 @@ export function RecordCard({
           <div className="fm-record-facts" style={{ marginBottom: "var(--space-3)" }}>
             <MacPrompt key={taskId} task={shown} />
             <RecordAttention detail={shown} onOpenChange={openLink} />
-            <TaskFactRows
-              facts={quiet ? { ...facts, now: null } : facts}
-              lead={
-                <>
-                  <RecordDelivered detail={shown} />
-                  <RecordRelations
-                    detail={shown}
-                    parentKey={parentKey}
-                    partsOpen={partsOpen}
-                    onPartsToggle={toggleParts}
-                  />
-                  <RecordGoal detail={shown} open={wordsOpen} onToggle={toggleWords} />
-                </>
-              }
-              {...(projectWords ? { project: projectWords } : {})}
-              afterProject={<RecordTags detail={shown} />}
-              planView="list"
-              omitStrip
-              pullRequests
-              nowWords={(text) => <KeyedText text={text} own={taskId} />}
-              onOpenChange={openLink}
-              onOpenBrowser={() => useShellStore.getState().openBrowserView(taskId)}
-              focusable
-            />
-            <div className="fm-task-facts fm-record-strip" data-record-strip="">
-              <TaskFactStrip
-                facts={facts}
-                onOpenChange={openLink}
-                focusable
-                why
-                {...(facts.model
-                  ? {
-                      modelValue: (
-                        <RecordModelValue
-                          taskId={taskId}
-                          model={facts.model}
-                          tier={facts.tier}
-                          modelSwitch={shown.modelSwitch}
-                          switchable={shown.modelSwitchable === true}
-                        />
-                      ),
-                    }
-                  : {})}
-                {...(facts.tier
-                  ? {
-                      tierValue: (
-                        <RecordTierValue tier={facts.tier} modelSwitch={shown.modelSwitch} />
-                      ),
-                    }
-                  : {})}
-                more={
-                  <>
-                    {!quiet && deliveryWordsOf(shown) && (
-                      <RecordCell label={m.cardRecordDelivery()} data-record-cell="delivery">
-                        {deliveryWordsOf(shown)}
-                      </RecordCell>
-                    )}
-                    {taskPriorityWords(shown.priority) && (
-                      <RecordCell label={m.uiTaskFactsPriority()} data-record-cell="priority">
-                        {taskPriorityWords(shown.priority)}
-                      </RecordCell>
-                    )}
-                    {!quiet && shown.runsOn && (
-                      <RecordCell label={m.cardRecordRunsOn()} data-record-cell="runs-on">
-                        {shown.runsOn.label}
-                      </RecordCell>
-                    )}
-                    {!quiet && <TaskResourceUse taskId={taskId} />}
-                    {shown.cost && <RecordCost cost={shown.cost} />}
-                  </>
-                }
+            <NotJoined task={shown} />
+            <div className="fm-task-facts">
+              <RecordDelivered detail={shown} />
+              <RecordRelations
+                detail={shown}
+                parentKey={parentKey}
+                partsOpen={partsOpen}
+                onPartsToggle={toggleParts}
               />
             </div>
+            {/* A parent's steps are its parts, listed above. */}
+            {!quiet && (
+              <JobQuest detail={shown} onPicture={onPicture} advancedOpen={advancedOpen} />
+            )}
           </div>
         )}
         {view === "files" && shown && (

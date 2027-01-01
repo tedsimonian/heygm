@@ -6,6 +6,7 @@ import { page, userEvent } from "vitest/browser";
 import { InstalledKeymap } from "../../src/main/keyboard";
 import { fakeBridge } from "./bridge";
 import { freshHome, subscribed } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Intent: docs/keyboard.md, "Key hints": every control that does what a
@@ -41,9 +42,12 @@ test("Move from another tool names the key a person gave Move secrets from anoth
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
 
   const move = page.getByRole("button", { name: m.settingsSecretsMove(), exact: true });
   await expect.element(move).toHaveAttribute("aria-keyshortcuts", "F9");
-  expect(move.element().querySelector("[data-button-key]")?.textContent).toBe("F9");
+  // At rest a button shows its words alone; the pointer's rest adds the key.
+  await expect.element(move).toHaveTextContent(new RegExp(`^${m.settingsSecretsMove()}$`));
+  await userEvent.hover(move);
+  await expect.element(page.getByText("F9", { exact: true })).toBeVisible();
 });

@@ -20,6 +20,7 @@ import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { crewmateSessionsDir } from "../paths";
+import { isPlainJob, isSmallJob } from "../pi/smallJobPrompt";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
@@ -63,6 +64,7 @@ import {
   crewmateResumeToken,
   crewmateSessionSpec,
   isUnsavedConversation,
+  servesPlainJob,
   unsavedConversation,
 } from "./crewSession";
 import { CrewStops } from "./crewStops";
@@ -143,7 +145,7 @@ export class CrewSessions {
   /** The next crewmate's name: its number counts every crewmate opened since the app started. */
   nameCrewmate(): string {
     this.crewmateSeq += 1;
-    return `crewmate ${this.crewmateSeq}`;
+    return `helper ${this.crewmateSeq}`;
   }
 
   /** Sessions let go of mid-turn that are not gone yet: the quit waits for them. */
@@ -247,7 +249,20 @@ export class CrewSessions {
       Object.assign(briefed, {
         runbookText: crewRunbookText(served),
       });
-      runbookSkills = served.skills;
+      // Anything the person added to a runbook is theirs to have followed, so it keeps the whole text.
+      const smallJob =
+        isSmallJob(this.core.options.tasks.get(task.id)?.shape, briefed.procedure) &&
+        served.served.every(({ source }) => source === "builtin");
+      if (smallJob) Object.assign(briefed, { smallJob: true as const });
+      if (smallJob && isPlainJob(this.core.options.tasks.get(task.id), briefed.procedure))
+        Object.assign(briefed, {
+          plainJob: { tools: await this.core.toolHooks.plainJobTools(task.id) },
+        });
+      // A small job lists only the skills its brief names; a list of thirty is read on every request.
+      const brief = JSON.stringify(this.core.options.tasks.get(task.id)?.intent ?? {});
+      runbookSkills = smallJob
+        ? served.skills.filter(({ name }) => brief.includes(name))
+        : served.skills;
       // The host's wakes follow what this conversation was told (docs/forge.md,
       // "Comments on a pull request"); a task never told of one keeps no fact.
       const before = this.core.options.tasks.get(task.id)?.delivery?.servedWakes ?? [];
@@ -270,6 +285,8 @@ export class CrewSessions {
     }
     const approvalMode = openUnderApproval(this.core, task, crewmate.machineId)?.mode;
     const served = approvalMode ? { ...briefed, approvalMode } : briefed;
+    // What its brief, its turns and its closing words are read by (`plainWork.ts`).
+    task.plainJob = servesPlainJob(served) ? served.plainJob : undefined;
     // Its computers paragraph rides its turns, which name the files command only where it has it.
     task.copiesFiles = crewmateCopiesFiles(served);
     const spec = this.core.options.sessionSpec
@@ -848,7 +865,7 @@ export class CrewSessions {
         : held.turn.closing
           ? " that is stopping"
           : "";
-      throw new Error(`This task already has a crewmate${state}, so a second one is not opened.`);
+      throw new Error(`This task already has a helper${state}, so a second one is not opened.`);
     }
     // A committed move to another computer opens a new conversation there,
     // whichever path resumes it first (docs/helper.md, "Moving a started task").
@@ -966,7 +983,7 @@ export class CrewSessions {
       );
     };
     if (routedAgain === "stale" || superseded())
-      throw new Error("This task's crewmate was let go while its conversation opened.");
+      throw new Error("This task's helper was let go while its conversation opened.");
     const rerouted = routedAgain;
     const target = move ?? rerouted;
     // A resume keeps the account it last ran on while that one is healthy
@@ -1000,7 +1017,7 @@ export class CrewSessions {
           });
     const attachment: ResumeAccount = selecting instanceof Promise ? await selecting : selecting;
     if (superseded())
-      throw new Error("This task's crewmate was let go while its conversation opened.");
+      throw new Error("This task's helper was let go while its conversation opened.");
     // Use on: a reopen it left with no allowed account waits as a start would (`bindHere` there).
     const leftOut =
       attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId);
@@ -1206,7 +1223,7 @@ export class CrewSessions {
           "This task's conversation opened on another model or conversation than it asked, so it takes no words.",
         );
       }
-      throw new Error("This task's crewmate was let go while its conversation opened.");
+      throw new Error("This task's helper was let go while its conversation opened.");
     }
     task.session = session;
     this.leftOutUnsaid.delete(record.id);
@@ -1312,7 +1329,7 @@ export class CrewSessions {
   endIfLetGo(task: TaskRuntime): void {
     if (this.core.tasks.get(task.id) === task) return;
     this.disposeSession(task);
-    throw new Error("This task's crewmate was let go while its conversation opened.");
+    throw new Error("This task's helper was let go while its conversation opened.");
   }
 
   interruptCrewmate(
@@ -1521,6 +1538,6 @@ export class CrewSessions {
 export function retiredResumeText(taskId: string, provider: string): string {
   if (isComingSoonProvider(provider))
     // i18n-exempt: served to the first mate, a model
-    return `Task ${taskId} ran on ${catalogEntry(provider)?.name ?? provider}, which HeyGM has turned off for now, so its session cannot be resumed. Spawn a follow-up crewmate instead.`;
-  return `Task ${taskId} ran on a subscription HeyGM no longer offers, so its session cannot be resumed. Spawn a follow-up crewmate instead.`;
+    return `Task ${taskId} ran on ${catalogEntry(provider)?.name ?? provider}, which HeyGM has turned off for now, so its session cannot be resumed. Spawn a follow-up helper instead.`;
+  return `Task ${taskId} ran on a subscription HeyGM no longer offers, so its session cannot be resumed. Spawn a follow-up helper instead.`;
 }

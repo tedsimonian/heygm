@@ -120,7 +120,7 @@ describe("what a crewmate asks before", () => {
         expect(prompt).toContain(
           "Never merge a pull request or push to a default branch from your shell, even when your goal names that merge",
         );
-        expect(prompt).toContain("such as an admin merge the captain asks for");
+        expect(prompt).toContain("such as an admin merge the user asks for");
       }
     }
   });
@@ -198,12 +198,12 @@ describe("the audience rule (INF-2142's approved plan)", () => {
       "Write for a stranger",
       "computer, host, user and account names",
       "clock times, time zones, other projects, task keys",
-      "the captain's words to you",
+      "the user's words to you",
       "A project living only on this computer sends nothing",
       "Set a story's publishable only after reading it once as that stranger.",
       // INF-8275's approved plan: the app's own words stay out, and a person who must act is named by handle (the captain's pick).
       "Write for a stranger who never used this app",
-      "such as captain, first mate, crewmate, crew, card, task and merge card, unless the project's own documents use them",
+      "such as GM, helper, captain, first mate, crewmate, card, task and merge card, unless the project's own documents use them",
       "give the ask as the need itself, and a later step by what it is and when",
       "name them by their handle where the project lives, such as @name, which notifies them, and call them they.",
     ])
@@ -264,7 +264,7 @@ describe("the default rule on tests (FI3-1756, the captain's approved plan)", ()
       // helper or stand-in a change edits, a repaired one included, meets
       // the six words in that pull request, and deleting one that was there
       // before the change still asks (INF-6552's approved plan).
-      "Bring each test file, helper or stand-in you edit to the six words in the same pull request, moving stand-ins to their owner; deleting a test that was there before your change still asks for the captain's approval.",
+      "Bring each test file, helper or stand-in you edit to the six words in the same pull request, moving stand-ins to their owner; deleting a test that was there before your change still asks for the user's approval.",
       // INF-6552's approved plan: a test the change adds that cannot fail is
       // its builder's to repair, never a question for the captain.
       "A test your change adds that you cannot make fail is yours to repair before you report: make it able to fail, or cut its name and checks to what it proves, and say which.",
@@ -287,7 +287,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
   it("runs a program the captain asks for, and keeps a named rule on the crewmate's own choices (INF-205)", () => {
     const prompt = buildCrewmateSystemPrompt();
     expect(prompt).toContain(
-      "When the captain's own words ask you to run a program (their verbatim words in the brief, a reply under your card, a line in the task's Crewmate tab, or a written-in card answer), run it. A rule here that names a program, a sign-in or the keychain governs your own choices, never those words.",
+      "When the user's own words ask you to run a program (their verbatim words in the brief, a reply under your card, a line in the task's Helper tab, or a written-in card answer), run it. A rule here that names a program, a sign-in or the keychain governs your own choices, never those words.",
     );
     expect(prompt).toContain("Keep secrets off command lines and out of printed output.");
   });
@@ -301,15 +301,15 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     const mini = { name: "Kun's Mac mini" };
     const atHome = prompt({ workers: [mini] });
     expect(atHome).toContain(
-      "The captain's computers: the computer where your first mate lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work. This task runs on the computer where your first mate lives.",
+      "The user's computers: the computer where your GM lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work. This task runs on the computer where your GM lives.",
     );
     expect(atHome).toContain(
       "A file, folder, program or action on another of these computers is out of your reach: report it with needs_firstmate",
     );
-    expect(atHome).toContain("never ask the captain to move it");
+    expect(atHome).toContain("never ask the user to move it");
     // INF-2422: a screenshot on another computer is said plainly, never answered as if seen.
     expect(atHome).toContain(
-      "Until it reaches you, say plainly that you could not open it, and never answer as if you had: a picture the captain's words name by its path on another computer is such a file.",
+      "Until it reaches you, say plainly that you could not open it, and never answer as if you had: a picture the user's words name by its path on another computer is such a file.",
     );
     expect(atHome).toContain("never print, quote or paste its content");
     // The session audit's finding 5: a card that needs the captain at one of
@@ -319,7 +319,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       "This task runs on Kun's Mac mini, so a project folder's path names nothing on Kun's Mac mini.",
     );
     expect(prompt({ workers: [{ name: "Builder", sameComputer: true }] })).toContain(
-      "Builder, another user on the computer where your first mate lives, which runs work.",
+      "Builder, another user on the computer where your GM lives, which runs work.",
     );
   });
 
@@ -327,7 +327,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     // The captain on INF-14952: "moving a task should not break continuity of anything. it
     // should be almost not perceivable by the user".
     const rule =
-      "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the captain reads as your outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the first mate keeps the task there.";
+      "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the user reads as your outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the GM keeps the task there.";
     expect(crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] })).toContain(rule);
     // With one computer nothing can move.
     expect(CREWMATE_NO_OTHER_COMPUTERS).not.toContain(rule);
@@ -349,7 +349,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
         computers,
       );
     const one = prompt({ workers: [{ name: "Kun's Mac mini" }] });
-    expect(one).not.toContain("The captain's computers");
+    expect(one).not.toContain("The user's computers");
     expect(one).not.toContain(CAPTAIN_PLACE_RULE);
     expect(
       prompt({ workers: [{ name: "Kun's Mac mini" }, { name: "Kun's MacBook Pro (2)" }] }),
@@ -373,7 +373,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       "A program or action on another of these computers, or a file that command refuses, is out of your reach: report it with needs_firstmate",
     );
     expect(reaching).toContain(
-      "a picture the captain's words name by its path on another computer reaches you only once you copy it.",
+      "a picture the user's words name by its path on another computer reaches you only once you copy it.",
     );
     expect(reaching).toContain(
       "A handed or copied file may hold secrets: never print, quote or paste its content",
@@ -410,9 +410,9 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     };
     const current = prompt();
     expect(current).toContain(
-      "A file for the captain to open, edit, attach or send rides your card's files, which the captain saves on the computer in use: never name its path for the captain",
+      "A file for the user to open, edit, attach or send rides your card's files, which the user saves on the computer in use: never name its path for the user",
     );
-    expect(current).toContain("a file for the captain rides your card's files");
+    expect(current).toContain("a file for the user rides your card's files");
     const older = prompt(false);
     expect(older).not.toContain("card's files");
     expect(older).toContain("To hand files to another task, pass their paths in report files.");
@@ -434,7 +434,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
   it("keeps the card admission rule and points at emit_card for the contract", () => {
     const prompt = buildCrewmateSystemPrompt();
     expect(prompt).toContain(
-      "A card is only allowed when: 1. work cannot move forward without a captain decision, or 2. the captain cannot move forward without seeing that fact.",
+      "A card is only allowed when: 1. work cannot move forward without a user decision, or 2. the user cannot move forward without seeing that fact.",
     );
     expect(prompt).toContain("Follow emit_card's contract for the outcome card");
     // Putting a card away grants neither permission nor a task ending;
@@ -481,7 +481,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       );
       expect(prompt).toContain("opens with four headed sections in order");
       expect(prompt).toContain(
-        "Why (the ask or defect; prefer the captain's original intent or wording, paraphrased faithfully, quoting only exact words; otherwise factual motivation)",
+        "Why (the ask or defect; prefer the user's original intent or wording, paraphrased faithfully, quoting only exact words; otherwise factual motivation)",
       );
       let last = prompt.indexOf("For finished code work,");
       for (const heading of COMPLETION_CARD_HEADINGS) {
@@ -508,12 +508,12 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     const prompt = buildCrewmateSystemPrompt();
     const report = CREWMATE_TOOLS.find((tool) => tool.name === "report");
     expect(report?.description).toContain(
-      "The first mate hears only an explicit report, or your final message when a turn ends with text",
+      "The GM hears only an explicit report, or your final message when a turn ends with text",
     );
     expect(CREWMATE_TOOLS.find((tool) => tool.name === "check_change")?.description).toBe(
       CHECK_CHANGE_TOOL_DESCRIPTION,
     );
-    expect(prompt).not.toContain("The first mate hears only an explicit report");
+    expect(prompt).not.toContain("The GM hears only an explicit report");
     expect(prompt).not.toContain("Standing CI rule");
   });
 
@@ -584,7 +584,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       // A gap someone else closes surfaces before the build, through the
       // existing filing and blocker paths, in a report that ends the turn.
       expect(prompt).toContain(
-        "file a missing tool or a defect in the way with file_followup, blocks_me when you cannot deliver without it, or report a sign-in or access only the captain can give as a blocker",
+        "file a missing tool or a defect in the way with file_followup, blocks_me when you cannot deliver without it, or report a sign-in or access only the user can give as a blocker",
       );
       expect(prompt).toContain(
         "End that turn with the report and say what you can build meanwhile",
@@ -666,7 +666,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     // every attempt and no card; no made-up count (INF-2310), unless the
     // captain recorded one as their own rule.
     expect(prompt).toContain(
-      "once one shows nothing new, report the failing check and each attempt as a blocker, unless the captain set a count.",
+      "once one shows nothing new, report the failing check and each attempt as a blocker, unless the user set a count.",
     );
     // The rounds are the crew's judgment (the delivery runbook), never a
     // host allowance or a rigor's number.
@@ -795,7 +795,7 @@ describe("validation resource consent on every tier", () => {
           // INF-1540 direction 3: every consent ask stands for the rest of the task.
           expect(prompt).toContain("Ask each consent for the rest of this task, saying so");
           expect(prompt).toContain("for every later check, run or version of this task");
-          expect(prompt).toContain("report needs_firstmate asking the first mate to coordinate");
+          expect(prompt).toContain("report needs_firstmate asking the GM to coordinate");
         }
       }
     }
@@ -842,7 +842,7 @@ describe("an Antigravity crewmate's opening", () => {
     const prompt = buildCrewmateSystemPrompt("antigravity");
     const opening = prompt.slice(0, prompt.indexOf("\n"));
     expect(opening).toBe(
-      "Here is a task to carry out in the background for the first mate, the calm desktop first officer of HeyGM's captain, the person you work for. You report to the first mate through the app's tools.",
+      "Here is a task to carry out in the background for the GM, the calm desktop first officer of HeyGM's user, the person you work for. You report to the GM through the app's tools.",
     );
     expect(prompt).not.toMatch(/\bYou are\b/);
   });
@@ -850,7 +850,7 @@ describe("an Antigravity crewmate's opening", () => {
   it("keeps the identity line on the backends whose system prompt is the app's", () => {
     for (const backend of [undefined, "pi", "claude"] as const) {
       expect(buildCrewmateSystemPrompt(backend)).toMatch(
-        /^You are a crewmate: a background worker aboard HeyGM/,
+        /^You are a helper: a background worker aboard HeyGM/,
       );
     }
   });

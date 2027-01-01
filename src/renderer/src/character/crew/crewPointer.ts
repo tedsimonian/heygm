@@ -1,11 +1,10 @@
 import type { RefObject } from "react";
 import { crewHit } from "./hover";
-import { stageMarks } from "./marks";
-import type { OrbitFrame } from "./orbit";
 import { boundCamera, type Camera, type CameraFrame } from "./sceneCamera";
-import { followSceneBrowsing, followSceneCamera } from "./sceneCameraInput";
+import { followSceneBrowsing, followSceneCamera, type SceneCamera } from "./sceneCameraInput";
+import type { StageFrame } from "./stageFrame";
 
-// The pointer over the crew (./CrewOrbit.tsx): which crewmate or program mark
+// The pointer over the crew (./CrewStage.tsx): which crewmate
 // it rests on, the press that opens one, and the camera's drags and keys. The
 // crew canvases ignore the pointer, so pointing is a hit test (./hover.ts)
 // against the painted frames, run on pointer movement only: a crewmate
@@ -14,8 +13,11 @@ import { followSceneBrowsing, followSceneCamera } from "./sceneCameraInput";
 
 /** The class a crewmate's name button takes while it stands in for its glyph. */
 export const GLYPH_TARGET_CLASS = "fm-computer-crew-target";
-const targetId = (target: Element | null) =>
-  target?.getAttribute("data-crew-model-name") ?? target?.getAttribute("data-crew-mark") ?? null;
+/** The number on an area with more crewmates than it shows (./CrewPlaces.tsx). */
+const PILE = "[data-crew-pile]";
+/** What Tab stops at on the table. */
+const REACHED = "[data-crew-model-name], [data-crew-place]";
+const targetId = (target: Element | null) => target?.getAttribute("data-crew-model-name") ?? null;
 
 /** The painted stage a pointer is read against, and what its rest and its press change. */
 export type CrewPointer = {
@@ -26,9 +28,11 @@ export type CrewPointer = {
   layerRef: RefObject<HTMLDivElement | null>;
   interactiveRef: RefObject<boolean>;
   /** The last painted frame and its fit, for the hit tests. */
-  viewRef: RefObject<{ frame: OrbitFrame; scale: number } | null>;
+  viewRef: RefObject<{ frame: StageFrame; scale: number } | null>;
   cameraFrame: RefObject<CameraFrame | null>;
   camera: RefObject<Camera | null>;
+  /** Set here, for the view's own buttons (./CrewView.tsx). */
+  sceneRef: RefObject<SceneCamera | null>;
   paintedCenter: RefObject<{ x: number; y: number } | null>;
   chooseCamera: (next: Camera | null, frame?: CameraFrame | null) => void;
   /** The pointer, in px from the formation's centre, while it is on the stage. */
@@ -38,7 +42,6 @@ export type CrewPointer = {
   hoveredRef: RefObject<string | null>;
   setHovered: (id: string | null) => void;
   nameRefs: RefObject<Map<string, HTMLButtonElement>>;
-  markRefs: RefObject<Map<string, HTMLDivElement>>;
   onOpenRef: RefObject<((taskId: string) => void) | undefined>;
 };
 
@@ -51,6 +54,7 @@ export function followCrewPointer({
   viewRef,
   cameraFrame,
   camera,
+  sceneRef,
   paintedCenter,
   chooseCamera,
   pointerRef,
@@ -58,7 +62,6 @@ export function followCrewPointer({
   hoveredRef,
   setHovered,
   nameRefs,
-  markRefs,
   onOpenRef,
 }: CrewPointer): () => void {
   // The formation's box is re-measured on layout changes and at most every
@@ -79,8 +82,11 @@ export function followCrewPointer({
     onStage(target) &&
     !layerRef.current?.contains(target) &&
     !target.closest(".fm-row-summary-layer, .fm-crew-summary-layer");
-  const stopCamera = followSceneCamera({
+  const view = followSceneCamera({
     stage: onBareStage,
+    keyed: (target) =>
+      document.documentElement.hasAttribute("data-crew-browsing") ||
+      (target instanceof Element && target.closest("[data-crew-view]") !== null),
     frame: () => cameraFrame.current,
     current: (frame) => camera.current ?? frame.rest,
     change: (next) => {
@@ -90,6 +96,7 @@ export function followCrewPointer({
     },
     invalidate,
   });
+  sceneRef.current = view;
   const focusTarget = (target: HTMLElement) => {
     const frame = cameraFrame.current;
     if (!frame) return;
@@ -136,15 +143,21 @@ export function followCrewPointer({
     const view = viewRef.current;
     // A name is part of its crewmate: pointing at it points at the crewmate.
     // A glyph target is only the keyboard's way to a crewmate: it keeps at
-    // least 24 px where a crowded galaxy draws crew closer than that, so
+    // least 24 px where a crowded case holds crew closer than that, so
     // the pointer takes the nearest painted crewmate under it instead.
-    const named = e.target.closest("[data-crew-model-name], [data-crew-mark]");
+    const named = e.target.closest("[data-crew-model-name]");
+    // The number on a full area stands for everyone it counts, not for the crewmate under it.
+    if (e.target.closest(PILE)) {
+      setHovered(null);
+      return;
+    }
     const glyphTarget = named?.classList.contains(GLYPH_TARGET_CLASS) ?? false;
     const own = targetId(named);
     let id =
       (named && !glyphTarget) || !view
         ? own
-        : (crewHit(stageMarks(view.frame), x, y, view.scale, hoveredRef.current) ?? own);
+        : (crewHit(view.frame.crew, x, y, view.scale, hoveredRef.current ?? dismissedRef.current) ??
+          own);
     if (dismissedRef.current) {
       if (id === dismissedRef.current) id = null;
       else dismissedRef.current = null;
@@ -172,15 +185,15 @@ export function followCrewPointer({
     landed = null;
     const wrap = wrapRef.current;
     const view = viewRef.current;
-    if (!wrap || !view || !onBareStage(e.target)) return;
-    const named = e.target.closest("[data-crew-model-name], [data-crew-mark]");
+    if (!wrap || !view || !onBareStage(e.target) || e.target.closest(PILE)) return;
+    const named = e.target.closest("[data-crew-model-name]");
     if (named && !named.classList.contains(GLYPH_TARGET_CLASS)) return;
     const box = wrap.getBoundingClientRect();
     // Measured from where the stage is painted, as a pointer's move is.
     const center = camera.current ? paintedCenter.current : null;
     landed =
       crewHit(
-        stageMarks(view.frame),
+        view.frame.crew,
         e.clientX - (center?.x ?? box.left + box.width / 2),
         e.clientY - (center?.y ?? box.top + box.height / 2),
         view.scale,
@@ -188,13 +201,12 @@ export function followCrewPointer({
       ) ?? targetId(named);
     if (landed) e.stopPropagation();
   };
-  // Preserve native button focus unless a different button covers the painted crew or program mark.
+  // Preserve native button focus unless a different button covers the painted crewmate.
   const onPress = (e: MouseEvent) => {
     if (e.button !== 0 || !landed || !(e.target instanceof Element)) return;
     const target = e.target.closest(`.${GLYPH_TARGET_CLASS}`);
     if (!target || targetId(target) === landed) return;
-    const button =
-      nameRefs.current.get(landed) ?? markRefs.current.get(landed)?.querySelector("button");
+    const button = nameRefs.current.get(landed);
     if (!button) return;
     e.preventDefault();
     button.focus({ preventScroll: true });
@@ -206,9 +218,17 @@ export function followCrewPointer({
     const id = landed;
     landed = null;
     if (!id || !onBareStage(e.target)) return;
-    if (e.target.closest(`.${GLYPH_TARGET_CLASS}`)) e.stopPropagation();
+    // Its own record opens, not the list of the area it stands in.
+    if (e.target.closest(`.${GLYPH_TARGET_CLASS}, [data-crew-place]`)) e.stopPropagation();
     onOpenRef.current?.(id);
   };
+  // Tab in a view that stands closer brings what it reached into the room.
+  const onReach = (e: FocusEvent) => {
+    const { target } = e;
+    if (!camera.current || !(target instanceof HTMLElement) || !target.matches(REACHED)) return;
+    if (wrapRef.current?.contains(target) && target.matches(":focus-visible")) focusTarget(target);
+  };
+  window.addEventListener("focusin", onReach);
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerover", onOver, { passive: true });
   window.addEventListener("pointerdown", onDown, true);
@@ -219,26 +239,28 @@ export function followCrewPointer({
   window.addEventListener("blur", leave);
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("resize", invalidate);
-  const scene = wrapRef.current;
+  const wrapNow = wrapRef.current;
   const glideStarts = (e: TransitionEvent) => {
-    if (e.target !== scene) return;
+    if (e.target !== wrapNow) return;
     gliding = true;
     rect = null;
   };
   const glideEnds = (e: TransitionEvent) => {
-    if (e.target !== scene) return;
+    if (e.target !== wrapNow) return;
     gliding = false;
     rect = null;
   };
-  scene?.addEventListener("transitionrun", glideStarts);
-  scene?.addEventListener("transitionend", glideEnds);
-  scene?.addEventListener("transitioncancel", glideEnds);
+  wrapNow?.addEventListener("transitionrun", glideStarts);
+  wrapNow?.addEventListener("transitionend", glideEnds);
+  wrapNow?.addEventListener("transitioncancel", glideEnds);
   return () => {
-    stopCamera();
+    view.stop();
+    sceneRef.current = null;
     stopBrowsing();
-    scene?.removeEventListener("transitionrun", glideStarts);
-    scene?.removeEventListener("transitionend", glideEnds);
-    scene?.removeEventListener("transitioncancel", glideEnds);
+    wrapNow?.removeEventListener("transitionrun", glideStarts);
+    wrapNow?.removeEventListener("transitionend", glideEnds);
+    wrapNow?.removeEventListener("transitioncancel", glideEnds);
+    window.removeEventListener("focusin", onReach);
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerover", onOver);
     window.removeEventListener("pointerdown", onDown, true);

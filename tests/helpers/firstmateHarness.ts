@@ -307,6 +307,8 @@ export function setup(
     selfSourceFactsAsync?: ConstructorParameters<typeof FirstmateAgent>[0]["selfSourceFactsAsync"];
     /** The agents' query over the record's views (`sql`); absent, the first mate holds none. */
     agentSql?: ConstructorParameters<typeof FirstmateAgent>[0]["agentSql"];
+    /** Each project's story; absent, the first mate holds none. */
+    story?: ConstructorParameters<typeof FirstmateAgent>[0]["story"];
     selfSourceStamp?: ConstructorParameters<typeof FirstmateAgent>[0]["selfSourceStamp"];
     mainThreadTurn?: ConstructorParameters<typeof FirstmateAgent>[0]["mainThreadTurn"];
     checkCi?: ConstructorParameters<typeof CrewSupervisor>[0]["checkCi"];
@@ -534,6 +536,7 @@ export function setup(
         ? { selfSourceFactsAsync: options.selfSourceFactsAsync }
         : {}),
       ...(options.agentSql ? { agentSql: options.agentSql } : {}),
+      ...(options.story ? { story: options.story } : {}),
       ...(options.selfSourceStamp ? { selfSourceStamp: options.selfSourceStamp } : {}),
       ...(options.mainThreadTurn ? { mainThreadTurn: options.mainThreadTurn } : {}),
       recordUsage: (input) => usages.push(input),
@@ -788,7 +791,7 @@ export function crewCard(id: string, taskId: string, title: string, body: string
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 2",
+    meta: "helper 2",
     body,
     actions: [],
     status: "ready",

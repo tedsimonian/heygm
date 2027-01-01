@@ -3,9 +3,10 @@
     {
       "id": "heygm-app-icon",
       "kind": "improvement",
-      "area": "interface",
+      "area": "other",
       "title": "HeyGM has its own icon",
       "body": "The app now shows the GM's console, a small red game console with a smiling face, in your taskbar, your app list and the top bar on Linux.",
+      "noPicture": "The icon shows in the computer's own taskbar and app list, outside any view of the app.",
       "noDocsSite": "docs-site/ is the original project's site, which this fork does not publish.",
       "provenance": {
         "origin": "change"

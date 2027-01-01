@@ -40,9 +40,9 @@ test("a card script calling inf.action for a settle at mount does not settle the
   git("-C", repoDir, "commit", "--allow-empty", "-m", "init");
   git("-C", repoDir, "worktree", "add", "-b", branch, worktreeDir);
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-  writeFileSync(join(worktreeDir, "feature.txt"), "The crewmate's work.\n");
+  writeFileSync(join(worktreeDir, "feature.txt"), "The helper's work.\n");
   git("-C", worktreeDir, "add", "feature.txt");
-  git("-C", worktreeDir, "commit", "-m", "feat: the crewmate's work");
+  git("-C", worktreeDir, "commit", "-m", "feat: the helper's work");
 
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
@@ -59,7 +59,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
     author: "crewmate",
     priority: 30,
     title: CARD_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body:
       "<p>The work is ready to settle.</p><p role='status'>pending</p>" +
       "<script>inf.action('land-it').then(function () {" +
@@ -73,7 +73,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
     actions: [
       {
         id: "land-it",
-        label: "Merge the branch",
+        label: "Add it to the game",
         variant: "primary",
         default: true,
         effect: SETTLE_MERGE,
@@ -91,7 +91,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
     // frame; the rejection proves that the bridge is live.
     await expect(frame.getByRole("status")).toHaveText("action_not_declared", { timeout: 20_000 });
 
-    expect(git("-C", repoDir, "log", "--oneline", "main")).not.toContain("the crewmate's work");
+    expect(git("-C", repoDir, "log", "--oneline", "main")).not.toContain("the helper's work");
     expect(existsSync(join(worktreeDir, "feature.txt"))).toBe(true);
     await expect(shownCard(page, CARD_TITLE)).toBeVisible();
     await expect
@@ -99,13 +99,13 @@ test("a card script calling inf.action for a settle at mount does not settle the
       .toMatchObject({ status: "active", closedReason: null });
 
     // The captain's own click, on the host's chrome, still settles it.
-    await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
+    await page.getByRole("button", { name: "Add it to the game", exact: true }).click();
     await expect
       .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId), {
         timeout: 30_000,
       })
       .toMatchObject({ status: "done", closedReason: "landed" });
-    expect(git("-C", repoDir, "log", "--oneline", "main")).toContain("the crewmate's work");
+    expect(git("-C", repoDir, "log", "--oneline", "main")).toContain("the helper's work");
   } finally {
     await launched.close();
   }

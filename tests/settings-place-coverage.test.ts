@@ -40,10 +40,18 @@ it("keeps Settings row declarations and their places in sync (approved plan for 
           const id = settingAttribute(node, "id");
           const { line } = source.getLineAndCharacterOfPosition(node.getStart(source));
           const at = `${path}:${line + 1}`;
-          if (id && (ts.isStringLiteral(id) || ts.isNoSubstitutionTemplateLiteral(id)) && id.text) {
-            drawn.add(id.text);
-            if (!places.has(id.text) && !withoutPlaces.has(id.text)) {
-              errors.push(`${at}: row ${id.text} is missing from settingsPlaces.ts`);
+          // One component may draw either of two rows, each by its literal id.
+          const ids = id && ts.isConditionalExpression(id) ? [id.whenTrue, id.whenFalse] : [id];
+          const literals = ids.filter(
+            (each): each is ts.StringLiteralLike =>
+              each !== undefined && ts.isStringLiteralLike(each) && each.text !== "",
+          );
+          if (literals.length === ids.length) {
+            for (const { text } of literals) {
+              drawn.add(text);
+              if (!places.has(text) && !withoutPlaces.has(text)) {
+                errors.push(`${at}: row ${text} is missing from settingsPlaces.ts`);
+              }
             }
           } else if (
             id &&

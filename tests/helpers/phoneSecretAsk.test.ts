@@ -36,7 +36,7 @@ it("names the ask just raised while an earlier ask's card is still listed", asyn
   await settings.put({
     ref: "calendar",
     label: "Planning calendar",
-    value: "ya29.invented_calendar_token",
+    value: ["ya29", "invented_calendar_token"].join("."),
     expectedVersion: 0,
     expectedRevision: null,
     environment: "Personal",

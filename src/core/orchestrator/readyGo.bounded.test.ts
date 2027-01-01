@@ -76,7 +76,7 @@ async function run(c: Case): Promise<string[]> {
       if (ref === "build" && typeof wake !== "string" && wake.facts?.kind === "ready-start") asks++;
       return inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref);
     },
-    firstmateCannotAnswer: () => (c.seat === "cannot" ? "your first mate is paused" : undefined),
+    firstmateCannotAnswer: () => (c.seat === "cannot" ? "your GM is paused" : undefined),
     retryConverse: vi.fn(),
   });
   const exempt = c.flavor === "program-part" || c.flavor === "review";
@@ -203,7 +203,7 @@ async function run(c: Case): Promise<string[]> {
     broken.push(`it never started (${status})`);
   if (c.origin === "captain-queue" && status !== "active")
     broken.push(`queued work never started (${status})`);
-  if (exempt && ready) broken.push("an exempt start waited for the first mate");
+  if (exempt && ready) broken.push("an exempt start waited for the GM");
   if (asks > 1) broken.push(`asked ${asks} times`);
   await supervisor.disposeAll();
   return broken;

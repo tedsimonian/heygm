@@ -5,7 +5,7 @@
     "plural": "count",
     "other": "{project} 中的 {count} 个任务现在改为在本地构建，不创建拉取请求。"
   },
-  "projectsFolderCopyStranded": "{copy} 处的工作副本属于一个已不在 {folder} 的项目文件夹，因此保持原样。如果文件夹已移动，请在“设置 → 项目”中输入它的新位置。",
+  "projectsFolderCopyStranded": "{copy} 处的工作副本属于一个已不在 {folder} 的项目文件夹，因此保持原样。如果文件夹已移动，请在“设置 → 游戏和工具”中输入它的新位置。",
   "projectsFolderFollowed": {
     "plural": "count",
     "other": "{project} 现在使用移动后的文件夹。{count} 项未完成的任务随之转移。"
@@ -22,7 +22,7 @@
   "projectsMoveApply": "应用移动",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "你的大副请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。"
+    "other": "你的 GM 请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。"
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,31 +82,31 @@
   "projectsPickerSelectShown": "全选显示的项目",
   "projectsPickerSelected": "选定的项目",
   "projectsSetupBatchAdd": "添加项目",
-  "projectsSetupBatchLead": "你的大副请求添加以下项目。取消勾选想跳过的项目，或展开某一行修改其设置。点击“添加项目”之前，不会更改任何内容。",
+  "projectsSetupBatchLead": "你的 GM 请求添加以下项目。取消勾选想跳过的项目，或展开某一行修改其设置。点击“添加项目”之前，不会更改任何内容。",
   "projectsSetupBatchListLegend": "要添加的项目",
   "projectsSetupBatchSuggested": "建议",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "添加 {count} 个项目？"
   },
-  "projectsSetupBatchWork": "添加完成后，你的大副会开始这项工作：{work}",
+  "projectsSetupBatchWork": "添加完成后，你的 GM 会开始这项工作：{work}",
   "projectsSetupDeliveryDirectPr": "拉取请求",
   "projectsSetupDeliveryLocalOnly": "本地合并",
   "projectsSetupDeliveryQueuePr": "批量拉取请求",
-  "projectsSetupFolderElsewhere": "添加时会把 {computer} 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。{computer} 上的文件夹保持原样，船员们的工作不会写入其中。",
-  "projectsSetupFolderElsewherePlain": "添加时会把 {computer} 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。{computer} 上的文件夹保持原样，船员们的工作不会写入其中。",
+  "projectsSetupFolderElsewhere": "添加时会把 {computer} 上的文件夹复制到你的项目文件夹：所有分支和标签，以及上次提交以来改动过的文件。git 忽略的文件（如 .env）留在那里。{computer} 上的文件夹保持原样，助手们的工作不会写入其中。",
+  "projectsSetupFolderElsewherePlain": "添加时会把 {computer} 上的文件夹复制到你的项目文件夹，其文件成为副本的第一次提交。只有它的 .gitignore 列出的文件留在那里。{computer} 上的文件夹保持原样，助手们的工作不会写入其中。",
   "projectsSetupFolderOrigin": "它的 origin {address} 是 {computer} 上的文件夹，所以副本把它保留为远程 {remote}，并以本地合并开始。",
   "projectsSetupLeftFolder": "它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。",
   "projectsSetupPanels": {
     "plural": "count",
-    "other": "它的文件带有 {count} 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。"
+    "other": "它的文件带有 {count} 个面板，进入时处于关闭状态；可在“设置”→“外观和声音”中逐一开启。"
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "other": "它的文件带有 {count} 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。"
+    "other": "它的文件带有 {count} 本操作手册，进入时处于关闭状态；可在“设置”→“GM 和助手”中逐一开启。"
   },
-  "projectsSetupWorkLead": "点击“开始”会将 {name} 添加到你的项目，并由一名船员开始这项工作。在你点击“开始”之前，不会更改任何内容。",
-  "projectsSetupWorkLeadInto": "点击“开始”会将仓库 {name} 添加到 {project}（编号前缀 {key}），并由一名船员开始这项工作。在你点击“开始”之前，不会更改任何内容。",
+  "projectsSetupWorkLead": "点击“开始”会将 {name} 添加到你的项目，并由一名助手开始这项工作。在你点击“开始”之前，不会更改任何内容。",
+  "projectsSetupWorkLeadInto": "点击“开始”会将仓库 {name} 添加到 {project}（编号前缀 {key}），并由一名助手开始这项工作。在你点击“开始”之前，不会更改任何内容。",
   "projectsSetupWorkStart": "开始",
   "projectsSetupWorkSuggested": "建议设置 · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "在 {name} 的克隆中{work}？",

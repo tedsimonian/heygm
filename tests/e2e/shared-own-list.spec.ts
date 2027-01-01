@@ -9,6 +9,7 @@ import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
 import { LOFI_STYLE } from "./scenarios/ambientOwn";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * INF-9312's approved plan, part 2: the person's own ambient styles and own
@@ -58,7 +59,7 @@ const wearing = async (page: Page) => (await look(page)).colorTheme ?? null;
 
 async function openAppearance(page: Page) {
   await page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
-  await page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
+  await openSettingsPlace(page, "themes");
 }
 
 test("own styles and themes are one list every computer shows, joined once and removed everywhere", async () => {
@@ -134,10 +135,12 @@ test("own styles and themes are one list every computer shows, joined once and r
       await openAppearance(studio.page);
       const row = settingRow(studio.page, "theme");
       await expect(row).toContainText(m.settingsAppearanceThemeYoursNote());
+      await regionShot(row, test.info().outputPath("evidence", "studio-theme-joined.png"));
+      await openSettingsPlace(studio.page, "music");
       await expect(settingRow(studio.page, "ambient-own")).toContainText(
         m.settingsSoundOwnEveryComputer(),
       );
-      await regionShot(row, test.info().outputPath("evidence", "studio-theme-joined.png"));
+      await openSettingsPlace(studio.page, "themes");
     });
 
     await test.step("Remove on Studio takes the theme it wears off every computer", async () => {

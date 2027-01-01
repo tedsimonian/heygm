@@ -7,6 +7,7 @@ import type { ModelsCatalogView } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
+import { showEveryAi } from "./connectList";
 import type { LaunchedApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { writeMockCodexClient } from "./mockCodexClient";
@@ -22,6 +23,7 @@ import {
 import { type QuotaFixtureSnapshot, seedQuotaFixture } from "./quotaFixtures";
 import { RETIRED_CURSOR_AUTH, seedRetiredCursorStore } from "./savedDataFixtures";
 import { settingsSection } from "./settings";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
 
@@ -321,7 +323,7 @@ test.beforeAll(async () => {
   );
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);
   await launched.page.getByRole("button", { name: "Settings" }).click();
-  await launched.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(launched.page, "accounts");
 });
 
 test.afterAll(async () => {
@@ -339,6 +341,7 @@ test("Claude shows its allowance like any subscription, with no sign of its clie
     await expect(meters.filter({ hasText: percent })).toBeVisible();
   }
 
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   // The standing product rule (AGENTS.md): connecting Claude exposes no client machinery.
   // Antigravity has an explicit CLI-install step; only its chip and link may name the CLI.
   const agyInstall = `:is([data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"], [data-connect-install="${ANTIGRAVITY_PROVIDER_ID}"])`;
@@ -373,6 +376,7 @@ test("a Cursor account from an earlier version is skipped, and its store is kept
   await expect(intelligence).toBeVisible();
   await expect(intelligence.getByText(LEFTOVER_CURSOR_LABEL)).toHaveCount(0);
   await expect(intelligence.getByText("Cursor", { exact: true })).toHaveCount(0);
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   await expect(page.locator('[data-connect-provider="cursor"]')).toHaveCount(0);
   const accounts = await page.evaluate(() => window.heygm.accounts.list());
   expect(accounts.map((account) => account.id)).not.toContain(LEFTOVER_CURSOR);
@@ -429,15 +433,13 @@ test("the account pin toggles and persists", async () => {
  * (docs/keyboard.md, "Lists and Settings", the models board).
  */
 async function leaveSettingsByKey(page: Page) {
-  await pressKey(page.getByRole("tab", { name: "Intelligence" }), "Escape");
+  await pressKey(settingsTab(page, "accounts"), "Escape");
   await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
 }
 
 async function openModels(page: Page) {
+  await openSettingsPlace(page, "models");
   const models = modelsSection(page);
-  const head = models.getByRole("button", { name: /^Models/ });
-  if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
-  await expect(head).toHaveAttribute("aria-expanded", "true");
   return models;
 }
 
@@ -481,7 +483,7 @@ test("model rows are one per offering and pins persist", async () => {
   await expect(page.getByRole("button", { name: pinned, exact: true })).toHaveCount(1);
   await leaveSettingsByKey(page);
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "models");
   const reopened = await openModels(page);
   await expect(page.getByRole("button", { name: pinned, exact: true })).toBeVisible({
     timeout: 10_000,
@@ -507,7 +509,7 @@ test("slot membership and off persist across a settings round-trip", async () =>
   await expect(rowIn("off")).toHaveCount(0);
   await leaveSettingsByKey(page);
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "models");
   const reopened = await openModels(page);
   await expect(nameIn("medium")).toBeVisible({ timeout: 10_000 });
 
@@ -524,11 +526,12 @@ test("slot membership and off persist across a settings round-trip", async () =>
 
 test("Intelligence explains automatic model selection instead of offering a switch", async () => {
   const { page } = launched;
+  await openSettingsPlace(page, "models");
   await expect(page.locator('[data-setting="dynamic-routing"]')).toHaveCount(0);
   await expect(modelsSection(page).locator("[data-crew-model-choice]")).toBeVisible();
   await leaveSettingsByKey(page);
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "models");
   await expect(modelsSection(page).locator("[data-crew-model-choice]")).toBeVisible();
   await expect(page.locator('[data-setting="dynamic-routing"]')).toHaveCount(0);
 });

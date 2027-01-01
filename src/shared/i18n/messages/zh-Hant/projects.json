@@ -5,7 +5,7 @@
     "plural": "count",
     "other": "{project} 中的 {count} 個任務現在改為在本機建置，不建立 pull request。"
   },
-  "projectsFolderCopyStranded": "{copy} 的工作副本屬於一個已不在 {folder} 的專案資料夾，因此保持原樣。如果資料夾已移動，請在「設定 → 專案」輸入它的新位置。",
+  "projectsFolderCopyStranded": "{copy} 的工作副本屬於一個已不在 {folder} 的專案資料夾，因此保持原樣。如果資料夾已移動，請在「設定 → 遊戲和工具」輸入它的新位置。",
   "projectsFolderFollowed": {
     "plural": "count",
     "other": "{project} 現在使用移動後的資料夾。{count} 項未完成的任務隨之轉移。"
@@ -22,7 +22,7 @@
   "projectsMoveApply": "套用移動",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "你的大副請求移動下列存放庫。按下「套用移動」之前，不會移動任何內容。"
+    "other": "你的 GM 請求移動下列存放庫。按下「套用移動」之前，不會移動任何內容。"
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,31 +82,31 @@
   "projectsPickerSelectShown": "全選顯示的專案",
   "projectsPickerSelected": "選定的專案",
   "projectsSetupBatchAdd": "新增專案",
-  "projectsSetupBatchLead": "你的大副請求新增以下專案。取消勾選想略過的專案，或展開任一列修改其設定。按下「新增專案」之前，不會變更任何內容。",
+  "projectsSetupBatchLead": "你的 GM 請求新增以下專案。取消勾選想略過的專案，或展開任一列修改其設定。按下「新增專案」之前，不會變更任何內容。",
   "projectsSetupBatchListLegend": "要新增的專案",
   "projectsSetupBatchSuggested": "建議",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "新增 {count} 個專案？"
   },
-  "projectsSetupBatchWork": "新增完成後，你的大副會開始這項工作：{work}",
+  "projectsSetupBatchWork": "新增完成後，你的 GM 會開始這項工作：{work}",
   "projectsSetupDeliveryDirectPr": "Pull request",
   "projectsSetupDeliveryLocalOnly": "本機合併",
   "projectsSetupDeliveryQueuePr": "批次 pull request",
-  "projectsSetupFolderElsewhere": "加入時會把 {computer} 上的資料夾複製到你的專案資料夾：所有分支和標籤，以及上次提交以來改動過的檔案。git 忽略的檔案（例如 .env）留在那裡。{computer} 上的資料夾保持原樣，船員的工作不會寫入其中。",
-  "projectsSetupFolderElsewherePlain": "加入時會把 {computer} 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。{computer} 上的資料夾保持原樣，船員的工作不會寫入其中。",
+  "projectsSetupFolderElsewhere": "加入時會把 {computer} 上的資料夾複製到你的專案資料夾：所有分支和標籤，以及上次提交以來改動過的檔案。git 忽略的檔案（例如 .env）留在那裡。{computer} 上的資料夾保持原樣，助手的工作不會寫入其中。",
+  "projectsSetupFolderElsewherePlain": "加入時會把 {computer} 上的資料夾複製到你的專案資料夾，其檔案成為副本的第一次提交。只有它的 .gitignore 列出的檔案留在那裡。{computer} 上的資料夾保持原樣，助手的工作不會寫入其中。",
   "projectsSetupFolderOrigin": "它的 origin {address} 是 {computer} 上的資料夾，所以副本把它保留為遠端 {remote}，並以本機合併開始。",
   "projectsSetupLeftFolder": "它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。",
   "projectsSetupPanels": {
     "plural": "count",
-    "other": "它的檔案帶有 {count} 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。"
+    "other": "它的檔案帶有 {count} 個面板，加入時處於關閉狀態；可在「設定」→「外觀和聲音」中逐一開啟。"
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "other": "它的檔案帶有 {count} 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。"
+    "other": "它的檔案帶有 {count} 份作業手冊，加入時處於關閉狀態；可在「設定」→「GM 和助手」中逐一開啟。"
   },
-  "projectsSetupWorkLead": "按下「開始」會將 {name} 新增到你的專案，並由船員開始這項工作。在你按下「開始」之前，不會變更任何內容。",
-  "projectsSetupWorkLeadInto": "按下「開始」會將存放庫 {name} 新增到 {project}（代號 {key}），並由船員開始這項工作。在你按下「開始」之前，不會變更任何內容。",
+  "projectsSetupWorkLead": "按下「開始」會將 {name} 新增到你的專案，並由助手開始這項工作。在你按下「開始」之前，不會變更任何內容。",
+  "projectsSetupWorkLeadInto": "按下「開始」會將存放庫 {name} 新增到 {project}（代號 {key}），並由助手開始這項工作。在你按下「開始」之前，不會變更任何內容。",
   "projectsSetupWorkStart": "開始",
   "projectsSetupWorkSuggested": "建議設定 · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "在 {name} 的複製本中{work}？",

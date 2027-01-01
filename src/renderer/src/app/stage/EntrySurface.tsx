@@ -1,6 +1,8 @@
-import { cardPresentation } from "@shared/cards";
+import { type Card, cardPresentation } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import type { Theme } from "@shared/preferences";
 import { type CSSProperties, lazy, Suspense, useCallback, useRef, useState } from "react";
+import { AdvancedPanel } from "../../cards/AdvancedPanel";
 import { dockedCardOf } from "../../cards/browserRequest";
 import { CardThread, ReplyRow, ThreadCue } from "../../cards/CardThread";
 import { shownCardSize } from "../../cards/cardGeometry";
@@ -17,7 +19,7 @@ import { mainMessageRefusal } from "../composer";
 import type { StackEntry } from "../stack";
 import { useShellStore } from "../store";
 import { BrowserRequestColumn, BrowserRequestLine } from "./BrowserRequestColumn";
-import type { EntryView } from "./entryView";
+import { type EntryView, hasAdvanced } from "./entryView";
 import { cardWorkingSign } from "./entryWorking";
 import { StackedCard, type StackedCardProps } from "./StackedCard";
 
@@ -43,10 +45,10 @@ const TaskBrowserView = lazy(() =>
 /** The one surface a live card and its thread share (`CardSurface`). */
 const PAIR_SURFACE: CSSProperties = {
   boxSizing: "border-box",
-  background: "var(--acrylic-bg)",
+  backgroundColor: "var(--acrylic-bg)",
   backdropFilter: "var(--acrylic-blur)",
   WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  border: "var(--acrylic-line) solid var(--acrylic-border)",
   borderRadius: "var(--radius-l)",
   boxShadow: "var(--acrylic-shadow)",
   overflow: "hidden",
@@ -60,20 +62,24 @@ const PAIR_SURFACE: CSSProperties = {
  * tree whether the thread is beside the card or not, so opening, closing or
  * moving the thread never rebuilds the body or the field (FI3-596): only
  * the grid's columns change. The floor is the card's own (ResponseCard's
- * 340 px), held here so the reply row under a lone card counts within it.
+ * 340 px), held here so the reply row under a lone card counts within it;
+ * Advanced information needs more, and its long tabs scroll in it.
  */
 function CardSurface({
   beside,
   thread,
+  advanced = false,
   children,
 }: {
   beside: boolean;
   thread: number;
+  advanced?: boolean | undefined;
   children: React.ReactNode;
 }) {
   return (
     <div
       data-card-surface=""
+      data-card-shell=""
       data-card-pair={beside ? "" : undefined}
       style={{
         ...PAIR_SURFACE,
@@ -81,7 +87,7 @@ function CardSurface({
         gridTemplateColumns: beside ? `minmax(0, 1fr) ${thread}px` : "minmax(0, 1fr)",
         gridTemplateRows: "minmax(0, 1fr) auto",
         maxHeight: CARD_MAX_HEIGHT,
-        minHeight: cardFloor(340),
+        minHeight: cardFloor(advanced ? 440 : 340),
       }}
     >
       {children}
@@ -180,6 +186,27 @@ export function EntrySurface({
   };
   const messageCount = useShellStore((s) => s.threads[entry.id]?.length ?? 0);
 
+  const advancedPanel = (taskId: string | undefined, card?: Card) =>
+    view.advanced && (
+      <AdvancedPanel
+        key={id}
+        taskId={taskId}
+        card={card}
+        theme={theme}
+        onPicture={onPicture}
+        // Too narrow for two columns, it covers the card until it is closed.
+        style={
+          beside
+            ? {
+                gridColumn: 2,
+                gridRow: "1 / span 2",
+                borderInlineStart: "1px solid var(--line-2)",
+              }
+            : { gridColumn: 1, gridRow: "1 / span 2", zIndex: 2 }
+        }
+      />
+    );
+
   if (entry.pastCardId) {
     const past = view.past?.state === "ready" ? view.past.card : undefined;
     if (!past) {
@@ -196,6 +223,7 @@ export function EntrySurface({
       // hairline between the columns.
       <div
         data-card-pair=""
+        data-card-shell=""
         style={{
           ...PAIR_SURFACE,
           display: "flex",
@@ -240,13 +268,17 @@ export function EntrySurface({
   if (entry.recordTaskId) {
     return (
       <Suspense fallback={null}>
-        <RecordCard
-          taskId={entry.recordTaskId}
-          view={entry.recordView ?? "info"}
-          theme={theme}
-          onDrawn={drew}
-          onPicture={onPicture}
-        />
+        <CardSurface beside={beside} thread={view.thread} advanced={view.advanced}>
+          <RecordCard
+            taskId={entry.recordTaskId}
+            view={entry.recordView ?? "info"}
+            theme={theme}
+            onDrawn={drew}
+            onPicture={onPicture}
+            advancedOpen={view.advanced === true}
+          />
+          {advancedPanel(entry.recordTaskId)}
+        </CardSurface>
       </Suspense>
     );
   }
@@ -333,7 +365,8 @@ export function EntrySurface({
   // The last rung: the card's body becomes the thread behind a segmented
   // control. It needs a stage under 720px: never in the window, whose minimum
   // is 960px, and always in the card overlay's narrow panel.
-  const inPlace = view.home === "in-place";
+  const inPlace = view.home === "in-place" && !view.advanced;
+  const threadBeside = beside && !view.advanced;
   // The card's one field (INF-924): above its choices, under one hairline,
   // while no thread is open beside it, and the foot of the thread column
   // once one is. The same draft either way; the focus follows the field.
@@ -350,7 +383,12 @@ export function EntrySurface({
   );
   // Mounted while the card could show it, so its held height outlives the turn.
   const beforeThread =
-    replyable && !beside && messageCount === 0 && sign !== "thread" ? (
+    // A question is what the person looks at: that its helper still works is on All work.
+    replyable &&
+    !threadBeside &&
+    messageCount === 0 &&
+    sign !== "thread" &&
+    kind.chrome !== "decision" ? (
       <WorkingBeforeThread card={entry} working={sign === "before-thread"} />
     ) : undefined;
   const cue =
@@ -378,15 +416,16 @@ export function EntrySurface({
       active={active}
       onOpen={() => onThread?.(true, true)}
     >
-      <CardSurface beside={beside} thread={view.thread}>
+      <CardSurface beside={beside} thread={view.thread} advanced={view.advanced}>
         <StackedCard
           card={entry}
+          advancedOpen={hasAdvanced(entry) ? view.advanced === true : undefined}
           chrome={kind.chrome}
           theme={theme}
           bare={prepared}
           active={active}
           reply={
-            replyable && !beside && view.chatFirst ? (
+            replyable && !threadBeside && view.chatFirst ? (
               // No field under masked ones: the collapsed thread's latest
               // line or the working row alone, above the choices, and Chat
               // opens the thread beside the card. With no field to hold its
@@ -394,11 +433,18 @@ export function EntrySurface({
               cue || sign === "before-thread" ? (
                 lead
               ) : undefined
-            ) : replyable && !beside ? (
-              <ReplyRow cardId={id} onScrollCard={scrollShownCard} lead={lead} collect={collect} />
+            ) : replyable && !threadBeside ? (
+              <ReplyRow
+                cardId={id}
+                onScrollCard={scrollShownCard}
+                lead={lead}
+                collect={collect}
+                // A question always takes the person's own answer too.
+                {...(kind.chrome === "decision" ? { placeholder: m.cardOwnAnswer() } : {})}
+              />
             ) : undefined
           }
-          {...(replyable && !beside && view.chatFirst
+          {...(replyable && !threadBeside && view.chatFirst
             ? { chatOpens: () => onThread?.(true, false) }
             : {})}
           collectRef={collectRef}
@@ -413,14 +459,14 @@ export function EntrySurface({
           onInteraction={onInteraction}
           inPlaceThread={inPlace}
           // Wherever its field is drawn: under it, or at the thread's foot.
-          pointAt={replyable && (beside || !view.chatFirst)}
+          pointAt={replyable && (threadBeside || !view.chatFirst)}
           threadWorking={sign === "thread"}
           // A card with masked fields keeps its choices under them, the
           // fields its Save sends.
-          choicesIn={replyable && beside && !view.chatFirst ? choicesSlot : null}
-          style={{ gridColumn: 1, gridRow: beside ? "1 / span 2" : 1 }}
+          choicesIn={replyable && threadBeside && !view.chatFirst ? choicesSlot : null}
+          style={{ gridColumn: 1, gridRow: threadBeside ? "1 / span 2" : 1 }}
         />
-        {beside && !prepared && (
+        {threadBeside && !prepared && (
           <CardThread
             cardId={id}
             card={entry}
@@ -429,7 +475,7 @@ export function EntrySurface({
             style={{ gridColumn: 2, gridRow: 1 }}
           />
         )}
-        {replyable && beside && (
+        {replyable && threadBeside && (
           <div
             data-card-reply-slot=""
             style={{
@@ -450,6 +496,7 @@ export function EntrySurface({
             <div data-card-choices-slot="" ref={setChoicesSlot} />
           </div>
         )}
+        {!prepared && advancedPanel(entry.taskId, entry)}
       </CardSurface>
     </RevisionNavigation>
   );

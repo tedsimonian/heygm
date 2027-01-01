@@ -456,6 +456,29 @@ describe("a merge card's other states in the reader's language", () => {
     expect(ja).toContain("レビュー 進行中");
   });
 
+  // Ted's approved factory design: a part nobody tested is never read as a pass.
+  it("shows HeyGM's own check of a game by its weakest answer, each check on rest", () => {
+    const row = (kind: "rules" | "play", result: "passed" | "not-tested", what: string) => ({
+      id: kind,
+      kind,
+      what,
+      result,
+    });
+    const rows = [
+      row("rules", "passed", "Clearing a row gives points"),
+      row("play", "not-tested", "A round from start to loss"),
+    ];
+    const html = strip({ gameCheck: { head: HEAD, at: now, rows } });
+    expect(html).toMatch(/data-fact="game-check" data-level="warn"/);
+    expect(drawn("en", html)).toContain("Game check partly not tested");
+    expect(drawn("en", html)).toContain(
+      "Nobody has played this version yet. Clearing a row gives points: passed. A round from start to loss: not tested.",
+    );
+    expect(drawn("de", html)).toContain("Spieltest teilweise nicht getestet");
+    const older = strip({ gameCheck: { head: EARLIER, at: now, rows: rows.slice(0, 1) } });
+    expect(drawn("en", older)).toContain("Game check ran on an earlier version");
+  });
+
   it("words the line under a check main fails too in German and Japanese", () => {
     const html = strip();
     expect(drawn("de", html)).toContain(
@@ -887,15 +910,15 @@ describe("a merge card's strip in the reader's language", () => {
 
   it("carries the facts the host's own buttons are worded from", () => {
     const html = strip();
-    const labels = ["Not now", "Review carefully", "Merge anyway"];
+    const labels = ["Not now", "Review first", "Merge anyway"];
     expect(inLanguage("de", () => labels.map((label) => wordedCardText(label, html)))).toEqual([
       "Nicht jetzt",
-      "Sorgfältig prüfen",
+      "Zuerst prüfen",
       "Trotzdem zusammenführen",
     ]);
     expect(inLanguage("ja", () => labels.map((label) => wordedCardText(label, html)))).toEqual([
       "今はしない",
-      "慎重にレビュー",
+      "先にレビュー",
       "そのままマージ",
     ]);
     expect(inLanguage("en", () => labels.map((label) => wordedCardText(label, html)))).toEqual(
@@ -1283,7 +1306,7 @@ describe("a merge card's project files line", () => {
     ).toEqual([
       "Merging adds the deploys runbook to Harbour; it arrives off.",
       "Merging removes the old runbook.",
-      "Merging changes the Release runbook's first-mate guide and crew sections.",
+      "Merging changes the Release runbook's GM guide and helper sections.",
     ]);
   });
 

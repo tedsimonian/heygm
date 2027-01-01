@@ -82,7 +82,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.starts.dispatch("a", {
       workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
       model: { provider: "openai", id: "gpt-5" },
     });
     tick();
@@ -189,7 +189,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.starts.dispatch("a", {
       workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     tick();
     tasks.turns.recordReport("a", { text: "Steady as she goes. More later." });
@@ -223,7 +223,7 @@ describe("the task protocol (task-system P3)", () => {
       {
         kind: "failed",
         // INF-14931: a failure the honest retry did not take tells the first mate.
-        text: "Problem: could not reach the provider - your first mate is told",
+        text: "Problem: could not reach the provider - your GM is told",
         feed: true,
         key: "NIA-1",
       },
@@ -260,7 +260,7 @@ describe("the task protocol (task-system P3)", () => {
       tasks.starts.dispatch(id, {
         workspace: { repoDir: "", worktreeDir: `/wt/${id}`, branch: "" },
         accountId: null,
-        assignee: "crewmate 1",
+        assignee: "helper 1",
       });
     }
     tasks.close("a", {
@@ -280,7 +280,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(lines).toContain("Merged");
     expect(lines).toContain("Stopped");
     // The feed says what a failure means; the raw error stays on the record.
-    expect(lines).toContain("Failed: something went wrong - your first mate is told");
+    expect(lines).toContain("Failed: something went wrong - your GM is told");
     expect(tasks.timeline("c").find((event) => event.kind === "failed")?.text).toBe("failed: boom");
     // The first mate's drop reads as its own sentence (INF-547: "Dropped: …",
     // the same sentence as its note).
@@ -371,7 +371,7 @@ describe("the delta carrier (task-system P5)", () => {
         tasks.starts.dispatch("a", {
           workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
           accountId: null,
-          assignee: "crewmate 1",
+          assignee: "helper 1",
           model: { provider: "openai", id: "gpt-5" },
         }),
       () => tasks.turns.recordReport("a", { text: "Done the thing. Details follow." }),
@@ -478,7 +478,7 @@ describe("the delta carrier (task-system P5)", () => {
     tasks.starts.dispatch("a", {
       workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     expect(changed().at(-1)).toMatchObject({ status: "active", from: "open", closedReason: null });
     tick();
@@ -1042,25 +1042,35 @@ describe("a board pushed from nothing", () => {
 
   // The rule below, for the turns that read the tasks at the other end of the
   // links: one to three such tasks, a page of one, each write on the first or
-  // the last of them, after each turn.
-  it("pushes the board a fresh read gives, whatever one write does to a linked task between its turns", async () => {
-    const writes: Record<string, (f: ReturnType<typeof turnByTurn>, end: string) => void> = {
-      "the task removed": (f, end) => f.tasks.archive.discardFailedSpawn(end),
-      "its link removed": (f, end) => {
-        for (const link of f.tasks.graph.linksTo(end))
-          f.tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
-      },
-      "a second link to it added": (f, end) => {
-        f.tasks.graph.link("changes", end, "related", "firstmate");
-      },
-      "the task filed from it closed": (f, end) => {
-        const filed = f.tasks.graph.linksTo(end)[0]?.fromId as string;
-        f.tasks.close(filed, { status: "dropped", reason: "cancelled", actor: "captain" });
-      },
-    };
+  // the last of them, after each turn. Split by the write as below, so a slow
+  // computer keeps each test within the unit cohort's limit.
+  describe("pushes the board a fresh read gives, whatever one write does to a linked task between its turns", () => {
+    const writes: [string, (f: ReturnType<typeof turnByTurn>, end: string) => void][] = [
+      ["the task removed", (f, end) => f.tasks.archive.discardFailedSpawn(end)],
+      [
+        "its link removed",
+        (f, end) => {
+          for (const link of f.tasks.graph.linksTo(end))
+            f.tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+        },
+      ],
+      [
+        "a second link to it added",
+        (f, end) => {
+          f.tasks.graph.link("changes", end, "related", "firstmate");
+        },
+      ],
+      [
+        "the task filed from it closed",
+        (f, end) => {
+          const filed = f.tasks.graph.linksTo(end)[0]?.fromId as string;
+          f.tasks.close(filed, { status: "dropped", reason: "cancelled", actor: "captain" });
+        },
+      ],
+    ];
     const pushed = () => new Promise((resolve) => setTimeout(resolve, 0));
-    const cases = new Map<string, number>();
-    for (const [what, write] of Object.entries(writes))
+    it.each(writes)("%s", async (what, write) => {
+      let cases = 0;
       for (let ends = 1; ends <= 3; ends += 1)
         for (const last of ends > 1 ? [false, true] : [false])
           for (let after = 0; ; after += 1) {
@@ -1075,16 +1085,16 @@ describe("a board pushed from nothing", () => {
               await pushed();
               const name = `${ends} linked, ${what} for the ${last ? "last" : "first"} after turn ${after}`;
               expect(f.boards(), name).toEqual([f.fresh()]);
-              cases.set(what, (cases.get(what) ?? 0) + 1);
+              cases += 1;
             } finally {
               f.protocol.dispose();
               f.db.close();
             }
           }
-    // Two pages read, the links, a page for each linked task, the counts, two pages viewed.
-    const turns = (ends: number) => 2 + 1 + ends + 1 + 2;
-    const each = turns(1) + 2 * turns(2) + 2 * turns(3);
-    expect([...cases.values()]).toEqual(Object.keys(writes).map(() => each));
+      // Two pages read, the links, a page for each linked task, the counts, two pages viewed.
+      const turns = (ends: number) => 2 + 1 + ends + 1 + 2;
+      expect(cases).toBe(turns(1) + 2 * turns(2) + 2 * turns(3));
+    });
   });
 
   // INF-9305's rule, checked on every case up to its bound: a board built

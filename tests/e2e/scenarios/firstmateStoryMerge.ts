@@ -11,7 +11,7 @@ import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeS
  * card and hands the captain's words to the first mate, as a thread reply's
  * steer tells it to, and the first mate puts up a merge card of its own.
  */
-export const STORY_MERGE_MARKER = "publish the meter story for the first mate";
+export const STORY_MERGE_MARKER = "publish the meter story for the GM";
 export const FIRSTMATE_MERGE_ASK = "put your merge card up for ";
 /** The story, pull request and completion card's one title. */
 export const STORY_MERGE_TITLE = "fix: read the meter on the first paint";
@@ -64,7 +64,7 @@ export const firstmateStoryMerge: Scenario =
     // The captain's ask under the completion card: the crewmate withdraws
     // it and reports the words verbatim for the first mate to run.
     if (latestUserTail.includes(FIRSTMATE_MERGE_ASK)) {
-      if (hasToolResults) return { text: "The merge is the first mate's to offer." };
+      if (hasToolResults) return { text: "The merge is the GM's to offer." };
       const asked = `${FIRSTMATE_MERGE_ASK}${settleNeedle(latestUserTail, FIRSTMATE_MERGE_ASK)}`;
       return {
         calls: [
@@ -72,8 +72,8 @@ export const firstmateStoryMerge: Scenario =
           {
             name: "report",
             args: {
-              text: "The captain asked under my completion card for the first mate's merge card, so I withdrew mine.",
-              needs_firstmate: `The captain's words, verbatim: "${asked}"`,
+              text: "The user asked under my completion card for the GM's merge card, so I withdrew mine.",
+              needs_firstmate: `The user's words, verbatim: "${asked}"`,
             },
           },
         ],
@@ -124,6 +124,6 @@ export const firstmateStoryMerge: Scenario =
           ],
         };
       default:
-        return { text: "The meter fix is ready for the captain." };
+        return { text: "The meter fix is ready for the user." };
     }
   };

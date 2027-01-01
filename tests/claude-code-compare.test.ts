@@ -62,7 +62,7 @@ it("sends the project instructions and exact plain task through the native Claud
   mkdirSync(person);
   const projectWords = "Use the one-word table separator in generated examples.";
   const personalWords = "Always ask before changing the planning calendar.";
-  const appWords = "Report to the first mate with the task's merge card.";
+  const appWords = "Report to the GM with the task's merge card.";
   const ask = "Correct the column widths in the example table.";
   writeFileSync(join(project, "CLAUDE.md"), projectWords);
 
@@ -1220,7 +1220,7 @@ async function firstmateSeatFor(words: string) {
   );
   const index = module.cases.findIndex(({ role }) => role === "firstmate");
   const firstmate = module.cases[index];
-  if (!firstmate) throw new Error("The comparison scheduled no first mate seat");
+  if (!firstmate) throw new Error("The comparison scheduled no GM seat");
   const seat = await prepareHost(
     module,
     firstmate,

@@ -6,6 +6,7 @@ import {
   FirstmateModelSelect,
   firstmateModelByName,
   firstmateModelChoices,
+  firstmateModelKey,
   firstmateModelOptionLabel,
   firstmatePinIsOffered,
   firstmateSeatDescription,
@@ -21,6 +22,17 @@ describe("Firstmate model options", () => {
     expect(firstmateModelOptionLabel({ provider: "openai-codex", id: "gpt-5.5" })).toBe(
       "Codex · gpt-5.5",
     );
+  });
+
+  it("uses the name the model's own row gives it, saying its provider once", () => {
+    const claude = { provider: "anthropic-claude", id: "claude-opus-5-5" };
+    const codex = { provider: "openai-codex", id: "gpt-5.5" };
+    const names = new Map([
+      [firstmateModelKey(claude), "Claude Opus 5.5"],
+      [firstmateModelKey(codex), "GPT-5.5"],
+    ]);
+    expect(firstmateModelOptionLabel(claude, names)).toBe("Claude Opus 5.5");
+    expect(firstmateModelOptionLabel(codex, names)).toBe("Codex · GPT-5.5");
   });
 
   it("offers Claude beside the Pi providers, omits retired ones, keeps custom ones from models.json", () => {
@@ -50,7 +62,7 @@ describe("Firstmate model options", () => {
       <FirstmateModelSelect chosen={pin} available={available} onChange={() => {}} />,
     );
     expect(html).toContain('value="fm-mock/mock-1"');
-    expect(html).not.toContain("cannot run your first mate");
+    expect(html).not.toContain("cannot run your GM");
   });
 
   it("renders a pin plainly while the model list is loading, then judges it", () => {
@@ -60,12 +72,12 @@ describe("Firstmate model options", () => {
     );
     expect(loading).toContain('value="openai-codex/gpt-5.5"');
     expect(loading).toContain("Codex · gpt-5.5");
-    expect(loading).not.toContain("cannot run your first mate");
+    expect(loading).not.toContain("cannot run your GM");
 
     const loaded = renderToStaticMarkup(
       <FirstmateModelSelect chosen={pin} available={[pin]} onChange={() => {}} />,
     );
-    expect(loaded).not.toContain("cannot run your first mate");
+    expect(loaded).not.toContain("cannot run your GM");
 
     const judged = renderToStaticMarkup(
       <FirstmateModelSelect
@@ -74,7 +86,7 @@ describe("Firstmate model options", () => {
         onChange={() => {}}
       />,
     );
-    expect(judged).toContain("cannot run your first mate");
+    expect(judged).toContain("cannot run your GM");
   });
 
   it("keeps a stranded pin visible and Auto clears it", () => {
@@ -92,7 +104,7 @@ describe("Firstmate model options", () => {
       <FirstmateModelSelect chosen={pin} available={available} onChange={() => {}} />,
     );
     expect(html).toContain('value="cursor/composer"');
-    expect(html).toContain("cannot run your first mate");
+    expect(html).toContain("cannot run your GM");
   });
 });
 
@@ -104,18 +116,42 @@ describe("the Firstmate picker's by-name path (docs/model-lists.md)", () => {
     { provider: "cursor", id: "composer-2", label: "cursor · composer-2" },
   ];
 
-  it("offers another model by name only when a Firstmate-capable one is unlisted", () => {
+  /** One account that serves hundreds, as OpenRouter does. */
+  const hundreds = Array.from({ length: 200 }, (_, index) => ({
+    provider: "openrouter",
+    id: `vendor/model-${index}`,
+    label: `OpenRouter · Model ${index}`,
+  }));
+
+  it("lists every connected account's models under its company, older ones too", () => {
     const html = renderToStaticMarkup(
       <FirstmateModelSelect
         chosen={null}
-        available={[listed]}
+        available={[{ provider: "anthropic-claude", id: "claude-opus-5-5" }, listed]}
         byName={unlisted}
         onChange={() => {}}
       />,
     );
+    const groups = html.split("<optgroup").slice(1);
+    expect(groups.map((group) => /label="([^"]*)"/.exec(group)?.[1])).toEqual(["Claude", "Codex"]);
+    expect(groups[1]).toContain('value="openai-codex/gpt-6-sol"');
+    expect(groups[1]).toContain('value="openai-codex/gpt-5.6-sol"');
+    // Nothing is left to find by name, and a retired provider runs no GM.
+    expect(html).not.toContain("Another model by name…");
+    expect(html).not.toContain("composer-2");
+  });
+
+  it("offers another model by name only when a Firstmate-capable account serves too many", () => {
+    const html = renderToStaticMarkup(
+      <FirstmateModelSelect
+        chosen={null}
+        available={[listed]}
+        byName={hundreds}
+        onChange={() => {}}
+      />,
+    );
     expect(html).toContain("Another model by name…");
-    // Unlisted models are never options of their own.
-    expect(html).not.toContain("gpt-5.6-sol");
+    expect(html).not.toContain("vendor/model-7");
     const retired = renderToStaticMarkup(
       <FirstmateModelSelect
         chosen={null}
@@ -145,7 +181,7 @@ describe("the Firstmate picker's by-name path (docs/model-lists.md)", () => {
       />,
     );
     expect(html).toContain('value="openai-codex/gpt-5.6-sol"');
-    expect(html).not.toContain("cannot run your first mate");
+    expect(html).not.toContain("cannot run your GM");
   });
 });
 
@@ -201,21 +237,20 @@ describe("Firstmate account picker", () => {
     // One row: one setting hook, holding both dropdowns, model first.
     expect(html.match(/data-setting="/g)).toHaveLength(1);
     expect(html).toContain('data-setting="firstmate-model"');
-    expect(html.indexOf('aria-label="First mate model"')).toBeLessThan(
-      html.indexOf('aria-label="First mate account"'),
+    expect(html.indexOf('aria-label="Your GM’s AI model"')).toBeLessThan(
+      html.indexOf('aria-label="GM account"'),
     );
-    expect(html).toContain("First mate model and account");
-    expect(html).toContain("and the Codex account it answers on");
-    expect(html).toContain("crew work keeps its own preferred account");
-    expect(html).toContain("a change applies at the next idle moment");
+    expect(html).toContain("GM model and account");
+    expect(html).toContain("Your GM answers on this Codex account.");
+    expect(html).toContain("A change starts with the next answer.");
   });
 
   it("keeps the model row as it was when there is no account to choose", () => {
     const html = renderToStaticMarkup(<FirstmateModelRow />);
-    expect(html).not.toContain('aria-label="First mate account"');
-    expect(html).not.toContain("First mate model and account");
+    expect(html).not.toContain('aria-label="GM account"');
+    expect(html).not.toContain("GM model and account");
     expect(firstmateSeatDescription()).toBe(
-      "The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.",
+      "Auto picks a good one for each question. A change starts with the next answer.",
     );
   });
 
@@ -224,7 +259,7 @@ describe("Firstmate account picker", () => {
       <FirstmateModelRow
         account={{
           providerName: "Codex",
-          error: "Could not change your first mate's account: Work is paused.",
+          error: "Could not change your GM's account: Work is paused.",
           select: select("acct_cx1"),
         }}
       />,

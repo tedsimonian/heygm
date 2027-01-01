@@ -137,7 +137,7 @@
   color: var(--fg-3);
 }
 
-/* Your first mates (components/devices/DevicesTab, "Your first mates"): the window shows one at a
+/* Your first mates (components/devices/DevicesTab, "Your GMs"): the window shows one at a
    time, so the shown row keeps the full look and the one glowing dot, and every other row is gray -
    its name in --fg-3 and its dot --idle. A first mate that does not answer from here keeps its
    --warn dot, the one fact about a row not shown that still needs color. */
@@ -565,24 +565,6 @@
   white-space: nowrap;
 }
 
-select.fm-devices-address {
-  background: var(--bg-0);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
-  padding: 6px 8px;
-}
-
-/* A project's Runs on, the same kind of select as the address (components/devices/RunsOn). */
-select.fm-runs-on {
-  font-size: var(--text-sm);
-  color: var(--fg-1);
-  background: var(--bg-0);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
-  padding: 6px 8px;
-  max-width: 100%;
-}
-
 /* A scanner needs a quiet white margin in either theme. The code is never cached. */
 .inf-phone-code {
   display: block;
@@ -614,7 +596,7 @@ select.fm-runs-on {
 }
 
 /* The Ready list for moving your first mate (components/devices/DevicesTab,
-   "Moving your first mate"): one line per gap, a gap that blocks in warn. */
+   "Moving your GM"): one line per gap, a gap that blocks in warn. */
 .fm-devices-move-gaps {
   margin: 8px 0 0;
   padding-inline-start: 18px;
@@ -643,8 +625,7 @@ select.fm-runs-on {
 }
 
 .fm-devices-move-login input {
-  margin: 2px 0 0;
-  accent-color: var(--accent);
+  margin-top: 1px;
 }
 
 /* Under the line saying the computer answered at none of its addresses: each

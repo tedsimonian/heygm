@@ -10,12 +10,12 @@
   --space-7:48px;
   --space-8:64px;
   --space-9:96px;
-  /* layout - the dock rails framing the home stage (one fixed width, not resizable) */
+  /* layout - a rail beside the studio (one fixed width, not resizable) */
   --rail-width:300px;
-  /* layout - the voice input: one line is the pill, and the radius stays half of it at every height */
+  /* layout - the voice input: one line's height, and one corner at every height */
   --prompt-height:calc(var(--space-7) + var(--space-1));
-  --prompt-radius:calc(var(--prompt-height) / 2);
-  /* layout - a card's reply field: one line of --text-sm is the pill (2px is its hairline), and the radius stays half of it at every height */
+  --prompt-radius:var(--radius-l);
+  /* layout - a card's reply field: one line of --text-sm (2px is its hairline), and one corner at every height */
   --reply-height:calc(var(--text-sm) * var(--leading-body) + 2 * var(--space-2) + 2px);
-  --reply-radius:calc(var(--reply-height) / 2);
+  --reply-radius:var(--radius-m);
 }

@@ -2,10 +2,14 @@ import type { FmEvent } from "@shared/events";
 import type { LastTurn } from "@shared/lastTurn";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { takeCharacterEmote } from "../character/emoteSignal";
+import { railStore } from "../plugins/railStore";
 import { keepConversationVisit, keptConversationVisit } from "./conversationVisit";
 import { CONVERSATION_ENTRY_ID, centerView, shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, resetShell } from "./storeTestKit";
+import { card, DECIDE, LISTS_OPEN, resetShell } from "./storeTestKit";
+
+// These are about cards, so news comes as cards here.
+beforeEach(() => railStore.hydrate(LISTS_OPEN));
 
 describe("the first mate's turn, the card stack and a recording move apart", () => {
   beforeEach(resetShell);
@@ -33,24 +37,18 @@ describe("the first mate's turn, the card stack and a recording move apart", () 
 describe("the first mate shortening its conversation", () => {
   beforeEach(resetShell);
 
-  // INF-3011: the character plays the cinch once per shortening, even one heard only ending.
-  it("counts each start of a shortening once and keeps whether one runs", () => {
+  it("keeps whether a shortening runs, and lets it go with the turn", () => {
     const state = () => useShellStore.getState();
-    const starts = state().firstmateFoldStarts;
     state().applyEvent({ type: "firstmate_state", busy: true });
-    expect(state()).toMatchObject({ firstmateFolding: false, firstmateFoldStarts: starts });
+    expect(state()).toMatchObject({ firstmateFolding: false });
     state().applyEvent({ type: "firstmate_state", busy: true, folding: true });
     state().applyEvent({ type: "firstmate_state", busy: true, folding: true });
-    expect(state()).toMatchObject({ firstmateFolding: true, firstmateFoldStarts: starts + 1 });
+    expect(state()).toMatchObject({ firstmateFolding: true });
     state().applyEvent({ type: "firstmate_state", busy: true, folding: false });
-    expect(state()).toMatchObject({ firstmateFolding: false, firstmateFoldStarts: starts + 1 });
+    expect(state()).toMatchObject({ firstmateFolding: false });
     state().applyEvent({ type: "firstmate_state", busy: true, folding: true });
     state().applyEvent({ type: "firstmate_state", busy: false });
-    expect(state()).toMatchObject({
-      firstmateBusy: false,
-      firstmateFolding: false,
-      firstmateFoldStarts: starts + 2,
-    });
+    expect(state()).toMatchObject({ firstmateBusy: false, firstmateFolding: false });
   });
 });
 

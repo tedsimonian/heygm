@@ -23,9 +23,9 @@ const REPORTED: KnowledgeActor = {
 
 // #1950: each refusal names the path that passes, instead of pointing at the other side.
 const CREW_REFUSAL =
-  "Retiring waits for the captain: a crewmate cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the first mate asks the captain on a card naming them.";
+  "Retiring waits for the user: a helper cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the GM asks the user on a card naming them.";
 const ASK_REFUSAL =
-  "Retiring takes the captain's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.";
+  "Retiring takes the user's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.";
 
 async function fixture() {
   const approvals = new Map<string, KnowledgeApproval>();
@@ -106,16 +106,14 @@ describe("retiring an approved list", () => {
     const outcome = await f.record(CAPTAIN, {
       action: "retire_many",
       task: " INF-9 ",
-      reason: "The captain approved removing the import.",
+      reason: "The user approved removing the import.",
     });
     expect(outcome).toEqual({
       text: `Retired 3 entries approved on INF-9: ${article}, ${claim}, ${servers}. Their history and evidence stay readable.`,
       committed: true,
       ids: [article, claim, servers],
     });
-    expect(f.announced).toEqual([
-      "First mate · retired 3 knowledge entries the captain approved (INF-9)",
-    ]);
+    expect(f.announced).toEqual(["GM · retired 3 knowledge entries you approved (INF-9)"]);
     expect(f.changes()).toBe(before + 1);
     for (const id of [article, claim, servers]) {
       const history = f.service.history({ id });
@@ -132,7 +130,7 @@ describe("retiring an approved list", () => {
         {
           revision: 2,
           op: "retire",
-          reason: "The captain approved removing the import. (approved on INF-9)",
+          reason: "The user approved removing the import. (approved on INF-9)",
           actor: "firstmate",
           origin: "captain-turn",
         },
@@ -150,7 +148,7 @@ describe("retiring an approved list", () => {
       action: "retire",
       id: claim,
       expectedRevision: 1,
-      reason: "The captain asked.",
+      reason: "The user asked.",
     });
     const outcome = await f.record(CAPTAIN, {
       action: "retire_many",
@@ -164,9 +162,7 @@ describe("retiring an approved list", () => {
       committed: true,
       ids: [article],
     });
-    expect(f.announced).toEqual([
-      "First mate · retired 1 knowledge entry the captain approved (INF-9)",
-    ]);
+    expect(f.announced).toEqual(["GM · retired 1 knowledge entry you approved (INF-9)"]);
     expect(f.service.get(CAPTAIN, servers).summary.retired).toBe(false);
     expect(f.service.get(CAPTAIN, review).summary.retired).toBe(false);
   });
@@ -217,12 +213,12 @@ describe("retiring an approved list", () => {
       [
         CAPTAIN,
         { action: "retire_many", task: "INF-404", reason: "Approved." },
-        "INF-404 has no card the captain resolved with a choice, so there is no approval to stand on. Retire one entry at a time, or ask them first.",
+        "INF-404 has no card the user resolved with a choice, so there is no approval to stand on. Retire one entry at a time, or ask them first.",
       ],
       [
         CAPTAIN,
         { action: "retire_many", task: "INF-10", reason: "Approved." },
-        "The captain dismissed INF-10's card without choosing; a dismissal approves nothing.",
+        "The user dismissed INF-10's card without choosing; a dismissal approves nothing.",
       ],
       [
         CAPTAIN,

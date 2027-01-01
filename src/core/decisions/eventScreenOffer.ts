@@ -75,14 +75,14 @@ export function eventScreenOfferCard(input: {
     title: EVENT_SCREEN_OFFER_TITLE,
     meta: "Automation",
     body: [
-      `<p>"${escapeCardText(rule.label)}" acts only on: ${escapeCardText(rule.waitsFor)}. Every other event still wakes your first mate, because Screen automation events is off.</p>`,
+      `<p>"${escapeCardText(rule.label)}" acts only on: ${escapeCardText(rule.waitsFor)}. Every other event still wakes your GM, because Screen automation events is off.</p>`,
       // The first disclosure line is what turning it on sends; the rest fold.
       `<p>${escapeCardText(disclosure.text[0] ?? "")}</p>`,
       "<details><summary>More</summary>",
       ...disclosure.text.slice(1).map((line) => `<p>${escapeCardText(line)}</p>`),
       input.needsApproval
-        ? "<p>The model answering decisions needs your approval first, so Turn on is in Settings → Intelligence → Decisions.</p>"
-        : "<p>Change it later in Settings → Intelligence → Decisions.</p>",
+        ? "<p>The model answering decisions needs your approval first, so Turn on is in Settings → AI and spending → Decisions.</p>"
+        : "<p>Change it later in Settings → AI and spending → Decisions.</p>",
       "</details>",
     ].join(""),
     actions: [turnOn, notNow],

@@ -17,7 +17,7 @@ import { shown } from "./devicesTab";
 // moves on; a row this window does not draw opens its section with one line
 // saying so (the approved plan's part 1, items 3 and 4).
 
-const FILLER = ["start-at-login", "show-in-dock", "crew-actions", "dictation", "your-panels"];
+const FILLER = ["start-at-login", "kept-working-files", "crew-actions", "dictation", "your-panels"];
 
 type Drawn = {
   /** The section shown, as Settings' tabs choose it. */
@@ -123,7 +123,7 @@ test("a row this window does not draw opens its section with one line naming it,
       .poll(() => document.querySelector(missingLine), { timeout: LANDING_SETTLE_MS + 1_000 })
       .not.toBeNull();
     expect(document.querySelector(missingLine)?.textContent).toBe(
-      "This computer has no “Run your first mate on a local model” setting.",
+      "This computer has no “Run your GM on a local model” setting.",
     );
     expect(general.mount.querySelector("[data-setting-landed]")).toBeNull();
     general.draw([...FILLER, "local-seat"]);

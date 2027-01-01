@@ -39,18 +39,20 @@ import {
 } from "../yeses/integrationYeses";
 import { coverReviewed, MODE_WORDS, modeKeepOf } from "../yeses/outsideYeses";
 import { markShared, SEVERAL_WORDS, sharedServiceRefusal } from "./accounts";
-import { ANSWER_CHANGED } from "./answerWatch";
+import { ANSWER_CHANGED, NO_ANSWER_CURSOR } from "./answerWatch";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
 import {
   type IntegrationActionSpec,
   type IntegrationAnswer,
+  type IntegrationBinding,
   type IntegrationCaller,
   type IntegrationConfirmed,
   type IntegrationKeyGiven,
   type IntegrationLook,
   IntegrationOutcomeUnknown,
+  type IntegrationTell,
   type PanelCaller,
   requiredInputs,
 } from "./binding";
@@ -84,6 +86,7 @@ import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { answerOtherAccount, keepClientFile, otherAccountOf, signInRow } from "./ownAccounts";
+import { PaidLimit, underLimitWords } from "./paidLimit";
 import { PanelGrants } from "./panelGrants";
 import { panelReach } from "./panelReach";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
@@ -138,7 +141,7 @@ type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationA
 
 /** What a crewmate hears of an integration ask the captain answered Not now. */
 // i18n-exempt: words served to the crew, which stay English
-export const NOT_NOW_WHY = "The captain chose Not now. Nothing ran.";
+export const NOT_NOW_WHY = "The user chose Not now. Nothing ran.";
 
 /** One action as a list names it: its rule, and the inputs it requires when it has any. */
 function listedAction(spec: IntegrationActionSpec, rule: string): Record<string, unknown> {
@@ -155,12 +158,14 @@ export class IntegrationsService {
   private readonly keeps: IntegrationPlaceKeeps;
   private readonly grants: PanelGrants;
   private readonly consent: CallConsent;
+  private readonly paid: PaidLimit;
   readonly keyHandOver: KeyHandOver;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
-    this.consent = new CallConsent(this.yeses, options);
+    this.paid = new PaidLimit(options.store, options.paidJobLimit);
+    this.consent = new CallConsent(this.yeses, options, this.paid);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
     this.useOn = new ConnectionUseOnGate({
       store: options.store,
@@ -471,7 +476,12 @@ export class IntegrationsService {
         this.options.asks,
       );
     const yes = "goes" in covered ? covered.goes : undefined;
-    const runs = yes !== undefined;
+    // Counted here, in one step with the run, so calls checked at once cannot pass the limit together.
+    const price =
+      yes === "limit" && caller.kind === "task"
+        ? this.paid.spend(caller.taskId, spec, parsed)
+        : undefined;
+    const runs = yes !== undefined && (yes !== "limit" || price !== undefined);
     const placed =
       "screen" in covered && covered.screen && caller.kind === "task"
         ? await this.insideJob(caller.taskId, row, view.name, spec, parsed, reason)
@@ -479,7 +489,7 @@ export class IntegrationsService {
     if (!runs && !placed) return audit(asks(), checked, "none", "asked");
     const at = placed ?? { row, view, spec };
     const { answer, unknown } = await this.run(at.row, at.view.name, at.spec.name, parsed, caller);
-    audit(answer, at, yes ?? "job", callOutcome(answer, unknown));
+    audit(answer, at, yes === "limit" ? "none" : (yes ?? "job"), callOutcome(answer, unknown));
     if (placed && caller.kind === "task")
       this.options.jobs?.note(caller.taskId, placedLine(placed, answer, unknown));
     if (answer.confirm)
@@ -496,6 +506,8 @@ export class IntegrationsService {
         this.options.asks,
       );
     this.panelRead(caller, row, view.name, action, answer.refused ? answer.text : null);
+    if (price !== undefined)
+      return { ...answer, text: `${answer.text}\n\n${underLimitWords(price)}` };
     return caller.kind === "firstmate" && spec.effect !== "reads" && !answer.refused
       ? { ...answer, ran: spec.effect }
       : answer;
@@ -599,7 +611,7 @@ export class IntegrationsService {
     if (outside) return outside;
     if (row.settings.paused)
       return {
-        text: `${this.viewOf(row).name} is paused. The captain resumes it in Settings → Integrations.`,
+        text: `${this.viewOf(row).name} is paused. The user resumes it in Settings → Games and tools.`,
         refused: "refused",
       };
     // Before the kind prepares it, so a server this caller's policy blocks is never started for it.
@@ -621,7 +633,7 @@ export class IntegrationsService {
     const view = this.viewOf(row);
     if (view.paused)
       return {
-        text: `${view.name} is paused. The captain resumes it in Settings → Integrations.`,
+        text: `${view.name} is paused. The user resumes it in Settings → Games and tools.`,
         refused: "refused",
       };
     const spec = row.connection.actions.find((entry) => entry.name === action);
@@ -632,7 +644,7 @@ export class IntegrationsService {
       };
     if (row.settings.off?.includes(spec.name))
       return {
-        text: `${view.name}'s action ${spec.name} is off. The captain turns it on in Settings → Integrations.`,
+        text: `${view.name}'s action ${spec.name} is off. The user turns it on in Settings → Games and tools.`,
         refused: "refused",
       };
     if (spec.unavailable) return { text: spec.unavailable, refused: "refused" };
@@ -754,7 +766,7 @@ export class IntegrationsService {
       return done({
         kind: "refused",
         // i18n-exempt: words served to the crew, which stay English
-        why: `The captain picked none of ${ask.place}'s choices. Nothing ran.`,
+        why: `The user picked none of ${ask.place}'s choices. Nothing ran.`,
       });
     // A reader's call never earns a grant: its card offers only Only this time.
     if (ask.by === undefined && choice !== "once" && this.options.readers?.is(taskId))
@@ -855,6 +867,8 @@ export class IntegrationsService {
       ask.confirm && picked !== undefined
         ? { state: ask.confirm.state, choice: picked }
         : undefined;
+    // Their yes to one paid call starts the task's sum again (`PaidLimit`).
+    if (spec.paid && caller.kind === "task") this.paid.answered(taskId);
     // An Always choice is kept as it leaves for the place, whatever the call then answers (INF-9048).
     if (picked !== undefined && this.keeps.keep(row.ref, ask, picked)) this.changed();
     const { answer, unknown } = await this.run(
@@ -988,9 +1002,9 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (spec.delivers !== "file") return undefined;
     if (this.consent.isReader(caller)) return READER_WORDS.file(name, spec.name);
     if (caller.kind === "firstmate")
-      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a crewmate can call it. Start a crewmate whose brief names the call and its reason.`;
+      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a helper can call it. Start a helper whose brief names the call and its reason.`;
     if (caller.kind === "panel")
-      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a crewmate can call it.`;
+      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a helper can call it.`;
     if (!this.options.files) return `Not run: ${name}'s ${spec.name} cannot save files here.`;
     const refusal = this.options.files.refusal(caller.taskId);
     return refusal ? `Not run: ${refusal}` : undefined;
@@ -1283,7 +1297,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (holder && "row" in holder) {
       const held = INTEGRATION_KIND_NAMES[holder.row.binding.kind];
       throw new IntegrationRefusal(
-        `The ${held} named ${this.viewOf(holder.row).name} already uses that name, so ${kindName} cannot be added beside it. Remove that ${held} in Settings → Integrations, or ask your first mate to rename it, then sign in to ${kindName} again.`,
+        `The ${held} named ${this.viewOf(holder.row).name} already uses that name, so ${kindName} cannot be added beside it. Remove that ${held} in Settings → Games and tools, or ask your GM to rename it, then sign in to ${kindName} again.`,
       );
     }
     if (holder)
@@ -1358,6 +1372,48 @@ Do not repeat this call; read ${name} to check what happened first.`
     /** Unfenced, for words that reach no model: Settings' Preview of a watch. */
     raw = false,
   ): Promise<IntegrationLook> {
+    const { row, look } = await this.lookable(id, event, filter, connection, reader, project, rows);
+    const found = await look(row.connection.id, event, cursor, filter);
+    return raw ? found : fenceLook(this.options, row, event, found, reader);
+  }
+
+  /**
+   * A look that answers the words too, for a game's player messages
+   * (docs/game-path.md, "Player messages"): the person's setup named this
+   * place, so no rule asks, while Off, Paused, Use on and the
+   * administrator's limits hold as for any look. The words come back
+   * unfenced and to the host alone, which hands them, fenced, to one turn
+   * without tools. A connection with no words of its own to tell is read
+   * whole, as a watch's first answer.
+   */
+  async gather(
+    place: { id: string; event: string; filter: Record<string, string>; connection?: string },
+    cursor: string | null,
+    tell: IntegrationTell,
+    project: string | null,
+  ): Promise<IntegrationLook> {
+    const { id, event, filter, connection } = place;
+    const reader = { kind: "firstmate" } as const;
+    const { row, look } = await this.lookable(id, event, filter, connection, reader, project);
+    // Reading a mail's words is read_message's, so its switch holds here.
+    if (row.binding.kind === "google" && row.settings.off?.includes("read_message"))
+      throw new IntegrationRefusal(m.gameMailPlaceOff());
+    if (event !== ANSWER_CHANGED) return look(row.connection.id, event, cursor, filter, tell);
+    const answer = await look(row.connection.id, event, NO_ANSWER_CURSOR, filter);
+    const words = this.redact(answer.items.map(({ summary }) => summary).join("\n"));
+    return { cursor: answer.cursor, items: [], told: words ? [{ id: answer.cursor, words }] : [] };
+  }
+
+  /** The row a look goes through and its binding's look, once everything that may refuse it was asked. */
+  private async lookable(
+    id: string,
+    event: string,
+    filter: Record<string, string> | undefined,
+    connection: string | undefined,
+    reader: IntegrationCaller,
+    project: string | null,
+    rows?: Row[],
+  ): Promise<{ row: Row; look: NonNullable<IntegrationBinding["look"]> }> {
     if (!(await this.keysReady())) throw new IntegrationRefusal(KEYS_NOT_READY_WORDS);
     const row = this.byId(id, rows);
     const view = this.viewOf(row);
@@ -1384,8 +1440,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       throw new IntegrationRefusal("This event does not declare that filter.");
     const consent = event === ANSWER_CHANGED && this.watchConsent(row, event, filter);
     if (typeof consent === "object") throw new IntegrationRefusal(consent.off);
-    const look = await row.binding.look(row.connection.id, event, cursor, filter);
-    return raw ? look : fenceLook(this.options, row, event, look, reader);
+    return { row, look: row.binding.look };
   }
 
   /** A fresh fence for words anyone can write (`freshFence`). */

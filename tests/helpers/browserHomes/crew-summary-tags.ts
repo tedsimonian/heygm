@@ -40,7 +40,7 @@ export default function seed(userDataDir: string, { tags }: Input): void {
       title: "Match approved raw-SQL calls by function, not line",
       status: "idle",
       worktreeDir,
-      outcome: "Fixture crew is waiting for the captain.",
+      outcome: "Fixture crew is waiting for the user.",
     });
     for (const name of tags)
       tasks.changeProjectTags({

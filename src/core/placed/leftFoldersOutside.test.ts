@@ -173,14 +173,14 @@ async function computerIsBack(world: Answered): Promise<void> {
 
 it.each([
   ["once it is past its days", pastItsDays],
-  ["on the captain's delete", ({ outsideData }: Answered) => outsideData.deleteNow()],
+  ["on the user's delete", ({ outsideData }: Answered) => outsideData.deleteNow()],
 ] as const)(
-  "removes a saved attachment from the folder a task left on the first mate's computer when it moved, %s",
+  "removes a saved attachment from the folder a task left on the GM's computer when it moved, %s",
   async (_when, due) => {
     const world = await answeredLena("here");
     const { at, home, handoverHere } = world;
     const [invoice = "missing"] = readdirSync(handoverHere);
-    writeFileSync(join(handoverHere, "00112233445566aa-brief.pdf"), "from the captain");
+    writeFileSync(join(handoverHere, "00112233445566aa-brief.pdf"), "from the user");
     model([{ text: "Carrying on there." }]);
     await home.supervisor.moves.requestComputerMove(TASK, at.deviceId, "captain");
     await landed(world, at.deviceId);
@@ -195,7 +195,7 @@ it.each([
 
 it.each([
   ["once it is past its days", pastItsDays],
-  ["on the captain's delete", ({ outsideData }: Answered) => outsideData.deleteNow()],
+  ["on the user's delete", ({ outsideData }: Answered) => outsideData.deleteNow()],
 ] as const)(
   "goes from the copy a task left on a computer out of reach, once that computer is back, %s",
   async (_when, due) => {

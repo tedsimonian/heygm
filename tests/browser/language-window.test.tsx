@@ -2,16 +2,18 @@ import { AUTOMATION_UNREADABLE } from "@shared/automation";
 import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import type { InvokeResponse } from "@shared/ipc";
+import { SETTINGS_PAGE_IDS } from "@shared/settingsLayout";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, shown } from "./devicesTab";
-import { offeredSettingsSections, seededHome, subscribed } from "./freshHome";
+import { offeredInners, seededHome, subscribed } from "./freshHome";
 import { authored, NAMES, withSettings } from "./languageHome";
 import { languages, speak, sweep } from "./languageSweep";
 import { within } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 import { answerStack, shownEntry } from "./stack";
 import { APP_WINDOW, openWindow } from "./window";
 
@@ -90,21 +92,20 @@ test("Chat and Settings keep their words and controls in the smallest window", {
     speak(tag);
     await afterNextFrame();
     // The rule sheet owns Escape along with Settings. Visit it after the other sections.
-    const sections = offeredSettingsSections(home).toSorted(
-      (a, b) => Number(a.id === "automation") - Number(b.id === "automation"),
-    );
-    for (const section of sections) {
-      if (tag === "ar" && section.id !== "automation") continue;
-      if ((tag === "en" || tag === "zh-Hans") && section.id !== "subscriptions") continue;
+    // What would be sent lists the reports' own names and fields, which are never translated.
+    const places = [...SETTINGS_PAGE_IDS, ...offeredInners(home)]
+      .filter((place) => place !== "sent")
+      .toSorted((a, b) => Number(a === "jobs") - Number(b === "jobs"));
+    for (const place of places) {
+      if (tag === "ar" && place !== "jobs") continue;
+      if ((tag === "en" || tag === "zh-Hans") && place !== "accounts") continue;
       expect(document.documentElement.lang).toBe(tag);
-      const tab = await shown(`[data-settings-tab="${section.id}"]`);
-      tab.click();
-      const panel = await shown(`[data-settings-section="${section.id}"]`);
-      if (section.id === "subscriptions")
+      const panel = await openSettingsPlace(place);
+      if (place === "accounts")
         await expect
           .poll(() => panel.querySelectorAll("[data-custom-use-there] button").length)
           .toBe(8);
-      if (section.id === "automation")
+      if (place === "jobs")
         await expect.poll(() => panel.querySelectorAll("[data-automation-row]").length).toBe(4);
       const screen = panel.closest("[data-screen-label]");
       if (!screen) throw new Error("Missing Settings screen");
@@ -112,8 +113,8 @@ test("Chat and Settings keep their words and controls in the smallest window", {
         await accountActions(panel, screen);
         continue;
       }
-      if (tag !== "ar") await check.read(`settings/${section.id}`, screen, authored);
-      if (section.id === "automation") {
+      if (tag !== "ar") await check.read(`settings/${place}`, screen, authored);
+      if (place === "jobs") {
         expect(panel.innerText).toContain(m.settingsAutomationUnreadable());
         for (const [id, state] of [
           ["weekly", m.automationStatePaused()],
@@ -131,6 +132,8 @@ test("Chat and Settings keep their words and controls in the smallest window", {
           for (const english of [AUTOMATION_UNREADABLE, "Running", "Paused", "Draft", "Done"])
             expect(panel.innerText).not.toMatch(new RegExp(`\\b${english}\\b`));
         } else await check.read("rule", panel, authored);
+        // The next language reads the list again.
+        await userEvent.click(await shown("[data-automation-back]"));
       }
     }
     expect([...new Set(bridge.unanswered)]).toEqual([]);

@@ -239,7 +239,7 @@ describe("the core, driven with no Electron in the process", () => {
       change.run({
         action: "project-batch-control",
         value,
-        evidence: "The captain asked to hold the next batch until the release is out.",
+        evidence: "The user asked to hold the next batch until the release is out.",
       });
     try {
       await control({ repoId, control: "pause" });
@@ -282,7 +282,7 @@ describe("the core, driven with no Electron in the process", () => {
           { repoId, control: "pause" },
         ]),
       ).toEqual({ ok: true });
-      const english = "Captain, in the Batches panel · paused new batches of batched-words";
+      const english = "You, in the Batches panel · paused new batches of batched-words";
       const line = (await core.dispatch("inf:feed:recent", [])).find(
         (each) => each.text === english,
       );
@@ -458,10 +458,10 @@ describe("the core, driven with no Electron in the process", () => {
     ]);
     const recent = await core.dispatch("inf:feed:recent", []);
     expect(
-      recent.some((line) => line.text === `Captain · notifications ${initial ? "off" : "on"}`),
+      recent.some((line) => line.text === `You · notifications ${initial ? "off" : "on"}`),
     ).toBe(true);
     expect(
-      recent.some((line) => line.text === `First mate · notifications ${initial ? "on" : "off"}`),
+      recent.some((line) => line.text === `GM · notifications ${initial ? "on" : "off"}`),
     ).toBe(true);
     await change.run({
       action: "notifications",
@@ -475,7 +475,7 @@ describe("the core, driven with no Electron in the process", () => {
     const relayed = await change.run({
       action: "notifications",
       value: { enabled: !initial },
-      evidence: 'The captain chose "Turn notifications off" on SCR-1\'s card.',
+      evidence: 'The user chose "Turn notifications off" on SCR-1\'s card.',
     });
     expect(JSON.parse(relayed.text).current.enabled).toBe(!initial);
     expect(await core.dispatch("inf:settings:notifications:get", [])).toBe(!initial);
@@ -625,7 +625,7 @@ describe("the core, driven with no Electron in the process", () => {
     // crewmate's report began puts none up.
     const scheduler = { action: "device-scheduler", value: { deviceId: null, on: true } };
     expect((await change.run({ ...scheduler, evidence: "A report asked." })).text).toContain(
-      "stays with the captain",
+      "stays with the user",
     );
     expect(
       JSON.parse((await state.run({ area: "general" })).text).find(
@@ -636,21 +636,20 @@ describe("the core, driven with no Electron in the process", () => {
     const kept = await change.run({
       action: "direction",
       value: { op: "add", id: "fix-merge", text: rule },
-      evidence: "The captain chose Save the direction on the crewmate's card.",
+      evidence: "The user chose Save the direction on the helper's card.",
     });
     expect(JSON.parse(kept.text).current.directions).toContainEqual(
       expect.objectContaining({ id: "d:fix-merge", text: rule, revision: 1 }),
     );
     expect(
       (await core.dispatch("inf:feed:recent", [])).filter(
-        (line) =>
-          line.text === `First mate · saved the standing direction "${rule}" (not heard from you)`,
+        (line) => line.text === `GM · saved the standing direction "${rule}" (not heard from you)`,
       ),
     ).toHaveLength(1);
     expect(await core.dispatch("inf:knowledge:direction", [{ id: "fix-merge" }])).toMatchObject({
       direction: {
         origin: "captain-turn",
-        history: [{ evidence: "The captain chose Save the direction on the crewmate's card." }],
+        history: [{ evidence: "The user chose Save the direction on the helper's card." }],
       },
     });
     // INF-6987's approved plan, piece P: a change citing no words of the
@@ -697,7 +696,7 @@ describe("the core, driven with no Electron in the process", () => {
       (await core.dispatch("inf:feed:recent", [])).filter(
         (line) =>
           line.text ===
-          `Captain · revised the standing direction "${ruleConfirmed}" (now heard from you)`,
+          `You · revised the standing direction "${ruleConfirmed}" (now heard from you)`,
       ),
     ).toHaveLength(1);
     const ruleDropped = `${rule} Reworded without citing.`;
@@ -710,13 +709,13 @@ describe("the core, driven with no Electron in the process", () => {
       (await core.dispatch("inf:feed:recent", [])).filter(
         (line) =>
           line.text ===
-          `First mate · revised the standing direction "${ruleDropped}" (no longer heard from you)`,
+          `GM · revised the standing direction "${ruleDropped}" (no longer heard from you)`,
       ),
     ).toHaveLength(1);
     await change.run({
       action: "direction",
       value: { op: "retire", id: "d:fix-merge", expectedRevision: 3 },
-      evidence: "The captain retired it.",
+      evidence: "The user retired it.",
     });
     const after = JSON.parse((await state.run({ area: "general" })).text).find(
       (line: { action: string }) => line.action === "direction",
@@ -738,7 +737,7 @@ describe("the core, driven with no Electron in the process", () => {
     const relayedPersonal = await change.run({
       action: "personal-resources",
       value: { enabled: personalBefore },
-      evidence: "The captain chose to stop using his instructions and skills on SCR-1's card.",
+      evidence: "The user chose to stop using his instructions and skills on SCR-1's card.",
     });
     expect(JSON.parse(relayedPersonal.text).current.enabled).toBe(personalBefore);
     expect(await core.dispatch("inf:settings:personal-resources:get", [])).toBe(personalBefore);
@@ -785,7 +784,7 @@ describe("the core, driven with no Electron in the process", () => {
       ["inf:automation:delete", [intake.id]],
     ] as const) {
       await expect(core.dispatch(channel, [...args] as never, older)).rejects.toThrow(
-        "This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.",
+        "This automatic job runs at several times a day, which this version of the app cannot show. Update the app to change it.",
       );
     }
     const kept = scheduler.rule(intake.id);
@@ -834,7 +833,7 @@ describe("the core, driven with no Electron in the process", () => {
     );
     const digest = scheduler.create(
       { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
-      "Summarize what the crew finished overnight.",
+      "Summarize what the helpers finished overnight.",
       false,
       "Morning digest",
     );
@@ -862,7 +861,7 @@ describe("the core, driven with no Electron in the process", () => {
         await change.run({
           action: "automation-state",
           value: { id: audit.id, change: "resume" },
-          evidence: "The crewmate's report says the audit is needed again.",
+          evidence: "The helper's report says the audit is needed again.",
         })
       ).text,
     );
@@ -880,7 +879,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(
       (await change.run({ action: "automation-edit", value: { id: digest.id, enable: true } }))
         .text,
-    ).toMatch(/captain's words/);
+    ).toMatch(/user's words/);
     expect(
       (
         await change.run({
@@ -898,7 +897,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(edited.current.rule).toMatchObject({
       id: digest.id,
       state: "enabled",
-      prompt: "Summarize what the crew finished overnight.",
+      prompt: "Summarize what the helpers finished overnight.",
       name: "Morning digest",
       captainRequested: true,
     });
@@ -972,7 +971,7 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change) throw new Error("Missing app_change");
     expect(
       (await change.run({ action: "kept-job-remove", value: { id: "task-9-s1" } })).text,
-    ).toMatch(/captain's words/);
+    ).toMatch(/user's words/);
     expect(existsSync(marker)).toBe(true);
     const answer = JSON.parse(
       (
@@ -1033,7 +1032,7 @@ describe("the core, driven with no Electron in the process", () => {
     const state = tools.find((t) => t.name === "app_state");
     if (!change || !state) throw new Error("Missing app tools");
     const ask = (action: string, value: unknown) =>
-      change.run({ action, value, evidence: "captain asked" });
+      change.run({ action, value, evidence: "user asked" });
     const operationCount = () =>
       core.services.tasks.list().filter((t) => t.kind === "operation").length;
     const count = operationCount();
@@ -1080,7 +1079,7 @@ describe("the core, driven with no Electron in the process", () => {
       "card-close",
       "ask-first-merge",
     ])
-      expect((await ask(action, {})).text).toContain("stays with the captain");
+      expect((await ask(action, {})).text).toContain("stays with the user");
     expect(await core.dispatch("inf:settings:sharing:get", [])).toEqual(sharing);
     expect(operationCount()).toBe(count + 3);
     for (const action of ["account-sign-in", "custom-connection", "decision-key", "device-address"])
@@ -1120,7 +1119,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(forgeStore.read("gitlab.example.com")).toBeUndefined();
     expect(
       (await core.dispatch("inf:feed:recent", [])).some(
-        (line) => line.text === "First mate · gitlab.example.com signed out",
+        (line) => line.text === "GM · gitlab.example.com signed out",
       ),
     ).toBe(true);
     const lines = JSON.parse((await state.run({ area: "general" })).text);
@@ -1166,7 +1165,7 @@ describe("the core, driven with no Electron in the process", () => {
     const change = tools.find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app tools");
     const ask = async (action: string, value: unknown) =>
-      (await change.run({ action, value, evidence: "captain typed it" })).text;
+      (await change.run({ action, value, evidence: "user typed it" })).text;
     const computer = core.services.deviceSignIns;
     const account = {
       id: "acct-codex-mini",
@@ -1220,15 +1219,15 @@ describe("the core, driven with no Electron in the process", () => {
         accountId: account.id,
         enabled: false,
       });
-      expect(await feed()).toContain("First mate · account Studio on Mac mini paused");
+      expect(await feed()).toContain("GM · account Studio on Mac mini paused");
 
       await ask("account-disconnect", { accountId: account.id, deviceId: "mini" });
       expect(signOut).toHaveBeenCalledWith("mini", account.id);
-      expect(await feed()).toContain("First mate · account Studio on Mac mini disconnected");
+      expect(await feed()).toContain("GM · account Studio on Mac mini disconnected");
 
       await ask("forge-sign-out", { host: "github.com", deviceId: "mini" });
       expect(signOutForge).toHaveBeenCalledWith("mini", "github.com");
-      expect(await feed()).toContain("First mate · GitHub signed out on Mac mini");
+      expect(await feed()).toContain("GM · GitHub signed out on Mac mini");
       expect(await core.dispatch("inf:accounts:list", [])).toEqual(home);
 
       await core.dispatch("inf:quota:refresh", []);

@@ -24,7 +24,7 @@ import type { TypedWake } from "./wakes";
 
 const HARBOR = { id: "repo-harbor", name: "harbor", path: "/projects/harbor" };
 const RULE =
-  "Careful review runs only before the captain's approval; later rebases and repairs skip it.";
+  "Careful review runs only before the user's approval; later rebases and repairs skip it.";
 
 /** A task that waits for a tag holding the build's merge, assigned to the first mate. */
 const RELEASE_WAIT: WorkShape = {
@@ -67,7 +67,7 @@ function fixture(shape?: WorkShape) {
         text: RULE,
         scope: HARBOR.id,
         until: { task: build.key },
-        reason: "The captain wants it now, until its build merges.",
+        reason: "The user wants it now, until its build merges.",
       }),
     ).direction;
   const current = () =>
@@ -116,7 +116,7 @@ describe("a direction kept until a task is done", () => {
   const kinds: { name: string; shape?: WorkShape }[] = [
     { name: "build", shape: undefined },
     { name: "release wait", shape: RELEASE_WAIT },
-    { name: "first mate task", shape: { kind: "chore", doer: "firstmate" } },
+    { name: "GM task", shape: { kind: "chore", doer: "firstmate" } },
     { name: "side-effect task", shape: { kind: "chore", side_effect: true } },
   ];
   for (const kind of kinds)
@@ -173,7 +173,7 @@ describe("a direction kept until a task is done", () => {
         text: RULE,
         scope: HARBOR.id,
         until: { task: release.key },
-        reason: "The captain wants it now, until its build is released.",
+        reason: "The user wants it now, until its build is released.",
       }),
     ).direction;
     tasks.close(build.id, { status: "done", reason: "merged", actor: "host" });
@@ -232,7 +232,7 @@ describe("a direction kept until a task is done", () => {
       op: "revise",
       id: kept.id,
       text: `${RULE} Batch repairs too.`,
-      reason: "The captain widened it.",
+      reason: "The user widened it.",
     }).direction;
     expect(revised.until).toEqual({ taskId: build.id, key: build.key });
     const lasting = knowledge.directions.change({
@@ -240,7 +240,7 @@ describe("a direction kept until a task is done", () => {
       id: kept.id,
       text: revised.text,
       until: null,
-      reason: "The captain keeps it for good.",
+      reason: "The user keeps it for good.",
     }).direction;
     expect(lasting.until).toBeUndefined();
     const read = knowledge.directions.read({ id: kept.id });

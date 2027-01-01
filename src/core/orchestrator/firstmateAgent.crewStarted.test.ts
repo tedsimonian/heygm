@@ -57,7 +57,7 @@ describe("work an automation leads to is the crew's own", () => {
     });
     await tools.get("spawn_crewmate")?.execute("answer", {
       title: "Write the morning briefing",
-      goal: "The captain reads one briefing.",
+      goal: "The user reads one briefing.",
       user_words: "run outside intake",
       at_time: LATER(),
       shape: { internal_step: false },

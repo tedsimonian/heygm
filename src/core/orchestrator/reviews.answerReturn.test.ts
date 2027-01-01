@@ -43,7 +43,7 @@ const F1 = {
   severity: "warning" as const,
   file: "src/core/orchestrator/batchRepair.ts",
   line: 214,
-  text: "The held batch's coordination with the other repair belongs to the first mate, not this change.",
+  text: "The held batch's coordination with the other repair belongs to the GM, not this change.",
   action: "auto-fix" as const,
 };
 // A finding for the captain, which the reviewer puts on its card in a turn
@@ -53,11 +53,11 @@ const ASK = {
   severity: "warning" as const,
   file: "src/core/orchestrator/batchRepair.ts",
   line: 230,
-  text: "Whether the held batch waits for the other repair is the captain's call.",
+  text: "Whether the held batch waits for the other repair is the user's call.",
   action: "ask-user" as const,
 };
 const HAND_OVER =
-  "F1 needs the other repair steered, which only the first mate can do; nothing to commit here.";
+  "F1 needs the other repair steered, which only the GM can do; nothing to commit here.";
 const AGAIN = "Still waiting on the code pass before the live proof; nothing new to commit.";
 
 // The scenario a builder's validation plan names and its effect proves.
@@ -123,7 +123,7 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
       title: "Review of the repair set",
       body: "<p>Who coordinates the other repair?</p>",
       actions: [
-        { id: "first-mate", label: "The first mate", default: true },
+        { id: "first-mate", label: "The GM", default: true },
         { id: "builder", label: "This change" },
       ],
     });
@@ -513,7 +513,7 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
       const card = env.cardStore.listOpen().find((entry) => entry.taskId === env.reviewId);
       env.supervisor.cardActions.act(card?.id ?? "", "builder");
       await tick();
-      await env.builderReports("call", "The captain chose this change; nothing new committed yet.");
+      await env.builderReports("call", "The user chose this change; nothing new committed yet.");
       expect(env.rereads()).toHaveLength(1);
       const fixes = env.fixes().length;
       await env.reverdict([F1]);
@@ -677,7 +677,7 @@ describe("a builder's report made before a finding reached it", () => {
       expect(waiting()).toHaveLength(0);
       expect(reviewer.promptCalls).toHaveLength(turns);
 
-      const answer = "F3's owner is the first mate's to name; nothing to commit here.";
+      const answer = "F3's owner is the GM's to name; nothing to commit here.";
       await env.builderReports("call", answer);
       expect(env.rereads()).toHaveLength(1);
       expect(env.rereads()[0]).toContain(`at ${version}: ${answer}`);
@@ -726,7 +726,7 @@ describe("a builder's report made before a finding reached it", () => {
       if (!fix) throw new Error("The refused handoff left the lane.");
       env.inbox.markEscalated(fix.id);
       await supervisor.steer.steerCrewmate(taskId, "The review found F3: name the owner.");
-      const answer = "F3's owner is the first mate's to name; nothing to commit here.";
+      const answer = "F3's owner is the GM's to name; nothing to commit here.";
       await env.builderReports("call", answer);
       expect(env.rereads()).toHaveLength(1);
       expect(env.rereads()[0]).toContain(`at ${head}: ${answer}`);
@@ -1011,8 +1011,8 @@ describe("a builder's report while its work still runs returns nothing to its re
       const woke = env.ops.slice(ops).filter((line) => line.includes(text));
       // The mid-turn relay (`answerReturn`) and the turn's end (`sortReport`).
       expect(woke).toEqual([
-        expect.stringContaining("Its crewmate's turn goes on after this report"),
-        expect.not.stringContaining("Its crewmate's turn goes on after this report"),
+        expect.stringContaining("Its helper's turn goes on after this report"),
+        expect.not.stringContaining("Its helper's turn goes on after this report"),
       ]);
       for (const line of woke) {
         expect(line).toContain(REVIEW_NEW_HEAD_NEXT.held);
@@ -1177,7 +1177,7 @@ describe("a builder's report while its work still runs returns nothing to its re
           at: ctx.at,
         });
       });
-      await env.builderReports("call", "The captain allowed the temporary branch.");
+      await env.builderReports("call", "The user allowed the temporary branch.");
       expect(env.rereads()).toHaveLength(3);
       await read();
 

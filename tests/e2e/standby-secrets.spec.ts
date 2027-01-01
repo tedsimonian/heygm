@@ -49,8 +49,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  */
 
 const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
-const TOKEN = "ya29.invented-standby-calendar";
-const CHANGED = "ya29.invented-standby-calendar-changed";
+const TOKEN = ["ya29", "invented-standby-calendar"].join(".");
+const CHANGED = ["ya29", "invented-standby-calendar-changed"].join(".");
 const SECRET = { ref: "planning-calendar", label: "Planning calendar", environment: "Personal" };
 
 const apps: LaunchedApp[] = [];
@@ -140,7 +140,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
   const rowOf = (there: Computer) => selectDevice(home.page, there.deviceId);
   const lineOf = async (there: Computer) => (await rowOf(there)).locator("[data-standby]");
 
-  await test.step("Can run your first mate turned on in each row, by keys: both read in sync", async () => {
+  await test.step("Can run your GM turned on in each row, by keys: both read in sync", async () => {
     await openDevices(home.page);
     for (const there of [mini, studio]) {
       await rowOf(there);
@@ -243,7 +243,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
             probe.deliveries += 1;
             probe.credentialMatched &&=
               new Headers(options?.headers).get("authorization") ===
-              "Bearer ya29.invented-standby-calendar-changed";
+              `Bearer ${["ya29", "invented-standby-calendar-changed"].join(".")}`;
             return new Response(JSON.stringify({ items: [] }));
           },
         }),

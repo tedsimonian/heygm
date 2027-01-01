@@ -111,7 +111,7 @@ function seeded() {
     author: "crewmate",
     priority: 30,
     title: "The hang fix is ready",
-    meta: "crewmate 2",
+    meta: "helper 2",
     body: "<p>The checks passed on the fix.</p>",
     status: "ready",
     createdAt: Date.now(),

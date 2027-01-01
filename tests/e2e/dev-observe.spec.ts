@@ -10,6 +10,7 @@ import {
 } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { putInLine, reportLine, taskKey } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { noteDone, shownEntry } from "./stack";
 
 /**
@@ -46,7 +47,7 @@ test("exposes the Observe tab in unpackaged settings with the Firstmate row", as
     .poll(() => page.evaluate(() => window.heygm.observe.enabled()))
     .toEqual({ enabled: true });
   await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Observe" }).click();
+  await openSettingsPlace(page, "observe");
   const iframe = observeElement(page);
   await expect(iframe).toBeVisible();
   await expect(iframe).toHaveAttribute("sandbox", "allow-scripts");
@@ -55,7 +56,7 @@ test("exposes the Observe tab in unpackaged settings with the Firstmate row", as
   await expect(frame.locator("[data-observe-root]")).toBeVisible();
   await expect(frame.locator("[data-observe-banner]")).toBeVisible();
   await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
-  await expect(frame.locator("[data-observe-detail]")).toContainText("First mate");
+  await expect(frame.locator("[data-observe-detail]")).toContainText("GM");
   await expect(frame.locator("[data-observe-transcript-note]")).toContainText(NO_SESSION_YET);
   await page.keyboard.press("Escape");
 });
@@ -78,7 +79,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     expect(crewSessionId).not.toBeNull();
 
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("tab", { name: "Observe" }).click();
+    await openSettingsPlace(page, "observe");
     const frame = observeFrame();
     const list = frame.locator("[data-observe-session-list]");
     const main = list.locator('[data-observe-group="orchestrator"]');
@@ -89,18 +90,18 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // rows. S7c retired the supervision session, so this install writes no
     // such transcript and the group does not appear.
     await expect(main).toContainText("Main");
-    await expect(main).toContainText("First mate");
+    await expect(main).toContainText("GM");
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
     await expect(main).toContainText("The session you talk to");
     await expect(supervision).toHaveCount(0);
-    await expect(crew).toContainText("Crew");
+    await expect(crew).toContainText("Helpers");
     await expect(crew).toContainText(TITLE);
 
     // Main is selected by default: the header names the kind, the transcript
     // holds the captain's own turn and the spawn.
     const detail = frame.locator("[data-observe-detail]");
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
-    await expect(detail.locator("[data-observe-role]")).toContainText("The first mate you talk to");
+    await expect(detail.locator("[data-observe-role]")).toContainText("The GM you talk to");
     await expect(detail.locator('[data-observe-turn="user"]').first()).toContainText(
       SPAWN_PROMPT_MARKER,
     );
@@ -114,7 +115,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     const row = crew.locator(`[data-observe-session="${crewSessionId}"]`);
     await expect(row).toHaveCount(1);
     await row.dispatchEvent("click");
-    await expect(detail.locator("[data-observe-detail-header]")).toContainText("crewmate");
+    await expect(detail.locator("[data-observe-detail-header]")).toContainText("helper");
     await expect(detail.locator("[data-observe-detail-header]")).toContainText("pi");
     await expect(detail.locator("[data-observe-turn]").first()).toBeVisible();
     await expect(detail.locator('[data-observe-turn="assistant"]').first()).toContainText(
@@ -154,7 +155,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     await taskKey(page, question);
 
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("tab", { name: "Observe" }).click();
+    await openSettingsPlace(page, "observe");
     const frame = observeFrame();
     const crew = frame
       .locator("[data-observe-session-list]")

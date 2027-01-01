@@ -93,7 +93,7 @@ describe("a plan's steps for the captain", () => {
   it("are taken back when the plan card is revised to declare none", async () => {
     const h = await plannerWithPlanCard();
     await h.planCard({
-      body: "<p>Part 1 adds the guard. Part 2 adds the sign-in; the crew asks Google itself.</p>",
+      body: "<p>Part 1 adds the guard. Part 2 adds the sign-in; the helpers ask Google itself.</p>",
     });
     await tick();
     expect(h.cardStore.listOpen().find((card) => card.taskId === h.taskId)?.id).toBe(h.plan.id);
@@ -200,7 +200,7 @@ describe("a plan's steps for the captain", () => {
 describe("the first mate's update_task start_plan", () => {
   function toolOf(tools: BoundTool[], name: string): BoundTool {
     const tool = tools.find((candidate) => candidate.name === name);
-    if (!tool) throw new Error(`the first mate has no ${name}`);
+    if (!tool) throw new Error(`the GM has no ${name}`);
     return tool;
   }
 
@@ -506,7 +506,7 @@ describe("an approved plan's chain", () => {
     const refused = h.supervisor.startPlan(h.taskId, { changes: [{ id: "part-1", drop: true }] });
     expect(refused).toEqual({
       refused:
-        "changes names part-1, which the plan card did not declare; it declared privacy-page, guard, sign-in, google-request. A new part needs the captain's word on a card first.",
+        "changes names part-1, which the plan card did not declare; it declared privacy-page, guard, sign-in, google-request. A new part needs the user's word on a card first.",
     });
     expect(h.tasks.list()).toHaveLength(before);
   });
@@ -533,7 +533,7 @@ describe("an approved plan's chain", () => {
     if ("refused" in started) throw new Error(started.refused);
     expect(started.filed.map((entry) => entry.id)).toEqual(["guard"]);
     expect(started.left).toEqual([
-      { id: "phone", why: "only when show-chain is draw; the captain answered list" },
+      { id: "phone", why: "only when show-chain is draw; the user answered list" },
     ]);
     expect(h.tasks.policiesOf(h.tasks.get(byTitle(h, GUARD.title)?.id ?? ""))?.rigor.value).toBe(
       "reviewed",
@@ -707,7 +707,7 @@ describe("an approved plan's chain", () => {
     });
 
     it("starts nothing whole while the first mate cannot answer, or when its turn files nothing", async () => {
-      const h = await saved(TWO_PARTS, "your first mate is paused");
+      const h = await saved(TWO_PARTS, "your GM is paused");
       h.supervisor.hostOps.runTaskOp(h.build.id, "start-task");
       await tick();
       expect(h.tasks.get(h.build.id)?.status).toBe("open");
@@ -998,7 +998,7 @@ describe("an approved plan's chain", () => {
     await h.supervisor.watch.sweepGates(Date.now());
     expect(reminders()).toHaveLength(1);
     expect(reminders()[0]).toContain(
-      `parts (${PRIVACY.title}, ${GUARD.title}, ${SIGN_IN.title}) and steps for the captain (${GOOGLE_REQUEST.title}) were never filed`,
+      `parts (${PRIVACY.title}, ${GUARD.title}, ${SIGN_IN.title}) and steps for the user (${GOOGLE_REQUEST.title}) were never filed`,
     );
     // The reminder files nothing; the first mate's call still does.
     expect(byTitle(h, GUARD.title)).toBeUndefined();
@@ -1050,7 +1050,7 @@ describe("an approved plan's chain", () => {
         .allFor(FIRSTMATE_RECIPIENT)
         .map((row) => renderWake(row))
         .join("\n"),
-    ).toContain('the captain wrote: "Drop the guard."');
+    ).toContain('the user wrote: "Drop the guard."');
     h.inbox.ack(h.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
     await h.supervisor.watch.sweepGates(Date.now());
     expect(h.ops.filter((line) => line.includes("were never filed"))).toEqual([]);
@@ -1369,7 +1369,7 @@ describe("a part that waits for an outside event", () => {
     const h = await withAutomation([DOCS_PART]);
     h.supervisor.startPlan(h.taskId);
     const docs = h.part(DOCS_PART.title);
-    h.supervisor.intake.dropTask(docs.id, { reason: "the captain dropped it" });
+    h.supervisor.intake.dropTask(docs.id, { reason: "the user dropped it" });
     expect(h.waiting(docs.id)).toEqual([]);
     expect(h.unwatchedWakes()).toEqual([]);
   });
@@ -1437,7 +1437,7 @@ describe("a part that waits for an outside event", () => {
       });
       expect(timed).toEqual({
         ok: false,
-        text: `${step.key} is a step for the captain, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`,
+        text: `${step.key} is a step for the user, which no time holds: its card waits for an outside event with hold.on_event, or for a tag with side_effect and moment tag.`,
       });
 
       const held = await h.supervisor.holdRules.hold(step.id, {
@@ -1498,7 +1498,7 @@ describe("a part that waits for an outside event", () => {
       h.scheduler.cancel(rule.id);
       const gone = h.ops.filter((op) => op.includes("is gone, so nothing will show it"));
       expect(gone).toHaveLength(1);
-      expect(gone[0]).toContain(`step for the captain ${step.id} ${step.key}`);
+      expect(gone[0]).toContain(`step for the user ${step.id} ${step.key}`);
     });
   });
 });

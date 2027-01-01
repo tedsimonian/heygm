@@ -276,7 +276,37 @@ describe("rules from a repository's own files", () => {
         ],
       },
     ]);
-    expect(wakes.map((wake) => wake.facts.kind)).toEqual(["project-files-faulty"]);
+    // The stray file holds nothing back, so only Settings names it.
+    expect(wakes.map((wake) => wake.facts)).toEqual([
+      expect.objectContaining({
+        kind: "project-files-faulty",
+        faults: [expect.stringContaining("weekly.json")],
+      }),
+    ]);
+  });
+
+  it("names a file that holds nothing back in Settings alone, never to the first mate", async () => {
+    const repo = repository("harbour");
+    repo.push({ ".heygm/notes.txt": "stray" });
+    const { read, reader, wakes } = world([repo], new Map([["harbour", "har"]]));
+    await read(repo);
+    expect(reader.faults()[0]?.faults).toEqual([
+      { kind: "unknown-file", path: ".heygm/notes.txt" },
+    ]);
+    expect(wakes).toEqual([]);
+  });
+
+  it("finds no fault in a game's notebook and map, which the app keeps there itself", async () => {
+    const repo = repository("harbour");
+    repo.push({
+      ".heygm/notebook/README.md": "This folder belongs to HeyGM",
+      ".heygm/notebook/core-play.json": "{}",
+      ".heygm/game-map.json": "{}",
+    });
+    const { read, reader, wakes } = world([repo], new Map([["harbour", "har"]]));
+    await read(repo);
+    expect(reader.faults()).toEqual([]);
+    expect(wakes).toEqual([]);
   });
 
   it("deletes a draft whose files left, and waits for Apply before deleting a rule that is on", async () => {

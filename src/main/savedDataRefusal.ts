@@ -89,7 +89,7 @@ export function standaloneWindow(input: {
   return win;
 }
 
-function fontFace(file: string, family: string, weights: string): string {
+export function fontFace(file: string, family: string, weights: string): string {
   const font = Object.entries(frameFontFiles).find(([name]) => name === file);
   return font
     ? `@font-face { font-family: '${family}'; src: url(data:font/woff2;base64,${readFileSync(font[1]).toString("base64")}) format('woff2'); font-weight: ${weights}; }`
@@ -106,13 +106,15 @@ export function standaloneDocument(input: {
   body: string;
   css?: string;
   theme?: "dark" | "light";
+  /** The page draws pictures, each inside it as data. */
+  pictures?: boolean;
 }): string {
   const fonts = [
-    fontFace("spacegrotesk-latin.woff2", "Space Grotesk", "300 700"),
+    fontFace("onest-latin.woff2", "Onest", "300 700"),
     fontFace("jetbrainsmono-normal-latin.woff2", "JetBrains Mono", "100 800"),
   ].join("\n");
   return `<!doctype html><html${input.theme === "light" ? ' data-theme="light"' : ""}><head><meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:${input.pictures ? "; img-src data:" : ""}">
     <title>${input.title}</title><style>${colors}${spacing}${typography}${effects}${fonts}
     body { margin: 0; padding: var(--space-7); color: var(--fg-2); }
     h1 { font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--fg-1); margin: 0 0 var(--space-5); }

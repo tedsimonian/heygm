@@ -229,7 +229,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       [
         "baseline",
         "dropped",
-        'SCR-2 "Fix the shared fixture", the separately owned work your failing checks waited on, was dropped, so nobody is fixing that failure. Lead your report with its key and that it was dropped: that report wakes the first mate, which decides the next move.',
+        'SCR-2 "Fix the shared fixture", the separately owned work your failing checks waited on, was dropped, so nobody is fixing that failure. Lead your report with its key and that it was dropped: that report wakes the GM, which decides the next move.',
       ],
     ] as const)(
       "a %s wait whose work closed %s is one steer on the task's own lane, once",
@@ -612,7 +612,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
       // INF-5297's review: that steer stands for the drop, so a replacement linked later is
       // named once (INF-1826's wait-moved), as for a waiter told of the drop the usual way.
-      await endTurn(crewmate, later.id, "Reported to the first mate.");
+      await endTurn(crewmate, later.id, "Reported to the GM.");
       const carrier = seedTask(tasks, {
         id: "carrier",
         title: "Add the CSV export again",
@@ -1127,7 +1127,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   describe("the gate as a witness (the primitives review, P2)", () => {
     const HEAD = "abc1234def5678";
     const heldWakes = (ops: string[]) =>
-      ops.filter((line) => line.includes("is held for the captain"));
+      ops.filter((line) => line.includes("is held for the user"));
 
     it("a captain gate on the active record is read while it stands, and the sweep heals one nothing holds", async () => {
       const { supervisor, crewmate, ops, taskId, tasks, at } = await stopped();
@@ -1403,7 +1403,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         await stopped();
       specs[0]?.onCard?.({
         title: "Pick a course",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [
           { id: "hold", label: "Hold course" },
           { id: "change", label: "Plot new course", default: true },
@@ -1472,7 +1472,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         specs[0]?.onReport?.("Version 1.2 is released and the note says so.", undefined, {
           wait: { reason: "read the release note", cardId: note.id },
         }),
-      ).toContain("waits on the captain");
+      ).toContain("waits on the user");
       await endTurn(crewmate, taskId);
       // A note alone never holds the turn; the declared wait does, through
       // the task's captain gate, naming the note.
@@ -1501,7 +1501,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(tasks.get(taskId)?.status).not.toBe("done");
       expect(tasks.get(taskId)?.gate).toBeNull();
       expect(tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
-      specs[0]?.onReport?.("The captain read the release note and nothing is left.", undefined, {
+      specs[0]?.onReport?.("The user read the release note and nothing is left.", undefined, {
         finished: true,
       });
       await endTurn(crewmate, taskId);
@@ -1533,7 +1533,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await endTurn(crewmate, taskId);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "answer-up" });
       const readWakes = () =>
-        ops.filter((line) => line.includes("note is still on the captain's screen"));
+        ops.filter((line) => line.includes("note is still on the user's screen"));
       expect(readWakes()).toHaveLength(1);
       expect(readWakes()[0]).not.toContain("nothing is left for it");
 
@@ -1623,35 +1623,35 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       supervisor.pressNote(note.id);
       await settle();
       expect(crewmate.promptCalls).toHaveLength(promptsBeforeRead + 1);
-      const words = "The release is out; the captain may still want the old build.";
+      const words = "The release is out; the user may still want the old build.";
       const receipt = specs[0]?.onReport?.(words, undefined, {
         wait: { reason: "decide whether to keep the old build" },
       });
       const opsBefore = ops.length;
       await endTurn(crewmate, taskId);
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "captain-gate" });
-      expect(receipt).toContain("No card of yours is up, so the first mate is woken to ask them");
+      expect(receipt).toContain("No card of yours is up, so the GM is woken to ask them");
       expect(tasks.get(taskId)?.gate).toEqual({
         kind: "captain",
         reason: "decide whether to keep the old build",
       });
       expect(ops.slice(opsBefore)).toEqual([
-        `[fm-op] crewmate 1 reported on task ${taskId} "Release": ${words} It waits on the captain to decide whether to keep the old build, and no card of its is on their screen.`,
+        `[fm-op] helper 1 reported on task ${taskId} "Release": ${words} It waits on the user to decide whether to keep the old build, and no card of its is on their screen.`,
       ]);
       const prompts = crewmate.promptCalls.length;
       await idleFor({ supervisor, tasks }, taskId, [minutes(10), minutes(20)]);
       expect(crewmate.promptCalls).toHaveLength(prompts);
       expect(ops.at(-1)).toContain(
-        `[fm-op] task ${taskId} "Release" is held for the captain (its crewmate waits on them to decide whether to keep the old build) and has had no card up for 20m`,
+        `[fm-op] task ${taskId} "Release" is held for the user (its helper waits on them to decide whether to keep the old build) and has had no card up for 20m`,
       );
       await idleFor({ supervisor, tasks }, taskId, [minutes(50), minutes(80)]);
       expect(crewmate.promptCalls).toHaveLength(prompts);
       const stall = cards().find((entry) => entry.id === `card-stall-${taskId}`);
       expect(stall?.body).toContain(
-        "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your first mate was told twice, and nothing has moved since.</p>",
+        "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your GM was told twice, and nothing has moved since.</p>",
       );
 
-      await supervisor.steer.steerCrewmate(taskId, "The captain keeps the old build.");
+      await supervisor.steer.steerCrewmate(taskId, "The user keeps the old build.");
       await settle();
       expect(tasks.get(taskId)?.gate).toBeNull();
       expect(tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
@@ -1690,7 +1690,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(() => report(`${taskId}-release-note`)).toThrow(
         new RegExp(`not an open card of yours.*"${note.id}"`),
       );
-      expect(report("release-note")).toContain("waits on the captain");
+      expect(report("release-note")).toContain("waits on the user");
       await endTurn(crewmate, taskId);
       expect(tasks.get(taskId)?.gate).toEqual({
         kind: "captain",
@@ -1711,7 +1711,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         undefined,
         { wait: { reason: "read the release page", cardId: "release-note" } },
       );
-      expect(receipt).toContain("waits on the captain");
+      expect(receipt).toContain("waits on the user");
       expect(receipt).toContain(
         `Your card "release-note" is already closed, so the wait names no card.`,
       );

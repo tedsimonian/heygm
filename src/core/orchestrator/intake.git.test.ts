@@ -784,7 +784,7 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
         const tools = seat.specs[0]?.tools;
         const run = async (name: string, args: Record<string, unknown>) => {
           const tool = tools?.find((entry) => entry.name === name);
-          if (!tool) throw new Error(`the production first mate did not serve ${name}`);
+          if (!tool) throw new Error(`the production GM did not serve ${name}`);
           const result = await tool.run(args);
           expect(result.details?.refusal).toBeUndefined();
           return result;
@@ -1070,7 +1070,7 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
       await firstmate.rebind("branch-names");
       const run = async (name: string, args: Record<string, unknown>) => {
         const tool = seat.specs[0]?.tools?.find((entry) => entry.name === name);
-        if (!tool) throw new Error(`the production first mate did not serve ${name}`);
+        if (!tool) throw new Error(`the production GM did not serve ${name}`);
         return tool.run(args);
       };
       const started = (title: string) =>

@@ -216,13 +216,6 @@ export const sharingPreviewSchema = z.strictObject({
 });
 export type SharingPreview = z.infer<typeof sharingPreviewSchema>;
 
-/**
- * What Diagnostics sends, in one sentence: the same words the first-launch
- * notice and the alpha notice use (`docs/sharing.md`).
- */
-export const DIAGNOSTICS_SUMMARY =
-  "Anonymous events - the app opening, your first mate finishing or failing a turn, a card being shared as a link, how far first-time setup has come, and on an iPhone, iPad or Android phone you pair the app opening, being set up, a message sent and a card answered, and on an Android phone how smoothly its crew scene draws - with the app version and a random install ID that resets when Diagnostics is turned off and back on.";
-
 /** The first-launch notice's words, under the input. */
 export const DIAGNOSTICS_NOTICE_TEXT =
   "HeyGM sends anonymous usage events, from this computer and any phone you pair, with a random install ID, reset when you turn them off and on - never what you type. Turn off here or in Settings.";
@@ -230,5 +223,5 @@ export const DIAGNOSTICS_NOTICE_TEXT =
 /** The viewer's empty waiting list, by whether Diagnostics is on. */
 export const DIAGNOSTICS_NOTHING_WAITING = {
   on: "Nothing waiting: everything recorded has been sent.",
-  off: "Nothing is recorded while Diagnostics is off.",
+  off: "Nothing is recorded while reports are off.",
 } as const;

@@ -56,7 +56,7 @@ import type {
   WindowState,
 } from "./channels/shell";
 import type { ClaudeCrewMode } from "./claudeCrewMode";
-import type { SetupClient } from "./clientSetup";
+import type { ClientSetupState, SetupClient } from "./clientSetup";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -106,6 +106,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { GameApi } from "./game/gameApi";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -144,6 +145,7 @@ import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
 import type { UpdateAsked } from "./ownWindow";
+import type { PaidJobLimit } from "./paidJobs";
 import type {
   PanelIntegrationsRequest,
   PanelIntegrationsResponse,
@@ -157,6 +159,7 @@ import type {
 import type { PanelMounts } from "./personal/mounts";
 import type { OffPanel, PanelRemoveAnswer } from "./personal/panelRemoval";
 import type { ComputerDirected } from "./placement";
+import type { PlaytestApi } from "./playtest";
 import type { MediatedFetchCall, MediatedFetchResult } from "./plugins/fetch";
 import type { FrameMountAnswer, FrameMountRequest } from "./plugins/frameDocument";
 import type {
@@ -201,7 +204,7 @@ import type {
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
 import type { ReviewModels } from "./reviewModels";
-import type { RunbookView } from "./runbooks";
+import type { PluginAddAnswer, RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
@@ -217,6 +220,7 @@ import type {
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
+import type { StoryApi } from "./story/storyApi";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
 import type { TagSuggestionRequest, TagSuggestionResult } from "./tagSuggestion";
@@ -411,6 +415,8 @@ export type FirstmateApi = {
     ) => Promise<{ ok: true } | { ok: false; text: string }>;
     /** The record's Close as done: close started work as done on the captain's word. */
     closeDone: (taskId: string) => Promise<{ ok: boolean; text: string }>;
+    /** Leave a finished task's saved changes out of the project. */
+    leaveOut: (taskId: string) => Promise<{ ok: true } | { ok: false; text: string }>;
     /**
      * Pin a task to the top of Tasks, or unpin it with `pinned` false
      * (INF-3127): the Tasks panel, the task board and the task record.
@@ -504,6 +510,7 @@ export type FirstmateApi = {
     /** Takes a kept job off the list without running its remove; it may still run there. */
     forgetKept: (id: string) => Promise<{ id: string }>;
   };
+  game: GameApi;
   repos: {
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;
     /** A folder dropped on the main message box: its setup card goes up, or the project it already is. */
@@ -1157,6 +1164,8 @@ export type FirstmateApi = {
     setProjectPanel: (id: string, enabled: boolean) => Promise<ProjectPanelView[]>;
     /** Applies a project panel's waiting change at the commit shown, or puts its add card up when it asks for more. */
     applyProjectPanel: (id: string, commit: string) => Promise<ProjectPanelView[]>;
+    /** Checks what the person typed and puts up its add card (docs/runbooks.md, "Adding and removing"). */
+    addPlugin: (typed: string) => Promise<PluginAddAnswer>;
     removeRunbook: (id: string) => Promise<RunbookView[]>;
     getPersonalResources: () => Promise<boolean>;
     setPersonalResources: (enabled: boolean) => Promise<boolean>;
@@ -1178,6 +1187,9 @@ export type FirstmateApi = {
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;
+    /** When a paid art, sound or voice job asks first (docs/game-assets.md). */
+    getPaidJobLimit: () => Promise<PaidJobLimit>;
+    setPaidJobLimit: (limit: PaidJobLimit) => Promise<PaidJobLimit>;
     /** The Image generation list (docs/image-generation.md). */
     getImageGeneration: () => Promise<ImageGenerationView>;
     setImageGeneration: (row: ImageGenerationRow, allowed: boolean) => Promise<ImageGenerationView>;
@@ -1308,6 +1320,8 @@ export type FirstmateApi = {
   listings: {
     get: (fresh?: boolean) => Promise<ListingsView>;
   };
+  /** Game tests on the first mate's computer (docs/playtest.md): each answer is the whole view. */
+  playtest: PlaytestApi;
   /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
   star: {
     get: () => Promise<StarView>;
@@ -1392,6 +1406,7 @@ export type FirstmateApi = {
      */
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
   };
+  story: StoryApi;
   voice: {
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;
@@ -1435,6 +1450,10 @@ export type FirstmateApi = {
   auth: {
     providers: () => Promise<ProviderView[]>;
     missingClients: (deviceId?: string) => Promise<SetupClient[]>;
+    /** Whether that computer is a Windows PC with a WSL distribution; one that runs work never says so. */
+    hasWsl: (deviceId?: string) => Promise<boolean>;
+    /** Each install since the home started: where it stands, or how the last one ended. */
+    clientSetups: (deviceId?: string) => Promise<ClientSetupState[]>;
     installClient: (client: SetupClient, deviceId?: string) => Promise<boolean>;
     replyPrompt: (
       promptId: string,

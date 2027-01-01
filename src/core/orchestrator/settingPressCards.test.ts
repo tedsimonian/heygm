@@ -18,7 +18,7 @@ type State = {
   listed: boolean;
   name: string;
   removing: boolean;
-  /** It runs work for another first mate now. */
+  /** It runs work for another GM now. */
   left: boolean;
   /** The parts it joined with: a switch whose part it lacks is fixed. */
   parts: "both" | "controls" | "works";

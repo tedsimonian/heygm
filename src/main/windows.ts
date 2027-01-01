@@ -1,4 +1,5 @@
 import { BrowserWindow, type WebContents } from "electron";
+import { isPlaytestWindow } from "./host/playtestPage";
 import { isTaskBrowserWindow } from "./host/taskBrowser";
 import { isMediaProbeWindow } from "./mediaProbe";
 import { letFrontGo } from "./windowsFront";
@@ -22,7 +23,7 @@ export function openChipWindows(): BrowserWindow[] {
 
 /**
  * The app's own windows: every window but a task browser's hidden pages
- * (./host/taskBrowser.ts), the media probe's (./mediaProbe.ts) and the
+ * (./host/taskBrowser.ts), a game's under test (./host/playtestPage.ts), the media probe's (./mediaProbe.ts) and the
  * call's chip (`markChipWindow`). An app
  * push, a reload, a focus, a notification's click or the dock's activate
  * reaches these and never a task's page, whose content is a project's, not
@@ -30,7 +31,11 @@ export function openChipWindows(): BrowserWindow[] {
  */
 export function appWindows(): BrowserWindow[] {
   return BrowserWindow.getAllWindows().filter(
-    (win) => !isTaskBrowserWindow(win) && !isMediaProbeWindow(win) && !chipWindows.has(win),
+    (win) =>
+      !isTaskBrowserWindow(win) &&
+      !isPlaytestWindow(win) &&
+      !isMediaProbeWindow(win) &&
+      !chipWindows.has(win),
   );
 }
 

@@ -45,16 +45,16 @@ describe("ActivityStore (P10: the feed survives)", () => {
   it("rewrites a line in its place and withdraws it, as a settled run does", () => {
     let now = 1_000;
     const store = new ActivityStore(openInMemoryDatabase(), () => now);
-    store.record({ kind: "info", text: "Captain · window wash 48% → 50%" });
-    const run = store.record({ kind: "info", text: "Captain · activity collapsed" });
+    store.record({ kind: "info", text: "User · window wash 48% → 50%" });
+    const run = store.record({ kind: "info", text: "User · activity collapsed" });
     now = 2_000;
-    store.rewrite(run, { kind: "info", text: "Captain · activity expanded" });
+    store.rewrite(run, { kind: "info", text: "User · activity expanded" });
     expect(store.recent()).toEqual([
-      { kind: "info", text: "Captain · window wash 48% → 50%", at: 1_000 },
-      { kind: "info", text: "Captain · activity expanded", at: 2_000 },
+      { kind: "info", text: "User · window wash 48% → 50%", at: 1_000 },
+      { kind: "info", text: "User · activity expanded", at: 2_000 },
     ]);
     store.withdraw(run);
-    expect(store.recent().map((line) => line.text)).toEqual(["Captain · window wash 48% → 50%"]);
+    expect(store.recent().map((line) => line.text)).toEqual(["User · window wash 48% → 50%"]);
   });
 
   it("clears with the retention purge (D-13)", () => {
@@ -79,15 +79,15 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "info",
-      text: "First mate · remembered: Always squash-merge when landing work.",
+      text: "GM · remembered: Always squash-merge when landing work.",
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "hello" }))).toEqual({
       kind: "you",
-      text: "Captain: hello",
+      text: "You: hello",
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "" }))).toEqual({
       kind: "you",
-      text: "Captain: image",
+      text: "You: image",
     });
     // The Firstmate's own failed turn has no task record, so it is still
     // authored here and never silent.
@@ -97,7 +97,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "danger",
-      text: "First mate · problem: could not reach the provider - try again",
+      text: "GM · problem: could not reach the provider - try again",
     });
     // A cut-off the seat paused on is not a problem: its pause line speaks.
     expect(
@@ -124,7 +124,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "danger",
-      text: expect.stringMatching(/^First mate · problem: /),
+      text: expect.stringMatching(/^GM · problem: /),
     });
   });
 
@@ -181,7 +181,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
           taskId: "t1",
           title: "Fix it",
           machineId: "local",
-          crewmate: "crewmate 1",
+          crewmate: "helper 1",
         }),
       ),
     ).toBeNull();
@@ -191,7 +191,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
           type: "task_report",
           taskId: "t1",
           title: "Fix it",
-          crewmate: "crewmate 1",
+          crewmate: "helper 1",
         }),
       ),
     ).toBeNull();
@@ -205,7 +205,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
     ).toBeNull();
     expect(
       english(
-        feedLineFrom({ type: "turn_failed", taskId: "t1", error: "boom", crewmate: "crewmate 2" }),
+        feedLineFrom({ type: "turn_failed", taskId: "t1", error: "boom", crewmate: "helper 2" }),
       ),
     ).toBeNull();
   });

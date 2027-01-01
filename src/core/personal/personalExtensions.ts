@@ -913,7 +913,7 @@ export class PersonalExtensions {
         "commit",
         "-q",
         "-m",
-        `remove ${id} on the captain's word`,
+        `remove ${id} on the user's word`,
         "--only",
         "--",
         id,
@@ -1092,6 +1092,9 @@ export class PersonalExtensions {
         ? await this.touched()
         : await this.serialWrite(() => this.liveBuilds.stamp());
     if (!this.enabled || generation !== this.generation) return;
+    // Taken before the files are read, so a save that lands while this pass
+    // runs still differs at the next look.
+    const seen = await this.workspaceFingerprint();
     const ids = await this.discover();
     // Built apart: what a crewmate is building, the rails take from its
     // last commit, or not at all until it has one. While a crewmate's
@@ -1213,7 +1216,7 @@ export class PersonalExtensions {
     }
     if (!this.enabled || generation !== this.generation) return;
     this.refusedRunbookPanels = refused;
-    this.lastFingerprint = await this.workspaceFingerprint();
+    this.lastFingerprint = seen;
     this.pushIfChanged();
   }
 

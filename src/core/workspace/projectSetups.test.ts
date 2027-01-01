@@ -84,7 +84,7 @@ describe("a proposed folder", () => {
     expect(refusal).toContain(`No folder exists at ${missing}.`);
     expect(refusal).toContain(`- ${meter}\n`);
     expect(refusal).toContain(
-      `- ${managedPath} (already one of the captain's projects, repo_id repo-meter-web)`,
+      `- ${managedPath} (already one of the user's projects, repo_id repo-meter-web)`,
     );
     expect(refusal).toContain(
       "Choose folder action (effect kind open, target projects, folder true)",
@@ -103,7 +103,8 @@ describe("a proposed folder", () => {
 });
 
 describe("the setup card for a folder that brings runbooks", () => {
-  const LINE = "Its files bring 2 runbooks, which arrive off; Settings, Runbooks turns each on.";
+  const LINE =
+    "Its files bring 2 runbooks, which arrive off; Settings → GM and helpers turns each on.";
 
   const bodyWith = async (
     runbooksIn: (path: string) => Promise<number>,
@@ -148,7 +149,7 @@ describe("the setup card for a folder that brings runbooks", () => {
     );
     expect(body).toContain(LINE);
     expect(body).toContain(
-      "Its files bring 1 panel, which arrives off; Settings, Panels turns it on.",
+      "Its files bring 1 panel, which arrives off; Settings → Look and sound turns it on.",
     );
     expect(
       await bodyWith(
@@ -1292,7 +1293,7 @@ describe("work-first single setup card", () => {
     expect(card.title).toBe("Build a habit tracker web app in a new project?");
     expect(card.actions.map((action) => action.label)).toEqual(["Start", "Not now"]);
     expect(card.body).toContain(
-      "Start adds habit-tracker to your projects, and a crewmate begins the work. Nothing changes until you click Start.",
+      "Start adds habit-tracker to your projects, and a helper begins the work. Nothing changes until you click Start.",
     );
     expect(card.body).toContain("A new project");
     expect(card.body).toContain("Started in your projects folder");
@@ -1383,7 +1384,7 @@ describe("work-first single setup card", () => {
     });
     expect(into.cards[0]?.title).toBe("Add ledger retries in Wallet App?");
     expect(into.cards[0]?.body).toContain(
-      "Start adds the repository wallet-service to Wallet App (key WAL), and a crewmate begins the work.",
+      "Start adds the repository wallet-service to Wallet App (key WAL), and a helper begins the work.",
     );
     expect(into.cards[0]?.actions[0]?.label).toBe("Start");
   });

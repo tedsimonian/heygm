@@ -116,7 +116,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
     );
     host.readFails = new ForgeError("sign-in", "GitHub answered 401");
     expect(await ask()).toBe(
-      "Not signed in to GitHub (github.com). Report this as a blocker: the captain signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
+      "Not signed in to GitHub (github.com). Report this as a blocker: the user signs in to GitHub in the app's Settings. Do not sign in yourself, and do not look for another way in.",
     );
     host.readFails = undefined;
     host.pull = openPull({ readiness: "blocked", state: "closed" });

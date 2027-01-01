@@ -3,7 +3,7 @@
 This file is read by Arabic speakers across the Arab world who use HeyGM, most of whom have never opened a terminal.
 The register is calm Modern Standard Arabic as a careful colleague writes it, with no dialect words, never cute and never salesy.
 The person is addressed in the masculine singular where grammar forces a choice, as Apple's Arabic does, and labels, buttons and commands use a verbal noun ("فتح الإعدادات", "إغلاق البطاقة") so most of them need no gender at all.
-A feed line about a task agrees with "مهمة" in the feminine ("دُمجت", "توقفت"), and a line about a change, a project or a crewmate stays masculine ("دُمج", "أُنشئ").
+A feed line about a task agrees with "مهمة" in the feminine ("دُمجت", "توقفت"), and a line about a change, a project or a helper stays masculine ("دُمج", "أُنشئ").
 Punctuation uses the Arabic comma "،", semicolon "؛" and question mark "؟", quotation marks are « », and the text carries no direction marks because the window sets the direction.
 Numbers reach the messages as digits from the runtime, a unit follows the number with a space ("1.6 غ.ب", "قبل 5 د"), and every plural form keeps {count} with the noun in the case Arabic number agreement asks for: two takes the dual, three to ten the plural, eleven to ninety-nine the singular accusative, and zero, one and a hundred or more the singular.
 
@@ -30,18 +30,18 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Always use | الاستخدام دائمًا | Quoted «الاستخدام دائمًا» mid-sentence. |
 | an automation | أتمتة | One is "أتمتة" ("هذه الأتمتة"), several are "عمليات الأتمتة". |
 | Appearance | المظهر | |
-| approval mode (`allowedApprovalModes`) | وضع الموافقة | Plural "أوضاع الموافقة"; one of the Crew actions modes an organization's policy allows. |
+| approval mode (`allowedApprovalModes`) | وضع الموافقة | Plural "أوضاع الموافقة"; one of the Helper actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | شاشة الموافقة | "شاشة الموافقة الخاصة بذلك المزوّد". |
 | Approve and build / Save and defer (a plan card's buttons) | «الموافقة والبناء» / «الحفظ والتأجيل» | |
 | Approves secret uses (switch) | «يوافق على استخدام الأسرار» | The computer's Settings → Devices should show the same words. |
 | Ask before merging (a project's switch) | «السؤال قبل الدمج» | |
-| Ask first | السؤال أولًا | a Crew actions mode |
+| Ask first | السؤال أولًا | a Helper actions mode |
 | Asks first | يسأل أولًا | |
 | Asks you (the other choice of that setting) | «يسألك» | |
 | assessment (a repair's) | تقييم |  |
 | audit event | حدث تدقيق | Plural "أحداث تدقيق". |
 | audit log (sent to an organization's collector) | سجل التدقيق | |
-| Automatic review | مراجعة تلقائية | a Crew actions mode |
+| Automatic review | مراجعة تلقائية | a Helper actions mode |
 | Automation | الأتمتة | |
 | AWS profile (what an Amazon Bedrock sign-in uses) | ملف تعريف AWS | As AWS's Arabic pages name it. |
 | backlog | قائمة المهام المؤجلة | |
@@ -52,14 +52,13 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | bot (a Discord bot) | بوت | Masculine, «البوت»; the word Arabic Discord communities use. |
 | branch | فرع | "الفرع الرئيسي" for the main branch. |
 | bring up to date | تحديثه بآخر التغييرات | Said in place of rebase; neither rebase nor conflict is named as a term. |
-| builder (the crewmate whose change a review reads) | من بنى التغيير | The crewmate whose change a review reads; "مزوّد من بنى التغيير". |
+| builder (the helper whose change a review reads) | من بنى التغيير | The helper whose change a review reads; "مزوّد من بنى التغيير". |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | علامة الذاكرة المؤقتة | |
 | Calendar, Drive, Docs, Sheets (Google's products) | التقويم، Drive، المستندات، جداول البيانات | Google's own Arabic names, short in a list; Gmail stays Gmail. |
-| call (a voice call with the first mate) | مكالمة | Feminine, plural "مكالمات"; kept apart from "استدعاء", one request an integration sends. |
+| call (a voice call with the GM) | مكالمة | Feminine, plural "مكالمات"; kept apart from "استدعاء", one request an integration sends. |
 | call (one request an integration action sends) | استدعاء | Plural "استدعاءات"; "أوقف {place} الاستدعاء". |
-| Can run your first mate, Runs your first mate (a computer's switches) | يمكنه تشغيل نائب القبطان؛ يشغّل نائب القبطان | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | يمكنه تشغيل GM؛ يشغّل GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | إلغاء النقل | The record's button while the move waits. |
-| captain | القبطان | The word a ship's crew uses; masculine default, addressed as "أيها القبطان". |
 | card | بطاقة | Feminine. |
 | Careful | متأنٍّ | Chosen over "حذر", which reads as wary rather than thorough. |
 | certificate | شهادة | "شهادة CA" for an organization certificate. |
@@ -78,15 +77,9 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | concept / finding | مفهوم / نتيجة | As the card references already say; "نتيجة" is feminine. |
 | configuration profile (Mac) | ملف تعريف التهيئة | As Settings names its source; its settings payload is "حمولة الإعدادات". |
 | connection file | ملف الاتصالات | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
-| conversation | المحادثة | Also said for a crewmate's session ("محادثة فرد الطاقم"), never "جلسة". |
+| conversation | المحادثة | Also said for a helper's session ("محادثة المساعد"), never "جلسة". |
 | credits (a provider's, paid past the allowance) | الاعتمادات | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | الاعتمادات | The same word as a provider's credits; «اعتمادات الدفع حسب الاستخدام» where the pay-per-use sense matters. |
-| crew | الطاقم | |
-| Crew actions | إجراءات الطاقم | Settings → General's setting |
-| crew section (a runbook's guidance for crewmates) | قسم الطاقم | Plural "أقسام الطاقم". |
-| Crew use (a secret's label for Always allowed or Asks you) | استخدام الطاقم | |
-| crew's browser | متصفح الطاقم | |
-| crewmate | فرد الطاقم | Plural "أفراد الطاقم"; masculine default. |
 | critique (a plan's) | انتقاد |  |
 | custom API | API مخصصة | A connection to a model server the person adds; "اتصال API مخصص" for the connection itself. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | بطاقات القرار / اسألني / اقتراح الافتراضيات / القرار تلقائيًا | |
@@ -119,33 +112,38 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | file (to the backlog) | إدراج | Used only for the backlog, never for a task that starts now. |
 | file picker (the computer's own) | منتقي الملفات | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | بصمة |  |
-| first mate | نائب القبطان | The ship's second-in-command, a common noun; used without "your" because the captain is the reader, and "النائب" only as the thread's one-word author tag. |
-| first-mate guide (a runbook's guidance for the first mate) | إرشادات نائب القبطان | Kept apart from "دليل التشغيل", the runbook itself. |
 | fold (where an iPhone Duo folds) | الطيّة | |
 | folder picker (the computer's own) | نافذة اختيار المجلد | What Work in a folder on my computer opens; plainer than a word for picker. |
 | font (Settings → Appearance) | خط | |
 | form (a dialog to fill in) | استمارة | Never "نموذج", which names a model. |
-| frame (a frame inside a web page) | إطار | Plural "إطارات"; in the administrator guide's section on the crew's browser. |
-| Full access | وصول كامل | a Crew actions mode |
+| frame (a frame inside a web page) | إطار | Plural "إطارات"; in the administrator guide's section on the helpers' browser. |
+| Full access | وصول كامل | a Helper actions mode |
 | gate (the checks work passes before it merges) | بوابة | As in "بوابة الجودة", the usual Arabic for a quality gate. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | إرشادات GM | Kept apart from "دليل التشغيل", the runbook itself. |
 | Got it (a note's button) | «فهمت» | |
 | graph | المخطط | |
 | Group Policy (Windows) | نهج المجموعة | Windows' own Arabic word; an organization's own policy stays سياسة. |
 | guest (an anonymous viewer of a shared card) | زائر | "الزائر 3"; masculine where grammar forces it. |
-| guidance (words held for a crewmate) | إرشادات |  |
+| guidance (words held for a helper) | إرشادات |  |
 | hand-over folder | مجلد التسليم |  |
-| harness (the program the crew runs in, which enforces its rules) | بيئة التشغيل | "HeyGM بيئة تشغيل قائمة بذاتها". |
-| header (a request header) | ترويسة | Plural "ترويسات"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| harness (the program the helpers run in, which enforces its rules) | بيئة التشغيل | "HeyGM بيئة تشغيل قائمة بذاتها". |
+| header (a request header) | ترويسة | Plural "ترويسات"; in the custom API form, the usage reporting form, Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | نبضة | "نبضة دورية" where it first appears; plural "نبضات". |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | تشغيل ثقيل | Plural "التشغيلات الثقيلة", as in طابور التشغيلات الثقيلة, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | تشغيل ثقيل | Plural "التشغيلات الثقيلة", as in طابور التشغيلات الثقيلة, the heavy-run line. |
 | held (a batch that stopped) | معلّقة | "إيقاف مؤقت" stays for what a person pauses. |
-| held button (a card button held for the captain's click) | زر ينتظر نقرتك | A live voice confirms it by voice or leaves it to the click. |
+| held button (a card button held for the person's click) | زر ينتظر نقرتك | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | مساعد | Each does one kind of work. |
+| Helper actions | إجراءات المساعدين | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | أقسام المساعدين | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | استخدام المساعدين | |
+| helpers' browser (a task's own browser) | trình duyệt của các trợ thủ | |
 | HeyGM | HeyGM | Never translated, written in Latin letters inside the Arabic sentence. |
 | hold (on a task) | تعليق | "بعد رفع تعليقها" for once its hold ends. |
 | holds an override passes (named on a task's Activity) | asking first: السؤال أولًا; the open decisions: القرارات المفتوحة; the waits: انتظار العمل الآخر; the open parts: الأجزاء المفتوحة; the checks: الفحوصات; the delivery proof: إثبات التسليم; the saved story: القصة المحفوظة; the heavy-run line: طابور التشغيلات الثقيلة; the cost limit: حد التكلفة; a retired hold: تعليق لم يعد موجودًا | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | خطاف | Plural "الخطافات", as Claude Code's Arabic docs name hooks; the setting is «الخطافات». |
 | hours (a computer's, for work the app sends it on its own) | ساعات | "الساعات التي يأخذ فيها الحاسوب العمل الذي يرسله التطبيق إليه من تلقاء نفسه"; never named by the routing's own name. |
-| How to get it (an ask for a secret) | كيف تحصل عليه | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | كيف تحصل عليه | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | مركز وسيط | |
 | idle (a count under Working) | خامل | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | inspector | التفاصيل | The side pane that shows one entry. |
@@ -221,7 +219,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | priority: urgent / high / normal / low (a task's) | عاجلة / عالية / عادية / منخفضة | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | مشروع | Plural "مشاريع". |
 | project files (a repository's `.heygm` folder) | ملفات المشروع | The docs page and glossary entry for the folder. |
-| prompt (an automation's words) | الرسالة | What the first mate gets. |
+| prompt (an automation's words) | الرسالة | What the GM gets. |
 | prototype | تجربة أولية | "نموذج" names a model. |
 | provider | مزوّد | |
 | pull request | طلب سحب | The term Arabic Git and GitHub material uses; masculine. |
@@ -244,8 +242,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | repair (the task repairing a held batch) | الإصلاح | "{key} يصلحها" for the task at work; a fix it makes stays تصحيح. |
 | repo (never said) | مشروع | The app's noun for what work belongs to stays مشروع. |
 | report | تقرير | |
-| report (flag a model's words, the phone's Report) | إبلاغ، بلاغ | "الإبلاغ عن هذه البطاقة", "إرسال البلاغ". Not a crewmate's report (تقرير). |
-| report (of a shared page, to HeyGM) | إبلاغ، بلاغ | The button "الإبلاغ عن هذه الصفحة"; the report sent is "بلاغ", kept apart from a crewmate's تقرير. |
+| report (flag a model's words, the phone's Report) | إبلاغ، بلاغ | "الإبلاغ عن هذه البطاقة", "إرسال البلاغ". Not a helper's report (تقرير). |
+| report (of a shared page, to HeyGM) | إبلاغ، بلاغ | The button "الإبلاغ عن هذه الصفحة"; the report sent is "بلاغ", kept apart from a helper's تقرير. |
 | repository (one of a project's) | مستودع | Plural مستودعات; "إضافة مستودع", "{count} مستودعات". Names one of a project's repositories, or the thing on GitHub. |
 | reset (HeyGM on this computer) | إعادة تعيين | Settings → General's row that deletes everything the app keeps on this computer; stronger than محو, which clears tasks only. |
 | review | المراجعة | |
@@ -273,8 +271,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Set by your organization (Settings → General) | مضبوط من مؤسستك |  |
 | Settings | الإعدادات | |
 | sign-in / sign in | تسجيل الدخول / سجّل الدخول | The usual Arabic interface words. |
-| skill (a runbook's, for crewmates) | مهارة | Plural "المهارات", as the Runbooks examples already say. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | ميزانية الإنفاق | "الميزانية" alone on the button, the row and the task's facts; the crew "يوزّع عمله" (paces) on it. |
+| skill (a runbook's, for helpers) | مهارة | Plural "المهارات", as the Runbooks examples already say. |
+| spending budget (a pay-per-use account's own amount per day, week or month) | ميزانية الإنفاق | "الميزانية" alone on the button, the row and the task's facts; the helpers pace their work to it. |
 | squash (the host's merge method) | squash | Kept in Latin letters as GitHub's method name. |
 | Stable, Alpha (the update channels) | المستقرة، ألفا | Feminine, agreeing with القناة, and quoted in a sentence: القناة «المستقرة». |
 | standing direction | توجيه دائم | Plural "توجيهات دائمة". |
@@ -292,10 +290,10 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | tablet | جهاز لوحي | Plural "أجهزة لوحية"; an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | وسم | GitHub's Arabic word for Git's tag; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | وسم | The word the catalog already uses ("الوسوم", "إضافة وسم"); masculine, plural "وسوم". A task carries one ("تحمله"), and tagging a task is "وضع وسم على مهمة". |
-| take over (another computer's first mate) | التولّي | |
+| take over (another computer's GM) | التولّي | |
 | task | مهمة | Feminine, plural "مهام"; feed lines about a task agree in the feminine. |
 | task key (a project's task numbering, "INF") | رمز المهام | "رمزه" for a project's own; kept apart from "مفتاح", which unlocks something. |
-| tenant (a Microsoft Entra tenant) | مستأجر | Microsoft's own Arabic word, plural "مستأجرون"; in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | مستأجر | Microsoft's own Arabic word, plural "مستأجرون"; in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's check) | مكالمة تجريبية | Feminine; "مكالمة تجريبية قصيرة". |
 | Text size; Text Size, Control Center (iOS's own names) | حجم النص; حجم النص, مركز التحكم | iOS's own Arabic names for the control. |
 | the branch work goes into | الفرع الهدف | As `recordFactGoesInto`. |
@@ -303,7 +301,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | the record (a task's record) | سجل المهمة | |
 | Theme: Device / Dark / Light | السمة: الجهاز / داكن / فاتح |  |
 | this computer | هذا الحاسوب | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | هذا الهاتف; جهاز iPad هذا | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | هذا الهاتف; جهاز iPad هذا | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's replies) | السلسلة | |
 | time zone | المنطقة الزمنية | As Settings → Automation names it; "بتوقيت {zone}" for times in a zone. |
 | token (a Discord bot's) | رمز الوصول | «رمز وصول البوت», matching the custom API's word; Discord's Reset Token button stays English. |
@@ -311,7 +309,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | token, credential (never said) | تسجيل الدخول | "رموز" appears only for counted model tokens in Usage. |
 | top bar | الشريط العلوي | |
 | turn (one answer a model serves) | جولة | «خدمة هذه الجولة». |
-| unsafe data reader | قارئ البيانات غير الآمنة | A crewmate that reads words anyone can write. |
+| unsafe data reader | قارئ البيانات غير الآمنة | A helper that reads words anyone can write. |
 | Usage | الاستخدام | |
 | Use on (an account's setting) | الاستخدام في | Which projects an account may serve; «كل المشاريع» or «مشاريع مختارة». |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | «Use this client for an AI-powered agent» | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -320,7 +318,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | vote (on a shared card's options) | صوت، التصويت | A vote is "صوت" (plural أصوات); voting is "التصويت". |
 | waiting on others (sub-line under Working) | بانتظار الآخرين | |
 | Waiting on you (board lane) | بانتظارك | |
-| watch (on a crewmate's change while its checks run) | المراقبة | "يُراقَب تغيير فرد الطاقم"; "تنتهي المراقبة". |
+| watch (on a helper's change while its checks run) | المراقبة | "يُراقَب تغيير المساعد"; "تنتهي المراقبة". |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
 | workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |

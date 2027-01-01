@@ -11,14 +11,25 @@ import {
   standbyOrders,
 } from "@shared/standby";
 import { Inflight, PACK_BYTES, packBytes } from "../homeMove/packs";
-import { privateCopyApart } from "../storage/privateCopyApart";
 import { type Known, knownFile, knownOf } from "./known";
+import { isUnread, stagedCopy } from "./staging";
 
 /** One file of a full copy: where the home reads it, and what the copy is told it is. */
 export type CopyFile = StandbyFile & { abs: string; database: boolean; known?: Known };
 
 /** What a copy stopped meanwhile is answered in place of an order: nothing more is asked of it. */
 export class CopyStopped extends Error {}
+
+/** A listed file that is still there would not read, so the full copy is not whole. */
+export class FileUnread extends Error {
+  constructor(
+    readonly path: string,
+    cause: unknown,
+  ) {
+    // i18n-exempt: a developer log line.
+    super(`could not read ${path}: ${String(cause)}`, { cause });
+  }
+}
 
 /**
  * Sends the files a copy lacks for a full copy (docs/devices.md, "A full
@@ -32,7 +43,8 @@ export class CopyStopped extends Error {}
  * Each file's size, hash and `known` become those of the bytes that
  * crossed, read once: a small file from one read, a larger one from its
  * clone, which nothing writes while it crosses. A file gone since it was
- * listed crosses empty, as the stream's next change of it then says.
+ * listed crosses empty, as the stream's next change of it then says; one that
+ * is there but does not read throws `FileUnread`, never crossing as empty.
  *
  * Once the copy is stopped, the next file, order or piece throws
  * `CopyStopped` before it reads or asks anything: what landed after the
@@ -73,8 +85,9 @@ export class CopySender {
         const own = join(this.way.dir, "clones", randomUUID());
         mkdirSync(join(this.way.dir, "clones"), { recursive: true, mode: 0o700 });
         try {
-          await privateCopyApart(file.abs, own);
-        } catch {
+          await stagedCopy(file.abs, own);
+        } catch (error) {
+          if (isUnread(error)) throw new FileUnread(file.path, error);
           return { abs: null };
         }
         return { abs: own, done: () => rmSync(own, { force: true }) };
@@ -82,7 +95,8 @@ export class CopySender {
     let bytes: Buffer;
     try {
       bytes = await readFile(file.abs);
-    } catch {
+    } catch (error) {
+      if (isUnread(error)) throw new FileUnread(file.path, error);
       bytes = Buffer.alloc(0);
     }
     return this.small(file, bytes);

@@ -51,6 +51,7 @@ import {
   textDirection,
 } from "@shared/i18n/languages";
 import { speakLanguage } from "@shared/i18n/load";
+import * as m from "@shared/i18n/messages.generated";
 import {
   chosenLanguage,
   defaultLanguage,
@@ -89,6 +90,7 @@ import { frameLibPins } from "./frames/frameLibFiles";
 import { FrameMountRegistry } from "./frames/frameMounts";
 import { handleFrameProtocol } from "./frames/frameProtocol";
 import { armFreezeRecorder } from "./freezeArming";
+import { NO_GIT_SETUP_SCREEN, openGitSetupWindow } from "./gitSetupWindow";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
 import {
@@ -107,10 +109,12 @@ import {
 } from "./host/nativeSecrets";
 import { openWindowStandIn } from "./host/openWindowStandIn";
 import { followWindowHiding } from "./host/outsideWords";
+import { PLAYTESTS } from "./host/playtestSymbol";
 import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
 import { KeyReminderStore } from "./keyReminders";
+import { saveLastWords } from "./lastWords";
 import { launchMarks } from "./launchMarks";
 import { deferCoreDisposal } from "./lifecycle";
 import { answerStartupAsks, STARTUP_ASK_BUTTONS, startupAsks } from "./linuxStartup";
@@ -172,7 +176,7 @@ import {
   mainWindowOpen,
   startWindowsOver,
 } from "./windows";
-import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
+import { ensureWindowsGit, windowsGitDeps } from "./windowsGitSetup";
 import { windowsAppUserModelId } from "./windowsStartup";
 import { workContext, workEntryStart, workKeepsOwnCopy } from "./workContext";
 
@@ -823,23 +827,10 @@ export async function startApp(
       // from source keeps Pi's own lookup.
       if (hostPlatform() === "win32") {
         const setup = await ensureWindowsGit(
-          windowsGitDeps(process.env, app.getPath("temp"), async (words) => {
-            if (windowless || !app.isPackaged) {
-              process.stderr.write(`${words.message}\n${words.detail}\n`);
-              return words.buttons.length - 1;
-            }
-            const { response } = await dialog.showMessageBox({
-              type: "question",
-              title: "HeyGM",
-              message: words.message,
-              detail: words.detail,
-              buttons: [...words.buttons],
-              defaultId: 0,
-              cancelId: words.buttons.length - 1,
-              noLink: true,
-              ...(words.signal ? { signal: words.signal } : {}),
-            });
-            return response;
+          windowsGitDeps(process.env, app.getPath("temp"), () => {
+            if (!windowless && app.isPackaged) return openGitSetupWindow();
+            process.stderr.write(`${m.gitSetupNeedsPc()}\n`);
+            return NO_GIT_SETUP_SCREEN;
           }),
         );
         if ("git" in setup) configureWindowsGit(setup.git);
@@ -849,7 +840,7 @@ export async function startApp(
             life.end = {
               reason: "start-failed",
               exitCode: 1,
-              lines: [GIT_SETUP_WORDS.ask.message],
+              lines: [m.gitSetupNeedsPc()],
             };
           }
           resets.personQuit();
@@ -893,7 +884,7 @@ export async function startApp(
       // A desktop with no menu bar has no app menu either: the window takes
       // the menu's keys itself (./keyboard.ts) and Settings is the top bar's
       // gear, so no window carries Electron's default menu or its keys.
-      if (desktop.windowControls === "app") Menu.setApplicationMenu(null);
+      if (!desktop.menuBar) Menu.setApplicationMenu(null);
       installCsp(session.defaultSession, rendererSource);
       // The frame realm's lib this build made (out/frame-lib, beside
       // out/main), which the shell serves its own frames and the first mate
@@ -1259,6 +1250,9 @@ export async function startApp(
           // while a file it names is there, so a journey stops it after its saved data was
           // accepted (tests/e2e/run-command.spec.ts), marked reached as the start's hold is.
           await devHold("RUN_STARTED_HOLD");
+          // A source build lets its journeys ask for a game test as the crew's
+          // checks do (docs/playtest.md, "Tests"); a packaged app publishes nothing.
+          if (!app.isPackaged) Reflect.set(globalThis, PLAYTESTS, core.services.playtests);
           capabilities.started?.(core);
           life.guardTells(core.services.broadcastEvent);
           // A window that runs its own first mate is connected to it once its core started.
@@ -1583,7 +1577,10 @@ export async function startApp(
       reopen = opened.reopen;
       if (desktop.closeToIcon && !quitsWithWindow) showTrayIcon(reopen);
 
-      deferCoreDisposal(app, () => shell.dispose());
+      deferCoreDisposal(app, async () => {
+        await saveLastWords(appWindows());
+        await shell.dispose();
+      });
     });
     // The window's start leaves a failure to the process's own handlers
     // (./processErrors.ts); a run that could not start ends with its reason,

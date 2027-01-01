@@ -381,7 +381,7 @@ export function holdsSegment(turn: ServedTurn, segment: ServedSegment): boolean 
 }
 
 /**
- * The captain's click on one of the Firstmate's cards, as the Firstmate is
+ * The user's click on one of the Firstmate's cards, as the Firstmate is
  * served it: the facts the spec read off the card (`window.heygm.cards`)
  * rendered by the product's own wake renderer and framed as the captain's
  * turn. The served body is prose and carries no typed facts, so the only
@@ -592,7 +592,7 @@ export function servedInstructions(body: string): string {
  */
 export function answering(served: string): { answers_message?: number } {
   const named = [
-    ...served.matchAll(/(?:This is the captain's message|replied in its thread as message) (\d+)/g),
+    ...served.matchAll(/(?:This is the user's message|replied in its thread as message) (\d+)/g),
   ].at(-1)?.[1];
   return named ? { answers_message: Number(named) } : {};
 }

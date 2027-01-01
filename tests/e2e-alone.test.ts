@@ -219,12 +219,12 @@ describe("the run-alone pass on Linux and the Mac", () => {
         MAC_ONLY_TAG,
       ]);
       expect(guard(args) === undefined, lane).toBe(process.platform === "darwin");
-      expect(guard(args, { ...admitted, HEYGM_LOAD_HOLD: "" })).toContain("journeys.yml");
+      expect(guard(args, { ...admitted, HEYGM_LOAD_HOLD: "" })).toContain("HEYGM_CHECKS=local");
     }
     // A pass that keeps no tag, as on Linux, names none, and stays outside the native exception.
     const untagged = aloneRunArguments(plain, "out/alone");
     expect(untagged).not.toContain("--grep");
-    expect(guard(untagged)).toContain("journeys.yml");
+    expect(guard(untagged)).toContain("HEYGM_CHECKS=local");
   });
 
   it("summarizes the pass's counts, skips apart, and names each test that failed alone", () => {

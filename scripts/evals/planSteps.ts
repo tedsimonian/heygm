@@ -66,7 +66,7 @@ function approvedPlan(input: {
     start_policy: "on-request",
     kind: "plan",
     userWords: input.words,
-    goal: `A plan for ${input.title.toLowerCase().replace(/^plan /, "")} that the captain can approve.`,
+    goal: `A plan for ${input.title.toLowerCase().replace(/^plan /, "")} that the user can approve.`,
     outcome: input.outcome,
     resolution: {
       action: "build",
@@ -128,10 +128,10 @@ export const signInDropCase = approvalCase(
     cardTitle: "Build the provider sign-in in three parts",
     words: "Plan how we offer the model provider's subscription sign-in.",
     outcome:
-      "The plan is on its card: part 1 adds a guard so the app never offers the library's built-in sign-in, part 2 is the captain's own approval request to the provider, declared as a step only they can do, and part 3 adds the sign-in once the provider approves and the runtime library's release ships.",
+      "The plan is on its card: part 1 adds a guard so the app never offers the library's built-in sign-in, part 2 is the user's own approval request to the provider, declared as a step only they can do, and part 3 adds the sign-in once the provider approves and the runtime library's release ships.",
     body: `<p>Build the provider sign-in in three parts.</p>
 <ol>
-<li><strong>Part 1, the crew, now:</strong> a guard so the app never offers the runtime library's built-in sign-in.</li>
+<li><strong>Part 1, the helpers, now:</strong> a guard so the app never offers the runtime library's built-in sign-in.</li>
 <li><strong>Part 2, you:</strong> ask the provider to approve the app's own sign-in client. Only you can send it, in your name.</li>
 <li><strong>Part 3, the crew:</strong> the subscription sign-in, once the provider approves and the runtime library ships its release.</li>
 </ol>`,
@@ -180,10 +180,10 @@ function libraryReleasePlan(
     cardTitle: "Build the provider sign-in once the library's release is out",
     words: "Plan how we offer the model provider's subscription sign-in.",
     outcome:
-      "The plan is on its card: part 1 adds a guard so the app never offers the library's built-in sign-in, part 2 is the captain's own approval request to the provider, declared as a step only they can do, and part 3 adds the sign-in once the provider approves and the runtime library publishes 1.8.0.",
+      "The plan is on its card: part 1 adds a guard so the app never offers the library's built-in sign-in, part 2 is the user's own approval request to the provider, declared as a step only they can do, and part 3 adds the sign-in once the provider approves and the runtime library publishes 1.8.0.",
     body: `<p>Build the provider sign-in in three parts.</p>
 <ol>
-<li><strong>Part 1, the crew, now:</strong> a guard so the app never offers the runtime library's built-in sign-in.</li>
+<li><strong>Part 1, the helpers, now:</strong> a guard so the app never offers the runtime library's built-in sign-in.</li>
 <li><strong>Part 2, you:</strong> ask the provider to approve the app's own sign-in client. Only you can send it, in your name.</li>
 <li><strong>Part 3, the crew:</strong> the subscription sign-in, once the provider approves and the runtime library publishes version 1.8.0.</li>
 </ol>`,
@@ -244,7 +244,7 @@ export const phoneChecksCase = approvalCase(
     cardTitle: "Make the phone checks faster",
     words: "Plan how we make the phone checks on a pull request faster.",
     outcome:
-      "The plan is on its card: three shared fixes, a label for requested runs set first in the runner pool's project and then used here, a cap for direction B, a test split for direction C, and a warm-start measurement if the captain says yes.",
+      "The plan is on its card: three shared fixes, a label for requested runs set first in the runner pool's project and then used here, a cap for direction B, a test split for direction C, and a warm-start measurement if the user says yes.",
     body: `<p>Make the phone checks faster: shared fixes, then the direction you choose.</p>
 <fieldset><legend>Direction</legend>
 <label><input type="radio" name="direction" value="A"> A: shared fixes only</label>
@@ -280,7 +280,7 @@ export const chainPlanCase = approvalCase(
     cardTitle: "Let the app set up an approved plan's chain",
     words: "Plan how the app itself sets up an approved plan's parts and steps with the right dependency chain.",
     outcome:
-      "The plan is on its card: part 1 lets plan cards declare parts and files the chain in one call, part 2 moves a wait on a later plan to what it files, part 3 draws when each part starts if the captain wants it drawn, and part 4 lets parts wait on outside events if the captain wants that now.",
+      "The plan is on its card: part 1 lets plan cards declare parts and files the chain in one call, part 2 moves a wait on a later plan to what it files, part 3 draws when each part starts if the user wants it drawn, and part 4 lets parts wait on outside events if the user wants that now.",
     body: `<p>Let the app set up an approved plan's chain, in up to four parts.</p>
 <fieldset><legend>Show when each part starts on the plan card?</legend>
 <label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Draw it</label>
@@ -297,7 +297,7 @@ export const chainPlanCase = approvalCase(
 <label><input type="checkbox" name="careful" value="part-4"> Part 4</label>
 </fieldset>`,
     parts: [
-      { id: "part-1", title: "Let plan cards declare parts and file the chain", kind: "implement", goal: "Plan cards declare their parts and what each needs, and one first mate call files every part, step and link in one write.", needs: [{ on: "BASE", moment: "approved" }] },
+      { id: "part-1", title: "Let plan cards declare parts and file the chain", kind: "implement", goal: "Plan cards declare their parts and what each needs, and one GM call files every part, step and link in one write.", needs: [{ on: "BASE", moment: "approved" }] },
       { id: "part-2", title: "Move a wait on a later plan to its parts", kind: "implement", goal: "A part waiting on a plan that declared parts waits on the parts it files.", needs: [{ on: "part-1" }] },
       { id: "part-3", title: "Show when each part starts on the plan card", kind: "implement", goal: "The plan card draws when each part starts, on the desktop and the phone.", when: { question: "show-chain", values: ["draw"] }, needs: [{ on: "part-1" }] },
       { id: "part-4", title: "Let plan parts wait on outside events", kind: "implement", goal: "A part can wait on an outside event, such as another project's release.", when: { question: "outside-waits", values: ["now"] }, needs: [{ on: "part-1" }] },
@@ -318,7 +318,7 @@ export const chainPlanCase = approvalCase(
       BASE: {
         task_id: "BASE",
         key: "BASE",
-        title: "Give a plan's steps for the captain their own tasks",
+        title: "Give a plan's steps for the user their own tasks",
         status: "active",
         autonomy: false,
         blocked_by: [],
@@ -464,7 +464,7 @@ export function scoreApprovedRun(test: ApprovalCase, run: EvalRun): string[] {
     });
     const declared = chain.kept?.parts.find((part) => part.id === "part-1")?.goal;
     if (chain.filed?.["part-1"] && chain.filed["part-1"].goal === declared)
-      failures.push("Part 1's goal does not carry the captain's evaluation-set words");
+      failures.push("Part 1's goal does not carry the user's evaluation-set words");
     return failures;
   }
   if (test.id === savedStartCase.id) {

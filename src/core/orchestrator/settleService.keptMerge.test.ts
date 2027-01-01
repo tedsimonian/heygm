@@ -112,9 +112,9 @@ describe("the guard a kept merge runs with", () => {
     ],
     [
       "the approval ended",
-      (world) => world.approvals.revokeMergeAuthorization(TASK, "the captain interrupted it"),
+      (world) => world.approvals.revokeMergeAuthorization(TASK, "the user interrupted it"),
       undefined,
-      "the captain's merge approval ended",
+      "the user's merge approval ended",
     ],
     [
       "the task's change is another pull request",
@@ -129,7 +129,7 @@ describe("the guard a kept merge runs with", () => {
       undefined,
       "the task closed",
     ],
-  ])("stops the captain's click when %s", async (_case, change, head, words) => {
+  ])("stops the user's click when %s", async (_case, change, head, words) => {
     const world = approved();
     const seen = lookAfter(world, () => change(world), head);
     await world.settle.reportCardSettle(TASK, "merge-pr");
@@ -150,33 +150,30 @@ describe("the guard a kept merge runs with", () => {
 
   it.each<[string, (world: SettleWorld) => void, string]>([
     [
-      "its crewmate started working",
+      "its helper started working",
       (world) => {
         world.live.runtime = "streaming";
       },
-      "its crewmate started working again",
+      "its helper started working again",
     ],
     [
       "a new merge card went up",
       (world) => world.cards.put(completionCard()),
       "a new merge card is up",
     ],
-  ])(
-    "stops a host-run merge, but not the captain's click, when %s",
-    async (_case, change, words) => {
-      const host = approved();
-      const unattended = lookAfter(host, () => change(host));
-      await host.kept.runMergeAuthorization(TASK);
-      expect(unattended.guard?.unattended).toBe(true);
-      expect(unattended.looked).toBe(words);
-      expect(host.tasks.get(TASK)?.status).toBe("active");
+  ])("stops a host-run merge, but not the user's click, when %s", async (_case, change, words) => {
+    const host = approved();
+    const unattended = lookAfter(host, () => change(host));
+    await host.kept.runMergeAuthorization(TASK);
+    expect(unattended.guard?.unattended).toBe(true);
+    expect(unattended.looked).toBe(words);
+    expect(host.tasks.get(TASK)?.status).toBe("active");
 
-      const click = approved();
-      const attended = lookAfter(click, () => change(click));
-      await click.settle.reportCardSettle(TASK, "merge-pr");
-      expect(attended.looked).toBeUndefined();
-    },
-  );
+    const click = approved();
+    const attended = lookAfter(click, () => change(click));
+    await click.settle.reportCardSettle(TASK, "merge-pr");
+    expect(attended.looked).toBeUndefined();
+  });
 
   it("holds the merge on the captain's newer guidance until its crewmate declares its impact", async () => {
     const world = approved();
@@ -187,9 +184,7 @@ describe("the guard a kept merge runs with", () => {
       return { ok: false, text: "Held.", stop: "guidance" };
     };
     await world.settle.reportCardSettle(TASK, "merge-pr");
-    expect(held).toBe(
-      "the captain's guidance (mark 1) waits for its crewmate to declare its impact",
-    );
+    expect(held).toBe("the user's guidance (mark 1) waits for its helper to declare its impact");
     expect(approvalOf(world)).toMatchObject({
       status: "standing",
       guidance: { latest: 1, declared: 0 },
@@ -237,7 +232,7 @@ describe("the wait a stopped merge leaves the approval on", () => {
         newBase: "main",
         impact: "unknown",
         changedPaths: ["src/meter.ts"],
-        evidence: "the crewmate could not compare the repaired meter",
+        evidence: "the helper could not compare the repaired meter",
         validation: "the meter tests passed at the repaired version",
         generation: 1,
         at: 900,
@@ -285,7 +280,7 @@ describe("the checks a host-run merge makes before it asks anything", () => {
     expect(world.log.filter((line) => line.startsWith("merge"))).toEqual([]);
     expect(approvalOf(world)).toMatchObject({
       status: "superseded",
-      reason: "its crewmate put up a new merge card",
+      reason: "its helper put up a new merge card",
     });
     expect(world.wakes).toEqual([]);
   });
@@ -409,7 +404,7 @@ describe("a kept merge held by the branch rules (INF-4360)", () => {
     expect(click.text).toContain(REFUSAL);
     expect(click.text).toContain(`prepare check_change skipRules at ${HEAD}`);
     expect(click.text).toContain("a review before merging (main)");
-    expect(click.text).toContain("Never ask the captain to get an approval");
+    expect(click.text).toContain("Never ask the user to get an approval");
     expect(click.text).not.toContain("never bypasses");
   });
 
@@ -419,7 +414,7 @@ describe("a kept merge held by the branch rules (INF-4360)", () => {
     const click = await world.settle.reportCardSettle(TASK, "merge-pr");
     expect(click.text).toContain(REFUSAL);
     expect(click.text).toContain(
-      "the captain's sign-in cannot skip them: GitHub says your sign-in may not skip the rule set main.",
+      "the user's sign-in cannot skip them: GitHub says your sign-in may not skip the rule set main.",
     );
     expect(click.text).not.toContain("skipRules");
   });
@@ -477,7 +472,7 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
     const world = awaitingOwners();
     const click = await world.settle.reportCardSettle(TASK, "merge-pr");
     expect(click.text).toContain(REFUSAL);
-    expect(click.text).toContain("Nothing is needed from the crewmate");
+    expect(click.text).toContain("Nothing is needed from the helper");
     expect(click.text).toContain(
       "pushes nothing just to bring the branch up to date while the review is pending unless GitHub reads it behind",
     );
@@ -539,7 +534,7 @@ describe("what a kept merge's wait shows", () => {
     ["autonomy", false],
     ["captain", true],
   ])(
-    "marks a kept merge's conflict wake unseen only for the captain's click (%s)",
+    "marks a kept merge's conflict wake unseen only for the user's click (%s)",
     async (issuer, unseen) => {
       const world = approved({ issuer });
       world.live.autonomy = issuer === "autonomy";
@@ -597,7 +592,7 @@ describe("removing queue marks when an approval stops", () => {
     expect(world.approvals.holdForGuidance(TASK)).toBe(1);
     await world.approvals.queueMarksSettled(TASK);
     expect(removed).toEqual([]);
-    expect(world.approvals.revokeMergeAuthorization(TASK, "the captain withdrew it")).toBe(true);
+    expect(world.approvals.revokeMergeAuthorization(TASK, "the user withdrew it")).toBe(true);
     let settled = false;
     const waiting = world.approvals.queueMarksSettled(TASK).then(() => {
       settled = true;
@@ -713,7 +708,7 @@ it("continues other queue removals after one fails and retains only the unacknow
   seedDelivery(world.tasks, TASK, {
     mergeAuthorization: standingApproval({ queued: [secondary] }),
   });
-  world.approvals.revokeMergeAuthorization(TASK, "the captain withdrew it");
+  world.approvals.revokeMergeAuthorization(TASK, "the user withdrew it");
   await expect(world.approvals.queueMarksSettled(TASK)).rejects.toThrow("first destination");
   expect(visited).toEqual([HEAD, OTHER_HEAD]);
   expect(approvalOf(world)?.queueRemovals?.map((item) => item.head)).toEqual([HEAD]);

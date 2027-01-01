@@ -47,12 +47,16 @@ export async function assertSettingsFits(page: Page) {
   return layout;
 }
 
+/** Sections whose rows stand on several pages (docs/settings.md). */
+const SPREAD: ReadonlySet<string> = new Set(["general", "appearance", "keyboard"]);
+
 /**
- * The shown Settings tab's page, by its tab's id in the built-in manifest
- * (`data-settings-section`), never by its label: Intelligence is
- * `subscriptions`.
+ * The page Settings shows for a section, by the section's id in the built-in
+ * manifest (`data-settings-section`), never by its label. A section whose
+ * rows stand on several pages is whichever page `openSettingsPlace` opened.
  */
 export function settingsSection(page: Page, id: string) {
+  if (SPREAD.has(id)) return page.locator('[role="tabpanel"][data-settings-page]');
   return page.locator(`[role="tabpanel"][data-settings-section="${id}"]`);
 }
 

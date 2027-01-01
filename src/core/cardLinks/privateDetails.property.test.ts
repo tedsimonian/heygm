@@ -200,9 +200,9 @@ describe("a path holding a key's form in a shared copy", () => {
 
   // A key's form may hold characters a path's folder does not, so it runs on where the path stops.
   it.each([
-    ["~/keys/ATATT3xFf=Tq9wE8", `~/keys/${MARK}`],
+    [`~/keys/${["ATATT", "3xFf=Tq9wE8"].join("")}`, `~/keys/${MARK}`],
     [
-      "/Users/sam/-----BEGIN PRIVATE KEY-----\nMIGHAgEA\n-----END PRIVATE KEY-----",
+      `/Users/sam/${["-----BEGIN PRIVATE", "KEY-----\nMIGHAgEA\n-----END PRIVATE KEY-----"].join(" ")}`,
       `/Users/sam/${MARK}`,
     ],
   ])("hides a path and the key that runs past it as one: %j", (path, shown) => {

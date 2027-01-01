@@ -26,11 +26,11 @@ import { signInSite } from "./webSignIns";
 
 /** How the crewmate's first look after the captain returned its browser opens. */
 export const RETURNED_NOTICE =
-  "The captain returned control of this browser: this is a fresh look at the page as it is now, and refs from before are gone.";
+  "The user returned control of this browser: this is a fresh look at the page as it is now, and refs from before are gone.";
 /** The same opening when the captain hid the page, which `HIDDEN_PAGE_WORDS` then says. */
 // i18n-exempt: a command answer served to the crewmate, not shown to a person
 const RETURNED_HIDDEN_NOTICE =
-  "The captain returned control of this browser, and refs from before are gone.";
+  "The user returned control of this browser, and refs from before are gone.";
 
 /**
  * Who holds a task's browser (docs/task-browser.md, "Taking control" and
@@ -62,7 +62,7 @@ export class BrowserControl {
       };
     }
     if (browser.control === "taking" || browser.control === "captain") {
-      return { ok: false, text: "the captain already has control of this task's browser." };
+      return { ok: false, text: "the user already has control of this task's browser." };
     }
     const site = siteOf(addressOf(browser, browser.current));
     if (siteNamed(request.site) !== site.toLowerCase()) {
@@ -99,7 +99,7 @@ export class BrowserControl {
     if (!browser) return refused("No browser is open for this task, so no request waits.");
     if (browser.control !== "waiting") {
       return refused(
-        "No request for the captain's help waits on this browser: it is yours to use as it is.",
+        "No request for the user's help waits on this browser: it is yours to use as it is.",
       );
     }
     const site = siteOf(addressOf(browser, browser.current));
@@ -251,12 +251,12 @@ export class BrowserControl {
     if (control === "waiting") {
       if (options?.waiting === false) return undefined;
       return heldRefusal(
-        `You asked the captain to take over this task's browser, so it is paused: your browser commands refuse until the captain takes control and returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn. ${browserCommand("withdraw")} takes the request back and keeps the browser as it is; ${browserCommand("stop")} takes it back and stops the browser.`,
+        `You asked the user to take over this task's browser, so it is paused: your browser commands refuse until the user takes control and returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn. ${browserCommand("withdraw")} takes the request back and keeps the browser as it is; ${browserCommand("stop")} takes it back and stops the browser.`,
         "waiting",
       );
     }
     return heldRefusal(
-      "The captain has control of this task's browser: you cannot see or use the page until the captain returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn.",
+      "The user has control of this task's browser: you cannot see or use the page until the user returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn.",
       "captain",
     );
   }

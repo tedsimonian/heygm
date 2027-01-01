@@ -53,7 +53,7 @@ describe("a terminal step's declaration and completion", () => {
     expect(() =>
       f.file("nix1", [rebuild({ terminal: { command: REBUILD, on: ["old-mini"] } })]),
     ).toThrow(
-      'Required action rebuild: terminal.on names "old-mini", which is no computer of this first mate\'s. Name one or more of: this-mac (Studio), dev-1 (Build box).',
+      'Required action rebuild: terminal.on names "old-mini", which is no computer of this GM\'s. Name one or more of: this-mac (Studio), dev-1 (Build box).',
     );
   });
 
@@ -92,7 +92,7 @@ describe("a terminal step's declaration and completion", () => {
       reason: "Say to read the command first",
       operationId: "op-1",
       sameAction: true,
-      by: { actor: "firstmate", label: "your first mate" },
+      by: { actor: "firstmate", label: "your GM" },
       presented: false,
     });
     const after = f.row().delivery?.captainAction?.requirements[0]?.action;

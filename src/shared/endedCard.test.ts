@@ -5,19 +5,19 @@ import { inLanguage } from "./i18n/current.ts";
 
 // INF-15156: an ended card's Close, its rest words and its ender line were
 // typed English, so a window or phone in another language read them in English.
-const REASON = "The crewmate on this task answered it under its own card.";
+const REASON = "The helper on this task answered it under its own card.";
 
 describe("an ended card's line", () => {
   test("saves its English beside the fact it was worded from, whatever the home's language", () => {
     expect(inLanguage("fr", () => endedLineOf("firstmate", REASON))).toEqual({
-      line: "Your first mate ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you.",
+      line: "Your GM ended this card: The helper on this task answered it under its own card. Nothing on it waits on you.",
       said: {
         m: "cardEndedLineFirstmateReason",
-        a: { reason: "The crewmate on this task answered it under its own card" },
+        a: { reason: "The helper on this task answered it under its own card" },
       },
     });
     expect(endedLineOf("crewmate", " ")).toEqual({
-      line: "Its crewmate ended this card. Nothing on it waits on you.",
+      line: "Its helper ended this card. Nothing on it waits on you.",
       said: { m: "cardEndedLineCrewmate" },
     });
     expect(inLanguage("de", () => settledLineOf("Use kWh, as the bills do.")).line).toBe(
@@ -27,15 +27,15 @@ describe("an ended card's line", () => {
 
   test("reads in the window's language from its fact", () => {
     expect(inLanguage("fr", () => endedLineWords(endedLineOf("crewmate", REASON)))).toBe(
-      "Son équipier a terminé cette carte : The crewmate on this task answered it under its own card. Rien n’y attend plus de vous.",
+      "Son assistant a terminé cette carte : The helper on this task answered it under its own card. Rien n’y attend plus de vous.",
     );
     expect(inLanguage("ar", () => endedLineWords(endedLineOf("crewmate")))).toBe(
-      "أنهى فرد الطاقم هذه البطاقة. لا شيء فيها بانتظارك.",
+      "أنهى المساعد هذه البطاقة. لا شيء فيها بانتظارك.",
     );
   });
 
   test("on a card ended before its fact was saved reads as saved", () => {
-    const line = "Its crewmate ended this card. Nothing on it waits on you.";
+    const line = "Its helper ended this card. Nothing on it waits on you.";
     expect(inLanguage("fr", () => endedLineWords({ line }))).toBe(line);
   });
 });

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-notebook",
+      "kind": "feature",
+      "title": "Every game has a notebook of your decisions",
+      "body": "HeyGM now keeps the decisions about your game in a notebook in the game's own folder on your computer. Every helper reads the newest version, and when something changes, only the helpers working on that part are told.",
+      "area": "projects",
+      "noPicture": "It works out of sight, with no screen of its own yet.",
+      "noDocsSite": "The docs site does not cover Make a game yet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

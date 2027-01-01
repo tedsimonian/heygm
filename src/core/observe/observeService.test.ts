@@ -57,7 +57,7 @@ function claudeJsonl(sessionId: string, cwd: string): string {
       sessionId,
       uuid: "u1",
       timestamp: "2026-09-05T10:00:00.000Z",
-      message: { role: "user", content: "You are a crewmate.\n\n# Task\nwrite the status note" },
+      message: { role: "user", content: "You are a helper.\n\n# Task\nwrite the status note" },
     },
     {
       type: "assistant",
@@ -167,7 +167,7 @@ describe("ObserveService", () => {
     const firstmate = sessions[0];
     expect(firstmate).toMatchObject({
       kind: "orchestrator",
-      title: "First mate",
+      title: "GM",
       status: "streaming",
       model: "anthropic/claude-sonnet",
       authFailure: false,
@@ -409,7 +409,7 @@ describe("ObserveService", () => {
     expect(main).toMatchObject({
       id: FIRSTMATE_SESSION_ID,
       kind: "orchestrator",
-      title: "First mate",
+      title: "GM",
       status: "idle",
       model: "xai/grok-4.6",
       backend: "pi",

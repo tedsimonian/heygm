@@ -27,36 +27,37 @@ test("Language stays English over the computer's, takes the captain's choice on 
     const html = page.locator("html");
     await expect(html).toHaveAttribute("lang", "en");
 
-    // Settings by its key, then Appearance, the tab after General, by the arrow.
+    // Settings by its key opens on Basics, where the language stands.
     await pressWindowKey(first.app, ",", ["meta"]);
-    await pressKey(page.locator('[data-settings-tabs] [role="tab"]').first(), "ArrowDown");
     const row = settingRow(page, "language");
     const picker = row.locator("select");
     await expect(picker.locator("option").first()).toHaveText(
       inLanguage("en", () => m.settingsLanguageDefault({ language: ownLanguageName("en") })),
     );
 
-    // The keyboard steps to the last language: the window stays English and
-    // nothing is saved until Enter applies it. A closed picker's step keys
-    // change its value only on Linux (and Windows); on the Mac they open the
-    // menu and step nothing, so this part runs on Linux alone.
+    // The keyboard steps to the last language in the open list: the window
+    // stays English and nothing is saved until Enter takes it. The Mac draws
+    // its own menu, which the keys here do not reach, so this part runs on
+    // Linux alone.
     if (process.platform === "linux") {
-      await pressKey(picker, "End");
+      await pressKey(picker, "ArrowDown");
+      await page.keyboard.press("End");
       const stepped = choosableLanguages().at(-1);
-      await expect(picker).toHaveValue(stepped ?? "");
+      await expect(picker.locator("option").last()).toBeFocused();
       await expect(html).toHaveAttribute("lang", "en");
       expect(await page.evaluate(() => window.heygm.settings.getAppearance())).not.toHaveProperty(
         "language",
       );
-      await pressKey(picker, "Enter");
+      await page.keyboard.press("Enter");
       await expect(html).toHaveAttribute("lang", stepped ?? "");
       await expect(picker).toBeFocused();
 
-      await pressKey(picker, "ArrowUp");
       const left = choosableLanguages().at(-2);
-      await expect(picker).toHaveValue(left ?? "");
+      await pressKey(picker, "ArrowDown");
+      await page.keyboard.press("End");
+      await page.keyboard.press("ArrowUp");
       await expect(html).toHaveAttribute("lang", stepped ?? "");
-      await pressKey(picker, "Tab");
+      await page.keyboard.press("Enter");
       await expect(html).toHaveAttribute("lang", left ?? "");
       await expect
         .poll(() => page.evaluate(() => window.heygm.settings.getAppearance()))
@@ -89,7 +90,6 @@ test("Language stays English over the computer's, takes the captain's choice on 
     const html = page.locator("html");
     await expect(html).toHaveAttribute("lang", "ar");
     await pressWindowKey(second.app, ",", ["meta"]);
-    await pressKey(page.locator('[data-settings-tabs] [role="tab"]').first(), "ArrowDown");
     const picker = settingRow(page, "language").locator("select");
     await expect(picker).toHaveValue("ar");
 

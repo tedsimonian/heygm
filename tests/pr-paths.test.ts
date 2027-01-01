@@ -17,7 +17,7 @@ describe("what a pull request version's build check runs", () => {
       ],
     ],
     [
-      "test(crew): pin the crew supervisor's task moves and override words before they move",
+      "test(crew): pin the helpers supervisor's task moves and override words before they move",
       [
         "release-notes/changes/crew-supervisor-moves-and-override-guardrails.json",
         "src/core/orchestrator/crewSupervisor.moves.test.ts",
@@ -29,7 +29,7 @@ describe("what a pull request version's build check runs", () => {
       ["docs/alpha.md", "release-notes/changes/alpha-doc-sentence-lines.json"],
     ],
     [
-      "fix(ios): open the crewmate under a tap, not where a drag before it started",
+      "fix(ios): open the helper under a tap, not where a drag before it started",
       [
         "docs/ios.md",
         "ios/HeyGM/HeyGMApp/PhoneSceneTouches.swift",

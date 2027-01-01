@@ -410,7 +410,7 @@ function refusal(window: Window, place: string): string {
   const used = `Not sent: ${servedNumber(window.used)} of the ${servedNumber(window.limit)} calls ${place} allows this sign-in are used`;
   return ceilingOf(window) - window.used - window.going < 1
     ? // i18n-exempt: served to the crewmate as a tool answer
-      `${used}, and the last tenth is kept for starting the project's checks, merges and what the captain clicks. ${back}.`
+      `${used}, and the last tenth is kept for starting the project's checks, merges and what the user clicks. ${back}.`
     : // i18n-exempt: served to the crewmate as a tool answer
       `${used}, and at this pace they run out. The tasks calling share what is left evenly, and you have had your share. ${back}, or sooner if the others call less. Starting the project's checks still works.`;
 }

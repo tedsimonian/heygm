@@ -291,7 +291,7 @@ export class ProjectSetups {
       if (checked.existing.kind === "personal")
         throw new Error("Your personal workspace is already managed and cannot be added here.");
       return {
-        text: `${checked.existing.name} is already one of the captain's projects (repo_id ${checked.existing.id}), so no setup card went up. To put it in another project, use project-move.`,
+        text: `${checked.existing.name} is already one of the user's projects (repo_id ${checked.existing.id}), so no setup card went up. To put it in another project, use project-move.`,
       };
     }
     return await this.raise(spec, checked, { delivery, autonomy, rigor, runsOn: runsOnAsk, work });
@@ -376,7 +376,7 @@ export class ProjectSetups {
     if (pending.length === 0) {
       return {
         // i18n-exempt: tool answer served to the first mate, not shown to a person
-        text: `All proposed projects are already on the captain's list, so no setup card went up: ${alreadyList}. To put one in another project, use project-move.`,
+        text: `All proposed projects are already on the user's list, so no setup card went up: ${alreadyList}. To put one in another project, use project-move.`,
       };
     }
     if (pending.length === 1) {
@@ -390,7 +390,7 @@ export class ProjectSetups {
       return {
         cardId: raised.cardId,
         // i18n-exempt: tool answer served to the first mate, not shown to a person
-        text: `Already on the captain's list (left off the card): ${alreadyList}. ${raised.text}`,
+        text: `Already on the user's list (left off the card): ${alreadyList}. ${raised.text}`,
       };
     }
     const offer: ProjectSetupBatchOffer = {
@@ -412,12 +412,12 @@ export class ProjectSetups {
     const alreadyPrefix =
       already.length > 0
         ? // i18n-exempt: tool answer served to the first mate, not shown to a person
-          `Already on the captain's list (left off the card): ${alreadyList}. `
+          `Already on the user's list (left off the card): ${alreadyList}. `
         : "";
     return {
       cardId,
       // i18n-exempt: tool answer served to the first mate, not shown to a person
-      text: `${alreadyPrefix}The captain's batch setup card for ${offer.items.length} projects is up (${cardId}): every row arrives ticked and opens to its settings, with your suggestions selected. Nothing is added until they click ${WORDS.addBatch()} there, and you hear once how every row ended; start work that needs them only once they have been added. Say nothing more about it now.`,
+      text: `${alreadyPrefix}The user's batch setup card for ${offer.items.length} projects is up (${cardId}): every row arrives ticked and opens to its settings, with your suggestions selected. Nothing is added until they click ${WORDS.addBatch()} there, and you hear once how every row ended; start work that needs them only once they have been added. Say nothing more about it now.`,
     };
   }
 
@@ -526,7 +526,7 @@ export class ProjectSetups {
     const actionLabel = offer.work ? WORDS.start() : checked.project ? WORDS.addInto : WORDS.add;
     return {
       cardId,
-      text: `The captain's setup card for ${offer.name} is up (${cardId}): where it comes from, how it lands, and its settings, with your suggestions selected. Nothing is added until they click ${actionLabel} there, and you hear once how they answered; start work that needs it only once they have added it. Say nothing more about it now.`,
+      text: `The user's setup card for ${offer.name} is up (${cardId}): where it comes from, how it lands, and its settings, with your suggestions selected. Nothing is added until they click ${actionLabel} there, and you hear once how they answered; start work that needs it only once they have added it. Say nothing more about it now.`,
     };
   }
 
@@ -901,7 +901,7 @@ function expandHome(path: string, home: string): string {
 
 // i18n-exempt: a tool answer served to the first mate, not shown to a person
 const CHOOSE_FOLDER_WORDS =
-  "a Choose folder action (effect kind open, target projects, folder true), which opens the system's folder picker on the captain's computer and adds the folder they pick as a project";
+  "a Choose folder action (effect kind open, target projects, folder true), which opens the system's folder picker on the user's computer and adds the folder they pick as a project";
 
 // i18n-exempt: a tool answer served to the first mate, not shown to a person
 const elsewhereWords = (found: readonly FoundElsewhere[]): string[] => [
@@ -928,7 +928,7 @@ const missingFolderLines = (
   elsewhere: readonly FoundElsewhere[],
 ): string =>
   found.length === 0 && elsewhere.length === 0
-    ? `No folder exists at ${path}, and no folder with a similar name was found. Ask the captain on one decision card with ${CHOOSE_FOLDER_WORDS}.`
+    ? `No folder exists at ${path}, and no folder with a similar name was found. Ask the user on one decision card with ${CHOOSE_FOLDER_WORDS}.`
     : [
         `No folder exists at ${path}.`,
         ...(found.length > 0
@@ -936,12 +936,12 @@ const missingFolderLines = (
               "These folders here have a similar name:",
               ...found.map(
                 (folder) =>
-                  `- ${folder.path}${folder.repoId ? ` (already one of the captain's projects, repo_id ${folder.repoId})` : ""}`,
+                  `- ${folder.path}${folder.repoId ? ` (already one of the user's projects, repo_id ${folder.repoId})` : ""}`,
               ),
             ]
           : []),
         ...(elsewhere.length > 0 ? elsewhereWords(elsewhere) : []),
-        `Ask the captain on one decision card: offer each folder they may have meant as an action, and ${CHOOSE_FOLDER_WORDS}. Propose the folder they choose with project-setup.`,
+        `Ask the user on one decision card: offer each folder they may have meant as an action, and ${CHOOSE_FOLDER_WORDS}. Propose the folder they choose with project-setup.`,
       ].join("\n");
 
 function errorText(error: unknown): string {
@@ -1209,8 +1209,8 @@ export function setupCard(
       offer.dropped
         ? `<p>You dropped <b>${escapeCardText(offer.name)}</b> on the message box. Nothing changes until you click ${WORDS.add}.</p>`
         : into
-          ? `<p>Your first mate asks to add the repository <b>${escapeCardText(offer.name)}</b> to your project <b>${escapeCardText(into.name)}</b>. Its tasks take the key ${escapeCardText(into.key)}. Nothing changes until you click ${WORDS.addInto}.</p>`
-          : `<p>Your first mate asks to add <b>${escapeCardText(offer.name)}</b> to your projects. Nothing changes until you click ${WORDS.add}.</p>`,
+          ? `<p>Your GM asks to add the repository <b>${escapeCardText(offer.name)}</b> to your project <b>${escapeCardText(into.name)}</b>. Its tasks take the key ${escapeCardText(into.key)}. Nothing changes until you click ${WORDS.addInto}.</p>`
+          : `<p>Your GM asks to add <b>${escapeCardText(offer.name)}</b> to your projects. Nothing changes until you click ${WORDS.add}.</p>`,
       left ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
       elsewhereLine(checked),
       `<div class="inf-facts">${facts.join("")}</div>`,

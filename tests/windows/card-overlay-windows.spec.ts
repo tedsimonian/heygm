@@ -12,6 +12,7 @@ import { chordLabel } from "@shared/keyboard";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { heroShotShowing } from "../e2e/pictures";
 import { promptInput } from "../e2e/prompt";
+import { openSettingsPlace } from "../e2e/settingsPlaces";
 import { SHOWN_ENTRY } from "../e2e/stack";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type InstalledApp, launchInstalled } from "../installed/installedApp";
@@ -160,9 +161,9 @@ test("on Windows the card overlay's key opens the waiting card over a borderless
     const toggle = row.getByRole("switch", { name: m.settingsKeyboardCardOverlay(), exact: true });
     const alert = row.getByRole("alert");
 
-    await test.step("Settings → Keyboard shows the row off, with Ctrl+Shift+O", async () => {
+    await test.step("Settings → Keyboard and voice shows the row off, with Ctrl+Shift+O", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Keyboard", exact: true }).click();
+      await openSettingsPlace(page, "keyboard-voice");
       await expect(row).toBeVisible();
       await expect(toggle).toHaveAttribute("aria-checked", "false");
       await expect(row.locator("[data-keyboard-card-overlay-key]")).toHaveAttribute(

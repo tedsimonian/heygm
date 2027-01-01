@@ -1,6 +1,7 @@
 import type { FmEvent } from "@shared/events";
 import type { DecisionRecord } from "@shared/provenance";
 import { describe, expect, it } from "vitest";
+import { playerCardId } from "../game/playerMailCard";
 import { openInMemoryDatabase } from "../storage/db";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { type ScheduleSpec, ScheduleStore } from "../storage/scheduleStore";
@@ -85,7 +86,7 @@ function setup() {
 it("persists captain authority across a scheduler restart and carries it in typed wakes", () => {
   const store = new ScheduleStore(openInMemoryDatabase());
   const scheduler = new Scheduler({ store, notify: () => {}, broadcastEvent: () => {} });
-  const requested = scheduler.create({ kind: "every", minutes: 30 }, "a captain request", true);
+  const requested = scheduler.create({ kind: "every", minutes: 30 }, "a user request", true);
   // A reminder Firstmate set for itself: a one-time one, since a recurring
   // rule nobody directed waits as a draft.
   const autonomous = scheduler.create(
@@ -102,7 +103,7 @@ it("persists captain authority across a scheduler restart and carries it in type
   expect(wakes.map((wake) => wake.facts)).toEqual([
     {
       kind: "scheduled",
-      prompt: "a captain request",
+      prompt: "a user request",
       catchUp: false,
       captainRequested: true,
       run: expect.any(Number),
@@ -331,6 +332,23 @@ describe("Scheduler (R3)", () => {
     ]);
     // The next fire is a full interval from now, not from the missed past.
     expect(store.get(record.id)?.nextFire).toBe(later + 30 * 60_000);
+  });
+
+  it("brings a recurring rule back when it ran while the computer's clock was ahead", () => {
+    const { scheduler, store, fired } = setup();
+    const start = Date.now();
+    const record = scheduler.create({ kind: "every", minutes: 30 }, "recurring check", true);
+    const once = scheduler.create({ kind: "once", at: start + 5 * 3_600_000 }, "later", true);
+    scheduler.tick(start + 72 * 3_600_000 - 1);
+    const planned = store.get(record.id)?.nextFire;
+    expect(planned).toBeGreaterThan(start + 72 * 3_600_000);
+    fired.length = 0;
+    // The clock is set right again.
+    scheduler.tick(start + 60_000);
+    expect(store.get(record.id)?.nextFire).toBe(start + 31 * 60_000);
+    scheduler.tick(start + 31 * 60_000);
+    expect(fired).toHaveLength(1);
+    expect(once.nextFire).toBe(start + 5 * 3_600_000);
   });
 
   it("fires a one-shot once and retires it", () => {
@@ -651,4 +669,30 @@ describe("Scheduler (R3)", () => {
     expect(fired).toHaveLength(2);
     expect(() => ticker.register("schedules", TICK_PERIOD_MS, () => {})).not.toThrow();
   });
+});
+
+/** A game's player messages come on one card each day (docs/automation.md, "A rule that gathers player messages"). */
+it("runs a game's player messages again each day, and a put-off card's rule once", () => {
+  const raised: string[] = [];
+  const store = new ScheduleStore(openInMemoryDatabase());
+  const scheduler = new Scheduler({
+    store,
+    notify: () => {
+      throw new Error("no first mate turn");
+    },
+    broadcastEvent: () => {},
+    raise: (card) => raised.push(card),
+  });
+  const daily = { kind: "daily", hour: 9, minute: 0 } as const;
+  const players = scheduler.create(daily, "gather", true, "Players", undefined, {
+    card: playerCardId("r1"),
+  });
+  const once = scheduler.create(daily, "show", true, "Card", undefined, { card: "card-later" });
+  scheduler.tick(players.nextFire);
+  expect(raised.sort()).toEqual(["card-later", playerCardId("r1")]);
+  expect(store.get(once.id)?.state).not.toBe("enabled");
+  const next = store.get(players.id);
+  expect(next?.state).toBe("enabled");
+  scheduler.tick(next?.nextFire ?? 0);
+  expect(raised.filter((card) => card === playerCardId("r1"))).toHaveLength(2);
 });

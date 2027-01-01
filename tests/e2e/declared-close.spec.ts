@@ -23,12 +23,12 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { sinceLastUser } from "./providerRequest";
 import {
+  closeAdvanced,
   expectRecordBody,
   hideRecord,
+  openAdvancedTab,
   recordCard,
   recordDrawings,
-  taskKeyLinks,
-  taskKeyPart,
 } from "./rails";
 import { readSavedData } from "./savedData";
 import {
@@ -206,21 +206,24 @@ test("a task merges a continuing pull request, then finishes with its own, and c
     await expect(finish).toBeVisible({ timeout: 30_000 });
     const facts = factsStrip(cardBody(page, FINISH_CARD_TITLE));
     await expect(mergeClosesOnRest(cardBody(page, FINISH_CARD_TITLE))).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(facts.change).toContainText(`#${OWN_PULL}`);
+    await closeAdvanced(page);
     await regionShot(finish, test.info().outputPath("finishing-card.png"));
 
-    await pressKey(taskKeyPart(taskKeyLinks(cardSurface(page)).first(), "number"), "Enter");
+    // The card's head names the work it is about, and opens its page.
+    await pressKey(cardSurface(page).locator("[data-card-task]"), "Enter");
     await expect(recordCard(page)).toBeVisible();
     await expectRecordBody(page);
-    const pull = (number: number) =>
-      recordCard(page).locator(`[data-task-pull-request="${number}"]`);
-    await expect(recordCard(page).locator("[data-task-pull-request]")).toHaveCount(2);
+    const asked = await openAdvancedTab(page, "asked");
+    const pull = (number: number) => asked.locator(`[data-task-pull-request="${number}"]`);
+    await expect(asked.locator("[data-task-pull-request]")).toHaveCount(2);
     await expect(pull(RELEASE_PULL.number)).toContainText(PULL_REQUEST_WORDS.merged);
     await expect(pull(RELEASE_PULL.number)).not.toHaveAttribute("data-pull-request-closes");
     await expect(pull(OWN_PULL)).toContainText(PULL_REQUEST_WORDS.closes);
     await expect(pull(OWN_PULL)).toHaveAttribute("data-pull-request-closes", "");
     await regionShot(
-      recordCard(page).locator('[data-task-fact="pull-requests"]').locator(".."),
+      asked.locator('[data-task-fact="pull-requests"]').locator(".."),
       test.info().outputPath("pull-requests.png"),
     );
     await pressKey(hideRecord(page), "Enter");
@@ -282,7 +285,9 @@ test("a merge card whose finishing change is another branch's pull request merge
     await expect(finish).toBeVisible({ timeout: 30_000 });
     const facts = factsStrip(cardBody(page, FINISH_CARD_TITLE));
     await expect(mergeClosesOnRest(cardBody(page, FINISH_CARD_TITLE))).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(facts.change).toContainText(`#${RELEASE_PULL.number}`);
+    await closeAdvanced(page);
     const taskId = await cardTask(page, FINISH_CARD_TITLE);
     const branch = (await detail(page, taskId))?.repo?.branch;
     if (!branch) throw new Error("The task has no branch");
@@ -308,7 +313,9 @@ test("a finishing card shown for one pull request merges that one once another i
     const finish = shownCard(page, FINISH_CARD_TITLE);
     await expect(finish).toBeVisible({ timeout: 30_000 });
     const facts = factsStrip(cardBody(page, FINISH_CARD_TITLE));
+    await openAdvancedTab(page, "ai");
     await expect(facts.change).toContainText(`#${RELEASE_PULL.number}`);
+    await closeAdvanced(page);
     const taskId = await cardTask(page, FINISH_CARD_TITLE);
     const branch = (await detail(page, taskId))?.repo?.branch;
     if (!branch) throw new Error("The task has no branch");
@@ -327,13 +334,15 @@ test("a finishing card shown for one pull request merges that one once another i
       .toBe(OWN_PULL);
     // The record lists both, and neither closes the task: the open
     // finishing card was shown for a change that is no longer current (R5).
-    await pressKey(taskKeyPart(taskKeyLinks(cardSurface(page)).first(), "number"), "Enter");
+    // The card's head names the work it is about, and opens its page.
+    await pressKey(cardSurface(page).locator("[data-card-task]"), "Enter");
     await expect(recordCard(page)).toBeVisible();
     await expectRecordBody(page);
-    await expect(recordCard(page).locator("[data-task-pull-request]")).toHaveCount(2);
-    await expect(recordCard(page).locator("[data-pull-request-closes]")).toHaveCount(0);
+    const asked = await openAdvancedTab(page, "asked");
+    await expect(asked.locator("[data-task-pull-request]")).toHaveCount(2);
+    await expect(asked.locator("[data-pull-request-closes]")).toHaveCount(0);
     await regionShot(
-      recordCard(page).locator('[data-task-fact="pull-requests"]').locator(".."),
+      asked.locator('[data-task-fact="pull-requests"]').locator(".."),
       test.info().outputPath("stale-pull-requests.png"),
     );
     await pressKey(hideRecord(page), "Enter");

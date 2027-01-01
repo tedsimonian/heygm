@@ -57,7 +57,7 @@ describe("the follow-up rows on a merge card", () => {
       requiredActions: [],
       taskId,
       title: "Settle",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "land", label: "Land locally", default: true, effect: SETTLE_MERGE }],
     });
     await tick();
@@ -83,10 +83,10 @@ describe("the follow-up rows on a merge card", () => {
     // its Backlog wait does: unread, or the first mate's verdict (#690).
     const titles = Object.fromEntries(rows.map((row) => [row[3], row[2]]));
     expect(titles["SCR-4"]).toBe(
-      "It waits for this to merge, then for your Start. It does not hold this merge up. Your first mate has not looked at it yet.",
+      "It waits for this to merge, then for your Start. It does not hold this merge up. Your GM has not looked at it yet.",
     );
     expect(titles["SCR-2"]).toBe(
-      "It waits for your word to start. It does not hold this merge up. Your first mate’s verdict: Worth a look after the meter rewrite.",
+      "It waits for your word to start. It does not hold this merge up. Your GM’s verdict: Worth a look after the meter rewrite.",
     );
     // A when-ready filing has no filing state, so its hover adds nothing.
     expect(titles["SCR-6"]).toBe(
@@ -97,7 +97,7 @@ describe("the follow-up rows on a merge card", () => {
     supervisor.addFirstmateCard({
       taskId,
       title: "Something else",
-      body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+      body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
       actions: [{ id: "keep-going", label: "Keep going", default: true }],
     });
     await tick();
@@ -131,7 +131,7 @@ describe("the follow-up rows on a merge card", () => {
         requiredActions: [],
         taskId,
         title: "Settle",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [{ id: "land", label: "Land locally", default: true, effect: SETTLE_MERGE }],
       });
       await tick();

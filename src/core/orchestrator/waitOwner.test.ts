@@ -121,8 +121,8 @@ describe("a wait the first mate owns wakes it again and never asks the captain (
     });
     const stopped = h.supervisor.hostOps.crewStop("review", {
       by: "crewmate",
-      why: "the reply on #519 is the first mate's to send",
-      until: "the first mate sends the reply on #519",
+      why: "the reply on #519 is the GM's to send",
+      until: "the GM sends the reply on #519",
       owner: "firstmate",
     });
     expect(stopped.ok).toBe(true);

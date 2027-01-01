@@ -99,7 +99,7 @@ function liftedRoomShowsHeaders(rail: HTMLElement, stacked: number): boolean {
   const stack = (count: number) => Math.max(0, count * (header + gap) - gap);
   const standsOn = stacked === 0 ? 0 : stack(stacked) + px("var(--space-4)");
   const taken = px(
-    `calc(var(--space-8) + max(var(--prompt-floor-base), ${standsOn}px) + var(--prompt-height) + 108px + var(--space-4))`,
+    `calc(var(--space-8) + max(var(--prompt-floor-base), ${standsOn}px) + var(--prompt-height) + var(--rail-lane) + var(--space-4))`,
   );
   probe.remove();
   const slot = rail.querySelector<HTMLElement>("[data-create-panel-slot]:not([hidden])");
@@ -207,7 +207,7 @@ export function usePromptFoot(
     const notices = noticesRef.current;
     if (!dock || !notices) return;
     const root = document.documentElement;
-    const rails = [...document.querySelectorAll<HTMLElement>("[data-rail]")];
+    const rails = [...document.querySelectorAll<HTMLElement>("[data-rail]:not([data-side-place])")];
     const publish = () => {
       const height = notices.childElementCount > 0 ? notices.getBoundingClientRect().height : 0;
       root.style.setProperty("--prompt-notices", `${height}px`);

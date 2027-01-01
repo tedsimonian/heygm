@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { OBSERVE_DISABLED_MESSAGE } from "../../src/core/observe/gate";
 import { observeBody, observeElement } from "./frames";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Observe's gate (docs/dev-observe.md, "Hard gate") through installed
@@ -24,10 +25,6 @@ function readSessions(page: Page) {
   );
 }
 
-function settingsTabs(page: Page) {
-  return page.getByRole("tablist", { name: "Settings sections" });
-}
-
 test("an installed alpha offers Observe in Settings with the Firstmate's session", async () => {
   const launched = await launchApp({ withMockProvider: true, packaged: true, version: ALPHA });
   const { page } = launched;
@@ -37,13 +34,11 @@ test("an installed alpha offers Observe in Settings with the Firstmate's session
     });
     expect(await readSessions(page)).toEqual({ listed: expect.arrayContaining(["firstmate"]) });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    const tab = settingsTabs(page).getByRole("tab", { name: "Observe", exact: true });
-    await tab.click();
-    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await openSettingsPlace(page, "observe");
     await expect(observeElement(page)).toBeVisible();
     const frame = observeBody(page);
     await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
-    await expect(frame.locator("[data-observe-detail]")).toContainText("First mate");
+    await expect(frame.locator("[data-observe-detail]")).toContainText("GM");
   } finally {
     await launched.close();
   }
@@ -60,10 +55,11 @@ test("an installed stable build offers no Observe tab and refuses its reads", as
       refused: expect.stringContaining(OBSERVE_DISABLED_MESSAGE),
     });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    const tabs = settingsTabs(page);
     // Devices is gated by an answer from the core too; once it shows, Observe's has come back.
-    await expect(tabs.getByRole("tab", { name: "Devices", exact: true })).toBeVisible();
-    await expect(tabs.getByRole("tab", { name: "Observe", exact: true })).toHaveCount(0);
+    const devices = await openSettingsPlace(page, "devices");
+    await expect(devices.locator("[data-devices]")).toBeVisible();
+    const helpers = await openSettingsPlace(page, "helpers");
+    await expect(helpers.locator('[data-settings-open="observe"]')).toHaveCount(0);
     await expect(observeElement(page)).toHaveCount(0);
   } finally {
     await launched.close();

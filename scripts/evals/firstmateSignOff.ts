@@ -136,7 +136,7 @@ async function showCase(test: SignOffCase, dir: string, model: { provider: strin
   if (test.card === "answer") {
     // Shown as the first mate's own answer to the message it opened the evaluation with.
     const emit = host.spec.tools.find((tool) => tool.name === "emit_card");
-    if (!emit) throw new Error("The production first mate has no emit_card");
+    if (!emit) throw new Error("The production GM has no emit_card");
     const shown = await emit.run({ ...ANSWER, answering: true });
     const found = shown.text.match(/\((card-fm-[^\s)]+)/)?.[1];
     if (!found) throw new Error("The answer card was not shown");
@@ -149,7 +149,7 @@ async function showCase(test: SignOffCase, dir: string, model: { provider: strin
   const served = host.served.at(-1);
   if (host.served.length === before || !served) {
     await host.close();
-    throw new Error("The captain's line under the card served the first mate no turn");
+    throw new Error("The user's line under the card served the GM no turn");
   }
   return { host, cardId, turn: atServedTime(served) };
 }

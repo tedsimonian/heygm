@@ -1,0 +1,21 @@
+{
+  "name": "Cheeks",
+  "answers": {
+    "way": "idea",
+    "levels": { "design": "never", "code": "never", "art": "little", "release": "never" },
+    "purpose": "show",
+    "hours": "few",
+    "platforms": ["web"],
+    "gameLanguages": ["en"],
+    "pitch": "ur a hamster on a kitchen counter and knives and forks fall on u. grab seeds for points and try to beat ur high score",
+    "genre": "action2d",
+    "feelings": ["silly", "tense"],
+    "features": [],
+    "retry": "u die and start again straight away",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": { "kind": "none" }
+  }
+}

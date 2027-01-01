@@ -38,7 +38,7 @@ test.afterEach(async () => {
 });
 
 function character(page: Page) {
-  return page.getByRole("img", { name: /^First mate - / });
+  return page.getByRole("img", { name: /^GM - / });
 }
 
 function picture(page: Page): Promise<string> {
@@ -81,7 +81,7 @@ const turnEnded = (page: Page) =>
     return log.includes(true) && log.at(-1) === false;
   });
 
-test("under reduced motion a theme switch repaints the still Firstmate in the new colors", async () => {
+test("under reduced motion the still GM keeps its own colors through a theme switch and shows its rest again after the turn", async () => {
   launched = await launchApp({ scenarios: [personalizeTheme], withMockProvider: true });
   const { page } = launched;
   await waitForFirstmateIdle(page);
@@ -95,15 +95,13 @@ test("under reduced motion a theme switch repaints the still Firstmate in the ne
   await input.fill(PERSONALIZE_THEME_PROMPT_MARKER);
   await input.press("Enter");
   await expect.poll(() => theme(page), { timeout: 30_000 }).toBe("light");
-  await expect.poll(() => picture(page)).not.toBe(dark);
-  const light = await picture(page);
   await page.screenshot({ path: test.info().outputPath("still-light.png") });
 
-  // The repaint stepped nothing: the still holds through the rest of the
-  // turn and after it, showing no state the turn passed through.
+  // The console is a picture, the same in every theme: once the turn is over
+  // it shows the very picture it started with.
   await expect.poll(() => turnEnded(page), { timeout: 30_000 }).toBe(true);
   await waitForFirstmateIdle(page, 5_000);
-  expect(await picture(page)).toBe(light);
+  await expect.poll(() => picture(page)).toBe(dark);
 
   // Back to dark through the same preference push: the picture it started with.
   await page.evaluate(async () => {
@@ -129,12 +127,15 @@ async function setSize(launched: LaunchedApp, size: UiSize): Promise<void> {
     .toBe(size / 100);
 }
 
-/** How far the canvas's pixels are from one per device pixel: 0 is sharp. */
+/**
+ * How far the canvas's pixels are from one per device pixel at the table's
+ * full size, which the scene only ever fits down from: 0 is sharp.
+ */
 function blur(page: Page): Promise<number> {
   return character(page).evaluate(
     (canvas) =>
       (canvas as HTMLCanvasElement).width -
-      Math.round(canvas.getBoundingClientRect().width * devicePixelRatio),
+      Math.round((canvas as HTMLElement).offsetWidth * devicePixelRatio),
   );
 }
 

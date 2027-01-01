@@ -18,6 +18,7 @@ import type {
   IntegrationConnection,
   IntegrationEventSpec,
   IntegrationLook,
+  IntegrationTell,
 } from "../../binding";
 import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
 import { REDACTED } from "../../secrets";
@@ -35,7 +36,9 @@ import {
   GMAIL_MESSAGE_EVENT,
   type GmailFiles,
   lookForMail,
+  mailSince,
   runGmailAction,
+  tellMail,
 } from "./gmail";
 import type { GoogleIntegrationOptions } from "./googleIntegration";
 import { GoogleKeptCalls } from "./keptCalls";
@@ -90,15 +93,15 @@ export const CLIENT_REFUSALS = ["invalid_client", "deleted_client"] as const;
 export const NO_SECRETS =
   "Google keeps its sign-in in Secrets, which this computer does not offer. Google is not available here.";
 export const SECRETS_LOCKED =
-  "Google waits for Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings -> Secrets.";
-export const SIGN_IN_AGAIN = "Google is signed out. Sign in again in Settings -> Integrations.";
+  "Google waits for Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings -> Privacy and data.";
+export const SIGN_IN_AGAIN = "Google is signed out. Sign in again in Settings -> Games and tools.";
 /** Drive's actions, and Docs' and Sheets', which Drive's one permission reaches too. */
 export const DRIVE_WIDE_ACTIONS = [...DRIVE_ACTIONS, ...DOCS_ACTIONS, ...SHEETS_ACTIONS];
 /** The id the probe asks Docs and Sheets about: no file has it, so neither reads one. */
 const PROBE_FILE = "heygm-probe";
 /** A Drive, Docs or Sheets call on a sign-in without Drive's permission: nothing reaches Google. */
 const WITHOUT_DRIVE =
-  "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
+  "Not run: Drive, Docs and Sheets were not added to the user's Google sign-in, so nothing reached Google. The user chooses Sign in again on the Google row in Settings -> Games and tools and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
 
 /** How long a sign-in waits for its first check before it answers, so the row's first reading is the checked one. */
 export const GOOGLE_SIGN_IN_PROBE_WAIT_MS = 5_000;
@@ -1046,6 +1049,7 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
       event: string,
       cursor: string | null,
       filter?: Record<string, string>,
+      tell?: IntegrationTell,
     ): Promise<IntegrationLook> => {
       const record = store.read();
       if (!record) throw new Error(SIGN_IN_AGAIN);
@@ -1056,6 +1060,13 @@ export function googleAccount(shared: GoogleShared, place: GoogleAccountFolder) 
           cursor,
           filter,
         );
+      if (tell && event === GMAIL_MESSAGE_EVENT.name) {
+        const from = cursor ?? mailSince(record.account, tell.since);
+        const found = await lookForMail(gmail.tools(), record.account, from, options.now, filter);
+        return tellMail(found, tell, (thread, confirmed) =>
+          self.call("read_message", { thread }, { kind: "firstmate" }, confirmed),
+        );
+      }
       return event === CALENDAR_CHANGED_EVENT.name
         ? lookForCalendar(calendar.tools(), record.account, cursor, options.now, filter)
         : lookForMail(gmail.tools(), record.account, cursor, options.now, filter);

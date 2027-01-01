@@ -83,7 +83,7 @@ export function crewHoldWays(
 ): HoldWay[] {
   return [
     {
-      label: "Retry with the captain's guidance",
+      label: "Retry with the user's guidance",
       tool: "steer_crewmate",
       args: { task_id: taskId },
     },

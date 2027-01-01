@@ -79,35 +79,28 @@ describe("local direct unit reach", () => {
   it("selects workflow readers by literal path, not just module imports", () => {
     const readers = [
       "tests/unit-repeats-workflow.test.ts",
-      "tests/release-workflows-main-check.test.ts",
+      "tests/checkout-patience.test.ts",
       "tests/phone-order.test.ts",
       "src/shared/actions.test.ts",
     ];
     // phone-order.test.ts reads every workflow's job names through
     // tests/helpers/ciJobNames.ts, a declared reader since INF-7820's audit.
-    expect(directUnitReach([".github/upstream-workflows/ci.yml"], readers, root)).toEqual([
+    expect(directUnitReach([".github/upstream-workflows/windows.yml"], readers, root)).toEqual([
+      "tests/checkout-patience.test.ts",
       "tests/phone-order.test.ts",
-      "tests/release-workflows-main-check.test.ts",
       "tests/unit-repeats-workflow.test.ts",
     ]);
-    expect(directUnitReach(["unrelated/ci.yml"], readers, root)).toEqual([]);
+    expect(directUnitReach(["unrelated/windows.yml"], readers, root)).toEqual([]);
   });
 
   it("selects joined paths and workflow template directory readers", () => {
     expect(
       directUnitReach(
-        ["packaging/old-cask-switch.json"],
-        ["tests/release-workflows-resolve.test.ts"],
+        [".github/upstream-workflows/mac-update.yml"],
+        ["tests/release-workflows-runners.test.ts"],
         root,
       ),
-    ).toEqual(["tests/release-workflows-resolve.test.ts"]);
-    expect(
-      directUnitReach(
-        [".github/upstream-workflows/republish-casks.yml"],
-        ["tests/release-workflows-pr-checks.test.ts"],
-        root,
-      ),
-    ).toEqual(["tests/release-workflows-pr-checks.test.ts"]);
+    ).toEqual(["tests/release-workflows-runners.test.ts"]);
   });
 
   // INF-2426: b4c11e3fd and 61ba81374 edited the testing runbook's text and
@@ -382,17 +375,9 @@ describe("local direct unit reach", () => {
   // is one late failure's changed file and the tests the merge batch failed
   // on, with the readers that hold the same assertion.
   const workflowReaders = [
-    "tests/batch-pull.alpha.test.ts",
-    "tests/batch-pull.confirm.test.ts",
-    "tests/batch-pull.main.test.ts",
-    "tests/batch-pull.test.ts",
     "tests/ci-job-names.test.ts",
-    "tests/cut-stop.test.ts",
-    "tests/installer-reuse.test.ts",
-    "tests/journey-budget.test.ts",
     "tests/phone-order.test.ts",
-    "tests/release-workflows-main-check.test.ts",
-    "tests/release-workflows-verification.test.ts",
+    "tests/phone-pool-isolation.test.ts",
   ];
   const migrationReaders = [
     "src/core/storage/cardThreadMigrations.test.ts",
@@ -406,8 +391,8 @@ describe("local direct unit reach", () => {
     "src/core/orchestrator/starts.queued.test.ts",
   ];
   it.each([
-    [".github/upstream-workflows/ci.yml", workflowReaders],
-    [".github/upstream-workflows/release.yml", workflowReaders],
+    [".github/upstream-workflows/mac-installer.yml", workflowReaders],
+    [".github/upstream-workflows/windows.yml", workflowReaders],
     ["src/core/storage/migrations.ts", migrationReaders],
     // INF-17172: a new migration is a file of its own, further from the same readers.
     ["src/core/storage/migration-steps/watch-read-yes.ts", migrationReaders],
@@ -1153,11 +1138,6 @@ describe("local direct unit reach", () => {
       "src/core/orchestrator/firstmateAgent.capture.test.ts",
     ],
     [["src/core/pi/cardTool.ts"], "src/core/orchestrator/firstmateAgent.capture.test.ts"],
-    // INF-9681 uploaded every download file at once; batch #658 failed the release handoff test.
-    [
-      ["scripts/publish-downloads.ts", "scripts/release-storage.mjs"],
-      "tests/release-workflows-handoff.test.ts",
-    ],
     // INF-8265 drew Live validation from section files the command process bundles; batch #338
     // failed the secret task folder test, which forks that bundle.
     [
@@ -1172,7 +1152,7 @@ describe("local direct unit reach", () => {
     // every Mac packaging job to build the helper reads these by folder listing and built path.
     [
       [
-        ".github/upstream-workflows/release.yml",
+        ".github/upstream-workflows/mac-installer.yml",
         "electron-builder.yml",
         "scripts/build-tailscale.ts",
         "scripts/verify-app.sh",

@@ -198,14 +198,14 @@ function bodyOf(dialect: Dialect, sent: Sent): string {
     return JSON.stringify({
       model: MOCK_MODEL_ID,
       stream,
-      instructions: sent.system ?? "You are a crewmate.",
+      instructions: sent.system ?? "You are a helper.",
       input: sent.messages,
     });
   if (dialect === "anthropic")
     return JSON.stringify({
       model: "claude-haiku-4-5",
       stream,
-      system: [{ type: "text", text: sent.system ?? "You are a crewmate." }],
+      system: [{ type: "text", text: sent.system ?? "You are a helper." }],
       tools: (sent.tools ?? []).map((name) => ({
         name,
         description: name,
@@ -216,7 +216,7 @@ function bodyOf(dialect: Dialect, sent: Sent): string {
   return JSON.stringify({
     model: MOCK_MODEL_ID,
     stream,
-    messages: [{ role: "system", content: sent.system ?? "You are a crewmate." }, ...sent.messages],
+    messages: [{ role: "system", content: sent.system ?? "You are a helper." }, ...sent.messages],
   });
 }
 
@@ -578,7 +578,10 @@ describe("each wire carries a text turn and a tool turn the way its client reads
         data: {
           type: "message_delta",
           delta: { stop_reason: "end_turn", stop_sequence: null },
-          usage: { output_tokens: 17 },
+          usage: {
+            output_tokens: 17,
+            iterations: [{ type: "message", input_tokens: 42, output_tokens: 17 }],
+          },
         },
       },
       { event: "message_stop", data: { type: "message_stop" } },
@@ -1001,7 +1004,7 @@ describe("the first mate's answer-delivery retry", () => {
     [ANSWER_MISSING_OPENING, RETRY_SILENT_MARKER, []],
     [ANSWER_MISSING_OPENING, RETRY_ACTS_MARKER, ["create_task"]],
     [ANSWER_MISSING_ENDED_OPENING, SILENT_ANSWER_MARKER, ["emit_card"]],
-    [ANSWER_MISSING_OPENING, "the captain's own words", []],
+    [ANSWER_MISSING_OPENING, "the user's own words", []],
   ])("after %j quoting %j answers with %j", async (opening, words, calls) => {
     await start();
     const answer = await ask("chat", {
@@ -1120,7 +1123,7 @@ describe("the first mate's shared commands", () => {
       {
         kind: "wake",
         origin: "crewmate-report",
-        body: `[fm-op] crewmate 1 reported on task task-gauge. ${FINISHED_REPORT_WORDS}.`,
+        body: `[fm-op] helper 1 reported on task task-gauge. ${FINISHED_REPORT_WORDS}.`,
       },
     ]).text;
     const answer = await ask("chat", { system: FIRSTMATE_PERSONA, messages: [user("chat", wake)] });
@@ -1149,7 +1152,7 @@ describe("the first mate's shared commands", () => {
   it("welcomes a captain new to cards with one standalone note", async () => {
     await start();
     const wake = frameServedInput([
-      { kind: "wake", origin: "agent", body: `The captain ${WELCOME_WAKE_WORDS}.` },
+      { kind: "wake", origin: "agent", body: `The user ${WELCOME_WAKE_WORDS}.` },
     ]).text;
     const answer = await ask("chat", { system: FIRSTMATE_PERSONA, messages: [user("chat", wake)] });
     expect(answer.calls).toEqual([
@@ -1181,7 +1184,7 @@ describe("the first mate's shared commands", () => {
     ).toEqual([
       {
         name: "app_change",
-        args: { ...change, on_words: true, evidence: "captain requested catalog change" },
+        args: { ...change, on_words: true, evidence: "user requested catalog change" },
       },
     ]);
   });
@@ -1200,7 +1203,7 @@ describe("the first mate's spawn", () => {
     expect(await spawned("fix the meterlab gauge")).toEqual({
       title: "fix the meterlab gauge",
       goal: 'Complete the task "fix the meterlab gauge" and report the outcome.',
-      user_words: "commission a crewmate: fix the meterlab gauge",
+      user_words: "commission a helper: fix the meterlab gauge",
       repo_id: "repo-meter",
       shape: { rigor_ask: "quick" },
       leave_merging_to_project: true,
@@ -1250,7 +1253,7 @@ describe("the panel-building crewmate", () => {
       steps.push(names(answer));
       messages.push(...loop("chat", answer.calls as ScriptedCall[]));
     }
-    throw new Error("the crewmate never stopped");
+    throw new Error("the helper never stopped");
   }
 
   it("writes, checks, places and photographs the panel, shows its note, then reports", async () => {
@@ -1375,7 +1378,7 @@ describe("the crewmate that keeps a thread", () => {
     "Card shown: Two ways (card-thread-1)",
   );
   const reply = (words: string, message = 7) =>
-    user("chat", `This is the captain's message ${message} about the card: ${words}`);
+    user("chat", `This is the user's message ${message} about the card: ${words}`);
 
   it("shows its decision card, then holds for the captain", async () => {
     await start();
@@ -1499,7 +1502,7 @@ describe("the Claude crewmate on a refused login", () => {
         { role: "assistant", content: [{ type: "text", text: "Shown." }] },
         user(
           "anthropic",
-          `This is the captain's message 4 about Reef chart (card-reef-1): ${CLAUDE_HELD_REPLY}`,
+          `This is the user's message 4 about Reef chart (card-reef-1): ${CLAUDE_HELD_REPLY}`,
         ),
       ],
     });
@@ -1638,7 +1641,7 @@ describe.each(["chat", "responses", "anthropic"] as const)(
               facts: {
                 kind: "report",
                 task: WAKE_TASK,
-                crewmate: "crewmate 1",
+                crewmate: "helper 1",
                 excerpt: MOCK_THREAD_HANDOFF_REPORT,
                 filed: [],
                 cards: [],
@@ -1666,7 +1669,7 @@ describe.each(["chat", "responses", "anthropic"] as const)(
         reply(),
         user(dialect, "Keep waiting."),
       ]);
-      expect(answer).toMatchObject({ calls: [], text: "Holding for the captain's decision." });
+      expect(answer).toMatchObject({ calls: [], text: "Holding for the user's decision." });
     });
     it("keeps the first mate's current report handoff on its reported task", async () => {
       const answer = await askThread([report()], true);

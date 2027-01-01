@@ -96,6 +96,13 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:update:asked": (_channel, listener) => window.heygm.update.onAsked(listener),
   // The yes at this computer: its sheet subscribes directly.
   "inf:local-yes": (_channel, listener) => window.heygm.localYes.onChange(listener),
+  // The playtester: its question and its Settings section subscribe directly.
+  "inf:playtest:changed": (_channel, listener) => window.heygm.playtest.onChanged(listener),
+  // A game's player messages: its New Game+ page subscribes directly.
+  "inf:game:building-changed": (_channel, listener) => window.heygm.game.onBuilding(listener),
+  "inf:game:mail-changed": (_channel, listener) => window.heygm.game.onMail(listener),
+  // The pictures of a game being built: the Studio's facts line subscribes directly.
+  "inf:game:diaries-changed": (_channel, listener) => window.heygm.game.onDiaries(listener),
   "inf:auth:prompt": (_channel, listener) => window.heygm.auth.onPrompt(listener),
   "inf:auth:notice": (_channel, listener) => window.heygm.auth.onNotice(listener),
   // Personal extensions (talk-to-personalize Step 2): no read names these
@@ -122,6 +129,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // Integrations (docs/integrations.md): no read names it; Settings ->
   // Integrations subscribes directly.
   "inf:integrations": (_channel, listener) => window.heygm.integrations.onChange(listener),
+  // The Story screen subscribes directly; no read names it.
+  "inf:story:changed": (_channel, listener) => window.heygm.story.onChange(() => listener({})),
   "inf:secrets:changed": (_channel, listener) => window.heygm.secrets.onChange(() => listener({})),
   // A computer's own sign-ins (docs/helper.md, "Its own sign-ins"): no read
   // names these; Settings -> Intelligence subscribes directly.

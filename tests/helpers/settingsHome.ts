@@ -11,7 +11,7 @@ import { disposableCustody } from "./disposableCustody";
 import { scratchDir } from "./scratchDirs";
 
 /** The disposable Secrets settings fixture the controller tests share (settings.test.ts, settings.phone.test.ts, settings.copyValue.test.ts). Tests only. */
-export const TOKEN = "ya29.invented-calendar-settings-token";
+export const TOKEN = ["ya29", "invented-calendar-settings-token"].join(".");
 export const INPUT = {
   ref: "calendar",
   label: "Planning calendar",

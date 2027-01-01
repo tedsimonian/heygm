@@ -85,9 +85,7 @@ describe("Tailscale helper release contract", () => {
         });
       }
     }
-    expect(packaging).toEqual(
-      expect.arrayContaining(["mac-installer.yml:build", "release.yml:release", "verify.yml:lane"]),
-    );
+    expect(packaging).toEqual(["mac-installer.yml:build"]);
     expect(missing).toEqual([]);
   });
 });

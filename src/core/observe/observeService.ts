@@ -218,7 +218,7 @@ export class ObserveService {
       summary: {
         id: FIRSTMATE_SESSION_ID,
         kind: "orchestrator",
-        title: "First mate",
+        title: "GM",
         taskId: FIRSTMATE_SESSION_ID,
         repo: null,
         model,
@@ -451,7 +451,7 @@ function crewmateNote(
 ): string | null {
   if (readable) return null;
   if (source.backend === null) {
-    return `The account this crewmate ran on is no longer registered, so its transcript cannot be located. ${BRIEF_FROM_RECORD}`;
+    return `The account this helper ran on is no longer registered, so its transcript cannot be located. ${BRIEF_FROM_RECORD}`;
   }
   if (task.status === "open") {
     return `Queued: no session until dispatch. ${BRIEF_FROM_RECORD}`;

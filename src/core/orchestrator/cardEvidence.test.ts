@@ -1,6 +1,6 @@
 import {
   DECLINE_ACTION_ID,
-  DECLINE_LABEL,
+  NEW_CHOICES_LABEL,
   NOTE_DONE_ACTION_ID,
   NOTE_GOT_IT_LABEL,
 } from "@shared/cardLeave";
@@ -47,7 +47,7 @@ describe("CardService evidence", () => {
       expect(only(cardStore, id, "action")).toEqual([]);
       const shown = cards.questionCard(question.id) as Card;
       const decline = shown.actions.find((action) => action.declines);
-      expect(decline).toMatchObject({ id: DECLINE_ACTION_ID, label: DECLINE_LABEL });
+      expect(decline).toMatchObject({ id: DECLINE_ACTION_ID, label: NEW_CHOICES_LABEL });
       cards.resolve(shown, DECLINE_ACTION_ID, DECLINE_ACTION_ID);
       expect(tasks.get(question.id)).toMatchObject({ status: "done", closedReason: "answered" });
       expect(only(cardStore, id, "action")).toEqual([
@@ -487,7 +487,7 @@ describe("CardService evidence", () => {
     expect(
       cardStore.forTask("t1").map((row) => [row.id, row.state, row.kind, row.ending ?? null]),
     ).toEqual([
-      [scripted, "closed", "decision", "Your first mate chose Left"],
+      [scripted, "closed", "decision", "Your GM chose Left"],
       [open, "open", "decision", null],
       [withdrawn, "closed", "decision", "Withdrawn by its author"],
       [dismissed, "closed", "note", "You chose Got it"],
@@ -748,9 +748,7 @@ describe("CardService what changed since the captain looked", () => {
     cards.emitCrewmateCard("t1", { ...note(sheet + v3), id }, "m");
     const told = cards.revisionChanges(id);
     expect(told).toMatchObject({ added: 2, removed: 1, rewritten: false, preview: false });
-    expect(revisionNotice(told)).toContain(
-      "The captain will see a change bar beside each new part.",
-    );
+    expect(revisionNotice(told)).toContain("The user will see a change bar beside each new part.");
   });
 
   it("forgets the marks when the card leaves, and keeps them across a restart", () => {

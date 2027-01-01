@@ -2,7 +2,7 @@
 
 The reader is a Japanese adult who uses a Mac or PC daily but has never opened a terminal, so every word follows Apple's and GitHub's own Japanese interfaces rather than developer slang.
 Sentences use です・ます, calm and polite without keigo layers such as させていただきます, and labels and buttons are plain noun phrases or dictionary-form verbs (「設定を開く」, 「破棄」).
-The person is addressed as 船長 where a name is needed and as あなた only where Japanese needs an explicit subject; most sentences drop the subject as natural Japanese does.
+The person is addressed as あなた only where Japanese needs an explicit subject; most sentences drop the subject as natural Japanese does.
 Punctuation is full-width: 。、「」（）：？, with 「」 for quoted titles and button names, while "·", "→", "›" and "/" stay as in English.
 A half-width space separates Japanese from Latin words, product names and word placeholders such as {name}, {place} and {key}, as Apple's Japanese menus do (「HeyGM を開く」).
 A number placeholder sits directly against its counter with no space (「{count}件」, 「{minutes}分前」, 「残り{percent}%」), while a unit written in Latin letters keeps a space (「1.6 GB」).
@@ -11,7 +11,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 
 | English | Japanese | Note |
 | --- | --- | --- |
-| a crewmate's notes | 乗組員のノート | Replaces the crewmate's session log. |
+| a helper's notes | ヘルパーのノート | Replaces the helper's session log. |
 | a panel by <name> | <name> 作のパネル | 作 marks who made it. |
 | A phone (the item under Devices) | 「スマートフォン」 |  |
 | a stronger model | より強力なモデル | Replaces escalation. |
@@ -27,14 +27,14 @@ A number placeholder sits directly against its counter with no space (「{count}
 | allowance reading (one measurement of an allowance) | 読み取り | 「読み取りなし」 when no allowance was read. |
 | Always allow (secrets approval button) | 常に許可 | Sets the secrets its run names to Always allowed. |
 | Always allowed (a secret's or an integration action's setting) | 「常に許可」 | Quoted mid-sentence; the status line writes it bare. |
-| Always use | 常に使う | The setting that sends all crew work to one model; quoted as 「常に使う」 in sentences. |
+| Always use | 常に使う | The setting that sends all the helpers' work to one model; quoted as 「常に使う」 in sentences. |
 | Appearance | 外観 | macOS Japanese. |
 | Approves secret uses (switch) | シークレットの使用を承認 | The computer's Settings → Devices should show the same words. |
-| Ask first | 先に確認 | a Crew actions mode |
+| Ask first | 先に確認 | a Helper actions mode |
 | Asks first | 先に確認 | Merge setting. |
 | Asks you (the other choice of that setting) | 「確認する」 | |
-| audit log / audit event | 監査ログ / 監査イベント | What HeyGM sends an organization's collector about what the crew did. |
-| Automatic review | 自動レビュー | a Crew actions mode |
+| audit log / audit event | 監査ログ / 監査イベント | What HeyGM sends an organization's collector about what the helpers did. |
+| Automatic review | 自動レビュー | a Helper actions mode |
 | Automation | 自動化 | Settings section name. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | AWS プロファイル | As AWS's Japanese docs name it. |
 | backlog | バックログ | Common in Japanese project tools. |
@@ -44,15 +44,14 @@ A number placeholder sits directly against its counter with no space (「{count}
 | bot (a Discord bot) | ボット | Discord's own Japanese word; ボットトークン for its token. |
 | branch | ブランチ | GitHub Japanese docs. |
 | bring up to date | 最新の状態に更新 | Replaces rebase; 競合 (conflict) is avoided and the clash is said as 食い違い. |
-| builder (the crewmate whose change a review reads) | ビルダー | The crewmate whose change a review reads; ビルダーのプロバイダー. |
+| builder (the helper whose change a review reads) | ビルダー | The helper whose change a review reads; ビルダーのプロバイダー. |
 | built in place | その場で作成 | Delivery with no branch or pull request. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | キャッシュ用の印 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | カレンダー、ドライブ、ドキュメント、スプレッドシート | Google's own Japanese names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | 通話 | Kept apart from 呼び出し, one request an integration sends. |
+| call (a voice call with the GM) | 通話 | Kept apart from 呼び出し, one request an integration sends. |
 | call (one request an integration action sends) | 呼び出し | 「呼び出しを停止」. |
-| Can run your first mate, Runs your first mate (a computer's switches) | 一等航海士を実行できる; 一等航海士を実行している | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | GMを実行できる; GMを実行している | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 移動をキャンセル | The record's button while the move waits. |
-| captain | 船長 | The usual word for a ship's captain, used as a form of address (「ようこそ、船長」). |
 | card | カード | Plain loanword. |
 | Careful | 慎重 | Rigor level. |
 | certificate | 証明書 | Only where the person chooses an organization's CA certificate. |
@@ -77,10 +76,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | could not start (the Tasks count) | 開始できず | 「1件が開始できず」: short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
 | credits (a provider's, paid past the allowance) | クレジット | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | クレジット | The same word as a provider's credits; 従量課金クレジット where the pay-per-use sense matters. |
-| crew | 乗組員 | The native ship word reads warmer than クルー and works for one or many. |
-| Crew actions | 乗組員の操作 | Settings → General's setting |
-| Crew use (a secret's label for Always allowed or Asks you) | 乗組員による使用 | |
-| crewmate | 乗組員 | Same word as crew; 担当の乗組員 when it means the crewmate assigned to a task. |
 | custom API (a connection the person adds) | カスタム API | A saved one is a 接続, and Disconnect is 接続を解除. |
 | decision (card kind) | 判断 | Short label for a card with choices. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 判断カード / 毎回たずねる / 既定をおすすめ / 自動で決める | 毎回たずねる reads as a standing setting, where 私に聞く would read as a one-off request. |
@@ -116,31 +111,34 @@ A number placeholder sits directly against its counter with no space (「{count}
 | file picker (the computer's own) | ファイル選択画面 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 知見 | A recorded claim with evidence, as on cards. |
 | fingerprint (a computer's key) | フィンガープリント | 指紋 would read as Touch ID. |
-| first mate | 一等航海士 | The ship's officer term, a common noun; the thread's short author label is 航海士. |
 | fold (where an iPhone Duo folds) | 折り目 | |
 | folder picker | フォルダの選択画面 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | フォント | |
 | forget (a computer, on the phone) | 登録を解除 | Kept apart from 削除 (Remove) and 離脱 (Leave). |
-| frame (a frame inside a web page) | フレーム | In the administrator guide's section on the crew's browser. |
+| frame (a frame inside a web page) | フレーム | In the administrator guide's section on the helpers' browser. |
 | From your projects (Settings → Runbooks group) | プロジェクトから | The group of runbooks a repository keeps in its .heygm/runbooks folder; 「プロジェクトから：{project}」 for one project. |
-| Full access | フルアクセス | a Crew actions mode |
+| Full access | フルアクセス | a Helper actions mode |
 | gate | 関門 | The checks work passes before it merges; ゲート would read as a physical gate. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
 | Group Policy (Windows) | グループ ポリシー | Windows's own Japanese name. |
 | guest (an anonymous viewer of a shared card) | ゲスト | 「ゲスト 3」. |
-| guidance (words held for a crewmate) | メッセージ |  |
+| guidance (words held for a helper) | メッセージ |  |
 | hand-over folder | 受け渡し用フォルダ |  |
-| harness (what the first mate and crew run in) | ハーネス | The administrator guide's word, as Claude Code and Codex docs say it in Japanese. |
+| harness (what the GM and its helpers run in) | ハーネス | The administrator guide's word, as Claude Code and Codex docs say it in Japanese. |
 | header (an extra request header) | ヘッダー | Long-vowel mark. |
 | heartbeat (a computer's periodic report) | ハートビート | Plain loanword, as monitoring tools say. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | 重い実行 | As in 重い実行の順番待ち, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | 重い実行 | As in 重い実行の順番待ち, the heavy-run line. |
 | held (a batch that stopped) | 保留中 | The same word as a merge a rule holds (保留しています); 一時停止 stays for what a person pauses. |
-| held button (a card button held for the captain's click) | クリック待ちのボタン | A live voice confirms it by voice or leaves it to the click. |
+| held button (a card button held for the person's click) | クリック待ちのボタン | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | ヘルパー | Each does one kind of work. |
+| Helper actions | ヘルパーの操作 | Settings → General's setting |
+| Helper use (a secret's label for Always allowed or Asks you) | ヘルパーによる使用 | |
 | HeyGM | HeyGM | Never translated or written in katakana. |
 | hold (on a task) | 保留 | 「保留が解ける」 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先に確認; the open decisions: 未決の判断; the waits: ほかの作業の待ち; the open parts: 未完了のパート; the checks: チェック; the delivery proof: 完了の証明; the saved story: 保存したストーリー; the heavy-run line: 重い実行の順番待ち; the cost limit: コスト上限; a retired hold: 廃止された項目 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | フック | As Claude Code's Japanese docs name it; the setting is「フック」. |
 | hours (a computer's, for work the app sends it on its own) | 時間帯 | 「アプリが自ら送る作業を引き受ける時間帯」; タイムゾーン stays the time zone. |
-| How to get it (an ask for a secret) | 入手方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | 入手方法 | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | ハブ | |
 | Idle (a task's state) | アイドル | 待機中 is Queued; both appear in one list. |
 | inspector | インスペクター | The Knowledge pane that reads one entry. |
@@ -155,7 +153,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 計画、調査、調べもの、再現、実装、修正、メンテナンス、レビュー、運用、不明 | Usage's kinds; step label 「1 種類」. |
 | Knowledge (the panel) | ナレッジ | The panel's name; 知識 reads as schooling. |
 | land / ship (avoided) | マージ | Never 反映 or 取り込み for a merge. |
-| Leave (a device) | 離脱 | At a computer that controls the first mate. |
+| Leave (a device) | 離脱 | At a computer that controls the GM. |
 | level (a model's level; also "slot") | レベル | The Models board's On demand / Hard / Normal / Simple; "slot" and "slotted model" say the same thing. |
 | link (to add a device) | リンク | The one-time link that adds a computer or phone. |
 | live validation | 実地検証 | Trying the change for real; kept apart from チェック. |
@@ -187,7 +185,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Mute / Unmute (on a call) | ミュート / ミュートを解除 | The call controls; 「ミュート中」 while muted. |
 | Not now | 今はしない | Consent button. |
 | note (a comment pointed at part of a card) | メモ | The queued comment, 「2件のメモを送信」; a note card stays お知らせ. |
-| note (card kind) | お知らせ | A note card carries a fact for the person; メモ is kept for a crewmate's own notes and first mate's noted lines. |
+| note (card kind) | お知らせ | A note card carries a fact for the person; メモ is kept for a helper's own notes and GM's noted lines. |
 | Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | On demand / Hard / Normal / Simple (a task's level), Difficulty | オンデマンド / 難しい / 普通 / 簡単, 難易度 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 今回のみ | Gives the secret to one run. |
@@ -232,7 +230,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | relay (HeyGM's push relay) | HeyGM の中継サーバー | It passes sealed notifications and notes it cannot read; a sealed note is 「封をしたメッセージ」. |
 | remote access (a managed computer's switch) | リモートアクセス | What disableRemoteAccess turns off. |
 | Remote Login (macOS) | リモートログイン | macOS's own Japanese name in Sharing, quoted as 「リモートログイン」 in sentences. |
-| Remove (a device) | 削除 | At the computer where the first mate lives. |
+| Remove (a device) | 削除 | At the computer where the GM lives. |
 | repair (the task repairing a held batch) | 修復 | 「{key} が修復しています」 for the task at work; the change it makes stays 修正. |
 | report | 報告 | 「報告：{summary}」. |
 | report (flag a model's words, the phone's Report) | 報告 | 「このカードを報告」「報告を送信」. |
@@ -259,7 +257,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Set by your organization | 組織による設定 | Settings → General's heading on a managed computer. |
 | Settings | 設定 | macOS Japanese. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | 支出予算 | 「予算」 alone on the button, the row and the task's facts; the crew paces its work to it (作業ペースを配分). |
+| spending budget (a pay-per-use account's own amount per day, week or month) | 支出予算 | 「予算」 alone on the button, the row and the task's facts; the helpers pace their work to it (作業ペースを配分). |
 | squash (the host's merge method) | スカッシュ | GitHub Japanese docs' スカッシュマージ. |
 | Stable, Alpha (the update channels) | 安定版、アルファ版 | Quoted in a sentence: 「安定版」チャンネル. |
 | standing reply (your words kept on a task, which pass its holds) | 有効な返信 | |
@@ -281,7 +279,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | task | タスク | Standard in Japanese software. |
 | task board | タスクボード | The Tasks panel's board; 列 for its columns. |
 | task key | タスクキー | The letters tasks are numbered with, such as {key}-1, as Japanese project tools say. |
-| tenant (a Microsoft Entra tenant) | テナント | Microsoft's own Japanese word; in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | テナント | Microsoft's own Japanese word; in the administrator guide's section on the helpers' browser. |
 | test call (when a live voice model is picked) | テスト通話 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | テキストサイズ; テキストサイズ, コントロールセンター | iOS's own Japanese names for the control. |
 | the branch work goes into | 取り込み先ブランチ | As `recordFactGoesInto`. |
@@ -293,14 +291,14 @@ A number placeholder sits directly against its counter with no space (「{count}
 | the task's lane (where its guidance waits) | タスクの送信待ちの列 |  |
 | Theme: Device / Dark / Light | テーマ: デバイスに合わせる / ダーク / ライト |  |
 | this computer | このコンピューター | Never 本機 or ホスト. Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | このスマートフォン; この iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | このスマートフォン; この iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | time zone | タイムゾーン | The common software word; Apple's 時間帯 also means a time of day and would blur beside a schedule. |
 | token (a custom API's token command and model sizes) | トークン | Only where the person chose a command that prints one, and for context and output sizes. |
 | token (a Discord bot's) | トークン | ボットトークン, the value Discord's Reset Token button gives. |
 | token (what Usage counts) | トークン | The same unit as the model sizes in the custom API row above; a sign-in or a key is never a トークン. |
 | top bar | 上部のバー | The bar across the top of the window. |
 | turn (one answer a model serves) | ターン | 「このターンを担当」. |
-| unsafe data reader | 安全でないデータの読み手 | A crewmate that reads words anyone can write. |
+| unsafe data reader | 安全でないデータの読み手 | A helper that reads words anyone can write. |
 | Usage | 使用量 | Settings section name. |
 | Use on (an account's setting) | 使用先 | Which projects an account may serve; すべてのプロジェクト or 選んだプロジェクト. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | 「Use this client for an AI-powered agent」 | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -308,7 +306,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | version (for a SHA) | バージョン | Never ハッシュ or SHA in a sentence. |
 | vote (on a shared card's options) | 投票、票 | A count takes 票 with no space: 「{count}票」. |
 | waiting on others (sub-line under Working) | 他の人待ち | |
-| watch (on a crewmate's change while its checks run) | 見守り | 「見守りが終わる」. |
+| watch (on a helper's change while its checks run) | 見守り | 「見守りが終わる」. |
 | web search (Settings > Intelligence list) | ウェブ検索 | Exa Free keeps its own name. |
 | Where changes go | 変更の届け先 | Row title in Settings → Projects; pairs with 届け方 for Delivery. |
 | where the project lives | プロジェクトの保管先 | Plain phrase for the remote; never リモート or オリジン. |

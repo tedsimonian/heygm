@@ -1,8 +1,0 @@
-{
-  "exclusions": [
-    {
-      "id": "safe-real-data-proofs",
-      "reason": "Documents safeguards for local proofs and probes without changing app behavior."
-    }
-  ]
-}

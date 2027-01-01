@@ -3,6 +3,7 @@ import type { InvokeChannel } from "@shared/ipc";
 import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { FakeBridge } from "./bridge";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Settings -> Devices as the browser tests drive it (docs/devices.md, "Your
@@ -121,13 +122,13 @@ export function clipboard() {
 
 export async function openDevices(): Promise<HTMLElement> {
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Devices", exact: true }));
+  await openSettingsPlace("devices");
   await expect.poll(() => document.querySelector("[data-devices]")).not.toBeNull();
   return document.querySelector<HTMLElement>("[data-devices]") as HTMLElement;
 }
 
 export async function shown(selector: string): Promise<HTMLElement> {
-  await expect.poll(() => document.querySelector(selector)).not.toBeNull();
+  await expect.poll(() => document.querySelector(selector), { message: selector }).not.toBeNull();
   return document.querySelector<HTMLElement>(selector) as HTMLElement;
 }
 
@@ -185,19 +186,59 @@ export function unansweredOf(bridge: FakeBridge): string[] {
   return [...new Set(bridge.unanswered)];
 }
 
+/**
+ * Opens one of Devices' own pages from wherever it stands (docs/devices.md,
+ * "Your devices"): its list, this computer, adding one, how they reach each
+ * other, another GM, or one computer by its id.
+ */
+export async function openDevicesPage(place: string): Promise<void> {
+  const at = () => document.querySelector<HTMLElement>("[data-devices]")?.dataset.devices;
+  // Empty until the computers have been read.
+  await expect.poll(at).toBeTruthy();
+  if (at() !== "list") {
+    if (at() === place) return;
+    await userEvent.click(await shown("[data-settings-back] button"));
+    await expect.poll(at).toBe("list");
+  }
+  if (place === "list") return;
+  if (place === "network" || place === "gm") {
+    const more = document.querySelector('[data-settings-more-toggle][aria-expanded="false"]');
+    if (more) await userEvent.click(more);
+  }
+  await userEvent.click(await shown(`[data-devices-open="${place}"]`));
+  await expect.poll(at).not.toBe("list");
+}
+
+/** Opens one computer's own page; this computer is `this-mac`. */
 export async function selectDevice(id: string) {
-  const viewport = await shown("[data-device-topology]");
-  const selector = `[data-device-select="${id}"]`;
-  if (!viewport.querySelector(selector))
-    await userEvent.click(page.getByRole("button", { name: "List", exact: true }));
-  await userEvent.click(await shown(selector));
+  await openDevicesPage("list");
+  await openDevicesPage(id === "this-mac" ? "here" : id);
+}
+
+/** Presses a kind of computer to add, on the page that adds them. */
+export async function addDevice(kind: "mac" | "phone" | "user"): Promise<void> {
+  await openDevicesPage("add");
+  await userEvent.click(await shown(`[data-device-add="${kind}"]`));
+}
+
+/** Opens an AI list's Show more, when it holds any back, for a row that is not one of the first four. */
+export async function showEveryAi(): Promise<void> {
+  await shown("[data-connect-provider]");
+  const more = document.querySelector<HTMLElement>("[data-connect-more]");
+  if (more) await userEvent.click(more);
 }
 
 /**
- * Presses one of the first launch's three choices of where the first mate
- * lives (docs/first-launch.md): One already running opens the chips that
- * join a first mate on another computer, This computer the subscriptions.
+ * Goes where a person goes from the first launch's start
+ * (docs/first-launch.md): `here` opens the AIs this computer can use, and the
+ * other two are under Use another computer, where `running` opens the rows
+ * that join a first mate on another computer.
  */
 export async function chooseAtWelcome(choice: "here" | "another" | "running"): Promise<void> {
+  if (choice === "here") {
+    await userEvent.click(await shown("[data-gate-another-ai]"));
+    return;
+  }
+  await userEvent.click(await shown("[data-gate-where-open]"));
   await userEvent.click(await shown(`[data-gate-choice="${choice}"]`));
 }

@@ -57,19 +57,19 @@ describe("the record's condensed activity", () => {
     const events = [
       event("note", "a warm working copy was reused"),
       event("briefed", "Complete pinned scope with long card and report history"),
-      event("note", "left a note for the captain", null, "crewmate"),
+      event("note", "left a note for the user", null, "crewmate"),
       event("status", "starting", { gate: null }),
       event("status", "held until the reset", { gate: { kind: "quota-reset" } }),
       event("ask", "how is it going?", null, "captain"),
       event("status", "dropped - not needed", { status: "dropped", reason: "cancelled" }),
     ];
     expect(read(events)).toEqual([
-      ["note", "left a note for the captain"],
+      ["note", "left a note for the user"],
       ["ask", "how is it going?"],
       ["status", "dropped - not needed"],
     ]);
     expect(folds(events)).toEqual([
-      ["left a note for the captain", ["a warm working copy was reused"]],
+      ["left a note for the user", ["a warm working copy was reused"]],
       ["how is it going?", ["starting", "held until the reset"]],
       ["dropped - not needed", []],
     ]);
@@ -92,19 +92,16 @@ describe("the record's condensed activity", () => {
   it("shows a note its writer declared news and folds one declared bookkeeping, whoever wrote it", () => {
     expect(
       folds([
-        event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
+        event("dispatched", "helper 3 started", { assignee: "helper 3" }),
         event("note", "a fresh working copy of main at 1a2b3c4", { news: false }),
-        event("note", "The captain approved merging #977 at 9f8e7d6.", { news: true }),
+        event("note", "The user approved merging #977 at 9f8e7d6.", { news: true }),
         event("note", "Cannot merge #977: it has a conflict.", { news: true, problem: "conflict" }),
         event("status", "done", { status: "done", reason: "merged" }),
         event("note", "working copy removed", { news: false }),
       ]),
     ).toEqual([
-      ["crewmate 3 started.", []],
-      [
-        "The captain approved merging #977 at 9f8e7d6.",
-        ["a fresh working copy of main at 1a2b3c4"],
-      ],
+      ["The random guy started.", []],
+      ["The user approved merging #977 at 9f8e7d6.", ["a fresh working copy of main at 1a2b3c4"]],
       ["Cannot merge #977: it has a conflict.", []],
       // What no row followed yet folds under the newest one.
       ["done", ["working copy removed"]],
@@ -159,7 +156,7 @@ describe("the record's condensed activity", () => {
         [event("steered", text, { via: CREWMATE_TAB_VIA, cardId: null, words }, "captain")],
         label,
       ).map((row) => row.text),
-    ).toEqual(["You told the crewmate: keep the toggle reachable with Tab"]);
+    ).toEqual(["You told the random guy: keep the toggle reachable with Tab"]);
   });
 
   it("names the panel a move came from, when a panel made it on the captain's click (FI3-1014 piece 4)", () => {
@@ -266,7 +263,7 @@ describe("the record's condensed activity", () => {
 
   it("folds the progress line just before a report under it, and reads the report as its headline", () => {
     const events = [
-      event("dispatched", "crewmate 3 started", { assignee: "crewmate 3", model: null }),
+      event("dispatched", "helper 3 started", { assignee: "helper 3", model: null }),
       event("note", "dependencies installed", { news: false }),
       event("progress", "Tests pass; writing it up.", null, "crewmate"),
       event("report", "Intent\nFix it.\nWhat changed\nFixed the search. More.", {}, "crewmate"),
@@ -274,13 +271,13 @@ describe("the record's condensed activity", () => {
       event("report", "Rebased and green.", { summary: "Rebased; green again." }, "crewmate"),
     ];
     expect(read(events)).toEqual([
-      ["dispatched", "crewmate 3 started."],
+      ["dispatched", "The random guy started."],
       ["report", "Fixed the search."],
       ["report", "Rebased; green again."],
     ]);
     // The report no longer hides the update before it.
     expect(folds(events)).toEqual([
-      ["crewmate 3 started.", []],
+      ["The random guy started.", []],
       ["Fixed the search.", ["dependencies installed", "Tests pass; writing it up."]],
       ["Rebased; green again.", ["Rebased."]],
     ]);
@@ -288,7 +285,7 @@ describe("the record's condensed activity", () => {
 
   it("folds what the crewmate did under the row it led to, and what it did since under the newest row", () => {
     const events = [
-      event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
+      event("dispatched", "helper 3 started", { assignee: "helper 3" }),
       event("progress", "The journey opens the panel too early.", null, "crewmate"),
       event("progress", "Passes alone; running it three times.", null, "crewmate"),
       event("report", "It passed three runs.", { summary: "It passed three runs." }, "crewmate"),
@@ -315,7 +312,7 @@ describe("the record's condensed activity", () => {
         (row.actions ?? []).map((line) => line.text),
       ]),
     ).toEqual([
-      ["crewmate 3 started.", [], []],
+      ["The random guy started.", [], []],
       ["The journey opens the panel too early.", [], ["Read the failing journey's log"]],
       // The update the report restates folds under it, and so does what led to that update.
       [
@@ -421,7 +418,7 @@ describe("the record's condensed activity", () => {
 
   it("folds what the crewmate did only under the task's own rows, never under another task's", () => {
     const events = [
-      event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
+      event("dispatched", "helper 3 started", { assignee: "helper 3" }),
       event("progress", "Reading the log.", null, "crewmate"),
     ];
     const [started, reading] = events.map((each) => each.at) as [number, number];
@@ -465,11 +462,8 @@ describe("the record's condensed activity", () => {
         }),
       ]),
     ).toEqual([
-      ["steered", "The app held a review handoff at 428104b until the crewmate could take it."],
-      [
-        "steered",
-        "Review round 1 at 428104b found 1 thing to fix; the app sent it to the crewmate.",
-      ],
+      ["steered", "The app held a review handoff at 428104b until the helper could take it."],
+      ["steered", "Review round 1 at 428104b found 1 thing to fix; the app sent it to the helper."],
     ]);
   });
 
@@ -560,6 +554,38 @@ describe("the record's own event lines in the window's language", () => {
       return inLanguage("fr", () => wordedLine(row));
     });
 
+  it("names the helper by its kind of work, in the reader's language, or the random guy for work of no kind", () => {
+    const say = (
+      area: "art" | undefined,
+      kind: TaskEventView["kind"],
+      data = {},
+      text = "Do it.",
+    ) => {
+      const [row] = condenseActivity(
+        [{ id: 1, at: 1, kind, actor: "host", text, data } as unknown as TaskEventView],
+        (model) => model,
+        { area },
+      );
+      return row && [row.text, inLanguage("de", () => wordedLine(row))];
+    };
+    const told = { via: CREWMATE_TAB_VIA, words: { from: 0, to: 6 } };
+    expect(say("art", "dispatched", {}, "started")).toEqual([
+      "The art guy started.",
+      "Der Grafik-Typ hat gestartet.",
+    ]);
+    expect(say("art", "dispatched", { model: "Opus" }, "started")?.[0]).toBe(
+      "The art guy started on Opus.",
+    );
+    expect(say("art", "steered", told)).toEqual([
+      "You told the art guy: Do it.",
+      "Du hast dem Grafik-Typ gesagt: Do it.",
+    ]);
+    expect(say("art", "replied", { title: "Hat" }, "Red.")?.[0]).toBe(
+      'The art guy replied under "Hat": Red.',
+    );
+    expect(say(undefined, "steered", told)?.[0]).toBe("You told the random guy: Do it.");
+  });
+
   // Saved-line contract: walk the published kinds, including a note from the real restart writer.
   it("keeps every event kind factual, verbatim or evidence, and words each producer in the reader's language", () => {
     const line = crewmateRenewedNote({ from: "old", changed: ["instructions"] });
@@ -578,10 +604,10 @@ describe("the record's own event lines in the window's language", () => {
       ask: ["Check the practice release", null],
       answered: ["Use the full checklist.", null],
       briefed: ["Check both computers.", null],
-      dispatched: ["started", "recordStartedCrewmate"],
+      dispatched: ["started", "recordStartedCrewmateNamed"],
       steered: [
         "Check Linux too.",
-        "recordToldCrewmate",
+        "recordToldCrewmateNamed",
         { via: CREWMATE_TAB_VIA, words: { from: 0, to: "Check Linux too.".length } },
       ],
       progress: ["Checked the Linux build.", null],
@@ -609,7 +635,7 @@ describe("the record's own event lines in the window's language", () => {
       escalated: ["The build needs a choice.", null],
       review: ["No findings.", null],
       cap_reset: ["The allowance reset.", null],
-      replied: ["Both passed.", "recordCrewmateRepliedUntitled"],
+      replied: ["Both passed.", "recordCrewmateRepliedUntitledNamed"],
     };
     for (const kind of taskEventKindSchema.options) {
       const [text, message, data] = fixtures[kind];
@@ -647,8 +673,8 @@ describe("the record's own event lines in the window's language", () => {
             kind: "work",
             status: "queued",
           }),
-          event("dispatched", "crewmate 12 started on anthropic/claude-opus-5-5", {
-            assignee: "crewmate 12",
+          event("dispatched", "helper 12 started on anthropic/claude-opus-5-5", {
+            assignee: "helper 12",
             model: "anthropic/claude-opus-5-5",
           }),
           event("dispatched", "started", {}),
@@ -690,13 +716,13 @@ describe("the record's own event lines in the window's language", () => {
       );
       expect(french(rows)).toEqual([
         `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
-        "crewmate 12 a démarré avec Claude Opus 5.5.",
-        "Un équipier a démarré.",
-        `Vous avez dit à l’équipier${NBSP}: Check the Linux build too.`,
+        "Le gars à tout faire a démarré avec Claude Opus 5.5.",
+        "Le gars à tout faire a démarré.",
+        `Vous avez dit au gars à tout faire${NBSP}: Check the Linux build too.`,
         "Passage de Claude Opus 5.5 à Claude Sonnet 5.5.",
         `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster?`,
-        `L’équipier a répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: The flush is faster by a minute on the Mac.`,
-        `Le second a répondu sous une carte${NBSP}: Merge the flush first.`,
+        `Le gars à tout faire a répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: The flush is faster by a minute on the Mac.`,
+        `Le GM a répondu sous une carte${NBSP}: Merge the flush first.`,
         "Demande de tirage #612 ouverte.",
         "Demande de tirage #612 fusionnée.",
       ]);

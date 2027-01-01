@@ -1,0 +1,59 @@
+---
+title: Keep building
+description: Approve the plan, close the door, and come back to a bigger game.
+---
+import Pick from '../../../components/Pick.astro';
+import PlanChoice from '../../../components/PlanChoice.astro';
+import RoundCard from '../../../components/RoundCard.astro';
+import Try from '../../../components/Try.astro';
+
+On Friday night you approve a plan with six parts. On Saturday morning you have one. The studio finished it at 11 PM, and has been waiting for you ever since.
+
+With **Keep building**, the parts you approved follow each other.
+
+<Try
+	scene="keep"
+	title="How far does it get without you?"
+	alt="Six places on a board. With you, one cartridge clicks in and the GM asks you to play it. With Keep building, all six click in one after another."
+	pick={{ key: 'on', options: ['Play each part with me', 'Keep building'] }}
+/>
+
+## You choose when you approve the plan
+
+It's off until you want it, and HeyGM asks at the moment it matters: when the plan is ready and you can see what's in it.
+
+<PlanChoice />
+
+Changed your mind halfway? Switch it on or off on the Build page. The default for new games is in Settings.
+
+You get pictures as parts land, and you can play what's there at any time. Each part goes through the same [checks and the same judge](../playtesting/) as always.
+
+## It knows when to stop
+
+Letting go only works if you know what brings it back to you.
+
+<Pick
+	title="What makes it stop?"
+	answers={[
+		{ pick: 'A check', name: 'A check fails twice in a row', text: 'One failure goes back to be fixed. After the second, HeyGM shows you what is going on.' },
+		{ pick: 'Your vision', name: 'The judge finds a broken line', text: 'If a part goes against something you wrote, you hear about it before the next one is built on top.' },
+		{ pick: 'The money', name: 'You reach your cost limit', text: 'Same limit as always. <a href="../../setup/costs/">Set your limits</a>' },
+		{ pick: 'A choice', name: 'The choice is yours', text: 'Story and style wait for you. Nobody names the villain while you sleep.' },
+		{ pick: 'A paid job', name: 'Something costs extra', text: 'A 3D model, a voice, anything that charges one of your accounts.' },
+		{ pick: 'The end', name: 'The plan is built', text: 'All the parts are in. Time to play.' },
+	]}
+/>
+
+## A card after every round
+
+Building fast is nice. Building better each time is how a small studio catches up with a big one. So when a round is done, HeyGM looks back at it and brings you one thing to improve.
+
+<RoundCard />
+
+Say yes and it becomes a check, so the same mistake gets caught by itself next time. All the numbers sit next to your costs, in **What you used**.
+
+## Next steps
+
+- [See how every version gets checked](../playtesting/)
+- [Set your limits](../../setup/costs/), before you leave it running overnight
+- [Follow the Roadmap](../roadmap/) from plan to release

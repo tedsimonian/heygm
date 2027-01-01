@@ -15,14 +15,14 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * The first launch asks where the first mate lives before anything opens
- * (captain's approval of INF-6207: ask first, three equal choices, the
- * move-later line; docs/first-launch.md). Driven by keys as a person does:
+ * The first launch starts on this computer, and asks where the first mate
+ * lives once Use another computer is pressed (docs/first-launch.md): three
+ * equal choices and the move-later line. Driven by keys as a person does:
  * the arrows move between the choices and Enter opens one. Another computer
  * sets the first mate up there over SSH (tests/browser/welcome-set-up-there),
  * or by its Set it up with commands lists the commands to run there, ending
- * at One already running's paste box; Where I live comes back to the three
- * choices.
+ * at One already running's paste box; Back comes back to the three choices,
+ * then to the start.
  */
 
 const CHOICES = "[data-gate-choices]";
@@ -34,10 +34,17 @@ test("the welcome asks where the first mate lives, and each choice opens its own
   await openSize();
   await openWindow(bridge);
 
+  // Section: the first page asks one thing, with where to live a corner button away.
+  await shown("[data-gate-main]");
+  expect(document.querySelectorAll("[data-gate-main]")).toHaveLength(1);
+  expect(document.querySelector(CHOICES)).toBeNull();
+  (await shown("[data-gate-where-open]")).focus();
+  await userEvent.keyboard("{Enter}");
+
   // Section: three equal choices under the question, the move line under them, nothing open.
   const row = await shown(CHOICES);
   const gate = document.querySelector<HTMLElement>('[data-first-run-gate="open"]') as HTMLElement;
-  expect(gate.querySelector("[data-gate-where]")?.textContent).toBe(gateWhere());
+  expect(gate.querySelector("[data-gate-title]")?.textContent).toBe(gateWhere());
   const cards = [...row.querySelectorAll<HTMLButtonElement>("[data-gate-choice]")];
   expect(cards.map((card) => card.textContent)).toEqual(
     GATE_CHOICES.map((choice) => {
@@ -50,10 +57,11 @@ test("the welcome asks where the first mate lives, and each choice opens its own
   expect(gate.querySelector("[data-gate-later]")?.textContent).toBe(gateMoveLater());
   expect(gate.querySelector("[data-connect-provider]")).toBeNull();
   expect(gate.querySelector("[data-join-another-mac]")).toBeNull();
-  cards[0]?.focus();
-  await userEvent.keyboard("{ArrowRight}");
+  // The press that opened the question carries the keyboard to its first choice.
+  await expect.poll(() => document.activeElement).toBe(cards[0]);
+  await userEvent.keyboard("{ArrowDown}");
   expect(document.activeElement).toBe(cards[1]);
-  await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+  await userEvent.keyboard("{ArrowDown}{ArrowDown}");
   expect(document.activeElement).toBe(cards[0]);
   await userEvent.keyboard("{ArrowLeft}");
   expect(document.activeElement).toBe(cards[2]);
@@ -89,11 +97,14 @@ test("the welcome asks where the first mate lives, and each choice opens its own
   await shown(CHOICES);
   await gone("[data-join-another-mac]");
   await userEvent.click(await shown('[data-gate-choice="here"]'));
+  // This computer is where it started: the first page, whose other AIs are one press deeper.
+  await gone(CHOICES);
+  await userEvent.click(await shown("[data-gate-another-ai], [data-gate-main='choose']"));
   await expect
     .poll(() => gate.querySelectorAll("[data-connect-provider]").length)
     .toBeGreaterThan(0);
   await gone("[data-join-another-mac]");
-  await userEvent.click(await shown('[data-gate-back="here"]'));
-  await shown(CHOICES);
+  await userEvent.click(await shown('[data-gate-back="list"]'));
+  await shown("[data-gate-main]");
   expect(unansweredOf(bridge)).toEqual([]);
 });

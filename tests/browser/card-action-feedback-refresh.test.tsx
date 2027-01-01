@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import type { InvokeChannel, InvokeResponse } from "@shared/ipc";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { expect, test } from "vitest";
@@ -6,6 +7,7 @@ import { purgedTasksText } from "../../src/renderer/src/settings/generalWords";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
 import type { Rect } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -87,6 +89,10 @@ const quotaFeedback = () =>
 
 /** The Purge task data row, which says a purge's refusal and its result. */
 const purgeRow = () => document.querySelector<HTMLElement>('[data-setting="purge-task-data"]');
+const purgeButton = () =>
+  page
+    .elementLocator(purgeRow() as HTMLElement)
+    .getByRole("button", { name: "Delete", exact: true });
 
 test("quota refresh and purge commit in place, refuse duplicate clicks, and show failures (dark)", async () => {
   // The Intelligence header's meta and Refresh render only once a snapshot
@@ -118,18 +124,16 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
 
   // Section: the dark theme, chosen in Settings, which stays open.
   await userEvent.click(button("Settings"));
-  const previous = page.getByRole("tab", { selected: true }).element().textContent ?? "";
-  await userEvent.click(page.getByRole("tab", { name: "Appearance", exact: true }));
+  await openSettingsPlace("basics");
   const dark = page
-    .getByRole("radiogroup", { name: "Theme", exact: true })
+    .getByRole("radiogroup", { name: m.settingsLook(), exact: true })
     .getByRole("radio", { name: "Dark", exact: true });
   await userEvent.click(dark);
   await expect.element(dark).toBeChecked();
   await expect.poll(() => document.body.dataset.theme).toBe("dark");
-  await userEvent.click(page.getByRole("tab", { name: previous, exact: true }));
 
   // Section: quota refresh commits in place, refuses a duplicate click and shows its failure.
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   await expect.element(button("Refresh")).toBeVisible();
   const before = box(button("Refresh").element());
   expect(await pressTwice("Refresh")).toBe(true);
@@ -159,19 +163,19 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
   // Section: purge arms first, commits in place, refuses a duplicate click and shows its failure.
   const purgedTasks = 2;
   const purgeRequest = hold(bridge, "inf:retention:purge", { purgedTasks });
-  await userEvent.click(page.getByRole("tab", { name: "General", exact: true }));
-  await userEvent.click(button("Purge"));
+  await openSettingsPlace("privacy");
+  await userEvent.click(purgeButton());
   expect(purgeRequest.calls).toBe(0); // Arming is not destructive.
-  await expect.element(button("Confirm purge")).toBeVisible();
-  const purgeBefore = box(button("Confirm purge").element());
-  expect(await pressTwice("Confirm purge")).toBe(true);
+  await expect.element(button("Delete the records")).toBeVisible();
+  const purgeBefore = box(button("Delete the records").element());
+  expect(await pressTwice("Delete the records")).toBe(true);
   await expect.element(button("Purging...")).toBeDisabled();
   expect(box(button("Purging...").element())).toEqual(purgeBefore);
   await expect.poll(() => purgeRequest.calls).toBe(1);
   purgeRequest.reply(true);
   await expectReadable(purgeRow, REQUEST_REASON);
-  await userEvent.click(button("Purge"));
-  await userEvent.click(button("Confirm purge"));
+  await userEvent.click(purgeButton());
+  await userEvent.click(button("Delete the records"));
   await expect.poll(() => purgeRequest.calls).toBe(2);
   purgeRequest.reply();
   await expect
@@ -182,6 +186,6 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
       ),
     )
     .toBe(true);
-  await expect.element(button("Purge")).toBeEnabled();
+  await expect.element(purgeButton()).toBeEnabled();
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

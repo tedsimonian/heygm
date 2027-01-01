@@ -20,21 +20,16 @@ export type ChecksMode = "local" | "ci";
 export type HeavyCheck = "journeys" | "phone" | "replay-gate" | "typecheck" | "lint";
 
 const DISPATCHES = "POST /repos/{owner}/{repo}/actions/workflows";
-/**
- * A push's proof is this check on GitHub, never a local run (INF-16644's
- * answer, the captain's pick "The branch check's code checks on GitHub";
- * docs/testing.md, "A push's proof"), so the route names no local command.
- */
 const PULL_REQUEST_CHECKS =
-  "push your branch: its check \"Branch push · Code checks (Linux)\" (ci.yml's code-checks job) runs it, and that run is the push's proof. " +
-  `A branch no push checks, or one built on a batch's or practice version, whose check runs only the release notes check and pnpm check of its code checks, starts ci.yml on itself once that check has ended, since the request cancels a running one: ${DISPATCHES}/ci.yml/dispatches with {"ref":"<branch>"}.`;
+  "open a pull request: GitHub's \"Checks\" (.github/workflows/checks.yml, docs/contributions.md) run it on every push to it.";
+/** No GitHub check runs every journey or the replay gate, so one run here is asked for by name. */
+const ONCE_HERE = "put HEYGM_CHECKS=local before the command to run it here once";
 const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   journeys: {
     name: "A committed journey",
     route:
-      "push your branch: its check runs the journeys your change lists (\"Journeys the change requests\"), three rounds for an edited one, and that run is their proof. " +
-      `Start journeys.yml by hand only for a version the push did not run: ${DISPATCHES}/journeys.yml/dispatches with ` +
-      `{"ref":"<branch>","inputs":{"files":"<journey> <journey>"}}.`,
+      "open a pull request: GitHub's \"Checks\" (.github/workflows/checks.yml) run every main screen and two journeys in the real window. " +
+      `For any other journey, ${ONCE_HERE}.`,
   },
   phone: {
     name: "The phone check",
@@ -42,7 +37,7 @@ const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   },
   "replay-gate": {
     name: "The replay gate",
-    route: `start replay.yml on your branch: ${DISPATCHES}/replay.yml/dispatches with {"ref":"<branch>"}.`,
+    route: `${ONCE_HERE}.`,
   },
   typecheck: {
     name: "The typecheck",

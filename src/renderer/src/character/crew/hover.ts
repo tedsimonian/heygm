@@ -1,62 +1,34 @@
 import { CREW_HOVER } from "./hoverMeasures";
-import type { CrewmateFrame, OrbitFrame } from "./orbit";
-import { MASSIVE_FLEET } from "./orbitalPlanes";
+import type { CrewmateFrame } from "./stageFrame";
 
 export { CREW_HOVER } from "./hoverMeasures";
 
 // Pointing at the crew (FI3-398): where the stage's slow zone ends, which
 // crewmate the pointer is on, and where that crewmate's summary sits. The crew
 // are painted on canvases that ignore the pointer, so this is a hit test
-// against the frames the orbit already hands the painter. Pure geometry in
+// against the frames the table hands back. Pure geometry in
 // screen pixels measured from the formation's centre; no clock, no DOM.
 
-type Target = Pick<CrewmateFrame, "id" | "x" | "y" | "size" | "depth" | "phase" | "unfold"> &
-  Partial<Pick<CrewmateFrame, "web">>;
+type Target = Pick<CrewmateFrame, "id" | "x" | "y" | "size" | "phase" | "reach">;
 
-/** A departing crewmate, or a spark not yet unfolded, is not there to point at. */
-const pointable = (c: Pick<CrewmateFrame, "phase" | "unfold">) =>
-  c.phase !== "leaving" && c.unfold >= 0.5;
+/** A departing crewmate is not there to point at. */
+const pointable = (c: Pick<CrewmateFrame, "phase">) => c.phase !== "leaving";
 
 /** How close the pointer must come to a crewmate's painted centre, px on screen. */
 export function crewHitRadius(size: number, scale = 1): number {
   return Math.max((size * scale) / 2 + CREW_HOVER.padPx, CREW_HOVER.minPx);
 }
 
-/**
- * Whether the pointer is in the slow zone: over an occupied orbit (the
- * frame's `orbits`, every computer's) - inside its ellipse with both
- * semi-axes widened by the margin - or within the margin of a crewmate
- * there to point at, such as a reviewer circling off the orbit. The air
- * above and below a flattened orbit is not in it. In screen pixels from the
- * formation's centre: the fit shrinks the orbits, not the margin.
- */
-export function inCrewZone(
-  frame: { orbits: OrbitFrame["orbits"]; crew: readonly Target[] },
-  x: number,
-  y: number,
-  scale = 1,
-): boolean {
-  const margin = CREW_HOVER.zoneMarginPx;
-  const near = (c: Target) =>
-    pointable(c) && Math.hypot(x - c.x * scale, y - c.y * scale) <= margin;
-  return (
-    frame.crew.some(near) ||
-    frame.orbits.some((orbit) => {
-      const dx = x - orbit.x * scale;
-      const dy = y - orbit.y * scale;
-      const cos = Math.cos(orbit.angle);
-      const sin = Math.sin(orbit.angle);
-      const along = (dx * cos + dy * sin) / (orbit.major * scale + margin);
-      const across = (dy * cos - dx * sin) / (orbit.minor * scale + margin);
-      return along * along + across * across <= 1;
-    })
+/** Whether the pointer is near enough to someone for the stage to slow, in screen px. */
+export function inCrewZone(crew: readonly Target[], x: number, y: number, scale = 1): boolean {
+  return crew.some(
+    (c) => pointable(c) && Math.hypot(x - c.x * scale, y - c.y * scale) <= CREW_HOVER.zoneMarginPx,
   );
 }
 
 /**
  * The crewmate under the pointer. The nearest painted centre within its
- * acquire radius wins, and the one nearer the camera when two are equally
- * near. A crewmate already held keeps the pointer out to its release radius,
+ * acquire radius wins. A crewmate already held keeps the pointer out to its release radius,
  * so the pointer does not flutter at the edge; a neighbour takes over only
  * once the pointer has left the held one's own acquire radius.
  */
@@ -67,24 +39,20 @@ export function crewHit(
   scale = 1,
   held: string | null = null,
 ): string | null {
-  let best: { id: string; distance: number; depth: number } | null = null;
+  let best: { id: string; distance: number } | null = null;
   let heldDistance: number | null = null;
   let heldRadius = 0;
   for (const c of crew) {
     if (!pointable(c)) continue;
     const distance = Math.hypot(x - c.x * scale, y - c.y * scale);
-    // A light in the crew web sits a few px from its neighbours: its own small
-    // reach lets the pointer move from light to light.
-    const radius =
-      (c.web?.blend ?? 0) >= 0.5 ? MASSIVE_FLEET.nodes.hitPx * scale : crewHitRadius(c.size, scale);
+    // A cartridge packed among others is reached no further than its own middle.
+    const radius = c.reach !== undefined ? c.reach * scale : crewHitRadius(c.size, scale);
     if (c.id === held) {
       heldDistance = distance;
       heldRadius = radius;
     }
     if (distance > radius) continue;
-    const tie = best !== null && Math.abs(distance - best.distance) < 0.5;
-    if (!best || (tie ? c.depth > best.depth : distance < best.distance))
-      best = { id: c.id, distance, depth: c.depth };
+    if (!best || distance < best.distance) best = { id: c.id, distance };
   }
   if (heldDistance !== null) {
     if (heldDistance <= heldRadius) return held;
@@ -95,8 +63,11 @@ export function crewHit(
 
 export type Box = { left: number; top: number; right: number; bottom: number };
 
-/** Where a summary may sit: inside `within`, and over none of `avoid`. */
-export type SummaryRoom = { within: Box; avoid: readonly Box[] };
+/**
+ * Where a summary may sit: inside `within`, and over none of `avoid`. `foot`
+ * is the top of what stands over the message box, for a list that may be long.
+ */
+export type SummaryRoom = { within: Box; avoid: readonly Box[]; foot?: number };
 
 export type SummaryPlacement = {
   /** The panel's top-left corner. */

@@ -34,7 +34,7 @@ export function hostRemoved(forge: Forge, change: ForgeChange): PrOutcome {
   const place = forge.place ?? "the project's host";
   return {
     ok: false,
-    text: `Cannot merge: ${place} removed ${forge.label(change)} from the branch's merge queue without merging it, and its page there says why. Nothing is sent again at ${change.headSha} unasked: a new version goes to the queue once its repair is declared with ${appTool("check_change")} conflictRepair, and this one goes once more on its crewmate's answer to the removal (${appTool("check_change")}'s answered verdict at this version) when nothing in it is left to change.`,
+    text: `Cannot merge: ${place} removed ${forge.label(change)} from the branch's merge queue without merging it, and its page there says why. Nothing is sent again at ${change.headSha} unasked: a new version goes to the queue once its repair is declared with ${appTool("check_change")} conflictRepair, and this one goes once more on its helper's answer to the removal (${appTool("check_change")}'s answered verdict at this version) when nothing in it is left to change.`,
     ...reasonOf(saidPart("settleHoldMergeQueueRemoved")),
     stop: "host-removed",
   };

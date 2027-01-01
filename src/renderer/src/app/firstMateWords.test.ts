@@ -4,8 +4,9 @@ import { keepWordsByFirstMate } from "./firstMateWords";
 import type { ShellState } from "./store";
 
 // Intent (the several first mates plan, docs/view.md "Several first mates"):
-// words in the message box stay with the first mate they were typed for, for
-// the run, though showing another first mate starts the window over.
+// words in the message box stay with the first mate they were typed for, though
+// showing another first mate starts the window over. They outlive a closed
+// window too (docs/composer.md, "Kept across a close").
 
 type Listener = (state: ShellState, previous: ShellState) => void;
 
@@ -37,8 +38,15 @@ function list(shown: string): FirstMatesView {
 }
 
 /** A window's store as it starts: empty box, and no list until the shell answers. */
-function windowStarts() {
-  let state = { inputText: "", inputCaret: null, firstMates: null } as unknown as ShellState;
+function windowStarts(typed = "") {
+  let state = {
+    inputText: typed,
+    inputCaret: null,
+    firstMates: null,
+    pastes: [],
+    attachedFiles: [],
+    attachments: [],
+  } as unknown as ShellState;
   let listener: Listener = () => {};
   const change = (next: Partial<ShellState>) => {
     const previous = state;
@@ -57,14 +65,21 @@ function windowStarts() {
   return { change, now: () => state };
 }
 
-/** One session storage for the run, which a window's start over keeps. */
-function sessionStorageForTheRun() {
-  const kept = new Map<string, string>();
-  vi.stubGlobal("sessionStorage", {
-    getItem: (key: string) => kept.get(key) ?? null,
-    setItem: (key: string, value: string) => kept.set(key, value),
-    removeItem: (key: string) => kept.delete(key),
-  });
+/** This computer's own storage, which every start of the window reads. */
+function storageOfThisComputer() {
+  const kept: Record<string, string> = {};
+  const as = (value: unknown) => ({ value, enumerable: false });
+  vi.stubGlobal(
+    "localStorage",
+    Object.defineProperties(kept, {
+      getItem: as((key: string) => (Object.hasOwn(kept, key) ? kept[key] : null)),
+      setItem: as((key: string, value: string) => {
+        kept[key] = value;
+      }),
+      removeItem: as((key: string) => void delete kept[key]),
+    }),
+  );
+  return kept;
 }
 
 afterEach(() => {
@@ -73,7 +88,7 @@ afterEach(() => {
 
 describe("words in the message box across a switch", () => {
   it("puts back each first mate's unsent words when it is shown again, and none of another's", () => {
-    sessionStorageForTheRun();
+    storageOfThisComputer();
     const onPro = windowStarts();
     onPro.change({ firstMates: list("home") });
     onPro.change({ inputText: "Ship the harbour chart" });
@@ -94,5 +109,35 @@ describe("words in the message box across a switch", () => {
     const again = windowStarts();
     again.change({ firstMates: list("home") });
     expect(again.now().inputText).toBe("");
+  });
+
+  it("puts letters typed while the window starts after the kept words, and loses neither", () => {
+    storageOfThisComputer();
+    const before = windowStarts();
+    before.change({ firstMates: list("own") });
+    before.change({ inputText: "Paint the boathouse" });
+
+    const after = windowStarts("and the pier");
+    after.change({ firstMates: list("own") });
+    expect(after.now()).toMatchObject({
+      inputText: "Paint the boathouse\nand the pier",
+      inputCaret: 32,
+    });
+    const again = windowStarts();
+    again.change({ firstMates: list("own") });
+    expect(again.now().inputText).toBe("Paint the boathouse\nand the pier");
+  });
+
+  it("lets go of the words for a first mate this computer left", () => {
+    const kept = storageOfThisComputer();
+    const onPro = windowStarts();
+    onPro.change({ firstMates: list("home") });
+    onPro.change({ inputText: "Ship the harbour chart" });
+    expect(Object.values(kept)).toEqual(["Ship the harbour chart"]);
+
+    const left = list("own");
+    const onOwn = windowStarts();
+    onOwn.change({ firstMates: { ...left, rows: left.rows.filter(({ own }) => own) } });
+    expect(Object.values(kept)).toEqual([]);
   });
 });

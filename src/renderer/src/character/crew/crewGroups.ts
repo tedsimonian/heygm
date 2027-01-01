@@ -1,7 +1,7 @@
 import type { CrewGrouping } from "@shared/preferences";
 
 /**
- * Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"; the
+ * Grouping the crew animation (docs/crew-stage.md, "Grouping the crew"; the
  * captain's answers on INF-6955 and INF-14053): which group each crewmate
  * sits in while Appearance groups the crew by project or not at all. Pure,
  * so the desktop's stage and the phone's scene, which replays this rule's
@@ -48,7 +48,7 @@ export type GroupCrew = { id: string; computer: string; away: boolean };
 export type GroupPlan = {
   /** Every crewmate in reach on the first mate's ring (`none`), or each by its project. */
   none: boolean;
-  /** The project that orbits the first mate at full size, or none. */
+  /** The project that sits at the GM's own table, or none. */
   middle: string | null;
   /** The project groups that hold crew, in the board's order. */
   groups: Array<{ id: string; name: string }>;

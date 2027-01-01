@@ -114,7 +114,7 @@ describe("a call's voice answering the card in front", () => {
       readConversation(db).rounds.find(
         (round) => round.kind === "choice" && round.card.id === cardId,
       ),
-    ).toMatchObject({ label: "Ship it", spoken: true });
+    ).toMatchObject({ label: "Friday after lunch · Tell support first · Ship it", spoken: true });
     const served = session.prompts.at(-1) as string;
     expect(served).toContain(
       `Choice on card "Pick the release day" (${cardId}), spoken on a call.`,
@@ -174,7 +174,7 @@ describe("a call's voice answering the card in front", () => {
       body: "<p>The footer no longer overlaps the last card.</p>",
       actions: [
         { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } },
-        { id: "careful", label: "Review carefully", care: "reviewed" },
+        { id: "careful", label: "Review first", care: "reviewed" },
         { id: "allow", label: "Allow for this task" },
         {
           id: "later",
@@ -243,7 +243,7 @@ describe("a call's voice answering the card in front", () => {
     });
     const held: [string, string, string][] = [
       [footer, "merge", "Merge"],
-      [footer, "careful", "Review carefully"],
+      [footer, "careful", "Review first"],
       [footer, "allow", "Allow for this task"],
       [footer, "later", "Ask me tomorrow"],
       [step, DECLINE_ACTION_ID, "Decline"],
@@ -303,7 +303,7 @@ describe("a call's voice answering the card in front", () => {
     );
   });
 
-  it("declines a decision with the app's Decline, marked as the voice's", () => {
+  it("asks for other choices with the app's own way out, marked as the voice's", () => {
     const harness = setup();
     const cardId = harness.supervisor.addFirstmateCard({
       title: "Pick the release day",
@@ -319,7 +319,7 @@ describe("a call's voice answering the card in front", () => {
         button: DECLINE_ACTION_ID,
         version: voice.version(cardId),
       }),
-    ).toEqual({ pressed: "Decline" });
+    ).toEqual({ pressed: "Other choices" });
     expect(new CardStore(harness.db).resolutionOf(cardId)).toMatchObject({
       action: DECLINE_ACTION_ID,
       through: "voice",
@@ -387,13 +387,13 @@ describe("a call's voice answering the card in front", () => {
     await supervisor.intake.commission({
       title: "Move waiting tasks to the MacBook",
       intent: {
-        goal: "Move the tasks the captain names to the MacBook",
+        goal: "Move the tasks the user names to the MacBook",
         userWords: "what other queued work can we bring over to the MacBook?",
       },
     });
     await vi.waitFor(() => expect(crewSpecs).toHaveLength(1));
     const crewCard = await crewSpecs[0]?.callbacks?.onCard?.(move);
-    if (typeof crewCard !== "string") throw new Error("the crewmate's card is not up");
+    if (typeof crewCard !== "string") throw new Error("the helper's card is not up");
     expect(voice.act(crewCard, "card.reply", { words })).toEqual({ replied: true });
     await vi.waitFor(() =>
       expect(
@@ -439,7 +439,7 @@ describe("a call's voice answering the card in front", () => {
       "The reply opens with the summary",
       "The issue 12 reply lacks the thanks line",
     ].map((title) => supervisor.cards.openCardsFor(taskId).find((card) => card.title === title));
-    if (!note || !answer) throw new Error("the crewmate's notes are not up");
+    if (!note || !answer) throw new Error("the helper's notes are not up");
     const voice = voiceOn(harness);
 
     expect(

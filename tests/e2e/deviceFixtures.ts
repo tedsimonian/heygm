@@ -18,6 +18,7 @@ import { type HelperRun, startHelper } from "./helperRun";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -43,27 +44,8 @@ export const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo()
 
 export async function openDevices(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Devices", exact: true }).click();
+  await openSettingsPlace(page, "devices");
   await expect(page.locator("[data-devices]")).toBeVisible();
-}
-
-/**
- * Scrolls Settings -> Devices down to its Add row, as a person does to reach
- * it in a window shorter than the tab. The tab is then scrolled, so the panel
- * an Add press opens at its top starts out of view (outside request #713).
- */
-export async function scrollToAdd(page: Page) {
-  const add = page.locator('[data-device-add="mac"]');
-  await add.evaluate((button) => button.scrollIntoView({ block: "end" }));
-  await expect
-    .poll(() =>
-      add.evaluate((button) => {
-        let scroller = button.parentElement;
-        while (scroller && scroller.scrollTop === 0) scroller = scroller.parentElement;
-        return scroller?.scrollTop ?? 0;
-      }),
-    )
-    .toBeGreaterThan(0);
 }
 
 /**
@@ -78,17 +60,53 @@ export async function expectPanelRevealed(page: Page, first: Locator, ring: bool
 }
 
 /**
- * Selects a device before reading or acting on its inspector. Local users are already under Home.
+ * Opens a page inside Settings -> Devices as a person does: Back to the list
+ * of computers first, then the row that opens it. `list` is that first page,
+ * `here` this computer, `add` the page that adds one, `network` the map.
+ * With `keys`, by the keyboard alone.
+ */
+export async function openDevicesPage(page: Page, place: string, options: { keys?: true } = {}) {
+  const press = (control: Locator) => (options.keys ? pressKey(control, "Enter") : control.click());
+  const devices = page.locator("[data-devices]");
+  await expect(devices).toBeVisible();
+  // It names no page until the app knows this computer.
+  await expect(devices).not.toHaveAttribute("data-devices", "");
+  if ((await devices.getAttribute("data-devices")) === place) return devices;
+  if ((await devices.getAttribute("data-devices")) !== "list") {
+    await press(page.locator("[data-settings-back] button"));
+    await expect(devices).toHaveAttribute("data-devices", "list");
+  }
+  if (place === "list") return devices;
+  if (place === "network" || place === "gm") {
+    const more = page.locator('[data-settings-more-toggle][aria-expanded="false"]');
+    if (await more.count()) await press(more);
+  }
+  await press(page.locator(`[data-devices-open="${place}"]`));
+  await expect(devices).not.toHaveAttribute("data-devices", "list");
+  return devices;
+}
+
+/** Opens the page that adds a computer or a phone and presses the kind to add. */
+export async function addDevice(
+  page: Page,
+  kind: "mac" | "phone" | "user",
+  options: { keys?: true } = {},
+) {
+  await openDevicesPage(page, "add", options);
+  const add = page.locator(`[data-device-add="${kind}"]`);
+  await (options.keys ? pressKey(add, "Enter") : add.click());
+}
+
+/**
+ * Opens a device's own page before reading or acting on it; this computer is `this-mac`.
  * @journey-area src/core/devices/
  */
 export async function selectDevice(page: Page, id: string) {
+  await openDevicesPage(page, "list", { keys: true });
+  // Another user of the first mate's computer has its row on that computer's own page.
+  const own = await page.locator(`[data-devices-open="${id}"]`).count();
+  await openDevicesPage(page, own ? id : "here", { keys: true });
   const row = page.locator(`[data-device-row="${id}"]`);
-  const stage = page.locator("[data-device-topology]");
-  const node = stage.locator(`[data-device-select="${id}"]`);
-  const list = stage.getByRole("button", { name: "List", exact: true });
-  await expect(stage).toBeVisible();
-  if (!(await node.count()) && !(await row.count())) await list.click();
-  if (!(await row.count())) await pressKey(node, "Enter");
   await expect(row).toBeVisible();
   return row;
 }
@@ -125,7 +143,7 @@ export function reachDot(row: Locator): Locator {
 /**
  * One of a computer's switches under What it can do (design skill
  * components/devices/DevicesTab, "What a computer can do"): `control`,
- * `work`, `run` (Can run your first mate) or `runs` (Runs your first mate).
+ * `work`, `run` (Can run your GM) or `runs` (Runs your GM).
  * The home's own row is `this`. The row must be drawn; `selectDevice` draws it.
  */
 export function abilitySwitch(page: Page, id: string, role: FirstMateRole): Locator {
@@ -237,7 +255,7 @@ export async function addByAddress(
   address: string,
   timeout = 5_000,
 ): Promise<DeviceView> {
-  await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+  await addDevice(page, "mac", { keys: true });
   // The question takes the caret once it has drawn.
   await typeInto(
     page

@@ -93,7 +93,7 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
     await expect.poll(cardTitles, { timeout: 120_000 }).toContain(title);
     const board = (await page.evaluate(() => window.heygm.tasks.board())).tasks;
     const taskId = board.find((task) => task.title === ownBatchTask("meterlab", "dates"))?.id;
-    if (!taskId) throw new Error("The first mate started the crewmate of the change");
+    if (!taskId) throw new Error("The GM started the helper of the change");
     const saved = () => readSavedData(userDataDir, (savedDb) => new TaskStore(savedDb).get(taskId));
     await showCard(page, title);
     await pressKey(await completionAction(page, title), "Enter");
@@ -157,8 +157,8 @@ test("a stop that ends a batched change's approval tells its crewmate and the fi
     // The first mate's own stop answers that it ended the approval.
     expect(heard(STOP_ENDED_APPROVAL, firstmate)).toBe(true);
     for (const [name, words] of [
-      ["crewmate's approval-left-line message", crewmateWords],
-      ["first mate's approval-left-line message", firstmateWords],
+      ["helper's approval-left-line message", crewmateWords],
+      ["GM's approval-left-line message", firstmateWords],
     ] as const)
       await test.info().attach(name, { body: words, contentType: "text/plain" });
   } finally {

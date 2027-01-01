@@ -40,13 +40,13 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       "captain",
     );
     expect(asked.ok).toBe(true);
-    expect(asked.text).toContain("once its crewmate's current turn ends");
+    expect(asked.text).toContain("once its helper's current turn ends");
     expect(h.supervisor.moves.computerMoveFacts(h.tasks.get(h.taskId) as TaskRecord)).toEqual({
       computerMove: {
         from: HERE.this,
         to: "Kun's Mac mini",
         state: "waiting",
-        waitingFor: ["its crewmate's current turn ends"],
+        waitingFor: ["its helper's current turn ends"],
         waitingForSaid: [{ m: "crewmateMoveTurnEnds" }],
         messages: "reach",
       },
@@ -72,7 +72,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         from: HERE.this,
         to: "Kun's Mac mini",
         state: "waiting",
-        waitingFor: ["its crewmate's current turn ends", "Kun's Mac mini is in reach"],
+        waitingFor: ["its helper's current turn ends", "Kun's Mac mini is in reach"],
         waitingForSaid: [
           { m: "crewmateMoveTurnEnds" },
           { m: "crewmateMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
@@ -120,7 +120,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     );
     const notes = h.tasks.timeline(h.taskId).map((event) => event.text);
     expect(notes).toContain(
-      `the captain moved it from ${HERE.this} to Kun's Mac mini; it keeps its key, branch, working copy and files`,
+      `the user moved it from ${HERE.this} to Kun's Mac mini; it keeps its key, branch, working copy and files`,
     );
     expect(notes).toContain(`the working copy it left on ${HERE.this} was removed`);
     await h.supervisor.disposeAll();

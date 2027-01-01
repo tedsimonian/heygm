@@ -4,7 +4,6 @@ import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { DEPENDENCY_VISUAL } from "../../src/shared/dependencyVisual";
 import {
   dependencyWaitWords,
   taskStatusLabel,
@@ -13,7 +12,6 @@ import {
 import type { TaskView } from "../../src/shared/tasks";
 import { taskWaitSummary, taskWaitText } from "../../src/shared/taskWaits";
 import { scratchDir } from "../helpers/scratchDirs";
-import { crewFormation } from "./crew";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
@@ -39,29 +37,9 @@ import { focusOn, pressKey } from "./windowKeys";
  * queued FI3-1789 waited on it; and nothing at a glance said what it waited
  * on or since when (INF-1137 friction 5). Here a started crewmate whose
  * blocker was linked after it started, with queued work waiting on it,
- * circles its blocker; its tile, Tasks row and summary name the wait and
+ * rests in the case; its tile, Tasks row and summary name the wait and
  * when it was recorded; and when the blocker is dropped the wait clears.
  */
-
-/** A crewmate's place on the stage: the centre of the anchor its label follows. */
-async function placeOf(page: Page, id: string): Promise<{ x: number; y: number }> {
-  return page.locator(`[data-crew-model-name="${id}"]`).evaluate((element) => {
-    const anchor = element.parentElement;
-    if (!anchor) throw new Error("crewmate anchor missing");
-    const { x, y, width, height } = anchor.getBoundingClientRect();
-    return { x: x + width / 2, y: y + height / 2 };
-  });
-}
-
-/** How far the waiter sits from its blocker, in scene pixels. */
-async function apart(page: Page, waiter: string, blocker: string): Promise<number> {
-  const [a, b, { scale }] = await Promise.all([
-    placeOf(page, waiter),
-    placeOf(page, blocker),
-    crewFormation(page),
-  ]);
-  return Math.hypot(a.x - b.x, a.y - b.y) / scale;
-}
 
 /** The task board's card anywhere on the stage, still leaving or not. */
 function boardPages(page: Page) {
@@ -96,7 +74,7 @@ function fixture(): string {
   return userDataDir;
 }
 
-test("a started crewmate idle on one blocker circles it past queued work, and its tile, row and summary name the wait", async () => {
+test("a started crewmate idle on one blocker rests in the case, and its tile, row and summary name the wait", async () => {
   const app = await launchApp({ userDataDir: fixture(), withMockProvider: true });
   try {
     const { page } = app;
@@ -120,21 +98,13 @@ test("a started crewmate idle on one blocker circles it past queued work, and it
     const reading = taskStatusOf(waiter);
     expect(reading.reason).toBe(dependencyWaitWords([blocker.key]));
 
-    // Section 1: the stage. The waiter circles its blocker, close to it and
-    // moving round it, although queued work waits on the waiter.
+    // Section 1: the stage. Neither has work to do, so both cartridges rest
+    // in the case, although queued work waits on the waiter.
     const near = page.locator('canvas[data-crew-layer="near"]');
-    await expect(near).toHaveAttribute("data-crew-arrows", "wait:waiter>blocker");
-    const circle = DEPENDENCY_VISUAL.radiusPx * 1.25;
-    await expect
-      .poll(() => apart(page, "waiter", "blocker"), { timeout: 15_000 })
-      .toBeLessThan(circle);
-    const bearing = async () => {
-      const [a, b] = await Promise.all([placeOf(page, "waiter"), placeOf(page, "blocker")]);
-      return Math.atan2(a.y - b.y, a.x - b.x);
-    };
-    const first = await bearing();
-    await expect.poll(async () => Math.abs((await bearing()) - first)).toBeGreaterThan(0.2);
-    expect(await apart(page, "waiter", "blocker")).toBeLessThan(circle);
+    await expect(near).toHaveAttribute(
+      "data-cartridges",
+      "blocker:tray:resting waiter:tray:resting",
+    );
     // No words for the wait are drawn beneath the crewmate.
     await expect(page.locator("[data-crew-formation]")).not.toContainText(blocker.key);
 
@@ -185,7 +155,7 @@ test("a started crewmate idle on one blocker circles it past queued work, and it
     await expect(boardPages(page)).toHaveCount(0);
 
     // Section 4: the captain drops the blocker. The wait clears everywhere
-    // and the waiter leaves the blocker's circle for its own slot.
+    // and only the waiter's cartridge is left in the case.
     await pressRow(page, blocker.key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", "blocker");
     await expectRecordBody(page);
@@ -200,7 +170,7 @@ test("a started crewmate idle on one blocker circles it past queued work, and it
       .toBe("dropped");
     if ((await recordCard(page).count()) > 0) await hideRecord(page).click();
     await expect(waiterRow.locator("[data-now-word]")).toHaveCount(0);
-    await expect(near).not.toHaveAttribute("data-crew-arrows", /wait:waiter>blocker/);
+    await expect(near).toHaveAttribute("data-cartridges", "waiter:tray:resting");
   } finally {
     await app.close();
   }

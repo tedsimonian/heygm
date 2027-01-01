@@ -71,7 +71,7 @@ export function ollamaStream(
         // live on the transcript, not on context.systemPrompt / context.tools.
         if (!localInputFits(context, profile.contextWindow)) {
           throw new Error(
-            "context_length_exceeded: your first mate needs to shorten this conversation before the local model can answer.",
+            "context_length_exceeded: your GM needs to shorten this conversation before the local model can answer.",
           );
         }
         const tools = getCurrentTools(context.messages);

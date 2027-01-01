@@ -89,10 +89,10 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
         accountId: null,
         assignee,
       });
-    start(task.id, "crewmate 12");
+    start(task.id, "helper 12");
     tasks.graph.link(followUp.id, task.id, "discovered-from", "crewmate");
     tasks.graph.link(blocker.id, task.id, "blocks", "firstmate");
-    start(blocker.id, "crewmate 13");
+    start(blocker.id, "helper 13");
     seedDelivery(
       tasks,
       blocker.id,
@@ -116,7 +116,7 @@ describe("a record's saved Activity lines in the window's language (INF-15288)",
     });
     expect(held.ok).toBe(true);
     tasks.turns.hold(task.id, null);
-    start(followUp.id, "crewmate 14");
+    start(followUp.id, "helper 14");
     tasks.close(followUp.id, { status: "done", reason: "finished", actor: "host" });
     tasks.dropWithChildren(task.id, {
       reason: "The release moved to next week.",
@@ -213,7 +213,7 @@ describe("a record's host lines in the window's language", () => {
     expect(saved.map((line) => line.text)).toEqual([
       `now under "Ship the practice release" (${umbrella.key})`,
       "no longer under a parent",
-      `moved to a stronger model (high) after the captain's review - continues as ${retry.key}`,
+      `moved to a stronger model (high) after the user's review - continues as ${retry.key}`,
       `moved to ${scratch.name} as ${moved.key} (was ${was})`,
     ]);
     const retried = lines(detail(retry.id)).filter((line) => line.kind === "escalated");
@@ -237,7 +237,7 @@ describe("a record's host lines in the window's language", () => {
     expect(french(task.id, ["moved", "escalated"])).toEqual([
       `fait désormais partie de «${NBSP}Ship the practice release${NBSP}» (${umbrella.key})`,
       "n’a plus de tâche parente",
-      `passée à un modèle plus puissant (difficile) après la revue du capitaine – se poursuit sous ${retry.key}`,
+      `passée à un modèle plus puissant (difficile) après la revue de l’utilisateur – se poursuit sous ${retry.key}`,
       `déplacée vers ${scratch.name} sous ${moved.key} (auparavant ${was})`,
     ]);
     expect(french(retry.id, ["escalated"])).toEqual([

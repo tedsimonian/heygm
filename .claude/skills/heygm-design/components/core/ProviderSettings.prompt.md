@@ -1,11 +1,11 @@
 A setting that several providers each take in their own way is one control the person sets once, never one control per provider.
 Each provider's adapter maps the setting to that provider's own field where one exists, and the view says plainly where one does not.
-Settings → Intelligence → Live voice's **How it sounds** is the first built this way (`src/renderer/src/settings/LiveVoiceStyle.tsx`, `docs/live-voice/how-it-sounds.md`).
+The model is **How it sounds**, in Settings → AI and spending → Live voice (`src/renderer/src/settings/LiveVoiceStyle.tsx`, `docs/live-voice/how-it-sounds.md`).
 
 **What the controls are.**
 A few named steps, never a slider of a provider's raw number: Slower, Standard and Faster, not 0.85.
-Standard is always one of them and always sends exactly what the app sent before the setting existed, so a person who never touches it notices nothing.
-A choice that differs per model, such as a voice, sits in one `<select>` listing that model's own options, with the one used before first and marked standard.
+Standard is always one of them and sends nothing of its own, so a person who never touches it notices nothing.
+A choice that differs per model, such as a voice, sits in one `<select>` listing that model's own options, with the usual one first and marked standard.
 Each option says what tells it apart in a few words after a wide space (an em space), never a dot: a style word or the languages it speaks, in the person's language (`Intl.DisplayNames` for a language tag).
 
 **The rows.**

@@ -49,7 +49,7 @@ describe("adding by a listing", () => {
       expect(panel?.body).not.toContain("will follow its guidance");
       const runbook = await card("standup-notes");
       expect(runbook?.body).toContain("Listed in Community as standup-notes, version 2.0.0");
-      expect(runbook?.body).toContain("Your first mate and crew will follow its guidance.");
+      expect(runbook?.body).toContain("Your GM and helpers will follow its guidance.");
       expect(h.feed()).toEqual([
         'added "Token watch", a panel by ana-r',
         'added "Standup notes", a runbook by ana-r',
@@ -120,7 +120,7 @@ describe("adding by a listing", () => {
       expect(await ask()).toContain("allows adding runbooks and panels only from");
       expect(h.state.fetched).toEqual([]);
       policy = installSources(["git:github.com/ana-r"]);
-      expect(await ask()).toContain("The captain is asked on a card");
+      expect(await ask()).toContain("The user is asked on a card");
     } finally {
       h.personal.dispose();
     }
@@ -167,7 +167,7 @@ describe("adding by a listing", () => {
       expect(await ask(`tokyo-clock#${commit}`)).toContain("Name a listing by its id alone");
       // A reading past its day may miss a withdrawal, so it adds nothing.
       h.list(listed("panel", "tokyo-clock", [["1.0.0", commit]]));
-      expect(await ask("tokyo-clock")).toContain("The captain is asked on a card");
+      expect(await ask("tokyo-clock")).toContain("The user is asked on a card");
       h.state.index = null;
       h.state.now += 24 * 60 * 60 * 1000;
       expect(await ask("tokyo-clock")).toContain("could not be read");

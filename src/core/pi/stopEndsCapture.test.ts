@@ -39,7 +39,7 @@ const PROVIDER = "fm-codex-standin";
 /** The reporter's crewmate ran on a ChatGPT sign-in. */
 const MODEL = "gpt-6.1-sol";
 const PANEL = "tokyo-clock";
-const STEER = "From the first mate: what is holding the capture?";
+const STEER = "From the GM: what is holding the capture?";
 
 let service: CodexStandIn | undefined;
 let opened: ModelSession | undefined;

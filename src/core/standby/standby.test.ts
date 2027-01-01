@@ -6,6 +6,7 @@ import {
   existsSync,
   mkdirSync,
   type PathLike,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -319,7 +320,7 @@ describe("keeping a copy on other computers", () => {
 
     for (let index = 0; index < 20; index++)
       seedTask(at.tasks, { id: `task-${index}`, title: `Task ${index}`, status: "queued" });
-    at.knowledge.prepare("INSERT INTO notes (text) VALUES (?)").run("the captain likes tea");
+    at.knowledge.prepare("INSERT INTO notes (text) VALUES (?)").run("the user likes tea");
     appendFileSync(join(at.userData, "crewmates", "t1", "transcript.jsonl"), '{"line":2}\n');
     mkdirSync(join(at.userData, "crewmates", "t2"), { recursive: true });
     writeFileSync(join(at.userData, "crewmates", "t2", "card.html"), "<p>hello</p>");
@@ -480,12 +481,15 @@ describe("keeping a copy on other computers", () => {
     s.start();
     s.name("one", true);
     await until(() => state("one")?.state === "in-sync", "in sync");
-    chmodSync(join(stagingDir, "log"), 0o500);
+    // The folder this run's copies are in.
+    const [run] = readdirSync(stagingDir);
+    const log = join(stagingDir, run ?? "", "log");
+    chmodSync(log, 0o500);
     try {
       seedTask(at.tasks, { id: "unkept", title: "Unkept", status: "queued" });
       s.flush();
     } finally {
-      chmodSync(join(stagingDir, "log"), 0o700);
+      chmodSync(log, 0o700);
     }
     seedTask(at.tasks, { id: "kept", title: "Kept", status: "queued" });
     s.flush();
@@ -1001,7 +1005,7 @@ describe("a full copy of a database larger than one read holds", () => {
     const at = home();
     at.knowledge
       .prepare("INSERT INTO notes (text) VALUES (?)")
-      .run("the captain keeps a copy on the Mac mini");
+      .run("the user keeps a copy on the Mac mini");
     seedTask(at.tasks, { id: "task-1", title: "Task 1", status: "queued" });
     const one = computer("one");
     const { s, state } = stream(at, [one]);
@@ -1018,9 +1022,7 @@ describe("a full copy of a database larger than one read holds", () => {
     // About 16 MB, so its copy takes several of the home's turns.
     at.knowledge.transaction(() => {
       for (let index = 0; index < 4_000; index++)
-        note.run(
-          `Note ${index}: ${"what the captain told the first mate about the project. ".repeat(70)}`,
-        );
+        note.run(`Note ${index}: ${"what the user told the GM about the project. ".repeat(70)}`);
     })();
     const pages = Number(at.knowledge.pragma("page_count", { simple: true }));
     const pageSize = Number(at.knowledge.pragma("page_size", { simple: true }));
@@ -1248,7 +1250,7 @@ describe("taking over from a copy", () => {
     expect(arrived).toEqual([]);
 
     // The home went quiet, but a first mate of its own answers here: taking
-    // over would start a second one (docs/devices.md, "Runs your first mate"
+    // over would start a second one (docs/devices.md, "Runs your GM"
     // is on for exactly one computer).
     homeAnswers = false;
     firstMateHere = true;
@@ -1258,10 +1260,10 @@ describe("taking over from a copy", () => {
       () =>
         readTakeOverAnswer(one.workDir)?.id === second &&
         readTakeOverAnswer(one.workDir)?.state === "refused",
-      "refused for the first mate here",
+      "refused for the GM here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
-      "A first mate of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
+      "A GM of its own already runs on this computer, so nothing is taken over. Quit HeyGM here first, then take over again.",
     );
     expect(arrived).toEqual([]);
 
@@ -1613,7 +1615,7 @@ describe("taking over from a copy", () => {
 });
 
 /**
- * #1970: turning Can run your first mate off while a full copy crossed went
+ * #1970: turning Can run your GM off while a full copy crossed went
  * on sending the record for minutes. The drop crossed at once, ahead of the
  * orders still on their way, so what landed after it filled the emptied
  * folder again, and with another computer named the whole copy was put back

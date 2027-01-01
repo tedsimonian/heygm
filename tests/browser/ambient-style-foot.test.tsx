@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
@@ -47,6 +48,8 @@ const foot = () => document.querySelector<HTMLElement>(".ambient-style-foot");
 test("the style list's foot shows two whole lines of the default style's line and none of a third", async () => {
   await openSize();
   await openWindow(fakeBridge(subscribed(freshHome())));
+  // The bar shows the sound button once its music has played in this window.
+  useShellStore.setState({ ambientMusic: true });
   const control = () => document.querySelector<HTMLElement>("[data-ambient-control]");
   await expect.poll(control).not.toBeNull();
 

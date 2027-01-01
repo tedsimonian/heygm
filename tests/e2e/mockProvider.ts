@@ -151,7 +151,7 @@ export const RETRIEVAL_TASK_GOAL =
  */
 export const STANDARD_TIER_HOST_BUTTONS_MARKER = "ship at the standard tier with host buttons";
 /**
- * Review carefully (INF-562). A spawn whose title carries this asks for the
+ * Review first (INF-562). A spawn whose title carries this asks for the
  * standard tier; the careful builder and its review are
  * `scenarios/reviewCarefully.ts`.
  */
@@ -184,7 +184,7 @@ export const CLAUDE_CREW_MODEL = `anthropic-claude/${starterFor("anthropic-claud
  * the rest of the title picks the crewmate's script, so one journey runs on
  * a Pi crewmate and a Claude crewmate alike (task-browser-booking.spec.ts).
  */
-export const CLAUDE_CREWMATE_MARKER = "with a Claude crewmate";
+export const CLAUDE_CREWMATE_MARKER = "with a Claude helper";
 
 /**
  * The Firstmate on the Claude seat (W1 S12). A captain turn carrying
@@ -195,7 +195,7 @@ export const CLAUDE_CREWMATE_MARKER = "with a Claude crewmate";
  * FM_SEAT_STEER_WORD answers with the FM_SEAT_STEERED_TITLE card, naming
  * every captain message the turn holds.
  */
-export const FM_SEAT_HOLD_MARKER = "keep looking at the crew";
+export const FM_SEAT_HOLD_MARKER = "keep looking at the helpers";
 export const FM_SEAT_STEER_WORD = "and check the anchor chain";
 export const FM_SEAT_STEERED_TITLE = "Anchor chain checked";
 
@@ -237,7 +237,7 @@ type ClaudeSeatCut =
   | { class: "refused" };
 
 /**
- * Orchestrator markers. "commission a crewmate: <title>" makes the mock
+ * Orchestrator markers. "commission a helper: <title>" makes the mock
  * Firstmate call spawn_crewmate with that title (bound to a registered repo
  * when the title names one from the context block); "answer with a card"
  * makes it emit one note answer card. Anything else is chit-chat: plain
@@ -245,10 +245,10 @@ type ClaudeSeatCut =
  * some journeys need is a scenario under `tests/e2e/scenarios/`.
  */
 // e2e-typed-words: the captain's own words that start a scripted spawn; they only share a phrase with the product's
-export const SPAWN_PROMPT_MARKER = "commission a crewmate:";
+export const SPAWN_PROMPT_MARKER = "commission a helper:";
 /** The error the mock answers a non-auth failure turn with (`FAIL_PROVIDER_PROMPT_MARKER`). */
 export const MOCK_PROVIDER_FAILURE = "mock deterministic provider failure";
-/** The goal the mock Firstmate gives the crewmate it spawns for "commission a crewmate: <title>". */
+/** The goal the mock Firstmate gives the crewmate it spawns for "commission a helper: <title>". */
 export const mockSpawnGoal = (title: string) =>
   `Complete the task "${title}" and report the outcome.`;
 // e2e-typed-words: the captain's own words that ask the mock for an answer card; they only share a phrase with the product's
@@ -262,7 +262,7 @@ export const TALL_ANSWER_PROMPT_MARKER = `a tall ${ANSWER_PROMPT_MARKER}`;
 const MOCK_WELCOME_TITLE = "How I work";
 // e2e-typed-words: the mock Firstmate's own welcome note, written as the wake asks; it only shares a phrase with the wake
 const MOCK_WELCOME_TEXT =
-  "<p>Ask for something and a card comes back: an answer, a decision, or word that a crewmate is on it. There is no chat to scroll.</p><p>Start by pointing me at a project.</p>";
+  "<p>Ask for something and a card comes back: an answer, a decision, or word that a helper is on it. There is no chat to scroll.</p><p>Start by pointing me at a project.</p>";
 /**
  * Talk-to-personalize Step 1 (Tier A): the mock Firstmate answers
  * "catalog change <json>" with ONE app_change call of those arguments and
@@ -292,11 +292,11 @@ export const CANCEL_PROMPT_MARKER = "cancel the task ";
  * leaves nothing of the task on the stack puts it up as the Firstmate's note.
  */
 export const MOCK_CLOSING_SENTENCES = {
-  "merge-pr": "The pull request is merged, as the captain asked.",
-  land: "The branch is merged into the project, as the captain asked.",
-  discard: "Not needed any more, as the captain asked.",
+  "merge-pr": "The pull request is merged, as the user asked.",
+  land: "The branch is merged into the project, as the user asked.",
+  discard: "Not needed any more, as the user asked.",
   released: "It went out in the verified external release.",
-  cancel: "Stopped, as the captain asked.",
+  cancel: "Stopped, as the user asked.",
 } as const;
 
 /**
@@ -392,7 +392,7 @@ export const MOCK_FM_CHAT_TEXT = "All quiet on deck.";
  * (default), nothing at all (`RETRY_SILENT_MARKER`) or tries to put work on
  * the record, which the retry refuses (`RETRY_ACTS_MARKER`).
  */
-export const SILENT_ANSWER_MARKER = "say nothing the captain can see";
+export const SILENT_ANSWER_MARKER = "say nothing the user can see";
 /** A captain message the mock acknowledges with a reaction, which covers it. */
 export const REACT_PROMPT_MARKER = "give a thumbs up";
 export const RETRY_SILENT_MARKER = "stay silent again";
@@ -402,7 +402,7 @@ export const RETRY_ANSWER_TITLE = "Here is the answer";
 const RETRY_ANSWER_BODY = "<p>The retry showed this answer in a card.</p>";
 /** Closing words with markup and a script, which must never become a card. */
 const SILENT_CLOSING_WORDS = "<p>HIDDEN closing words</p><script>alert(1)</script>";
-export const MOCK_FM_DONE_TEXT = "The crew has it under way.";
+export const MOCK_FM_DONE_TEXT = "The helpers have it under way.";
 
 /** The mock's reaction: its closing words with a nod's emote mark, one answer and no tool call. */
 export const MOCK_FM_NOD_TEXT = `${MOCK_FM_DONE_TEXT}\n${emoteMark("nod")}`;
@@ -1096,7 +1096,7 @@ export async function startMockProvider(
                 name: "emit_card",
                 args: {
                   title: FM_SEAT_STEERED_TITLE,
-                  body: "<p>The anchor chain is sound, and the crew is idle.</p>",
+                  body: "<p>The anchor chain is sound, and the helpers are idle.</p>",
                   ...(held.length > 0 ? { ask_id: held } : {}),
                 },
               },
@@ -1190,7 +1190,7 @@ export async function startMockProvider(
                   name: "create_task",
                   args: {
                     title: RETRY_ACTS_TASK_TITLE,
-                    goal: "Do the work the captain asked for.",
+                    goal: "Do the work the user asked for.",
                     user_words: RETRY_ACTS_MARKER,
                   },
                 },
@@ -1471,7 +1471,7 @@ export async function startMockProvider(
                 args: {
                   ...JSON.parse(json ?? "{}"),
                   on_words: true,
-                  evidence: "captain requested catalog change",
+                  evidence: "user requested catalog change",
                 },
               },
             ]);
@@ -1686,7 +1686,7 @@ const SOURCE_REFUSAL = messageBesideSourcesRefusal(["0"], []).split(": ")[1]?.sp
  */
 function retryNaming(answer: string, args: Record<string, unknown>): string | undefined {
   if (!answer.includes(SOURCE_REFUSAL) || "ask_id" in args) return undefined;
-  return [...answer.matchAll(/the captain's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
+  return [...answer.matchAll(/the user's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
 }
 
 /**

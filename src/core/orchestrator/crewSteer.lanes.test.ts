@@ -102,7 +102,7 @@ describe("steering a crewmate whose backend cannot take it mid-turn", () => {
     await tick();
 
     await supervisor.steer.steerCrewmate(taskId, "one more thing");
-    crewmate.failPrompt("the crewmate crashed");
+    crewmate.failPrompt("the helper crashed");
     await tick();
 
     // Never silently dropped: the task's own timeline keeps the guidance and
@@ -200,7 +200,7 @@ describe("a steer that lands after the run's last look at its queue", () => {
 
     crewmate.holdSteers();
     await supervisor.steer.steerCrewmate(taskId, "one more thing");
-    crewmate.failPrompt("the crewmate crashed");
+    crewmate.failPrompt("the helper crashed");
     await tick();
 
     const note = tasks.timeline(taskId).find((event) => event.text.includes("never delivered"));

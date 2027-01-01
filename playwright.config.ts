@@ -57,8 +57,7 @@ if (process.argv[2] === "test" && !process.env.CI) {
     )
   ) {
     throw new Error(
-      "Full end-to-end runs are CI-only. Start verify.yml for your branch: " +
-        "gh workflow run verify.yml --ref <branch>. Locally, name the affected " +
+      "Full end-to-end runs are CI-only. Locally, name the affected " +
         "test file: pnpm exec playwright test tests/e2e/<file>.spec.ts " +
         "(add --no-deps for renderer/application specs).",
     );

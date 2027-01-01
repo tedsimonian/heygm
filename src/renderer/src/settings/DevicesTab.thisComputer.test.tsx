@@ -44,6 +44,7 @@ function drawn(language: string, overrides: TabState = {}): string {
   return inLanguage(language, () =>
     renderToStaticMarkup(
       <DevicesTabView
+        place="list"
         selection={null}
         devices={[MINI]}
         addresses={ADDRESSES}
@@ -100,6 +101,7 @@ const onMini = (over: Partial<DeviceView>): TabState => ({
   devices: [{ ...MINI, inReach: true, ...over }],
 });
 const opened = (make: "link" | "phone"): TabState => ({
+  place: "add",
   addresses: { ...ADDRESSES, firewall: { name: "ufw", port: 47623 } },
   panel: {
     state: "open",
@@ -110,11 +112,11 @@ const opened = (make: "link" | "phone"): TabState => ({
 
 /** Each state of the tab, by a sentence only it shows that names this computer. */
 const STATES: [string, TabState][] = [
-  ["This computer can take work", {}],
-  [">This computer<", { carrying: { row: "mini", from: "mini" } }],
+  ["This computer can take work", { place: "here" }],
+  [">This computer<", { selection: "mini", carrying: { row: "mini", from: "mini" } }],
   [
     "Its 2 tasks continue on this computer",
-    { carrying: { row: "mini", from: "mini", to: RUNS_ON_THIS_MAC } },
+    { selection: "mini", carrying: { row: "mini", from: "mini", to: RUNS_ON_THIS_MAC } },
   ],
   ["Moving its tasks to this computer", onMini({ carrying: RUNS_ON_THIS_MAC })],
   [
@@ -157,24 +159,28 @@ const STATES: [string, TabState][] = [
     "Its work runs HeyGM 0.8.5, as this computer does",
     onMini({ appVersion: { app: "0.8.4", same: true }, workVersion: "0.8.5" }),
   ],
-  ["Your first mate stays on this computer. Your other computer", opened("link")],
+  ["Your GM stays on this computer. Your other computer", opened("link")],
   ["Your phone needs to share this computer’s network", opened("phone")],
   ["The firewall on this computer", opened("phone")],
 ];
 
 it("says this computer in French on the tile, the row and each sentence that names it", () => {
-  const home = drawn("fr");
-  expect(home).toMatch(/class="fm-topology-name"[^>]*>Cet ordinateur</);
+  const network = drawn("fr", { place: "network" });
+  expect(network).toMatch(/class="fm-topology-name"[^>]*>Cet ordinateur</);
+  expect(network).toContain("après les adresses de cet ordinateur, qui n’écoute pas");
+  const home = drawn("fr", { place: "here" });
   expect(home).toMatch(/class="fm-devices-name"[^>]*>Cet ordinateur</);
   expect(home).toContain('aria-label="Cet ordinateur peut prendre du travail"');
-  expect(home).toContain("après les adresses de cet ordinateur, qui n’écoute pas");
-  const asked = drawn("fr", { carrying: { row: "mini", from: "mini", to: RUNS_ON_THIS_MAC } });
+  const asked = drawn("fr", {
+    selection: "mini",
+    carrying: { row: "mini", from: "mini", to: RUNS_ON_THIS_MAC },
+  });
   expect(asked).toContain("Ses 2 tâches continuent sur cet ordinateur,");
   expect(asked).toContain("ses projets tournent sur cet ordinateur.");
   expect(drawn("fr", onMini({ carrying: RUNS_ON_THIS_MAC }))).toContain(
     "Déplacement de ses tâches vers cet ordinateur…",
   );
-  expect(drawn("fr", opened("link"))).toContain("Votre second reste sur cet ordinateur.");
+  expect(drawn("fr", opened("link"))).toContain("Votre GM reste sur cet ordinateur.");
 });
 
 it.each(STATES)("says it in every shipped language where English says %s", (english, props) => {

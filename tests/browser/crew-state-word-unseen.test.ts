@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { CREW_STATE_WORD } from "../../src/renderer/src/character/crew/stateWords";
-import { openCrewWindow, ringSize } from "./crewOrbit";
+import { crewOnTable } from "./crew";
+import { openCrewWindow } from "./crewWindow";
 import { freshHome } from "./freshHome";
 
 /**
@@ -58,9 +59,9 @@ test("the state words' clock stops while the crew cannot be seen, and a word is 
     gateOpen: false,
     [taught === "working" ? "workingWordAt" : "idleWordAt"]: Date.now(),
   }));
-  await expect.poll(ringSize).toBe(0);
+  await expect.poll(crewOnTable).toBe(0);
   crew.arrive();
-  await expect.poll(ringSize).toBe(1);
+  await expect.poll(crewOnTable).toBe(1);
 
   // Section: shown, the clock reads and a word comes up on the crewmate.
   await expect.poll(wordOn, { timeout: 10_000, message: "a word shows" }).toBe(true);

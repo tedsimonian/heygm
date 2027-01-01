@@ -30,7 +30,7 @@ import { shownCard } from "./stack";
 
 /**
  * INF-14533's answer `claude-release`: a release build serves Claude crewmates the app's tools
- * as commands; INF-15553's answer `switch-now` serves them to a Claude first mate there too, and
+ * as commands; INF-15553's answer `switch-now` serves them to a Claude GM there too, and
  * to a Pi one since INF-16711's rerun passed. The app runs at the repository's own version, which
  * is no alpha, and reads the shipped switch (docs/axi-commands.md, "The switch"). The crewmate's
  * report crosses the real Claude client's shell and the task command channel to land on its task.
@@ -151,13 +151,13 @@ test("a Claude crewmate with no task channel reports through its command tool", 
 
 /**
  * INF-15553's answer `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun": a
- * release build serves a Claude first mate the app's tools as commands through its command tool,
+ * release build serves a Claude GM the app's tools as commands through its command tool,
  * and its answer, sent as a command line, still reaches the captain as a card.
  */
-test("a Claude first mate in a release build answers through its commands", async () => {
+test("a Claude GM in a release build answers through its commands", async () => {
   mockProvider = await startMockProvider();
   launched = await launchClaudeSeat({ mockProvider, env: SHIPPED_SWITCH });
-  await askFirstmate(launched.page, `How is the crew doing? ${ANSWER_PROMPT_MARKER}`);
+  await askFirstmate(launched.page, `How is the helpers doing? ${ANSWER_PROMPT_MARKER}`);
   await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
   // The request after the card's line carries that line as the conversation's call.
   const seat = mockProvider;

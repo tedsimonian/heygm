@@ -60,7 +60,7 @@ function whereTyped(at: FeedbackTypedAt): string {
   const box = at.card
     ? `as a reply under the card "${at.card.title}" (${at.card.id})`
     : at.task
-      ? `with task ${at.task.key} ("${at.task.title}") open, in its record or its Crewmate tab`
+      ? `with task ${at.task.key} ("${at.task.title}") open, in its record or its Helper tab`
       : "in the main message box";
   const place = at.place;
   // i18n-exempt: served to the crewmate's model, never shown to a person
@@ -72,20 +72,20 @@ function whereTyped(at: FeedbackTypedAt): string {
         ? `from the window of the computer ${place.name}`
         : "from the window on this computer";
   // i18n-exempt: served to the crewmate's model, never shown to a person
-  return `The captain typed it ${box}, ${from}.`;
+  return `The user typed it ${box}, ${from}.`;
 }
 
 // i18n-exempt: served to the crewmate's model, never shown to a person
 const STUCK_WORDS: Record<FirstmateStuck, string> = {
-  "turn-failed": "the first mate's latest turn had failed",
+  "turn-failed": "the GM's latest turn had failed",
   "answer-missing":
-    "the first mate's answer to the captain's newest message had gone missing after its one retry, and the app showed the notice 'Your first mate may have missed your message'",
+    "the GM's answer to the user's newest message had gone missing after its one retry, and the app showed the notice 'Your GM may have missed your message'",
 };
 
 /** The goal of the feedback task the app starts, served to its crewmate. */
 // i18n-exempt: served to the crewmate's model, never shown to a person
 export const FEEDBACK_TASK_GOAL =
-  "Turn the captain's /feedback message into one report for HeyGM's maker with the feedback-report skill, and ask on your card before anything is published.";
+  "Turn the user's /feedback message into one report for HeyGM's maker with the feedback-report skill, and ask on your card before anything is published.";
 
 /**
  * The feedback task as the guide has the first mate start it: on this
@@ -106,7 +106,7 @@ export function feedbackTask(
         { kind: "free", text: whereTyped(at) },
         {
           kind: "free",
-          text: `The app started this task itself, not the first mate: when the message was sent, ${STUCK_WORDS[stuck]}. Use it as context for what happened; the captain's words say what the report is about.`,
+          text: `The app started this task itself, not the GM: when the message was sent, ${STUCK_WORDS[stuck]}. Use it as context for what happened; the user's words say what the report is about.`,
         },
       ],
     },

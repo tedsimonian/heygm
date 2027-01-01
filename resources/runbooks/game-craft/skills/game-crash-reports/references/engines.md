@@ -14,7 +14,7 @@ Read from each maker's own pages on 26 December 2026. Engines change, so open th
 | **Web games** (Phaser, Three.js, Babylon.js, PlayCanvas, no engine) | Listen for both [`error`](https://developer.mozilla.org/en-US/docs/Web/API/Window/error_event) and [`unhandledrejection`](https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event) on `window` | Keep each build's source maps private. Load the game's own files only after asking about the last crash. Game sites show the game inside a frame, where copying may be blocked, so also show the report as text the player can select. A closed or frozen tab reports nothing. Check what the game site allows a game to send |
 | **Android, any engine** | Google Play Console shows crashes and freezes in [Android vitals](https://developer.android.com/games/optimize/vitals) | Upload the [symbols of every version](https://support.google.com/googleplay/android-developer/answer/9848633). Play may show the game to fewer people when over 1.09% of daily players see a crash, or 0.47% a freeze |
 
-**Any other engine** (Bevy, MonoGame, Construct, GDevelop, RPG Maker, Twine or one not listed): not checked by HeyGM. Search its own manual for "unhandled error", "crash" and "log file". If there is nothing, use the "running" file from the skill and ask players to send the engine's log.
+**Any other engine** (Bevy, MonoGame, Construct, GDevelop, RPG Maker, Twine or one not listed): search its own manual for "unhandled error", "crash" and "log file". If there is nothing, use the "running" file from the skill and ask players to send the engine's log.
 
 ## If the person picks a service
 

@@ -16,7 +16,7 @@ import { APP_WINDOW, openSize, openWindow } from "./window";
 const ROUND = {
   ask: `i'm thinking of renaming the label "Care" to "Rigor" or "Quality" because Care reads soft`,
   reply:
-    "I asked a crewmate to recommend a new name for “Care”. It will compare both and come back with one.",
+    "I asked a helper to recommend a new name for “Care”. It will compare both and come back with one.",
 };
 
 const BREAKING_SPACE = /[^\S   ]/;
@@ -62,7 +62,8 @@ function drawn(node: HTMLElement) {
   if (whole <= box + 0.5) return { cut: false as const, whole: text.data };
   const ellipsis = ellipsisWidth(node);
   let shown = 0;
-  while (shown < text.length && widthTo(shown + 1) + ellipsis <= box + 0.01) shown++;
+  // Each width is rounded to a 64th of a pixel, so their sum may be a few of those off.
+  while (shown < text.length && widthTo(shown + 1) + ellipsis <= box + 0.05) shown++;
   return {
     cut: true as const,
     whole: text.data,

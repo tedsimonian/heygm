@@ -50,7 +50,7 @@ function savedNote(id: string, title: string): Card {
 
 function toolOf(tools: BoundTool[], name: string): BoundTool {
   const tool = tools.find((candidate) => candidate.name === name);
-  if (!tool) throw new Error(`the first mate has no ${name}`);
+  if (!tool) throw new Error(`the GM has no ${name}`);
   return tool;
 }
 
@@ -114,7 +114,7 @@ describe("the first mate's settle_task reaches the close each mode names", () =>
         closing_sentence: "The meter is fixed.",
       }),
     ).toContain(
-      'Closed SCR-1 "Fix the meter" as finished. Result named by the first mate: The meter test passes.',
+      'Closed SCR-1 "Fix the meter" as finished. Result named by the GM: The meter test passes.',
     );
     expect(tasks.get("meter-fix")).toMatchObject({ status: "done", closedReason: "finished" });
   });
@@ -198,7 +198,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       },
       "m",
     );
-    const held = `the crewmate on ${key} reports`;
+    const held = `the helper on ${key} reports`;
     const row = (await said(openWork, { index: true }))
       .split("\n")
       .find((line) => line.includes(id));
@@ -263,7 +263,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       },
     });
     expect(text).toContain(
-      `Revised card "Remove the job host from the shell PC" (${cardId}) as your first mate.`,
+      `Revised card "Remove the job host from the shell PC" (${cardId}) as your GM.`,
     );
     const cards = cardStore.listOpen();
     expect(cards.map((card) => card.id)).toEqual([cardId]);
@@ -271,7 +271,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       "Run the remover in the FleetCheckSetup folder as an administrator.",
     );
     expect(cards[0]?.body).toContain(
-      "Corrected by your first mate: The remover lives under FleetCheckSetup",
+      "Corrected by your GM: The remover lives under FleetCheckSetup",
     );
   });
 });

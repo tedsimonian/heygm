@@ -1,11 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import type { Card } from "../../src/shared/cards";
 import {
   commandCardsChoice1,
   refuseCardIsComingUp,
 } from "../../src/shared/i18n/messages.generated";
+import { DEFAULT_LAYOUT } from "../../src/shared/preferences";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { expectNoCard, pagerAt, SHOWN_ENTRY, shownCard, shownEntry } from "./stack";
@@ -18,6 +20,8 @@ const ID = "card-fm-release-window";
 function seedReleaseCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   try {
+    // The note comes forward as a card from the first drawing on, so it is the first of the two.
+    new SettingsStore(db).setLayout({ ...DEFAULT_LAYOUT, newsAsCards: true });
     const store = new CardStore(db);
     const base = {
       author: "firstmate",

@@ -16,8 +16,8 @@
 }
 
 [data-project-focus="closed"] {
-  left: 50%; /* physical: centred with translateX(-50%), which mirrors to itself */
-  transform: translateX(-50%);
+  /* In the bar's start, beside its words; only the open row lies over them. */
+  position: static;
 }
 
 .fm-pf-pill {
@@ -43,6 +43,14 @@
   background: var(--bg-3);
 }
 
+.fm-pf-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* The line box holds letters that hang low. */
+  line-height: 1.4;
+}
+
 /* The focused pill: the one accent in the window's chrome. */
 .fm-pf-pill[aria-checked="true"],
 .fm-pf-pill[data-pf-focused] {
@@ -60,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font: 400 var(--text-xs) / 1 var(--font-mono);
+  font: 400 var(--text-xs) / 1.4 var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--fg-3);
 }

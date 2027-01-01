@@ -16,6 +16,7 @@ import { expandDock, expectRecordBody, pressRow, recordCard, taskFact } from "./
 import { SAVED_SITE_VISIT, savedSiteTitle, savedSiteVisit } from "./scenarios/savedSiteVisit";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { browserView, closeSite, pageCookieNames } from "./taskBrowser";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -84,7 +85,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
     await focusOn(rule());
     await rule().selectOption("automatic");
     await expect(rule()).toHaveValue("automatic");
-    await launched.page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(launched.page, "privacy");
     await expect(settingsSection(launched.page, "general")).toBeVisible();
     await expect(launched.page.locator("[data-website-sign-ins]")).toHaveCount(0);
     await launched.close();

@@ -92,11 +92,9 @@ describe("a message with pictures for a first mate whose model reads words only"
 
     expect(t.card(FIRSTMATE_FAILURE_CARD_ID)).toBeUndefined();
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
-    expect(card?.title).toBe("Your first mate's model cannot read pictures");
-    expect(card?.body).toContain(
-      "your first mate answers on DeepSeek V4 Pro, which reads words only",
-    );
-    expect(card?.body).toContain("Move to Gemini 3.5 Flash puts your first mate on a model");
+    expect(card?.title).toBe("Your GM's model cannot read pictures");
+    expect(card?.body).toContain("your GM answers on DeepSeek V4 Pro, which reads words only");
+    expect(card?.body).toContain("Move to Gemini 3.5 Flash puts your GM on a model");
     expect(card?.actions.map((action) => [action.label, action.default, action.effect])).toEqual([
       [
         "Move to Gemini 3.5 Flash",
@@ -129,15 +127,15 @@ describe("a message with pictures for a first mate whose model reads words only"
   it("leaves messages without pictures answered on the same model while it waits", async () => {
     const t = install({ firstmate: TEXT_ONLY });
     await t.agent.converse({ text: "what does this dialog say?", images: [pngImage] });
-    await t.agent.converse("what is the crew doing?");
+    await t.agent.converse("what is the helpers doing?");
     await tick();
 
     const seat = t.sessions[0] as FakeSession;
     expect(seat.prompts).toHaveLength(1);
-    expect(seat.prompts[0]).toContain("what is the crew doing?");
+    expect(seat.prompts[0]).toContain("what is the helpers doing?");
     expect(seat.prompts[0]).not.toContain("what does this dialog say?");
     expect(seat.promptImages[0]).toBeUndefined();
-    seat.emitTurnEnd("The crew is idle.");
+    seat.emitTurnEnd("The helpers are idle.");
     seat.resolveNextPrompt();
     await tick();
 
@@ -149,7 +147,7 @@ describe("a message with pictures for a first mate whose model reads words only"
 
   it("waits rather than riding a running turn as a steer", async () => {
     const t = install({ firstmate: TEXT_ONLY });
-    await t.agent.converse("what is the crew doing?");
+    await t.agent.converse("what is the helpers doing?");
     const seat = t.sessions[0] as FakeSession;
     expect(seat.isStreaming()).toBe(true);
 
@@ -158,7 +156,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     expect(seat.steers).toEqual([]);
     expect(t.card(FIRSTMATE_PICTURES_CARD_ID)).toBeDefined();
 
-    seat.emitTurnEnd("The crew is idle.");
+    seat.emitTurnEnd("The helpers are idle.");
     seat.resolveNextPrompt();
     await tick();
     expect(seat.prompts).toHaveLength(1);
@@ -178,7 +176,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     expect(t.sessions.at(-1)?.prompts).toEqual([]);
     expect(t.waitingWords()).toEqual(["what does this dialog say?"]);
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
-    expect(card?.body).toContain("your first mate answers on Kimi K3, which reads words only");
+    expect(card?.body).toContain("your GM answers on Kimi K3, which reads words only");
     expect(card?.actions[0]?.label).toBe("Move to Gemini 3.5 Flash");
   });
 
@@ -203,9 +201,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     await tick();
 
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
-    expect(card?.body).toContain(
-      "None of your models that can answer your first mate reads pictures.",
-    );
+    expect(card?.body).toContain("None of your models that can answer your GM reads pictures.");
     expect(card?.actions.map((action) => [action.label, action.default, action.effect])).toEqual([
       ["Open settings", true, { kind: "open", target: "settings" }],
     ]);

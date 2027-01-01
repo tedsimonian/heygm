@@ -59,19 +59,33 @@ const cart = {
 };
 
 /** A cartridge, 1.5 wide and 1.9 high, facing you. */
-export function cartridge(step: number, last = false) {
+export function cartridge(label: number, place: number) {
 	const g = new THREE.Group();
 	const c = canvas(124, 106);
-	drawLabel(c.getContext('2d')!, last ? LABELS.length - 1 : step % LABELS.length);
+	drawLabel(c.getContext('2d')!, label % LABELS.length);
 	const texture = pixelTexture(c);
 	texture.generateMipmaps = true;
 	texture.minFilter = THREE.LinearMipmapLinearFilter;
 	texture.anisotropy = 4;
-	const label = mesh(cart.label, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
-	label.castShadow = false;
-	const shell = last ? paint.yellow : shells[(step + Math.floor(step / 4)) % 4];
-	g.add(mesh(cart.body, shell), mesh(cart.foot, paint.ink), mesh(cart.pins, paint.gold), mesh(cart.paper, paint.cream), label);
+	const front = mesh(cart.label, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }));
+	front.castShadow = false;
+	const shell = shells[(place + Math.floor(place / 4)) % 4];
+	g.add(mesh(cart.body, shell), mesh(cart.foot, paint.ink), mesh(cart.pins, paint.gold), mesh(cart.paper, paint.cream), front);
 	return g;
+}
+
+const port = {
+	body: many([block(1.5, 0.16, 0.12, 0.04, [0, 0, 0.2]), block(1.5, 0.16, 0.12, 0.04, [0, 0, -0.2]), ...[-0.7, 0.7].map((x) => block(0.14, 0.24, 0.5, 0.04, [x, 0, 0])), block(1.4, 0.06, 0.4, 0.02, [0, -0.08, 0], 1)]),
+	legs: many([-3, -2, -1, 0, 1, 2, 3].map((i) => block(0.07, 0.1, 0.1, 0.01, [i * 0.18, -0.14, 0.1], 1))),
+	lamps: many([-0.7, 0.7].map((x) => block(0.07, 0.07, 0.04, 0.01, [x, 0, 0.26], 1))),
+};
+
+/** The connector on the board that a cartridge plugs into. Its lamps turn green when it holds one. */
+export function makeConnector() {
+	const group = new THREE.Group();
+	const lamp = new THREE.MeshBasicMaterial({ toneMapped: false });
+	group.add(mesh(port.body, paint.ink), mesh(port.legs, paint.gold), new THREE.Mesh(port.lamps, lamp));
+	return { group, light: (on: boolean) => lamp.color.set(on ? '#5ff0b4' : '#ffbe2e') };
 }
 
 /** The console, 6.4 wide and 3.5 high, facing you. Its cartridge slot is at the top. */

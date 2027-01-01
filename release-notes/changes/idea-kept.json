@@ -1,0 +1,16 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "idea-kept-before-ai",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Your idea is kept while you connect your AI",
+      "body": "If you type a game idea before an AI is connected, HeyGM now takes you to the page where you connect one, and your idea is still in the box after that. And when you press No, just talk, the GM knows that you only want to talk, so it does not start its questions for a new game.",
+      "noPicture": "One short line is new on the welcome page.",
+      "noDocsSite": "The public help pages for making a game are not written yet, and no page describes this screen.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

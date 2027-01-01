@@ -13,7 +13,7 @@ HeyGM never uploads, publishes or posts. It gets the files and words ready, give
 
 | Size | What goes in | How fast |
 |---|---|---|
-| **Urgent fix** | Only what is in the "now" group of game-player-feedback, plus a small and safe fix for a crash many players meet | As soon as it is checked |
+| **Urgent fix** | Only this: the game does not start, saves are lost, players cannot go on, private details leak, something paid for is missing, or a small and safe fix for a crash many players meet | As soon as it is checked |
 | **Patch** | Several fixes and small changes | When enough is ready |
 | **Content update** | New things to do | Planned and told ahead |
 
@@ -46,7 +46,7 @@ Write three lines before it goes out:
 
 Use every step the store has: first a few testers on a hidden test version, then a small share of players, then everyone. Not every store has all of them.
 
-Then watch. Look at crash reports and new messages after about an hour, the next day and at the end of the week. Compare with the version before. A new crash that hits many players means stop, and use the way back.
+Then watch. Look at crash reports and at "What players said" on the Roadmap after about an hour, the next day and at the end of the week. Compare with the version before. A new crash that hits many players means stop, and use the way back.
 
 ## 6. Write patch notes
 
@@ -67,14 +67,14 @@ Write the way back and the store's steps in `game/live/release-<version>.md`.
 Keep one file per language in `game/live/notes/<version>/`, named by its language, such as `en-US.md`. Write the main one first. Translate it as a draft with game-languages. Then run:
 
 ```sh
-node <this skill's folder>/scripts/check-notes.mjs --main en-US --stores steam,google-play game/live/notes/1.4.2
+node scripts/check-notes.mjs --main en-US --stores steam,google-play game/live/notes/1.4.2
 ```
 
-It needs Node 20 or newer and nothing else. It checks each store's length limit, missing languages, left-over marks such as TODO, and words only a programmer knows. It cannot tell if the notes are **true**. Read them against the list of changes yourself.
+Run it from this skill's folder, with the full path of the notes in quotes. It needs Node 20 or newer and nothing else. It checks each store's length limit, missing languages, left-over marks such as TODO, and words only a programmer knows. It cannot tell if the notes are **true**. Read them against the list of changes yourself.
 `--play game/live/notes/1.4.2-google-play.txt` also writes them in the form Google Play wants to be pasted.
 For the first release on a store, do not list fixes: nobody there met the faults. Say what the game is.
 
-Give the person the finished text and the store's steps. After it is out, update `game/live/fix-list.md` and `game/live/fixed.json`.
+Give the person the finished text and the store's steps. After it is out, add each fixed crash to `game/live/fixed.json`, as game-crash-reports says.
 
 ## If an update went wrong
 

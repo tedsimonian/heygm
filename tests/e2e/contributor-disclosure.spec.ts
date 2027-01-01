@@ -8,6 +8,7 @@ import { heroShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -59,7 +60,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
       );
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const line = projectLine(page, "repo-meterlab").getByRole("button");
     await expect(line).toBeVisible();
     await pressKey(line, "Enter");
@@ -73,7 +74,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
       row.getByRole("img", { name: PROJECT_POLICY_WORDS.disclosure(true), exact: true }),
     ).toBeVisible();
     await expect(field).toHaveValue(
-      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
     expect(await saved()).toBeNull();
 
@@ -108,7 +109,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
     await pressKey(toggle, " ");
     await expect.poll(saved).toBeNull();
     await expect(field).toHaveValue(
-      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
   } finally {
     await launched.close();

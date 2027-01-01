@@ -213,6 +213,8 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     params: { id: "merge-fix", story: undefined },
     callback: "onShowMergeCard",
   },
+  story: { params: { action: "read", pages: ["Mira"] }, callback: "story" },
+  game_notebook: { params: { action: "read", areas: ["combat"] }, callback: "gameNotebook" },
   check_change: {
     params: {
       diagnosis: {
@@ -275,7 +277,7 @@ describe("the crewmate tool spec", () => {
       const words = (schema as { properties: Record<string, { description?: string }> }).properties
         .check_back?.description;
       expect(words).toContain(
-        "It wakes you even while your card waits on the captain: a check-back hides no card.",
+        "It wakes you even while your card waits on the user: a check-back hides no card.",
       );
     }
   });
@@ -297,7 +299,7 @@ describe("the crewmate tool spec", () => {
       const described = CREWMATE_TOOLS.find((entry) => entry.name === name);
       expect(described?.description.length, name).toBeLessThan(2048);
       expect(described?.description, name).not.toContain("not another program");
-      expect(described?.description, name).not.toContain("When the captain's own words ask");
+      expect(described?.description, name).not.toContain("When the user's own words ask");
     }
     const write = CREWMATE_TOOLS.find((entry) => entry.name === "github_write");
     expect(write?.description).toContain(
@@ -392,7 +394,7 @@ describe("the crewmate tool spec", () => {
       },
     };
     const params = {
-      text: "The captain approved the plan by reply, with the limit at 32.",
+      text: "The user approved the plan by reply, with the limit at 32.",
       needs_firstmate: "start the builder on the approved plan",
       finished: true,
     };
@@ -485,7 +487,7 @@ describe("the crewmate tool spec", () => {
         action: "Start the takeover from the committed branch",
         approach: "workaround",
         hold: "waits",
-        evidence: "The running first mate serves branch_from",
+        evidence: "The running GM serves branch_from",
         nextFact: "The takeover starts on the branch",
       },
       {
@@ -493,7 +495,7 @@ describe("the crewmate tool spec", () => {
         approach: "stronger-model",
         hold: "escalation",
         evidence: "The same check failed after two repairs",
-        nextFact: "The captain picks a model",
+        nextFact: "The user picks a model",
       },
     ];
     const pi = createCrewmateTools(delegate).find((tool) => tool.name === "report");
@@ -518,7 +520,7 @@ describe("the crewmate tool spec", () => {
         {
           action: "Start the takeover from the committed branch",
           hold: "waits",
-          evidence: "The running first mate serves branch_from",
+          evidence: "The running GM serves branch_from",
           nextFact: "The takeover starts on the branch",
           ...way,
         },
@@ -564,7 +566,7 @@ describe("the crewmate tool spec", () => {
       },
     };
     const params = {
-      text: "The documentation-only change is ready for the captain's decision.",
+      text: "The documentation-only change is ready for the user's decision.",
       validation: {
         kind: "plan",
         previousRevision: 0,

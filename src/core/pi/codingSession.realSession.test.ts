@@ -58,7 +58,7 @@ const spec = {
   sessionsDir: "/tmp/crewmates/task-1/sessions",
   agentDir: "/tmp/pi-agent",
   modelRuntime: { getModels: () => catalogue } as unknown as ModelRuntime,
-  systemPrompt: "You are a crewmate.",
+  systemPrompt: "You are a helper.",
 };
 
 /** The crewmate's coding session on Pi, from the factory, the way its owner opens it. */

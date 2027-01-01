@@ -97,7 +97,7 @@ describe("one task status", () => {
       backlogSince: 9,
       backlogStop: { by: "crewmate", why, until: "a maintainer replies" },
     });
-    expect(own).toMatchObject({ mark: "backlog", reason: `Stopped by its crewmate · ${why}` });
+    expect(own).toMatchObject({ mark: "backlog", reason: `Stopped by its helper · ${why}` });
     const review = read({
       status: "active",
       activity: "idle",
@@ -123,9 +123,9 @@ describe("one task status", () => {
   // Start off", since starting it means asking the first mate to work on it
   // (the captain's message 7874).
   it("reads a task handed to the first mate as Working with it, and one not yet handed as its Start", () => {
-    expect(taskStatusLabel(read({ firstmate: "handed" }))).toBe("Working · With your first mate");
+    expect(taskStatusLabel(read({ firstmate: "handed" }))).toBe("Working · With your GM");
     expect(taskStatusLabel(read({ firstmate: "assigned" }))).toBe(
-      "Backlog · Your first mate does it when you press Start",
+      "Backlog · Your GM does it when you press Start",
     );
   });
   // The task's goal (INF-11647, part waiting-model-move): "while it runs,
@@ -238,7 +238,11 @@ describe("one task status", () => {
     expect(read({ ...idle, blockedBy: [] }).waitsOn).toBeUndefined();
     expect(
       read({ status: "active", activity: "idle", waitingCardId: "c", waitingCardMerges: true }),
-    ).toMatchObject({ mark: "waiting", word: "Waiting on you", reason: "Waiting for your merge" });
+    ).toMatchObject({
+      mark: "waiting",
+      word: "Waiting on you",
+      reason: "Ready to add to the game",
+    });
   });
   it("reads open work by its start policy, with a blocker or hold as the reason", () => {
     expect(

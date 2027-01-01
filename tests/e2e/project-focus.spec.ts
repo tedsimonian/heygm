@@ -14,7 +14,7 @@ import { elsewhereWords } from "../../src/shared/projectFocus";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { emberCrew, waitForFirstmateIdle } from "./crew";
+import { crewLooks, waitForFirstmateIdle } from "./crew";
 import { askFirstmate, conversation, conversationView, yourBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -317,7 +317,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
     await test.step("a message from the main box names the focused project as the filter", async () => {
       expect(await filterLineFor(launched, "Fix the login bug")).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -382,7 +382,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         }),
       ).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -395,7 +395,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
         ),
       ).toEqual(
         expect.stringMatching(
-          /^INF "heygm" - the project filter at the top of the captain's window\./,
+          /^INF "heygm" - the project filter at the top of the user's window\./,
         ),
       );
     });
@@ -419,7 +419,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
           ),
         ).toEqual(
           expect.stringMatching(
-            /^INF "heygm" - the project filter on the captain's phone, which they wrote from\./,
+            /^INF "heygm" - the project filter on the user's phone, which they wrote from\./,
           ),
         );
         const all = "What waits on me today? all";
@@ -427,7 +427,7 @@ test("under focus the stack holds other projects' cards back and Activity hides 
           await filterLineFor(launched, all, () => phone.invoke("inf:converse", [{ text: all }])),
         ).toEqual(
           expect.stringMatching(
-            /^every project - the captain's latest message came from their phone, whose project filter is at All projects/,
+            /^every project - the user's latest message came from their phone, whose project filter is at All projects/,
           ),
         );
       } finally {
@@ -733,14 +733,16 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     await expect
       .poll(() => dockSummaryParts(page, "now"))
       .toEqual(["1 waiting", "1 working", "2 idle"]);
-    // The stage paints the job's crewmate ember, and only it; its spoken
+    // The stage shows the job's crewmate at work, and only it; its spoken
     // count keeps the checks wait among the working (INF-676). The stage
     // is hidden while a card is shown, so the decision is put away first;
     // it still waits on the captain.
     await cardLeave(page).click();
     await stageAtRest(page);
     await expect(count(page, "waiting")).toHaveText("1");
-    await expect.poll(() => emberCrew(page)).toBe(1);
+    await expect
+      .poll(async () => Object.values(await crewLooks(page)).filter((look) => look === "working"))
+      .toHaveLength(1);
     await expect(page.locator('canvas[data-crew-layer="near"]')).toHaveAttribute(
       "aria-label",
       /2 working/,

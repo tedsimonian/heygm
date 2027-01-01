@@ -172,7 +172,7 @@ async function expectOffer(
   await expect(panel.locator("[data-update-line]")).toContainText(offer.version);
   await expect(panel.locator("[data-update-installed]")).toContainText(offer.installed);
   await expect(panel.getByText(upgradeCommandFor(offer.channel), { exact: true })).toBeVisible();
-  // The top bar's right end, with the indicator and the open panel.
+  // The open tray, with the studio behind it.
   const box = await panel.boundingBox();
   const pageWidth = await page.evaluate(() => window.innerWidth);
   if (box) {
@@ -184,6 +184,7 @@ async function expectOffer(
     });
   }
   // INF-3405, the captain's direction B: the offered version is the link to its release page.
+  await panel.locator("summary").click();
   await panel.getByRole("button", { name: offer.version, exact: true }).click();
   await expect
     .poll(() => app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []))
@@ -380,8 +381,8 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     UPDATE_NOTICES.available("0.8.14-alpha.106"),
   );
   const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-  await expect(choice.getByRole("radio", { name: "Alpha", exact: true })).toBeChecked();
-  await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
+  await expect(choice.getByRole("radio", { name: "Beta", exact: true })).toBeChecked();
+  await pressKey(choice.getByRole("radio", { name: "Beta", exact: true }), "ArrowLeft");
   await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
   await expect(version.locator("[data-update-line]")).toContainText(
     UPDATE_NOTICES.available("0.8.13"),
@@ -461,7 +462,7 @@ test("a window controlling another computer chooses that computer's channel", as
     const row = page.locator('[data-setting="update-channel"]');
     await expect(row).toContainText(m.settingsUpdateChannelFollowsHome({ name: "Home computer" }));
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
-    await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
+    await pressKey(choice.getByRole("radio", { name: "Beta", exact: true }), "ArrowLeft");
     await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
     await expect
       .poll(() => updateStatus(home.page))

@@ -5,7 +5,13 @@ import {
   isDiscordId,
   parseDiscordLink,
 } from "@shared/discord";
-import type { IntegrationEventItem, IntegrationEventSpec, IntegrationLook } from "../../binding";
+import type {
+  IntegrationEventItem,
+  IntegrationEventSpec,
+  IntegrationLook,
+  IntegrationTell,
+  ToldMessage,
+} from "../../binding";
 import {
   asList,
   asRaw,
@@ -348,6 +354,7 @@ export function discordEventLooks(now: () => number) {
     context: LookContext,
     cursor: string | null,
     filter: Filter,
+    tell?: IntegrationTell,
   ): Promise<IntegrationLook> => {
     const id = channelOf(filter?.channel ?? "");
     // i18n-exempt: words served to the agents, which stay English
@@ -357,6 +364,8 @@ export function discordEventLooks(now: () => number) {
     // i18n-exempt: words served to the agents, which stay English
     if (said && !from) throw new DiscordLookError("from takes a Discord member's ID or mention.");
     const channel = asRaw(await ask(context, { path: `channels/${id}` }));
+    if (tell && FORUM_TYPES.has(channel.type as number))
+      return lookThreads(row, context, cursor, filter, tell);
     if (FORUM_TYPES.has(channel.type as number))
       throw new DiscordLookError(
         // i18n-exempt: words served to the agents, which stay English
@@ -368,19 +377,27 @@ export function discordEventLooks(now: () => number) {
       if (server && newest && isDiscordId(newest) && after(newest, at))
         await checkHistory(row, context, channel, server);
     };
-    if (cursor === null || !isDiscordId(cursor)) {
+    const place = cursor === null && tell ? idAt(tell.since) : cursor;
+    if (place === null || !isDiscordId(place)) {
       const at = await newestMessage(context, id);
       if (at === undefined) await hidden("0");
       // An empty channel's own id is older than any message it will hold.
       return placed(at ?? id, cursor);
     }
-    const { messages, at } = await messagesAfter(context, id, cursor);
-    if (messages.length === 0) await hidden(cursor);
+    const { messages, at } = await messagesAfter(context, id, place);
+    if (messages.length === 0) await hidden(place);
     const told = messages.filter(
       (message) =>
         written(message, context.bot) &&
         (from === undefined || text(asRaw(message.author).id) === from),
     );
+    if (tell)
+      return {
+        cursor: at,
+        items: [],
+        told: told.map((message) => toldOf(message, server, id)),
+        ...channelNamed(channel),
+      };
     if (told.length === 0) return { cursor: at, items: [] };
     const where = server
       ? await placeWords(row, context, { ...channel, id }, server)
@@ -483,6 +500,7 @@ export function discordEventLooks(now: () => number) {
     context: LookContext,
     cursor: string | null,
     filter: Filter,
+    tell?: IntegrationTell,
   ): Promise<IntegrationLook> => {
     const id = channelOf(filter?.channel ?? "");
     // i18n-exempt: words served to the agents, which stay English
@@ -501,7 +519,8 @@ export function discordEventLooks(now: () => number) {
       const from = Math.max(msOf(id), archivedBefore ?? 0, ...threads.map(openedAt));
       return placed(placeAt(from, threads), cursor);
     };
-    const place = threadPlace(cursor);
+    const place =
+      cursor === null && tell ? { from: tell.since, seen: [] as string[] } : threadPlace(cursor);
     if (!place) return start();
     const { threads, whole } = await threadsSince(context, id, server, place.from);
     // More was archived since than one look reads, so what opened between is not known.
@@ -514,6 +533,29 @@ export function discordEventLooks(now: () => number) {
       })
       .toSorted((a, b) => openedAt(a) - openedAt(b) || byId(a, b));
     const from = Math.max(place.from, ...fresh.map(openedAt));
+    if (tell) {
+      const told: ToldMessage[] = [];
+      for (const thread of fresh) {
+        const own = text(thread.id) as string;
+        if (text(thread.owner_id) === context.bot) continue;
+        // A post's first message has the post's own id; one taken away leaves the post's name.
+        const path = `channels/${own}/messages/${own}`;
+        const first = asRaw(await ask(context, { path }).catch(() => undefined));
+        told.push({
+          ...toldOf({ ...first, id: own }, server, own),
+          words: [text(thread.name), text(first.content)].filter(Boolean).join("\n"),
+          who: text(thread.owner_id),
+          at: openedAt(thread),
+          link: `https://discord.com/channels/${server}/${own}`,
+        });
+      }
+      return {
+        cursor: placeAt(from, threads, from === place.from ? place.seen : []),
+        items: [],
+        told,
+        ...channelNamed(channel),
+      };
+    }
     const items: IntegrationEventItem[] = [];
     for (const thread of fresh) {
       if (text(thread.owner_id) === context.bot) continue;
@@ -738,8 +780,9 @@ export function discordEventLooks(now: () => number) {
     event: string,
     cursor: string | null,
     filter: Filter,
+    tell?: IntegrationTell,
   ): Promise<IntegrationLook> => {
-    if (event === DISCORD_MESSAGE_POSTED) return lookMessages(row, context, cursor, filter);
+    if (event === DISCORD_MESSAGE_POSTED) return lookMessages(row, context, cursor, filter, tell);
     if (event === DISCORD_THREAD_OPENED) return lookThreads(row, context, cursor, filter);
     if (event === DISCORD_MENTIONED) return lookMentions(row, context, cursor, filter);
     if (event === DISCORD_DIRECT_MESSAGE) return lookDirect(row, context, cursor);
@@ -803,6 +846,23 @@ function authorOf(message: Raw): string {
   // Discord marks a webhook's author as a bot too, so the webhook is read first.
   const kind = message.webhook_id ? "webhook" : author.bot === true ? "bot" : "";
   return whoWords(nameOf(author), text(author.id) ?? "", kind);
+}
+
+function channelNamed(channel: Raw): { where?: string } {
+  const shown = oneLine(text(channel.name));
+  return shown ? { where: `#${shown}` } : {};
+}
+
+/** A message with its words, for a look asked to tell them. */
+function toldOf(message: Raw, server: string | undefined, channel: string): ToldMessage {
+  const id = idOf(message) as string;
+  return {
+    id,
+    words: text(message.content) ?? "",
+    who: text(asRaw(message.author).id),
+    at: msOf(id),
+    link: discordMessageLink(server, channel, id),
+  };
 }
 
 function itemOf(

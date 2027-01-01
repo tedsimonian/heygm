@@ -131,6 +131,11 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 
 ## The last turn
 
+This section describes the studio that keeps everything open (`docs/renderer.md`,
+"The side place");
+in the quiet studio the chat holds these rounds whole,
+and the GM's few words stand in for the strip.
+
 The captain's last two rounds, a message with the first mate's reply kept beside it or an answer to a card, sit just above the input, and nothing else does (FI3-1089's plan, the captain's Approve and build: "Working…"; INF-2483's plan, the captain's Approve and build: "turn the mark to orange and spin it"; drawn as INF-1770's Chat layout, the captain's Approve and build: "allow last two rounds of messages instead of one round, with the older one fading a bit", "'working' should not block the user from seeing the last message if there is one" and "looks a bit more like chat for familarity").
 They replace the activity line that used to pass there; the Activity panel keeps every line.
 A round is one thing the captain did and what came back: a message and the reply line kept beside it, or a card round (below).
@@ -138,7 +143,12 @@ A round is one thing the captain did and what came back: a message and the reply
 - **What shows.**
   The newest round sits nearest the input and the older round above it at 50% opacity.
   The captain's words sit on the right in a soft grey bubble (`--fg-1` mixed at 8%, corners 11, 11, 4 and 11 px, padding 2 px by 10 px), `--text-sm` in `--fg-1` on a 22 px row, at most 75% of the width; a message that was only pictures reads "A picture", and one that sent only files names its first file (the conversation shows such a message as its rows alone, "Pictures you sent").
-  The first mate's reply sits 2 px below on the left, plain `--text-sm` in `--fg-1` on a 20 px row, after the first mate's mark, the app's 14 px hexagon in `--accent`, 8 px before the words, at most 80% of the width.
+  The first mate's reply sits 2 px below on the left,
+  plain `--text-sm` in `--fg-1` on a 20 px row,
+  after the first mate's mark,
+  the GM's console at 14 px (`src/renderer/src/design/core/consoleMark.ts`) in `--accent`,
+  8 px before the words,
+  at most 80% of the width.
   Newest ordinary words rest at 75% `--fg-2` mixed with 25% `--fg-3`, and the newest bubble rests at 4% `--fg-1` over transparent (INF-1968, the captain’s C selection).
   Hovering a round or focusing its button lights only that round's words, never its sibling's.
   Resting anywhere on the strip or focusing its button lays one `--bg-3` fill with `--radius-m` corners behind the whole strip, 6 px past it on every side, so a press reads as the strip's (INF-6623's plan, the captain's words: "highlight the whole area"); once the older round has dissolved, the newest round alone takes the pointer across its whole width and the fill covers it, so a press anywhere on it opens the conversation (the captain's choice on INF-6624's review: "Light the whole newest row and open on any click there"), and the fill comes and goes over `--dur-fast` and moves nothing.
@@ -182,15 +192,19 @@ A round is one thing the captain did and what came back: a message and the reply
   The row of a card answer the voice gave in it stands under its bubble, 2 px apart, in the bubble of a card round; its card name opens the conversation at that answer.
   A turn with such a row is 68 px tall and takes the room of both rounds, so the older round leaves for it, and with a card up it keeps the row; once a newer round comes, it draws without it.
   While the voice says an older turn's answer, that round stands at full strength, after it dissolved too.
-  Its mark spins while a request of the turn is open, on the older round too.
+  Its mark works while a request of the turn is open, on the older round too.
 - **Working.**
-  While the first mate's busy signal is up (`firstmate_state`), the newest round's mark turns `--hot`, the ember the app uses for work in flight, over `--dur-fast` and spins one steady turn every 2 seconds; no dots show.
-  Working never takes a reply's place: an operational wake leaves the reply on screen with its own mark spinning beside it.
-  A message with no reply yet shows the spinning mark and "Working…" in `--fg-3` where its reply will go.
-  When the busy signal falls, the mark eases on to its next resting sixth of a turn over `--dur-med` as it fades back to `--accent`; the older round's mark never spins.
-  A card round has no reply line, so while it is the newest round its row starts with the same spinning mark, at least 8 px before the card's glyph, with no words, and stays 22 px.
-  The mark leaves when the busy signal falls (INF-6365's review, the captain's choice: "Spin the first mate's mark beside your card answer").
-  The phone draws the same spinning mark (`MessageComposer.swift`); card threads keep their own working words.
+  While the first mate's busy signal is up (`firstmate_state`),
+  the newest round's mark turns `--hot`,
+  the ember the app uses for work in flight,
+  over `--dur-fast` and three blocks on its screen light up one after another in place of its eyes;
+  no other dots show.
+  Working never takes a reply's place: an operational wake leaves the reply on screen with its own mark at work beside it.
+  A message with no reply yet shows the working mark and "Working…" in `--fg-3` where its reply will go.
+  When the busy signal falls, the mark's eyes come back as it fades to `--accent`; the older round's mark never works.
+  A card round has no reply line, so while it is the newest round its row starts with the same working mark, at least 8 px before the card's glyph, with no words, and stays 22 px.
+  The mark leaves when the busy signal falls (INF-6365's review, the captain's choice: a working mark beside the card answer).
+  The phone keeps the original's spinning mark (`MessageComposer.swift`); card threads keep their own working words.
   Before its turn has started, and after a turn that closed with no words where nothing took effect, the first mate's line is absent and the captain's words stand alone.
 - **The reply line.**
   The core chooses it at the end of each captain turn that read the newest message (`replyLine`; INF-772's plan, the captain's Approve and build).
@@ -210,7 +224,14 @@ A round is one thing the captain did and what came back: a message and the reply
   A failed or paused turn's line is `plainProblem`'s words for it, in `--danger`.
   A message the paused seat keeps says so at once: its receipt (`keptMessageWords`) is the reply line as well as a feed line.
   The core sends it as `firstmate_reply` before the busy signal falls, so the working words turn straight into it as it arrives, and an operational wake never sends one.
-  While the turn that read the newest message writes, its words so far stand in that place, in the reply's color with the mark still spinning, as they arrive (`firstmate_writing`, `FirstmateSessionEvents`): the words of the request running now, with emote marks removed and one still being written held back (`wordsSoFar`), whole each time.
+  While the turn that read the newest message writes,
+  its words so far stand in that place,
+  in the reply's color with the mark still at work,
+  as they arrive (`firstmate_writing`,
+  `FirstmateSessionEvents`):
+  the words of the request running now,
+  with emote marks removed and one still being written held back (`wordsSoFar`),
+  whole each time.
   It stays one reply, never a stream view: a new request of the same turn starts its words over, and the turn's line replaces them in place with no second rise.
   They are live only (`isStreamedEvent`, `docs/connection.md`), so a window that opens mid-turn shows Working… until the next words, and a phone shows Working… until the line.
   When the closing words are the line and differ from it, the core keeps them as written beside it (`replyWords`, the reply's optional `words`), line breaks included, for the conversation.
@@ -382,7 +403,12 @@ The task prompt, a card's reply row (both layouts) and a task's Crewmate tab box
   Every file is bound to its input by key (`main`, the card's id, or a Crewmate tab box's page queue) when it is given, not to whichever input is on screen when it finishes; a result for an input that no longer takes files (its card closed, its reply sending) is dropped.
   Other drafts are never touched.
 - **Where bytes live.**
-  Preparation is local and in renderer memory: nothing is copied before the captain sends, so there is no staging to clean, and drafts (words, paths, chips, recall) stay session-only.
+  Preparation is local and in renderer memory:
+  nothing reaches the first mate's record before the captain sends,
+  so there is no staging to clean;
+  what waits in the box is kept beside it on this computer ("Kept across a close",
+  below),
+  and only recall stays session-only.
   On acceptance the core gives the message its own copies of its pictures (`src/core/attachments.ts`: `<userData>/attachments/<message id>/`, 0700 folders, 0600 files, digest and type recorded, written through a temporary file) and its inbox row names them, so a parked, queued or retried message still has its bytes after a restart (`docs/inbox.md`).
   Its ask row names them too, so they stay with every task the message attaches to and reach the crewmate that takes it (`docs/task-capture.md`, "Pictures stay with the task").
   Originals are never edited, moved or deleted.
@@ -503,6 +529,12 @@ While it records, that field keeps its draft read-only and dimmed, and a mark ro
 Microphone lines and voice errors draw under the field that records (`VoiceNotice`'s `field`), and the main message keeps its own pill and hint.
 Enter in a field that records sends nothing, and Esc there abandons the recording and keeps the draft, before the field's own Escape.
 A field that leaves the page before its words come back hands the recording, its words and its lines to the main message, so nothing said is lost.
+In a view of its own,
+such as the game path (`docs/game-path.md`,
+"Writing and talking"),
+the key and the box's microphone button record only into a field with focus,
+and a field that leaves the page while it records ends the recording,
+since no main message is there to show it.
 Each field keeps its own limit: dictated words are never cut, and a field past its limit says so and sends nothing until trimmed ("The card reply row"; `docs/card-threads.md`, "Pointing at a card"; `docs/task-card-tabs.md`, "Typing").
 The other fields still stop every other key at the field: the dictation key is the one key that passes.
 Under control of a task's browser with focus on its page, the keys the page takes stay the page's: right ⌥ and right ⌃ go to the page and record nothing (`TaskBrowserView.tsx`, `docs/task-browser.md`).
@@ -517,6 +549,38 @@ Enter sends the draft as that message's replacement (`replaces` on the turn), wh
 Esc drops the mark and keeps the draft, so Enter sends it as a new message; a second Esc does what Esc did before.
 The mark stays while the draft is edited, even once the minute ends, and goes with a send or an emptied field; Up marks nothing past the minute, for a send the core refused, or on a view whose changes are off.
 A send the core did not take puts everything back in an empty composer; if the captain has started a new draft, that draft is never overwritten, and the unsent turn waits in `lastSent` for Up.
+
+## Kept across a close
+
+What is typed and not sent outlives the window.
+Closing it (Ctrl+W, ⌘W, its own button), quitting (Ctrl+Q, ⌘Q, the icon's menu), and an update's restart all leave the words where they were typed, and the next window shows them there.
+Nothing asks before the window closes, because there is nothing to lose.
+
+| Piece | Where |
+| --- | --- |
+| Words by the box they were typed in: `typedIn`, `keepTyped`, and `useTyped` for a box that nothing else saves | `src/renderer/src/app/typedWords.ts`, in the window's own storage on this computer (`heygm.typed.<box>`) |
+| Long pastes, files and pictures by the same boxes, at any size a message may carry | `src/renderer/src/app/keptChips.ts`, in the window's own database (`heygm.keptChips`) |
+| The main message, one for each first mate | `src/renderer/src/app/firstMateWords.ts` |
+| A card's reply and a line to a helper | `src/renderer/src/app/keptReplies.ts` |
+
+- **When it is saved.**
+  Words are saved at every change, before the next key, so a close needs no last save and waits for nothing.
+- **When it goes.**
+  Sending, saving, cancelling or emptying a box lets its words go, a reply also goes with its card, and a message goes with a first mate this computer leaves.
+- **Letters typed while the window starts** go on after the kept words, on a line of their own.
+- **A card's words** are also kept at the first mate's computer for every window ("Unsent picks follow you", `docs/card-authoring.md`).
+  The copy here holds the last ones, which that computer may not have heard yet; words another window wrote are never copied here, so an older copy cannot replace them.
+- **The game path, the story, the editors and a job's page** keep the words of each long box under the game, page, decision or job they are about.
+- **Not kept:**
+  a note still being written on a card or a picture,
+  notes queued for a helper on its running page,
+  files waiting beside a new game's idea,
+  one-line names and addresses,
+  a settings page's text before its Save,
+  and words left in the card overlay while no window is open,
+  which wait in memory for the next window (`docs/card-overlay.md`).
+
+A new box that takes more than a line uses `useTyped`, and lets its words go once they are sent or saved.
 
 ## At launch
 
@@ -552,6 +616,14 @@ Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps
 
 ## Tests
 
+- Kept across a close:
+  `firstMateWords.test.ts`,
+  `keptReplies.test.ts` and `settings/automationUnsaved.test.ts` (what is kept,
+  and when it goes),
+  `tests/browser/kept-chips.test.ts` (chips at a message's own size),
+  and `tests/e2e/keep-words.spec.ts` (each way of closing,
+  and each kind of box,
+  in the real window).
 - Files: `src/shared/attachments.test.ts` (classes, paths), `src/core/attachments.test.ts` (copies, picker import, symlinks), `attachments/intake.test.ts` (drops, batches, cancel, late results), and `tests/e2e/file-drop.spec.ts` (real disk-backed Files through the preload bridge, the picker handler, a card reply).
 - The last turn: `src/core/orchestrator/replyLine.test.ts` (the closing words first, a words-only turn's words included, the typed fallbacks, no line when the turn closed with no words and nothing took effect), `firstmateAgent.reply.test.ts` ("FirstmateAgent reply line": the closing words of the turn's last request, never ones written before the newest message was read, an own card's thread answer on the line too, a words-only turn's words with the answer check still retrying, sent before busy falls, kept beside the message, a failure's words, an operational wake leaves it alone), `settingsMigrations.test.ts` (migration 68), `store.test.ts` ("the last turn above the input", an undo line beside the message it names), `LastTurn.test.tsx` (what each bubble says, the revert icon with no words, a taken-back message's marks), `firstmateAgent.takeBack.test.ts` (the undo turn's line on the message taken back), `conversationRead.test.ts` (a taken-back message and a replacement's earlier words), `composer.test.ts` ("replacing the last message": Up inside the minute marks the draft, Enter sends the replacement, Esc keeps the words, no mark past the minute or for a refused send), `tests/e2e/take-back.spec.ts` (the revert icon, Up then Enter, the command and the conversation's marks, with a scripted first mate), `tests/browser/last-turn-whole-words.test.tsx` (at every width from the default window down to a third of it, both lines end on a whole word with the bubble hugging its words), `tests/browser/last-turn-leave.test.tsx` (the round a new message pushes out is gone once its leave has run, a card coming up during the leave included), and `tests/e2e/last-turn.spec.ts` (renderer lane: your message at once, the working bubble, the reply in its place, the input never moving, the keyboard reaching the reply, the closing words as the reply, a card's title, `Started:` and `Filed` when a turn closes with no words, the pair back after a relaunch, a whole turn under reduced motion with the character standing still, a mid-turn message receiving its own reply, and both bubbles reachable below a tallest card at the minimum window).
 - Unit: `composerKeys.test.ts` (the whole Enter table, composing with every modifier; the shell keys, their ranges and joined kills; fence edge cases; the undo keys), `composerHistory.test.ts` (runs, lines, steps, redo, the smallest change), `src/shared/composer.test.ts` (trim, chip boundaries, line endings, the limit band at both limits, words, the hint form that fits), `dictation.test.ts` (each hint's forms), `voiceInput.test.ts` (transcript at the caret; chips inside the shell), `composer.test.ts` ("the multi-line composer") and `stackActions.test.ts` (a reply's lines and its limit), `CardThread.test.tsx` (a message keeps its line breaks), `promptGeometry.test.ts`.

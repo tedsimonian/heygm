@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-multiplayer",
+      "kind": "feature",
+      "title": "Make games people play together",
+      "body": "Ask for a multiplayer game, and HeyGM helps you pick how players connect, tries the game on a bad internet connection and says what nobody has tested yet. It can also read your match results and tell you which choices are too strong, or that it is too early to know.",
+      "area": "crewmates",
+      "noPicture": "The help is in how the crew builds a game, so no screen of the app changes.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

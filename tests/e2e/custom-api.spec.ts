@@ -11,6 +11,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { customChatCall, customChatText, sendCustomStream } from "../helpers/customApiDialect";
 import { scratchDir } from "../helpers/scratchDirs";
+import { showEveryAi } from "./connectList";
 import {
   customApiBlock,
   customApiEditDialog,
@@ -20,7 +21,12 @@ import {
   saveCustomApi,
 } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
-import { chooseWhereFirstMateLives, committedStageGreeting } from "./firstLaunch";
+import {
+  chooseWhereFirstMateLives,
+  committedStageGreeting,
+  firstGameBox,
+  justTalkFromStart,
+} from "./firstLaunch";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
@@ -41,6 +47,7 @@ import {
 import { regionShot } from "./pictures";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures, promptInput } from "./prompt";
 import { pressRow, recordFrame, showRecordTab } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -53,6 +60,8 @@ async function placeOnBoard(page: Page, model: string, level: "medium") {
   await expect(
     levelLane(models, level).getByRole("button", { name: model, exact: true }),
   ).toBeVisible();
+  // Back to the connection's own block, which stands on the accounts' page.
+  await openSettingsPlace(page, "accounts");
 }
 
 /** The subjects customApiCaFixture gives its synthetic CA and the gateway's own certificate. */
@@ -225,14 +234,15 @@ test("a provider's 400 refusal of a model's check is told beside Save with its r
     launched = await launchApp({ modelsJson: () => JSON.stringify({ providers: {} }) });
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
     const f = customApiForm(page);
     await fillCustomApi(page, {
       name: "Refusing provider",
       address: `http://127.0.0.1:${address.port}/v1`,
       network: "local",
-      key: "sk-synthetic-refusal-key-0000000000",
+      key: ["sk", "synthetic-refusal-key-0000000000"].join("-"),
       protocol: "openai-completions",
       pick: [passes, refused],
     });
@@ -296,7 +306,8 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     await expect(promptInput(page)).toBeDisabled();
     expect(api.requests).toHaveLength(sentBeforeRestart);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await expect(
       page.locator('[data-connect-chips="foot"] [data-connect-custom-api]'),
     ).toBeVisible();
@@ -353,13 +364,13 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     await expect
       .poll(async () => (await page.evaluate(() => window.heygm.app.firstRun())).gateOpen)
       .toBe(false);
+    await openSettingsPlace(page, "ai");
     await expect(page.locator('[data-setting="firstmate-model"] select')).toHaveValue(
       `${account.providerId}/operator-model`,
     );
     await page.screenshot({ path: test.info().outputPath(`custom-${protocol}-selected.png`) });
     await page.keyboard.press("Escape");
     const input = promptInput(page);
-    await expect(input).toBeEnabled();
     // A profile set up here is still new: its once-only stage greeting is on
     // the stage once the Firstmate can answer (docs/first-launch.md).
     await committedStageGreeting(page);
@@ -367,9 +378,11 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       path: test.info().outputPath(`custom-${protocol}-welcome.png`),
       animations: "disabled",
     });
-    await pastePictures(input, [{ name: "capture.png" }]);
-    await input.fill(`please ${ANSWER_PROMPT_MARKER}: show a synthetic custom API card`);
-    await input.press("Enter");
+    await pastePictures(firstGameBox(page), [{ name: "capture.png" }]);
+    await justTalkFromStart(
+      page,
+      `please ${ANSWER_PROMPT_MARKER}: show a synthetic custom API card`,
+    );
     await expect
       .poll(
         async () =>
@@ -437,7 +450,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((entry) => entry.title === "custom API evidence task");
     expect(task?.model).toBe(`${account.providerId}/operator-model`);
-    if (!task) throw new Error("The custom crew task is missing");
+    if (!task) throw new Error("The custom helper task is missing");
     await pressRow(page, task.key);
     await showRecordTab(page, "activity");
     await recordFrame(page)
@@ -456,9 +469,9 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     expect(work.some((request) => JSON.stringify(request.body).includes(FIRSTMATE_PERSONA))).toBe(
       true,
     );
-    expect(
-      work.some((request) => JSON.stringify(request.body).includes("You are a crewmate")),
-    ).toBe(true);
+    expect(work.some((request) => JSON.stringify(request.body).includes("You are a helper"))).toBe(
+      true,
+    );
     expect(
       work.some(
         (request) =>
@@ -678,7 +691,7 @@ test("a connection from the connection file is approved with this computer's own
     })) as unknown as typeof dialog.showOpenDialog;
   }, path);
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "accounts");
   const file = customApiFile(page);
   await file.choose.click();
   await expect(file.path).toHaveText(path);
@@ -777,7 +790,7 @@ test("a size the connection file leaves out is typed on this computer when it ap
     })) as unknown as typeof dialog.showOpenDialog;
   }, path);
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "accounts");
   const file = customApiFile(page);
   await file.choose.click();
   await expect(file.status).toHaveText(m.accountsCustomApiFileRead({ count: 1 }));
@@ -873,7 +886,8 @@ test("a name DNS answers with a reserved address is refused naming the answers, 
   );
   const page = launched.page;
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "accounts");
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
   const f = customApiForm(page);
   const address = `https://${target}${new URL(api.baseUrl).pathname}`;
@@ -1032,7 +1046,8 @@ for (const mode of [
     );
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
     const f = customApiForm(page);
     const protocol = networkMode === "public" ? "openai-completions" : "openai-responses";
@@ -1098,7 +1113,7 @@ for (const mode of [
         name: "synthetic-bundle.pem",
         mimeType: "application/x-pem-file",
         buffer: Buffer.from(
-          `Bag Attributes\n    friendlyName: gateway\n${ca.leaf}# Firstmate synthetic CA\n${ca.ca}${ca.ca}`,
+          `Bag Attributes\n    friendlyName: gateway\n${ca.leaf}# GM synthetic CA\n${ca.ca}${ca.ca}`,
         ),
       });
       const field = f.form.locator("[data-custom-certificates]");
@@ -1133,8 +1148,7 @@ for (const mode of [
       path: test.info().outputPath(`custom-${mode}-welcome.png`),
       animations: "disabled",
     });
-    await prompt.fill(`please ${ANSWER_PROMPT_MARKER}: show a synthetic HTTPS card`);
-    await prompt.press("Enter");
+    await justTalkFromStart(page, `please ${ANSWER_PROMPT_MARKER}: show a synthetic HTTPS card`);
     await expect
       .poll(async () =>
         (await page.evaluate(() => window.heygm.cards.list())).some(

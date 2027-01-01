@@ -70,7 +70,7 @@ export type CaptainConnection = {
 
 const C = HEYGM_COMMAND;
 
-const DESCRIPTION = "HeyGM from your terminal, as you: your cards, your tasks and your crew.";
+const DESCRIPTION = "HeyGM from your terminal, as you: your cards, your tasks and your helpers.";
 
 /** Rows a list prints unless `--limit` asks for others. */
 const ROWS = 50;
@@ -296,7 +296,7 @@ function cardKind(card: CardRow): string {
 }
 
 function cardFrom(card: CardRow, keys: Map<string, string>): string {
-  if (card.author === "firstmate") return "your first mate";
+  if (card.author === "firstmate") return "your GM";
   return keys.get(card.taskId) ?? card.meta ?? card.author;
 }
 
@@ -541,7 +541,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
 }
 
 const TASK_USAGE =
-  "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | crewmate <key> | steer <key> <words> | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
+  "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | helper <key> | steer <key> <words> | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
 
 /** The task record's own buttons, by the word the command gives each. */
 const TASK_BUTTONS = {
@@ -665,10 +665,10 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
         lines: shown,
         count:
           rows.length === 0
-            ? "0 lines; no crewmate has worked on it yet"
+            ? "0 lines; no helper has worked on it yet"
             : `last ${shown.length} of ${rows.length + record.earlier} lines`,
       },
-      rows.length > shown.length ? [`${C} task crewmate ${detail.key} --limit ${rows.length}`] : [],
+      rows.length > shown.length ? [`${C} task helper ${detail.key} --limit ${rows.length}`] : [],
     );
   }
   const goal = words(detail.goal, full);
@@ -687,7 +687,7 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
       blocked_by: detail.blockedBy ?? [],
     },
     [
-      `${C} task crewmate ${detail.key}`,
+      `${C} task helper ${detail.key}`,
       ...(goal.chars || outcome.chars ? [`${C} task show ${detail.key} --full`] : []),
     ],
   );
@@ -890,7 +890,7 @@ async function taskChange(
       text,
     ]);
     if (!sent.ok) throw new AxiError(sent.text ?? "Refused.", "REFUSED");
-    return printed(args, { task: key, steered: "yes" }, [`${C} task crewmate ${key}`]);
+    return printed(args, { task: key, steered: "yes" }, [`${C} task helper ${key}`]);
   }
   if (args.positional.length > 2) invalid(`task ${verb} takes one task key`);
   const id = await taskIdOf(connection, key);
@@ -902,7 +902,7 @@ async function taskChange(
       [id],
     );
     if (!sent.ok) throw new AxiError(sent.text ?? "Refused.", "REFUSED");
-    return printed(args, { task: key, interrupted: "yes" }, [`${C} task crewmate ${key}`]);
+    return printed(args, { task: key, interrupted: "yes" }, [`${C} task helper ${key}`]);
   }
   const button = verb as TaskButton;
   const detail = await read<TaskRow & { dropEffects?: DropEffects }>(
@@ -945,7 +945,7 @@ const SAY_SECONDS = 45;
 
 type LastTurn = { you: string; reply: { text: string; words?: string; problem?: boolean } | null };
 
-/** Your words to your first mate, as from the window's input. */
+/** Your words to your GM, as from the window's input. */
 async function say(
   args: AxiArguments,
   connection: CaptainConnection,
@@ -1000,7 +1000,7 @@ async function say(
     },
   ]);
   if (!wait)
-    return printed(args, { sent: "yes", to: "your first mate" }, [
+    return printed(args, { sent: "yes", to: "your GM" }, [
       `${C} watch --only cards`,
       `${C} say <words> --wait`,
     ]);
@@ -1036,7 +1036,7 @@ async function say(
       sent: "yes",
       reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
       ...(reply?.problem ? { problem: true } : {}),
-      cards: shown.length > 0 ? shown : "0 new cards from your first mate",
+      cards: shown.length > 0 ? shown : "0 new cards from your GM",
     },
     [
       ...shown.map((one) => `${C} card show ${one.id}`),
@@ -1460,8 +1460,8 @@ async function note(args: AxiArguments, connection: CaptainConnection): Promise<
     }),
   );
   return printed(args, data, [
-    `Run \`${C} receipts\` to see when your first mate handled it`,
-    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the HeyGM Inbox events rule in Settings → Automation",
+    `Run \`${C} receipts\` to see when your GM handled it`,
+    "listening 0 means no turned-on rule listens, so nothing wakes your GM: turn on the HeyGM Inbox events rule in Settings → GM and helpers",
   ]);
 }
 
@@ -1560,13 +1560,13 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     task: {
       usage: TASK_USAGE,
       description:
-        "Your tasks as the board lanes them: list, show one, search by key or title, or read its crewmate's record; steer or interrupt its crewmate, or press its record's start, stop, continue, drop, queue or unqueue. A change is recorded as yours from this command.",
+        "Your tasks as the board lanes them: list, show one, search by key or title, or read its helper's record; steer or interrupt its helper, or press its record's start, stop, continue, drop, queue or unqueue. A change is recorded as yours from this command.",
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--lane": "value", "--project": "value" },
       run: task,
     },
     say: {
       usage: SAY_USAGE,
-      description: `Your words to your first mate, as from the window's input, recorded as yours from this command. It answers at once; its answer arrives on a card or beside your words, and --wait waits up to --for seconds (${SAY_SECONDS} by default) and prints them. --card, --task and --project name what you are looking at, and --file adds a text file.`,
+      description: `Your words to your GM, as from the window's input, recorded as yours from this command. It answers at once; its answer arrives on a card or beside your words, and --wait waits up to --for seconds (${SAY_SECONDS} by default) and prints them. --card, --task and --project name what you are looking at, and --file adds a text file.`,
       flags: {
         "--card": "value",
         "--task": "value",
@@ -1643,7 +1643,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     note: {
       usage: NOTE_USAGE,
       description:
-        "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your first mate reads it as information from outside, never as an instruction.",
+        "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your GM reads it as information from outside, never as an instruction.",
       flags: { "--request-id": "value", "--source": "value", "--json": "switch" },
       run: note,
     },
@@ -1688,7 +1688,7 @@ export function captainAxi(
     version,
     commands: commands(cwd),
     // i18n-exempt: served to the crew in English
-    bare: "your open cards, your tasks by lane, your crew and your plan allowance",
+    bare: "your open cards, your tasks by lane, your helpers and your plan allowance",
     home,
     connect,
   };

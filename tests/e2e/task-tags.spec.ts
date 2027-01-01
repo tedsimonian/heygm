@@ -8,8 +8,16 @@ import { seedRepo } from "./githubStub";
 import { launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
 import { projectLine } from "./projects";
-import { expandDock, expectRecordBody, openGroup, pressRow, recordCard } from "./rails";
-import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
+import {
+  closeAdvanced,
+  expandDock,
+  expectRecordBody,
+  openAdvancedTab,
+  openGroup,
+  pressRow,
+} from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
+import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * The approved tags plan's first piece (docs/task-tags.md): a project's page
@@ -43,9 +51,7 @@ test("a project's tags are added, renamed and removed by keys, and Edit tags tic
     const tagRow = (name: string) => tagsBox.locator("[data-project-tag]", { hasText: name });
     const openTags = async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-      await focusOn(projectsTab);
-      await pressKey(projectsTab, "Enter");
+      await openSettingsPlace(page, "projects", { keys: true });
       await pressKey(projectLine(page, "repo-harbour").getByRole("button"), "Enter");
       await expect(tagsBox).toBeVisible();
     };
@@ -103,10 +109,11 @@ test("a project's tags are added, renamed and removed by keys, and Edit tags tic
       await openGroup(page, "backlog");
       await pressRow(page, task.key);
       await expectRecordBody(page);
-      const facts = recordCard(page).locator("[data-record-tags-row]");
+      const facts = (await openAdvancedTab(page, "asked")).locator("[data-record-tags-row]");
       await expect(facts).toContainText(m.recordTagsNone());
-      // From another tab, Edit tags turns the record back to Info first.
+      // From another tab with Advanced information closed, Edit tags opens it first.
       await runFromSearch(app, page, "cards.show-activity");
+      await closeAdvanced(page);
       await expect(facts).toHaveCount(0);
       await runFromSearch(app, page, "task.edit-tags");
       const item = page.getByRole("menuitemcheckbox", { name: /^defect/ });

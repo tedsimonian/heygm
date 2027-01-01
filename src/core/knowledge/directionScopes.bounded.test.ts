@@ -8,7 +8,7 @@
  * The rules, from the plan and the captain's answers, never from the code:
  * 1. The first mate reads every direction. A crewmate reads an Everywhere
  *    direction whatever its project, one added after the direction was
- *    kept included, and its own project's; never a First mate only one or
+ *    kept included, and its own project's; never a GM only one or
  *    another project's. A crewmate on a task with no project reads the
  *    Everywhere directions alone.
  * 2. A direction is a yes on a task - a kept yes and a cited override alike -
@@ -20,7 +20,7 @@
  *    widening it to Everywhere needs the captain's words cited, and without
  *    them nothing is saved.
  *
- * Bound: the scopes Everywhere, First mate only and two projects; heard or
+ * Bound: the scopes Everywhere, GM only and two projects; heard or
  * not; crewmates of those two projects, of a third registered before or
  * after the directions were kept, and of a task with no project; and every
  * move between the four scopes, cited or not.
@@ -80,8 +80,8 @@ describe("who reads each direction scope, and which count as a yes", () => {
             op: "add",
             id: idOf(scope, heard),
             scope,
-            text: `A rule kept for ${scope}, ${heard ? "in the captain's words" : "on the first mate's judgment"}.`,
-            reason: "The captain set it.",
+            text: `A rule kept for ${scope}, ${heard ? "in the user's words" : "on the GM's judgment"}.`,
+            reason: "The user set it.",
             ...(heard ? { heard: { from: "turn" as const } } : {}),
           });
         }
@@ -120,7 +120,7 @@ describe("who reads each direction scope, and which count as a yes", () => {
         );
         for (const { scope, heard } of cases) {
           const id = idOf(scope, heard);
-          const label = `${id} for a crewmate in ${project.name}`;
+          const label = `${id} for a helper in ${project.name}`;
           expect(crew.has(id), label).toBe(reads(project.id, scope));
           const yes = reads(project.id, scope) && heard;
           expect(yeses.has(`d:${id}`), label).toBe(yes);
@@ -139,7 +139,7 @@ describe("who reads each direction scope, and which count as a yes", () => {
             id: "moving",
             scope: from,
             text: "Ask me before any release.",
-            reason: "The captain set it.",
+            reason: "The user set it.",
             heard: { from: "turn" },
           });
           const label = `${from} to ${to}, ${cited ? "cited" : "uncited"}`;
@@ -149,11 +149,11 @@ describe("who reads each direction scope, and which count as a yes", () => {
               id: "d:moving",
               text: "Ask me before any release.",
               scope: to,
-              reason: "The captain moved it.",
+              reason: "The user moved it.",
               ...(cited ? { heard: { from: "turn" as const } } : {}),
             });
           const refused = to === EVERYWHERE_SCOPE && from !== EVERYWHERE_SCOPE && !cited;
-          if (refused) expect(move, label).toThrow(/only on the captain's own words or click/);
+          if (refused) expect(move, label).toThrow(/only on the user's own words or click/);
           else move();
           const read = knowledge.directions.read({ id: "moving" });
           if (read.state !== "ready") throw new Error(`${label}: unreadable`);

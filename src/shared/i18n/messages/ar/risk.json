@@ -1,8 +1,8 @@
 {
   "riskBehavior": "السلوك",
-  "riskBehaviorHigh": "يغيّر ما يحدث افتراضيًا",
+  "riskBehaviorHigh": "يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره",
   "riskBehaviorLow": "لا شيء، أو إصلاح خلل",
-  "riskBehaviorMedium": "يضيف شيئًا يختار الشخص تفعيله",
+  "riskBehaviorMedium": "يضيف شيئًا أو يغيّره كما طُلب",
   "riskBlast": "نطاق الأثر",
   "riskBlastHigh": "واسع: شيفرة مشتركة أو مناطق كثيرة",
   "riskBlastLow": "ضيق: منطقة واحدة",
@@ -27,7 +27,7 @@
   "riskSensitivityLow": "لا شيء",
   "riskSensitivityMedium": "بيانات أو إعدادات محفوظة",
   "riskUndo": "التراجع",
-  "riskUndoHigh": "صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج",
+  "riskUndoHigh": "صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج",
   "riskUndoLow": "يُلغى التغيير وينتهي الأمر",
   "riskUndoMedium": "يحتاج خطوة: نُقلت بيانات أو إعدادات محفوظة"
 }

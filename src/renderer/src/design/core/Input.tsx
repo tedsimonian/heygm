@@ -32,9 +32,10 @@ export function fieldStyle(
     fontSize: size === "lg" ? "var(--text-md)" : "var(--text-base)",
     color: "var(--fg-1)",
     background: "var(--surface-input)",
-    border: `1px solid ${focus ? "var(--line-2)" : "var(--line-1)"}`,
+    border: `2px solid ${focus ? "var(--control-edge)" : "var(--control-line)"}`,
     borderRadius: "var(--radius-m)",
-    padding: size === "lg" ? "14px 20px" : "9px 14px",
+    minHeight: size === "lg" ? 52 : "var(--control-height)",
+    padding: size === "lg" ? "13px 18px" : "8px 14px",
     outline: "none",
     boxShadow: focus ? "var(--focus-ring)" : "none",
     transition:

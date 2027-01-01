@@ -102,7 +102,7 @@ function home() {
         send: async () => new Response("{}", { headers: { "content-type": "application/json" } }),
       }),
     );
-    /** The captain's click on a card's button, as the card's chrome sends it. */
+    /** The user's click on a card's button, as the card's chrome sends it. */
     const press = async (id: string, label: string) => {
       const effect = stack.get(id)?.actions.find((action) => action.label === label)?.effect;
       if (effect?.kind !== "host" || effect.op !== "secrets-decision" || !effect.arg)
@@ -216,6 +216,9 @@ describe("Secrets cards across a restart", () => {
 
     h.custody.state = "locked";
     const locked = h.start();
+    // A real restart ends the earlier run. Here it stays alive, so the opening its start
+    // began has to end while Secrets are locked, or it would write beside the next run's.
+    await locked.secrets.resumeUses();
     await locked.secrets.resumeAsks();
     locked.tasks.close("stream", {
       status: "done",

@@ -18,8 +18,8 @@ Read from each store's own pages on 26 December 2026. Stores change their rules,
 
 ## Epic Games Store
 - **Go out without a new review:** only for an [update that repairs something broken](https://dev.epicgames.com/docs/epic-games-store/publishing-tools/publishing-process/patch-live-builds). Use **Make live update** and the type **Bugfix**. New content, a new platform or a change to the age rating needs a review, so plan extra time.
-- **Go back:** we found no page on it. Ask Epic's support before the first update, and keep the older build ready to upload.
-- **Notes:** we found no rule or limit in Epic's public pages. Look in the Developer Portal.
+- **Go back:** ask Epic's support how before the first update, and keep the older build ready to upload.
+- **Notes:** look for the rules in the Developer Portal.
 
 ## Google Play
 - **Notes:** at most [500 characters for each language](https://support.google.com/googleplay/android-developer/answer/9859348), with the language around them, such as `<en-US>`. No advertising, and no asking players to do something.

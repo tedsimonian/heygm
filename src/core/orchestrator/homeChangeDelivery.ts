@@ -55,7 +55,14 @@ export function startHomeChangeDelivery({
   step,
   holdUpdates,
   boardRows,
+  playtests,
+  isGame,
+  judge,
 }: {
+  /** The playtester HeyGM's checks of a game run through (docs/game-map.md). */
+  playtests?: ChangeDeliveryOptions["playtests"];
+  isGame: (repoId: string) => Promise<boolean>;
+  judge: ChangeDeliveryOptions["judge"];
   tasks: TaskService;
   repos: RepoRegistry;
   forgeFor: ConstructorParameters<typeof WorkflowEvidenceService>[0]["forgeFor"];
@@ -69,7 +76,7 @@ export function startHomeChangeDelivery({
   >;
   paths: AppPaths;
   workspace: ChangeDeliveryOptions["workspace"];
-  runbooks: Pick<Runbooks, "mapPart" | "cardSection" | "wakes" | "subscribe">;
+  runbooks: Pick<Runbooks, "isOn" | "mapPart" | "cardSection" | "wakes" | "subscribe">;
   ticker: Pick<Ticker, "now" | "register">;
   inbox: InboxStore;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
@@ -144,6 +151,9 @@ export function startHomeChangeDelivery({
   });
   const changeDelivery: ChangeDelivery = createChangeDelivery({
     step,
+    playtests,
+    games: { isGame, teachesMaps: () => runbooks.isOn("game-craft") },
+    judge,
     holdUpdates,
     tasks,
     repos,

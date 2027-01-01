@@ -5,7 +5,7 @@ import type {
   Resource,
   Tool,
 } from "@modelcontextprotocol/client";
-import { gameToolOf, isPaidTool, toolStartsOff } from "@shared/gameTools";
+import { gameToolOf, isPaidTool, paidJobOf, toolStartsOff } from "@shared/gameTools";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { z } from "zod";
 import { actionWatchEvent } from "../../answerWatch";
@@ -65,7 +65,7 @@ export const READ_RESOURCE_DESCRIPTION = "Read one of the server's resources by 
 /** What the crew reads beside a paid action. */
 // i18n-exempt: words served to the crew, which stay English
 const PAID_WORDS =
-  "It can cost the captain money or credits, so every call asks them: say the likely cost in the reason, or that you do not know it. After an error or no answer, look the first job up before calling again, since a repeat can charge twice.";
+  "It can cost the user money or credits, so a call asks them unless its listed price fits their limit for paid jobs: say the likely cost in the reason, or that you do not know it. After an error or no answer, look the first job up before calling again, since a repeat can charge twice.";
 /** Resources the read action's offer names; the event's items name every one. */
 const RESOURCES_NAMED = 20;
 
@@ -199,7 +199,13 @@ export function actionsOf(
       effect,
       description: tool.description ?? `The server's ${tool.tool} tool.`,
       ...(tool.destructive && effect !== "reads" ? { destructive: true as const } : {}),
-      ...(paid ? { paid: true as const, offers: PAID_WORDS } : {}),
+      ...(paid
+        ? {
+            paid: true as const,
+            paidJob: (input) => paidJobOf(game, tool.tool, input),
+            offers: PAID_WORDS,
+          }
+        : {}),
       ...(toolStartsOff(game, tool.tool) ? { startsOff: true as const } : {}),
       input: looseInput,
       schema: tool.schema,

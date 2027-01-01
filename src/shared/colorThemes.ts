@@ -453,7 +453,7 @@ export function workOutTheme(seed: ThemeSeed): WorkedOutTheme {
   // i18n-exempt: a theme author's report, never in the window
   if (colorDistance(accent, hot) < APART.accentHot)
     faults.push(
-      `hot ${hot} is too close to accent ${accent}: a working crewmate would look like an idle one. Give hot a hue well away from accent.`,
+      `hot ${hot} is too close to accent ${accent}: a working helper would look like an idle one. Give hot a hue well away from accent.`,
     );
   // i18n-exempt: a theme author's report, never in the window
   if (colorDistance(accent, danger) < APART.accentDanger)
@@ -487,6 +487,9 @@ export function workOutTheme(seed: ThemeSeed): WorkedOutTheme {
     "--accent-hover": accentHover,
     "--accent-dim": rgba(accent, dim),
     "--accent-glow": rgba(accent, dark ? 0.35 : 0.25),
+    "--button-main": accent,
+    "--button-main-hover": accentHover,
+    "--on-button-main": onAccent,
     "--ok": accent,
     "--ok-dim": rgba(accent, dim),
     "--hot": hot,

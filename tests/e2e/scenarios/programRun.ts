@@ -69,7 +69,7 @@ export const programRun: Scenario = () => {
     if (isFirstmate) {
       const { user, results } = sinceLastUser(body);
       if (!user.includes("[user]") || !user.includes(PROGRAM_RUN_PROMPT)) return undefined;
-      if (results.length > 0) return { text: "A crewmate starts the capping program." };
+      if (results.length > 0) return { text: "A helper starts the capping program." };
       return {
         calls: [
           {

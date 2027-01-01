@@ -296,7 +296,7 @@ describe("signing a delivered answer off", () => {
     expect(close?.data?.choice).toBeUndefined();
     if (!record || !close) throw new Error("the answer task did not close");
     expect(taskFeedLine(record, close)?.text).toBe(
-      "Its crewmate signed the answer off under your reply",
+      "Its helper signed the answer off under your reply",
     );
     // Done on a saved answer wakes no one; neither does its crewmate's sign-off.
     expect(inbox.pending(FIRSTMATE_RECIPIENT)).toEqual([]);

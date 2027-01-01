@@ -1195,9 +1195,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
       .prepare("SELECT rule, reasons_json FROM routing_decisions WHERE task_id = ?")
       .get("named-review") as { rule: string; reasons_json: string };
     expect(row.rule).toBe("R0");
-    expect(JSON.parse(row.reasons_json)).toContain(
-      "rule R0: the captain named openai-codex/gpt-5.5",
-    );
+    expect(JSON.parse(row.reasons_json)).toContain("rule R0: the user named openai-codex/gpt-5.5");
     const reason = reasonOf("named-review", named, "openai-codex/gpt-5.5");
     expect(reason).toMatchObject({ rule: "R0", named: true });
     expect(reason && modelReasonLine(reason)).toBe("You asked for this model");

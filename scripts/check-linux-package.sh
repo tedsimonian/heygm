@@ -271,7 +271,7 @@ done'
 # shellcheck disable=SC2016 # the shell in the box expands it
 AS_TESTER='updater='"$UPDATER_DIR"'/heygm-update
 allow='"$UPDATER_DIR"'/heygm-allow-updates
-channel=stable; case "$VERSION" in *-alpha.*) channel=alpha ;; esac
+channel=stable; case "$VERSION" in *-*) channel=alpha ;; esac
 id tester >/dev/null 2>&1 || useradd -m tester
 uid="$(id -u tester)"
 as_tester() { su tester -s /bin/bash -c "$1"; }

@@ -53,19 +53,19 @@ export function InboxSection({
   return (
     <div
       ref={box}
-      className="fm-forges-box fm-integrations-inbox"
+      className="fm-integrations-inbox"
       // Its place in the shared list (src/shared/settingsPlaces.ts), which a card lands on.
       data-setting="inbox"
       data-inbox-section={on ? "on" : "off"}
     >
-      <div className="fm-integrations-inbox-head">
+      <div data-setting-row="">
         <div>
-          <div className="fm-integrations-inbox-title">{INBOX_WORDS.title}</div>
-          <p className="fm-integrations-door-lead">
+          <div data-setting-title="">{INBOX_WORDS.title}</div>
+          <div data-setting-about="">
             {firstMateName === null
               ? INBOX_WORDS.intro
               : m.settingsIntegrationsCommandIntro({ computer: firstMateName })}
-          </p>
+          </div>
         </div>
         <Switch checked={on} disabled={!loaded} aria-label={INBOX_WORDS.toggle} onChange={onTurn} />
       </div>

@@ -51,7 +51,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task ab12 "x": done',
+      '[fm-op] helper 1 reported on task ab12 "x": done',
       "crewmate-report",
       "ab12",
     );
@@ -62,7 +62,7 @@ describe("FirstmateAgent", () => {
     session.resolveNextPrompt();
     await tick();
     expect(session.prompts).toHaveLength(2);
-    expect(session.prompts[1]).toContain("crewmate 1 reported");
+    expect(session.prompts[1]).toContain("helper 1 reported");
     session.resolveNextPrompt();
     await tick();
   });
@@ -74,7 +74,7 @@ describe("FirstmateAgent", () => {
       facts: {
         kind: "idle-stall",
         task: { id: "ab12", title: "Fix" },
-        crewmate: "crewmate 1",
+        crewmate: "helper 1",
         key: "FI3-1",
         idleMs: 20 * 60_000,
         thread: false,
@@ -91,7 +91,7 @@ describe("FirstmateAgent", () => {
     await tick();
     expect(session.prompts).toHaveLength(2);
     const prose = renderWake(wake);
-    expect(prose.startsWith('[fm-op] crewmate 1 on task ab12 "Fix" has been idle for 20m')).toBe(
+    expect(prose.startsWith('[fm-op] helper 1 on task ab12 "Fix" has been idle for 20m')).toBe(
       true,
     );
     expect(session.prompts[1]).toContain(prose);
@@ -135,21 +135,21 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 2 reported on task bb22 "two": done',
+      '[fm-op] helper 2 reported on task bb22 "two": done',
       "crewmate-report",
       "bb22",
     );
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 3 reported on task cc33 "three": done',
+      '[fm-op] helper 3 reported on task cc33 "three": done',
       "crewmate-report",
       "cc33",
     );
@@ -168,14 +168,14 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 2 reported on task bb22 "two": done',
+      '[fm-op] helper 2 reported on task bb22 "two": done',
       "crewmate-report",
       "bb22",
     );
@@ -204,13 +204,31 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
     await tick();
     expect(session.prompts).toHaveLength(1);
     expect(session.prompts[0]).toContain("aa11");
+    session.emitTurnEnd("Noted.");
+    session.resolveNextPrompt();
+    await tick();
+  });
+
+  it("serves a wake saved while the computer's clock was ahead at once", async () => {
+    let behind = 0;
+    const { agent, db, session } = setup({ coalesceMs: 10_000, now: () => Date.now() - behind });
+    behind = 6 * 3_600_000;
+    notifyProse(
+      db,
+      agent,
+      '[fm-op] helper 1 reported on task aa11 "one": done',
+      "crewmate-report",
+      "aa11",
+    );
+    await tick();
+    expect(session.prompts).toHaveLength(1);
     session.emitTurnEnd("Noted.");
     session.resolveNextPrompt();
     await tick();
@@ -244,7 +262,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task aa11 "one": done',
+      '[fm-op] helper 1 reported on task aa11 "one": done',
       "crewmate-report",
       "aa11",
     );
@@ -256,7 +274,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 2 reported on task bb22 "two": done',
+      '[fm-op] helper 2 reported on task bb22 "two": done',
       "crewmate-report",
       "bb22",
     );
@@ -292,7 +310,7 @@ describe("FirstmateAgent", () => {
       notifyProse(
         db,
         agent,
-        `[fm-op] crewmate reported on task ${key} "x": done`,
+        `[fm-op] helper reported on task ${key} "x": done`,
         "crewmate-report",
         key,
       );
@@ -485,7 +503,7 @@ describe("FirstmateAgent", () => {
     notifyProse(
       db,
       agent,
-      '[fm-op] crewmate 1 reported on task ab12 "x": done',
+      '[fm-op] helper 1 reported on task ab12 "x": done',
       "crewmate-report",
       "ab12",
     );
@@ -532,7 +550,7 @@ describe("FirstmateAgent", () => {
     await agent.converse("do a thing");
     session.rejectNextPrompt("provider exploded");
     await tick();
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem") as Card;
+    const card = cards().find((entry) => entry.title === "Your GM hit a problem") as Card;
     expect(card).toBeDefined();
     expect(card.author).toBe("host");
     expect(card.actions.map((action) => action.effect)).toEqual([
@@ -549,12 +567,8 @@ describe("FirstmateAgent", () => {
     const card = cards().find((entry) => entry.title === PROVIDER_SIGN_IN_TITLE) as Card;
     expect(card).toBeDefined();
     // Product words naming the provider, never Pi's own sign-in help.
-    expect(card.body).toBe(
-      "Your first mate could not reach Grok, which needs you to sign in again.",
-    );
-    expect(
-      cards().find((entry) => entry.title === "Your first mate hit a problem"),
-    ).toBeUndefined();
+    expect(card.body).toBe("Your GM could not reach Grok, which needs you to sign in again.");
+    expect(cards().find((entry) => entry.title === "Your GM hit a problem")).toBeUndefined();
   });
 
   it("surfaces a provider-failed turn: the error card plus a turn_failed feed event (REPRO A)", async () => {
@@ -569,7 +583,7 @@ describe("FirstmateAgent", () => {
       taskId: "firstmate",
       error: "fm-mock mock-1: Error Code null: Internal error during token generation",
     });
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem") as Card;
+    const card = cards().find((entry) => entry.title === "Your GM hit a problem") as Card;
     expect(card).toBeDefined();
     expect(card.body).toContain(
       "fm-mock mock-1: Error Code null: Internal error during token generation",
@@ -584,7 +598,7 @@ describe("FirstmateAgent", () => {
     session.emitTurnFailed("Connection error.");
     session.resolveNextPrompt();
     await tick();
-    const errorCards = cards().filter((entry) => entry.title === "Your first mate hit a problem");
+    const errorCards = cards().filter((entry) => entry.title === "Your GM hit a problem");
     expect(errorCards).toHaveLength(1);
     expect(errorCards[0]?.body).toContain("fm-mock mock-1: Connection error.");
   });
@@ -615,7 +629,7 @@ describe("FirstmateAgent", () => {
     session.resolveNextPrompt();
     await tick();
     expect(session.prompts).toHaveLength(2);
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem") as Card;
+    const card = cards().find((entry) => entry.title === "Your GM hit a problem") as Card;
     expect(card.body).toContain("will not try again until you press Retry");
 
     await agent.converse("three");
@@ -645,7 +659,7 @@ describe("FirstmateAgent", () => {
     agent.checkQuiet(start + 21 * MIN);
     await tick();
     const quiet = cards().find((card) => card.id === "card-fm-quiet");
-    expect(quiet?.title).toBe("Your first mate has gone quiet");
+    expect(quiet?.title).toBe("Your GM has gone quiet");
     // Steer-only contract: the card informs, it offers no interrupt.
     expect(quiet?.actions).toEqual([]);
 
@@ -714,6 +728,18 @@ describe("FirstmateAgent", () => {
     ]);
     expect(new InboxStore(db).allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
     expect(tasks.list().filter((record) => record.kind === "question")).toEqual([]);
+
+    // The first launch's gate asks for a first sign-in itself, so no card
+    // covers it, and what was typed still waits.
+    supervisor.cards.hostCards.clearAuthDecisionCard(card.id);
+    agent.readsGate(() => true);
+    await agent.converse("a cat that fishes");
+    await tick();
+    expect(cards.filter((entry) => entry.title === PROVIDER_SIGN_IN_TITLE)).toEqual([]);
+    expect(tasks.capture.listOpenAsks().map((ask) => [ask.text, ask.delivery])).toEqual([
+      ["hello", "held"],
+      ["a cat that fishes", "held"],
+    ]);
   });
 
   it("reset clears the rolling session and the inbox", async () => {
@@ -789,7 +815,7 @@ describe("FirstmateAgent", () => {
   // INF-751: whether the captain set a schedule is the first mate's evidence
   // to judge, and the wake it stamps; the change is not refused on it.
   it.each([true, false, undefined])(
-    "stamps a schedule's wake as the captain's only when he set it (%s)",
+    "stamps a schedule's wake as the user's only when he set it (%s)",
     async (captainRequested) => {
       const store = new ScheduleStore(openInMemoryDatabase());
       const scheduler = new Scheduler({ store, notify: () => {}, broadcastEvent: () => {} });
@@ -806,7 +832,7 @@ describe("FirstmateAgent", () => {
           "inf:devices:list": [],
           // This computer with no hours of its own and no other computer, as the app answers it.
           "inf:devices:hours": { devices: [] },
-          "inf:release-notes:list": { version: "0.1.28", name: "stable 0.1.28", notes: [] },
+          "inf:release-notes:list": { version: "0.1.28", name: "0.1.28", notes: [] },
           // General's lines include ending a secret read and stopping a copy, which list theirs.
           "inf:secrets:view": { reads: [] },
           "inf:standby:list": { standbys: [] },
@@ -846,7 +872,7 @@ describe("FirstmateAgent", () => {
       const outcome = await tool("app_change").run({
         action: "notifications",
         value: { enabled: false },
-        evidence: "The captain's schedule: turn notifications off each morning.",
+        evidence: "The user's schedule: turn notifications off each morning.",
       });
       expect(
         calls.filter((entry) => (entry as unknown[])[0] === "inf:settings:notifications:set"),

@@ -173,15 +173,15 @@ export function keptMessageWords(
   access?: boolean,
 ): string {
   const wayBack: Record<SeatPauseClass, string> = {
-    no_headroom: "Your first mate answers it when the allowance resets",
+    no_headroom: "Your GM answers it when the allowance resets",
     signed_out: access
-      ? "Your first mate answers it once that sign-in is renewed"
-      : "Your first mate answers it once you sign in again",
-    refused: `Your first mate answers it once ${provider} answers again`,
-    client: `Your first mate answers it once ${provider} can run on ${HERE.this}`,
-    unavailable: "Your first mate answers it once an account can run it",
+      ? "Your GM answers it once that sign-in is renewed"
+      : "Your GM answers it once you sign in again",
+    refused: `Your GM answers it once ${provider} answers again`,
+    client: `Your GM answers it once ${provider} can run on ${HERE.this}`,
+    unavailable: "Your GM answers it once an account can run it",
   };
-  return `Your message is saved. ${sentence} ${wayBack[pause]}, or choose another model for your first mate in Settings, under Intelligence.`;
+  return `Your message is saved. ${sentence} ${wayBack[pause]}, or choose another model for your GM in Settings, under AI and spending.`;
 }
 
 /** A lost sign-in, in `Flagship.pauseSentence`'s words: the account by its label. */
@@ -228,8 +228,8 @@ export function allowanceCheckedWords(
  */
 export function seatPausedLine(pause: SeatPauseClass, sentence: string, provider: string): string {
   return pause === "refused"
-    ? `${provider} is not answering your first mate right now; your messages are kept.`
-    : `Your first mate paused: ${sentence}`;
+    ? `${provider} is not answering your GM right now; your messages are kept.`
+    : `Your GM paused: ${sentence}`;
 }
 
 /**

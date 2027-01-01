@@ -100,7 +100,7 @@ export async function signInRequestForHome(
       const account = computer?.signIns?.accounts.find((entry) => entry.id === accountId);
       if (!account || !accountId)
         throw new Error(
-          `${computer?.name ?? "That computer"} has no account with that id. Look in Settings → Intelligence.`,
+          `${computer?.name ?? "That computer"} has no account with that id. Look in Settings → AI and spending.`,
         );
       return {
         channel: "inf:devices:sign-in",

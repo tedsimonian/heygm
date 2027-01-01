@@ -50,7 +50,7 @@ export function serviceIn(
   signIn?: Pick<Parameters<typeof mcpIntegration>[0], "open" | "now" | "probeWaitMs" | "mcpPolicy">,
   reads?: Pick<
     ConstructorParameters<typeof IntegrationsService>[0],
-    "reads" | "panelReads" | "push"
+    "reads" | "panelReads" | "push" | "paidJobLimit"
   >,
 ): {
   service: IntegrationsService;

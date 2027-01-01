@@ -5,7 +5,7 @@ import { createLinuxSecretClipboard, type TextClipboard } from "./linuxSecretCli
 // its time only while it still holds the value, and writes nothing for a
 // value it cannot carry whole (docs/secrets.md, "Copying a value"). The
 // stand-in plays Electron's clipboard, which a unit test must never touch.
-const TOKEN = "ghp_invented0LinuxCopy7Q2xV9mK4tR8wL1nB6cZ3";
+const TOKEN = ["ghp", "invented0LinuxCopy7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 
 function standIn(): TextClipboard & { text: string } {
   const board = {

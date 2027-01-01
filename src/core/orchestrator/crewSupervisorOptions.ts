@@ -28,6 +28,8 @@ import type {
   WorkflowRun,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
+import type { GameNotebook } from "../game/gameNotebook";
+import type { KeepBuilding } from "../game/keepBuilding";
 import type { IntegrationAskTaken, TaskIntegrations } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -50,6 +52,7 @@ import type { DeclaredCardInput, SecretUsesElsewhere } from "../session/tools";
 import type { CardStore } from "../storage/cardStore";
 import type { InboxStore } from "../storage/inboxStore";
 import type { ScheduleRecord } from "../storage/scheduleStore";
+import type { StoryService } from "../story/storyService";
 import type { TaskService } from "../tasks/taskService";
 import type { WebReadInput } from "../web/publicPage";
 import type { CommitName } from "../workspace/commitName";
@@ -561,6 +564,14 @@ export type CrewSupervisorOptions = {
    * Optional only for isolated callers that provide no Knowledge service.
    */
   knowledge?: KnowledgeService;
+  /** Each project's story (docs/story.md): a crewmate on this computer reads its approved pages. */
+  story?: StoryService;
+  /** Each game's notebook (docs/game-notebook.md): a crewmate on this computer reads and writes it. */
+  gameNotebook?: GameNotebook;
+  /** Which games' plan parts follow each other (docs/game-path.md, "Keep building"). */
+  keepBuilding?: Pick<KeepBuilding, "isOn" | "suggests" | "planStarted">;
+  /** A game's plan was approved and filed, which ends its Plan step (docs/game-path.md, "Rounds"). */
+  gamePlanApproved?: (repoId: string) => void;
   /**
    * The agents' read-only query over the record's views (`sql`,
    * docs/ui-plugins.md, "Agents' queries"). Absent, no crewmate is served it.
@@ -758,6 +769,8 @@ export type CrewSupervisorOptions = {
   mergeReview?: (taskId: string, reviewId: string, guard?: MergeGuard) => Promise<PrOutcome>;
   /** Whether a stored review may be offered now. Absent in tests that publish unchecked. */
   reviewGate?: (taskId: string, reviewId: string) => Promise<string | undefined>;
+  /** HeyGM's own checks of a game (docs/game-map.md), which a merge card waits for. */
+  gameChecks?: Pick<import("../factory/gameChecks").GameChecks, "applies">;
   /**
    * The captain's click on a `request_write` card (FI3-1571 piece 4): send
    * the kept write once, through the gateway. Absent where nothing can be
@@ -846,6 +859,7 @@ export type CrewSupervisorOptions = {
   mergeCardSteps?: (
     taskId: string,
     story?: import("@shared/changePresentation").StagedChangePresentation,
+    ask?: import("../factory/gameChecks").GameCheckAsk,
   ) => Promise<import("./mergeCardSteps").MergeCardWalk>;
   /**
    * The saved story as its merge card shows it. `pictures` are the copies
@@ -993,6 +1007,7 @@ export type CrewSupervisorOptions = {
         files?: TaskFiles;
         stops?: import("../tasks/taskStops").TaskStopsCommand;
         feedback?: import("../feedback/feedbackCommand").TaskFeedback;
+        assets?: import("../axi/assetCommands").TaskAssets;
       },
     ) => TaskShell;
     grantAppTools?: (
@@ -1007,6 +1022,12 @@ export type CrewSupervisorOptions = {
    * Feedback runbook's skill tells it how to use. Absent, none does.
    */
   feedback?: { forTask: (taskId: string) => import("../feedback/feedbackCommand").TaskFeedback };
+  /**
+   * A game's art and sound (docs/game-assets.md): every crewmate on this
+   * computer with a task channel gets `heygm-assets-axi`, which the Game art
+   * and sound runbook's skill tells it how to use. Absent, none does.
+   */
+  assets?: { forTask: (taskId: string) => import("../axi/assetCommands").TaskAssets };
   /**
    * Each task's registered stops (docs/leftover-programs.md): every crewmate
    * on this Mac with a task channel gets `heygm-stops-axi`. Absent, none does.

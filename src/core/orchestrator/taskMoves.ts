@@ -460,7 +460,7 @@ export class TaskMoves {
     if (this.alreadyMoving(taskId)) return { ok: false, text: `${handle} is already moving.` };
     this.waitForTurn(taskId, ask, undefined);
     // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
-    return { ok: true, text: `${handle} carries on at its level once its crewmate's turn ends.` };
+    return { ok: true, text: `${handle} carries on at its level once its helper's turn ends.` };
   }
 
   /**
@@ -702,7 +702,7 @@ export class TaskMoves {
     const runtime = this.host.runtime(taskId);
     if (runtime && runtime.turn.busy) {
       this.waitForTurn(taskId, ask, offeringKey(choice));
-      return { ok: true, text: `${handle} moves to ${to} once its crewmate's turn ends.` };
+      return { ok: true, text: `${handle} moves to ${to} once its helper's turn ends.` };
     }
     void this.runMove(taskId, ask);
     return {

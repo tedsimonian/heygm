@@ -64,7 +64,7 @@ describe("work an automation leads to", () => {
   });
 
   it("hands its report to the first mate as a step's answer, where work the captain asked for keeps it", async () => {
-    const handed = "Your internal step's report is handed to the first mate";
+    const handed = "Your internal step's report is handed to the GM";
     const receiptFor = async (origin: SavedOrigin | undefined) => {
       const crewmate = fakeCrewmate();
       const { supervisor, specs } = setup(crewmate);
@@ -161,7 +161,7 @@ describe("work an automation leads to", () => {
       { crewmate: asked, title: "Send the replies I picked" },
       {
         crewmate: briefer,
-        title: "Brief the captain on the round",
+        title: "Brief the user on the round",
         origin: fromReport,
         shape: { internal_step: false },
       },
@@ -196,7 +196,7 @@ describe("work an automation leads to", () => {
       const theirKey = tasks.get(theirs.taskId)?.key ?? theirs.taskId;
       const refused = await supervisor.settling.done.close(theirKey, { why: "answered" });
       expect(refused.ok).toBe(false);
-      expect(JSON.stringify(refused)).toContain("still up for the captain to read");
+      expect(JSON.stringify(refused)).toContain("still up for the user to read");
       expect(tasks.get(theirs.taskId)?.status).not.toBe("done");
     }
   });

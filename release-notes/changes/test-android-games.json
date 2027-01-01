@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "test-android-games",
+      "kind": "feature",
+      "title": "HeyGM tests Android games on your own emulator",
+      "body": "If you have the Android emulator from Android Studio, HeyGM can now play your Android game on it. HeyGM asks you first, then opens a hidden copy of your virtual phone, plays the game, checks it, and closes the copy. Your own virtual phone does not change. If you do not have the emulator, Settings, General, Game tests shows how to get it.",
+      "area": "settings",
+      "noPicture": "A release review takes the question if this becomes a highlight.",
+      "noDocsSite": "The website's pages for game tests come with the feature that starts them from a conversation.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

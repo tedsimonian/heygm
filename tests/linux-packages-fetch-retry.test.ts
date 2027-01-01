@@ -20,7 +20,6 @@ type Step = {
 type Workflow = { jobs: Record<string, { steps?: Step[] }> };
 
 const linuxPackages = loadYamlFile(".github/upstream-workflows/linux-packages.yml") as Workflow;
-const release = loadYamlFile(".github/upstream-workflows/release.yml") as Workflow;
 
 const FETCHERS = [
   {
@@ -32,12 +31,6 @@ const FETCHERS = [
     name: "linux-packages.yml's check-arm64 job",
     steps: linuxPackages.jobs["check-arm64"]?.steps ?? [],
     chips: 1,
-  },
-  { name: "release.yml's upload job", steps: release.jobs.upload?.steps ?? [], chips: 2 },
-  {
-    name: "release.yml's rehearsal publication job",
-    steps: release.jobs.publish?.steps ?? [],
-    chips: 2,
   },
 ];
 
@@ -98,19 +91,4 @@ describe("a fetch of the Linux packages that runs long", () => {
       expect(fetchesThatRun(steps, outcomes)).toEqual(expected);
     });
   }
-
-  it("fetches nothing in a publishing release's publication job, which reads the published copies", () => {
-    const fetches = (release.jobs.publish?.steps ?? []).filter(usesTheAction);
-    expect(fetches).toHaveLength(4);
-    for (const step of fetches)
-      expect(
-        workflowValue(String(step.if), {
-          steps: {
-            packages: { outcome: "failure" },
-            "packages-arm64": { outcome: "failure" },
-          },
-          needs: { resolve: { outputs: { dry_run: "false" } } },
-        }),
-      ).toBe(false);
-  });
 });

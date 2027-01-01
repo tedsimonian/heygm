@@ -65,7 +65,8 @@ export type VoiceSlice = {
   /**
    * A field leaving the page: if the dictation key writes into it, its
    * recording, its words still coming back and its voice lines go to the
-   * main message instead, so nothing said is lost.
+   * main message instead, so nothing said is lost. Away from home, where no
+   * main message shows, a recording still running ends.
    */
   dropVoiceField: (field: DictationField) => void;
 };
@@ -130,15 +131,16 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       if (
         !get().dictation?.enabled ||
         get().pickingDictationKey ||
-        view !== "home" ||
         recording ||
         voiceSupported !== true
       )
         return;
-      // A held input ignores hold-to-talk too (docs/first-launch.md).
-      if (mainInputHeld(get())) return;
       // The words go where the person is typing, and its lines draw there.
       const voiceField = focusedDictationField();
+      // Away from home there is no main message to write into, only a field.
+      if (view !== "home" && !voiceField) return;
+      // A held input ignores hold-to-talk too (docs/first-launch.md).
+      if (view === "home" && mainInputHeld(get())) return;
       if (voiceModelReady !== true) {
         // First use: the model downloads once, with consent (section 8).
         if (get().voiceNotice?.kind !== "download") {
@@ -217,7 +219,10 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
       set({ recording: false });
     },
     dropVoiceField: (field) => {
-      if (get().voiceField === field) set({ voiceField: null });
+      if (get().voiceField !== field) return;
+      // Away from home nothing would show the main message recording.
+      if (get().view !== "home") get().abandonRecording();
+      set({ voiceField: null });
     },
   };
 }

@@ -2,8 +2,9 @@ import { countedAs, countsAsWorking, nowGroupOf, workingCountsOf } from "@shared
 import type { TaskView } from "@shared/tasks";
 import type { WorkPosture } from "@shared/workPosture";
 import { describe, expect, it } from "vitest";
+import { CartridgeTable } from "../cartridge/table";
 import { seedCrew } from "./crewSignal";
-import { CrewOrbit } from "./orbit";
+import { CrewRoster } from "./roster";
 
 // INF-9261's plan, the captain's "Split by color: ember counts crew working
 // now, cyan the rest". Two rules, checked across generated boards:
@@ -93,7 +94,7 @@ function task(next: () => number, i: number): TaskView {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: status === "active" ? `crewmate ${i}` : null,
+    assignee: status === "active" ? `helper ${i}` : null,
     model: null,
     tier: null,
     repo: null,
@@ -144,17 +145,21 @@ describe("the counts split by each row's mark (INF-9261)", () => {
     let ember = 0;
     let banked = 0;
     for (const board of boards()) {
-      const model = new CrewOrbit(0);
+      const model = new CrewRoster();
       seedCrew(model, board, 0);
-      const frame = model.update(0, true);
+      const table = new CartridgeTable({
+        placeOf: () => "code",
+        stepsOf: () => 0,
+        checks: () => false,
+        runsOn: () => ({ model: "Opus 5.6", think: 3 }),
+      });
+      table.arrange(model.update(0, true), [], 0, true);
       for (const task of board) {
         if (task.kind !== "work" || task.status !== "active" || !countsAsWorking(task)) continue;
-        const crewmate = frame.crew.find((c) => c.id === task.id);
+        const crewmate = table.shown().cartridges.find((c) => c.id === task.id);
         expect(crewmate, task.id).toBeDefined();
         if (!crewmate) continue;
-        // crewmateLight's heat: the working blend, or a wait's share of local work.
-        const heat = Math.max(crewmate.work, (crewmate.wait ?? 0) * (crewmate.job ?? 0));
-        const paintedEmber = heat > 0.99;
+        const paintedEmber = crewmate.look === "working";
         if (paintedEmber) ember += 1;
         else banked += 1;
         expect(countedAs(task) === "working", JSON.stringify(task)).toBe(paintedEmber);

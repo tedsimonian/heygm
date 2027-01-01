@@ -1,0 +1,16 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "typed-words-kept-on-close",
+      "kind": "fix",
+      "area": "message-box",
+      "title": "Closing HeyGM no longer loses what you typed",
+      "body": "Words you typed and did not send are still there when you open HeyGM again, however you closed it. That goes for the message box with its pastes, files and pictures, for your answers on cards, for lines to a helper, and for the big text boxes when you make a game or write its story.",
+      "noPicture": "Nothing new shows on the screen: your words are simply still in their box.",
+      "noDocsSite": "No page says what happens to unsent words when the window closes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

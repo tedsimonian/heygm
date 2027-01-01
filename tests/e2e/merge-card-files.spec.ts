@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import {
-  CARD_FILE_WORDS,
   cardFileOriginWords,
   cardFileSavedWords,
 } from "../../src/renderer/src/cards/cardFileWords";
@@ -81,11 +80,9 @@ test("a merge card offers the change's file and the files made from it, each mar
     await expect(card).toBeVisible({ timeout: 60_000 });
     await expect(cardBody(page, MERGE_CARD_FILES_TITLE).locator("body")).toBeVisible();
 
-    // The story's words scroll at this window, so the three files fold to
-    // one row that names them (#627) until Show all opens them.
-    const strip = card.locator("[data-card-files]");
-    await expect(strip).toHaveAttribute("data-card-files", /^(named|folded)$/);
-    await pressKey(strip.getByRole("button", { name: CARD_FILE_WORDS.showAll }), "Enter");
+    // The card keeps only the story's first words, so the three files have
+    // room for a row each and never fold to one that names them (#627).
+    await expect(card.locator("[data-card-files]")).toHaveAttribute("data-card-files", "whole");
     const rows = card.locator("[data-card-file]");
     await expect(rows).toHaveCount(3);
     const row = (name: string) => rows.filter({ hasText: name });

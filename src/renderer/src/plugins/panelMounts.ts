@@ -21,10 +21,11 @@ import {
   type RailsAway,
 } from "@shared/personal/mounts";
 import type { RailSide } from "@shared/plugins/manifest";
-import { effectivePlacement, isPanelHidden, type Layout } from "@shared/preferences";
+import { effectivePlacement, isPanelHidden, isPanelOff, type Layout } from "@shared/preferences";
 import { cutText } from "@shared/textCut";
 import { heldProjectFocus, projectFocus } from "../app/projectFocus";
 import { onRailFold, railsFolded } from "../app/shellLayout";
+import { quietStudio, tabsShown, useSide } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { type PanelBodyState, panelBodies } from "../personal/panelBodies";
 import type { SidePanelContribution } from "./contributions";
@@ -65,6 +66,11 @@ export type MountFacts = {
   slot: { shows: true } | { shows: false; why: string };
   /** Why the rails are out of sight right now, or null while they are on screen. */
   away?: RailsAway | null;
+  /**
+   * The panels in sight while the panels stand in the studio's side place
+   * (docs/renderer.md, "The side place"), or absent while they stand on rails.
+   */
+  inPlace?: readonly string[];
   /** The window's project focus that holds, or null at All projects (docs/project-focus.md). */
   focus?: string | null;
   /** Each project's name by id, as the board names it, for the focus's words. */
@@ -95,7 +101,7 @@ function focusWhy(facts: MountFacts, panelId: string, focus: string): string {
   const name = (id: string) => facts.projectNames?.get(id) ?? id;
   const shownIn = (panelProjectsOf(facts.layout, panelId) ?? []).map(name).join(", ");
   // i18n-exempt: served to the crew (why a panel is not drawn)
-  return `the window is focused on ${name(focus)}, and the captain set this panel to show only in ${shownIn}; it is back on its rail at All projects or a focus on one of those`;
+  return `the window is focused on ${name(focus)}, and the user set this panel to show only in ${shownIn}; it is back on its rail at All projects or a focus on one of those`;
 }
 
 function kindOfPlugin(pluginId: string): PanelMountKind {
@@ -103,6 +109,10 @@ function kindOfPlugin(pluginId: string): PanelMountKind {
   if (pluginId.startsWith(INSTALLED_PLUGIN_PREFIX)) return "installed";
   return "app";
 }
+
+/** Off by the captain's Hide: in the side place only a panel switched off by name is. */
+const hiddenIn = (facts: MountFacts, id: string): boolean =>
+  facts.inPlace ? isPanelOff(facts.layout, id) : isPanelHidden(facts.layout, id);
 
 function mountOf(panel: SidePanelContribution, facts: MountFacts): PanelMount {
   const kind = kindOfPlugin(panel.pluginId);
@@ -117,7 +127,7 @@ function mountOf(panel: SidePanelContribution, facts: MountFacts): PanelMount {
   // A runbook's panel the core would not serve is refused, with its reason.
   if (view?.runbook && view.error)
     return { ...base, state: "refused", why: cut(view.error.message) };
-  if (isPanelHidden(facts.layout, panel.id)) return { ...base, state: "hidden", why: null };
+  if (hiddenIn(facts, panel.id)) return { ...base, state: "hidden", why: null };
   const focus = facts.focus ?? null;
   if (focus !== null && offForFocus(facts.layout, panel.id, focus))
     return { ...base, state: "off", why: cut(focusWhy(facts, panel.id, focus)) };
@@ -141,10 +151,12 @@ function mountOf(panel: SidePanelContribution, facts: MountFacts): PanelMount {
   // its collapse choice. A body out of sight is named by where it went, even
   // one whose frame has not drawn yet: an unseen frame may not draw until it
   // is shown again.
-  const room = facts.room(rail);
-  if (room.hidden.has(panel.id)) return { ...base, state: "gathered", why: null };
-  if (facts.isCollapsed(panel.id)) return { ...base, state: "collapsed", why: null };
-  if (room.folded.has(panel.id)) return { ...base, state: "folded", why: null };
+  if (!facts.inPlace) {
+    const room = facts.room(rail);
+    if (room.hidden.has(panel.id)) return { ...base, state: "gathered", why: null };
+    if (facts.isCollapsed(panel.id)) return { ...base, state: "collapsed", why: null };
+    if (room.folded.has(panel.id)) return { ...base, state: "folded", why: null };
+  }
   if (kind === "personal" && !current) return { ...base, state: "loading", why: null };
   return { ...base, state: "drawn", why: null };
 }
@@ -208,7 +220,7 @@ export function readPanelMounts(facts: MountFacts): PanelMount[] {
   ).x;
   const slot = { id: CREATE_PANEL_SLOT_ID, kind: "app", version: null, rail: slotRail } as const;
   mounts.push(
-    isPanelHidden(facts.layout, CREATE_PANEL_SLOT_ID)
+    hiddenIn(facts, CREATE_PANEL_SLOT_ID)
       ? { ...slot, state: "hidden", why: null }
       : facts.slot.shows
         ? { ...slot, state: "drawn", why: null }
@@ -217,9 +229,13 @@ export function readPanelMounts(facts: MountFacts): PanelMount[] {
   // The panel's state is what its rail holds; whether that rail is on
   // screen is the window's, so a crewmate told "drawn" also hears that the
   // captain cannot see it, and why.
-  const away = facts.away;
-  if (!away) return mounts;
-  return mounts.map((mount) => (ON_RAIL_STATES.has(mount.state) ? { ...mount, away } : mount));
+  const { away, inPlace } = facts;
+  return mounts.map((mount) => {
+    if (!ON_RAIL_STATES.has(mount.state)) return mount;
+    if (away) return { ...mount, away };
+    // A panel whose tab is not in front of the captain is as far away as a folded rail.
+    return inPlace && !inPlace.includes(mount.id) ? { ...mount, away: "folded" } : mount;
+  });
 }
 
 /** Settings folds the rails away (App.tsx), which the answer names apart from the other folds. */
@@ -236,12 +252,12 @@ function slotNow(layout: Layout): MountFacts["slot"] {
     return { shows: true };
   }
   // i18n-exempt: served to the crew (why a panel is not drawn)
-  if (!panelsOn) return { shows: false, why: "the captain's own panels are switched off" };
+  if (!panelsOn) return { shows: false, why: "the user's own panels are switched off" };
   if (ownPanel !== false)
     return {
       shows: false,
       // i18n-exempt: served to the crew (why a panel is not drawn)
-      why: "it shows only until the captain has a panel of their own",
+      why: "it shows only until the user has a panel of their own",
     };
   // i18n-exempt: served to the crew (why a panel is not drawn)
   return { shows: false, why: "it shows once their third task has finished" };
@@ -289,6 +305,7 @@ export function startPanelMounts(
       room: (side) => railFolds.of(side),
       slot: slotNow(layout),
       away: awayNow(),
+      ...(quietStudio() ? { inPlace: tabsShown(useSide.getState()) } : {}),
       focus: heldProjectFocus(),
       projectNames: projectFocus.state().projectNames,
     });
@@ -316,6 +333,7 @@ export function startPanelMounts(
     host.sidePanels.subscribe(follow),
     railStore.subscribe(changed),
     projectFocus.subscribe(changed),
+    useSide.subscribe(changed),
     railFolds.subscribe(changed),
     railRefusals.subscribe(changed),
     panelBodies.subscribe(changed),

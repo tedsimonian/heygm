@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "engine-not-listed",
+      "kind": "fix",
+      "area": "other",
+      "title": "Clearer words for an engine HeyGM does not list",
+      "body": "When you use an engine that is not on the list, HeyGM says that it has no guide for it yet and will check more as it goes. Before, it promised to read the manual and make a tiny test first, which nothing made sure of.",
+      "noPicture": "One line of text on a page that looks the same.",
+      "noDocsSite": "The website does not describe the engine question in this detail.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

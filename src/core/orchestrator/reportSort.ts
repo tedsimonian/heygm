@@ -445,7 +445,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       verdict: "routine",
       wake: false,
       reason:
-        "the captain replied in this task's card thread and has no answer yet; the crewmate's turn.",
+        "the user replied in this task's card thread and has no answer yet; the helper's turn.",
     };
   }
   if (facts.needsFirstmate) {
@@ -453,8 +453,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "needs-firstmate",
       verdict: "captain",
       wake: true,
-      reason:
-        "the crewmate declared that the first mate must act on its report; the first mate's turn.",
+      reason: "the helper declared that the GM must act on its report; the GM's turn.",
     };
   }
   // A started task in the backlog waits for a Start: only finished work and
@@ -474,7 +473,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       verdict: "captain",
       wake: true,
       reason:
-        "started work waits on this task through the first mate's link; the first mate reads the report for it.",
+        "started work waits on this task through the GM's link; the GM reads the report for it.",
     };
   }
   // Row 0b's exception, read the same way (INF-4667), plus a check-back:
@@ -486,7 +485,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       verdict: "captain",
       wake: true,
       reason:
-        "its open review returned findings, but this report made no handoff; the first mate reads it for a blocker or decision.",
+        "its open review returned findings, but this report made no handoff; the GM reads it for a blocker or decision.",
     };
   }
   if (facts.proofUnread) {
@@ -496,7 +495,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       wake: true,
       // i18n-exempt: the sort's record for the first mate and the replay scorer
       reason:
-        "its recorded proof waits for an independent reader and no review of it is open; the first mate starts one.",
+        "its recorded proof waits for an independent reader and no review of it is open; the GM starts one.",
     };
   }
   if (facts.carefulUnreviewed && !workStillRuns(facts)) {
@@ -506,8 +505,8 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       wake: true,
       // i18n-exempt: the sort's record for the first mate and the replay scorer
       reason: facts.carefulUnreviewed.effects?.length
-        ? "its Careful work asks an exact effect no review at its version cleared, and no review of it is open; the first mate starts its review."
-        : "its Careful work is committed with no review open and no pass covering it; the first mate starts its review.",
+        ? "its Careful work asks an exact effect no review at its version cleared, and no review of it is open; the GM starts its review."
+        : "its Careful work is committed with no review open and no pass covering it; the GM starts its review.",
     };
   }
   // A finished answer still waits on the captain, but its first mate reads
@@ -526,8 +525,8 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       wake: true,
       // i18n-exempt: the sort's record for the first mate and the replay scorer
       reason: facts.answerReady
-        ? "its saved answer waits for the captain's Done in its record; the first mate reads what it found."
-        : "its crewmate finished its work while its own note is still open; the first mate reads what it found, and closes the task once the captain reads the note.",
+        ? "its saved answer waits for the user's Done in its record; the GM reads what it found."
+        : "its helper finished its work while its own note is still open; the GM reads what it found, and closes the task once the user reads the note.",
     };
   }
   if (facts.answerReady || facts.decisionCardOpen || facts.finishedCardUp) {
@@ -537,16 +536,16 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       wake: false,
       reason: facts.captainAside
         ? // i18n-exempt: the sort reason served to the first mate and the replay scorer
-          "the captain put its card aside; its choice or acknowledgement still waits."
+          "the user put its card aside; its choice or acknowledgement still waits."
         : facts.answerReady
-          ? "its saved answer waits for the captain’s explicit Done in its record."
+          ? "its saved answer waits for the user’s explicit Done in its record."
           : facts.captainWait
-            ? "its crewmate declared that it waits on the captain; the next move is theirs."
+            ? "its helper declared that it waits on the user; the next move is theirs."
             : facts.browserWithCaptain
-              ? "its browser is in the captain's hands until they return control; the next move is theirs."
+              ? "its browser is in the user's hands until they return control; the next move is theirs."
               : facts.finishedCardUp
-                ? "its crewmate declared its work finished while its own card is still open; its explicit ending remains the captain's move."
-                : "a decision card for this task is on the captain's screen; the next move is theirs.",
+                ? "its helper declared its work finished while its own card is still open; its explicit ending remains the user's move."
+                : "a decision card for this task is on the user's screen; the next move is theirs.",
     };
   }
   if (facts.putOff && !facts.finished && !facts.filedFollowups && !facts.waitsOnUnstarted) {
@@ -555,7 +554,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       verdict: "routine",
       wake: false,
       reason:
-        "the captain put off its card until a task closes, a time, an event or their word; an automation rule raises it again then.",
+        "the user put off its card until a task closes, a time, an event or their word; an automation rule raises it again then.",
     };
   }
   // Only the wake asking the first mate to start that work goes quiet: an owed
@@ -574,7 +573,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       wake: false,
       reason:
         // i18n-exempt: the sort's record for the first mate and the replay scorer
-        "it waits only on work the captain stopped; starting that work is theirs, and the Heartbeat lists the wait.",
+        "it waits only on work the user stopped; starting that work is theirs, and the Heartbeat lists the wait.",
     };
   }
   if (facts.finished) {
@@ -582,8 +581,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "finished",
       verdict: "captain",
       wake: true,
-      reason:
-        "the crewmate declared its work finished and read by the captain; the first mate closes it.",
+      reason: "the helper declared its work finished and read by the user; the GM closes it.",
     };
   }
   if (facts.filedFollowups) {
@@ -591,7 +589,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "filed-followups",
       verdict: "captain",
       wake: true,
-      reason: "the report filed follow-ups; they are the first mate's to triage.",
+      reason: "the report filed follow-ups; they are the GM's to triage.",
     };
   }
   if (facts.waitsOnUnstarted) {
@@ -599,7 +597,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "waits-unstarted",
       verdict: "captain",
       wake: true,
-      reason: "it waits on work nobody has started; only the first mate or the captain starts it.",
+      reason: "it waits on work nobody has started; only the GM or the user starts it.",
     };
   }
   if (facts.programPart) {
@@ -616,18 +614,18 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       verdict: "routine",
       wake: false,
       reason: facts.jobsRunning
-        ? "a background job is still running; the crewmate's turn continues."
+        ? "a background job is still running; the helper's turn continues."
         : facts.deliverable
-          ? "guidance is already pending on this task; the crewmate's turn continues."
+          ? "guidance is already pending on this task; the helper's turn continues."
           : facts.pendingSettle
-            ? "a settle holds this boundary; the crewmate's turn continues."
+            ? "a settle holds this boundary; the helper's turn continues."
             : facts.checksWatched
-              ? "the host is watching its change's checks; the crewmate's turn continues when they finish."
+              ? "the host is watching its change's checks; the helper's turn continues when they finish."
               : facts.mergeInLine
-                ? "its approved change waits in the batch line, the host's merge queue, the review its host requires, its checks still running or its host working out the merge; it merges from there, its crewmate's conversation ends meanwhile, and its crewmate is woken if it is left out or removed, a check fails, or, while the Pull request comments runbook is on, a reviewer asks for changes."
+                ? "its approved change waits in the batch line, the host's merge queue, the review its host requires, its checks still running or its host working out the merge; it merges from there, its helper's conversation ends meanwhile, and its helper is woken if it is left out or removed, a check fails, or, while the Pull request comments runbook is on, a reviewer asks for changes."
                 : facts.waitsOnUnderway
-                  ? "it waits on work underway; the crewmate's turn continues when that work closes."
-                  : "a timed wait holds this task; the crewmate's turn continues when it ends.",
+                  ? "it waits on work underway; the helper's turn continues when that work closes."
+                  : "a timed wait holds this task; the helper's turn continues when it ends.",
     };
   }
   if (facts.captainGateOwed) {
@@ -635,7 +633,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "captain-gate",
       verdict: "captain",
       wake: true,
-      reason: "the task is held for the captain and no card is up; the first mate owes the card.",
+      reason: "the task is held for the user and no card is up; the GM owes the card.",
     };
   }
   // A cut-off holds only the crewmate's own turn: a card the Firstmate owes
@@ -645,7 +643,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "still-moving",
       verdict: "routine",
       wake: false,
-      reason: "its account is cut off; the crewmate's turn continues when it serves again.",
+      reason: "its account is cut off; the helper's turn continues when it serves again.",
     };
   }
   // So does a computer out of reach: the turn goes on there.
@@ -663,14 +661,14 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "recovery",
       verdict: "captain",
       wake: true,
-      reason: "typed recovery facts need the first mate to take the next consent-free way.",
+      reason: "typed recovery facts need the GM to take the next consent-free way.",
     };
   if (facts.internalStep) {
     return {
       rule: "step-answered",
       verdict: "captain",
       wake: true,
-      reason: "the internal step reported its answer; the first mate decides the next step.",
+      reason: "the internal step reported its answer; the GM decides the next step.",
     };
   }
   if (facts.workObservable) {
@@ -678,7 +676,7 @@ export function sortReport(facts: ReportSortFacts): ReportSortResult {
       rule: "stopped",
       verdict: "captain",
       wake: true,
-      reason: "the crewmate stopped with nothing running and nothing queued; nobody's turn.",
+      reason: "the helper stopped with nothing running and nothing queued; nobody's turn.",
     };
   }
   return {

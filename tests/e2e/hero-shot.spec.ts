@@ -7,6 +7,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
 import { activityFrame } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 
 test("a hero pair holds the whole region at every Size while another hidden page exists", async () => {
   const launched = await launchApp({ withMockProvider: true });
@@ -109,7 +110,7 @@ test("a hero pair of Activity shows the same lines in both themes, none of its o
     // Activity holds the captain's own changes, as it does after a few in Settings.
     await chooseSize(app, page, 110);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "appearance", { item: "crew-labels" });
     await page.locator('[data-setting="crew-labels"]').getByText("Off", { exact: true }).click();
     await page.keyboard.press("Escape");
     const region = page.locator('[data-side-panel="activity"]');

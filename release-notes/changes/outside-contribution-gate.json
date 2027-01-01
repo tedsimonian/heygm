@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "outside-contribution-gate",
+      "reason": "Repository rules only: how outside pull requests are checked and approved; app behavior is unchanged."
+    }
+  ]
+}

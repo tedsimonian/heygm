@@ -6,6 +6,7 @@ import type { PlacementRequirements } from "@shared/placement";
 import type { RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import { CLASSIFIABLE_KINDS, type WorkKind, type WorkShapeAsk } from "@shared/routingPolicy";
+import { WORK_AREA_IDS, WORK_AREA_RULE } from "@shared/workAreas";
 import { Type } from "typebox";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CiReadingFact } from "../orchestrator/ciFact";
@@ -367,18 +368,18 @@ export type CrewDelegate = {
  * piece B): its words to the crewmate after a stop once said the approval carried on.
  */
 export const STOP_ENDED_APPROVAL =
-  "This stop ended the kept merge approval: it does not carry on, whatever the checks read next, so never tell the crewmate that it does. Only a new merge card the captain clicks merges the change.";
+  "This stop ended the kept merge approval: it does not carry on, whatever the checks read next, so never tell the helper that it does. Only a new merge card the user clicks merges the change.";
 
 export const CLOSING_SENTENCE_DESCRIPTION =
-  "Required except done answered or carried_on, and then too when the close ends the captain's merge click on a card: one plain sentence for the captain on what became of the work and why, which the app also writes in that card's thread as your line.";
+  "Required except done answered or carried_on, and then too when the close ends the user's merge click on a card: one plain sentence for the user on what became of the work and why, which the app also writes in that card's thread as your line.";
 
 export function closingSentenceMissing(mode: string): string {
-  return `Not closed: ${mode} needs closing_sentence, one plain sentence for the captain on what became of this task's work and why. Call it again with one.`;
+  return `Not closed: ${mode} needs closing_sentence, one plain sentence for the user on what became of this task's work and why. Call it again with one.`;
 }
 
 /** What `internal_step` means, shared by spawn_crewmate and create_task. */
 export const INTERNAL_STEP_DESCRIPTION =
-  "True when the captain did not ask for this work: a sequence step, a helper another task needs, a crewmate's request, or work you start unasked. Its drop or finish puts no note up; a merge or release still does. A step's answer goes to the next step, and once that step has started you close it with settle_task done, why answered. Omit it when the captain asked for this result - by message or card choice: that stays theirs to close. Work you file answering an automation, or a report or notice of work one led to, with no words of theirs, is marked for you; pass false only for a run's one answer to them, such as a briefing.";
+  "True when the user did not ask for this work: a sequence step, a helper another task needs, a helper's request, or work you start unasked. Its drop or finish puts no note up; a merge or release still does. A step's answer goes to the next step, and once that step has started you close it with settle_task done, why answered. Omit it when the user asked for this result - by message or card choice: that stays theirs to close. Work you file answering an automation, or a report or notice of work one led to, with no words of theirs, is marked for you; pass false only for a run's one answer to them, such as a briefing.";
 
 /**
  * What `basis` means, shared by spawn_crewmate and create_task: a planned
@@ -402,9 +403,9 @@ function groupDescription(lead: string, rules: Record<string, string>): string {
 // INF-9858: the first mate kept the goal clean but wrote the consent ask into the operation
 // constraint, which the brief prints beside the goal.
 export const CONSTRAINTS_DESCRIPTION = groupDescription(
-  "Constraints. Add no ask, here or in the goal, for a confirmation the captain's words already gave.",
+  "Constraints. Add no ask, here or in the goal, for a confirmation the user's words already gave.",
   {
-    kind: "read-only: answer; operation: named effect; never code, merge or prepare a merge card. Steer the pull request's owning crewmate to its merge card (past branch rules, check_change skipRules), or start one without this kind; otherwise change; free: relayed verbatim",
+    kind: "read-only: answer; operation: named effect; never code, merge or prepare a merge card. Steer the pull request's owning helper to its merge card (past branch rules, check_change skipRules), or start one without this kind; otherwise change; free: relayed verbatim",
     text: "Required when kind is free; optional qualifier otherwise",
   },
 );
@@ -443,7 +444,7 @@ const SHAPE_FIELD_RULES = {
   ongoing:
     "True for work continuing across turns until explicitly finished; its routine turns commit without waking you.",
   intelligence:
-    "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
+    "Low, medium or high; premium needs the user's premium ask. To the user a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
     "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
@@ -456,19 +457,20 @@ const SHAPE_FIELD_RULES = {
     "The user-named model. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask: "Only when the user said in words how careful to be.",
+  rigor_ask:
+    "reviewed, without being asked and however small the job, when it would delete or rewrite saved data, change sign-ins, keys or payments, or release something. Otherwise only when the user said in words how careful to be.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
   internal_step: INTERNAL_STEP_DESCRIPTION,
   unsafe_data_reader:
-    "True only on a read-only task, given the read-only constraint, whose brief reads words strangers can write, such as its project's issues and pull requests. Its crewmate gets no shell or browser and reads only its own project (or with no repo_id an empty folder of its own), the integrations' reads the captain set to Always allow, and public web pages, each new address waiting for the captain's click once it holds something of theirs; every other call it makes waits for the captain's click. It has no folder for files, so it can never open an email's attachment or any other file an integration saves: a brief that needs one is not a reader's.",
+    "True only on a read-only task, given the read-only constraint, whose brief reads words strangers can write, such as its project's issues and pull requests. Its helper gets no shell or browser and reads only its own project (or with no repo_id an empty folder of its own), the integrations' reads the user set to Always allow, and public web pages, each new address waiting for the user's click once it holds something of theirs; every other call it makes waits for the user's click. It has no folder for files, so it can never open an email's attachment or any other file an integration saves: a brief that needs one is not a reader's.",
   in_folder: "Operate in the project's folder; ships nothing.",
   skipped_plan_because:
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
   review_of: "Task whose committed work an independent reviewer checks read-only.",
   repairs_batch: "True only on the one task you start to repair a project's held batch.",
-} as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
+} as const satisfies Record<Exclude<keyof typeof SHAPE_FIELDS, "area">, string>;
 
 /** What each wait in spawn_crewmate's `start_after` group means, on the group (v4.13). */
 const START_AFTER_FIELD_RULES = {
@@ -495,6 +497,7 @@ const SHAPE_FIELDS = {
   ongoing: "boolean",
   intelligence: "string",
   kind: "string",
+  area: "string",
   delivery_ask: "string",
   basis: "string",
   premium_ask: "boolean",
@@ -575,7 +578,7 @@ export const BRANCH_PARAM = Type.String({
  */
 export const INTO_PARAM = Type.String({
   description:
-    "The branch this task starts from and its change goes into, when the captain names a branch for this one piece of work.",
+    "The branch this task starts from and its change goes into, when the user names a branch for this one piece of work.",
 });
 
 /** What a tool call's own-branch check answers: the refusal, or the branch it keeps and a note. */
@@ -616,7 +619,7 @@ export const NOTHING_SPAWNED = "Nothing was spawned.";
  * writes a line there naming the task, ended cards included.
  */
 export const FROM_CARD_DESCRIPTION =
-  "Card id whose captain reply this work answers, yours or one a crewmate's report names.";
+  "Card id whose user reply this work answers, yours or one a helper's report names.";
 
 /** A first mate with no way to hand files on refuses files_from in words. */
 function missingHandFiles(): Promise<string> {
@@ -637,7 +640,7 @@ export function heldSteerText(taskId: string, hold?: LaneHold): string {
         hold.holder === taskId || hold.holderKey === taskId
           ? `Task ${taskId} passed its ${formatUsd(hold.limitUsd)} cost limit`
           : `Task ${taskId} is under ${hold.holderKey}, which passed its ${formatUsd(hold.limitUsd)} cost limit`;
-      return `${where}, ${kept} once the captain allows more spending on its cost limit card ${hold.cardId}. ${tail}`;
+      return `${where}, ${kept} once the user allows more spending on its cost limit card ${hold.cardId}. ${tail}`;
     }
     case "move":
       return `Task ${taskId} is moving to another computer, ${kept} once it has moved and its conversation is open there. ${tail}`;
@@ -670,7 +673,7 @@ export function heldSteerText(taskId: string, hold?: LaneHold): string {
       return `${hold.computer}, where task ${taskId} runs, waits for the person there to say yes, as its administrator's policy asks, ${kept} once they do. ${tail}`;
     case "hours":
       // i18n-exempt: served to the first mate, never shown to a person
-      return `Task ${taskId} is paused on ${hold.computer}, because the hours that computer takes work the app places have ended, ${kept} once they open again or a computer inside its hours can take it. Moving it with ${seatTool("move_task")} on the captain's word also ends the pause. ${tail}`;
+      return `Task ${taskId} is paused on ${hold.computer}, because the hours that computer takes work the app places have ended, ${kept} once they open again or a computer inside its hours can take it. Moving it with ${seatTool("move_task")} on the user's word also ends the pause. ${tail}`;
     default:
       return `Task ${taskId} cannot take messages right now, ${kept} when it can. ${tail}`;
   }
@@ -679,18 +682,18 @@ export function heldSteerText(taskId: string, hold?: LaneHold): string {
 export function createCrewTools(delegate: CrewDelegate) {
   const spawn = boundTool({
     name: "spawn_crewmate",
-    label: "Spawn crewmate",
+    label: "Spawn helper",
     description: [
-      "Commission a crewmate for project work or evidence-gathering investigation.",
+      "Commission a helper for project work or evidence-gathering investigation.",
       "Pass a goal, the user's verbatim words, typed constraints and an optional delivery note;",
-      "the crewmate briefs itself; do not author a brief.",
+      "the helper briefs itself; do not author a brief.",
       "Pass repo_id to bind a project, or omit it for the default workspace.",
       "Lessons and the user's own panels on the rails use personal_ui true: the",
-      "host binds the personal workspace itself (no repo_id) and the crewmate builds in place,",
+      "host binds the personal workspace itself (no repo_id) and the helper builds in place,",
       "so name an existing surface's id in the goal for a change.",
       "Before security, codesign or any Keychain command against real keychains or a project's own signing material, ask for consent on a card; never put a secret in a command line; prefer stand-ins under a scratch HOME.",
       "Returns the task id immediately;",
-      "the crewmate's results arrive later as [fm-op] messages, so end your turn.",
+      "the helper's results arrive later as [fm-op] messages, so end your turn.",
     ].join(" "),
     parameters: Type.Object({
       title: Type.String({ description: "As create_task's title." }),
@@ -707,7 +710,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       leave_merging_to_project: Type.Optional(
         Type.Boolean({
           description:
-            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
+            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the user is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
         }),
       ),
       goal: Type.String({
@@ -717,12 +720,14 @@ export function createCrewTools(delegate: CrewDelegate) {
       user_words: Type.Optional(
         Type.String({
           description:
-            "The captain's verbatim words for this task or the ask it is a step of; outrank every elaboration downstream; else omit",
+            "The user's verbatim words for this task or the ask it is a step of; outrank every elaboration downstream; else omit",
         }),
       ),
       repo_id: Type.Optional(
         Type.String({ description: "A registered repo id from the context block" }),
       ),
+      // Beside the goal, where a model fills it in; inside shape a real one left it out.
+      area: Type.Optional(stringEnum(WORK_AREA_IDS, { description: WORK_AREA_RULE })),
       personal_ui: Type.Optional(
         Type.Boolean({ description: "As above; never for a new game or app" }),
       ),
@@ -826,7 +831,7 @@ export function createCrewTools(delegate: CrewDelegate) {
             delegate.escalationEligible?.(escalateFrom),
             delegate.premiumCanServe?.(),
           ),
-          text: `${NOTHING_SPAWNED} escalate_from needs the captain's own words rejecting ${escalateFrom}, and this turn is not a captain turn: a crewmate's own account of itself never climbs a tier. These are the ways out of the hold on that task, and the captain's answer is what takes one.`,
+          text: `${NOTHING_SPAWNED} escalate_from needs the user's own words rejecting ${escalateFrom}, and this turn is not a user turn: a helper's own account of itself never climbs a tier. These are the ways out of the hold on that task, and the user's answer is what takes one.`,
         };
         return { text: renderHold(hold) };
       }
@@ -910,9 +915,9 @@ export function createCrewTools(delegate: CrewDelegate) {
 
   const steer = boundTool({
     name: "steer_crewmate",
-    label: "Steer crewmate",
+    label: "Steer helper",
     description:
-      "Send guidance, feedback or a follow-up to a crewmate's running or idle task. " +
+      "Send guidance, feedback or a follow-up to a helper's running or idle task. " +
       "Messages expect a correlated response by default; guidance-only response_mode needs none. Responses wake you at once.",
     parameters: Type.Object({
       task_id: Type.String(),
@@ -927,7 +932,7 @@ export function createCrewTools(delegate: CrewDelegate) {
           },
           {
             description:
-              "Card and captain message this request concerns; omit otherwise. Routing context, never edit permission.",
+              "Card and user message this request concerns; omit otherwise. Routing context, never edit permission.",
           },
         ),
       ),
@@ -957,7 +962,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       if (from && delegate.steerAfterFiles) {
         await delegate.steerAfterFiles(from, taskId, params.message, response);
         return {
-          text: `Task ${params.task_id} has your message, recorded; its crewmate reads it as soon as the files from ${from} are handed over, verified, once the task has started if it has not yet. You hear an [fm-op] only if the files do not arrive. Do not resend.`,
+          text: `Task ${params.task_id} has your message, recorded; its helper reads it as soon as the files from ${from} are handed over, verified, once the task has started if it has not yet. You hear an [fm-op] only if the files do not arrive. Do not resend.`,
         };
       }
       const handed = from
@@ -980,11 +985,11 @@ export function createCrewTools(delegate: CrewDelegate) {
               : delivery === "recorded-held"
                 ? heldSteerText(params.task_id, delegate.laneHold?.(taskId))
                 : delivery === "recorded-queued"
-                  ? `Task ${params.task_id} has not started yet; your message is recorded and its crewmate reads it right after its brief once it starts. Do not resend.`
+                  ? `Task ${params.task_id} has not started yet; your message is recorded and its helper reads it right after its brief once it starts. Do not resend.`
                   : delivery === "recorded-sending"
                     ? `Task ${params.task_id} has your message, recorded; it is being delivered now and is retried automatically if delivery fails. Do not resend.`
                     : delivery === "after-files"
-                      ? `Task ${params.task_id} has your message, recorded; its crewmate reads it right after your earlier message with files, once those are handed over, in the order you sent them. Do not resend.`
+                      ? `Task ${params.task_id} has your message, recorded; its helper reads it right after your earlier message with files, once those are handed over, in the order you sent them. Do not resend.`
                       : `Steered task ${params.task_id}.`,
       };
     },
@@ -992,10 +997,10 @@ export function createCrewTools(delegate: CrewDelegate) {
 
   const interrupt = boundTool({
     name: "interrupt_crewmate",
-    label: "Interrupt crewmate",
+    label: "Interrupt helper",
     description:
       "Task lifecycle: 'interrupt' stops the current turn and ends kept merge approval; " +
-      "the crewmate waits until steered. 'cancel' ends the task. " +
+      "the helper waits until steered. 'cancel' ends the task. " +
       "Never send lifecycle instructions as steer text.",
     parameters: Type.Object({
       task_id: Type.String(),
@@ -1003,7 +1008,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       closing_sentence: Type.Optional(
         Type.String({
           description:
-            "Required with cancel, as settle_task's. With interrupt, required when it ends the captain's merge click on a card: why, written in that card's thread as your line.",
+            "Required with cancel, as settle_task's. With interrupt, required when it ends the user's merge click on a card: why, written in that card's thread as your line.",
         }),
       ),
     }),
@@ -1037,7 +1042,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       "discard removes unwanted work unmerged; never discard results. done closes it and names why: answered " +
       "(an answer reported or handed on), finished (verified work with nothing to merge), released (you independently " +
       "verified its delivery through an external release; evidence names it), carried_on (carried_by: the task doing its work) or merged (delivered_in: any pull request in its project, or a commit on main). " +
-      "Every close stops its crewmate and keeps its work. done leaves its pull request open and records it; " +
+      "Every close stops its helper and keeps its work. done leaves its pull request open and records it; " +
       "carried_on closes it. Closing on your own, done holds for open decisions, parts, waits and delivery proof: " +
       "a report, its pull request closed or merged, and its work merged or named elsewhere. " +
       "captain_words passes them all. Use crew_status to pick the task id; never guess among several matches.",
@@ -1054,23 +1059,23 @@ export function createCrewTools(delegate: CrewDelegate) {
       captain_words: Type.Optional(
         Type.String({
           description:
-            "For done on the captain's own words asking the close or saying the work is over, never thanks or an acknowledgement alone: turn, or the card id or crewmate-tab they came in",
+            "For done on the user's own words asking the close or saying the work is over, never thanks or an acknowledgement alone: turn, or the card id or crewmate-tab they came in",
         }),
       ),
       drop_waiting: Type.Optional(
         Type.Array(Type.Integer(), {
           description:
-            "For done: refusal-named ids of messages the idle crewmate no longer needs; dropped once the close goes through",
+            "For done: refusal-named ids of messages the idle helper no longer needs; dropped once the close goes through",
         }),
       ),
       confirm: Type.Optional(
         Type.Boolean({
-          description: "Discard unmerged or uncommitted work, after the captain chose",
+          description: "Discard unmerged or uncommitted work, after the user chose",
         }),
       ),
       proceed_with_open: Type.Optional(
         Type.Boolean({
-          description: "Settle and keep open children planned, after the captain chose",
+          description: "Settle and keep open children planned, after the user chose",
         }),
       ),
       closing_sentence: Type.Optional(Type.String({ description: CLOSING_SENTENCE_DESCRIPTION })),
@@ -1108,9 +1113,9 @@ export function createCrewTools(delegate: CrewDelegate) {
     label: "Move task",
     description:
       "Moves started work to another work computer or this computer at a safe pause. " +
-      "Only on the captain's ask, never to balance load. " +
+      "Only on the user's ask, never to balance load. " +
       "Off a computer out of reach it refuses, saying what stays behind; leave_behind, only once " +
-      "the captain heard that and said yes, continues from the commit this computer holds.",
+      "the user heard that and said yes, continues from the commit this computer holds.",
     parameters: Type.Object({
       task_id: Type.String(),
       computer: Type.Optional(
@@ -1119,19 +1124,19 @@ export function createCrewTools(delegate: CrewDelegate) {
       cancel: Type.Optional(Type.Boolean()),
       from_card: Type.Optional(
         Type.String({
-          description: "Card id whose captain choice asked this move; cancelling it then needs why",
+          description: "Card id whose user choice asked this move; cancelling it then needs why",
         }),
       ),
       why: Type.Optional(
         Type.String({
           description:
-            "With cancel of a move asked on a card: to the captain, what you cancel and why; the app writes it in that card's thread as your line",
+            "With cancel of a move asked on a card: to the user, what you cancel and why; the app writes it in that card's thread as your line",
         }),
       ),
       keep: Type.Optional(
         Type.Array(Type.String(), {
           description:
-            "Ignored files or folders to move too, by working-copy path, as the captain or its crewmate named them",
+            "Ignored files or folders to move too, by working-copy path, as the user or its helper named them",
         }),
       ),
       // The description above is the one home of its rule.
@@ -1139,7 +1144,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       stay_from: Type.Optional(
         Type.String({
           description:
-            "Instead of a move, alone: keeps this task on its computer, off the moves the app makes itself for Automatic work waiting in line: the card or d: id its wake names, or report once its crewmate's report says its next steps need that computer; a move the captain asks for still goes. Never keep for a computer's hours: the move card already skips it.",
+            "Instead of a move, alone: keeps this task on its computer, off the moves the app makes itself for Automatic work waiting in line: the card or d: id its wake names, or report once its helper's report says its next steps need that computer; a move the user asks for still goes. Never keep for a computer's hours: the move card already skips it.",
         }),
       ),
     }),
@@ -1184,7 +1189,7 @@ export function createCrewStatusTool(crewStatus: (taskId?: string) => CrewStatus
     name: "crew_status",
     label: "Crew status",
     description:
-      "Fresh state of the crew: with task_id one task's full state; without it a line per crewmate " +
+      "Fresh state of the helpers: with task_id one task's full state; without it a line per helper " +
       "running, flagged or waiting, the rest counted. Check a task here before steering or re-escalating.",
     parameters: Type.Object({
       task_id: Type.Optional(Type.String()),
@@ -1208,6 +1213,7 @@ function shapeAskFrom(params: {
   ongoing?: boolean;
   intelligence?: WorkShapeAsk["intelligence"];
   kind?: Exclude<WorkKind, "review">;
+  area?: string;
   basis?: string;
   premium_ask?: boolean;
   override_model_id?: string;
@@ -1240,6 +1246,7 @@ function shapeAskFrom(params: {
     ...(params.ongoing !== undefined ? { ongoing: params.ongoing } : {}),
     ...(params.intelligence ? { intelligence: params.intelligence } : {}),
     ...(params.kind ? { kind: params.kind } : {}),
+    ...(params.area ? { area: params.area } : {}),
     ...(basis ? { basis } : {}),
     ...(params.premium_ask ? { premium_ask: true as const } : {}),
     ...(override ? { override_model_id: override } : {}),

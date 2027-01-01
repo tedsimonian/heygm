@@ -72,7 +72,7 @@ it("lists only the automation review beyond twelve outside waits", async () => {
     ]);
     const task = host.tasks.get(host.ids.DEP1!)!;
     host.tasks.turns.recordReport(task.id, {
-      text: "Waiting for the first mate to request the review.",
+      text: "Waiting for the GM to request the review.",
       declared: {
         workWait: {
           owner: "first mate",

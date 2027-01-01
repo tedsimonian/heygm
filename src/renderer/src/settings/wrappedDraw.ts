@@ -8,6 +8,7 @@ import {
   type WrappedLook,
   type WrappedNumber,
 } from "@shared/wrappedPicture";
+import { CONSOLE_EYES, CONSOLE_GRID, CONSOLE_SHELL } from "../design/core/consoleMark";
 import {
   monthName,
   type WrappedFigure,
@@ -46,7 +47,7 @@ export type WrappedScene = {
   /** The name the person typed, or empty for none. */
   name: string;
   /** Font stacks: the brand faces first, then this computer's faces for other scripts. */
-  fonts: { ui: string; mono: string };
+  fonts: { ui: string; mono: string; title: string };
   /** The document's language, for upper-casing labels. */
   lang: string;
 };
@@ -62,50 +63,58 @@ type Palette = {
   hot: string;
   cool: string;
   ink: string;
+  /** The hard edge under a tile. */
+  edge: string;
 };
 
-/** The three color sets of the approved preview: Deep space, Ember and Daylight. */
+const TILE_RADIUS = 20;
+
+/** The three color sets: Night, Ember and Daylight, in the app's own colors. */
 const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
+  // Its saved name is older than its colors.
   space: {
-    deep: "#05070d",
-    glow: "#101c36",
-    tile: "#0f1630",
-    line: "rgba(150,180,255,0.26)",
-    fg: "#e9eef8",
-    muted: "#98a4bd",
-    accent: "#7fdcff",
-    hot: "#ffa257",
-    cool: "#b99aff",
-    ink: "#05070d",
+    deep: "#1a171d",
+    glow: "#332b38",
+    tile: "#2c2830",
+    line: "rgba(246, 240, 234, 0.24)",
+    fg: "#f6f0ea",
+    muted: "#b3a8b6",
+    accent: "#7fd8b5",
+    hot: "#ffc83d",
+    cool: "#a3c2ff",
+    ink: "#1a171d",
+    edge: "#0d0b0f",
   },
   ember: {
-    deep: "#0d0705",
-    glow: "#2a1609",
-    tile: "#22140c",
-    line: "rgba(255,190,140,0.28)",
-    fg: "#fbefe6",
-    muted: "#c7a892",
-    accent: "#ffa257",
-    hot: "#7fdcff",
-    cool: "#ff8a70",
-    ink: "#0d0705",
+    deep: "#24100f",
+    glow: "#4a1c1a",
+    tile: "#3a1917",
+    line: "rgba(255, 200, 180, 0.28)",
+    fg: "#fff1e8",
+    muted: "#d3a9a0",
+    accent: "#ffc83d",
+    hot: "#ff8f80",
+    cool: "#7fd8b5",
+    ink: "#24100f",
+    edge: "#120706",
   },
   day: {
-    deep: "#e4e9f3",
-    glow: "#f7f9fc",
-    tile: "#ffffff",
-    line: "rgba(30,50,90,0.2)",
-    fg: "#151b2b",
-    muted: "#4d5a75",
-    accent: "#0e8fd0",
-    hot: "#d97a1f",
-    cool: "#7254c9",
+    deep: "#ebe4e0",
+    glow: "#faf6f2",
+    tile: "#fffdf8",
+    line: "rgba(47, 38, 48, 0.2)",
+    fg: "#2a212c",
+    muted: "#5e525f",
+    accent: "#0f6b4c",
+    hot: "#b4402f",
+    cool: "#3c5fae",
     ink: "#ffffff",
+    edge: "#2a212c",
   },
 };
 
 /** The domain every picture names in its corner; a web address, never translated. */
-const SITE = "heygm.invalid";
+const SITE = "heygm.dev";
 
 type TextStyle = {
   size: number;
@@ -114,6 +123,8 @@ type TextStyle = {
   weight?: number;
   color: string;
   mono?: boolean;
+  /** The studio's pixel letters, for titles and the big numbers. */
+  title?: boolean;
   align?: CanvasTextAlign;
 };
 
@@ -128,10 +139,12 @@ class Painter {
   }
 
   private font(size: number, style: TextStyle): void {
-    const family = style.mono ? this.scene.fonts.mono : this.scene.fonts.ui;
+    const { mono, title, ui } = this.scene.fonts;
+    const family = style.mono ? mono : style.title ? title : ui;
     this.c.font = `${style.weight ?? 500} ${size}px ${family}`;
-    // Mono labels are tracked open, display words a little tight, as in the preview.
-    this.c.letterSpacing = `${(style.mono ? 0.06 : -0.02) * size}px`;
+    // Mono labels are tracked open and display words a little tight. The pixel
+    // letters never sit at zero: any tracking keeps their "fi" two letters.
+    this.c.letterSpacing = `${(style.mono ? 0.06 : style.title ? 0.01 : -0.02) * size}px`;
   }
 
   /** The size `words` take to fit `style.fit` at most, never above `style.size`. */
@@ -179,13 +192,13 @@ class Painter {
     color: string,
     center = false,
   ): number {
-    const style = { size: max, weight: 700, color };
+    const style = { size: max, weight: 600, color, title: true };
     const unit = figure.unit ?? "";
     const measure = (size: number) => {
       this.font(size, style);
       const value = this.c.measureText(figure.value).width;
       const unitSize = Math.max(26, Math.round(size * 0.38));
-      this.font(unitSize, { ...style, weight: 500 });
+      this.font(unitSize, { ...style, weight: 500, title: false });
       const gap = unit ? size * 0.12 : 0;
       return {
         value,
@@ -213,14 +226,19 @@ class Painter {
     return sized.total;
   }
 
+  /** A tile with the hard edge below it that the app's own buttons stand on. */
   box(x: number, y: number, w: number, h: number, fill: string, stroke?: string) {
     this.c.beginPath();
-    this.c.roundRect(x, y, w, h, 36);
+    this.c.roundRect(x, y + 12, w, h, TILE_RADIUS);
+    this.c.fillStyle = this.p.edge;
+    this.c.fill();
+    this.c.beginPath();
+    this.c.roundRect(x, y, w, h, TILE_RADIUS);
     this.c.fillStyle = fill;
     this.c.fill();
     if (stroke) {
       this.c.strokeStyle = stroke;
-      this.c.lineWidth = 2;
+      this.c.lineWidth = 4;
       this.c.stroke();
     }
   }
@@ -229,62 +247,25 @@ class Painter {
     this.places.push({ place, number, x, y, w, h });
   }
 
-  /** HeyGM's mark: a hexagon of six points around a smaller turned one. */
+  /** HeyGM's mark: the GM's console, `r` from its middle to its side. */
   mark(cx: number, cy: number, r: number, color = this.p.accent) {
-    const corners = (radius: number, turn: number) =>
-      Array.from({ length: 6 }, (_, i) => {
-        const a = (Math.PI / 3) * i + turn;
-        return [cx + radius * Math.sin(a), cy - radius * Math.cos(a)] as const;
-      });
-    const polygon = (points: readonly (readonly [number, number])[], width: number, alpha = 1) => {
-      this.c.beginPath();
-      for (const [i, [px, py]] of points.entries()) {
-        if (i === 0) this.c.moveTo(px, py);
-        else this.c.lineTo(px, py);
-      }
-      this.c.closePath();
-      this.c.globalAlpha = alpha;
-      this.c.strokeStyle = color;
-      this.c.lineWidth = width;
-      this.c.lineJoin = "round";
-      this.c.stroke();
-      this.c.globalAlpha = 1;
-    };
-    const outer = corners(r, 0);
-    polygon(outer, r * 0.13);
+    const block = (2 * r) / CONSOLE_GRID;
+    this.c.save();
+    this.c.translate(cx - r, cy - r);
+    this.c.scale(block, block);
     this.c.fillStyle = color;
-    for (const [px, py] of [...outer, [cx, cy] as const]) {
-      this.c.beginPath();
-      this.c.arc(px, py, r * 0.11, 0, Math.PI * 2);
-      this.c.fill();
-    }
-    polygon(corners(r * 0.5, Math.PI / 6), r * 0.09, 0.75);
+    this.c.fill(new Path2D(CONSOLE_SHELL));
+    this.c.fill(new Path2D(CONSOLE_EYES));
+    this.c.restore();
   }
 
   ground() {
-    const glow = this.c.createRadialGradient(540, 459, 0, 540, 459, 1150);
-    glow.addColorStop(0, this.p.glow);
-    glow.addColorStop(1, this.p.deep);
-    this.c.fillStyle = glow;
+    this.c.fillStyle = this.p.deep;
     this.c.fillRect(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT);
-    if (this.scene.colors === "day") return;
-    // The same seventy stars on every dark picture.
-    let seed = 11;
-    const next = () => {
-      seed = (seed * 16807) % 2147483647;
-      return seed / 2147483647;
-    };
-    this.c.fillStyle = this.p.fg;
-    for (let i = 0; i < 70; i++) {
-      const x = next() * PICTURE_WIDTH;
-      const y = next() * PICTURE_HEIGHT;
-      const r = 1 + next() * 2;
-      this.c.globalAlpha = 0.1 + next() * 0.22;
-      this.c.beginPath();
-      this.c.arc(x, y, r, 0, Math.PI * 2);
-      this.c.fill();
-    }
-    this.c.globalAlpha = 1;
+    // The studio's floor: a quiet grid of pixels, never a glow.
+    this.c.fillStyle = this.p.glow;
+    for (let y = 30; y < PICTURE_HEIGHT; y += 60)
+      for (let x = 30; x < PICTURE_WIDTH; x += 60) this.c.fillRect(x - 3, y - 3, 6, 6);
   }
 
   foot() {
@@ -306,7 +287,12 @@ class Painter {
           align: "right",
         })
       : 0;
-    this.text(title, 156, 120, { size: 46, fit: 864 - nameWidth - 40, color: this.p.fg });
+    this.text(title, 156, 120, {
+      size: 50,
+      fit: 864 - nameWidth - 40,
+      color: this.p.fg,
+      title: true,
+    });
   }
 
   /** Three numbers side by side, each a place of its own. */
@@ -343,7 +329,13 @@ function tiles(paint: Painter) {
   const [lead, side, ...rest] = scene.figures;
   const days = drawnDays(scene.read).map((day) => day.finished);
   paint.mark(122, 150, 62);
-  paint.text(wrappedTitle(scene.read), 214, 158, { size: 92, fit: 806, weight: 600, color: p.fg });
+  paint.text(wrappedTitle(scene.read), 214, 158, {
+    size: 96,
+    fit: 806,
+    weight: 500,
+    color: p.fg,
+    title: true,
+  });
   const brand = m.wrappedBrand();
   paint.text(
     scene.name ? m.wrappedNameAndBrand({ name: ownDirection(scene.name), brand }) : brand,
@@ -368,7 +360,7 @@ function tiles(paint: Painter) {
       paint.c.globalAlpha = sum === most ? 1 : 0.28;
       paint.c.fillStyle = p.ink;
       paint.c.beginPath();
-      paint.c.roundRect(100 + i * step, 562 - height, step * 0.77, height, 7);
+      paint.c.rect(100 + i * step, 562 - height, step * 0.77, height);
       paint.c.fill();
     });
     paint.c.globalAlpha = 1;
@@ -407,7 +399,13 @@ function models(paint: Painter) {
   const top = list[0];
   if (!top) return;
   paint.label(m.wrappedLabelModels(), 60, 918, p.muted, 300);
-  paint.text(top.name, 1020, 920, { size: 52, fit: 620, weight: 600, color: p.fg, align: "right" });
+  paint.text(top.name, 1020, 920, {
+    size: 48,
+    fit: 620,
+    weight: 600,
+    color: p.fg,
+    align: "right",
+  });
   // Four models by name, the rest as one share.
   const named = list.slice(0, 4).map((model) => ({ name: model.name, share: model.share }));
   const others = list.slice(4).reduce((sum, model) => sum + model.share, 0);
@@ -415,7 +413,7 @@ function models(paint: Painter) {
   const colors = [p.accent, p.fg, p.cool, p.hot, p.muted];
   paint.c.save();
   paint.c.beginPath();
-  paint.c.roundRect(60, 944, 960, 36, 18);
+  paint.c.roundRect(60, 944, 960, 36, 6);
   paint.c.clip();
   let x = 60;
   named.forEach((model, i) => {
@@ -440,7 +438,7 @@ function models(paint: Painter) {
     }
     paint.c.fillStyle = colors[i] ?? p.muted;
     paint.c.beginPath();
-    paint.c.roundRect(lx, ly - 24, 24, 24, 6);
+    paint.c.rect(lx, ly - 24, 24, 24);
     paint.c.fill();
     paint.text(words, lx + 36, ly, { size, color: p.fg, mono: true });
     lx += width;
@@ -477,7 +475,7 @@ function dayGrid(paint: Painter, days: readonly number[], tallest = 110) {
         1244 - height,
         Math.max(1, step - Math.min(6, step * 0.3)),
         height,
-        Math.min(5, step / 3),
+        0,
       );
     } else {
       const size = step * 0.7;
@@ -486,7 +484,7 @@ function dayGrid(paint: Painter, days: readonly number[], tallest = 110) {
         1124 + (i % 7) * 18,
         size,
         Math.min(13, size),
-        3,
+        0,
       );
     }
     paint.c.fill();
@@ -504,7 +502,7 @@ function ring(paint: Painter) {
   const cy = 596;
   const r0 = 236;
   paint.top(wrappedTitle(scene.read));
-  paint.c.lineCap = "round";
+  paint.c.lineCap = "butt";
   paint.c.lineWidth = Math.min(16, 1240 / Math.max(days.length, 1));
   days.forEach((count, i) => {
     const a = (i / days.length) * 2 * Math.PI;
@@ -541,85 +539,54 @@ function ring(paint: Painter) {
   paint.foot();
 }
 
-function orbit(paint: Painter) {
+/** The crew at its busiest moment, as cartridges laid out under the console. */
+function crewTable(paint: Painter) {
   const { p, scene } = paint;
   const [lead, ...rest] = scene.figures;
-  const cx = 540;
-  const cy = 500;
-  const tilt = (-14 * Math.PI) / 180;
-  const rings: [number, number][] = [
-    [470, 190],
-    [370, 150],
-    [270, 112],
-  ];
   paint.top(m.wrappedOrbitTitle({ brand: m.wrappedBrand(), when: wrappedWhen(scene.read) }));
-  paint.c.strokeStyle = p.line;
-  paint.c.lineWidth = 2;
-  for (const [rx, ry] of rings) {
-    paint.c.beginPath();
-    paint.c.ellipse(cx, cy, rx, ry, tilt, 0, Math.PI * 2);
-    paint.c.stroke();
-  }
-  // One mark per crewmate at the busiest moment, at most forty so each stays a shape.
-  const crew = Math.min(40, scene.read.peakCrew ?? 6);
-  const marks: {
-    x: number;
-    y: number;
-    size: number;
-    color: string;
-    sides: number;
-    turn: number;
-    front: boolean;
-  }[] = [];
+  paint.mark(540, 306, 104);
+  // One cartridge per crewmate, at most forty so each keeps its shape.
+  const crew = Math.max(1, Math.min(40, scene.read.peakCrew ?? 6));
+  const columns = Math.min(crew, Math.max(4, Math.ceil(Math.sqrt(crew * 2.6))));
+  const rows = Math.ceil(crew / columns);
+  const cell = Math.min(150, 940 / columns, 330 / rows / 1.12);
+  const width = cell * 0.74;
+  const height = cell * 0.96;
+  const colors = [p.accent, p.hot, p.accent, p.muted, p.accent];
   for (let i = 0; i < crew; i++) {
-    const [rx, ry] = rings[i % 3] ?? [470, 190];
-    const a = i * 2.399 + (i % 3);
-    const x = rx * Math.cos(a);
-    const y = ry * Math.sin(a);
-    marks.push({
-      x: cx + x * Math.cos(tilt) - y * Math.sin(tilt),
-      y: cy + x * Math.sin(tilt) + y * Math.cos(tilt),
-      size: 26 + 8 * Math.sin(a),
-      color: [p.accent, p.accent, p.hot, p.accent, p.muted][i % 5] ?? p.accent,
-      sides: 3 + (i % 4),
-      turn: i,
-      front: Math.sin(a) >= 0,
-    });
-  }
-  const drawMark = (mark: (typeof marks)[number]) => {
+    const row = Math.floor(i / columns);
+    const inRow = Math.min(columns, crew - row * columns);
+    const x = 540 + ((i % columns) - (inRow - 1) / 2) * cell - width / 2;
+    const y = 598 + (row - (rows - 1) / 2) * cell * 1.12 - height / 2;
+    const color = colors[i % colors.length] ?? p.accent;
+    paint.c.fillStyle = color;
     paint.c.beginPath();
-    for (let k = 0; k < mark.sides; k++) {
-      const a = ((Math.PI * 2) / mark.sides) * k + mark.turn;
-      const px = mark.x + mark.size * Math.sin(a);
-      const py = mark.y - mark.size * Math.cos(a);
-      if (k === 0) paint.c.moveTo(px, py);
-      else paint.c.lineTo(px, py);
-    }
-    paint.c.closePath();
+    paint.c.roundRect(x, y, width, height, cell * 0.07);
+    paint.c.fill();
+    // Its label, and the teeth it clicks into a slot with.
     paint.c.fillStyle = p.deep;
-    paint.c.fill();
-    paint.c.strokeStyle = mark.color;
-    paint.c.lineWidth = 4;
-    paint.c.lineJoin = "round";
-    paint.c.stroke();
-    paint.c.fillStyle = mark.color;
-    paint.c.beginPath();
-    paint.c.arc(mark.x, mark.y, 4, 0, Math.PI * 2);
-    paint.c.fill();
-  };
-  marks.filter((mark) => !mark.front).forEach(drawMark);
-  paint.c.globalAlpha = 0.12;
-  paint.c.fillStyle = p.accent;
-  paint.c.beginPath();
-  paint.c.arc(cx, cy, 112, 0, Math.PI * 2);
-  paint.c.fill();
-  paint.c.globalAlpha = 1;
-  paint.c.fillStyle = p.deep;
-  paint.c.beginPath();
-  paint.c.arc(cx, cy, 74, 0, Math.PI * 2);
-  paint.c.fill();
-  paint.mark(cx, cy, 60);
-  marks.filter((mark) => mark.front).forEach(drawMark);
+    paint.c.fillRect(x + width * 0.16, y + height * 0.2, width * 0.68, height * 0.42);
+    for (let tooth = 0; tooth < 4; tooth++)
+      paint.c.fillRect(
+        x + width * (0.2 + tooth * 0.17),
+        y + height * 0.84,
+        width * 0.09,
+        height * 0.16,
+      );
+    paint.c.fillStyle = color;
+    paint.c.fillRect(
+      x + width * 0.28,
+      y + height * 0.3,
+      width * (0.2 + (i % 3) * 0.1),
+      height * 0.06,
+    );
+    paint.c.fillRect(
+      x + width * 0.28,
+      y + height * 0.44,
+      width * (0.4 - (i % 3) * 0.1),
+      height * 0.06,
+    );
+  }
   if (lead) {
     const width = paint.value(lead, 52, 950, 420, 240, p.accent);
     const [one, two] =
@@ -627,9 +594,9 @@ function orbit(paint: Painter) {
         ? [m.wrappedOrbitLineOne(), m.wrappedOrbitLineTwo()]
         : [lead.label, lead.note];
     const room = 1020 - (84 + width);
-    paint.text(one, 84 + width, 872, { size: 62, fit: room, color: p.fg });
-    paint.text(two, 84 + width, 946, { size: 62, fit: room, color: p.fg });
-    // Peak crew always leads Crew orbit, so only a stand-in lead is a place to change.
+    paint.text(one, 84 + width, 872, { size: 62, fit: room, color: p.fg, title: true });
+    paint.text(two, 84 + width, 946, { size: 62, fit: room, color: p.fg, title: true });
+    // Peak crew always leads Crew table, so only a stand-in lead is a place to change.
     if (lead.number !== "peak") paint.place(0, lead.number, 36, 760, 1008, 220);
   }
   paint.c.strokeStyle = p.line;
@@ -642,7 +609,12 @@ function orbit(paint: Painter) {
   paint.foot();
 }
 
-const LOOKS: Readonly<Record<WrappedLook, (paint: Painter) => void>> = { tiles, ring, orbit };
+const LOOKS: Readonly<Record<WrappedLook, (paint: Painter) => void>> = {
+  tiles,
+  ring,
+  // Its saved name is older than its picture.
+  orbit: crewTable,
+};
 
 /** Draws `scene` on `canvas` at full size and answers where each number's place is. */
 export function drawWrapped(canvas: HTMLCanvasElement, scene: WrappedScene): WrappedPlace[] {

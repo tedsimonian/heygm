@@ -107,7 +107,7 @@ async function open(
 
 /** About `tokens` of Pi's estimate (four characters a token) in readable words, marked to find in a request. */
 function words(marker: string, tokens: number): string {
-  const line = `${marker}: the crew read the deploy log and kept every line it found. `;
+  const line = `${marker}: the helpers read the deploy log and kept every line it found. `;
   return line.repeat(Math.ceil((tokens * 4) / line.length));
 }
 
@@ -175,7 +175,7 @@ it("shortens a conversation that is too long for the next prompt, then sends it"
   const w = await world();
   const { session, events } = await nearlyFull(w);
   w.stub.answer((request, res) =>
-    answerText(request, res, isSummary(request.raw) ? "The crew read three log parts." : "Aye."),
+    answerText(request, res, isSummary(request.raw) ? "The helpers read three log parts." : "Aye."),
   );
   await session.prompt(words("NEXT", 3_000));
   expect(w.stub.requests.filter((request) => isSummary(request.raw))).toHaveLength(1);

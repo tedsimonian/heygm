@@ -10,6 +10,7 @@ import { MERGE_HOLD_REFUSAL } from "@shared/plainProblem";
 import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest } from "@shared/repos";
 import { seatTool, seatWords } from "../axi/appToolWords";
+import { gameCheckRefusal } from "../factory/gameCheckWords";
 import type { ForgePull } from "../forge";
 import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskDelivery, TaskRecord } from "../storage/taskRecords";
@@ -197,6 +198,10 @@ export class SettleService {
         if (ready.head !== initialStory.head)
           return `${MERGE_HOLD_REFUSAL.commitAfterCard} ${seatWords(softHoldWords("story", "firstmate"))}`;
       }
+      // A game HeyGM has checked merges only at a version it checked (docs/game-map.md).
+      const game =
+        record.delivery?.gameCheck && at ? gameCheckRefusal(record, at, "firstmate") : undefined;
+      if (game) return seatWords(game);
       if (!clickedByCaptain(record, actor)) {
         const decisions = this.decisionsHold(record, taskId, at);
         if (decisions) return decisions;
@@ -1004,7 +1009,7 @@ export class SettleService {
    * leave planned, or a task it waits on.
    */
   private closeHeld(record: TaskRecord, review: MergeReview | undefined): string | undefined {
-    if (this.locks.working(record.id)) return "its crewmate is still working";
+    if (this.locks.working(record.id)) return "its helper is still working";
     const authorization = standingAuthorization(record.delivery);
     const proceedWithOpen =
       review !== undefined && authorization?.review?.id === review.id
@@ -1184,7 +1189,7 @@ export class SettleService {
       if (this.host.deliverableOf(record) === "answer") {
         return {
           ok: false,
-          text: `Nothing to ${mode === "merge-pr" ? "merge" : "land"}: task ${taskId} "${record.title}" delivers an answer, not a change - it commits nothing and opens no pull request, and its card is the deliverable. It closes when the captain resolves that card, or with ${seatTool("settle_task")} done, why answered once its answer is handed on. ${fixedHoldWords("nothing-to-merge")}`,
+          text: `Nothing to ${mode === "merge-pr" ? "merge" : "land"}: task ${taskId} "${record.title}" delivers an answer, not a change - it commits nothing and opens no pull request, and its card is the deliverable. It closes when the user resolves that card, or with ${seatTool("settle_task")} done, why answered once its answer is handed on. ${fixedHoldWords("nothing-to-merge")}`,
           ...reasonOf(saidPart("settleHoldAnswerTask")),
         };
       }
@@ -1225,7 +1230,7 @@ export class SettleService {
         if (!waited.ended)
           return {
             ok: false,
-            text: `Cannot ${mode} task ${taskId}: ${waited.cancelled} while it waited for its crewmate's turn to end.`,
+            text: `Cannot ${mode} task ${taskId}: ${waited.cancelled} while it waited for its helper's turn to end.`,
             ...reasonOf(saidPart("settleHoldMergeWayChanged")),
           };
       }
@@ -1263,7 +1268,7 @@ export class SettleService {
     const record = this.host.tasks.get(taskId);
     if (!record) throw new Error(`Unknown task "${taskId}".`);
     if (record.kind === "decision") {
-      throw new Error(`Task ${taskId} is a decision, not crew work.`);
+      throw new Error(`Task ${taskId} is a decision, not helper work.`);
     }
     // The close rules (P2): every settle mode closes the record. A structured
     // refusal carries its ways out (WI-12); the prose still leads the result.
@@ -1296,7 +1301,7 @@ export class SettleService {
       if (pull && stillOpen !== undefined) {
         return {
           ok: false,
-          text: `Cannot close as merged: ${changeName(record, pull.number)} is merged, and ${stillOpen}. The task closes as merged once nothing else on it is open; its crewmate judges what comes next.`,
+          text: `Cannot close as merged: ${changeName(record, pull.number)} is merged, and ${stillOpen}. The task closes as merged once nothing else on it is open; its helper judges what comes next.`,
           plain: "something else on the task is still open",
         };
       }
@@ -1363,7 +1368,7 @@ export class SettleService {
     return {
       ok: false,
       // i18n-exempt: a refusal served to the first mate, not shown to a person
-      text: `Cannot merge yet: ${MERGE_HOLD_REFUSAL.reviewQuestions}${one ? "question" : "questions"} ${names} ${one ? "waits" : "wait"} for the captain's answer, and the merge waits for it. ${seatWords(softHoldWords("decisions", "firstmate"))}`,
+      text: `Cannot merge yet: ${MERGE_HOLD_REFUSAL.reviewQuestions}${one ? "question" : "questions"} ${names} ${one ? "waits" : "wait"} for the user's answer, and the merge waits for it. ${seatWords(softHoldWords("decisions", "firstmate"))}`,
       stop: "questions",
     };
   }

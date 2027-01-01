@@ -1,10 +1,15 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { type FreezeIncident, freezeIncidentSchema } from "../../src/core/freeze/freezeRecorder";
 import { type PassLine, passLineSchema } from "../../src/core/freeze/passSteps";
 
-/** INF-2205: all record readers retain unfinished incidents as unknown, not zero work. */
+/**
+ * INF-2205: all record readers retain unfinished incidents as unknown, not zero work.
+ * A record a case holds as a pipe is refused: reading one nobody writes to waits for ever,
+ * and a test's time limit cannot end a wait on the disk.
+ */
 export function readFreezes(path: string): FreezeIncident[] {
   if (!existsSync(path)) return [];
+  if (!statSync(path).isFile()) throw new Error(`the record is still a pipe: ${path}`);
   return readFileSync(path, "utf8")
     .split("\n")
     .filter(Boolean)

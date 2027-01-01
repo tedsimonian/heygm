@@ -1,0 +1,75 @@
+---
+title: After launch
+description: Listen, fix, update. Your game comes back stronger every time.
+---
+import Look from '../../../components/Look.astro';
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
+
+Day one is a strange day. People you've never met are playing your game, half of them are stuck in the same place, and someone has found a way through the wall. HeyGM stays with you for what comes next.
+
+## Track down crashes
+
+<Try
+	scene="crash"
+	title="Forty-two crash reports before breakfast"
+	alt="Crash reports lie scattered over a table. When they are grouped, they fall into three piles, and the biggest one is marked."
+	pick={{ key: 'group', options: ['As they arrive', 'Group them'] }}
+/>
+
+Connect Sentry, BugSplat or Firebase Crashlytics, and the reports come in by themselves. Those that share a cause become one note, with a count of the players who hit it, so you can start with the crash that hurts the most. If a fixed one ever comes back, you'll get a new note.
+
+Did someone send you a report by hand? Press **Fix a crash** and give it to your GM.
+
+## Hear what players said
+
+Some of them write on Discord. Others leave a Steam review, or send you a long email at 2 AM. HeyGM reads all those places for you and turns them into a short list.
+
+<Look
+	alt="The New Game+ step of the Roadmap in HeyGM, with a box named What players said."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Pick the places', text: 'On the Roadmap, at <b>New Game+</b>, choose where your players talk and where your crash reports go. Each game has its own list.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Gathered', text: 'HeyGM looks once or twice a day, or every Monday. In a hurry? Press <b>Gather now</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Sorted', text: 'Crashes, bugs, questions, wishes and praise. Three players with the same trouble make one note, not three.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'On your desk', text: 'When something new came in, your GM brings you <b>What players said today</b>, with the note that matters most on top.' },
+	]}
+/>
+
+HeyGM only reads there. It never answers a player, and names, addresses and other private details stay out of your notes. [See every place you can connect](../game-tools/#hear-from-your-players)
+
+You decide what happens to each note, including the ones you paste in yourself.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Fix it', name: 'A guy starts right away', text: 'The note becomes a job, and the new version comes back for you to play.' },
+		{ pick: 'Next round', name: 'It waits for your next update', text: 'Kept with the others, so nothing gets lost between now and then.' },
+		{ pick: 'Leave it', name: 'Some wishes belong in another game', text: 'A polite no is a fine answer. <a href="../../learn/feedback/">How to tell which is which</a>' },
+	]}
+/>
+
+A crash can go straight to a guy from here. A wish has **Build it** instead, and praise is just there to enjoy.
+
+## Ship updates people look forward to
+
+Press **Make an update** and your GM plans it with you:
+
+- **Old saves** still open.
+- **The old version** stays around, in case you need to go back.
+- **Patch notes** get written for people, within the length your store allows.
+
+You check it, and you publish it.
+
+## Build the next part
+
+When you're ready for more than fixes, choose **Build a new part**. Your game goes around the [Build and Demo loop](../roadmap/#5-demo) again, with everything you've learned from real players in sight.
+
+## Know when it's done
+
+Not every game needs to live forever. A last patch, a thank-you note and a clean ending are a good way to finish. Then HeyGM asks what you'd like to make next.
+
+## Next steps
+
+- [Listen to your players](../../learn/feedback/)
+- [Balance your game](../../learn/balance/) with what you've learned
+- [Decide what to leave out](../../learn/what-to-leave-out/), again

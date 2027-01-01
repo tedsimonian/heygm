@@ -514,7 +514,7 @@
         "status": {
           "mark": "waiting",
           "word": "Waiting on you",
-          "reason": "Waiting for your merge"
+          "reason": "Ready to add to the game"
         },
         "title": "Show the crewmate's checks on the phone",
         "now": {
@@ -578,7 +578,7 @@
         },
         "browser": null,
         "priority": "Urgent",
-        "label": "Waiting on you · Waiting for your merge",
+        "label": "Waiting on you · Ready to add to the game",
         "reasoningWords": "High",
         "nowAge": "5m",
         "planAge": "6m",
@@ -1912,7 +1912,7 @@
         "status": {
           "mark": "working",
           "word": "Working",
-          "reason": "With your first mate"
+          "reason": "With your GM"
         },
         "title": "Show the crewmate's checks on the phone",
         "model": "GPT-6.1 Terra",
@@ -1922,7 +1922,7 @@
         "delivery": null,
         "browser": null,
         "priority": "Urgent",
-        "label": "Working · With your first mate"
+        "label": "Working · With your GM"
       }
     },
     {
@@ -1973,7 +1973,7 @@
         "status": {
           "mark": "backlog",
           "word": "Backlog",
-          "reason": "Your first mate does it when you press Start"
+          "reason": "Your GM does it when you press Start"
         },
         "title": "Show the crewmate's checks on the phone",
         "model": "GPT-6.1 Terra",
@@ -1983,7 +1983,7 @@
         "delivery": null,
         "browser": null,
         "priority": "Urgent",
-        "label": "Backlog · Your first mate does it when you press Start"
+        "label": "Backlog · Your GM does it when you press Start"
       }
     },
     {

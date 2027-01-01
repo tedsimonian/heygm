@@ -146,7 +146,7 @@ function approve(
   });
 }
 
-/** The captain's click on the merge card of pull request `number` at `head`, which merges it at `sha`. */
+/** The user's click on the merge card of pull request `number` at `head`, which merges it at `sha`. */
 async function clickMerge(world: SettleWorld, number: number, head: string, sha: string) {
   world.live.pull = {
     number,
@@ -226,7 +226,7 @@ function expectRules(world: SettleWorld, story: Story, trace: string) {
     captainMergeCommits(new ChangeStore(world.db).list(), "project")
       .map((merge) => merge.sha)
       .sort(),
-    `rule 1, the captain's merges for project files after ${trace}`,
+    `rule 1, the user's merges for project files after ${trace}`,
   ).toEqual([...story.merged.values()].map((merge) => merge.sha).sort());
 
   const current = story.current;

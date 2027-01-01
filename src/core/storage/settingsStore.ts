@@ -64,6 +64,7 @@ import {
 import { type OfferDecline, offerDeclinesSchema } from "@shared/offerAnswers";
 import { ownColorThemesSchema } from "@shared/ownColorThemes";
 import type { OwnList, OwnListChange } from "@shared/ownList";
+import { DEFAULT_PAID_JOB_LIMIT, type PaidJobLimit, paidJobLimitSchema } from "@shared/paidJobs";
 import {
   type Appearance,
   ambientStyleSchema,
@@ -99,6 +100,7 @@ import {
   UNKNOWN_RELEASE_TRACKING,
 } from "@shared/releaseTracking";
 import { DEFAULT_SHARING, type Sharing, sharingSchema } from "@shared/sharing";
+import { type StoryModelRef, storyModelRefSchema } from "@shared/story/types";
 import { DEFAULT_SUMMARY_POINT, type SummaryPoint, summaryPointSchema } from "@shared/summaryPoint";
 import { tagCheckReachSchema } from "@shared/tagCheck";
 import {
@@ -1156,6 +1158,16 @@ export class SettingsStore {
     };
   }
 
+  /** The model the person picked to write stories (docs/story.md); null lets HeyGM pick, as does a value this build cannot read. */
+  getStoryWriter(): StoryModelRef | null {
+    const parsed = storyModelRefSchema.safeParse(this.get("story-writer"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setStoryWriter(model: StoryModelRef | null): void {
+    this.set("story-writer", model);
+  }
+
   setImageGenerationRow(row: ImageGenerationRow, allowed: boolean): ImageGenerationChoice {
     const parsed = savedImageGenerationSchema.safeParse(this.get("image-generation"));
     this.set("image-generation", { ...(parsed.success ? parsed.data : {}), [row]: allowed });
@@ -1406,6 +1418,20 @@ export class SettingsStore {
 
   setTaskCostLimit(limit: CostLimit): void {
     this.set("task-cost-limit", costLimitSchema.parse(limit));
+  }
+
+  /**
+   * When a paid art, sound or voice job asks first (docs/game-assets.md,
+   * "Paid jobs"). A saved value this build cannot read reads as the default,
+   * which asks.
+   */
+  getPaidJobLimit(): PaidJobLimit {
+    const parsed = paidJobLimitSchema.safeParse(this.get("paid-job-limit"));
+    return parsed.success ? parsed.data : DEFAULT_PAID_JOB_LIMIT;
+  }
+
+  setPaidJobLimit(limit: PaidJobLimit): void {
+    this.set("paid-job-limit", paidJobLimitSchema.parse(limit));
   }
 
   /**

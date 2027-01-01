@@ -35,7 +35,7 @@
 }
 .fm-task-facts .row > .label {
   /* Keeps an accent clear of the line above it. */
-  line-height: 1.2;
+  line-height: 1.35;
 }
 /* The plan arrives with the record's read, after the panel is on screen, so
    its label's width is held from the start and no value moves sideways. */
@@ -343,12 +343,16 @@
 .fm-task-facts .cell .label {
   white-space: nowrap;
 }
-/* On the task record the row of facts ends the Info body under its
-   hairline and scrolls with it (INF-2261), a little further from the rows
-   above than the summary's. */
+/* On the task record the row of facts waits behind Details and scrolls with
+   the Info body; the line that opens it needs no hairline under it. */
+.fm-record-fold.fm-record-details {
+  font-size: var(--text-sm);
+  margin-top: var(--space-4);
+}
 .fm-record-strip .strip {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: var(--space-2);
+  padding-top: 0;
+  border-top: 0;
 }
 /* On the task record the line has the card's width and may wrap: Now to
    three lines (Activity has all of it), the model's name whole. */
@@ -680,14 +684,12 @@
   flex: none;
   width: 52px;
   height: 6px;
-  border-radius: 3px;
   background: var(--bg-3);
 }
 .fm-task-facts .why-bar-fill {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  border-radius: 3px;
 }
 .fm-task-facts .why-bar-fill[data-band="room"] {
   background: var(--ok);

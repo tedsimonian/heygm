@@ -31,7 +31,7 @@ export const LINT_PANEL_TOOL_DESCRIPTION = [
 ].join(" ");
 
 export const PLACE_PANEL_TOOL_DESCRIPTION = [
-  "Put the version of a personal panel you are building on the captain's rail, and read back what the window did.",
+  "Put the version of a personal panel you are building on the user's rail, and read back what the window did.",
   "An id you did not change is only looked at.",
   'Run it before every report; the personal-panel skill\'s "Before you report" says what each answer asks.',
 ].join(" ");
@@ -49,8 +49,8 @@ export function renderCaptureText(result: PanelCaptureResult): string {
   );
   const which =
     result.photographed === "draft"
-      ? `This is your version of "${result.id}", drawn out of sight: the captain's rail does not show it yet. ${appTool("place_panel")} puts it there; capture again then to see it docked.`
-      : `This is "${result.id}" docked on the captain's rail, as they see it.`;
+      ? `This is your version of "${result.id}", drawn out of sight: the user's rail does not show it yet. ${appTool("place_panel")} puts it there; capture again then to see it docked.`
+      : `This is "${result.id}" docked on the user's rail, as they see it.`;
   // A drawn panel goes unsaid, unless the captain cannot see its rail now.
   const window =
     result.window && (result.window.state !== "drawn" || result.window.away)
@@ -70,7 +70,7 @@ export function renderPlaceText(result: PanelPlaceResult): string {
   return result.panels
     .map((panel) => {
       const what = panel.placed
-        ? `"${panel.id}" (${panel.title}): placed, so the captain's rail now takes it from your working files.`
+        ? `"${panel.id}" (${panel.title}): placed, so the user's rail now takes it from your working files.`
         : `"${panel.id}" (${panel.title}): nothing of it is uncommitted, so nothing was placed; this is the window's word on the version their rail holds.`;
       const answer = panel.mount
         ? `The window says it is ${mountLine(panel.mount)}.`

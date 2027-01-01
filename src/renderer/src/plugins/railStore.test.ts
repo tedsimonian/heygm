@@ -114,7 +114,8 @@ describe("railStore visibility and placement (talk-to-personalize Step 1)", () =
 
   it("reads hidden and placement from the hydrated record and defaults without one", () => {
     const preferred = { x: "left" as const, y: "bottom" as const };
-    expect(railStore.isHidden("now")).toBe(false);
+    // The lists start closed, so an open one is what a person chose.
+    expect(railStore.isHidden("now")).toBe(true);
     expect(railStore.placementOf("activity", preferred)).toBe(preferred);
     railStore.hydrate({
       collapsedPanels: {},
@@ -156,7 +157,7 @@ describe("railStore visibility and placement (talk-to-personalize Step 1)", () =
     // ride along untouched.
     expect(core.layout).toEqual({
       collapsedPanels: { activity: false },
-      hiddenPanels: { now: true },
+      hiddenPanels: { activity: false, now: true },
       placements: {},
     });
   });
@@ -166,6 +167,6 @@ describe("railStore visibility and placement (talk-to-personalize Step 1)", () =
     railStore.reveal("activity");
     expect(railStore.isCollapsed("activity")).toBe(false);
     expect(railStore.isHidden("activity")).toBe(false);
-    expect(core.layout.hiddenPanels).toEqual({});
+    expect(core.layout.hiddenPanels).toEqual({ activity: false });
   });
 });

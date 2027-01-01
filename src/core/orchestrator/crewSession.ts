@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { HERE } from "@shared/deviceNames";
 import { type Said, said, saidLine } from "@shared/i18n/said";
@@ -30,10 +32,12 @@ import {
   type CrewmateComputers,
   type CrewmateLanguage,
   type CrewmateProcedureFacts,
+  crewmateOpening,
   crewmateProcedureFor,
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
+import { plainJobPrompt, smallJobPrompt } from "../pi/smallJobPrompt";
 import { captainCompletionHeadings, captainLanguageFact } from "../prompts/captainLanguage";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import { sourceContext, sourceIdentity } from "../selfSource/resolve";
@@ -192,6 +196,14 @@ export type CrewmateSpec = CrewmateToolDelegate & {
    * prompt, which is the unknown-case fallback.
    */
   procedure?: CrewmateProcedureFacts;
+  /** A small job on this computer (`isSmallJob`): it is served the short instructions. */
+  smallJob?: true;
+  /**
+   * A small job in the person's own words alone (`isPlainJob`): it is served
+   * hardly any text, and of the app's tools only the ones named here, which
+   * read what the person settled about this game (`plainJobTools`).
+   */
+  plainJob?: { tools: readonly string[] };
 };
 
 /** The effort a crewmate asks for when routing named none. */
@@ -446,20 +458,20 @@ export function crewmateRestartText(input: {
       : restart.changed === "context"
         ? "your earlier conversation reached the model's context limit, so you continue in a new one."
         : restart.changed === "refused"
-          ? "the provider refused your earlier conversation's requests the same way several times in a row, so the first mate restarted you in a new one."
+          ? "the provider refused your earlier conversation's requests the same way several times in a row, so the GM restarted you in a new one."
           : restart.changed === "repair"
             ? // i18n-exempt: served to the crewmate, never shown to a person
               `${mergeApprover(restart.issuer)} approved your change, and while it waited to merge your earlier conversation ended. Something now needs the approved change repaired, so you continue in a new conversation that repairs it.`
             : restart.changed === "crashed"
               ? // i18n-exempt: served to the crewmate, never shown to a person
-                "the app stopped unexpectedly twice in a row while your earlier conversation's turn ran, so the first mate restarted you in a new one. That turn may have started what brought it down, such as a build or test that used up the computer's memory: check what it ran before you run it again."
+                "the app stopped unexpectedly twice in a row while your earlier conversation's turn ran, so the GM restarted you in a new one. That turn may have started what brought it down, such as a build or test that used up the computer's memory: check what it ran before you run it again."
               : restart.changed === "moved"
                 ? `your task moved to ${restart.to}, which cannot reopen a conversation another provider held, so you continue in a new one.`
                 : restart.changed === "computer" && restart.leftBehind
-                  ? `your task moved to ${restart.to} while ${restart.leftBehind.on}, where it ran, was out of reach, so nothing came from ${restart.leftBehind.on}. Your working copy starts at commit ${restart.leftBehind.head.slice(0, 7)}, the newest of your commits that the computer the first mate lives on held, and your task folders hold only what that computer had of them.${crossingWords("away", restart.leftBehind.on)} Check your working copy against your record before you act, and redo what it lacks. When ${restart.leftBehind.on} is back, the app keeps that copy and tells you where it is. Paths in your earlier messages and your brief name the folders on ${restart.leftBehind.on}, so use the ones your instructions name now.`
+                  ? `your task moved to ${restart.to} while ${restart.leftBehind.on}, where it ran, was out of reach, so nothing came from ${restart.leftBehind.on}. Your working copy starts at commit ${restart.leftBehind.head.slice(0, 7)}, the newest of your commits that the computer the GM lives on held, and your task folders hold only what that computer had of them.${crossingWords("away", restart.leftBehind.on)} Check your working copy against your record before you act, and redo what it lacks. When ${restart.leftBehind.on} is back, the app keeps that copy and tells you where it is. Paths in your earlier messages and your brief name the folders on ${restart.leftBehind.on}, so use the ones your instructions name now.`
                   : restart.changed === "computer" && restart.joined
                     ? // i18n-exempt: served to the crewmate, never shown to a person
-                      `your first mate moved to ${restart.to}, the computer your task already ran on, and took over the work that computer ran for it. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages and your brief that name your task's folders name the old ones, so use the ones your instructions name now.`
+                      `your GM moved to ${restart.to}, the computer your task already ran on, and took over the work that computer ran for it. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages and your brief that name your task's folders name the old ones, so use the ones your instructions name now.`
                     : restart.changed === "computer"
                       ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your instructions name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your instructions name now.${restart.left ? crossingWords(restart.left.home ? "home" : "computer", restart.left.on) : ""}`
                       : restart.changed.includes("prompt")
@@ -518,8 +530,8 @@ function repairRules(
     `${approvalOwner(issuer, true)} merge approval ${head ? `covers version ${head}` : "covers the version your task's record names"}, and the change's story is saved on your task's record as it was approved: keep its title and What changed unless the repair changes the work.`,
     issuer === "direction" || exactOffer
       ? "Repair only what the message asks. A new commit needs a new merge decision. Bring checks to green and offer the new version for a fresh decision."
-      : `Repair only what the message below asks: bring the branch up to date, fix what failed, or answer what the host reports. Never redo the approved work. When you push a new version, declare it with ${appTool("check_change")} conflictRepair from the approved version (or the last accepted repair): impact none keeps ${approvalOwner(issuer)} approval, and the app merges once checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card under the task's current policy; unknown holds the merge until an independent crewmate assesses it. Compare behavior, never only the files or the line count.`,
-    "Once the version waits to merge again, this conversation ends; the captain's words bring back the conversation that built the change.",
+      : `Repair only what the message below asks: bring the branch up to date, fix what failed, or answer what the host reports. Never redo the approved work. When you push a new version, declare it with ${appTool("check_change")} conflictRepair from the approved version (or the last accepted repair): impact none keeps ${approvalOwner(issuer)} approval, and the app merges once checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card under the task's current policy; unknown holds the merge until an independent helper assesses it. Compare behavior, never only the files or the line count.`,
+    "Once the version waits to merge again, this conversation ends; the user's words bring back the conversation that built the change.",
   ].join("\n\n");
 }
 
@@ -546,6 +558,56 @@ export function crewmateSessionSpec(
   );
 }
 
+/** Whether a small job runs where its shorter text holds: on this computer, in a shell of its own, asking no yes for each command. */
+function servesSmallJob(
+  spec: CrewmateSpec,
+): spec is CrewmateSpec & { evidenceDir: string; tempDir: string; cardBodiesDir: string } {
+  return (
+    spec.smallJob === true &&
+    spec.appCommands === true &&
+    !spec.appCommandTool &&
+    worksFreelyHere(spec) &&
+    Boolean(spec.evidenceDir && spec.tempDir && spec.cardBodiesDir)
+  );
+}
+
+/** Whether a plain job runs where the app can finish it, however the app's tools are served there. */
+export function servesPlainJob(
+  spec: CrewmateSpec,
+): spec is CrewmateSpec & Required<Pick<CrewmateSpec, "plainJob" | "tempDir">> {
+  return spec.plainJob !== undefined && worksFreelyHere(spec) && Boolean(spec.tempDir);
+}
+
+function worksFreelyHere(spec: CrewmateSpec): boolean {
+  return (
+    spec.machineId === LOCAL_MACHINE_ID && !spec.fenced && (spec.approvalMode ?? "full") === "full"
+  );
+}
+
+/** A small job's short instructions, with the whole ones written where they point; nothing for other work. */
+function smallJobInstructions(
+  spec: CrewmateSpec,
+  binding: SessionBinding,
+  whole: string,
+): string | undefined {
+  if (servesPlainJob(spec)) return plainJobPrompt(spec.tempDir);
+  if (!servesSmallJob(spec)) return undefined;
+  const { evidenceDir, tempDir, cardBodiesDir } = spec;
+  const rulesFile = join(dirname(evidenceDir), "whole-instructions.md");
+  // Written long before the first answer could send the crewmate there.
+  void mkdir(dirname(rulesFile), { recursive: true })
+    .then(() => writeFile(rulesFile, whole))
+    .catch((caught) => console.warn("[crew] could not write the whole instructions:", caught));
+  return smallJobPrompt({
+    opening: crewmateOpening(binding.backend),
+    rulesFile,
+    evidenceDir,
+    tempDir,
+    cardBodiesDir,
+    language: crewmateLanguage().name,
+  });
+}
+
 function servedCrewmateSpec(
   paths: AppPaths,
   spec: CrewmateSpec,
@@ -561,10 +623,13 @@ function servedCrewmateSpec(
   const { onWebSearch: _routed, ...unrouted } = spec;
   const { onGenerateImage: _pictures, ...searched } =
     spec.search?.tool === ROUTED_SEARCH.tool ? spec : unrouted;
-  const bound = bindTools(
+  const every = bindTools(
     crewmateToolsFor(),
     spec.images ? { ...searched, onGenerateImage: spec.onGenerateImage } : searched,
   );
+  const bound = servesPlainJob(spec)
+    ? every.filter(({ name }) => spec.plainJob.tools.includes(name))
+    : every;
   const served = spec.openReads ? spec.openReads.serve(bound) : bound;
   // An answer too long to read whole goes to a file beside the crewmate's
   // shell; a computer that runs work saves its own (`SessionHost`).
@@ -606,7 +671,7 @@ function servedCrewmateSpec(
         held ? { kind: "tool", name: toolName, files: !spec.fenced } : { kind: "shell" },
       )
     : commandOnlyNote(shellCommands);
-  const instructions =
+  const whole =
     buildCrewmateSystemPrompt(
       binding.backend,
       // An unsafe data reader writes no file, so it is told of no folder to
@@ -658,6 +723,7 @@ function servedCrewmateSpec(
     (spec.machineId === LOCAL_MACHINE_ID
       ? `\n${sourceContext(spec.source, spec.source && sourceIdentity(spec.source))}`
       : "\nThe executing computer supplies its own HeyGM source facts separately. If absent, its source is unknown; never reuse a path from another computer.");
+  const instructions = smallJobInstructions(spec, binding, whole) ?? whole;
   return {
     ...(spec.source ? { homeSource: sourceIdentity(spec.source) } : {}),
     machine: spec.machineId,

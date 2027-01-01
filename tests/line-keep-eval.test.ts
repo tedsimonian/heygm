@@ -4,7 +4,7 @@ import { lineKeepCases } from "../scripts/evals/lineKeep";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-12506 finding 3's live check needs the evaluated first mate to reach move_task's
-// stay_from over the disposable record, with a First mate only direction to cite.
+// stay_from over the disposable record, with a GM only direction to cite.
 describe("line keep evaluation isolation", () => {
   it("serves move_task and the line's wake, and records a keep a direction gives", async () => {
     const test = lineKeepCases.find(({ id }) => id === "direction-places-some-tasks");
@@ -32,7 +32,7 @@ describe("line keep evaluation isolation", () => {
 
   it("serves the captain's keep on the line's card and records a keep citing that card", async () => {
     const test = lineKeepCases.find(({ id }) => id === "captain-keeps-one-task");
-    if (!test) throw new Error("Missing the captain's-choice case");
+    if (!test) throw new Error("Missing the user's-choice case");
     const host = await approvalHost(
       test,
       scratchDir("line-keep-card-"),

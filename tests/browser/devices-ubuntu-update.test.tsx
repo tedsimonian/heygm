@@ -11,6 +11,7 @@ import {
   held,
   MINI,
   openDevices,
+  openDevicesPage,
   STUDIO,
   selectDevice,
   shown,
@@ -58,22 +59,19 @@ test("Ubuntu updates from the row and card keep their worker selected through th
       worker.id,
       { packageFallback: true, connection: true },
     ]);
-    const other = await shown('[data-device-select="studio"]');
-    await userEvent.click(other);
-    expect(document.querySelector('[data-device-row="mini"]')).not.toBeNull();
+    // Going back to the list leaves it under way; what it asks opens its own page again.
+    await openDevicesPage("list");
     expect(document.querySelector("[data-device-address-question]")).toBeNull();
     received.resolve({ asks: "package-address", address });
     const form = await shown('[data-worker-update="mini"] [data-device-address-question]');
     const inset = form.parentElement;
     expect(inset?.previousElementSibling).toBe(document.querySelector('[data-device-row="mini"]'));
     expect(form.querySelector("input")?.value).toBe(address);
-    await userEvent.click(other);
-    expect(form.isConnected).toBe(true);
     await userEvent.click(await shown('[data-worker-update="mini"] input'));
     await userEvent.keyboard("{Escape}");
-    await userEvent.click(other);
+    await expect.poll(() => form.isConnected).toBe(false);
+    await selectDevice(STUDIO.id);
     await shown('[data-device-row="studio"]');
-    expect(form.isConnected).toBe(false);
   }
 
   // A consumed newer Update card must not resurrect an older Remove card.

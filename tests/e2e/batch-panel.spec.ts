@@ -413,7 +413,7 @@ test("the Batches panel shows a held batch, its line and its last day, and point
       ).toBeFocused();
     });
 
-    await test.step("Enter on Open in Settings opens the held batch in Settings → Projects", async () => {
+    await test.step("Enter on Open in Settings opens the held batch in Settings → Games and tools", async () => {
       const answer = body.locator('[data-batches-stop="answer:repo-meterlab"]');
       // The panel's frame stays, folded away behind Settings (outside request #2080).
       await pressKey(answer, "Enter");

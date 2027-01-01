@@ -211,7 +211,7 @@ describe("a review question's tradeoff table", () => {
     // review card of November 25, 2026, its labels cut to their bold lead.
     const body = `<fieldset>
 <legend>Which fixes should the fleet build? They are ranked by the merge time they would have saved today. (required)</legend>
-<label><input type="checkbox" name="fixes" value="run-reached-journeys" required data-inf-recommended> <strong>1. Have a crewmate run the journeys its change plainly reaches, once on GitHub&rsquo;s Linux machines, before its last push.</strong></label>
+<label><input type="checkbox" name="fixes" value="run-reached-journeys" required data-inf-recommended> <strong>1. Have a helper run the journeys its change plainly reaches, once on GitHub&rsquo;s Linux machines, before its last push.</strong></label>
 <label><input type="checkbox" name="fixes" value="window-methods-on-branch" data-inf-recommended> <strong>2. Run the journey that checks the exact list of the app window&rsquo;s methods in every branch&rsquo;s checks.</strong></label>
 <label><input type="checkbox" name="fixes" value="fewer-linux-jobs"> <strong>3. Join the batch&rsquo;s short Linux jobs into fewer, longer ones, so a round wants about 21 GitHub machines instead of 28.</strong></label>
 <label><input type="checkbox" name="fixes" value="start-inf-6744"> <strong>4. Start INF-6744 now, the task that keeps Mac journey checks running when GitHub lacks a Mac.</strong></label>
@@ -219,7 +219,7 @@ describe("a review question's tradeoff table", () => {
 <table data-inf-tradeoff>
 <tr><td></td><th>Merge speed</th><th>Save crew time</th><th>Save cost</th></tr>
 <tr data-inf-option="run-reached-journeys"><th>1. Run reached journeys</th><td data-inf-level="high">2 or 3 of 3 today</td><td data-inf-level="medium">a search and a request</td><td data-inf-level="medium">8 min of a machine each</td></tr>
-<tr data-inf-option="window-methods-on-branch"><th>2. Window methods on every branch</th><td data-inf-level="medium">1 of 3 today</td><td data-inf-level="high">no repair crewmate</td><td data-inf-level="high">15 seconds a check</td></tr>
+<tr data-inf-option="window-methods-on-branch"><th>2. Window methods on every branch</th><td data-inf-level="medium">1 of 3 today</td><td data-inf-level="high">no repair helper</td><td data-inf-level="high">15 seconds a check</td></tr>
 <tr data-inf-option="fewer-linux-jobs"><th>3. Fewer Linux jobs</th><td data-inf-level="low">no merge held</td><td data-inf-level="high">shorter waits</td><td data-inf-level="high">no new cost</td></tr>
 <tr data-inf-option="start-inf-6744"><th>4. Start INF-6744 now</th><td data-inf-level="high">about 90 min on Nov 24</td><td data-inf-level="high">no runs again by hand</td><td data-inf-level="medium">not planned yet</td></tr>
 </table>
@@ -494,13 +494,13 @@ describe("a tradeoff table after its question's fieldset", () => {
   const SIX_RECORD_GAPS = `<fieldset>
   <legend>Gap 1: which side changes?</legend>
   <label><input type="radio" name="gap1-automation-mark" value="record" data-inf-recommended> Update the record: one typed fact sets the mark</label>
-  <label><input type="radio" name="gap1-automation-mark" value="code"> Change the code: the first mate declares every time again</label>
+  <label><input type="radio" name="gap1-automation-mark" value="code"> Change the code: the GM declares every time again</label>
   <label><input type="radio" name="gap1-automation-mark" value="other" data-inf-write-in> Something else</label>
 </fieldset>
 <table data-inf-tradeoff>
   <tr><td></td><th>Fewer cards</th><th>Agent judgment</th></tr>
-  <tr data-inf-option="record"><th>Update the record</th><td data-inf-level="high">Automation work stays off your cards</td><td data-inf-level="medium">The first mate can still override</td></tr>
-  <tr data-inf-option="code"><th>Change the code</th><td data-inf-level="low">FYI cards return when the first mate forgets</td><td data-inf-level="high">The first mate decides each task</td></tr>
+  <tr data-inf-option="record"><th>Update the record</th><td data-inf-level="high">Automation work stays off your cards</td><td data-inf-level="medium">The GM can still override</td></tr>
+  <tr data-inf-option="code"><th>Change the code</th><td data-inf-level="low">FYI cards return when the GM forgets</td><td data-inf-level="high">The GM decides each task</td></tr>
 </table>
 <fieldset>
   <legend>Gap 2: which side changes?</legend>
@@ -576,7 +576,7 @@ describe("a tradeoff table after its question's fieldset", () => {
       [
         [
           "Update the record: one typed fact sets the mark",
-          "Change the code: the first mate declares every time again",
+          "Change the code: the GM declares every time again",
         ],
         [
           "Update the record: name the switch as a bounded exception",

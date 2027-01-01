@@ -23,7 +23,17 @@ They are copies, not links, because a Windows checkout writes a link as a text f
 The folder also holds `heygm-crew-shell`, no command of a crewmate's but the program Claude's client and the Windows `.cmd` task command launchers run through ("Never the crew's" below).
 On Windows, each crew task command (`heygm-browser-axi`, `heygm-card-axi`, `heygm-change-axi`, `heygm-feedback-axi`, `heygm-files-axi`, `heygm-forge-axi`, `heygm-integrations-axi`, `heygm-knowledge-axi`, `heygm-load-axi`, `heygm-panel-axi`, `heygm-secrets-axi`, `heygm-stops-axi` and `heygm-task-axi`) also has an identical `.cmd` launcher beside it, found by name through `PATHEXT` from PowerShell and Command Prompt.
 The `.cmd` launcher reads `!cmdcmdline!` with delayed expansion so the batch file passes that raw line through `heygm-crew-shell --exec` into `heygm-win-launch` in the app's chosen Git Bash (`HEYGM_AXI_BASH`, set from `windowsBash()`) without a second `cmd.exe` parse (`cmd.exe` itself still parses the `/c` line before the batch runs), and ends the `/c` path with `exit %ERRORLEVEL%` rather than `exit /b` so `cmd.exe` stops before any chained command.
-Starting Git Bash directly on `heygm-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `heygm-win-launch` runs; `heygm-win-launch` accepts only those thirteen crew command names (never `heygm-axi` or `heygm-inbox-axi`), refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2, `VALIDATION_ERROR`), refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`, `|`, `<` or `>` outside quotes (exit 2, `VALIDATION_ERROR`; a redirection or pipe still acts before the batch runs), reconstructs arguments from the `/c` line, and runs the target script inside that claimed job.
+Starting Git Bash directly on `heygm-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `heygm-win-launch` runs;
+`heygm-win-launch` accepts only those fourteen crew command names (never `heygm-axi` or `heygm-inbox-axi`),
+refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2,
+`VALIDATION_ERROR`),
+refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`,
+`|`,
+`<` or `>` outside quotes (exit 2,
+`VALIDATION_ERROR`;
+a redirection or pipe still acts before the batch runs),
+reconstructs arguments from the `/c` line,
+and runs the target script inside that claimed job.
 `heygm-axi` and `heygm-inbox-axi` get no `.cmd` launcher.
 The packaged app ships the folder outside its archive (`electron-builder.yml`), and an unpackaged run uses the checkout's.
 The packaged app's run-as-node fuse is off, so a shell has no Node to run: the launcher uses only shell builtins and the system's curl (`/usr/bin/curl`, read with `-q` so no `~/.curlrc` adds options, and with no proxy).
@@ -365,7 +375,7 @@ With the switch off it is served its typed tools, word for word as before.
 | `heygm-crew-axi` | `spawn` (`spawn_crewmate`), `steer` (`steer_crewmate`), `interrupt` (`interrupt_crewmate`), `status` (`crew_status`), `log` (`supervision_log`), `flag-missed` (`flag_missed_escalation`) |
 | `heygm-task-axi` | `tasks` (`tasks`), `create` (`create_task`), `update` (`update_task`), `link` (`link_tasks`), `move` (`move_task`), `settle` (`settle_task`), `open-work` (`open_work`), `sql` (`sql`) — where the seat serves commands |
 | `heygm-knowledge-axi` | `search` (`knowledge`), `record` (`record_knowledge`) |
-| `heygm-app-axi` | `state` (`app_state`), `change` (`app_change`), `personalize` (`personalize`), `install-plugin` (`install_plugin`), `locate` (`locate_project`), `schedule` (`schedule_prompt`), `cancel-schedule` (`cancel_schedule`), `integrations` (`integrations`), `use-integration` (`use_integration`), `ask-secret` (`ask_secret`), `give-secret` (`give_secret`), `say-on-call` (`say_on_call`), `correction` (`correction_case`) |
+| `heygm-app-axi` | `state` (`app_state`), `change` (`app_change`), `personalize` (`personalize`), `install-plugin` (`install_plugin`), `locate` (`locate_project`), `schedule` (`schedule_prompt`), `cancel-schedule` (`cancel_schedule`), `integrations` (`integrations`), `use-integration` (`use_integration`), `ask-secret` (`ask_secret`), `give-secret` (`give_secret`), `story` (`story`), `say-on-call` (`say_on_call`), `correction` (`correction_case`) |
 | `heygm-project-axi` | `read` (`read_project_file`), `search` (`search_project`) |
 
 `SEAT_COMMANDS` (`src/core/axi/seatRegistry.ts`) is the table.
@@ -561,7 +571,10 @@ When the shell itself becomes a background job, the helper ends the turn until t
 `channel.test.ts` also runs `heygm-integrations-axi`: list, show and call reach only the integrations the task was granted, a refusal exits 1, a malformed input exits 2 before reaching them, and a task without the command is answered `NO_TOOL`.
 `placedOutside.test.ts` runs it from a Pi crewmate's shell on a computer that runs work, across the connection to this Mac's integrations (`docs/integrations.md`, "Tests").
 `channel.test.ts` also runs `heygm-files-axi`: the computers, a listing and a copy reach only the task's own files, and a copy past the shell's limit answers `running` and is read with the next look; `placedOutside.test.ts` runs it across the connection in both directions (`docs/files.md`, "Tests").
-`tests/release-contract.test.ts` holds the launcher, its identical POSIX copies, `heygm-win-launch`, the thirteen crew `.cmd` launchers and the absence of `.cmd` launchers for `heygm-axi` and `heygm-inbox-axi` shipped outside the archive.
+`tests/release-contract.test.ts` holds the launcher,
+its identical POSIX copies,
+`heygm-win-launch`,
+the fourteen crew `.cmd` launchers and the absence of `.cmd` launchers for `heygm-axi` and `heygm-inbox-axi` shipped outside the archive.
 `windowsLauncher.integration.test.ts` checks the `.cmd` launchers' allowlist,
 argument round-tripping across PowerShell 5.1 and PowerShell 7 command-line shapes,
 and `heygm-crew-shell --exec` without shell interpolation,

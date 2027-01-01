@@ -89,7 +89,7 @@ function firstmateOn(at: Host, body: () => unknown) {
   allowIntegrationReads(integrations);
   const tools = pageToolAnswers(createIntegrationTools(integrations), 200_000);
   const use = tools.find((tool) => tool.name === "use_integration");
-  if (!use) throw new Error("The first mate holds no use_integration");
+  if (!use) throw new Error("The GM holds no use_integration");
   const read = async (input: { path: string; fields?: string[] }) =>
     (await use.run({ name: "github", action: "read", input })).text;
   return { read, store };
@@ -232,7 +232,7 @@ describe("every host's read", () => {
     [
       GITHUB,
       "/user",
-      "GET or HEAD one path of GitHub's REST API through the captain's GitHub sign-in, such as /user/repos?sort=updated&per_page=100 or /search/issues?q=...; it reaches whatever that sign-in may read. JSON only, no GraphQL; the answer's nextPath reads the next page.",
+      "GET or HEAD one path of GitHub's REST API through the user's GitHub sign-in, such as /user/repos?sort=updated&per_page=100 or /search/issues?q=...; it reaches whatever that sign-in may read. JSON only, no GraphQL; the answer's nextPath reads the next page.",
     ],
     [
       { kind: "gitlab", host: "gitlab.com" },

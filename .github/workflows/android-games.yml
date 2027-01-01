@@ -1,0 +1,59 @@
+name: Android games
+
+# Plays the small test game on a real Android emulator when the part that
+# does so changes. It runs a stranger's code, so the rules at the top of
+# checks.yml hold here too: no secret, and a read-only token.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/android-games.yml
+      - src/core/playtest/android*
+      - src/core/playtest/game.ts
+      - src/core/playtest/judge.ts
+      - src/core/playtest/runner.ts
+      - tests/fixtures/playtest/android/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-games-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: system-images;android-35;google_apis;x86_64
+
+jobs:
+  play:
+    name: Play a small Android game
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The emulator needs the processor's help and a few libraries this computer lacks.
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libpulse0 libnss3 libxcursor1 libxdamage1 > /dev/null
+      - name: Make a virtual phone
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | tail -1)
+          "$tools/sdkmanager" emulator platform-tools "$IMAGE" > /dev/null
+          mkdir -p "$HOME/.android/avd"
+          echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> "$GITHUB_ENV"
+          # adb's server outlives the program that starts it, so it is not left to a test.
+          "$ANDROID_HOME/platform-tools/adb" start-server
+          echo no | ANDROID_AVD_HOME="$HOME/.android/avd" "$tools/avdmanager" create avd -n phone -k "$IMAGE" -d "Nexus S"
+      - run: tests/fixtures/playtest/android/build.sh "$RUNNER_TEMP/apks" good deaf blank freeze crash leak log
+      - run: HEYGM_ANDROID_APKS="$RUNNER_TEMP/apks" pnpm test src/core/playtest/androidGame.integration.test.ts

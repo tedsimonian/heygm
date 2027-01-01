@@ -1,7 +1,7 @@
 import type { ChosenFile } from "@shared/attachments";
 import { TURN_IMAGES_MAX } from "@shared/cards";
 import { COMPOSER_NOTICE_WORDS } from "@shared/composer";
-import { CREWMATE_WORDS } from "@shared/crewTranscript";
+import { helperName } from "@shared/helperNames";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -36,7 +36,7 @@ async function screenshotPng(): Promise<Uint8Array<ArrayBuffer>> {
 }
 
 const NOTES = [
-  "# Settings, Appearance",
+  "# Settings, Look and sound",
   "",
   "- The Theme row sits under Layout.",
   "- Light and Dark switch at once; nothing restarts.",
@@ -64,7 +64,9 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openCrewmateView(TASK_ID);
-  const field = page.getByRole("textbox", { name: CREWMATE_WORDS.field });
+  const field = page.getByRole("textbox", {
+    name: m.crewmateFieldNamed({ helper: helperName("random") }),
+  });
   await expect.element(field).toBeVisible();
   await stageAtRest();
   const box = () => document.querySelector<HTMLElement>("[data-task-crewmate] .fm-crew-box");
@@ -109,7 +111,7 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   dropped.items.add(new File([png], "dropped.png", { type: "image/png" }));
   dropped.items.add(new File([NOTES], "dropped.md", { type: "text/markdown" }));
   const target = box();
-  if (!target) throw new Error("No Crewmate tab box to drop on");
+  if (!target) throw new Error("No Helper tab box to drop on");
   for (const type of ["dragenter", "dragover", "drop"])
     target.dispatchEvent(
       new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dropped }),
@@ -130,7 +132,7 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   await userEvent.fill(field, "");
 
   // A line the core refuses keeps its words, its picture and its file, and says why.
-  answer = { ok: false, text: "This task's crewmate has not started yet." };
+  answer = { ok: false, text: "This task's helper has not started yet." };
   chosen = [
     { kind: "image", name: "settings-dark.png", mimeType: "image/png", data: png },
     { kind: "text", name: "notes.md", data: new TextEncoder().encode(NOTES) },
@@ -148,12 +150,12 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   ]);
   await expect
     .element(page.getByRole("alert"))
-    .toHaveTextContent("This task's crewmate has not started yet.");
+    .toHaveTextContent("This task's helper has not started yet.");
   expect(pictures()).toBe(1);
   expect(fileChips()).toBe(1);
   await expect.element(field).toHaveValue("Match this picture");
   // A reason the view or its home throws, such as an update it needs, is said as given.
-  thrown = "Update HeyGM on the other Mac before pictures or files go from the Crewmate tab.";
+  thrown = "Update HeyGM on the other Mac before pictures or files go from the Helper tab.";
   await userEvent.click(field);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => steers().length).toBe(5);

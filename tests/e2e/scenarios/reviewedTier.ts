@@ -63,7 +63,7 @@ const ASK_FINDING: ReviewFinding = {
   severity: "warning",
   file: "src/meter.ts",
   line: 40,
-  text: "the empty-state copy says Later, which the captain retired",
+  text: "the empty-state copy says Later, which the user retired",
   action: "ask-user",
 };
 export const MOCK_REVIEW_AUTOFIX_FINDING = renderFinding(AUTOFIX_FINDING);
@@ -105,7 +105,7 @@ const MOCK_REVIEW_ASK_CARD_BODY =
  */
 export const MOCK_REVIEW_KEEP_LABEL = "Keep the copy";
 export const MOCK_REVIEWED_KEEP_REPORT =
-  "Noted the captain's answer on F2: the Later copy stays, so nothing changes.";
+  "Noted the user's answer on F2: the Later copy stays, so nothing changes.";
 export const MOCK_REVIEWED_CARD_TITLE = "The meter test is steady, reviewed";
 /**
  * The review cap (delivery rigor phase 3). The mock reviewer answers its
@@ -131,7 +131,7 @@ export const MOCK_REVIEWED_REFIX_REPORT =
 export const MOCK_REVIEW_CAP_CARD_TITLE = "Three findings rounds on the meter fix";
 export const MOCK_REVIEW_CAP_RETRY_LABEL = "Retry with the findings";
 export const MOCK_CAP_RETRY_STEER =
-  "The captain says retry: fix F1 for good and push, then the reviewer reads it again.";
+  "The user says retry: fix F1 for good and push, then the reviewer reads it again.";
 export const MOCK_REVIEWED_RETRY_REPORT =
   "Retried after the cap: F1 is fixed for good; pushed a new head.";
 /**
@@ -190,7 +190,7 @@ function firstmateMove({
           args: {
             title: "Review the meter fix",
             goal: "The pull request is reviewed.",
-            user_words: `commission a crewmate: meterlab ${REVIEWED_TIER_PROMPT_MARKER}`,
+            user_words: `commission a helper: meterlab ${REVIEWED_TIER_PROMPT_MARKER}`,
             ...(repo ? { repo_id: repo[1] } : {}),
             shape: { review_of: taskId },
           },

@@ -145,7 +145,7 @@ export const helperWords = {
     place.thisMac
       ? [
           `HeyGM on ${HERE.this} asks the user ${user} to run its work.`,
-          `${userDisplayName(user)} only runs work and cannot control your first mate.`,
+          `${userDisplayName(user)} only runs work and cannot control your GM.`,
           anotherUserHere(platform).reads,
         ]
       : macAsk(there(place), user, can),
@@ -334,7 +334,7 @@ export const helperWords = {
   /** The first mate arrived here and took this computer's work over (docs/devices.md, "The work already there"). */
   handedOver: [
     // i18n-exempt: said in Terminal, in English as the rest of this run's words
-    "Your first mate runs on this computer now and took its work over, so this work run ends here.",
+    "Your GM runs on this computer now and took its work over, so this work run ends here.",
   ],
 
   removed: (place: HomePlace, name: string | null) =>
@@ -384,8 +384,7 @@ export const helperWords = {
   ],
 
   /** The copy of the first mate's record kept here, and when it is from (docs/devices.md, "Keeping a copy on another computer"). */
-  standby: (from: string) =>
-    `It can run the first mate: it keeps a copy of its record, as of ${from}.`,
+  standby: (from: string) => `It can run the GM: it keeps a copy of its record, as of ${from}.`,
 
   /** Whether it reaches another computer's copy (docs/devices.md, "Copies that reach each other"). */
   copyPeer: (name: string, state: "in-reach" | "out-of-reach" | "no-address") =>

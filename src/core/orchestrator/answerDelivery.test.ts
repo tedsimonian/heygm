@@ -136,7 +136,7 @@ describe("the one notice", () => {
       { at: sent },
     );
     expect(card.id).toBe(noticeCardId("abc12345"));
-    expect(card.title).toBe("Your first mate may have missed your message");
+    expect(card.title).toBe("Your GM may have missed your message");
     expect(card.body).toContain(
       "ship it &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; go",
     );
@@ -162,7 +162,7 @@ describe("the one notice", () => {
     expect(words(card.body)).toEqual([
       "Your message, 9:58 AM",
       "for the apps repo",
-      "Your first mate showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
+      "Your GM showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
       "Leave it if you already have what you need. Ask again sends it once more as a new message.",
     ]);
   });
@@ -171,12 +171,12 @@ describe("the one notice", () => {
     [
       "a typed refusal",
       [refusedCard("crewmate-owns")],
-      "crewmate working on it already owns the card",
+      "helper working on it already owns the card",
     ],
     [
       "no card or reply at all",
       [did("close", "close_card")],
-      "The app saw no card or reply from your first mate for it.",
+      "The app saw no card or reply from your GM for it.",
     ],
   ])("gives its reason from %s", (_, entries, reason) => {
     expect(noticeCard("a", "hello", entries, { at: sent }).body).toContain(reason);
@@ -195,7 +195,7 @@ describe("the one notice", () => {
     const card = noticeCard("a", "hello", [], { at: sent });
     inLanguage("de", () => {
       expect(wordedCardText(card.title, card.body)).toBe(
-        "Dein erster Offizier hat deine Nachricht vielleicht übersehen",
+        "Dein GM hat deine Nachricht vielleicht übersehen",
       );
       expect(wordSaidMarks(card.body)).toContain(">Deine Nachricht, ");
     });

@@ -46,7 +46,7 @@ function setup() {
     if (!found) throw new Error("no required action");
     return found;
   };
-  const by = { actor: "crewmate" as const, taskId: "helper", label: "the crewmate on INF-9" };
+  const by = { actor: "crewmate" as const, taskId: "helper", label: "the helper on INF-9" };
   const correct = (
     input: Partial<Parameters<TaskService["delivery"]["reviseRequiredAction"]>[1]> & {
       generation: number;
@@ -106,7 +106,7 @@ describe("correcting a required action's words", () => {
           operationId: "op-1",
           actor: "crewmate",
           taskId: "helper",
-          label: "the crewmate on INF-9",
+          label: "the helper on INF-9",
           at: 2_000,
           reason: "The remover lives under FleetCheckSetup",
           generation: generation + 1,
@@ -116,7 +116,7 @@ describe("correcting a required action's words", () => {
     });
     expect(other).toEqual(untouched);
     expect(f.tasks.timeline(f.row().id).at(-1)?.text).toBe(
-      "the crewmate on INF-9 corrected the required action's instructions: The remover lives under FleetCheckSetup",
+      "the helper on INF-9 corrected the required action's instructions: The remover lives under FleetCheckSetup",
     );
   });
 
@@ -176,7 +176,7 @@ describe("correcting a required action's words", () => {
       reason: "Late",
       operationId: "op-late",
       sameAction: true,
-      by: { actor: "firstmate", label: "your first mate" },
+      by: { actor: "firstmate", label: "your GM" },
       presented: false,
     });
     expect(completed).toMatchObject({ effect: "refused" });

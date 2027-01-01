@@ -83,7 +83,7 @@ async function gapsRecorded() {
   await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
   vi.mocked(h.workspace.branchHead).mockResolvedValue(FIRST);
   const report = h.specs[0]?.onReport;
-  if (!report) throw new Error("the crewmate's report is not bound");
+  if (!report) throw new Error("the helper's report is not bound");
   const plan = (scenarios: ValidationScenario[], previousRevision: number) =>
     report("The checks.", undefined, {
       validation: { kind: "plan", previousRevision, reason: "Prove the switch.", scenarios },
@@ -347,11 +347,11 @@ describe("INF-11899 part G: one gap is asked on one card at a time", () => {
     const card = await builderGapCard(h);
     const before = JSON.stringify(h.permissions());
     expect(() => firstmateCard(h)).toThrow(
-      `${GAP_IDS[0]} is already asked on card ${card.id}, which is still up, and the captain answers it there.`,
+      `${GAP_IDS[0]} is already asked on card ${card.id}, which is still up, and the user answers it there.`,
     );
     expect(() => firstmateCard(h)).not.toThrow("That card is yours");
     expect(() => firstmateCard(h)).toThrow(
-      `Gap requests a card can ask now: ${GAP_IDS.slice(1).join(", ")} (version ${FIRST.slice(0, 7)}). Already asked on a card still up, where the captain answers: ${GAP_IDS[0]} on ${card.id}.`,
+      `Gap requests a card can ask now: ${GAP_IDS.slice(1).join(", ")} (version ${FIRST.slice(0, 7)}). Already asked on a card still up, where the user answers: ${GAP_IDS[0]} on ${card.id}.`,
     );
     expect(JSON.stringify(h.permissions())).toBe(before);
     h.supervisor.cardActions.act(card.id, ACCEPT.id, "chrome");
@@ -370,7 +370,7 @@ describe("INF-11899 part G: one gap is asked on one card at a time", () => {
       validationDecision: { request: GAP_IDS[0] as string, action: ACCEPT.id },
     });
     await expect(builderCard).rejects.toThrow(
-      `${GAP_IDS[0]} is already asked on card ${cardId}, which is still up, and the captain answers it there.`,
+      `${GAP_IDS[0]} is already asked on card ${cardId}, which is still up, and the user answers it there.`,
     );
     // The first mate's card is not the builder's to revise or close.
     await expect(builderCard).rejects.not.toThrow("That card is yours");
@@ -387,7 +387,7 @@ describe("INF-11899 part G: one gap is asked on one card at a time", () => {
       });
     expect(second).toThrow("That card is yours: revise it, or close it and ask the gap here.");
     expect(second).toThrow(
-      `Already asked on a card still up, where the captain answers: ${GAP_IDS.map((id) => `${id} on ${cardId}`).join(", ")}.`,
+      `Already asked on a card still up, where the user answers: ${GAP_IDS.map((id) => `${id} on ${cardId}`).join(", ")}.`,
     );
     expect(second).not.toThrow("No gap request can be asked now");
     expect(JSON.stringify(h.permissions())).toBe(before);
@@ -407,7 +407,7 @@ describe("INF-11899 part G: one gap is asked on one card at a time", () => {
       validationDecision: { request: GAP_IDS[0] as string, action: ACCEPT.id },
     });
     await expect(second).rejects.toThrow(
-      `${GAP_IDS[0]} is already asked on card ${card.id}, which is still up, and the captain answers it there. That card is yours: revise it, or close it and ask the gap here.`,
+      `${GAP_IDS[0]} is already asked on card ${card.id}, which is still up, and the user answers it there. That card is yours: revise it, or close it and ask the gap here.`,
     );
     expect(JSON.stringify(h.permissions())).toBe(before);
   });

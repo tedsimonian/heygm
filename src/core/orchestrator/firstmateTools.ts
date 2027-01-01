@@ -54,6 +54,8 @@ import { pageToolAnswers } from "../session/answerPages";
 import { LOCAL_MACHINE_ID, type WritingModel } from "../session/session";
 import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
+import type { StoryService } from "../story/storyService";
+import { STORY_TOOL, type StoryBinding } from "../story/storyTool";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { locateProject, renderLocated } from "../workspace/projectLocator";
@@ -157,6 +159,7 @@ export function buildFirstmateTools(
       },
     ),
   };
+  const { story } = host.options;
   // A direction move_task's stay_from may cite: one that applies to the
   // task's project, First mate only ones included, as the computer question
   // reads them (`computerChoice.ts`); a keep asks nothing of the captain,
@@ -217,7 +220,7 @@ export function buildFirstmateTools(
       ? cancelWhyRefusal(closingSentence, clicked, "closing_sentence")
       : undefined;
     // i18n-exempt: a tool answer served to the first mate
-    return refused ? `Not closed: it ends the captain's merge click; ${refused}` : undefined;
+    return refused ? `Not closed: it ends the user's merge click; ${refused}` : undefined;
   };
   /** The captain's message an expected answer is asked for: the action's own. */
   const askFor = (response?: import("@shared/crewResponses").AskedResponsePolicy) =>
@@ -268,6 +271,8 @@ export function buildFirstmateTools(
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
     commission: async ({ direction, directionItem, leaveMergingToProject, ...given }) => {
+      const unnamed = supervisor.unnamedArea(given);
+      if (unnamed) throw new Error(`Nothing spawned. ${unnamed}`);
       let input = given;
       if (
         input.shape?.autonomy_ask === true &&
@@ -297,7 +302,7 @@ export function buildFirstmateTools(
         (direction || !host.authority().asked.some((words) => words.trim() !== ""))
       )
         throw new Error(
-          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the captain's own words for this task, or true with a heard direction naming its kind. Otherwise omit it and pass leave_merging_to_project true: the app reads standing directions at the merge offer.",
+          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the user's own words for this task, or true with a heard direction naming its kind. Otherwise omit it and pass leave_merging_to_project true: the app reads standing directions at the merge offer.",
         );
       // The message's pictures ride the brief, which goes out before the
       // message attaches to the new task below.
@@ -384,7 +389,7 @@ export function buildFirstmateTools(
       // i18n-exempt: a tool answer served to the first mate
       if (refused)
         return {
-          refused: `Not interrupted: it ends the captain's merge click; ${refused}`,
+          refused: `Not interrupted: it ends the user's merge click; ${refused}`,
         };
       const done = await supervisor.sessions.interruptCrewmate(
         taskId,
@@ -477,14 +482,14 @@ export function buildFirstmateTools(
         if (!said.ok) return { text: said.text.replace(OVERRIDE_REFUSED, "Not closed:") };
         if (said.mergeClick)
           return {
-            text: "Not closed: the words cited are the captain's click on a merge, which approves that merge and asks no close. Cite their words that ask the close, or close without captain_words.",
+            text: "Not closed: the words cited are the user's click on a merge, which approves that merge and asks no close. Cite their words that ask the close, or close without captain_words.",
           };
         // A direction's words pass only the holds its override names, never
         // every hold a close's own words pass (INF-7021).
         if (said.direction)
           return {
             // i18n-exempt: a refusal served to the first mate, never shown to a person
-            text: `Not closed: the standing words are the captain's direction d:${said.direction.id}, which passes only the holds its override names and asks no close. Cite their own words that ask the close, or close without captain_words.`,
+            text: `Not closed: the standing words are the user's direction d:${said.direction.id}, which passes only the holds its override names and asks no close. Cite their own words that ask the close, or close without captain_words.`,
           };
         captainWords = said.words;
       }
@@ -825,7 +830,7 @@ export function buildFirstmateTools(
         closed,
         ...left.map(
           (ask) =>
-            `The captain's message ${ask.id} ("${excerptOf(ask.text)}") now has no answering card up and no work running for it. Unless it gets an answer this turn, the app asks you once more when the turn ends, or shows the captain a notice that it has no answer if it already asked.`,
+            `The user's message ${ask.id} ("${excerptOf(ask.text)}") now has no answering card up and no work running for it. Unless it gets an answer this turn, the app asks you once more when the turn ends, or shows the user a notice that it has no answer if it already asked.`,
         ),
       ].join("\n");
       host.turn.delivered = true;
@@ -1003,6 +1008,9 @@ export function buildFirstmateTools(
           },
         )
       : []),
+    // The approved story (docs/story.md): read, checked against, and a change
+    // suggested; a suggestion waits for the person and is the turn's action.
+    ...(story ? [bindTool(STORY_TOOL, { story: storyFor(host, story) })] : []),
     // Two fixed tools whatever is connected (docs/integrations.md). A held
     // call's approval card is what the turn did, on the row the host filed
     // for it; a change or send that ran is an operation (INF-1108).
@@ -1346,6 +1354,19 @@ function fileCard(
   });
   host.asks.attach(row.id, "emit_card", true);
   return row.id;
+}
+
+/** The story as the first mate reads it: of the project it names, or of the only one there is. */
+function storyFor(host: FirstmateToolHost, story: StoryService): StoryBinding {
+  return (input) => {
+    const projectId = story.projectNamed(input.project);
+    if (projectId === undefined)
+      // i18n-exempt: a tool answer served to the first mate
+      return "Name the project: its repo id, or its name as the app shows it.";
+    if (input.action === "suggest")
+      host.noteDelivery({ outcome: "action", kind: "record", tool: "story" });
+    return story.answer({ projectId }, input);
+  };
 }
 
 /**

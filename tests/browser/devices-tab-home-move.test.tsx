@@ -17,9 +17,9 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Start my first mate here again, under a computer's row in Settings ->
+ * Start my GM here again, under a computer's row in Settings ->
  * Devices (docs/devices.md, "A destination that never answers"; design skill
- * components/devices/DevicesTab, "Moving your first mate"): offered only by
+ * components/devices/DevicesTab, "Moving your GM"): offered only by
  * a step that says so, it starts nothing until the captain confirms under a
  * warning, and Keep waiting holds the focus there, so Enter never starts a
  * second first mate.
@@ -37,7 +37,7 @@ const MINI: DeviceView = {
   runs: [],
 };
 
-test("Start my first mate here again asks first under a warning, and Enter there keeps waiting", async () => {
+test("Start my GM here again asks first under a warning, and Enter there keeps waiting", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
   bridge.answer("inf:devices:list", [AIR, MINI]);
@@ -46,7 +46,7 @@ test("Start my first mate here again asks first under a warning, and Enter there
   bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
   bridge.answer("inf:home-move:start-here", {
     ok: true,
-    text: "Your first mate starts here again.",
+    text: "Your GM starts here again.",
   });
   await openSize();
   await openWindow(bridge);

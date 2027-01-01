@@ -287,7 +287,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
             },
             scenario: {
               id: "preview",
-              source: "the captain's ask",
+              source: "the user's ask",
               importance: "required",
               action: "Open the preview",
               expected: "The labels draw",
@@ -319,7 +319,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
       ],
       mergeAuthorization: keptApproval(project, "held", held.first, {
         status: "revoked",
-        reason: "the captain withdrew it",
+        reason: "the user withdrew it",
         endedAt: Date.now() - 25 * 60_000,
         holds: true,
       }),

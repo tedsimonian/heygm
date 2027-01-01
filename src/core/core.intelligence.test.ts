@@ -56,7 +56,7 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change || !state) throw new Error("Missing catalog tools");
     const run = async (action: string, value: unknown) => {
       const before = core.services.tasks.list().filter((t) => t.kind === "operation").length;
-      const result = await change.run({ action, value, evidence: "captain asked" });
+      const result = await change.run({ action, value, evidence: "user asked" });
       const after = core.services.tasks.list().filter((t) => t.kind === "operation").length;
       expect(after - before).toBeLessThanOrEqual(1);
       return JSON.parse(result.text).current;
@@ -92,7 +92,7 @@ describe("the core, driven with no Electron in the process", () => {
           evidence: "",
         })
       ).text,
-    ).toMatch(/^Give the captain's words, choice or schedule that asked for this change\./);
+    ).toMatch(/^Give the user's words, choice or schedule that asked for this change\./);
     expect(core.services.vault.limitedToSync(account.id)).toEqual(["proj-acme"]);
     expect(
       (await run("account-use-on", { accountId: account.id, projects: null })).accounts,
@@ -110,11 +110,11 @@ describe("the core, driven with no Electron in the process", () => {
         await change.run({
           action: "firstmate-account",
           value: { accountId: account.id },
-          evidence: "captain asked",
+          evidence: "user asked",
         })
       ).text,
     ).toBe(
-      "Work is a Grok account, and your first mate answers with Codex. Choose a Grok model for your first mate first.",
+      "Work is a Grok account, and your GM answers with Codex. Choose a Grok model for your GM first.",
     );
     expect(core.services.settings.getFirstmateAccount()).toBe(seatBefore);
     expect(core.services.tasks.list().filter((t) => t.kind === "operation")).toHaveLength(
@@ -134,8 +134,8 @@ describe("the core, driven with no Electron in the process", () => {
     ).toBe(false);
     const seatLines = core.services.tasks
       .list()
-      .filter((t) => t.kind === "operation" && t.title.startsWith("First mate account"));
-    expect(seatLines.map((t) => t.title)).toEqual(["First mate account Work"]);
+      .filter((t) => t.kind === "operation" && t.title.startsWith("GM account"));
+    expect(seatLines.map((t) => t.title)).toEqual(["GM account Work"]);
     core.services.settings.setFirstmateBinding(modelBefore, seatBefore);
     const routing = await core.dispatch("inf:settings:routing:get", []);
     await run("model-pins", { pins: [{ provider: "xai", id: "grok-4" }] });

@@ -103,6 +103,7 @@ import { escapeCardText } from "./cardText";
 import { checkVerdicts } from "./checkVerdicts";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { currentHandoff } from "./draftHandoff";
+import { gameFacts } from "./gameFacts";
 import { ownChangeLines } from "./ownChangeLines";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { reviewCoversHead, reviewPassesUnpushed, reviewSameFilesAt } from "./reviewCarry";
@@ -420,7 +421,7 @@ const FOLLOWUP_WORDS: Record<
   },
   working: {
     word: "working",
-    sentence: "A crewmate is working on it. It does not hold this merge up.",
+    sentence: "A helper is working on it. It does not hold this merge up.",
   },
   queued: {
     word: "queued",
@@ -585,8 +586,9 @@ export class SettleFacts {
       rest?: string | SaidSentence,
       /** More attributes for the state, such as which section it counts. */
       attributes = "",
+      /** How much it needs the person, where its mark alone says more than it should. */
+      level: SettleLevel = LEVEL_OF_DOT[dot],
     ) => {
-      const level = LEVEL_OF_DOT[dot];
       const stop = rest && !value.includes("<a ") ? ' tabindex="0"' : "";
       const restAttributes = `class="inf-foot-rest" data-rest="${fact}" aria-hidden="true"`;
       const [title, restLine] = !rest
@@ -808,6 +810,16 @@ export class SettleFacts {
         state("review", "running", label, saidMark(REVIEW_SAID.open));
       }
     }
+    // HeyGM's own checks of a game (docs/game-map.md): the weakest
+    // answer in the open and each check on rest, so a part nobody tested is
+    // never read as a pass.
+    // Then what a second AI said of it against the person's vision (docs/game-judge.md).
+    for (const { fact, dot, level, label, value, rest, needed } of scoped
+      ? []
+      : gameFacts(factsDelivery, offered)) {
+      state(fact, dot, label, saidMark(value), rest, "", level);
+      needs.push(...needed.map((words) => why(fact, saidMark(words))));
+    }
     // A review the host requires of the pull request on offer (docs/forge.md,
     // "A review the host requires"): who it waits on or who asked for
     // changes. Its own fact, beside the crew's Review above.
@@ -1027,7 +1039,7 @@ export class SettleFacts {
   /**
    * Someone else's pull request a card is about, or undefined for the
    * captain's own (`theirChangeOf`): the one owner of the mark in the card's
-   * head, the strip's Review and care slots and Review carefully's
+   * head, the strip's Review and care slots and Review first's
    * confirmation, so all of them agree.
    */
   theirChange(

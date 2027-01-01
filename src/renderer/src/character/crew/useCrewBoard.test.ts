@@ -63,7 +63,7 @@ describe("crew label choice", () => {
     ...task,
     model: null,
     key: "INF-13224",
-    title: "Plan crewmate labels: model, task key or short description",
+    title: "Plan helper labels: model, task key or short description",
   };
   it("shows the task's key, with or without a model", () => {
     expect(crewLabelNames([{ ...arrived, model: task.model }], "key", modelNames([model]))).toEqual(
@@ -80,7 +80,7 @@ describe("crew label choice", () => {
       ),
     ).toEqual({ crew: "Crew label choice" });
     expect(crewLabelNames([arrived], "short", modelNames([model]))).toEqual({
-      crew: "Plan crewmate labels…",
+      crew: "Plan helper labels…",
     });
   });
   // INF-15093: a review's title is the host's "Review: " before its builder's
@@ -91,7 +91,7 @@ describe("crew label choice", () => {
     const reviewer = {
       ...arrived,
       key: "INF-14961",
-      title: "Review: Plan crewmate labels: model, task key or short description",
+      title: "Review: Plan helper labels: model, task key or short description",
       reviewOf: "builder",
     };
     it("names its builder's short title, else its builder's cut title", () => {
@@ -103,21 +103,21 @@ describe("crew label choice", () => {
         ),
       ).toEqual({ builder: "Draft PR send", crew: "Review: Draft PR send" });
       expect(crewLabelNames([builder, reviewer], "short", modelNames([model])).crew).toBe(
-        "Review: Plan crewmate labels…",
+        "Review: Plan helper labels…",
       );
     });
-    it("names a builder that is on the board but not in orbit", () => {
+    it("names a builder that is on the board but not out", () => {
       expect(
         crewLabelNames(
           [{ ...builder, status: "open" as const }, reviewer],
           "short",
           modelNames([model]),
         ),
-      ).toEqual({ crew: "Review: Plan crewmate labels…" });
+      ).toEqual({ crew: "Review: Plan helper labels…" });
     });
     it("keeps its own short title with no builder on the board", () => {
       expect(crewLabelNames([reviewer], "short", modelNames([model]))).toEqual({
-        crew: "Review: Plan crewmate…",
+        crew: "Review: Plan helper…",
       });
     });
     it("shows its own key under Task key", () => {
@@ -129,7 +129,7 @@ describe("crew label choice", () => {
   it("keeps Model's empty label before assignment", () => {
     expect(crewLabelNames([arrived], "model", modelNames([model]))).toEqual({});
   });
-  it("labels only crew in orbit", () => {
+  it("labels only crew that are out", () => {
     expect(crewLabelNames([{ ...arrived, status: "done" }], "key", modelNames([model]))).toEqual(
       {},
     );
@@ -153,7 +153,7 @@ describe("crew summary facts", () => {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: "crewmate 3",
+    assignee: "helper 3",
     repo: null,
     delivery: null,
     outcomeSummary: null,
@@ -170,7 +170,7 @@ describe("crew summary facts", () => {
       names,
     );
     const crew = facts.crew;
-    if (!crew) throw new Error("The crewmate has no summary");
+    if (!crew) throw new Error("The helper has no summary");
     expect(taskFactsOf(crew.task, crew.modelName)).toEqual({
       key: "DEMO-14",
       title: "Refactor the sign-in flow",
@@ -189,7 +189,7 @@ describe("crew summary facts", () => {
       priority: null,
     });
   });
-  it("has an entry only for crew in orbit", () => {
+  it("has an entry only for crew that are out", () => {
     expect(
       crewFacts(
         [

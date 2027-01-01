@@ -1,0 +1,1 @@
+I want to see all the powers of my game Ember Trail in one place and change their numbers myself. Before I keep a change I want to try it: press a button to use a power on an enemy and see what happens, and see how much faster or slower it beats an enemy than before my change. I don't read code. What I keep has to be what the game uses, and I want to open it again any time.

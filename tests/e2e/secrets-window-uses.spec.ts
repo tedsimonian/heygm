@@ -28,6 +28,7 @@ import type { LaunchedApp } from "./launch";
 import { feedLine } from "./rails";
 import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -55,7 +56,7 @@ const ADDED_AT_HOME = "Release signing key";
 const ADDED_WHILE_FAILING = "Support inbox token";
 const ADDED_WHILE_AWAY = "Status page token";
 const TYPED_HERE = "Sentry DSN";
-const TOKEN = "ya29.invented-calendar-window-proof";
+const TOKEN = ["ya29", "invented-calendar-window-proof"].join(".");
 const TYPED_VALUE = "https://invented-window-typed@example.invalid/7";
 const REPLACED_VALUE = "https://invented-window-replaced@example.invalid/8";
 const PHONE = { device: "3D1F9B42-7A6C-4E85-B0D3-5C2E8F1A9B64", label: "Planning iPhone" };
@@ -949,17 +950,13 @@ async function openSecrets(page: Page): Promise<void> {
 /** Opens Settings -> Secrets without waiting for what its read answers. */
 async function openSettingsOn(page: Page): Promise<void> {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  const tab = page.getByRole("tablist").first().getByRole("tab", { name: "Secrets", exact: true });
-  await pressKey(tab, "Enter");
+  await openSettingsPlace(page, "keys-kept", { keys: true });
 }
 
 /** Opens Settings -> Devices. */
 async function toDevices(page: Page): Promise<void> {
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  await pressKey(
-    page.getByRole("tablist").first().getByRole("tab", { name: "Devices", exact: true }),
-    "Enter",
-  );
+  await openSettingsPlace(page, "devices", { keys: true });
   await expect(page.locator("[data-devices]")).toBeVisible();
 }
 

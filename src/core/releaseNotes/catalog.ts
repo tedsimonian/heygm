@@ -1,6 +1,6 @@
 import {
   compareSemver,
-  isAlphaVersion,
+  isEarlyVersion,
   isStableVersion,
   parseSemver,
 } from "../../shared/semver.ts";
@@ -32,11 +32,11 @@ export type ProvenanceOrigin = (typeof PROVENANCE_ORIGINS)[number];
  * declares none, which is backfilled history.
  */
 export const NOTE_AREAS = [
-  { id: "firstmate", label: "First mate" },
+  { id: "firstmate", label: "GM" },
   { id: "message-box", label: "Message box" },
   { id: "cards", label: "Cards" },
   { id: "tasks", label: "Tasks" },
-  { id: "crewmates", label: "Crewmates" },
+  { id: "crewmates", label: "Helpers" },
   { id: "projects", label: "Projects" },
   { id: "subscriptions", label: "Subscriptions" },
   { id: "settings", label: "Settings and appearance" },
@@ -125,7 +125,16 @@ export type NoteExclusion = {
   covers?: string[];
 };
 
-export type NoteFile = { entries: NoteEntry[]; exclusions: NoteExclusion[] };
+/** How far a change moves the version (docs/releases.md, "How big is the change"). */
+export const BUMPS = ["patch", "minor", "major"] as const;
+export type Bump = (typeof BUMPS)[number];
+
+export type NoteFile = {
+  /** Absent only on a file from before change files said it. */
+  bump?: Bump;
+  entries: NoteEntry[];
+  exclusions: NoteExclusion[];
+};
 
 export type ReleaseManifest = {
   /** The exact logical version, as `host.app.version` reports it. */
@@ -374,7 +383,7 @@ function parseExclusion(value: unknown, where: string, problems: string[]): Note
   return { id, reason, ...(covers ? { covers } : {}) };
 }
 
-/** A note file: `{ entries?, exclusions? }`, closed to unknown fields. */
+/** A note file: `{ bump?, entries?, exclusions? }`, closed to unknown fields. */
 export function parseNoteFile(
   value: unknown,
   where: string,
@@ -382,7 +391,12 @@ export function parseNoteFile(
   const problems: string[] = [];
   const file: NoteFile = { entries: [], exclusions: [] };
   if (!isRecord(value)) return { file, problems: [`${where}: expected an object`] };
-  closed(value, ["entries", "exclusions"], where, problems);
+  closed(value, ["bump", "entries", "exclusions"], where, problems);
+  const bump = BUMPS.find((size) => size === value.bump);
+  if (bump) file.bump = bump;
+  else if (value.bump !== undefined)
+    // i18n-exempt: a release-note check refusal, read by the change author in a terminal or a check log
+    problems.push(`${where}.bump: expected ${BUMPS.map((size) => `"${size}"`).join(", ")}`);
   for (const key of ["entries", "exclusions"] as const) {
     const list = value[key] ?? [];
     if (!Array.isArray(list)) {
@@ -425,10 +439,10 @@ export function parseManifest(
     problems,
   );
   const version = typeof value.version === "string" ? value.version : "";
-  if (!parseSemver(version) || (!isStableVersion(version) && !isAlphaVersion(version)))
-    problems.push(`${where}.version: expected a stable X.Y.Z or alpha X.Y.Z-alpha.N version`);
+  if (!parseSemver(version) || (!isStableVersion(version) && !isEarlyVersion(version)))
+    problems.push(`${where}.version: expected a stable X.Y.Z or an early X.Y.Z-beta.N version`);
   else if (
-    (value.channel === "alpha") !== isAlphaVersion(version) ||
+    (value.channel === "alpha") !== isEarlyVersion(version) ||
     !["stable", "alpha"].includes(value.channel as string)
   )
     problems.push(`${where}.channel: does not match version ${version}`);
@@ -498,14 +512,14 @@ export function parseArchive(
     );
   if (typeof value.stable !== "string" || !isStableVersion(value.stable))
     problems.push(`${where}.stable: expected a stable X.Y.Z version`);
-  if (typeof value.alpha !== "string" || !isAlphaVersion(value.alpha))
+  if (typeof value.alpha !== "string" || !isEarlyVersion(value.alpha))
     problems.push(`${where}.alpha: expected an alpha X.Y.Z-alpha.N version`);
   const releases = value.releases;
   if (
     !isRecord(releases) ||
     Object.entries(releases).some(
       ([version, hash]) =>
-        (!isStableVersion(version) && !isAlphaVersion(version)) ||
+        (!isStableVersion(version) && !isEarlyVersion(version)) ||
         typeof hash !== "string" ||
         !SHA256.test(hash),
     )

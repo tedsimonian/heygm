@@ -7,7 +7,7 @@
     "many": "{count} tâches de {project} se font désormais en local, sans demande de tirage.",
     "other": "{count} tâches de {project} se font désormais en local, sans demande de tirage."
   },
-  "projectsFolderCopyStranded": "La copie de travail dans {copy} appartient à un dossier de projet qui n’est plus dans {folder}, elle a donc été laissée telle quelle. Si le dossier a été déplacé, saisissez son nouvel emplacement dans Réglages → Projets.",
+  "projectsFolderCopyStranded": "La copie de travail dans {copy} appartient à un dossier de projet qui n’est plus dans {folder}, elle a donc été laissée telle quelle. Si le dossier a été déplacé, saisissez son nouvel emplacement dans Réglages → Jeux et outils.",
   "projectsFolderFollowed": {
     "plural": "count",
     "one": "{project} utilise désormais son dossier déplacé. {count} tâche ouverte l’a suivi.",
@@ -26,9 +26,9 @@
   "projectsMoveApply": "Appliquer le déplacement",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Votre second demande à déplacer ce dépôt. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
-    "many": "Votre second demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
-    "other": "Votre second demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement »."
+    "one": "Votre GM demande à déplacer ce dépôt. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
+    "many": "Votre GM demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».",
+    "other": "Votre GM demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement »."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -106,7 +106,7 @@
   "projectsPickerSelectShown": "Choisir tous ceux affichés",
   "projectsPickerSelected": "Projets choisis",
   "projectsSetupBatchAdd": "Ajouter les projets",
-  "projectsSetupBatchLead": "Votre second demande à ajouter ces projets. Décochez ceux que vous voulez ignorer ou ouvrez une ligne pour modifier ses réglages. Rien ne change tant que vous n’avez pas cliqué sur « Ajouter les projets ».",
+  "projectsSetupBatchLead": "Votre GM demande à ajouter ces projets. Décochez ceux que vous voulez ignorer ou ouvrez une ligne pour modifier ses réglages. Rien ne change tant que vous n’avez pas cliqué sur « Ajouter les projets ».",
   "projectsSetupBatchListLegend": "Projets à ajouter",
   "projectsSetupBatchSuggested": "Suggéré",
   "projectsSetupBatchTitle": {
@@ -115,28 +115,28 @@
     "many": "Ajouter {count} projets ?",
     "other": "Ajouter {count} projets ?"
   },
-  "projectsSetupBatchWork": "Une fois ajoutés, votre second lance ce travail : {work}",
+  "projectsSetupBatchWork": "Une fois ajoutés, votre GM lance ce travail : {work}",
   "projectsSetupDeliveryDirectPr": "Demandes de tirage",
   "projectsSetupDeliveryLocalOnly": "Fusion locale",
   "projectsSetupDeliveryQueuePr": "Demandes de tirage groupées",
-  "projectsSetupFolderElsewhere": "L’ajouter copie le dossier de {computer} dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur {computer} reste tel quel et ne reçoit rien du travail de l’équipage.",
-  "projectsSetupFolderElsewherePlain": "L’ajouter copie le dossier de {computer} dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur {computer} reste tel quel et ne reçoit rien du travail de l’équipage.",
+  "projectsSetupFolderElsewhere": "L’ajouter copie le dossier de {computer} dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur {computer} reste tel quel et ne reçoit rien du travail des assistants.",
+  "projectsSetupFolderElsewherePlain": "L’ajouter copie le dossier de {computer} dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur {computer} reste tel quel et ne reçoit rien du travail des assistants.",
   "projectsSetupFolderOrigin": "Son origin, {address}, est un dossier sur {computer} : la copie le garde donc comme dépôt distant {remote} et commence en Fusion locale.",
   "projectsSetupLeftFolder": "Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.",
   "projectsSetupPanels": {
     "plural": "count",
-    "one": "Ses fichiers apportent {count} panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.",
-    "many": "Ses fichiers apportent {count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.",
-    "other": "Ses fichiers apportent {count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux."
+    "one": "Ses fichiers apportent {count} panneau, qui arrive désactivé ; activez-le dans Réglages, Apparence et son.",
+    "many": "Ses fichiers apportent {count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.",
+    "other": "Ses fichiers apportent {count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "one": "Ses fichiers apportent {count} procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.",
-    "many": "Ses fichiers apportent {count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.",
-    "other": "Ses fichiers apportent {count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures."
+    "one": "Ses fichiers apportent {count} procédure, qui arrive désactivée ; activez-la dans Réglages, GM et assistants.",
+    "many": "Ses fichiers apportent {count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.",
+    "other": "Ses fichiers apportent {count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants."
   },
-  "projectsSetupWorkLead": "« Démarrer » ajoute {name} à vos projets et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».",
-  "projectsSetupWorkLeadInto": "« Démarrer » ajoute le dépôt {name} à {project} (clé {key}) et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».",
+  "projectsSetupWorkLead": "« Démarrer » ajoute {name} à vos projets et un assistant commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».",
+  "projectsSetupWorkLeadInto": "« Démarrer » ajoute le dépôt {name} à {project} (clé {key}) et un assistant commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».",
   "projectsSetupWorkStart": "Démarrer",
   "projectsSetupWorkSuggested": "Réglages suggérés · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} dans un clone de {name} ?",

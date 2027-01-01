@@ -67,7 +67,7 @@ const note: IntegrationAsk = {
   label: "Add a note",
   description: "Adds a note to the end of the list.",
   effect: "changes",
-  reason: "Remember issue 12 for the captain.",
+  reason: "Remember issue 12 for the user.",
   signature: "add_note:changes",
   input: JSON.stringify({ text: "Issue 12 reproduces" }),
   at: 2,
@@ -78,7 +78,7 @@ const read: IntegrationAsk = {
   action: "list_notes",
   label: "List notes",
   effect: "reads",
-  reason: "Check what the captain already noted.",
+  reason: "Check what the user already noted.",
   input: "{}",
   at: 3,
 };
@@ -144,9 +144,7 @@ describe("an unsafe data reader's one approval card", () => {
       "Changes something outside your project. Adds a note to the end of the list.",
     );
     expect(row("note")).toContain("Issue 12 reproduces");
-    expect(row("note")).toContain(
-      "Why, in the crewmate's words: Remember issue 12 for the captain.",
-    );
+    expect(row("note")).toContain("Why, in the helper's words: Remember issue 12 for the user.");
     expect(row("read")).toContain("Notes: List notes");
     expect(row("read")).toContain("Reads and changes nothing.");
     expect(row("comment")).not.toContain("Reads and changes nothing.");
@@ -577,7 +575,7 @@ describe("a reword on a reader's full approval card", () => {
     const asks = h.tasks.get(taskId)?.delivery?.writeAsks;
     expect(asks?.find((ask) => ask.id === "offer-152")?.outcome).toEqual({
       kind: "refused",
-      why: "The captain chose Not now. Nothing was filed.",
+      why: "The user chose Not now. Nothing was filed.",
     });
     expect(asks?.find((ask) => ask.id === "later-152")?.outcome).toBeUndefined();
     expect(rowsOn(h, "write-ask-later-152")).toEqual(["later-152", "reply-170"]);
@@ -771,7 +769,7 @@ describe("a reader's waiting pages once its work is done", () => {
 
   it("lets the first mate close a reader whose card asks only about a page, which retires never opened", async () => {
     const { h, taskId, sent, kept, report } = await reader([page]);
-    await report("Issue 152 needs nothing more; one page waits on the captain.", false);
+    await report("Issue 152 needs nothing more; one page waits on the user.", false);
     expect(h.supervisor.cards.get("write-ask-page-forum")?.actions.length).toBeGreaterThan(0);
 
     const closed = await h.supervisor.settling.done.close(taskId, { why: "answered" });
@@ -789,13 +787,13 @@ describe("a reader's waiting pages once its work is done", () => {
 
   it("still holds the first mate's close on a card with a write beside the page, which keeps waiting", async () => {
     const { h, taskId, kept, rows, report } = await reader([comment, page]);
-    await report("Issue 152 needs a reply; it and one page wait on the captain.", false);
+    await report("Issue 152 needs a reply; it and one page wait on the user.", false);
 
     const held = await h.supervisor.settling.done.close(taskId, { why: "answered" });
 
     expect(held).toMatchObject({ ok: false });
     expect(held.text).toContain(
-      'its card "Allow writes on GitHub and web pages?" still asks the captain.',
+      'its card "Allow writes on GitHub and web pages?" still asks the user.',
     );
     expect(kept(page.id)?.sentAt).toBeUndefined();
     expect(kept(comment.id)?.sentAt).toBeUndefined();
@@ -900,7 +898,7 @@ describe("Don't file on a reader's offer row", () => {
         h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === id)?.outcome;
       expect(outcome("row")).toEqual({
         kind: "refused",
-        why: "The captain's pick files nothing. Nothing was filed.",
+        why: "The user's pick files nothing. Nothing was filed.",
       });
       expect(h.tasks.list().filter((task) => task.id !== taskId)).toEqual([]);
       const heard = [...crewmate.steer.mock.calls.map(([text]) => text), ...crewmate.promptCalls]

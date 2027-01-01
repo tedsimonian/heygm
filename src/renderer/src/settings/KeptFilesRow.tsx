@@ -39,7 +39,7 @@ type Asking = { kind: "shorter"; length: KeptFilesLength; count: number } | { ki
  * that would delete kept files, and Remove, ask once on the row itself,
  * with the choice that keeps them focused so Enter never deletes.
  */
-export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?: number }) {
+export function KeptFilesRow({ remote }: { remote: boolean }) {
   const save = useSettingSave(() => window.heygm.retention.keptFiles());
   const view = save.value;
   // Each computer's share, read beside the view; a home without
@@ -53,10 +53,9 @@ export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?:
   // Where focus goes back when the question closes: the control that asked it.
   const answered = useRef<Asking["kind"] | null>(null);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: purges counts Purge task data's runs, which delete kept files, so the row reads them again
   useEffect(() => {
     void save.refresh();
-  }, [save.refresh, purges]);
+  }, [save.refresh]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: each new view (a save, Remove, a purge) reads the computers again
   useEffect(() => {
     let current = true;
@@ -210,14 +209,6 @@ export function KeptFilesRow({ remote, purges = 0 }: { remote: boolean; purges?:
             disabled={!view || save.saving || asking !== null}
             value={asking?.kind === "shorter" ? asking.length : (view?.length ?? "week")}
             onChange={(event) => choose(event.target.value as KeptFilesLength)}
-            style={{
-              fontSize: "var(--text-sm)",
-              color: "var(--fg-1)",
-              background: "var(--bg-2)",
-              border: "1px solid var(--line-1)",
-              borderRadius: "var(--radius-m)",
-              padding: "var(--space-2) var(--space-3)",
-            }}
           >
             {KEPT_FILES_LENGTHS.map((length) => (
               <option key={length} value={length}>

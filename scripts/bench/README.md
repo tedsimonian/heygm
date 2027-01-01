@@ -7,6 +7,8 @@ Dev tooling for HeyGM's benchmark runs on DeepSWE (the leaderboard's 113 tasks).
 
 The driver meets the runtime at the contract in [`INTERFACE.md`](INTERFACE.md).
 
+[`race/README.md`](race/README.md) races the whole of HeyGM against plain AI on small game jobs, and holds the token rules every guide follows.
+
 None of this is product code. Nothing in `src/` imports it, it never ships in the app, and the app never learns the benchmark's name.
 
 ## Setup on a fresh Mac

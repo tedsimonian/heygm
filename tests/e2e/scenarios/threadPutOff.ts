@@ -34,7 +34,7 @@ export const threadPutOff: Scenario = () => {
             name: "spawn_crewmate",
             args: {
               title: "Pick the report's export format",
-              goal: "Ask the captain which export format the report uses, and answer with it.",
+              goal: "Ask the user which export format the report uses, and answer with it.",
               user_words: `${PUT_OFF_PROMPT_MARKER} the report's export format`,
               constraints: [{ kind: "read-only" }],
             },
@@ -43,7 +43,7 @@ export const threadPutOff: Scenario = () => {
       };
     }
     if (!body.includes(PUT_OFF_PROMPT_MARKER)) return undefined;
-    if (hasToolResults) return { text: "Waiting on the captain." };
+    if (hasToolResults) return { text: "Waiting on the user." };
     const cardId = body.match(/Card shown: [^(]*\((card-[\w-]+)\)/)?.[1] ?? "missing";
     if (latestUserTail.includes(PUT_OFF_CAPTAIN_LINE)) {
       const named = answering(latestUserTail);

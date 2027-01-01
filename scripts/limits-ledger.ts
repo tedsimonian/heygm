@@ -1,3 +1,4 @@
+import { GAME_LIMITS } from "./limits-ledger-game.ts";
 import type { LimitEntry } from "./limits.ts";
 
 const record = (way: string): LimitEntry => ({ rests: "record", way });
@@ -6,6 +7,7 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 
 /** Each limit that rests on a fact, consent or a physical limit, by file, with its way out. */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  ...GAME_LIMITS,
   // A person's hooks cross the connection with each prompt and their kept
   // copies travel in the personal set (docs/hooks.md); the list and each
   // copy stay inside one message and one set.
@@ -752,6 +754,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/jobs/jobManager.ts": {
     SYNC_CAP_MS: record("the command goes on as a background job; its exit wakes the owner"),
     OUTPUT_CAP: physical("tail kept; the rest spills to a file the output names"),
+    OUTPUT_FILE_CAP_BYTES: physical(
+      "the file keeps the first 64 MB and the end, and says how much is left out between; a command that needs all of it writes its own file",
+    ),
   },
   "src/core/knowledge/access.ts": {
     KNOWLEDGE_LIMITS: physical("pages carry a cursor; a write past 16 KB is refused: split it"),
@@ -907,7 +912,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/placed/placedCopies.ts": {
     HAVE_MAX: physical("extra haves drop; the bundle then carries more history"),
   },
-  "src/core/plugins/pluginSource.ts": {
+  "src/core/plugins/pluginCaps.ts": {
     PLUGIN_FILE_CAP: physical("install refused in words naming both caps; ship a smaller panel"),
     PLUGIN_BYTES_CAP: physical("install refused in words naming both caps; ship a smaller panel"),
   },
@@ -1266,6 +1271,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     TURN_IMAGE_MAX_BYTES: physical("refused out loud naming 5 MB; the picture is not added"),
     CARD_OBSERVATION_NOTE_MAX: physical("clipped in the observation; the card's resolution keeps the reason"),
   },
+  "src/shared/pluginText.ts": {
+    PLUGIN_TEXT_MAX: record("the box says what it takes; put the plugin in a folder with a shorter path"),
+  },
+  // A manifest is read whole with each list of runbooks, and its add card names every program and tool.
+  "src/shared/runbooks.ts": {
+    RUNBOOK_PROGRAMS_MAX: record("the add is refused naming the bound; add one folder of the plugin instead"),
+    RUNBOOK_TOOLS_MAX: record("the card names the first 20; the person adds any other in Settings, Integrations"),
+  },
   "src/shared/pictureSets.ts": {
     MESSAGE_PICTURES_MAX_BYTES: physical(
       "pictures that do not fit are refused out loud naming 25 MB and not added; those held stay",
@@ -1290,6 +1303,20 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/conversation.ts": {
     // One page's rounds, each read with its card and answer, in one message to the window.
     CONVERSATION_PAGE_MAX: physical("refused by the channel; read the next page from the last round"),
+  },
+  "src/shared/paidJobs.ts": {
+    PAID_JOB_LIMIT_DEFAULT_USD: {
+      rests: "consent",
+      way: "the crewmate asks before the job; the captain says yes, or changes the limit in Settings",
+    },
+    PAID_JOB_LIMIT_MAX_USD: {
+      rests: "consent",
+      way: "Settings keeps the last amount; the captain turns the limit off instead",
+    },
+    DEFAULT_PAID_JOB_LIMIT: {
+      rests: "consent",
+      way: "the crewmate asks before the job; the captain says yes, or changes the limit in Settings",
+    },
   },
   "src/shared/costLimit.ts": {
     // The captain chose $50 on INF-3112's plan, drawn from their own ledger.
@@ -1543,6 +1570,24 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       rests: "consent",
       way: "the captain's approved Cost per task plan; a thinner window reads too few tasks and its count, never 0",
     },
+    USAGE_TOOLS_MAX: physical(
+      "none yet: Tools and skills lists the 100 tools with the most tokens; one project or one task lists fewer",
+    ),
+  },
+  // The numbers of Ways to spend less are put to the owner on the change that adds them; its merge is the yes.
+  "src/shared/usageAdvice.ts": {
+    USAGE_ADVICE_MAX: {
+      rests: "consent",
+      way: "the tab names the three largest; a smaller one shows once a larger one is gone, and every number stays in the tab",
+    },
+    MIN_RECORDS: {
+      rests: "consent",
+      way: "fewer than 20 records name no model, task or chat; the tab still shows every amount",
+    },
+    MIN_CALLS: {
+      rests: "consent",
+      way: "fewer than 20 calls name no tool; Tools and skills still lists each one with its failed calls",
+    },
   },
   "src/shared/sessionOrders.ts": {
     // The count of pictures a computer that runs work takes in one prompt or steer, by its schema.
@@ -1617,6 +1662,40 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/silence/record.ts": {
     UNTOLD_MAX: physical(
       "the oldest wake or restart Activity was never told of leaves the file; guard.log keeps its line",
+    ),
+  },
+  // A game prints as much as it likes; its log is held in memory while it is played.
+  "src/core/playtest/logLines.ts": {
+    LINE_MAX: physical(
+      "a longer line keeps its first 2,000 characters in game.log; the crew has the game print the rest on lines of its own",
+    ),
+  },
+  // One game is played at a time on a computer, and a run holds its pictures in
+  // memory until it ends (docs/playtest.md, "The runner").
+  "src/shared/playtest.ts": {
+    PLAY_MAX_MS: physical(
+      "a plan whose steps and waits last longer is refused, saying so; the crew splits it into several plans",
+    ),
+  },
+  "src/shared/story/pack.ts": {
+    PACK_LIMIT: physical(
+      "the answer ends by naming each approved page it left out, and the reader asks for those by name",
+    ),
+    PAGE_LIMIT: physical(
+      "the page is cut and says how much is missing; asked for alone, it reads more",
+    ),
+    ALONE_LIMIT: physical(
+      "the page is cut and says how much is missing, so the person can split a scene that long",
+    ),
+  },
+  "src/shared/story/path.ts": {
+    WALK_LIMIT: physical(
+      "the reader is told that other values may be possible, and no scene is called unreachable",
+    ),
+  },
+  "src/shared/story/types.ts": {
+    STORY_LIMITS: physical(
+      "a page past a size is refused as it saves, and the words stay on the screen to split in two pages",
     ),
   },
 };

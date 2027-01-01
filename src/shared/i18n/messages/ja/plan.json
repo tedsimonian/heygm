@@ -11,6 +11,15 @@
   "planNeedTaskDone": "{key}「{title}」が完了する",
   "planNeedTaskMerged": "{key}「{title}」がマージされる",
   "planNeedTaskMergedFor": "{key}「{title}」がマージされる（{why}のため）",
+  "planNeedYourYes": "遊んでみて「はい」と答える",
+  "planPaceAsk": {
+    "plural": "count",
+    "other": "この {count} 個のパートをどう作りますか？"
+  },
+  "planPaceKeep": "続けて作る",
+  "planPaceKeepWhy": "パートが次々に進みます。できあがるたびに画像が届き、あなたが必要なときは止まります。",
+  "planPaceWithMe": "パートごとに一緒に遊ぶ",
+  "planPaceWithMeWhy": "HeyGMはパートが終わるたびに止まります。遊んでみて、考えを変えることもできます。",
   "planPartAnswers": "答えを見つけ、何も変更しません",
   "planPartCareful": "パート{part}を慎重なレビュー付きで作る",
   "planPartOnlyIf": "「{choice}」を選んだ場合のみ",

@@ -64,7 +64,7 @@ const waitingOnCaptain = () =>
 function home(atWork = true) {
   const work = atWork ? [crewWork()] : [];
   const first = work[0] ?? waitingOnCaptain();
-  if (!first) throw new Error("No crew work was seeded");
+  if (!first) throw new Error("No helper work was seeded");
   let ended: LoadEndedRun[] = [];
   const loads = new ComputerLoads({
     local: {
@@ -160,7 +160,7 @@ function home(atWork = true) {
       // A push's listeners can write a task, as the steer for a quiet heavy run does.
       if (writeInPush) {
         writeInPush = false;
-        tasks.note(first.id, "Asked the crewmate how the ledger tests are going.", {
+        tasks.note(first.id, "Asked the helper how the ledger tests are going.", {
           news: false,
         });
       }

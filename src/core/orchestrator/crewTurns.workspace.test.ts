@@ -214,14 +214,14 @@ describe("CrewSupervisor personal workspace (Step 4)", () => {
       id: "compact-rows",
       scope: personal.id,
       text: "Always use compact rows in my panels.",
-      reason: "captain said so",
+      reason: "user said so",
     });
     knowledge?.directions.change({
       op: "add",
       id: "tokyo-time",
       scope: personal.id,
       text: "Show times in Tokyo time.",
-      reason: "captain said so",
+      reason: "user said so",
     });
     const { taskId } = await h.supervisor.intake.commission({
       title: "Tokyo clock",
@@ -244,7 +244,7 @@ describe("CrewSupervisor personal workspace (Step 4)", () => {
     knowledge?.directions.change({
       op: "retire",
       id: "compact-rows",
-      reason: "captain retired it",
+      reason: "user retired it",
     });
     await h.supervisor.steer.steerCrewmate(taskId, "and blue");
     await tick();
@@ -445,7 +445,7 @@ describe("CrewSupervisor personal workspace (Step 4)", () => {
 
   // With its note up the wait is quiet; with no card up the captain has
   // nothing to answer, so the first mate owes the card (INF-11).
-  it.each([false, true])("keeps a declared captain wait open (note: %s)", async (note) => {
+  it.each([false, true])("keeps a declared user wait open (note: %s)", async (note) => {
     const crewmate = fakeCrewmate();
     const h = liveSetup(crewmate);
     const { taskId } = await h.supervisor.intake.commission({
@@ -481,7 +481,7 @@ describe("CrewSupervisor personal workspace (Step 4)", () => {
       expect(h.sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "captain-gate" });
       expect(h.ops).toEqual([
         expect.stringContaining(
-          "It waits on the captain to check the time zone, and no card of its is on their screen.",
+          "It waits on the user to check the time zone, and no card of its is on their screen.",
         ),
       ]);
     }

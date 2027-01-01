@@ -54,9 +54,14 @@ test("Escape from a record does not restore a stale card control", async () => {
     await stageAtRest(page);
     await page.keyboard.press("Escape");
     await expect(recordCard(page)).toHaveCount(0);
-    await expect(promptInput(page)).toBeFocused();
-    await typeInto(promptInput(page), "Next task");
+    // The card the record covered is back, and its reply does not take the keyboard again:
+    // the letters typed next start the main message (docs/keyboard.md, "Where focus lands").
+    await expect(cardReply(page).field).toBeVisible();
+    await expect(cardReply(page).field).not.toBeFocused();
+    await page.keyboard.press("N");
+    await typeInto(promptInput(page), "ext task");
     await expect(promptInput(page)).toHaveValue("Next task");
+    await expect(cardReply(page).field).toHaveValue("");
   } finally {
     await app.close();
   }

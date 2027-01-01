@@ -34,7 +34,7 @@ async function settle(times = 5): Promise<void> {
   for (let i = 0; i < times; i += 1) await tick();
 }
 
-/** The captain's click on a merge card of the first mate's, and its settle run to its end. */
+/** The user's click on a merge card of the first mate's, and its settle run to its end. */
 async function clickFirstmateMerge(h: Harness): Promise<void> {
   const before = settleLines(h.tasks, h.taskId).length;
   const card = h.supervisor.addFirstmateCard({
@@ -78,27 +78,27 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
     // Autonomy on approves from the crewmate's card; that approval is
     // withdrawn, as a card taken down withdraws it, so the first mate's merge
     // keeps none. The checks fail while it stands, so it sends nothing.
-    "the first mate's settle_task": async (h: Harness, held: boolean) => {
+    "the GM's settle_task": async (h: Harness, held: boolean) => {
       h.forge.states = ["failure"];
       editPolicies(h, { autonomy: true });
       await tick();
       h.supervisor.settling.approvals.endAuthorization(
         h.taskId,
         "superseded",
-        "the case reads the first mate's own merge",
+        "the case reads the GM's own merge",
       );
       if (!held) h.forge.states = ["success"];
       await h.supervisor.settling.settle.settleTaskDetailed(h.taskId, "merge-pr");
       h.forge.states = ["success"];
     },
-    "the captain's click on a first mate's merge card": async (h: Harness, held: boolean) => {
+    "the user's click on a GM's merge card": async (h: Harness, held: boolean) => {
       h.supervisor.closeCard(h.card.id, { kind: "crewmate", taskId: h.taskId }, "replaced");
       await tick();
       if (held) h.forge.states = ["failure"];
       await clickFirstmateMerge(h);
       h.forge.states = ["success"];
     },
-    "the captain's click on a first mate's merge card beside the crewmate's": async (
+    "the user's click on a GM's merge card beside the helper's": async (
       h: Harness,
       held: boolean,
     ) => {
@@ -109,11 +109,11 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
   } as const;
   // What closes the task when the watch's read of the merge kept it open.
   const readers = {
-    "the first mate's settle_task": async (h: Harness) => {
+    "the GM's settle_task": async (h: Harness) => {
       await h.supervisor.settling.settle.settleTaskDetailed(h.taskId, "merge-pr");
     },
-    "the captain's click on a new first mate's merge card": clickFirstmateMerge,
-    "the first mate's close as merged on its crewmate's finished report": async (h: Harness) => {
+    "the user's click on a new GM's merge card": clickFirstmateMerge,
+    "the GM's close as merged on its helper's finished report": async (h: Harness) => {
       await h.supervisor.steer.steerCrewmate(h.taskId, "report the merge");
       // A merge card still up asks the captain, which holds a done close:
       // its crewmate takes it down with the report.
@@ -146,8 +146,8 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
         "the version handed over, after a kept approval sent it again and read its removal",
       ] as const
     ).map((found) => ({
-      sender: "the captain's click on a first mate's merge card beside the crewmate's" as const,
-      reader: "the first mate's settle_task" as const,
+      sender: "the user's click on a GM's merge card beside the helper's" as const,
+      reader: "the GM's settle_task" as const,
       found,
     })),
   ];
@@ -170,7 +170,7 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       h.crewmate.finishPrompt();
       await tick();
       if (found.includes("kept approval")) {
-        // The captain's click on the crewmate's own card: a kept approval of
+        // The user's click on the crewmate's own card: a kept approval of
         // the same version, which the queue takes once more.
         h.supervisor.cardActions.act(h.card.id, "merge");
         await vi.waitFor(() =>

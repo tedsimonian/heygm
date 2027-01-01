@@ -331,7 +331,7 @@ describe("a panel mount", () => {
     const withoutBoot = libraryAnswer({ "react.mjs": firstMateLib["react.mjs"] ?? "" });
     for (const [why, panelLibrary] of [
       ["no way to ask", undefined],
-      ["the first mate is on another version now", async () => null],
+      ["the GM is on another version now", async () => null],
       ["the asking failed", async () => Promise.reject(new Error("inf:plugins:library refused"))],
       ["one file fails its pin", async () => oneByteChanged],
       ["no boot module", async () => withoutBoot],

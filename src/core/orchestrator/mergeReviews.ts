@@ -171,24 +171,24 @@ export class MergeReviews {
       ...(recorded ? [authorRecordWords(authorRecord, pull.headSha)] : []),
       ...(isForkReview(review)
         ? [
-            `This change comes from a contributor's fork. Read its code before running it. Check out the reviewed commit unchanged, then ${appTool("prepare_change")} and ${appTool("open_change")} with presentation to publish the crew's story in a comment and the merged commit, keeping the contributor's description.`,
-            "Offer this contributor change with asks_first on its merge effect: the captain's click authorizes merging this version. A later push needs a new review and a new click.",
+            `This change comes from a contributor's fork. Read its code before running it. Check out the reviewed commit unchanged, then ${appTool("prepare_change")} and ${appTool("open_change")} with presentation to publish the helpers' story in a comment and the merged commit, keeping the contributor's description.`,
+            "Offer this contributor change with asks_first on its merge effect: the user's click authorizes merging this version. A later push needs a new review and a new click.",
             batch
               ? // i18n-exempt: served to the reviewing crewmate, never shown to a person
-                "The captain's click puts this pull request in line for the project's next batch instead of merging it alone, and approves it on the host at once under the captain's sign-in. The batch carries the contributor's own commits unchanged under a merge commit, so the pull request reads merged when that batch merges. Your review comment for the contributor may say an approved change waits for the next batch; it never promises the merge."
+                "The user's click puts this pull request in line for the project's next batch instead of merging it alone, and approves it on the host at once under the user's sign-in. The batch carries the contributor's own commits unchanged under a merge commit, so the pull request reads merged when that batch merges. Your review comment for the contributor may say an approved change waits for the next batch; it never promises the merge."
               : // i18n-exempt: served to the reviewing crewmate, never shown to a person
-                "The captain's click merges this pull request alone, not in a batch.",
+                "The user's click merges this pull request alone, not in a batch.",
             ...(pull.maintainerCanModify
               ? [
                   // i18n-exempt: served to the reviewing crewmate, never shown to a person
-                  `The contributor allows maintainer edits, so the crew may push to their branch, ${branch} in ${pull.headRepo}. Bring it up to date there only with an update that leaves the reviewed behavior unchanged, follow the project's own method for outside pull requests, and review the update's difference again with ${appTool("check_change")} pull before its merge card. After the captain's click, declare such an update with conflictRepair. Anything else goes back to the contributor.`,
+                  `The contributor allows maintainer edits, so the helpers may push to their branch, ${branch} in ${pull.headRepo}. Bring it up to date there only with an update that leaves the reviewed behavior unchanged, follow the project's own method for outside pull requests, and review the update's difference again with ${appTool("check_change")} pull before its merge card. After the user's click, declare such an update with conflictRepair. Anything else goes back to the contributor.`,
                 ]
               : []),
           ]
         : []),
-      "This request grants no approval and does not itself merge anything. With autonomy off, only the captain's merge button authorizes execution.",
+      "This request grants no approval and does not itself merge anything. With autonomy off, only the user's merge button authorizes execution.",
       absentChecks
-        ? "Absence evidence stored for this version. A merge offer expresses the crew's judgment; this evidence grants no merge permission."
+        ? "Absence evidence stored for this version. A merge offer expresses the helpers' judgment; this evidence grants no merge permission."
         : this.checks.projectRunsNoChecks(projectOf(located))
           ? "No absence declaration stored for this version; none is needed while the project is recorded as running no checks."
           : "No absence declaration stored. An empty hosted reading alone does not establish that checks are absent.",
@@ -302,7 +302,7 @@ export class MergeReviews {
           : // i18n-exempt: served to the crewmate as check_change's answer
             `Only these failed checks hold it, which an ordinary merge waits on: ${failedChecks.join(", ")}.`
         : "No terminal check failures were reported.",
-      "The merge card names this review; the app names each rule and failed check on the card. Only the captain's click on that card sends it, once, at this version; the who-merges setting and every other path never do. A new version needs a new review.",
+      "The merge card names this review; the app names each rule and failed check on the card. Only the user's click on that card sends it, once, at this version; the who-merges setting and every other path never do. A new version needs a new review.",
     ].join("\n");
   }
 
@@ -943,7 +943,7 @@ export class MergeReviews {
           guard && fresh.stop === "moved"
             ? isForkReview(review)
               ? // i18n-exempt: served to the crewmate as check_change's answer
-                `Cannot merge: the pull request moved past the approved version. If the crew brought it up to date on the contributor's branch, declare that update with ${appTool("check_change")} conflictRepair; ${approvalOwner(guard.issuer)} approval is kept. A contributor's own later version needs a new review and a new click.`
+                `Cannot merge: the pull request moved past the approved version. If the helpers brought it up to date on the contributor's branch, declare that update with ${appTool("check_change")} conflictRepair; ${approvalOwner(guard.issuer)} approval is kept. A contributor's own later version needs a new review and a new click.`
               : `Cannot merge: the pull request moved past the approved version. Declare its repair with ${appTool("check_change")} conflictRepair; ${approvalOwner(guard.issuer)} approval is kept.`
             : `Cannot merge: ${fresh.text}`,
         ...(fresh.stop ? { stop: fresh.stop } : {}),

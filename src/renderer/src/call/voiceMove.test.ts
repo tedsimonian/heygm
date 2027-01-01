@@ -3,9 +3,11 @@ import type { Card } from "@shared/cards";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { VOICE_MOVE_REFUSALS } from "@shared/voiceMoves";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CHAT, closeSide, useSide } from "../app/side/sideStore";
 import { centerView, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { card, DECIDE, resetShell, settle } from "../app/storeTestKit";
+import { railStore } from "../plugins/railStore";
 import { runVoiceMove } from "./voiceMove";
 
 /**
@@ -200,7 +202,7 @@ describe("going to a card by voice", () => {
     useShellStore.setState({
       cards: [
         WELCOME,
-        { ...FIX, ended: { by: "firstmate", at: 1, line: "Closed by the first mate." } },
+        { ...FIX, ended: { by: "firstmate", at: 1, line: "Closed by the GM." } },
         RELEASE,
       ],
       cardIndex: 0,
@@ -255,8 +257,23 @@ describe("moves the window's own keys run", () => {
     const write = vi.fn(async (look: object) => look);
     beforeEach(() => {
       write.mockClear();
-      vi.stubGlobal("window", { heygm: { settings: { setAppearance: write } } });
+      vi.stubGlobal("window", {
+        heygm: { settings: { setAppearance: write, setLayout: async () => {} } },
+      });
       useShellStore.setState({ cards: [WELCOME, FIX, RELEASE], readyCardId: WELCOME.id });
+      railStore.setKeepStudioOpen(true);
+    });
+    afterEach(() => railStore.setKeepStudioOpen(false));
+
+    it("opens the quiet studio's chat beside the view the stage keeps", async () => {
+      railStore.setKeepStudioOpen(false);
+      expect(await runVoiceMove("cards.view", undefined, "conversation")).toEqual({
+        ran: true,
+        view: "conversation",
+      });
+      expect(useSide.getState().tab).toBe(CHAT);
+      expect(centerView(state())).toBe("stack");
+      closeSide();
     });
 
     it("shows the list from the stack, returns to it from the conversation and saves the stack again", async () => {

@@ -244,7 +244,7 @@ describe("markWordings over generated rewordings", () => {
 /** Card markup around the figures, as authors write it: prose, lists, entities, a question. */
 const AROUND = [
   "<p>I propose rewording this direction.</p>",
-  "<p>People will notice it &amp; the crew asks first.</p>",
+  "<p>People will notice it &amp; the helpers ask first.</p>",
   "<ul><li>Keeps the scope</li><li>Adds tests</li></ul>",
   '<fieldset><legend>Use it?</legend><label><input type="radio" name="use" value="yes"> Yes</label></fieldset>',
   "<details><summary>Why</summary><p>The review asked for it.</p></details>",

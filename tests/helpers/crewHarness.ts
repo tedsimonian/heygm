@@ -120,7 +120,7 @@ export function fakeQueuedSteerCrewmate(): FakeCrewmate {
       failureSignals: "text",
     },
     steer: vi.fn(async () => {
-      throw new Error("this crewmate cannot be steered mid-turn");
+      throw new Error("this helper cannot be steered mid-turn");
     }),
   };
 }
@@ -272,6 +272,10 @@ type RecordUsageInput = {
 };
 
 export type SetupExtras = {
+  /** The projects' stories (docs/story.md); absent, no crewmate holds the story tool. */
+  story?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["story"];
+  /** The games' notebooks (docs/game-notebook.md); absent, no crewmate holds its tool. */
+  gameNotebook?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["gameNotebook"];
   /** The integrations a task reaches (docs/integrations.md); absent, none. */
   integrations?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["integrations"];
   realRouter?: (
@@ -364,6 +368,7 @@ export type SetupExtras = {
   /** Each computer's copies of task work, as the merge question reads committed file counts there. */
   copiesOf?: CrewSupervisorOptions["copiesOf"];
   reviewGate?: CrewSupervisorOptions["reviewGate"];
+  gameChecks?: CrewSupervisorOptions["gameChecks"];
   readPull?: CrewSupervisorOptions["readPull"];
   mergedStory?: CrewSupervisorOptions["mergedStory"];
   openChange?: (
@@ -383,7 +388,7 @@ export type SetupExtras = {
   webRead?: CrewSupervisorOptions["webRead"];
   githubWrite?: CrewSupervisorOptions["githubWrite"];
   sendTakenIntegrationAsk?: CrewSupervisorOptions["sendTakenIntegrationAsk"];
-  /** The captain's click on a crewmate's kept write sends it once (`GithubGatewayService.sendAsk`). */
+  /** The user's click on a crewmate's kept write sends it once (`GithubGatewayService.sendAsk`). */
   sendWriteAsk?: CrewSupervisorOptions["sendWriteAsk"];
   /** The home's personal instructions switch and the version of its set (docs/personal-resources.md). */
   personal?: {
@@ -728,6 +733,8 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     jobEnds: crewJobEnds(db, extras.now, () => supervisor),
     ...crewSessions(paths, open, specs, extras.alsoServes),
     ...(extras.bind ? { bind: extras.bind } : {}),
+    ...(extras.story ? { story: extras.story } : {}),
+    ...(extras.gameNotebook ? { gameNotebook: extras.gameNotebook } : {}),
     ...(extras.appToolCommands ? { appToolCommands: extras.appToolCommands } : {}),
     workspace: realWorkspace ?? workspace,
     repos,
@@ -792,6 +799,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     ...(extras.mergeDecision ? { mergeDecision: extras.mergeDecision(db) } : {}),
     ...(extras.copiesOf ? { copiesOf: extras.copiesOf } : {}),
     ...(extras.reviewGate ? { reviewGate: extras.reviewGate } : {}),
+    ...(extras.gameChecks ? { gameChecks: extras.gameChecks } : {}),
     ...(extras.closePullRequest ? { closePullRequest: extras.closePullRequest } : {}),
     ...(extras.readPull ? { readPull: extras.readPull } : {}),
     ...(extras.mergedStory ? { mergedStory: extras.mergedStory } : {}),
@@ -1045,7 +1053,7 @@ export const SETTLE_DISCARD = { kind: "settle", mode: "discard" } as const;
 /** The lifecycle fixtures need a valid completion outline, not a content recipe. */
 export const completionBody = (after: string) =>
   completionCardBody(
-    "<p>The captain asked for this code change.</p>",
+    "<p>The user asked for this code change.</p>",
     "<p>The requested change is complete.</p>",
     "<p>The requested behavior was missing.</p>",
     after,

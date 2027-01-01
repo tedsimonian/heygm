@@ -28,7 +28,7 @@ const ctx = { head, deviceId: null, at: 1 };
 const plan = (scenarios: ValidationScenario[] = [scenario]) =>
   recordValidation(
     undefined,
-    { kind: "plan", previousRevision: 0, reason: "The captain asked for device input.", scenarios },
+    { kind: "plan", previousRevision: 0, reason: "The user asked for device input.", scenarios },
     ctx,
   );
 

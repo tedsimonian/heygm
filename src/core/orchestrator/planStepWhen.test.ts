@@ -73,8 +73,8 @@ describe("a plan's step with a when", () => {
     if ("refused" in started) throw new Error(started.refused);
     expect(started.filed.map((entry) => entry.id)).toEqual(["emulators"]);
     expect(started.left).toEqual([
-      { id: "device-lab", why: "only when devices is lab; the captain answered emulators" },
-      { id: "lab-billing", why: "only when devices is lab; the captain answered emulators" },
+      { id: "device-lab", why: "only when devices is lab; the user answered emulators" },
+      { id: "lab-billing", why: "only when devices is lab; the user answered emulators" },
     ]);
     expect(h.steps()).toEqual([]);
   });
@@ -107,7 +107,7 @@ describe("a plan's step with a when", () => {
     if ("refused" in started) throw new Error(started.refused);
     expect(started.filed.map((entry) => entry.id)).toEqual(["lab-lane", "journeys"]);
     expect(started.left).toEqual([
-      { id: "lab-billing", why: "only when devices is lab; the captain answered emulators" },
+      { id: "lab-billing", why: "only when devices is lab; the user answered emulators" },
     ]);
     const task = (id: string) => started.filed.find((entry) => entry.id === id)?.task;
     expect(h.tasks.graph.blockers(task("journeys")?.id ?? "").map((row) => row.id)).toEqual([
@@ -203,7 +203,7 @@ describe("a step's when off a plan card", () => {
   it("is refused on the first mate's own card", async () => {
     const { tools } = await firstmateSeat();
     const emitCard = tools.find((tool) => tool.name === "emit_card");
-    if (!emitCard) throw new Error("the first mate has no emit_card");
+    if (!emitCard) throw new Error("the GM has no emit_card");
     await expect(
       emitCard.run({
         title: "Turn on Firebase billing",
@@ -223,7 +223,7 @@ describe("start_plan's answer", () => {
   it("names each filed step no filed part needs, and none a part needs", async () => {
     const { tools, tasks } = await firstmateSeat();
     const updateTask = tools.find((tool) => tool.name === "update_task");
-    if (!updateTask) throw new Error("the first mate has no update_task");
+    if (!updateTask) throw new Error("the GM has no update_task");
     const plan = (
       id: string,
       offer: Parameters<typeof tasks.delivery.declareRequiredActions>[1],

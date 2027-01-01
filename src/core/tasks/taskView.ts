@@ -1,6 +1,7 @@
 import { type Card, isReadyDecision, mergeHeldOn } from "@shared/cards";
 import type { Slot } from "@shared/modelSlots";
 import { waitsOnCaptain } from "@shared/nowPanel";
+import { type Reasoning, reasoningSchema } from "@shared/reasoning";
 import { captainActionResult } from "@shared/requiredActions";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { ProjectTagView } from "@shared/tags";
@@ -13,6 +14,7 @@ import type {
   TaskPlace,
   TaskView,
 } from "@shared/tasks";
+import { type WorkArea, workAreaOfTask } from "@shared/workAreas";
 import { goesIntoOwnBranch } from "@shared/workingBranch";
 import type { WorkPosture } from "@shared/workPosture";
 import { critiqueHolds } from "../orchestrator/critiqueHold";
@@ -228,6 +230,27 @@ export function tiersOf(
 }
 
 /**
+ * The reasoning the crewmate's session opened at (`TaskView.reasoning`,
+ * FI3-439): what its newest dispatch recorded beside the model, or the
+ * newest reopen that carried out a change of effort
+ * (`TaskPlacement.setEffortSwitch`), while the record still names that
+ * model.
+ */
+function reasoningOf(tasks: TaskService, record: TaskRecord): Reasoning | undefined {
+  if (!record.model) return undefined;
+  const dispatched = tasks.latestOfKind(record.id, "dispatched");
+  const reopened = tasks.latestWithObject(record.id, "note", "effortOpened");
+  const later = (reopened?.at ?? -1) - (dispatched?.at ?? -1);
+  const fact =
+    reopened && (later > 0 || (later === 0 && reopened.id > (dispatched?.id ?? 0)))
+      ? (reopened.data?.effortOpened as Record<string, unknown>)
+      : dispatched?.data;
+  if (!fact || fact.model !== record.model) return undefined;
+  const reasoning = reasoningSchema.safeParse(fact.reasoning);
+  return reasoning.success ? reasoning.data : undefined;
+}
+
+/**
  * A task as its Tasks row reads it (`board-rows-slim`): a null goal and
  * only the delivery summary rows draw. `taskDetailOf` adds both whole for
  * the record's own read.
@@ -282,6 +305,7 @@ export function viewOf(
           tasks: graph.byId,
           baseline,
         });
+  const reasoning = reasoningOf(options.tasks, record);
   const open = record.status === "open";
   // An active row shows the blockers that still hold its CLOSE: every live
   // blocker, since a recorded wait holds the merge until that work closes
@@ -396,6 +420,7 @@ export function viewOf(
     assignee: record.assignee,
     model: record.model,
     tier: tiers.get(record.id) ?? null,
+    ...(reasoning ? { reasoning } : {}),
     repo: repo
       ? {
           name: repo.name,
@@ -432,6 +457,7 @@ export function viewOf(
       : {}),
     ...(record.pinnedAt != null ? { pinnedAt: record.pinnedAt } : {}),
     ...tagsOf(options.tasks.tagsOf(record.id)),
+    ...(record.shape?.area ? { area: record.shape.area } : {}),
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
     startedAt: record.startedAt,
@@ -600,6 +626,18 @@ export function reviewBuilderOf(record: TaskRecord): string | null {
   return record.shape?.kind === "review" && record.shape.kind_source === "host:review"
     ? record.parentId
     : null;
+}
+
+/** The area a task's work is in, read off its record as the board reads its row (`workAreaOfTask`). */
+export function areaOfRecord(
+  tasks: Pick<TaskService, "tagsOf">,
+  record: TaskRecord,
+): WorkArea | undefined {
+  return workAreaOfTask({
+    tags: tasks.tagsOf(record.id),
+    reviewOf: record.kind === "work" ? reviewBuilderOf(record) : null,
+    area: record.shape?.area,
+  });
 }
 
 /**

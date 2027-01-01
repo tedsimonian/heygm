@@ -146,7 +146,7 @@ export function deliveryFor(input: DeliveryInput): DeliveryDecision {
   if (input.ask) {
     return {
       delivery: input.ask,
-      reason: `the captain asked for ${input.ask}`,
+      reason: `the user asked for ${input.ask}`,
     };
   }
   const repo = input.repo ?? "local-only";
@@ -219,8 +219,8 @@ export function autonomyFor(input: AutonomyInput): AutonomyDecision {
     return {
       autonomy: input.ask,
       reason: input.ask
-        ? "the captain asked for this task to merge itself"
-        : "the captain asked to be asked before this task merges",
+        ? "the user asked for this task to merge itself"
+        : "the user asked to be asked before this task merges",
     };
   }
   if (input.repo === undefined) {
@@ -312,7 +312,7 @@ export const NO_CHECKS_REFUSAL =
   "Require pull request checks can be turned off only for a project whose changes go through pull requests on GitHub, GitLab or Bitbucket. This project's changes do not, so no check holds its merge.";
 
 export const BATCHES_OFF_REFUSAL =
-  "Batched pull requests is off. Turn it on in Settings, under Runbooks, to choose it for a project.";
+  "Batched pull requests is off. Turn it on in Settings, under GM and helpers, to choose it for a project.";
 
 /**
  * The deliveries a project may choose where it lives: a project kept only on

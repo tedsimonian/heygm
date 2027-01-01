@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "no-keys-in-tests",
+      "reason": "Our own tests and checks change: made-up keys are joined from parts and a check refuses new ones. The Android app, which has no HeyGM release, also loses the original project's Google config; its alerts already had no relay to come from."
+    }
+  ]
+}

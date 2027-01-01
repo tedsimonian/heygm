@@ -48,7 +48,7 @@ test("closing Settings gives focus back to the card or the main message, whichev
   const openSettings = async () => {
     command(bridge, "settings.open");
     await expect.poll(settingsOpen).toBe(true);
-    await expect.poll(() => document.activeElement?.getAttribute("aria-label")).toBe("Back");
+    await expect.poll(() => document.activeElement?.textContent).toBe("Back");
   };
   // Focus is read once it has left the page itself and the stage has settled,
   // so a landing a later step would undo is not taken for the end.

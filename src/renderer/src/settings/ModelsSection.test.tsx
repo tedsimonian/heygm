@@ -45,7 +45,7 @@ function render(
   decisions: DecisionsView | null = DECISIONS,
   routing: RoutingSettings = ROUTING,
   saving = false,
-  { open = true, decisionsError }: { open?: boolean; decisionsError?: string } = {},
+  { decisionsError }: { decisionsError?: string } = {},
 ) {
   return renderToStaticMarkup(
     <ModelsSection
@@ -54,11 +54,7 @@ function render(
       routing={routing}
       decisions={decisions}
       decisionsError={decisionsError}
-      open={open}
-      onToggle={() => {}}
       accountsKey=""
-      focusAccountId={null}
-      onFocused={() => {}}
       onSaveRouting={() => {}}
       onSetSlotMembership={() => Promise.resolve(true)}
       onResetSlots={() => {}}
@@ -141,7 +137,7 @@ describe("ModelsSection - slot taglines", () => {
       return group as string;
     };
     expect(hint("premium")).toContain(
-      "Crew never picks this automatically; your first mate&#x27;s Auto may fall back to it after your models for hard and normal tasks.",
+      "Helpers never pick this automatically; your GM&#x27;s Auto may fall back to it after your models for hard and normal tasks.",
     );
     expect(hint("high")).toContain(
       "Plans, research, reproduction, and work without a verified basis",
@@ -282,7 +278,7 @@ describe("ModelsSection - where a control sits says how far it reaches", () => {
   });
 });
 
-describe("ModelsSection - Decisions and Live voice beside Models", () => {
+describe("ModelsSection - Decisions under Models", () => {
   const slots: ModelSlotsView = {
     models: [
       {
@@ -317,11 +313,12 @@ describe("ModelsSection - Decisions and Live voice beside Models", () => {
     html.match(new RegExp(`<button[^>]*data-decision-choice="${id}"[\\s\\S]*?</button>`))?.[0] ??
     "";
 
-  // INF-17677, candidate 23: Decisions stands beside Models, so closing Models hides none of it,
-  // and each use says what it does in a few words with what it reads on rest.
-  it("draws Decisions while Models is closed, each use in a few words with what it reads on rest", () => {
-    const html = render(slots, DECISIONS, ROUTING, false, { open: false });
-    expect(html).not.toContain('fm-subs-models-panel" ');
+  // INF-17677, candidate 23: each use says what it does in a few words with what it reads on rest.
+  it("draws Decisions under Models, each use in a few words with what it reads on rest", () => {
+    const html = render(slots, DECISIONS, ROUTING);
+    expect(html.indexOf('id="fm-subs-models-panel"')).toBeLessThan(
+      html.indexOf('data-slot-group="decisions"'),
+    );
     expect(html).toContain('data-slot-group="decisions"');
     const use = html.match(/data-decision-use="tags"[\s\S]*?<\/button>/)?.[0] ?? "";
     expect(use).toContain("Adds the project&#x27;s tags that fit");
@@ -686,9 +683,9 @@ describe("ModelsSection - a decisions error with the group not drawn", () => {
   });
 
   it("shows a refusal that lands with the panel closed in the board, once", () => {
-    expect(
-      errors(render(slots, DECISIONS, ROUTING, false, { open: false, decisionsError: REFUSAL })),
-    ).toEqual([REFUSAL]);
+    expect(errors(render(slots, DECISIONS, ROUTING, false, { decisionsError: REFUSAL }))).toEqual([
+      REFUSAL,
+    ]);
   });
 
   it("shows it beside Live voice when no model is placed and the board is not drawn, once", () => {

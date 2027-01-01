@@ -114,7 +114,7 @@ export default function seed(userDataDir: string): void {
           {
             kind: "evidence",
             basis: "stated",
-            text: "Result named by the first mate: 212 soundings.",
+            text: "Result named by the GM: 212 soundings.",
           },
         ] satisfies DeliveryFact[],
       },

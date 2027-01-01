@@ -9,7 +9,8 @@ import { contextRepos, sinceLastUser } from "../providerRequest";
  * itself, and file a task that waits. The first leaves a commit, a staged
  * edit, an unstaged one and a new file, then its turn is kept open until the
  * journey lets it go (`releaseThreadAnswer`), so the folder moves in the
- * middle of it; it then keeps git's own answer in the git folder it finds.
+ * middle of it; it then keeps git's own answer in the git folder it finds,
+ * and the app commits the edits it left once its turn ends (plainWork.ts).
  * The second keeps where it works in the git folder there. `GO_ON` with a
  * task's key has the first mate send that crewmate on for one more turn.
  */
@@ -76,7 +77,13 @@ export const movedFolder: Scenario =
     if (body.includes(COPY_TASK)) {
       if (more)
         return results.length === 0
-          ? { calls: [bash(`git commit -q -a -m '${NEXT_COMMIT}'`)] }
+          ? {
+              calls: [
+                bash(
+                  `printf 'read three times\\n' > reading.txt && git commit -q -a -m '${NEXT_COMMIT}'`,
+                ),
+              ],
+            }
           : { text: "Kept both readings." };
       if (results.length === 0) return { calls: [bash(COPY_WORK)] };
       if (results.length === 1)

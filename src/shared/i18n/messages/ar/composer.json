@@ -1,6 +1,6 @@
 {
   "composerContinueWriting": "متابعة الكتابة",
-  "composerFileOver1gb": "يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.",
+  "composerFileOver1gb": "يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن للمساعد نسخه.",
   "composerFilesBudget": "تحمل الرسالة حتى {max} ميغابايت من الملفات معًا.",
   "composerFolderNotProject": "تعذّرت إضافة هذا المجلد كمشروع.",
   "composerFolderProject": "هذا المجلد من مشاريعك بالفعل.",

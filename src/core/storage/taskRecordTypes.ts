@@ -617,6 +617,12 @@ export type TaskDelivery = {
    */
   presentations?: import("@shared/changePresentation").ChangePresentationRecord[];
   liveValidation?: LiveValidation;
+  /**
+   * The captain's Review first on the merge card asked for one review and
+   * nothing more (`reviewOnlyAsked`). A review the app starts for a high risk
+   * clears it, since that change keeps its live proof.
+   */
+  reviewOnly?: boolean;
   carefulApprovals?: CarefulApproval[];
   validationAssignment?: {
     head: string;
@@ -642,6 +648,20 @@ export type TaskDelivery = {
    * no migration adds it.
    */
   planCritique?: PlanCritique;
+  /**
+   * The checks HeyGM ran on the game's newest checked version
+   * (docs/game-map.md); saved with the change evidence, so no migration adds it.
+   */
+  gameCheck?: import("@shared/factory/gameCheck").GameCheck;
+  /** What a second AI said of the game's newest judged version (docs/game-judge.md). */
+  gameJudgement?: import("@shared/factory/gameJudgement").GameJudgement;
+  /**
+   * Every version of the game this task offered and how it fared, oldest
+   * first (docs/game-judge.md, "What is kept").
+   */
+  gameVersions?: import("@shared/factory/gameVersions").GameVersion[];
+  /** This task's helper was told once to add a game map (docs/game-map.md, "A game with no map"). */
+  gameMapAsked?: true;
   /** This row is a first-mate step a merge filed; saved with the change evidence, so no migration adds it. */
   firstmateStep?: import("@shared/afterMerge").FirstmateStepRow;
   /** Policies frozen with the closed outcome, never a routing/dispatch stamp. */
@@ -754,6 +774,8 @@ export type TaskDelivery = {
   /** The newest watched run's state and host times, kept after its watch ends (INF-594). */
   runChecks?: RunChecks;
   landedMode?: "fast-forward" | "merge" | "pr";
+  /** Finished work that is not in the project: waiting for the person's word, or left out by them. */
+  unjoined?: "waiting" | "left";
   /**
    * The branch head a local merge landed (INF-2678): the version its
    * receipt names, so after a merge that kept the task open a later story

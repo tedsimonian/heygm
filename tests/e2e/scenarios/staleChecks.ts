@@ -77,7 +77,7 @@ function staleChecksMove(
           args: {
             title: STALE_CHECKS_CARD,
             body: completionCardBody(
-              "<p>The captain asked for this change.</p>",
+              "<p>The user asked for this change.</p>",
               "<p>Changed the meter.</p>",
               "<p>The meter was wrong.</p>",
               '<p>The meter is right now.</p><figure aria-label="Checks pass"><svg viewBox="0 0 510 50" width="100%"><rect x="5" y="5" width="500" height="40" rx="8" fill="var(--ok-dim)"/><text x="20" y="30" fill="var(--fg-1)">Every current check passed</text></svg></figure>',
@@ -106,7 +106,7 @@ function staleChecksMove(
         },
       ],
     };
-  return { text: "Waiting on the captain." };
+  return { text: "Waiting on the user." };
 }
 
 export const staleChecks: Scenario =

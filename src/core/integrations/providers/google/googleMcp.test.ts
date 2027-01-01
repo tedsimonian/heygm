@@ -84,11 +84,11 @@ describe("Google's MCP servers", () => {
     const id = google.deliver(ARRIVING);
     google.knobs.confirm.add("update_message_labels");
 
-    // The captain's click on the label sends it; Google stops it to ask the person.
+    // The user's click on the label sends it; Google stops it to ask the person.
     const first = await integrations.sendAsk("task-1", await labelAsk(world, id, ["receipts"]));
     expect(first.outcome).toMatchObject({ kind: "refused" });
     const why = first.outcome.kind === "refused" ? first.outcome.why : "";
-    expect(why).toContain("Google asked the captain to confirm it first, on a new card");
+    expect(why).toContain("Google asked the user to confirm it first, on a new card");
     // The new ask is a typed fact too, so the crewmate's notice can tell it to wait, not ask again.
     expect(first.outcome).toMatchObject({ confirming: askNamed(why) });
     expect(google.mail.get(id)?.labelIds).not.toContain("Label_3");
@@ -113,7 +113,7 @@ describe("Google's MCP servers", () => {
     const unknown = await integrations.sendAsk("task-1", askNamed(why), "once", "ALLOW_EVERYTHING");
     expect(unknown.outcome).toEqual({
       kind: "refused",
-      why: "The captain picked none of Google's choices. Nothing ran.",
+      why: "The user picked none of Google's choices. Nothing ran.",
     });
     expect(google.answers).toEqual([]);
 
@@ -167,7 +167,7 @@ describe("Google's MCP servers", () => {
     google.knobs.confirm.add("update_message_labels");
     const asked = await integrations.sendAsk("task-1", await labelAsk(world, id, ["receipts"]));
     const why = asked.outcome.kind === "refused" ? asked.outcome.why : "";
-    expect(why).toContain("Google asked the captain to confirm it first, on a new card");
+    expect(why).toContain("Google asked the user to confirm it first, on a new card");
     expect(asksOf(world).find((ask) => ask.id === askNamed(why))).toMatchObject({
       action: "label_message",
       confirm: { message: "Change this message's labels?" },
@@ -188,7 +188,7 @@ describe("Google's MCP servers", () => {
       .forTask("task-1")
       .call("Google", "label_message", { id, add: ["receipts"] }, undefined, "To file it.");
     expect(call.refused).toBe("refused");
-    expect(call.text).toContain("Not run yet: Google asks the captain to confirm label_message");
+    expect(call.text).toContain("Not run yet: Google asks the user to confirm label_message");
     const kept = asksOf(world).filter((ask) => !before.has(ask.id));
     expect(kept).toEqual([
       expect.objectContaining({
@@ -214,7 +214,7 @@ describe("Google's MCP servers", () => {
       .forTask("task-1")
       .call("Google", "read_message", { thread }, undefined, "Read the mail the rule named.");
     expect(call.refused).toBe("refused");
-    expect(call.text).toContain("Not run yet: Google asks the captain to confirm read_message");
+    expect(call.text).toContain("Not run yet: Google asks the user to confirm read_message");
     const [ask] = asksOf(world);
     expect(ask).toMatchObject({
       action: "read_message",
@@ -333,7 +333,7 @@ describe("Google's MCP servers", () => {
       .call("Google", "list_calendars", {}, undefined, "To find the studio calendar.");
     expect(refused.refused).toBeDefined();
     expect(refused.text).toContain(
-      "Google Calendar's MCP service is off in the captain's Google Cloud project.",
+      "Google Calendar's MCP service is off in the user's Google Cloud project.",
     );
     expect(row()).toMatchObject({ health: "ok" });
     expect(row()?.client?.mcp).toEqual({

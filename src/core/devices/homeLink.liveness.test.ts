@@ -24,7 +24,7 @@ function longCards(n: number) {
       title: "Soundings of the whole coast",
       author: "firstmate",
       priority: 15,
-      meta: "First mate",
+      meta: "GM",
       body: line.repeat(Math.ceil(1_001_035 / line.length)),
       actions: [],
       status: "ready",

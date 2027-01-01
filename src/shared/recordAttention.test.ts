@@ -115,7 +115,7 @@ describe("the record's attention sentence", () => {
     ).toEqual({
       title: "The app stopped unexpectedly twice during its turn",
       guidance:
-        "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.",
+        "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your GM is choosing whether to steer it, restart it in a new conversation or move it to another model.",
       urgent: true,
       danger: false,
     });
@@ -132,7 +132,7 @@ describe("the record's attention sentence", () => {
       ),
     ).toEqual({
       title: "A task it waits on was dropped",
-      guidance: "Ask your first mate about its dependencies before starting.",
+      guidance: "Ask your GM about its dependencies before starting.",
       urgent: false,
       danger: false,
     });
@@ -434,7 +434,7 @@ describe("the record's attention sentence", () => {
   // starts again by itself, so the attention sentence says neither its wait line nor Waiting for Start.
   it("leaves a failed start's wait line and Waiting for Start to the bar's notice", () => {
     const queueWait = {
-      line: "Could not start. No crewmate could start · since Sep 16, 7:00 AM",
+      line: "Could not start. No helper could start · since Sep 16, 7:00 AM",
       since: now - 60_000,
     };
     const waits: NonNullable<TaskDetail["waits"]> = [
@@ -445,7 +445,7 @@ describe("the record's attention sentence", () => {
         task({
           status: "open",
           startPolicy: "on-request",
-          startNotice: { reason: "No crewmate could start", retries: true },
+          startNotice: { reason: "No helper could start", retries: true },
           queueWait,
           waits,
         }),
@@ -516,7 +516,7 @@ describe("a closed task's line", () => {
         }),
       ),
     ).toEqual({
-      lead: "Merged ",
+      lead: "Added to the game ",
       at: now - 46 * 60_000,
       change: {
         noun: "pull request",
@@ -540,7 +540,7 @@ describe("a closed task's line", () => {
           closing: { at: now, note, onWord: true },
         }),
       );
-    expect(closed("finished on the captain's word")).toEqual({
+    expect(closed("finished on the user's word")).toEqual({
       lead: "Finished on your word ",
       at: now,
       change: null,

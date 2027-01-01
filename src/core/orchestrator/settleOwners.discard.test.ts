@@ -189,7 +189,7 @@ describe("CrewSupervisor", () => {
       expect(() => h.tasks.updateFields(h.taskId, { internalStep: true }, "firstmate")).toThrow(
         "internal_step can only change on open work that has not started.",
       );
-      h.tasks.create({ id: "t-filed", title: "A crewmate's filing", prompt: "p", repoId: null });
+      h.tasks.create({ id: "t-filed", title: "A helper's filing", prompt: "p", repoId: null });
       h.tasks.updateFields("t-filed", { internalStep: true }, "firstmate");
       expect(h.tasks.get("t-filed")?.shape?.internal_step).toBe(true);
     });
@@ -227,7 +227,7 @@ describe("CrewSupervisor", () => {
       h.supervisor.close(note.id);
       await h.supervisor.steer.steerCrewmate(taskId, "I read the outcome; report what is left.");
       await tick();
-      h.specs[0]?.onReport?.("The captain read my note and nothing is left.", undefined, {
+      h.specs[0]?.onReport?.("The user read my note and nothing is left.", undefined, {
         finished: true,
       });
       crewmate.finishPrompt();
@@ -252,7 +252,7 @@ describe("CrewSupervisor", () => {
       await tick();
       h.specs[0]?.onCard?.({
         title: "The notice is renamed",
-        body: "<p>The notice now reads Your first mate has not answered your message.</p>",
+        body: "<p>The notice now reads Your GM has not answered your message.</p>",
         actions: [
           { id: "read", label: "I read the outcome", default: true },
           { id: "question", label: "Explain further" },
@@ -292,7 +292,7 @@ describe("CrewSupervisor", () => {
       const h = await idleTask();
       await h.supervisor.steer.steerCrewmate(h.taskId, "Show the final outcome for me to read.");
       await tick();
-      const words = "The notice now reads Your first mate has not answered your message.";
+      const words = "The notice now reads Your GM has not answered your message.";
       h.specs[0]?.onCard?.({
         title: "The notice is renamed",
         body: `<p>${words}</p>`,
@@ -495,7 +495,7 @@ describe("CrewSupervisor", () => {
             carriedBy: h.carrier.key,
           })
         ).text,
-      ).toContain('its card "Which notice wording?" still asks the captain');
+      ).toContain('its card "Which notice wording?" still asks the user');
       expect(h.tasks.get(h.taskId)?.status).toBe("active");
       expect(h.tasks.graph.allLinks().filter((link) => link.type === "replaced-by")).toEqual([]);
     });
@@ -1099,7 +1099,7 @@ describe("closing an answer task another task builds on", () => {
     await reportAndIdle(lateChecker, late.taskId, "checks: pass - eight of eight.");
     const closedLate = await supervisor.settling.done.close(late.taskId, { why: "answered" });
     expect(closedLate).toMatchObject({ ok: true });
-    expect(closedLate.text).toContain("Its crewmate reported the answer");
+    expect(closedLate.text).toContain("Its helper reported the answer");
     expect(closedLate.text).not.toContain("Fix the dock");
   });
 
@@ -1132,7 +1132,7 @@ describe("closing an answer task another task builds on", () => {
       .timeline(check.taskId)
       .find((event) => (event.data as { reason?: string } | null)?.reason === "answered");
     const line = taskFeedLine(closed, close as TaskEvent);
-    expect(line).toMatchObject({ kind: "ok", text: "Answered: its crewmate reported the answer" });
+    expect(line).toMatchObject({ kind: "ok", text: "Answered: its helper reported the answer" });
     // No first mate note announces it: an answer's close takes no sentence.
     expect(cards().filter((card) => card.taskId === check.taskId)).toEqual([]);
   });
@@ -1148,7 +1148,7 @@ describe("closing an answer task another task builds on", () => {
       expect(tasks.get(asked.taskId)?.shape?.internal_step).toBeUndefined();
       const refused = await supervisor.settling.done.close(asked.key, { why: "answered" });
       expect(refused).toMatchObject({ ok: false });
-      expect(refused.text).toContain("the captain asked for its answer");
+      expect(refused.text).toContain("the user asked for its answer");
       expect(tasks.get(asked.taskId)?.status).toBe("active");
     }
     specs[0]?.onCard?.({
@@ -1190,7 +1190,7 @@ describe("closing an answer task another task builds on", () => {
     });
     const stillWorking = await supervisor.settling.done.close(busyKey, { why: "answered" });
     expect(stillWorking).toMatchObject({ ok: false });
-    expect(stillWorking.text).toContain("its crewmate is still working");
+    expect(stillWorking.text).toContain("its helper is still working");
 
     const lone = await supervisor.intake.commission({
       title: "Plan the rename",
@@ -1207,7 +1207,7 @@ describe("closing an answer task another task builds on", () => {
       { why: "answered" },
     );
     expect(nobody).toMatchObject({ ok: false });
-    expect(nobody.text).toContain("its crewmate has not reported yet");
+    expect(nobody.text).toContain("its helper has not reported yet");
 
     // INF-3169 piece 2: a reported change with nothing unmerged and no pull
     // request of its own closes as answered; no separate close refuses it.
@@ -1239,7 +1239,7 @@ describe("closing an answer task another task builds on", () => {
     });
     const waiting = await supervisor.settling.done.close(shownKey, { why: "answered" });
     expect(waiting).toMatchObject({ ok: false });
-    expect(waiting.text).toContain('its card "The flash reproduces" still asks the captain');
+    expect(waiting.text).toContain('its card "The flash reproduces" still asks the user');
 
     for (const id of [busy.taskId, lone.taskId, shown.taskId]) {
       expect(tasks.get(id)?.status).toBe("active");

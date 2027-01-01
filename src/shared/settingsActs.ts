@@ -197,7 +197,7 @@ export const settingsActs = {
     current: "inf:integrations:list",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Make the HeyGM command's short name, as Settings → Integrations' link button does, when asked: only while its link is offered.",
+    line: "Make the HeyGM command's short name, as Settings → Games and tools' link button does, when asked: only while its link is offered.",
     toRequest: () => [],
     readValue: (current) => ({
       link:
@@ -213,7 +213,7 @@ export const settingsActs = {
     current: "inf:plugins:personal:list",
     value: z.strictObject({ surface: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Start a panel's background work again after the app stopped it, as its Retry does, in the captain's own words: name the panel by its id from this action's current value.",
+    line: "Start a panel's background work again after the app stopped it, as its Retry does, in the user's own words: name the panel by its id from this action's current value.",
     toRequest: (v) => [v.surface],
     readValue: (current) => ({
       stopped: (current as PersonalSnapshot).extensions
@@ -235,7 +235,7 @@ export const settingsActs = {
       action: z.string().min(1).max(200),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Ask again for a panel's integration call that waits on the captain or that the captain turned down, as its Ask again does, when asked: the approval card shows again.",
+    line: "Ask again for a panel's integration call that waits on the user or that the user turned down, as its Ask again does, when asked: the approval card shows again.",
     toRequest: (v) => [v.surface, v.integration, v.action],
     readValue: (current) => ({
       asks: (current as PersonalSnapshot).extensions.flatMap((panel) =>
@@ -260,14 +260,14 @@ export const settingsActs = {
     current: "inf:settings:decisions",
     value: z.strictObject({ use: z.string().min(1).max(200) }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn off one way the app asks a decision model, by its use id, when asked. Turning one on stays with the captain in Settings, since it may need the captain's approval.",
+    line: "Turn off one way the app asks a decision model, by its use id, when asked. Turning one on stays with the user in Settings, since it may need the user's approval.",
     toRequest: (v) => [{ id: v.use, on: false }],
     refuses: (args) => {
       const [request] = args as [Record<string, unknown> | undefined];
       return request?.on === false && request.approve === undefined && request.agreed === undefined
         ? null
         : // i18n-exempt: served to the first mate, a model, never shown
-          "Turning a decision model use on stays with the captain in Settings.";
+          "Turning a decision model use on stays with the user in Settings.";
     },
     readValue: (current) => ({
       uses: ((current as DecisionsView).uses ?? []).map(({ id, name, on }) => ({ id, name, on })),
@@ -287,7 +287,7 @@ export const settingsActs = {
     current: "inf:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Take a private site off Settings → Integrations → Private sites, in the captain's own words: task browsers stop reaching it.",
+    line: "Take a private site off Settings → Games and tools → Private sites, in the user's own words: task browsers stop reaching it.",
     toRequest: (v) => [v.site],
     readValue: (current) => ({ privateSites: (current as PrivateSitesView).sites }),
     // Removing a site the list never held answers ok too, and is no line.
@@ -311,13 +311,13 @@ export const settingsActs = {
     current: "inf:secrets:view",
     value: z.strictObject({ id: z.string().min(1).max(200) }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "End a temporary permission to read secrets before it runs out, as its End now does, in the captain's own words: name it by its id from this action's current value.",
+    line: "End a temporary permission to read secrets before it runs out, as its End now does, in the user's own words: name it by its id from this action's current value.",
     toRequest: (v) => [{ kind: "end-read", id: v.id }],
     refuses: (args) =>
       (args[0] as { kind?: unknown } | undefined)?.kind === "end-read"
         ? null
         : // i18n-exempt: served to the first mate, a model, never shown
-          "Every secret action but ending a read stays with the captain.",
+          "Every secret action but ending a read stays with the user.",
     readValue: (current) => ({
       reads: (current as SecretsView).reads.map(({ id, label, destination, expires }) => ({
         id,
@@ -348,7 +348,7 @@ export const settingsActs = {
       name: z.string().max(64).nullable(),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: `Rename a device, or ${HERE.this} with deviceId "this", when the captain asks: every place then shows the name, and its own name still selects it. Pass deviceId from app_state; name null goes back to its own name. A name another device shows or answers to is refused.`,
+    line: `Rename a device, or ${HERE.this} with deviceId "this", when the user asks: every place then shows the name, and its own name still selects it. Pass deviceId from app_state; name null goes back to its own name. A name another device shows or answers to is refused.`,
     toRequest: (v) => [v.deviceId, chosenName(v.name)],
     readValue: devicesBrief,
     // The list read after a rename holds no request, so the line is read from the
@@ -397,7 +397,7 @@ export const settingsActs = {
         .nullable(),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: `Set the hours a computer takes work Automatic places, or ${HERE.this}'s with deviceId "this", whenever the captain says when a computer should take work, in any words: windows of weekdays with from and to 24-hour times, a to before its from running past midnight, in the captain's zone unless they name another; hours null is any time. The app itself keeps Automatic work off a computer outside its hours, whichever decision model answers; work the captain names a computer for, and Start now, ignore them. For hours, save no standing direction, since nothing reads work hours in one: set those a kept direction gives here and offer it reworded without them; never pin a task with runs_on or keep one in a line.`,
+    line: `Set the hours a computer takes work Automatic places, or ${HERE.this}'s with deviceId "this", whenever the user says when a computer should take work, in any words: windows of weekdays with from and to 24-hour times, a to before its from running past midnight, in the user's zone unless they name another; hours null is any time. The app itself keeps Automatic work off a computer outside its hours, whichever decision model answers; work the user names a computer for, and Start now, ignore them. For hours, save no standing direction, since nothing reads work hours in one: set those a kept direction gives here and offer it reworded without them; never pin a task with runs_on or keep one in a line.`,
     toRequest: (v) => [v.deviceId, hoursRequest(v.hours)],
     readValue: (current) => {
       const { own, devices } = current as { own?: WorkHours; devices: DeviceView[] };
@@ -461,7 +461,7 @@ export const settingsActs = {
     current: "inf:app:healthcheck",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Cancel moving the first mate to another computer while the move runs, as its Cancel does, when asked: answers whether it stopped and what stays where.",
+    line: "Cancel moving the GM to another computer while the move runs, as its Cancel does, when asked: answers whether it stopped and what stays where.",
     toRequest: () => [],
     readValue: () => ({}),
     trailOf: (_args, result) => ((result as { ok: boolean }).ok ? okText(result) : null),
@@ -475,13 +475,13 @@ export const settingsActs = {
     current: "inf:standby:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Stop keeping a copy of the record on a computer, as turning off its Can run your first mate does, when asked. A computer whose Can control and Can take work are both off keeps its copy: removing it is device-remove. Starting one is standby-keep's card.",
+    line: "Stop keeping a copy of the record on a computer, as turning off its Can run your GM does, when asked. A computer whose Can control and Can take work are both off keeps its copy: removing it is device-remove. Starting one is standby-keep's card.",
     toRequest: (v) => [v.deviceId, false],
     refuses: (args) =>
       // i18n-exempt: served to the first mate, a model, never shown
       args[1] === false
         ? null
-        : "Starting to keep a copy stays with the captain: standby-keep puts up the card they press.",
+        : "Starting to keep a copy stays with the user: standby-keep puts up the card they press.",
     readValue: (current) => ({
       copies: (current as StandbyViews).standbys.map(({ deviceId, state }) => ({
         deviceId,
@@ -539,7 +539,7 @@ export const settingsActs = {
     current: "inf:devices:list",
     value: z.strictObject({ deviceId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Restart HeyGM on a computer that runs work, as its Restart HeyGM does, when asked: its crew's work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). An HeyGM too old to restart this way is refused as update-instead: updating starts it again.",
+    line: "Restart HeyGM on a computer that runs work, as its Restart HeyGM does, when asked: its helpers' work is saved first for at most a minute, then it restarts over this computer's SSH (restartBy ssh) or by an order over its connection (restartBy connection), and the answer comes once it is back or three minutes pass. restartNot says why one cannot be restarted now: busy (an update, a move, a removal or a restart settles it), other-firstmate, out-of-reach, or no-work (it runs no work). An HeyGM too old to restart this way is refused as update-instead: updating starts it again.",
     toRequest: (v) => [v.deviceId],
     readValue: (current) => ({
       devices: (current as DeviceView[]).map((device) => {

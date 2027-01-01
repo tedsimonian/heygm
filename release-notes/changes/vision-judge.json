@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "vision-judge",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A second AI holds each version against your vision",
+      "body": "When a helper finishes a version, another AI that did not build it reads what changed against your vision page. A line it goes against sends the version back to the helper once. If the doubt stays, the card shows your line and what a player would meet. It only advises, so you can always go ahead. Turn it off in Settings, GM and helpers.",
+      "picture": {
+        "dark": "vision-judge-dark.webp",
+        "light": "vision-judge-light.webp",
+        "alt": "A finished version's card that says Judge 1 line to look at, with the person's own line and what goes against it"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -333,7 +333,7 @@ export function readerReportRefusal(declared: ReportDeclaration | undefined): st
   ].filter((name) => name !== undefined);
   return named.length > 0
     ? // i18n-exempt: a refusal served to the crewmate, never shown to a person
-      `Nothing was reported. An unsafe data reader's report takes no ${named.join(", ")}: put what it would say in the report's text, which reaches the first mate marked as data.`
+      `Nothing was reported. An unsafe data reader's report takes no ${named.join(", ")}: put what it would say in the report's text, which reaches the GM marked as data.`
     : undefined;
 }
 

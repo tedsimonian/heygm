@@ -73,7 +73,7 @@ describe("FirstmateAgent taking back a message", () => {
     }
     expect(f.tasks.capture.lastTurn()).toMatchObject({
       askId: unread.id,
-      reply: { withdrawn: true, text: "Reverted before your first mate read it" },
+      reply: { withdrawn: true, text: "Reverted before your GM read it" },
     });
     expect(f.events.filter((event) => event.type === "firstmate_reply").at(-1)).toMatchObject({
       askId: unread.id,
@@ -140,9 +140,9 @@ describe("FirstmateAgent taking back a message", () => {
     expect(f.agent.takeBack(ask.id)).toEqual({ outcome: "stopping" });
     expect(f.session.steers.at(-1)).toContain(`${TAKEN_BACK_OPENING} ${ask.id}`);
     const named = await createTask(f, { title: "Delete the old logs", ask_id: ask.id });
-    expect(textOf(named)).toContain(`The captain took back message ${ask.id}`);
+    expect(textOf(named)).toContain(`The user took back message ${ask.id}`);
     const unnamed = await createTask(f, { title: "Delete the old logs" });
-    expect(textOf(unnamed)).toContain(`The captain took back message ${ask.id}`);
+    expect(textOf(unnamed)).toContain(`The user took back message ${ask.id}`);
     // Only a filing that names no message answers its origin alone; one naming
     // the message in a list beside a card's origin is still that message's work.
     const listed = await createTask(f, {
@@ -150,7 +150,7 @@ describe("FirstmateAgent taking back a message", () => {
       ask_id: [ask.id],
       origin: "card-cleanup-plan",
     });
-    expect(textOf(listed)).toContain(`The captain took back message ${ask.id}`);
+    expect(textOf(listed)).toContain(`The user took back message ${ask.id}`);
     expect(f.tasks.list().map((task) => task.title)).not.toContain("Delete the old logs");
     await finish(f);
   });
@@ -190,7 +190,7 @@ describe("FirstmateAgent taking back a message", () => {
     for (const ask_id of [[second.id], [first.id, second.id]]) {
       const refused = await createTask(f, { title: "File the pagination bug", ask_id });
       expect(textOf(refused), ask_id.join("+")).toContain(
-        `The captain took back message ${second.id}`,
+        `The user took back message ${second.id}`,
       );
     }
     const titles = f.tasks.list().map((task) => task.title);

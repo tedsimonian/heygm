@@ -5,25 +5,31 @@ import { ANNOUNCE_SERVICE } from "@core/devices/announce";
 import { claimLink } from "@core/devices/dial";
 import { expect, type Page, test } from "@playwright/test";
 import { CONNECTION_CLOSE } from "@shared/connection";
-import { PAIRING_LINK_PREFIX, parsePairingLink, phoneRouteWords } from "@shared/devices";
-import * as m from "@shared/i18n/messages.generated";
+import {
+  buildPairingLink,
+  PAIRING_LINK_PREFIX,
+  parsePairingLink,
+  phoneRouteWords,
+} from "@shared/devices";
 import { PANEL_WORDS } from "../../src/renderer/src/settings/devicesWords";
 import { aDevice, chipWords } from "../../src/shared/deviceNames";
 import { connectClient } from "../helpers/connectionClient";
 import { standInDnsSd } from "../helpers/dnsSdStandIn";
 import { waitForFirstmateIdle } from "./crew";
 import {
+  addDevice,
   ask,
   expectPanelRevealed,
   linkInTab,
   openDevices,
+  openDevicesPage,
   rowAction,
-  scrollToAdd,
   selectDevice,
 } from "./deviceFixtures";
 import { launchApp } from "./launch";
 import { feedLineOf } from "./rails";
 import { savedText } from "./savedText";
+import { settingsTab } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -46,8 +52,7 @@ const AT_FIRST_LAUNCH = {
 } as const;
 
 async function addMacByLink(page: Page) {
-  await scrollToAdd(page);
-  await page.locator('[data-device-add="mac"]').click();
+  await addDevice(page, "mac");
   await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
   await expectPanelRevealed(
     page,
@@ -69,10 +74,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     expect(JSON.stringify(offered)).not.toContain(PAIRING_LINK_PREFIX);
     await waitForFirstmateIdle(page);
     await make.click();
-    await expect(page.getByRole("tab", { name: "Devices", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(page, "devices")).toHaveAttribute("aria-selected", "true");
     const link = (await linkInTab(page).textContent()) ?? "";
     codes.push(parsePairingLink(link).code);
 
@@ -110,11 +112,12 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
       "no open link",
     );
 
+    await selectDevice(page, air.deviceId);
     await (await rowAction(page, air.deviceId, "remove")).click();
     const question = page.locator(`[data-device-removing="${air.deviceId}"]`);
     await question.getByRole("button", { name: "Remove", exact: true }).click();
     expect(await airConnection.closed).toBe(CONNECTION_CLOSE.unpaired);
-    await expect(page.locator(`[data-device-select="${air.deviceId}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-devices-open="${air.deviceId}"]`)).toHaveCount(0);
 
     await addMacByLink(page);
     const second = (await linkInTab(page).textContent()) ?? "";
@@ -137,7 +140,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await waitForFirstmateIdle(page);
     await removeMini.click();
     expect(await miniConnection.closed).toBe(CONNECTION_CLOSE.unpaired);
-    await expect(page.locator(`[data-device-select="${mini.deviceId}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-devices-open="${mini.deviceId}"]`)).toHaveCount(0);
     expect(await page.evaluate(() => window.heygm.devices.list())).toEqual([]);
 
     // Nothing the captain can read back, and nothing saved, holds a link.
@@ -291,29 +294,39 @@ test("a phone joins as a view whichever link it used, and this Mac announces whi
   }
 });
 
+/**
+ * No store lists the phone app yet, so + A phone waits for a home a phone
+ * already joined (`PHONE_APPS_LISTED`, src/shared/sitePages.ts): the first one
+ * joins here by a link made as the GM's own card makes it.
+ */
+async function joinFirstPhone(app: Awaited<ReturnType<typeof launchApp>>) {
+  const { page } = app;
+  await openDevicesPage(page, "add");
+  await expect(page.locator('[data-device-add="mac"]')).toBeVisible();
+  await expect(page.locator('[data-device-add="phone"]')).toHaveCount(0);
+  const link = await page.evaluate(
+    async () => (await window.heygm.devices.invite({ kind: "mac", phone: true })).link,
+  );
+  const here = buildPairingLink({
+    ...parsePairingLink(link),
+    at: `127.0.0.1:${app.connectionPort}`,
+  });
+  await claimLink(here, { kind: "mac", name: "First phone", system: "ios" });
+  await expect(page.locator('[data-device-add="phone"]')).toBeVisible();
+}
+
 /** INF-64's accepted piece-2 scan-code choice: the phone panel works by keyboard and joins a view. */
 test("A phone opens its code by keyboard, joins read-only and can stop an unused link", async () => {
   const app = await launchApp();
   try {
     const { page } = app;
     await openDevices(page);
-    await scrollToAdd(page);
-    await pressKey(page.locator('[data-device-add="phone"]'), "Enter");
+    await joinFirstPhone(app);
+    await addDevice(page, "phone", { keys: true });
     await expectPanelRevealed(
       page,
-      page.getByRole("tab", { name: m.settingsDevicesPanelPhoneStepApp(), exact: true }),
+      page.getByRole("button", { name: PANEL_WORDS.link.copy, exact: true }),
       true,
-    );
-    // INF-7401's approved plan, piece 6, the captain's pick of two steps: with
-    // no phone yet, the panel first shows the App Store code, and I have the
-    // app moves on to joining, by keyboard too.
-    const getApp = page.locator('[data-panel-state="app"]');
-    await expect(
-      getApp.getByRole("img", { name: m.settingsDevicesPhoneAppCodeLabel(), exact: true }),
-    ).toBeVisible();
-    await pressKey(
-      getApp.getByRole("button", { name: m.settingsDevicesPanelPhoneHaveApp(), exact: true }),
-      "Enter",
     );
     const panel = page.locator('[data-panel-state="open"]');
     await expect(panel).toContainText(PANEL_WORDS.phone.say.join(" "));
@@ -329,7 +342,7 @@ test("A phone opens its code by keyboard, joins read-only and can stop an unused
       "Enter",
     );
     // With Test iPhone listed, the panel opens at joining: that person has the app.
-    await pressKey(page.locator('[data-device-add="phone"]'), "Enter");
+    await addDevice(page, "phone", { keys: true });
     await expect(panel.locator("[data-phone-code]")).toBeVisible();
     await pressKey(panel.getByRole("button", { name: "Stop it", exact: true }), "Enter");
     await expect(page.locator("[data-phone-code]")).toHaveCount(0);
@@ -345,13 +358,8 @@ test("phone links explain private preference and local-only fallback", async () 
     try {
       const { page } = app;
       await openDevices(page);
-      await pressKey(page.locator('[data-device-add="phone"]'), "Enter");
-      await pressKey(
-        page
-          .locator('[data-panel-state="app"]')
-          .getByRole("button", { name: m.settingsDevicesPanelPhoneHaveApp(), exact: true }),
-        "Enter",
-      );
+      await joinFirstPhone(app);
+      await addDevice(page, "phone", { keys: true });
       const panel = page.locator('[data-panel-state="open"]');
       const text = await panel.locator("[data-device-link]").innerText();
       await expect(panel).toContainText(phoneRouteWords(text));

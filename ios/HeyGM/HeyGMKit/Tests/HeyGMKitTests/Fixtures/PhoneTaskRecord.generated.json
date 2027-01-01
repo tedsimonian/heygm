@@ -3443,7 +3443,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -3649,7 +3649,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -3819,7 +3819,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -4071,7 +4071,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -4259,7 +4259,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -4376,7 +4376,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -4481,7 +4481,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -4494,7 +4494,7 @@
       "crew": "idle",
       "attention": {
         "title": "The app stopped unexpectedly twice during its turn",
-        "guidance": "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.",
+        "guidance": "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your GM is choosing whether to steer it, restart it in a new conversation or move it to another model.",
         "urgent": true,
         "danger": false
       },
@@ -4594,7 +4594,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -5405,7 +5405,7 @@
       "crew": "idle",
       "attention": {
         "title": "A task it waits on was dropped",
-        "guidance": "Ask your first mate about its dependencies before starting.",
+        "guidance": "Ask your GM about its dependencies before starting.",
         "urgent": false,
         "danger": false
       },
@@ -8298,7 +8298,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -8414,7 +8414,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -8519,7 +8519,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -8532,7 +8532,7 @@
       "crew": "idle",
       "attention": {
         "title": "Work was interrupted",
-        "guidance": "Ask your first mate how to continue.",
+        "guidance": "Ask your GM how to continue.",
         "urgent": true,
         "danger": true
       },
@@ -8649,7 +8649,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -8843,7 +8843,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9043,7 +9043,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9152,7 +9152,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9265,7 +9265,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9386,7 +9386,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9502,7 +9502,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9613,7 +9613,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9724,7 +9724,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -9937,7 +9937,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10053,7 +10053,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10189,7 +10189,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10201,7 +10201,7 @@
       },
       "crew": "closed",
       "attention": null,
-      "closed": "Merged 30m ago as pull request #812. The checks passed.",
+      "closed": "Added to the game 30m ago as pull request #812. The checks passed.",
       "fold": "Your 1 message",
       "asks": [],
       "drop": null
@@ -10286,7 +10286,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10298,7 +10298,7 @@
       },
       "crew": "closed",
       "attention": null,
-      "closed": "Merged 3h ago as branch fm/task-3001.",
+      "closed": "Added to the game 3h ago.",
       "fold": "Your 1 message",
       "asks": [],
       "drop": null
@@ -10382,7 +10382,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10482,7 +10482,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10582,7 +10582,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10676,7 +10676,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10773,7 +10773,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -10871,7 +10871,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -11098,7 +11098,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {
@@ -11201,7 +11201,7 @@
         },
         {
           "kind": "crewmate",
-          "label": "Crewmate"
+          "label": "Helper"
         }
       ],
       "files": {

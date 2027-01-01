@@ -21,6 +21,7 @@ const CREW_COMMANDS = [
   "heygm-browser-axi",
   "heygm-card-axi",
   "heygm-change-axi",
+  "heygm-assets-axi",
   "heygm-feedback-axi",
   "heygm-files-axi",
   "heygm-forge-axi",

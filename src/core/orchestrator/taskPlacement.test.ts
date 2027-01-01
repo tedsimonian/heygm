@@ -112,7 +112,7 @@ describe("where a task runs", () => {
     await supervisor.starts.dispatchQueuedTask("t-older");
     expect(feed(events).slice(1)).toEqual([
       noNewWorkDayLine(MINI_NAME, '"Footer"'),
-      `To run it here instead, ask your first mate to run "Footer" on ${HERE.this}.`,
+      `To run it here instead, ask your GM to run "Footer" on ${HERE.this}.`,
     ]);
     expect(recallUpdateCard).toHaveBeenCalledTimes(1);
   });
@@ -391,7 +391,7 @@ describe("where a task runs", () => {
     expect(fact("t-asked")).toEqual({
       label: AUTOMATIC_WORD,
       source: "task",
-      reason: "Your first mate chooses a computer when this task starts. It stays there.",
+      reason: "Your GM chooses a computer when this task starts. It stays there.",
     });
   });
 
@@ -473,7 +473,7 @@ describe("where a task runs", () => {
     expect(home?.workers).toEqual([{ name: MINI_NAME, ssh: true }]);
     const note = crewmateComputersNote(home!);
     expect(note).toContain(
-      `${MINI_NAME}, which runs work and which this computer reaches with the captain's own SSH`,
+      `${MINI_NAME}, which runs work and which this computer reaches with the user's own SSH`,
     );
     expect(note).toContain(
       "when your brief names its SSH address and the step, run that one step there with ssh at that address",
@@ -537,7 +537,7 @@ describe("where a task runs", () => {
       repoId: null,
       shape: { kind: "unclear", runs_on_ask: MINI },
     });
-    const refusal = `${MINI_NAME} takes no new work: its Can take work is off in Settings → Devices. Only the captain turns it on there.`;
+    const refusal = `${MINI_NAME} takes no new work: its Can take work is off in Settings → Devices. Only the user turns it on there.`;
 
     expect(() => supervisor.placement.resolveRunsOn(MINI_NAME)).toThrow(refusal);
     expect(supervisor.placement.runsOnRefusal("t-asked", MINI)).toBe(refusal);

@@ -167,7 +167,7 @@ const STUDIO = "studio";
 
 /** The pass as each kind of computer runs it: the first mate's own, and one that runs work. */
 const RUNS = {
-  "the first mate's computer": async (at: Computer, until: number, lives: Lives = {}) =>
+  "the GM's computer": async (at: Computer, until: number, lives: Lives = {}) =>
     [
       ...(await homeSetAsideWords(
         at.homeData,
@@ -246,23 +246,23 @@ describe("words from outside in a first mate's record set aside", () => {
   });
 
   const LIVE = {
-    "the first mate's, by its copy": {
+    "the GM's, by its copy": {
       record: `firstmate/claude/${SESSION}.jsonl`,
       kept: (at: Computer) => Object.values(at.firstmateClient),
       gone: (at: Computer) => [at.uncopied, at.taskClient],
     },
-    "the first mate's, before its first copy": {
+    "the GM's, before its first copy": {
       currentSession: UNCOPIED,
       kept: (at: Computer) => [at.uncopied],
       gone: (at: Computer) => [...Object.values(at.firstmateClient), at.taskClient],
     },
-    "a task's on the first mate's computer": {
+    "a task's on the GM's computer": {
       runsOn: null,
       record: `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`,
       kept: (at: Computer) => [at.taskClient],
       gone: (at: Computer) => [...Object.values(at.firstmateClient), at.uncopied],
     },
-    "a task's whose computer left the first mate's list": {
+    "a task's whose computer left the GM's list": {
       runsOn: "a computer no longer listed",
       record: `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`,
       kept: (at: Computer) => [at.taskClient],
@@ -284,7 +284,7 @@ describe("words from outside in a first mate's record set aside", () => {
       } = LIVE[name];
       const at = computer("move-1");
       if (live.record) put(join(at.homeData, live.record), LINES);
-      await RUNS["the first mate's computer"](at, LATER_AT + DAY, live);
+      await RUNS["the GM's computer"](at, LATER_AT + DAY, live);
       expect(live.kept(at).map((file) => readFileSync(file, "utf8").includes(WORDS))).toEqual(
         live.kept(at).map(() => true),
       );
@@ -304,7 +304,7 @@ describe("words from outside in a first mate's record set aside", () => {
         join(at.homeData, `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`),
         LINES,
       );
-      await RUNS["the first mate's computer"](at, LATER_AT + DAY, { runsOn });
+      await RUNS["the GM's computer"](at, LATER_AT + DAY, { runsOn });
       expect(readFileSync(at.taskClient, "utf8")).not.toContain(WORDS);
       expect(readFileSync(copy, "utf8")).toContain(WORDS);
     },
@@ -313,9 +313,9 @@ describe("words from outside in a first mate's record set aside", () => {
   it("go from a conversation's client files once it is no longer live here", async () => {
     const at = computer("move-1");
     put(join(at.homeData, `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`), LINES);
-    await RUNS["the first mate's computer"](at, LATER_AT + DAY, { runsOn: null });
+    await RUNS["the GM's computer"](at, LATER_AT + DAY, { runsOn: null });
     expect(readFileSync(at.taskClient, "utf8")).toContain(WORDS);
-    await RUNS["the first mate's computer"](at, LATER_AT + DAY, { runsOn: STUDIO });
+    await RUNS["the GM's computer"](at, LATER_AT + DAY, { runsOn: STUDIO });
     expect(readFileSync(at.taskClient, "utf8")).not.toContain(WORDS);
   });
 
@@ -329,20 +329,20 @@ describe("words from outside in a first mate's record set aside", () => {
     kept: (at: Computer) => string[];
   }[] = [
     {
-      name: "a first mate that lives there",
+      name: "a GM that lives there",
       on: "a computer that runs work",
       file: "firstmate.db",
       kept: (at) => [...Object.values(at.firstmateClient), at.uncopied, at.taskClient],
     },
     {
-      name: "a first mate still arriving",
+      name: "a GM still arriving",
       on: "a computer that runs work",
       file: "work/home-arriving/move-2/arriving.json",
       kept: (at) => [...Object.values(at.firstmateClient), at.uncopied, at.taskClient],
     },
     {
       name: "a task that runs here again",
-      on: "the first mate's computer",
+      on: "the GM's computer",
       runsOn: null,
       without: ["firstmate", "firstmate.db"],
       file: `crewmates/${TASK}/sessions/${TASK_SESSION}.jsonl`,
@@ -429,10 +429,10 @@ describe("words from outside in a first mate's record set aside", () => {
   it("never bring back a record that was removed", async () => {
     const at = computer("move-1");
     rmSync(join(at.aside, "firstmate.db"));
-    await RUNS["the first mate's computer"](at, READ_AT);
+    await RUNS["the GM's computer"](at, READ_AT);
     expect(existsSync(join(at.aside, "firstmate.db"))).toBe(false);
     rmSync(at.aside, { recursive: true });
-    await RUNS["the first mate's computer"](at, LATER_AT + DAY);
+    await RUNS["the GM's computer"](at, LATER_AT + DAY);
     expect(existsSync(at.aside)).toBe(false);
   });
 });

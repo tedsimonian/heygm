@@ -17,6 +17,7 @@ import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import {
   focusOn,
+  pickByTyping,
   pressKey,
   pressWindowKey,
   runFromSearch,
@@ -114,7 +115,7 @@ test("a task's hold until a member posts in a Discord channel ends on that membe
       await pressKey(create, "Enter");
       const sheet = tab.locator('[data-automation-sheet="new"]');
       const when = sheet.locator("#automation-when");
-      await pressKey(when, "w");
+      await pickByTyping(when, "w");
       await expect(when).toHaveValue("event");
       const what = sheet.locator("[data-automation-event]");
       for (const [event, label, fields] of [

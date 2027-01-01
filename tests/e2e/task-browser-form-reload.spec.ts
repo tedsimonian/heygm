@@ -195,7 +195,7 @@ test("POST popups refuse reload for both drivers while GET documents still reloa
             await browsers.returnControl("forms", { session: browsers.session, generation: 1 });
             return answer;
           });
-          answers.push({ action: "captain reload", answer: captain });
+          answers.push({ action: "user reload", answer: captain });
           expect(captain).toEqual({ ok: false, text: FORM_RESEND_CAPTAIN_WORDS });
           expect(await lastReload()).toEqual({ ok: false, code: FORM_RESEND });
           expect(requests.filter((request) => request.path === path)).toHaveLength(1);

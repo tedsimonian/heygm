@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "windows-file-names",
+      "reason": "Repo rule: two files whose names differed only by a capital letter stopped the build on Windows. One is renamed, a test refuses such pairs and GitHub builds the app on Windows for each pull request. The app does the same as before."
+    }
+  ]
+}

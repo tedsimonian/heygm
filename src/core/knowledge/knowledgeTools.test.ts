@@ -104,7 +104,7 @@ describe("the knowledge pair", () => {
         join(process.env.HEYGM_KNOWLEDGE_EVIDENCE, "tool-measurement.json"),
         JSON.stringify(
           {
-            fixture: "Synthetic audit-shaped entries, not the captain's collection",
+            fixture: "Synthetic audit-shaped entries, not the user's collection",
             context,
             contextBytes: Buffer.byteLength(context),
             brief,
