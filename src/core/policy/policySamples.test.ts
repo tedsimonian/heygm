@@ -126,19 +126,20 @@ const decodeEntities = (text: string) =>
  * or is never closed, so a template Windows could not load fails here too.
  */
 function xmlTree(text: string): XmlElement {
-  const body = text.replace(/<\?[\s\S]*?\?>/g, "").replace(/<!--[\s\S]*?-->/g, "");
   const root: XmlElement = { name: "", attributes: {}, children: [] };
   const open: XmlElement[] = [root];
-  for (const [, closing, name, attributes, empty] of body.matchAll(
-    /<(\/?)([A-Za-z][\w.:-]*)((?:\s+[\w.:-]+="[^"]*")*)\s*(\/?)>/g,
+  for (const [, closing, name, attributes, empty] of text.matchAll(
+    // A comment or the file's first line matches whole and names no element.
+    /<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<(\/?)([A-Za-z][\w.:-]*)((?:\s+[\w.:-]+="[^"]*")*)\s*(\/?)>/g,
   )) {
+    if (!name) continue;
     if (closing) {
       const top = open.pop();
       if (top?.name !== name) throw new Error(`</${name}> closes <${top?.name}>`);
       continue;
     }
     const element: XmlElement = {
-      name: name as string,
+      name,
       attributes: Object.fromEntries(
         [...(attributes ?? "").matchAll(/([\w.:-]+)="([^"]*)"/g)].map(([, key, value]) => [
           key,
