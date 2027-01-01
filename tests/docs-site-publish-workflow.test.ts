@@ -91,7 +91,7 @@ describe("who and what starts a publish", () => {
     ],
     [
       "a manual run on a task branch",
-      { ...mainPush, ref: "refs/heads/inf/publish-docs-site" },
+      { ...mainPush, ref: "refs/heads/heygm/publish-docs-site" },
       false,
     ],
     [
@@ -108,7 +108,7 @@ describe("who and what starts a publish", () => {
     ["a copy of the repository", { ...mainPush, repository: "someone-else/heygm" }, false],
     ["a release run on main that succeeded", releaseEnded("success"), true],
     ["a release run that failed", releaseEnded("failure"), false],
-    ["a release run from another branch", releaseEnded("success", "inf/other"), false],
+    ["a release run from another branch", releaseEnded("success", "heygm/other"), false],
     [
       "someone else's release run",
       { ...releaseEnded("success"), actor: "github-actions[bot]" },
@@ -260,9 +260,9 @@ describe("the docs site's checkouts", () => {
       for (const tag of ["v0.8.13", "v0.8.14-alpha.113", "phone-v0.26.0"]) git(work, "tag", tag);
       git(work, "commit", "--allow-empty", "-q", "-m", "main later");
       const main = git(work, "rev-parse", "HEAD");
-      git(work, "checkout", "-q", "-b", "inf/other", first);
+      git(work, "checkout", "-q", "-b", "heygm/other", first);
       git(work, "commit", "--allow-empty", "-q", "-m", "another task");
-      git(work, "checkout", "-q", "-b", "inf/site", first);
+      git(work, "checkout", "-q", "-b", "heygm/site", first);
       writeFileSync(join(work, "page.md"), "page\n");
       git(work, "add", "page.md");
       git(work, "commit", "-q", "-m", "a site change");

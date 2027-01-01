@@ -84,7 +84,7 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   mkdirSync(join(workDir, "repos"), { recursive: true });
   await git(root, ["clone", "--quiet", project, clone]);
   const copy = join(workDir, "worktrees", "t1");
-  await git(clone, ["worktree", "add", "--quiet", "-b", "inf/fix-title", copy]);
+  await git(clone, ["worktree", "add", "--quiet", "-b", "heygm/fix-title", copy]);
   writeFileSync(join(copy, "page.html"), "<h1>Hello there</h1>\n");
   await git(copy, ["add", "-A"]);
   await git(copy, [...APP_GIT_IDENTITY, "commit", "-q", "-m", "fix: greet warmly"]);
@@ -93,8 +93,8 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   writeFileSync(join(copy, "page.html"), "<h1>Hello there, friend</h1>\n");
   writeFileSync(join(copy, "notes.txt"), "untracked\n");
   await git(copy, ["rm", "--quiet", "old.css"]);
-  await git(clone, ["config", "branch.inf/fix-title.remote", "heygm-inf/fix-title"]);
-  await git(clone, ["config", "remote.heygm-inf/fix-title.url", "https://example.com/x.git"]);
+  await git(clone, ["config", "branch.heygm/fix-title.remote", "heygm-heygm/fix-title"]);
+  await git(clone, ["config", "remote.heygm-heygm/fix-title.url", "https://example.com/x.git"]);
   if (options.submodules) writeFileSync(join(copy, ".gitmodules"), "");
   if (options.detached) await git(copy, ["checkout", "--quiet", "--detach"]);
 
@@ -152,7 +152,7 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
       deviceId: DEVICE,
       repoDir: project,
       worktreeDir: copy,
-      branch: "inf/fix-title",
+      branch: "heygm/fix-title",
       sessionFile,
       accountId: "svc-claude",
       status: "idle",

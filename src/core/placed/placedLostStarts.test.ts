@@ -337,8 +337,8 @@ async function combiningTask(runsOn: "computer" | "here") {
   const project = await gitProject();
   const tips: string[] = [];
   for (const [branch, file] of [
-    ["inf/meter-cap", "meter.html"],
-    ["inf/gauge-cap", "gauge.html"],
+    ["heygm/meter-cap", "meter.html"],
+    ["heygm/gauge-cap", "gauge.html"],
   ] as const) {
     await git(project.home, ["checkout", "--quiet", "-b", branch, "main"]);
     writeFileSync(join(project.home, file), `<p>${file}</p>\n`);
@@ -348,10 +348,10 @@ async function combiningTask(runsOn: "computer" | "here") {
   const at = await world(() => project.forge(Buffer.alloc(0)), { runsHere: runsOn === "here" });
   const home = at.home();
   const { repo } = await adoptHere(home.repos, project.home);
-  const parts = ["inf/meter-cap", "inf/gauge-cap"].map((branch, at) =>
+  const parts = ["heygm/meter-cap", "heygm/gauge-cap"].map((branch, at) =>
     seedTask(home.tasks, {
       id: `t-part-${at}`,
-      title: branch === "inf/meter-cap" ? "Meter cap" : "Gauge cap",
+      title: branch === "heygm/meter-cap" ? "Meter cap" : "Gauge cap",
       repoId: repo.id,
       prompt: "p",
       status: "completed",
@@ -460,7 +460,7 @@ describe("a part that combines others, over the real connection", () => {
     const brief = JSON.stringify(api.requests.at(-1)?.body);
     const commitOf = (branch: string) => git(project.home, ["rev-parse", branch]);
     expect(brief).toContain(
-      `1. ${keys[0]} \\"Meter cap\\": ${await commitOf("inf/meter-cap")}; 2. ${keys[1]} \\"website\\": ${saved}; 3. ${keys[2]} \\"Gauge cap\\": ${await commitOf("inf/gauge-cap")}.`,
+      `1. ${keys[0]} \\"Meter cap\\": ${await commitOf("heygm/meter-cap")}; 2. ${keys[1]} \\"website\\": ${saved}; 3. ${keys[2]} \\"Gauge cap\\": ${await commitOf("heygm/gauge-cap")}.`,
     );
     expect(home.tasks.get("t-both")?.shape?.placement_wait).toBeUndefined();
   });

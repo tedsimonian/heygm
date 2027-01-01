@@ -155,12 +155,12 @@ async function launchBatchedHome(): Promise<{
   const git = (...args: string[]) =>
     execFileSync("git", ["-C", repoDir, ...args], { stdio: "pipe" });
   const title = "fix(parser): read dates with a time zone";
-  git("checkout", "--quiet", "-b", "inf/parser", "main");
+  git("checkout", "--quiet", "-b", "heygm/parser", "main");
   writeFileSync(join(repoDir, "parser.txt"), `${title}\n`);
   git("add", "parser.txt");
   git("commit", "--quiet", "-m", title);
   git("checkout", "--quiet", "main");
-  const head = branchHead("inf/parser");
+  const head = branchHead("heygm/parser");
   const github = await startGitHubStub();
   github.headOf((branch) => branchHead(branch));
   seedGitHubSignIn(userDataDir);
@@ -185,7 +185,7 @@ async function launchBatchedHome(): Promise<{
     title,
     repoId: REPO,
     repoDir,
-    branch: "inf/parser",
+    branch: "heygm/parser",
     status: "idle",
     startPolicy: "on-request",
   });
@@ -202,7 +202,7 @@ async function launchBatchedHome(): Promise<{
         host: "github.com",
         owner: "o",
         name: "meterlab",
-        branch: "inf/parser",
+        branch: "heygm/parser",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -216,7 +216,7 @@ async function launchBatchedHome(): Promise<{
     line: [
       {
         taskId: "t-parser",
-        branch: "inf/parser",
+        branch: "heygm/parser",
         head,
         title,
         body: "",

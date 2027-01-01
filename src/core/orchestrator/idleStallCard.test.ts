@@ -26,7 +26,7 @@ function stalledTask(
   const record = seedTask(tasks, {
     id: "chart",
     title: "Draw the chart's legend",
-    branch: "inf/draw-chart-legend",
+    branch: "heygm/draw-chart-legend",
     status: "idle",
     createdAt: T0,
   });

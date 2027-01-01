@@ -60,7 +60,7 @@ describe("a branch offered onto several bases keeps one request and story for ea
       for (const third of STEPS) {
         ran += 1;
         const id = `task${String(ran).padStart(4, "0")}`;
-        const branch = `inf/offer-${ran}`;
+        const branch = `heygm/offer-${ran}`;
         insertTask(at.tasks, { id, branch, repoId: repo.id, repoDir: dir, worktreeDir: undefined });
         const prepare = async (said: string) => {
           const { revision, said: answer } = await at.service.publication.prepareStory(

@@ -63,7 +63,7 @@ function fixture() {
     repoId: "project",
     repoDir: dir,
     worktreeDir: dir,
-    branch: "inf/expire-invites",
+    branch: "heygm/expire-invites",
   });
   seedDelivery(tasks, "invite", {
     prNumber: 12,
@@ -233,7 +233,7 @@ describe("comments on a pull request", () => {
         title: `Change ${id}`,
         status: "idle",
         repoId: "project",
-        branch: `inf/${id}`,
+        branch: `heygm/${id}`,
       });
       // The third change's conversation opened without the guidance.
       if (id !== "third") seedDelivery(h.tasks, id, { servedWakes: [PULL_REQUEST_COMMENTS_WAKE] });
@@ -243,7 +243,7 @@ describe("comments on a pull request", () => {
     h.state.comments = [TEAMMATE, PASSERBY];
     const member = (taskId: string, commit: string) => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `heygm/${taskId}`,
       head: commit,
       title: taskId,
       body: "",

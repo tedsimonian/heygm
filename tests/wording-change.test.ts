@@ -90,13 +90,13 @@ const restoredLines = [
 // lines the new side breaks in four other places.
 const namingBefore = [
   "Name every commit subject and pull request title as type(scope): summary or type: summary, with ! and a BREAKING CHANGE footer when warranted. Use feat, fix, chore, test, refactor, docs or perf. feat, fix and breaking changes drive releases; never call a fix a feature merely to force a release.",
-  "Name a task's branch inf/ plus a few hyphenated lowercase words saying what the work does, such as inf/fix-login-timeout, and give it as the task's branch when you file or start it; the app adds a short code.",
+  "Name a task's branch heygm/ plus a few hyphenated lowercase words saying what the work does, such as heygm/fix-login-timeout, and give it as the task's branch when you file or start it; the app adds a short code.",
   "Name a temporary branch you push only to request checks, such as a diagnostic check, tmp/ plus a few hyphenated lowercase words, such as tmp/check-windows-overlay.",
 ];
 const namingAfter = [
   "Choose each name independently from the destination repository’s instructions on its base and the standing directions that apply there. Use these defaults only where those instructions leave room. If requirements genuinely conflict, surface the specific conflict; never bypass a repository check.",
   "Name every commit subject and pull request title as type(scope): summary or type: summary by default, with ! and a BREAKING CHANGE footer when warranted. Use feat, fix, chore, test, refactor, docs or perf. Choose the accurate type, not one that forces a release. Supply the intended squash subject and body, including any release footers, even when the pull request uses different words.",
-  "Name a task's branch inf/ plus a few hyphenated lowercase words and a short identifying code by default. Give the final name when filing or starting the task; omit the code when the project calls for an exact name. Leave the name out to use the title slug and task code.",
+  "Name a task's branch heygm/ plus a few hyphenated lowercase words and a short identifying code by default. Give the final name when filing or starting the task; omit the code when the project calls for an exact name. Leave the name out to use the title slug and task code.",
   "Name a temporary branch pushed only to request checks tmp/ plus a few hyphenated lowercase words by default, such as tmp/check-windows-overlay.",
 ];
 const namingHeader = [
@@ -119,8 +119,8 @@ const namingWords = [
   "  a release. ",
   "+Supply the intended squash subject and body, including any release footers, even when the pull request uses different words.",
   "~",
-  " Name a task's branch inf/ plus a few hyphenated lowercase words",
-  "-saying what the work does, such as inf/fix-login-timeout,",
+  " Name a task's branch heygm/ plus a few hyphenated lowercase words",
+  "-saying what the work does, such as heygm/fix-login-timeout,",
   "  and ",
   "-give it as",
   "+a short identifying code by default. Give",
@@ -212,7 +212,7 @@ describe("parsePorcelain where the sides differ in spaces and line breaks", () =
         "feat, fix and breaking changes drive releases; never call a fix a feature merely to force",
       ],
       [
-        "saying what the work does, such as inf/fix-login-timeout,",
+        "saying what the work does, such as heygm/fix-login-timeout,",
         "give it as",
         "task's branch",
         "you file",
@@ -251,7 +251,7 @@ describe("drawCard", () => {
   it("leaves the space beside a struck word run outside its mark", () => {
     const body = drawCard(parsePorcelain(namingWords, namingLines));
     expect(body).toMatch(
-      /lowercase words <del style="[^"]*">saying what the work does, such as inf\/fix-login-timeout,<\/del> and /,
+      /lowercase words <del style="[^"]*">saying what the work does, such as heygm\/fix-login-timeout,<\/del> and /,
     );
   });
 

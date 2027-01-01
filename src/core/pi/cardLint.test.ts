@@ -1515,11 +1515,11 @@ describe("recommendedAnswers", () => {
 <label><input type="radio" name="store" value="sqlite" data-inf-recommended> SQLite file</label></fieldset>
 <label for="when">When</label><select id="when" name="when"><option value="">Choose</option>
 <option value="now">Now</option><option value="later" data-inf-recommended>Later</option></select>
-<label>Branch name <input type="text" name="branch" value="inf/store-readings"></label>`;
+<label>Branch name <input type="text" name="branch" value="heygm/store-readings"></label>`;
     expect(recommendedAnswers(body)).toEqual([
       { name: "store", values: ["sqlite"], labels: ["SQLite file"], changed: false },
       { name: "when", values: ["later"], labels: ["Later"], changed: false },
-      { name: "branch", values: ["inf/store-readings"], changed: false },
+      { name: "branch", values: ["heygm/store-readings"], changed: false },
     ]);
   });
 

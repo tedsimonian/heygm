@@ -372,7 +372,7 @@ export class CrewStarts {
 
   /**
    * What a new task's branch is named from (docs/architecture.md, "A
-   * task's branch"): the first mate's written name or `inf/` and its
+   * task's branch"): the first mate's written name or `heygm/` and its
    * title's slug, and the names its project's other tasks saved.
    */
   private branchStem(

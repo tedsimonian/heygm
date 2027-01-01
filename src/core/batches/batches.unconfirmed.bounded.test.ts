@@ -13,7 +13,7 @@ import { passed, setup } from "../../../tests/helpers/batchesHarness";
 const CHANGES: BatchChange[] = [
   {
     taskId: "t-parser",
-    branch: "inf/parser-dates",
+    branch: "heygm/parser-dates",
     head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
     title: "fix(parser): read dates with a time zone",
     body: "- Dates with a time zone are read as written.",
@@ -21,7 +21,7 @@ const CHANGES: BatchChange[] = [
   },
   {
     taskId: "t-export",
-    branch: "inf/export-csv",
+    branch: "heygm/export-csv",
     head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
     title: "feat(export): add a CSV export",
     body: "- A report exports as CSV.",

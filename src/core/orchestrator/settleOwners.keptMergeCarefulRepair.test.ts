@@ -87,7 +87,7 @@ async function declared(
       title: "Export the meter",
       status: "completed",
       repoId: record.repoId as string,
-      branch: "inf/export",
+      branch: "heygm/export",
     });
     const approval = standingApproval();
     seedDelivery(h.tasks, other.id, {
@@ -101,7 +101,7 @@ async function declared(
           repoId: record.repoId as string,
           name: "r",
           prNumber: 31,
-          branch: "inf/export",
+          branch: "heygm/export",
         },
         approvedHead: "exportfirst05",
         lineage: [

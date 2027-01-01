@@ -226,15 +226,15 @@ describe("the working copies a computer that runs work keeps", () => {
         { origin: at },
         undefined,
         undefined,
-        "inf/named-by-home",
+        "heygm/named-by-home",
         "staging",
       );
-      expect(made.branch).toBe("inf/named-by-home");
+      expect(made.branch).toBe("heygm/named-by-home");
       // The crewmate moves the task's mark onto main in the shared repository.
       const repo = await git(made.dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
       await git(repo, ["config", "branch.main.heygmTask", "t-named"]);
       await git(made.dir, ["checkout", "--quiet", "-B", "main"]);
-      expect(await copies.branchOf("t-named")).toBe("inf/named-by-home");
+      expect(await copies.branchOf("t-named")).toBe("heygm/named-by-home");
       expect(await copies.workingBranchesOf("git.example.test", "octo/site.git")).toEqual([
         "staging",
       ]);
@@ -403,9 +403,9 @@ describe("the working copies a computer that runs work keeps", () => {
       { origin },
       undefined,
       undefined,
-      "inf/meter-unit",
+      "heygm/meter-unit",
     );
-    expect(made.branch).toBe("inf/meter-unit");
+    expect(made.branch).toBe("heygm/meter-unit");
     writeFileSync(join(made.dir, "meter.ts"), "export const unit = 'Wh';\n");
     const head = await commitAll(made.dir, "fix: meter unit");
     // A crewmate that left the branch still has it read as the task's.
@@ -414,13 +414,13 @@ describe("the working copies a computer that runs work keeps", () => {
 
     const moving = scratchDir("heygm-copies-named-");
     const packFile = join(moving, "move.pack");
-    await git(made.dir, ["checkout", "--quiet", "inf/meter-unit"]);
-    const { pack } = await packWork(made.dir, "inf/meter-unit", {}, packFile);
+    await git(made.dir, ["checkout", "--quiet", "heygm/meter-unit"]);
+    const { pack } = await packWork(made.dir, "heygm/meter-unit", {}, packFile);
     const bundleFile = join(moving, "move.bundle");
-    const bundled = await bundleRef(made.dir, "refs/heads/inf/meter-unit", [main], bundleFile);
+    const bundled = await bundleRef(made.dir, "refs/heads/heygm/meter-unit", [main], bundleFile);
     if (!bundled.bundle) throw new Error("No bundle was made.");
     const out = await copies.moveOut("t-named", {});
-    expect(out).toMatchObject({ head, branch: "inf/meter-unit" });
+    expect(out).toMatchObject({ head, branch: "heygm/meter-unit" });
 
     const other = computer();
     await other.copies.prepare("t-seed", { origin });
@@ -437,9 +437,9 @@ describe("the working copies a computer that runs work keeps", () => {
       { bundle: bundleFile, pack: packFile },
       {},
     );
-    expect(ready).toMatchObject({ outcome: "ready", branch: "inf/meter-unit" });
+    expect(ready).toMatchObject({ outcome: "ready", branch: "heygm/meter-unit" });
     const movedDir = ready.outcome === "ready" ? ready.dir : "";
-    expect(await git(movedDir, ["symbolic-ref", "--short", "HEAD"])).toBe("inf/meter-unit");
+    expect(await git(movedDir, ["symbolic-ref", "--short", "HEAD"])).toBe("heygm/meter-unit");
     expect(await git(movedDir, ["rev-parse", "HEAD"])).toBe(head);
   });
 
@@ -707,13 +707,13 @@ describe("the working copies a computer that runs work keeps", () => {
     const { dir } = await copies.prepare("t-renamed", { origin });
     writeFileSync(join(dir, "footer.html"), "<footer></footer>\n");
     const tip = await commitAll(dir, "feat: add the footer");
-    await git(dir, ["branch", "-m", "inf/add-footer"]);
-    await git(dir, ["branch", "-m", "inf/footer"]);
+    await git(dir, ["branch", "-m", "heygm/add-footer"]);
+    await git(dir, ["branch", "-m", "heygm/footer"]);
     expect((await copies.status("t-renamed")).checkedOut).toEqual({
-      branch: "inf/footer",
+      branch: "heygm/footer",
       head: tip,
       dirty: false,
-      renamedFrom: ["fm/task-t-renamed", "inf/add-footer"],
+      renamedFrom: ["fm/task-t-renamed", "heygm/add-footer"],
     });
   });
 

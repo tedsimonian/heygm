@@ -307,7 +307,7 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
         reason: "merged",
         actor: "host",
         // A wait with a commit and no change of its own reads as fixed by other work.
-        delivery: { mergedSha: history.commits[commit], changeLabel: `inf/fix-${alias.toLowerCase()}` },
+        delivery: { mergedSha: history.commits[commit], changeLabel: `heygm/fix-${alias.toLowerCase()}` },
       });
     },
     dropped(alias: string) {

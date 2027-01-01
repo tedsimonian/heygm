@@ -587,8 +587,8 @@ const PUBLISHABLE_ANSWER = [
 const PREPARE_EXIT = [
   `[job] background job 8f4a2d7c finished: "set -e; git merge-base --is-ancestor origin/main HEAD; git diff --exit-code; git..." exited 2 after 3s. Output tail:`,
   "remote: ",
-  " * [new branch]            HEAD -> inf/split-services",
-  "branch 'inf/split-services' set up to track 'origin/inf/split-services'.",
+  " * [new branch]            HEAD -> heygm/split-services",
+  "branch 'heygm/split-services' set up to track 'origin/heygm/split-services'.",
   PUBLISHABLE_ANSWER,
 ].join("\n");
 const TEST_RUN_EXIT = [

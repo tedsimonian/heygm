@@ -153,7 +153,7 @@ describe("a resting builder's lane (INF-10951)", () => {
         command: REPAIR,
         exitCode: 0,
         durationMs: 4000,
-        tail: "[inf/meter 1a2b3c4] fix(meter): count each press once",
+        tail: "[heygm/meter 1a2b3c4] fix(meter): count each press once",
       }),
     ).toBe("kept");
     await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(prompts + 1));
@@ -266,7 +266,7 @@ describe("a resting builder's lane (INF-10951)", () => {
           id: run,
           name: "ci",
           headSha,
-          branch: "inf/meter",
+          branch: "heygm/meter",
           attempt: 1,
           status: "completed",
           conclusion: "success",

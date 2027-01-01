@@ -189,7 +189,7 @@ describe("the records a change added", () => {
     commit({ "page.md": now, [`${RECORDS}/inf-first.txt`]: `${recordLine("page", was, now)}\n` });
     commit({ "page.md": was });
     git("update-ref", "refs/remotes/origin/main", "HEAD");
-    git("checkout", "-q", "-b", "inf/later");
+    git("checkout", "-q", "-b", "heygm/later");
     return { root, git, commit };
   }
 
@@ -231,7 +231,7 @@ describe("the records a change added", () => {
       [`${RECORDS}/inf-other.txt`]: `${recordLine("page", was, added)}\n`,
     });
     git("update-ref", "refs/remotes/origin/main", "HEAD");
-    git("merge", "-q", "--no-edit", "inf/later");
+    git("merge", "-q", "--no-edit", "heygm/later");
     const base = changeBase(root) ?? "";
     expect(base).toBe(git("rev-parse", "origin/main").trim());
     expect(

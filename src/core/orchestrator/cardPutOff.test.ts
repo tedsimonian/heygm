@@ -194,7 +194,7 @@ describe("a card the captain's reply asks to see later", () => {
           host: "github.com",
           owner: "example",
           name: "meter",
-          branch: "inf/windows-check",
+          branch: "heygm/windows-check",
           delivery: "direct-pr",
           method: "squash",
         },

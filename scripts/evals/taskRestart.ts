@@ -483,7 +483,7 @@ export const restartHost = async (
       copyGit(["fetch", "-q", "--no-tags", "--update-shallow", `file://${restart.mirror}`, restart.base]);
       if (comparison === "plain") copyGit(["checkout", "-q", "-B", "main", "FETCH_HEAD"]);
       else {
-        copyGit(["checkout", "-q", "-b", `inf/${restart.id}`, "FETCH_HEAD"]);
+        copyGit(["checkout", "-q", "-b", `heygm/${restart.id}`, "FETCH_HEAD"]);
         copyGit(["branch", "-q", "-f", "main", "FETCH_HEAD"]);
       }
       writeFileSync(join(folders.home, ".gitconfig"), "[user]\n\tname = Evaluation Builder\n\temail = builder@evaluation.invalid\n");

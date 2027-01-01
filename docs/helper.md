@@ -1445,7 +1445,12 @@ What it left goes by the rule this Mac's own leftover working copies follow (`do
   Only then is the working copy deleted there, and then the task's folder under `tasks/` (`inf:session:remove`), which the computer removes only once the conversation is closed and the working copy is gone.
   A working copy with nothing unmerged goes at once.
 - **When its work has nowhere to go here,** it stays there: no project here was cloned from where it came from, the task is one this Mac records elsewhere, whose own work owns its kept ref here, or the kept ref here already holds other work, which is never written over.
-  The feed says so once each time this Mac starts, naming the copy by its task's saved branch, or by the branch it has checked out there when this Mac no longer records the task: "Mac mini keeps a leftover working copy, because its work could not be saved on this computer first: inf/blue-footer-a1b2."
+  The feed says so once each time this Mac starts,
+  naming the copy by its task's saved branch,
+  or by the branch it has checked out there when this Mac no longer records the task:
+  "Mac mini keeps a leftover working copy,
+  because its work could not be saved on this computer first:
+  heygm/blue-footer-a1b2."
   The next time that computer is back the rule runs again, so a project added here again takes its work.
 - **This Mac's copy of the branch** goes by boot hygiene's rule: a task branch here no live task explains, marked as a task's or named `fm/task-*`, is deleted with its work saved on its kept ref first (`docs/task-record.md`, fleet hygiene).
 

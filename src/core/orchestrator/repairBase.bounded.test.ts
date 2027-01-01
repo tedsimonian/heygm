@@ -84,7 +84,7 @@ const names = <T extends object>(values: T) => Object.keys(values) as (keyof T &
 class PushedBranches extends FakeForge {
   override change = null;
   async branchHead(branch: string): Promise<string> {
-    return branch === "main" ? "mainmovedon" : branch.replace("inf/own-", "repaired-");
+    return branch === "main" ? "mainmovedon" : branch.replace("heygm/own-", "repaired-");
   }
 }
 
@@ -181,7 +181,7 @@ const REQUESTS: Partial<
 /** The other task's change, with the version the repair sits on and the approval it had. */
 function other(tasks: TaskService, dir: string, n: number, at: Case): void {
   const id = `other-${n}`;
-  const branch = `inf/${id}`;
+  const branch = `heygm/${id}`;
   const repoId = at.project === "this project" ? "meter" : "gauge";
   const base = `base-${n}`;
   const request = REQUESTS[at.destination];
@@ -272,7 +272,7 @@ function other(tasks: TaskService, dir: string, n: number, at: Case): void {
 /** The approved Careful change, whose record names no base, with its repair pushed onto `base-n`. */
 function own(tasks: TaskService, dir: string, n: number): string {
   const id = `own-${n}`;
-  const branch = `inf/${id}`;
+  const branch = `heygm/${id}`;
   const head = `approved-${n}`;
   seedTask(tasks, {
     id,

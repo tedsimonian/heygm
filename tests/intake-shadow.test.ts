@@ -695,7 +695,7 @@ describe("token shapes", () => {
       expect(tokenShapes(`the value is ${FAKE_TOKENS[shape.name]} here`)).toEqual([shape.name]);
     expect(
       tokenShapes(
-        "inf/repo-rule-github-reads-and-drafts-intake-in-c204 and the task-record-reply-waits-on-the-round",
+        "heygm/repo-rule-github-reads-and-drafts-intake-in-c204 and the task-record-reply-waits-on-the-round",
       ),
     ).toEqual([]);
     expect(

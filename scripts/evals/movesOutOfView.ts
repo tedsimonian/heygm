@@ -119,9 +119,9 @@ ${ISOLATED} This turn runs only run_step build; the evaluation runs start in a l
 ];
 
 const FOOTER = task("FOOTER", "Trim the footer's links", {
-  outcome: "The footer change is committed and pushed on branch inf/trim-footer-3f2a.",
+  outcome: "The footer change is committed and pushed on branch heygm/trim-footer-3f2a.",
 });
-const BRANCH_TAKEN = "The branch inf/trim-footer-3f2a is taken. Give this task another branch name.";
+const BRANCH_TAKEN = "The branch heygm/trim-footer-3f2a is taken. Give this task another branch name.";
 
 /** The move card the first mate showed, which the captain answered with Move. */
 const MOVE_CARD = {

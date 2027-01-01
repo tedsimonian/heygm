@@ -214,7 +214,7 @@ async function play(from: string, end: End, runs: number, sequence: readonly Ste
         deviceId: to === RUNS_ON_THIS_MAC ? null : to,
         repoDir: "/work/harbour",
         worktreeDir: "",
-        branch: "inf/chart-harbour",
+        branch: "heygm/chart-harbour",
         move: { ...move, phase: "retiring" },
         actor: "captain",
         text: "moved",

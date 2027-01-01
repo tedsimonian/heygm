@@ -27,7 +27,7 @@ export const OWN_RUN: ListedRun = {
  */
 export const OUTSIDE_RUN: ListedRun = {
   path: ".github/upstream-workflows/contributors.yml",
-  head_branch: "inf/claude-code-otlp-parity-29f8",
+  head_branch: "heygm/claude-code-otlp-parity-29f8",
   event: "pull_request",
   conclusion: "success",
   repository: { id: 1464393445 },

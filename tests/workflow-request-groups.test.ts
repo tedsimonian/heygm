@@ -195,7 +195,7 @@ describe("phone.yml's request replacement", () => {
     // one's 14 jobs stayed in line after the newer one asked for the same parts.
     const line: Run = {
       workflow: "phone",
-      ref: "refs/heads/inf/app-change-cards-read-nearly-full-screen-on-the-a072",
+      ref: "refs/heads/heygm/app-change-cards-read-nearly-full-screen-on-the-a072",
       run_id: "51455973511",
       inputs: request({ affected: true, base: "origin/main" }),
     };
@@ -261,7 +261,7 @@ describe("phone.yml's request replacement", () => {
    */
   const fifteen: Run = {
     workflow: "phone",
-    ref: "refs/heads/inf/a-pasted-picture-can-land-inside-the-iphone-22c2",
+    ref: "refs/heads/heygm/a-pasted-picture-can-land-inside-the-iphone-22c2",
     run_id: "49831634718",
     inputs: request({
       device: "ipad",
@@ -371,7 +371,7 @@ describe("a request's mark", () => {
     "refs/heads/fm/task-10a3f943",
     "refs/heads/fm/task-7071f277",
     "refs/heads/fm/task-d80816db",
-    "refs/heads/inf/a-pasted-picture-can-land-inside-the-iphone-22c2",
+    "refs/heads/heygm/a-pasted-picture-can-land-inside-the-iphone-22c2",
   ];
   const values: Record<string, unknown[]> = {
     base: [

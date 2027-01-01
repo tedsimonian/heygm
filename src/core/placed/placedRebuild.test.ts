@@ -63,7 +63,7 @@ function rebuiltStory(base: string, head: string): ChangePresentationDraft {
   };
 }
 
-const REBUILT = "inf/footer-rebuilt";
+const REBUILT = "heygm/footer-rebuilt";
 
 describe("a placed task whose builder rebuilt its work on a new branch", () => {
   it("moves the computer's mark of the task's branch with it each time, brings the new branch home and keeps the old one there", async () => {

@@ -223,7 +223,7 @@ const KEPT_MERGE: MergeAuthorization = {
     owner: "example",
     name: "settings",
     prNumber: 41,
-    branch: "inf/settings-page",
+    branch: "heygm/settings-page",
     delivery: "direct-pr",
     method: "squash",
   },
