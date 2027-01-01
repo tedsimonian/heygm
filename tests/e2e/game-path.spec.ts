@@ -971,8 +971,16 @@ test("an approved plan is built one round at a time, each on the person's own ye
     tasks.close("one", { status: "done", reason: "merged", actor: "host" });
     const [lamp, storm] = ["The lamp shop", "The storm"];
     const later = { ...part, status: "queued", startPolicy: "on-request" } as const;
-    seedTask(tasks, { ...later, id: "two", title: lamp });
-    seedTask(tasks, { ...later, id: "three", title: storm, blockedBy: ["two"] });
+    // The page lists rounds by when they were filed, so each gets its own time.
+    const filed = Date.now();
+    seedTask(tasks, { ...later, id: "two", title: lamp, createdAt: filed });
+    seedTask(tasks, {
+      ...later,
+      id: "three",
+      title: storm,
+      blockedBy: ["two"],
+      createdAt: filed + 1,
+    });
     db.close();
     relaunched = await launchApp({ withMockProvider: true, userDataDir: launched.userDataDir });
     const { page } = relaunched;
