@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Writes the page of a release that has no installers: its notes, and that there
-# is no download yet (docs/releases.md, "The switch"). VERSION names the release.
+# Writes the page of a release that has no installers: its notes alone
+# (docs/releases.md, "The switch"). VERSION names the release.
 #
 #   scripts/release/page-only.sh <out>
 set -euo pipefail

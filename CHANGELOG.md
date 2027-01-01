@@ -2,6 +2,75 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0-beta.22 (2026-12-29)
+
+### Fixed
+
+- **A stopped job no longer says it is being worked on**: When a job stops, for example because the app closed twice while a helper was busy, its current step now says that nobody is working on it.
+
+## 0.2.0-beta.21 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.20 (2026-12-29)
+
+### New
+
+- **Every version of your game is opened before you see it**: HeyGM now opens a game that runs in a browser by itself each time a helper finishes. It sees whether the game starts, stays open, freezes, shows a picture and reports errors. A broken one goes back to the helper before it reaches you. This uses no AI and never touches your keyboard. The Game check on the card says what it saw, and says so when it could not open the game.
+- **Let the parts of your plan follow each other**: When you approve a game's plan, HeyGM asks how you want to build it. Play each part with me stops after every part. Keep building puts each checked part in the game and starts the next one, with no click from you. It stops and says why when a check fails twice, the judge finds something against your vision, a question or a cost limit needs you, or the plan is built. Turn it on or off for each game on the Build page. Settings, GM and helpers, has the choice for new games.
+- **HeyGM gathers what players say about your game**: On New Game+, press Choose the places and name where your players talk: Discord, Slack, Gmail, Steam reviews, Sentry, BugSplat, Firebase Crashlytics or another tool you connect. Once a day, or as often as you choose, HeyGM reads what is new there. The same problem becomes one note, with how many players met it and where, sorted into crashes, bugs, questions, wishes and praise. When something new came, your GM shows a card with what matters most, and one press starts a helper on it. HeyGM only reads: it never answers a player, and nothing in your game changes without your word.
+- **Connect the places where players talk and crashes land**: Settings, Games and tools, Other connections has a new row named Player messages and crash reports. It connects Discord, Slack, Gmail, Sentry, BugSplat and Firebase Crashlytics, or another tool you like. Connect a place once, and each game picks the places it reads. Steam reviews need no connection.
+- **A second AI holds each version against your vision**: When a helper finishes a version, another AI that did not build it reads what changed against your vision page. A line it goes against sends the version back to the helper once. If the doubt stays, the card shows your line and what a player would meet. It only advises, so you can always go ahead. Turn it off in Settings, GM and helpers.
+
+## 0.2.0-beta.19 (2026-12-29)
+
+### Fixed
+
+- **One message about another GM is right in ten more languages**: When HeyGM cannot clear everything another GM set up on a computer, the message now says GM in every language.
+
+## 0.2.0-beta.18 (2026-12-29)
+
+### Fixed
+
+- **Text to copy stays on the card**: When a helper writes something for you to copy, such as a reply to send, it now always stands on the card with its Copy button. You can also point at pictures in Advanced information and leave a note on them, and a press on that note brings the picture back.
+- **Settings show their questions where you can answer them**: When you add a computer by its address, HeyGM's next question now shows up right away. Cancel and Escape close the list of AIs, and removing a runbook asks in a line you can read.
+
+## 0.2.0-beta.17 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.16 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.15 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.14 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.13 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.12 (2026-12-29)
+
+### Better
+
+- **Game advice from people who ship games**: Your helpers now learn racing games from the makers of Burnout and Mario Kart World, dialogue from the studio of 80 Days, and luck, saving and online play from the studios and researchers who worked it out. Every lesson names its source, and what is HeyGM's own judgment says so.
+
+## 0.2.0-beta.11 (2026-12-29)
+
+Small work behind the scenes. Nothing you use looks or works differently.
+
+## 0.2.0-beta.10 (2026-12-29)
+
+### Fixed
+
+- **Closing HeyGM no longer loses what you typed**: Words you typed and did not send are still there when you open HeyGM again, however you closed it. That goes for the message box with its pastes, files and pictures, for your answers on cards, for lines to a helper, and for the big text boxes when you make a game or write its story.
+
 ## 0.2.0-beta.9 (2026-12-29)
 
 Small work behind the scenes. Nothing you use looks or works differently.

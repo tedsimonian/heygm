@@ -69,10 +69,6 @@ esac
   mkdirSync(join(project, "packaging"));
   writeFileSync(join(project, "package.json"), '{\n  "name": "heygm",\n  "version": "0.1.30"\n}\n');
   writeFileSync(
-    join(project, "release-notes/pre.json"),
-    '{ "tag": "beta", "initialVersion": "0.1.30" }\n',
-  );
-  writeFileSync(
     join(project, "packaging/release-source.json"),
     readFileSync(join(root, "packaging/release-source.json")),
   );
@@ -167,20 +163,22 @@ it("makes one release for each merge, and carries on when main refuses the chang
   merge(m, "first", "minor", "feature");
 
   const one = version(m);
-  expect(one?.version).toBe("0.2.0-beta.1");
+  expect(one?.version).toBe("0.2.0");
   const release = publish(m, one as { version: string; commit: string });
   const page = readFileSync(join(release, "body.md"), "utf8");
-  expect(page).toContain("This is a beta");
+  expect(page).toMatch(/^## Download\n/);
   expect(page).toContain("- **About first**: Words.");
   // Every download the page names is a file of the release.
   const files = run(m, "ls", [join(release, "files")]).split("\n");
-  const named = [...page.matchAll(/releases\/download\/v0\.2\.0-beta\.1\/([^)]+)\)/g)].map(
+  const named = [...page.matchAll(/releases\/download\/v0\.2\.0\/([^)]+)\)/g)].map(
     (found) => found[1],
   );
   expect(named).toHaveLength(5);
   expect(files).toEqual(expect.arrayContaining(named));
-  expect(JSON.parse(onMain(m, "package.json")).version).toBe("0.2.0-beta.1");
-  expect(feed(m, "heygm-updates.json").targets.alpha.version).toBe("0.2.0-beta.1");
+  expect(JSON.parse(onMain(m, "package.json")).version).toBe("0.2.0");
+  // Both update channels are offered it.
+  const targets = feed(m, "heygm-updates.json").targets;
+  expect([targets.stable.version, targets.alpha.version]).toEqual(["0.2.0", "0.2.0"]);
   // The draft holds every file before it goes public.
   expect(
     readFileSync(join(m.home, "gh.log"), "utf8")
@@ -202,24 +200,23 @@ it("makes one release for each merge, and carries on when main refuses the chang
   );
   chmodSync(guard, 0o755);
   const two = version(m);
-  // A small fix after a bigger change is the next beta of the same version.
-  expect(two?.version).toBe("0.2.0-beta.2");
+  expect(two?.version).toBe("0.2.1");
   const second = publish(m, two as { version: string; commit: string });
   expect(readFileSync(join(second, "body.md"), "utf8")).not.toContain("About first");
-  expect(onMain(m, "CHANGELOG.md")).not.toContain("0.2.0-beta.2");
+  expect(onMain(m, "CHANGELOG.md")).not.toContain("0.2.1");
 
   // The next release still knows what was released, and brings it all along.
   writeFileSync(guard, "#!/bin/sh\nexit 0\n");
   git(m, "checkout", "-q", "--detach", "origin/main");
   merge(m, "third", "patch");
   const three = version(m);
-  expect(three?.version).toBe("0.2.0-beta.3");
+  expect(three?.version).toBe("0.2.2");
   publish(m, three as { version: string; commit: string });
   const changelog = onMain(m, "CHANGELOG.md");
   expect([...changelog.matchAll(/^## (\S+)/gm)].map((found) => found[1])).toEqual([
-    "0.2.0-beta.3",
-    "0.2.0-beta.2",
-    "0.2.0-beta.1",
+    "0.2.2",
+    "0.2.1",
+    "0.2.0",
   ]);
   expect([...changelog.matchAll(/About (\w+)/g)].map((found) => found[1])).toEqual([
     "third",
@@ -227,13 +224,7 @@ it("makes one release for each merge, and carries on when main refuses the chang
     "first",
   ]);
   expect(feed(m, "heygm-builds.json")).toMatchObject(expect.any(Object));
-  expect(feed(m, "heygm-updates.json").targets.alpha.version).toBe("0.2.0-beta.3");
-
-  // Taking the beta file away makes the next release the official one.
-  git(m, "checkout", "-q", "--detach", "origin/main");
-  git(m, "rm", "-q", "release-notes/pre.json");
-  merge(m, "official", "patch");
-  expect(version(m)?.version).toBe("0.2.0");
+  expect(feed(m, "heygm-updates.json").targets.alpha.version).toBe("0.2.2");
 }, 60_000);
 
 it("makes a page with the notes alone while installers are off", () => {
@@ -250,15 +241,15 @@ it("makes a page with the notes alone while installers are off", () => {
   merge(m, "first", "minor", "feature");
   const one = version(m) as { version: string; commit: string };
   const page = pageOnly(one);
-  expect(page).toContain("No download yet");
+  expect(page).toMatch(/^## What's new\n/);
   expect(page).toContain("- **About first**: Words.");
   const made = readFileSync(join(m.home, "gh.log"), "utf8")
     .split("\n")
     .find((line) => line.startsWith("release create"));
-  expect(made).toContain("release create v0.2.0-beta.1 --draft --prerelease");
+  expect(made).toContain("release create v0.2.0 --draft --target");
   // Nothing follows the notes: the release holds no file.
   expect(made).toMatch(/--notes-file \S+body\.md$/);
-  expect(JSON.parse(onMain(m, "package.json")).version).toBe("0.2.0-beta.1");
+  expect(JSON.parse(onMain(m, "package.json")).version).toBe("0.2.0");
   // Installed copies hear nothing about a version they cannot get.
   expect(git(m, "ls-remote", "origin", "update-feed")).toBe("");
 
@@ -266,9 +257,18 @@ it("makes a page with the notes alone while installers are off", () => {
   git(m, "checkout", "-q", "--detach", "origin/main");
   merge(m, "second", "patch");
   const two = version(m) as { version: string; commit: string };
-  expect(two.version).toBe("0.2.0-beta.2");
+  expect(two.version).toBe("0.2.1");
   publish(m, two);
-  expect(feed(m, "heygm-updates.json").targets.alpha.version).toBe("0.2.0-beta.2");
+  expect(feed(m, "heygm-updates.json").targets.alpha.version).toBe("0.2.1");
+}, 60_000);
+
+it("follows the last beta tag with the plain version", () => {
+  const m = machine();
+  merge(m, "first", "minor", "feature");
+  git(m, "tag", "v0.2.0-beta.22");
+  git(m, "push", "-q", "origin", "v0.2.0-beta.22");
+  merge(m, "second", "patch");
+  expect(version(m)?.version).toBe("0.2.0");
 }, 60_000);
 
 it("stops when a system's installer is missing", () => {
