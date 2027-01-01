@@ -1,10 +1,10 @@
 /**
- * GitHub's API as the registry's scripts use it (docs/public-ci.md, "The registry"): the intake
- * shadow's reader, with its retries (../intake/shadow/github.mjs), and the writes. A 404 is an
+ * GitHub's API as the registry's scripts use it (docs/public-ci.md, "The registry"): the
+ * reader, with its retries (./reader.mjs), and the writes. A 404 is an
  * answer the scripts act on.
  */
 
-import { apiHeaders, apiUrl, gitHubReader } from "../intake/shadow/github.mjs";
+import { apiHeaders, apiUrl, gitHubReader } from "./reader.mjs";
 
 export class GitHubError extends Error {
   constructor(method, path, status) {

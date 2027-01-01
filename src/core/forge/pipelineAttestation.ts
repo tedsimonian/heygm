@@ -59,7 +59,7 @@ const isCount = (value: unknown): value is number =>
 
 /**
  * The HeyGM Careful record in someone else's pull request description,
- * read the way the project check `scripts/careful-review-check.mjs` reads it:
+ * read this way:
  * the signature, then the first record, which must parse, name `producer`
  * heygm, a 40-character head and its live validation's verdict and
  * counts, and mark review, test and document completed, a later entry for a

@@ -262,7 +262,7 @@ async function runCommand(
 
 /**
  * One bridged task command, run as the stand-in runs it, for a seat whose own shell also runs
- * other programs (the intake list seat's, scripts/evals/intakeScripts.ts): what it printed, its
+ * other programs: what it printed, its
  * exit code, and whether it reached its tool, which a help view or a refused flag does not. That
  * seat's shell keeps its own files on disk, so the command reads none of the stand-in's: its file
  * store starts empty and names no file.

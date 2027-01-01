@@ -777,7 +777,7 @@ const LIST_ENTRY = /^[1-9][0-9]*$/;
 
 /**
  * The allow list the Group Policy template writes as a list policy, whose key
- * the editor empties rather than removes (docs-site/public/policy/HeyGM.admx).
+ * the editor empties rather than removes (docs/policy-samples/HeyGM.admx).
  * The template's other list, `policyKeys`, reads its emptied key as no keys
  * where the address is read (`addressConfigOf`).
  */
