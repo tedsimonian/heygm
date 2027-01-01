@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { generateKeyPairSync, randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { promisify } from "node:util";
 import { expect, type Page, test } from "@playwright/test";
 import { decode } from "@toon-format/toon";
@@ -35,6 +35,7 @@ import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { showCard, shownCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
+import { taskCommand } from "./taskCommand";
 import { pressKey, runFromSearch } from "./windowKeys";
 import {
   ask,
@@ -143,8 +144,8 @@ async function home({ connected, at }: { connected: boolean; at?: LaunchedApp })
   if (!bin) throw new Error("The task channel supplied no command folder.");
   const said: string[] = [];
   const run = async (...args: string[]) => {
-    const { stdout } = await promisify(execFile)(join(bin, SECRETS_COMMAND), args, {
-      env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") },
+    const { stdout } = await promisify(execFile)(...taskCommand(join(bin, SECRETS_COMMAND), args), {
+      env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(delimiter) },
       encoding: "utf8",
     });
     said.push(stdout);

@@ -8,8 +8,8 @@ import { join } from "node:path";
  * write renames its `.org.chromium.Chromium.*` file into place, and its
  * temporary folders go, between this listing a folder and reading what the
  * listing named (INF-1504). An entry gone since its folder was listed is not
- * kept, so it is left out; any other failure, and `dir` itself missing,
- * throws, so a search of the wrong folder never passes as finding nothing.
+ * kept, so it is left out, as is a file Chromium holds locked, which Windows
+ * lets nobody read; any other failure, and `dir` itself missing, throws, so a search of the wrong folder never passes as finding nothing.
  */
 export function savedText(dir: string): { file: string; text: string }[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -26,6 +26,7 @@ function unlessGone<T>(path: string, read: () => T[]): T[] {
   } catch (error) {
     const failed = error as NodeJS.ErrnoException;
     if (failed.code === "ENOENT" && failed.path === path) return [];
+    if (failed.code === "EBUSY" && process.platform === "win32") return [];
     throw error;
   }
 }

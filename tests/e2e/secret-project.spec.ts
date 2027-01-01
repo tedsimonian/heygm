@@ -7,7 +7,7 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { secretName } from "../../src/shared/secretNames";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
-import { programName } from "../helpers/programName";
+import { programName, SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedProject } from "./projectSeed";
@@ -33,7 +33,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
 const ENTRY = { ref: "website-deploy", label: "Website deployment", environment: "Staging" };
 /** The project's deploy script: the same bytes in every task's copy, writing where it runs. */
 const DEPLOY = 'test -n "$DEPLOY_TOKEN" && echo "$*" >> "$PWD/ran"\n';
-const SH = programName("/bin/sh");
+const SH = programName(SH_PATH);
 const TITLE = SECRET_APPROVAL_CARD_WORDS.titleProgram([secretName([ENTRY], ENTRY.ref)], SH);
 
 test("Always allow in one task sets the key to Always allowed, so any later run of it needs no card", async () => {
@@ -77,7 +77,7 @@ test("Always allow in one task sets the key to Always allowed, so any later run 
           id,
           reason: "Deploy the website to staging",
           env: { DEPLOY_TOKEN: ENTRY.ref },
-          argv: ["/bin/sh", join(copies[task] ?? "", "deploy.sh"), ...args],
+          argv: [SH_PATH, join(copies[task] ?? "", "deploy.sh"), ...args],
           cwd: copies[task] ?? "",
         },
       },

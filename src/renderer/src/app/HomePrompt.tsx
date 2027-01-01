@@ -2,7 +2,7 @@ import { type DictationSettings, dictationKeyCap } from "@shared/dictation";
 import { type FirstRunView, isFirstRunHint } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
-import { markKey } from "@shared/keyCaps";
+import { keyName, markKey } from "@shared/keyCaps";
 import {
   type KeyboardEvent,
   memo,
@@ -108,7 +108,8 @@ export function inputPlaceholder(input: {
     input.dictation?.enabled === false;
   if (input.dictation?.enabled === false) return typeOnly;
   const desktop = thisDesktop();
-  const key = named(dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys));
+  const cap = dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys);
+  const key = input.drawKeys ? markKey(cap) : keyName(cap, desktop.windows);
   if (input.firstRun && isFirstRunHint(input.firstRun)) {
     const frame = [m.shellPromptFirstTask(), ...typeOnly];
     return noVoice

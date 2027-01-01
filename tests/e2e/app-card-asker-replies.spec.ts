@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { promisify } from "node:util";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
@@ -12,6 +12,7 @@ import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { cardMeta, cardReply, cardThread, shownCard, shownEntry, stageAtRest } from "./stack";
+import { taskCommand } from "./taskCommand";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 const TASK = { id: "asker-replies-task", title: "Wire up the checkout" };
@@ -61,10 +62,17 @@ async function askForASecret(app: Awaited<ReturnType<typeof launchSecrets>>["app
   const [bin] = shell.path;
   if (!bin) throw new Error("The task channel supplied no command folder.");
   await promisify(execFile)(
-    join(bin, SECRETS_COMMAND),
-    ["ask", "--secrets", JSON.stringify([KEY]), "--reason", REASON, "--id", "checkout-key"],
+    ...taskCommand(join(bin, SECRETS_COMMAND), [
+      "ask",
+      "--secrets",
+      JSON.stringify([KEY]),
+      "--reason",
+      REASON,
+      "--id",
+      "checkout-key",
+    ]),
     {
-      env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") },
+      env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(delimiter) },
       encoding: "utf8",
     },
   );

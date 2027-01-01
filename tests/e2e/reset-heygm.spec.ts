@@ -134,7 +134,8 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       });
       // On a Mac the data folder also holds the clean checkout copies are cloned from.
       const copy = heygmSettings(repo, userDataDir).copies.find((line) =>
-        line.includes(join(userDataDir, "worktrees")),
+        // Git writes a path with forward slashes on every system.
+        line.includes(join(userDataDir, "worktrees").replaceAll("\\", "/")),
       );
       expect(copy).toBeDefined();
       taskCopy = copy as string;

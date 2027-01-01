@@ -13,6 +13,7 @@ import {
 } from "../../src/core/integrations";
 import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import type { Card } from "../../src/shared/cards";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type AutomationEventsSeen, automationEvents } from "./scenarios/automationEvents";
@@ -66,7 +67,7 @@ test.afterEach(async () => {
 function sh(line: string, path: string): Promise<{ stdout: string; exitCode: number }> {
   return new Promise((done) => {
     execFile(
-      "/bin/sh",
+      SH_PATH,
       ["-c", line],
       { env: { PATH: path, HOME: process.env.HOME } },
       (error, stdout) =>

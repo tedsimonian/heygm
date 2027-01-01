@@ -1,5 +1,6 @@
 import { SECRETS_USE_ENDED_LEAD } from "../../../src/core/orchestrator/wakes";
 import { SECRETS_COMMAND } from "../../../src/core/secrets/commandWords";
+import { SH_PATH } from "../../helpers/programName";
 import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { calledTool, sinceLastUser } from "../providerRequest";
 
@@ -98,7 +99,7 @@ export function protectedSecretUse(cwd: string, reference: string, release?: str
       if (requested) return { text: "The protected request is waiting." };
       requested = true;
       return shell(
-        `cd ${quote(cwd)} && ${SECRETS_COMMAND} inject --env ${quote(JSON.stringify({ SERVICE_TOKEN: reference }))} --reason ${quote(PROTECTED_USE_GOAL)} --id supervisor-proof -- /bin/sh check.sh`,
+        `cd ${quote(cwd)} && ${SECRETS_COMMAND} inject --env ${quote(JSON.stringify({ SERVICE_TOKEN: reference }))} --reason ${quote(PROTECTED_USE_GOAL)} --id supervisor-proof -- ${quote(SH_PATH)} check.sh`,
       );
     };
   };

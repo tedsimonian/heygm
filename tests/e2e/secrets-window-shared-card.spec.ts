@@ -10,6 +10,7 @@ import {
   SECRETS_WORDS,
   secretRowField,
 } from "../../src/shared/secrets";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
@@ -122,7 +123,7 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
     });
 
     const asked = await pro.app.evaluate(
-      (_electron, { ref, tasks, cwd }) =>
+      (_electron, { ref, tasks, cwd, sh }) =>
         (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
           const requests: string[] = [];
           for (const [i, task] of tasks.entries()) {
@@ -131,14 +132,14 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
               id: `upload-${i}`,
               reason: task.title,
               cwd,
-              argv: ["/bin/sh", "upload.sh", `--run-${i}`],
+              argv: [sh, "upload.sh", `--run-${i}`],
               env: { KEY: ref },
             });
             requests.push(receipt.request);
           }
           return requests;
         }),
-      { ref, tasks: TASKS, cwd },
+      { ref, tasks: TASKS, cwd, sh: SH_PATH },
     );
     const seven = SECRET_ROWS_WORDS.title(7);
     const homeBefore = await confirmations(pro.app);

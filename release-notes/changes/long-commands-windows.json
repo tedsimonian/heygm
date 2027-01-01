@@ -1,0 +1,17 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "long-commands-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Long files get written on Windows too",
+      "body": "When a helper wrote a long file in one go on Windows, nothing was written. Now the whole file is there. A screen reader also calls the talk key by the name on your keyboard.",
+      "noDocsSite": "A repair of something that should have worked all along.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

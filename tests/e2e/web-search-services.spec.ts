@@ -1,7 +1,5 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer, type IncomingHttpHeaders } from "node:http";
 import type { AddressInfo } from "node:net";
-import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -12,6 +10,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { isTaskRequest, sinceLastUser } from "./providerRequest";
 import { readSavedData } from "./savedData";
+import { savedText } from "./savedText";
 import {
   WEB_SEARCH_CREW_MARKER,
   WEB_SEARCH_QUERIES,
@@ -134,15 +133,8 @@ async function addByKeys(list: Locator, service: string, name: string, key: stri
 
 /** Every file under a folder whose bytes hold `text`. */
 function filesHolding(folder: string, text: string): string[] {
-  const found: string[] = [];
-  for (const name of readdirSync(folder)) {
-    const path = join(folder, name);
-    const stat = statSync(path, { throwIfNoEntry: false });
-    if (!stat) continue;
-    if (stat.isDirectory()) found.push(...filesHolding(path, text));
-    else if (stat.isFile() && readFileSync(path).includes(text)) found.push(path);
-  }
-  return found;
+  const bytes = Buffer.from(text).toString("latin1");
+  return savedText(folder).flatMap((saved) => (saved.text.includes(bytes) ? [saved.file] : []));
 }
 
 async function commission(page: Page, title: string): Promise<void> {

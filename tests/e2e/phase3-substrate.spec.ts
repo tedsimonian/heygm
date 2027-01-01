@@ -20,6 +20,7 @@ import { putInLine, startedLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ADOPT_REPO_PROMPT_MARKER,
+  askedPath,
   CLONE_REPO_PROMPT_MARKER,
   INIT_REPO_PROMPT_MARKER,
   projectSetup,
@@ -105,7 +106,7 @@ test("adopts a local repo by asking the agent and refuses a missing folder", asy
   // linked reference: the folder stays in place and the app-owned fleet
   // root gains a symlink to it.
   await input.click();
-  await input.fill(`${ADOPT_REPO_PROMPT_MARKER}${registeredRepo}`);
+  await input.fill(`${ADOPT_REPO_PROMPT_MARKER}${askedPath(registeredRepo)}`);
   await input.press("Enter");
   await addFromSetupCard(page, basename(registeredRepo));
   await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(1);
@@ -154,7 +155,7 @@ test("creates and clones projects inside the app-owned fleet root", async () => 
   const origin = initGitRepo();
   await waitForFirstmateIdle(page);
   await input.click();
-  await input.fill(`${CLONE_REPO_PROMPT_MARKER}${origin}`);
+  await input.fill(`${CLONE_REPO_PROMPT_MARKER}${askedPath(origin)}`);
   await input.press("Enter");
   await addFromSetupCard(page, basename(origin));
   await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(before + 2);

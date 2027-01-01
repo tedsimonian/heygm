@@ -64,6 +64,11 @@ function face(raw: string, windows: boolean): KeyCapFace {
   return { raw, ...(FACES[raw] ?? { text: raw }) };
 }
 
+/** One key's name in words, where nothing is drawn: a field's own hint, or a spoken name. The Windows key is "Win" there. */
+export function keyName(label: string, windows: boolean): string {
+  return face(label, windows).text || label;
+}
+
 function isKey(word: string): boolean {
   return [...word].length === 1 || word in FACES || /^F\d{1,2}$/.test(word);
 }

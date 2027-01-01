@@ -1,7 +1,7 @@
 import { newReference } from "../../src/core/secrets/settings";
 import { secretName } from "../../src/shared/secretNames";
 import { SECRET_APPROVAL_CARD_WORDS, secretsNamed } from "../../src/shared/secrets";
-import { programName } from "../helpers/programName";
+import { programName, SH_PATH, TRUE_PATH } from "../helpers/programName";
 import { thisUser } from "./thisUser";
 
 /**
@@ -34,5 +34,5 @@ export const approvalTitle = (saved: SavedForTitle, task: string | null = null) 
 /** A program run's approval card title: the named secrets and the program that receives them. */
 export const programTitle = (saved: SavedForTitle, program: string) =>
   SECRET_APPROVAL_CARD_WORDS.titleProgram(titleNames(saved), program);
-export const SH = programName("/bin/sh");
-export const TRUE = programName("/usr/bin/true");
+export const SH = programName(SH_PATH);
+export const TRUE = programName(TRUE_PATH);

@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { chmodSync, realpathSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { promisify } from "node:util";
 import { expect, test } from "@playwright/test";
 import { decode } from "@toon-format/toon";
@@ -13,6 +13,7 @@ import { cardBody } from "./frames";
 import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { cardReply, shownCard } from "./stack";
+import { taskCommand } from "./taskCommand";
 import { focusOn, pressKey } from "./windowKeys";
 
 const TASK = { id: "secret-bring-proof-task", title: "Move the staging keys" };
@@ -78,10 +79,17 @@ test("a bring from another tool keeps only the ticked secret, by keys alone", as
       secrets: [{ name: TOKEN.name, as: TOKEN.as, place: "Staging" }, { name: DB.name }],
     };
     const asked = await promisify(execFile)(
-      join(bin, SECRETS_COMMAND),
-      ["bring", "--from", JSON.stringify(from), "--reason", REASON, "--id", "staging-keys"],
+      ...taskCommand(join(bin, SECRETS_COMMAND), [
+        "bring",
+        "--from",
+        JSON.stringify(from),
+        "--reason",
+        REASON,
+        "--id",
+        "staging-keys",
+      ]),
       {
-        env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") },
+        env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(delimiter) },
         encoding: "utf8",
       },
     );
@@ -224,7 +232,7 @@ printf '%s' "$VAULT_SESSION" >&2
       uses: { VAULT_SESSION: secret.name },
     };
     const command = (...args: string[]) =>
-      promisify(execFile)(join(bin, SECRETS_COMMAND), args, {
+      promisify(execFile)(...taskCommand(join(bin, SECRETS_COMMAND), args), {
         env: { ...hostEnv(), ...shell.env },
         encoding: "utf8",
       });

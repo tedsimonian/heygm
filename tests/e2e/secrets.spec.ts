@@ -32,6 +32,7 @@ import {
   SECRETS_WORDS,
 } from "../../src/shared/secrets";
 import { disposableCustody } from "../helpers/disposableCustody";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { regionShot } from "./pictures";
@@ -49,6 +50,7 @@ import {
 import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { cardMeta, shownCard } from "./stack";
+import { taskCommand } from "./taskCommand";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 // Intent: INF-1109's Settings secure entry and trusted exact-use approval, and
@@ -104,7 +106,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     const [bin] = shell.path;
     if (!bin) throw new Error("The task channel supplied no command folder.");
     const axi = async (args: string[]) => {
-      const result = await promisify(execFile)(join(bin, SECRETS_COMMAND), args, {
+      const result = await promisify(execFile)(...taskCommand(join(bin, SECRETS_COMMAND), args), {
         cwd,
         env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(delimiter) },
         encoding: "utf8",
@@ -138,8 +140,8 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
       help: refusedWords("program"),
     });
     // The check names the program by its real path: on Linux /bin/sh is a link to dash.
-    const shPath = realpathSync("/bin/sh");
-    expect(await axi(["check", "--env", mapping, "--", "/bin/sh", "check.sh"])).toEqual({
+    const shPath = realpathSync(SH_PATH);
+    expect(await axi(["check", "--env", mapping, "--", SH_PATH, "check.sh"])).toEqual({
       check: {
         decision: "ask",
         program: shPath,
@@ -167,7 +169,7 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
       "--id",
       "staging-proof",
       "--",
-      "/bin/sh",
+      SH_PATH,
       "check.sh",
     ];
     const requested = await run(args);
@@ -421,8 +423,8 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
   const launched = await launchSecrets();
   const { app, page } = launched;
   const section = settingsSection(page, "secrets");
-  const argv = ["/bin/sh", script, "--staging"];
-  const previewArgv = ["/bin/sh", script, "--preview"];
+  const argv = [SH_PATH, script, "--staging"];
+  const previewArgv = [SH_PATH, script, "--preview"];
   const inject = (use: {
     id: string;
     reason: string;
@@ -506,7 +508,7 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
     // Any run of a key set to Always allowed needs no card: the same run and other arguments.
     const again = await run("deploy-2");
     await expect.poll(() => state(again.request)).toEqual({ state: "completed", confirmations: 1 });
-    const other = await run("deploy-other", ["/bin/sh", script, "--production"]);
+    const other = await run("deploy-other", [SH_PATH, script, "--production"]);
     await expect.poll(() => state(other.request)).toEqual({ state: "completed", confirmations: 1 });
     expect(readFileSync(marker, "utf8")).toBe("ran\nran\nran\n");
 
@@ -557,7 +559,7 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
     // run, under the stand-in confirmation, as its Always allow saved it.
     const note = runWords({
       kind: "program",
-      program: realpathSync("/bin/sh"),
+      program: realpathSync(SH_PATH),
       argv: previewArgv,
       cwd,
     });
@@ -670,7 +672,7 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
     );
     const held = join(cwd, "held.sh");
     writeFileSync(held, '#!/bin/sh\nwhile [ ! -e "$PWD/release" ]; do sleep 0.05; done\n');
-    const renamed = await previewRun("preview-renamed", ["/bin/sh", held, "--again"]);
+    const renamed = await previewRun("preview-renamed", [SH_PATH, held, "--again"]);
     expect(renamed.state).toBe("waiting");
     await expect(shownCard(page, previewTitle)).toBeVisible();
     await app.evaluate(
@@ -696,7 +698,7 @@ test("Always allow on the approval card sets the key, and decisions saved earlie
     await expect.poll(() => state(renamed.request)).toEqual({ state: "denied", confirmations: 4 });
 
     // Always allow on a run that holds sets the key once the run starts, while it still runs.
-    const long = await previewRun("preview-held", ["/bin/sh", held]);
+    const long = await previewRun("preview-held", [SH_PATH, held]);
     expect(long.state).toBe("waiting");
     await answer(renamedTitle, SECRETS_WORDS.always);
     await expect.poll(kept).toEqual({ always: [preview.ref, entry.ref].sort(), rules: 0 });
@@ -731,19 +733,19 @@ test("recovery controls keep files private and restore without replaying history
     await pressKey(section.getByRole("button", { name: SECRETS_WORDS.save, exact: true }), "Enter");
     await expect(section.getByRole("status")).toHaveText(SECRETS_WORDS.saved);
     const original = await app.evaluate(
-      async (_electron, { cwd, ref, reason }) => {
+      async (_electron, { cwd, ref, reason, sh }) => {
         const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
         const settings = fixture.core.services.secrets;
         const receipt = await settings.commandFor({ task: "" }).inject({
           id: "pending-before-recovery",
           reason,
-          argv: ["/bin/sh", "-c", "exit 0"],
+          argv: [sh, "-c", "exit 0"],
           cwd,
           env: { SERVICE_TOKEN: ref },
         });
         return { home: (await settings.view()).home, request: receipt.request };
       },
-      { cwd, ref: ENTERED, reason: REASON },
+      { cwd, ref: ENTERED, reason: REASON, sh: SH_PATH },
     );
     const area = await secretsArea(page, "copy");
     const recovery = section.getByRole("region", {

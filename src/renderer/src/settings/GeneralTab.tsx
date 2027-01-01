@@ -7,7 +7,7 @@ import {
   dictationKeySchema,
 } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
-import { keyCapFaces, markKey } from "@shared/keyCaps";
+import { keyName, markKey } from "@shared/keyCaps";
 import { modelDisplayName } from "@shared/modelDisplayName";
 import { catalogServesRole } from "@shared/providers";
 import type { PiModelRefView } from "@shared/quota";
@@ -494,11 +494,10 @@ export function DictationRow() {
   }, [picking, dictation, write]);
 
   // What the button shows, which its spoken name says too: the Windows key is "Win" there.
-  const keyLabel = dictationKeyCap(key, desktop.keys);
-  const keyName = keyCapFaces(keyLabel, desktop.windows)[0]?.[0]?.text || keyLabel;
+  const named = keyName(dictationKeyCap(key, desktop.keys), desktop.windows);
   const shown = picking
     ? m.settingsGeneralDictationPickingKey()
-    : `${m.settingsGeneralDictationRight()} ${keyName}`;
+    : `${m.settingsGeneralDictationRight()} ${named}`;
   const holdNote =
     desktop.windows && key === "ShiftRight" ? ` ${m.settingsGeneralDictationShiftWindows()}` : "";
   const about = picking

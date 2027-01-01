@@ -28,7 +28,7 @@ import { promptInput } from "./prompt";
 import { latestContext, servedContext } from "./providerRequest";
 import { putInLine, reportLine, startedLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
-import { ADOPT_REPO_PROMPT_MARKER, projectSetup } from "./scenarios/projectSetup";
+import { ADOPT_REPO_PROMPT_MARKER, askedPath, projectSetup } from "./scenarios/projectSetup";
 import {
   AMBIGUOUS_PROMPT_MARKER,
   CONFIGURE_REPO_PROMPT_MARKER,
@@ -80,7 +80,7 @@ test.beforeAll(async () => {
   const input = promptInput(launched.page);
   for (const [index, path] of [repoAlpha, repoBeta].entries()) {
     await input.click();
-    await input.fill(`${ADOPT_REPO_PROMPT_MARKER}${path}`);
+    await input.fill(`${ADOPT_REPO_PROMPT_MARKER}${askedPath(path)}`);
     await input.press("Enter");
     await addFromSetupCard(launched.page, basename(path));
     await expect

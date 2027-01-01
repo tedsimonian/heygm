@@ -50,6 +50,7 @@ import { settingRow, settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import {
   focusOn,
+  pickByArrows,
   pickByTyping,
   pressKey,
   pressWindowKey,
@@ -879,10 +880,15 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   await typeInto(sheet.locator("#automation-name"), "Studio calendar changes");
   await pickByTyping(sheet.locator("#automation-when"), "w");
   const what = sheet.locator("[data-automation-event]");
-  // Both of Google's events start with the same letter, so the arrow goes on from Gmail's.
-  await pressKey(what, "Enter");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Enter");
+  // Both of Google's events start with the same letter, so the arrows pick it. A Mac opens a list
+  // with an arrow, never with Enter.
+  const at = await what
+    .locator("option")
+    .evaluateAll(
+      (all, value) => all.findIndex((one) => (one as HTMLOptionElement).value === value),
+      `google/${CALENDAR_CHANGED_EVENT.name}`,
+    );
+  await pickByArrows(what, at);
   await expect(what).toHaveValue(`google/${CALENDAR_CHANGED_EVENT.name}`);
   const calendar = sheet.getByRole("textbox", { name: "Calendar", exact: true });
   await focusOn(calendar);

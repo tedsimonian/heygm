@@ -19,6 +19,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { CHROMIUM_HOST_RULES, closedRunEnv, liveLane, NETWORK_FENCE } from "../helpers/closedRun";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
+import { throwawayHome } from "../helpers/throwawayHome";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
 import { launchDiagnostics } from "./launchDiagnostics";
@@ -562,7 +563,7 @@ export function hermeticEnv(input: {
     // Never inherit a leftover Vite dev server: e2e must load the bundle.
     ELECTRON_RENDERER_URL: "",
     HEYGM_USER_DATA_DIR: userDataDir,
-    HOME: homeDir,
+    ...throwawayHome(homeDir),
     // Chromium's own Linux temporary files belong to this app, not the
     // run root, including when a process aborts during startup.
     TMPDIR: scratchDir("heygm-app-tmp-"),

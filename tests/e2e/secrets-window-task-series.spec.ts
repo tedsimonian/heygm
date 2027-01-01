@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { hostPlatform } from "../../src/core/platform";
 import { SECRET_DEVICE_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -115,7 +116,7 @@ test("an approving Mac's window allows a task's series of seven runs with one pr
     /** One run of the script from `task`, as a crewmate's tool asks it; answers its receipt's state. */
     const run = (task: { id: string; title: string }, n: number) =>
       pro.app.evaluate(
-        (_electron, { ref, task, n, cwd }) =>
+        (_electron, { ref, task, n, cwd, sh }) =>
           (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
             if (!services.tasks.get(task.id))
               services.tasks.create({ ...task, prompt: task.title, repoId: null });
@@ -123,12 +124,12 @@ test("an approving Mac's window allows a task's series of seven runs with one pr
               id: `${task.id}-${n}`,
               reason: task.title,
               cwd,
-              argv: ["/bin/sh", "upload.sh", `--run-${n}`],
+              argv: [sh, "upload.sh", `--run-${n}`],
               env: { KEY: ref },
             });
             return receipt.state;
           }),
-        { ref, task, n, cwd },
+        { ref, task, n, cwd, sh: SH_PATH },
       );
 
     const homeBefore = await confirmations(pro.app);

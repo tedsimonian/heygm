@@ -28,6 +28,7 @@ import {
 } from "./projects";
 import { promptInput } from "./prompt";
 import {
+  askedPath,
   CLONE_REPO_PROMPT_MARKER,
   INIT_REPO_PROMPT_MARKER,
   projectSetup,
@@ -136,7 +137,7 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(1);
     await waitForFirstmateIdle(page);
     const origin = initGitRepo();
-    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${origin}`);
+    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${askedPath(origin)}`);
     await addFromSetupCard(page, basename(origin));
     await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(2);
     const repos = await addedProjects(page);
@@ -266,7 +267,7 @@ test("a refused clone offers Firstmate's sign-in way and opens Projects with a c
     ).toBe(false);
     await page.screenshot({ path: test.info().outputPath("clone-settings-refusal.png") });
     await page.keyboard.press("Escape");
-    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${origin}`);
+    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${askedPath(origin)}`);
     await addFromSetupCard(page, "private");
     const signIn = page.getByRole("button", { name: "Sign in to GitHub", exact: true });
     await expect(signIn).toBeVisible();

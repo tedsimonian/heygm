@@ -13,12 +13,14 @@ import {
   SECRET_ASK_CARD_WORDS,
   SECRETS_WORDS,
 } from "../../src/shared/secrets";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { regionShot } from "./pictures";
 import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { cardMeta, shownCard } from "./stack";
+import { taskCommand } from "./taskCommand";
 import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 type Launched = Awaited<ReturnType<typeof launchSecrets>>;
@@ -67,7 +69,7 @@ async function delivered(
   if (!bin) throw new Error("The task channel supplied no command folder.");
   const outputs: string[] = [];
   const run = async (args: string[]) => {
-    const result = await promisify(execFile)(join(bin, SECRETS_COMMAND), args, {
+    const result = await promisify(execFile)(...taskCommand(join(bin, SECRETS_COMMAND), args), {
       cwd,
       env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(delimiter) },
       encoding: "utf8",
@@ -84,7 +86,7 @@ async function delivered(
     "--id",
     `${task.id}-write`,
     "--",
-    "/bin/sh",
+    SH_PATH,
     "write.sh",
   ];
   const requested = await run(args);
@@ -93,7 +95,7 @@ async function delivered(
   // A run names the real file behind its program: on Debian and Ubuntu /bin/sh is dash.
   const title = SECRET_APPROVAL_CARD_WORDS.titleProgram(
     [secretName(entries, saved.ref)],
-    basename(realpathSync("/bin/sh")),
+    basename(realpathSync(SH_PATH)),
   );
   const card = shownCard(page, title);
   await expect(card).toBeVisible();

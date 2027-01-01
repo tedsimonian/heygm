@@ -11,6 +11,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { leaveSettings } from "./handoverCards";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -125,7 +126,7 @@ function fixture(more = false): string {
 function sh(line: string): Promise<string> {
   return new Promise((done) => {
     execFile(
-      "/bin/sh",
+      SH_PATH,
       ["-c", line],
       { env: { PATH: process.env.PATH, HOME: process.env.HOME } },
       (_error, stdout) => done(stdout),

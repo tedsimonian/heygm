@@ -26,8 +26,10 @@ export function keepLongCommand(
   const dir = mkdtempSync(join(tmpdir(), "heygm-command-"));
   const file = join(dir, "command.sh");
   // The file's own name is not one of the command's words.
+  // i18n-exempt: shell words, run and never shown
   writeFileSync(file, `shift\n${command}`, { mode: 0o600 });
   return {
+    // i18n-exempt: shell words, run and never shown
     args: ['eval "$(cat -- "$1")"', "bash", file],
     remove: () => rmSync(dir, { recursive: true, force: true }),
   };

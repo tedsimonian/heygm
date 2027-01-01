@@ -22,6 +22,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { forwardSocket, type SocketForward } from "../helpers/socketForward";
 import type { SshServer } from "../helpers/sshServer";
 import { trackChildTree } from "../helpers/stopChildTree";
+import { throwawayHome } from "../helpers/throwawayHome";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { builtAppDir, packagedEntry } from "./launch";
 import { appThreads } from "./launchDiagnostics";
@@ -348,7 +349,7 @@ export function user(model?: MockProviderServer) {
     background: backgroundOf(homeDir),
     managerAsked: () => (existsSync(asked) ? readFileSync(asked, "utf8").trim().split("\n") : []),
     env: hostEnv({
-      HOME: homeDir,
+      ...throwawayHome(homeDir),
       CFFIXED_USER_HOME: homeDir,
       HEYGM_HELPER_DATA_DIR: dataDir,
       // Where this user's own systemd reads their services, inside its home.

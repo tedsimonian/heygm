@@ -8,7 +8,7 @@ import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 
 import { addFromSetupCard, projectLine } from "./projects";
-import { ADOPT_REPO_PROMPT_MARKER, projectSetup } from "./scenarios/projectSetup";
+import { ADOPT_REPO_PROMPT_MARKER, askedPath, projectSetup } from "./scenarios/projectSetup";
 import { openSettingsPlace } from "./settingsPlaces";
 
 // Each journey owns a disposable folder and app. The real agent setup tool,
@@ -50,7 +50,7 @@ for (const initialized of [true, false]) {
           untracked: readFileSync(join(dir, "untracked.txt"), "utf8"),
         };
 
-        await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}${dir}`);
+        await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}${askedPath(dir)}`);
         await addFromSetupCard(page, basename(dir));
         await expect
           .poll(
@@ -82,7 +82,7 @@ for (const initialized of [true, false]) {
 
         // A repeated add must not consume the index or create more history.
         const head = git("rev-parse", "HEAD");
-        await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}${dir}`);
+        await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}${askedPath(dir)}`);
         expect(git("rev-parse", "HEAD")).toBe(head);
         expect(git("ls-files", "--stage")).toBe(before.staged);
         expect(
