@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.2.0 (2027-01-01)
+
+### Better
+
+- **Version numbers are short and plain**: A version is now three numbers, such as 0.2.0, with nothing after them. Everything below 1.0 is a beta. The page of each version on GitHub starts with what is new.
+
 ## 0.2.0-beta.22 (2026-12-29)
 
 ### Fixed
