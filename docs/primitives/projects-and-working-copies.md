@@ -103,8 +103,12 @@ Task-owned native remotes bind prepared task branches independently of the share
 The host's `git worktree` commands and task-remote configuration writes run one at a time per canonical common Git directory,
 so concurrent starts and pool maintenance never read another command's unfinished administrative files.
 Linked checkouts and aliases share that queue; unrelated repositories and ordinary Git commands do not wait on it, and a failed command releases it without a retry.
-A fetch the app makes starts none of Git's automatic cleanup, because the fetch's time limit would stop it partway and leave a lock file that fails every later one (`git` in `src/core/workspace/git.ts`).
-The app runs that cleanup itself after each fetch that ends well: one at a time per canonical common Git directory, with no time limit, and with nothing waiting on it (`GitCleanups` in `src/core/workspace/gitCleanup.ts`).
+A fetch the app makes starts none of Git's automatic cleanup,
+because the fetch's time limit would stop it partway and leave a lock file that fails every later one (`git` in `src/core/workspace/git.ts`).
+The app runs that cleanup itself after each fetch that ends well:
+one at a time per canonical common Git directory,
+with no time limit,
+and with nothing waiting on it (`GitCleanups` in `src/core/workspace/gitCleanup.ts`).
 It runs in two passes (`cleanUp` in `src/core/workspace/gitCleanup.ts`):
 the prune of folders under `.git/worktrees` runs inside the worktree queue,
 since a prune takes a copy `git worktree add` has not yet locked for a dead one,
