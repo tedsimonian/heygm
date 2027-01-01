@@ -334,7 +334,7 @@ CPU capacity is 80% of the observed idle logical CPUs.
 Memory room starts from installed memory minus the one memory-used figure, then keeps the larger of 512 MiB and 10% of installed RAM untouched, then subtracts pending demand.
 The home's receiver works that figure out once for each fresh reading (`memoryUsedBytes` in `src/core/placed/memoryUsed.ts`).
 A reading with no figure is refused, as a missing Linux estimate is.
-Linux is a reading that carries its available-memory estimate: the figure counts installed memory minus that estimate as used.
+Linux is a reading that carries its available-memory estimate: the figure counts installed memory minus that estimate as used, at any pressure level.
 A Mac is a reading that carries purgeable or file-backed bytes.
 At normal pressure the figure counts free, speculative and inactive memory as free, and also free, purgeable and file-backed bytes, and keeps the larger free part, capped at installed memory.
 At warning or critical pressure nothing counts as free, so the figure reads all installed memory as used and the Mac has no memory room.
