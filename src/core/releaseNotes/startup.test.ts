@@ -132,14 +132,14 @@ describe("an upgrade", () => {
     expect(note).toMatchObject({
       author: "firstmate",
       actions: [],
-      title: "What’s new in stable 0.1.27",
+      title: "What’s new in 0.1.27",
     });
     expect(
       f
         .cards()
         .snapshot()
         .map((card) => card.title),
-    ).toEqual(["What’s new in stable 0.1.27", "Which way?", "Earlier note"]);
+    ).toEqual(["What’s new in 0.1.27", "Which way?", "Earlier note"]);
     // By area, features first: these fixtures declare none, so all are Other changes.
     expect(listed(note?.body ?? "")).toEqual([
       "Change change-d",
@@ -222,8 +222,8 @@ describe("an upgrade", () => {
     f.launch("0.1.26");
     f.launch("0.1.27");
     expect(f.releaseNotes().map((card) => card.title)).toEqual([
-      "What’s new in stable 0.1.27",
-      "What’s new in stable 0.1.26",
+      "What’s new in 0.1.27",
+      "What’s new in 0.1.26",
     ]);
     expect(listed(f.top()?.body ?? "")).toEqual(["Change change-d", "Change change-c"]);
   });
@@ -260,7 +260,7 @@ describe("the star ask", () => {
     expect(f.tracking().starAsk?.shownAt).toEqual([deliveredAt]);
 
     f.launch("0.1.27");
-    expect(f.top()?.title).toBe("What’s new in stable 0.1.27");
+    expect(f.top()?.title).toBe("What’s new in 0.1.27");
     expect(f.top()?.body).not.toContain(ASK);
     expect(f.tracking().starAsk?.shownAt).toEqual([deliveredAt]);
   });
@@ -287,7 +287,7 @@ describe("the star ask", () => {
     crewFinishedThree(signedIn);
     signedIn.signInToGitHub();
     signedIn.launch("0.1.27");
-    expect(signedIn.top()?.title).toBe("What’s new in stable 0.1.27");
+    expect(signedIn.top()?.title).toBe("What’s new in 0.1.27");
     expect(signedIn.top()?.body).not.toContain(ASK);
     expect(signedIn.tracking().starAsk).toBeUndefined();
   });
@@ -323,7 +323,7 @@ describe("no known version", () => {
       actions: [{ id: "go", label: "Go", default: true }],
     });
     expect(f.launch("0.1.27")).toBe("delivered");
-    expect(f.top()?.title).toBe("What’s new in stable 0.1.27");
+    expect(f.top()?.title).toBe("What’s new in 0.1.27");
     const body = f.top()?.body ?? "";
     expect(listed(body)).toEqual([
       "Change change-d",
@@ -489,7 +489,7 @@ describe("notes that cannot be verified", () => {
     expect(f.launch("0.1.27")).toBe("delivered");
     const body = f.top()?.body ?? "";
     expect(listed(body)).toEqual(["Change change-d", "Change change-c", "Change change-b"]);
-    expect(body).toContain("Earlier, now verified: stable 0.1.25 to stable 0.1.26");
+    expect(body).toContain("Earlier, now verified: 0.1.25 to 0.1.26");
     expect(f.tracking().unresolved).toEqual([]);
   });
 });
