@@ -3527,7 +3527,18 @@ public enum PhoneMessages {
     public static func `gameRoughTitle`() -> String { PhoneWords.format("gameRoughTitle", []) }
     public static func `gameRoughWhy`() -> String { PhoneWords.format("gameRoughWhy", []) }
     public static func `gameRound`(`number`: String) -> String { PhoneWords.format("gameRound", [`number`]) }
+    public static func `gameRoundCheckTask`(`what`: String) -> String { PhoneWords.format("gameRoundCheckTask", [`what`]) }
+    public static func `gameRoundCost`() -> String { PhoneWords.format("gameRoundCost", []) }
+    public static func `gameRoundCostDown`(`before`: String) -> String { PhoneWords.format("gameRoundCostDown", [`before`]) }
+    public static func `gameRoundCostUp`(`before`: String) -> String { PhoneWords.format("gameRoundCostUp", [`before`]) }
+    public static func `gameRoundDone`(`number`: String) -> String { PhoneWords.format("gameRoundDone", [`number`]) }
+    public static func `gameRoundFirst`() -> String { PhoneWords.format("gameRoundFirst", []) }
+    public static func `gameRoundFixAdd`() -> String { PhoneWords.format("gameRoundFixAdd", []) }
+    public static func `gameRoundFixJudge`(`count`: Int) -> String { PhoneWords.format("gameRoundFixJudge", [`count`]) }
+    public static func `gameRoundFixPerson`() -> String { PhoneWords.format("gameRoundFixPerson", []) }
+    public static func `gameRoundFixTitle`() -> String { PhoneWords.format("gameRoundFixTitle", []) }
     public static func `gameRoundGo`() -> String { PhoneWords.format("gameRoundGo", []) }
+    public static func `gameRoundJudge`() -> String { PhoneWords.format("gameRoundJudge", []) }
     public static func `gameRoundStart`(`number`: String) -> String { PhoneWords.format("gameRoundStart", [`number`]) }
     public static func `gameRounds`() -> String { PhoneWords.format("gameRounds", []) }
     public static func `gameSafeAsk`() -> String { PhoneWords.format("gameSafeAsk", []) }
@@ -10315,6 +10326,16 @@ public enum PhoneMessages {
     public static func `settingsUsageReportsConnectionTo`(`host`: String) -> String { PhoneWords.format("settingsUsageReportsConnectionTo", [`host`]) }
     public static func `settingsUsageReportsTo`(`host`: String) -> String { PhoneWords.format("settingsUsageReportsTo", [`host`]) }
     public static func `settingsUsageReread`(`percent`: String) -> String { PhoneWords.format("settingsUsageReread", [`percent`]) }
+    public static func `settingsUsageRounds`() -> String { PhoneWords.format("settingsUsageRounds", []) }
+    public static func `settingsUsageRoundsCheck`() -> String { PhoneWords.format("settingsUsageRoundsCheck", []) }
+    public static func `settingsUsageRoundsCost`() -> String { PhoneWords.format("settingsUsageRoundsCost", []) }
+    public static func `settingsUsageRoundsFirst`() -> String { PhoneWords.format("settingsUsageRoundsFirst", []) }
+    public static func `settingsUsageRoundsJudge`() -> String { PhoneWords.format("settingsUsageRoundsJudge", []) }
+    public static func `settingsUsageRoundsLead`() -> String { PhoneWords.format("settingsUsageRoundsLead", []) }
+    public static func `settingsUsageRoundsNoPrice`() -> String { PhoneWords.format("settingsUsageRoundsNoPrice", []) }
+    public static func `settingsUsageRoundsParts`() -> String { PhoneWords.format("settingsUsageRoundsParts", []) }
+    public static func `settingsUsageRoundsRound`() -> String { PhoneWords.format("settingsUsageRoundsRound", []) }
+    public static func `settingsUsageRoundsYou`() -> String { PhoneWords.format("settingsUsageRoundsYou", []) }
     public static func `settingsUsageScopeAll`() -> String { PhoneWords.format("settingsUsageScopeAll", []) }
     public static func `settingsUsageScopeFirstmate`() -> String { PhoneWords.format("settingsUsageScopeFirstmate", []) }
     public static func `settingsUsageScopeOther`() -> String { PhoneWords.format("settingsUsageScopeOther", []) }
@@ -15704,7 +15725,18 @@ extension PhoneWords {
         "gameRoughTitle": [],
         "gameRoughWhy": [],
         "gameRound": ["number"],
+        "gameRoundCheckTask": ["what"],
+        "gameRoundCost": [],
+        "gameRoundCostDown": ["before"],
+        "gameRoundCostUp": ["before"],
+        "gameRoundDone": ["number"],
+        "gameRoundFirst": [],
+        "gameRoundFixAdd": [],
+        "gameRoundFixJudge": ["count"],
+        "gameRoundFixPerson": [],
+        "gameRoundFixTitle": [],
         "gameRoundGo": [],
+        "gameRoundJudge": [],
         "gameRoundStart": ["number"],
         "gameRounds": [],
         "gameSafeAsk": [],
@@ -22492,6 +22524,16 @@ extension PhoneWords {
         "settingsUsageReportsConnectionTo": ["host"],
         "settingsUsageReportsTo": ["host"],
         "settingsUsageReread": ["percent"],
+        "settingsUsageRounds": [],
+        "settingsUsageRoundsCheck": [],
+        "settingsUsageRoundsCost": [],
+        "settingsUsageRoundsFirst": [],
+        "settingsUsageRoundsJudge": [],
+        "settingsUsageRoundsLead": [],
+        "settingsUsageRoundsNoPrice": [],
+        "settingsUsageRoundsParts": [],
+        "settingsUsageRoundsRound": [],
+        "settingsUsageRoundsYou": [],
         "settingsUsageScopeAll": [],
         "settingsUsageScopeFirstmate": [],
         "settingsUsageScopeOther": [],
@@ -24470,6 +24512,7 @@ extension PhoneWords {
         "feedTagCheckFinishedMissed": "count",
         "filePathsAnnounce": "count",
         "gameMailPlayers": "count",
+        "gameRoundFixJudge": "count",
         "integrationsGoogleNotOnYet": "count",
         "integrationsGoogleServiceOffDetail": "count",
         "integrationsGoogleServiceWorks": "count",

@@ -1,14 +1,13 @@
 import { randomUUID } from "node:crypto";
 import {
   chmodSync,
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   readlinkSync,
   renameSync,
-  rmSync,
   symlinkSync,
-  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join, posix } from "node:path";
@@ -19,6 +18,7 @@ import { PLUGIN_SET_ROOT, safePluginName } from "../claude/claudePlugins";
 import { listsChange } from "../connection/contractChanges";
 import { PERSONAL_SYNC } from "../placed/personalSync";
 import { folderLinkType } from "../platform";
+import { removeTreeSync } from "../removeWhole";
 import { PERSONAL_INSTRUCTION_FILES } from "../session/personalResources";
 import { type PersonalVersion, personalFingerprintOf } from "../session/personalSet";
 
@@ -122,7 +122,11 @@ export class PersonalCopy {
     return join(this.dir, "current");
   }
 
-  /** The version kept now, or none before the home first sent one. */
+  /**
+   * The version kept now, or none before the home first sent one. None too
+   * once the version's folder lost its files, so the home, which sends only a
+   * version this computer does not say it keeps, sends it again.
+   */
   held(): PersonalVersion | undefined {
     let name: string;
     try {
@@ -131,7 +135,10 @@ export class PersonalCopy {
       return undefined;
     }
     try {
-      return keptSchema.parse(JSON.parse(readFileSync(join(this.dir, `${name}.json`), "utf8")));
+      const kept = keptSchema.parse(
+        JSON.parse(readFileSync(join(this.dir, `${name}.json`), "utf8")),
+      );
+      return kept.files > 0 && readdirSync(join(this.dir, name)).length === 0 ? undefined : kept;
     } catch {
       return undefined;
     }
@@ -139,12 +146,17 @@ export class PersonalCopy {
 
   /**
    * Keeps the home's set in place of the one kept before, once what it wrote
-   * has the fingerprint the home named; a set already kept is left as it is.
+   * has the fingerprint the home named; a set already kept is left as it is,
+   * unless a file of it is gone from its folder.
    */
   keep(set: PersonalKeep): PersonalVersion {
     keptSchema.shape.version.parse(set.version);
     const held = this.held();
-    if (held?.version === set.version) return held;
+    if (
+      held?.version === set.version &&
+      set.files.every((file) => existsSync(join(this.root(), file.path)))
+    )
+      return held;
     for (const file of set.files)
       if (!allowedPersonalPath(file.path))
         throw new Error(`The personal set names a file outside its folders: ${file.path}`);
@@ -171,7 +183,7 @@ export class PersonalCopy {
         files: set.files.length,
       };
       writeFileSync(join(this.dir, `${name}.json`), JSON.stringify(kept), { mode: 0o600 });
-      rmSync(join(this.dir, name), { recursive: true, force: true });
+      removeTreeSync(join(this.dir, name));
       renameSync(incoming, join(this.dir, name));
       const link = join(this.dir, `.current-${randomUUID()}`);
       // On Windows a junction, which a standard account may make; it names
@@ -179,18 +191,13 @@ export class PersonalCopy {
       // the link before it goes first (`folderLinkType`).
       if (folderLinkType() === "junction") {
         symlinkSync(join(this.dir, name), link, "junction");
-        // Unlinked, never `rmSync`, which reads through the junction and refuses it as a folder.
-        try {
-          unlinkSync(this.root());
-        } catch (error) {
-          if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-        }
+        removeTreeSync(this.root());
       } else symlinkSync(name, link);
       renameSync(link, this.root());
       this.prune(name);
       return kept;
     } finally {
-      rmSync(incoming, { recursive: true, force: true });
+      removeTreeSync(incoming);
     }
   }
 
@@ -206,7 +213,7 @@ export class PersonalCopy {
       if (name === "current") continue;
       const version = name.replace(/\.json$/, "");
       if (version === keep || this.readers.has(version)) continue;
-      rmSync(join(this.dir, name), { recursive: true, force: true });
+      removeTreeSync(join(this.dir, name));
     }
   }
 

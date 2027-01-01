@@ -13,6 +13,11 @@ import { BATCHES_OFF_REFUSAL } from "@shared/repos";
 import { BATCHED_PULL_REQUESTS_OFFER } from "@shared/runbooks";
 import Database from "better-sqlite3";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  seedAccountAuth,
+  seedAccountRegistry,
+  seedAccountStore,
+} from "../../tests/e2e/accountFixtures";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../../tests/e2e/mockModels";
 import { fakeHost, listening, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
 import { recordNewerMigration } from "../../tests/helpers/database";
@@ -1272,7 +1277,8 @@ describe("the captain's language choice at boot", () => {
  * the whole Windows environment, Pi reads a provider's key from it when
  * nothing is saved, and that key outlives an uninstall and a data wipe.
  * A key only the environment holds is no account the person added, so the
- * gate stays open (docs/first-launch.md).
+ * gate stays open (docs/first-launch.md), no session without an account runs
+ * on it, and it never steers the first mate's automatic pick.
  */
 describe("a provider key in the environment at first launch", () => {
   let core: Core | undefined;
@@ -1287,8 +1293,23 @@ describe("a provider key in the environment at first launch", () => {
     rmSync(quotaDir, { recursive: true, force: true });
     delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
     delete process.env.OPENAI_API_KEY;
+    delete process.env.GEMINI_API_KEY;
     delete process.env.HEYGM_MOCK_PROVIDER_KEY;
   });
+
+  function seedOpenRouterKey(dir: string): void {
+    const account = {
+      id: "acct_router",
+      providerId: "openrouter",
+      kind: "api_key",
+      label: "OpenRouter",
+    };
+    seedAccountStore(dir, account.providerId, account.id);
+    seedAccountRegistry(dir, [{ ...account, enabled: true, createdAt: 1 }]);
+    seedAccountAuth(dir, account.providerId, account.id, {
+      openrouter: { type: "api_key", key: "a made-up key" },
+    });
+  }
 
   it("leaves the sign-in screen up on a packaged build with OPENAI_API_KEY set", async () => {
     userDataDir = scratchDir("heygm-core-env-key-");
@@ -1297,17 +1318,61 @@ describe("a provider key in the environment at first launch", () => {
     process.env.OPENAI_API_KEY = "not-a-real-key";
     core = await startCore(fakeHost(userDataDir, true).host);
     const { auth } = core.services;
-    // Pi's first availability pass has read the key once OpenAI's models serve account-less.
-    await waitFor(
-      () =>
-        auth
-          .accountless()
-          .accountlessModels()
-          .some((model) => model.provider === "openai"),
-      30_000,
-    );
+    expect(auth.accountless().accountlessModels()).toEqual([]);
     expect(await core.dispatch("inf:app:first-run", [])).toMatchObject({ gateOpen: true });
   }, 60_000);
+
+  it("picks the first mate's model from the OpenRouter account alone with OpenAI and Gemini keys set", async () => {
+    userDataDir = scratchDir("heygm-core-env-key-");
+    quotaDir = quotaFixture("heygm-core-env-key-quota-");
+    process.env.PI_OFFLINE = "1";
+    process.env.OPENAI_API_KEY = "not-a-real-key";
+    process.env.GEMINI_API_KEY = "not-a-real-key";
+    seedOpenRouterKey(userDataDir);
+    core = await startCore(fakeHost(userDataDir, true).host);
+    const { firstmate, settings, vault } = core.services;
+    await waitFor(() => vault.availableModels().length > 0, 30_000);
+    expect(new Set(vault.availableModels().map((model) => model.provider))).toEqual(
+      new Set(["openrouter"]),
+    );
+    expect(firstmate.preflightModel()).toMatchObject({ provider: "openrouter" });
+    expect(settings.getFirstmateModel()).toMatchObject({ provider: "openrouter" });
+  }, 60_000);
+
+  it.each([
+    [
+      "moves a first mate an earlier version saved on the computer's OpenAI key",
+      false,
+      "openrouter",
+    ],
+    // The person's own definition, on a start without the variable its key names.
+    ["keeps a first mate on an OpenAI models.json defines", true, "openai"],
+  ])(
+    "%s",
+    async (_what, defined, provider) => {
+      userDataDir = scratchDir("heygm-core-env-key-");
+      quotaDir = quotaFixture("heygm-core-env-key-quota-");
+      process.env.PI_OFFLINE = "1";
+      if (!defined) process.env.OPENAI_API_KEY = "not-a-real-key";
+      seedOpenRouterKey(userDataDir);
+      mkdirSync(join(userDataDir, "auth"), { recursive: true });
+      if (defined)
+        writeFileSync(
+          join(userDataDir, "auth", "models.json"),
+          JSON.stringify({ providers: { openai: { apiKey: "$OPENAI_API_KEY" } } }),
+        );
+      const database = openDatabase(userDataDir);
+      new SettingsStore(database).setFirstmateModel({ provider: "openai", id: "chat-latest" });
+      database.close();
+      core = await startCore(fakeHost(userDataDir, true).host);
+      const { firstmate, settings, vault } = core.services;
+      await waitFor(() => vault.availableModels().length > 0, 30_000);
+      expect(vault.availableModels().some((model) => model.provider === "openai")).toBe(false);
+      expect(firstmate.preflightModel()).toMatchObject({ provider });
+      expect(settings.getFirstmateModel()).toMatchObject({ provider });
+    },
+    60_000,
+  );
 
   it("still counts a models.json provider whose key names an environment variable", async () => {
     userDataDir = scratchDir("heygm-core-env-key-");

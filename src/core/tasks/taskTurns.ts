@@ -380,11 +380,12 @@ export class TaskTurns {
     },
   ): number {
     const at = this.writer.now();
-    const summary = input.summary?.trim() || reportSummary(input.text) || null;
+    const words = redactObserveText(input.text);
+    const summary = redactObserveText(input.summary?.trim() ?? "") || reportSummary(words) || null;
     const recovery = reportRecoveryOf(input.declared);
     const text = recovery.overflow
-      ? `${input.text}\n\nFull recovery details: ${recovery.overflow}`
-      : input.text;
+      ? `${words}\n\nFull recovery details: ${recovery.overflow}`
+      : words;
     const wait = input.declared?.wait;
     const finished = input.declared?.finished === true;
     const request = input.declared?.needsFirstmate;
@@ -682,7 +683,8 @@ export class TaskTurns {
    */
   holdReport(id: string, input: { text: string; summary?: string }): number {
     const at = this.writer.now();
-    const summary = reportSummary(input.summary?.trim() || input.text);
+    const text = redactObserveText(input.text);
+    const summary = reportSummary(redactObserveText(input.summary?.trim() ?? "") || text);
     const line = saidLine(said("recordNoteTaskReportHeld", { summary }));
     const run = this.writer.write(() => {
       this.writer.patch(id, { updatedAt: at });
@@ -693,7 +695,7 @@ export class TaskTurns {
         kind: "note",
         text: line.text,
         data: {
-          heldReport: { text: input.text, ...(summary ? { summary } : {}) },
+          heldReport: { text, ...(summary ? { summary } : {}) },
           news: false,
           said: line.said,
         },
