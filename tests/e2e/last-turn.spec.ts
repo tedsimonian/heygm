@@ -111,8 +111,8 @@ async function recordOnPage(page: Page): Promise<void> {
           }
           if (record.attributeName === "aria-label" && record.target instanceof HTMLCanvasElement) {
             const name = record.target.getAttribute("aria-label") ?? "";
-            if (name.startsWith("First mate - ")) {
-              log.push(`state:${name.slice("First mate - ".length)}`);
+            if (name.startsWith("GM - ")) {
+              log.push(`state:${name.slice("GM - ".length)}`);
             }
           }
           continue;
@@ -189,7 +189,7 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
     expect(seen.slice(0, reply), said).toContain("mate:working");
     expect(seen.indexOf("busy:false", reply), said).toBeGreaterThan(reply);
     await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-    // Once the turn is over, the mark stops spinning (INF-2483).
+    // Once the turn is over, the mark rests (INF-2483).
     await expect(mateBubble(page)).not.toHaveAttribute("data-working");
     await expect(page.locator("[data-last-turn] [data-last-turn-mark][data-working]")).toHaveCount(
       0,
@@ -321,10 +321,10 @@ test("under reduced motion a turn still shows working, then the reply, while the
   const seen = await saw(page, "mate:reply", from);
   expect(seen, seen.join(" > ")).toContain("mate:working");
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
-  // The character never left its still frame: no state change from before
-  // the captain typed until the reply was in place.
+  // The console stood still: its face went to listening, working and rest,
+  // and no passing face, the asked salute included, came between them.
   expect(
-    seen.filter((entry) => entry.startsWith("state:")),
+    seen.filter((entry) => /^state:(?!.*(listening|working|idle)$)/.test(entry)),
     seen.join(" > "),
   ).toEqual([]);
 });
@@ -777,6 +777,8 @@ test("once the older round has dissolved, the whole newest row lights and a pres
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+  // The buttons take a press 0.7 seconds after the card came up, on the clock paused here.
+  await stageAtRest(page);
   await pausePageClock(page);
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);

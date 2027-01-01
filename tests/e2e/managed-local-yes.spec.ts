@@ -16,6 +16,7 @@ import { launchApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /** What the app posted to its stood-in notifications that ask a question. */
@@ -127,6 +128,7 @@ test("a window from another computer waits for a yes at this one, given from the
       await pressWindowKey(app.app, ",", ["meta"]);
       const general = settingsSection(page, "general");
       await expect(general).toBeVisible();
+      await openSettingsPlace(page, "helpers");
       const rule = settingRow(page, "policy-requireLocalApproval");
       await expect(rule).toContainText(m.settingsPolicyLocalApproval());
       await expect(rule).toContainText(m.settingsPolicyLocalApprovalOn());

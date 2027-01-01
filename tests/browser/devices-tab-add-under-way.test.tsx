@@ -7,6 +7,7 @@ import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import {
   ADDRESSES,
+  addDevice,
   button,
   gone,
   held,
@@ -16,7 +17,8 @@ import {
   unansweredOf,
 } from "./devicesTab";
 import { freshHome } from "./freshHome";
-import { openSize, openWindow } from "./window";
+import { openSettingsPlace } from "./settingsPlaces";
+import { APP_WINDOW, openSize, openWindow } from "./window";
 
 /**
  * An add by its address while it is under way in Settings -> Devices
@@ -89,7 +91,7 @@ test("an add under way says Checking from the press on, a second press waits for
   // Section: the form's Add it says Checking at once in the list and beside the field, and Enter
   // and the card's Add it for the same address ask the home nothing more.
   {
-    await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
+    await addDevice("mac");
     await userEvent.fill(field() as HTMLInputElement, ADDRESS);
     const aside = await shown("[data-device-address-question]");
     await userEvent.click(button(aside, m.settingsDevicesAddIt()));
@@ -115,14 +117,14 @@ test("an add under way says Checking from the press on, a second press waits for
   // draws what it reads; + A computer during it holds its address and says it is being checked,
   // and its refusal lands in that form.
   {
-    await userEvent.click(page.getByRole("tab", { name: "General", exact: true }));
+    await openSettingsPlace("basics");
     await gone("[data-devices]");
     useShellStore.setState({ pendingDeviceArrival: { add: ADDRESS } });
-    await userEvent.click(page.getByRole("tab", { name: "Devices", exact: true }));
+    await openSettingsPlace("devices");
     const row = await shown(`[data-device-adding="${ADDRESS}"]`);
     expect(row.textContent).toContain(checking);
     await expect.poll(() => inView(row)).toBe(true);
-    await userEvent.click(document.querySelector('[data-device-add="mac"]') as HTMLElement);
+    await addDevice("mac");
     await shown(`[data-device-address-under-way="${ADDRESS}"]`);
     expect(field()?.value).toBe(ADDRESS);
     refuse(1);
@@ -133,15 +135,16 @@ test("an add under way says Checking from the press on, a second press waits for
   }
   useShellStore.setState({ pendingDeviceArrival: { add: ADDRESS } });
   await shown(`[data-device-adding="${ADDRESS}"]`);
-  await userEvent.click(page.getByRole("tab", { name: "General", exact: true }));
+  await openSettingsPlace("basics");
   await gone("[data-devices]");
   refuse(2);
-  await userEvent.click(page.getByRole("tab", { name: "Devices", exact: true }));
+  await openSettingsPlace("devices");
   await expect.poll(refusalLines).toEqual(UNREACHABLE);
   expect(field()?.value).toBe(ADDRESS);
   await cancelAside();
   // Section: once the person scrolls away from a card's row, the add's next step leaves the page
-  // where they put it.
+  // where they put it. The page that adds computers is short, so the window is too.
+  await page.viewport(APP_WINDOW.width, 320);
   useShellStore.setState({ pendingDeviceArrival: { add: ADDRESS } });
   const row = await shown(`[data-device-adding="${ADDRESS}"]`);
   await expect.poll(() => inView(row)).toBe(true);

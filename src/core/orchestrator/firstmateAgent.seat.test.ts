@@ -421,7 +421,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const codex = t.sessions[1] as FakeSession;
     expect(codex.prompts).toHaveLength(1);
     expect(codex.prompts[0]).toContain(
-      "Your seat moved on the captain's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which had stopped answering.",
+      "Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which had stopped answering.",
     );
     // The Claude turn failed before it used a tool, so the digest leaves it
     // out (INF-8592 finding 4); its words still reach the new seat.
@@ -470,7 +470,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(claudeAgain.prompts[0]).toContain("you now answer on Claude (claude-opus)");
     // The Claude session missed only the Codex turn: that turn, and not its own.
     expect(claudeAgain.prompts[0]).toContain(
-      '- the captain said "hello"; you used emit_card; you said "Answered on Codex."',
+      '- the user said "hello"; you used emit_card; you said "Answered on Codex."',
     );
     expect(claudeAgain.prompts[0]).not.toContain("the turn failed");
   });
@@ -544,7 +544,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(captainRows(t.inbox)).toEqual(["hello", "are you there?", "still nothing?"]);
     expect(notes(t.events).filter((note) => note === saved)).toHaveLength(2);
     expect(saved).toBe(
-      "Your message is saved. Claude is not answering your GM right now. Your GM answers it once Claude answers again, or choose another model for your GM in Settings, under Intelligence.",
+      "Your message is saved. Claude is not answering your GM right now. Your GM answers it once Claude answers again, or choose another model for your GM in Settings, under AI and spending.",
     );
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
@@ -789,7 +789,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     t.supervisor.cardActions.act("card-fm-flagship-move", "move-flagship");
     await tick();
     const codex = t.sessions[1] as FakeSession;
-    expect(codex.prompts[0]).toContain("Your seat moved on the captain's word");
+    expect(codex.prompts[0]).toContain("Your seat moved on the user's word");
     expect(codex.prompts[0]).toContain("check the build");
   });
 });
@@ -1071,7 +1071,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.settings.getFirstmateMovedFrom()).toBeNull();
     expect(t.ledger.filter((row) => row.reasons[0] === "seat move-back-declined")).toHaveLength(1);
     expect(notes(t.events)).toContain(
-      "Your GM stays on Codex. Change it any time in Settings → Intelligence.",
+      "Your GM stays on Codex. Change it any time in Settings → AI and spending.",
     );
 
     t.account(CLAUDE_ACCOUNT).cutOff = { class: "refused" };
@@ -1388,7 +1388,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     ]);
     expect(notes(t.events)).toEqual([
       "Your GM paused: That account no longer exists.",
-      "Your message is saved. That account no longer exists. Your GM answers it once an account can run it, or choose another model for your GM in Settings, under Intelligence.",
+      "Your message is saved. That account no longer exists. Your GM answers it once an account can run it, or choose another model for your GM in Settings, under AI and spending.",
     ]);
     expect(t.ledger.at(-1)?.reasons).toEqual([
       "seat paused",

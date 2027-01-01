@@ -124,7 +124,7 @@ function buildRecording(mode: "tools" | "commands"): string {
             summary: "Answered mode question and finished.",
             finished: true,
           }),
-          result(at(0, 29), "c7", "report", "Reported to first mate."),
+          result(at(0, 29), "c7", "report", "Reported to GM."),
           said(at(0, 30), "Done."),
         ]
       : [
@@ -204,7 +204,7 @@ function buildRecording(mode: "tools" | "commands"): string {
             at(0, 29),
             "c7",
             "bash",
-            encode({ result: "Reported to first mate.", help: ["Run `heygm-task-axi`"] }),
+            encode({ result: "Reported to GM.", help: ["Run `heygm-task-axi`"] }),
           ),
           said(at(0, 30), "Done."),
         ];
@@ -216,8 +216,8 @@ function buildRecording(mode: "tools" | "commands"): string {
       goal: "Build the replay parity check.",
       repo: "heygm",
     }),
-    result(at(0, 3), "fm1", "spawn_crewmate", `Started crewmate on task ${taskId}`),
-    said(at(0, 4), "Started a crewmate on the replay parity check."),
+    result(at(0, 3), "fm1", "spawn_crewmate", `Started helper on task ${taskId}`),
+    said(at(0, 4), "Started a helper on the replay parity check."),
   ];
 
   const writeSession = (dirParts: string[], id: string, lines: Line[]) => {

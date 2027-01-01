@@ -11,7 +11,7 @@ describe("findMatches", () => {
   // apostrophe, an accent and a space that does not break.
   const card = [
     "Keyboard settings lists it beside its key, and the café menu reads “keyboard” too.",
-    "The captain’s Résumé tab keeps its words.",
+    "The user’s Résumé tab keeps its words.",
     "Don’t move the key",
   ].join("\u0000");
   const found = (words: string) =>
@@ -21,7 +21,7 @@ describe("findMatches", () => {
     expect(found("keyboard")).toEqual(["Keyboard", "keyboard"]);
     expect(found("cafe")).toEqual(["café"]);
     expect(found("CAFÉ MENU")).toEqual(["café menu"]);
-    expect(found("captain's resume")).toEqual(["captain’s Résumé"]);
+    expect(found("user's resume")).toEqual(["user’s Résumé"]);
     expect(found('"keyboard"')).toEqual(["“keyboard”"]);
     expect(found("keeps its")).toEqual(["keeps its"]);
   });

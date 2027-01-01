@@ -5,8 +5,9 @@
  * is leaving.
  */
 
-import { expect } from "vitest";
+import { expect, onTestFinished } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
+import { chooseAdvancedTab, setAdvancedOpen } from "../../src/renderer/src/app/advancedOpen";
 import type { Answers, FakeBridge } from "./bridge";
 
 /** A selector for the shown stack entry, once it is ready to read. */
@@ -58,6 +59,32 @@ export function inFrameTitled<T, A = null>(
 
 export const inCardBody = <T, A = null>(title: string, read: (argument: A) => T, argument?: A) =>
   inFrameTitled(`${title} body`, read, argument);
+
+/** Opens the rest of a long body, folded behind Read more (`cards/bodyFold.ts`), as the person does. */
+export async function openReadMore(title: string): Promise<void> {
+  await inCardBody(title, () =>
+    document.querySelector<HTMLElement>("details.inf-more > summary")?.click(),
+  );
+  await stageAtRest();
+}
+
+/**
+ * Opens Advanced information beside the shown card on `tab`, and closes it
+ * after the test. A seed that holds a card's facts alone has no job to read,
+ * so the panel is told there is none and shows what the card itself carries.
+ */
+export async function openAdvanced(bridge: FakeBridge, tab: string): Promise<void> {
+  bridge.answer("inf:tasks:detail", () => {
+    throw new Error("No such job");
+  });
+  onTestFinished(() => setAdvancedOpen("card", false));
+  setAdvancedOpen("card", true);
+  chooseAdvancedTab(tab);
+  await expect
+    .poll(() => document.querySelector(`${SHOWN_ENTRY} [data-advanced-shown="${tab}"]`))
+    .not.toBeNull();
+  await stageAtRest();
+}
 
 /** INF-1879: read the shown card's shared minus through its chrome owner. */
 export const cardLeave = (): HTMLElement => inShown("[data-card-leave]");

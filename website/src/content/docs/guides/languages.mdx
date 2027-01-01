@@ -1,0 +1,45 @@
+---
+title: Speak more languages
+description: Get ready on day one, translate at the end.
+---
+import Pick from '../../../components/Pick.astro';
+
+Here's a button that was drawn for English, and one that was built to grow.
+
+<Pick
+	title="Which language?"
+	answers={[
+		{ pick: 'English', name: 'Fits both', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: 'German', name: 'Runs out of room', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: 'French', name: 'A little too long', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: 'Japanese', name: 'Short, if your font has the letters', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: 'Arabic', name: 'Reads from right to left', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: 'A made-up one', name: 'Finds the problem before you translate', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+A short word in English can need [two or three times the space](https://www.w3.org/International/articles/article-text-size) in another language. HeyGM prepares your game for that from the start, even if you only ever plan to ship in one.
+
+## Ready from the first day
+
+- **Every word lives in language files,** never buried in code or painted into pictures.
+- **Text boxes get room to grow.**
+- **Plurals, dates and names** follow each language's own rules.
+- **Fonts and engine get checked** for the languages you pick. Japanese, Arabic and Thai all have needs you want to hear about early.
+
+## Test with a made-up language
+
+Before you translate a single line, HeyGM can run your game in a language that doesn't exist, like the last button above. Any word that still shows up in plain English was missed. Any bracket that's cut off means the box is too small.
+
+## Translate when the words are done
+
+Once a part of your game is final, HeyGM writes a word list so names stay the same everywhere, then translates with notes about who's speaking and where the line appears. Ask a native speaker to play it before you ship. They'll catch the joke that didn't survive.
+
+## Check every language, every time
+
+Whenever the text changes, HeyGM looks through all your languages for missing lines, broken placeholders, missing plural forms and lines that look too long. Then it opens the game in each language and takes pictures of the screens that usually break.
+
+## Next steps
+
+- [Get your story approved](../../features/story/) first
+- [Prepare your store page](../../features/launch/) in the same languages

@@ -67,7 +67,7 @@ async function plannedTask() {
   });
   await tick();
   const spec = h.specs[0];
-  if (!spec?.onProgress || !spec.onReport) throw new Error("the crewmate's tools are not bound");
+  if (!spec?.onProgress || !spec.onReport) throw new Error("the helper's tools are not bound");
   return { h, taskId, progress: spec.onProgress, report: spec.onReport };
 }
 

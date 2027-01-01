@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
@@ -6,12 +6,15 @@ import type { FmEvent } from "@shared/events";
 import { saidLine } from "@shared/i18n/said";
 import type { AddedListing } from "@shared/listings";
 import type { ManagedPolicy } from "@shared/managedPolicy";
+import { fencedAnswer } from "@shared/outsideData";
 import { type OffPanel, sameOffPanel } from "@shared/personal/panelRemoval";
 import { canonicalCapabilities, type PluginCapabilities } from "@shared/plugins/manifest";
-import { runbookPanelSlice } from "@shared/runbooks";
+import { readGitSpec, typedSource } from "@shared/pluginText";
+import { type PluginAddAnswer, type RunbookTool, runbookPanelSlice } from "@shared/runbooks";
 import { errorText } from "../personal/errorText";
 import { panelAddedLine, panelUpdatedLine } from "../personal/panelLines";
 import type { PersonalStore } from "../personal/personalStore";
+import { runbookBrings } from "../runbooks/runbookBrings";
 import { checkRunbookFiles } from "../runbooks/runbookFiles";
 import type { Runbooks } from "../runbooks/runbooks";
 import { runbookAddedLine, runbookConsentTitle, runbookRemovedLine } from "../runbooks/words";
@@ -44,9 +47,9 @@ import {
   fetchPluginSource,
   gitFetchAddress,
   type PluginFetcher,
-  PluginSourceError,
   sourceIdentity,
 } from "./pluginSource";
+import { PluginSourceError } from "./pluginSourceError";
 
 /**
  * Install by talking (one plugin vehicle, Phase A item 3; captain's A2a):
@@ -138,6 +141,10 @@ export function consentCardId(pluginId: string): string {
   return `card-plugin-${pluginId}`;
 }
 
+/** How every refusal of an add opens. */
+// i18n-exempt: a mark this file matches on, never shown.
+const NOT_ADDED = "Not added:";
+
 /** An install `commit` moved aside while its update goes in: `.old-<id>-<uuid>`. */
 const OLD_INSTALL = /^\.old-(.+)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -157,6 +164,18 @@ export class PluginInstaller {
   /** The Firstmate's install: fetch, check, and either ask or (an unchanged-grant update) apply. */
   install(request: PluginInstallRequest): Promise<string> {
     return this.serial(() => this.runInstall(request));
+  }
+
+  /** Settings' add box: the same install, answered as what the row shows. */
+  async installTyped(typed: string): Promise<PluginAddAnswer> {
+    const request = typedSource(typed);
+    if (!request) return { state: "unread" };
+    const answer = await this.install(request);
+    // i18n-exempt: marks this file matches on, never shown.
+    if (answer.startsWith(NOT_ADDED) || answer.endsWith("nothing changed."))
+      return { state: "not-added", reason: answer.replace(NOT_ADDED, "").trim() };
+    // i18n-exempt: a mark this file matches on, never shown.
+    return { state: answer.startsWith("Updated ") ? "updated" : "asked" };
   }
 
   /** The captain's "Add it" on the consent card. */
@@ -271,7 +290,7 @@ export class PluginInstaller {
           source: request.source,
           spec: request.spec,
           workDir,
-          ...(listed ? { asCommitted: true } : {}),
+          ...(listed ? { asCommitted: true } : { borrow: true }),
           ...(listed?.added.folder === undefined ? {} : { folder: listed.added.folder }),
           ...(registry ? { registry } : {}),
         });
@@ -317,11 +336,11 @@ export class PluginInstaller {
       if (agreed && canonicalCapabilities(agreed) === canonicalCapabilities(staged.capabilities)) {
         // An update asking for nothing he did not already agree to (A2a).
         await this.commit(id, staged, existing);
-        return `Updated "${staged.title}" by ${staged.name} to ${staged.version}. It asks for nothing new, so it went in without asking the captain again.`;
+        return `Updated "${staged.title}" by ${staged.name} to ${staged.version}. It asks for nothing new, so it went in without asking the user again.`;
       }
       this.options.records.stage(id, staged);
       this.options.cards.raise(consentCard(id, staged, agreed));
-      return `"${staged.title}" by ${staged.name} ${staged.version} is fetched and checked. The captain is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.`;
+      return `"${staged.title}" by ${staged.name} ${staged.version} is fetched and checked. The user is asked on a card what it can read; it goes in only if they say yes there. Say nothing more about it.`;
     } finally {
       await rm(workDir, { recursive: true, force: true });
     }
@@ -340,10 +359,9 @@ export class PluginInstaller {
   ): Promise<SourceVerdict> {
     const policy = this.options.policy?.();
     if (!policy || !limitsSources(policy)) return { allowed: true };
-    const places: SourcePlace[] = [sourcePlaceOf(source, spec)];
+    const address = source === "git" ? readGitSpec(spec).address : spec;
+    const places: SourcePlace[] = [sourcePlaceOf(source, address)];
     if (source === "git" && places[0]?.kind !== "none") {
-      const hash = spec.lastIndexOf("#");
-      const address = (hash > 0 ? spec.slice(0, hash) : spec).trim();
       await mkdir(this.options.stagingDir, { recursive: true });
       places.push(
         await this.gitAddress(address, this.options.stagingDir).then(
@@ -408,6 +426,7 @@ export class PluginInstaller {
     registry?: string,
   ): Promise<string> {
     const { listed } = request;
+    const { leftOut } = fetched;
     const books = this.options.runbooks;
     if (!books) return "Not added: this app cannot add runbooks.";
     try {
@@ -445,6 +464,8 @@ export class PluginInstaller {
           projects: Boolean(manifest.projects),
           ...(replacement ? { replacement } : {}),
           panels: panelGrants,
+          brings: await runbookBrings(dir, manifest, books.skillsServed(id)),
+          ...(leftOut ? { leftOut } : {}),
         }),
         actions: [
           {
@@ -462,7 +483,7 @@ export class PluginInstaller {
           },
         ],
       });
-      return "The runbook is fetched and pinned. Only the captain's consent card adds it, with the panels it names. Say nothing more about it.";
+      return `The runbook is fetched and pinned. Only the user's consent card adds it, with the panels it names. Say nothing more about it.${toolsNote(manifest.tools)}`;
     } catch (error) {
       return `Not added: ${errorText(error)}`;
     }
@@ -625,6 +646,17 @@ export class PluginInstaller {
     await this.options.refresh();
     return { removed: true, title, ...(keptSharedState ? { keptSharedState } : {}) };
   }
+}
+
+/**
+ * What the first mate is told of outside tools a runbook works with: names
+ * and commands a stranger wrote, so they come as data between marks.
+ */
+function toolsNote(tools: readonly RunbookTool[] | undefined): string {
+  if (!tools?.length) return "";
+  const fence = { label: "added-plugin", value: randomBytes(8).toString("hex"), at: Date.now() };
+  // i18n-exempt: a tool answer the first mate words for the person.
+  return ` It works with outside tools the app does not connect by itself. Once the user adds it and wants one, offer it through app_change integration-add-mcp; one with no runs needs a key or a file first, so point them to its maker's page.\n${fencedAnswer(tools.map((tool) => JSON.stringify(tool)).join("\n"), fence)}`;
 }
 
 function identityOf(record: PluginRecord): string | null {

@@ -106,7 +106,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
     if (!api) throw new Error("The fixture needs its API");
     const path = "/repos/octo/meterlab/issues/151/comments";
     const created = JSON.parse(
-      (await api.call("POST", path, JSON.stringify({ body: "The crew's story." }))).body,
+      (await api.call("POST", path, JSON.stringify({ body: "The helpers' story." }))).body,
     );
     await api.call(
       "PATCH",
@@ -319,7 +319,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
 
   it("serves a seeded change with its own title and body, for the one branch it belongs to", async () => {
     const { github, forge } = await forgeOver({ "fm/task-a": sha("a"), "fm/task-b": sha("b") });
-    github.servePull({ number: 55, title: "feat: the crewmate's work", body: "Why it matters." });
+    github.servePull({ number: 55, title: "feat: the helper's work", body: "Why it matters." });
 
     expect(await forge.changeFor("fm/task-a")).toEqual({
       number: 55,
@@ -327,7 +327,7 @@ describe("the GitHub stand-in, through the app's forge", () => {
       branch: "fm/task-a",
       base: await forge.defaultBranch(),
       headSha: sha("a"),
-      title: "feat: the crewmate's work",
+      title: "feat: the helper's work",
       body: "Why it matters.",
     });
     // Another branch has no change: one change never answers for two.
@@ -528,12 +528,12 @@ describe("the GitHub stand-in, through the app's forge", () => {
 
     it("hands back an unconventional title as it was, and carries it into the merge", async () => {
       const { github, forge } = await forgeOver({ "fm/task-meter": sha("first") });
-      github.servePull({ number: 55, title: "Crewmate's work" });
+      github.servePull({ number: 55, title: "Helper's work" });
       const change = await forge.changeFor("fm/task-meter");
-      expect(change?.title).toBe("Crewmate's work");
+      expect(change?.title).toBe("Helper's work");
 
       await forge.putIn(change as NonNullable<typeof change>, sha("first"), "squash");
-      expect(github.merges()).toMatchObject([{ title: "Crewmate's work", sha: sha("first") }]);
+      expect(github.merges()).toMatchObject([{ title: "Helper's work", sha: sha("first") }]);
     });
 
     it("reads failing checks as red", async () => {
@@ -659,7 +659,7 @@ describe("a saved story's title through the real GitHub forge and the stand-in",
       if (named)
         at.github.setCheckFiles({
           ".github/workflows/careful-review-check.yml": readFileSync(
-            new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
+            new URL("../.github/upstream-workflows/careful-review-check.yml", import.meta.url),
             "utf8",
           ),
         });
@@ -803,7 +803,7 @@ describe("whether a project's checks read the review record, through the real Gi
     const { github, forge } = await forgeOver({});
     github.setCheckFiles({
       ".github/workflows/careful-review-check.yml": readFileSync(
-        new URL("../.github/workflows/careful-review-check.yml", import.meta.url),
+        new URL("../.github/upstream-workflows/careful-review-check.yml", import.meta.url),
         "utf8",
       ),
     });

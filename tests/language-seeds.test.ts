@@ -25,7 +25,7 @@ it("counts a seed as drawn only once the default branch holds it", () => {
     mkdirSync(join(dir, seedFolder), { recursive: true });
     copyFileSync(join(seedFolder, `${seed}.ts`), join(dir, seedFolder, `${seed}.ts`));
     git("add", "-A");
-    git("commit", "-q", "-m", `test(crewmates): seed ${seed}`);
+    git("commit", "-q", "-m", `test(helpers): seed ${seed}`);
     return git("rev-parse", "HEAD");
   };
   git("init", "-q", "-b", "main");

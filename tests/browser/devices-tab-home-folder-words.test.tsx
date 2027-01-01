@@ -4,7 +4,7 @@ import { PLATFORM_ATTRIBUTE } from "@shared/platform";
 import { expect, test } from "vitest";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
-import { ADDRESSES, shown } from "./devicesTab";
+import { ADDRESSES, openDevicesPage, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -61,6 +61,7 @@ test("Settings, Devices says in the window's language what another user can read
     useShellStore.setState({ view: "settings", settingsSection: "keyboard" });
     await expect.poll(() => document.querySelector("[data-devices-intro]")).toBeNull();
     useShellStore.setState({ settingsSection: "devices" });
+    await openDevicesPage("add");
     return (await shown("[data-devices-intro]")).textContent ?? "";
   };
 

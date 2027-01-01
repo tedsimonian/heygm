@@ -5,8 +5,7 @@
  *
  * The reply emotes are the short acknowledgements for the replies that
  * carry no card (captain's board verdict, 2026-09-22): nod "got it", salute
- * "on it", tick "all set", tuck "noted", aww "any time". They are drawn in
- * `src/renderer/src/character/replies.ts`, and one asked for during the
+ * "on it", tick "all set", tuck "noted", aww "any time". One asked for during the
  * Firstmate's own turn plays as that turn ends. The ones the host fires
  * itself carry the words of AUTOMATIC_EMOTE_WORDS below.
  */
@@ -27,37 +26,6 @@ export type AgentEmote = (typeof FIRSTMATE_EMOTES)[number];
 
 export const isReplyEmote = (name: string): name is ReplyEmote =>
   (REPLY_EMOTES as readonly string[]).includes(name);
-
-/**
- * The idle fidget pool the character draws from (renderer
- * character/machine.ts, which owns the draw order and durations).
- */
-export type FidgetVariant =
-  | "roll"
-  | "yawn"
-  | "orbit"
-  // The sky fidgets (renderer character/sky.ts): the captain's picks from
-  // the eleven-fidget prototype review, 2026-09-29.
-  | "orion"
-  | "dipper"
-  | "saturn"
-  | "galaxy"
-  | "algol"
-  // The warps (renderer character/warp.ts): the crew travelling at warp
-  // speed through a wormhole, all three of the prototype's treatments
-  // (captain, INF-1750: "add all 3 actually").
-  | "tunnel"
-  | "sphere"
-  | "corkscrew"
-  // The supernova (renderer character/supernova.ts): the first mate bursts
-  // and falls back together, the blast kicking the crew as it passes.
-  | "supernova"
-  // The meteor fidgets (renderer character/meteors.ts): a sky of stars comes
-  // out round the first mate and meteors cross it, lighting the crew.
-  | "shower"
-  | "storm"
-  | "fireball"
-  | "blackhole";
 
 /**
  * The words of the reply emotes the host fires itself on a captain turn

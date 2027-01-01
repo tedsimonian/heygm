@@ -216,9 +216,11 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.reasoning).toEqual({ level: "high", lower: "quick" });
     expect(taskDetailSchema.safeParse(detail).success).toBe(true);
     expect(protocol.detail("unsaid")).not.toHaveProperty("reasoning");
-    expect(protocol.board().tasks.find((task) => task.id === "quick")).not.toHaveProperty(
-      "reasoning",
-    );
+    // The board's row says the same: a cartridge shows it (docs/crew-stage.md).
+    const row = (id: string) => protocol.board().tasks.find((task) => task.id === id);
+    expect(row("quick")?.reasoning).toEqual({ level: "high", lower: "quick" });
+    expect(row("unsaid")).toBeDefined();
+    expect(row("unsaid")).not.toHaveProperty("reasoning");
     // Dispatched again on another model that says nothing: the old reasoning
     // was about the old model, so the record no longer claims one.
     tasks.starts.dispatch("quick", {
@@ -840,7 +842,7 @@ describe("the task protocol (task-system P3)", () => {
         branch: "fm/a",
       },
       accountId: null,
-      assignee: "crewmate 21",
+      assignee: "helper 21",
       model: { provider: "openai", id: "gpt-6-sol" },
     });
     tick();
@@ -882,7 +884,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.outcomeSummary).toBe("the popup reads plainly.");
     expect(detail.activityLog.map((row) => [row.kind, row.text])).toEqual([
       ["created", expect.any(String)],
-      ["dispatched", "crewmate 21 started on GPT-6 Sol."],
+      ["dispatched", "The random guy started on GPT-6 Sol."],
       ["progress", "Opened the change; waiting on the checks."],
       ["pr_opened", "Opened pull request #422."],
       ["ci", "The checks are running on pull request #422."],
@@ -1024,7 +1026,7 @@ describe("the task protocol (task-system P3)", () => {
         branch: "fm/a",
       },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     tick();
     tasks.noteProgress("a", "halfway");

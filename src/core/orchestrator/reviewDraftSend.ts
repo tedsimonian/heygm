@@ -53,7 +53,7 @@ export async function sendForReview(
       // i18n-exempt: served to the crewmate in the merge answer, stays English
       text: sentHere.unanswered
         ? `Cannot merge yet: the ready request for ${label} under this approval got no answer, and it still reads as a draft. The app never sends it again under the same approval, since the host may have taken it and a person returned it to a draft; a new merge click does.`
-        : `Cannot merge yet: ${label} is a draft again after the captain's click sent it for review. Someone returned it to a draft where the project lives, and the app does not mark it ready again under the same approval; a new merge click does.`,
+        : `Cannot merge yet: ${label} is a draft again after the user's click sent it for review. Someone returned it to a draft where the project lives, and the app does not mark it ready again under the same approval; a new merge click does.`,
       ...reasonOf(
         saidPart(sentHere.unanswered ? "settleChangeDraftUnanswered" : "settleChangeDraftAgain"),
       ),

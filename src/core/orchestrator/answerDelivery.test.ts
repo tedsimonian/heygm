@@ -171,7 +171,7 @@ describe("the one notice", () => {
     [
       "a typed refusal",
       [refusedCard("crewmate-owns")],
-      "crewmate working on it already owns the card",
+      "helper working on it already owns the card",
     ],
     [
       "no card or reply at all",
@@ -195,7 +195,7 @@ describe("the one notice", () => {
     const card = noticeCard("a", "hello", [], { at: sent });
     inLanguage("de", () => {
       expect(wordedCardText(card.title, card.body)).toBe(
-        "Dein erster Offizier hat deine Nachricht vielleicht übersehen",
+        "Dein GM hat deine Nachricht vielleicht übersehen",
       );
       expect(wordSaidMarks(card.body)).toContain(">Deine Nachricht, ");
     });

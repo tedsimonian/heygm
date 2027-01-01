@@ -257,13 +257,13 @@ export function updateTaskFields(
     if (patch.sideEffect !== undefined && !unstarted && !stepWaiting) {
       // i18n-exempt: served to the first mate's tool, never shown to a person
       throw new TaskGraphRefusal(
-        "side_effect can only change on open work that has not started, or on a step for the captain still waiting.",
+        "side_effect can only change on open work that has not started, or on a step for the user still waiting.",
       );
     }
     if (patch.moment !== undefined && !unstarted && !stepWaiting) {
       // i18n-exempt: served to the first mate's tool, never shown to a person
       throw new TaskGraphRefusal(
-        "moment can only change on open work that has not started, or on a step for the captain still waiting.",
+        "moment can only change on open work that has not started, or on a step for the user still waiting.",
       );
     }
 
@@ -282,11 +282,11 @@ export function updateTaskFields(
       patch.speed !== undefined &&
       (record.kind !== "work" || record.status === "done" || record.status === "dropped")
     ) {
-      throw new TaskGraphRefusal("Crew speed can only change on unfinished work.");
+      throw new TaskGraphRefusal("Helper speed can only change on unfinished work.");
     }
     if (patch.model !== undefined && (record.status !== "open" || record.kind !== "work")) {
       throw new TaskGraphRefusal(
-        "A model can only be named on open work that no crewmate has taken.",
+        "A model can only be named on open work that no helper has taken.",
       );
     }
     // Started work takes it too: every reopen reads the task's own effort,
@@ -512,7 +512,9 @@ export function updateTaskFields(
         patch.speed === null ? undefined : patch.speed,
       );
       const words =
-        patch.speed === null ? "crew speed follows the model default" : `crew speed ${patch.speed}`;
+        patch.speed === null
+          ? "helper speed follows the model default"
+          : `helper speed ${patch.speed}`;
       changes.push(`${words}${from}`);
     }
     if (patch.reasoning !== undefined) {

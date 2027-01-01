@@ -1,0 +1,158 @@
+/* The window's bar (./TopBar.tsx): the game, the studio's places in words, Find and Settings.
+   The parts beside the words are equally wide, the window's own buttons counted in, so the
+   words stand in the middle; they move over only where the end needs more than its half. */
+[data-topbar] {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  -webkit-app-region: drag;
+}
+
+/* With no name a person gave in it, the start holds only the app's own short words: they stay
+   whole in every language, and the middle moves over where they need more than their half. */
+[data-topbar]:not(:has([data-pf-focused], [data-remote-control], [data-work-setup-line])) {
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+}
+
+[data-topbar-start],
+[data-topbar-nav],
+[data-topbar-actions] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+[data-topbar-start] {
+  gap: var(--space-2);
+  box-sizing: border-box;
+  padding-inline-start: var(--bar-left);
+}
+
+[data-topbar-start] > .fm-update-chip {
+  flex: none;
+}
+
+[data-topbar-actions] {
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding-inline-end: var(--bar-right);
+}
+
+/* The window's own buttons keep their side when the words read from the right. */
+[data-topbar-start]:dir(rtl) {
+  padding-inline-start: var(--bar-right);
+}
+[data-topbar-actions]:dir(rtl) {
+  padding-inline-end: var(--bar-left);
+}
+
+.fm-bar-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--fg-2);
+  font: 550 var(--text-base) / 1 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast),
+    color var(--dur-fast);
+  -webkit-app-region: no-drag;
+}
+
+.fm-bar-word:hover {
+  background: var(--bg-2);
+  color: var(--fg-1);
+}
+
+/* Where the person is, and Panels while they show: one step above a word the mouse only rests on. */
+.fm-bar-word[aria-current],
+.fm-bar-word[aria-expanded="true"] {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+
+[data-topbar-back] {
+  padding-inline-start: 6px;
+}
+
+[data-topbar-back] svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* However long a game's name is, its closed pill ends before the bar's words. */
+[data-topbar] [data-project-focus="closed"],
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  min-width: 0;
+  max-width: 100%;
+}
+/* The words after it give up their room first, and its name only when the button has all of it;
+   what waits and the arrow stay whole. */
+[data-topbar] [data-project-focus="closed"] .fm-pf-tail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-topbar] [data-project-focus="closed"] > .fm-pf-pill,
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill > :not(.fm-pf-name),
+[data-topbar] [data-project-focus="closed"] > [data-project-focus-clear] {
+  flex: none;
+}
+/* Beside the button that shows every game again: its 22 pixels and the gap. */
+[data-topbar] [data-project-focus="closed"]:has(> [data-project-focus-clear]) > .fm-pf-pill {
+  max-width: calc(100% - 28px);
+}
+
+/* The open row of games lies over the bar's words and what stands beside it. */
+[data-topbar]:has([data-project-focus="open"], [data-project-focus="closing"])
+:is(
+  [data-topbar-nav],
+  [data-topbar-start] > :not([data-project-focus], :has([data-project-focus]))
+) {
+  visibility: hidden;
+}
+
+/* A narrow window keeps every word and gives up Wrapped's, which its mark names, then air. */
+@media (max-width: 1280px) {
+  .fm-wrapped-door > span {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .fm-bar-word {
+    padding: 0 9px;
+  }
+}
+/* The smallest window (960px), and one zoomed in: the longest languages need this room. The Reduced motion badge is its dot: readers still hear its name, and its panel says it. */
+@media (max-width: 1000px) {
+  [data-reduced-motion-name] {
+    display: none;
+  }
+  [data-topbar] {
+    gap: var(--space-2);
+  }
+  [data-topbar-nav],
+  [data-topbar-actions] {
+    gap: 0;
+  }
+  .fm-bar-word {
+    padding: 0 6px;
+    font-size: var(--text-sm);
+  }
+}
+@media (max-width: 900px) {
+  /* The studio's facts say the closed pill's counts, so its name takes the room. */
+  [data-topbar] [data-project-focus="closed"] .fm-pf-n {
+    display: none;
+  }
+}

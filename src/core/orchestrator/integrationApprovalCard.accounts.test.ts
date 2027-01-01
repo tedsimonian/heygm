@@ -21,7 +21,7 @@ const ask: IntegrationAsk = {
   label: "Draft an email",
   description: "Saves a draft in Gmail without sending it.",
   effect: "changes",
-  reason: "The captain asked for a reply to the venue.",
+  reason: "The user asked for a reply to the venue.",
   signature: "gmail_draft:changes",
   input: JSON.stringify({ to: "events@venue.example", subject: "Saturday" }),
   at: 1,

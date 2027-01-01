@@ -4,7 +4,7 @@ import { said as fact, saidList } from "@shared/i18n/said";
 import type { MouseEvent, ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
-import { CardThread, LatestLine, MessageList, settingsRows } from "./CardThread";
+import { CardThread, HelperContext, LatestLine, MessageList, settingsRows } from "./CardThread";
 import { threadWaitLine } from "./useThreadWait";
 
 describe("card thread working state", () => {
@@ -41,6 +41,26 @@ describe("card thread working state", () => {
 });
 
 describe("card thread messages", () => {
+  it("calls the helper by its work, open and collapsed, and only a helper without one", () => {
+    const messages: CardMessage[] = [
+      { id: 1, cardId: "c", who: "crewmate", text: "The lamp is drawn", at: 0 },
+    ];
+    const open = (helper?: string) =>
+      renderToStaticMarkup(
+        <HelperContext value={helper}>
+          <MessageList messages={messages} />
+        </HelperContext>,
+      );
+    const cue = (helper?: string) =>
+      renderToStaticMarkup(
+        <LatestLine cardId="c" messages={messages} helper={helper} onOpen={() => {}} />,
+      );
+    for (const draw of [open, cue]) {
+      expect(draw("art guy")).toContain(">art guy</span>");
+      expect(draw()).toContain(">helper</span>");
+    }
+  });
+
   it("keeps a multi-line reply's line breaks, as typed", () => {
     const markup = renderToStaticMarkup(
       <MessageList
@@ -67,7 +87,7 @@ describe("card thread messages", () => {
     const contributor = {
       actor: "crewmate" as const,
       taskId: "t2",
-      label: "the crewmate on DOP-208",
+      label: "the helper on DOP-208",
     };
     const markup = renderToStaticMarkup(
       <MessageList
@@ -99,8 +119,8 @@ describe("card thread messages", () => {
       (match) => match[1],
     );
     expect(said).toEqual([
-      "Revised by the crewmate on DOP-208",
-      "Written by the crewmate on DOP-208",
+      "Revised by the helper on DOP-208",
+      "Written by the helper on DOP-208",
       "Written by your GM, after the card closed",
     ]);
   });
@@ -137,7 +157,7 @@ describe("an ended card's thread", () => {
     const markup = renderToStaticMarkup(
       <MessageList
         messages={[
-          { id: 1, cardId: "c", who: "captain", text: "start a planning crewmate", at: 10 },
+          { id: 1, cardId: "c", who: "captain", text: "start a planning helper", at: 10 },
           { id: 2, cardId: "c", who: "crewmate", text: "I passed your words on.", at: 20 },
           { id: 3, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 40 },
         ]}
@@ -229,7 +249,7 @@ describe("card thread reply settings", () => {
     expect(markup).toMatch(
       /<button type="button" data-thread-settings-toggle="" aria-expanded="false" aria-controls="[^"]+">/,
     );
-    expect(markup).toContain("settings · 2 values");
+    expect(markup).toContain("your picks so far · 2");
     // Collapsed by default: the panel is not drawn until he opens it.
     expect(markup).not.toContain("data-thread-settings=");
   });
@@ -309,7 +329,7 @@ describe("card thread reply settings", () => {
 describe("card thread waiting line", () => {
   const replied = { author: "crewmate", awaiting: "answer", taskId: "t1" } as const;
   const held = {
-    assignee: "crewmate 7",
+    assignee: "helper 7",
     workPosture: {
       state: "paused",
       reason: "access",
@@ -325,7 +345,7 @@ describe("card thread waiting line", () => {
     expect(markup).toContain('data-thread-hold="refused"');
     expect(markup).toContain('role="status"');
     expect(markup).toContain("color:var(--fg-3)");
-    expect(markup).toContain("It goes to crewmate 7");
+    expect(markup).toContain("It goes to helper 7");
     expect(markup).not.toContain("data-thread-working");
   });
 
@@ -376,7 +396,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     expect(markup).toMatch(/^<button type="button" data-thread-cue="c"/);
     expect(markup).toContain('aria-label="Show thread, 3 messages"');
     expect(markup).toContain('aria-keyshortcuts="Meta+\\"');
-    expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">crew</);
+    expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">helper</);
     expect(markup).toContain(">Done in the preview. The headings read Fixes, Features, Other.<");
     expect(markup).toContain('data-thread-cue-state="">3 messages<');
     // Its chevron points right, toward where the thread opens.
@@ -416,7 +436,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     const waiting = threadWaitLine(
       replied,
       {
-        assignee: "crewmate 7",
+        assignee: "helper 7",
         workPosture: {
           state: "paused",
           reason: "access",
@@ -437,7 +457,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     );
     expect(held).toMatch(/data-thread-cue-who="" style="[^"]*"><\/span>/);
     expect(held).toContain('data-thread-cue-said="" data-quiet="">');
-    expect(held).toContain("It goes to crewmate 7");
+    expect(held).toContain("It goes to helper 7");
     expect(held).not.toContain("can each fix link to its pull request?");
     expect(held).toContain('data-thread-cue-state="">4 messages<');
   });

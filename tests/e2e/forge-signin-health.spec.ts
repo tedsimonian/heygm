@@ -40,7 +40,7 @@ import {
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { addedProjects, openProject, projectLine } from "./projects";
-import { putInLine, reportLine, taskKey } from "./rails";
+import { openAdvancedTab, putInLine, reportLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import { continueChange } from "./scenarios/continueChange";
 import {
@@ -64,6 +64,7 @@ import {
 } from "./scenarios/githubChange";
 import { mergeWriteGuard } from "./scenarios/mergeWriteGuard";
 import { unsafeDataReader } from "./scenarios/unsafeDataReader";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, factsStrip, noteDone, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -244,7 +245,7 @@ test("a project kept on this Mac never names a host or a sign-in, and signing ou
   await expect(settings).not.toContainText(/GitHub|sign in/i);
   await page.locator("[data-project-back]").click();
 
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title }).click();
+  await openSettingsPlace(page, "links");
   await page.getByRole("button", { name: "GitHub actions" }).click();
   await page.getByRole("menuitem", { name: "Sign out and remove" }).click();
   await expect(page.locator("[data-forge-row]")).toHaveCount(0);
@@ -424,6 +425,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   expect(task).toBeDefined();
   const sentUp = git("-C", bare, "rev-parse", `refs/heads/${task?.repo?.branch}`);
   expect(github.requests()).toContain("POST /api/v3/repos/octo/meterlab/pulls");
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE_CARD_TITLE));
   await expect(
     facts.change.locator(`a[href="https://${ENTERPRISE}/octo/meterlab/pull/100"]`),

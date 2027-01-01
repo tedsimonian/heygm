@@ -301,7 +301,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
     await vi.waitFor(() => expect(crewmate.promptCalls.length).toBeGreaterThan(0));
     const brief = crewmate.promptCalls[0] ?? "";
     expect(brief).toContain(
-      "Pictures: the captain attached 1 picture to the messages this task came from.",
+      "Pictures: the user attached 1 picture to the messages this task came from.",
     );
     // INF-1389 friction 3: the task owns a readable hand-over copy, even locally.
     const delivered = /^- dialog.png: (.+)$/m.exec(brief)?.[1] ?? "";
@@ -497,7 +497,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
 
     const { taskId } = await supervisor.intake.commission({
       title: "Identify the orphan on the ring",
-      intent: intentOf("which crewmate is the orange one at the bottom of this ring?"),
+      intent: intentOf("which helper is the orange one at the bottom of this ring?"),
       repoId: repo.id,
       attachments,
       messageFiles,
@@ -507,7 +507,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
     expect(tasks.get(taskId)?.status).toBe("active");
     const brief = crewmate.promptCalls[0] ?? "";
     expect(brief).toContain(
-      "Pictures: the captain attached 1 picture to the messages this task came from.\nIt rides with this brief.",
+      "Pictures: the user attached 1 picture to the messages this task came from.\nIt rides with this brief.",
     );
     const delivered = /^- ring\.png: (.+)$/m.exec(brief)?.[1] ?? "";
     expect(delivered).toContain(`/crewmates/${taskId}/temp/handover/`);
@@ -616,7 +616,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
     const brief = crewmate.promptCalls[0] ?? "";
     // Its own messages first, then its plan's; the same picture sent twice rides once.
     expect(brief).toContain(
-      "Pictures: the captain attached 3 pictures to the messages this task came from.\n2 pictures ride with this brief.\n1 picture could not be found among the app's copies.",
+      "Pictures: the user attached 3 pictures to the messages this task came from.\n2 pictures ride with this brief.\n1 picture could not be found among the app's copies.",
     );
     expect(brief).toMatch(/- mock\.jpg: .+\n- before-again\.png: .+$/m);
     expect(brief).not.toContain("before.png:");
@@ -647,7 +647,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
     await vi.waitFor(() => expect(crewmate.promptCalls.length).toBeGreaterThan(0));
     const brief = crewmate.promptCalls[0] ?? "";
     expect(brief).toContain(
-      "Pictures: the captain attached 6 pictures to the messages this task came from.\nThe first 3 pictures ride with this brief; 1 more did not fit in one turn.\n2 pictures could not be found among the app's copies.",
+      "Pictures: the user attached 6 pictures to the messages this task came from.\nThe first 3 pictures ride with this brief; 1 more did not fit in one turn.\n2 pictures could not be found among the app's copies.",
     );
     expect(crewmate.promptImageCalls[0]).toEqual(
       [shots[0], shots[2], shots[3]].map((shot) => ({

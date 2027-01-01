@@ -6,6 +6,7 @@ import { isCustomApiProvider } from "@shared/customApi";
 import { computerPresenceOf } from "@shared/devices";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
+import * as m from "@shared/i18n/messages.generated";
 import {
   type CoreInvokeChannel,
   HOME_CAPABILITIES,
@@ -27,13 +28,7 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import {
-  asAView,
-  askedFromAView,
-  askingView,
-  askingViewActor,
-  askingViewLists,
-} from "./askedFromAView";
+import { asAView, askedFromAView, askingViewLists } from "./askedFromAView";
 import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
@@ -62,6 +57,7 @@ import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { playtestHandlers } from "./dispatcher/playtestHandlers";
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
@@ -69,6 +65,7 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
+import { storyHandlers } from "./dispatcher/storyHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
@@ -76,6 +73,11 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { lookAtArt } from "./game/artFolder";
+import { firstVersionTask } from "./game/firstVersion";
+import { lookAtGame } from "./game/gamePlay";
+import { fixPlayerNote } from "./game/homePlayerMail";
+import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -188,7 +190,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
-const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
+const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its GM.";
 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
@@ -200,6 +202,12 @@ function refuse(words: string): () => never {
   return () => {
     throw new Error(words);
   };
+}
+
+/** A game's project, by its own id or by the project id a task carries. */
+function gameRepo({ repos, tasks }: CoreServices, id: string) {
+  const known = [id, ...tasks.projects.repositoriesOf(id).map((member) => member.id)];
+  return known.map((one) => repos.get(one)).find((repo) => repo?.kind === "project");
 }
 
 export type CoreDispatcherOptions = {
@@ -539,6 +547,69 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:repos:batch-answer": (repoId, answer) => services.batches.answerOrThrow(repoId, answer),
     "inf:repos:batch-control": (repoId, control, wake?: boolean) =>
       services.batches.controlOrThrow(repoId, control, wake),
+    // The path from an idea to a finished game (docs/game-path.md).
+    "inf:game:list": () => services.gamePaths.list(),
+    "inf:game:open": (repoId) => services.gamePaths.open(repoId),
+    "inf:game:start": (repoId, spec) => services.gamePaths.start(repoId, spec),
+    "inf:game:change": (repoId, change) => services.gamePaths.change(repoId, change),
+    "inf:game:memory": () => services.gameMemories.read(),
+    "inf:game:remember": (change) => services.gameMemories.change(change),
+    "inf:game:notebook": (repoId) => services.gameNotebook.open(repoId),
+    "inf:game:decide": (repoId, decision) => services.gameNotebook.decide(repoId, decision),
+    "inf:game:first-version": async (repoId) => {
+      // Leaving keeps the answers in the project's history, so the task's working copy has them.
+      const { journey, folder } = await services.gamePaths.change(repoId, { leave: true });
+      const { taskId } = await services.supervisor.intake.commission({
+        ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
+        repoId,
+      });
+      // A game made with an engine has no page to take a picture of.
+      if ((journey.answers.engine ?? { kind: "none" }).kind === "none")
+        services.gameDiaries.expect(taskId, repoId);
+      return { taskId };
+    },
+    "inf:game:small-change": async (repoId, words) => {
+      await services.gamePaths.change(repoId, { leave: true });
+      const { taskId } = await services.supervisor.intake.commission({
+        ...smallChangeTask(words),
+        repoId,
+      });
+      return { taskId };
+    },
+    "inf:game:fix-note": (repoId, noteId) => fixPlayerNote(services, repoId, noteId),
+    // What players said, gathered from the places the person chose.
+    "inf:game:mail": (repoId) => services.playerMail.view(repoId),
+    "inf:game:mail-save": (repoId, setup) => services.playerMail.save(repoId, setup),
+    "inf:game:mail-gather": (repoId, answer) =>
+      services.playerMail.gather(repoId, answer ?? undefined),
+    "inf:game:play": async (repoId, { step, taskId }) => {
+      const repo = gameRepo(services, repoId);
+      if (!repo) throw new Error(m.gameProjectGone());
+      await services.gamePlay.play(repo, taskId);
+      const game = (await services.gamePaths.list()).find((one) => one.repoId === repo.id);
+      const played = step ?? game?.step;
+      return played
+        ? services.gamePaths.change(repo.id, { played: { step: played, how: "here" } })
+        : null;
+    },
+    "inf:game:playable": async (repoId, taskId) => {
+      const repo = gameRepo(services, repoId);
+      return repo !== undefined && (await services.gamePlay.find(repo, taskId)) !== null;
+    },
+    "inf:game:fresh-choices": async (repoId, ask) =>
+      services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
+    "inf:game:look": (path) => lookAtGame(path),
+    "inf:game:look-art": (path) => lookAtArt(path),
+    "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
+    "inf:game:diaries": () => services.gameDiaries.view(),
+    "inf:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
+    "inf:game:add-picture": (repoId, from, mine) =>
+      services.gamePaths.addPicture(repoId, from, mine),
+    // The editors of a game's own systems (docs/game-editors.md).
+    "inf:game:editors": () => services.gameEditors.list(),
+    "inf:game:editor": (repoId, id) => services.gameEditors.open(repoId, id),
+    "inf:game:editor-save": (change) => services.gameEditors.save(change),
+    "inf:game:editor-picture": (repoId, path) => services.gameEditors.picture(repoId, path),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {
@@ -837,7 +908,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       }
       const record = services.tasks.get(page.taskId);
       const repo = record?.repoId ? services.repos.get(record.repoId) : undefined;
-      if (!repo) return { refusal: "This page's project is no longer in Settings → Projects." };
+      if (!repo)
+        return { refusal: "This page's project is no longer in Settings → Games and tools." };
       const found = projectPageFile(repo.path, page.path);
       if ("refusal" in found) return { refusal: found.refusal };
       if (services.browserDisabled?.(page.taskId)) return { refusal: browserPolicyResult().text };
@@ -885,6 +957,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     ...starHandlers(services),
+    ...playtestHandlers(services),
 
     "inf:settings:listings:get": (fresh) => services.listings.view(fresh),
 
@@ -1051,6 +1124,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:kept-files:computers": () => services.keptFiles.computers(),
 
     ...knowledgeHandlers(services),
+    ...storyHandlers(services),
 
     // The feed is a view (task-system P3): the record's own feed-worthy
     // timeline events merged with the few task-less activity lines.
@@ -1414,6 +1488,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:usage:summary": (query) => services.usage.summary(query),
     "inf:usage:tasks": (query) => services.usage.tasks(query),
     "inf:usage:task-costs": (query) => services.usage.taskCosts(query),
+    "inf:usage:tools": (query) => services.usage.tools(query),
     "inf:usage:wrapped": (query) => services.usage.wrapped(query),
     "inf:usage:reporting": () => services.usage.reporting(),
 

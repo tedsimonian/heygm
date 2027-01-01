@@ -33,6 +33,7 @@ import {
   standingRoundReader,
 } from "./scenarios/standingStarts";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
@@ -108,7 +109,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
 
     // The Setup shows no standing answers; saving it keeps the ones the rule has.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Automation", exact: true }).click();
+    await openSettingsPlace(page, "jobs");
     const tab = settingsSection(page, "automation");
     await pressKey(
       tab.locator(`[data-automation-row="${rule.id}"]`).getByRole("button").first(),
@@ -116,6 +117,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
     );
     const form = tab.getByRole("form", { name: m.settingsAutomationSetup() });
     await expect(form).toBeVisible();
+    await pressKey(form.locator("[data-automation-more] > summary"), "Enter");
     const name = form.getByLabel(m.settingsAutomationName(), { exact: true });
     await pressKey(name, "End");
     await typeInto(name, " for meter");
@@ -200,7 +202,7 @@ async function launchRound(
 const filedOnStanding = (app: LaunchedApp, readerKey: string) =>
   (app.mockProvider?.requestBodies() ?? []).filter((raw) =>
     raw.includes(
-      `the captain's standing answer for ${readerKey}'s automation filed its offer row, with no card,`,
+      `the user's standing answer for ${readerKey}'s automation filed its offer row, with no card,`,
     ),
   );
 
@@ -260,7 +262,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const heard = (app.mockProvider?.requestBodies() ?? []).some(
       (raw) =>
         raw.includes(STANDING_ROUND.goal) &&
-        raw.includes("on the captain's standing answer for this automation"),
+        raw.includes("on the user's standing answer for this automation"),
     );
     expect(heard).toBe(true);
     const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -314,7 +316,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
           (app.mockProvider?.requestBodies() ?? []).some(
             (raw) =>
               raw.includes(`as ${plan?.key}, offer plan with choice later, kept for later`) &&
-              raw.includes("The captain also ticked From now on"),
+              raw.includes("The user also ticked From now on"),
           ),
         { timeout: 45_000 },
       )

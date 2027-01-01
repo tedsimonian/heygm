@@ -8,7 +8,7 @@
     "many": "{count} úkolu v projektu {project} se teď zpracuje lokálně, bez pull requestu.",
     "other": "{count} úkolů v projektu {project} se teď zpracuje lokálně, bez pull requestu."
   },
-  "projectsFolderCopyStranded": "Pracovní kopie {copy} patří ke složce projektu, která už není na místě {folder}, takže zůstala beze změny. Pokud se složka přesunula, zadejte její nové umístění v Nastavení → Projekty.",
+  "projectsFolderCopyStranded": "Pracovní kopie {copy} patří ke složce projektu, která už není na místě {folder}, takže zůstala beze změny. Pokud se složka přesunula, zadejte její nové umístění v Nastavení → Hry a nástroje.",
   "projectsFolderFollowed": {
     "plural": "count",
     "one": "Projekt {project} teď používá přesunutou složku. Přešel s ní {count} otevřený úkol.",
@@ -132,26 +132,26 @@
   "projectsSetupDeliveryDirectPr": "Pull requesty",
   "projectsSetupDeliveryLocalOnly": "Lokální sloučení",
   "projectsSetupDeliveryQueuePr": "Hromadné pull requesty",
-  "projectsSetupFolderElsewhere": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce posádky.",
-  "projectsSetupFolderElsewherePlain": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce posádky.",
+  "projectsSetupFolderElsewhere": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce pomocníků.",
+  "projectsSetupFolderElsewherePlain": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce pomocníků.",
   "projectsSetupFolderOrigin": "Jeho origin, {address}, je složka na počítači {computer}, takže si ho kopie ponechá jako vzdálený repozitář {remote} a začne s Lokálním sloučením.",
   "projectsSetupLeftFolder": "Jeho složka je stále ve vaší složce projektů, takže se při přidání tato složka propojí, místo aby se klonovala druhá kopie.",
   "projectsSetupPanels": {
     "plural": "count",
-    "one": "Jeho soubory přinášejí {count} panel ve vypnutém stavu; zapnete ho v Nastavení v části Panely.",
-    "few": "Jeho soubory přinášejí {count} panely ve vypnutém stavu; každý zapnete v Nastavení v části Panely.",
-    "many": "Jeho soubory přinášejí {count} panelu ve vypnutém stavu; každý zapnete v Nastavení v části Panely.",
-    "other": "Jeho soubory přinášejí {count} panelů ve vypnutém stavu; každý zapnete v Nastavení v části Panely."
+    "one": "Jeho soubory přinášejí {count} panel ve vypnutém stavu; zapnete ho v Nastavení v části Vzhled a zvuk.",
+    "few": "Jeho soubory přinášejí {count} panely ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.",
+    "many": "Jeho soubory přinášejí {count} panelu ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.",
+    "other": "Jeho soubory přinášejí {count} panelů ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "one": "Jeho soubory přinášejí {count} postup ve vypnutém stavu; zapnete ho v Nastavení v části Postupy.",
-    "few": "Jeho soubory přinášejí {count} postupy ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.",
-    "many": "Jeho soubory přinášejí {count} postupu ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.",
-    "other": "Jeho soubory přinášejí {count} postupů ve vypnutém stavu; každý zapnete v Nastavení v části Postupy."
+    "one": "Jeho soubory přinášejí {count} postup ve vypnutém stavu; zapnete ho v Nastavení v části GM a pomocníci.",
+    "few": "Jeho soubory přinášejí {count} postupy ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.",
+    "many": "Jeho soubory přinášejí {count} postupu ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.",
+    "other": "Jeho soubory přinášejí {count} postupů ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci."
   },
-  "projectsSetupWorkLead": "„Spustit“ přidá {name} mezi vaše projekty a člen posádky začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
-  "projectsSetupWorkLeadInto": "„Spustit“ přidá repozitář {name} do projektu {project} (zkratka {key}) a člen posádky začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
+  "projectsSetupWorkLead": "„Spustit“ přidá {name} mezi vaše projekty a pomocník začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
+  "projectsSetupWorkLeadInto": "„Spustit“ přidá repozitář {name} do projektu {project} (zkratka {key}) a pomocník začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
   "projectsSetupWorkStart": "Spustit",
   "projectsSetupWorkSuggested": "Navržené nastavení · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} v klonu repozitáře {name}?",

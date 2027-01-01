@@ -42,7 +42,7 @@ describe("when the captain's ask was made", () => {
       intent: { goal: "Submit 2.4.0 for App Store review.", userWords: "" },
     });
     await tick();
-    expect(fleet.promptCalls[0] ?? "").toContain("The captain gave no words for this task");
+    expect(fleet.promptCalls[0] ?? "").toContain("The user gave no words for this task");
     expect(fleet.promptCalls[0] ?? "").not.toContain("This task was filed");
   });
 });

@@ -313,7 +313,7 @@ describe("a repair of a change approved on another task's version no record name
   it("is accepted with no path named, though the approved version held the other changes' files", async () => {
     const { at, repaired, declare } = moved();
     expect(await declare(repaired)).toContain(
-      `Repair accepted: the captain's kept merge approval now covers ${repaired}`,
+      `Repair accepted: the user's kept merge approval now covers ${repaired}`,
     );
     expect(at.tasks.get(TASK)?.delivery?.mergeAuthorization?.lineage).toMatchObject([
       { toHead: repaired, impact: "none", changedPaths: [] },

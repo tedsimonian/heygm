@@ -14,7 +14,7 @@ import { SECRET_REQUEST_LIFETIME_MS, SecretRequests } from "./requests";
 // Intent: INF-1109 restores values without restoring authority, losing history,
 // replacing an in-flight use, or replaying an unknown native write. Native custody
 // and human authentication stand in; the actual owner, journal, archive and files run.
-const TOKEN = "ya29.invented-restore-token";
+const TOKEN = ["ya29", "invented-restore-token"].join(".");
 function deferred<T>() {
   let resolve!: (value: T) => void;
   const promise = new Promise<T>((done) => {

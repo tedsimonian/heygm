@@ -50,7 +50,7 @@ export const DEMO_CARD_TITLE = "Dragging the box moves it";
  * its merge card on its own. A journey whose captain clicks or answers the card
  * has its crewmate declare that the captain decides this merge.
  */
-export const CAPTAIN_DECIDES = "The captain decides this merge on the card.";
+export const CAPTAIN_DECIDES = "The user decides this merge on the card.";
 
 export function demoCardCall(recording: string, title = DEMO_CARD_TITLE): ScriptedCall {
   const before = CHANGE_BEFORE_PICTURES[0] as PictureFixture;

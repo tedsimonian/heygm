@@ -6,8 +6,32 @@ JetBrains Mono
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 Source: https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt
 
+Onest
+Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
+Source: https://github.com/google/fonts/blob/main/ofl/onest/OFL.txt
+
+Pixelify Sans
+Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+Source: https://github.com/google/fonts/blob/main/ofl/pixelifysans/OFL.txt
+
+Handjet
+Copyright 2018 The Handjet Project Authors (https://github.com/rosettatype/Handjet/)
+Source: https://github.com/google/fonts/blob/main/ofl/handjet/OFL.txt
+
+Inter (HeyGM Signs)
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Source: https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt
+
+Noto Sans Symbols 2 (HeyGM Signs)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)
+Source: https://github.com/google/fonts/blob/main/ofl/notosanssymbols2/OFL.txt
+
+Noto Sans Math (HeyGM Signs)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/math)
+Source: https://github.com/google/fonts/blob/main/ofl/notosansmath/OFL.txt
+
 These fonts are subsetted from the upstream SIL OFL variable TTF releases to match every normal unicode-range served by the design skill, keeping original names, metrics, and weight axes.
-Both are licensed under the SIL Open Font License, Version 1.1.
+All are licensed under the SIL Open Font License, Version 1.1.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

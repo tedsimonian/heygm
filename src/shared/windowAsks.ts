@@ -114,9 +114,9 @@ export const WINDOW_ASK_WORDS = {
     `HeyGM's window on ${name} was asked but did not answer in time, so it may or may not have made the change. Look at its Settings before asking again.`,
   badAnswer: (name: string) =>
     `HeyGM's window on ${name} answered in a way this computer does not read, so it may or may not have made the change. Look at its Settings before asking again.`,
-  notAsked: "That is not something the first mate asks of a window.",
+  notAsked: "That is not something the GM asks of a window.",
   changedThere: (fields: readonly string[]) =>
-    `This changed in this computer's own Settings since the first mate read it (${fields.join(", ")}), so nothing was changed. Read it again, then ask again.`,
+    `This changed in this computer's own Settings since the GM read it (${fields.join(", ")}), so nothing was changed. Read it again, then ask again.`,
 } as const;
 
 /** The read that answers a shared value's whole, for a window changing only some of its fields. */

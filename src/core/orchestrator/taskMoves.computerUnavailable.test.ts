@@ -93,7 +93,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     // The record offers the move, and the crew line says how it would go.
     expect(h.supervisor.moves.computerMoveFacts(record())).toEqual({ movable: true });
     expect(h.supervisor.moves.awayFact(record())).toContain(
-      `On the captain's yes, move_task with leave_behind continues it`,
+      `On the user's yes, move_task with leave_behind continues it`,
     );
     const options = await h.supervisor.moves.moveOptions(h.taskId);
     expect(options).toMatchObject({
@@ -127,7 +127,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       { from: MINI, head: h.held, at: expect.any(Number) },
     ]);
     expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContain(
-      `the captain moved it from Kun's Mac mini, out of reach, to Kun's MacBook Air; it continues from commit ${h.held.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only Kun's Mac mini held stays there`,
+      `the user moved it from Kun's Mac mini, out of reach, to Kun's MacBook Air; it continues from commit ${h.held.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only Kun's Mac mini held stays there`,
     );
     expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
@@ -174,7 +174,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         from: "Kun's Mac mini",
         to: "Kun's MacBook Air",
         state: "waiting",
-        waitingFor: ["its crewmate's current turn ends", "Kun's Mac mini is in reach"],
+        waitingFor: ["its helper's current turn ends", "Kun's Mac mini is in reach"],
         waitingForSaid: [
           { m: "crewmateMoveTurnEnds" },
           { m: "crewmateMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
@@ -213,7 +213,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     if (!view) throw new Error("The move has no view while the Mac mini catches up.");
     expect(view.messages).toBeUndefined();
     expect(computerMoveLine(view)).toBe(
-      "Moves to Kun's MacBook Air once its crewmate's current turn ends and Kun's Mac mini is in reach.",
+      "Moves to Kun's MacBook Air once its helper's current turn ends and Kun's Mac mini is in reach.",
     );
     await h.supervisor.disposeAll();
   });

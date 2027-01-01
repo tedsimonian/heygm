@@ -9,6 +9,7 @@ import { RECOVERY_APPROACHES, type RecoveryApproach } from "@shared/recovery";
 import type { WorkTool } from "@shared/workTools";
 import { Type } from "typebox";
 import { type AppToolWordsMode, appTool, appToolWordsMode } from "../axi/appToolWords";
+import { GAME_NOTEBOOK_TOOL } from "../game/gameNotebookTool";
 import { KNOWLEDGE_TOOL, RECORD_KNOWLEDGE_TOOL } from "../knowledge/knowledgeTools";
 import { ORDINARY_NOTE_READ_ACK } from "../prompts/cardContract";
 import {
@@ -18,6 +19,7 @@ import {
   parseWithZodRefusal,
   stringEnum,
 } from "../session/tools";
+import { STORY_TOOL } from "../story/storyTool";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
@@ -85,7 +87,7 @@ export const REPLY_TOOL_NAME = "reply";
  */
 export const REPLY_TOOL_DESCRIPTION = [
   "Write in any card's thread, yours or another task's, with no grant: plain prose, a few sentences.",
-  "Only a line whose answers_message names a captain message ends that question, on your own card too.",
+  "Only a line whose answers_message names a user message ends that question, on your own card too.",
   // Reading the card first is said once, on tasks card; a closed card's dated
   // clarification and a line on a question someone already answered are said
   // by the host's own refusal and result (docs/orchestrator-contract.md, "The
@@ -112,7 +114,7 @@ export const SIGNS_OFF_DESCRIPTION = "Closes your answer as Done does.";
  * (`putOffRefusal`, `checkPutOffUntil`).
  */
 export const PUTS_OFF_DESCRIPTION =
-  "On your card whose captain's message asks to see it later: the moment, as an action's until.";
+  "On your card whose user's message asks to see it later: the moment, as an action's until.";
 
 /**
  * What a crewmate's settling line does (#454, the captain's pick on
@@ -122,7 +124,7 @@ export const PUTS_OFF_DESCRIPTION =
  * conditions (`crewmateSettleRefusal`).
  */
 export const SETTLES_DESCRIPTION =
-  "On your decision the captain's message settled: what it decided, in a few words.";
+  "On your decision the user's message settled: what it decided, in a few words.";
 
 /**
  * Correct a required action's words (docs/required-actions.md, "Correcting
@@ -149,8 +151,8 @@ export const REVISE_REQUIRED_ACTION_TOOL_DESCRIPTION = reviseRequiredActionToolD
  */
 export function reportToolDescription(mode?: AppToolWordsMode): string {
   return [
-    "Report verified work, findings or blockers to the first mate.",
-    "The first mate hears only an explicit report, or your final message when a turn ends with text; ending silently reports nothing.",
+    "Report verified work, findings or blockers to the GM.",
+    "The GM hears only an explicit report, or your final message when a turn ends with text; ending silently reports nothing.",
     "For new outcomes, lead with the result in a few plain sentences.",
     `Not progress (${appTool("note_progress", mode)}) or repeated reports.`,
     "Autonomy on: at green, show the merge card as with autonomy off; the app merges from it unless a standing exception passes asks_first, citing the direction.",
@@ -169,15 +171,15 @@ export function fileFollowupToolDescription(mode?: AppToolWordsMode): string {
     "Record a defect or safety risk you discovered outside your task, instead of doing it:",
     "a bug you can show on the current main line, or a credible risk to the person's data, accounts, signing material or merges.",
     "Also file deferred coverage when a test your change adds needs unbuilt work and no task owns it; this is not a main-line test failure.",
-    "Not for an optional improvement (a refactor, extra assurance, a nicer wording): that is one line in your report, and the first mate decides whether the captain sees it.",
+    "Not for an optional improvement (a refactor, extra assurance, a nicer wording): that is one line in your report, and the GM decides whether the user sees it.",
     "Not for work your own change needs to be finished, or documents it makes stale: those are yours.",
     `Search ${appTool("tasks", mode)} first (text, project); if matched, report its key instead.`,
-    "Filing starts nothing and does not hold up your work; the first mate triages it.",
+    "Filing starts nothing and does not hold up your work; the GM triages it.",
     FOLLOWUP_AFTER_MERGE_RULE,
     "For a host-record takeover, file Take over: my branch in a fresh task, then needs_firstmate to start it now; no merge prerequisite, never to bypass consent or repeat an unknown effect.",
     "Set blocks_me only for a dependency your task cannot merge without (stops closing).",
     "For a test failure, pass test_failure true and test_path (missing path refused; duplicates return existing key).",
-    "Never file progress, captain questions (emit a card), or work you will do yourself.",
+    "Never file progress, user questions (emit a card), or work you will do yourself.",
   ].join(" ");
 }
 
@@ -266,7 +268,7 @@ export function fileFollowupToolFor(mode?: AppToolWordsMode) {
  * text every crewmate it is served to reads (INF-7694 piece 1).
  */
 export const START_PROGRAM_TOOL_DESCRIPTION =
-  "Start a program, a script filing your task's parts as tasks; see the programs skill. When your goal needs a few parts of work that need nothing from each other, each needing a crewmate of its own - questions to research, options to prototype or measure, areas to check, items to change - start one program for them instead of doing them one after another. Unless your brief asks for a program, one part, or parts that each build on the last, stay in your own task.";
+  "Start a program, a script filing your task's parts as tasks; see the programs skill. When your goal needs a few parts of work that need nothing from each other, each needing a helper of its own - questions to research, options to prototype or measure, areas to check, items to change - start one program for them instead of doing them one after another. Unless your brief asks for a program, one part, or parts that each build on the last, stay in your own task.";
 
 export const START_PROGRAM_TOOL = crewmateTool({
   name: START_PROGRAM_TOOL_NAME,
@@ -323,7 +325,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           },
           {
             description:
-              "A work wait: owner, end fact, observation and cheapest way around it. Omit owner/end only when unknown; never poll an unchanged wait. outside true: the owner is a person outside the captain and crew, or an event they cause; the task then lists as waiting on others.",
+              "A work wait: owner, end fact, observation and cheapest way around it. Omit owner/end only when unknown; never poll an unchanged wait. outside true: the owner is a person outside the user and the helpers, or an event they cause; the task then lists as waiting on others.",
           },
         ),
       ),
@@ -340,7 +342,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           }),
           {
             description:
-              "Read-only recovery findings for the first mate, never a card. Only a workaround may be consent-free; holds, stronger models and sign-in stay the captain's. Signing, releases, merges, destruction and access use asks-first; never bypass consent or replay an unknown effect.",
+              "Read-only recovery findings for the GM, never a card. Only a workaround may be consent-free; holds, stronger models and sign-in stay the user's. Signing, releases, merges, destruction and access use asks-first; never bypass consent or replay an unknown effect.",
           },
         ),
       ),
@@ -350,7 +352,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       validation: Type.Optional(
         Type.Unsafe<LiveValidationInput>({
           type: "object",
-          description: `Typed validation facts, kept at every care; only a Careful merge waits on them; its brief gives the rules. Before writing one, read its JSON Schema, validation-shape.json in the careful-change skill. Requests grant nothing; approval needs the captain's click on the ${appTool("emit_card", mode)}.validation_request card, or a check request's allowance naming an Already allowed yes: its card id, or standing for an override.`,
+          description: `Typed validation facts, kept at every care; only a Careful merge waits on them; its brief gives the rules. Before writing one, read its JSON Schema, validation-shape.json in the careful-change skill. Requests grant nothing; approval needs the user's click on the ${appTool("emit_card", mode)}.validation_request card, or a check request's allowance naming an Already allowed yes: its card id, or standing for an override.`,
         }),
       ),
       text: Type.String({
@@ -366,16 +368,16 @@ export function reportToolFor(mode?: AppToolWordsMode) {
         Type.Object(
           {
             reason: Type.String({
-              description: "What the captain still has to read or decide, in a few plain words.",
+              description: "What the user still has to read or decide, in a few plain words.",
             }),
             card_id: Type.Optional(
               Type.String({
-                description: "Your open card the captain is to read; omit when none is up",
+                description: "Your open card the user is to read; omit when none is up",
               }),
             ),
           },
           {
-            description: `Pass when only the captain can unblock you and no work remains. ${ORDINARY_NOTE_READ_ACK} With neither card nor saved answer, the first mate asks them.`,
+            description: `Pass when only the user can unblock you and no work remains. ${ORDINARY_NOTE_READ_ACK} With neither card nor saved answer, the GM asks them.`,
           },
         ),
       ),
@@ -387,14 +389,14 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           },
           {
             description:
-              "Minutes until you look again, and what you wait for: a job of yours still running, or time alone. The app wakes you then; never start a background sleep to wait. It wakes you even while your card waits on the captain: a check-back hides no card.",
+              "Minutes until you look again, and what you wait for: a job of yours still running, or time alone. The app wakes you then; never start a background sleep to wait. It wakes you even while your card waits on the user: a check-back hides no card.",
           },
         ),
       ),
       waits_on: Type.Optional(
         Type.Array(Type.String(), {
           description:
-            "Open task keys whose close unblocks this task (holds start/merge until steered). Unstarted work goes to the first mate. If only part gives it, name that part with needs_firstmate. Replaced tasks' waits move to their carrier.",
+            "Open task keys whose close unblocks this task (holds start/merge until steered). Unstarted work goes to the GM. If only part gives it, name that part with needs_firstmate. Replaced tasks' waits move to their carrier.",
         }),
       ),
       stop: Type.Optional(
@@ -404,18 +406,18 @@ export function reportToolFor(mode?: AppToolWordsMode) {
             until: Type.String({ description: "What starts it again." }),
             owner: stringEnum([...CREW_STOP_OWNERS], {
               description:
-                "Who ends the wait: task (name it in waits_on), firstmate, outside (someone outside the captain and crew) or captain.",
+                "Who ends the wait: task (name it in waits_on), firstmate, outside (someone outside the user and the helpers) or captain (the user).",
             }),
           },
           {
             description:
-              "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask before a review handoff or repair goes on: your task (a reviewer: the change it reads) moves to the backlog, and nothing returns to review or hands off until a recorded start. When the captain ends it, your open card asks them how the work goes on. Never for an ordinary wait on the captain.",
+              "When the project's instructions, a check that asks for a person or the user's words say to pause or ask before a review handoff or repair goes on: your task (a reviewer: the change it reads) moves to the backlog, and nothing returns to review or hands off until a recorded start. When the user ends it, your open card asks them how the work goes on. Never for an ordinary wait on the user.",
           },
         ),
       ),
       finished: Type.Optional(
         Type.Boolean({
-          description: `True after the captain's click (Got it, Done, a choice or a merge) or words saying the work is over end your outcome and nothing remains; the first mate is woken to close it. Their thanks or acknowledgement in a reply alone ends nothing. ${ORDINARY_NOTE_READ_ACK} Aside is not acknowledgement; saved answers await Done: use waiting_on_captain.`,
+          description: `True after the user's click (Got it, Done, a choice or a merge) or words saying the work is over end your outcome and nothing remains; the GM is woken to close it. Their thanks or acknowledgement in a reply alone ends nothing. ${ORDINARY_NOTE_READ_ACK} Aside is not acknowledgement; saved answers await Done: use waiting_on_captain.`,
         }),
       ),
       responses: Type.Optional(
@@ -434,13 +436,13 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       needs_firstmate: Type.Optional(
         Type.String({
           description:
-            "Relay captain-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), or unrunnable checks/other-computer work (computer, need, destination). Wakes the first mate even with a card or wait; authorizes nothing. Requested answers use responses, not progress or news.",
+            "Relay user-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), or unrunnable checks/other-computer work (computer, need, destination). Wakes the GM even with a card or wait; authorizes nothing. Requested answers use responses, not progress or news.",
         }),
       ),
       captain_words_from: Type.Optional(
         Type.String({
           description:
-            "When reporting the captain's words, name your card they replied under or clicked, or crewmate-tab. The app quotes the newest words there in filed work; a card without their words refuses the report.",
+            "When reporting the user's words, name your card they replied under or clicked, or crewmate-tab. The app quotes the newest words there in filed work; a card without their words refuses the report.",
         }),
       ),
       files: Type.Optional(
@@ -604,7 +606,7 @@ export const REPLY_TOOL = crewmateTool({
     interim: Type.Optional(
       Type.Boolean({
         description:
-          "True for one line saying what you are doing, before long work on the captain's reply; their reply keeps waiting for your answer.",
+          "True for one line saying what you are doing, before long work on the user's reply; their reply keeps waiting for your answer.",
       }),
     ),
     // The description says a line ends a captain question only when answers_message names it.
@@ -744,6 +746,8 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     SQL_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
+    STORY_TOOL,
+    GAME_NOTEBOOK_TOOL,
     LINT_PANEL_TOOL,
     placePanelToolFor(),
     capturePanelToolFor(),
@@ -779,6 +783,10 @@ type CrewmateToolName = (typeof CREWMATE_TOOLS)[number]["name"];
  * asking its home, or listed in `RUN_THERE_TOOLS`.
  */
 export const HOME_ONLY_TOOLS = {
+  story:
+    "the approved story is read on the home; a computer that runs work has no request for it yet",
+  game_notebook:
+    "a game's notebook is read in its own folder on the home; a computer that runs work has no request for it yet",
   lint_panel: "the personal workspace and its live panel are the home's own",
   place_panel: "the personal workspace and its live panel are the home's own",
   capture_panel: "the personal workspace and its live panel are the home's own",
@@ -790,9 +798,9 @@ export const HOME_ONLY_TOOLS = {
  */
 export const RUN_THERE_TOOLS = {
   web_search:
-    "a search runs beside the crewmate on that computer's own accounts, asking the home only its Web search list",
+    "a search runs beside the helper on that computer's own accounts, asking the home only its Web search list",
   generate_image:
-    "a picture is made beside the crewmate on that computer's own Codex accounts and written to its working copy there, asking the home only its Image generation switch",
+    "a picture is made beside the helper on that computer's own Codex accounts and written to its working copy there, asking the home only its Image generation switch",
 } as const satisfies Partial<Record<CrewmateToolName, string>>;
 
 /** Fails the build when `T` names anything: each name is a tool to declare. */

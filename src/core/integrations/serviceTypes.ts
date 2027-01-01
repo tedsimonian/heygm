@@ -4,6 +4,7 @@ import type { AuditBody } from "@shared/auditEvents";
 import type { Said } from "@shared/i18n/said";
 import type { IntegrationPlacesView, IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import type { PaidJobLimit } from "@shared/paidJobs";
 import type { OpenTaskAllowances } from "../yeses/integrationYeses";
 import type { WatchConsent } from "./answerWatch";
 import type { AheadAnswer } from "./askAhead";
@@ -87,6 +88,12 @@ export type IntegrationsServiceOptions = {
     holds: (taskId: string, what: string) => void;
   };
   /**
+   * The task only answers (`shape.deliverable === "answer"`), so a yes kept
+   * for any task passes none of its changes or sends (`cover`,
+   * src/core/yeses/outsideYeses.ts). Absent, no task is one.
+   */
+  onlyAnswers?: (taskId: string) => boolean;
+  /**
    * The captain's delete of words from outside (`SavedOutsideData.deleteNow`),
    * which a removed connection whose kind keeps them for days starts: what
    * agents read through it may not outlive the connection (docs/integrations.md,
@@ -117,6 +124,8 @@ export type IntegrationsServiceOptions = {
    * crewmate's call is checked as under Full access.
    */
   crew?: CrewModeReach;
+  /** The person's limit for paid jobs (`SettingsStore.getPaidJobLimit`); absent, every paid action asks. */
+  paidJobLimit?: () => PaidJobLimit;
   /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
   openAllowances?: () => readonly OpenTaskAllowances[];
   /** Where heard directions can let a write go, for Settings' list (`IntegrationPlacesView.directions`). */

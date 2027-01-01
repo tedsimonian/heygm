@@ -212,6 +212,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:computers:resources",
   // Settings -> Secrets follows the first mate's Secrets (`secrets-from-a-view`); the push carries no secret.
   "inf:secrets:changed",
+  // The Story screen follows the home's stories.
+  "inf:story:changed",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",

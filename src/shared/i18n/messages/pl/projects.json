@@ -8,7 +8,7 @@
     "many": "{count} zadań w projekcie {project} jest teraz budowanych lokalnie, bez pull requesta.",
     "other": "{count} zadania w projekcie {project} jest teraz budowane lokalnie, bez pull requesta."
   },
-  "projectsFolderCopyStranded": "Kopia robocza {copy} należy do folderu projektu, którego nie ma już pod ścieżką {folder}, więc pozostała bez zmian. Jeśli folder został przeniesiony, podaj jego nowe położenie w Ustawienia → Projekty.",
+  "projectsFolderCopyStranded": "Kopia robocza {copy} należy do folderu projektu, którego nie ma już pod ścieżką {folder}, więc pozostała bez zmian. Jeśli folder został przeniesiony, podaj jego nowe położenie w Ustawienia → Gry i narzędzia.",
   "projectsFolderFollowed": {
     "plural": "count",
     "one": "Projekt {project} korzysta teraz z przeniesionego folderu. Razem z nim przeszło {count} otwarte zadanie.",
@@ -132,26 +132,26 @@
   "projectsSetupDeliveryDirectPr": "Pull requesty",
   "projectsSetupDeliveryLocalOnly": "Scalenie lokalne",
   "projectsSetupDeliveryQueuePr": "Zbiorcze pull requesty",
-  "projectsSetupFolderElsewhere": "Dodanie go kopiuje folder z {computer} do twojego folderu projektów: każdą gałąź i każdy tag oraz pliki zmienione od ostatniego commita. Pliki, które git pomija, takie jak .env, zostają tam. Folder na {computer} zostaje taki, jaki jest, i nie trafia do niego nic z pracy załogi.",
-  "projectsSetupFolderElsewherePlain": "Dodanie go kopiuje folder z {computer} do twojego folderu projektów, a jego pliki stają się pierwszym commitem kopii. Tam zostają tylko pliki wymienione w jego .gitignore. Folder na {computer} zostaje taki, jaki jest, i nie dostaje nic z pracy załogi.",
+  "projectsSetupFolderElsewhere": "Dodanie go kopiuje folder z {computer} do twojego folderu projektów: każdą gałąź i każdy tag oraz pliki zmienione od ostatniego commita. Pliki, które git pomija, takie jak .env, zostają tam. Folder na {computer} zostaje taki, jaki jest, i nie trafia do niego nic z pracy pomocników.",
+  "projectsSetupFolderElsewherePlain": "Dodanie go kopiuje folder z {computer} do twojego folderu projektów, a jego pliki stają się pierwszym commitem kopii. Tam zostają tylko pliki wymienione w jego .gitignore. Folder na {computer} zostaje taki, jaki jest, i nie dostaje nic z pracy pomocników.",
   "projectsSetupFolderOrigin": "Jego origin, {address}, to folder na {computer}, więc kopia zachowuje go jako zdalne repozytorium {remote} i zaczyna od trybu Scalenie lokalne.",
   "projectsSetupLeftFolder": "Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.",
   "projectsSetupPanels": {
     "plural": "count",
-    "one": "Jego pliki zawierają {count} panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.",
-    "few": "Jego pliki zawierają {count} panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.",
-    "many": "Jego pliki zawierają {count} paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.",
-    "other": "Jego pliki zawierają {count} panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele."
+    "one": "Jego pliki zawierają {count} panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Wygląd i dźwięk.",
+    "few": "Jego pliki zawierają {count} panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.",
+    "many": "Jego pliki zawierają {count} paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk.",
+    "other": "Jego pliki zawierają {count} panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Wygląd i dźwięk."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "one": "Jego pliki zawierają {count} procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.",
-    "few": "Jego pliki zawierają {count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.",
-    "many": "Jego pliki zawierają {count} procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.",
-    "other": "Jego pliki zawierają {count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury."
+    "one": "Jego pliki zawierają {count} procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → GM i pomocnicy.",
+    "few": "Jego pliki zawierają {count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.",
+    "many": "Jego pliki zawierają {count} procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy.",
+    "other": "Jego pliki zawierają {count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → GM i pomocnicy."
   },
-  "projectsSetupWorkLead": "„Uruchom” doda {name} do twoich projektów, a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.",
-  "projectsSetupWorkLeadInto": "„Uruchom” doda repozytorium {name} do projektu {project} (prefiks {key}), a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.",
+  "projectsSetupWorkLead": "„Uruchom” doda {name} do twoich projektów, a pomocnik zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.",
+  "projectsSetupWorkLeadInto": "„Uruchom” doda repozytorium {name} do projektu {project} (prefiks {key}), a pomocnik zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.",
   "projectsSetupWorkStart": "Uruchom",
   "projectsSetupWorkSuggested": "Sugerowane ustawienia · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} w klonie repozytorium {name}?",

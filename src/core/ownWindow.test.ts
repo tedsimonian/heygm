@@ -121,7 +121,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
       const { own, sent } = firstMate();
       own.here(connection(["message-picture-sets"]).viewer);
       await expect(own.capturePanel(panel)).rejects.toThrow(
-        "HeyGM's window on this computer is older than its first mate and cannot photograph a panel; quit HeyGM and open it again",
+        "HeyGM's window on this computer is older than its GM and cannot photograph a panel; quit HeyGM and open it again",
       );
       expect(sent).toEqual([]);
     });

@@ -3,6 +3,8 @@ import { DEFAULT_CARD_OVERLAY } from "@shared/cardOverlay";
 import { DEFAULT_SAVED_KEYMAP } from "@shared/keymap";
 import { DEFAULT_KEY_REMINDERS } from "@shared/keyReminders";
 import { frameMountUrl } from "@shared/plugins/frameDocument";
+import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
+import { SETTINGS_INNERS, type SettingsInnerId } from "@shared/settingsLayout";
 import { afterAll, expect, inject } from "vitest";
 import { commands } from "vitest/browser";
 import "../helpers/browserProvided";
@@ -49,7 +51,21 @@ afterAll(async () => {
     ?.replace(/\.test\.tsx?$/, "");
   if (!name) throw new Error("Missing seeded home name");
   const { firstScreen } = await import("./languageFirstScreen");
-  await firstScreen(homeAnswers(firstRead), name);
+  await firstScreen(isNew(firstRead) ? asNewPerson(firstRead) : homeAnswers(firstRead), name);
+});
+
+/** A home nobody has worked in: its first screen is the one a new person sees, with no list open. */
+function isNew({ plain }: FreshHomeAnswers): boolean {
+  const cards = (plain as Answers)["inf:cards:list"];
+  const board = (plain as Answers)["inf:tasks:board"] as { tasks?: unknown[] } | undefined;
+  return Array.isArray(cards) && cards.length === 0 && board?.tasks?.length === 0;
+}
+
+const asNewPerson = (read: FreshHomeAnswers): Answers => ({
+  ...homeAnswers(read),
+  "inf:shell:preferences":
+    ((read.plain as Answers)["inf:shell:preferences"] as ShellPreferences | undefined) ??
+    DEFAULT_SHELL_PREFERENCES,
 });
 
 /**
@@ -69,6 +85,14 @@ export function offeredSettingsSections(home: Answers) {
   );
 }
 
+/** The inner pages of Settings those sections fill (docs/settings.md). */
+export function offeredInners(home: Answers): SettingsInnerId[] {
+  const offered = new Set(offeredSettingsSections(home).map((section) => section.id));
+  return (Object.keys(SETTINGS_INNERS) as SettingsInnerId[]).filter((id) =>
+    offered.has(SETTINGS_INNERS[id].section),
+  );
+}
+
 /**
  * `home` once its person has connected a subscription: the first-run gate is
  * closed and the message box is open.
@@ -77,6 +101,29 @@ export function subscribed(home: Answers): Answers {
   const firstRun = home["inf:app:first-run"];
   if (!firstRun || typeof firstRun === "function") throw new Error("The home answers no first run");
   return { ...home, "inf:app:first-run": { ...firstRun, gateOpen: false } };
+}
+
+/**
+ * `saved` as a person who keeps Activity and Tasks open and has finished work
+ * come forward as cards leaves it, as `launchApp` opens a journey's window
+ * (tests/e2e/launch.ts, `lists`). A story about the window a new person sees
+ * answers `inf:shell:preferences` with its own layout.
+ */
+function listsOpen(saved: ShellPreferences = DEFAULT_SHELL_PREFERENCES): ShellPreferences {
+  return {
+    ...saved,
+    layout: {
+      ...saved.layout,
+      hiddenPanels: {
+        activity: false,
+        now: false,
+        automation: false,
+        ...saved.layout.hiddenPanels,
+      },
+      newsAsCards: true,
+      keepStudioOpen: true,
+    },
+  };
 }
 
 function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
@@ -106,6 +153,9 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   return {
     ...(plain as Answers),
     ...(askedAnswers as Answers),
+    "inf:shell:preferences": listsOpen(
+      (plain as Answers)["inf:shell:preferences"] as ShellPreferences | undefined,
+    ),
     "inf:keyboard:keymap": () => keymap.current(),
     "inf:keyboard:panels": (panels) => keymap.setPanels(panels),
     // A new profile's key reminders (src/main/keyReminders.ts reads its missing file as this).
@@ -115,7 +165,12 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
     "inf:overlay:settings": { ...DEFAULT_CARD_OVERLAY, problem: null },
     // No card overlay went with words no window took (src/main/overlayDraft.ts): none kept.
     "inf:composer:take-kept": null,
+    // No model client is being installed on any computer, and none is a WSL one.
+    "inf:auth:client-setups": [],
+    "inf:auth:has-wsl": false,
     "inf:composer:keep": { ok: true },
+    // A merge card asks whether there is something to play: this home has no game to open.
+    "inf:game:playable": false,
     // No call is on in another page of this program (src/main/callShare.ts): none to draw.
     "inf:call:shared": null,
     "inf:call:share": { ok: true },

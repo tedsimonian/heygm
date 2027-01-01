@@ -149,11 +149,11 @@ describe("a merge under the captain's kept approval stops, sending nothing", () 
     expect(
       await service.merges.merge(
         "ab12cd34",
-        guard({ held: () => "the captain's newer words wait for the crewmate's declaration" }),
+        guard({ held: () => "the user's newer words wait for the helper's declaration" }),
       ),
     ).toEqual({
       ok: false,
-      text: "Cannot merge yet: the captain's newer words wait for the crewmate's declaration.",
+      text: "Cannot merge yet: the user's newer words wait for the helper's declaration.",
       plainSaid: { m: "settleHoldGuidance" },
       stop: "guidance",
     });
@@ -564,7 +564,7 @@ describe("ChangeMerge", () => {
     // captain's (docs/project-files.md, "Which text runs").
     it.each([
       { who: "an approved merge", guarded: true },
-      { who: "the first mate's own merge", guarded: false },
+      { who: "the GM's own merge", guarded: false },
     ])(
       "puts on $who's receipt the commit the push left the default branch at and where it stood before",
       async ({ guarded }) => {
@@ -787,7 +787,7 @@ describe("a review draft the captain's click sends for review", () => {
     await expect(
       heldBack.service.merges.merge(
         "ab12cd34",
-        heldBack.guard({ beforeDispatch: () => "the captain wrote after approving" }),
+        heldBack.guard({ beforeDispatch: () => "the user wrote after approving" }),
       ),
     ).resolves.toMatchObject({ ok: false, stop: "guidance" });
     expect(heldBack.readied()).toEqual([]);
@@ -956,7 +956,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
 
   it("sends nothing when the approval ended before the request, and stops on a pending check", async () => {
     const { service, forge, guard, refuseDispatch } = await pinned();
-    refuseDispatch("the captain's merge approval ended");
+    refuseDispatch("the user's merge approval ended");
     expect(await service.merges.merge("ab12cd34", guard())).toMatchObject({
       ok: false,
       stop: "withdrawn",
@@ -1178,10 +1178,10 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(stale).toContain("the declaration does not name them: other.ts");
     const accepted = await declare(repaired);
     expect(accepted).toContain(
-      `Repair accepted: the captain's kept merge approval now covers ${repaired}`,
+      `Repair accepted: the user's kept merge approval now covers ${repaired}`,
     );
     // The reading that follows names the head a next repair starts from.
-    expect(accepted).toContain(`The captain's merge approval is kept and covers ${repaired}`);
+    expect(accepted).toContain(`The user's merge approval is kept and covers ${repaired}`);
     expect(tasks.get("ab12cd34")?.delivery?.mergeAuthorization?.lineage).toMatchObject([
       { fromHead: approved, toHead: repaired, newBase, generation: 1 },
     ]);
@@ -1245,7 +1245,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       },
     });
     expect(said).toContain(
-      `Repair accepted: the captain's kept merge approval now covers ${reworded}`,
+      `Repair accepted: the user's kept merge approval now covers ${reworded}`,
     );
     const kept = tasks.get("ab12cd34")?.delivery?.mergeAuthorization;
     expect(kept?.status).toBe("standing");

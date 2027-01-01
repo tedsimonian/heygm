@@ -1,7 +1,8 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
-import { downloads, repoUrl } from '../../site.config.mjs';
+import { coffeeUrl, downloads, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
+import Heart from './Heart.astro';
 
 const { t } = Astro.locals;
 const { locale } = Astro.locals.starlightRoute;
@@ -9,8 +10,9 @@ const hasDownload = Object.values(downloads).some(Boolean);
 ---
 
 <a href={pageUrl(locale, 'start/what-it-is/')}>{t('nav.docs')}</a>
-<a href={repoUrl} rel="me"><Icon name="github" />{t('nav.github')}</a>
+<a href={repoUrl} rel="me"><Icon name="github" /><span class="word">{t('nav.github')}</span></a>
 {hasDownload && <a href={pageUrl(locale, '#download')}>{t('nav.download')}</a>}
+{coffeeUrl && <a class="support" href={coffeeUrl}><Heart />{t('nav.support')}</a>}
 
 <style>
 	a {
@@ -18,11 +20,21 @@ const hasDownload = Object.values(downloads).some(Boolean);
 		align-items: center;
 		gap: 0.4rem;
 		color: var(--sl-color-gray-1);
-		font: 500 1rem / 1.5 var(--ow-display);
+		font: 600 var(--sl-text-base) / 1.5 var(--sl-font), system-ui, sans-serif;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 	a:hover {
 		color: var(--sl-color-text-accent);
+	}
+	.support {
+		padding: 0.4rem 0.95rem;
+		border-radius: var(--corner-button);
+		background: var(--box);
+		color: var(--ink);
+	}
+	.support:hover {
+		color: var(--ink);
+		filter: brightness(1.08);
 	}
 </style>

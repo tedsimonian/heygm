@@ -7,6 +7,8 @@ import {
   sealRecovery,
 } from "./recoveryArchive";
 
+const GOOGLE_ACCESS_KEY = ["ya29", "invented-calendar-credential"].join(".");
+
 // Intent: INF-1109's encrypted recovery with a separately held, independent key;
 // neither a native root nor permissions may hitch a ride in the recovered data.
 function contents(): RecoveryContents {
@@ -20,7 +22,7 @@ function contents(): RecoveryContents {
         label: "Planning calendar",
         discoverable: true,
         environment: "Personal",
-        value: Buffer.from("ya29.invented-calendar-credential").toString("base64"),
+        value: Buffer.from(GOOGLE_ACCESS_KEY).toString("base64"),
       },
     ],
     history: [
@@ -43,7 +45,7 @@ describe("encrypted recovery archive", () => {
     const input = contents();
     const files = sealRecovery(input);
     expect(openRecovery(files.archive, files.key)).toEqual(input);
-    expect(files.archive.includes(Buffer.from("ya29.invented-calendar-credential"))).toBe(false);
+    expect(files.archive.includes(Buffer.from(GOOGLE_ACCESS_KEY))).toBe(false);
     expect(files.archive.includes(Buffer.from(input.values[0]?.value ?? ""))).toBe(false);
     expect(files.archive.includes(Buffer.from("Planning calendar"))).toBe(false);
     expect(files.archive.includes(files.key)).toBe(false);

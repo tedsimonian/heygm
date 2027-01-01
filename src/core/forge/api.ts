@@ -190,7 +190,7 @@ const REPOSITORY_PATH = "/repos/{owner}/{repo}";
 export const GITHUB_RERUN = /^actions\/(?:runs\/\d+\/rerun(?:-failed-jobs)?|jobs\/\d+\/rerun)$/;
 
 const SCOPE =
-  "A read reaches whatever the sign-in may read through the REST API; a write to this task's own project goes at once, and any other waits on the captain's click.";
+  "A read reaches whatever the sign-in may read through the REST API; a write to this task's own project goes at once, and any other waits on the user's click.";
 
 function refuse(why: string): never {
   throw new ForgeError("refused", why);

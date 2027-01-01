@@ -4,8 +4,13 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, overflows, type Rect, resizeWindow, settled, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { atRest, dockBody, dockTitle, expandDock } from "./rails";
-import { CARD_WIDTH_PROMPT_MARKER, cardWidths, WIDTH_CARD_TITLES } from "./scenarios/cardWidths";
+import { atRest, closeAdvanced, dockBody, dockTitle, expandDock, openCardRest } from "./rails";
+import {
+  CARD_WIDTH_PROMPT_MARKER,
+  cardWidths,
+  WIDTH_CARD_FIGURE,
+  WIDTH_CARD_TITLES,
+} from "./scenarios/cardWidths";
 import { cardSurface, pager, showCard, shownCard } from "./stack";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
@@ -49,17 +54,32 @@ test("a wide card's table is reachable whole at the smallest window, and the rai
   const original = await resizeWindow(app, page, await minimumWindowSize(app));
   try {
     await showCard(page, WIDTH_CARD_TITLES.wide);
+    // The card keeps the figure, whole across its body.
     const frame = body(page, WIDTH_CARD_TITLES.wide);
-    const table = frame.getByRole("table");
-    await expect(table).toBeVisible();
-    // No column of it is cut off: it lies inside the card's body, which has
-    // no sideways scroll to hide a part behind.
-    const boxes = await settled(page, async () => ({
-      table: await boxOf(table),
+    const figure = frame.getByRole("img", { name: WIDTH_CARD_FIGURE });
+    await expect(figure).toBeVisible();
+    await expect(frame.getByRole("table")).toHaveCount(0);
+    const drawn = await settled(page, async () => ({
+      figure: await boxOf(figure),
       body: await boxOf(cardBodyElement(page, WIDTH_CARD_TITLES.wide)),
     }));
-    expect(within(boxes.table, boxes.body)).toEqual([]);
+    expect(within(drawn.figure, drawn.body)).toEqual([]);
     expect(await overflows(frame.locator(":root"))).toBe(0);
+    // Its table waits in Advanced information, and no column of it is cut
+    // off there: it lies inside its frame, and neither the frame nor the
+    // panel has a sideways scroll to hide a part behind.
+    const rest = await openCardRest(page);
+    const table = rest.getByRole("table");
+    await expect(table).toBeVisible();
+    const panel = page.locator('[data-advanced-panel] [data-advanced-shown="more"]');
+    const boxes = await settled(page, async () => ({
+      table: await boxOf(table),
+      frame: await boxOf(rest.owner()),
+    }));
+    expect(within(boxes.table, boxes.frame)).toEqual([]);
+    expect(await overflows(rest.locator(":root"))).toBe(0);
+    expect(await overflows(panel)).toBe(0);
+    await closeAdvanced(page);
     // Returning to regular still cannot fit beside the docks here. Do not
     // offer an edge action that leaves the panels folded (FI3-530).
     await expect(page.locator("[data-rail-tab]")).toHaveCount(0);

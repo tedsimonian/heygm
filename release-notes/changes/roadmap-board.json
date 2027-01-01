@@ -1,0 +1,16 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "roadmap-board",
+      "kind": "improvement",
+      "area": "projects",
+      "title": "See your whole game on one Roadmap",
+      "body": "Path is now called Roadmap. The eight steps of your game are cartridges on a circuit board, and the GM stands on the step you are in. Each step says Done, You are here or Up next. What you can choose now is in one box beside the map, with one yellow button, so you do not have to scroll to find it.",
+      "noPicture": "The look of these screens is still being chosen, so a picture now would soon show something else.",
+      "noDocsSite": "The public help pages for making a game are not written yet, and no page describes this screen.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

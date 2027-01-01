@@ -47,7 +47,7 @@ type Computer = (typeof COMPUTERS)[number];
 
 const STEPS = [
   "read",
-  "leave for the first mate's computer",
+  "leave for the GM's computer",
   "leave for the other computer",
   "move to mini",
   "move to studio",
@@ -57,11 +57,7 @@ const STEPS = [
   "close",
 ] as const;
 type Step = (typeof STEPS)[number];
-const STARTS = [
-  "on the first mate's computer",
-  "on mini",
-  "left mini on an older version",
-] as const;
+const STARTS = ["on the GM's computer", "on mini", "left mini on an older version"] as const;
 type Start = (typeof STARTS)[number];
 
 const database = new TaskService({ db: openInMemoryDatabase(), strict: true });
@@ -84,7 +80,7 @@ class Walk {
   private readonly gone = new Set<string>();
 
   constructor(start: Start) {
-    if (start !== "on the first mate's computer") this.record = { ...seeded, deviceId: "mini" };
+    if (start !== "on the GM's computer") this.record = { ...seeded, deviceId: "mini" };
     this.read();
     if (start !== "left mini on an older version") return;
     // That version replaced the task's own words once past their days and followed nothing left behind.

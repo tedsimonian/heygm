@@ -7,12 +7,7 @@ import english from './content/i18n/en.json';
 export const collections = {
 	docs: defineCollection({
 		loader: docsLoader(),
-		schema: docsSchema({
-			extend: z.object({
-				// Shown as a badge under the page title. Leave it out for pages that are plain facts.
-				status: z.enum(['works', 'testing', 'planned']).optional(),
-			}),
-		}),
+		schema: docsSchema(),
 	}),
 	i18n: defineCollection({
 		loader: i18nLoader(),

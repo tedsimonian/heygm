@@ -11,10 +11,10 @@ import { APP_WINDOW, openWindow } from "./window";
 
 /**
  * A narrow card's head keeps its parts whole and apart (the captain's
- * report: in a small window a review card's model chip broke its name
- * letter by letter and was drawn over the task's key; design skill
- * `components/cards/ResponseCard.prompt.md`, the model chip). At the
- * window's usual size the head stays one row.
+ * report: in a small window a review card's chip broke its name letter by
+ * letter and was drawn over the task's key). At the window's usual size the
+ * head stays one row. The AI's name stands in Advanced information and never
+ * in the head (docs/advanced-information.md).
  */
 
 const TITLE = "Review the stop-older-copy change";
@@ -36,11 +36,11 @@ function headChip(words: string): Element {
 function headParts(): Record<string, Element> {
   const corner = [...inShown("[data-card-corner]").querySelectorAll("button")];
   return {
-    kind: headChip(m.uiCardKindDecision()),
+    // Who asks, in words, where a chip said the card's kind.
+    asks: inShown("[data-card-asks]"),
     finding: headChip(m.cardReviewFinding()),
-    key: inShown("[data-card-key]"),
-    meta: inShown("[data-card-meta]"),
-    model: inShown("[data-model-chip]"),
+    // The task by its name, said once: the line that repeated it is not drawn.
+    task: inShown("[data-card-key]"),
     ...Object.fromEntries(corner.map((button) => [button.getAttribute("aria-label"), button])),
   };
 }
@@ -49,8 +49,7 @@ function headParts(): Record<string, Element> {
  * Returns once the head's look has settled: every face the page asked for
  * has loaded and the stage has drawn it at rest. A part measured while its
  * face is still loading is measured in the computer's fallback, whose width
- * differs from the face the window draws in: on Linux the default mono face
- * sets the model chip's name narrower than the code font does.
+ * differs from the face the window draws in.
  */
 async function headSettled(): Promise<void> {
   await document.fonts.ready;
@@ -67,7 +66,7 @@ function overlaps(): string[] {
   );
 }
 
-test("a narrow card keeps its head's model chip whole and clear of the key and buttons", async () => {
+test("a narrow card keeps its head's chip whole and clear of the task's name and buttons", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, card: CARD, model: MODEL }));
   // The core records that the captain saw the card, as it does.
   bridge.answer("inf:cards:seen-update", { ok: true });
@@ -76,13 +75,16 @@ test("a narrow card keeps its head's model chip whole and clear of the key and b
   await expect.element(page.getByRole("region", { name: CARD, exact: true })).toBeVisible();
   await headSettled();
 
-  const whole = box(inShown("[data-model-chip]"));
+  expect(inShown("[data-card-head]").textContent).not.toContain(MODEL);
+  const whole = box(headChip(m.cardReviewFinding()));
   const row = middle(whole);
   for (const [name, part] of Object.entries(headParts())) {
     const off = Math.abs(middle(box(part)) - row);
     expect(off, `${name} sits on the head's one row`).toBeLessThanOrEqual(1);
   }
   expect(overlaps()).toEqual([]);
+  // One set of words says what the card is about: the work's own name.
+  expect(document.querySelectorAll("[data-card-head] [data-card-meta]")).toHaveLength(1);
 
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const edge = document.querySelector<HTMLElement>('[data-card-layer] [data-card-edge="right"]');
@@ -93,10 +95,11 @@ test("a narrow card keeps its head's model chip whole and clear of the key and b
   await expect.poll(() => box(layer).width).toBeCloseTo(CARD_DRAG_MIN, 0);
   await headSettled();
 
-  const narrow = box(inShown("[data-model-chip]"));
-  expect(narrow.width, "the model chip keeps its whole name").toBeCloseTo(whole.width, 0);
-  expect(narrow.height, "the model chip keeps its name on one line").toBeCloseTo(whole.height, 0);
-  await expect.element(inShown("[data-model-chip]")).toBeInViewport({ ratio: 1 });
+  const chip = headChip(m.cardReviewFinding());
+  const narrow = box(chip);
+  expect(narrow.width, "the chip keeps its whole name").toBeCloseTo(whole.width, 0);
+  expect(narrow.height, "the chip keeps its name on one line").toBeCloseTo(whole.height, 0);
+  await expect.element(chip as HTMLElement).toBeInViewport({ ratio: 1 });
   expect(overlaps()).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

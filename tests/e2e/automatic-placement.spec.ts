@@ -32,6 +32,7 @@ import { seedQuotaFixture } from "./quotaFixtures";
 import { reportLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./scenarios/gitStatus";
+import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
@@ -374,7 +375,7 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
     env: { ...crew.env, ...SHORT_TICK },
   });
   const mock = app.mockProvider;
-  if (!mock) throw new Error("Asking Firstmate needs the mock provider");
+  if (!mock) throw new Error("Asking GM needs the mock provider");
   const title = "Fix the ledger footer";
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
@@ -458,7 +459,7 @@ test("a task in an Automatic project that requires a system no computer runs wai
   const required = here === "macos" ? "linux" : "macos";
   const app = await launchApp({ scenarios: [gitStatus], userDataDir, withMockProvider: true });
   const mock = app.mockProvider;
-  if (!mock) throw new Error("Asking Firstmate needs the mock provider");
+  if (!mock) throw new Error("Asking GM needs the mock provider");
   const title = "Compare the test failures on main";
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
@@ -536,15 +537,15 @@ test("a task in an Automatic project naming a model no computer serves waits, an
   seedAutomaticProject(userDataDir);
   const app = await launchApp({ scenarios: [gitStatus], userDataDir, withMockProvider: true });
   const mock = app.mockProvider;
-  if (!mock) throw new Error("Asking Firstmate needs the mock provider");
-  const title = "Find why the phone hides the crew";
+  if (!mock) throw new Error("Asking GM needs the mock provider");
+  const title = "Find why the phone hides the helpers";
   // The hermetic app's models.json defines no such model, so nothing serves it.
   const named = `${MOCK_PROVIDER_ID}/mock-9`;
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
   try {
     // e2e-typed-words: the captain's own ask for the work on a model they name
-    const words = "Find why the phone hides the crew, on mock-9.";
+    const words = "Find why the phone hides the helpers, on mock-9.";
     await waitForFirstmateIdle(app.page);
     const answer = mock.scriptFirstmateTurn(
       served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -553,7 +554,7 @@ test("a task in an Automatic project naming a model no computer serves waits, an
           name: "spawn_crewmate",
           args: {
             title,
-            goal: "The reason the phone hides the crew is found.",
+            goal: "The reason the phone hides the helpers are found.",
             user_words: words,
             repo_id: "repo-ledger",
             shape: { skipped_plan_because: "A bounded look", override_model_id: named },
@@ -644,7 +645,7 @@ test("upgrading Dynamic routing off keeps work at home on its signed-in account 
     );
     expect(accountId).toBe("acct_crew");
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await app.page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(app.page, "models");
     const savedPins = app.page.locator("[data-dormant-pins]");
     await expect(savedPins).toBeVisible();
     await expect(app.page.locator('[data-setting="dynamic-routing"]')).toHaveCount(0);

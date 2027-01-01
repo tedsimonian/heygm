@@ -243,7 +243,7 @@ function answeredWhileQueued(core: CrewCore, inboxIds: readonly number[]): strin
     if (!line?.contributor) return [];
     return [
       // i18n-exempt: a line of a crewmate's prompt, served to its model
-      `On card "${facts.card.title}" (${facts.card.id}), ${line.contributor.label} already answered the captain's message ${facts.card.messageId} (message ${line.id}): "${line.text}" Do not answer it again; write on its thread only with something new, as a comment.`,
+      `On card "${facts.card.title}" (${facts.card.id}), ${line.contributor.label} already answered the user's message ${facts.card.messageId} (message ${line.id}): "${line.text}" Do not answer it again; write on its thread only with something new, as a comment.`,
     ];
   });
 }
@@ -262,9 +262,10 @@ export function directionsFor(
 ): string | undefined {
   const repoId = core.options.tasks.get(taskId)?.repoId ?? "";
   if (!core.options.knowledge) return undefined;
-  const block = renderDirections(
-    core.options.knowledge.directions.standing({ kind: "crewmate", taskId, repoId }),
-  );
+  const rows = core.options.knowledge.directions.standing({ kind: "crewmate", taskId, repoId });
+  // A plain job hears the captain's directions, never that there are none.
+  if (task?.plainJob && rows.length === 0) return undefined;
+  const block = renderDirections(rows);
   if (!block) return undefined;
   return servesDirections(
     task?.directions,
@@ -334,7 +335,7 @@ export function timeZoneNoteFor(
   task: TaskRuntime | undefined,
 ): string | undefined {
   const zone = core.options.captainTimeZone?.(core.now());
-  if (zone === undefined) return undefined;
+  if (zone === undefined || task?.plainJob) return undefined;
   const block = crewmateTimeZoneNote(zone);
   return servesDirections(
     task?.heldTimeZone,

@@ -4,6 +4,8 @@
 @import "./tokens/spacing.css";
 @import "../../../../.claude/skills/heygm-design/tokens/rails.css";
 @import "./tokens/effects.css";
+@import "./controls.css";
+@import "./cards/responseCard.css";
 @import "./reveals.css";
 @import "./voice/callControls.css";
 
@@ -18,6 +20,11 @@
   --prompt-growth: 0px;
   /* The room the last turn takes above the input while one shows. */
   --last-turn-lane: 0px;
+  /* The room a panel under the input's columns leaves over the input: the last
+     turn's whole 108px lane (LAST_TURN_LANE, app/promptGeometry.ts) and the
+     three facts' 46px (FACTS_ROW and its gap, app/work/StudioFacts.tsx). */
+  --rail-lane-turns: 154px;
+  --rail-lane: var(--rail-lane-turns);
   /* The notices' height under the input, written by HomePrompt. */
   --prompt-notices: 0px;
   --stage-lift-duration: var(--dur-fast);
@@ -51,6 +58,8 @@
    with their pages running. HomePrompt marks when the foot would stand on
    them (`data-prompt-on-panels`). */
 html[data-card-stack-open] {
+  /* All the air the stage can spare goes to the card, in a window of any height. */
+  --stage-squeeze: 144px;
   --prompt-floor: var(--prompt-floor-base);
 }
 html[data-card-stack-open][data-prompt-on-panels]
@@ -76,34 +85,6 @@ html[data-card-stack-open][data-prompt-on-panels]
   inherits: true;
   initial-value: 0px;
 }
-/* The window is translucent on macOS (docs/translucent-window.md): a shown
-   window is the system material, the preload marks the document, and the
-   body paints --material-tint over it instead of the opaque void. When the
-   person has asked macOS to reduce transparency, the void comes back. */
-html[data-window-material="translucent"] body {
-  /* The strength is the tint's actual opacity; an unset wash is clear (0%). */
-  background: color-mix(in srgb, var(--material-tint) var(--wash-strength, 0%), transparent);
-  transition: background-color var(--dur-med) var(--ease-out);
-}
-/* While Settings shows, the same one tint rises to at least 65%, so its rows
-   and quiet labels read on any desktop; a wash already stronger is kept, and
-   leaving Settings fades it back (docs/translucent-window.md, "Settings on
-   the glass"). Reduce transparency's opaque void below still wins. */
-@media (prefers-reduced-transparency: no-preference) {
-  html[data-window-material="translucent"]:has([data-screen-label="Settings"]) body {
-    background: color-mix(
-      in srgb,
-      var(--material-tint) max(var(--wash-strength, 0%), 65%),
-      transparent
-    );
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  html[data-window-material="translucent"] body {
-    background: var(--bg-0);
-  }
-}
-
 /* Focus (design skill: --focus-ring, never a browser-default outline;
    docs/keyboard.md, "Seeing where focus is"). Every control the keyboard
    reaches draws the ring; inputs keep their own focus style because it
@@ -115,8 +96,40 @@ html[data-window-material="translucent"] body {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* A button stands on an edge and sinks onto it while pressed
+   (--button-shadow, --button-press). A ghost button has no edge. */
+[data-button]:where(:not([data-button="ghost"])) {
+  box-shadow: var(--button-shadow);
+}
+[data-button]:where(:not([data-button="ghost"])):focus-visible {
+  box-shadow: var(--focus-ring), var(--button-shadow);
+}
+[data-button]:where(:not([data-button="ghost"])):active:enabled:not([aria-disabled="true"]) {
+  transform: translateY(var(--button-press));
+  box-shadow: 0 0 transparent;
+}
 [data-stage-entry="shown"] {
   border-radius: var(--radius-l);
+}
+/* A card is a cartridge: a notch in its top edge to hold it by, and the gold
+   contacts along its foot, in the air every card keeps there. */
+[data-card-shell] {
+  background-image:
+    linear-gradient(var(--acrylic-border), var(--acrylic-border)),
+    repeating-linear-gradient(90deg, var(--card-contacts) 0 9px, transparent 9px 15px);
+  background-repeat: no-repeat;
+  background-position:
+    50% 0,
+    50% 100%;
+  background-size:
+    72px 4px,
+    min(324px, 70%) 5px;
+}
+/* Icons take the pixel look's square ends and corners. */
+svg[stroke-linecap="round"],
+svg [stroke-linecap="round"] {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 /* A card's body takes focus as the place to read it (Go to the card's
    body). The card clips what lies outside its body, so the body draws the
@@ -170,6 +183,10 @@ html {
   --rail-docked-right: 0px;
   --occupied-rail-left: var(--rail-docked-left);
   --occupied-rail-right: var(--rail-docked-right);
+  /* What a card in the middle keeps clear, and how far that middle stands
+     from the window's; the side place moves both (app/side/sidePlace.css). */
+  --stage-rails: calc(2 * max(var(--occupied-rail-left), var(--occupied-rail-right)));
+  --stage-shift: 0px;
   --crew-stage-rail-left: var(--rail-docked-left);
   --crew-stage-rail-right: var(--rail-docked-right);
 }
@@ -222,7 +239,7 @@ html:has([data-rail="left"] > [data-create-panel-slot]:not([hidden])) {
   --rail-docked-left: var(--rail-width);
 }
 html:has(
-  [data-rail="right"]
+  [data-rail="right"]:not([data-side-place])
     > [data-side-panel]:not([data-side-panel-off-rail]):is(
       :not([data-side-panel-collapsed], [hidden]),
       [data-side-panel-held]
@@ -239,13 +256,15 @@ html:has(
    The panels return when the thread closes. The main message folds them
    the same way, with or without a card, where they would leave it under
    its narrowest width (app/promptGeometry.ts, `promptFoldsRails`), and
-   they return when the window or a smaller Size gives the room back. */
+   they return when the window or a smaller Size gives the room back.
+   The quiet studio's side place says itself whether it shows over a card
+   (app/side/sidePlace.css). */
 html[data-rails-folded] {
   --occupied-rail-left: 0px;
   --occupied-rail-right: 0px;
 }
 html[data-rails-folded]:not([data-rails-folded-for-settings])
-  [data-rail]:has(
+  [data-rail]:not([data-side-place]):has(
     > :is([data-side-panel], [data-create-panel-slot], [data-rail-more]):not([hidden])
   ) {
   width: 0;
@@ -262,7 +281,7 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
 /* Only what a rail draws takes the pointer: its panels, the create-your-own-
    panel slot and More. The rest of its column, such as the space above
    collapsed headers at its foot, is the stage, where the crew under it are
-   read and pressed as anywhere else (docs/crew-orbits.md). */
+   read and pressed as anywhere else (docs/crew-stage.md). */
 [data-rail] {
   flex: 0 0 auto;
   box-sizing: border-box;
@@ -310,12 +329,26 @@ html[data-rails-folded-for-settings] [data-rail="right"] {
 /* An expanded panel beside the input (docs/renderer.md, "Expanded panels
    beside the input"): where the input shares the columns of a rail with
    an expanded panel (`data-rail-lifted`, app/promptFoot.ts), that rail
-   ends --space-4 above the input's top less the last turn's whole 108px
-   lane (LAST_TURN_LANE, app/promptGeometry.ts), kept whether a turn shows
-   or not, so a message coming or fading never moves it. It eases there
+   ends --space-4 above the input's top less the whole lane of what stands
+   over it (`--rail-lane`), kept whether a turn shows or not, so a message coming or fading never moves it. It eases there
    with the rail's padding, and follows the composer's growth at once. */
+/* The start button's row over the input (game/GoOn.tsx). */
+:root:has([data-game-go-on]) {
+  --rail-lane: calc(var(--rail-lane-turns) + 52px);
+}
+/* One round stands over the facts there (app/lastTurn.css). */
+@media (max-height: 860px) {
+  :root {
+    --rail-lane-turns: 108px;
+  }
+}
 [data-rail][data-rail-lifted] {
-  padding-bottom: calc(var(--prompt-floor) + var(--prompt-height) + 108px + var(--space-4));
+  padding-bottom: calc(
+    var(--prompt-floor) +
+    var(--prompt-height) +
+    var(--rail-lane) +
+    var(--space-4)
+  );
   margin-bottom: var(--prompt-growth);
 }
 /* A maximized card (design skill ResponseCard, "Maximize") puts the main
@@ -396,20 +429,20 @@ html[data-card-maximized] [data-prompt-notices] {
   position: relative;
   flex: 0 0 auto;
   width: calc(var(--rail-width) - var(--space-3) * 2);
-  height: calc(var(--space-8) + var(--space-5));
+  min-height: calc(var(--space-8) + var(--space-5));
   animation: in-place-fade var(--dur-med) var(--ease-out);
 }
 [data-create-panel-slot-ask] {
   appearance: none;
   box-sizing: border-box;
   width: 100%;
-  height: 100%;
-  padding: 0 var(--space-6);
+  min-height: inherit;
+  padding: var(--space-1) var(--space-6);
   border: 1px dashed var(--line-2);
   border-radius: var(--radius-l);
   background: transparent;
   font: inherit;
-  line-height: var(--leading-tight);
+  line-height: 1.3;
   text-align: center;
   cursor: pointer;
   display: flex;
@@ -452,6 +485,17 @@ html[data-card-maximized] [data-prompt-notices] {
 [data-voice-input-field]::placeholder {
   text-align: center;
   color: var(--fg-3);
+}
+/* A hint that names a key is drawn over the field with the key itself, so
+   the placeholder's own words only hold the place for a screen reader. */
+[data-keyed-hint]::placeholder {
+  color: transparent;
+}
+[data-composer-hint] {
+  color: var(--fg-3);
+}
+[data-voice-input-field] + [data-composer-hint] {
+  text-align: center;
 }
 
 /* Stage reveals never own geometry, the pager, or close-out. Keyed surfaces
@@ -678,4 +722,30 @@ html[data-panel-dragging] iframe {
 
 [data-side-panel-placement-y="bottom"]:not([hidden]) ~ [data-rail-more] {
   margin-top: 0;
+}
+
+/* A fold's mark is the app's own chevron; a record's folds draw theirs. */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+:where(summary:not(.fm-record-fold > *, .fm-record-parts > *))::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: var(--space-2);
+  background: var(--fg-3);
+  mask: var(--control-chevron);
+  rotate: -90deg; /* physical: the :dir(rtl) rule below turns it the other way */
+  transition: rotate var(--dur-fast) var(--ease-out);
+}
+:where(summary:dir(rtl))::before {
+  rotate: 90deg; /* physical: the other half of the turn above */
+}
+:where(details[open] > summary)::before {
+  rotate: none;
 }

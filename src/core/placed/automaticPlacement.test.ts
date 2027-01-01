@@ -1495,7 +1495,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
         { router: routing(serves, substitutes) },
       );
       try {
-        const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+        const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
         expect(await w.start(task, named)).toMatchObject({
           computerId: null,
           routed: serves.result,
@@ -1510,7 +1510,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
     it("waits, naming the model, when no computer serves it", async () => {
       const w = pickWorld(undefined, { router: routing(substitutes, substitutes) });
       try {
-        const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+        const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
         expect(await w.start(task, named)).toEqual({
           wait: placementNamedModelWait(fable),
           namedUnserved: fable,
@@ -1528,7 +1528,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
         router: { ...router, preview: () => here } as unknown as Router,
       });
       try {
-        const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+        const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
         expect(await w.start(task, named)).toMatchObject({ computerId: null });
         const committed = w.tasks.get(task.id)?.placement;
         expect(committed).not.toBeNull();
@@ -1580,7 +1580,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
           { router: routing(exact, collision) },
         );
         try {
-          const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+          const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
           expect(await w.start(task, byKey)).toMatchObject({ computerId: null });
           expect(w.tasks.get(task.id)?.placement?.snapshot.model).toEqual({
             provider: "anthropic-claude",
@@ -1600,7 +1600,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
           router: { ...router, preview: () => here } as unknown as Router,
         });
         try {
-          const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+          const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
           expect(await w.start(task, byKey)).toMatchObject({ computerId: null });
           here = collision;
           expect(await w.start(w.tasks.get(task.id) ?? task, byKey)).toMatchObject({
@@ -1629,7 +1629,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
           router: { ...router, preview: () => here } as unknown as Router,
         });
         try {
-          const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+          const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
           expect(await w.start(task, byCustomKey)).toMatchObject({ computerId: null });
           expect(w.tasks.get(task.id)?.placement?.snapshot.model).toEqual({
             provider: "fm-custom-0123456789abcdef",
@@ -1653,7 +1653,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
           router: { ...router, preview: () => here } as unknown as Router,
         });
         try {
-          const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+          const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
           expect(await w.start(task, byKey)).toMatchObject({ computerId: null });
           const committed = w.tasks.get(task.id)?.placement;
           // The anthropic-claude sign-in went away; the custom provider still serves its model.
@@ -1676,7 +1676,7 @@ describe("Automatic asks the decision model which computer starts a new task", (
         localFacts: async () => ({ ...facts, projectAccess: "unavailable" }),
       });
       try {
-        const task = w.task("fable", "Find why the phone hides the Mac mini's crew");
+        const task = w.task("fable", "Find why the phone hides the Mac mini's helpers");
         expect(await w.start(task, named)).toEqual({ wait: MODEL_WAIT });
       } finally {
         w.dispose();

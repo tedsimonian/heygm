@@ -58,7 +58,7 @@ const WORDS = "watch the stable tag every day";
 /** What the rule says each case does: worked out from the naming alone. */
 const EXPECTED: Record<Naming, { schedule: string; costLimit: string }> = {
   captain: { schedule: "enabled", costLimit: "set" },
-  empty: { schedule: "draft", costLimit: "not the captain's" },
+  empty: { schedule: "draft", costLimit: "not the user's" },
   omitted: { schedule: "refused", costLimit: "refused" },
 };
 
@@ -150,8 +150,8 @@ describe("a first mate action takes the captain's authority only from the messag
       ? "refused"
       : limited.includes("has no cost limit")
         ? "set"
-        : limited.includes("only on the captain's words")
-          ? "not the captain's"
+        : limited.includes("only on the user's words")
+          ? "not the user's"
           : limited;
     expect({ schedule, costLimit }).toEqual(EXPECTED[naming]);
     if (naming === "omitted") {
@@ -185,7 +185,7 @@ type SourceNaming =
   | "earlier and report";
 
 const CAPTAINS = { schedule: "enabled", costLimit: "set" };
-const NONE = { schedule: "draft", costLimit: "not the captain's" };
+const NONE = { schedule: "draft", costLimit: "not the user's" };
 const REFUSED = { schedule: "refused", costLimit: "refused" };
 
 /** What the rule says each turn and naming does, typed from the rule's sentences. */
@@ -382,8 +382,8 @@ describe("each source a turn holds keeps its own authority", () => {
       ? "refused"
       : limited.includes("has no cost limit")
         ? "set"
-        : limited.includes("only on the captain's words")
-          ? "not the captain's"
+        : limited.includes("only on the user's words")
+          ? "not the user's"
           : limited;
     expect({ schedule, costLimit }).toEqual(expected);
   });

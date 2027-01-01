@@ -93,7 +93,7 @@ const LIVE_VALIDATION = {
       },
       scenario: {
         id: "preview",
-        source: "the captain's ask",
+        source: "the user's ask",
         importance: "required",
         action: "Open the preview",
         expected: "The chart draws",

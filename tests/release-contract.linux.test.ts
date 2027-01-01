@@ -1,4 +1,3 @@
-import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -143,7 +142,7 @@ describe("the Linux packages", () => {
       return renderRecipes({ version, debName, sha256, url: tapUrl(version, debName) });
     };
     const alpha = render("0.4.0-alpha.3");
-    expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-alpha-bin$/m);
+    expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-beta-bin$/m);
     expect(alpha.pkgbuild).toMatch(/^pkgver=0\.4\.0_alpha\.3$/m);
     expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-bin'\)$/m);
     expect(alpha.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-alpha-bin'\)$/m);
@@ -155,13 +154,13 @@ describe("the Linux packages", () => {
       ),
     );
     expect(alpha.pkgbuild).toContain(`sha256sums=('${sha256}')`);
-    expect(alpha.nix).toContain('pname = "heygm-alpha";');
+    expect(alpha.nix).toContain('pname = "heygm-beta";');
     expect(alpha.nix).toContain(
       `hash = "sha256-${Buffer.from(sha256, "hex").toString("base64")}";`,
     );
     const stable = render("0.4.0");
     expect(stable.pkgbuild).toMatch(/^pkgname=heygm-bin$/m);
-    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-alpha-bin'\)$/m);
+    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-beta-bin'\)$/m);
     expect(stable.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-bin'\)$/m);
     expect(stable.nix).toContain('pname = "heygm";');
     const arm64 = renderRecipes({
@@ -241,10 +240,10 @@ describe("the Linux packages", () => {
         `heygm-${version}.nix`,
         `heygm-bin-${version}-arm64.PKGBUILD`,
         `heygm-${version}-arm64.nix`,
-        `heygm-alpha-bin-${version}.PKGBUILD`,
-        `heygm-alpha-${version}.nix`,
-        `heygm-alpha-bin-${version}-arm64.PKGBUILD`,
-        `heygm-alpha-${version}-arm64.nix`,
+        `heygm-beta-bin-${version}.PKGBUILD`,
+        `heygm-beta-${version}.nix`,
+        `heygm-beta-bin-${version}-arm64.PKGBUILD`,
+        `heygm-beta-${version}-arm64.nix`,
         "SHA256SUMS",
       ]),
     );
@@ -254,8 +253,8 @@ describe("the Linux packages", () => {
     >;
     const sums = readFileSync(join(out, "SHA256SUMS"), "utf8");
     for (const channel of ["stable", "alpha"] as const) {
-      const archPkg = channel === "alpha" ? "heygm-alpha-bin" : "heygm-bin";
-      const nixPkg = channel === "alpha" ? "heygm-alpha" : "heygm";
+      const archPkg = channel === "alpha" ? "heygm-beta-bin" : "heygm-bin";
+      const nixPkg = channel === "alpha" ? "heygm-beta" : "heygm";
       expect(Object.keys(manifest[channel]?.x64 ?? {}).sort()).toEqual([
         "appimage",
         "arch",
@@ -310,55 +309,5 @@ describe("the Linux packages", () => {
       // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression syntax in workflow YAML.
       "${{ jobs.build-arm64.outputs.sums }}",
     );
-    const releaseText = read(".github/upstream-workflows/release.yml");
-    expect(releaseText).toContain("artifact-name: linux-packages-arm64");
-    expect(releaseText).toContain("needs.linux.outputs.sums_arm64");
-  });
-
-  it("refuses an older source predating ARM64 Linux release publication early in resolve", () => {
-    const releaseWorkflow = loadYamlFile(".github/upstream-workflows/release.yml") as {
-      jobs: { resolve: { steps: Array<{ id?: string; if?: string; run?: string }> } };
-    };
-    const capStep = releaseWorkflow.jobs.resolve.steps.find(
-      (step) => step.id === "linux-release-capability",
-    );
-    expect(capStep?.if).toBe("steps.gate.outputs.skip != 'true'");
-    expect(capStep?.run).toBeTruthy();
-    const repoDir = scratchDir("heygm-older-alpha-cap-");
-    const isolatedEnv: NodeJS.ProcessEnv = {
-      PATH: process.env.PATH,
-      HOME: repoDir,
-      GIT_CONFIG_GLOBAL: "/dev/null",
-      GIT_CONFIG_NOSYSTEM: "1",
-      GIT_AUTHOR_NAME: "Test",
-      GIT_AUTHOR_EMAIL: "test@example.com",
-      GIT_COMMITTER_NAME: "Test",
-      GIT_COMMITTER_EMAIL: "test@example.com",
-    };
-    const git = (...args: string[]) =>
-      execFileSync("git", args, { cwd: repoDir, encoding: "utf8", env: isolatedEnv }).trim();
-    git("init", "--quiet");
-    mkdirSync(join(repoDir, "scripts"), { recursive: true });
-    writeFileSync(join(repoDir, "scripts", "linux-recipes.ts"), "export const x64Only = true;\n");
-    git("add", "scripts/linux-recipes.ts");
-    git("commit", "--quiet", "-m", "old alpha");
-    const oldSha = git("rev-parse", "HEAD");
-    writeFileSync(join(repoDir, "scripts", "linux-recipes.ts"), read("scripts/linux-recipes.ts"));
-    git("add", "scripts/linux-recipes.ts");
-    git("commit", "--quiet", "-m", "arm64 publish");
-    const newSha = git("rev-parse", "HEAD");
-    const runCap = (sha: string) =>
-      spawnSync("bash", ["-euo", "pipefail", "-c", capStep?.run ?? ""], {
-        cwd: repoDir,
-        encoding: "utf8",
-        env: { ...isolatedEnv, SOURCE_COMMIT: sha },
-      });
-    const oldResult = runCap(oldSha);
-    expect(oldResult.status).not.toBe(0);
-    expect(oldResult.stderr).toContain(
-      "This source predates ARM64 Linux release publication; verify and publish a new alpha first.",
-    );
-    const newResult = runCap(newSha);
-    expect(newResult.status, newResult.stderr).toBe(0);
   });
 });

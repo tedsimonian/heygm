@@ -1,5 +1,6 @@
 import type { PushPayload } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, presetKeymap } from "@shared/keymap";
+import { NEW_PROFILE_PRESET } from "@shared/keyPresets";
 import { DEFAULT_AMBIENT_STYLE, DEFAULT_CREW_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
@@ -54,12 +55,12 @@ describe("ShellPreferencesService", () => {
     expect(pushed.appearance.theme).toBe("light");
   });
 
-  it("records only deviations: hiding writes true, showing again deletes the key", () => {
+  it("keeps the choice for a panel either way, since Tasks and Activity start hidden", () => {
     const { service, settings } = setup();
     service.setPanelHidden("now", true);
     expect(settings.getLayout().hiddenPanels).toEqual({ now: true });
     service.setPanelHidden("now", false);
-    expect(settings.getLayout().hiddenPanels).toEqual({});
+    expect(settings.getLayout().hiddenPanels).toEqual({ now: false });
   });
 
   // INF-2344: the arrangement is written once from where the rails drew each
@@ -159,8 +160,11 @@ describe("ShellPreferencesService", () => {
 
   it("keeps the keys a person changed in their own row, outside the value it pushes", () => {
     const { service, pushes } = setup();
-    // A new profile starts on Vim (INF-3547's accepted plan).
-    expect(service.keymap()).toEqual({ saved: presetKeymap("vim"), unreadable: false });
+    // A new profile starts on the Standard keys (docs/keyboard.md, "Presets").
+    expect(service.keymap()).toEqual({
+      saved: presetKeymap(NEW_PROFILE_PRESET),
+      unreadable: false,
+    });
     const changed = {
       ...DEFAULT_SAVED_KEYMAP,
       keys: { "commands.search": [{ key: "p", meta: true }], "settings.open": [] },

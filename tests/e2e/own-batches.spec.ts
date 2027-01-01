@@ -24,6 +24,7 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
+import { openAdvancedTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ownBatch,
@@ -33,6 +34,7 @@ import {
   ownBatchTask,
   ownBatchTitle,
 } from "./scenarios/ownBatch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { completionAction, factsStrip, showCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -173,6 +175,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
         .locator("[data-card-layer]")
         .getByRole("button", { name: MERGE_WORDS.batch, exact: true }),
     ).toBeVisible();
+    await openAdvancedTab(page, "ai");
     const link = factsStrip(cardBody(page, ownBatchTitle("dates"))).change.getByRole("link", {
       name: branch,
     });
@@ -302,7 +305,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
 
     // Settings shows the held batch under the project, and every control answers to keys.
     await pressKey(page.getByRole("button", { name: "Settings" }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Projects" }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     await pressKey(projectLine(page, "repo-meterlab").getByRole("button"), "Enter");
     const row = projectSettings(page, "repo-meterlab");
     await expect(row.getByText(BATCH_OWN_WORDS.note)).toBeVisible();
@@ -425,6 +428,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
       "Settings",
     );
     await showCard(page, ownBatchTitle("axis"));
+    await openAdvancedTab(page, "ai");
     const axisStrip = factsStrip(cardBody(page, ownBatchTitle("axis")));
     await expect(axisStrip.batch).toHaveText(BATCH_CHECK_WORDS.sentBack(1), { timeout: 30_000 });
     const history = axisStrip.strip.locator('[data-history="batch"]');

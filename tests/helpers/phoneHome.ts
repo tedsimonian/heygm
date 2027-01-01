@@ -214,7 +214,7 @@ export async function startPhoneHome(
   /** INF-5265: the cards `homes-card` made on this home. */
   let homesCards = 0;
   // The invented token the stand-in calendar receives; no request leaves this process.
-  const SECRET_TOKEN = "ya29.invented-phone-calendar-token";
+  const SECRET_TOKEN = ["ya29", "invented-phone-calendar-token"].join(".");
   const secretSends: string[] = [];
   let secretsReady = false;
   // INF-3830 piece 2: the panel library this checkout builds, which the computer answers the phone as its own build's.
@@ -1518,7 +1518,7 @@ export async function startPhoneHome(
                 target: "Harbour office",
                 title: "Post the new chart at the harbour office",
                 consequence: "Skippers keep reading the old chart until it is posted.",
-                whyOnlyYou: "The crew cannot reach the noticeboard inside the harbour office.",
+                whyOnlyYou: "The helpers cannot reach the noticeboard inside the harbour office.",
                 instructions: ["Print the new chart and pin it beside the old one."],
                 criterion: "The new chart hangs at the harbour office.",
                 prerequisites: [],
@@ -1613,7 +1613,7 @@ export async function startPhoneHome(
           );
           if (contributed.effect !== "reply-only") {
             throw new Error(
-              `the survey crewmate's line was not written: ${JSON.stringify(contributed)}`,
+              `the survey helper's line was not written: ${JSON.stringify(contributed)}`,
             );
           }
           result = {
@@ -1649,7 +1649,7 @@ export async function startPhoneHome(
             );
           cardIDs.flip = core.services.supervisor.addFirstmateCard({
             id: "phone-flip",
-            title: "Yes, crewmates on the Mac mini are waiting in its test line",
+            title: "Yes, helpers on the Mac mini are waiting in its test line",
             body: "<p>Four builds wait in the Mac mini's test line behind one long check.</p>",
             actions: [
               { id: "backlog", label: "Move the four newest builds to the backlog" },
@@ -1674,7 +1674,7 @@ export async function startPhoneHome(
             offerId:
               core.services.supervisor.cards.snapshot().find((card) => card.id === cardIDs.flip)
                 ?.offerId ?? null,
-            title: "Yes, crewmates on the Mac mini are waiting in its test line",
+            title: "Yes, helpers on the Mac mini are waiting in its test line",
             mate: "I can't see the mini's live memory from here, so I don't know yet. I'll update this card with the answer.",
           };
           break;
@@ -1682,7 +1682,7 @@ export async function startPhoneHome(
         // The first mate revises that card with the answer: same id, new body, so a new offer. The question
         // still waits, so the revision carries its answer naming it, which the thread shows after the revised line.
         case "POST flip-card-revise": {
-          const title = "Yes, crewmates on the Mac mini are waiting in its test line";
+          const title = "Yes, helpers on the Mac mini are waiting in its test line";
           const added = "The Mac mini has memory to spare: it is not running out.";
           core.services.supervisor.addFirstmateCard({
             id: cardIDs.flip,
@@ -1862,7 +1862,7 @@ export async function startPhoneHome(
           const title = "The harbour survey route";
           const line = "Four builds wait.";
           const route =
-            "The survey boat leaves the north basin at first light and follows the marked channel past the breakwater, the fuel dock and the old lighthouse, then turns east along the shoal where the depth readings changed after the winter storms. The crew records each reading against last year's chart, notes every buoy that drifted, and photographs the harbour wall where the stones moved. Once the boat is back the readings go to the harbour office, which decides whether the channel needs dredging before the summer traffic starts.";
+            "The survey boat leaves the north basin at first light and follows the marked channel past the breakwater, the fuel dock and the old lighthouse, then turns east along the shoal where the depth readings changed after the winter storms. The helpers record each reading against last year's chart, notes every buoy that drifted, and photographs the harbour wall where the stones moved. Once the boat is back the readings go to the harbour office, which decides whether the channel needs dredging before the summer traffic starts.";
           core.services.supervisor.addFirstmateCard({
             id: "phone-long-text",
             title,
@@ -1979,7 +1979,7 @@ export async function startPhoneHome(
         case "POST draft-card": {
           await clearPhoneCards(core);
           const title = "Book the harbour survey";
-          const part = "The harbour survey needs two answers before the crew books the boat.";
+          const part = "The harbour survey needs two answers before the helpers book the boat.";
           // The core names the card itself (`card-fm-` before the id given), and every draft command reads it by that name.
           draftCardId = core.services.supervisor.addFirstmateCard({
             id: "phone-draft-card",
@@ -2076,7 +2076,7 @@ export async function startPhoneHome(
             ],
             [
               "Tomorrow morning",
-              "The crew can watch the first hour of reports. Two other changes are waiting behind this one and would go out together. The release notes need one more picture.",
+              "The helpers can watch the first hour of reports. Two other changes are waiting behind this one and would go out together. The release notes need one more picture.",
             ],
             [
               "After the weekend",
@@ -2090,13 +2090,13 @@ export async function startPhoneHome(
           cardIDs.field = core.services.supervisor.addFirstmateCard({
             id: "phone-field-card",
             title,
-            body: `<p>Choose when the next release goes out. Each window trades speed against how closely the crew can watch it.</p>
+            body: `<p>Choose when the next release goes out. Each window trades speed against how closely the helpers can watch it.</p>
               ${sections.map(([head, text]) => `<h3>${head}</h3><p>${text}</p>`).join("\n")}
               <fieldset data-inf-options-only><legend>Which window?</legend>
               <label><input type="radio" name="window" required value="tonight"> Tonight</label>
               <label><input type="radio" name="window" required value="morning"> Tomorrow morning</label>
               <label><input type="radio" name="window" required value="weekend"> After the weekend</label></fieldset>
-              <label for="crew-note">Anything the crew should know</label>
+              <label for="crew-note">Anything the helpers should know</label>
               <input id="crew-note" name="crew-note" style="display:block;width:100%;box-sizing:border-box">`,
             actions: [
               { id: "ship", label: "Use this window", default: true },
@@ -2116,7 +2116,7 @@ export async function startPhoneHome(
             id: "phone-marked-card",
             title,
             holdsPlace: true,
-            body: "<p>The harbour master asks which berth the crew wants.</p>",
+            body: "<p>The harbour master asks which berth the helpers want.</p>",
             actions: [
               { id: "north", label: "North berth", default: true },
               { id: "south", label: "South berth" },
@@ -2412,7 +2412,7 @@ export async function startPhoneHome(
               [card.id],
             );
           const supervisor = core.services.supervisor;
-          const reason = "The crewmate on this task answered it under its own card.";
+          const reason = "The helper on this task answered it under its own card.";
           const id = supervisor.addFirstmateCard({
             id: "meter-plan",
             title: "The meter reads kWh",

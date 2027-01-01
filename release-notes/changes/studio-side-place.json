@@ -1,0 +1,22 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "studio-side-place",
+      "kind": "improvement",
+      "area": "other",
+      "title": "A quiet studio, with chat and panels one press away",
+      "body": "Your studio shows the board and a few buttons. Press Talk to your GM to open the chat, or Panels for Activity, Tasks and more; they open on the right, one at a time or two together. Your GM says in a few words what it is doing. To keep the message box and the panels open all the time, switch on Keep everything open on the studio in Settings, Appearance.",
+      "picture": {
+        "dark": "studio-side-place-dark.webp",
+        "light": "studio-side-place-light.webp",
+        "alt": "The studio board on the left and the chat on the right, with four buttons that start a message over the message box"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

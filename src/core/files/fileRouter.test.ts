@@ -341,7 +341,7 @@ describe("the files command at the home", () => {
     // A file only the captain can read: in a folder of theirs closed to every other user.
     const project = join(home.home, "Projects", "private");
     mkdirSync(project, { recursive: true, mode: 0o700 });
-    writeFileSync(join(project, "plan.txt"), "the captain's plan", { mode: 0o600 });
+    writeFileSync(join(project, "plan.txt"), "the user's plan", { mode: 0o600 });
     closedToBuilder.push(project);
     writeFileSync(join(home.home, "Documents", "letter.txt"), "dear");
     mkdirSync(join(home.home, ".ssh"));
@@ -419,7 +419,7 @@ describe("the files command at the home", () => {
     const full = await router.forTask("task-mini").copy("home:~/Projects/private/plan.txt");
     expect(full.data).toMatchObject({
       from: `Kun's MacBook Pro:${join(project, "plan.txt")}`,
-      size: "the captain's plan".length,
+      size: "the user's plan".length,
     });
     expect(homeReads).toHaveBeenCalledTimes(1);
   });

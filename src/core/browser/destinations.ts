@@ -208,7 +208,7 @@ export function checkOpenable(
     return {
       ok: false,
       kind: "private",
-      reason: `${url.hostname} is an address on a private network or kept for special use. This browser opens public websites and the pages a project serves on ${HERE.this} (localhost, 127.0.0.1 or a name ending in .localhost), and a private site the captain allowed by its name, never an address on a network.`,
+      reason: `${url.hostname} is an address on a private network or kept for special use. This browser opens public websites and the pages a project serves on ${HERE.this} (localhost, 127.0.0.1 or a name ending in .localhost), and a private site the user allowed by its name, never an address on a network.`,
     };
   }
   if (literal === undefined && listed(url.hostname)) return { ok: true, url };
@@ -218,7 +218,7 @@ export function checkOpenable(
     return {
       ok: false,
       kind: "insecure",
-      reason: `This browser opens a site over plain http only when it is a private site the captain allowed. Open ${secure.href} instead; if the task needs ${url.hostname} over http on an office, home or VPN network, ask the first mate in your report (needs_firstmate), naming ${url.hostname}.`,
+      reason: `This browser opens a site over plain http only when it is a private site the user allowed. Open ${secure.href} instead; if the task needs ${url.hostname} over http on an office, home or VPN network, ask the GM in your report (needs_firstmate), naming ${url.hostname}.`,
     };
   }
   return { ok: true, url };

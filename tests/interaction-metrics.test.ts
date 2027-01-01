@@ -203,7 +203,7 @@ describe("duplicate pairs", () => {
 
 describe("captain questions", () => {
   it("recognizes a question by its mark or its lead word", () => {
-    expect(isQuestion("why I'm seeing 6 idle crewmates?")).toBe(true);
+    expect(isQuestion("why I'm seeing 6 idle helpers?")).toBe(true);
     expect(isQuestion("is this consistent with the board")).toBe(true);
     expect(isQuestion("cancel the meter investigation")).toBe(false);
     expect(isQuestion("")).toBe(false);
@@ -953,7 +953,7 @@ describe("delivery rigor observability (phase 4)", () => {
     const report = [
       "verdict: findings",
       "F1 error src/a.ts:12 the meter reads a window it never bounded - auto-fix",
-      "F2 warning src/b.ts:4 this changes what the captain sees - ask-user",
+      "F2 warning src/b.ts:4 this changes what the user sees - ask-user",
       "F3 info src/c.ts:9 a note for later - no-op",
       "risk: medium ask-user findings outnumber the fixes",
     ].join("\n");

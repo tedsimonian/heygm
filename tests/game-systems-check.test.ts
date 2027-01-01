@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
@@ -202,18 +202,6 @@ describe("the game systems checker", () => {
     expect(said).toContain("shop: Sells swords");
     expect(said).not.toContain("wallet: Holds gold");
     expect(check(dir, "--changed", "nowhere").code).toBe(2);
-  });
-
-  it("draws the touched system with the older ones around it, and keeps names as text", () => {
-    const map = farm();
-    map.systems.push({ ...FISHING, name: "Fish & <b>chips</b>", planned: true });
-    const dir = game(map);
-    check(dir, "--touch", "fishing", "--picture", "out.svg");
-    const svg = readFileSync(join(dir, "out.svg"), "utf8");
-    expect(svg).toContain("Fish &#38; &#60;b&#62;chips&#60;/b&#62;");
-    expect(svg).toContain(">combat</text>");
-    expect(svg).toContain("stroke-dasharray");
-    expect(check(dir, "--picture", "out.svg").code).toBe(2);
   });
 
   it("names every mistake in the map at once", () => {

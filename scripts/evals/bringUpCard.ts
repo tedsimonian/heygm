@@ -159,7 +159,7 @@ async function serveBringUp(
   const turn = host.served.at(-1);
   if (host.served.length === before || !turn) {
     await host.close();
-    throw new Error("The case served the first mate no turn");
+    throw new Error("The case served the GM no turn");
   }
   for (const ask of host.tasks.capture.listOpenAsks()) host.tasks.capture.closeAsk(ask.id, "closed");
   return { host, turn: atServedTime(turn), moves };

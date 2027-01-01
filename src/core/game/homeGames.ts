@@ -1,0 +1,107 @@
+import { noteEnd } from "@shared/game/players";
+import { saidLine } from "@shared/i18n/said";
+import type { CoreEventSink } from "../events";
+import { homeJudgeAsker, type JudgeAsker } from "../factory/gameJudge";
+import type { HostCapabilities } from "../host";
+import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { AppPaths } from "../paths";
+import type { HomeQuestionOptions } from "../session/homeQuestionTurns";
+import type { TaskService } from "../tasks/taskService";
+import type { RepoRegistry } from "../workspace/repoRegistry";
+import { FreshChoices } from "./freshChoices";
+import { GameDiaries } from "./gameDiary";
+import { GameMemories } from "./gameMemories";
+import { GamePaths } from "./gamePaths";
+import { GamePlay } from "./gamePlay";
+import { type GameTurns, startGameTurns } from "./gameTurns";
+import { homeGameNotebook } from "./homeGameNotebook";
+import { KeepBuilding } from "./keepBuilding";
+
+/**
+ * What this home keeps and does for its games: their paths and notebooks, playing them, their
+ * pictures while they are built, and the questions about them that go to the person's own models.
+ */
+export function startHomeGames({
+  host,
+  tasks,
+  repos,
+  emit,
+  questions,
+  crew,
+  note,
+  paths,
+  judges,
+  ...notebook
+}: {
+  host: Pick<HostCapabilities, "openExternal" | "playtestPages">;
+  tasks: TaskService;
+  repos: RepoRegistry;
+  emit: CoreEventSink;
+  questions: HomeQuestionOptions & Pick<GameTurns, "recordUsage">;
+  /** Late-bound: the supervisor is built after this. */
+  crew: () => CrewSupervisor;
+  /** One line in the GM's chat. */
+  note: (line: ReturnType<typeof saidLine>) => void;
+  /** Whether the person lets a judge read each version. */
+  judges: JudgeAsker["on"];
+  paths: Pick<AppPaths, "gameMemoryFile" | "keepBuildingFile">;
+} & Pick<Parameters<typeof homeGameNotebook>[0], "db" | "tell" | "now">) {
+  const gamePlay = new GamePlay({
+    // A copy someone is still writing in is not ready to play.
+    copies: (repoId) =>
+      tasks
+        .listActive()
+        .filter(
+          (task) =>
+            task.repoId === repoId &&
+            !task.deviceId &&
+            task.activity !== "running" &&
+            task.activity !== "starting",
+        )
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .flatMap((task) => task.worktreeDir ?? []),
+    copyOf: (taskId) => {
+      const task = tasks.listActive().find(({ id }) => id === taskId);
+      return task && !task.deviceId ? (task.worktreeDir ?? null) : null;
+    },
+    openExternal: (url) => host.openExternal(url),
+  });
+  const gameDiaries = new GameDiaries({
+    tasks,
+    repoPath: (repoId) => repos.get(repoId)?.path,
+    pages: host.playtestPages,
+    changed: (diaries) => emit("inf:game:diaries-changed", diaries),
+  });
+  const gameNotebook = homeGameNotebook({ ...notebook, repos, tasks });
+  const gameMemories = new GameMemories(paths.gameMemoryFile);
+  void gameMemories.read().catch(() => {});
+  const keepBuilding = new KeepBuilding({
+    file: paths.keepBuildingFile,
+    tasks,
+    byDefault: () => gameMemories.last.keepBuilding === true,
+    cards: () => crew().cards.values(),
+    sweep: () => crew().intake.graphChanged(),
+    say: (line) => note(saidLine(line)),
+    changed: (repoId) => emit("inf:game:building-changed", repoId),
+  });
+  tasks.landsByItself = (record) => keepBuilding.lands(record);
+  const gamePaths = new GamePaths({
+    keepBuilding,
+    repos,
+    playable: async (repo) => (await gamePlay.find(repo)) !== null,
+    written: (id) => gameNotebook.look([id]),
+    ended: (id) => noteEnd(tasks.get(id)),
+  });
+  const gameTurns = startGameTurns(questions);
+  return {
+    gamePlay,
+    gameDiaries,
+    gameNotebook,
+    gamePaths,
+    gameMemories,
+    keepBuilding,
+    gameTurns,
+    freshChoices: new FreshChoices(gameTurns),
+    judgeAsker: homeJudgeAsker(questions, judges),
+  };
+}

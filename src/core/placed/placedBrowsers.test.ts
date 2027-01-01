@@ -150,7 +150,7 @@ describe("signed-in sites a computer that runs work keeps", () => {
     offers(older.browsers, "cloud.example");
     expect(await older.browsers.grantSavedSignIn("task", handle, site)).toEqual({
       ok: false,
-      text: "The sign-in this card offered no longer matches the page. Take control to sign in yourself, or have the crewmate ask again.",
+      text: "The sign-in this card offered no longer matches the page. Use the page yourself to sign in, or have the helper ask again.",
     });
     expect(older.asked).toEqual([]);
   });

@@ -6,7 +6,7 @@
     "one": "{count} Aufgabe in {project} wird jetzt lokal erledigt, ohne Pull Request.",
     "other": "{count} Aufgaben in {project} werden jetzt lokal erledigt, ohne Pull Request."
   },
-  "projectsFolderCopyStranded": "Die Arbeitskopie unter {copy} gehört zu einem Projektordner, der nicht mehr unter {folder} liegt, daher blieb sie, wie sie ist. Wenn der Ordner verschoben wurde, gib seinen neuen Ort unter Einstellungen → Projekte ein.",
+  "projectsFolderCopyStranded": "Die Arbeitskopie unter {copy} gehört zu einem Projektordner, der nicht mehr unter {folder} liegt, daher blieb sie, wie sie ist. Wenn der Ordner verschoben wurde, gib seinen neuen Ort unter Einstellungen → Spiele und Werkzeuge ein.",
   "projectsFolderFollowed": {
     "plural": "count",
     "one": "{project} nutzt jetzt den verschobenen Ordner. {count} offene Aufgabe ist mitgekommen.",
@@ -106,22 +106,22 @@
   "projectsSetupDeliveryDirectPr": "Pull Requests",
   "projectsSetupDeliveryLocalOnly": "Lokal zusammengeführt",
   "projectsSetupDeliveryQueuePr": "Gebündelte Pull Requests",
-  "projectsSetupFolderElsewhere": "Beim Hinzufügen wird der Ordner von {computer} in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf {computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.",
-  "projectsSetupFolderElsewherePlain": "Beim Hinzufügen wird der Ordner von {computer} in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf {computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.",
+  "projectsSetupFolderElsewhere": "Beim Hinzufügen wird der Ordner von {computer} in deinen Projektordner kopiert: jeder Branch und jedes Tag sowie die Dateien, die sich seit dem letzten Commit geändert haben. Dateien, die git ignoriert, etwa .env, bleiben dort. Der Ordner auf {computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Helfer.",
+  "projectsSetupFolderElsewherePlain": "Beim Hinzufügen wird der Ordner von {computer} in deinen Projektordner kopiert, seine Dateien als erster Commit der Kopie. Nur Dateien, die seine .gitignore nennt, bleiben dort. Der Ordner auf {computer} bleibt, wie er ist, und bekommt nichts von der Arbeit der Helfer.",
   "projectsSetupFolderOrigin": "Sein origin, {address}, ist ein Ordner auf {computer}. Die Kopie behält es deshalb als Remote {remote} und beginnt mit „Lokal zusammengeführt“.",
   "projectsSetupLeftFolder": "Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.",
   "projectsSetupPanels": {
     "plural": "count",
-    "one": "Seine Dateien bringen {count} Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.",
-    "other": "Seine Dateien bringen {count} Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein."
+    "one": "Seine Dateien bringen {count} Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Aussehen und Ton schaltest du es ein.",
+    "other": "Seine Dateien bringen {count} Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Aussehen und Ton schaltest du jedes ein."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "one": "Seine Dateien bringen {count} Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.",
-    "other": "Seine Dateien bringen {count} Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein."
+    "one": "Seine Dateien bringen {count} Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, GM und Helfer schaltest du ihn ein.",
+    "other": "Seine Dateien bringen {count} Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, GM und Helfer schaltest du jeden ein."
   },
-  "projectsSetupWorkLead": "„Starten“ fügt {name} zu deinen Projekten hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.",
-  "projectsSetupWorkLeadInto": "„Starten“ fügt das Repository {name} zu {project} (Kürzel {key}) hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.",
+  "projectsSetupWorkLead": "„Starten“ fügt {name} zu deinen Projekten hinzu und ein Helfer beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.",
+  "projectsSetupWorkLeadInto": "„Starten“ fügt das Repository {name} zu {project} (Kürzel {key}) hinzu und ein Helfer beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.",
   "projectsSetupWorkStart": "Starten",
   "projectsSetupWorkSuggested": "Vorgeschlagene Einstellungen · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} in einem Klon von {name}?",

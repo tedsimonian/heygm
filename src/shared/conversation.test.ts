@@ -131,7 +131,7 @@ describe("the strip's rounds", () => {
   // message, the newest one about another project's task.
   const elsewhere = {
     you: "how far along is the pricing page?",
-    reply: { text: "The website crewmate is on it." },
+    reply: { text: "The website helper is on it." },
     sentAt: 3_000,
   };
   const backlog = {

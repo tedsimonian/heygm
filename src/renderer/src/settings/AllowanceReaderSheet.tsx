@@ -6,7 +6,7 @@ import {
 } from "@shared/allowanceReader";
 import { currentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
-import { docsPage } from "@shared/sitePages";
+import { docsPage, isPublished } from "@shared/sitePages";
 import { useId, useState } from "react";
 import { create } from "zustand";
 import type { RowMenuItem } from "../design";
@@ -171,18 +171,22 @@ export function AllowanceReaderSheet({
       <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
         {m.settingsReaderIntro()}
       </div>
-      <div>
-        <Button
-          variant="secondary"
-          size="sm"
-          data-reader-format=""
-          onClick={() =>
-            void window.heygm.app.openExternal(readerFormatPage(currentLanguage())).catch(() => {})
-          }
-        >
-          {m.settingsReaderFormat()}
-        </Button>
-      </div>
+      {isPublished(readerFormatPage(currentLanguage())) && (
+        <div>
+          <Button
+            variant="secondary"
+            size="sm"
+            data-reader-format=""
+            onClick={() =>
+              void window.heygm.app
+                .openExternal(readerFormatPage(currentLanguage()))
+                .catch(() => {})
+            }
+          >
+            {m.settingsReaderFormat()}
+          </Button>
+        </div>
+      )}
       {approving ? (
         <>
           <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>

@@ -133,7 +133,7 @@ describe("ReaderWebService", () => {
     expect(tasks.get("reader")?.delivery?.writeAsks).toEqual([shown[0]]);
     // Asking again names the waiting ask, and keeps no second row.
     expect(await service.read("reader", { url: FORUM })).toContain(
-      `already waits for the captain as ask ${shown[0]?.id}`,
+      `already waits for the user as ask ${shown[0]?.id}`,
     );
     expect(tasks.get("reader")?.delivery?.writeAsks).toHaveLength(1);
   });
@@ -211,7 +211,7 @@ describe("ReaderWebService", () => {
     );
     expect(sent.outcome).toEqual({
       kind: "refused",
-      why: "The captain chose Not now. Nothing was opened.",
+      why: "The user chose Not now. Nothing was opened.",
     });
     expect(opened).toEqual([]);
     expect(await service.read("reader", { url: FORUM })).toContain("Kept as ask");

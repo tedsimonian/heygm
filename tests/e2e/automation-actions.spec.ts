@@ -9,6 +9,7 @@ import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { feedLineOf } from "./rails";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * INF-752: "Everything the captain can do to a schedule in Settings →
@@ -35,7 +36,7 @@ import { settingsSection } from "./settings";
 const AUDIT = "Weekly dependency audit";
 const DIGEST = "Morning digest";
 
-test("Settings → Automation's changes and the first mate's take one path and name who made them", async () => {
+test("Settings → GM and helpers's changes and the first mate's take one path and name who made them", async () => {
   const userDataDir = scratchDir("heygm-automation-actions-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
@@ -57,7 +58,7 @@ test("Settings → Automation's changes and the first mate's take one path and n
   );
   const digest = scheduler.create(
     { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
-    "Summarize what the crew finished overnight.",
+    "Summarize what the helpers finished overnight.",
     false,
     DIGEST,
   );
@@ -76,7 +77,7 @@ test("Settings → Automation's changes and the first mate's take one path and n
       askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
     const openAutomation = async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Automation", exact: true }).click();
+      await openSettingsPlace(page, "jobs");
       return settingsSection(page, "automation");
     };
 

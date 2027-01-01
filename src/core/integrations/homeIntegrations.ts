@@ -5,6 +5,7 @@ import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
 import type { IntegrationPlacesView } from "@shared/integrations";
 import type { EffectivePolicy } from "@shared/managedPolicy";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import type { PaidJobLimit } from "@shared/paidJobs";
 import type { ComputerPort } from "../computers/computers";
 import { contractChange } from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
@@ -107,6 +108,8 @@ export function startHomeIntegrations(options: {
      */
     on: (deviceId: string | null) => EffectivePolicy;
   };
+  /** The person's limit for paid jobs, which a priced paid action is held to. */
+  paidJobLimit: () => PaidJobLimit;
   now: () => number;
   emit: CoreEventSink;
   /** Where heard directions can let a write go, for Settings (`directionYeses`). */
@@ -232,6 +235,7 @@ export function startHomeIntegrations(options: {
       ...(standIns.integrationDir ? [standInIntegration({ dir: standIns.integrationDir })] : []),
     ],
     store: integrationSettings,
+    paidJobLimit: options.paidJobLimit,
     ...(options.keysReady ? { keysReady: options.keysReady } : {}),
     mcpPolicy,
     // The first mate's calls are its own, a task's its task's, and a panel's by the panel's key.
@@ -287,6 +291,8 @@ export function startHomeIntegrations(options: {
       is: (taskId) => tasks.get(taskId)?.shape?.unsafe_data_reader === true,
       holds: (taskId, what) => tasks.delivery.markReaderHolds(taskId, what),
     },
+    // A task that only answers asks before each change (docs/integrations.md, "The rules").
+    onlyAnswers: (taskId) => tasks.get(taskId)?.shape?.deliverable === "answer",
     deleteOutside: (label) => options.deleteOutside(label),
     // A decision model may place a call inside a job the captain allowed (INF-7339 piece 6).
     jobs: {

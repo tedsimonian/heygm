@@ -183,7 +183,7 @@ function subLine(
 
 /**
  * The move panel under the destination's row once a move starts (design
- * skill `components/devices/DevicesTab`, "Moving your first mate"): the
+ * skill `components/devices/DevicesTab`, "Moving your GM"): the
  * whole move's share over one bar of six segments, one per step, when it
  * began and the time left, one row per step with its count and time, and a
  * foot with what happens next and the actions `HomeMoveQuestion` gives it.

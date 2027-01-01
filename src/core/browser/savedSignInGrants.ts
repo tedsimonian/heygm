@@ -337,7 +337,7 @@ export class SavedSignInGrants {
       browser.passed = undefined;
       return undefined;
     }
-    browser.notices.notice = `The captain lets tasks use the sign-in kept for ${record.site} on ${HERE.this} without asking, so this browser opened it in the kept profile. Take a fresh look; this never authorizes a payment or final submission. ${SAVED_SIGN_IN_FAILED_WORDS}`;
+    browser.notices.notice = `The user lets tasks use the sign-in kept for ${record.site} on ${HERE.this} without asking, so this browser opened it in the kept profile. Take a fresh look; this never authorizes a payment or final submission. ${SAVED_SIGN_IN_FAILED_WORDS}`;
     this.core.options.note?.(
       taskId,
       said("recordNoteHostBrowserSignInUsedByRule", { site: record.site }),
@@ -472,8 +472,8 @@ export class SavedSignInGrants {
       this.core.handBack(taskId, browser, {
         // i18n-exempt: the notice is served to the crewmate's model, never shown to a person
         notice: resent
-          ? `The captain let this task use the sign-in kept for ${record.site} on ${HERE.this}${pageAt(record.site, site, " for its page at ")}. The page answers a form that was sent, so it was not reloaded and may not show the sign-in yet: open the site's address with ${browserCommand("open <url>")} to see it signed in. Refs from before are gone.`
-          : `The captain let this task use the sign-in kept for ${record.site} on ${HERE.this}, and the page${pageAt(record.site, site, " at ")} opened with it: this is a fresh look at the page as it is now, and refs from before are gone. ${SAVED_SIGN_IN_FAILED_WORDS}`,
+          ? `The user let this task use the sign-in kept for ${record.site} on ${HERE.this}${pageAt(record.site, site, " for its page at ")}. The page answers a form that was sent, so it was not reloaded and may not show the sign-in yet: open the site's address with ${browserCommand("open <url>")} to see it signed in. Refs from before are gone.`
+          : `The user let this task use the sign-in kept for ${record.site} on ${HERE.this}, and the page${pageAt(record.site, site, " at ")} opened with it: this is a fresh look at the page as it is now, and refs from before are gone. ${SAVED_SIGN_IN_FAILED_WORDS}`,
         note: onOwnPage(record.site, site)
           ? said("recordNoteHostBrowserSignInLent", { site: record.site })
           : said("recordNoteHostBrowserSignInLentOnPage", { site: record.site, page: site }),
@@ -614,7 +614,7 @@ export class SavedSignInGrants {
     for (const [taskId, browser] of using) {
       if (this.core.browsers.get(taskId) !== browser) continue;
       const notices = browser.notices;
-      notices.notice = `${notices.notice ? `${notices.notice} ` : ""}The captain removed the sign-in kept for ${key} from ${HERE.this}, so this browser is no longer signed in there. Ask on a card if the task still needs that site.`;
+      notices.notice = `${notices.notice ? `${notices.notice} ` : ""}The user removed the sign-in kept for ${key} from ${HERE.this}, so this browser is no longer signed in there. Ask on a card if the task still needs that site.`;
       this.core.options.note?.(taskId, said("recordNoteHostBrowserSignInRemoved", { site: key }));
       this.core.options.onChange?.(taskId);
     }
@@ -664,7 +664,7 @@ export class SavedSignInGrants {
     for (const [taskId, browser] of touched) {
       if (this.core.browsers.get(taskId) !== browser) continue;
       const notices = browser.notices;
-      notices.notice = `${notices.notice ? `${notices.notice} ` : ""}The captain removed every sign-in kept on ${HERE.this}, so this browser is no longer signed in anywhere. Ask on a card if the task still needs a site signed in.`;
+      notices.notice = `${notices.notice ? `${notices.notice} ` : ""}The user removed every sign-in kept on ${HERE.this}, so this browser is no longer signed in anywhere. Ask on a card if the task still needs a site signed in.`;
       this.core.options.note?.(taskId, said("recordNoteHostBrowserSignInsRemoved"));
       this.core.options.onChange?.(taskId);
     }
@@ -704,8 +704,8 @@ export class SavedSignInGrants {
     browser.notices.keep(
       "pageNotes",
       kept
-        ? `This browser opened ${site} in the kept profile, where the captain's sign-in for it stays; refs from before are gone.`
-        : `This task may not use the captain's sign-ins at ${site}, so the browser opened it in an empty context of its own, signed out; refs from before are gone.`,
+        ? `This browser opened ${site} in the kept profile, where the user's sign-in for it stays; refs from before are gone.`
+        : `This task may not use the user's sign-ins at ${site}, so the browser opened it in an empty context of its own, signed out; refs from before are gone.`,
     );
     return outcome;
   }

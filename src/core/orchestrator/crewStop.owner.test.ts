@@ -90,9 +90,9 @@ describe("a crew stop names its wait's owner (INF-15889, part wait-owner)", () =
     ],
     [
       "outside",
-      "Its stop said someone outside the captain and crew ends the wait: once that has happened, start it with reason naming it.",
+      "Its stop said someone outside the user and the helpers ends the wait: once that has happened, start it with reason naming it.",
     ],
-    ["captain", "Its stop said the captain ends the wait."],
+    ["captain", "Its stop said the user ends the wait."],
     [undefined, "Its stop names no owner, so read its why and until for who ends the wait."],
   ];
   for (const [owner, lead] of leads)
@@ -111,7 +111,7 @@ describe("a crew stop names its wait's owner (INF-15889, part wait-owner)", () =
       expect(wake[0]).toContain(
         owner === "captain"
           ? "Put it to them on a card naming it in task_id"
-          : "Only when the captain owns the wait, put it to them on a card naming it in task_id",
+          : "Only when the user owns the wait, put it to them on a card naming it in task_id",
       );
     });
 

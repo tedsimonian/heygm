@@ -210,7 +210,7 @@ export function pointedAtLines(notes: readonly CardNote[]): string[] {
         : `, body line ${note.line}${note.where ? whereWords(note.where) : ""}`;
       // i18n-exempt: served only to a model
       const comment = note.comment
-        ? `, the captain wrote: ${JSON.stringify(note.comment)}`
+        ? `, the user wrote: ${JSON.stringify(note.comment)}`
         : `: ${EMPTY_NOTE}`;
       return `- ${note.kind} ${JSON.stringify(note.excerpt)}${page?.address ?? ""}${span}${place}${where}${comment}`;
     }),
@@ -223,8 +223,8 @@ function whereWords(where: NoteWhere): string {
   if (!where.found)
     // i18n-exempt: served to a model
     return where.why === "gone"
-      ? ", place not found: its part is not in the card as the captain answered it"
-      : ", place not found: those characters no longer hold the quoted words in the card as the captain answered it";
+      ? ", place not found: its part is not in the card as the user answered it"
+      : ", place not found: those characters no longer hold the quoted words in the card as the user answered it";
   // i18n-exempt: served to a model
   return [
     where.line ? `, in ${JSON.stringify(where.line)}` : "",

@@ -1,0 +1,35 @@
+{
+  "name": "Frost Night",
+  "answers": {
+    "way": "idea",
+    "levels": {
+      "design": "never",
+      "code": "never",
+      "art": "never",
+      "release": "never"
+    },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": [
+      "web"
+    ],
+    "gameLanguages": [
+      "en"
+    ],
+    "pitch": "A small strategy game about protecting an orchard from frost over the course of a night.",
+    "genre": "puzzle_strategy2d",
+    "feelings": [
+      "tense",
+      "curious"
+    ],
+    "features": [],
+    "retry": "The night ends and one may begin again.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": {
+      "kind": "none"
+    }
+  }
+}

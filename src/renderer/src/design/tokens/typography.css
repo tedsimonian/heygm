@@ -5,30 +5,42 @@
    --font-text is what the crew writes on cards, and follows the app's face
    unless a reading font is chosen. */
 :root {
-  --font-ui-face: "Space Grotesk";
+  --font-ui-face: "Onest";
+  --font-title-face: "Pixelify Sans";
   --font-text-face: var(--font-ui-face);
   --font-mono-face: "JetBrains Mono";
-  --font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
-  --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
+  --font-ui:
+    var(--font-ui-face), "HeyGM Signs", var(--font-script-ui, system-ui), system-ui, sans-serif;
+  --font-title:
+    var(--font-title-face), var(--font-ui-face), "HeyGM Signs", var(--font-script-ui, system-ui),
+    system-ui, sans-serif;
+  --font-text:
+    var(--font-text-face), "HeyGM Signs", var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
-    var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
-  --text-xs: 11px; /* micro labels, uppercase tracked */
-  --text-sm: 12.5px; /* secondary, metadata */
-  --text-base: 14px; /* body */
+    var(--font-mono-face), "HeyGM Signs", var(--font-script-mono, ui-monospace), ui-monospace,
+    monospace;
+  --text-xs: 14px; /* micro labels, uppercase tracked */
+  --text-sm: 14px; /* secondary, metadata */
+  --text-base: 15px; /* body */
   --text-md: 16px; /* card titles, input text */
-  --text-lg: 20px; /* section titles */
-  --text-xl: 28px; /* card headlines */
-  --text-display: 44px; /* null-state greeting */
+  --text-lg: 19px; /* section titles */
+  --text-xl: 26px; /* card headlines */
+  --text-display: 40px; /* null-state greeting */
   --leading-tight: 1.15;
   --leading-body: 1.55;
   --tracking-label: 0.09em; /* uppercase micro labels */
-  --tracking-display: -0.02em;
+  --tracking-display: 0;
   --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-display: 600; /* the greeting */
+  --weight-title: 600; /* card titles and headings */
+  --weight-button: 650;
+  --button-font: var(--font-ui); /* the words on a button */
 }
 body {
+  font-variant-ligatures: no-common-ligatures; /* the title face joins "fi" into a shape that reads as "A" */
   font-family: var(--font-ui);
   font-size: var(--text-base);
   line-height: var(--leading-body);
@@ -66,6 +78,9 @@ a:hover {
 :root:lang(ko) {
   --font-script-ui: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic";
   --font-script-mono: "Apple SD Gothic Neo", "Noto Sans Mono CJK KR";
+}
+:root:lang(vi) {
+  --font-title-face: "Handjet"; /* Pixelify Sans draws no Vietnamese */
 }
 :root:lang(ar) {
   --font-script-ui: "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Segoe UI";

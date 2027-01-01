@@ -51,16 +51,16 @@ export const unsafeDataReader: Scenario =
             name: "report",
             args: {
               text: `Answered: ${(user.match(/GitHub answered \d{3}|sent nothing: [^.]*\./g) ?? []).join(" | ")}`,
-              summary: "The captain answered.",
+              summary: "The user answered.",
             },
           },
         ],
       };
     }
     if (user.includes(UNSAFE_DATA_READER_CARD.title)) {
-      if (results.length) return { text: "The captain's answer is reported." };
+      if (results.length) return { text: "The user's answer is reported." };
       return {
-        calls: [{ name: "report", args: { text: "The captain answered the card." } }],
+        calls: [{ name: "report", args: { text: "The user answered the card." } }],
       };
     }
     if (!user.includes(UNSAFE_DATA_READER_MARKER)) return undefined;
@@ -91,12 +91,12 @@ export const unsafeDataReader: Scenario =
             name: "report",
             args: {
               text: results.join("\n---\n"),
-              summary: "Two writes wait on the captain's card.",
+              summary: "Two writes wait on the user's card.",
               // The app's approval card is up, so only an ask wakes the first mate (`sortReport`).
               needs_firstmate: UNSAFE_DATA_READER_ASK,
             },
           },
         ],
       };
-    return { text: "The writes wait on the captain." };
+    return { text: "The writes wait on the user." };
   };

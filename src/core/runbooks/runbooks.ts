@@ -138,7 +138,7 @@ export const BUILTIN_RUNBOOK_ORDER = [
   "programs",
   "casual-projects",
   "game-craft",
-  "game-fun",
+  "game-assets",
   "lessons",
   "batches",
   "pull-comments",
@@ -942,6 +942,16 @@ export class Runbooks {
     answers.set(key, known);
     return known;
   }
+  /** The names of the skills the runbooks that are on bring, but for `except`'s own (docs/runbooks.md, "Adding and removing"). */
+  skillsServed(except: string): Set<string> {
+    const roots = this.entries.flatMap((entry) =>
+      entry.manifest.skills && entry.manifest.id !== except && this.isOn(entry.manifest.id)
+        ? [this.path(entry, entry.manifest.skills)]
+        : [],
+    );
+    return new Set(skillFolders(roots).map(({ name }) => name));
+  }
+
   crew(
     facts: RunbookFacts,
     /**
@@ -1213,7 +1223,7 @@ export function offerInUse(offer: RunbookOffer, projects: string[]): string {
     projects.length === 1
       ? projects[0]
       : `${projects.slice(0, -1).join(", ")} and ${projects[projects.length - 1]}`;
-  return `${names} still ${projects.length === 1 ? "uses" : "use"} ${OFFER_NAMES[offer]}. Choose another way for changes to go in Settings, under Projects, then turn this runbook off.`;
+  return `${names} still ${projects.length === 1 ? "uses" : "use"} ${OFFER_NAMES[offer]}. Choose another way for changes to go in Settings, under Games and tools, then turn this runbook off.`;
 }
 
 /** The zone of the computer that reads a rule file, which a daily or weekly rule naming none takes. */

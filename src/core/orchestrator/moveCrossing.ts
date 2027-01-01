@@ -105,7 +105,7 @@ export const MOVE_CROSSING = {
     home: { crosses: "packed here and checked by digest and tree where it lands" },
     away: {
       staysBehind:
-        "nothing on a computer out of reach can be packed; the task continues from the commit the first mate's computer holds, and the copy is kept there until the task moves back or closes",
+        "nothing on a computer out of reach can be packed; the task continues from the commit the GM's computer holds, and the copy is kept there until the task moves back or closes",
       told: "commits after the one you continue from, edits you had not committed and files git did not track, in the working copy kept there",
     },
   },
@@ -166,8 +166,8 @@ export const MOVE_CROSSING = {
     home: { crosses: "carried in the pack, every file in them" },
     away: {
       staysBehind:
-        "only what the first mate's computer held of them crosses; what was written there stays with the copy kept there",
-      told: "the evidence, card bodies and handed files you wrote there that the first mate's computer did not hold",
+        "only what the GM's computer held of them crosses; what was written there stays with the copy kept there",
+      told: "the evidence, card bodies and handed files you wrote there that the GM's computer did not hold",
     },
   },
   temp: {
@@ -179,8 +179,8 @@ export const MOVE_CROSSING = {
     },
     home: {
       staysBehind:
-        "the task's folder on the first mate's computer stays as its record's folder; its temporary folder goes at the task's close",
-      told: "the files in your temporary folder and anything else you wrote in your task's folder outside the folders that moved, which the first mate can hand you if you need one",
+        "the task's folder on the GM's computer stays as its record's folder; its temporary folder goes at the task's close",
+      told: "the files in your temporary folder and anything else you wrote in your task's folder outside the folders that moved, which the GM can hand you if you need one",
     },
     away: {
       staysBehind: "they stay in the task's folder kept there",
@@ -228,7 +228,7 @@ export const MOVE_CROSSING = {
     },
   },
   homeEventPlace: {
-    store: "The first mate's computer's place in that computer's events",
+    store: "The GM's computer's place in that computer's events",
     where: { taskFolder: ["placed"], held: "PlacedSessions' kept place for the task" },
     computer: {
       madeAgain:
@@ -267,7 +267,7 @@ export const MOVE_CROSSING = {
     away: { madeAgain: "bound to an account of the destination that serves the task's model" },
   },
   crewTurn: {
-    store: "The crewmate's turn under way",
+    store: "The helper's turn under way",
     where: { held: "the task's runtime" },
     computer: { waits: WAITS.turn },
     home: { waits: WAITS.turn },
@@ -306,12 +306,12 @@ export const MOVE_CROSSING = {
     store: "Registered stops",
     where: { taskFolder: ["stops.json", "leftovers.json"], computerFolders: [".left-behind"] },
     computer: {
-      ends: "the close of the old copy there runs them; what they could not stop may still run there, with no record a cleanup look finds, since the task's folder there is removed after that close, and the crewmate is told to name it in its report",
+      ends: "the close of the old copy there runs them; what they could not stop may still run there, with no record a cleanup look finds, since the task's folder there is removed after that close, and the helper is told to name it in its report",
       told: "the stops you registered there, which ran when the task's conversation there closed",
     },
     home: {
       staysBehind:
-        "they stay in the task's folder on the first mate's computer and run at the task's close",
+        "they stay in the task's folder on the GM's computer and run at the task's close",
       told: "the stops you registered there, which run at your task's close",
     },
     away: {
@@ -320,28 +320,28 @@ export const MOVE_CROSSING = {
     },
   },
   keptJobs: {
-    store: "Jobs the captain asked to keep",
+    store: "Jobs the user asked to keep",
     where: {
-      held: "each job's kept folder beside the task folders, and the first mate's computer's record of kept jobs",
+      held: "each job's kept folder beside the task folders, and the GM's computer's record of kept jobs",
     },
     computer: {
       staysBehind:
-        "the captain asked to keep it running; it stays listed under Kept running until the task's own close decides it (docs/leftover-programs.md)",
-      told: "the jobs the captain asked you to keep, which keep running there, listed under Kept running",
+        "the user asked to keep it running; it stays listed under Kept running until the task's own close decides it (docs/leftover-programs.md)",
+      told: "the jobs the user asked you to keep, which keep running there, listed under Kept running",
     },
     home: {
       staysBehind:
-        "the captain asked to keep it running; its keep stays in the task's folder here until the task's own close decides it",
-      told: "the jobs the captain asked you to keep, which keep running there",
+        "the user asked to keep it running; its keep stays in the task's folder here until the task's own close decides it",
+      told: "the jobs the user asked you to keep, which keep running there",
     },
     away: {
-      staysBehind: "the captain asked to keep it running; nothing reaches a computer out of reach",
-      told: "the jobs the captain asked you to keep, which keep running there",
+      staysBehind: "the user asked to keep it running; nothing reaches a computer out of reach",
+      told: "the jobs the user asked you to keep, which keep running there",
     },
   },
   yeses: {
     store: "Already allowed yeses and policies",
-    where: { held: "the task's record on the first mate's computer" },
+    where: { held: "the task's record on the GM's computer" },
     computer: {
       crosses: "the new conversation's first turn serves the task's current list and policies",
     },
@@ -355,22 +355,22 @@ export const MOVE_CROSSING = {
   secretAllowances: {
     store: "Secrets Allow for this task",
     where: {
-      held: "the first mate's computer's task uses, each bound to the computer its program ran on",
+      held: "the GM's computer's task uses, each bound to the computer its program ran on",
     },
     computer: {
       staysBehind:
-        "the captain's yes named that computer, so a run where the task lands asks again (docs/secrets.md)",
-      told: "any Allow for this task the captain gave a program there, which covers runs there only, so a run where you are now asks again",
+        "the user's yes named that computer, so a run where the task lands asks again (docs/secrets.md)",
+      told: "any Allow for this task the user gave a program there, which covers runs there only, so a run where you are now asks again",
     },
     home: {
       staysBehind:
-        "the captain's yes named this computer, so a run where the task lands asks again (docs/secrets.md)",
-      told: "any Allow for this task the captain gave a program there, which covers runs there only, so a run where you are now asks again",
+        "the user's yes named this computer, so a run where the task lands asks again (docs/secrets.md)",
+      told: "any Allow for this task the user gave a program there, which covers runs there only, so a run where you are now asks again",
     },
     away: {
       staysBehind:
-        "the captain's yes named that computer, so a run where the task lands asks again (docs/secrets.md)",
-      told: "any Allow for this task the captain gave a program there, which covers runs there only, so a run where you are now asks again",
+        "the user's yes named that computer, so a run where the task lands asks again (docs/secrets.md)",
+      told: "any Allow for this task the user gave a program there, which covers runs there only, so a run where you are now asks again",
     },
   },
   browserPage: {
@@ -403,19 +403,19 @@ export const MOVE_CROSSING = {
     },
   },
   cardCopies: {
-    store: "Card pictures staged for the first mate's computer",
+    store: "Card pictures staged for the GM's computer",
     where: { taskFolder: ["cards", "captures", "reader", "handover-out"] },
     computer: {
       madeAgain:
-        "the first mate's computer holds every picture a card showed; the destination stages its own",
+        "the GM's computer holds every picture a card showed; the destination stages its own",
     },
     home: {
       madeAgain:
-        "the first mate's computer keeps them in the task's folder; the destination stages its own",
+        "the GM's computer keeps them in the task's folder; the destination stages its own",
     },
     away: {
       madeAgain:
-        "the first mate's computer holds every picture a card showed; the destination stages its own",
+        "the GM's computer holds every picture a card showed; the destination stages its own",
     },
   },
   moveRecord: {
@@ -438,7 +438,7 @@ export const MOVE_CROSSING = {
     },
   },
   homeCopy: {
-    store: "The commit the first mate's computer holds of the task",
+    store: "The commit the GM's computer holds of the task",
     where: { record: ["home_copy"] },
     computer: {
       madeAgain:
@@ -489,7 +489,7 @@ export const MOVE_CROSSING = {
     },
   },
   computerChoice: {
-    store: "The captain's keep in line, and what the app keeps for the computer's work hours",
+    store: "The user's keep in line, and what the app keeps for the computer's work hours",
     where: { record: ["line_kept", "hours_watch"] },
     computer: {
       staysBehind:
@@ -509,15 +509,15 @@ export const MOVE_CROSSING = {
     where: { record: ["wait_move"] },
     computer: {
       crosses:
-        "when the app last asked, the room that run declares and when it landed are read where the task lands; a stay the captain chose names one computer",
+        "when the app last asked, the room that run declares and when it landed are read where the task lands; a stay the user chose names one computer",
     },
     home: {
       crosses:
-        "when the app last asked, the room that run declares and when it landed are read where the task lands; a stay the captain chose names one computer",
+        "when the app last asked, the room that run declares and when it landed are read where the task lands; a stay the user chose names one computer",
     },
     away: {
       crosses:
-        "when the app last asked, the room that run declares and when it landed are read where the task lands; a stay the captain chose names one computer",
+        "when the app last asked, the room that run declares and when it landed are read where the task lands; a stay the user chose names one computer",
     },
   },
 } as const satisfies Record<string, CrossingRow>;
@@ -530,8 +530,7 @@ export type CrossingStore = keyof typeof MOVE_CROSSING;
  */
 // i18n-exempt: reasons for the build and its readers, never shown to a person
 export const NOT_ABOUT_A_STAY = {
-  runs_on_ask:
-    "the captain's ask for where it runs, read before a start and by a move's eligibility",
+  runs_on_ask: "the user's ask for where it runs, read before a start and by a move's eligibility",
   placement_requirements: "what a start needs, read before the task starts",
   placement_fallback_accepted: "a start's accepted fallback, read before the task starts",
   placement_wait: "a start's wait, read before the task starts",
@@ -613,9 +612,9 @@ export function crossingTold(path: MovePath): { stayed: string[]; ended: string[
 export const NOT_A_TASK_STORE = {
   accounts: "the computer's own model sign-ins, which every task there uses",
   forges: "the computer's own sign-ins where projects live, which every task there uses",
-  personal: "the first mate's personal instructions and skills, the same for every task",
+  personal: "the GM's personal instructions and skills, the same for every task",
   "kept-files": "only a closed task's kept working files, and a closed task never moves",
-  "home-arriving": "a moving first mate's own files, not a task's",
+  "home-arriving": "a moving GM's own files, not a task's",
   downloads: "a folder inside a task's evidence, which crosses whole",
-  standby: "a kept copy of the first mate's record, not a task's",
+  standby: "a kept copy of the GM's record, not a task's",
 } as const satisfies Record<string, string>;

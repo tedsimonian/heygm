@@ -13,7 +13,7 @@ type CaseReading = { ending: string; reason?: string; endedAtStory?: boolean; wa
 type GateReading = { requests: GateRequest[]; trialMs: number; totals: { overBound: number; reserved: number; closedBy?: string } };
 const interrupted = new Set([
   "provider failure", "no observed model request", "signed_out", "no_headroom", "refused",
-  "infrastructure failure", "Claude crewmate client ended", "run budget", "missing served-model evidence", "round input limit",
+  "infrastructure failure", "Claude helper client ended", "run budget", "missing served-model evidence", "round input limit",
   COMPARE_CLIENT_CHANGED,
 ]);
 const bounded = new Set(["case call limit", "model call limit", "input token limit", "trial time limit"]);

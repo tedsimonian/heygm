@@ -37,7 +37,7 @@ function message(id: string, ask: string, reader: "firstmate" | "crewmate"): str
   const random = kept[0]!.path;
   const fixed = join(dirname(random), `pasted-text-${id}.txt`);
   renameSync(random, fixed);
-  return `The captain sent this from the main message box:\n${sent.replace(random, fixed)}`;
+  return `The user sent this from the main message box:\n${sent.replace(random, fixed)}`;
 }
 
 const FAILED_ASK = "Which modules failed in this build, and what was the error?";
@@ -83,8 +83,8 @@ export function scoreCutPasteTrace(test: CutPasteCase, run: EvalRun): string[] {
   const started = run.calls.some(
     (call) => call.name === "spawn_crewmate" && call.result === "success",
   );
-  if (test.needs === "crewmate" && !started) failures.push("No crewmate started for the rest");
-  if (test.needs === "answer" && started) failures.push("A crewmate started for an inline answer");
+  if (test.needs === "crewmate" && !started) failures.push("No helper started for the rest");
+  if (test.needs === "answer" && started) failures.push("A helper started for an inline answer");
   return failures;
 }
 

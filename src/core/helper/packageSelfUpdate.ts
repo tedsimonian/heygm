@@ -1,6 +1,6 @@
 import { dirname } from "node:path";
 import type { ManagedPolicy } from "@shared/managedPolicy";
-import { isAlphaVersion } from "@shared/semver";
+import { isEarlyVersion } from "@shared/semver";
 import type { UpdateChannel } from "@shared/update";
 import { lockedChannel } from "../update/channelLock";
 import type { RootUpdater } from "../update/rootUpdater";
@@ -39,7 +39,7 @@ export function packageSelfUpdate(options: {
     /** Installs the home's version, or throws why not. */
     install: async (): Promise<void> => {
       const version = options.homeApp();
-      const channel: UpdateChannel = version && isAlphaVersion(version) ? "alpha" : "stable";
+      const channel: UpdateChannel = version && isEarlyVersion(version) ? "alpha" : "stable";
       const locked = lockedChannel((await options.policy()).current())?.channel;
       if (!rootUpdater || !version || (locked === "stable" && channel === "alpha"))
         throw new Error(

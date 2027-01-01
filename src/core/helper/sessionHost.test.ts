@@ -365,7 +365,7 @@ describe("a conversation held on a computer that runs work", () => {
     await at.ended(1);
 
     const served = api.requests.at(-1)?.body;
-    expect(JSON.stringify(served?.system)).toContain("You are a crewmate on another Mac.");
+    expect(JSON.stringify(served?.system)).toContain("You are a helper on another Mac.");
     expect(served?.tools?.map((tool) => tool.name)).toEqual(
       expect.arrayContaining(["emit_card", "report", "note_progress", "file_followup", "tasks"]),
     );
@@ -1488,7 +1488,7 @@ describe("a conversation held on a computer that runs work", () => {
       ]);
       const input = {
         title: "chore(main): release 0.1.8",
-        body: "The release the captain asked to open.",
+        body: "The release the user asked to open.",
         branch: "release-please--branches--main",
       };
       model([{ tools: [{ name: "open_change", args: input }] }, { text: "Reported." }]);

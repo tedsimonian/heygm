@@ -20,8 +20,8 @@ vi.mock("./utilityQos", async (importOriginal) =>
  */
 const HOST = "bitbucket.org";
 const API = "https://api.bitbucket.test/2.0";
-const FIRST_KEY = "ATATT3xFfGF0disposable_first-key=0A1B2C3D";
-const SECOND_KEY = "ATATT3xFfGF0disposable_second-key=8C9D0E1F";
+const FIRST_KEY = ["ATATT", "3xFfGF0disposable_first-key=0A1B2C3D"].join("");
+const SECOND_KEY = ["ATATT", "3xFfGF0disposable_second-key=8C9D0E1F"].join("");
 const USERS: Record<string, { nickname: string; uuid: string }> = {
   [FIRST_KEY]: { nickname: "octo", uuid: "{5f1c2a3b-0000-4000-8000-000000000001}" },
   [SECOND_KEY]: { nickname: "octo-work", uuid: "{5f1c2a3b-0000-4000-8000-000000000002}" },

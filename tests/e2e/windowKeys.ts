@@ -268,25 +268,26 @@ export function keyboardSettings(page: Page): {
 } {
   const section = page.locator("[data-keyboard-settings]");
   const row = (command: string) => section.locator(`[data-keyboard-command="${command}"]`);
+  // The key style and tmux's prefix stand on Settings' page, the list on its inner page.
   return {
     section,
     search: section.locator("[data-keyboard-search] input"),
     row,
     keys: (command) => row(command).locator("[data-keyboard-keys]").first(),
-    record: (command) => row(command).getByRole("button", { name: /^Record a key for / }),
+    record: (command) => row(command).getByRole("button", { name: /^Change key for / }),
     verdict: (command) => row(command).locator("[data-keyboard-verdict]"),
     resetAll: section.locator("[data-keyboard-reset-all]"),
-    presets: section.locator('[data-setting="keyboard-preset"]').getByRole("radio"),
-    prefix: section.locator("[data-keyboard-prefix]"),
-    prefixRecord: section
+    presets: page.locator('[data-setting="keyboard-preset"]').getByRole("radio"),
+    prefix: page.locator("[data-keyboard-prefix]"),
+    prefixRecord: page
       .locator('[data-setting="keyboard-prefix"]')
       .getByRole("button", { name: /^Record a key for / }),
-    prefixReset: section
+    prefixReset: page
       .locator('[data-setting="keyboard-prefix"]')
       .getByRole("button", { name: /^Reset / }),
-    prefixVerdict: section.locator("[data-keyboard-prefix-recorder] [data-keyboard-verdict]"),
+    prefixVerdict: page.locator("[data-keyboard-prefix-recorder] [data-keyboard-verdict]"),
     preset: (preset) =>
-      section
+      page
         .locator('[data-setting="keyboard-preset"]')
         .getByRole("radio", { name: PRESET_LABELS[preset], exact: true }),
   };
@@ -306,7 +307,7 @@ export async function typeToOption(select: Locator, value: string): Promise<void
     if (!option) throw new Error(`Missing option: ${wanted}`);
     return option.label.trim().charAt(0).toLowerCase();
   }, value);
-  await pressKey(select, initial);
+  await pickByTyping(select, initial);
 }
 
 /** Opens the menu of `command`'s row in Keyboard settings by Enter, and returns it. */
@@ -630,6 +631,22 @@ export async function typeInto(
   const { keyboard } = field.page();
   if (options.insert) await keyboard.insertText(text);
   else await keyboard.type(text, options.delay === undefined ? {} : { delay: options.delay });
+}
+
+/** Picks from a dropdown by the first word of its label: the letters open its list on the match, where Space would take it, and Enter takes it. */
+export async function pickByTyping(select: Locator, letters: string): Promise<void> {
+  await focusOn(select);
+  await typeInto(select, letters.split(" ")[0] ?? letters);
+  await select.page().keyboard.press("Enter");
+}
+
+/** Picks a dropdown's option by its place in the list, counted from 0: an arrow opens the list and Enter takes the option. */
+export async function pickByArrows(select: Locator, at: number): Promise<void> {
+  const { keyboard } = select.page();
+  await pressKey(select, "ArrowDown");
+  await keyboard.press("Home");
+  for (let step = 0; step < at; step += 1) await keyboard.press("ArrowDown");
+  await keyboard.press("Enter");
 }
 
 /**

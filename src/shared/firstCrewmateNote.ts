@@ -18,7 +18,7 @@ export const FIRST_CREWMATE_TITLE = englishOf(TITLE);
 
 /**
  * The stage part (`APP_ONLY_PARTS`, ./appParts; INF-5609's approved plan):
- * the home stage's own first mate and crewmate, drawn by the center's
+ * the home stage's own first mate and crewmate, drawn by the table's
  * painters, calm, in the marks below. A reader without the part shows the
  * stills marked `data-inf-stage-still` instead, and never the stage above
  * the panels, which stays `hidden`. Its reference sits inside the stage's
@@ -26,13 +26,13 @@ export const FIRST_CREWMATE_TITLE = englishOf(TITLE);
  */
 const STAGE_PART = '<script data-inf-part="stage"></script>';
 
-/** The Now panel's crewmate: the real one at 40 px, turning, over its still. */
-const CREWMATE_GLYPH = `<div style="position:relative;width:40px;height:40px;flex:none"><svg data-inf-stage-still viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;margin:4px"><path d="M16 4L5 22L19 28L27 18Z M16 4L19 28" style="fill:none;stroke:var(--hot);stroke-width:1.4;stroke-linejoin:round"/><path d="M5 22L27 18" style="fill:none;stroke:var(--hot);stroke-width:1.1;stroke-dasharray:2 3;opacity:.6"/></svg><div data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;inset:0"></div></div>`;
+/** The Now panel's crewmate: the real one at 40 px, its film playing, over its still. */
+const CREWMATE_GLYPH = `<div style="position:relative;width:40px;height:40px;flex:none"><svg data-inf-stage-still viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;margin:4px"><path d="M6 3h20v26h-4v-3H10v3H6zM10 8h12v9H10z" style="fill:none;stroke:var(--hot);stroke-width:1.4;stroke-linejoin:round"/></svg><div data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;inset:0"></div></div>`;
 
 /**
- * The send-off, above the panels: the first mate sends the crewmate out to
- * its orbit once as the note first shows, and the crewmate then orbits. The
- * captain's size: 180 px wide, at most the card's width.
+ * The send-off, above the panels: the crewmate's cartridge leaves the
+ * first mate's console once as the note first shows, clicks into its slot and
+ * plays there. The captain's size: 180 px wide, at most the card's width.
  */
 const SENDOFF_STAGE = `<figure data-inf-stage="sendoff" hidden aria-hidden="true" style="width:180px;max-width:100%;aspect-ratio:3/2;margin:var(--space-3) auto 0">${STAGE_PART}</figure>`;
 

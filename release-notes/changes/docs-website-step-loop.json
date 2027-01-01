@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-step-loop",
+      "reason": "Docs website only: the 8 steps have a new order, and Build and Demo repeat as a loop; app behavior is unchanged."
+    }
+  ]
+}

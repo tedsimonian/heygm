@@ -26,6 +26,7 @@ import {
   ownBatchTask,
   ownBatchTitle,
 } from "./scenarios/ownBatch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { completionAction, showCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -226,7 +227,7 @@ test("approved changes of a Bitbucket Data Center project merge in batches of th
 
     // Settings shows the held batch under the project, naming its pull request as the server does.
     await pressKey(page.getByRole("button", { name: "Settings" }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Projects" }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     await pressKey(projectLine(page, "repo-notes").getByRole("button"), "Enter");
     const row = projectSettings(page, "repo-notes");
     await expect(row.getByText(BATCH_OWN_WORDS.note)).toBeVisible();

@@ -149,7 +149,15 @@ Always allow runs the call and saves what its card offered (`IntegrationAsk.alwa
 A change or send whose kind names its place offers Always allow here instead (INF-7339 piece 2, the captain's pick "The same place only; the whole action stays a Settings choice"): it keeps a lasting yes for that connection, action and place, which any task, the first mate and a panel then run inside without a card.
 A removal and a change to the container itself offer no lasting yes, whichever kind declares them, and a click of Always allow on one is refused (`lastingYes`, `src/core/yeses/integrationYeses.ts`); outside a container, Always allow here keeps the exact place, which for a forge is the same kind of request to that address, its method and path without the query.
 A crewmate's ask also offers Allow for this task, between Only this time and Always allow (INF-2993).
-It covers the same action in the same place, which the kind reads from the call's checked input (`IntegrationActionSpec.scope`, `src/core/integrations/scopes.ts`).
+A task that only answers (`shape.deliverable === "answer"`) asks before each change or send whatever yes is kept for any task:
+the Settings rule,
+a group's rule and Always allow here pass its reads alone,
+and no decision model places its change in an allowed job.
+Its own Allow for this task,
+a yes in words its `github_write` names and a place that asks the captain itself still let it go,
+since each is the captain's word for that work or their own click (`cover`,
+`src/core/yeses/outsideYeses.ts`).
+Allow for this task covers the same action in the same place, which the kind reads from the call's checked input (`IntegrationActionSpec.scope`, `src/core/integrations/scopes.ts`).
 A kind's scope may declare the call's place facts (`PlaceFacts`, `src/shared/writeAsk.ts`): its size, which is changes inside a container, removals inside it, the container itself, or an exact place outside any; the container's name; the place inside it; and whether the call removes.
 Every reader of a yes reads those facts and never the kind's name: the lasting yes (`lastingYes`), the decision model's screen (`screenedRequest`, `jobYeses`), the approval card, the ask-ahead card and Settings' words (`placeWords`).
 A scope may also declare the call screenable (`IntegrationScope.screen`), an ordinary add or change a decision model may place in an allowed job; it lives on the call and is never saved.
@@ -158,7 +166,21 @@ A forge's change (GitHub, GitHub Enterprise, GitLab, Bitbucket and Bitbucket Dat
 A project is a repository (`/repos/{owner}/{repo}`, `/repositories/{workspace}/{repo}`, `projects/{KEY}/repos/{slug}`, in lower case) or a GitLab project (`/projects/{id}`); a read keeps one method in one project.
 The keys inside a project begin with a word no older key has (`changes`, `removals`, `project`), so a yes kept before them covers no call it did not cover then.
 A crewmate's card that offers Allow for this task is drawn in the captain's language with its answer beside the footer (the captain's pick "Answer in the footer"): rows name the project, the request in plain words (Add or change and the path inside the project) and the crewmate's reason; the exact call, the action's description and the sign-in line fold under The whole request, so no method or request text shows until it opens.
-A list under the rows gives each yes one line on how far it reaches, in the order of a change card's keys (⌘1 to ⌘3): Only this time, this one request; Allow for this task, any add or change in this project, or any removal, the same kind of request to the project itself, or to this address; Always allow here, the same from any task until removed in Settings, or Always allow, every use of the action, on an ask whose card keeps the whole action.
+A list under the rows gives each yes one line on how far it reaches,
+in the order of a change card's keys (⌘1 to ⌘3):
+Only this time,
+this one request;
+Allow for this task,
+any add or change in this project,
+or any removal,
+the same kind of request to the project itself,
+or to this address;
+Always allow here,
+the same from any task until removed in Settings,
+with a note that a task that only answers still asks before a change,
+or Always allow,
+every use of the action,
+on an ask whose card keeps the whole action.
 One muted line names what the task's yes leaves asking, such as Deleting anything in it still asks; a removal's card is titled apart (Allow a removal on GitHub?).
 Calendar's `create_event` and `update_event` use the calendar, primary when omitted, and whom `send_updates` notifies; Gmail's `send_message` uses its recipients, to and cc together in any order.
 Every other action, and every MCP server's, is covered whole on its connection.
@@ -490,6 +512,49 @@ A server the person added by hand is the same tool when its address or a package
 An entry's `startsOff` tools are switched off once, when the server is added: PixelLab's deletions, ElevenLabs' phone calls and voice copying, and the Godot tool that edits other AI apps' settings.
 The person switches them on in the row.
 
+## Player messages and crash reports
+
+Settings has one more row of buttons under that heading, for the places a game's player messages come from (`docs/game-path.md`, "Player messages").
+Discord, Slack and Gmail open the same setups as their own buttons above.
+The three crash tools are MCP servers in the shape of a game tool (`PLAYER_TOOLS`, `src/shared/gameTools.ts`), read from their makers' own pages on 2026-12-29:
+
+| Tool | What it runs | Sign-in | What a gathering reads |
+| --- | --- | --- | --- |
+| [Sentry](https://github.com/getsentry/toolkit) | `https://mcp.sentry.dev/mcp` | in the browser | `search_issues`: open issues of the last 7 days, most players first |
+| [BugSplat](https://docs.bugsplat.com/api-reference/mcp-server) | `https://api.bugsplat.com/mcp` | in the browser | `list-groups`: open crash groups, most players first |
+| [Firebase Crashlytics](https://firebase.google.com/docs/crashlytics/ai-assistance-mcp) | `firebase-tools` with `mcp --only crashlytics`, version pinned | the Firebase command line's own | `crashlytics_get_report`: the `topIssues` report |
+
+HeyGM only reads there, so each tool that writes in one starts switched off (`startsOff`), and the person switches one on in the row.
+BugSplat's own package, `bugsplat-mcp`, which reads one database with a client ID and secret, is known as the same tool when the person adds it by hand.
+**Another tool** opens the ordinary MCP form: any server with a read-only tool can be a place, through the read and input of its "Its answer changes" event ("A watch").
+
+### Reading words for a game
+
+`IntegrationsService.gather` is the one read that answers what people wrote, whole, and it answers the host, never an agent.
+Off, Paused, Use on and the administrator's limits hold as for any look, and the connection must still be the one the person picked; no rule asks, because the person's setup named the place.
+A binding's `look` answers the words when it is asked to (`IntegrationTell`):
+Discord's messages or a forum's new posts,
+a Slack conversation's messages,
+and Gmail's new conversations,
+each read as `read_message` reads it,
+so that action's switch holds too.
+Any other server's read is answered whole, as a watch's first answer.
+When Gmail asks the person before it lets a mail be read, the look stops there with Gmail's question, and the person's choice goes back with the next one.
+
+### Steam reviews
+
+Steam's reviews are open to anyone,
+so the app reads them itself,
+with no key (`steamReviewsSince`,
+`src/core/game/steamReviews.ts`):
+`GetAppReviews` of [`IUserReviewsService`](https://partner.steamgames.com/doc/webapi/IUserReviewsService),
+every language,
+newest first,
+up to ten pages of 100.
+The person pastes the store page or the app's number.
+A review's own address names the player, so a note links to the game's list of reviews instead.
+Steam answers a busy address with 429, and the next gathering reads on from the same place.
+
 ## Paid actions
 
 A call that may charge the person's account is a paid action (`paid` on the action).
@@ -498,8 +563,21 @@ and every other tool of that server counts as paid,
 one the server adds later included,
 since a server's own marks do not say what costs money:
 ElevenLabs marks its paid tools read-only.
-A paid action always asks, and its card says it may cost credits or money.
-The one place that decides it is `cover` (`src/core/yeses/outsideYeses.ts`), before any saved yes, group rule or screen, and after the crew's mode.
+A paid action asks unless the person's limit for paid jobs lets it go, which it never does for a task that only answers, and its card says it may use credits or cost money.
+The one place that decides it is `cover` (`src/core/yeses/outsideYeses.ts`), before any saved yes, group rule or screen, and after the crew's mode, so under Ask first every paid call asks.
+
+A crewmate's paid call goes without a card where the app knows its price and `paidJobAsks` lets that price go (`src/shared/paidJobs.ts`; `docs/game-assets.md`, "Paid jobs").
+`paid.jobs` on the entry reads what a call buys from its input: ElevenLabs' speech by its characters, its sound effects by their seconds, and its music by the length the call names.
+Every other paid tool, and a call whose input leaves the amount open, has no known price and asks.
+What a task spends that way since the person's last yes adds up in `paid-spend.json`,
+0600 beside `mcp.json` (`PaidLimit`,
+`src/core/integrations/paidLimit.ts`),
+so many small calls ask once they pass the limit together,
+and an unreadable file asks.
+A call counts before it runs, whatever it then answers.
+The first mate's and a panel's paid calls always ask, since neither has a task to add them up in.
+The answer tells the crewmate the price to report, and the audit stream names the approval `none` for such a call, since no yes let it go.
+
 Its card offers only Only this time and Not now,
 Settings shows a Costs credits badge with a rule that cannot be pressed,
 a group press leaves it out,
@@ -1203,7 +1281,21 @@ Its INF-950 cases exercise missing reasons, all three choices, grants across res
 Transport tests explicitly choose Always allowed for their read fixtures; they do not assume reads bypass approval, and Google's tests that follow a change's card set its changes to Asks you first (`askChanges`, `tests/helpers/integrationApprovals.ts`).
 `src/core/integrations/providers/google/googleAsks.test.ts` holds Google asks (INF-10361): a read and a change run with the agent's reason and no card while a send keeps one, a call with no reason is refused, the person's Asks you survives a new store and Always allowed drops it, an unreadable record asks, and an unsafe data reader's read keeps its card at Google asks yet runs once the captain saves it at Always allow, while its change keeps the card.
 `src/core/integrations/ruleReads.test.ts` holds a view of a connection with many actions, and a crewmate's list and show of it, reading the rule files a fixed number of times, a rule press answering with the view it pushed, and signing in again ending every Always allow with one write of each rule file and one pushed view, and `tests/browser/integrations-rule-press.test.tsx` shows a pressed rule at once, keeps the later of two presses whichever answers last, and puts a refused press back with its reason.
-`src/core/integrations/places.test.ts` holds Always allow here: a change's place runs another task's, the first mate's and a panel's later change there, another project, a removal, the project itself and a path outside one still ask, a request outside a project keeps only its exact method and path, a removal's ask refuses Always allow, a read's Always allow sets the whole action, Remove, Off, a rule change, a new account and a changed description each end the place, and Settings' list names each open task's yes.
+`src/core/integrations/places.test.ts` holds Always allow here:
+a change's place runs another task's,
+the first mate's and a panel's later change there,
+a change from a task that only answers still asks there and under the Settings rule until its own Allow for this task,
+another project,
+a removal,
+the project itself and a path outside one still ask,
+a request outside a project keeps only its exact method and path,
+a removal's ask refuses Always allow,
+a read's Always allow sets the whole action,
+Remove,
+Off,
+a rule change,
+a new account and a changed description each end the place,
+and Settings' list names each open task's yes.
 `src/core/integrations/askAhead.test.ts` holds asking ahead: rows kept on one card with no call run, a covered row answered at once, an Off action and a malformed list refused, a reader refused, the click refused with nothing kept or run once the action is turned Off or the row's example no longer names its scope, and the click keeping one allowance per ticked row whose later calls run with no card while a call outside them asks; `integrationAheadCard.test.ts` draws the card, folds the rows of a later request that cross eight and brings them up on the next card after one click, and `src/core/helper/toolCallbacks.test.ts` holds the work computer asking its home ahead only when the home lists `integrations-ask-ahead`.
 `tests/e2e/integration-ask-ahead.spec.ts` asks ahead with three rows on the GitHub stand-in, unticks one, and sees the calls inside the two kept rows run with no card while the call inside the unticked row raises an ordinary ask.
 `tests/e2e/integration-place-always.spec.ts` chooses Always allow here on one task's change on the GitHub stand-in, sees a second task's change there run with no card while its change in another project and its removal ask, the removal's card offering no Always allow, then removes the place in Settings by keys and sees the next change ask.

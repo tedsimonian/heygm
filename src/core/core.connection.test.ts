@@ -565,7 +565,7 @@ describe("the connection serves the core to paired devices", () => {
     ]);
     const shown = await opened;
     const automation = shown.panels.find((panel) => panel.id === "automation");
-    expect(automation).toMatchObject({ title: "Automation", ownPresence: true });
+    expect(automation).toMatchObject({ title: "Automatic jobs", ownPresence: true });
     expect(await phone.invoke("inf:plugins:app-panels", [])).toEqual(shown);
 
     // Its files, by the version listed, each with the pin the build gave it.
@@ -708,7 +708,7 @@ describe("the connection serves the core to paired devices", () => {
     wake = "other";
     expect(
       (await change.run({ action: "device-invite", value: {}, evidence: "a report" })).text,
-    ).toContain("stays with the captain");
+    ).toContain("stays with the user");
     expect(offered).toHaveLength(1);
     wake = "captain";
 
@@ -1016,7 +1016,7 @@ describe("a first mate started by a command, controlled from another computer", 
     });
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
       "card-command-note",
-      "A note from a command's first mate",
+      "A note from a command's GM",
       "A note body.",
     );
     await waitFor(() =>

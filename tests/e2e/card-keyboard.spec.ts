@@ -76,7 +76,8 @@ function decisionCard(key: string): Card {
     title: TITLE,
     body:
       `<p>The checklist in ${key} is ready. Pick when the launch goes out.</p>` +
-      `<fieldset><legend>When should it launch?</legend>` +
+      // One part holds it all, so the card stays one long page to scroll and not tabs.
+      `<section><fieldset><legend>When should it launch?</legend>` +
       `<label><input type="radio" name="window" value="morning" required> Tomorrow morning</label>` +
       `<label><input type="radio" name="window" value="evening"> Tomorrow evening</label></fieldset>` +
       `<p><label>Note <textarea name="note"></textarea></label></p>` +
@@ -85,7 +86,8 @@ function decisionCard(key: string): Card {
         "",
       ) +
       `<figcaption>The launch board, before and after</figcaption></figure>` +
-      "<p>The rest of the plan follows, one step a line.</p>".repeat(16),
+      "<p>The rest of the plan follows, one step a line.</p>".repeat(16) +
+      "</section>",
     status: "ready",
     createdAt: Date.now(),
     actions: [
@@ -424,17 +426,17 @@ test("⌘1 presses the recommended choice, and the other keys count leftward fro
     await showCard(page, PLAN);
     await typeDraft(page);
 
-    await test.step("the default shows ⌘1, and the keys grow from the right edge leftward", async () => {
+    await test.step("each choice names its key, the default ⌘1, and shows it on rest", async () => {
       // Drawn left to right: the app's Decline (INF-3108), Abandon, Save and
       // defer, Approve and build.
-      await expect(
-        shownEntry(page).locator("[data-card-actions] [data-card-choice] [data-button-key]"),
-      ).toHaveText([
-        hintOf(CARD_CHOICE_COMMANDS[3]),
-        hintOf(CARD_CHOICE_COMMANDS[2]),
-        hintOf(CARD_CHOICE_COMMANDS[1]),
-        hintOf(CARD_CHOICE_COMMANDS[0]),
-      ]);
+      const choices = shownEntry(page).locator("[data-card-actions] [data-card-choice]");
+      await expect(choices).toHaveCount(4);
+      for (const at of [0, 1, 2, 3]) {
+        await choices.nth(at).hover();
+        await expect(page.locator("[data-icon-label]")).toContainText(
+          hintOf(CARD_CHOICE_COMMANDS[3 - at] as (typeof CARD_CHOICE_COMMANDS)[number]),
+        );
+      }
     });
 
     await test.step("⌘1 presses the default, and the draft waits in the main message", async () => {

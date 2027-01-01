@@ -147,7 +147,7 @@ export function spentMoveLine(
 
 /** Who asked a move, as its lines name them. */
 export function whoAsked(by: "captain" | "firstmate"): string {
-  return by === "captain" ? "the captain" : "the first mate";
+  return by === "captain" ? "the user" : "the GM";
 }
 
 export function noSwitchWaiting(handle: string): string {

@@ -6,7 +6,6 @@
  *   node check-systems.mjs                           check the whole map, from the game's folder
  *   node check-systems.mjs --touch shop,loot         what a change to these systems can reach
  *   node check-systems.mjs --changed main            the same, for the files changed since main
- *   node check-systems.mjs --touch shop --picture shop.svg     draw it
  *
  * FIX  the map and the code disagree, or code writes what another system owns. Exits 1.
  * ASK  a design question for the person. Never fails: a clash can be on purpose.
@@ -14,7 +13,7 @@
  * Exits 2 when it cannot read the map.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { parseArgs } from "node:util";
 
@@ -41,7 +40,7 @@ const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const KEYS = {
   map: ["version", "shared", "systems", "decisions", "ignore"],
   shared: ["id", "name", "kind", "owner", "code", "saved"],
-  system: ["id", "name", "does", "pace", "when", "files", ...USES, "built", "planned"],
+  system: ["id", "name", "does", "pace", "when", "files", ...USES, "planned"],
   decision: ["clash", "why", "on"],
 };
 
@@ -127,10 +126,6 @@ function readMap(folder) {
       wrong.push(
         `${system.id}.files must say where its code is, or the system must be "planned": true.`,
       );
-    if (system.built !== undefined && record(system.built, `${system.id}.built`, ["how", "why"])) {
-      words(system.built.how, `${system.id}.built.how`);
-      words(system.built.why, `${system.id}.built.why`);
-    }
     for (const use of USES)
       for (const id of system[use]) {
         if (!sharedIds.has(id))
@@ -495,55 +490,6 @@ function touchedByFiles(folder, ref, systems) {
     .map((system) => system.id);
 }
 
-// ---- The picture ----------------------------------------------------------------------------
-
-/** The touched systems in the middle, everyone they reach around them, and a "?" where there is a question. */
-function picture(map, touched, reached, questions) {
-  const text = (value) => String(value).replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`);
-  const nameOf = new Map(
-    [...map.shared, ...map.systems].map((item) => [item.id, item.name ?? item.id]),
-  );
-  const [width, height] = [1000, 700];
-  const boxWidth = (label) => Math.max(120, [...label].length * 11 + 36);
-  const box = (x, y, label, look) => {
-    const wide = boxWidth(label);
-    return `<rect x="${x - wide / 2}" y="${y - 26}" width="${wide}" height="52" rx="10" ${look}/><text x="${x}" y="${y + 6}" font-size="18" font-weight="600">${text(label)}</text>`;
-  };
-  const lines = [];
-  const boxes = [];
-  reached.forEach(({ other, feels, gives }, index) => {
-    const turn = (index / reached.length) * 2 * Math.PI - Math.PI / 2;
-    const [x, y] = [width / 2 + Math.cos(turn) * 370, height / 2 + Math.sin(turn) * 280];
-    const clash = questions.some(
-      ({ systems }) => systems.includes(other.id) && systems.some((id) => touched.includes(id)),
-    );
-    const color = clash ? "#d62828" : "#4a6fa5";
-    const label =
-      unique([...feels, ...gives])
-        .map((id) => nameOf.get(id))
-        .join(", ") + (clash ? " ?" : "");
-    const [middleX, middleY] = [
-      width / 2 + Math.cos(turn) * 205,
-      height / 2 + Math.sin(turn) * 155,
-    ];
-    lines.push(
-      `<line x1="${width / 2}" y1="${height / 2}" x2="${x}" y2="${y}" stroke="${color}" stroke-width="4"${clash ? ' stroke-dasharray="10 7"' : ""}/>`,
-      `<rect x="${middleX - boxWidth(label) / 2 + 8}" y="${middleY - 15}" width="${boxWidth(label) - 16}" height="30" rx="15" fill="#ffffff" stroke="${color}"/><text x="${middleX}" y="${middleY + 5}" font-size="15" fill="${color}">${text(label)}</text>`,
-    );
-    boxes.push(
-      box(x, y, nameOf.get(other.id), `fill="#ffffff" stroke="${color}" stroke-width="3"`),
-    );
-  });
-  const middle = touched.map((id) => nameOf.get(id)).join(" + ");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" font-family="system-ui, sans-serif" text-anchor="middle" fill="#1d2433">
-<rect width="${width}" height="${height}" fill="#f4f1ea"/>
-${lines.join("\n")}
-${boxes.join("\n")}
-${box(width / 2, height / 2, middle, 'fill="#ffd166" stroke="#1d2433" stroke-width="3"')}
-</svg>
-`;
-}
-
 // ---- Running --------------------------------------------------------------------------------
 
 function main() {
@@ -551,7 +497,6 @@ function main() {
     options: {
       touch: { type: "string" },
       changed: { type: "string" },
-      picture: { type: "string" },
     },
   });
   const folder = process.cwd();
@@ -572,8 +517,6 @@ function main() {
   for (const id of touched ?? [])
     if (!byId.has(id))
       throw new Unreadable(`No system has the id ${id}. The map has ${list(byId.keys())}.`);
-  if (values.picture !== undefined && !touched?.length)
-    throw new Unreadable("A picture needs a system in the middle: add --touch and a system's id.");
 
   const settled = new Map(map.decisions.map((decision) => [decision.clash, decision]));
   const all = [...codeFindings, ...designQuestions(map)];
@@ -584,8 +527,7 @@ function main() {
   if (touched) {
     if (touched.length === 0) console.log("No system was touched.");
     for (const id of touched) {
-      const { does, built } = byId.get(id);
-      console.log(`${id}: ${does}${built ? ` Built with: ${built.how} Why: ${built.why}` : ""}`);
+      console.log(`${id}: ${byId.get(id).does}`);
     }
     const reached = reach(map, touched);
     for (const { other, feels, gives } of reached) {
@@ -601,18 +543,6 @@ function main() {
       );
     for (const { clash } of all.filter((one) => settled.has(one.clash) && about(one)))
       console.log(`  already decided, ${clash}: ${settled.get(clash).why}`);
-    if (values.picture !== undefined) {
-      writeFileSync(
-        values.picture,
-        picture(
-          map,
-          touched,
-          reached,
-          open.filter(({ level }) => level === "ASK"),
-        ),
-      );
-      console.log(`Drew ${values.picture}.`);
-    }
   }
 
   const shown = open.filter(about);

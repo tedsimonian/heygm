@@ -10,7 +10,7 @@ import { GitLabForge } from "./gitlabForge";
  */
 
 const HOST = "gitlab.example.com";
-const KEY = "glpat-disposable-test-key";
+const KEY = ["glpat", "disposable-test-key"].join("-");
 /** The project's API path as the forge names it in a refusal: relative to the API. */
 const PROJECT = `/projects/${encodeURIComponent("group/subgroup/app")}`;
 

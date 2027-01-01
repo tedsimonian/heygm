@@ -33,6 +33,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodeInBrowser, WIDE_PICTURE, WORKING_COPY_PICTURES } from "./pictureFixtures";
 import { pastePictures, promptInput } from "./prompt";
 import { isTaskRequest, providerMessages } from "./providerRequest";
+import { closeAdvanced, openCardRest } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ANNOTATION_ACK,
@@ -422,6 +423,25 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
     const comment = pop.getByRole("textbox", { name: NOTE_COMMENT_LABEL });
     const reads = () => authorAnnotationRequests(a.mockProvider?.requestBodies() ?? []);
 
+    // By keys: the drawing waits in Advanced information, whose place the notes take once one
+    // is queued, so it is marked first. It opens with Enter, the command's key turns Point at on, the arrows
+    // move a box, Shift with them sizes it and Enter opens its note.
+    const rest = await openCardRest(page);
+    await focusOn(rest.getByRole("img", { name: "Card, card page and viewer" }));
+    await page.keyboard.press("Enter");
+    await expect(viewer.locator("[data-picture-caption]")).toHaveText(CARD_DIAGRAM.caption);
+    await pressWindowKey(app, "A", ["meta", "shift"]);
+    await expect(pointAt).toHaveAttribute("aria-pressed", "true");
+    for (const key of ["ArrowRight", "ArrowRight", "ArrowDown", "Shift+ArrowRight", "Enter"])
+      await page.keyboard.press(key);
+    await expect(pop).toBeVisible();
+    await untilFocused(comment);
+    await typeInto(comment, KEYS_COMMENT);
+    await pressKey(comment, "Enter");
+    await expect(marks).toHaveAttribute("data-picture-marks", "1");
+    await page.keyboard.press("Escape");
+    await expect(viewer).toHaveCount(0);
+
     // By pointer: a box dragged on the wide picture, then a line drawn on it.
     await clickInBody(frame.getByRole("img", { name: WIDE_PICTURE.alt }));
     await expect(viewer).toBeVisible();
@@ -446,7 +466,8 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
     await typeInto(comment, BOX_COMMENT);
     await pressKey(comment, "Enter");
     await expect(pop).toHaveCount(0);
-    await expect(marks).toHaveAttribute("data-picture-marks", "1");
+    // The second mark is this picture's first: the other is on the drawing.
+    await expect(marks).toHaveAttribute("data-picture-marks", "2");
     await pointAt.click();
     await viewer.locator('[data-viewer-tool="line"]').click();
     await expect(marks).toHaveAttribute("data-picture-marking", "line");
@@ -461,29 +482,12 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
     await expect(pop).toBeVisible();
     await typeInto(comment, LINE_COMMENT);
     await pressKey(comment, "Enter");
-    await expect(marks).toHaveAttribute("data-picture-marks", "1 2");
-    await page.keyboard.press("Escape");
-    await expect(viewer).toHaveCount(0);
-
-    // By keys: the drawing opens with Enter, the command's key turns Point at on, the arrows
-    // move a box, Shift with them sizes it and Enter opens its note.
-    await focusOn(frame.getByRole("img", { name: "Card, card page and viewer" }));
-    await page.keyboard.press("Enter");
-    await expect(viewer.locator("[data-picture-caption]")).toHaveText(CARD_DIAGRAM.caption);
-    await pressWindowKey(app, "A", ["meta", "shift"]);
-    await expect(pointAt).toHaveAttribute("aria-pressed", "true");
-    for (const key of ["ArrowRight", "ArrowRight", "ArrowDown", "Shift+ArrowRight", "Enter"])
-      await page.keyboard.press(key);
-    await expect(pop).toBeVisible();
-    await untilFocused(comment);
-    await typeInto(comment, KEYS_COMMENT);
-    await pressKey(comment, "Enter");
-    // The third mark is the drawing's first: the other two are on their own picture.
-    await expect(marks).toHaveAttribute("data-picture-marks", "3");
+    await expect(marks).toHaveAttribute("data-picture-marks", "2 3");
     await page.keyboard.press("Escape");
     await expect(viewer).toHaveCount(0);
 
     // Three notes wait with their small marked copies, and nothing has left.
+    await closeAdvanced(page);
     await expect(page.getByText(queuedNotesWords(3), { exact: true })).toBeVisible();
     await expect(page.locator("[data-marked-copy]")).toHaveCount(3);
     expect(reads()).toHaveLength(0);
@@ -504,7 +508,7 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
     );
     expect(sent).toHaveLength(1);
     const notes = JSON.parse(sent[0]?.notes_json ?? "[]") as CardNote[];
-    const [boxed, lined, keyed] = notes;
+    const [keyed, boxed, lined] = notes;
     const wide = { width: WIDE_PICTURE.width, height: WIDE_PICTURE.height };
     expect(boxed).toMatchObject({
       kind: "picture",
@@ -546,21 +550,23 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
     // A press on a sent note opens the viewer at its mark, numbered as its reply numbered it.
     const thread = cardThread(page, sent[0]?.card_id ?? "");
     await thread
-      .getByRole("button", { name: noteLabel(keyed as CardNote, 3), exact: true })
+      .getByRole("button", { name: noteLabel(keyed as CardNote, 1), exact: true })
       .click();
     await expect(viewer.locator("[data-picture-caption]")).toHaveText(CARD_DIAGRAM.caption);
-    await expect(marks).toHaveAttribute("data-picture-marks", "3");
+    await expect(marks).toHaveAttribute("data-picture-marks", "1");
     await page.keyboard.press("Escape");
     await expect(viewer).toHaveCount(0);
 
+    // The drawing stands in Advanced information, which the press opened in the thread's place.
+    await closeAdvanced(page);
     // INF-7148's approved plan: a press on a note about a picture opens the card's pictures at
     // the one its place names - the card's second of three - showing that note's mark.
     await thread
-      .getByRole("button", { name: noteLabel(boxed as CardNote, 1), exact: true })
+      .getByRole("button", { name: noteLabel(boxed as CardNote, 2), exact: true })
       .click();
     await expect(viewer.locator("[data-picture-caption]")).toHaveText(WIDE_PICTURE.alt);
     await expect(viewer.locator("[data-picture-count]")).toHaveText("2 / 3");
-    await expect(marks).toHaveAttribute("data-picture-marks", "1");
+    await expect(marks).toHaveAttribute("data-picture-marks", "2");
   } finally {
     await a.close();
   }

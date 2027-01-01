@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "sprite-lineup",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "See your game's characters as plain shapes, side by side",
+      "body": "Helpers can draw a set of sprites, such as all your enemies, in one flat color at the size they are played at, and point out pairs whose shapes nearly match. You see early which ones players could mix up, before anyone paints them.",
+      "noPicture": "Nothing changes in the app's own windows: the picture is made from each game's own sprites.",
+      "noDocsSite": "The docs site here is the original project's and is not published.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

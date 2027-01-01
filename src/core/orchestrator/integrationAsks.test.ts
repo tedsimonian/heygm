@@ -67,7 +67,7 @@ describe("the first mate's integration approval card (INF-1108)", () => {
       label: "Add a note",
       description: "Adds a note to the end of the list.",
       effect: "changes",
-      reason: "The captain asked me to remember the library books.",
+      reason: "The user asked me to remember the library books.",
       signature: "add_note:changes",
       input: JSON.stringify({ text: "Return the library books by Friday" }),
       at: Date.now(),
@@ -92,7 +92,7 @@ describe("the first mate's integration approval card (INF-1108)", () => {
               ask: taken.ask,
               call: "add_note",
               place: "Notes",
-              outcome: { kind: "refused", why: "The captain chose Not now. Nothing ran." },
+              outcome: { kind: "refused", why: "The user chose Not now. Nothing ran." },
             }
           : {
               ok: true,
@@ -195,7 +195,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     place: "GitHub",
     action: "write",
     label: "Change something on GitHub",
-    description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+    description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
     effect: "changes",
     reason: "Write the total the task asks for.",
     signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -228,9 +228,9 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     expect(body).toContain(
       '<dt>Request</dt><dd>Add or change <span class="inf-mono">contents/total.txt</span>',
     );
-    expect(body).toContain("<dt>Crewmate’s reason</dt><dd>Write the total the task asks for.</dd>");
+    expect(body).toContain("<dt>Helper’s reason</dt><dd>Write the total the task asks for.</dd>");
     expect(body).toContain(
-      '<dl class="inf-asks-buttons" data-inf-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings</dd></dl>',
+      '<dl class="inf-asks-buttons" data-inf-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</dd></dl>',
     );
     expect(body).toContain(
       '<p class="inf-grants-note" data-inf-ask-still>Deleting anything in it still asks. ',
@@ -354,7 +354,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     place: "GitHub",
     action: "write",
     label: "Change something on GitHub",
-    description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+    description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
     effect: "changes",
     reason: "Publish the meter readings the task asks for.",
     signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -388,7 +388,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
       "task: Allow for this task",
     ]);
     expect(reach(card)).toBe(
-      "<dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow here</dt><dd>The same, from any task, until removed in Settings</dd>",
+      "<dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow here</dt><dd>The same, from any task, until removed in Settings. A task that only answers still asks before a change</dd>",
     );
   });
 
@@ -420,7 +420,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
         "always: Always allow here",
       ]);
       expect(reach(card)).toBe(
-        "<dt>Always allow here</dt><dd>Any add or change in octo/meterlab, from any task, until removed in Settings</dd>",
+        "<dt>Always allow here</dt><dd>Any add or change in octo/meterlab, from any task, until removed in Settings. A task that only answers still asks before a change</dd>",
       );
     }
   });
@@ -429,7 +429,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     const { always: _place, ...older } = ask;
     expect(labels(integrationApprovalCard(older, task))).toContain("always: Always allow");
     expect(reach(integrationApprovalCard(older, task))).toContain(
-      "<dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings</dd>",
+      "<dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</dd>",
     );
     // The service sends a read's ask without `always`: its Always allow keeps the whole action.
     const read: IntegrationAsk = {
@@ -484,7 +484,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     place: "GitHub",
     action: "write",
     label: "Change something on GitHub",
-    description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+    description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
     effect: "changes",
     reason: `Open throwaway pull request ${n} for the approved live run of the queue.`,
     signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -589,7 +589,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
       return h.supervisor.integrationAsks.askIntegration(taskId, kept);
     };
     for (let n = 1; n <= WRITE_ASK_CAP; n++) arrive(n);
-    await endTurn(crewmate, taskId, "The pull requests wait on the captain's click.");
+    await endTurn(crewmate, taskId, "The pull requests wait on the user's click.");
     const prompts = crewmate.promptCalls.length;
     const card = () => h.supervisor.cards.get("integration-ask-pr-1");
     const rows = (id: string) =>
@@ -801,7 +801,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
       h.tasks.delivery.keepWriteAsk(taskId, kept);
       h.supervisor.integrationAsks.askIntegration(taskId, kept);
     }
-    await endTurn(crewmate, taskId, "The pull requests wait on the captain's click.");
+    await endTurn(crewmate, taskId, "The pull requests wait on the user's click.");
     expect(
       [
         ...(h.supervisor.cards.get("integration-ask-pr-1")?.body ?? "").matchAll(
@@ -859,9 +859,9 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     expect(saved.resolutionOf("integration-ask-pr-1")?.action).toBe("deny");
     expect(declines().sort()).toEqual(["c-github comment", "c-github write"]);
     expect(outcomes()).toEqual([
-      ["pr-3", { kind: "refused", why: "The captain chose Not now. Nothing ran.", declined: true }],
-      ["pr-2", { kind: "refused", why: "The captain chose Not now. Nothing ran.", declined: true }],
-      ["pr-1", { kind: "refused", why: "The captain chose Not now. Nothing ran.", declined: true }],
+      ["pr-3", { kind: "refused", why: "The user chose Not now. Nothing ran.", declined: true }],
+      ["pr-2", { kind: "refused", why: "The user chose Not now. Nothing ran.", declined: true }],
+      ["pr-1", { kind: "refused", why: "The user chose Not now. Nothing ran.", declined: true }],
     ]);
     await tick();
     await tick();
@@ -876,9 +876,9 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
         ...heard.matchAll(/click on ask (pr-\d) \((\w+)\) sent nothing: (.+?)(?= To ask again)/g),
       ].map((match) => match.slice(1).join(" ")),
     ).toEqual([
-      "pr-1 write The captain chose Not now. Nothing ran.",
-      "pr-2 write The captain chose Not now. Nothing ran.",
-      "pr-3 comment The captain chose Not now. Nothing ran.",
+      "pr-1 write The user chose Not now. Nothing ran.",
+      "pr-2 write The user chose Not now. Nothing ran.",
+      "pr-3 comment The user chose Not now. Nothing ran.",
     ]);
 
     // A full list of newer asks drops all three answered rows.
@@ -1019,7 +1019,7 @@ describe("a reader's web pages on its approval card", () => {
     h.supervisor.integrationAsks.askForge(h.taskId, write);
     h.tasks.delivery.keepWriteAsk(h.taskId, page);
     expect(h.supervisor.integrationAsks.askForge(h.taskId, page)).toBe(true);
-    await endTurn(h.crewmate, h.taskId, "A write and a page wait on the captain.");
+    await endTurn(h.crewmate, h.taskId, "A write and a page wait on the user.");
     const prompts = h.crewmate.promptCalls.length;
     const cardId = `write-ask-${write.id}`;
     const card = h.supervisor.cards.get(cardId);
@@ -1118,7 +1118,7 @@ describe("a place's own question on its confirmation card", () => {
     const later = ask("ia-later", 3);
     h.tasks.delivery.keepWriteAsk(taskId, later);
     expect(h.supervisor.integrationAsks.askIntegration(taskId, later)).toBe(true);
-    await endTurn(crewmate, taskId, "Google's question waits on the captain.");
+    await endTurn(crewmate, taskId, "Google's question waits on the user.");
 
     const cardId = `integration-ask-${confirm.id}`;
     const card = h.supervisor.cards.get(cardId);
@@ -1176,7 +1176,7 @@ describe("a place's own question on its confirmation card", () => {
     const h = setup(fakeCrewmate(), {
       integrations: {
         forTask: () => {
-          throw new Error("no crewmate calls here");
+          throw new Error("no helper calls here");
         },
         actionRule: (id, connection, action) => {
           asked.push([id, connection, action]);
@@ -1246,7 +1246,7 @@ describe("a place's own question on its confirmation card", () => {
     const h = setup(fakeCrewmate(), {
       integrations: {
         forTask: () => {
-          throw new Error("no crewmate calls here");
+          throw new Error("no helper calls here");
         },
         actionRule: () => "ask",
       },
@@ -1366,7 +1366,7 @@ describe("a place's own question on its confirmation card", () => {
     };
     h.tasks.delivery.keepWriteAsk(taskId, tabs);
     h.supervisor.integrationAsks.askIntegration(taskId, tabs);
-    await endTurn(crewmate, taskId, "Google's question waits on the captain.");
+    await endTurn(crewmate, taskId, "Google's question waits on the user.");
 
     const cardId = `integration-ask-${tabs.id}`;
     const notNow = h.supervisor.cards.get(cardId)?.actions.find((action) => action.declines);
@@ -1379,7 +1379,7 @@ describe("a place's own question on its confirmation card", () => {
       h.tasks.get(taskId)?.delivery?.writeAsks?.find((kept) => kept.id === tabs.id)?.outcome,
     ).toEqual({
       kind: "refused",
-      why: `The captain chose Not now. Nothing ran. ${ran}`,
+      why: `The user chose Not now. Nothing ran. ${ran}`,
       declined: true,
     });
     const heard = [

@@ -61,7 +61,7 @@ const cardAt = (version: number): Card =>
     actions: [
       { id: "wait", label: "Not now", default: true },
       { id: "monday", label: "Ask me Monday", until: { kind: "date", at: Date.UTC(2027, 0, 4) } },
-      { id: "careful", label: "Review carefully", care: "reviewed" },
+      { id: "careful", label: "Review first", care: "reviewed" },
     ],
   });
 

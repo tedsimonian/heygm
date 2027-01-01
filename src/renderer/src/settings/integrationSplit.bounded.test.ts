@@ -41,7 +41,7 @@ function* lists(length: number): Generator<number[]> {
     for (let shape = 0; shape < SHAPES.length; shape += 1) yield [...rest, shape];
 }
 
-describe("where each connection draws in Settings -> Integrations", () => {
+describe("where each connection draws in Settings -> Games and tools", () => {
   it("draws every listed connection in exactly one place, in the list's order", () => {
     let checked = 0;
     for (let length = 0; length <= MAX_ROWS; length += 1) {

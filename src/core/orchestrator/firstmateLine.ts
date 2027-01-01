@@ -56,7 +56,7 @@ export function lineNamesRefusal(
   if (line.answering && line.answersMessage === undefined && own && card.answering !== true) {
     // i18n-exempt: a refusal served only to the first mate's model
     reasons.push(
-      "answering marks a card as the captain's answer, and a line leaves this card without your mark: name answers_message when the line answers their message in this thread, or send a card of your own with title, body and answering true when it answers one they typed elsewhere.",
+      "answering marks a card as the user's answer, and a line leaves this card without your mark: name answers_message when the line answers their message in this thread, or send a card of your own with title, body and answering true when it answers one they typed elsewhere.",
     );
   }
   if (reasons.length === 0) return undefined;

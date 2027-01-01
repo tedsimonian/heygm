@@ -84,9 +84,9 @@ describe("reviewed contributor changes", () => {
         head: review.headSha,
         publishable: true,
         why: ["Contributors keep their request text."],
-        whatChanged: ["The crew publishes its review in a comment."],
+        whatChanged: ["The helpers publish its review in a comment."],
         before: ["The merge used the contributor's title."],
-        after: ["The merge uses the crew's story title."],
+        after: ["The merge uses the helpers' story title."],
         views: [],
         noPicture: "This change affects the merged commit, not an app view.",
         checked: [{ check: "Source review", result: "The selected version's checks passed." }],
@@ -120,7 +120,7 @@ describe("reviewed contributor changes", () => {
             title: draft.title,
             presentation: revision,
           }),
-        ).toContain("Published the crew's story in a comment");
+        ).toContain("Published the helpers' story in a comment");
         expect(contribution).not.toHaveBeenCalled();
       } else {
         const revision = await at.presentations.prepare(at.task.id, staged, storyForge);
@@ -458,11 +458,11 @@ describe("reviewed contributor changes", () => {
     at.host.pull = openPull({ headRepo: "contributor/y", maintainerCanModify: true });
     const answer = await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
     expect(answer).toContain(
-      `the crew may push to their branch, ${at.host.pull.branch} in contributor/y.`,
+      `the helpers may push to their branch, ${at.host.pull.branch} in contributor/y.`,
     );
     at.host.pull = openPull({ headRepo: "contributor/y" });
     expect(await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 })).not.toContain(
-      "the crew may push to their branch",
+      "the helpers may push to their branch",
     );
   });
 
@@ -486,7 +486,7 @@ describe("reviewed contributor changes", () => {
   // the click names him; one already merged on the host counts as neither,
   // and its change's receipt says so (INF-15113).
   it.each([
-    { who: "the captain's click", guard: undefined, by: "captain", kept: true, approved: true },
+    { who: "the user's click", guard: undefined, by: "captain", kept: true, approved: true },
     {
       who: "the app on its own",
       guard: { unattended: true, beforeDispatch: () => undefined },
@@ -576,7 +576,7 @@ describe("reviewed contributor changes", () => {
   it("counts a review merge only when the app sent it and the host put in the version sent", async () => {
     const later = "9a8b7c6d5e4f30211203f4e5d6c7b8a9f0e1d2c3";
     const senders = [
-      { who: "the captain's click", guard: undefined },
+      { who: "the user's click", guard: undefined },
       { who: "the app on its own", guard: { unattended: true, beforeDispatch: () => undefined } },
     ];
     const answers = ["sent", "host put in a later push", "found merged", "found merged later"];

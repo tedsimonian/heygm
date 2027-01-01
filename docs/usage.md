@@ -13,10 +13,12 @@ How it looks and reads is the design skill's `components/usage/UsageTab.prompt.m
 | The read the tab subscribes to | `usage.summary` in the read catalog (`src/shared/reads.ts`) |
 | Its recent tasks | `UsageStore.tasks`, served as `services.usage.tasks` on `inf:usage:tasks`, read as `usage.tasks` |
 | Its cost per task | `UsageStore.taskCosts`, served as `services.usage.taskCosts` on `inf:usage:task-costs`, read as `usage.taskCosts` |
+| Its tools and skills | `tool_days`, written by `recordToolSpend` and read by `toolSpends` (`src/core/storage/toolSpends.ts`), served as `services.usage.tools` on `inf:usage:tools`, read as `usage.tools` |
+| Its ways to spend less | `usageAdvice` (`src/shared/usageAdvice.ts`) |
 | Its Wrapped numbers | `usageWrapped` (`src/core/storage/usageWrapped.ts`), served as `services.usage.wrapped` on `inf:usage:wrapped`, read as `usage.wrapped`; shapes in `src/shared/usageWrapped.ts` |
 | Its shapes and pure math | `src/shared/usage.ts` |
 | What leaves the computer, and in which format | HeyGM's own usage report (`docs/usage-report.md`) |
-| The tab, its words and numbers | `src/renderer/src/settings/UsageTab.tsx`, `UsageCostPerTask.tsx`, `usageWords.ts`, `usage.css` |
+| The tab, its words and numbers | `src/renderer/src/settings/UsageTab.tsx`, `UsageCostPerTask.tsx`, `UsageTools.tsx`, `usageWords.ts`, `usageToolWords.ts`, `usage.css` |
 | The remembered unit | `appearance.usageUnit` (`src/shared/preferences.ts`), written through `setAppearance` |
 | The two commands | `settings.usage` and `usage.unit` (`src/shared/keyboardCommands.ts`, `docs/keyboard.md`) |
 
@@ -130,7 +132,12 @@ A price arriving during text or a running tool is not a turn boundary; queued ch
 Result-boundary charges follow the ordinary failure classification, and cost rounding uses the client's cumulative counter scale rather than only a small turn delta.
 Counters and prices never match calls by equal amounts or arrival-time guesses.
 A resumed attachment gets a fresh receiver route and request set, without replaying earlier session-file rows.
-Calls without a usable ID or streamed completion, model-label mismatches and advisor iterations whose price cannot be split remain on the ordinary terminal path.
+Calls without a usable ID or streamed completion,
+model-label mismatches and replies listing another model's iterations (an advisor's,
+a fallback's),
+whose price cannot be split,
+remain on the ordinary terminal path.
+Claude lists a reply's own sampling as a `message` iteration on every reply, which leaves nothing to split, so such a reply is priced live (`ClaudeCallUsage`).
 The ordinary result normalizer keeps its cumulative-counter and restart rules; live recording does not replace it or fetch a second total.
 A failed or interrupted turn still records the measured calls and its final unrecorded remainder.
 
@@ -270,11 +277,59 @@ It shows whether tasks in a project take more work than before, as complexity or
   Median now is the window ending now, At the start the period's first window with a median, and Change the one against the other as a whole percent.
 - **Filters.**
   Projects and Kinds pick from the projects and kinds the period's tasks name, most tasks first; no box ticked is All.
-  Each opens a solid menu under its row, even on the see-through window, and only one is open at a time: a press anywhere outside it, or focus moving past it, closes it.
+  Each opens a solid menu under its row and only one is open at a time: a press anywhere outside it, or focus moving past it, closes it.
   They start at All on every opening of the tab and stay through a new period, work or unit.
 - The section shows when the work is all or task work, since the first mate and other work have no finished tasks.
 - The medians are `costSeries` in `src/shared/usage.ts`, pure math over the read; Values gives each local day's window, today ending now.
 - It sends no alert and changes nothing on the phone's Usage page.
+
+## Tools and skills
+
+`toolSpends(usage, { period, scope, project?, task? }, now)` answers each tool and each opened skill used in a period: its calls, how many failed, and about how many tokens and dollars they came to.
+It counts every AI client the same way, over all work, one project (by its id) or one task (by its key).
+
+- **What is counted.**
+  A finished call's `tool_end` carries `spend` (`src/shared/toolSpend.ts`): the tool, the skill it opened and an estimated size, never its arguments or its answer.
+  The Pi,
+  Claude and Antigravity normalizers and the first mate's own commands make it with `callSpend` and `answeredSpend` (`src/core/session/toolSpend.ts`),
+  and the home adds it to `tool_days`,
+  one row per local day,
+  task,
+  tool and skill.
+  A call another call made is not counted, since its answer never reaches the conversation.
+- **Its tokens are an estimate.**
+  No provider bills or measures a tool call by itself.
+  A call's size is the length of its arguments and its answer at four characters a token, with a flat `PICTURE_TOKENS` for a picture.
+  It is what the call put in the conversation once; reading it again with each later step is in the task's cache reads.
+- **Its dollars are a share.**
+  A tool's estimate is its task's known cost times the call's tokens over the task's new tokens (input, output and cache write).
+  When the estimate passes what the provider counted, the calls' own sum takes its place, so a task's tools never add up past its cost.
+  A task with no known cost gives its tools none.
+- **Skills.**
+  A skill is a call of Claude's `Skill` tool, or a read of a `SKILL.md` or of a file in an AI tool's own `skills` folder, never a game's own `skills` folder.
+  Claude's client answers `Skill` with one short line and sends the skill's text in a message right after, so that call's `tool_end` waits for the next message (`takeSkillEnd`, `claudeEvents.ts`).
+  A skill's tokens are also in the tool that opened it.
+- **From when.**
+  Nothing before this feature was kept, so the section names the day counting began.
+
+The section opens on every project; its Project picker narrows it, and a recent task's Tools and skills button shows that task alone until All tasks.
+Tools that read the same to a person, such as `grep` and `glob`, are one row, and a list shows eight rows before See more.
+
+## Ways to spend less
+
+`usageAdvice` names at most `USAGE_ADVICE_MAX` things that stand out in the numbers the tab already read, the largest share first.
+It is closed rules, never a model, so it spends nothing.
+Each share is how much of the usage the thing touches, never what changing it would save, and with too few records or calls it says nothing.
+
+| It names | When | It offers |
+| --- | --- | --- |
+| A model | 60% of the usage or more | The Models board in Settings → Intelligence |
+| The most expensive task | 25% or more | That task's tools, and the cost limit |
+| The first mate's conversation, with all work shown | 40% or more | Asking several small things in one message |
+| The tool with the most tokens | 20% of the new tokens or more | Ask the GM, which starts a message for the person to send |
+| A tool that often fails | 20 calls or more, a fifth of them failed | The same |
+
+Under the total, once cache reads are half of the tokens or more, a line says what they are: the AI reading the same conversation again.
 
 ## Wrapped
 
@@ -310,16 +365,51 @@ A number nothing in the record feeds is absent, never 0, a count of none include
 
 Usage's Wrapped button, at the end of the tab's header from the first finished task, the top bar's December door, a first mate card's Open Wrapped and Open Wrapped (`usage.wrapped`) in command search open the Wrapped view in place of the tab (`UsageWrapped.tsx`; the design skill's `components/usage/Wrapped.prompt.md`).
 Each door asks for the view before the tab draws (`wrappedAsk.ts`), so it never waits on the usage summary.
-The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`), the same pixels it shows, copies and saves; nothing is uploaded or posted for the person.
-Its options are Look (Tiles, Year ring, Crew orbit), Colors (Deep space, Ember, Daylight), Period, Name on the picture, Reset numbers, Save picture…, which opens the system's save sheet in Downloads with the picture's name (`inf:app:save-picture`), and Copy picture.
-The app remembers the options: the core keeps the last look, colors, period, name and order in a row of their own (`appearance.usageWrapped`, the `usage-wrapped` row), and the view opens on them, or on the approved plan's settings before any are saved (`WRAPPED_DEFAULTS`: Tiles, Deep space, this year and the plan's order of numbers).
+The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`),
+the same pixels it shows,
+copies and saves,
+in the studio's own look:
+the title font,
+square tiles and heygm.dev at the foot;
+nothing is uploaded or posted for the person.
+Its options are Look (Tiles,
+Year ring,
+Crew table),
+Colors (Night,
+Ember,
+Daylight),
+Period,
+Name on the picture,
+Reset numbers,
+Save picture…,
+which opens the system's save sheet in Downloads with the picture's name (`inf:app:save-picture`),
+and Copy picture.
+The app remembers the options:
+the core keeps the last look,
+colors,
+period,
+name and order in a row of their own (`appearance.usageWrapped`,
+the `usage-wrapped` row),
+and the view opens on them,
+or on the approved plan's settings before any are saved (`WRAPPED_DEFAULTS`:
+Tiles,
+Night,
+this year and the plan's order of numbers).
 A saved value this build does not know falls back to the plan's, and the order always holds every number once (`wrappedChoices`).
 Beside the picture a list only screen readers read names every number the period has, drawn or not.
 
 The rules for which number goes where are pure and shared (`src/shared/wrappedPicture.ts`):
 
 - The numbers are Tasks finished, Best day, Est. cost, Overruled (the share of decisions where the captain changed the recommendation), Crew hours, Peak crew, Merged, Longest run, Models, Decisions and Tokens; one the read leaves out never shows, and cost and tokens show only above zero (`presentNumbers`).
-- A look shows the first numbers of the order up to its room (`LOOK_ROOM`: Tiles 5, Year ring 4, Crew orbit 4); its largest place goes to the first number that can lead (`LEAD_NUMBERS`), never the best weekday, the longest run, the decisions made or the models used, and Crew orbit's to Peak crew while the read has it (`shownNumbers`).
+- A look shows the first numbers of the order up to its room (`LOOK_ROOM`:
+  Tiles 5,
+  Year ring 4,
+  Crew table 4);
+  its largest place goes to the first number that can lead (`LEAD_NUMBERS`),
+  never the best weekday,
+  the longest run,
+  the decisions made or the models used,
+  and Crew table's to Peak crew while the read has it (`shownNumbers`).
 - Each number on the picture is a button; it opens a menu of the numbers that, swapped with it, land in that very place (`placeChoices`), so every choice changes the picture and a look offers only what it has room to draw.
   Picking one swaps the two in the order (`swapNumbers`), which the other looks keep, and Reset numbers restores the plan's order.
 - Longest run shows on the picture only, never in the tab, and always with its unit in days.
@@ -338,6 +428,16 @@ Opening the view keeps that day (`appearance.usageWrappedOpened`, the `usage-wra
 The window learns whether a task ever finished from Usage's own summary (`finishedEver`), read only in December and only until the first one shows.
 The door is hidden while Settings is open, and in a window whose first mate is too old for Wrapped.
 The first mate can answer an ask to see Wrapped with a card whose action opens it (`{ kind: "open", target: "wrapped" }`); a view or phone whose hello does not list `card-open-wrapped` gets the card without that button.
+
+## This week
+
+Usage opens on one question, what the last seven days cost, and answers it before any other number (`UsageGlance.tsx`).
+It shows the week's total beside the seven days before, one bar for each day, where it went by game, by work or by tool, and the one way to spend less that touches the most.
+Each breakdown names its three largest rows and gathers the rest as Everything else, so its rows add up to the week.
+By work needs a home that sorts tasks by cost, and by tool needs one counted tool call; each is offered only then.
+A week nothing priced shows tokens, whatever unit is chosen.
+A week with nothing recorded says so in one line there.
+The unit switch and Wrapped stay above it, and everything under "The tab" waits behind All the numbers.
 
 ## The tab
 
@@ -377,7 +477,7 @@ INF-6217's plan added Cost per task, which is one line until a week of the perio
 
 A task, and everything under it, that passes its cost limit stops at a safe point and asks the captain before it spends more (INF-3112's plan, built by INF-3131).
 The limit is an amount in the same estimated dollars the ledger keeps, or no limit, and it is a ceiling, never a forecast.
-The first explicit answer wins, read live: the task itself, the nearest task above it, its project, then the app (`CostLimitStore.taskLimit` and `effectiveCostLimit`).
+The first explicit answer wins, read live: the task itself, the nearest task above it (`CostLimitStore.line`), its project, then the app (`CostLimitStore.taskLimit` and `effectiveCostLimit`).
 A raised amount or No limit on a task covers its parts unless a part has its own answer.
 The app's own limit starts at $50, the captain's choice drawn from their own ledger, and lives in Settings → Intelligence (`CostLimitRow.tsx`), whose row also says how many of the task families that spent anything in the last 30 days would have asked under it (`CostLimitStore.recent`, counted in the record process: "Off the main thread").
 Settings → Projects adds Cost limit to the Tasks group of each repository's settings on its project's page: Follow app, Own amount or No limit, saved through `project-settings` as `costLimit` (`null`, `{ usd }`, or `{ none: true }`).
@@ -396,13 +496,32 @@ An open record refreshes after model responses (including a part's), project con
 | The crossing, the card and its answers | `CostLimits` (`src/core/orchestrator/costLimits.ts`) |
 
 - What a task spends is its own ledger records and those of every task under it, its parts, pieces and review included (`CostLimitStore.familySpend`); the first mate's own conversation counts against no task.
-- After each model response is recorded, `CostLimits.recorded` walks from the outermost open task down and holds the first whose family spend reached its limit.
+  An answer the captain accepted, such as a plan, also counts the work built on it: the first mate files a plan's rounds beside the plan with the plan as their `basis`, not under it.
+  That is a `basis` reference naming a task closed as `answered`,
+  read by id or key in one owner (`COUNTS_UNDER_ANSWER`,
+  `src/core/storage/costLimitStore.ts`);
+  work built on merged work starts a budget of its own.
+  A task built on an answer and filed under another task counts for both.
+- After each model response is recorded, `CostLimits.recorded` walks from the outermost task down and holds the first whose family spend reached its limit.
+  A closed task counts too, such as a plan closed once it was approved, so its rounds share one limit with it.
+  A round that starts when its plan alone passed the limit is held at its first priced response.
+  A closed task takes no answer, so the outermost open task it counts is held in its place, and the card names the closed one.
+  Allow more, or an amount in the captain's words, then sets the closed task's limit, so the next round asks only past the new one; No limit covers the held task alone.
   A task whose limit is no limit, or whose captain's words passed the `cost-limit` hold (`docs/delivery-rigor.md`, "The holds"), is skipped.
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).
   This Mac cannot ask a crewmate on another computer for its safe stop, so its turn stops as Interrupt stops it: a request still waiting on this Mac ends at once, and a change it had sent reports that it may already be done (`docs/helper.md`, "Lost contact").
   A turn already past its limit when the response arrives can spend up to one more turn's cost before it stops, and the card says so.
-- The host raises one card, `card-cost-<task>`, which the first mate answers: Allow more raises the task's own limit by one step, the nearest answer above it or its project's or the app's limit, past what it has spent; No limit for this task lifts it; Stop here sends the family's started work to the backlog with its work kept.
+- The host raises one card,
+  `card-cost-<task>`,
+  which the first mate answers:
+  Allow more raises the task's own limit by one step,
+  the nearest answer above it or its project's or the app's limit,
+  and never more than the limit it passed,
+  past what it has spent;
+  No limit for this task lifts it once the person says yes to the question that press opens (`liftsLimit` in `StackedCard.tsx`);
+  Stop here sends the family's started work to the backlog with its work kept.
   The first two resume each stopped turn with a `turn-resumed` row.
+  Until then a merge card the task already had up refuses its press and says why, when the limit stopped a turn part way (`CostLimits.stoppedPartWay`): the change is not finished.
 - The captain's words move it too: `update_task`'s `cost_limit` sets the task's own limit, `none` lifts it and `follow` returns it to the nearest answer above it, then its project's or the app's, and the `override` passes the hold for the task's current version.
 - Responses the ledger could not price add nothing to the spend, and the card counts them.
 - The card comes down with its task's close, as every card of a closed task does (`CardService.retireTaskCards`), a program's own close included (`CrewPrograms.finishProgram`): once its task is closed, none of its choices can be taken (`CardActions.act`).
@@ -448,9 +567,30 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
 - `src/core/pi/piEvents.test.ts`: the listed-prices estimate and its split, and no cost for a model with no listed prices.
 - `src/core/storage/usageDays.test.ts`: one daily row per day, task and model; records written after a fold, by this writer or straight into the ledger, answer as a full recount does for every period; a changed time zone counts the days again.
 - `src/core/storage/usageStore.test.ts`: one row per served model; the summary reconciles days, models and where it went to one total, names models and places, groups by project and saved kind, counts finished work, filters, and answers an empty ledger; recent tasks in order, ties, limits, the period and each category's reporting; cost per task with its reviews and what sits under them, the week before the period, unpriced and silent tasks.
+- `src/core/session/toolSpend.test.ts`,
+  `src/core/claude/claudeToolSpend.test.ts` and `src/core/pi/piToolSpend.test.ts`:
+  a call's size,
+  the skill it opened,
+  and a skill's text that comes after its answer.
+- `src/core/storage/toolSpends.test.ts`: tools and skills summed, their part of a task's cost, and each filter.
+- `src/shared/usageAdvice.test.ts`: each thing that stands out, the ones too small to name, and three at most.
+- `src/renderer/src/settings/UsageTools.test.tsx`: the names, the rows, the empty and failed states, and the advice with its buttons.
 - `src/core/storage/usageWrapped.test.ts`: across seeded generated homes, in every period, kept plus changed is every decision counted, tasks finished and the estimate are the summary's, the days add up to tasks finished, the models' shares add up to 100 and peak crew counts no more tasks than answered; and a known record's weekday, run, crew time, peak crew and merge, and an empty home with no numbers.
 - `src/shared/usage.test.ts`: the sliding median, its window, too few tasks, the change, tasks left out and the Values days.
-- `src/shared/wrappedPicture.test.ts`: a bounded check over every set of numbers a read can answer, each look, every place and every choice its menu offers from the plan's order (and two swaps deep with all numbers present): a swap keeps every number once, the choice lands in its place and changes the picture, the lead can lead, Crew orbit keeps Peak crew, and a look is full; plus the plan's opening order, the lead's menu, absent numbers, a short record's days, and saved options read back with unknown values falling back to the plan's and a saved order kept whole.
+- `src/shared/wrappedPicture.test.ts`:
+  a bounded check over every set of numbers a read can answer,
+  each look,
+  every place and every choice its menu offers from the plan's order (and two swaps deep with all numbers present):
+  a swap keeps every number once,
+  the choice lands in its place and changes the picture,
+  the lead can lead,
+  Crew table keeps Peak crew,
+  and a look is full;
+  plus the plan's opening order,
+  the lead's menu,
+  absent numbers,
+  a short record's days,
+  and saved options read back with unknown values falling back to the plan's and a saved order kept whole.
 - `src/renderer/src/settings/wrappedWords.test.ts`: the longest run carries its unit, singular and plural, a number with nothing recorded has no figure, an estimate below the language's short forms draws whole dollars, and the corner stamp names each year when the two dates fall in different years.
 - `src/core/storage/settingsStore.test.ts`: Wrapped's options keep their own `usage-wrapped` row, and the day it last opened its own `usage-wrapped-opened` row, through a look written without them.
 - `src/shared/wrappedDoor.test.ts`: the December door at a minute either side of December 1 00:00 and January 1 00:00 in Los Angeles and Tokyo, and a bounded check over every hour from the last day of 2026 through the leap year 2028 in both zones, with no task finished or one and no opening, one this December, last December or this November, against the calendar Intl reads.
@@ -464,10 +604,26 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
 - `tests/e2e/cost-limit.spec.ts`: the app default, project choices and persistence by keys, plus family spend and a live limit update in task Info.
 - `tests/e2e/usage.spec.ts`: a real first mate turn lands in the ledger, and the captain opens Usage in dollars, switches units, filters, opens and closes a model's details and finds the unit kept after a reload, all by keys; over a seeded ledger, Where it went lists the first mate, each project and other work, and See more adds ten tasks at a time by keys, kept across a unit switch and started over by a new period.
   Over five seeded weeks of finished work, Cost per task opens in dollars, its median matches the read, a project and a kind are picked and Escape closes a filter, Values lists every day, and the filters start at All again, all by keys.
-  Over the same weeks, Open Wrapped draws the plan's order and only the record's own days, the lead's menu offers only what fits there and a pick swaps the two, each look shows what it has room for with Crew orbit led by Peak crew, Reset numbers restores the order, colors, a name and the period redraw it, Save picture… opens the save sheet in Downloads and writes a 1080 x 1350 PNG where it was pointed while Downloads stays empty, Escape returns to the Wrapped button, and reopening shows the options left there, all by keys.
+  Over the same weeks,
+  Open Wrapped draws the plan's order and only the record's own days,
+  the lead's menu offers only what fits there and a pick swaps the two,
+  each look shows what it has room for with Crew table led by Peak crew,
+  Reset numbers restores the order,
+  colors,
+  a name and the period redraw it,
+  Save picture… opens the save sheet in Downloads and writes a 1080 x 1350 PNG where it was pointed while Downloads stays empty,
+  Escape returns to the Wrapped button,
+  and reopening shows the options left there,
+  all by keys.
   With the window's clock in December, the top bar shows Wrapped 2027, Enter on it opens Wrapped, Escape comes back to it as an icon that stays one after a reload, Usage's header holds the Wrapped button and the milestone strip none, a card's Open Wrapped opens the view, and with the clock in November the door is gone; a home with nothing finished shows no door in December.
   `tests/e2e/usage.ts` holds its hooks and the seeded ledgers.
-- `tests/browser/usage-cost-filters.test.tsx`: over the same five seeded weeks, Cost per task's Projects and Kinds menus close on a press outside, on opening the other and on Tab past the last choice, stay open for a choice ticked inside, and paint solid where the see-through window gives the section's boxes 55% fills.
+  Over a seeded record, Ways to spend less opens a task's tools, Tools and skills narrows to a project, a recent task shows its own, and Ask the GM starts a message, all by keys.
+- `tests/browser/usage-cost-filters.test.tsx`:
+  over the same five seeded weeks,
+  Cost per task's Projects and Kinds menus close on a press outside,
+  on opening the other and on Tab past the last choice,
+  stay open for a choice ticked inside,
+  and paint solid.
 
 ## Historical context-shortening records
 

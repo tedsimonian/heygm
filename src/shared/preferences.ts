@@ -134,7 +134,7 @@ export const crewGroupingSchema = z.enum(["computer", "project", "none"]);
 export type CrewGrouping = z.infer<typeof crewGroupingSchema>;
 
 /**
- * What each crewmate's label in the crew animation shows (docs/crew-orbits.md,
+ * What each crewmate's label in the crew animation shows (docs/crew-stage.md,
  * "Crew labels"): its model, its task's key, its task's short title, or nothing.
  */
 export const crewLabelsSchema = z.enum(["model", "key", "short", "off"]);
@@ -216,7 +216,7 @@ export const appearanceSchema = z.strictObject({
    */
   crewLabels: crewLabelsSchema.optional(),
   /**
-   * How the crew animation groups the crew (docs/crew-orbits.md, "Grouping
+   * How the crew animation groups the crew (docs/crew-stage.md, "Grouping
    * the crew"): by the computer each runs on, by project, or not at all.
    * Missing means by computer, on a fresh install and an older one. The core
    * keeps it in a row of its own, so an older build never meets it, and each
@@ -323,8 +323,7 @@ export function foldAmbientPause(look: Appearance): Appearance {
 export const DEFAULT_APPEARANCE: Appearance = {
   theme: "dark",
   size: 100,
-  // 0% let a bright desktop wash out the Dark theme's quiet text
-  // (docs/translucent-window.md).
+  // No window reads it since every window is opaque; older records still hold it.
   washStrength: 40,
   showCrewModelNames: true,
 };
@@ -412,6 +411,10 @@ export const layoutSchema = z.strictObject({
   focusedProjectId: z.string().min(1).max(64).optional(),
   /** The projects each panel shows in; a panel with no entry is on All projects. */
   panelProjects: panelProjectsSchema.optional(),
+  /** Finished work comes forward as cards; absent, it waits in Finished until pressed. */
+  newsAsCards: z.literal(true).optional(),
+  /** The message box and the panels always stand on the studio; absent, they open in the side place. */
+  keepStudioOpen: z.literal(true).optional(),
 });
 export type Layout = z.infer<typeof layoutSchema>;
 
@@ -472,9 +475,27 @@ export const DEFAULT_SHELL_PREFERENCES: ShellPreferences = {
   panels: DEFAULT_PERSONAL_PANELS,
 };
 
+/**
+ * The app's own lists that stay off the rails until the person keeps them
+ * open (Settings, "Keep everything open on the studio", or Panels): All work holds what the first two say,
+ * and Settings, Automatic jobs, what the third does.
+ */
+export const QUIET_PANELS: readonly string[] = ["activity", "now", "automation"];
+
 export function isPanelHidden(layout: Layout, panelId: string): boolean {
-  return layout.hiddenPanels[panelId] === true;
+  return (
+    layout.hiddenPanels[panelId] ??
+    (layout.keepStudioOpen !== true && QUIET_PANELS.includes(panelId))
+  );
 }
+
+/**
+ * Switched off by name, which is what keeps a panel out of the studio's side
+ * place (docs/renderer.md, "The side place"): nothing there shows until asked,
+ * so `QUIET_PANELS` are offered like any other.
+ */
+export const isPanelOff = (layout: Layout, panelId: string): boolean =>
+  layout.hiddenPanels[panelId] === true;
 
 /**
  * Which rail and which end a panel sits at once the captain's layout is

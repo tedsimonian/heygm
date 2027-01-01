@@ -17,7 +17,7 @@ const picture = (label: string) =>
  */
 const BODY = `<h3>Why</h3>
 <p>A fix for a held batch waited for a click whenever its repair changed the approved work.</p>
-<h3>Before and after</h3>
+<h3>How it looks</h3>
 <section><table><thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>${picture("The activity line before")}</td><td>${picture("The activity line after")}</td></tr><tr><td></td><td>${picture("The activity line for a task you approved")}</td></tr></tbody></table></section>
 <h3>Checked</h3>
 <p>Five of five scenarios ran live in the product.</p>

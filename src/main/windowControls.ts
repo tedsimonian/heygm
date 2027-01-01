@@ -3,10 +3,9 @@ import { app, type BrowserWindow } from "electron";
 import { hostPlatform } from "../core/platform";
 
 /**
- * The window's own buttons where the app draws them (design skill readme,
- * "Linux desktop conventions"): a desktop without a Mac's inset buttons
- * gets a window with no system frame, and the top bar's Minimize, Maximize
- * or Restore and Close window ask the main process to do what the system's
+ * The window's own buttons (design skill readme, "One window on every
+ * desktop"): the window has no system frame, and the top bar's Minimize,
+ * Maximize or Restore and Close window ask the main process to do what the system's
  * buttons would. Closing is the window's ordinary close, so it takes the
  * same path the desktop's own close takes (./app.ts keeps Firstmate working).
  */

@@ -10,7 +10,14 @@ import { parsePairingLink } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { connectClient } from "../helpers/connectionClient";
 import { writeTailscaleStandIn } from "../helpers/tailscaleStandIn";
-import { ask, linkInTab, openDevices, selectDevice } from "./deviceFixtures";
+import {
+  addDevice,
+  ask,
+  linkInTab,
+  openDevices,
+  openDevicesPage,
+  selectDevice,
+} from "./deviceFixtures";
 import { type HelperRun, startHelper } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -55,6 +62,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
   try {
     const { page } = app;
     await openDevices(page);
+    await openDevicesPage(page, "network");
 
     const tsRow = page.locator('[data-device-way="tailscale"]');
     await expect(tsRow).toBeVisible();
@@ -78,7 +86,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     await expect(tsRow.locator("[data-tailscale-console]")).toBeVisible();
 
     // Pairing link carries the built-in Tailscale address while on.
-    await page.locator('[data-device-add="mac"]').click();
+    await addDevice(page, "mac");
     await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
     const link = (await linkInTab(page).textContent()) ?? "";
     const parsed = parsePairingLink(link);
@@ -103,12 +111,12 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     }
 
     // Toggle off via keyboard -> stops helper and removes Tailscale address from new links.
-    await page.locator('[data-device-select="this-mac"]').click();
+    await openDevicesPage(page, "network");
     await pressKey(toggle, "Space");
     await expect(tsRow).toHaveAttribute("data-on", "no");
 
     // Verify a new pairing link no longer carries the Tailscale address once off.
-    await page.locator('[data-device-add="mac"]').click();
+    await addDevice(page, "mac");
     await page.getByRole("button", { name: "Paste a link into HeyGM there", exact: true }).click();
     const offLink = (await linkInTab(page).textContent()) ?? "";
     const offParsed = parsePairingLink(offLink);
@@ -510,6 +518,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
 
     await resizeWindow(pro.app, pro.page, { width: 1280, height: 1000 });
     await openDevices(pro.page);
+    await openDevicesPage(pro.page, "network");
     const map = pro.page.locator("[data-device-topology]");
     const count = map.locator("[data-topology-tailscale]");
     const line = (id: string) => map.locator(`[data-topology-line="${id}"]`);
@@ -566,6 +575,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
       }),
       "Space",
     );
+    await openDevicesPage(pro.page, "network");
     await expect(line(boxId)).toHaveText(m.settingsDevicesMapSigningIn());
     await expect(line(boxId)).toHaveAttribute("data-tone", "live");
     await expect(boxWay.locator("[data-tailscale-standing]")).toHaveCount(0);
@@ -575,6 +585,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     await expect(count).not.toHaveAttribute("data-tone", "warn");
 
     // 4. List shows the same words on each row: Linux Box signs out and reads No Tailscale there.
+    await selectDevice(pro.page, boxId);
     await boxWay.getByRole("button", { name: m.settingsDevicesTailscaleSignOut() }).click();
     await pressKey(
       boxWay.getByRole("switch", {
@@ -582,6 +593,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
       }),
       "Space",
     );
+    await openDevicesPage(pro.page, "network");
     await expect(line(boxId)).toHaveText(m.settingsDevicesMapNoTailscale());
     await pressKey(
       map.getByRole("button", { name: m.settingsDevicesListMode(), exact: true }),
@@ -647,6 +659,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
 
     await resizeWindow(pro.app, pro.page, { width: 1280, height: 1000 });
     await openDevices(pro.page);
+    await openDevicesPage(pro.page, "network");
     const map = pro.page.locator("[data-device-topology]");
     const count = map.locator("[data-topology-tailscale]");
     const line = (id: string) => map.locator(`[data-topology-line="${id}"]`);
@@ -685,6 +698,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     await iphone.client.invoke("inf:devices:phone-tailscale", [
       { inApp: true, privateNetwork: false },
     ]);
+    await openDevicesPage(pro.page, "network");
     await expect(line(iphone.id)).toHaveAttribute("data-tone", "live");
     await expect(line(iphone.id)).toHaveText(m.settingsDevicesMapLive());
     await expect(count).toHaveText(m.settingsDevicesMapTailscaleCount({ count: "2", total: "3" }));
@@ -701,6 +715,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     await expect(way.locator('[data-tailscale-standing="on"]')).toHaveText(
       m.settingsDevicesTailscaleApp(),
     );
+    await openDevicesPage(pro.page, "network");
     await expect(line(iphone.id)).toHaveAttribute("data-tone", "live");
   } finally {
     for (const phone of phones) await phone.close().catch(() => {});

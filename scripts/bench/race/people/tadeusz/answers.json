@@ -1,0 +1,35 @@
+{
+  "name": "Father's Loft",
+  "answers": {
+    "way": "idea",
+    "levels": {
+      "design": "never",
+      "code": "never",
+      "art": "never",
+      "release": "never"
+    },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": [
+      "web"
+    ],
+    "gameLanguages": [
+      "en"
+    ],
+    "pitch": "A quiet game about keeping racing pigeons, like the loft my father had behind the house.",
+    "genre": "not_sure",
+    "feelings": [
+      "calm",
+      "moved"
+    ],
+    "features": [],
+    "retry": "You carry on another day.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": {
+      "kind": "none"
+    }
+  }
+}

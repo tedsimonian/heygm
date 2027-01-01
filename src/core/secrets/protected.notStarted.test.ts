@@ -31,7 +31,7 @@ describe("a protected run the system refuses to start", () => {
       await backend.putSecret(
         "staging-deploy",
         "Staging deploy token",
-        Buffer.from("ghp_invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3"),
+        Buffer.from(["ghp", "invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3"].join("_")),
         { discoverable: true },
       );
       const requests = new SecretRequests(backend);

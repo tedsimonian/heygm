@@ -46,7 +46,7 @@ export const INTENT_TABLE = {
   },
   reply: {
     shows: "The words join the thread, marked sending; the draft clears.",
-    settles: "A thread snapshot with more of the captain's messages than it showed at the tap.",
+    settles: "A thread snapshot with more of the user's messages than it showed at the tap.",
   },
   send: {
     shows: "The box clears; the message is the last turn, marked sending.",
@@ -73,7 +73,7 @@ export const INTENT_TABLE = {
   },
   steer: {
     shows: "The words show as sent in the transcript; the draft clears.",
-    settles: "A transcript snapshot with more of the captain's steers than it showed at the tap.",
+    settles: "A transcript snapshot with more of the user's steers than it showed at the tap.",
   },
   seen: {
     shows: "The card's update is read: it leaves the new count and the arrows' dots.",

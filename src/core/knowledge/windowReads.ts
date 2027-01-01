@@ -593,9 +593,9 @@ export class KnowledgeWindow {
 
   /** Who did something, in the captain's words: Firstmate, or a crewmate by its task's key. */
   private byOf(actor: string): string {
-    if (actor === "firstmate") return "the first mate";
+    if (actor === "firstmate") return "the GM";
     const taskId = actor.startsWith("task:") ? actor.slice("task:".length) : undefined;
     const key = taskId ? this.handle.deps.tasks?.resolve(taskId)?.key : undefined;
-    return key ? `the crewmate on ${key}` : "a crewmate";
+    return key ? `the helper on ${key}` : "a helper";
   }
 }

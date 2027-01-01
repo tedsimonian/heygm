@@ -85,6 +85,7 @@ function fixture() {
       },
       allowances: (taskId) => allowances.get(taskId) ?? [],
     },
+    onlyAnswers: (taskId) => taskId === "task-answer",
     openAllowances: () =>
       [...allowances].map(([task, held]) => ({
         task,
@@ -177,6 +178,28 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     ]);
   });
 
+  it("still asks for a change from a task that only answers, here or under the Settings rule, until Allow for this task", async () => {
+    const f = fixture();
+    const inPlace = ["POST", "/repos/octo/meterlab/issues"] as const;
+    await f.write("task-1", "PUT", "/repos/octo/meterlab/contents/a.csv");
+    await f.service.sendAsk("task-1", f.latest().id, "always");
+    const sent = f.writes.length;
+    // Another task's change goes on the place; this one was asked to change nothing.
+    expect((await f.write("task-answer", ...inPlace)).refused).toBe("refused");
+    const row = f.service.view().integrations[0];
+    f.service.setRule(row?.id ?? "", "write", true, row?.runsRevision);
+    expect(await f.write("task-2", ...inPlace)).not.toHaveProperty("refused");
+    expect((await f.write("task-answer", ...inPlace)).refused).toBe("refused");
+    expect(f.writes.slice(sent)).toEqual(["task-2 POST /repos/octo/meterlab/issues"]);
+    // The captain's own yes for this very task lets its later changes there go.
+    await f.service.sendAsk("task-answer", f.latest().id, "task");
+    expect(await f.write("task-answer", ...inPlace)).not.toHaveProperty("refused");
+    expect(f.writes.slice(sent + 1)).toEqual([
+      "task-answer POST /repos/octo/meterlab/issues",
+      "task-answer POST /repos/octo/meterlab/issues",
+    ]);
+  });
+
   it("asks for another project, a removal, the project itself and a path outside a project", async () => {
     const f = fixture();
     await f.write("task-1", "PUT", "/repos/octo/meterlab/contents/a.csv");
@@ -205,7 +228,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
       const sent = await f.service.sendAsk("task-1", ask.id, "always");
       expect(sent.outcome).toEqual({
         kind: "refused",
-        why: "The captain's card offered no lasting yes for this call. Nothing ran.",
+        why: "The user's card offered no lasting yes for this call. Nothing ran.",
       });
     }
     expect(f.writes).toEqual([]);
@@ -243,7 +266,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     });
     expect(f.latest()).toMatchObject({ by: "panel", always: "none" });
     const firstmateAsk = [...f.kept.values()].find((ask) => ask.by === "firstmate");
-    if (!firstmateAsk) throw new Error("the first mate's call kept no ask");
+    if (!firstmateAsk) throw new Error("the GM's call kept no ask");
     await f.service.sendAsk("firstmate", firstmateAsk.id, "always");
     expect(
       await f.write("task-9", "PUT", "/repos/octo/meterlab/contents/b.csv"),

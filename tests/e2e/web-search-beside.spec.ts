@@ -27,8 +27,9 @@ import {
   WEB_SEARCH_QUERIES,
   webSearchCrew,
 } from "./scenarios/webSearchCrew";
+import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { starterFor } from "./starters";
-import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
+import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * INF-10175's review, the captain's answer (search-beside): a crewmate's web
@@ -198,10 +199,8 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
 
 async function openIntelligence(app: LaunchedApp): Promise<Locator> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  const tab = app.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-  await focusOn(tab);
-  await pressKey(tab, "Enter");
-  const list = app.page.locator("[data-intelligence-block='web-search']");
+  await openSettingsPlace(app.page, "search", { keys: true });
+  const list = settingsPanel(app.page, "search");
   await expect(list).toBeVisible();
   return list;
 }
@@ -211,7 +210,7 @@ const switchOf = (list: Locator, name: string) =>
 
 /** The captain's words, answered by a Firstmate turn that makes `calls`. */
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
-  if (!app.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

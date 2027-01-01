@@ -584,7 +584,9 @@ describe("dispatch extractor - transcript parsing", () => {
   it("keeps matching inputs raw and redacts the finished corpus record", () => {
     const raw = [
       JSON.stringify({ type: "session", id: "s", timestamp: "2026-09-01T10:00:00.000Z" }),
-      userEntry("[fm-op] context (not the user)\nquota: none\n\n[user]\nuse sk-ant-api03-LIVEKEY"),
+      userEntry(
+        `[fm-op] context (not the user)\nquota: none\n\n[user]\nuse ${["sk-ant-api03", "LIVEKEY"].join("-")}`,
+      ),
       assistantEntry("", [], "error"),
     ].join("\n");
     const [only] = extractTurnsFromJsonl(raw, "/tmp/s.jsonl");

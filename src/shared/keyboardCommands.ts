@@ -1,3 +1,4 @@
+import { ADVANCED_COMMAND } from "./advancedCommand.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 import {
@@ -12,6 +13,7 @@ import {
   searchWords,
   type WindowCommandRunner,
 } from "./keyboardCommandShape.ts";
+import { MESSAGE_KEYBOARD_COMMANDS } from "./messageKeyboardCommands.ts";
 
 export {
   type CommandRisk,
@@ -843,6 +845,7 @@ export const KEYBOARD_COMMANDS = {
   // Activity (INF-2261), the crewmate's session and the browser's pages,
   // and on a card about a task its way to them (INF-358). No key of their
   // own yet: chosen by name.
+  "cards.advanced": ADVANCED_COMMAND,
   "cards.show-info": {
     get label() {
       return m.commandCardsShowInfo();
@@ -1081,6 +1084,61 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsPreviousTabWords());
     },
   },
+  // Chosen by name or from the top bar; the person may give it a key.
+  "story.open": {
+    get label() {
+      return m.commandStoryOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandStoryOpenWords());
+    },
+  },
+  // What HeyGM's own words mean (docs/words.md): chosen by name, or from any word's card.
+  "words.open": {
+    get label() {
+      return m.wordsTitle();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.wordsCommandWords());
+    },
+  },
+  "editors.open": {
+    get label() {
+      return m.commandEditorsOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandEditorsOpenWords());
+    },
+  },
+  // Chosen by name or from the facts over the message box (docs/renderer.md, "All work").
+  "work.open": {
+    get label() {
+      return m.shellWorkTitle();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.shellWorkCommandWords());
+    },
+  },
   "settings.open": {
     get label() {
       return m.commandSettingsOpen();
@@ -1090,6 +1148,20 @@ export const KEYBOARD_COMMANDS = {
     repeat: false,
     risk: "navigate",
     keys: [{ key: ",", meta: true }],
+  },
+  // The path from an idea to a finished game (docs/game-path.md): chosen by name, no default key.
+  "game.open": {
+    get label() {
+      return m.gameOpenPath();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.gameOpenPathWords());
+    },
   },
   // Chosen by name, and from the app menu's Keyboard Settings…, which no
   // change of keys can take away.
@@ -1445,7 +1517,7 @@ export const KEYBOARD_COMMANDS = {
     },
   },
   // Settings → Appearance's Group crew animation, one command for each of its
-  // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
+  // three choices (docs/crew-stage.md, "Grouping the crew"). No default keys.
   "crew-grouping.computer": {
     get label() {
       return m.commandCrewGroupingComputer();
@@ -1665,73 +1737,5 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
-  "message.delete-to-line-start": {
-    get label() {
-      return m.commandMessageDeleteToLineStart();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "u", ctrl: true }],
-  },
-  "message.delete-to-line-end": {
-    get label() {
-      return m.commandMessageDeleteToLineEnd();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "k", ctrl: true }],
-  },
-  "message.delete-word-before": {
-    get label() {
-      return m.commandMessageDeleteWordBefore();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "w", ctrl: true }],
-  },
-  "message.put-back-deleted": {
-    get label() {
-      return m.commandMessagePutBackDeleted();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "y", ctrl: true }],
-  },
-  "message.scroll-card-down": {
-    get label() {
-      return m.commandMessageScrollCardDown();
-    },
-    get searchWords() {
-      return searchWords(m.commandMessageScrollCardDownWords());
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "view",
-    keys: [{ key: "PageDown" }],
-  },
-  "message.scroll-card-up": {
-    get label() {
-      return m.commandMessageScrollCardUp();
-    },
-    get searchWords() {
-      return searchWords(m.commandMessageScrollCardUpWords());
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "view",
-    keys: [{ key: "PageUp" }],
-  },
-  "message.recall": {
-    get label() {
-      return m.commandMessageRecall();
-    },
-    scope: "main-message",
-    repeat: false,
-    risk: "edit",
-    keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }],
-  },
+  ...MESSAGE_KEYBOARD_COMMANDS,
 } as const satisfies Record<string, KeyboardCommand>;

@@ -54,6 +54,7 @@ export async function oneCard(
         },
       }),
     ],
+    onlyAnswers: (taskId) => tasks.get(taskId)?.shape?.deliverable === "answer",
     store: new IntegrationSettingsStore(join(scratchDir("fm-one-card-"), "integrations")),
     crew: {
       mode: () => crew.mode,

@@ -1,0 +1,51 @@
+---
+title: Smooth or stuttering
+description: When it freezes tells you why it freezes.
+---
+import Pick from '../../../components/Pick.astro';
+import Try from '../../../components/Try.astro';
+
+A smooth game draws a new picture 60 times a second, which leaves about 17 thousandths of a second for each. When one picture takes longer than that, the player feels a hitch, usually at the worst possible moment.
+
+<Try
+	scene="stutter"
+	alt="A small hero runs past trees. Below, a row of bars shows how long each picture took. Tall red bars appear when the game hitches."
+	pick={{ key: 'bad', options: ['Smooth', 'With hitches'] }}
+/>
+
+The tempting fix is to make everything simpler. Ask *when* it happens first.
+
+## Match the moment to a cause
+
+<Pick
+	title="When does your game freeze?"
+	answers={[
+		{ pick: 'First explosion or spell', name: 'The effect is still being prepared', text: 'Prepare it on the loading screen.' },
+		{ pick: 'Entering a new area', name: 'The whole area loads at once', text: 'Start loading before you arrive.' },
+		{ pick: 'A big wave arrives', name: 'Too much gets created in one moment', text: 'Create a few at a time.' },
+		{ pick: 'Short freezes, again and again', name: 'The game stops to clean up memory', text: 'Throw away less, reuse more.' },
+		{ pick: 'Slower the longer I play', name: 'Something piles up and never leaves', text: 'Find what keeps growing.' },
+		{ pick: 'The phone closes it', name: 'It uses too much memory', text: "Let go of what's far away." },
+	]}
+/>
+
+One freeze can have two causes, so treat these as leads.
+
+- **Preparing effects:** Epic says a single effect in Unreal can take ["tens of milliseconds or more"](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) the first time. That's longer than a whole picture is allowed to take.
+- **A few at a time:** Epic's own example creates [5 enemies per picture instead of 30 at once](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Cleaning up:** Unity explains how this can [pause the whole game](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection), and how to spread it out.
+- **Phones:** Android [closes games that hold too much memory](https://developer.android.com/games/optimize/memory-overview), often while you're in another app.
+
+## The thing you blame may be innocent
+
+Picture a small shooter that gets slower with every round. It's full of sparks, so the sparks look guilty. The real cause is that each new round starts drawing the game again without stopping the last one. After fifteen rounds, everything is being drawn sixteen times. Fix that, and you can keep every spark.
+
+## Measure, change one thing, measure again
+
+A League of Legends engineer at Riot describes the job in [three steps](https://www.riotgames.com/en/news/random-acts-optimization): find the slowest part, understand why it's slow, then change it and measure again. To test, they filled a match with nine computer players and started a huge fight.
+
+So test your worst moment, not a quiet one, on the weakest computer or phone you want your game to run on.
+
+:::tip[Try it]
+Play the same part of your game ten times without closing it. If the tenth time is slower than the first, something is piling up. Tell your GM what you did and when it froze. HeyGM [watches speed and memory](../../features/playtesting/) in every playtest.
+:::

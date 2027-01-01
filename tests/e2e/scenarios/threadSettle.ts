@@ -21,7 +21,7 @@ export const THREAD_SETTLE_REPLY = "merge it";
 export const THREAD_HANDOFF_PHRASE = "this one is yours to run";
 
 export const MOCK_THREAD_HANDOFF_REPORT =
-  `The captain replied under my card, verbatim: "${THREAD_SETTLE_REPLY}". ` +
+  `The user replied under my card, verbatim: "${THREAD_SETTLE_REPLY}". ` +
   `Putting the change in is not mine to do, so I closed my card - ${THREAD_HANDOFF_PHRASE}.`;
 
 /**
@@ -84,7 +84,7 @@ export const threadSettle: Scenario =
                 actions: [
                   {
                     id: "merge",
-                    label: "Merge the branch",
+                    label: "Add it to the game",
                     default: true,
                     effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
                   },
@@ -94,7 +94,7 @@ export const threadSettle: Scenario =
           ],
         };
       }
-      return { text: "Holding for the captain's decision." };
+      return { text: "Holding for the user's decision." };
     }
     return undefined;
   };

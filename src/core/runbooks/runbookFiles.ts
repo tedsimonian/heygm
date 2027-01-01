@@ -66,6 +66,56 @@ export const GUIDANCE_FILES = new Set([
 ]);
 
 /**
+ * The programs, code and data a runbook's skills may hold, each only when its
+ * manifest names it. The empty ending is a script known by its first line.
+ */
+export const PROGRAM_FILES = new Set([
+  "",
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".ts",
+  ".tsx",
+  ".jsx",
+  ".py",
+  ".sh",
+  ".bash",
+  ".ps1",
+  ".rb",
+  ".lua",
+  ".gd",
+  ".cs",
+  ".c",
+  ".cc",
+  ".cpp",
+  ".h",
+  ".hpp",
+  ".rs",
+  ".go",
+  ".java",
+  ".kt",
+  ".swift",
+  ".glsl",
+  ".hlsl",
+  ".wgsl",
+  ".gdshader",
+  ".shader",
+  ".yaml",
+  ".yml",
+  ".toml",
+  ".ini",
+  ".cfg",
+  ".xml",
+  ".xsd",
+  ".csv",
+  ".tsv",
+  ".dot",
+  ".mmd",
+  ".tscn",
+  ".tres",
+]);
+
+/**
  * Why an added or project runbook that holds rules cannot be read
  * (docs/runbooks.md, "Rules a runbook brings"): a rule runs on the
  * person's own plan with their authority, so only a runbook that ships with
@@ -152,6 +202,16 @@ export function checkRunbookFiles(
   }
   const inPanel = (path: string) =>
     panels.some((panel) => path === panel || path.startsWith(`${panel}${sep}`));
+  // A project's folder is code its own repository holds; its runbook brings guidance alone.
+  const programs = new Set(
+    identity ? [] : (manifest.programs ?? []).map((file) => runbookPath(root, file)),
+  );
+  const skillsRoot = manifest.skills ? runbookPath(root, manifest.skills) : null;
+  const isNamedProgram = (path: string) =>
+    programs.has(path) &&
+    skillsRoot !== null &&
+    path.startsWith(`${skillsRoot}${sep}`) &&
+    PROGRAM_FILES.has(extname(path).toLowerCase());
   let holdsRules = false;
   const walk = (dir: string) => {
     for (const name of readdirSync(dir)) {
@@ -167,12 +227,14 @@ export function checkRunbookFiles(
       if (stat.isDirectory()) walk(path);
       else if (
         !stat.isFile() ||
-        (!inPanel(path) && !GUIDANCE_FILES.has(extname(name).toLowerCase()))
+        (!inPanel(path) &&
+          !GUIDANCE_FILES.has(extname(name).toLowerCase()) &&
+          !isNamedProgram(path))
       )
         throw new RunbookFileError(
           `A runbook holds guidance, HTML parts and pictures only; ${relative(root, path)} is not one of those files.`,
           relative(root, path),
-          `Take it out, or give it one of these endings: ${[...GUIDANCE_FILES].join(", ")}.`,
+          `Take it out, or give it one of these endings: ${[...GUIDANCE_FILES].join(", ")}. A program inside a skill is named under "programs" in runbook.json.`,
         );
     }
   };

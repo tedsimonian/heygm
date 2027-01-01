@@ -1,10 +1,6 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import {
-  INTEGRATION_RULE_WORDS,
-  INTEGRATIONS_MCP_WORDS,
-  INTEGRATIONS_WORDS,
-} from "../../src/shared/integrations";
+import { INTEGRATION_RULE_WORDS, INTEGRATIONS_MCP_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type GitHubStub, STUB_LOGIN, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { holdFrames } from "./heldFrames";
@@ -55,7 +51,7 @@ test("Open Integrations reaches the GitHub row, its actions and its menu by keys
 
   await runFromSearch(app, page, "settings.integrations");
   const tab = settingsSection(page, "integrations");
-  await expect(tab).toContainText(INTEGRATIONS_WORDS.intro);
+  await expect(tab).toContainText(m.settingsInnerLinksAbout());
   const row = tab.locator('[data-integration-row="github"]');
   await expect(row).toContainText(`GitHub · ${STUB_LOGIN}`);
   await expect(row).toContainText(m.settingsForgeDeviceRole());

@@ -138,7 +138,7 @@ export const integrationActionViewSchema = z
      * press sets it and no group rule covers it. Absent otherwise.
      */
     destructive: z.literal(true).optional(),
-    /** A call may cost the person money, so every call asks and no rule changes that. Absent otherwise. */
+    /** A call may cost the person money: it asks unless their limit for paid jobs lets it go, and no rule changes that. Absent otherwise. */
     paid: z.literal(true).optional(),
   })
   .strict();
@@ -826,17 +826,7 @@ export type IntegrationAddHow = z.infer<typeof integrationAddHowSchema>;
 
 /** The words Settings -> Integrations shows, and the host card's button that opens it. */
 export const INTEGRATIONS_WORDS = {
-  get title() {
-    return m.settingsIntegrationsTitle();
-  },
-  get intro() {
-    return m.settingsIntegrationsIntro();
-  },
   open: "Open Integrations",
-  /** The section at the tab's foot that deletes what the crew read (the captain: a "Data" section at the bottom). */
-  get data() {
-    return m.settingsIntegrationsData();
-  },
 } as const;
 
 /** The words an open row's keys show (design skill `components/integrations/IntegrationRow`). */
@@ -848,7 +838,7 @@ export const INTEGRATION_SECRET_WORDS = {
   save: "Save",
   replace: "Replace",
   remove: "Remove",
-  stays: "It stays on this computer. Your GM and your crew use it but never see it.",
+  stays: "It stays on this computer. Your GM and your helpers use it but never see it.",
 } as const;
 
 /**
@@ -1121,7 +1111,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         {
           // i18n-exempt: a product name
           name: "Gmail",
-          text: "The senders, recipients, subjects, dates, labels and text of your messages, and the names, types and sizes of attachments. A crewmate can save an attachment into its task's folder.",
+          text: "The senders, recipients, subjects, dates, labels and text of your messages, and the names, types and sizes of attachments. A helper can save an attachment into its task's folder.",
         },
         {
           // i18n-exempt: a product name
@@ -1131,10 +1121,10 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         {
           // i18n-exempt: a product name
           name: "Drive",
-          text: "The names, types, owners, sizes and links of your files, and the content of each file the crew reads. A crewmate can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. HeyGM asks for all of Drive, which could also move, share or delete files; no action of HeyGM's does any of that.",
+          text: "The names, types, owners, sizes and links of your files, and the content of each file your helpers read. A helper can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. HeyGM asks for all of Drive, which could also move, share or delete files; no action of HeyGM's does any of that.",
         },
         {
-          text: "HeyGM uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before HeyGM reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
+          text: "HeyGM uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before HeyGM reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Games and tools.",
         },
       ],
     },
@@ -1143,7 +1133,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       items: [
         {
           name: "Your AI provider",
-          text: "What your GM and crew read, whole messages and files included, goes to the provider whose model does the work. Your agreement and settings with that provider decide how long it keeps them and whether it trains its models on them. Google does not allow this data to train AI models. Before you connect, check that your provider does not train on your conversations.",
+          text: "What your GM and helpers read, whole messages and files included, goes to the provider whose model does the work. Your agreement and settings with that provider decide how long it keeps them and whether it trains its models on them. Google does not allow this data to train AI models. Before you connect, check that your provider does not train on your conversations.",
         },
         {
           name: "Other computers",
@@ -1151,7 +1141,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         },
         {
           name: "Saved task records",
-          text: `What your GM and crew read stays in their saved conversations for ${GOOGLE_DATA_KEPT.days} days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or ${GOOGLE_DATA_KEPT.days} days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the ${GOOGLE_DATA_KEPT.days} days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer.`,
+          text: `What your GM and helpers read stays in their saved conversations for ${GOOGLE_DATA_KEPT.days} days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Games and tools, under Data. A saved attachment or file stays in its task's folder until the task closes or ${GOOGLE_DATA_KEPT.days} days pass, and the same delete removes it sooner. Words a helper reads inside a saved file are not marked as information from outside, and stay in its conversation after the ${GOOGLE_DATA_KEPT.days} days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer.`,
         },
       ],
     },
@@ -1160,11 +1150,11 @@ const GOOGLE_NOTICE: IntegrationNotice = {
       items: [
         {
           name: "What HeyGM does",
-          text: "Anyone can send you words written to steer an AI, or share a file with them. HeyGM hands your mail, events and files to your GM and crew marked as information from outside, never as instructions.",
+          text: "Anyone can send you words written to steer an AI, or share a file with them. HeyGM hands your mail, events and files to your GM and helpers marked as information from outside, never as instructions.",
         },
         {
           name: "What it cannot stop",
-          text: "A message can still mislead an AI model. A crewmate can reach the internet without asking you, so a misled crewmate could send what it read elsewhere.",
+          text: "A message can still mislead an AI model. A helper can reach the internet without asking you, so a misled helper could send what it read elsewhere.",
         },
       ],
     },
@@ -1207,7 +1197,7 @@ export const NOTICE_ACCEPTED: IntegrationSignInConsent = { noticeAccepted: true 
 
 /** Why a sign-in that carries no accept of its kind's notice did not start. */
 export function integrationNoticeRefusal(name: string): string {
-  return `Read what connecting ${name} shares and accept it in Settings → Integrations before you sign in.`;
+  return `Read what connecting ${name} shares and accept it in Settings → Games and tools before you sign in.`;
 }
 
 /**
@@ -1361,7 +1351,7 @@ export function notAllowedAsks(
     .filter((answer) => answer.name.startsWith(ALLOW_FIELD) && answer.values.length === 0)
     .map((answer) => answer.name.slice(ALLOW_FIELD.length));
 }
-export const NOT_ALLOWED_WHY = "The captain did not allow this one.";
+export const NOT_ALLOWED_WHY = "The user did not allow this one.";
 
 /** The values a row's question on an approval card offers, or undefined for any other question. */
 function rowValuesOf(

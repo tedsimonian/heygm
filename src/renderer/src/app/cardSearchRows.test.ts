@@ -42,7 +42,7 @@ it("lists cards holding any typed word, those holding more first, across title, 
     card.taskId === "offline-sync"
       ? { project: "Desktop client", key: "APP-37", taskTitle: "Queue edits while offline" }
       : {};
-  expect(cardSearchRows(shell, "app-37 OFFLINE client crewmate", facts)[0]).toEqual({
+  expect(cardSearchRows(shell, "app-37 OFFLINE client helper", facts)[0]).toEqual({
     cardId: "shown",
     label: "Review offline sync before release",
     context: "Desktop client · APP-37 · Shown",
@@ -98,7 +98,7 @@ it("omits a visible card that its author ended", () => {
     ended: {
       by: "crewmate",
       at: 2,
-      line: "Its crewmate ended this card. Nothing on it waits on you.",
+      line: "Its helper ended this card. Nothing on it waits on you.",
     },
   });
   expect(cardSearchRows({ ...shell, cards: [ended] }, "installer", () => ({}))).toEqual([]);

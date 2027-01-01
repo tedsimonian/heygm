@@ -98,7 +98,7 @@ test("crewmates read guarded console and network lists", async ({ browserName },
         .__diagnosticProbe;
       await probe.takeControl("diagnostics");
     });
-    expect(await call("inspect", { show: "console" })).toContain("captain has control");
+    expect(await call("inspect", { show: "console" })).toContain("user has control");
     await onPage(
       launched.app,
       url,

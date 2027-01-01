@@ -106,13 +106,13 @@ describe("where the captain's words for a direction were heard", () => {
       await direction(
         h,
         { op: "add", id: "squash", text: "Squash-merge every pull request.", from: "turn" },
-        "The captain said it in this turn.",
+        "The user said it in this turn.",
       ),
     ).not.toContain(DIRECTION_REFUSED);
     await direction(
       h,
       { op: "add", id: "releases", text: "Ask before every release.", from: releases },
-      "The captain replied on the card.",
+      "The user replied on the card.",
     );
     await direction(
       h,
@@ -123,7 +123,7 @@ describe("where the captain's words for a direction were heard", () => {
         from: CREWMATE_TAB_VIA,
         task: key,
       },
-      "The captain typed it in the task's Crewmate tab.",
+      "The user typed it in the task's Helper tab.",
     );
 
     expect(readDirection(knowledge, "squash")).toMatchObject({
@@ -155,11 +155,11 @@ describe("where the captain's words for a direction were heard", () => {
       [{ from: "card-nope" }, `${DIRECTION_REFUSED} There is no card "card-nope"`],
       [
         { from: silent },
-        `${DIRECTION_REFUSED} The record holds no words of the captain's on card "Keep the rule?"`,
+        `${DIRECTION_REFUSED} The record holds no words of the user's on card "Keep the rule?"`,
       ],
       [
         { from: CREWMATE_TAB_VIA, task: key },
-        `${DIRECTION_REFUSED} The record holds no words the captain typed in ${key}'s Crewmate tab.`,
+        `${DIRECTION_REFUSED} The record holds no words the user typed in ${key}'s Helper tab.`,
       ],
       [{ from: CREWMATE_TAB_VIA }, `${DIRECTION_REFUSED} crewmate-tab names a task's words`],
       [{ task: key }, `${DIRECTION_REFUSED} task names a task only beside from.`],
@@ -195,7 +195,7 @@ describe("where the captain's words for a direction were heard", () => {
     const weekly = await direction(
       h,
       { op: "add", id: "weekly", text: rule },
-      "The first mate's own judgment on a scheduled check.",
+      "The GM's own judgment on a scheduled check.",
     );
     expect(weekly).not.toContain(DIRECTION_REFUSED);
     // A scheduled wake carries no words of the captain's, so nothing could have been cited.
@@ -228,17 +228,17 @@ describe("what a change that cites none of the turn's words is told first", () =
     await direction(
       h,
       { op: "add", id: "squash", text: "Squash-merge every pull request.", from: "turn" },
-      "The captain said it in this turn.",
+      "The user said it in this turn.",
     );
     const answer = await direction(
       h,
       { op: "revise", id: "d:squash", text: "Squash-merge every pull request and branch." },
-      "The first mate widened it.",
+      "The GM widened it.",
     );
     expect(JSON.parse(answer).notice).toBe(
-      "Not heard: this change cited no words of the captain's, though this turn carries words the captain typed. " +
-        "Revision 2 of d:squash is saved on your judgment alone, so no crewmate can use it as the captain's yes. " +
-        "It replaced revision 1, heard from words the captain typed, so the yes that revision gave has ended. " +
+      "Not heard: this change cited no words of the user's, though this turn carries words the user typed. " +
+        "Revision 2 of d:squash is saved on your judgment alone, so no helper can use it as the user's yes. " +
+        "It replaced revision 1, heard from words the user typed, so the yes that revision gave has ended. " +
         'To save it heard, revise d:squash again with the same text and from "turn".',
     );
     // The change still saves on the first mate's judgment, as built.
@@ -258,20 +258,20 @@ describe("what a change that cites none of the turn's words is told first", () =
       await direction(
         h,
         { op: "add", id: "squash", text: "Squash-merge every pull request.", from: "turn" },
-        "The captain said it on the call.",
+        "The user said it on the call.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} This turn's words were spoken on a call, not typed: save the change on your own judgment by leaving from out, or ask the captain on a card and cite that card's id.`,
+      `${DIRECTION_REFUSED} This turn's words were spoken on a call, not typed: save the change on your own judgment by leaving from out, or ask the user on a card and cite that card's id.`,
     );
     expect(knowledge.directions.read({ id: "squash" })).toEqual({ state: "missing" });
     const answer = await direction(
       h,
       { op: "add", id: "squash", text: "Squash-merge every pull request." },
-      "The captain said it on the call.",
+      "The user said it on the call.",
     );
     expect(JSON.parse(answer).notice).toBe(
-      "Not heard: this change cited no words of the captain's, though this turn carries words the captain spoke on a call. " +
-        "Revision 1 of d:squash is saved on your judgment alone, so no crewmate can use it as the captain's yes. " +
+      "Not heard: this change cited no words of the user's, though this turn carries words the user spoke on a call. " +
+        "Revision 1 of d:squash is saved on your judgment alone, so no helper can use it as the user's yes. " +
         "None of this turn's words or clicks would pass as its citation.",
     );
     expect(readDirection(knowledge, "squash").heard).toBeUndefined();
@@ -288,18 +288,18 @@ describe("what a change that cites none of the turn's words is told first", () =
     const answer = await direction(
       h,
       { op: "add", id: "runners", scope: "captain", text },
-      "The captain chose Keep it.",
+      "The user chose Keep it.",
     );
     expect(JSON.parse(answer).notice).toBe(
-      `Not heard: this change cited no words of the captain's, though this turn carries the captain's click on card "Allow hosted runners too?". ` +
-        "Revision 1 of d:runners is saved on your judgment alone, so no crewmate can use it as the captain's yes. " +
+      `Not heard: this change cited no words of the user's, though this turn carries the user's click on card "Allow hosted runners too?". ` +
+        "Revision 1 of d:runners is saved on your judgment alone, so no helper can use it as the user's yes. " +
         `To save it heard, revise d:runners again with the same text and from "${runners}".`,
     );
     expect(
       await direction(
         h,
         { op: "revise", id: "d:runners", text, from: runners },
-        "The captain chose Keep it.",
+        "The user chose Keep it.",
       ),
     ).not.toContain("Not heard:");
     expect(readDirection(knowledge, "runners")).toMatchObject({
@@ -342,16 +342,16 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
       await direction(
         h,
         { op: "add", id: "reviews", scope: "everywhere", text, from: offer },
-        "The captain pressed Keep.",
+        "The user pressed Keep.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} The captain's Keep on card "Keep this for future work?" kept the instruction at scope captain, not everywhere`,
+      `${DIRECTION_REFUSED} The user's Keep on card "Keep this for future work?" kept the instruction at scope captain, not everywhere`,
     );
     expect(knowledge.directions.read({ id: "reviews" })).toEqual({ state: "missing" });
     await direction(
       h,
       { op: "add", id: "reviews", scope: "captain", text, from: offer },
-      "The captain pressed Keep.",
+      "The user pressed Keep.",
     );
     expect(readDirection(knowledge, "reviews")).toMatchObject({
       scope: "captain",
@@ -369,7 +369,7 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
     await direction(
       h,
       { op: "add", id: "everywhere-rule", scope: "everywhere", text, from: offer },
-      "The captain pressed Keep everywhere.",
+      "The user pressed Keep everywhere.",
     );
     expect(readDirection(knowledge, "everywhere-rule")).toMatchObject({
       scope: "everywhere",
@@ -382,10 +382,10 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
       await direction(
         h,
         { op: "add", id: "declined-rule", scope: "captain", text, from: declined },
-        "The captain pressed Just this time.",
+        "The user pressed Just this time.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} The captain's click on card "Keep this for future work?" kept no instruction, so it heard none.`,
+      `${DIRECTION_REFUSED} The user's click on card "Keep this for future work?" kept no instruction, so it heard none.`,
     );
     expect(knowledge.directions.read({ id: "declined-rule" })).toEqual({ state: "missing" });
   });
@@ -409,7 +409,7 @@ describe("only a heard current revision is a yes", () => {
       id: "staging",
       scope: HARBOR.id,
       text: "Run the staging check without asking.",
-      reason: "The captain said so.",
+      reason: "The user said so.",
       heard: { from: "turn" },
     });
     knowledge.directions.change({
@@ -417,7 +417,7 @@ describe("only a heard current revision is a yes", () => {
       id: "own-judgment",
       scope: HARBOR.id,
       text: "Run the slow check without asking.",
-      reason: "The first mate's reading of an earlier choice.",
+      reason: "The GM's reading of an earlier choice.",
     });
     expect(yeses()).toEqual(["d:staging"]);
     knowledge.directions.change({
@@ -425,7 +425,7 @@ describe("only a heard current revision is a yes", () => {
       id: "d:staging",
       expectedRevision: 1,
       text: "Run the staging and slow checks without asking.",
-      reason: "The first mate widened it on its own judgment.",
+      reason: "The GM widened it on its own judgment.",
     });
     const staging = knowledge.directions.read({ id: "staging" });
     expect(staging.state === "ready" && staging.direction.heard).toBeUndefined();
@@ -509,12 +509,12 @@ describe("confirming the directions saved before heard marks", () => {
       direction(
         h,
         { op: "revise", id: `d:${id}`, expectedRevision: 1, text, from: confirm },
-        "The captain ticked it on the confirm card.",
+        "The user ticked it on the confirm card.",
       );
     await confirmFrom("mornings", "Plan reviews for the morning.");
     await confirmFrom("squash", "Squash-merge every pull request.");
     expect(await confirmFrom("quiet", "Never post to the team channel.")).toContain(
-      `${DIRECTION_REFUSED} The captain's click on card "Which of these directions are yours?" named d:mornings, d:squash, not d:quiet; it heard only those.`,
+      `${DIRECTION_REFUSED} The user's click on card "Which of these directions are yours?" named d:mornings, d:squash, not d:quiet; it heard only those.`,
     );
     // The click turn's only words are its button's label, so citing this
     // turn cannot hear a direction the click left unticked.
@@ -528,10 +528,10 @@ describe("confirming the directions saved before heard marks", () => {
           text: "Never post to the team channel.",
           from: "turn",
         },
-        "The captain clicked Confirm the ticked ones.",
+        "The user clicked Confirm the ticked ones.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} This turn carries the captain's choice on a card, not words they typed: cite that card's id as from`,
+      `${DIRECTION_REFUSED} This turn carries the user's choice on a card, not words they typed: cite that card's id as from`,
     );
     for (const id of ["mornings", "squash"])
       expect(readDirection(knowledge, id)).toMatchObject({
@@ -564,10 +564,10 @@ describe("confirming the directions saved before heard marks", () => {
           text: "Never post to the team channel.",
           from: none,
         },
-        "The captain clicked without ticking it.",
+        "The user clicked without ticking it.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} The captain's click on card "Is this one yours?" ticked no direction, so it heard none.`,
+      `${DIRECTION_REFUSED} The user's click on card "Is this one yours?" ticked no direction, so it heard none.`,
     );
     expect(readDirection(knowledge, "quiet")).toMatchObject({ revision: 1 });
   });
@@ -581,7 +581,7 @@ describe("confirming the directions saved before heard marks", () => {
       id: "mornings",
       scope: "captain",
       text: "Plan reviews for the morning.",
-      reason: "The first mate's own judgment, saved by this build.",
+      reason: "The GM's own judgment, saved by this build.",
     });
     const inbox = new InboxStore(openInMemoryDatabase());
     const notify = vi.fn();
@@ -609,7 +609,7 @@ describe("confirming the directions saved before heard marks", () => {
         text: "Keep builds quiet.",
         heard: { from: "card", card: replied },
       },
-      "The captain replied on the card.",
+      "The user replied on the card.",
     );
     expect(refused).toContain(DIRECTION_REFUSED);
     expect(refused).toMatch(/\bheard\b/);
@@ -641,7 +641,7 @@ describe("confirming the directions saved before heard marks", () => {
       await direction(h, { op: "add", id: "checks", text: rule }, "Judgment alone."),
     );
     expect(uncitedAdd.answer).toMatchObject({ id: "d:checks", revision: 1, heard: false });
-    expect(uncitedAdd.answer.note).toMatch(/not heard from the captain/i);
+    expect(uncitedAdd.answer.note).toMatch(/not heard from the user/i);
     expect(uncitedAdd.answer.note).toMatch(/passes no hold/i);
     expect(ACTIONS.direction.done({ op: "add", text: rule, heard: false })).toBe(
       `saved the standing direction "${rule}" (not heard from you)`,
@@ -652,7 +652,7 @@ describe("confirming the directions saved before heard marks", () => {
       await direction(
         h,
         { op: "revise", id: "d:checks", expectedRevision: 1, text: rule, from: replied },
-        "Cited the captain's card reply.",
+        "Cited the user's card reply.",
       ),
     );
     expect(citedRevise.answer).toMatchObject({
@@ -690,7 +690,7 @@ describe("confirming the directions saved before heard marks", () => {
         "Small rewording without citing.",
       ),
     );
-    expect(stillUnheard.answer.note).toMatch(/not heard from the captain/i);
+    expect(stillUnheard.answer.note).toMatch(/not heard from the user/i);
     expect(stillUnheard.answer.note).toMatch(/passes no hold/i);
     expect(stillUnheard.answer.note).not.toMatch(/dropped heard/i);
     expect(

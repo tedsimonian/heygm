@@ -88,7 +88,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
 
   // Ted's go on the factory's first slice: the result is checked before the user sees it.
   it("holds a game's merge card until HeyGM passed that exact version, or the user's words let it go", async () => {
-    const at = await ready("green", false, { gameChecks: { applies: () => true } });
+    const at = await ready("green", false, { gameChecks: { applies: async () => true } });
     const checked = (head: string, result: "passed" | "failed") =>
       seedDelivery(at.tasks, at.taskId, {
         gameCheck: {
@@ -118,7 +118,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
   it("refuses at the click to merge a version of the game HeyGM did not check", async () => {
     const asked: (string | undefined)[] = [];
     const at = await ready("green", true, {
-      gameChecks: { applies: () => true },
+      gameChecks: { applies: async () => true },
       mergePullRequest: async (_taskId, _guard, boundary) => {
         const refusal = boundary?.beforeDispatch(PUSHED);
         const withdrawn = typeof refusal === "string" ? refusal : refusal?.text;
@@ -255,7 +255,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     } as ReturnType<typeof at.tasks.graph.blockerRefusal>);
     const answer = await at.call({ id: "merge-meter" });
     expect(answer).toContain("Missing (waits): This task waits on INF-12, which is still open.");
-    expect(answer).toContain("Supplied by: the first mate");
+    expect(answer).toContain("Supplied by: the GM");
     expect(at.cards().some((entry) => entry.title === "The meter reads true")).toBe(false);
   });
 
@@ -302,7 +302,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     const answer = await at.call({ id: "merge-meter" });
     await tick();
     expect(answer).toContain(
-      'You answered card merge-meter already (the captain chose "The kitchen meter"), so the merge card goes up as merge-meter-2.',
+      'You answered card merge-meter already (the user chose "The kitchen meter"), so the merge card goes up as merge-meter-2.',
     );
     expect(answer).toContain("Showed the merge card from story revision 1");
     const card = at.cards().find((entry) => entry.title === "The meter reads true") as Card;
@@ -341,7 +341,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     vi.spyOn(at.supervisor.crewmateCards, "crewmateCardWrite").mockReturnValue({
       effect: "refused",
       cardId: "card-cursor-merge",
-      contributor: { actor: "crewmate", taskId: at.taskId, label: "the crewmate" },
+      contributor: { actor: "crewmate", taskId: at.taskId, label: "the helper" },
       display: "available",
       refusal: 'choice "merge" needs its label.',
     });
@@ -412,7 +412,7 @@ describe("a merge card for a version the captain already approved (INF-4018)", (
     const cards = at.cards().length;
     const answer = await at.call({ id: "merge-meter" });
     await tick();
-    expect(answer).toContain(`The captain's merge approval is kept and covers ${HEAD}`);
+    expect(answer).toContain(`The user's merge approval is kept and covers ${HEAD}`);
     expect(answer).toContain("Put up no merge card and end your turn");
     expect(answer).not.toContain("merge-meter-2");
     expect(at.approval()).toMatchObject({
@@ -439,7 +439,7 @@ describe("a merge card for a version the captain already approved (INF-4018)", (
           id: "merge-meter-again",
         }),
       ),
-    ).rejects.toThrow(`The captain's merge approval is kept and covers ${HEAD}`);
+    ).rejects.toThrow(`The user's merge approval is kept and covers ${HEAD}`);
     expect(at.approval()).toMatchObject({ status: "standing", id: before?.id });
     expect(at.cards().some((entry) => entry.id.endsWith("merge-meter-again"))).toBe(false);
   });
@@ -487,7 +487,7 @@ describe("a merge card for a version the captain already approved (INF-4018)", (
       { id: "merge-meter" },
       { did: [], ready: { revision: 1, title: "The meter reads true", head: repaired } },
     );
-    expect(answer).toContain(`The captain's merge approval is kept and covers ${repaired}`);
+    expect(answer).toContain(`The user's merge approval is kept and covers ${repaired}`);
     expect(at.approval()?.status).toBe("standing");
   });
 
@@ -518,7 +518,7 @@ describe("a merge card for a version the captain already approved (INF-4018)", (
     const at = await clicked();
     seedDelivery(at.tasks, at.taskId, { ci: "red" });
     const answer = await at.call({ id: "merge-meter" });
-    expect(answer).toContain(`The captain's merge approval is kept and covers ${HEAD}`);
+    expect(answer).toContain(`The user's merge approval is kept and covers ${HEAD}`);
     expect(answer).toContain("check_change conflictRepair");
     expect(answer).toContain("check_change rerun");
     expect(answer).toContain("Merge anyway case");
@@ -548,7 +548,7 @@ describe("a merge card for a version the captain already approved (INF-4018)", (
     const answer = await at.call({ id: "merge-meter" });
     const approval = at.approval();
     if (!approval) throw new Error("No approval");
-    expect(answer).toContain(`The captain's merge approval is kept and covers ${HEAD}`);
+    expect(answer).toContain(`The user's merge approval is kept and covers ${HEAD}`);
     expect(answer).toContain(coveredNextStep(approval, "batch"));
     expect(answer).not.toContain("Merge anyway case");
     expect(answer).not.toContain("check_change rerun");
@@ -569,7 +569,7 @@ describe("a merge card for a version the captain already approved (INF-4018)", (
     };
     seedDelivery(at.tasks, at.taskId, { mergeAuthorization: { ...front, queued: [own] } });
     const answer = await at.call({ id: "merge-meter" });
-    expect(answer).toContain(`The captain's merge approval is kept and covers ${HEAD}`);
+    expect(answer).toContain(`The user's merge approval is kept and covers ${HEAD}`);
     expect(at.tasks.get(at.taskId)?.delivery?.mergeAuthorization).toMatchObject({
       id: front.id,
       status: "standing",
@@ -1081,7 +1081,11 @@ describe("the merge question's answer on a merge card the captain clicks", () =>
   it("still says so when no standing direction covers the merge", async () => {
     const { body, decide } = await shown([]);
     expect(decide).not.toHaveBeenCalled();
-    expect(body).toContain("No standing direction covers this merge.");
+    // What was made comes first, and why the card asks after it.
+    expect(body.indexOf("No standing direction covers this merge.")).toBeGreaterThan(
+      body.indexOf("The meter reads the true value."),
+    );
+    expect(body).toContain("The meter reads the true value.");
   });
 });
 
@@ -1220,7 +1224,7 @@ describe("a merge the app took under a direction when the directions change", ()
             when,
             held:
               end === "a newer version" &&
-              (change === "nothing" || change === "the direction revised in the captain's words"),
+              (change === "nothing" || change === "the direction revised in the user's words"),
           }),
         ),
       ),
@@ -1339,7 +1343,7 @@ describe("a new merge card after a repair changed the work the captain approved 
     expect(mergeHold(at.tasks.get(at.taskId)?.delivery)).toBeUndefined();
     await vi.waitFor(() =>
       expect(heard(at.crewmate)).toContain(
-        "The captain's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain.",
+        "The user's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the user.",
       ),
     );
     const reply = await at.call({ id: "merge-meter" });

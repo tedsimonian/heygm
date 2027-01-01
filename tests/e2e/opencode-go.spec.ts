@@ -7,10 +7,12 @@ import { STARTER_SLOTS } from "../../src/shared/modelSlots";
 import { catalogEntry, OPENCODE_GO_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { levelLane, modelPill, openModelsBoard } from "./modelsBoard";
 import { heroShot, regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -103,7 +105,7 @@ function seedOpenCodeGo(userDataDir: string, accounts: { id: string; key?: strin
 
 async function openIntelligence(app: LaunchedApp) {
   await app.page.getByRole("button", { name: "Settings" }).click();
-  await app.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(app.page, "accounts");
 }
 
 function accountRow(app: LaunchedApp, accountId: string) {
@@ -132,7 +134,7 @@ test.describe("OpenCode Go", () => {
     await resizeWindow(app.app, page, { width: 1180, height: 760 });
     const gate = page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-    await pressKey(page.locator('[data-gate-choice="here"]'), "Enter");
+    await chooseWhereFirstMateLives(page, "here");
 
     const chip = gate.locator(`[data-connect-provider="${OPENCODE_GO_PROVIDER_ID}"]`);
     await expect(chip).toHaveText(catalogEntry(OPENCODE_GO_PROVIDER_ID)?.name as string);

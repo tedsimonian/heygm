@@ -6,7 +6,7 @@ import { TaskFactRows } from "../../design/core/TaskFacts";
 import { TaskStatusMark } from "../../design/core/TaskStatusMark";
 import { TaskKey } from "../../design/panel/TaskKey";
 import { openTaskFromKey } from "../../plugins/point/openTask";
-import { programProgress } from "./constellation";
+import { programProgress } from "./programProgress";
 import { partsCountWords } from "./programWords";
 import { type CrewFacts, useBoardTasks, useCrewRecord, useProjectName } from "./useCrewBoard";
 import "./summary.css";

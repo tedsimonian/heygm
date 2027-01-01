@@ -270,7 +270,7 @@ test("dropping a PDF and starting a crewmate delivers the copy into its hand-ove
   const findBrief = () =>
     (launched.mockProvider?.requestBodies() ?? []).find(
       (body) =>
-        body.includes("You are a crewmate") &&
+        body.includes("You are a helper") &&
         body.includes("Goal: Complete") &&
         body.includes(title),
     );
@@ -337,7 +337,7 @@ test("dropping a >25 MB file creates a reference chip, copies nothing at send, a
   const findBrief = () =>
     (launched.mockProvider?.requestBodies() ?? []).find(
       (body) =>
-        body.includes("You are a crewmate") &&
+        body.includes("You are a helper") &&
         body.includes("Goal: Complete") &&
         body.includes(title),
     );

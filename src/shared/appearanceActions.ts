@@ -78,7 +78,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ label: crewLabelsSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "What each crewmate's label in the crew animation shows, when asked: short (the default) its task's short title, model names its model, key its task's key, and off shows none. Labels show only while one orbit holds the crew, 12 or fewer.",
+    line: "What each helper's label in the helpers animation shows, when asked: short (the default) its task's short title, model names its model, key its task's key, and off shows none. A label shows while its helper is pointed at.",
     toRequest: (v, current) => [
       {
         ...(current as Appearance),
@@ -101,7 +101,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ visible: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Show or hide the crew labels, kept for panels; use crew-labels to choose what they show.",
+    line: "Show or hide the helpers label, kept for panels; use crew-labels to choose what they show.",
     toRequest: (v, current) => {
       const was = crewLabelsOf(current as Appearance);
       const label: CrewLabels = !v.visible ? "off" : was === "off" ? DEFAULT_CREW_LABELS : was;
@@ -119,7 +119,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ view: cardViewSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Whether the main screen shows the cards waiting on the captain as a stack, one card at a time (the default), or as a list of one-line rows like an inbox, when asked; the same as the switch left of the pager and ⇧⌘U. In one view, switching shows the chosen view at once and closes the conversation. With fewer than 2 entries the list shows the lone card open. Side by side, the list already stands beside the card unless the conversation occupies its place in two columns. Switching to List then restores that column. Otherwise the choice shows once one view stands. Turn side-by-side-views off only if asked. The card overlay over games always shows the stack. Each computer keeps its own view; use computer for the window the captain is using or names. It changes only how that window shows the cards, never any card.",
+    line: "Whether the main screen shows the cards waiting on the user as a stack, one card at a time (the default), or as a list of one-line rows like an inbox, when asked; the same as the switch left of the pager and ⇧⌘U. In one view, switching shows the chosen view at once and closes the conversation. With fewer than 2 entries the list shows the lone card open. Side by side, the list already stands beside the card unless the conversation occupies its place in two columns. Switching to List then restores that column. Otherwise the choice shows once one view stands. Turn side-by-side-views off only if asked. The card overlay over games always shows the stack. Each computer keeps its own view; use computer for the window the user is using or names. It changes only how that window shows the cards, never any card.",
     toRequest: (v, current) => [{ ...(current as Appearance), cardView: v.view }],
     readValue: cardViewValue,
     done: (v) =>
@@ -159,7 +159,7 @@ export const appearanceLines = {
     channels: ["inf:settings:crew-grouping:set"],
     value: z.strictObject({ grouping: crewGroupingSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "How the crew animation groups the crew, when asked: computer (the default) seats each computer's crew together; project seats each project's crew together, whichever computer runs them; none seats every crewmate on the first mate's ring. It changes only where crew sit in this computer's animation, never the choice another computer or a phone keeps for itself, tasks, focus or where work runs.",
+    line: "How the helpers animation groups the helpers, when asked: computer (the default) seats each computer's helpers together; project seats each project's helpers together, whichever computer runs them; none seats every helper on the GM's ring. It changes only where helpers sit in this computer's animation, never the choice another computer or a phone keeps for itself, tasks, focus or where work runs.",
     toRequest: (v, current) => [{ ...(current as Appearance), crewGrouping: v.grouping }],
     readValue: crewGroupingValue,
     done: (v) =>
@@ -253,7 +253,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ unit: usageUnitSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Whether Settings → Usage shows amounts in tokens or estimated dollars (usd), when asked.",
+    line: "Whether Settings → AI and spending shows amounts in tokens or estimated dollars (usd), when asked.",
     toRequest: (v, current) => [{ ...(current as Appearance), usageUnit: v.unit }],
     readValue: (current) => ({ unit: (current as Appearance).usageUnit ?? DEFAULT_USAGE_UNIT }),
     done: (v) => `usage shown in ${v.unit}`,
@@ -268,7 +268,7 @@ export const appearanceLines = {
       z.strictObject({ typingMark: z.boolean() }),
     ]),
     // i18n-exempt: served to the first mate, never shown as UI copy
-    line: "Turn the key reminder on or off, as Settings → Keyboard's switch, when asked: after a click on a control that has a key, it names the key for a few seconds. Use typingMark instead of on to set Show key hint when input is out of focus. Each computer's window keeps its own; computer names which, this one's when omitted.",
+    line: "Turn the key reminder on or off, as Settings → Keyboard and voice's switch, when asked: after a click on a control that has a key, it names the key for a few seconds. Use typingMark instead of on to set Show key hint when input is out of focus. Each computer's window keeps its own; computer names which, this one's when omitted.",
     toRequest: (v) => [typeof v.typingMark === "boolean" ? { typingMark: v.typingMark } : v.on],
     readValue: (current) => ({
       on: (current as KeyReminders | null)?.on ?? null,

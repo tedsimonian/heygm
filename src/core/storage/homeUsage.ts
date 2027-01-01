@@ -19,6 +19,7 @@ import type { OtlpSignal } from "../usageReport/usageReportFormats";
 import { CostLimitStore } from "./costLimitStore";
 import type { AppDatabase } from "./db";
 import type { TaskRecord } from "./taskRecords";
+import { recordToolSpend, toolSpends } from "./toolSpends";
 import {
   FIRSTMATE_USAGE_TASK_ID,
   nameUsageSummary,
@@ -103,7 +104,10 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
       );
     }
   };
-  facts.hearEvents((event) => reporting(() => usageReporter.heard(event)));
+  facts.hearEvents((event) => {
+    if (event.type === "tool_end" && event.spend) recordToolSpend(db, event, Date.now());
+    reporting(() => usageReporter.heard(event));
+  });
   return {
     usageReporter,
     usageStore,
@@ -170,7 +174,7 @@ export function usageReads(
   slots: { view(): { models: SlotModelView[]; byName: SlotModelView[] } },
   reader?: Pick<
     RecordReader,
-    "available" | "usageSummary" | "usageTasks" | "usageTaskCosts" | "usageWrapped"
+    "available" | "usageSummary" | "usageTasks" | "usageTaskCosts" | "usageTools" | "usageWrapped"
   >,
 ): Omit<CoreServices["usage"], "reporting" | "connection"> {
   const names = (): UsageNames => {
@@ -209,6 +213,12 @@ export function usageReads(
       if (!away) return usageStore.taskCosts(query, { now: Date.now() });
       usageStore.fold();
       return away.usageTaskCosts({ query, now: Date.now() });
+    },
+    tools: async (query) => {
+      const away = background();
+      if (!away) return toolSpends(usageStore, query, Date.now());
+      usageStore.fold();
+      return away.usageTools({ query, now: Date.now() });
     },
     wrapped: async (query) => {
       const away = background();

@@ -83,6 +83,19 @@ export const runbookSectionSchema = z.strictObject({
   asks: z.array(cardSectionAskSchema).max(8).optional(),
 });
 export type RunbookSection = z.infer<typeof runbookSectionSchema>;
+/** The most programs a runbook's skills hold, and the most outside tools it names. */
+export const RUNBOOK_PROGRAMS_MAX = 200;
+export const RUNBOOK_TOOLS_MAX = 20;
+/**
+ * An outside tool (an MCP server) a runbook works with, by name, and what it
+ * runs as Settings → Integrations takes it, absent when it needs a key or a
+ * file first. The app never connects one from here: the person does.
+ */
+export const runbookToolSchema = z.strictObject({
+  name: z.string().regex(/^[a-z][a-z0-9-]{0,63}$/),
+  runs: z.string().min(1).max(2048).optional(),
+});
+export type RunbookTool = z.infer<typeof runbookToolSchema>;
 /** A runbook's id: its folder's name in lower-case words joined by hyphens. */
 export const runbookIdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
@@ -125,6 +138,12 @@ export const runbookManifestSchema = z.strictObject({
   crew: z.union([runbookSectionSchema, z.array(runbookSectionSchema)]).optional(),
   skills: z.string().optional(),
   parts: z.string().optional(),
+  /**
+   * The programs its skills hold, each named so the add card can show it
+   * (docs/runbooks.md, "Programs in a skill"): the app starts none of them.
+   */
+  programs: z.array(z.string().min(1)).max(RUNBOOK_PROGRAMS_MAX).optional(),
+  tools: z.array(runbookToolSchema).max(RUNBOOK_TOOLS_MAX).optional(),
   projects: z.array(z.string()).optional(),
   /**
    * Patterns of file names: the crew sections and skills reach only a task
@@ -288,6 +307,19 @@ export const runbookViewSchema = z.strictObject({
   project: projectRunbookViewSchema().optional(),
 });
 export type RunbookView = z.infer<typeof runbookViewSchema>;
+/**
+ * What came of adding what a person typed in Settings (`inf:settings:runbooks:add`):
+ * its card is up, a panel already added took a version that asks for
+ * nothing new, or nothing was added and why, in the installer's English,
+ * or the text names no place to add from.
+ */
+export const pluginAddAnswerSchema = z.discriminatedUnion("state", [
+  z.strictObject({ state: z.literal("asked") }),
+  z.strictObject({ state: z.literal("updated") }),
+  z.strictObject({ state: z.literal("unread") }),
+  z.strictObject({ state: z.literal("not-added"), reason: z.string() }),
+]);
+export type PluginAddAnswer = z.infer<typeof pluginAddAnswerSchema>;
 export type ProjectRunbookView = NonNullable<RunbookView["project"]>;
 export const runbookStateSchema = z.record(z.string(), z.boolean());
 

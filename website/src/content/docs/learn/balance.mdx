@@ -1,0 +1,40 @@
+---
+title: Balance
+description: Balanced doesn't mean equal. It means every choice is worth making.
+---
+import Drawing from '../../../components/LessonDrawing.astro';
+import Pick from '../../../components/Pick.astro';
+
+If lettuce always earns the most, your farming game isn't about farming anymore. It's about lettuce.
+
+Players don't do this to be difficult. As designer Soren Johnson put it, ["given the opportunity, players will optimize the fun out of a game."](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) He worked on Civilization III, where cutting down forests and planting them again was dull, and paid well, so people did it for hours.
+
+## Every strong thing needs an answer
+
+<Drawing name="balance" labels={['Attack', 'Block', 'Throw']} alt="Three circles in a ring. Attack beats throw, throw beats block, and block beats attack." />
+
+<Pick
+	title="You're fighting someone who blocks a lot. What do you do?"
+	answers={[
+		{ pick: 'Attack', name: 'Blocked', text: 'They saw that coming. But now they know you like to attack.' },
+		{ pick: 'Block', name: 'You both stand there', text: 'Nothing happens, and somebody in the audience coughs.' },
+		{ pick: 'Throw', name: 'Got them', text: 'Throw beats block. Next time they\'ll be ready for it, so what will you do then?' },
+	]}
+/>
+
+No choice is always right, so you have to guess what the other player will do, and guessing is where the game lives. Designer David Sirlin calls that answer a [counter](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), and a move without one is the worst balance problem you can have.
+
+## Check your own game
+
+1. **Play the boring way on purpose.** Do one thing, all game long. If it wins, someone will find it by Tuesday.
+2. **Look at what nobody picks.** The makers of Slay the Spire track how often each card gets taken. When that number is too low, it's ["basically not a card"](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Give weak things a job** before you give them bigger numbers.
+4. **Don't trust a lucky streak.** Seven wins out of ten can easily be chance.
+
+## Change it well
+
+Change one thing at a time, and change it enough to notice. Then play again.
+
+:::tip[Try it]
+For every weapon, card or crop in your game, finish this sentence: *"Pick this one when ___."* If you can't, it needs a job. Your [editors](../../features/editors/) can show you what a change does before you save it.
+:::

@@ -43,7 +43,7 @@ vi.setConfig({ testTimeout: 40_000 });
 
 const MODEL = "claude-haiku-4-5";
 /** Every request of the recorded crewmate carries it; the client's housekeeping does not. */
-const CREWMATE = "You are a crewmate";
+const CREWMATE = "You are a helper";
 const RUN = "/repos/acme/site/actions/runs/7";
 
 let api: StubApi;
@@ -132,7 +132,7 @@ async function recordedSession(home: string, executable: string) {
   // The app's own copy of a session keeps each request's shape beside the client's rows: the
   // read's request is the one that carried the progress note's answer, as the client sent it.
   const read = api.requests.find((request) => request.n === 2);
-  if (!read) throw new Error("The recorded crewmate never asked to read the run");
+  if (!read) throw new Error("The recorded helper never asked to read the run");
   const shape: NonNullable<Entry["shape"]> = {
     system: (read.body.system ?? []).map((block) => ({ type: "text", text: block.text ?? "" })),
     tools: read.body.tools ?? [],

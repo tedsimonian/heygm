@@ -552,7 +552,7 @@ function SummaryPill({
       data-key-command={keys["data-key-command"]}
       onClick={onOpen}
     >
-      {name}
+      <span className="fm-pf-name">{name}</span>
       <Counts {...counts} />
       <span className="fm-pf-arrow">{arrow(false)}</span>
     </button>

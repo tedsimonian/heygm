@@ -242,7 +242,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
     await expect(pressed).toHaveCount(1);
     await expect(pressed).toContainText(RELEASE);
     await expect(bubbleWords(pressed.locator('[data-last-turn-bubble="press"]'))).toHaveText(
-      m.shellConversationChose({ label: "Ship it" }),
+      m.shellConversationChose({ label: `${SOMETHING_ELSE} · ${REPLY_FIELD} · Ship it` }),
     );
     const [asked, answer] = [await yourBubble(page).boundingBox(), await pressed.boundingBox()];
     expect(answer?.y).toBeGreaterThanOrEqual((asked?.y ?? 0) + (asked?.height ?? 0));
@@ -260,7 +260,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
       ]),
     });
     await expect.poll(() => voice.instructions()).toContain(cardInFront(FOOTER));
-    expect(voice.instructions()).toContain(`monday "Ask me Monday" (needs the captain's yes)`);
+    expect(voice.instructions()).toContain(`monday "Ask me Monday" (needs the user's yes)`);
   });
 
   await test.step("a reply goes into the card's thread marked as said on a call, and the card stays up", async () => {

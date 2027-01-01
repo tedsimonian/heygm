@@ -7,7 +7,7 @@ export { type ReviewModelPick, reviewModelPickSchema } from "./reviewModelPick";
 /**
  * The model menu on a card's review buttons (docs/delivery-rigor.md,
  * "Choosing the model that reviews"): Critique on a ready plan card and
- * Review carefully on a merge card. A pick sets the model on the button and
+ * Review first on a merge card. A pick sets the model on the button and
  * starts nothing; the button's press carries it. Nothing picked is Auto,
  * the app's own choice as before.
  */
@@ -17,7 +17,7 @@ export const REVIEW_MODEL_MENU = "review-model-menu";
 
 /**
  * Whether a card action draws a model menu: the two host-only review
- * buttons, Critique (`critique`) and Review carefully (`care: "reviewed"`).
+ * buttons, Critique (`critique`) and Review first (`care: "reviewed"`).
  * No agent declares either, so no agent can add a menu.
  */
 export function hasModelMenu(action: Pick<CardAction, "critique" | "care">): boolean {

@@ -1,0 +1,66 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "cost-limit-counts-rounds-beside-plan",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "The cost limit counts every round built from a plan",
+      "body": "When the GM builds a round from a plan you approved, the plan's cost and the round's cost now count together. Before, the round started with a full limit of its own, so a $0.50 limit let a plan and its round spend about $2.",
+      "noPicture": "The card and its buttons look the same; it comes sooner and names the plan.",
+      "noDocsSite": "The limit already reads as covering a task and everything under it.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "cost-limit-small-step",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Allow more no longer jumps far past a small limit",
+      "body": "A job you gave a $1 limit now offers Allow $1 more. Before, it offered $50 more. To allow another amount, still reply on the card.",
+      "noPicture": "Only the amount on the button changes.",
+      "noDocsSite": "The docs site does not describe the size of the step.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "merge-waits-for-cost-limit",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A merge card says when the cost limit stopped its work",
+      "body": "Pressing merge while a job is stopped part way at its cost limit now tells you to answer the limit card first. Before, nothing seemed to happen.",
+      "noPicture": "Only the words of one refusal are new.",
+      "noDocsSite": "The docs site does not list each reason a merge waits.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "refusal-leaves-rewritten-card",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A card's red refusal goes once the card is rewritten",
+      "body": "When a card would not take your press, the red words saying why now go as soon as the card shows something new. Before, they stayed under a finished job that was ready to merge.",
+      "noPicture": "Words that no longer apply stop showing; nothing new is drawn.",
+      "noDocsSite": "The docs site does not describe refusals on a card.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "discard-never-on-merge-key",
+      "kind": "fix",
+      "area": "cards",
+      "title": "The merge key never presses Discard",
+      "body": "While a finished job's merge is held back, its card leaves the merge key unused. Before, Discard moved onto that key.",
+      "noPicture": "Only the key drawn on the button changes.",
+      "noDocsSite": "The keyboard page already says this key presses the recommended choice.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

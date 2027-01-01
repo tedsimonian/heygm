@@ -199,7 +199,7 @@ describe("each computer's installed source", () => {
         ]);
         const context = rolling(factory.specs[0]).instructions.base;
         expect(context).toContain(JSON.stringify({ availability: "unknown" }));
-        expect(context).toContain("First mate's build identity (not a local path): null");
+        expect(context).toContain("GM's build identity (not a local path): null");
       } finally {
         await host.close();
       }
@@ -324,7 +324,7 @@ describe("each computer's installed source", () => {
     const movedSentences = [
       "A mutable checkout is not a frozen installed build.",
       "Before investigating another computer's build, compare its source commit with the local one: only matching known, immutable commits describe the same source.",
-      "If they differ or are unknown, keep the builds distinct and ask the first mate to coordinate the existing verified file handoff from the investigated computer.",
+      "If they differ or are unknown, keep the builds distinct and ask the GM to coordinate the existing verified file handoff from the investigated computer.",
       "Never substitute this task's checkout, latest main, or another installed version.",
     ];
     for (const sentence of movedSentences) {

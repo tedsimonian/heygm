@@ -70,7 +70,7 @@ function spent(input: number, output: number) {
 const crewStatus = boundTool({
   name: "crew_status",
   label: "Crew status",
-  description: "What the crew is doing.",
+  description: "What the helpers are doing.",
   parameters: Type.Object({}),
   run: () => ({ text: "all idle" }),
 });
@@ -581,7 +581,7 @@ describe("the Claude seat's attachment", () => {
       version: FIRSTMATE_CONTRACT_VERSION,
       prompt_sha: firstmatePromptSha("claude"),
       instructions_sha: "sha-1",
-      tools_sha: toolsFingerprint([{ ...crewStatus, description: "What the crew was doing." }]),
+      tools_sha: toolsFingerprint([{ ...crewStatus, description: "What the helpers were doing." }]),
     });
     const session = await s.factory(spec({ resume: { backend: "claude", sessionId: recorded } }));
     expect(session.sessionId).not.toBe(recorded);
@@ -981,9 +981,9 @@ describe("the Claude seat's turns", () => {
     await session.prompt("an op");
     expect(s.harness().flagSettings).toEqual([]);
     session.setThinkingLevel?.("medium");
-    await session.prompt("the captain");
+    await session.prompt("the user");
     expect(s.harness().flagSettings).toEqual([{ effortLevel: "medium" }]);
-    await session.prompt("the captain again");
+    await session.prompt("the user again");
     session.setThinkingLevel?.("low");
     await session.prompt("an op");
     expect(s.harness().flagSettings).toEqual([{ effortLevel: "medium" }, { effortLevel: "low" }]);
@@ -1452,6 +1452,7 @@ describe("the Claude seat's runaway bounds on the host's clock", () => {
         callId: "toolu_1",
         toolName: "crew_status",
         isError: false,
+        spend: { tokens: 3 },
       },
     ]);
     session.dispose();

@@ -57,7 +57,7 @@ const afterMediaSchema = presentationMediaSchema.extend({
     .array(presentationFaultSchema)
     .max(20)
     .describe(
-      "change: fix and retake; before-change: already there; chosen: the captain's words or approved plan.",
+      "change: fix and retake; before-change: already there; chosen: the user's words or approved plan.",
     ),
 });
 

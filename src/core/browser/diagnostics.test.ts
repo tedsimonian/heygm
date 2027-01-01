@@ -57,7 +57,7 @@ describe("page diagnostics", () => {
     const page = new PageDiagnostics();
     page.log("error", "captain code", true);
     expect(page.read("console", true)).toContain("error: 1");
-    expect(page.read("console", false)).not.toContain("captain code");
+    expect(page.read("console", false)).not.toContain("user code");
     page.request({
       kind: "request",
       id: "1",

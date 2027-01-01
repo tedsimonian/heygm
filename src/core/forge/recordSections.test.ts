@@ -131,7 +131,7 @@ describe("the Live validation section", () => {
         '<section><p>{{label}}</p><input name="again" value="Run again"></section>\n',
     });
     expect(recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(field))).toBe(
-      "The runbook's Scenarios run live section cannot draw this change's record, so its merge card and pull request show the app's own: the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action. Report this to the first mate; the runbook's files need the fix.",
+      "The runbook's Scenarios run live section cannot draw this change's record, so its merge card and pull request show the app's own: the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action. Report this to the GM; the runbook's files need the fix.",
     );
     const refusing = writeShortValidationRunbook({
       "sections/validation.schema.json": JSON.stringify({
@@ -141,7 +141,7 @@ describe("the Live validation section", () => {
       }),
     });
     expect(recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(refusing))).toBe(
-      "The runbook's Scenarios run live section cannot draw this change's record, so its merge card and pull request show the app's own: the Scenarios run live section's data does not match sections/validation.schema.json: score is required (a number). Report this to the first mate; the runbook's files need the fix.",
+      "The runbook's Scenarios run live section cannot draw this change's record, so its merge card and pull request show the app's own: the Scenarios run live section's data does not match sections/validation.schema.json: score is required (a number). Report this to the GM; the runbook's files need the fix.",
     );
     expect(
       recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(writeShortValidationRunbook())),
@@ -212,7 +212,7 @@ describe("the Checked facts and How it was checked sections", () => {
     });
     expect(recordSections(STORY, checksLookup(button))).toEqual(recordSections(STORY));
     expect(recordFallbackWords(STORY, checksLookup(button))).toBe(
-      "The runbook's Checks run section cannot draw this change's checked facts, so its merge card and pull request show the app's own: the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action. Report this to the first mate; the runbook's files need the fix.",
+      "The runbook's Checks run section cannot draw this change's checked facts, so its merge card and pull request show the app's own: the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action. Report this to the GM; the runbook's files need the fix.",
     );
   });
 });

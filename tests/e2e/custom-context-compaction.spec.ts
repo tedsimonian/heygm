@@ -10,7 +10,7 @@ import {
 import { FIRSTMATE_FAILURE_CARD_ID } from "../../src/core/orchestrator/hostCards";
 import { chatFrame, customChatText } from "../helpers/customApiDialect";
 import { fillCustomApi, saveCustomApi } from "./customApi";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereFirstMateLives, justTalkFromStart } from "./firstLaunch";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
@@ -162,7 +162,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       // unsized shows up as a retry that overflows again.
       const allowed = Number(body.max_tokens ?? 0) * 4;
       const head =
-        "## Goal\nThe captain pasted server logs for review.\n\n## Progress\n- Firstmate acknowledged each part.\n\n## Critical Context\n";
+        "## Goal\nThe user pasted server logs for review.\n\n## Progress\n- GM acknowledged each part.\n\n## Critical Context\n";
       res.end(
         customChatText(
           `${head}${filler(0, Math.max(0, allowed - head.length))}`.slice(0, allowed || undefined),
@@ -218,6 +218,10 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
     });
     expect(await saveCustomApi(page)).toBe("saved");
     await page.getByRole("button", { name: `Use ${MODEL}`, exact: true }).click();
+    // A new person's first words go through the first game's start, whose box takes 10,000
+    // characters, so the log parts wait for the main message.
+    await askFirstmate(page, "hello", undefined, justTalkFromStart);
+    expect(calls).toBe(1);
     for (let turn = 1; turn <= 10; turn++) {
       await askFirstmate(
         page,
@@ -234,7 +238,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
         );
       }
       expect(failure, `turn ${turn} recovers instead of showing a context failure`).toBeUndefined();
-      expect(calls).toBe(turn);
+      expect(calls).toBe(turn + 1);
     }
     // Short messages after the compactions: the saved summary and the kept
     // turns leave room for them, so none is refused.

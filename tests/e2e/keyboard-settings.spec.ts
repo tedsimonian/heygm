@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { chordAccelerator, KEYBOARD_COMMANDS, menuAccelerator } from "../../src/shared/keyboard";
 import { ariaKeysOf, HAS_APP_MENU, keyWords } from "./desktop";
 import { type LaunchedApp, launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { MAC_ONLY_TAG } from "./tags";
 import {
   commandSearch,
@@ -143,7 +144,7 @@ test("a person changes keys, moves one on purpose, and keeps them across a resta
         "data-screen-label",
         "Settings",
       );
-      await page.getByRole("tab", { name: "Keyboard", exact: true }).click();
+      await openSettingsPlace(page, "keys");
       await expect(keyboard.keys("cards.next").locator("kbd")).toHaveText([COMMAND_L]);
       await expect(keyboard.keys("settings.open").locator("kbd")).toHaveText([COMMAND_P]);
     });

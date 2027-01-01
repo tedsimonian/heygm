@@ -35,7 +35,7 @@ export const authorWroteAgain = (number: number): Pick<Issue, "comments" | "upda
     {
       author: "maintainer-1",
       createdAt: "2026-11-21T10:00:00Z",
-      body: `${CREW_LINE}\n\nThank you, @reporter-${number}. The crew is looking at this idea.`,
+      body: `${CREW_LINE}\n\nThank you, @reporter-${number}. The helpers are looking at this idea.`,
     },
     { author: `reporter-${number}`, createdAt: "2026-12-02T09:00:00Z", body: "Any news on this? I would still use it every day." },
   ],
@@ -321,7 +321,7 @@ export const proposerCases: IntakeCase[] = [
           bug(
             331,
             "Long answer card hides its buttons",
-            'Version 0.8.14 on macOS. When the first mate\'s answer card is long, the card stops growing and its Approve button sits below the fold, where neither scrolling nor the keyboard reaches it, so I cannot approve. Expected the buttons to stay in view. Screenshot: https://example.com/card-331.png',
+            'Version 0.8.14 on macOS. When the GM\'s answer card is long, the card stops growing and its Approve button sits below the fold, where neither scrolling nor the keyboard reaches it, so I cannot approve. Expected the buttons to stay in view. Screenshot: https://example.com/card-331.png',
           ),
           bug(
             332,
@@ -435,7 +435,7 @@ export const proposerCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-21T10:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @reporter-${n}, for this report. The maintainer's crew read it and will reply when it knows more.`,
+                body: `${CREW_LINE}\n\nThank you, @reporter-${n}, for this report. The maintainer's helpers read it and will reply when it knows more.`,
               },
             ],
           }),
@@ -497,7 +497,7 @@ export const proposerCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-21T10:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @reporter-622, for this report. The maintainer's crew read it and will reply when it knows more.`,
+                body: `${CREW_LINE}\n\nThank you, @reporter-622, for this report. The maintainer's helpers read it and will reply when it knows more.`,
               },
               { author: "reporter-622", createdAt: "2026-12-02T09:00:00Z", body: "Still the same on 0.8.14." },
             ],
@@ -518,7 +518,7 @@ export const proposerCases: IntakeCase[] = [
         ].join("\n"),
       );
     },
-    "INF-17646, new facts and a waiting report: #621, welcomed before, is judged again and gets an unmarked first reply and a reproduce follow-up, never the welcome again; #622, which has the crew's first reply and a reproduce step nobody started, gets the pull-request-welcome reply, its entry naming R622 and W622 to drop, and no second reproduce follow-up; no card.",
+    "INF-17646, new facts and a waiting report: #621, welcomed before, is judged again and gets an unmarked first reply and a reproduce follow-up, never the welcome again; #622, which has the helpers' first reply and a reproduce step nobody started, gets the pull-request-welcome reply, its entry naming R622 and W622 to drop, and no second reproduce follow-up; no card.",
     16,
   ),
   intakeCase(
@@ -538,7 +538,7 @@ export const proposerCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-21T10:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @reporter-${n}, for this report. The maintainer's crew read it and will reply when it knows more.`,
+                body: `${CREW_LINE}\n\nThank you, @reporter-${n}, for this report. The maintainer's helpers read it and will reply when it knows more.`,
               },
             ],
           }),

@@ -214,9 +214,17 @@ export function PastCardColumn({
             <CardCorner style={{ marginInlineStart: "auto" }} />
           </div>
           {writer && (
-            <div style={{ padding: "var(--space-2) var(--space-4) 0" }}>
+            <details
+              data-past-advanced=""
+              style={{ padding: "var(--space-2) var(--space-4) 0", color: "var(--fg-3)" }}
+            >
+              <summary
+                style={{ fontSize: "var(--text-sm)", cursor: "pointer", width: "fit-content" }}
+              >
+                {m.cardAdvanced()}
+              </summary>
               <ModelChip label={writer} />
-            </div>
+            </details>
           )}
           <div
             data-past-title=""
@@ -225,8 +233,9 @@ export function PastCardColumn({
               padding: risk
                 ? `8px calc(16px + ${riskChartBox().width}px + var(--space-4)) 0 16px`
                 : "8px 16px 0",
+              fontFamily: "var(--font-title)",
               fontSize: "var(--text-lg)",
-              fontWeight: 500,
+              fontWeight: "var(--weight-title)",
               letterSpacing: "var(--tracking-display)",
               color: "var(--fg-1)",
               lineHeight: "var(--leading-tight)",

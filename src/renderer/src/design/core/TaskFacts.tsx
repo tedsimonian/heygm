@@ -27,6 +27,7 @@ import { type ReactNode, useState } from "react";
 import { SlotBadge } from "../quota/SlotBadge";
 import { useOverflowTitle } from "./overflowTitle";
 import { useRestLabel } from "./restLabel";
+import { shortPaths } from "./shortPaths";
 import "./taskFacts.css";
 
 /** A short age as a time past, `5m ago`, or `just now` within the minute. */
@@ -910,7 +911,7 @@ function formatPercent(percent: number): string {
  * clicks (the design skill's TaskRecord, "Pull request links"), the rest
  * drawn by `words` - the record links its task keys there.
  */
-function NowWords({
+export function NowWords({
   now,
   words,
   onOpen,
@@ -919,7 +920,7 @@ function NowWords({
   words?: (text: string) => ReactNode;
   onOpen?: (url: string) => void;
 }) {
-  const plain = (text: string) => (words ? words(text) : text);
+  const plain = (text: string) => (words ? words(shortPaths(text)) : shortPaths(text));
   const change = now.change;
   if (!change || !onOpen) return <>{plain(now.text)}</>;
   return (

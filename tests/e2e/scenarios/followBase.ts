@@ -62,7 +62,7 @@ export const FOLLOWED = (part: ChainPart) =>
   `the ${part} part follows the part under it and its merge card is up.`;
 
 export const CLOSED_REPORT = (part: ChainPart) =>
-  `the ${part} part builds on work that closed without merging; the first mate decides.`;
+  `the ${part} part builds on work that closed without merging; the GM decides.`;
 
 export const BRING_FIRST_UP_TO_DATE = `${FOLLOW_BASE_MARKER}: the default branch moved, bring the first part up to date`;
 
@@ -245,7 +245,7 @@ function upToDateSteps(body: string, user: string, results: string[]): ScriptedC
         captainGuidance: {
           mark,
           impact: "none",
-          evidence: "The captain asked for the update itself; the approved change stays as it was.",
+          evidence: "The user asked for the update itself; the approved change stays as it was.",
         },
       },
     },

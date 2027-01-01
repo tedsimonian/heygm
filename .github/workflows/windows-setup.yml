@@ -1,0 +1,84 @@
+name: Windows setup
+
+# The first start on a fresh Windows PC (docs/windows.md, "The first setup"):
+# the packaged app installs the real Git for Windows and Claude Code with its
+# own buttons. Like checks.yml it runs a stranger's code, so it gets no
+# secret, a read-only token and GitHub's own throwaway machine.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/windows-setup.yml
+      - tests/windows/first-setup-windows.spec.ts
+      - src/main/*[gG]it*
+      - src/core/windowsGit.ts
+      - src/core/claude/claudeCli.ts
+      - src/core/accounts/clientSetup.ts
+      - src/shared/clientSetup.ts
+      - src/renderer/src/accounts/ClientSetup.tsx
+      - src/renderer/src/app/FirstRunGate.tsx
+      - electron-builder*.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-setup-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  first-setup:
+    name: First start on a fresh Windows PC
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        timeout-minutes: 20
+      - run: pnpm build
+      - uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b
+        with:
+          go-version-file: tailscale-helper/go.mod
+          cache: false
+      - name: Pack the app
+        run: |
+          node scripts/build-tailscale.ts --target=win32-x64
+          pnpm exec electron-builder --win dir --x64 --config electron-builder.win.yml --publish never
+      # GitHub's machine comes with Git. Its own remover takes it away with
+      # its registry entry, which would send the new install to the old place.
+      - name: Take Git off this PC
+        shell: pwsh
+        run: |
+          Start-Process 'C:\Program Files\Git\unins000.exe' '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+          foreach ($i in 1..60) { if (-not (Test-Path 'C:\Program Files\Git\cmd\git.exe')) { break }; Start-Sleep 1 }
+          if (Get-Command git -ErrorAction SilentlyContinue) { throw "Git is still here: $((Get-Command git).Source)" }
+      - name: Play the first start
+        shell: pwsh
+        env:
+          HEYGM_THROWAWAY_PC: "1"
+          HEYGM_INSTALLED_APP: ${{ github.workspace }}\dist\win-unpacked\HeyGM.exe
+          HEYGM_INSTALLED_EVIDENCE: ${{ runner.temp }}\first-setup
+        run: node node_modules/@playwright/test/cli.js test -c playwright.windows.config.ts first-setup-windows
+      # Someone who cannot reach the artifact reads the pictures from this log.
+      - name: The pictures, as text
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          Compress-Archive '${{ runner.temp }}\first-setup\*' "$env:RUNNER_TEMP\pictures.zip"
+          'PICTURES BEGIN'; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:RUNNER_TEMP\pictures.zip")) -split '(.{8000})' | Where-Object { $_ }; 'PICTURES END'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: windows-first-setup
+          path: ${{ runner.temp }}\first-setup
+          if-no-files-found: ignore

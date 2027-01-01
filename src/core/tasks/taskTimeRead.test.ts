@@ -45,7 +45,7 @@ function world() {
     tasks.starts.dispatch(id, {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: null,
-      assignee: "crewmate 7",
+      assignee: "helper 7",
     });
   return {
     tasks,

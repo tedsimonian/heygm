@@ -222,13 +222,13 @@ export function panelsOffLine(panels: PersonalPanels): string | null {
   const because =
     panels.offReason === "safe-mode"
       ? "the app closed twice just after starting, so it came up with them off"
-      : "the captain turned them off";
-  return `the captain's panels are off right now (${because}). Nothing built for them and nothing they added is mounted, and a new one will not show until they are back on. They can remove a panel from the list below Your panels in Settings → General without turning panels back on. Only the switch in Settings turns them on - you have no tool for it.`;
+      : "the user turned them off";
+  return `the user's panels are off right now (${because}). Nothing built for them and nothing they added is mounted, and a new one will not show until they are back on. They can remove a panel from the list below Your panels in Settings → Look and sound → Keep a list open without turning panels back on. Only the switch in Settings turns them on - you have no tool for it.`;
 }
 
 /** A panel whose `server.ts` the app refused for an older panel API, on its surfaces row (INF-2470). */
 function pausedWords(paused: NonNullable<PersonalExtensionView["paused"]>): string {
-  return `; background work paused: its server.ts is written for panel API ${paused.api} and this app serves ${paused.serves.join(" or ")}${paused.asked ? "; the captain pressed Update panel" : ""}`;
+  return `; background work paused: its server.ts is written for panel API ${paused.api} and this app serves ${paused.serves.join(" or ")}${paused.asked ? "; the user pressed Update panel" : ""}`;
 }
 
 /**
@@ -241,7 +241,7 @@ function failingWords(failing: readonly PanelFailingRead[]): string {
     .map(
       (row) =>
         // i18n-exempt: served to the first mate, never shown to a person
-        `${panelReadWords(row.read)} since ${row.since}, ${row.tries} tries${row.asked ? ", the captain asked you to look" : ""}`,
+        `${panelReadWords(row.read)} since ${row.since}, ${row.tries} tries${row.asked ? ", the user asked you to look" : ""}`,
     )
     .join("; ")}`;
 }
@@ -374,7 +374,7 @@ export function createPersonalizeTool(delegate: PersonalizeDelegate) {
     name: "personalize",
     label: "Personalize",
     description:
-      "Remove a surface, only on the captain's own turn, with evidence of their words. remove hides an app panel and forgets its records, removes a personal panel from the workspace in one commit, or takes an added panel away. Saved data stays if another panel shares it. Name a surface by id from your-surfaces.",
+      "Remove a surface, only on the user's own turn, with evidence of their words. remove hides an app panel and forgets its records, removes a personal panel from the workspace in one commit, or takes an added panel away. Saved data stays if another panel shares it. Name a surface by id from your-surfaces.",
     parameters: Type.Object({
       action: stringEnum(["remove"]),
       evidence: Type.String(),
@@ -395,7 +395,7 @@ async function run(delegate: PersonalizeDelegate, params: Params): Promise<strin
 
 async function runRemove(delegate: PersonalizeDelegate, params: Params): Promise<string> {
   if (!delegate.isCaptainTurn()) {
-    return "Only the captain's own turn removes a surface. Surface it to the captain instead.";
+    return "Only the user's own turn removes a surface. Surface it to the user instead.";
   }
   const found = resolveSurface(delegate, params.surface);
   if ("refusal" in found) return found.refusal;
@@ -414,7 +414,7 @@ async function runRemove(delegate: PersonalizeDelegate, params: Params): Promise
   ) {
     // A runbook's panel leaves with its runbook (docs/runbooks.md, "Panels").
     // i18n-exempt: a tool answer served to the agent, not shown to a person
-    return `${surface.title} comes with the runbook ${surface.by}: turning that runbook off in Settings, under Runbooks, takes it away.`;
+    return `${surface.title} comes with the runbook ${surface.by}: turning that runbook off in Settings, under GM and helpers, takes it away.`;
   }
   // The same removal a Settings → Panels row and the remove zone run (personal/panelRemoval.ts).
   const result = await removePanel(
@@ -445,10 +445,10 @@ async function runRemove(delegate: PersonalizeDelegate, params: Params): Promise
   }
   if (result.why === "building") {
     // i18n-exempt: a tool answer served to the agent, not shown to a person
-    return `"${result.title}" is still being built by a crewmate; interrupt that task or wait for its report, then remove it.`;
+    return `"${result.title}" is still being built by a helper; interrupt that task or wait for its report, then remove it.`;
   }
   return surface.kind === "installed"
-    ? `${surface.id} is not a panel the captain added; check your surfaces.`
+    ? `${surface.id} is not a panel the user added; check your surfaces.`
     : `${surface.id} is not a personal panel the app serves right now; check your surfaces.`;
 }
 
@@ -464,7 +464,7 @@ function resolveSurface(
   // typo.
   const off = preferences.panels.enabled
     ? ""
-    : " The captain's panels - their own and the ones they added - are off right now, so none of them is listed among the mounted surfaces. They can remove one from the list below Your panels in Settings → General.";
+    : " The user's panels - their own and the ones they added - are off right now, so none of them is listed among the mounted surfaces. They can remove one from the list below Your panels in Settings → Look and sound → Keep a list open.";
   if (!id?.trim()) return { refusal: `Name a surface by id. Your surfaces: ${ids}.${off}` };
   const wanted = id.trim();
   const surface =

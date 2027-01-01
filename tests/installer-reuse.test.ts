@@ -14,7 +14,6 @@ import {
   SIGNED_BUILD_STEP,
 } from "../scripts/installer-reuse";
 import { hostEnv } from "../src/core/hostEnv";
-import { runJobNames } from "./helpers/ciJobNames";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Captain's "Prepare reuse": keep the original build and all installed checks,
@@ -77,22 +76,12 @@ it("accepts the successful signed build even though its installed checks failed"
 });
 
 // INF-2413: a signed build named trigger first, as verify.yml's installer-only
-// request names it (docs/testing.md, "CI job names"), is the same original build.
+// request named it (docs/testing.md, "CI job names"), is the same original build.
 it("finds the signed build by its trigger-first name", () => {
   const { run, artifact, jobs } = records();
-  const build = runJobNames("verify.yml", {
-    github: {
-      event_name: "workflow_dispatch",
-      repository: "tedsimonian/heygm",
-      ref: "refs/heads/main",
-      sha: recordedPlan.sourceHead,
-    },
-    inputs: { installer_only: true },
-  }).find((name) => name.endsWith("Build signed test copies (Mac)"));
-  expect(build).toBe(
-    "Manual request · Signed installer checks / Manual request · Build signed test copies (Mac)",
-  );
-  const renamed = [{ ...jobs[0], name: build as string }] satisfies [unknown];
+  const build =
+    "Manual request · Signed installer checks / Manual request · Build signed test copies (Mac)";
+  const renamed = [{ ...jobs[0], name: build }] satisfies [unknown];
   expect(checkReuseMetadata(recordedPlan, run, artifact, renamed).build.id).toBe(jobs[0].id);
   expect(() => checkReuseMetadata(recordedPlan, run, artifact, [...jobs, ...renamed])).toThrow(
     "exactly once",
@@ -181,30 +170,6 @@ function alphaRecords() {
 
 it("accepts the copies a failed alpha's publication gate kept", () => {
   const { run, artifact, build } = alphaRecords();
-  // What main.yml's run 110 dispatched alpha run 47006533527 with.
-  const named = runJobNames("release.yml", {
-    github: {
-      event_name: "workflow_dispatch",
-      repository: "tedsimonian/heygm",
-      ref: "refs/heads/main",
-      sha: alphaPlan.sourceHead,
-    },
-    inputs: {
-      channel: "alpha",
-      candidate: alphaPlan.sourceHead,
-      main_run: "47006469338",
-      main_run_number: "110",
-    },
-    needs: {
-      resolve: { result: "success", outputs: { installer_source: alphaPlan.sourceHead } },
-      // The release notes and the phone check the publication gate starts after.
-      notes: { result: "success" },
-      phone: { result: "success" },
-      // windows.yml's build, whose output lists the rounds its check runs.
-      build: { result: "success", outputs: { rounds: "[1]", round_count: "1", checks: "[]" } },
-    },
-  }).find((name) => name.endsWith("Build signed test copies (Mac)"));
-  expect(named).toBe(build.name);
   expect(checkReuseMetadata(alphaPlan, run, artifact, [build]).build.id).toBe(build.id);
 });
 

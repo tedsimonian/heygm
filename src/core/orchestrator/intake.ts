@@ -62,6 +62,7 @@ import { INTO_PERSONAL_REFUSAL } from "./taskInto";
 import type { TaskPlacement } from "./taskPlacement";
 import { unknownRepoRefusal } from "./unknownRepoRefusal";
 import {
+  areaOf,
   deliverableOf,
   type EscalationPlan,
   handOffShape,
@@ -475,6 +476,7 @@ export class TaskIntake {
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const shape = withDeliverable(
       {
+        ...areaOf(this.options.tasks, input.shape, placement.parentId),
         ...workShape(this.options.tasks, input.shape, escalation),
         ...crewStarted,
         ...handOff,
@@ -688,6 +690,7 @@ export class TaskIntake {
       throw new TaskGraphRefusal(`Nothing was filed. ${UNSAFE_DATA_READER_PROJECT}`);
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const planned = {
+      ...areaOf(this.options.tasks, input.shape, placement.parentId),
       ...workShape(this.options.tasks, input.shape),
       ...crewStarted,
       ...handOff,
@@ -774,7 +777,7 @@ export class TaskIntake {
   plannedWaiting(record: TaskRecord): string {
     if (this.options.tasks.starts.handedToFirstmate(record.id))
       // i18n-exempt: a tool answer served to the first mate, as the other waiting words are
-      return "is handed to the first mate, since nothing it waits for is open";
+      return "is handed to the GM, since nothing it waits for is open";
     if (record.startPolicy === "on-request") return "waits in the backlog";
     const waiting = this.options.tasks.graph.waitingOn(record.id);
     const event = eventStartWait(record);
@@ -1019,7 +1022,7 @@ export class TaskIntake {
     if (!record) {
       throw new Error(
         // i18n-exempt: served to the first mate in English
-        `Unknown task "${ref}" in ${param}. Use a task id or key from the context's crew, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`,
+        `Unknown task "${ref}" in ${param}. Use a task id or key from the context's helpers, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`,
       );
     }
     return record;
@@ -1327,7 +1330,7 @@ export class TaskIntake {
   private startedDropRefusal(record: TaskRecord, handle: string): string {
     const key = record.key || record.id;
     // i18n-exempt: served to the first mate's update_task, never shown to a person
-    const lead = `Cannot drop ${handle} here: a crewmate holds it.`;
+    const lead = `Cannot drop ${handle} here: a helper holds it.`;
     // i18n-exempt: served to the first mate's update_task, never shown to a person
     const carried = (who: string, by = "that task") =>
       `When ${who} does ${key}'s work itself, close ${key} with ${seatTool("settle_task")} done, why carried_on, carried_by ${by}.`;
@@ -1343,7 +1346,7 @@ export class TaskIntake {
     const stop = this.options.tasks.starts.crewStopOf(record);
     // i18n-exempt: served to the first mate's update_task, never shown to a person
     if (stop)
-      return `${lead} ${stop.by === "review" ? `Its review ${stop.review ?? ""}` : "Its crewmate"} stopped it to wait until ${stop.until.replace(/\.$/, "")}. When another task's close ends that wait, link it with ${seatTool("link_tasks")} type blocks, from that task to ${key}, and leave ${key} waiting. ${carried("another task")} ${discard}`;
+      return `${lead} ${stop.by === "review" ? `Its review ${stop.review ?? ""}` : "Its helper"} stopped it to wait until ${stop.until.replace(/\.$/, "")}. When another task's close ends that wait, link it with ${seatTool("link_tasks")} type blocks, from that task to ${key}, and leave ${key} waiting. ${carried("another task")} ${discard}`;
     // i18n-exempt: served to the first mate's update_task, never shown to a person
     return `${lead} ${carried("another task")} ${discard}`;
   }

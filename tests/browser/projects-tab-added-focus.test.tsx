@@ -6,6 +6,7 @@ import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, button, held, shown } from "./devicesTab";
 import { seededHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -67,7 +68,7 @@ test("a repository added to a project of one keeps focus when the repository lis
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Projects", exact: true }));
+  await openSettingsPlace("games");
   const first = before.repos.find((repo) => repo.name === PROJECT.name);
   if (!first) throw new Error(`The seeded home lists no ${PROJECT.name}`);
   (await shown(`[data-project-line="${first.id}"]`)).focus();

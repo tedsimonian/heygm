@@ -40,6 +40,7 @@ import { signInsGitSends } from "../helpers/gitUpstream";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { waitForFirstmateIdle } from "./crew";
 import {
   addCustomHeader,
@@ -72,8 +73,11 @@ import { promptInput } from "./prompt";
 import { latestServedTurn, served } from "./providerRequest";
 import { feedLineOf } from "./rails";
 import { savedText } from "./savedText";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { expectNoCard, showCard, shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey, typeInto, untilFocused } from "./windowKeys";
+
+const OPENAI_KEY = ["sk", "e2e-custom-here"].join("-");
 
 /**
  * A computer that runs work signs in to its own subscriptions from the Mac
@@ -96,7 +100,7 @@ import { focusOn, pressKey, typeInto, untilFocused } from "./windowKeys";
  * and nobody signs in to anything real.
  */
 
-const KEY = "sk-or-v1-e2e-typed-key-7731";
+const KEY = ["sk-or-v1", "e2e-typed-key-7731"].join("-");
 /** The code inside the address Codex's page sends the browser back to. */
 const PASTED = "e2e-pasted-code-7731";
 /** The code Claude's page shows, pasted back here. */
@@ -363,6 +367,7 @@ function scriptedClaude(terminalSignedIn = false, organization?: string) {
 /** Claude's row there, signed in with the code its link shows pasted back. */
 async function signInClaudeThere(page: Page, deviceId: string) {
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
   const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
   await aside.getByLabel(`The code for ${PLACE.who}`).fill(CLAUDE_CODE);
@@ -508,7 +513,7 @@ function projectWithOrigin(): string {
 
 /** The captain's words, answered by the first mate's scripted calls. */
 async function askWithCalls(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
-  if (!app.mockProvider) throw new Error("Asking the first mate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking the GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -525,7 +530,7 @@ async function askWithCalls(app: LaunchedApp, words: string, calls: ScriptedCall
 /** Opens Settings -> Intelligence, on that computer's own tab when one is named. */
 async function openIntelligence(page: Page, deviceId?: string) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+  await openSettingsPlace(page, "accounts");
   if (deviceId) await showComputerAccounts(page, deviceId);
 }
 
@@ -537,8 +542,10 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   await expect(group).toBeVisible();
   await expect(group.locator("[data-device-no-sign-ins]")).toBeVisible();
   // No Claude Code there, so its chip cannot start one.
+  await showEveryAi(group);
   await expect(group.locator('[data-connect-provider="anthropic-claude"]')).toBeDisabled();
 
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="openrouter"]').click();
   await group.getByRole("button", { name: "API key", exact: true }).click();
   const aside = group.locator('[data-sign-in-step="openrouter"]');
@@ -548,9 +555,9 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   const [before] = await page.evaluate(() => window.heygm.devices.signIns());
   const signInId = before?.flows?.find((flow) => flow.target === "account")?.signInId;
   expect(signInId).toBeTruthy();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "look");
   await expect(group).toHaveCount(0);
-  await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+  await openSettingsPlace(page, "accounts");
   await expect(aside.getByLabel(`The key for ${PLACE.who}`)).toBeVisible();
   await expect(aside.getByRole("button", { name: "Cancel", exact: true })).toBeVisible();
   const [after] = await page.evaluate(() => window.heygm.devices.signIns());
@@ -573,10 +580,7 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   const signIn = page.getByRole("button", { name: "Sign in", exact: true });
   await expect(signIn).toBeVisible();
   await signIn.click();
-  await expect(page.getByRole("tab", { name: "Intelligence", exact: true })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
+  await expect(settingsTab(page, "accounts")).toHaveAttribute("aria-selected", "true");
   // Grok signs in either way, so it asks which first, as it does for this Mac.
   await group.getByRole("button", { name: "Sign in with your browser", exact: true }).click();
   const grok = group.locator('[data-sign-in-step="xai"]');
@@ -587,6 +591,7 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   // sign-in does not wait: the address the browser ends on is pasted back
   // here, and the allowance it reads there shows in its row.
   await recordOpens(app);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="openai-codex"]').click();
   const codex = group.locator('[data-sign-in-step="openai-codex"]');
   await codex.getByRole("button", { name: m.accountsConnectBrowser(), exact: true }).click();
@@ -623,6 +628,7 @@ test("a computer signs in to Claude with the link opened here and the code it sh
   });
   await openIntelligence(page, deviceId);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
   const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
   await expect(aside.getByRole("button", { name: "Open the link", exact: true })).toBeVisible();
@@ -935,6 +941,7 @@ test("a computer's own account is preferred, renamed and paused by keys from its
   const { app, page, deviceId, dataDir } = await homeAndComputer();
   await openIntelligence(page, deviceId);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="openrouter"]').click();
   await group.getByRole("button", { name: "API key", exact: true }).click();
   const aside = group.locator('[data-sign-in-step="openrouter"]');
@@ -981,7 +988,7 @@ test("a computer's own account is preferred, renamed and paused by keys from its
   expect(kept.filter(({ text }) => text.includes("Studio router"))).toEqual([]);
 });
 
-test("a computer signs in to GitHub for its own clones and pushes from Settings -> Integrations here", async () => {
+test("a computer signs in to GitHub for its own clones and pushes from Settings -> Games and tools here", async () => {
   github = await startGitHubStub();
   const { app, page, deviceId, dataDir } = await homeAndComputer({ github });
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -989,13 +996,13 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
   // The captain: these sign-ins do not belong in Projects "any more. it should
   // be only in integrations tab". Projects draws no sign-in, this Mac's or the
   // computer's, and no pointer to them.
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await openSettingsPlace(page, "games");
   await expect(page.locator('[data-settings-section="projects"]')).toBeVisible();
   await expect(
     page.locator("[data-forges], [data-device-forge-row], [data-forge-row]"),
   ).toHaveCount(0);
 
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }).click();
+  await openSettingsPlace(page, "links");
   const list = page.locator("[data-integrations-list]");
   await expect(list.locator('[data-forge-row="github.com"]')).toHaveAttribute(
     "data-forge-state",
@@ -1008,9 +1015,9 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
   const aside = page.locator('[data-sign-in-step="github.com"]');
   await expect(aside.locator("[data-code-step-code]")).toHaveText(STUB_USER_CODE);
   // The same row 6 guardrail for the other caller: a code stays available on return.
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "look");
   await expect(aside).toHaveCount(0);
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }).click();
+  await openSettingsPlace(page, "links");
   await expect(aside.locator("[data-code-step-code]")).toHaveText(STUB_USER_CODE);
   await expect(aside.getByRole("button", { name: "Cancel", exact: true })).toBeVisible();
   github.device.approve(COMPUTER_GITHUB);
@@ -1034,7 +1041,7 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
   ).toBe(true);
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }).click();
+  await openSettingsPlace(page, "links");
   await row.getByRole("button", { name: "GitHub as Builder actions" }).click();
   await page.getByRole("menuitem", { name: "Sign out" }).click();
   await expect(row).toHaveAttribute("data-forge-state", "none");
@@ -1061,7 +1068,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
     await askFor("device-change-address", { deviceId });
     await expectNoCard(page, `Change the address of ${computer?.name}?`);
     await askFor("keep-home", {});
-    await expectNoCard(page, "Keep one of your two first mates");
+    await expectNoCard(page, "Keep one of your two GMs");
     await expect(page.locator("[data-settings-column]")).toHaveCount(0);
   });
 
@@ -1111,7 +1118,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
 test("a computer signs in to GitHub Enterprise with a key typed here, by keys, and nothing typed is kept here", async () => {
   const { app, page, deviceId, dataDir } = await homeAndComputer();
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }).click();
+  await openSettingsPlace(page, "links");
 
   const servers = page.locator(`[data-device-forge-servers="${deviceId}"]`);
   const chip = servers.locator(`[data-forge-chip="github@${deviceId}"]`);
@@ -1180,12 +1187,12 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
 // INF-3145, the captain's user: registering a separate computer, its GitHub
 // sign-in "doesn't have the recent change where it allows to sign with GH via
 // already authenticated cli".
-test("a computer signs in to GitHub through its own GitHub CLI from Settings -> Integrations here", async () => {
+test("a computer signs in to GitHub through its own GitHub CLI from Settings -> Games and tools here", async () => {
   github = await startGitHubStub();
   const cli = standInGitHubCli();
   const { app, page, deviceId, dataDir } = await homeAndComputer({ github, githubCli: cli.path });
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }).click();
+  await openSettingsPlace(page, "links");
   const row = page.locator(`[data-device-forge-row="${deviceId}"]`);
   await expect(row).toHaveAttribute("data-forge-state", "none");
 
@@ -1240,9 +1247,10 @@ test("a custom API added on a computer is kept there and its model can be placed
   try {
     await openIntelligence(page, deviceId);
     const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+    await showEveryAi(group);
     await group.locator("[data-connect-custom-api]").click();
     await expect(page.getByRole("dialog", { name: "Add a custom API as Builder" })).toBeVisible();
-    const key = "sk-e2e-custom-there";
+    const key = ["sk", "e2e-custom-there"].join("-");
     await fillCustomApi(page, {
       name: "Studio models",
       address: api.baseUrl,
@@ -1391,7 +1399,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
     object: "list",
     data: [{ id: "operator-model", context_length: 8192, max_completion_tokens: 1024 }],
   });
-  const thereKey = "sk-e2e-custom-used-there";
+  const thereKey = ["sk", "e2e-custom-used-there"].join("-");
   /** The computer's connection that follows the one here, as it says it. */
   const there = (homeId: string) =>
     page.evaluate(
@@ -1407,12 +1415,13 @@ test("a custom API here is used on a computer, which keeps its own key and follo
     );
   try {
     await openIntelligence(page);
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').first().click();
     await fillCustomApi(page, {
       name: "Studio models",
       address: api.baseUrl,
       network: "local",
-      key: "sk-e2e-custom-here",
+      key: OPENAI_KEY,
       pick: ["operator-model"],
     });
     expect(await saveCustomApi(page)).toBe("saved");
@@ -1526,15 +1535,16 @@ test("a custom API used on a computer, and approved again there, checks there on
     object: "list",
     data: listed.map((id) => ({ id, context_length: 8192, max_completion_tokens: 1024 })),
   });
-  const thereKey = "sk-e2e-custom-borrowed-there";
+  const thereKey = ["sk", "e2e-custom-borrowed-there"].join("-");
   try {
     await openIntelligence(page);
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').first().click();
     await fillCustomApi(page, {
       name: "Studio models",
       address: api.baseUrl,
       network: "local",
-      key: "sk-e2e-custom-here",
+      key: OPENAI_KEY,
       pick: listed,
       models: [{ id: "studio-private", context: 8192, output: 1024 }],
     });
@@ -1667,7 +1677,7 @@ test("a connection from the connection file here is used on a computer, and a ne
   };
   const api = await startCustomApiFixture(port, undefined, list);
   const moved = await startCustomApiFixture(port, undefined, list);
-  const thereKey = "sk-e2e-custom-file-there";
+  const thereKey = ["sk", "e2e-custom-file-there"].join("-");
   const path = join(scratchDir("custom-connection-file-"), "models.json");
   const reading = (baseUrl: string) =>
     JSON.stringify({
@@ -1715,7 +1725,7 @@ test("a connection from the connection file here is used on a computer, and a ne
       await f.http.check();
     };
     await approveHttp(api.baseUrl);
-    await f.key.fill("sk-e2e-custom-file-here");
+    await f.key.fill(["sk", "e2e-custom-file-here"].join("-"));
     expect(await saveCustomApi(page)).toBe("saved");
     const homeId = await page.evaluate(() =>
       window.heygm.accounts.custom.list().then((rows) => rows[0]?.accountId ?? ""),

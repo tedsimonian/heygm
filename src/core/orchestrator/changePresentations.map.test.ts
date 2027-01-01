@@ -23,7 +23,7 @@ describe("a story's map view", () => {
     };
     writeFileSync(join(at.worktree, "map-data.json"), JSON.stringify(block, null, 2));
     copyFileSync(
-      resolve("release-notes/pictures/advanced-architecture-dark.webp"),
+      resolve("tests/fixtures/pictures/advanced-architecture-dark.webp"),
       join(at.worktree, "map.webp"),
     );
     const checkedLine = "A check this change ran and what it showed. ".repeat(40).trim();

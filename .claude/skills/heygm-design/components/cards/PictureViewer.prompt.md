@@ -1,7 +1,6 @@
 Where a card's picture is read.
 The card shows which picture; the viewer shows it large, at the size the window allows.
-It is host chrome over the whole window - the stage and any docked rails, which it covers like the rest - never inside the card, because the card's body is a sandboxed frame exactly the card's size.
-Held between two docked rails it would leave a picture less than half the window on the default window.
+It is host chrome over the whole window - the stage, the top bar and an open side place - never inside the card, because the card's body is a sandboxed frame exactly the card's size.
 
 **What opens it.**
 A click on any picture in any card body.
@@ -17,7 +16,7 @@ A click anywhere else on the diagram opens it at once, and either click opens it
 The diagram opens as it stands at the press, in the card's colors and type, with no script; its caption is the figure's `figcaption`, else its label.
 In the body a picture or a diagram that opens the viewer shows the `zoom-in` cursor, and so does the `+N` tile.
 The keyboard reaches the same pictures and diagrams: each is a Tab stop with the body's `:focus-visible` ring, and `Enter` or `Space` opens it as a click does; a group's pictures past the fifth thumbnail are reached in the viewer.
-A picture opens only from the card the captain is in: the body's frame holds focus, which a click or a key gives it, never a card's own script.
+A picture opens only from the card the person is in: the body's frame holds focus, which a click or a key gives it, never a card's own script.
 
 **The surface.**
 The design system's modal-level surface, which command search shares (`components/core/CommandSearch.prompt.md`): `--bg-0` at 80% under `--blur-overlay`, over everything in the window.
@@ -63,7 +62,7 @@ The foot's hint says what Point at does instead of the size line: `Drag a box or
 **Its keys**, while Point at is on: the arrows show a box in the picture's middle, a quarter of each side, and then move it a hundredth of the longer side a press; `Shift` with the arrows sizes it from its top left corner; `Enter` opens the popover on it; `Esc` turns Point at off and leaves the viewer open.
 Turning Point at on moves focus from its control to the viewer itself, so `Enter` writes the note and never presses Point at again.
 The picture keys - paging, `Z` - wait until Point at is off; a freehand line needs a pointer.
-When a message already carries its four pictures, Point at on a picture not yet marked is off and says why on rest, as Actual size does.
+When a message already carries as many pictures as it may, Point at on a picture not yet marked is off and says why on rest, as Actual size does.
 A queued note shows a small copy of its marked picture in the thread, at most 220 px wide, with its mark drawn in; a press on the note opens the viewer at that picture with the mark lit.
 
 **The picture's menu.**
@@ -147,7 +146,5 @@ Dark and light through the tokens alone.
 A card's files - a PDF, a recording, a picture or a sound handed over on its rows - open in its twin, the file viewer (`FileViewer.prompt.md`).
 
 In the app this is `src/renderer/src/design/cards/PictureViewer.tsx`, opened by the card layer (`src/renderer/src/app/stage/CardLayer.tsx`) from the frame bridge's `image` message (`src/shared/plugins/bridge.ts`).
-The viewer shows only what the host accepts (`viewablePictures` in `src/shared/cardPictures.ts`): the host's own `app-frame://images/` copies, `data:` PNG, JPEG, GIF or WebP pictures, and a diagram the bridge wrote out as an SVG picture (`isDrawingSource`), nothing else.
-A diagram's typefaces go inside it before it opens (`withDrawingFaces`), since a picture loads nothing.
-It plays only the host's own `app-frame://media/` copy of a recording the card's body names (`isPlayableDemoSource`), opened from the bridge's `demo` message; the copy's kind (`playableDemoKind`) picks the MP4 player or the GIF one.
-It opens the log reader (`src/renderer/src/design/cards/LogReader.tsx`) only for a kept log's `app-frame://logs/` address that the card's body names (`isReadableLogSource`, `logSources`), from the bridge's `log` message.
+Which pictures, recordings and logs it takes from a body is `src/shared/cardPictures.ts` and `docs/card-authoring.md`; a diagram's typefaces go inside it before it opens, since a picture loads nothing.
+The log reader is `src/renderer/src/design/cards/LogReader.tsx`, over `TextReader.tsx`, and a part full screen is `src/renderer/src/cards/ExpandedPart.tsx`.

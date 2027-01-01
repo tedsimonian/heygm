@@ -4,7 +4,7 @@ import { READ_NAMES } from "@shared/reads";
 import { APP_PANEL_FOLDERS } from "@shared/surfaces";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "../../app/store";
-import { resetShell, settle } from "../../app/storeTestKit";
+import { LISTS_OPEN, resetShell, settle } from "../../app/storeTestKit";
 import { FramedPanelBody, type FramedPanelContent } from "../../personal/FramedPanelBody";
 import { orderSettingsSections, PluginHost, placeSidePanels } from "../host";
 import {
@@ -66,24 +66,24 @@ describe("the built-in plugin", () => {
     expect(recordTemplate('x"><b>').html).toContain('data-task-id="x&quot;&gt;&lt;b&gt;"');
   });
 
-  it("offers General, Appearance, Panels, Keyboard, Projects, Intelligence, Usage, Secrets, Devices, Community, then the gated Observe tab", () => {
+  it("offers every settings section in order, each named after the page it opens, the gated Observe last", () => {
     const host = appLikeHost();
     const remove = registerBuiltinPlugin(host);
     const sections = orderSettingsSections(host.settingsSections.list());
     expect(sections.map((section) => [section.id, section.label, section.width])).toEqual([
-      ["general", "General", "wide"],
-      ["appearance", "Appearance", "wide"],
-      ["panels", "Panels", "wide"],
-      ["keyboard", "Keyboard", "wide"],
-      ["projects", "Projects", "wide"],
-      ["subscriptions", "Intelligence", "wide"],
-      ["runbooks", "Runbooks", "wide"],
-      ["usage", "Usage", "wide"],
-      ["automation", "Automation", "wide"],
-      ["integrations", "Integrations", "wide"],
-      ["secrets", "Secrets", "wide"],
+      ["general", "Basics", "wide"],
+      ["appearance", "Look and sound", "wide"],
+      ["panels", "Keep a list open", "wide"],
+      ["keyboard", "Keyboard shortcuts", "wide"],
+      ["projects", "Your games", "wide"],
+      ["subscriptions", "AI accounts", "wide"],
+      ["runbooks", "Guides", "wide"],
+      ["usage", "What you used", "wide"],
+      ["automation", "Automatic jobs", "wide"],
+      ["integrations", "Other connections", "wide"],
+      ["secrets", "Keys and sign-ins", "wide"],
       ["devices", "Devices", "wide"],
-      ["community", "Community", "wide"],
+      ["community", "Basics", "wide"],
       ["observe", "Observe", "wide"],
     ]);
     expect(sections.find((section) => section.id === "observe")?.enabled).toBeTypeOf("function");
@@ -97,7 +97,7 @@ describe("the built-in plugin", () => {
   it("docks the feed on the left rail and Tasks at the bottom right, each an ordinary folder", () => {
     const host = appLikeHost();
     registerBuiltinPlugin(host);
-    const placed = placeSidePanels(host.sidePanels.list());
+    const placed = placeSidePanels(host.sidePanels.list(), LISTS_OPEN);
     expect(placed.left.map((panel) => [panel.id, panel.title, panel.size])).toEqual([
       ["activity", "Activity", "content"],
     ]);
@@ -195,10 +195,9 @@ describe("the built-in plugin", () => {
     ]);
     expect(open.declaredReads(BUILTIN_PLUGIN_ID)).not.toContain("knowledge.graph");
     // Under Tasks on the right rail.
-    expect(placeSidePanels(open.sidePanels.list()).right.map((panel) => panel.id)).toEqual([
-      "now",
-      "knowledge",
-    ]);
+    expect(
+      placeSidePanels(open.sidePanels.list(), LISTS_OPEN).right.map((panel) => panel.id),
+    ).toEqual(["now", "knowledge"]);
   });
 });
 

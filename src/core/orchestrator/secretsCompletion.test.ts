@@ -54,7 +54,7 @@ describe("Secrets request completion", () => {
       h.supervisor.cards.hostCards.raiseHostCard({
         id: cardId,
         title: "Give secrets to 2 programs?",
-        body: "<p>Two crew runs wait for the staging key.</p>",
+        body: "<p>Two helper runs wait for the staging key.</p>",
         meta: FIRSTMATE_CARD_META,
         actions: [
           {
@@ -145,7 +145,7 @@ describe("Secrets request completion", () => {
       crewmate.finishPrompt();
       await tick();
     };
-    h.specs[0]?.onReport?.("The deploy waits on the captain's Secrets approval.", undefined, {
+    h.specs[0]?.onReport?.("The deploy waits on the user's Secrets approval.", undefined, {
       wait: { reason: "allow the deploy's secret run" },
     });
     await endTurn();

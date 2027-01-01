@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { KeyCap } from "./KeyCap";
 import { useRestLabel } from "./restLabel";
 
 export type GroupedPillsOption<T extends string = string> = {
@@ -48,11 +49,11 @@ function trackStyle(disabled: boolean | undefined): CSSProperties {
     display: "inline-flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: "var(--space-1)",
-    padding: "var(--space-1)",
-    background: "var(--bg-0)",
-    border: "1px solid var(--line-1)",
-    borderRadius: "var(--radius-pill)",
+    gap: 2,
+    padding: 2,
+    background: "var(--surface-input)",
+    border: "2px solid var(--control-line)",
+    borderRadius: "var(--radius-m)",
     opacity: disabled ? 0.4 : 1,
     pointerEvents: disabled ? "none" : "auto",
   };
@@ -66,15 +67,15 @@ function pillStyle(checked: boolean, disabled: boolean | undefined): CSSProperti
     alignItems: "center",
     justifyContent: "center",
     fontFamily: "var(--font-ui)",
-    fontSize: "var(--text-xs)",
-    fontWeight: 500,
+    fontSize: "var(--text-sm)",
+    fontWeight: 550,
     lineHeight: 1,
-    height: "var(--space-5)",
-    padding: "0 var(--space-3)",
-    color: checked ? "var(--accent)" : "var(--fg-3)",
-    background: checked ? "var(--accent-dim)" : "transparent",
-    border: `1px solid ${checked ? "var(--accent)" : "var(--line-1)"}`,
-    borderRadius: "var(--radius-pill)",
+    height: 32,
+    padding: "0 14px",
+    color: checked ? "var(--bg-0)" : "var(--fg-2)",
+    background: checked ? "var(--fg-1)" : "transparent",
+    border: 0,
+    borderRadius: "var(--radius-s)",
     cursor: disabled ? "default" : "pointer",
     whiteSpace: "nowrap",
   };
@@ -142,8 +143,8 @@ function RadioPill({
 }
 
 /**
- * Equal pills in a grouped track: selected and unselected share height,
- * padding, radius, and a 1px border; only fill and color change.
+ * Equal choices in one box: chosen and unchosen share height, padding and
+ * corners; only fill and color change.
  */
 export function GroupedPills<T extends string>({
   name,
@@ -181,7 +182,7 @@ export function GroupedPills<T extends string>({
       {keys && (
         // Decoration: the group names its key in aria-keyshortcuts.
         <span data-grouped-pills-key="" aria-hidden="true" style={KEY_STYLE}>
-          {keys}
+          <KeyCap>{keys}</KeyCap>
         </span>
       )}
     </div>
@@ -192,11 +193,6 @@ export function GroupedPills<T extends string>({
 const KEY_STYLE: CSSProperties = {
   alignSelf: "center",
   padding: "0 var(--space-2)",
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--text-sm)",
-  fontWeight: 500,
-  color: "var(--fg-3)",
-  whiteSpace: "nowrap",
 };
 
 /**

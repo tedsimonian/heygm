@@ -169,7 +169,7 @@ describe("formal verification: every window reads a push as if its frame were re
     ["cards with a step on dev-1", cards],
     ["a board quoting the step's operation", board],
     [
-      "a done step's captain action",
+      "a done step's user action",
       {
         captainAction: {
           requirements: [],

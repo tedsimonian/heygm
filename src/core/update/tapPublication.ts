@@ -1,5 +1,5 @@
 import { APP_IDENTITIES, OWN_IDENTITY } from "@shared/codeNames";
-import { compareSemver, isAlphaVersion, isStableVersion } from "@shared/semver";
+import { compareSemver, isEarlyVersion, isStableVersion } from "@shared/semver";
 import type { UpdateChannel } from "@shared/updateChannel";
 import { RELEASE_USER_DATA_FOLDER } from "@shared/userDataFolders";
 import {
@@ -229,7 +229,7 @@ export function renderCask(
     "",
     `  url "${urlTemplate}"`,
     `  name ${rubyString(CASK_NAMES[channel])}`,
-    `  desc "Calm desktop first mate that runs AI crew on your own subscriptions"`,
+    `  desc "Calm desktop GM that runs AI helpers on your own subscriptions"`,
     `  homepage ${rubyString(HOMEPAGE)}`,
     "",
     `  conflicts_with cask: ${rubyString(tap.caskTokens[other])}`,
@@ -340,7 +340,7 @@ function refuse(message: string): never {
 
 export function publicationTarget(publication: Publication, tap: TapNames = TAP): UpdateTarget {
   const { channel, version } = publication;
-  if (channel === "alpha" && !isAlphaVersion(version)) {
+  if (channel === "alpha" && !isEarlyVersion(version)) {
     refuse(
       `an alpha publication carries an alpha version X.Y.Z-alpha.N, not ${version}; stable reaches alpha only through a stable publication`,
     );

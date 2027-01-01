@@ -52,7 +52,7 @@ describe("a steer takes the captain's words only from the message it names", () 
     notifyProse(
       f.db,
       f.agent,
-      "[fm-op] crewmate 1 reported on task t1: the docs are drafted.",
+      "[fm-op] helper 1 reported on task t1: the docs are drafted.",
       "crewmate-report",
       "t1",
     );
@@ -124,7 +124,7 @@ describe("relayed words and a click keep their own authority beside another sour
     // The report grants what the notice does not, so the host picks neither;
     // work answering none of the captain's messages takes the least they give.
     expect(await add({})).toContain("several sources that carry different authority");
-    expect(await add({ ask_id: "" })).toMatch(/^This action stays with the captain in Settings\./);
+    expect(await add({ ask_id: "" })).toMatch(/^This action stays with the user in Settings\./);
     expect(titles()).toEqual([]);
     await add({ origin: f.tasks.get("t1")?.key });
     expect(titles()).toEqual(["Add Acme EU"]);

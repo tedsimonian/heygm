@@ -10,7 +10,7 @@ import { useShellStore } from "../app/store";
 import { type CascadeItem, MenuCascade } from "../design/core/MenuCascade";
 import { useRestLabelWith } from "../design/core/restLabel";
 import { slotWords } from "../design/quota/SlotBadge";
-import { modelMenuItems } from "./RecordModelMenu";
+import { missingModelItems, modelMenuItems } from "./RecordModelMenu";
 
 /** Where the model's or level's name sits in the button's words, whatever the language's order. */
 const NAME_MARK = "\u0000";
@@ -122,13 +122,14 @@ export function reviewModelItems(
         autoNone: m.cardReviewModelNone(),
       },
     ),
+    ...missingModelItems(),
   ];
 }
 
 /**
  * A review button with its model menu (design skill Button, "A split
  * button"; docs/delivery-rigor.md, "Choosing the model that reviews"):
- * Critique on a ready plan card or Review carefully on a merge card, drawn
+ * Critique on a ready plan card or Review first on a merge card, drawn
  * as one pill whose border wraps the words and a chevron segment, parted by
  * a hairline. The words half is the card's own footer button and presses as
  * it always has; the chevron is its own Tab stop that opens the menu, which

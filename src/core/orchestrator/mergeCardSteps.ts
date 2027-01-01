@@ -5,7 +5,8 @@ import { acceptedValidation } from "@shared/liveValidation";
 import { localPresentation } from "@shared/presentationDestination";
 import { deliveryForRecord } from "@shared/repos";
 import { appTool } from "../axi/appToolWords";
-import type { GameChecks } from "../factory/gameChecks";
+import type { GameCheckAsk, GameChecks } from "../factory/gameChecks";
+import type { GameJudge } from "../factory/gameJudge";
 import {
   type Forge,
   type ForgeChange,
@@ -19,13 +20,14 @@ import { carefulRepairValidation, routineRepairReviewDeferred } from "./carefulR
 import { type ChangeContext, changeWords, crewSignInText, numberLabel } from "./changeContext";
 import { type ChangePublication, LOCAL_BRANCH_WORDS } from "./changePublication";
 import { type MergedStory, mergedAheadWords, mergedStory } from "./mergedStory";
-import { sameFilesOf } from "./reviewCarry";
+import { askedValidation, sameFilesOf } from "./reviewCarry";
 import { carryTakenOverReview } from "./takeoverCarry";
 
 /**
  * The steps show_merge_card walks, in their fixed order (INF-3717 piece 2):
  * the crewmate's commit, story words and push, the review and live proof at
- * this version, HeyGM's own checks of a game (docs/game-map.md), the pull request open and its story published and read
+ * this version, HeyGM's own checks of a game (docs/game-map.md) and its judge
+ * (docs/game-judge.md), the pull request open and its story published and read
  * back, the checks passed, no open work the task waits on, then the card.
  * `sign-in` stands wherever a read of where the project lives needs the
  * captain's sign-in.
@@ -67,11 +69,11 @@ function supplierWords(supplier: MergeCardSupplier): string {
     case "crewmate":
       return "you";
     case "reviewer":
-      return `the independent reviewer: report the gap; the host returns your report to your open review, and the first mate starts a review when none is open; call ${appTool("show_merge_card")} again once its read is recorded`;
+      return `the independent reviewer: report the gap; the host returns your report to your open review, and the GM starts a review when none is open; call ${appTool("show_merge_card")} again once its read is recorded`;
     case "first-mate":
-      return `the first mate: report under the five headings; it clears the wait and tells you when to call ${appTool("show_merge_card")} again`;
+      return `the GM: report under the five headings; it clears the wait and tells you when to call ${appTool("show_merge_card")} again`;
     case "captain":
-      return "the captain: report it as a blocker";
+      return "the user: report it as a blocker";
     case "checks":
       return `the checks: end your turn; the app wakes you when they finish, then call ${appTool("show_merge_card")} again`;
     case "app":
@@ -113,17 +115,26 @@ export class MergeCardSteps {
     private readonly context: ChangeContext,
     private readonly publication: ChangePublication,
     private readonly games?: Pick<GameChecks, "step">,
+    private readonly judge?: Pick<GameJudge, "step">,
   ) {}
 
-  async walk(taskId: string, given?: StagedChangePresentation): Promise<MergeCardWalk> {
+  async walk(
+    taskId: string,
+    given?: StagedChangePresentation,
+    ask?: GameCheckAsk,
+  ): Promise<MergeCardWalk> {
     let staged = given;
     const presentations = this.context.options.presentations;
     try {
-      return await this.steps(taskId, () => {
-        const taken = staged;
-        staged = undefined;
-        return taken;
-      });
+      return await this.steps(
+        taskId,
+        () => {
+          const taken = staged;
+          staged = undefined;
+          return taken;
+        },
+        ask,
+      );
     } finally {
       // A story the walk stopped before preparing leaves no staged copy behind.
       if (staged) await presentations?.discardStaged(taskId, staged);
@@ -133,6 +144,7 @@ export class MergeCardSteps {
   private async steps(
     taskId: string,
     takeStory: () => StagedChangePresentation | undefined,
+    ask?: GameCheckAsk,
   ): Promise<MergeCardWalk> {
     const did: string[] = [];
     const stop = (step: MergeCardStep, missing: string, by: MergeCardSupplier): MergeCardWalk => ({
@@ -403,7 +415,7 @@ export class MergeCardSteps {
     // their words, so the card no longer waits for proof they let go.
     const currentRecord = options.tasks.get(taskId);
     const delivery = currentRecord?.delivery;
-    const validation = delivery?.liveValidation;
+    const validation = askedValidation(delivery);
     let shown = newest.revision;
     if (validation) {
       const acceptance = acceptedValidation(validation, head, sameFilesOf(delivery));
@@ -449,9 +461,13 @@ export class MergeCardSteps {
       }
     }
     // The game's own checks, run by the app at this version (docs/game-map.md).
-    const game = await this.games?.step(taskId, head);
+    const game = await this.games?.step(taskId, head, ask);
     if (game && "missing" in game) return stop("game", game.missing, game.by);
     if (game?.did) did.push(game.did);
+    // Then a second AI holds the version against the person's vision (docs/game-judge.md).
+    const judged = await this.judge?.step(taskId, head, newest.base, ask);
+    if (judged && "missing" in judged) return stop("game", judged.missing, judged.by);
+    if (judged?.did) did.push(judged.did);
     const title = newest.title;
     if (local || !forge || !branch) return { did, ready: { revision: shown, title, head } };
 

@@ -1,0 +1,22 @@
+{
+  "connectsAlone": "{name} n’est encore relié à rien.",
+  "connectsFewer": "En montrer moins",
+  "connectsFine": "Il ne manque rien.",
+  "connectsHint": "Clique sur un élément pour voir ce qu’il touche.",
+  "connectsLook": {
+    "plural": "count",
+    "one": "{count} chose à regarder",
+    "many": "{count} choses à regarder",
+    "other": "{count} choses à regarder"
+  },
+  "connectsMore": "{count} de plus",
+  "connectsOpen": "Ouvrir {name}",
+  "connectsTitle": "Comment tout se relie",
+  "connectsTouches": {
+    "plural": "count",
+    "one": "Changer {name} touche {count} autre chose.",
+    "many": "Changer {name} touche {count} autres choses.",
+    "other": "Changer {name} touche {count} autres choses."
+  },
+  "connectsUnreached": "Rien ne mène à {name}."
+}

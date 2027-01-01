@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
@@ -688,6 +689,35 @@ describe("JobManager (R2: the exit is the wake)", () => {
     const file = outcome.output.match(/full output: (.+)\]/)?.[1];
     expect(file).toBeTruthy();
     expect(readFileSync(file ?? "", "utf8")).toContain("line-1-padding-padding-padding");
+  });
+});
+
+describe("a command that prints without end", () => {
+  it("fills its file to a limit, and the file keeps the start and the end", async () => {
+    const { jobs } = manager();
+    const outcome = await jobs.run({
+      ownerId: "t1",
+      command:
+        "echo the-start; yes 0123456789012345678901234567890 | head -c 90000000; echo the-end",
+      cwd: "/tmp",
+    });
+    if (outcome.kind !== "done") throw new Error("expected done");
+    const file = outcome.output.match(/full output: (.+)\]/)?.[1] ?? "";
+    expect(statSync(file).size).toBeLessThan(65 * 1024 * 1024);
+    const text = readFileSync(file, "utf8");
+    expect(text.startsWith("the-start\n")).toBe(true);
+    expect(text.endsWith("the-end\n")).toBe(true);
+    expect(text).toMatch(/\n\[\d+ bytes left out here: /);
+  });
+
+  it("reads a letter whose bytes arrive apart as one letter", async () => {
+    const { jobs } = manager();
+    const outcome = await jobs.run({
+      ownerId: "t1",
+      command: "printf '\\303'; sleep 0.3; printf '\\251'",
+      cwd: "/tmp",
+    });
+    expect(outcome).toMatchObject({ kind: "done", output: "é" });
   });
 });
 

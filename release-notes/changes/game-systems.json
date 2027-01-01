@@ -1,14 +1,17 @@
 {
+  "bump": "minor",
   "entries": [
     {
       "id": "game-systems",
       "kind": "feature",
-      "title": "Hear about clashes before a new part of your game is built",
-      "body": "Ask for something new, such as fishing or a shop, and the crew first checks how it fits the rest of your game. It tells you which older parts would change, which two may not be fun together, and a few ways to fix it. It remembers what you decide, so you are not asked twice.",
+      "title": "Find where your game's systems clash",
+      "body": "Two parts of a game can trip over each other: fishing that pays better than fighting, or a shop that ends the pause your menu started. A helper can now run a script that lists such clashes and what a change reaches, before the new part is built. When you keep a clash on purpose, it stays quiet about that one.",
       "area": "crewmates",
-      "noPicture": "The help is in how the crew plans a game, so no screen of the app changes.",
-      "noDocsSite": "The docs site's pages belong to the website's own work.",
-      "provenance": { "origin": "change" }
+      "noPicture": "It changes how a helper checks a game's code, not a screen.",
+      "noDocsSite": "The lesson on systems that fit together already tells people how to think about it.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

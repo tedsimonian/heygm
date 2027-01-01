@@ -337,7 +337,7 @@ describe("what the first mate and panels read of Settings, driven through the co
         /must be one object/,
       );
       expect(await read("devices.move-ready", { id: "no-such-computer" })).toMatch(
-        /could not answer: This first mate cannot move to another computer\./,
+        /could not answer: This GM cannot move to another computer\./,
       );
       const lines = JSON.parse((await state.run({ area: "automation" })).text);
       const edit = lines.find((line: { action: string }) => line.action === "automation-edit");

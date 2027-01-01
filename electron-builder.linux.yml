@@ -44,13 +44,13 @@ linux:
   # One picture for each size the hicolor icon theme's index lists, which
   # electron-builder installs as hicolor/NxN/apps/heygm.png: a desktop
   # finds the menu entry's icon only in a size folder that index lists
-  # (scripts/render-app-linux-icons.mjs, docs/linux-packages.md).
+  # (scripts/render-app-icon.mjs, docs/linux-packages.md).
   icon: packaging/build/linux-icons
   category: Development
   maintainer: HeyGM contributors <help@heygm.invalid>
   vendor: HeyGM contributors
-  synopsis: "Your own AI studio: a first mate and crew that work for you"
-  description: HeyGM is a desktop app with a first mate that plans your work and a crew of AI agents that each do one task, on this computer, with your own AI subscriptions.
+  synopsis: "Your own AI studio: a GM and helpers that work for you"
+  description: HeyGM is a desktop app with a GM (game master) that plans your work and AI helpers that each do one task, on this computer, with your own AI subscriptions.
   # Never --no-sandbox here: Chromium's sandbox stays on wherever it can
   # start, and each launcher, the AppImage's and the packages' command,
   # turns it off only where it cannot (docs/linux-packages.md, "The
@@ -60,7 +60,7 @@ linux:
   desktop:
     entry:
       Name: HeyGM
-      Comment: A calm first mate for your AI subscriptions
+      Comment: A calm GM for your AI subscriptions
       StartupWMClass: heygm
   files:
     # The shared list's app rules first, as electron-builder.yml says why.

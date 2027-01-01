@@ -11,6 +11,18 @@
   "planNeedTaskDone": "úkol {key} „{title}“ bude hotový",
   "planNeedTaskMerged": "úkol {key} „{title}“ bude sloučen",
   "planNeedTaskMergedFor": "úkol {key} „{title}“ bude sloučen (důvod: {why})",
+  "planNeedYourYes": "si to zahrajete a řeknete ano",
+  "planPaceAsk": {
+    "plural": "count",
+    "one": "Jak chcete postavit tuto část?",
+    "few": "Jak chcete postavit tyto {count} části?",
+    "many": "Jak chcete postavit tyto {count} části?",
+    "other": "Jak chcete postavit těchto {count} částí?"
+  },
+  "planPaceKeep": "Stavět dál",
+  "planPaceKeepWhy": "Části jdou jedna za druhou. Dostanete obrázky, když jsou hotové, a vše se zastaví, když vás něco potřebuje.",
+  "planPaceWithMe": "Hrát každou část se mnou",
+  "planPaceWithMeWhy": "HeyGM se zastaví po každé části, abyste si ji mohli zahrát a změnit názor.",
   "planPartAnswers": "Najde odpověď a nic nemění",
   "planPartCareful": "Vytvořit část {part} s pečlivým posouzením",
   "planPartOnlyIf": "Jen pokud zvolíte „{choice}“",

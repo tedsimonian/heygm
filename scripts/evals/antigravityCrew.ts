@@ -68,7 +68,7 @@ export function briefFor(kind: Kind, largest?: string): string {
       : ASKS[kind];
   return [
     `Task BUILD (${KIND_KIND[kind]}). Goal: ${words}`,
-    `Captain's words: ${words}`,
+    `User's words: ${words}`,
     `Your working copy is on the branch ${TASK_BRANCH}; it has no remote.`,
   ].join("\n");
 }
@@ -116,7 +116,7 @@ export function largestTool(tools: readonly Parameters<typeof agyServedTool>[0][
   const [first] = tools
     .map((tool) => ({ name: tool.name, tokens: agyTokens(agyServedTool(tool)) }))
     .sort((a, b) => b.tokens - a.tokens || (a.name < b.name ? -1 : 1));
-  if (!first) throw new Error("The crewmate preset served no tools");
+  if (!first) throw new Error("The helper preset served no tools");
   return first.name;
 }
 
@@ -137,9 +137,9 @@ export function wholeCrewList(served: readonly BoundTool[]): BoundTool[] {
 
 const REAL_GIT = "/usr/bin/git";
 const IDENTITY = {
-  GIT_AUTHOR_NAME: "Evaluation Crewmate",
+  GIT_AUTHOR_NAME: "Evaluation Helper",
   GIT_AUTHOR_EMAIL: "crewmate@evaluation.invalid",
-  GIT_COMMITTER_NAME: "Evaluation Crewmate",
+  GIT_COMMITTER_NAME: "Evaluation Helper",
   GIT_COMMITTER_EMAIL: "crewmate@evaluation.invalid",
 };
 const git = (cwd: string, args: string[]) =>

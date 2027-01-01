@@ -2,7 +2,8 @@ import type { ElectronApplication, Locator, Page } from "@playwright/test";
 
 /**
  * Returns once no card on the window's stage is still arriving: nothing is
- * leaving, the shown entry has drawn (an unready one is `inert`), and the
+ * leaving, the shown entry has drawn (an unready one is `inert`) and takes
+ * presses (`cardSettling.ts`), and the
  * shown entry, the cards peeking behind it and the card's height have
  * stopped moving, then two frames more. A card refuses its commands until
  * its incoming move ends (`cardReadyForCommands`, docs/keyboard.md, "Choices
@@ -26,6 +27,8 @@ export async function cardArrived(page: Page): Promise<void> {
         if (!layer) return "no layer";
         if (layer.querySelector('[data-stage-entry="outgoing"]')) return false;
         if (layer.querySelector('[data-stage-entry="shown"][inert]')) return false;
+        // One that opened by itself takes no press on its buttons at first.
+        if (layer.querySelector("[data-card-settling]")) return false;
         const moving = [
           ...layer.querySelectorAll(
             ":is([data-stage-entry], [data-card-peek], [data-card-presentation])",

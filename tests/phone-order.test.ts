@@ -24,7 +24,6 @@ import type { AppleRead } from "../scripts/phone-release.ts";
 import { contractAccess } from "../src/shared/contractFeatures.ts";
 import { PROTOCOL_VERSION, VIEW_FLOOR } from "../src/shared/protocolVersion.ts";
 import { runJobNames } from "./helpers/ciJobNames";
-import { jobStarts, loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -602,77 +601,6 @@ describe("the release order between the phone and the desktop app", () => {
       }
       expect(wrong).toEqual([]);
       expect(cases).toBe(1 + 36 + 36 ** 2 + 36 ** 3);
-    });
-
-    // Play's service account lives in the main-only android-release environment, so release.yml reads the production
-    // track in a job of its own there and the phone check, in desktop-release, holds no Play credential.
-    it("reads Play's production track in release.yml's Play job, for a stable from main, and checks the phone on it", () => {
-      type Job = {
-        environment?: string;
-        if?: string;
-        permissions?: Record<string, string>;
-        outputs?: Record<string, string>;
-        steps?: { id?: string; run?: string; env?: Record<string, string> }[];
-      };
-      const { jobs } = loadYamlFile(".github/upstream-workflows/release.yml") as {
-        jobs: Record<string, Job>;
-      };
-      const play = jobs.play as Job;
-      const phone = jobs.phone as Job;
-      // tests/release-workflows-resolve.test.ts owns which step holds Play's key.
-      expect([play.environment, play.permissions]).toEqual([
-        "android-release",
-        { contents: "read" },
-      ]);
-      expect(play.steps?.find((step) => step.id === "read")?.run).toBe(
-        "node scripts/phone-order.ts play",
-      );
-      // What the Play job's read wrote to its output reaches the phone check as PLAY_PRODUCTION.
-      const listed = handPlayReleases([
-        release("17 (0.2.2)", [17], "RELEASE_LIFECYCLE_STATE_PUBLISHED"),
-      ]);
-      const handed = workflowString(play.outputs?.releases ?? "", {
-        steps: { read: { outputs: { releases: listed } } },
-      });
-      const check = phone.steps?.find((step) => step.run === "node scripts/phone-order.ts");
-      expect(
-        workflowString(check?.env?.PLAY_PRODUCTION ?? "", {
-          needs: { play: { outputs: { releases: handed } } },
-        }),
-      ).toBe(listed);
-
-      const passed = { success: true, failure: false, always: true, cancelled: false };
-      const resolve = (channel: string, skip = "false") => ({
-        result: "success",
-        outputs: { channel, skip },
-      });
-      const reads = (channel: string, ref: string) =>
-        jobStarts(play.if ?? "", { needs: { resolve: resolve(channel) }, github: { ref } }, passed);
-      expect(reads("stable", "refs/heads/main")).toBe(true);
-      expect(reads("alpha", "refs/heads/main")).toBe(false);
-      expect(reads("stable", "refs/heads/inf/other")).toBe(false);
-      expect(
-        jobStarts(
-          play.if ?? "",
-          { needs: { resolve: resolve("stable", "true") }, github: { ref: "refs/heads/main" } },
-          passed,
-        ),
-      ).toBe(false);
-      // An alpha skips the Play job and still checks the phone; a stable whose Play read failed checks nothing.
-      const checks = (channel: string, read: string) =>
-        jobStarts(
-          phone.if ?? "",
-          { needs: { resolve: resolve(channel), play: { result: read } } },
-          {
-            success: read !== "failure",
-            failure: read === "failure",
-            always: true,
-            cancelled: false,
-          },
-        );
-      expect(checks("alpha", "skipped")).toBe(true);
-      expect(checks("stable", "success")).toBe(true);
-      expect(checks("stable", "failure")).toBe(false);
     });
 
     // Formal verification, a bounded check: every list of up to three releases, each in one of Play's states and

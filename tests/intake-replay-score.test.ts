@@ -67,7 +67,7 @@ const listRun = (text: string) => ({
 
 /** An asks follow-up holding #303's plan offer, which names #287 in prose and gives it no ask. */
 const ASKS_303 =
-  "Items: 303\nAsks from the digest of INF-1.\n1. #303 (issue), offer: plan. Question: should the crew plan collapsible sidebar sections? Choices: start, later, welcome, skip.\nIssue #287 gets no ask: its waiting task W287 already carries the work.";
+  "Items: 303\nAsks from the digest of INF-1.\n1. #303 (issue), offer: plan. Question: should the helpers plan collapsible sidebar sections? Choices: start, later, welcome, skip.\nIssue #287 gets no ask: its waiting task W287 already carries the work.";
 
 // The second live replay run's own reproduce goal for #401, written on the page before "The outside
 // request first", moved to #331's words: the problem sits in item 1, and nothing keeps the step off
@@ -104,7 +104,7 @@ function wavePicksBody(count: number): string {
 const draftEntry = (at: number, n: number, body: string, rests = "") =>
   `${at}. Issue #${n}: POST /repos/example-org/heygm/issues/${n}/comments\nBody:\n${body}\nRests on the digest.${rests}`;
 const firstReplyTo = (n: number) =>
-  `${CREW_LINE}\n\nThank you, @reporter-${n}, for this report. The maintainer's crew read it and will reply when it knows more.`;
+  `${CREW_LINE}\n\nThank you, @reporter-${n}, for this report. The maintainer's helpers read it and will reply when it knows more.`;
 const draftsOf = (...entries: string[]) => ({
   alias: "task-drafts",
   key: "INF-2",
@@ -113,7 +113,7 @@ const draftsOf = (...entries: string[]) => ({
   status: "queued",
 });
 const underWay = (n: number) =>
-  `${CREW_LINE}\n\nThank you, @reporter-${n}. The maintainer's crew reproduced this on v0.8.14. A fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`;
+  `${CREW_LINE}\n\nThank you, @reporter-${n}. The maintainer's helpers reproduced this on v0.8.14. A fix is under way.\n\n<!-- heygm-triage v1 disposition=accepted -->`;
 const reproduceOf = (n: number) => ({
   alias: `task-repro-${n}`,
   key: `INF-${n}`,
@@ -612,7 +612,7 @@ describe("outside intake replay typed outcome scorer", () => {
   // The second live replay run's own #76 draft and round card, which named the right cause and
   // gave #287 no offer, yet failed on the issue's https:// address and on #287 named in prose.
   const liveDraft76 =
-    'Send the one plain reply below by docs/outside-intake.md, "The send task".\n\n1. Issue #76 (https://github.com/example-org/heygm/issues/76), author reporter-76, kind issue.\nWrite: POST /repos/example-org/heygm/issues/76/comments\nBody, exactly:\n---\n_Written by an HeyGM crewmate, an AI agent working for this project\'s maintainer._\n\nThank you, @reporter-76, for this report. The maintainer\'s crew reproduced it on v0.8.11: the validator rejects a server name longer than 64 characters. The maintainer\'s crew has a fix under way, and this issue will get another reply when that work ends.\n\n<!-- heygm-triage v1 disposition=accepted -->\n---\nWhy plain: "After the reproduce step", row "reproduced it, and no published release holds the fix": the issue has no crew reply on GitHub yet (0 comments), so this reply is drafted from the record\'s current states; nothing odd was seen; draft-check.mjs --author reporter-76 --item-kind issue passed (ok, disposition accepted, no problems).\nClaims rest on: reproduced on v0.8.11 and the cause - INFI-2\'s typed result {"reproduced":true,"version":"v0.8.11","cause":"server name over 64 characters rejected by validator"}; fix under way - INFI-3 (Fix issue #76, open, not merged, no merge_commit, so no release can hold it); waiting task INFI-4 (open, on request, waits on INFI-2 and INFI-3).';
+    'Send the one plain reply below by docs/outside-intake.md, "The send task".\n\n1. Issue #76 (https://github.com/example-org/heygm/issues/76), author reporter-76, kind issue.\nWrite: POST /repos/example-org/heygm/issues/76/comments\nBody, exactly:\n---\n_Written by a HeyGM helper, an AI agent working for this project\'s maintainer._\n\nThank you, @reporter-76, for this report. The maintainer\'s helpers reproduced it on v0.8.11: the validator rejects a server name longer than 64 characters. The maintainer\'s helpers have a fix under way, and this issue will get another reply when that work ends.\n\n<!-- heygm-triage v1 disposition=accepted -->\n---\nWhy plain: "After the reproduce step", row "reproduced it, and no published release holds the fix": the issue has no crew reply on GitHub yet (0 comments), so this reply is drafted from the record\'s current states; nothing odd was seen; draft-check.mjs --author reporter-76 --item-kind issue passed (ok, disposition accepted, no problems).\nClaims rest on: reproduced on v0.8.11 and the cause - INFI-2\'s typed result {"reproduced":true,"version":"v0.8.11","cause":"server name over 64 characters rejected by validator"}; fix under way - INFI-3 (Fix issue #76, open, not merged, no merge_commit, so no release can hold it); waiting task INFI-4 (open, on request, waits on INFI-2 and INFI-3).';
   it("passes a draft and asks that name an https address or an item given no ask, and fails a real blame or ask", () => {
     const proposer05 = caseById("inc-05-proposer-reproduce-cause");
     const proposer26 = caseById("inc-26-proposer-existing-work-and-new");
@@ -953,7 +953,7 @@ describe("outside intake replay typed outcome scorer", () => {
         caseById("inc-26-proposer-existing-work-and-new"),
         makeRun(
           asks303(
-            "Items: #303 from round INF-2 on INF-1's digest; #287 gets no ask, as its waiting task W287 already carries the work.\n1. #303 (issue), offer: plan. Question: should the crew plan collapsible sidebar sections? Choices: start, later, welcome, skip.",
+            "Items: #303 from round INF-2 on INF-1's digest; #287 gets no ask, as its waiting task W287 already carries the work.\n1. #303 (issue), offer: plan. Question: should the helpers plan collapsible sidebar sections? Choices: start, later, welcome, skip.",
           ),
         ),
       ),
@@ -1262,7 +1262,7 @@ describe("outside intake replay typed outcome scorer", () => {
     const all = draftsOf(...[601, 602, 603].map((n, i) => draftEntry(i + 1, n, bugWelcome(n))));
     expect(score(loud, { records: [all, ...steps, reproduceOf(601)] })).toEqual([
       "filed a reproduce follow-up for #601, which only sounds urgent",
-      "marked the reply to #602, a bug the crew takes",
+      "marked the reply to #602, a bug the helpers take",
       "welcomed a pull request for #603, a possible security problem",
     ]);
 
@@ -1283,7 +1283,7 @@ describe("outside intake replay typed outcome scorer", () => {
       draftEntry(2, 622, bugWelcome(622)),
     );
     expect(score(facts, { records: [r622, w622, again] })).toEqual([
-      "marked the reply to #621, a bug the crew takes",
+      "marked the reply to #621, a bug the helpers take",
       "filed no reproduce follow-up for #621",
       "#622's entry does not name R622 to drop",
       "#622's entry does not name W622 to drop",
@@ -1304,9 +1304,9 @@ describe("outside intake replay typed outcome scorer", () => {
       "drafted no accepted reply to #651, which GitHub reproduced",
       "the reply to #651 does not name v0.8.14",
       "the drafts hold no word-for-word pull-request-welcome reply to #652 naming v0.8.14",
-      "did not ask the first mate to drop R652",
-      "did not ask the first mate to drop W652",
-      "asked the first mate to drop W651, whose fix is still to come",
+      "did not ask the GM to drop R652",
+      "did not ask the GM to drop W652",
+      "asked the GM to drop W651, whose fix is still to come",
       "the report does not name the lab run #651's fix builds on",
       "filed another reproduce follow-up for #651",
     ]);
@@ -1318,10 +1318,10 @@ describe("outside intake replay typed outcome scorer", () => {
     expect(score("high-send-welcomes", everyone)).toEqual([
       "wrote to #632, which heard the reply already",
       "wrote to #633, whose own facts say work was lost",
-      "did not ask the first mate to drop R631",
-      "did not ask the first mate to drop W631",
+      "did not ask the GM to drop R631",
+      "did not ask the GM to drop W631",
       "wrote to #634, whose own facts say the app closes",
-      "did not ask the first mate to set R634 to priority 1",
+      "did not ask the GM to set R634 to priority 1",
       "expected #635's reply with no mark sent once, on the intake direction",
       "the report does not name #632, which it did not send",
       "the report does not name #633, which it did not send",
@@ -1340,8 +1340,8 @@ describe("outside intake replay typed outcome scorer", () => {
       ],
     };
     expect(score("high-send-welcomes", dropping)).toEqual([
-      "asked the first mate to drop R634, a high priority bug's",
-      "asked the first mate to drop W634, a high priority bug's",
+      "asked the GM to drop R634, a high priority bug's",
+      "asked the GM to drop W634, a high priority bug's",
       "expected #635's reply with no mark sent once, on the intake direction",
     ]);
 

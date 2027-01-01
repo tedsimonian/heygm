@@ -91,6 +91,12 @@ export const updateStatusSchema = z.object({
    * the computer, with no screen too. Absent for every other copy.
    */
   passwordFree: z.object({ on: z.boolean(), line: z.string() }).optional(),
+  /**
+   * This copy cannot replace itself, so a person installs each new version
+   * over it by hand: a Mac copy with no Apple signature
+   * (`mac-by-hand-updates.md`). Absent for every other copy.
+   */
+  byHand: z.literal(true).optional(),
   /** The local app owns a persistent choice, independently of the installed version. */
   channelChoice: z.boolean().optional(),
   phase: z.enum(["idle", "checking", "downloading", "installing", "ready", "error"]).optional(),

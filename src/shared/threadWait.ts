@@ -85,7 +85,7 @@ export function threadWaitWords(
   crewmate: string | undefined,
   now: number,
 ): string {
-  const who = crewmate ?? "the crewmate";
+  const who = crewmate ?? "the helper";
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
   switch (wait.on) {
     case "checks":
@@ -122,7 +122,7 @@ function heldWords(hold: AccountHold | undefined, who: string, now: number): str
         : `Saved, not sent yet: your ${provider} plan's allowance${there} is used up. It goes to ${who} once it resets, on its own. ${SOONER}`;
     }
     case "signed_out":
-      return `Saved, not sent yet: ${provider} needs you to sign in again${there}. Sign in from Settings, under Intelligence, and it goes to ${who}.`;
+      return `Saved, not sent yet: ${provider} needs you to sign in again${there}. Sign in from Settings, under AI and spending, and it goes to ${who}.`;
     case "refused":
       return `Saved, not sent yet: ${provider} is refusing this sign-in${there}. It goes to ${who} once you sign in to another ${provider} account${there} or update ${provider}. ${SOONER}`;
   }

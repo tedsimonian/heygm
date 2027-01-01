@@ -160,7 +160,7 @@ describe("a change's local unit-file rounds", () => {
 
   it("repeats nothing when the change edits no test file", () => {
     expect(
-      selectRepeats(["docs/testing.md", ".github/upstream-workflows/ci.yml"], () => true),
+      selectRepeats(["docs/testing.md", ".github/upstream-workflows/windows.yml"], () => true),
     ).toEqual({
       repeat: [],
       onMac: [],
@@ -472,8 +472,8 @@ describe("the pull request's direct-reader round", () => {
   // INF-2473's break: a ci.yml change broke the Linux gate's workflow test, an
   // integration file the round listed and never ran.
   it("runs an integration reader of a changed workflow", () => {
-    const { run } = selectLinuxReach([".github/upstream-workflows/ci.yml"]);
-    expect(run).toContain("tests/release-workflows-pr-checks.test.ts");
+    const { run } = selectLinuxReach([".github/upstream-workflows/windows.yml"]);
+    expect(run).toContain("tests/release-workflows-runners.test.ts");
   });
 
   // INF-17739: every change adds a release note, which this probe reads, so a
@@ -647,7 +647,7 @@ describe("the pull request's direct-reader round", () => {
   });
 
   it("passes when Vitest's report shows every selected reader ran", () => {
-    const files = ["src/shared/actions.test.ts", "tests/release-workflows-pr-checks.test.ts"];
+    const files = ["src/shared/actions.test.ts", "tests/release-workflows-runners.test.ts"];
     let reportFile = "";
     const run = vi.fn((args: string[], file: string) => {
       reportFile = file;
@@ -663,7 +663,7 @@ describe("the pull request's direct-reader round", () => {
   });
 
   it("fails, naming each selected reader Vitest's report does not show", () => {
-    const files = ["src/shared/actions.test.ts", "tests/release-workflows-pr-checks.test.ts"];
+    const files = ["src/shared/actions.test.ts", "tests/release-workflows-runners.test.ts"];
     const run = vi.fn((_args: string[], file: string) => {
       writeFileSync(file, JSON.stringify(ran(["src/shared/actions.test.ts"])));
       return 0;
@@ -672,7 +672,7 @@ describe("the pull request's direct-reader round", () => {
     expect(runLinuxReach(files, run, report, root)).toBe(1);
     expect(report).toHaveBeenCalledExactlyOnceWith([
       "These selected test files did not run in pure, unit, unit-isolated, integration, probe, browser:",
-      "- `tests/release-workflows-pr-checks.test.ts`",
+      "- `tests/release-workflows-runners.test.ts`",
     ]);
   });
 

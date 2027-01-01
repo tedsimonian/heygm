@@ -32,7 +32,7 @@ describe("generate-self-source", () => {
     if (outDir) rmSync(outDir, { recursive: true, force: true });
   });
 
-  it("archives source without test data, draft terms, the App Store listing or old pictures and indexes live behavior", async () => {
+  it("archives source without test data, draft terms or old pictures and indexes live behavior", async () => {
     outDir = scratchDir("heygm-self-source-");
     const result = spawnSync(process.execPath, [scriptPath, "--out", "."], {
       cwd: outDir,
@@ -49,7 +49,6 @@ describe("generate-self-source", () => {
       /^DATA-TERMS\.md$/,
       /^\.github\/readme\//,
       /^release-notes\/pictures\//,
-      /^packaging\/app-store\//,
       /^docs-site\/public\/.*\.(jpg|png|webp)$/,
     ];
     const tracked = spawnSync("git", ["ls-tree", "-rz", "--name-only", "HEAD"], {
@@ -76,7 +75,7 @@ describe("generate-self-source", () => {
     expect(existsSync(join(selfSource, "docs/architecture.md"))).toBe(true);
     expect(existsSync(join(selfSource, "tests/release-contract.test.ts"))).toBe(true);
     expect(existsSync(join(selfSource, "electron-builder.yml"))).toBe(true);
-    expect(existsSync(join(selfSource, ".github/upstream-workflows/release.yml"))).toBe(true);
+    expect(existsSync(join(selfSource, ".github/upstream-workflows/windows.yml"))).toBe(true);
     expect(existsSync(join(selfSource, ".claude/skills/heygm-design/SKILL.md"))).toBe(true);
     expect(existsSync(join(selfSource, "node_modules"))).toBe(false);
     // docs/runbooks.md, "Built-in panels": a copy of a built-in runbook carries its

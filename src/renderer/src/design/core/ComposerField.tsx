@@ -8,8 +8,9 @@ import {
   normalizeLineEndings,
   shouldChip,
 } from "@shared/composer";
+import { keyCapFaces, keyWords, withoutKeyMarks } from "@shared/keyCaps";
 import type React from "react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { revealCaretSoon } from "./composerCaret";
 import {
   type ComposerHistory,
@@ -36,6 +37,7 @@ import {
 import { isComposing, keyPress } from "./composing";
 import { thisDesktop } from "./desktop";
 import { installedBindings } from "./installedKeys";
+import { KeyWords } from "./KeyCap";
 
 export type ImageAttachment = {
   id: string;
@@ -223,6 +225,41 @@ const unseen: React.CSSProperties = {
   whiteSpace: "nowrap",
 };
 
+/**
+ * Where a hint with keys is drawn: exactly over its field (CSS anchor
+ * positioning), whatever row the host put the field in.
+ */
+const HINT_OVER_FIELD: React.CSSProperties = {
+  position: "absolute",
+  top: "anchor(top)",
+  left: "anchor(left)",
+  width: "anchor-size(width)",
+  height: "anchor-size(height)",
+  boxSizing: "border-box",
+  overflow: "hidden",
+  whiteSpace: "nowrap",
+  pointerEvents: "none",
+};
+
+/** The width a drawn key adds to its written name: its sides and the clear air beside it. */
+const KEY_ROOM = 16;
+/** What a key's picture, such as Shift's arrow, takes besides. */
+const PICTURE_ROOM = 16;
+
+/** `lineWidthIn` for a hint: its words, and the room its drawn keys take besides. */
+function hintWidthIn(style: CSSStyleDeclaration): ((hint: string) => number) | undefined {
+  const widthOf = lineWidthIn(style);
+  if (!widthOf) return undefined;
+  return (hint) => {
+    const caps = keyWords(hint).flatMap((part) =>
+      "key" in part ? keyCapFaces(part.key).flat() : [],
+    );
+    const room = caps.reduce((sum, cap) => sum + KEY_ROOM + (cap.picture ? PICTURE_ROOM : 0), 0);
+    const drawn = withoutKeyMarks(hint) !== hint;
+    return widthOf(withoutKeyMarks(hint)) + (drawn ? room : 0);
+  };
+}
+
 /** One canvas measures every hint, in the field's own font. */
 let ruler: OffscreenCanvasRenderingContext2D | null | undefined;
 
@@ -265,8 +302,6 @@ export type ComposerFieldProps = Omit<
   /** Whether a send does anything now: something to send, within the limit. */
   canSend: boolean;
   onSend?: () => void;
-  /** Any key the field did not take for itself, and every line it added. */
-  onKeystroke?: () => void;
   /** Up or Ctrl+P in an empty field: bring back the last message sent. */
   onRecall?: () => void;
   /** Returns false when the key should keep its native editing behavior. */
@@ -306,7 +341,6 @@ export function ComposerField({
   recording = false,
   canSend,
   onSend,
-  onKeystroke,
   onRecall,
   onScrollCard,
   onPaste,
@@ -324,6 +358,7 @@ export function ComposerField({
   ...rest
 }: ComposerFieldProps) {
   const own = useRef<HTMLTextAreaElement | null>(null);
+  const anchor = `--composer-${useId().replace(/[^\w-]/g, "")}`;
   const hints = typeof placeholder === "string" ? [placeholder] : (placeholder ?? []);
   const [fitted, setFitted] = useState<string>();
   const hint = fitted !== undefined && hints.includes(fitted) ? fitted : hints[0];
@@ -368,7 +403,7 @@ export function ComposerField({
         line,
         padX: Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight),
         padY: Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom),
-        widthOf: hints.length > 1 ? lineWidthIn(style) : undefined,
+        widthOf: hints.length > 1 ? hintWidthIn(style) : undefined,
       };
       metrics.current = cached;
     }
@@ -572,7 +607,6 @@ export function ComposerField({
       });
       if (action === "newline") {
         asOwnEdit(field, "line", () => typeAtCaret(field, "\n"));
-        onKeystroke?.();
       } else if (action === "send" && canSend) {
         onSend?.();
       }
@@ -597,7 +631,7 @@ export function ComposerField({
       // The shell keys (docs/composer.md, "Shell keys") are the field's own:
       // the platform has no Ctrl+U or Ctrl+W, and no Ctrl+Y that works.
       e.preventDefault();
-      if (runShellEdit(field, owned)) onKeystroke?.();
+      runShellEdit(field, owned);
       return;
     }
     if (owned === "recall" && !recording && !held && value === "" && onRecall) {
@@ -605,43 +639,60 @@ export function ComposerField({
       onRecall();
       return;
     }
-    onKeystroke?.();
   };
 
+  const words = hint === undefined ? undefined : withoutKeyMarks(hint);
+  // A native placeholder holds only words, so a hint that names a key is
+  // drawn over the empty field and the placeholder keeps its place unseen.
+  const drawn = value === "" && hint !== undefined && words !== hint;
+  // Always the same shape around the field: one that moved in the tree would lose its focus.
   return (
-    <textarea
-      {...rest}
-      ref={setField}
-      rows={1}
-      value={value}
-      placeholder={hint}
-      readOnly={recording || rest.readOnly}
-      onKeyDown={handleKeyDown}
-      onPaste={handlePaste}
-      onSelect={(e) => {
-        reportCaret(e.currentTarget);
-        onSelect?.(e);
-      }}
-      onBlur={(e) => {
-        reportCaret(e.currentTarget);
-        onBlur?.(e);
-      }}
-      style={{
-        display: "block",
-        minWidth: 0,
-        resize: "none",
-        overflowY: "hidden",
-        background: "transparent",
-        border: "none",
-        outline: "none",
-        // The surrounding message shell draws focus, not the textarea.
-        boxShadow: "none",
-        fontFamily: "var(--font-ui)",
-        color: "var(--fg-1)",
-        textAlign: "start",
-        ...style,
-      }}
-    />
+    <>
+      <textarea
+        {...rest}
+        ref={setField}
+        rows={1}
+        value={value}
+        placeholder={words}
+        data-keyed-hint={drawn ? "" : undefined}
+        readOnly={recording || rest.readOnly}
+        onKeyDown={handleKeyDown}
+        onPaste={handlePaste}
+        onSelect={(e) => {
+          reportCaret(e.currentTarget);
+          onSelect?.(e);
+        }}
+        onBlur={(e) => {
+          reportCaret(e.currentTarget);
+          onBlur?.(e);
+        }}
+        style={{
+          display: "block",
+          minWidth: 0,
+          resize: "none",
+          overflowY: "hidden",
+          background: "transparent",
+          border: "none",
+          outline: "none",
+          // The surrounding message shell draws focus, not the textarea.
+          boxShadow: "none",
+          fontFamily: "var(--font-ui)",
+          color: "var(--fg-1)",
+          textAlign: "start",
+          ...style,
+          ...(drawn ? { anchorName: anchor } : {}),
+        }}
+      />
+      {drawn && (
+        <span
+          aria-hidden="true"
+          data-composer-hint=""
+          style={{ ...style, ...HINT_OVER_FIELD, positionAnchor: anchor }}
+        >
+          <KeyWords oneLine>{hint}</KeyWords>
+        </span>
+      )}
+    </>
   );
 }
 

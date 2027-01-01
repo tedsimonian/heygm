@@ -10,7 +10,7 @@
  * miss**, carrying the later evidence as its rationale. Since R2 the control
  * plane also records direct steers and interrupts as task events; a captain
  * steer via a card, a Firstmate steer via its tool, or a captain interrupt is
- * `direct_control` evidence, and a later captain verdict whose R2 decision
+ * `direct_control` evidence, and a later user verdict whose R2 decision
  * handed an escalation to the Firstmate carries what that Firstmate decision
  * did with it (`escalation_outcome`). Both are forward-only: a database from
  * before R2 has neither event and derives exactly as it always did.
@@ -402,7 +402,7 @@ function evidenceFromOutcome(row: OutcomeRow, taskId: string): Evidence[] {
       wake,
       summary,
       wake_kind: row.wake_kind,
-      rationale: `later captain verdict #${row.id}: ${summary || wake}`,
+      rationale: `later user verdict #${row.id}: ${summary || wake}`,
     });
   }
   if (turnFailed) {

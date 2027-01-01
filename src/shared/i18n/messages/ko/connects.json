@@ -1,0 +1,18 @@
+{
+  "connectsAlone": "{name}은(는) 아직 아무것과도 연결되지 않았어요.",
+  "connectsFewer": "적게 보기",
+  "connectsFine": "빠진 것이 없어요.",
+  "connectsHint": "하나를 누르면 무엇에 영향을 주는지 볼 수 있어요.",
+  "connectsLook": {
+    "plural": "count",
+    "other": "살펴볼 것 {count}개"
+  },
+  "connectsMore": "{count}개 더",
+  "connectsOpen": "{name} 열기",
+  "connectsTitle": "연결 관계",
+  "connectsTouches": {
+    "plural": "count",
+    "other": "{name}을(를) 바꾸면 다른 {count}개에 영향을 줘요."
+  },
+  "connectsUnreached": "{name}(으)로 이어지는 것이 없어요."
+}

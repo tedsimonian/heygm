@@ -1,114 +1,45 @@
 ---
 name: game-systems
-description: "Keep a game's systems working together: write its systems map, .heygm/systems.json, find what a change can break, spot two systems that fight each other or are not fun together, and offer fixes. Use before adding a system, when changing one others lean on, or when parts of the game clash."
+description: "Find what a change to one system of a game reaches and where two systems clash, with a script: who else changes the gold, two things that set the pause, code outside the system that owns a value. Use in a game with several systems before a new one is built, or when a change in one broke another."
 ---
 
-# Make the systems fit each other
+# Check how the systems fit
 
-A system is one part of the game with its own rules: fishing, the shop, the day clock, saving. Lines marked **Ours** are HeyGM's judgment.
+The script compares a small map of the game with its code. It uses no AI. Run it from the game's folder; it needs Node 20 or newer and nothing else.
 
-The map holds only what code cannot say for itself: what each system is for, who owns what, and what the person decided. Do not describe the code in it. In tests on real projects, written overviews did not help AI helpers find files, and context files raised cost by about a fifth ([study](https://arxiv.org/abs/2602.11988)). A script compares this map with the code, so it cannot quietly go out of date.
+```sh
+node <this skill's folder>/scripts/check-systems.mjs                  # the whole map
+node <this skill's folder>/scripts/check-systems.mjs --touch fishing  # what one system reaches
+node <this skill's folder>/scripts/check-systems.mjs --changed main   # what your change reaches
+```
 
-## The map
+- **FIX**: the map and the code disagree, or code changes a value another system owns. Repair it.
+- **ASK**: a design question. Put it in your report only when a player would feel it, with your pick of a fix. A clash can be on purpose.
+- **NOTE**: something for you.
 
-One committed file, `.heygm/systems.json`:
+## The map, `.heygm/systems.json`
 
 ```json
 {
   "version": 1,
   "shared": [
-    { "id": "gold", "name": "Gold", "kind": "resource", "owner": "wallet", "code": ["state.gold", "earn", "spend"], "saved": true },
-    { "id": "paused", "name": "Pause", "kind": "state", "code": ["state.paused"], "saved": false }
+    { "id": "gold", "kind": "resource", "owner": "wallet", "code": ["state.gold", "earn", "spend"], "saved": true },
+    { "id": "paused", "kind": "state", "code": ["state.paused"], "saved": false }
   ],
   "systems": [
-    { "id": "wallet", "name": "Wallet", "does": "Holds the player's gold, 50 at most", "files": ["src/wallet.js"], "reads": ["gold"] },
-    { "id": "shop", "name": "Shop", "does": "Sell crops, buy a better sword", "files": ["src/shop/"], "adds": ["gold"], "sets": ["paused"] },
-    { "id": "fishing", "name": "Fishing", "does": "Wait by the lake for a fish", "planned": true,
-      "pace": "calm", "when": ["day", "night"], "adds": ["gold"],
-      "built": { "how": "A timer and one key.", "why": "The smallest version that shows if waiting is fun." } }
+    { "id": "wallet", "does": "Holds the gold, 50 at most", "files": ["src/wallet.js"], "reads": ["gold"] },
+    { "id": "shop", "does": "Sells swords", "files": ["src/shop/"], "takes": ["gold"], "sets": ["paused"] },
+    { "id": "fishing", "does": "Wait for a fish", "planned": true, "pace": "calm", "when": ["night"], "adds": ["gold"] }
   ],
-  "decisions": [
-    { "clash": "two-sources:gold:fishing+shop", "why": "Fishing is the slow, safe way.", "on": "2026-12-26" }
-  ],
-  "ignore": ["test/", "tools/"]
+  "decisions": [{ "clash": "two-sources:gold:fishing+quests", "why": "Fishing is the slow, safe way." }],
+  "ignore": ["test/"]
 }
 ```
 
-- `shared` lists what more than one system uses. A `resource` is an amount: gold, health, time, ammo. A `state` is a fact: paused, night, which quest is open. Leave out what only one system uses.
-- `code` gives the exact words the code uses for it, functions too. Prefer `state.gold` to `gold`. The search needs whole words and knows no more than that.
-- `owner` is the one system whose code may change it. Others call that system. Give one to anything with a rule, such as a limit.
-- `saved` says if it is in the save file. Every shared thing must answer.
-- Each system `adds` and `takes` resources, `sets` states and `reads` either. `files` takes folders and `*`.
-- `pace` is `calm` or `tense`, for systems the player feels. `when` names the moments it runs, in your own words, the same words each time.
-- `built` holds the chosen technique, one short sentence each for how and why.
-- `planned` marks a system nobody has built.
+- `shared` holds only what two or more systems use. A `resource` is an amount, which systems `adds`, `takes` or `reads`. A `state` is a fact, which they `sets` or `reads`.
+- `code` is the exact words the code uses, functions too: `state.gold`, not `gold`. `owner` is the only system whose code may change it. `saved` says whether it is in the save file.
+- `files` takes paths, folders ending in `/` and `*`. A system nobody has built is `planned` and needs none.
+- `pace` is `calm` or `tense`, and `when` names the moments it runs, for systems a player feels.
+- `decisions` holds the clashes the person chose to keep, each under the whole name the script printed. Write only what the person decided.
 
-Start with the five to ten parts a player would name, plus saving. Ten rows that are true beat forty that are guessed (**Ours**).
-
-## The check
-
-Run this skill's script from the game's folder. It uses no AI, and needs Node 20 or newer and nothing else.
-
-```sh
-node check-systems.mjs                         # the whole map
-node check-systems.mjs --touch fishing         # what one system reaches
-node check-systems.mjs --changed main          # what your change reaches
-node check-systems.mjs --touch fishing --picture fishing.svg
-```
-
-- **FIX**: the code and the map disagree, or code changes what another system owns. Repair it. This fails the check.
-- **ASK**: a design question. This never fails, since a clash can be on purpose.
-- **NOTE**: something for you.
-
-Copy the script to `.heygm/check-systems.mjs` and add it to the game map as a `rules` check, `node .heygm/check-systems.mjs`. HeyGM then runs it on every version offered, and other developers have it too.
-
-It reads code as text. It cannot read Unreal Blueprints or other binary files, follow a name built while the game runs, or see something shared that nobody listed. Two systems can still clash in ways it does not see.
-
-## Before a new system is built
-
-1. Add it as `planned`, with what it would share. Run `--touch` on it.
-2. Read the older systems it can change. Open their code only where they meet.
-3. Ask the questions below for each older system it meets, and for any that runs at the same moment.
-4. Report the one to three clashes that matter most, with fixes and the picture. Most pairs are fine. Say so in one line.
-
-Look at pairs first: in many kinds of software, most failures came from one or two conditions together, and fewer from three or more ([NIST](https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software/combinatorial-methods-in-testing/interactions-involved-in-software-failures)).
-
-## Are these two fun together?
-
-| Ask | A real case | Fixes to offer |
-|---|---|---|
-| Does one give the reward the other is built on, but easier? | Diablo III's auction house gave loot without the monsters. Blizzard removed it, because it undermined "kill monsters to get cool loot" ([Blizzard](https://news.blizzard.com/en-us/article/10974978/diablo-iii-auction-house-update)) | Give each its own reward; make the easy one slower or limited; let one feed the other |
-| Does a dull way pay best? | In Civilization III, chopping and replanting forests paid without end, and was tedious. "Players will optimize the fun out of a game" ([Johnson](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/)) | Pay less each time; cap it; pay for the fun way |
-| Do both want the player's whole mind? | Sid Meier called Covert Action "two games competing with each other": after an action scene, players forgot the mystery ([Johnson](https://www.designer-notes.com/?p=119)) | Put them at different moments; shrink one; pick one |
-| Does one break the other's mood? | A calm wait beside a monster (**Ours**) | Separate them; or make the risk the point and give the player the choice |
-| Do they do the same job? | Two ways to earn the same coins with the same moves (**Ours**) | Join them; give one a new job; cut one |
-| Does winning make winning easier? | Money buys what earns more money, as in Monopoly ([Ernest Adams and Joris Dormans](https://www.gamedeveloper.com/design/the-designer-s-notebook-machinations-a-new-way-to-design-game-mechanics)) | Rising prices; a limit; help for the one behind |
-| Does it touch nothing? | A part the player can skip without noticing (**Ours**) | Connect it to one thing they already care about; or leave it out |
-
-Some mixes also break in ways a player sees at once:
-- **Saving and anything new:** old saves must load, and a new thing must say what it saves.
-- **Pause, slow motion, menus and cut scenes:** two of them at once. Count who asked for the pause; do not flip one switch.
-- **The same gift twice at once.** Code that keeps the old value and puts it back later breaks when two overlap. Keep a list of what is active, and work the value out from it.
-- **A random world with online play or shared seeds:** the same seed must give the same world.
-- **A made-up level with a new move, door or key:** every level must still be finishable.
-
-## Make it deep without making it big
-
-- Connect before you add. Astroneer deepened its crafting by giving existing machines their own outputs, with no new machines ([its makers](https://www.gamedeveloper.com/design/how-system-era-overcame-creative-paralysis-to-fix-i-astroneer-s-i-crafting-system)).
-- Prefer one rule that many things follow to a special case for each pair. In Breath of the Wild, fire, water and ice act on trees, rocks and weapons by a few shared rules, and players find their own solutions ([Nintendo at GDC](https://gdcvault.com/play/1024562/Change-and-Constant-Breaking-Conventions), [report](https://www.tomsguide.com/uk/us/zelda-breath-wild-design,news-24586.html)).
-- Get each system good alone, then join it to the others one at a time. Teach the player in that order too (**Ours**).
-- The same action gives the same result everywhere. Players stop trying things when it does not (**Ours**).
-- Finish the connection before starting another system: what the player sees, hears and can undo when the two meet (**Ours**).
-
-## Offer the fix
-
-Say what the player would feel, then two or three fixes and "leave it as it is". Mark one pick and name the pillar it serves. Show the picture the script draws: the new system in the middle, dashed red lines where there is a question. For a change in play, draw two example turns side by side, marked as a sketch.
-
-> Fishing pays 20 gold for waiting. Monsters pay 3 for a fight. I think players will fish all night and skip the monsters. That is a guess. You could:
-> A. Fish heal you instead of paying gold. *(my pick: monsters stay worth fighting, and fishing helps you fight)*
-> B. The lake empties after two fish a day.
-> C. Leave it, if you want a fishing game with monsters on the side.
-
-When they choose, write it under `decisions` with the clash's whole name as the script printed it. If a third system joins that clash later, its name changes and the question comes back once. Never write a decision the person did not make.
-
-Then build it, play both systems in the same run, and let the person judge the fun. Never say two systems are fun together because the check is quiet.
+It reads code as text: no Unreal Blueprints, no name built while the game runs, and nothing shared that the map leaves out.

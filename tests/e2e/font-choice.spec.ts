@@ -9,7 +9,8 @@ import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { served } from "./providerRequest";
 import { settingRow } from "./settings";
-import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { focusOn, pickByArrows, pressWindowKey } from "./windowKeys";
 
 // The approved font plan (INF-3982), direction B as the captain chose it:
 // any installed font for the app, for reading and for code, chosen in
@@ -17,7 +18,7 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 // a card already open, and kept across a restart.
 
 const CARD_TITLE = "Fonts on a card";
-const CARD_WORDS = "What the crew writes reads in the reading font.";
+const CARD_WORDS = "What the helper writes reads in the reading font.";
 
 /** A note on the first mate's own card, through the real emitted-card interface. */
 async function emitCard(app: LaunchedApp): Promise<void> {
@@ -60,7 +61,7 @@ function fontOf(element: Locator): Promise<string> {
 /**
  * The first family an element draws in, by name. The browser quotes a
  * family only when its name needs it, so `C059` reads bare and
- * `Space Grotesk` in quotes.
+ * `JetBrains Mono` in quotes.
  */
 async function firstFont(element: Locator): Promise<string> {
   const [first = ""] = (await fontOf(element)).split(",");
@@ -69,7 +70,7 @@ async function firstFont(element: Locator): Promise<string> {
 
 async function openAppearance(app: LaunchedApp): Promise<void> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  await pressKey(app.page.locator('[data-settings-tabs] [role="tab"]').first(), "ArrowDown");
+  await openSettingsPlace(app.page, "look", { keys: true });
 }
 
 test("Fonts: any installed font for the app, reading and code, chosen by keys, followed by an open card and kept across a restart", async () => {
@@ -82,7 +83,7 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await emitCard(first);
     const body = cardBody(page, CARD_TITLE);
     await expect(body.locator("p").first()).toHaveText(CARD_WORDS);
-    expect(await firstFont(body.locator("body"))).toBe("Space Grotesk");
+    expect(await firstFont(body.locator("body"))).toBe("Onest");
     expect(await firstFont(body.locator("code"))).toBe("JetBrains Mono");
 
     await openAppearance(first);
@@ -100,14 +101,11 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
     await app.selectOption(installed);
     await expect
       .poll(() => windowToken(page, "--font-ui"))
-      .toMatch(new RegExp(`^"${literal(installed)}", "Space Grotesk"`));
+      .toMatch(new RegExp(`^"${literal(installed)}", "Onest"`));
 
     await focusOn(code);
     await expect(code.locator("option").nth(1)).toHaveText(m.settingsFontComputer());
-    // A closed picker's arrow keys change its value only on Linux (and
-    // Windows); on the Mac they open the menu, so the Mac picks from it.
-    if (process.platform === "linux") await pressKey(code, "ArrowDown");
-    else await code.selectOption(COMPUTER_FONTS.code);
+    await pickByArrows(code, 1);
     await expect(code).toHaveValue(COMPUTER_FONTS.code);
     await expect
       .poll(() => windowToken(page, "--font-mono"))
@@ -131,16 +129,14 @@ test("Fonts: any installed font for the app, reading and code, chosen by keys, f
   const second = await launchApp({ withMockProvider: true, userDataDir, homeDir });
   try {
     const { page } = second;
-    await expect
-      .poll(() => windowToken(page, "--font-ui-face"))
-      .toBe(`"${installed}", "Space Grotesk"`);
+    await expect.poll(() => windowToken(page, "--font-ui-face")).toBe(`"${installed}", "Onest"`);
     await openAppearance(second);
     const app = settingRow(page, "font-app").locator("select");
     await expect(app).toHaveValue(installed);
 
     await focusOn(app);
     await app.selectOption("");
-    await expect.poll(() => windowToken(page, "--font-ui")).toMatch(/^"Space Grotesk"/);
+    await expect.poll(() => windowToken(page, "--font-ui")).toMatch(/^"Onest"/);
     await expect
       .poll(() => page.evaluate(() => window.heygm.settings.getAppearance()))
       .toMatchObject({ fonts: { code: COMPUTER_FONTS.code } });

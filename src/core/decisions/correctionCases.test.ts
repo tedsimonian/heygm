@@ -162,7 +162,7 @@ describe("independent correction offers", () => {
       id: h.offer.directionId,
       text: h.offer.text,
       scope: h.offer.projectId,
-      reason: "The captain chose the exact project offer.",
+      reason: "The user chose the exact project offer.",
       heard: { from: "card", card: h.offer.cardId },
     });
     // A quit after storage but before the success callback uses the same typed case.
@@ -218,7 +218,7 @@ describe("independent correction offers", () => {
         text: offer.text,
         scope: offer.projectId,
         ...(until ? { until } : {}),
-        reason: "The captain chose the exact project offer.",
+        reason: "The user chose the exact project offer.",
         heard: { from: "card", card: offer.cardId },
       });
     return { h, build, offered, offer, save };
@@ -268,7 +268,7 @@ describe("independent correction offers", () => {
       text: offer.text,
       until: { task: build.id, key: build.key },
       expectedRevision: 1,
-      reason: "The captain chose the exact project offer, until its build.",
+      reason: "The user chose the exact project offer, until its build.",
       heard: { from: "card", card: offer.cardId },
     });
     expect(await h.cases.handle({ op: "recover", inputId: h.inputId })).toMatchObject({
@@ -311,7 +311,7 @@ describe("independent correction offers", () => {
         expectedRevision,
         text: h.text,
         ...(until === null ? { until } : {}),
-        reason: "The captain kept the replacement wording.",
+        reason: "The user kept the replacement wording.",
         heard: { from: "card", card: h.offer.cardId },
       });
     revise(1);
@@ -377,7 +377,7 @@ describe("independent correction offers", () => {
       id: h.offer.directionId,
       scope: h.offer.projectId,
       text: h.offer.text,
-      reason: "The captain explicitly asked to keep the offered instruction.",
+      reason: "The user explicitly asked to keep the offered instruction.",
       heard: { from: "card", card: h.offer.cardId },
     });
     h.cases.saved(h.offer.directionId);
@@ -458,7 +458,7 @@ describe("independent correction offers", () => {
       id: existing.direction.id,
       expectedRevision: existing.direction.revision,
       text: revised,
-      reason: "The captain kept the revised wording.",
+      reason: "The user kept the revised wording.",
       heard: { from: "card", card: h.offer.cardId },
     });
     h.cases.saved(existing.direction.id);
@@ -579,7 +579,7 @@ describe("independent correction offers", () => {
     const firstmateOnly = h.knowledge.directions.change({
       op: "add",
       scope: "captain",
-      text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
+      text: "Every helper that ships code changes, reviews included, runs on the build computer.",
       reason: "A kept GM only instruction.",
     });
     h.projects.push({ id: "another-project", name: "Another project", path: "/projects/other" });
@@ -603,8 +603,8 @@ describe("independent correction offers", () => {
         {
           directionId: `d:${firstmateOnly.direction.id}`,
           revision: 1,
-          reach: "First mate only",
-          text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
+          reach: "GM only",
+          text: "Every helper that ships code changes, reviews included, runs on the build computer.",
         },
       ]),
     );
@@ -616,11 +616,11 @@ describe("independent correction offers", () => {
     const kept = h.knowledge.directions.change({
       op: "add",
       scope: "captain",
-      text: "Every crewmate that ships code changes, reviews included, runs on the build computer.",
+      text: "Every helper that ships code changes, reviews included, runs on the build computer.",
       reason: "A kept GM only instruction.",
     });
     const reworded =
-      "Every crewmate that ships code changes runs on the build computer; reviews do not.";
+      "Every helper that ships code changes runs on the build computer; reviews do not.";
     await h.cases.handle({
       op: "offer",
       inputId: h.inputId,
@@ -649,7 +649,7 @@ describe("independent correction offers", () => {
       id: kept.direction.id,
       expectedRevision: kept.direction.revision,
       text: reworded,
-      reason: "The captain kept the new wording.",
+      reason: "The user kept the new wording.",
       heard: { from: "card", card: h.offer.cardId },
     });
     h.cases.saved(kept.direction.id);
@@ -739,7 +739,7 @@ describe("independent correction offers", () => {
       id: offer.directionId,
       scope: offer.projectId,
       text: offer.text,
-      reason: "The captain kept the displayed project instruction.",
+      reason: "The user kept the displayed project instruction.",
       heard: { from: "card", card: offer.cardId },
     });
     h.cases.saved(offer.directionId);
@@ -779,7 +779,7 @@ describe("independent correction offers", () => {
       id: h.offer.directionId,
       scope: h.offer.projectId,
       text: h.offer.text,
-      reason: "The captain kept this exact wording.",
+      reason: "The user kept this exact wording.",
       heard: { from: "card", card: h.offer.cardId },
     });
     h.cases.saved(h.offer.directionId);
@@ -791,7 +791,7 @@ describe("independent correction offers", () => {
       id: h.offer.directionId,
       expectedRevision: saved.direction.revision,
       text: "A separately approved instruction.",
-      reason: "The captain changed this instruction.",
+      reason: "The user changed this instruction.",
     });
     await expect(
       h.cases.handle({ op: "guide", inputId: h.inputId, affectedTaskIds: ["original-work"] }),
@@ -1086,7 +1086,7 @@ describe("where a kept correction applies", () => {
       id: h.offer.directionId,
       text: h.text,
       scope,
-      reason: "The captain pressed a Keep on the offer.",
+      reason: "The user pressed a Keep on the offer.",
       heard: { from: "card", card: h.offer.cardId },
     });
 
@@ -1209,7 +1209,7 @@ describe("where a kept correction applies", () => {
       expectedRevision: 1,
       text: h.text,
       scope: "everywhere",
-      reason: "The captain kept the new wording everywhere.",
+      reason: "The user kept the new wording everywhere.",
       heard: { from: "card", card: h.offer.cardId },
     });
     expect(await h.cases.handle({ op: "recover", inputId: h.inputId })).toMatchObject({
@@ -1247,7 +1247,7 @@ describe("where a kept correction applies", () => {
     ).toEqual({ status: "complete", told: [worker.taskId] });
     await vi.waitFor(() => expect(h.crewmate.steers).toHaveLength(1));
     expect(h.crewmate.steers[0]?.text).toContain(
-      "The captain kept this instruction everywhere, for every project's work",
+      "The user kept this instruction everywhere, for every project's work",
     );
   });
 

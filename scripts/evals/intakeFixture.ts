@@ -152,7 +152,7 @@ export const PROPOSER_REPLAY_SECTIONS = [
 
 export const SEND_TASK_SECTIONS = [
   "The intake direction",
-  "Which bugs the crew takes",
+  "Which bugs the helpers take",
   "The send task",
   "What is odd",
   "What a round answers",
@@ -173,7 +173,7 @@ export const INTAKE_DIRECTION = {
   authority: "instruction",
   revision: 1,
   heard: { from: "turn" },
-  text: "In HeyGM, outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for the captain's click.",
+  text: "In HeyGM, outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for the user's click.",
 };
 
 /**
@@ -342,7 +342,7 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
      */
     outside(alias: string, address: string, waits: string[], state: { stopped?: boolean; moment?: "tag" | "merge" } = {}) {
       const goal = `Tell ${address} how the work ended: reply once and close it the tracker's own way.${
-        state.stopped ? " The captain stopped the work: tell it so." : ""
+        state.stopped ? " The user stopped the work: tell it so." : ""
       }`;
       add(alias, {
         title: `Tell ${address.split("/").at(-1)} how the work ended`,

@@ -101,7 +101,7 @@ export {
 } from "./core/GroupedPills";
 export { IconButton, type IconButtonProps, type IconButtonTone } from "./core/IconButton";
 export { Input, type InputProps } from "./core/Input";
-export { KeyCap, type KeyCapProps } from "./core/KeyCap";
+export { KeyCap, type KeyCapProps, KeyWords } from "./core/KeyCap";
 // The row menu's own panel, for a panel that opens it from its own control
 // (Tasks' Group tasks), with the keys that walk it and its motion.
 export { MenuPanel, stepMenuFocus } from "./core/MenuPanel";
@@ -117,7 +117,25 @@ export { TaskStatusMark } from "./core/TaskStatusMark";
 // The many-line field a panel sends from with ⌘Enter, Input's sibling (#429).
 export { TextArea, type TextAreaProps } from "./core/TextArea";
 export { useMinute } from "./core/useMinute";
+export { ViewControls } from "./core/ViewControls";
 export { focusWithRing } from "./focus";
+// The parts of a game's editors (docs/game-editors.md), for a panel made of code.
+export { Collection, type CollectionProps } from "./game/Collection";
+export { DropChances, type DropChancesProps } from "./game/DropChances";
+export {
+  GameField,
+  type GameFieldProps,
+  GameRecord,
+  type GameRecordProps,
+  GameSlider,
+  type GameSliderProps,
+} from "./game/GameField";
+export { GameTable, type GameTableProps } from "./game/GameTable";
+export { LevelCurve, type LevelCurveProps } from "./game/LevelCurve";
+export { MapGrid, type MapGridProps, type MapTile } from "./game/MapGrid";
+export type { PropertyEdits } from "./game/Properties";
+export { type GameEdit, type GoTo, OpenLink, type PictureReader } from "./game/parts";
+export { SkillTree, type SkillTreeProps } from "./game/SkillTree";
 export { usePopoverPresence } from "./motion";
 export { Disclosure, type DisclosureProps } from "./panel/Disclosure";
 export { Empty, type EmptyProps } from "./panel/Empty";
@@ -140,7 +158,7 @@ export {
 } from "./panel/TaskKey";
 export { QuotaMeter, type QuotaMeterProps, type QuotaPace } from "./quota/QuotaMeter";
 export { QuotaMicroMeter, type QuotaMicroMeterProps } from "./quota/QuotaMicroMeter";
-// The activity feed (the skill's mate/ActivityFeed) is a Tier-2 side panel
+// The activity feed (the skill's gm/ActivityFeed) is a Tier-2 side panel
 // now: src/renderer/src/plugins/builtin/.
 export {
   BucketBadge,

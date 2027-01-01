@@ -4,6 +4,7 @@ import { Scheduler } from "../../src/core/orchestrator/scheduler";
 import { ActivityStore } from "../../src/core/storage/activityStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { ACTIONS } from "../../src/shared/actions";
@@ -34,6 +35,7 @@ import {
   MOCK_CHOICE_DEFAULT_LABEL,
   MOCK_LONG_ACTION_LABEL,
 } from "./scenarios/everyCardKind";
+import { openSettingsPlace } from "./settingsPlaces";
 import {
   cardLeave,
   cardReply,
@@ -86,7 +88,7 @@ for (const size of UI_SIZES) {
       const { page, app } = launched;
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      await openSettingsPlace(page, "basics");
       await page.getByRole("radio", { name: `${size}%`, exact: true }).check();
       await expect.poll(() => zoomFactor(app)).toBe(size / 100);
       await expect(page.getByRole("radio", { name: `${size}%`, exact: true })).toBeChecked();
@@ -112,8 +114,9 @@ for (const size of UI_SIZES) {
             .first()
             .evaluate(
               (node) =>
+                // Its laid-out width: the stage may draw smaller to fit above the start row.
                 (node as HTMLCanvasElement).width -
-                Math.round(node.getBoundingClientRect().width * devicePixelRatio),
+                Math.round((node as HTMLElement).offsetWidth * devicePixelRatio),
             ),
         )
         .toBe(0);
@@ -122,7 +125,7 @@ for (const size of UI_SIZES) {
         .first()
         .evaluate((node) => ({
           actual: (node as HTMLCanvasElement).width,
-          expected: Math.round(node.getBoundingClientRect().width * devicePixelRatio),
+          expected: Math.round((node as HTMLElement).offsetWidth * devicePixelRatio),
         }));
       // Collapsed panel headers take no card room, so only expanded docks
       // have room to give back by folding. They expand before any card is
@@ -130,7 +133,9 @@ for (const size of UI_SIZES) {
       await page.evaluate(() =>
         window.heygm.settings.setLayout({
           collapsedPanels: { activity: false, now: false },
-          hiddenPanels: {},
+          hiddenPanels: { activity: false, now: false, automation: false },
+          newsAsCards: true,
+          keepStudioOpen: true,
           placements: {},
         }),
       );
@@ -258,7 +263,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
       .toBe(0);
     await capture(launched, "character-live-125.png");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "basics");
     await expect(page.getByRole("radio", { name: "125%", exact: true })).toBeChecked();
     await page.getByRole("radio", { name: "150%", exact: true }).check();
     await expect.poll(() => zoomFactor(app)).toBe(1.5);
@@ -312,7 +317,7 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
       ),
     ).toHaveLength(1);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "basics");
     await expect(page.getByRole("radio", { name: "125%", exact: true })).toBeChecked();
   } finally {
     await launched.close();
@@ -321,7 +326,7 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
 
 async function chooseSize(page: Page, size: UiSize) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "basics");
   await page.getByRole("radio", { name: `${size}%`, exact: true }).check();
   await page.keyboard.press("Escape");
 }
@@ -356,6 +361,18 @@ async function expectControlsWhole(page: Page, controls: Locator[]) {
 
 const cardRoom = (page: Page) =>
   settled(page, async () => (await cardSurface(page).boundingBox())?.height ?? 0);
+
+/**
+ * A card too short even for its head and its rows scrolls as a whole
+ * (docs/renderer.md, "Short windows"): each control comes whole into it as
+ * the card scrolls to it, clear of everything else as above.
+ */
+async function expectControlsReached(page: Page, controls: Locator[]) {
+  for (const control of controls) {
+    await control.scrollIntoViewIfNeeded();
+    await expectControlsWhole(page, [control]);
+  }
+}
 
 /** The shown card's title, whole inside the scroller it shares with the body. */
 async function expectTitleWhole(page: Page) {
@@ -401,9 +418,9 @@ test("a card in a short window keeps its reading room and every control", async 
     };
 
     // At 150% the smallest window leaves no room for the body beside the
-    // card's title: the two share the space between the head and the
-    // buttons, which stay whole, and the body is in sight, so a card that
-    // first arrives here draws.
+    // card's head and the rows under it: the card scrolls as a whole to each
+    // control, and starts with the body in sight, so a card that first
+    // arrives here draws.
     await chooseSize(page, 150);
     await resizeWindow(app, page, await minimumWindowSize(app));
     const input = promptInput(page);
@@ -412,18 +429,19 @@ test("a card in a short window keeps its reading room and every control", async 
     await expect(pager(page, 3)).toBeVisible({ timeout: 30_000 });
     await showCard(page, DECISION_TITLE);
     await expect(bodyFrame).toHaveAttribute("data-frame-drawn", "");
-    await expectControlsWhole(page, controls);
+    await expect(bodyFrame).toBeInViewport();
+    await expectControlsReached(page, controls);
     await capture(launched, "smallest-150.png");
 
-    // A 1280 by 720 screen, common on small laptops and remote desktops: the
-    // stage's air gives way as the window comes down from 864 tall, so a 720
-    // tall window keeps the card the room it has at 864. Settings
+    // A 1280 by 720 screen, common on small laptops and remote desktops: this
+    // card fills the stage of an 864 tall window, so at 720 it gives way, by no
+    // more than the window does. Settings
     // takes the home screen away, so the card's body draws again on the way
     // back, and its room is measured only once it has.
     await chooseSize(page, 100);
     const tall = await roomAt({ width: 1280, height: 864 });
     const laptop = await roomAt({ width: 1280, height: 720 });
-    expect(laptop.room).toBeGreaterThanOrEqual(tall.room - 1);
+    expect(laptop.room).toBeGreaterThanOrEqual(tall.room - (tall.page - laptop.page) - 1);
     await capture(launched, "laptop-100.png");
 
     // What that screen leaves the window, about 650 tall: once the air is
@@ -613,7 +631,9 @@ for (const size of ROOM_SIZES) {
       await page.evaluate(() =>
         window.heygm.settings.setLayout({
           collapsedPanels: { activity: false, now: false },
-          hiddenPanels: {},
+          hiddenPanels: { activity: false, now: false, automation: false },
+          newsAsCards: true,
+          keepStudioOpen: true,
           placements: {},
         }),
       );
@@ -669,6 +689,12 @@ async function expectLonePanelClear(page: Page, dock: Dock) {
     expect(intersects(boxes.panel, box), `${dock} is under the ${name}`).toBe(false);
   }
   if (dock !== "activity") return;
+  // With no room for its list over the facts and the start button, the panel is its header,
+  // which says the newest line.
+  if ((await panel.getAttribute("data-side-panel-folded")) !== null) {
+    await expect(panel.locator("> header")).toContainText(/\S/);
+    return;
+  }
   const view = panel.locator("[data-side-panel-body]");
   const newest = newestFeedLine(page);
   await expect
@@ -722,7 +748,9 @@ for (const size of ROOM_SIZES) {
           (open) =>
             window.heygm.settings.setLayout({
               collapsedPanels: { activity: open !== "activity", now: open !== "now" },
-              hiddenPanels: {},
+              hiddenPanels: { activity: false, now: false, automation: false },
+              newsAsCards: true,
+              keepStudioOpen: true,
               placements: {},
             }),
           dock,
@@ -817,7 +845,10 @@ function layoutChanges(page: Page): Promise<number> {
 /** The right rail's drawn headers that share area with the main message. */
 function headersUnderInput(page: Page): Promise<string[]> {
   return page.evaluate(() => {
-    const input = document.querySelector("[data-prompt-dock]")?.getBoundingClientRect();
+    // The box itself: the start button over it stands in the middle, clear of the rails.
+    const input = document
+      .querySelector("[data-prompt-dock] [data-voice-input-shell]")
+      ?.getBoundingClientRect();
     if (!input) throw new Error("no main message");
     return [...document.querySelectorAll('[data-rail="right"] > [data-side-panel] > header')]
       .filter((header) => {
@@ -826,7 +857,8 @@ function headersUnderInput(page: Page): Promise<string[]> {
           box.height > 0 &&
           box.left < input.right &&
           box.right > input.left &&
-          box.top < input.bottom &&
+          // The box stands on the headers, so their edges meet within a pixel's rounding.
+          box.top < input.bottom - 0.5 &&
           box.bottom > input.top
         );
       })
@@ -856,7 +888,9 @@ test("a short window's full right rail settles with Tasks folded beside the main
               notes: true,
               links: true,
             },
-            hiddenPanels: {},
+            hiddenPanels: { activity: false, now: false, automation: false },
+            newsAsCards: true,
+            keepStudioOpen: true,
             placements: {},
           }),
         now,
@@ -886,7 +920,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
     // The input's width, and so its lines, follow what the rails ask for.
     await resizeWindow(app, page, { width: 1000, height: 980 });
     await input.fill(
-      "A longer message for the first mate that wraps onto a second line and then a third line, as a person types a fuller request into the message box.",
+      "A longer message for the GM that wraps onto a second line and then a third line, as a person types a fuller request into the message box.",
     );
     await expectFoldedAndStill();
     await capture(launched, "full-rail-long-message.png");
@@ -946,12 +980,15 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     const { page, app } = launched;
     await expect(page.locator('[data-side-panel="usage"]')).toBeAttached({ timeout: 30_000 });
     await chooseSize(page, 150);
-    // 801 pt, not 800: a whole number of CSS px at this Size.
-    await resizeWindow(app, page, { width: 1200, height: 801 });
+    // 801 pt, not 800: a whole number of CSS px at this Size. 78 more hold the start button's
+    // row (52 CSS px), so the list has the room it had in the issue's window.
+    await resizeWindow(app, page, { width: 1200, height: 879 });
     await page.evaluate(() =>
       window.heygm.settings.setLayout({
         collapsedPanels: { activity: false, usage: true },
-        hiddenPanels: {},
+        hiddenPanels: { activity: false, now: false, automation: false },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       }),
     );
@@ -965,7 +1002,7 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     // A slash command's hint, then a message past one line.
     for (const [name, words] of [
       ["slash", "/feedback "],
-      ["two-lines", "A longer message for the first mate that wraps onto a second line."],
+      ["two-lines", "A longer message for the GM that wraps onto a second line."],
     ] as const) {
       await promptInput(page).fill(words);
       if (name === "slash")
@@ -1000,6 +1037,15 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
       startPolicy: "on-request",
     });
   }
+  // The lists open from the start, as a profile from before the calm studio keeps them: the
+  // window draws sixteen panels' pages at once, and Tasks would come after the headers here.
+  new SettingsStore(db).setLayout({
+    collapsedPanels: {},
+    hiddenPanels: { activity: false, now: false, automation: false },
+    newsAsCards: true,
+    keepStudioOpen: true,
+    placements: {},
+  });
   db.close();
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
@@ -1015,7 +1061,9 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
       }
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: {},
+        hiddenPanels: { activity: false, now: false, automation: false },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1064,7 +1112,9 @@ test("a rail with no room for headers above the main message keeps them, without
       for (let i = 1; i <= 4; i += 1) collapsed[`right${i}`] = true;
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: {},
+        hiddenPanels: { activity: false, now: false, automation: false },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1092,9 +1142,9 @@ test("a rail with no room for headers above the main message keeps them, without
     await promptInput(page).fill("line\n".repeat(6));
     await expectEveryHeader();
     await promptInput(page).fill("");
-    for (const height of [1380, 1440, 1380, 750]) {
+    for (const height of [1530, 1590, 1530, 750]) {
       await resizeWindow(app, page, { width: 1350, height });
-      if (height === 1440) await expect(rail).toHaveAttribute("data-rail-lifted", "");
+      if (height === 1590) await expect(rail).toHaveAttribute("data-rail-lifted", "");
       else await expect(rail).toHaveAttribute("data-rail-headers-only", "");
       await expectEveryHeader();
     }
@@ -1122,6 +1172,8 @@ test("a header-only rail stacks its top headers clear of the main message", asyn
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: { activity: true },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1162,7 +1214,9 @@ test("a rail keeps its body open when the other rail's headers partly gather int
       for (let i = 1; i <= 5; i += 1) collapsed[`lefttop${i}`] = true;
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
-        hiddenPanels: {},
+        hiddenPanels: { activity: false, now: false, automation: false },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1197,6 +1251,8 @@ test("a rail counts the other rail's lone More row under the main message", asyn
       return window.heygm.settings.setLayout({
         collapsedPanels: collapsed,
         hiddenPanels: { activity: true },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1221,21 +1277,25 @@ test("headers only beside the main message leave the other rail's body open", as
   const userDataDir = scratchDir("heygm-side-margin-");
   seedHeaderStack(userDataDir, "left", 8);
   seedHeaderStack(userDataDir, "right", 1);
+  // Seeded before the start, as a person who keeps the studio open starts the app: the message
+  // box finds its rails as it mounts (`usePromptFoot`), and no Settings visit mounts it anew here.
+  const collapsed: Record<string, boolean> = { activity: true, right1: false };
+  for (let i = 1; i <= 8; i += 1) collapsed[`left${i}`] = true;
+  const db = openDatabase(userDataDir);
+  new SettingsStore(db).setLayout({
+    collapsedPanels: collapsed,
+    hiddenPanels: { activity: false, now: false, automation: false },
+    newsAsCards: true,
+    keepStudioOpen: true,
+    placements: {},
+  });
+  db.close();
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { page, app } = launched;
     await expect(page.locator('[data-side-panel="right1"]')).toBeAttached({ timeout: 30_000 });
     // The 560 px message starts 5 px past the left rail: in its air, not on it.
     await resizeWindow(app, page, { width: 1170, height: 650 });
-    await page.evaluate(() => {
-      const collapsed: Record<string, boolean> = { activity: true, right1: false };
-      for (let i = 1; i <= 8; i += 1) collapsed[`left${i}`] = true;
-      return window.heygm.settings.setLayout({
-        collapsedPanels: collapsed,
-        hiddenPanels: {},
-        placements: {},
-      });
-    });
     await expect(page.locator('[data-rail="right"]')).toHaveAttribute("data-rail-lifted", "");
     await expect.poll(() => layoutChanges(page)).toBe(0);
     // The panel's own words, in its frame: the body also holds a frame's refusal.
@@ -1280,7 +1340,9 @@ test("a header-only rail keeps the create-panel invitation at its top, in reach"
     await page.evaluate(() =>
       window.heygm.settings.setLayout({
         collapsedPanels: { activity: false, now: true, automation: true },
-        hiddenPanels: {},
+        hiddenPanels: { activity: false, now: false, automation: false },
+        newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       }),
     );

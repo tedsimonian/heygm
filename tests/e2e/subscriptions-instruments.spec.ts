@@ -1,11 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { MODELS_WORDS } from "../../src/renderer/src/settings/modelsWords";
 import {
   noReaderText,
   SUBSCRIPTIONS_WORDS,
 } from "../../src/renderer/src/settings/subscriptionsWords";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { SLOTS } from "../../src/shared/modelSlots";
 import type { QuotaSnapshotView } from "../../src/shared/quota";
 import { providerScopes } from "../../src/shared/quotaSignals";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -15,7 +13,8 @@ import type { LaunchedApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { modelsSection } from "./modelsBoard";
 import { seedQuotaFixture } from "./quotaFixtures";
-import { pressKey, pressWindowKey } from "./windowKeys";
+import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
+import { pickByTyping, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * The Subscriptions tab in the Instruments direction (captain's pick from
@@ -346,7 +345,7 @@ function row(page: Page, accountId: string): Locator {
   return page.locator(`[data-account-row="${accountId}"]`);
 }
 
-function anyOf(words: readonly string[]): RegExp {
+function _anyOf(words: readonly string[]): RegExp {
   return new RegExp(words.map((text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"));
 }
 
@@ -372,7 +371,7 @@ test.beforeAll(async () => {
     ID.codexPersonal,
   );
   await launched.page.getByRole("button", { name: "Settings", exact: true }).click();
-  await launched.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(launched.page, "accounts");
   await expect(row(launched.page, ID.openrouter)).toBeVisible({ timeout: 20_000 });
 });
 
@@ -479,32 +478,21 @@ test("the kebab holds the row's actions; rename rides the row", async () => {
   await page.keyboard.press("Escape");
 });
 
-test("Models starts expanded and a row's menu reopens it after collapse", async () => {
+test("an account row's menu opens the page of models", async () => {
   const { page } = launched;
   const region = modelsSection(page);
-  const head = region.getByRole("button", { name: /^Models/ });
-  await expect(head).toHaveAttribute("aria-expanded", "true");
-  await expect(region.locator("[data-slot-group]").first()).toBeVisible();
-  await head.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: test.info().outputPath("settings-models-default-expanded.png") });
-  await head.click();
-  await expect(head).toHaveAttribute("aria-expanded", "false");
-  await expect(region.locator("[data-slot-group]")).toHaveCount(0);
-  await expect(head).toHaveText(
-    anyOf([...SLOTS, MODELS_WORDS.notInUse, MODELS_WORDS.startingLevelsSummary]),
-  );
-
+  await expect(region).toHaveCount(0);
   await row(page, ID.codexPersonal)
     .getByRole("button", { name: "Personal actions" })
     .first()
     .click();
   await page.getByRole("menuitem", { name: "Model slots", exact: true }).click();
-  await expect(head).toHaveAttribute("aria-expanded", "true");
+  await expect(settingsPanel(page, "models")).toBeVisible();
   await expect(region.locator("[data-slot-group]").first()).toBeVisible();
   await page.screenshot({
     path: test.info().outputPath("dark-subscriptions-instruments-models.png"),
   });
-  await head.click();
+  await openSettingsPlace(page, "accounts");
 });
 
 test("the inline Sign in signs an existing account into its own store", async () => {
@@ -544,6 +532,7 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
     (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
     ID.codexPersonal,
   );
+  await openSettingsPlace(page, "ai");
   const picker = page
     .locator('[data-setting="firstmate-model"]')
     .getByRole("combobox", { name: "GM account" });
@@ -552,11 +541,11 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   await expect(picker.locator(`option[value="${ID.codexOld}"]`)).toBeDisabled();
 
   // By keys: Tab from Firstmate model reaches the picker, which shows where
-  // focus is, and typing an account's first letter picks it.
-  await pressKey(page.getByRole("combobox", { name: "GM model" }), "Tab");
+  // focus is, and typing an account's first letter then Enter picks it.
+  await pressKey(page.getByRole("combobox", { name: m.settingsGeneralFirstMateModel() }), "Tab");
   await expect(picker).toBeFocused();
   expect(await picker.evaluate((select) => select.matches(":focus-visible"))).toBe(true);
-  await page.keyboard.press("w");
+  await pickByTyping(picker, "w");
   await expect
     .poll(() => page.evaluate(() => window.heygm.settings.getFirstmateAccount()))
     .toBe(ID.codexWork);
@@ -568,20 +557,25 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   expect(await preferred()).toEqual([ID.codexPersonal]);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(page, "ai");
   await expect(picker).toHaveValue(ID.codexWork, { timeout: 15_000 });
 
   // With Personal paused only Work can answer, so there is no choice to
   // offer; resumed, the choice is back.
+  await openSettingsPlace(page, "accounts");
   const personal = row(page, ID.codexPersonal);
   await personal.getByRole("button", { name: "Personal actions" }).click();
   await page.locator('[data-menu-item="pause"]').click();
   await expect(personal).toHaveAttribute("data-paused", "true", { timeout: 10_000 });
+  await page.keyboard.press("Escape");
+  await openSettingsPlace(page, "ai");
   await expect(picker).toHaveCount(0);
-  // Paused is a switch, so the menu stays open for the second press.
+  await openSettingsPlace(page, "accounts");
+  await personal.getByRole("button", { name: "Personal actions" }).click();
   await page.locator('[data-menu-item="pause"]').click();
   await expect(personal).not.toHaveAttribute("data-paused", "true", { timeout: 10_000 });
   await page.keyboard.press("Escape");
+  await openSettingsPlace(page, "ai");
   await expect(picker).toHaveValue(ID.codexWork);
 
   await page.evaluate((model) => window.heygm.settings.setFirstmateModel(model), modelBefore);
@@ -593,6 +587,7 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
 
 test("a Claude account can carry the firstmate tag", async () => {
   const { page } = launched;
+  await openSettingsPlace(page, "accounts");
   // Claude seats the Firstmate too since W1: pinned, its row says so, and
   // exactly one row does.
   await page.evaluate(
@@ -657,8 +652,7 @@ test("Subscriptions renders model-only and incomplete allowance scope projection
     // Wait for the shell to attach its keys before sending a window command.
     await expect(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
     await pressWindowKey(app.app, ",", ["meta"]);
-    const tab = page.getByRole("tab", { name: "Intelligence" });
-    await pressKey(tab, "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     await expect(row(page, ID.codexPersonal).getByTestId("quota-micro-meter")).toHaveCount(1);
     await expect(row(page, ID.codexWork).getByTestId("quota-micro-meter")).toHaveCount(2);
     const snapshot = await page.evaluate(() => window.heygm.quota.snapshot());

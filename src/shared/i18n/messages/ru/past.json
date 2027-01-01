@@ -2,7 +2,7 @@
   "pastEndingAnOption": "один из вариантов",
   "pastEndingAuthorWithdrawal": "Отозвана автором",
   "pastEndingChosenAutomatically": "Выбрано автоматически: {label}",
-  "pastEndingCrewmateChose": "Член экипажа выбрал: {label}",
+  "pastEndingCrewmateChose": "Помощник выбрал: {label}",
   "pastEndingDismissed": "Закрыта без выбора",
   "pastEndingDuplicate": "Закрыта как дубликат",
   "pastEndingFirstmateChose": "Ваш GM выбрал: {label}",

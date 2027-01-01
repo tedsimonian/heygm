@@ -58,7 +58,7 @@
   "projectFilesPendingRemoved": "Soubory byly odstraněny ve verzi {commit}, a to ve změně, která nebyla sloučena. „Použít“ automatizaci smaže.",
   "projectFilesRuleDelete": "Tato automatizace pochází ze souborů {json} a {md} v repozitáři projektu. Pokud ji chcete smazat, odeberte tyto soubory z jeho výchozí větve.",
   "projectFilesRuleRefused": "Tato automatizace pochází ze souborů {json} a {md} v repozitáři projektu. Pokud ji chcete změnit, upravte tyto soubory v jeho výchozí větvi.",
-  "projectFilesRunbookPartCrew": "oddíly pro posádku",
+  "projectFilesRunbookPartCrew": "oddíly pro pomocníky",
   "projectFilesRunbookPartGuide": "návod pro GM",
   "projectFilesRunbookPartManifest": "manifest",
   "projectFilesRunbookPartOther": "další soubory",

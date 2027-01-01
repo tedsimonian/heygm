@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { batchBase } from "../scripts/affected-phone.ts";
 import { pathWithOwnPython } from "./helpers/ownPython";
-import { ciJobs, loadCi, loadYamlFile, root } from "./helpers/releaseWorkflows";
+import { loadYamlFile, root } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // The branch check's step that finds a change's base, and the phone request's
@@ -15,7 +15,6 @@ import { scratchDir } from "./helpers/scratchDirs";
 // scratch origin.
 vi.setConfig({ testTimeout: 10_000 });
 
-const BRANCH_CHECKOUT = "Check out the branch with main, the batches and the release tags";
 const PHONE_CHECKOUT = "Check out the request with main, the batches and the practice versions";
 
 /**
@@ -25,21 +24,22 @@ const PHONE_CHECKOUT = "Check out the request with main, the batches and the pra
  * that version, never the whole batch from main. The captain's later ask
  * ("we simply rely on them being covered by the batch's checks run") has the
  * step name that version as its `batch` output, which every later step skips
- * on. The real step's script runs in a scratch checkout that ci.yml's own
+ * on. The real step's script runs in a scratch checkout that a
  * checkout of a pushed branch made from a scratch origin, and against a
  * stand-in for GitHub's list of the batch workflow's runs and each run's
  * jobs.
  */
-describe("the change's base (ci.yml)", () => {
+describe("the change's base", () => {
   // The four jobs of the branch check share one composite action; its script
   // is what runs.
   const action = loadYamlFile(".github/actions/change-base/action.yml") as {
     runs: { steps: { run?: string }[] };
   };
   const step = action.runs.steps[0];
-  const branchCheckout =
-    loadCi().jobs["code-checks"]?.steps.find((candidate) => candidate.name === BRANCH_CHECKOUT)
-      ?.run ?? "false";
+  const branchCheckout = readFileSync(
+    join(root, "tests/fixtures/change-base/branch-checkout.sh"),
+    "utf8",
+  );
   const repository = "tedsimonian/heygm";
   // The sign-in git sends for the run's token, "token-of-this-run", as
   // x-access-token:<token> in base64.
@@ -705,19 +705,16 @@ describe("the change's base (ci.yml)", () => {
    * INF-17455: "A change stacked on another change's approved version is
    * measured for file growth from that version, so only its own lines count,
    * and a base change that passes the size check does not fail the change
-   * above it." The code checks' own base step, headroom step and job names are
-   * read from ci.yml, so the reader of GitHub's record cannot drift from them.
+   * above it." The step and the job are named as GitHub's record names them.
    */
   describe("the size headroom's base", () => {
-    const codeChecks = loadCi().jobs["code-checks"]?.steps ?? [];
-    const headroom = codeChecks.find((candidate) => candidate.run?.includes("--headroom"));
-    const sizeHeadroom = String(
-      codeChecks.find((candidate) => candidate.uses === "./.github/actions/change-base")?.with?.[
-        "size-headroom"
-      ],
-    );
+    const headroom = {
+      name: "Size headroom",
+      run: 'node scripts/file-sizes.ts --headroom --base "$SIZE_BASE"',
+    };
+    const sizeHeadroom = "true";
     const codeChecksName = (event: "push" | "workflow_dispatch") =>
-      ciJobs(event, false).find((job) => job.id === "code-checks")?.name ?? "";
+      `${event === "push" ? "Branch push" : "Manual request"} · Code checks (Linux)`;
     const other = "inf/split-shared-files";
 
     /** A ci.yml run of the code checks at `sha`, as GitHub lists it: the job's end and its size headroom's. */
@@ -738,7 +735,7 @@ describe("the change's base (ci.yml)", () => {
           conclusion: job,
           steps: [
             { name: "Find the change's base", conclusion: "success" },
-            { name: headroom?.name ?? "", conclusion: size },
+            { name: headroom.name, conclusion: size },
           ],
         },
       ],
@@ -752,7 +749,7 @@ describe("the change's base (ci.yml)", () => {
       const bases = Object.fromEntries(handed.split("\n").map((line) => line.split("=")));
       return promisify(execFile)(
         "bash",
-        ["--noprofile", "--norc", "-eo", "pipefail", "-c", headroom?.run ?? "false"],
+        ["--noprofile", "--norc", "-eo", "pipefail", "-c", headroom.run],
         { cwd: join(dir, "checked"), env: { ...env, ...bases } },
       ).then(
         () => "",

@@ -1,0 +1,282 @@
+/* How every page is laid out. Colors, letters and corners come from src/look/look.css. */
+:root {
+	--sl-text-body: calc(1.0625rem * var(--type-scale));
+	--sl-text-sm: calc(0.95rem * var(--type-scale));
+	--sl-text-base: calc(1rem * var(--type-scale));
+	--sl-line-height: 1.65;
+	--sl-content-width: 46rem;
+	--sl-sidebar-width: 18rem;
+	--sl-nav-height: 4.25rem;
+
+	--sl-color-white: var(--ink);
+	--sl-color-gray-1: var(--ink);
+	--sl-color-gray-2: var(--ink);
+	--sl-color-gray-3: var(--muted);
+	--sl-color-gray-4: var(--muted);
+	--sl-color-gray-5: var(--line);
+	--sl-color-gray-6: var(--panel);
+	--sl-color-gray-7: var(--panel);
+	--sl-color-black: var(--page);
+	--sl-color-accent-low: var(--box);
+	--sl-color-accent: var(--link);
+	--sl-color-accent-high: var(--link);
+	--sl-color-text-accent: var(--link);
+	--sl-color-text-invert: var(--page);
+	--sl-color-bg: var(--page);
+	--sl-color-bg-nav: var(--page);
+	--sl-color-bg-sidebar: var(--page-2);
+	--sl-color-bg-inline-code: var(--box);
+	--sl-color-hairline: transparent;
+	--sl-color-hairline-light: var(--line);
+	--sl-color-hairline-shade: transparent;
+}
+:root,
+:root[data-theme='light'] {
+	--sl-shadow-sm: none;
+	--sl-shadow-md: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+}
+
+body {
+	font-variant-numeric: lining-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--display);
+	font-weight: var(--display-weight);
+	letter-spacing: var(--title-spacing, -0.01em);
+}
+:focus-visible {
+	outline: 3px solid var(--link);
+	outline-offset: 3px;
+}
+
+/* Header */
+.header button[data-open-modal] {
+	border: 0;
+	border-radius: var(--corner-button);
+	background: var(--panel);
+	color: var(--muted);
+}
+
+/* Menu: the page you are on is a soft shape, not a block of strong color. */
+.sidebar-content .top-level > li + li {
+	margin-top: 1.25rem;
+}
+.sidebar-content .group-label .large {
+	font: var(--display-weight) calc(1.05rem * var(--type-scale)) / 1.4 var(--display);
+}
+.sidebar-content ul ul li {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.sidebar-content ul ul a {
+	padding: 0.4rem 0.75rem;
+	border-radius: var(--corner-small);
+	color: var(--muted);
+	font-size: var(--sl-text-sm);
+}
+.sidebar-content ul ul a:hover {
+	color: var(--ink);
+}
+.sidebar-content ul ul a[aria-current='page'] {
+	background: var(--panel);
+	color: var(--ink);
+	font-weight: 700;
+}
+.sidebar-content summary {
+	padding: 0.25rem 0.75rem;
+}
+.sidebar-content .caret {
+	color: var(--muted);
+}
+
+/* On this page */
+.right-sidebar h2 {
+	color: var(--muted);
+	font: 700 var(--sl-text-sm) / 1.4 var(--sl-font), system-ui, sans-serif;
+	letter-spacing: 0;
+}
+.right-sidebar a {
+	color: var(--muted);
+}
+.right-sidebar a[aria-current='true'] {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+/* The text of a page */
+.content-panel + .content-panel {
+	border: 0;
+	padding-top: 0;
+}
+.sl-markdown-content :is(h2, h3) {
+	line-height: 1.2;
+	text-wrap: balance;
+}
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	margin-top: 3rem;
+	font-size: calc(1.75rem * var(--type-scale));
+}
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	margin-top: 2rem;
+	font-size: calc(1.3rem * var(--type-scale));
+}
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+	color: var(--ink);
+}
+.sl-markdown-content li:not(:where(.not-content *))::marker {
+	color: var(--muted);
+}
+.sl-markdown-content table:not(:where(.not-content *)) {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+	border-radius: var(--corner);
+	background: var(--panel);
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	min-width: 7.5rem;
+	padding: 0.8rem 1.1rem;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+	color: var(--muted);
+	font-weight: 700;
+}
+.sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+	border-bottom: 0;
+}
+.sl-markdown-content .starlight-aside {
+	padding: 1.1rem 1.4rem;
+	border: 0;
+	border-radius: var(--corner);
+	background: var(--panel);
+}
+.sl-markdown-content .starlight-aside__title {
+	color: var(--ink);
+	font-family: var(--display);
+}
+.starlight-aside--note .starlight-aside__icon {
+	color: var(--idle);
+}
+.starlight-aside--tip .starlight-aside__icon {
+	color: var(--done);
+}
+.starlight-aside--caution .starlight-aside__icon {
+	color: var(--work);
+}
+
+.sl-anchor-link {
+	color: var(--muted);
+}
+
+/* Previous and next page */
+.pagination-links a {
+	padding: 1.1rem 1.4rem;
+	border: 0;
+	border-radius: var(--corner);
+	background: var(--panel);
+	box-shadow: none;
+	color: var(--muted);
+}
+.pagination-links a:hover {
+	background: var(--box);
+}
+.pagination-links .link-title {
+	color: var(--ink);
+	font: var(--display-weight) calc(1.25rem * var(--type-scale)) / 1.3 var(--display);
+}
+.card {
+	border-radius: var(--corner);
+}
+
+/* The home page is as wide as the window. Without this, a visible scrollbar would make it slide sideways. */
+[data-has-hero] body {
+	overflow-x: clip;
+}
+
+/* One page melts into the next. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+	.pagination-links a svg {
+		transition: translate 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+	}
+	.pagination-links a[rel='next']:hover svg {
+		translate: 0.35rem 0;
+	}
+	.pagination-links a[rel='prev']:hover svg {
+		translate: -0.35rem 0;
+	}
+}
+
+/* The moving scene shows softly through the home header. */
+[data-has-hero] .page > header {
+	background: color-mix(in srgb, var(--page) 82%, transparent);
+	backdrop-filter: blur(10px);
+}
+
+/* The home header: links on every screen size, and search as a small button instead of a wide box. */
+[data-has-hero] div.header {
+	display: flex;
+}
+[data-has-hero] div.header .title-wrapper {
+	margin-inline-end: auto;
+}
+[data-has-hero] div.header .right-group {
+	display: flex;
+}
+[data-has-hero] site-search > button[data-open-modal] {
+	order: 1;
+	width: 2.5rem;
+	padding: 0;
+	background: transparent;
+	justify-content: center;
+}
+[data-has-hero] site-search > button > :is(span, kbd) {
+	display: none !important;
+}
+@media (max-width: 50rem) {
+	[data-has-hero] div.header {
+		gap: 0.6rem;
+	}
+	[data-has-hero] div.header :is(.right-group, .social-icons) {
+		gap: 0.6rem;
+	}
+	[data-has-hero] div.header .social-icons::after {
+		display: none;
+	}
+}
+@media (max-width: 34rem) {
+	/* On a phone the pictures stand for the names, so every link fits. Screen readers still say the names. */
+	[data-has-hero] div.header :is(.word, .site-title span) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+@media (max-width: 22rem) {
+	[data-has-hero] div.header,
+	[data-has-hero] div.header :is(.right-group, .social-icons) {
+		gap: 0.35rem;
+	}
+	[data-has-hero] div.header .support {
+		padding-inline: 0.6rem;
+	}
+	[data-has-hero] site-search > button[data-open-modal] {
+		width: 1.75rem;
+	}
+}

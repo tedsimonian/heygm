@@ -1,9 +1,11 @@
 import { type DomNode, ELEMENT_TYPES, NON_COPY, textOf } from "@shared/cardHeadings";
+import { BUILD_PACE_NAME, BUILD_PACES } from "@shared/game/keepBuilding";
 import { type Said, type SaidPart, said, saidMark, saidPart } from "@shared/i18n/said";
 import { isAnswerPart, type PlanNeed, type PlanPart, type PlanTagWait } from "@shared/planParts";
 import type { RequiredAction } from "@shared/requiredActions";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { parseDocument } from "htmlparser2";
+import { waitsForRound } from "../game/gameRounds";
 import type { TaskRecord } from "../storage/taskRecords";
 import {
   CAREFUL_TICKS_NAME,
@@ -20,7 +22,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 /**
  * When each part and step of a plan starts, drawn by the host as a chart in
  * a plan card's body from what the card declares (docs/task-graph.md, "An
- * approved plan's chain"; design skill ResponseCard, "When each part
+ * approved plan's chain"; design skill ResponseCard, "When each part and step
  * starts"); `placePlanStrips` puts it after the plan's own words and
  * questions. A part starts when the graph's
  * ready query would start what start_plan files for it: every wait holds
@@ -50,7 +52,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
  * leave out files nothing.
  */
 export function planPartsStrip(
-  { tasks, repos }: Pick<CrewSupervisorOptions, "tasks" | "repos">,
+  { tasks, repos, gameNotebook, keepBuilding }: PlanStripOptions,
   planId: string,
   input: { body?: string; planParts?: PlanPart[]; requiredActions?: RequiredAction[] },
   now: ReadonlyMap<string, NowStep> = new Map(),
@@ -66,6 +68,10 @@ export function planPartsStrip(
   const repoOf = (part: PlanPart) => partRepoId(repos, part, planRepo);
   // Each row is numbered, so a part names another by its number.
   const named = (id: string) => ({ part: String([...byId.keys()].indexOf(id) + 1) });
+  const built = parts.filter((part) => !isAnswerPart(part));
+  const game = built.map(repoOf).find((repoId) => repoId && gameNotebook?.isGame(repoId));
+  const paced =
+    keepBuilding && game && built.length > 1 ? { on: keepBuilding.suggests(game) } : null;
   const policiesOf = (part: PlanPart) => {
     if (isAnswerPart(part)) return null;
     const repoId = repoOf(part);
@@ -273,6 +279,10 @@ export function planPartsStrip(
       );
     }
     tagWait(part, needs, waits);
+    const repoId = repoOf(part);
+    // The question under the rows says it where the person picks how to build.
+    if (!paced && waitsForRound(part, parts, !!repoId && !!gameNotebook?.isGame(repoId)))
+      needs.push(saidPart("planNeedYourYes"));
     const starts = list(
       said("planPartStartsAtApproval"),
       (need) => said("planPartStartsAfter", { need }),
@@ -365,8 +375,25 @@ export function planPartsStrip(
     ? // i18n-exempt: element attributes; the words inside come from the catalog
       `${saidMark(said("planPartsCareful"), "span", `id="${CAREFUL_PROMPT_ID}" hidden`)}<div role="group" aria-labelledby="${CAREFUL_PROMPT_ID}">${drawn}</div>`
     : drawn;
-  return `<section class="inf-plan-parts" data-inf-plan-parts>${saidMark(said("planPartsLead"), "div", 'class="inf-plan-parts-k"')}${shown}</section>`;
+  return `<section class="inf-plan-parts" data-inf-plan-parts>${saidMark(said("planPartsLead"), "div", 'class="inf-plan-parts-k"')}${shown}${paced ? paceQuestion(built.length, paced.on) : ""}</section>`;
 }
+
+/** How a game's parts are built: the person plays each one, or they follow each other (docs/game-path.md, "Keep building"). */
+function paceQuestion(count: number, on: boolean): string {
+  const option = (value: string, checked: boolean, name: Said, why: Said) =>
+    `<label><input type="radio" name="${BUILD_PACE_NAME}" value="${value}"${checked ? " checked data-inf-recommended" : ""}> <strong>${saidMark(name)}</strong> <br>${saidMark(why)}</label>`;
+  return `<fieldset data-inf-options-only><legend>${saidMark(said("planPaceAsk", { count }))}</legend>${option(
+    BUILD_PACES.withMe,
+    !on,
+    said("planPaceWithMe"),
+    said("planPaceWithMeWhy"),
+  )}${option(BUILD_PACES.keepBuilding, on, said("planPaceKeep"), said("planPaceKeepWhy"))}</fieldset>`;
+}
+
+type PlanStripOptions = Pick<
+  CrewSupervisorOptions,
+  "tasks" | "repos" | "gameNotebook" | "keepBuilding"
+>;
 
 /**
  * Where a part's bar starts after a need approved to merge, in bar lengths:
@@ -539,7 +566,7 @@ function rowItem(row: ChartRow, track: string): string {
  * written.
  */
 export function planCardBody(
-  options: Pick<CrewSupervisorOptions, "tasks" | "repos">,
+  options: PlanStripOptions,
   planId: string,
   input: {
     body: string;
@@ -747,6 +774,7 @@ export function carefulAskRefusal(
     [...parts, ...steps].flatMap((one) => (one.when ? [one.when.question] : [])),
   );
   const boxes = new Map<string, string[]>();
+  let paceAsked = false;
   const walk = (nodes: DomNode[]): void => {
     for (const node of nodes as LabelNode[]) {
       if (!ELEMENT_TYPES.has(node.type)) continue;
@@ -754,6 +782,7 @@ export function carefulAskRefusal(
       const tag = node.name?.toLowerCase() ?? "";
       if (["input", "select", "textarea"].includes(tag) && attrs.name === CAREFUL_TICKS_NAME)
         boxes.set(CAREFUL_TICKS_NAME, [""]);
+      if (attrs.name === BUILD_PACE_NAME) paceAsked = true;
       if (tag === "input" && attrs.type?.toLowerCase() === "checkbox" && attrs.name)
         if (!("data-inf-write-in" in attrs))
           boxes.set(attrs.name, [...(boxes.get(attrs.name) ?? []), attrs.value ?? "on"]);
@@ -761,6 +790,9 @@ export function carefulAskRefusal(
     }
   };
   walk(parseDocument(body, { decodeEntities: true }).children as unknown as DomNode[]);
+  if (paceAsked)
+    // i18n-exempt: a refusal served to the model that declares the chain, never shown to a person
+    return `a control in the body is named ${BUILD_PACE_NAME}, the app's own question on how to build a game's parts. Only the user answers it: drop yours.`;
   const list = [...boxes].find(
     ([name, values]) =>
       name === CAREFUL_TICKS_NAME ||

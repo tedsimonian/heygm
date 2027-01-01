@@ -42,7 +42,7 @@ export default function seed(userDataDir: string): void {
       message: {
         role: "user",
         content:
-          "Goal: add a Theme toggle to Settings, Appearance, so a person can switch Light and Dark.",
+          "Goal: add a Theme toggle to Settings, Look and sound, so a person can switch Light and Dark.",
       },
     },
     {

@@ -231,22 +231,27 @@ export function ChoiceSection({
 }: {
   group: string;
   heading: string;
-  intro: string;
+  /** What it is for; absent on a page of its own, which already says its name and use. */
+  intro?: string;
   children: ReactNode;
 }) {
   return (
     <section data-slot-group={group} aria-label={heading}>
-      <SectionLabel>{heading}</SectionLabel>
-      <p
-        style={{
-          margin: 0,
-          marginBottom: ROW_GAP,
-          fontSize: "var(--text-sm)",
-          color: SETTINGS_QUIET_TEXT,
-        }}
-      >
-        {intro}
-      </p>
+      {intro !== undefined && (
+        <>
+          <SectionLabel>{heading}</SectionLabel>
+          <p
+            style={{
+              margin: 0,
+              marginBottom: ROW_GAP,
+              fontSize: "var(--text-sm)",
+              color: SETTINGS_QUIET_TEXT,
+            }}
+          >
+            {intro}
+          </p>
+        </>
+      )}
       <div className="fm-choices-box">{children}</div>
     </section>
   );

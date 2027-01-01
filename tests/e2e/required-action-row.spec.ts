@@ -3,17 +3,16 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import {
   expandDock,
   nowRow,
   nowRowGroup,
+  openCardRest,
   openGroup,
   pressRow,
   recordCard,
-  taskKeyLinks,
 } from "./rails";
 import {
   ACTION_REPAIR_REPLY,
@@ -97,10 +96,11 @@ test("a Waiting on you row for a deferred required action shows its card again, 
     const card = shownCard(page, ACTION_TITLE);
     await expect(card).toBeVisible();
     await expect(recordCard(page)).toHaveCount(0);
-    // The app's own card about the task names it in its head, as every card about a task does.
-    await expect(taskKeyLinks(card.locator("[data-card-head] [data-card-key]"))).toHaveText([
-      row.key,
-    ]);
+    // The app's own card about the task names it in its head by its title, as every card about
+    // a task does, and the name leads to that row's task.
+    const head = card.locator("[data-card-head] [data-card-key] [data-card-task]");
+    await expect(head).toHaveText([ACTION_TITLE]);
+    await expect(head).toHaveAttribute("data-card-task", row.key);
     await page.screenshot({ path: test.info().outputPath("required-action-row.png") });
   } finally {
     await launched.close();
@@ -135,15 +135,17 @@ test("a failed required action sends its output to the first mate on the same ca
     await expect(page.locator('[data-thread-message="firstmate"]').last()).toContainText(
       ACTION_REPAIR_REPLY,
     );
-    await expect(
-      cardBody(page, ACTION_TITLE).getByText("Your confirmation runs nothing."),
-    ).toBeVisible();
     // With the thread open, the card's choices sit under its reply box, outside the card's own surface.
     await expect(
       shownEntry(page)
         .locator("[data-card-reply-slot]")
         .getByRole("button", { name: /I installed it/ }),
     ).toBeVisible();
+    // The card keeps its body: what it holds back waits in Advanced information, whose button
+    // the footer shows once the thread is collapsed.
+    await shownEntry(page).getByRole("button", { name: "Collapse thread" }).click();
+    const rest = await openCardRest(page);
+    await expect(rest.getByText("Your confirmation runs nothing.")).toBeVisible();
     const tasks = await page.evaluate(() => window.heygm.tasks.board());
     expect(tasks.tasks.find((task) => task.id === row.id)?.status).toBe("open");
   } finally {

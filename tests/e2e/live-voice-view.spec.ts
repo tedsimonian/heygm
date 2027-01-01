@@ -10,6 +10,7 @@ import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { provideSpeech, waitForSpeechCapture } from "./speech";
 import { cardReply, shownCard } from "./stack";
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
@@ -153,8 +154,7 @@ test("another computer holds the same call with its own card, and loses it with 
     // INF-16350: Live voice lists every provider wherever the person picks one.
     await test.step("Settings here lists every provider the first mate's computer can call through", async () => {
       await pressWindowKey(airApp, ",", ["meta"]);
-      const tab = view.locator('[role="tab"][id$="-tab-subscriptions"]');
-      await press(tab);
+      await openSettingsPlace(view, "subscriptions", { item: "live-voice" });
       const group = view.locator('[data-slot-group="live-voice"]');
       await expect(
         group.getByRole("radio", {
@@ -176,7 +176,7 @@ test("another computer holds the same call with its own card, and loses it with 
       await expect(group.locator('[data-live-voice-source="gemini"]')).toContainText(
         m.settingsLiveVoiceWhyNoStorage(),
       );
-      await pressKey(tab, "Escape");
+      await pressKey(settingsTab(view, "subscriptions", "live-voice"), "Escape");
       await expect(promptInput(view)).toBeVisible();
     });
 

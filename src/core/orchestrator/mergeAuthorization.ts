@@ -585,9 +585,9 @@ export function coveredNextStep(
   const stranded = strandedGuidance(kept);
   if (stranded !== undefined && pendingGuidance(kept) === undefined)
     // i18n-exempt: served to the crewmate, never shown to a person
-    return `Put up no merge card and end your turn: the captain's guidance at mark ${stranded} never reached you, and the merge waits until the first mate puts it back on your lane and you declare the new mark it then carries.`;
+    return `Put up no merge card and end your turn: the user's guidance at mark ${stranded} never reached you, and the merge waits until the GM puts it back on your lane and you declare the new mark it then carries.`;
   if (outstandingGuidance(kept) !== undefined)
-    return `Put up no merge card: declare the impact of the captain's newer words with ${appTool("check_change")} captainGuidance instead.`;
+    return `Put up no merge card: declare the impact of the user's newer words with ${appTool("check_change")} captainGuidance instead.`;
   // An outside pull request's author repairs what their code fails; the reply asking them goes
   // on the captain's click. One left out failed nothing of theirs.
   // i18n-exempt: repair guidance served to the model
@@ -598,12 +598,12 @@ export function coveredNextStep(
   if (failure === "batch") return coveredBatchStep();
   // i18n-exempt: repair guidance served to the model
   if (failure === "checks" && offerHead(kept))
-    return `The merge decision does not pass failed checks. Diagnose them; a new commit needs a new merge offer and a new decision. If only the captain can pass a hold, offer that exact version for their click with asks_first.`;
+    return `The merge decision does not pass failed checks. Diagnose them; a new commit needs a new merge offer and a new decision. If only the user can pass a hold, offer that exact version for their click with asks_first.`;
   if (failure === "checks" && kept.issuer === "autonomy")
     // i18n-exempt: repair guidance served to the crewmate
-    return `Put up no merge card. Read the failed checks and fix failures in your change; declare a new version with ${appTool("check_change")} conflictRepair, or record an evidenced rerun with ${appTool("check_change")} rerun. If the remaining failures are not yours to fix and only the captain can pass the hold, ${appTool("report")} with needs_firstmate naming the checks and diagnoses and asking the first mate to set this task to ask first.`;
+    return `Put up no merge card. Read the failed checks and fix failures in your change; declare a new version with ${appTool("check_change")} conflictRepair, or record an evidenced rerun with ${appTool("check_change")} rerun. If the remaining failures are not yours to fix and only the user can pass the hold, ${appTool("report")} with needs_firstmate naming the checks and diagnoses and asking the GM to set this task to ask first.`;
   if (failure === "checks")
-    return `Put up no merge card: the approval waits for these checks. Push a fix and declare it with ${appTool("check_change")} conflictRepair, record a rerun with ${appTool("check_change")} rerun, or, when it is a Merge anyway case, report it naming each failed check and your diagnosis so the first mate records the captain's override; the approval then goes ahead without a new card.`;
+    return `Put up no merge card: the approval waits for these checks. Push a fix and declare it with ${appTool("check_change")} conflictRepair, record a rerun with ${appTool("check_change")} rerun, or, when it is a Merge anyway case, report it naming each failed check and your diagnosis so the GM records the user's override; the approval then goes ahead without a new card.`;
   return "Put up no merge card and end your turn: the app runs the merge on that approval, with the project's batch where it merges in one, once nothing holds it; a new merge card is only for a new version.";
 }
 
@@ -625,7 +625,7 @@ export function keptApprovalLine(kept: MergeAuthorization): string {
           ? " If the task's branch holds commits past that head that were never pushed, push them first. Declare the repair with conflictRepair from that head."
           : "";
   // i18n-exempt: served to the crewmate, never shown to a person
-  return `${kept.issuer === "direction" ? `The app’s approval under direction d:${kept.direction?.id}` : kept.issuer === "autonomy" ? `${AUTONOMY_APPROVAL} The approval` : "The captain's merge approval"} is kept and covers ${candidateHead(kept)}${kept.waiting ? ` (the merge waits: ${kept.waiting.on})` : ""}.${repairAsk}${mark === undefined ? "" : ` Their guidance through mark ${mark} holds the merge until you declare its impact with captainGuidance.`}${stranded === undefined ? "" : ` Their guidance at mark ${stranded} never reached you: it holds the merge until the first mate puts it back on your lane and you declare the new mark it then carries.`}`;
+  return `${kept.issuer === "direction" ? `The app’s approval under direction d:${kept.direction?.id}` : kept.issuer === "autonomy" ? `${AUTONOMY_APPROVAL} The approval` : "The user's merge approval"} is kept and covers ${candidateHead(kept)}${kept.waiting ? ` (the merge waits: ${kept.waiting.on})` : ""}.${repairAsk}${mark === undefined ? "" : ` Their guidance through mark ${mark} holds the merge until you declare its impact with captainGuidance.`}${stranded === undefined ? "" : ` Their guidance at mark ${stranded} never reached you: it holds the merge until the GM puts it back on your lane and you declare the new mark it then carries.`}`;
 }
 
 export function standingAuthorization(
@@ -794,7 +794,7 @@ export function declareMergeGuidance(
   ) {
     return {
       read: false,
-      text: "Guidance declaration refused: give the mark the captain's message named, impact (none or changed-work) and evidence.",
+      text: "Guidance declaration refused: give the mark the user's message named, impact (none or changed-work) and evidence.",
     };
   }
   const guidance = authorization.guidance;
@@ -802,14 +802,14 @@ export function declareMergeGuidance(
     return {
       read: false,
       text: guidance
-        ? `Guidance declaration refused: mark ${input.mark} is not one the captain's messages named; the newest is ${guidance.latest}.`
-        : "Guidance declaration refused: no guidance from the captain holds this kept merge.",
+        ? `Guidance declaration refused: mark ${input.mark} is not one the user's messages named; the newest is ${guidance.latest}.`
+        : "Guidance declaration refused: no guidance from the user holds this kept merge.",
     };
   }
   if (input.mark <= (guidance.from ?? 0)) {
     return {
       read: false,
-      text: `Guidance declaration refused: mark ${input.mark} named the captain's guidance under an earlier merge approval; this approval's marks start at ${(guidance.from ?? 0) + 1}.`,
+      text: `Guidance declaration refused: mark ${input.mark} named the user's guidance under an earlier merge approval; this approval's marks start at ${(guidance.from ?? 0) + 1}.`,
     };
   }
   if (guidance.vacated?.includes(input.mark)) {
@@ -821,7 +821,7 @@ export function declareMergeGuidance(
   if (guidance.stranded?.some((entry) => entry.mark === input.mark)) {
     return {
       read: false,
-      text: `Guidance declaration refused: the message with mark ${input.mark} was set aside before it reached you; the first mate puts it back on your lane under a new mark.`,
+      text: `Guidance declaration refused: the message with mark ${input.mark} was set aside before it reached you; the GM puts it back on your lane under a new mark.`,
     };
   }
   const declared = {
@@ -830,8 +830,7 @@ export function declareMergeGuidance(
     evidence: input.evidence.trim(),
   };
   if (input.impact === "changed-work") {
-    const reason =
-      "its crewmate declared that the captain's newer guidance changes the approved work";
+    const reason = "its helper declared that the user's newer guidance changes the approved work";
     tasks.delivery.recordApprovedChangeReading(taskId, {
       ...endedCarefulHistory(task, authorization.card.offerId),
       mergeAuthorization: {
@@ -861,7 +860,7 @@ export function declareMergeGuidance(
     return {
       read: true,
       // i18n-exempt: the declaration result served to the crewmate
-      text: `Recorded: ${approvalOwner(authorization.issuer)} kept merge approval no longer covers this change. Do the work the captain's guidance asks, drive the checks green and put up a new merge card; ${authorization.issuer === "captain" ? "the captain decides again" : "the captain decides"}.`,
+      text: `Recorded: ${approvalOwner(authorization.issuer)} kept merge approval no longer covers this change. Do the work the user's guidance asks, drive the checks green and put up a new merge card; ${authorization.issuer === "captain" ? "the user decides again" : "the user decides"}.`,
     };
   }
   const after = { ...guidance, declared: Math.max(guidance.declared, input.mark) };
@@ -887,11 +886,11 @@ export function declareMergeGuidance(
     read: true,
     text:
       still !== undefined
-        ? `Recorded through mark ${input.mark}. The captain's newer guidance, mark ${still}, still holds the merge: read it and declare it too.`
+        ? `Recorded through mark ${input.mark}. The user's newer guidance, mark ${still}, still holds the merge: read it and declare it too.`
         : stranded !== undefined
           ? // i18n-exempt: served to the crewmate, never shown to a person
-            `Recorded through mark ${input.mark}. The captain's guidance at mark ${stranded} never reached you, so it still holds the merge until the first mate puts it back on your lane and you declare the new mark it then carries.`
-          : `Recorded: the captain's guidance through mark ${input.mark} leaves the approved work as it was, so it no longer holds the merge. End your turn once the checks pass; the host merges by itself, with no new merge card.`,
+            `Recorded through mark ${input.mark}. The user's guidance at mark ${stranded} never reached you, so it still holds the merge until the GM puts it back on your lane and you declare the new mark it then carries.`
+          : `Recorded: the user's guidance through mark ${input.mark} leaves the approved work as it was, so it no longer holds the merge. End your turn once the checks pass; the host merges by itself, with no new merge card.`,
   };
 }
 
@@ -994,10 +993,10 @@ function changedWorkDecider(
 /** Who decides the new merge card, as the crewmate's answer says it. */
 // i18n-exempt: served to the crewmate, never shown to a person
 const CHANGED_WORK_NEXT: Record<ChangedWorkDecider, string> = {
-  captain: "the captain decides again",
-  self: "this task merges on its own, so the app approves that card once its checks pass, unless that card asks the captain first",
+  captain: "the user decides again",
+  self: "this task merges on its own, so the app approves that card once its checks pass, unless that card asks the user first",
   directions:
-    "the captain's standing directions are read on that card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain",
+    "the user's standing directions are read on that card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the user",
 };
 
 /** Why a repair ended the approval, by who judged it changed: its crewmate or the assessment's verdict. */
@@ -1213,7 +1212,7 @@ export function declareMergeRepair(
   };
   // The work changed: the approval no longer covers it, whatever the lineage.
   if (step.impact === "changed-work") {
-    const reason = "its crewmate declared that its repair changed the approved work";
+    const reason = "its helper declared that its repair changed the approved work";
     const decider = changedWorkDecider(tasks, taskId, mergeQuestion);
     const holds = decider === "captain";
     patch(
@@ -1596,22 +1595,22 @@ export function openWorkPart(hold: SettleRefusal | undefined): SaidPart {
  */
 // i18n-exempt: served to the first mate, never shown to a person
 const CHANGED_CARD_DECIDER =
-  "which the app approves once its checks pass when the task merges on its own, or when the merge question names a standing direction of the captain's that covers it, and the card does not ask the captain first; the captain decides otherwise.";
+  "which the app approves once its checks pass when the task merges on its own, or when the merge question names a standing direction of the user's that covers it, and the card does not ask the user first; the user decides otherwise.";
 
-export const FAILED_BATCH_NOTE = `The change's batch failed its checks with it alone, or sent it back. Merge anyway could do nothing there, so never offer or ask for it: the crewmate reads the failed checks on the batch's pull request and fixes the cause in a new version: one it declares unchanged joins the next batch under the kept approval once its checks pass, and a changed one ends the approval and goes up on a new merge card, ${CHANGED_CARD_DECIDER}`;
+export const FAILED_BATCH_NOTE = `The change's batch failed its checks with it alone, or sent it back. Merge anyway could do nothing there, so never offer or ask for it: the helper reads the failed checks on the batch's pull request and fixes the cause in a new version: one it declares unchanged joins the next batch under the kept approval once its checks pass, and a changed one ends the approval and goes up on a new merge card, ${CHANGED_CARD_DECIDER}`;
 
 // Autonomy can also take a merge card already on screen. Its issuer proves no captain click,
 // not that the captain never saw a card; only a held story note was kept off the stack.
 // i18n-exempt: issuer guidance shared by both agents
 const AUTONOMY_APPROVAL =
-  "Autonomy approved the merge, not the captain. A story note held off the stack has not shown the captain this version.";
+  "Autonomy approved the merge, not the user. A story note held off the stack has not shown the user this version.";
 
 // i18n-exempt: kept-approval guidance served to the first mate
 export const KEPT_APPROVAL_WORDS = {
   direction:
     "The app approved the offered version under one heard standing direction. It merges only while that direction and version still stand, after every hold clears.",
   captain:
-    "The captain's merge approval is KEPT: the host merges by itself once the gates pass, so do not ask the captain to merge again or to put up a new card.",
+    "The user's merge approval is KEPT: the host merges by itself once the gates pass, so do not ask the user to merge again or to put up a new card.",
   autonomy: `${AUTONOMY_APPROVAL} The approval is kept: the host merges by itself once the gates pass.`,
 } satisfies Record<MergeAuthorization["issuer"], string>;
 
@@ -1639,21 +1638,21 @@ export function keptNote(
   const pinned = issuer === "direction" || exactOffer;
   const declare = pinned
     ? NEW_MERGE_OFFER
-    : `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, ${CHANGED_CARD_DECIDER}`;
+    : `When the helper pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, ${CHANGED_CARD_DECIDER}`;
   // i18n-exempt: the first mate reads the repair instructions at this version
   if (pinned && isRepairStop(wait))
-    return `${kept} The crewmate reads what stopped ${head} and fixes it if needed. ${NEW_MERGE_OFFER}`;
+    return `${kept} The helper reads what stopped ${head} and fixes it if needed. ${NEW_MERGE_OFFER}`;
   // i18n-exempt: the first mate reads the red-check recovery instruction
   if (pinned && wait === "checks" && checks === "red")
-    return `${kept} The checks failed for ${head}. Diagnose them; when only the captain can pass the hold, return this task to asking first. ${NEW_MERGE_OFFER}`;
+    return `${kept} The checks failed for ${head}. Diagnose them; when only the user can pass the hold, return this task to asking first. ${NEW_MERGE_OFFER}`;
   switch (wait) {
     case "conflict":
-      return `${kept} Steer the crewmate to bring the branch up to date with the branch work goes into, rerun its validation, push, declare the repair, read the current check facts. ${declare}`;
+      return `${kept} Steer the helper to bring the branch up to date with the branch work goes into, rerun its validation, push, declare the repair, read the current check facts. ${declare}`;
     case "repair":
-      return `${kept} The pull request is past the version the approval covers (${head}), or the task's branch holds commits past it that were never pushed. Steer the crewmate to push any such commits and declare what changed. ${declare}`;
+      return `${kept} The pull request is past the version the approval covers (${head}), or the task's branch holds commits past it that were never pushed. Steer the helper to push any such commits and declare what changed. ${declare}`;
     case "evidence":
       // i18n-exempt: tool guidance served only to the first mate
-      return `${kept} The crewmate declared its repair from ${head} unknown. The host starts an independent impact assessment once its turn ends. Only when the task's current report says Careful review is owed does that review answer first; start it if none is open. The host starts the assessment if the review leaves it unanswered within an hour. Do not commission a review for a repair the host routes without routine review. none keeps the approval and the host merges after the gates pass; any other answer ends it and requires a new merge card.`;
+      return `${kept} The helper declared its repair from ${head} unknown. The host starts an independent impact assessment once its turn ends. Only when the task's current report says Careful review is owed does that review answer first; start it if none is open. The host starts the assessment if the review leaves it unanswered within an hour. Do not commission a review for a repair the host routes without routine review. none keeps the approval and the host merges after the gates pass; any other answer ends it and requires a new merge card.`;
     case "checks":
       return `${kept} ${checksWaitNote(issuer, head, checks, batchNote)} ${declare}`;
     case "open-work": {
@@ -1662,51 +1661,51 @@ export function keptNote(
       if (checks !== "red" && checks !== "pending") return rule;
       // i18n-exempt: the first mate reads the red-check recovery instruction
       if (pinned && checks === "red")
-        return `${rule} The checks failed for ${head} too. Diagnose them; when only the captain can pass the hold, return this task to asking first. ${NEW_MERGE_OFFER}`;
+        return `${rule} The checks failed for ${head} too. Diagnose them; when only the user can pass the hold, return this task to asking first. ${NEW_MERGE_OFFER}`;
       return `${rule} ${checksWaitNote(issuer, head, checks, batchNote)} ${declare}`;
     }
     case "protected":
       if (skip?.may)
-        return `${kept} ${place}'s rules on the main branch hold the merge, and ${place} says the captain's sign-in may skip every rule set that holds it, with squash allowed: ${skip.rules.map((rule) => `${rule.rule} (${rule.ruleset})`).join("; ")}. Steer the crewmate to prepare check_change skipRules at ${head} and put up its merge card, naming the rule ${place}'s refusal names: the kept approval never merges past the rules, so that card is the one new card this wait calls for, and only the captain's click on it sends the merge past the rules. Never ask the captain to get an approval or change the rule, and never merge another way, such as from a shell. If someone approves first, the host merges by itself and the crewmate's card finds nothing to skip.`;
+        return `${kept} ${place}'s rules on the main branch hold the merge, and ${place} says the user's sign-in may skip every rule set that holds it, with squash allowed: ${skip.rules.map((rule) => `${rule.rule} (${rule.ruleset})`).join("; ")}. Steer the helper to prepare check_change skipRules at ${head} and put up its merge card, naming the rule ${place}'s refusal names: the kept approval never merges past the rules, so that card is the one new card this wait calls for, and only the user's click on it sends the merge past the rules. Never ask the user to get an approval or change the rule, and never merge another way, such as from a shell. If someone approves first, the host merges by itself and the helper's card finds nothing to skip.`;
       if (skip)
-        return `${kept} ${place}'s rules on the main branch hold the merge (a required review or another protection), and the captain's sign-in cannot skip them: ${skip.why} The host tries again on its own; an approval or a change to the rule where the project lives clears it. Nothing is needed from the crewmate.`;
-      return `${kept} ${place}'s rules on the main branch hold the merge (a required review or another protection); the host never bypasses them and tries again on its own. Nothing is needed from the crewmate.`;
+        return `${kept} ${place}'s rules on the main branch hold the merge (a required review or another protection), and the user's sign-in cannot skip them: ${skip.why} The host tries again on its own; an approval or a change to the rule where the project lives clears it. Nothing is needed from the helper.`;
+      return `${kept} ${place}'s rules on the main branch hold the merge (a required review or another protection); the host never bypasses them and tries again on its own. Nothing is needed from the helper.`;
     case "review":
       // i18n-exempt: served to the first mate, never shown to a person
       if (skip?.may)
-        return `${kept} ${place} holds the merge for a review its rules require, and ${place} says the captain's sign-in may skip every rule set that holds it, with squash allowed: ${skip.rules.map((rule) => `${rule.rule} (${rule.ruleset})`).join("; ")}. The host reads the pull request every 5 minutes and merges ${head} on its own once the review clears it. Steer the crewmate to prepare check_change skipRules at ${head} and put up its merge card: the kept approval never merges past the rules, so that card is the one new card this wait calls for, and only the captain's click on it sends the merge past the rules. Never merge another way, such as from a shell, and never push just to bring the branch up to date while the review is pending unless ${place} reads it behind.`;
+        return `${kept} ${place} holds the merge for a review its rules require, and ${place} says the user's sign-in may skip every rule set that holds it, with squash allowed: ${skip.rules.map((rule) => `${rule.rule} (${rule.ruleset})`).join("; ")}. The host reads the pull request every 5 minutes and merges ${head} on its own once the review clears it. Steer the helper to prepare check_change skipRules at ${head} and put up its merge card: the kept approval never merges past the rules, so that card is the one new card this wait calls for, and only the user's click on it sends the merge past the rules. Never merge another way, such as from a shell, and never push just to bring the branch up to date while the review is pending unless ${place} reads it behind.`;
       // i18n-exempt: served to the first mate, never shown to a person
-      return `${kept} ${place} holds the merge for a review its rules require: it merges ${head} on its own once the reviewers approve and ${place} reads it clean, reading the pull request every 5 minutes. Nothing is needed from the crewmate: it pushes nothing just to bring the branch up to date while the review is pending unless ${place} reads it behind. A changes request waits for the captain's word, unless the Pull request comments runbook hands it to the crewmate.`;
+      return `${kept} ${place} holds the merge for a review its rules require: it merges ${head} on its own once the reviewers approve and ${place} reads it clean, reading the pull request every 5 minutes. Nothing is needed from the helper: it pushes nothing just to bring the branch up to date while the review is pending unless ${place} reads it behind. A changes request waits for the user's word, unless the Pull request comments runbook hands it to the helper.`;
     case "computing":
     case "transient":
     case "outcome":
       return `${kept} ${place} gave no clear answer; the host reads it again on its own. Nothing is needed from you.`;
     case "draft":
-      return `${kept} The pull request is a draft. For an approved prerequisite publication, the host marks it ready after current proof and independent review pass; otherwise the captain controls its draft status. Never ask the crewmate to change draft status through github_write.`;
+      return `${kept} The pull request is a draft. For an approved prerequisite publication, the host marks it ready after current proof and independent review pass; otherwise the user controls its draft status. Never ask the helper to change draft status through github_write.`;
     case "sign-in":
-      return `${kept} The captain's ${place} sign-in is needed; the merge runs once they sign in again.`;
+      return `${kept} The user's ${place} sign-in is needed; the merge runs once they sign in again.`;
     case "refused":
-      return `${kept} Steer the crewmate to fix the cause without changing the approved work; the host tries again when its turn ends. ${declare}`;
+      return `${kept} Steer the helper to fix the cause without changing the approved work; the host tries again when its turn ends. ${declare}`;
     case "guidance": {
       // i18n-exempt: served to the first mate, never shown to a person
-      const setAside = `The captain's words at mark ${guidance.setAside} were set aside before the crewmate read them, so the merge also waits until your next ${seatTool("steer_crewmate")} message to this task puts them back on its lane ahead of your message and the crewmate declares the new mark they then carry. Send it once the task can take messages again, and never send those words yourself.${guidance.unfit === "bare" ? ` Words among them, alone, are longer than one order to a computer that runs work can carry, so they stay set aside while the task runs on such a computer: ${seatTool("move_task")} it to this computer, whose orders have no such limit, before that message, or tell the captain their kept merge waits on words such a computer cannot take.` : guidance.unfit === "context" ? ` Words among them are too long for the order that would carry them now to the computer the task runs on, with what it carries beside them, such as pending answers listed beside them or the summary rule, or with the way that computer's link frames the order, so they stay set aside: your message puts them back once the order that would carry them then fits, as a steer into a turn running there carries the words alone, a prompt fits once less rides beside them, and that computer's link frames the order shorter once it speaks a shorter spelling or this app starts again and counts its orders from one; ${seatTool("move_task")} it to this computer, whose orders have no such limit, if they must go sooner.` : ""}`;
+      const setAside = `The user's words at mark ${guidance.setAside} were set aside before the helper read them, so the merge also waits until your next ${seatTool("steer_crewmate")} message to this task puts them back on its lane ahead of your message and the helper declares the new mark they then carry. Send it once the task can take messages again, and never send those words yourself.${guidance.unfit === "bare" ? ` Words among them, alone, are longer than one order to a computer that runs work can carry, so they stay set aside while the task runs on such a computer: ${seatTool("move_task")} it to this computer, whose orders have no such limit, before that message, or tell the user their kept merge waits on words such a computer cannot take.` : guidance.unfit === "context" ? ` Words among them are too long for the order that would carry them now to the computer the task runs on, with what it carries beside them, such as pending answers listed beside them or the summary rule, or with the way that computer's link frames the order, so they stay set aside: your message puts them back once the order that would carry them then fits, as a steer into a turn running there carries the words alone, a prompt fits once less rides beside them, and that computer's link frames the order shorter once it speaks a shorter spelling or this app starts again and counts its orders from one; ${seatTool("move_task")} it to this computer, whose orders have no such limit, if they must go sooner.` : ""}`;
       if (guidance.pending === undefined && guidance.setAside !== undefined)
         return `${kept} ${setAside}`;
       // i18n-exempt: the first mate’s guidance-hold instruction
-      const sent = `${kept} The captain gave the crewmate new guidance after ${issuer === "direction" ? "the app approved this version under a direction" : issuer === "autonomy" ? "autonomy approved the merge" : "their click"}, and the merge holds until it declares that guidance's impact with check_change captainGuidance: none keeps the approval; changed-work ends it and it puts up a new merge card.`;
+      const sent = `${kept} The user gave the helper new guidance after ${issuer === "direction" ? "the app approved this version under a direction" : issuer === "autonomy" ? "autonomy approved the merge" : "their click"}, and the merge holds until it declares that guidance's impact with check_change captainGuidance: none keeps the approval; changed-work ends it and it puts up a new merge card.`;
       return guidance.setAside !== undefined
-        ? `${sent} The message itself told the crewmate. ${setAside}`
-        : `${sent} The message itself told the crewmate, so nothing is needed from you unless it ends its turn without declaring.`;
+        ? `${sent} The message itself told the helper. ${setAside}`
+        : `${sent} The message itself told the helper, so nothing is needed from you unless it ends its turn without declaring.`;
     }
     case "queue":
-      return `${kept} The project merges approved changes together: ${head} is in line for one batch pull request, as one commit of its own, and the host merges that pull request once its checks pass. A change the batch leaves out, or the only change of a batch whose checks fail, wakes its crewmate; a failed batch of several is told to you once. Nothing is needed from you now. ${declare}`;
+      return `${kept} The project merges approved changes together: ${head} is in line for one batch pull request, as one commit of its own, and the host merges that pull request once its checks pass. A change the batch leaves out, or the only change of a batch whose checks fail, wakes its helper; a failed batch of several is told to you once. Nothing is needed from you now. ${declare}`;
     case "host-queue":
-      return `${kept} ${place} took ${head} into the merge queue of its branch: it is queued there, not merged. ${place} merges it once the queue's own checks pass, and the task closes then; the host reads the queue on its own and sends nothing again meanwhile. Nothing is needed from you or the crewmate. ${declare}`;
+      return `${kept} ${place} took ${head} into the merge queue of its branch: it is queued there, not merged. ${place} merges it once the queue's own checks pass, and the task closes then; the host reads the queue on its own and sends nothing again meanwhile. Nothing is needed from you or the helper. ${declare}`;
     case "questions":
       // i18n-exempt: a note served to the first mate, not shown to a person
-      return `${kept} The review's questions about the task still wait on the captain's answers, and the merge waits for them: the host runs it once they are answered. Nothing is needed from you or the crewmate.`;
+      return `${kept} The review's questions about the task still wait on the user's answers, and the merge waits for them: the host runs it once they are answered. Nothing is needed from you or the helper.`;
     case "host-removed":
-      return `${kept} ${place} removed ${head} from the merge queue of its branch without merging it, and the host sends nothing again at that version on its own. Steer the crewmate to read why on the pull request's page (failed checks of the queue's group, a conflict with the branch, or someone removed it). A fault in the change it fixes in a new version, which the host sends to the queue once its repair is declared; with nothing left to change, it answers the removal with check_change's answered verdict at ${head}, and the host sends that version to the queue once more when its turn ends. ${declare}`;
+      return `${kept} ${place} removed ${head} from the merge queue of its branch without merging it, and the host sends nothing again at that version on its own. Steer the helper to read why on the pull request's page (failed checks of the queue's group, a conflict with the branch, or someone removed it). A fault in the change it fixes in a new version, which the host sends to the queue once its repair is declared; with nothing left to change, it answers the removal with check_change's answered verdict at ${head}, and the host sends that version to the queue once more when its turn ends. ${declare}`;
   }
 }
 
@@ -1719,10 +1718,10 @@ function checksWaitNote(
 ): string {
   if (checks === "red" && issuer === "autonomy" && !batchNote)
     // i18n-exempt: the first mate’s red-check recovery instruction
-    return `For ${head}, the checks failed. The crewmate fixes failures in its change. When the remaining failures are not its own to fix and only the captain can pass the hold, it reports needs_firstmate with the checks and diagnoses, asking you to set this task to ask first.`;
+    return `For ${head}, the checks failed. The helper fixes failures in its change. When the remaining failures are not its own to fix and only the user can pass the hold, it reports needs_firstmate with the checks and diagnoses, asking you to set this task to ask first.`;
   return checks === "red"
-    ? `For ${head}, the checks failed and the merge waits for a fix. The crewmate reads failed logs and fixes the cause; a changed version is declared as a repair.${batchNote ? ` ${batchNote}` : ""}`
-    : `For ${head}, ${MERGE_CHECKS_HOLD_REASON}. The crewmate reads missing results; the merge runs when its checks pass.`;
+    ? `For ${head}, the checks failed and the merge waits for a fix. The helper reads failed logs and fixes the cause; a changed version is declared as a repair.${batchNote ? ` ${batchNote}` : ""}`
+    : `For ${head}, ${MERGE_CHECKS_HOLD_REASON}. The helper reads missing results; the merge runs when its checks pass.`;
 }
 
 /**
@@ -1739,7 +1738,7 @@ export function isRepairStop(wait: MergeWait): wait is RepairStop {
 /** What the first mate is told of a repair stop the host already sent the crewmate. */
 export function keptStopSentNote(head: string, issuer: MergeAuthorization["issuer"]): string {
   // i18n-exempt: served to the first mate, never shown to a person
-  return `${KEPT_APPROVAL_WORDS[issuer]} The host sent this stop at ${head} to the task's own crewmate as a repair: when the builder's conversation has ended while the approval waited, the repair opens in a fresh conversation on the same task. Nothing is needed from you: steer nothing about it unless the crewmate asks.`;
+  return `${KEPT_APPROVAL_WORDS[issuer]} The host sent this stop at ${head} to the task's own helper as a repair: when the builder's conversation has ended while the approval waited, the repair opens in a fresh conversation on the same task. Nothing is needed from you: steer nothing about it unless the helper asks.`;
 }
 
 /** The check watch and assessment have bounds; the tick must still notice a late answer.

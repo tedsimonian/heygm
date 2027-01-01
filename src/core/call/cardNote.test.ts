@@ -72,7 +72,7 @@ describe("the card note a call gives the voice", () => {
         "- Two of the twelve runs failed when the person closed the page before the file finished " +
         "- Smaller teams saw no change: every file came in under ten seconds " +
         "One choice waits. Only teams with more than five thousand reports a month would notice its outcome, and today four customers are that large. " +
-        "(The card goes on past here; you were not given the rest. For a question these words do not answer, call work with the captain's words.) " +
+        "(The card goes on past here; you were not given the rest. For a question these words do not answer, call work with the user's words.) " +
         'Buttons: choice-0 "Not now"; choice-1 "Send my choice". ' +
         'Questions: large (radio, "What should a team with more than five thousand reports get?"): ' +
         'leave "Leave it as built, with a progress bar", split "Split the export into one file per month", ' +
@@ -139,7 +139,7 @@ describe("the card note a call gives the voice", () => {
     };
     expect(cardNote(release, draft, (id) => (id === "merge" ? "yes" : undefined))).toBe(
       'Title: "Pick the release day". Version: offer-7/life-2. The release is ready. Release day Tuesday Thursday Something else Release name ' +
-        'Buttons: ship "Ship it" (recommended); merge "Merge" (needs the captain\'s yes). ' +
+        'Buttons: ship "Ship it" (recommended); merge "Merge" (needs the user\'s yes). ' +
         'Questions: day (radio, "Release day", required): tue "Tuesday" (recommended), thu "Thursday", a Something else row; picked Something else "Friday after lunch"; ' +
         'release_name (text, "Release name"); now "Blue". ' +
         'Its reply field holds: "Tell support first".',

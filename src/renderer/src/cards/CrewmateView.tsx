@@ -27,6 +27,8 @@ import { VoiceNotice } from "../app/VoiceNotice";
 import { crewmateDestination } from "../attachments/destinations";
 import { isPreparing } from "../attachments/intake";
 import { useFileIntake } from "../attachments/useFileIntake";
+import { titled } from "../character/cartridge/helperOf";
+import { useHelperOf } from "../character/cartridge/useHelperOf";
 import { IconButton, type ImageAttachment, KeyCap, StatusDot } from "../design";
 import { CARD_MAX_HEIGHT, cardFloor } from "../design/cards/ResponseCard";
 import { ComposerCount, ComposerField } from "../design/core/ComposerField";
@@ -55,7 +57,7 @@ import { useCrewmateFilesHome } from "./useAnnotationHome";
 
 /**
  * A task's Crewmate tab on the stage (docs/task-card-tabs.md, "The Crewmate
- * tab"; the design skill's components/cards/TaskCrewmate): the crewmate's
+ * tab"; the design skill's components/cards/TaskHelper): the crewmate's
  * own session read as a CLI agent's transcript in Claude Code's shape, a
  * status line, and a boxed prompt whose line is the captain's steer on the
  * crewmate's lane. A shell-held stack entry like the record and the browser
@@ -75,10 +77,10 @@ const SURFACE: React.CSSProperties = {
   flexDirection: "column",
   overflowX: "hidden",
   overflowY: "auto",
-  background: "var(--acrylic-bg)",
+  backgroundColor: "var(--acrylic-bg)",
   backdropFilter: "var(--acrylic-blur)",
   WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  border: "var(--acrylic-line) solid var(--acrylic-border)",
   borderRadius: "var(--radius-l)",
   boxShadow: "var(--acrylic-shadow)",
 };
@@ -243,6 +245,14 @@ function StatusLine({
  * never the box a letter is being typed into (docs/renderer.md, "Long
  * lists").
  */
+/** What the empty field asks for, by the helper's own name where its work names one. */
+function placeholderWords(working: boolean, helper: string | undefined): string {
+  if (!helper) return working ? WORDS.placeholderWorking : WORDS.placeholderIdle;
+  return working
+    ? m.crewmatePlaceholderWorkingNamed({ helper })
+    : m.crewmatePlaceholderIdleNamed({ helper });
+}
+
 const Composer = memo(function Composer({
   taskId,
   working,
@@ -262,6 +272,8 @@ const Composer = memo(function Composer({
   // The notes on the task's running page wait here when no card is beside it, and leave with
   // the line (docs/task-browser.md, "Pointing at a page").
   const pageNotes = pageQueue(taskId);
+  const helper = useHelperOf(taskId);
+  const fieldWords = helper ? m.crewmateFieldNamed({ helper }) : WORDS.field;
   // One draft, one send and one refusal per task under that key, whichever of its boxes is on
   // screen: the Crewmate tab's or the browser dock's, and a file read after one closed still
   // lands in the draft.
@@ -483,11 +495,9 @@ const Composer = memo(function Composer({
           </span>
           <ComposerField
             fieldRef={field}
-            aria-label={WORDS.field}
+            aria-label={fieldWords}
             messageField="reply"
-            placeholder={
-              compact ? WORDS.field : working ? WORDS.placeholderWorking : WORDS.placeholderIdle
-            }
+            placeholder={compact ? fieldWords : placeholderWords(working, helper)}
             value={draft}
             // Held, not disabled, while the line sends: a disabled field drops the focus.
             readOnly={sending}
@@ -548,8 +558,12 @@ const Composer = memo(function Composer({
             </span>
           )}
           <span className="to" data-crew-sends="">
-            {notes.length > 0 ? sendNotesLabel(notes.length) : WORDS.sendsTo} ·{" "}
-            <KeyCap>{thisDesktop().mac ? "↩" : "Enter"}</KeyCap>
+            {notes.length > 0
+              ? sendNotesLabel(notes.length)
+              : helper
+                ? m.crewmateSendsToNamed({ helper })
+                : WORDS.sendsTo}{" "}
+            · <KeyCap>{thisDesktop().mac ? "↩" : "Enter"}</KeyCap>
           </span>
         </div>
       </div>
@@ -609,6 +623,7 @@ export function CrewmateView({
   );
   const { value: live } = useTaskRead<CrewLive>("tasks.crewmate.live", taskId);
   const modelName = useModelNames();
+  const helper = titled(useHelperOf(taskId));
   const facts = useMemo(
     () => (detail ? taskFactsOf(detail, modelName) : null),
     [detail, modelName],
@@ -710,7 +725,7 @@ export function CrewmateView({
           aria-keyshortcuts={foldKeys["aria-keyshortcuts"]}
           onClick={(event) => dock.onToggle(true, event.detail === 0)}
         >
-          <span data-thread-cue-who="">{m.cardCrewmateSurface()}</span>
+          <span data-thread-cue-who="">{helper}</span>
           <span data-thread-cue-said="" title={preview || undefined}>
             {preview}
           </span>
@@ -780,13 +795,9 @@ export function CrewmateView({
   );
   if (dock) {
     return (
-      <section
-        data-browser-crew=""
-        className="fm-crew-browser"
-        aria-label={m.cardCrewmateSurface()}
-      >
+      <section data-browser-crew="" className="fm-crew-browser" aria-label={helper}>
         <div className="fm-crew-browser-head">
-          {m.cardCrewmateSurface()}
+          {helper}
           <IconButton
             label={m.cardThreadCollapse()}
             {...foldKeys}
@@ -805,9 +816,10 @@ export function CrewmateView({
   return (
     <section
       ref={surface}
+      data-card-shell=""
       data-task-crewmate={taskId}
       data-crew-state={state}
-      aria-label={m.cardCrewmateSurface()}
+      aria-label={helper}
       style={SURFACE}
     >
       <RecordPaneChrome

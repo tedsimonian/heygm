@@ -56,7 +56,7 @@
   "remoteLoginLeaveStays": "Le travail jamais fusionné reste là-bas. Si ce GM répond encore, rien ne change.",
   "remoteLoginLeftOther": "{device} a quitté l’autre GM pour lequel il travaillait.",
   "remoteLoginLeftOtherKept": "{device} a quitté l’autre GM pour lequel il travaillait. Son travail non fusionné reste là-bas.",
-  "remoteLoginLeftOtherUnremoved": "HeyGM n’a pas pu retirer tout ce qu’il avait configuré sur {device} pour l’autre second.",
+  "remoteLoginLeftOtherUnremoved": "HeyGM n’a pas pu retirer tout ce qu’il avait configuré sur {device} pour l’autre GM.",
   "remoteLoginLettingIn": "Autorisation de la clé propre d’HeyGM sur {address}.",
   "remoteLoginLettingInRow": "Autorisation de la clé propre d’HeyGM sur {address}…",
   "remoteLoginNeedsTools": "{name} a besoin de {names} avant de pouvoir exécuter le travail de votre GM.",

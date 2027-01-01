@@ -14,7 +14,6 @@ import { isHostAssessment, isPlanCritique } from "@shared/planCritique";
 import type { RoundLines } from "@shared/provenance";
 import { formatDurationShort } from "@shared/quotaSignals";
 import {
-  autonomyForRecord,
   deliveryForRecord,
   opensPullRequest,
   type RepoDelivery,
@@ -67,7 +66,7 @@ import {
 import { deliverableOf } from "./workShape";
 
 /**
- * A policy, override, allowance, kept-copy, left-computer, quiet hand-over or Review carefully notice: guidance a turn
+ * A policy, override, allowance, kept-copy, left-computer, quiet hand-over or Review first notice: guidance a turn
  * carries, never a reason to start or resume one, nor the task moving.
  */
 export function isStandingNotice(row: InboxRow): boolean {
@@ -110,7 +109,7 @@ function sizeAt(head: string | undefined, lines: RoundLines | undefined): string
 export function outgrownSteerWords(first: RoundLines | undefined): string {
   // i18n-exempt: crew status served to the first mate, stays English
   return first
-    ? `; grown from ${roundLinesWords(first)} at its first review - before steering another repair or review of it, weigh its lines and what it builds against the plan it was built from, any size estimate and the captain's choices since, and once it has clearly outgrown them steer no more of that growth: an open review's reviewer asks the captain, and with none open steer the builder to ask on one decision card offering a smaller usable step, a simpler design keeping every guarantee, or going on as built; when the captain picks the simpler design, one builder owns it`
+    ? `; grown from ${roundLinesWords(first)} at its first review - before steering another repair or review of it, weigh its lines and what it builds against the plan it was built from, any size estimate and the user's choices since, and once it has clearly outgrown them steer no more of that growth: an open review's reviewer asks the user, and with none open steer the builder to ask on one decision card offering a smaller usable step, a simpler design keeping every guarantee, or going on as built; when the user picks the simpler design, one builder owns it`
     : "";
 }
 
@@ -193,7 +192,7 @@ const LINE_ANCHOR_SLACK_MS = 60_000;
  * where a task runs. Shares the crew's state through `CrewCore`.
  */
 export class CrewFacts {
-  private readonly ciFact = Symbol("crew check summary");
+  private readonly ciFact = Symbol("helper check summary");
   /**
    * The tasks whose computer refused a turn's words for want of its
    * person's yes (docs/managed-policy.md, "A yes on this computer"), by the
@@ -418,13 +417,16 @@ export class CrewFacts {
    * `SERVABLE_BOUND_MS` is not one: the sweep serves a due row within a
    * tick, so one left that long is a leftover nothing is serving, and
    * counting it would hide idle work for as long as it stays (INF-7116).
+   * A started task in the backlog keeps its rows until a Start, so there
+   * only a row a send let through (`admit`) counts.
    */
   servesTurn(taskId: string, now: number): boolean {
-    const fresh = this.core.options.inbox.deliverable(
-      taskId,
-      INBOX_ATTEMPT_MAX,
-      now - SERVABLE_BOUND_MS,
-    );
+    const through = this.inBacklog(taskId)
+      ? (this.sendBounds.get(taskId) ?? -1)
+      : Number.POSITIVE_INFINITY;
+    const fresh = this.core.options.inbox
+      .deliverable(taskId, INBOX_ATTEMPT_MAX, now - SERVABLE_BOUND_MS)
+      .filter((row) => row.id <= through);
     return this.served(taskId, fresh).length > 0;
   }
 
@@ -481,7 +483,7 @@ export class CrewFacts {
             : "its picture could not be read";
         this.core.options.broadcastEvent({
           type: "firstmate_note",
-          text: `A message to ${this.core.tasks.get(taskId)?.crewmate ?? "the crewmate"} is waiting: ${why} Send it again with the picture.`,
+          text: `A message to ${this.core.tasks.get(taskId)?.crewmate ?? "the helper"} is waiting: ${why} Send it again with the picture.`,
           taskId,
         });
       }
@@ -984,7 +986,7 @@ export class CrewFacts {
       const backlogWords = (how: string) =>
         stop
           ? // i18n-exempt: crew_status, served only to the first mate's model
-            `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate"}, in the backlog ${how}: ${stop.why}; until ${stop.until}${dependency ? `; ${dependency}` : ""}`
+            `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its helper"}, in the backlog ${how}: ${stop.why}; until ${stop.until}${dependency ? `; ${dependency}` : ""}`
           : // i18n-exempt: crew_status, served only to the first mate's model
             `started, in the backlog ${how}${dependency ? `; ${dependency}` : ""}`;
       const backlogSince =
@@ -1114,7 +1116,7 @@ export class CrewFacts {
         // rigor above is absent on the same rows for the same reason.
         ...(repo?.kind === "personal" || deliverableOf(record) !== "change"
           ? {}
-          : { autonomy: autonomyForRecord(record, repo?.autonomy) }),
+          : { autonomy: this.taskAutonomy(record.id) }),
       };
     });
   }

@@ -29,6 +29,7 @@ import { ElementType, parseDocument } from "htmlparser2";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { languageCompletionHeadings } from "../prompts/captainLanguage";
 import type { EmittedCard } from "./cardTool";
+import { oldNameRefusal } from "./personWords";
 
 /**
  * The emit_card boundary lint (contract v1.1; interaction P1 WI-11; one
@@ -134,7 +135,7 @@ const DECISION_ACTIONS_MIN = 2;
 const DECISION_ACTIONS_MAX = 3;
 
 function decisionActionsRefusal(all: EmittedCard["actions"]): string | undefined {
-  // The host's Review carefully rides beside its merge and discard
+  // The host's Review first rides beside its merge and discard
   // (INF-562), and its Critique beside a ready plan's choices (#426): each
   // is the app's offer, never a choice the author counts.
   const actions = all.filter((action) => !action.care && !action.critique);
@@ -144,7 +145,7 @@ function decisionActionsRefusal(all: EmittedCard["actions"]): string | undefined
     .map((action) => action.id)
     .join(", ")})`;
   return count < DECISION_ACTIONS_MIN
-    ? `${given}; add the other choice the captain could make beside your default, such as the alternative answer, or emit a note with no actions when nothing is asked.`
+    ? `${given}; add the other choice the user could make beside your default, such as the alternative answer, or emit a note with no actions when nothing is asked.`
     : `${given}; keep the ${DECISION_ACTIONS_MIN} or ${DECISION_ACTIONS_MAX} choices that matter, and ask anything finer as a question in the body.`;
 }
 
@@ -176,7 +177,7 @@ function escapedBodyRefusal(body: string): string | undefined {
  * the ask. A markup field and a script that makes one are both read.
  */
 export const PASSWORD_FIELD_REFUSAL =
-  "the body holds a password field, whose answer would reach you and the card's record; never ask for a secret on a card: ask to keep it in Secrets instead (ask_secret for the first mate, heygm-secrets-axi ask for a crewmate), and the app draws its own masked field.";
+  "the body holds a password field, whose answer would reach you and the card's record; never ask for a secret on a card: ask to keep it in Secrets instead (ask_secret for the GM, heygm-secrets-axi ask for a helper), and the app draws its own masked field.";
 
 const SCRIPTED_PASSWORD =
   /\btype\s*=\s*["'`]password["'`]|["'`]type["'`]\s*,\s*["'`]password["'`]/i;
@@ -550,7 +551,7 @@ export const PREANSWERED_WORDS = "arrives already answered";
 function preansweredRefusal(body: string): string | undefined {
   const first = preansweredQuestions(body)[0];
   if (!first) return undefined;
-  return `the required question "${first.name}" ${PREANSWERED_WORDS} (${first.answered}), so the captain could send it before reading the options; leave radio, checkbox and select questions unpicked - a select opens on an empty <option value="">Choose</option> - and put data-inf-recommended on the input or option you recommend.`;
+  return `the required question "${first.name}" ${PREANSWERED_WORDS} (${first.answered}), so the user could send it before reading the options; leave radio, checkbox and select questions unpicked - a select opens on an empty <option value="">Choose</option> - and put data-inf-recommended on the input or option you recommend.`;
 }
 
 /**
@@ -578,7 +579,7 @@ export const UNMARKED_SKIP_WORDS = "may be skipped but marks no option";
 function unmarkedSkipRefusal(body: string): string | undefined {
   const first = unmarkedSkippableQuestions(body)[0];
   if (!first) return undefined;
-  return `the question "${first.name}" ${UNMARKED_SKIP_WORDS}, so a skip would send nothing; put data-inf-recommended on the option you would act on if the captain skips it - the app shows it as Default and a skip sends it - or, when you need the captain's own answer, add required to the question.`;
+  return `the question "${first.name}" ${UNMARKED_SKIP_WORDS}, so a skip would send nothing; put data-inf-recommended on the option you would act on if the user skips it - the app shows it as Default and a skip sends it - or, when you need the user's own answer, add required to the question.`;
 }
 
 /**
@@ -677,7 +678,7 @@ function writeInRefusal(body: string): string | undefined {
     first.control === "select"
       ? `<option value="other" ${WRITE_IN_MARK}>Something else</option> as its last option`
       : `<label><input type="${first.control}" name="${first.name}" value="other" ${WRITE_IN_MARK}> Something else</label> as its last row`;
-  return `the question "${first.name}" ${WRITE_IN_GAP_WORDS}, so the captain has no way to write an answer that is none of them; give it ${row} - the app opens a text field under it once picked - or, when its options are the only possible answers, put ${OPTIONS_ONLY_MARK} on its <fieldset> or <select>.`;
+  return `the question "${first.name}" ${WRITE_IN_GAP_WORDS}, so the user has no way to write an answer that is none of them; give it ${row} - the app opens a text field under it once picked - or, when its options are the only possible answers, put ${OPTIONS_ONLY_MARK} on its <fieldset> or <select>.`;
 }
 
 /** A refusal's words for an author's control under the name of the app's own field's answer. */
@@ -708,7 +709,7 @@ function anythingElseRefusal(body: string): string | undefined {
   walk(document.children as unknown as DomNode[]);
   const staged = new RegExp(`inf\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
   if (!named && !staged) return undefined;
-  return `the name "${ANYTHING_ELSE_ANSWER}" ${ANYTHING_ELSE_TAKEN_WORDS}, which the app draws above the buttons and sends with the button the captain clicks; rename your control or setting, or drop it if it only asked for further comments.`;
+  return `the name "${ANYTHING_ELSE_ANSWER}" ${ANYTHING_ELSE_TAKEN_WORDS}, which the app draws above the buttons and sends with the button the user clicks; rename your control or setting, or drop it if it only asked for further comments.`;
 }
 
 /**
@@ -892,7 +893,7 @@ export const NOTE_NAMES_TASK_REFUSAL =
 /** A typed fact: a related task must name a record. */
 export function unknownRelatedRefusal(ref: string): string {
   // i18n-exempt: served to the first mate in English
-  return `unknown related task "${ref}"; use a task id or key from the about line, the context's crew or open cards, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`;
+  return `unknown related task "${ref}"; use a task id or key from the about line, the context's helpers or open cards, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`;
 }
 
 /**
@@ -929,7 +930,7 @@ export function settleNeedsTaskRefusal(
  * out are a legitimate Firstmate card, and by then the completion card exists.
  */
 export function crewmateOwesCompletionRefusal(taskId: string): string {
-  return `task ${taskId} still has its own crewmate, and a crewmate's merge card is the one merge decision for each of its pull requests: steer it with ${seatTool("steer_crewmate")} to emit that card (or revise it), instead of carrying a merge effect yourself.`;
+  return `task ${taskId} still has its own helper, and a helper's merge card is the one merge decision for each of its pull requests: steer it with ${seatTool("steer_crewmate")} to emit that card (or revise it), instead of carrying a merge effect yourself.`;
 }
 
 /**
@@ -953,12 +954,12 @@ export function steerNotAnswerRefusal(
   typed = false,
 ): string {
   // i18n-exempt: a refusal served to the first mate model alone, which stays English
-  const onScreen = `task ${taskId} already has its crewmate's card "${card.title}" (${card.id}) on screen`;
+  const onScreen = `task ${taskId} already has its helper's card "${card.title}" (${card.id}) on screen`;
   // i18n-exempt: a refusal served to the first mate model alone, which stays English
-  const steer = `Steer the crewmate with ${seatTool("steer_crewmate")} when the work is its to do.`;
+  const steer = `Steer the helper with ${seatTool("steer_crewmate")} when the work is its to do.`;
   if (typed) {
     // i18n-exempt: a refusal served to the first mate model alone, which stays English
-    return `${onScreen}. When this card answers the message the captain typed to you, send it again with answering true: a line on that card does not answer that message. Otherwise write on that card instead of a second one beside it: read it with ${seatTool("tasks")} card, then ${seatTool("emit_card")} with id ${card.id}, with its expected_revision to revise it or with reply alone to write in its thread. ${steer}`;
+    return `${onScreen}. When this card answers the message the user typed to you, send it again with answering true: a line on that card does not answer that message. Otherwise write on that card instead of a second one beside it: read it with ${seatTool("tasks")} card, then ${seatTool("emit_card")} with id ${card.id}, with its expected_revision to revise it or with reply alone to write in its thread. ${steer}`;
   }
   // i18n-exempt: a refusal served to the first mate model alone, which stays English
   return `${onScreen}: write on that card instead of a second one beside it. Read it with ${seatTool("tasks")} card, then ${seatTool("emit_card")} with id ${card.id}: with its expected_revision to revise it, or with reply alone to answer in its thread. ${steer}`;
@@ -977,7 +978,7 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
   // (INF-2714); its tasks ride `related`, each of which must name a record.
   if (card.taskId && context.taskExists && !context.taskExists(card.taskId)) {
     // i18n-exempt: served to the first mate in English
-    return `unknown task_id "${card.taskId}"; use a task id from the about line, the context's crew or open cards, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`;
+    return `unknown task_id "${card.taskId}"; use a task id from the about line, the context's helpers or open cards, ${seatTool("crew_status")}, or ${seatWords("the tasks tool")}.`;
   }
   if (
     card.actions.length === 0 &&
@@ -1000,7 +1001,7 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
     (action) => action.effect?.kind === "open" && action.effect.target === "browser",
   );
   if (browserOpen) {
-    return `action "${browserOpen.id}" opens a task's browser, which only that task's crewmate may ask the captain to take over; declare open on settings, subscriptions or projects, or no effect.`;
+    return `action "${browserOpen.id}" opens a task's browser, which only that task's helper may ask the user to take over; declare open on settings, subscriptions or projects, or no effect.`;
   }
 
   // WI-12 steer-not-answer: a task whose crewmate already carded it gets
@@ -1042,7 +1043,7 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
     return crewmateOwesCompletionRefusal(card.taskId);
   }
 
-  return lintCardShape(card);
+  return lintCardShape(card) ?? oldNameRefusal(`${card.title} ${card.body}`);
 }
 
 type PictureDeclaration = {
@@ -1140,7 +1141,7 @@ export function lintCrewmateCard(
   card: ShapedCard,
   options: { rigor?: Rigor; tieredStory?: boolean } = {},
 ): string | undefined {
-  const shapeRefusal = lintCardShape(card);
+  const shapeRefusal = lintCardShape(card) ?? oldNameRefusal(`${card.title} ${card.body}`);
   if (shapeRefusal) return shapeRefusal;
   const untagged = untaggedNewMark(card.body);
   if (untagged) return untaggedNewMarkRefusal(untagged);
@@ -1173,7 +1174,7 @@ export function lintCrewmateCard(
     if (at === Number.POSITIVE_INFINITY) {
       const named =
         inLanguage && inLanguage.join() !== outline.join()
-          ? `${outline.join(", ")}, or in the captain's language ${inLanguage.join(", ")},`
+          ? `${outline.join(", ")}, or in the user's language ${inLanguage.join(", ")},`
           : outline.join(", ");
       return `the merge card is missing the "${heading}" heading in order; give the body headed sections ${named} in that order, with the answer in the title alone.`;
     }

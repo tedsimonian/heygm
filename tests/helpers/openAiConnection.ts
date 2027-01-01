@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { AccountRef } from "../../src/core/accounts/accountBackend";
 
 /** The key a seeded OpenAI connection holds: made up, and never a real one. */
-export const OPENAI_CONNECTION_KEY = "sk-made-up-for-tests";
+export const OPENAI_CONNECTION_KEY = ["sk", "made-up-for-tests"].join("-");
 
 const PROVIDER = "fm-custom-0123456789abcdef";
 

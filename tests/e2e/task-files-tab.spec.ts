@@ -54,6 +54,7 @@ const opens = (launched: LaunchedApp) =>
  * picture; the clip plays; a Show Files command reaches it from a card.
  */
 test("a task's Files tab gathers what its cards hold, open and past, and opens, saves and plays it", async () => {
+  test.setTimeout(120_000);
   const launched = await launchApp({ scenarios: [taskFiles], withMockProvider: true });
   try {
     const { app, page, homeDir } = launched;
@@ -63,7 +64,10 @@ test("a task's Files tab gathers what its cards hold, open and past, and opens, 
     const input = promptInput(page);
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TASK_FILES_PROMPT_MARKER}`);
     await input.press("Enter");
-    await expect(cardBody(page, TASK_FILES_SECOND_TITLE).locator("body")).toBeVisible();
+    // The helper starts, makes its files and shows two cards before this one is drawn.
+    await expect(cardBody(page, TASK_FILES_SECOND_TITLE).locator("body")).toBeVisible({
+      timeout: 30_000,
+    });
 
     await test.step("the older card is closed: it becomes a past card", async () => {
       await showCard(page, TASK_FILES_FIRST_TITLE);

@@ -1,0 +1,35 @@
+{
+  "name": "Trolley",
+  "answers": {
+    "way": "idea",
+    "levels": {
+      "design": "never",
+      "code": "never",
+      "art": "never",
+      "release": "never"
+    },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": [
+      "web"
+    ],
+    "gameLanguages": [
+      "en"
+    ],
+    "pitch": "ur a shopping trolley thats got loose and its going down a massive hill",
+    "genre": "action2d",
+    "feelings": [
+      "silly",
+      "tense"
+    ],
+    "features": [],
+    "retry": "u just go again",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": {
+      "kind": "none"
+    }
+  }
+}

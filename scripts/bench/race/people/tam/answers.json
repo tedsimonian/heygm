@@ -1,0 +1,35 @@
+{
+  "name": "Mower Saturday",
+  "answers": {
+    "way": "idea",
+    "levels": {
+      "design": "never",
+      "code": "never",
+      "art": "never",
+      "release": "never"
+    },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": [
+      "web"
+    ],
+    "gameLanguages": [
+      "en"
+    ],
+    "pitch": "A racing game with ride-on lawnmowers, like the race we do for real once a year in a field.",
+    "genre": "action2d",
+    "feelings": [
+      "silly",
+      "tense"
+    ],
+    "features": [],
+    "retry": "The race finishes and you line up for another one.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": {
+      "kind": "none"
+    }
+  }
+}

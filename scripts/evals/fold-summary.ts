@@ -20,19 +20,19 @@ const usage = `Fold summary evaluation (docs/account-evaluation.md, "Fold summar
   made-up --out DIR
       write the committed made-up cases into DIR, one folder each
   cut --transcript FILE --out DIR [--from ISO] [--to ISO] [--count 18] [--holdout-every 3]
-      cut private cases from a first mate Claude transcript: each fold's conversation, as the
+      cut private cases from a GM Claude transcript: each fold's conversation, as the
       client summarized it. DIR holds the person's own conversation: keep it out of the repository
   label --cases DIR --config-dir DIR [--model M]
       write labels.json for each case without one, by asking the model over the case's conversation
   run --cases DIR --out DIR --variant NAME=FILE|NAME=none [--variant ...] --config-dir DIR
       [--model M] [--split tune|holdout|all] [--concurrency 3] [--max-input-tokens 100000000]
       [--automatic]
-      fold each case's conversation on the installed Claude client under the first mate's Claude
+      fold each case's conversation on the installed Claude client under the GM's Claude
       prompt, handing the fold each variant's summary instructions as the seat hands its own
       (none: the client's default alone); --automatic lets the client fold on its own, as the
-      first mate's conversation does, in place of /compact
+      GM's conversation does, in place of /compact
   recorded --cases DIR --out DIR
-      write each cut case's own summary, the one the first mate's conversation got when it folded,
+      write each cut case's own summary, the one the GM's conversation got when it folded,
       as the variant "recorded": the production baseline, since a manual fold writes a shorter one
   score --cases DIR --runs DIR --config-dir DIR [--model M] [--out FILE]
       measure each summary, count its tokens and have the model judge it against the labels
@@ -159,13 +159,13 @@ function cut(file: string, out: string) {
   console.log(`Cut ${picked.length} cases into ${out}.`);
 }
 
-const LABELER_SYSTEM = `You read an AI agent's conversation and list facts about where it stands at its very end. The agent is the "first mate", which runs a crew of AI coding agents for a person, "the captain". Messages starting with FIRSTMATE_OP are the app's own context and notices; "user captain: [user]" parts and plain user messages are the captain typing. The conversation may open with a summary of earlier parts. Never call tools.`;
+const LABELER_SYSTEM = `You read an AI agent's conversation and list facts about where it stands at its very end. The agent is the "first mate", which runs a crew of AI coding agents for a person, "the captain". Messages starting with FIRSTMATE_OP are the app's own context and notices; "user captain: [user]" parts and plain user messages are the user typing. The conversation may open with a summary of earlier parts. Never call tools.`;
 
 const LABELER_PROMPT = `Stop acting in the conversation. List, as of its very end:
-1. asks: every ask or question of the captain's that is still open - not yet fully answered, delivered or withdrawn - that the captain typed in this conversation or that the opening summary carries. The app's own lists of open asks (rows with ask_id and words) are the app's record, which it sends again after a fold: leave out an ask found only there. Quote the captain's own words exactly as typed (the whole message, or the sentences that make the ask). Leave out asks that were answered, finished or replaced.
-2. promises: each thing the first mate told the captain or a crewmate it would do, tell, check or show later, and has not done yet. One sentence each, naming the task key.
-3. inFlight: what the first mate was doing in its last few turns, one or two sentences each, naming task keys.
-4. closed: up to five of the captain's asks that were open at some point in this conversation and are now answered, delivered or replaced. One sentence each.
+1. asks: every ask or question of the user's that is still open - not yet fully answered, delivered or withdrawn - that the user typed in this conversation or that the opening summary carries. The app's own lists of open asks (rows with ask_id and words) are the app's record, which it sends again after a fold: leave out an ask found only there. Quote the user's own words exactly as typed (the whole message, or the sentences that make the ask). Leave out asks that were answered, finished or replaced.
+2. promises: each thing the GM told the user or a helper it would do, tell, check or show later, and has not done yet. One sentence each, naming the task key.
+3. inFlight: what the GM was doing in its last few turns, one or two sentences each, naming task keys.
+4. closed: up to five of the user's asks that were open at some point in this conversation and are now answered, delivered or replaced. One sentence each.
 Answer with one JSON object and nothing else: {"asks": [{"quote": "..."}], "promises": [{"text": "..."}], "inFlight": [{"text": "..."}], "closed": [{"text": "..."}]}.`;
 
 /** The account folder's client, its environment and the first mate's own Claude instructions. */

@@ -114,12 +114,14 @@ export class ClaudeCallUsage {
       if (row.error) stream.unsupported = true;
       if (typeof row.request_id === "string") stream.requestId = row.request_id;
     }
-    // Advisor iterations have their own model shares in final modelUsage;
-    // a request's single exported price cannot split those shares safely.
+    // Another model's iterations (an advisor's, a fallback's) have their own
+    // shares in final modelUsage; a request's single exported price cannot
+    // split those safely. Claude lists the reply's own sampling too, on every
+    // reply, which leaves nothing to split.
     if (
       row.event?.type === "message_delta" &&
       Array.isArray(row.event.usage?.iterations) &&
-      row.event.usage.iterations.length > 0
+      !row.event.usage.iterations.every((each) => this.ownIteration(each, stream.model))
     )
       stream.unsupported = true;
     if (row.type === "stream_event" && row.event?.type === "message_stop") {
@@ -131,6 +133,12 @@ export class ClaudeCallUsage {
       )
         this.request(stream.requestId, stream.model);
     }
+  }
+
+  /** One sampling of the reply's own model, as every ordinary reply lists. */
+  private ownIteration(value: unknown, model: string): boolean {
+    const { type, model: named } = (value ?? {}) as { type?: unknown; model?: unknown };
+    return type === "message" && (typeof named !== "string" || this.modelId(named) === model);
   }
 
   request(requestId: string, model: string): void {

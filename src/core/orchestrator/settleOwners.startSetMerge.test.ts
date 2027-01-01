@@ -1,10 +1,9 @@
 /**
- * INF-15301's approved plan, part start-merge-setting, with the captain's pick
- * "Set at start; only a named exception or risk rule holds it": a task the
- * first mate set at its start to merge by itself under a heard direction's
- * item shows its merge card, the app reads the merge question, and merges at
- * green on an unsure answer, naming the direction and item on the card; the
- * merge question's ask naming that direction, or an unclear kept reading of
+ * A task the first mate set at its start to merge by itself under a heard
+ * direction's item shows its merge card, the app reads the merge question, and
+ * merges at green only when the answer is that this direction covers the
+ * change, naming the direction and item on the card. An unsure answer, an ask
+ * naming any direction, or an unclear kept reading of
  * it, keeps the card for the captain's click with the reason on it. Drives a
  * real CrewSupervisor and change delivery through the kept merge fixture
  * (tests/helpers/crewHarnessGit.ts), a real project folder.
@@ -44,7 +43,11 @@ const DOCS = {
  * A start-set task's merge card, offered with the merge question answering
  * `merge` and each direction's reading answering `reading`.
  */
-async function offered(reading: string, merge: Pick<DecisionAnswer, "value" | "outcome">) {
+async function offered(
+  reading: string,
+  merge: Pick<DecisionAnswer, "value" | "outcome">,
+  setBy: "direction" | "project" = "direction",
+) {
   let on = false;
   const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
     const serving = nativeServing(questions, "meter-decision-model");
@@ -69,16 +72,19 @@ async function offered(reading: string, merge: Pick<DecisionAnswer, "value" | "o
         fileStats: async () => [{ path: "src/meter/batch.ts", status: "M", added: 6, deleted: 2 }],
       }) as unknown as ComputerCopiesSide,
   });
-  h.tasks.updateFields(
-    h.taskId,
-    {
-      policies: {
-        autonomy: true,
-        autonomyDirection: { id: FIXES.id, revision: FIXES.revision, item: "1" },
+  if (setBy === "project")
+    h.repos.configure(h.tasks.get(h.taskId)?.repoId ?? "", { autonomy: true });
+  else
+    h.tasks.updateFields(
+      h.taskId,
+      {
+        policies: {
+          autonomy: true,
+          autonomyDirection: { id: FIXES.id, revision: FIXES.revision, item: "1" },
+        },
       },
-    },
-    "firstmate",
-  );
+      "firstmate",
+    );
   on = true;
   // The fixture's first card went up before the task was set to merge by
   // itself; an open merge card for the same pull request would supersede the
@@ -93,18 +99,33 @@ async function offered(reading: string, merge: Pick<DecisionAnswer, "value" | "o
 }
 
 describe("a task set at its start to merge by itself under a direction", () => {
-  it("merges at green on an unsure answer and names the direction and item on its card", async () => {
-    const { h, card } = await offered("none", { value: "unsure", outcome: "abstained" });
+  it("merges at green when the question says the direction covers it, naming the direction and item on its card", async () => {
+    const { h, card } = await offered("none", {
+      value: `merge:d:${FIXES.id}`,
+      outcome: "answered",
+    });
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
     expect(card()?.body).toContain(
       "Set by your GM at the start, from item 1 of your direction d:d-meter-fixes.",
     );
   });
 
-  it("merges when the merge question answers ask naming another direction", async () => {
-    const { h, card } = await offered("none", { value: `ask:d:${DOCS.id}`, outcome: "answered" });
-    await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
-    expect(card()?.actions).toEqual([]);
+  // The maintainer's rule: always ask when the person gave no clear yes before.
+  it.each([
+    ["cannot tell", { value: "unsure", outcome: "abstained" as const }],
+    ["fails", { value: "unsure", outcome: "failed" as const }],
+    ["finds no direction covering it", { value: "none", outcome: "answered" as const }],
+    [
+      "answers ask naming another direction",
+      { value: `ask:d:${DOCS.id}`, outcome: "answered" as const },
+    ],
+  ])("keeps the card for the user when the merge question %s", async (_when, answer) => {
+    const { h, card } = await offered("none", answer);
+    await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
+    expect(card()?.body).toContain(
+      "HeyGM could not tell whether you allowed this merge, so it asks you.",
+    );
+    expect(h.forge.merges).toEqual([]);
   });
 
   it("keeps the card for the captain when the merge question answers ask naming that direction", async () => {
@@ -113,7 +134,9 @@ describe("a task set at its start to merge by itself under a direction", () => {
       outcome: "answered",
     });
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
-    expect(card()?.body).toContain("Your direction d:d-meter-fixes leaves this merge to you.");
+    expect(card()?.body).toContain(
+      "You asked to decide about changes like this yourself, so it waits for your yes.",
+    );
     expect(h.forge.merges).toEqual([]);
   });
 
@@ -124,5 +147,29 @@ describe("a task set at its start to merge by itself under a direction", () => {
       "The decision model has no clear risk reading of your direction d:d-meter-fixes, so this merge asks you.",
     );
     expect(h.forge.merges).toEqual([]);
+  });
+});
+
+describe("a task in a project set to merge on its own, with standing directions", () => {
+  it.each([
+    ["cannot tell", "abstained" as const],
+    ["fails", "failed" as const],
+  ])(
+    "asks the user when the merge question %s, and their click merges it",
+    async (_when, outcome) => {
+      const { h, card } = await offered("none", { value: "unsure", outcome }, "project");
+      await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
+      expect(card()?.body).toContain(
+        "HeyGM could not tell whether you allowed this merge, so it asks you.",
+      );
+      expect(h.forge.merges).toEqual([]);
+      h.supervisor.cardActions.act(card()?.id ?? "", "merge");
+      await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
+    },
+  );
+
+  it("merges on the project's setting when no direction covers the change", async () => {
+    const { h } = await offered("none", { value: "none", outcome: "answered" }, "project");
+    await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
   });
 });

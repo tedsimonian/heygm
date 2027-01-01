@@ -112,7 +112,7 @@ export function noModelHere(routed: RouteResult): Error {
     spentStartError(routed, LOCAL_MACHINE_ID, HERE.This, m.cardSpentStartHere()) ??
     // i18n-exempt: a start's failure, served to the first mate's model and kept as the reason
     new NoModel(
-      "No signed-in model can take this task now. Check your accounts and their allowance in Settings → Intelligence.",
+      "No signed-in model can take this task now. Check your accounts and their allowance in Settings → AI and spending.",
       LOCAL_MACHINE_ID,
     )
   );
@@ -129,7 +129,7 @@ export function noModelThere(routed: RouteResult, deviceId: string, who = "That 
     spentStartError(routed, deviceId, who, who) ??
     // i18n-exempt: a start's failure, served to the first mate's model and kept as the reason
     new NoModel(
-      `${who} has no subscription of its own that can take this task now. Sign it in to one in Settings → Intelligence.`,
+      `${who} has no subscription of its own that can take this task now. Sign it in to one in Settings → AI and spending.`,
       deviceId,
     )
   );
@@ -677,7 +677,7 @@ export class SpentStarts {
  * starts: the tasks it stopped, when it resets, and a button for each model
  * signed in there with room, whose click holds until the reset. With no
  * model that has room it is a note. A start whose record its failure
- * discarded, such as a Review carefully press, leaves nothing to list: the
+ * discarded, such as a Review first press, leaves nothing to list: the
  * choice then covers only the next starts there, so the card says to start
  * the work again, and with no reset to hold it until it is a note. Beside
  * listed tasks (`unlisted`), it says the same of the work it cannot list.

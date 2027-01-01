@@ -6,7 +6,7 @@ import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { seedProject } from "../../src/core/workspace/seedProject";
-import { COMPUTERS_PER_PAGE } from "../../src/renderer/src/character/crew/computers";
+import { COMPUTERS_PER_PAGE } from "../../src/renderer/src/character/crew/roster";
 import type { DeviceGrant } from "../../src/shared/devices";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -17,6 +17,7 @@ import { expectClearOf, intersects, type Rect, resizeWindow, within } from "./la
 import { promptInput } from "./prompt";
 import { expandDock, expectRecordBody, hideRecord, recordCard } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 function crewTargets(page: import("@playwright/test").Page) {
@@ -32,6 +33,24 @@ function crewTargets(page: import("@playwright/test").Page) {
         };
       }),
     );
+}
+
+/**
+ * Everyone the list of a computer, or of the tray, names: opened and walked
+ * from the keyboard, as someone without a pointer does.
+ */
+async function listed(page: Page, place: string): Promise<string[]> {
+  const list = page.locator("[data-crew-closer]");
+  await pressKey(page.locator(`[data-crew-place="${place}"]`), "Enter");
+  await expect(list).toHaveAttribute("data-crew-closer", place);
+  const every = list.getByRole("button", { name: /^Show all/ });
+  if (await every.count()) await pressKey(every, "Enter");
+  const ids = await list
+    .locator("[data-crew-closer-mate]")
+    .evaluateAll((rows) => rows.map((row) => row.getAttribute("data-crew-closer-mate") ?? ""));
+  await page.keyboard.press("Escape");
+  await expect(list).toHaveCount(0);
+  return ids;
 }
 
 function union(boxes: Rect[]): Rect {
@@ -50,7 +69,7 @@ test("actual task placement groups work computers, and keyboard inspection opens
   const userDataDir = clusterFixture([4, 6, 2], peers);
   // With crew labels off each crewmate's target is a box on its glyph, which
   // this test reads as where the crewmate sits; a label stands above its
-  // glyph and is as wide as its words (docs/crew-orbits.md, "Crew labels").
+  // glyph and is as wide as its words (docs/crew-stage.md, "Crew labels").
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
   settings.setAppearance({ ...settings.getAppearance(), crewLabels: "off" });
@@ -61,7 +80,8 @@ test("actual task placement groups work computers, and keyboard inspection opens
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const devices = await page.evaluate(() => window.heygm.devices.list());
     expect(board.tasks.filter((task) => task.status === "active")).toHaveLength(12);
-    await expect(page.locator("[data-computer-cluster]")).toHaveCount(3);
+    // The GM's own board is this computer's and carries no name.
+    await expect(page.locator("[data-computer-cluster]")).toHaveCount(2);
     // Another computer's crew sit beyond the home formation, never inside it
     // or on a home crewmate.
     await expect
@@ -114,7 +134,7 @@ test("actual task placement groups work computers, and keyboard inspection opens
     await expect(page.locator("[data-computer-cluster]").filter({ visible: true })).toHaveCount(0);
     await expect(crewSummary(page)).toHaveCount(0);
     await hideRecord(page).click();
-    await expect(page.locator("[data-computer-cluster]").filter({ visible: true })).toHaveCount(3);
+    await expect(page.locator("[data-computer-cluster]").filter({ visible: true })).toHaveCount(2);
     await resizeWindow(app.app, page, { width: 960, height: 700 });
     await focusOn(target);
     await expect(crewSummary(page)).toHaveAttribute("data-crew-summary", task.id);
@@ -124,47 +144,49 @@ test("actual task placement groups work computers, and keyboard inspection opens
   }
 });
 
-/** Eight computers with work: this Mac and seven others, past one page. */
-const ROSTER = [2, 1, 1, 1, 1, 1, 1, 1];
+/** Thirteen computers with work: this one and twelve others, past one page. */
+const ROSTER = [2, ...Array.from({ length: COMPUTERS_PER_PAGE + 1 }, () => 1)];
 
 test("computer paging keeps every task reachable by keyboard without limiting the roster", async () => {
   const app = await launchApp({
     userDataDir: clusterFixture(ROSTER),
     withMockProvider: true,
   });
-  // Each page shows this Mac and the next others, up to the stage's own page size.
+  // Each page shows this computer and the next others, up to the stage's own page size.
   const others = ROSTER.length - 1;
   const shownOn = (pageIndex: number) =>
-    1 + Math.min(COMPUTERS_PER_PAGE - 1, others - pageIndex * (COMPUTERS_PER_PAGE - 1));
+    Math.min(COMPUTERS_PER_PAGE - 1, others - pageIndex * (COMPUTERS_PER_PAGE - 1));
   try {
     const { page } = app;
     const board = await page.evaluate(() => window.heygm.tasks.board());
+    const active = board.tasks.filter((task) => task.status === "active");
     const seen = new Set<string>();
     for (let pageIndex = 0; pageIndex < 2; pageIndex++) {
-      await expect(page.locator("[data-computer-cluster]")).toHaveCount(shownOn(pageIndex));
-      const computerIds = await page
-        .locator("[data-computer-cluster]")
-        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-computer-cluster")));
-      const pageTasks = board.tasks.filter(
-        (task) =>
-          task.status === "active" && computerIds.includes(task.executionDeviceId ?? "home"),
-      );
-      const targets = page.locator("[data-crew-model-name]").filter({ visible: true });
-      await expect(targets).toHaveCount(pageTasks.length);
-      for (const task of pageTasks) {
+      const clusters = page.locator("[data-computer-cluster]");
+      await expect(clusters).toHaveCount(shownOn(pageIndex));
+      // This computer's own stand on its board, there to point at on every page.
+      for (const task of active.filter((task) => task.executionDeviceId === null)) {
         const target = page.locator(`[data-crew-model-name="${task.id}"]`);
-        seen.add(task.id);
         await focusOn(target);
         await expect(crewSummary(page)).toHaveAttribute("data-crew-summary", task.id);
         await pressKey(target, "Escape");
+        seen.add(task.id);
+      }
+      // So many others are consoles, whose lists name their crew.
+      const ids = await clusters.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("data-computer-cluster")),
+      );
+      for (const id of ids) {
+        const own = active.filter((task) => task.executionDeviceId === id).map(({ id }) => id);
+        expect(own.length).toBeGreaterThan(0);
+        expect((await listed(page, `@${id}`)).sort()).toEqual(own.sort());
+        for (const task of own) seen.add(task);
       }
       if (pageIndex === 0) await runFromSearch(app.app, page, "computers.next");
     }
-    expect(seen).toEqual(
-      new Set(board.tasks.filter((task) => task.status === "active").map((task) => task.id)),
-    );
+    expect(seen).toEqual(new Set(active.map((task) => task.id)));
     await runFromSearch(app.app, page, "computers.previous");
-    await expect(page.locator("[data-computer-cluster]")).toHaveCount(6);
+    await expect(page.locator("[data-computer-cluster]")).toHaveCount(shownOn(0));
   } finally {
     await app.close();
   }
@@ -181,7 +203,15 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const active = board.tasks.filter((task) => task.status === "active");
     expect(active).toHaveLength(64);
-    await expect(page.locator("[data-crew-model-name]").filter({ visible: true })).toHaveCount(64);
+    // Of this computer's own the table draws as many as it has room for, and a
+    // number counts the others; the other computers keep theirs in their consoles.
+    const counted = async () => {
+      const piled = await page.locator('canvas[data-crew-layer="near"]').getAttribute("data-piled");
+      return Number(/(?:^| )tray:(\d+)/.exec(piled ?? "")?.[1] ?? 0);
+    };
+    await expect
+      .poll(async () => (await crewTargets(page)).length + (await counted()))
+      .toBe(active.filter((task) => task.executionDeviceId === null).length);
     // The whole scene shrinks to the narrow window: every crewmate stays inside it.
     const viewport = await page.evaluate(() => ({
       x: 0,
@@ -209,13 +239,14 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
           .map((t) => `${t.computer} at ${Math.round(t.box.x)},${Math.round(t.box.y)}`);
       })
       .toEqual([]);
-    for (const task of active.filter((task) => task.id.endsWith("-0"))) {
-      const target = page.locator(`[data-crew-model-name="${task.id}"]`);
-      await expect(target).toHaveAttribute("data-crew-computer", task.executionDeviceId ?? "home");
-      await focusOn(target);
-      await expect(crewSummary(page)).toHaveAttribute("data-crew-summary", task.id);
-      await pressKey(target, "Escape");
-    }
+    // Everyone has a row in the list of the place they are at.
+    const places = [
+      "tray",
+      ...new Set(active.flatMap(({ executionDeviceId: id }) => (id === null ? [] : [`@${id}`]))),
+    ];
+    const seen: string[] = [];
+    for (const place of places) seen.push(...(await listed(page, place)));
+    expect(seen.sort()).toEqual(active.map((task) => task.id).sort());
   } finally {
     await app.close();
   }
@@ -223,9 +254,7 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
 
 /**
  * The arrows the near crew layer drew, as the stage names each one it paints
- * (`data-crew-arrows`, `kind:from>to`, stageReadings.ts), sorted. Which color
- * each kind is drawn in is `drawDependencyLink`'s, held by its unit test in
- * `crewmate.test.ts`; this journey holds which arrows the stage draws
+ * (`data-crew-arrows`, `kind:from>to`), sorted: which arrows the stage draws
  * between computers (INF-2456, in place of counting canvas pixel hues).
  */
 async function drawnArrows(page: import("@playwright/test").Page): Promise<string[]> {
@@ -268,7 +297,7 @@ test("a wait and a review between computers draw their arrows across the stage",
       [byId.get("sample-1-0")?.key, byId.get("sample-1-1")?.key].sort(),
     );
     expect(byId.get("review")?.reviewOf).toBe("sample-0-1");
-    await expect(page.locator("[data-computer-cluster]")).toHaveCount(2);
+    await expect(page.locator("[data-computer-cluster]")).toHaveCount(1);
     const other = byId.get("review")?.executionDeviceId;
     if (!other) throw new Error("The review fixture is not on the other computer");
     for (const id of ["sample-1-0", "sample-1-1", "review"])
@@ -319,7 +348,7 @@ function twoProjectFixture(peers?: DeviceGrant[]): string {
       worktreeDir,
       deviceId: ids[computer],
       sessionFile: ids[computer] ? `placed-${id}.jsonl` : undefined,
-      outcome: "Waiting for the captain.",
+      outcome: "Waiting for the user.",
     });
   }
   db.close();
@@ -340,7 +369,7 @@ test("a crewmate's open summary lights its project's crew on another computer", 
   const app = await launchApp({ userDataDir: twoProjectFixture(), withMockProvider: true });
   try {
     const { page } = app;
-    await expect(page.locator("[data-computer-cluster]")).toHaveCount(2);
+    await expect(page.locator("[data-computer-cluster]")).toHaveCount(1);
     // The other computer is out of reach, which draws its crew fainter on
     // its own, so each crewmate is read against its light before the summary.
     const before = new Map<string, number>();
@@ -393,23 +422,32 @@ test("grouping the crew animation by project or not at all, and back by computer
         .poll(async () => (await projectGroups.allTextContents()).sort())
         .toEqual(["shop", "website"]);
       await expect(studio).toHaveCount(0);
-      const middle = await page.evaluate(() => window.innerWidth / 2);
-      const side = async (selector: string) => {
-        const box = await page.locator(selector).boundingBox();
-        if (!box) throw new Error(`${selector} is not on the stage`);
-        return box.x + box.width / 2 < middle ? "left" : "right";
+      // Each project has a board of its own, and its crew stand on it.
+      const boardOf = async (selector: string) => {
+        const at = await page.locator(selector).boundingBox();
+        if (!at) throw new Error(`${selector} is not on the stage`);
+        const boards = await projectGroups.evaluateAll((names) =>
+          names.map((name) => {
+            const box = name.closest("[data-crew-place]")?.getBoundingClientRect();
+            return { name: name.textContent, ...box?.toJSON() } as Rect & { name: string };
+          }),
+        );
+        return boards
+          .filter(
+            ({ x, y, width, height }) =>
+              at.x > x && at.x < x + width && at.y > y && at.y < y + height,
+          )
+          .map(({ name }) => name)
+          .join();
       };
-      const website = await side('[data-computer-cluster^="project:"]:has-text("website")');
-      const shop = await side('[data-computer-cluster^="project:"]:has-text("shop")');
-      expect(website).not.toBe(shop);
       for (const [id, group] of [
-        ["web-home", website],
-        ["web-studio", website],
-        ["shop-home", shop],
-        ["shop-studio", shop],
+        ["web-home", "website"],
+        ["web-studio", "website"],
+        ["shop-home", "shop"],
+        ["shop-studio", "shop"],
       ] as const)
         await expect
-          .poll(() => side(`[data-crew-model-anchor="${id}"]`), { message: id })
+          .poll(() => boardOf(`[data-crew-model-anchor="${id}"]`), { message: id })
           .toBe(group);
 
       const grouped = page.locator('[data-crew-model-name="web-studio"]');
@@ -433,7 +471,7 @@ test("grouping the crew animation by project or not at all, and back by computer
         .toEqual(["shop", "website"]);
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      await openSettingsPlace(page, "look");
       const row = settingRow(page, "crew-grouping");
       const choice = (name: string) => row.getByRole("radio", { name, exact: true });
       await expect(choice("By project")).toBeChecked();
@@ -442,7 +480,7 @@ test("grouping the crew animation by project or not at all, and back by computer
       await page.keyboard.press("Escape");
       await expect(row).toHaveCount(0);
       // One ring draws no clusters and every crewmate on it, none naming a computer. With
-      // crew labels off, one ring draws no name buttons, so the orbit's own count says who is on it.
+      // crew labels off, the stage draws no name buttons, so the table's own list says who is on it.
       await expect(page.locator("[data-computer-cluster]")).toHaveCount(0);
       await expect(page.locator("[data-crew-computer]")).toHaveCount(0);
       await expect
@@ -469,14 +507,14 @@ test("grouping the crew animation by project or not at all, and back by computer
       await expect(projectGroups).toHaveCount(0);
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      await openSettingsPlace(page, "look");
       await expect(choice("No grouping")).toBeChecked();
       await pressKey(choice("No grouping"), "ArrowRight");
       await expect(choice("By computer")).toBeChecked();
       await page.keyboard.press("Escape");
       await expect(row).toHaveCount(0);
       await expect(projectGroups).toHaveCount(0);
-      await expect(page.locator("[data-computer-cluster]")).toHaveCount(2);
+      await expect(page.locator("[data-computer-cluster]")).toHaveCount(1);
       await expect(studio).toHaveAttribute("data-computer-reachable", "false");
     } finally {
       if (connected) await connection.close();

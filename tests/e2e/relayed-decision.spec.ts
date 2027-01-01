@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
-import { DECLINE_LABEL } from "../../src/shared/cardLeave";
+import { NEW_CHOICES_LABEL } from "../../src/shared/cardLeave";
 import { launchClaudeCrew } from "./claudeCrew";
 import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
 import type { LaunchedApp } from "./launch";
@@ -44,7 +44,7 @@ test.afterAll(async () => {
 });
 
 /** The plan card's buttons: its crewmate's choices and the app's Decline (INF-3108). */
-const PLAN_BUTTONS = [...MOCK_CLAUDE_PLAN_ACTIONS, DECLINE_LABEL].sort();
+const PLAN_BUTTONS = [...MOCK_CLAUDE_PLAN_ACTIONS, NEW_CHOICES_LABEL].sort();
 
 function actionLabels(card: { actions: { label: string }[] } | undefined): string[] {
   return (card?.actions ?? []).map((action) => action.label).sort();
@@ -109,14 +109,14 @@ test("an approval given by reply under a crewmate's plan card wakes the Firstmat
   ).toBeVisible({ timeout: 45_000 });
 
   await expect
-    .poll(() => firstmateHeard(`It asks the first mate to act: ${MOCK_CLAUDE_RELAY_ASK}.`), {
+    .poll(() => firstmateHeard(`It asks the GM to act: ${MOCK_CLAUDE_RELAY_ASK}.`), {
       timeout: 45_000,
     })
     .toBe(true);
   expect(firstmateHeard(CLAUDE_RELAY_APPROVAL)).toBe(true);
   const served = (mockProvider?.requestBodies() ?? [])
     .filter((body) => body.includes(FIRSTMATE_PERSONA))
-    .flatMap((body) => servedTexts(body, "It asks the first mate to act"));
+    .flatMap((body) => servedTexts(body, "It asks the GM to act"));
   writeFileSync(test.info().outputPath("firstmate-wake.txt"), `${served.at(-1) ?? ""}\n`);
 
   expect(actionLabels(await planCard())).toEqual(PLAN_BUTTONS);

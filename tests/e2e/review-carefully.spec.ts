@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 import { POLICY_GUIDANCE_HEADING } from "../../src/core/orchestrator/noticeWakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { reportSummary } from "../../src/shared/feed";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { CARD_CHOICE_COMMANDS } from "../../src/shared/keyboard";
 import type { TaskView } from "../../src/shared/tasks";
 import {
   CHECK_WORDS,
@@ -20,8 +22,9 @@ import { REVIEW_CAREFULLY_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { reportLine, startedLine } from "./rails";
+import { openAdvancedTab, reportLine, startedLine } from "./rails";
 import {
+  HIGH_RISK_MARKER,
   MOCK_CAREFUL_BUILDER_REPORT,
   MOCK_CAREFUL_CARD_TITLE,
   MOCK_CAREFUL_REVIEWED_CARD_TITLE,
@@ -33,15 +36,15 @@ import { setThemeViaSettings } from "./theme";
 import { pressWindowKey, untilWindowCommands } from "./windowKeys";
 
 /**
- * Review carefully (INF-562, the captain's plan: "the most natural place to
+ * Review first (INF-562, the captain's plan: "the most natural place to
  * make use of the careful rigor level is when a merge completion card is
  * raised, and they looked at the card and felt it's risky"), end to end by
- * keys: a Default pull request's merge card offers Review carefully at ⌘2;
+ * keys: a Default pull request's merge card offers Review first at ⌘2;
  * the key closes the card, makes the task Careful and starts its crewmate,
  * which reports without pushing; the app starts the review of the version
  * the card offered (INF-1875), whose brief names the card the captain read;
  * the pass brings a new merge card,
- * Careful with the review's verdict and no Review carefully, while the pull
+ * Careful with the review's verdict and no Review first, while the pull
  * request was never touched.
  *
  * Real: the repository, the working copies, the care edit, the card path,
@@ -57,7 +60,7 @@ let github: GitHubStub;
 let repoDir: string;
 
 /** The app on a Default direct-pr project, which merges on its own when `autonomy` is true. */
-async function start(autonomy?: boolean) {
+async function start(autonomy?: boolean, delivery: "direct-pr" | "local-only" = "direct-pr") {
   const userDataDir = scratchDir("heygm-review-carefully-");
   const repo = seedRepo(userDataDir);
   repoDir = repo.repoDir;
@@ -77,7 +80,7 @@ async function start(autonomy?: boolean) {
     setupKind: "clone",
     origin: "https://github.com/o/meterlab.git",
     runsOn: null,
-    delivery: "direct-pr",
+    delivery,
     rigor: "standard",
     ...(autonomy ? { autonomy } : {}),
   });
@@ -114,11 +117,12 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   const builder = await taskRow((task) => task.title === TITLE);
   await expect(startedLine(page, builder.key)).toBeVisible({ timeout: 30_000 });
 
-  // 1. The merge card at Default care: Discard, Review carefully and Merge,
-  //    in that order, so Merge keeps ⌘1 and Review carefully takes ⌘2.
+  // 1. The merge card at Default care: Discard, Review first and Merge,
+  //    in that order, so Merge keeps ⌘1 and Review first takes ⌘2.
   const card = shownCard(page, MOCK_CAREFUL_CARD_TITLE);
   await expect(card).toBeVisible({ timeout: 30_000 });
   const frame = cardBody(page, MOCK_CAREFUL_CARD_TITLE);
+  await openAdvancedTab(page, "ai");
   await expect(factsStrip(frame).checks).toHaveText(CHECK_WORDS.green);
   // Default care is not named on the card (INF-3709's plan, the captain's answer 3).
   await expect(factsStrip(frame).care).toHaveCount(0);
@@ -133,7 +137,10 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // The choice by its whole name: the captain's question above it quotes
   // "review carefully", and a short question's bubble is a button too.
   const reviewChoice = { name: REVIEW_CAREFULLY_WORDS, exact: true };
-  await expect(card.getByRole("button", reviewChoice)).toContainText("2");
+  await expect(card.getByRole("button", reviewChoice)).toHaveAttribute(
+    "data-key-command",
+    CARD_CHOICE_COMMANDS[1],
+  );
   const builderBranch = (await page.evaluate((id) => window.heygm.tasks.detail(id), builder.id))
     .repo?.branch;
   if (!builderBranch) throw new Error("The started builder has no branch.");
@@ -157,6 +164,8 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // 2. ⌘2 closes the card, grants no merge and makes this task Careful,
   //    from the captain and the merge card.
   await untilWindowCommands(page);
+  // A card drawn again by the trip to Settings takes no key for its first moment.
+  await expect(page.locator("[data-card-settling]")).toHaveCount(0);
   await pressWindowKey(app, "2", ["meta"]);
   await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
   const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), builder.id);
@@ -202,7 +211,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   expect(readFileSync(saved as string, "utf8")).toContain("Ten consecutive runs passed");
 
   // 5. The pass on the version already pushed brings a new merge card:
-  //    Careful, the review beside the checks, and no Review carefully.
+  //    Careful, the review beside the checks, and no Review first.
   await expect
     .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), review.id), {
       timeout: 30_000,
@@ -210,6 +219,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
     .toMatchObject({ status: "done" });
   const again = shownCard(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE);
   await expect(again).toBeVisible({ timeout: 30_000 });
+  await openAdvancedTab(page, "ai");
   const againFacts = factsStrip(cardBody(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE));
   await expect(againFacts.care).toHaveText("Careful rigor");
   // The review's risk is among its state's words on rest (INF-3709's plan).
@@ -232,7 +242,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
  * scripted card does, and the card waits for their click with Review
  * carefully beside Merge, as on a project that asks first.
  */
-test("a merge card a direction leaves to the captain offers Review carefully where the project merges on its own", async () => {
+test("a merge card a direction leaves to the captain offers Review first where the project merges on its own", async () => {
   await start(true);
   const { page, app } = launched;
   await resizeWindow(app, page, { width: 1200, height: 800 });
@@ -257,4 +267,76 @@ test("a merge card a direction leaves to the captain offers Review carefully whe
     new RegExp(`^${MERGE_WORDS["merge-pr"]}`),
   ]);
   expect(github.merges()).toEqual([]);
+});
+
+/** What the merge card's buttons read, left to right. */
+function buttons(card: ReturnType<typeof shownCard>) {
+  return card.getByRole("button", {
+    name: new RegExp(`^(Discard|${REVIEW_CAREFULLY_WORDS}|${MERGE_WORDS.land})`),
+  });
+}
+
+/** The commit the project's own checkout holds, which only a merge moves. */
+const landed = () =>
+  execFileSync("git", ["-C", repoDir, "log", "-1", "--format=%s", "HEAD"], {
+    encoding: "utf8",
+  }).trim();
+
+test("a medium-risk change on this computer is reviewed from its card, then merged", async () => {
+  await start(undefined, "local-only");
+  const { page, app } = launched;
+  await resizeWindow(app, page, { width: 1200, height: 800 });
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
+  await input.press("Enter");
+  const builder = await taskRow((task) => task.title === TITLE);
+  const card = shownCard(page, MOCK_CAREFUL_CARD_TITLE);
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await expect(buttons(card)).toHaveText([
+    /^Discard/,
+    new RegExp(`^${REVIEW_CAREFULLY_WORDS}`),
+    new RegExp(`^${MERGE_WORDS.land}`),
+  ]);
+  await card.screenshot({ path: test.info().outputPath("local-medium.png") });
+  await card.getByRole("button", { name: REVIEW_CAREFULLY_WORDS, exact: true }).click();
+  await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
+  await taskRow((task) => task.reviewOf === builder.id);
+  const again = shownCard(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE);
+  await expect(again).toBeVisible({ timeout: 30_000 });
+  await expect(buttons(again)).toHaveText([/^Discard/, new RegExp(`^${MERGE_WORDS.land}`)]);
+  await again.getByRole("button", { name: MERGE_WORDS.land }).click();
+  await expect.poll(landed, { timeout: 30_000 }).toBe(MOCK_REVIEWED_CHANGE.title);
+});
+
+test("a high-risk change is reviewed before its merge card shows", async () => {
+  await start(undefined, "local-only");
+  const { page, app, mockProvider } = launched;
+  await resizeWindow(app, page, { width: 1200, height: 800 });
+  const title = `${TITLE} ${HIGH_RISK_MARKER}`;
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
+  await input.press("Enter");
+  const builder = await taskRow((task) => task.title === title);
+  const review = await taskRow((task) => task.reviewOf === builder.id);
+  await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
+  const again = shownCard(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE);
+  await expect(again).toBeVisible({ timeout: 30_000 });
+  const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), builder.id);
+  expect(detail.policies?.rigor).toMatchObject({ value: "reviewed", source: "task" });
+  expect(detail.events.map((event) => event.text)).toContainEqual(
+    expect.stringContaining(`so the app started review ${review.key}`),
+  );
+  expect((mockProvider?.requestBodies() ?? []).some((body) => body.includes("high on Undo"))).toBe(
+    true,
+  );
+  await expect(buttons(again)).toHaveText([/^Discard/, new RegExp(`^${MERGE_WORDS.land}`)]);
+  // A second helper looked already, so the warning no longer asks for one.
+  await expect(again.locator("[data-risk-band]")).toHaveAttribute("data-risk-band", "high");
+  await expect(again.getByText(m.cardRiskSecondLook())).toHaveCount(0);
+  await again.screenshot({ path: test.info().outputPath("high-after-review.png") });
+  await again.getByRole("button", { name: MERGE_WORDS.land }).click();
+  await again.getByRole("button", { name: m.cardRiskConfirmYes(), exact: true }).click();
+  await expect.poll(landed, { timeout: 30_000 }).toBe(MOCK_REVIEWED_CHANGE.title);
 });

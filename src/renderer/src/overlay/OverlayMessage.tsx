@@ -38,7 +38,6 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
   const inputText = useShellStore((s) => s.inputText);
   const setInputText = useShellStore((s) => s.setInputText);
   const setInputCaret = useShellStore((s) => s.setInputCaret);
-  const keystroke = useShellStore((s) => s.keystroke);
   const submit = useShellStore((s) => s.submit);
   const attachments = useShellStore((s) => s.attachments);
   const attachImages = useShellStore((s) => s.attachImages);
@@ -186,6 +185,7 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
           transcribing: false,
           returnToMessageKey,
           onCall,
+          drawKeys: true,
         })}
         call={call}
         onFocusChange={setFocused}
@@ -203,7 +203,6 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
         onRecall={recallLastSent}
         replacing={replacing}
         onChange={(e) => setInputText(e.target.value)}
-        onKeystroke={keystroke}
         onSubmit={send}
         inputRef={inputRef}
         maxHeight={Math.round(window.innerHeight / 3)}

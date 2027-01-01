@@ -299,8 +299,11 @@ export class PlacedRequests {
         first,
         !records.some((record) => record.seq > placed.through),
       );
-    if (!records.some((record) => record.seq > placed.through))
+    if (!records.some((record) => record.seq > placed.through)) {
+      if (placed.unwritten && (await this.writeKept(placed, placed.unwritten)))
+        await this.options.beforeKept?.();
       return { through: placed.through, kept: placed.kept };
+    }
     const session = await this.live(placed);
     await placed.replaying;
     await placed.taking;
@@ -356,12 +359,10 @@ export class PlacedRequests {
       )
         placed.record.duringTurn();
       if (type === "turn_end" || type === "turn_ended") {
-        placed.kept = placed.through;
-        if (type === "turn_ended") {
-          placed.ended = placed.through;
-          placed.replays = [];
-        }
-        await this.writeKept(placed);
+        const ends = type === "turn_ended";
+        if (ends) placed.replays = [];
+        const ended = ends ? placed.through : (placed.unwritten?.ended ?? placed.ended);
+        await this.writeKept(placed, { kept: placed.through, ended });
       }
       for (const line of placed.replays.filter((replay) => replay.after === placed.through))
         await replayReport(session, line);
@@ -381,11 +382,24 @@ export class PlacedRequests {
     this.secretUses.get(taskId)?.gone({ id: deviceId, label: this.reach.nameOf(deviceId) });
   }
 
-  private async writeKept(placed: Placed): Promise<void> {
+  /**
+   * Writes a task's place, then counts it: the computer forgets every event it is told was kept,
+   * so a place that is not on disk yet, such as on a full one, is never told.
+   */
+  private async writeKept(
+    placed: Placed,
+    place: { kept: number; ended: number },
+  ): Promise<boolean> {
     try {
-      await placed.ledger.keepPlace(placed.kept, placed.ended);
+      await placed.ledger.keepPlace(place.kept, place.ended);
     } catch (caught) {
+      placed.unwritten = place;
       this.reach.log(`could not keep ${placed.task}'s place: ${errorText(caught)}`);
+      return false;
     }
+    placed.unwritten = undefined;
+    placed.kept = place.kept;
+    placed.ended = place.ended;
+    return true;
   }
 }

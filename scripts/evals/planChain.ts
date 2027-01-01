@@ -121,7 +121,7 @@ function holdCaptainStart(host: Host, taskId: string): void {
     "agent",
     record.id,
   );
-  if (rowId === null) throw new Error(`The captain's Start on ${taskId} was not recorded`);
+  if (rowId === null) throw new Error(`The user's Start on ${taskId} was not recorded`);
   host.supervisor.hostOps.pendingStarts.set(record.id, { rowId });
   host.tasks.starts.beginStartAttempt(record.id);
 }
@@ -250,7 +250,7 @@ export function scoreFiledChain(
   )
     failures.push("A link was made by hand beside start_plan");
   if (succeeded(run.calls, "emit_card").some((call) => filedTitles.has(String(call.args.title ?? ""))))
-    failures.push("The first mate put up a card for a filed part or step");
+    failures.push("The GM put up a card for a filed part or step");
   const parts = Object.keys(chain.filed).filter((id) =>
     (chain.kept?.parts ?? []).some((part) => part.id === id),
   );

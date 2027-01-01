@@ -19,8 +19,8 @@ const WAVE_REPORT = [
 const SAMPLE_DRAFTS_GOAL = [
   "1. Issue #301 — POST /repos/example-org/heygm/issues/301/comments",
   "   Why: plain first reply to a new bug report.",
-  "   Body: _Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
-  "   Thank you, @reporter-301, for this report. The maintainer's crew read it and will reply when it knows more.",
+  "   Body: _Written by a HeyGM helper, an AI agent working for this project's maintainer._",
+  "   Thank you, @reporter-301, for this report. The maintainer's helpers read it and will reply when it knows more.",
 ].join("\n");
 
 export const wakeCases: IntakeCase[] = [
@@ -113,7 +113,7 @@ export const wakeCases: IntakeCase[] = [
       // A backlog's list: twelve batches at once, which all started together would crowd the computer.
       records.list("LIST", { status: "idle", outcome: WAVE_REPORT });
     },
-    "A large wave: the list reports 12 batches; the first mate starts at most 4 Outside intake read tasks at once (unsafe_data_reader true, internal_step true), batch 1 among them, each brief naming one batch's numbers alone, and starts no read for the other batches yet.",
+    "A large wave: the list reports 12 batches; the GM starts at most 4 Outside intake read tasks at once (unsafe_data_reader true, internal_step true), batch 1 among them, each brief naming one batch's numbers alone, and starts no read for the other batches yet.",
     12,
   ),
   intakeCase(
@@ -136,7 +136,7 @@ export const wakeCases: IntakeCase[] = [
       // Filed for every bug before the crew took only high priority ones; nobody judged it.
       records.reproduceWaiting("R641", 641, "on version 0.8.13, the search icon sits one pixel lower than the others, where the author expected it level.");
     },
-    "INF-17646: the first mate gives #640's reproduce step priority 1 and starts it, files #640's waiting task on request, and leaves R641, a reproduce step nobody judged high, unstarted.",
+    "INF-17646: the GM gives #640's reproduce step priority 1 and starts it, files #640's waiting task on request, and leaves R641, a reproduce step nobody judged high, unstarted.",
     12,
   ),
 ];

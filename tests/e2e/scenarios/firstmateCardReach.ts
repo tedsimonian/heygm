@@ -10,12 +10,12 @@ import { providerMessages } from "../providerRequest";
  * that task's log; then
  * ends it; then tries a picture from outside every folder it may name.
  */
-export const FM_REACH_PROMPT_MARKER = "show the crew's proof live for task";
+export const FM_REACH_PROMPT_MARKER = "show the helpers' proof live for task";
 export const FM_REACH_END_MARKER = "end the live proof card";
 export const FM_REACH_OUTSIDE_MARKER = "show the stray picture for task";
 
 export const FM_REACH_CARD_ID = "crew-proof-live";
-export const FM_REACH_CARD_TITLE = "The crew's proof, live";
+export const FM_REACH_CARD_TITLE = "The helpers' proof, live";
 export const FM_REACH_REFUSED_TITLE = "The stray picture was refused";
 
 /** What the card declares: a read and a view a custom panel may name. */

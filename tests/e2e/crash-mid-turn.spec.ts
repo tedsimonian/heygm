@@ -10,7 +10,7 @@ import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { providerMessages, requestToolNames } from "./providerRequest";
-import { openRecord, recordCard } from "./rails";
+import { openAdvancedTab, openRecord, recordAttention, recordCard } from "./rails";
 import { readSavedData } from "./savedData";
 import { CRASH_REPLAY_PROMPT_MARKER, crashReplay } from "./scenarios/crashReplay";
 
@@ -122,8 +122,13 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       await expect(recordCard(app.page).locator("[data-record-attention-title]")).toHaveText(
         m.taskPostureCrashHeld(),
       );
-      // Its Now line says it is held, and its bar offers no Continue, which would run the turn again.
-      await expect(recordCard(app.page).locator('[data-task-fact="now"]')).toContainText(
+      await expect(recordAttention(app.page)).toContainText(m.taskRecordCrashHeldGuidance());
+      // The step it stands at does not say that somebody works on it.
+      await expect(recordCard(app.page).locator("[data-quest-story]")).toHaveText(
+        new RegExp(`${m.jobStepPaused()}$`),
+      );
+      // What it did says it is held, and its bar offers no Continue, which would run the turn again.
+      await expect(await openAdvancedTab(app.page, "did")).toContainText(
         m.taskRecordCrashHeldNote(),
       );
       await expect(
@@ -153,11 +158,11 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       [
         ...deliveries().map(
           (body, index) =>
-            `--- crewmate delivery ${index + 1}\n${providerMessages(body).at(-1)?.text ?? ""}`,
+            `--- helper delivery ${index + 1}\n${providerMessages(body).at(-1)?.text ?? ""}`,
         ),
         ...toldFirstmate().map(
           (body, index) =>
-            `--- first mate call ${index + 1} carrying the held wake\n${
+            `--- GM call ${index + 1} carrying the held wake\n${
               providerMessages(body)
                 .filter((message) => message.text.includes(CRASH_HELD_WORDS))
                 .map((message) => message.text)

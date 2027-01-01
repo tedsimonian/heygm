@@ -128,8 +128,9 @@ export type TypedFailure = {
   contextOverflow?: true;
 };
 
-const PROVIDER_REFUSED_LINE = "the provider refused the crewmate's request";
+const PROVIDER_REFUSED_LINE = "the provider refused the helper's request";
 const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
+const NO_SIGN_IN_LINE = "no signed-in AI can answer - sign in to one first";
 const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
 
 /**
@@ -140,6 +141,11 @@ const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it re
  * Keyed on the exact texts those programs print, never on loose words.
  */
 const GIT_RULES: readonly WordedRule[] = [
+  {
+    // First, since Git's quoted words can hold what a rule below looks for (`refusedMerge`, localLand.ts).
+    test: (error) => /^Git did not merge \S+ into \S+: /.test(error),
+    line: saidPart("settleProblemGitRefused"),
+  },
   // The app's own sign-in where projects live (git integration PR 1.2):
   // the forge seam's words for no sign-in, and a host's REST answers as the
   // REST forges phrase them (`GitHub answered <status> to <request>`).
@@ -198,7 +204,7 @@ const GIT_RULES: readonly WordedRule[] = [
     line: saidPart("settleProblemDetachedHead"),
   },
   {
-    test: (error) => /hit a conflict; resolve it manually/.test(error),
+    test: (error) => /^Local merge conflict with |hit a conflict; resolve it manually/.test(error),
     line: saidPart("settleProblemLocalConflict"),
   },
   {
@@ -240,19 +246,19 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
  */
 // i18n-exempt: the refusal is served to the first mate and stays English; Activity reads the rules' catalog lines
 export const MERGE_HOLD_REFUSAL = {
-  captainWait: (reason: string) => `the crewmate is waiting on the captain: ${reason}`,
+  captainWait: (reason: string) => `the helper is waiting on the user: ${reason}`,
   openQuestion: (title: string) => `the open question "${title}" needs an answer`,
   storyNotReady: "the newest story is not ready at this version.",
   commitAfterCard: "another commit came after the merge card.",
-  parked: "the task is parked on the captain",
+  parked: "the task is parked on the user",
   allowance: "the task is waiting for your plan's allowance",
   scheduled: "the task is waiting for its scheduled continuation",
   reviewQuestions: "the review's open ",
   closed: "the task closed",
   settingsChanged: "its policies changed; recheck the current requirements before trying again",
   destinationChanged: "the requested destination does not match its current delivery policy",
-  crewmateWorking: "its crewmate is still working",
-  crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
+  crewmateWorking: "its helper is still working",
+  crewmateWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
   offerChecking: "The current merge offer is being checked.",
   /** After whose approval it was, such as "the captain's". */
   approvalEnded: "merge approval ended",
@@ -339,7 +345,12 @@ const MERGE_HOLD_RULES: readonly WordedRule[] = [
 
 /** The hold a refused merge's own text names (`SettleOutcome.text`), as a catalog line, or undefined when it names none. */
 export function mergeHoldSaid(text: string): SaidPart | undefined {
-  const refusal = text.replace(/^Cannot merge(?: yet)?: /, "");
+  // A refusal saved before the words changed names the captain and the crewmate.
+  // i18n-exempt: read back from a saved refusal, never shown to a person
+  const refusal = text
+    .replace(/^Cannot merge(?: yet)?: /, "")
+    .replace(/\b(the|its) crewmate\b/g, "$1 helper")
+    .replace(/\bthe captain\b/g, "the user");
   return MERGE_HOLD_RULES.find((rule) => rule.test(refusal))?.line;
 }
 
@@ -372,8 +383,9 @@ const RULES: readonly Rule[] = [
   ...MERGE_HOLD_RULES,
   ...GIT_RULES,
   ...REVIEW_COPY_RULES,
+  { test: (error) => error.includes("No signed-in model"), line: NO_SIGN_IN_LINE },
   {
-    test: (error) => isAuthFailureMessage(error) || error.includes("No signed-in model"),
+    test: (error) => isAuthFailureMessage(error),
     line: SIGN_IN_LINE,
     readsClass: true,
   },

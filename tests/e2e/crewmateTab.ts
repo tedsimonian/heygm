@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
-import { CREWMATE_WORDS } from "../../src/shared/crewTranscript";
+import { helperName } from "../../src/shared/helperNames";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { SHOWN_ENTRY } from "./stack";
 
 /**
@@ -7,6 +8,9 @@ import { SHOWN_ENTRY } from "./stack";
  * (docs/task-card-tabs.md, "The Crewmate tab"): the view on the stage and
  * its parts by their typed hooks, never by their words.
  */
+
+/** Who works on a task that names no kind of work, as a tab or a line starts with it. */
+export const RANDOM_HELPER = helperName("random").replace(/^./, (first) => first.toUpperCase());
 
 export const crewmateView = (page: Page, taskId: string): Locator =>
   page.locator(`${SHOWN_ENTRY} [data-task-crewmate="${taskId}"]`);
@@ -39,4 +43,4 @@ export const crewBlock = (view: Locator, kind: "plan" | "report" | "card" | "cha
   view.locator(`[data-crew-block="${kind}"]`);
 
 export const crewComposer = (view: Locator): Locator =>
-  view.getByRole("textbox", { name: CREWMATE_WORDS.field });
+  view.getByRole("textbox", { name: m.crewmateFieldNamed({ helper: helperName("random") }) });

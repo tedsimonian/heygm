@@ -1,5 +1,6 @@
 import * as m from "./i18n/messages.generated";
 import { type McpServerFacts, wildcardMatches } from "./mcpPolicy";
+import type { PaidJobKind, PaidJobPart } from "./paidJobs";
 
 /**
  * The game tools Settings → Integrations offers beside the MCP picks
@@ -33,10 +34,24 @@ export type GameTool = {
    * the server says of it: ElevenLabs marks its paid tools read-only. A `*`
    * in a name stands for any characters.
    */
-  paid?: { free: readonly string[] };
+  paid?: {
+    free: readonly string[];
+    /**
+     * What a call of a tool buys, where its input alone says so and a
+     * listed price covers it (`PAID_JOB_PRICES`). A tool not here, or an
+     * input that leaves the amount open, has no known price and always asks.
+     */
+    jobs?: Readonly<Record<string, (input: Record<string, unknown>) => PaidJobPart | undefined>>;
+  };
   /** Tools that start switched off when the server is added. */
   startsOff?: readonly string[];
 };
+
+const elevenLabs = (kind: PaidJobKind, amount: number): PaidJobPart => ({
+  service: "elevenlabs",
+  kind,
+  amount,
+});
 
 // i18n-exempt: product names, what they run and their tools' own names
 export const GAME_TOOLS: readonly GameTool[] = [
@@ -113,6 +128,16 @@ export const GAME_TOOLS: readonly GameTool[] = [
         "search_voice_library",
         "search_voices",
       ],
+      jobs: {
+        text_to_speech: ({ text }) =>
+          typeof text === "string" ? elevenLabs("voice", text.length / 1000) : undefined,
+        // It makes 2 seconds when the call names no length.
+        text_to_sound_effects: ({ duration_seconds: seconds = 2 }) =>
+          typeof seconds === "number" ? elevenLabs("sound", seconds / 60) : undefined,
+        // With no length the service picks one, so the price is open.
+        compose_music: ({ music_length_ms: ms, composition_plan: plan }) =>
+          typeof ms === "number" && !plan ? elevenLabs("music", ms / 60_000) : undefined,
+      },
     },
     startsOff: ["make_outbound_call", "voice_clone"],
   },
@@ -127,6 +152,43 @@ export const GAME_TOOLS: readonly GameTool[] = [
   },
 ];
 
+/**
+ * The crash tools a game's player messages can be gathered from
+ * (docs/integrations.md, "Player messages and crash reports"), each an MCP
+ * server like the game tools above. HeyGM only reads there, so every action
+ * that writes starts switched off.
+ */
+// i18n-exempt: product names, what they run and their tools' own names
+export const PLAYER_TOOLS: readonly GameTool[] = [
+  {
+    id: "sentry",
+    name: "Sentry",
+    runs: "https://mcp.sentry.dev/mcp",
+    setup: "connect",
+    hosts: ["mcp.sentry.dev"],
+    startsOff: ["create_*", "update_*", "add_*", "delete_*"],
+  },
+  {
+    id: "bugsplat",
+    name: "BugSplat",
+    runs: "https://api.bugsplat.com/mcp",
+    setup: "connect",
+    hint: () => m.integrationsGameBugSplat(),
+    hosts: ["api.bugsplat.com"],
+    packages: ["bugsplat-mcp"],
+    startsOff: ["create-*", "add-*", "remove-*", "set-*", "post-*", "reprocess-*"],
+  },
+  {
+    id: "crashlytics",
+    name: "Firebase Crashlytics",
+    runs: "npx -y firebase-tools@16.0.1 mcp --only crashlytics",
+    setup: "form",
+    hint: () => m.integrationsGameCrashlytics(),
+    packages: ["firebase-tools"],
+    startsOff: ["crashlytics_create_*", "crashlytics_update_*", "crashlytics_delete_*"],
+  },
+];
+
 /** The game tool a server is, by the address it reaches or a package its program line names. */
 export function gameToolOf(server: McpServerFacts | undefined): GameTool | undefined {
   if (!server) return undefined;
@@ -134,16 +196,54 @@ export function gameToolOf(server: McpServerFacts | undefined): GameTool | undef
   // A program may only pass requests on to the address its line names.
   const hosts = new Set(words.flatMap((word) => hostOf(word) ?? []));
   const packages = new Set("url" in server ? [] : words.map(packageOf));
-  return GAME_TOOLS.find(
+  return [...GAME_TOOLS, ...PLAYER_TOOLS].find(
     (tool) =>
       tool.hosts?.some((host) => hosts.has(host)) ||
       tool.packages?.some((name) => packages.has(name)),
   );
 }
 
+/** The tools that make art and sound, which Settings lists apart from what else is connected. */
+const ART_TOOL_IDS: ReadonlySet<string> = new Set([
+  "blender",
+  "pixellab",
+  "tripo",
+  "elevenlabs",
+  "meshy",
+]);
+
+/** Whether a connection's row, by what it runs or the host it reaches, is one of the art and sound tools. */
+export function isArtConnection(row: {
+  runs?: string | undefined;
+  runsAt?: { kind: "program" } | { kind: "address"; host: string } | undefined;
+}): boolean {
+  const tool = gameToolOf(
+    row.runsAt?.kind === "address"
+      ? { url: `https://${row.runsAt.host}` }
+      : { command: (row.runs ?? "").split(/[\s"']+/).filter(Boolean) },
+  );
+  return tool !== undefined && isArtTool(tool);
+}
+
+export function isArtTool(tool: Pick<GameTool, "id">): boolean {
+  return ART_TOOL_IDS.has(tool.id);
+}
+
 /** Whether a call of this tool may cost the person money. */
 export function isPaidTool(tool: GameTool | undefined, name: string): boolean {
   return tool?.paid !== undefined && !named(tool.paid.free, name);
+}
+
+/** What a call of a paid tool buys, or undefined when no listed price covers it. */
+export function paidJobOf(
+  tool: GameTool | undefined,
+  name: string,
+  input: unknown,
+): PaidJobPart | undefined {
+  const jobs = tool?.paid?.jobs;
+  if (!jobs || !Object.hasOwn(jobs, name)) return undefined;
+  if (typeof input !== "object" || input === null || Array.isArray(input)) return undefined;
+  return jobs[name]?.(input as Record<string, unknown>);
 }
 
 /** Whether this tool starts switched off when its server is added. */
@@ -154,6 +254,17 @@ export function toolStartsOff(tool: GameTool | undefined, name: string): boolean
 /** Whether a line still holds a `<…>` word the person has to replace. */
 export function needsFolder(runs: string): boolean {
   return /<[^<>]+>/.test(runs);
+}
+
+/**
+ * A tool's line with the folder the person chose in place of its `<…>` word,
+ * which the line holds in double quotes. A Windows path's backslashes become
+ * the slashes its programs read too, so none reads as an escape.
+ */
+export function withFolder(runs: string, folder: string): string {
+  const windows = /^([a-z]:)?\\/i.test(folder);
+  const path = windows ? folder.replaceAll("\\", "/") : folder.replace(/["\\$`]/g, "\\$&");
+  return runs.replace(/<[^<>]+>/, () => path);
 }
 
 /** A key as an account page gives it: one word, with nothing a program line reads as more than a value. */

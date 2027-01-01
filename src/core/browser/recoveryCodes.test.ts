@@ -99,7 +99,7 @@ describe("recovery codes a page shows", () => {
     PAGES.flatMap((layout) =>
       CODES.map((kind) => ({ layout, kind, name: `${layout.name}: ${kind.name}` })),
     ),
-  )("are never in what the crewmate reads: $name", ({ layout, kind }) => {
+  )("are never in what the helper reads: $name", ({ layout, kind }) => {
     for (let round = 0; round < ROUNDS; round += 1) {
       const codes = Array.from({ length: COUNT }, kind.code);
       const read = namesRead(layout.nodes(codes)).join("\n");

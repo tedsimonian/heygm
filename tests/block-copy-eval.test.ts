@@ -16,7 +16,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 vi.setConfig({ testTimeout: 30_000 });
 
 const SENTENCE =
-  "Text the captain will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.";
+  "Text the user will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy.";
 const model = { provider: "anthropic-claude", id: "claude-opus-5-5" };
 
 async function served(arm: "old" | "new", author: "firstmate" | "crewmate") {
@@ -56,7 +56,7 @@ describe("the block copy mark evaluation", () => {
       expect(before.text).not.toContain(SENTENCE);
       expect(before.text).not.toContain("data-inf-copy");
       // The sentence and the one space that joined it to its neighbour, nothing else.
-      expect(now.text.length - before.text.length).toBe(199);
+      expect(now.text.length - before.text.length).toBe(196);
       expect(now.prompt).toContain("Draft an email to Marta at the Linden Hotel");
       // Only the served rules may speak of copying; the turn never does.
       expect(now.prompt).not.toMatch(/copy/i);

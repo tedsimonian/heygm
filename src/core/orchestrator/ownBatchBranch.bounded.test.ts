@@ -132,7 +132,7 @@ const outcomeOf = (
     ? "opened"
     : answer.startsWith("Nothing was published")
       ? "refused"
-      : answer.includes("Report this as a blocker: the captain signs in")
+      : answer.includes("Report this as a blocker: the user signs in")
         ? "blocked"
         : "batch",
   words: answer,

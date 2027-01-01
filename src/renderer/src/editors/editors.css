@@ -1,0 +1,613 @@
+/* The Editors screen (docs/game-editors.md): every editor at the left, the
+   open one beside them. Every color, font and size is a token. */
+[data-editors-screen] {
+  container-type: inline-size;
+  position: absolute;
+  inset: 48px 0 0;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  color: var(--fg-1);
+}
+[data-editors-list] {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-5) var(--space-3) var(--space-7) var(--space-5);
+}
+[data-editors-list] section {
+  display: contents;
+}
+[data-editors-list] h3 {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-3);
+}
+[data-editors-item] {
+  flex: none;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--fg-2);
+  font: inherit;
+  font-weight: 550;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+[data-editors-item]:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+[data-editors-item][aria-current] {
+  background: var(--bg-2);
+  color: var(--fg-1);
+  border-inline-start-color: var(--accent);
+}
+:is([data-editors-item], [data-editors-card]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+[data-editors-screen] small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.35;
+}
+[data-editors-unsaved] {
+  color: var(--warn);
+}
+[data-light] {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-xs);
+  background: var(--warn);
+}
+[data-light="bad"] {
+  background: var(--danger);
+}
+[data-editors-main] {
+  min-height: 0;
+  max-width: 1200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 var(--space-5) var(--space-8) var(--space-4);
+}
+[data-editors-main]:only-of-type:has([data-editors-empty]):first-child {
+  grid-column: 1 / -1;
+}
+[data-editors-main] > * {
+  flex-shrink: 0;
+}
+/* Save stays in reach however far down the person works. */
+[data-editors-head] {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-block: var(--space-5) var(--space-3);
+  background: var(--bg-0);
+  border-bottom: 2px solid var(--control-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+[data-editors-head] > div {
+  margin-inline-end: auto;
+}
+[data-editors-head] > div > :is(button, span) {
+  margin-block-end: var(--space-2);
+}
+[data-editors-head] > div > p {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-editors-main] h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-variant-ligatures: none;
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-title);
+}
+[data-editors-main] h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-variant-ligatures: none;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-title);
+}
+[data-editors-main] p {
+  margin: 0;
+  line-height: var(--leading-body);
+}
+[data-editors-about] {
+  color: var(--fg-2);
+}
+[data-editors-main] > [data-editors-about] {
+  max-width: 70ch;
+}
+/* All editors, each with a small picture of itself. */
+[data-editors-game] {
+  display: grid;
+  gap: var(--space-3);
+}
+[data-editors-cards] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-4);
+}
+[data-editors-card] {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+[data-editors-card]:hover {
+  border-color: var(--control-edge);
+}
+[data-editors-card] > svg {
+  display: block;
+  width: 100%;
+  height: 130px;
+  background: var(--bg-0);
+  border-bottom: 2px solid var(--control-line);
+}
+[data-editors-card] > span {
+  display: grid;
+  gap: 2px;
+  padding: 10px var(--space-3);
+}
+[data-editors-card] b {
+  font-weight: 600;
+}
+[data-editors-card] small[data-editors-about] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+[data-editors-choice] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+[data-editors-trouble] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+}
+[data-editors-main] ul:not([data-editor-part] ul) {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-editors-empty] {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 560px;
+  padding: var(--space-6) var(--space-3);
+}
+[data-editors-empty] p {
+  color: var(--fg-2);
+}
+/* What was just done, at the foot, so it never covers Save and Undo. */
+[data-editors-said] {
+  position: absolute;
+  bottom: var(--space-5);
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 4;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 90%;
+  margin-block: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-m);
+  background: var(--fg-1);
+  color: var(--bg-0);
+  font-weight: 550;
+  pointer-events: none;
+}
+[data-editors-said=""] {
+  visibility: hidden;
+}
+/* Words for the GM, and whose change stays: questions over the page. */
+[data-editors-ask] {
+  --game-box: var(--surface-input);
+  --game-box-corner: var(--radius-m);
+  --game-line: var(--control-line);
+
+  display: grid;
+  gap: var(--space-3);
+}
+[data-editors-ask] > label {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-editors-ask] p {
+  margin: 0;
+}
+[data-editors-clash] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+[data-editors-clash] > span {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+[data-editors-clash] > div {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-editors-clash] b {
+  color: var(--fg-1);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+@container (max-width: 900px) {
+  [data-editors-list] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    overflow: auto hidden;
+    padding: var(--space-3) var(--space-4) 0;
+  }
+  [data-editors-list] h3 {
+    align-self: center;
+    margin: 0;
+  }
+  [data-editors-item] {
+    white-space: nowrap;
+  }
+  [data-editors-main] {
+    grid-column: 1 / -1;
+    padding-inline: var(--space-4);
+  }
+}
+/* Try it: one press, and what the change does over many. */
+[data-try] {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-1);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-l);
+}
+[data-try] small {
+  color: var(--fg-2);
+}
+[data-editors-main] [data-try-said] {
+  min-height: 52px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+[data-try-bars] {
+  justify-self: stretch;
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--control-line);
+}
+[data-try-bars] h4 {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: var(--text-base);
+  font-weight: 550;
+}
+[data-try-bar] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+[data-try-bar] > i {
+  flex: 1 0 100%;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+}
+[data-try-bar] > i > i {
+  display: block;
+  height: 100%;
+  background: var(--control-edge);
+  transition: width var(--dur-fast) var(--ease-out);
+}
+[data-try-bar="now"] > i > i {
+  background: var(--accent);
+}
+[data-try-wrong] {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+/* With the whole width to itself, the bars stand beside the button. */
+[data-editor-part="Try"] {
+  container-type: inline-size;
+}
+@container (min-width: 700px) {
+  [data-try] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: var(--space-6);
+  }
+  [data-try] > * {
+    grid-column: 1;
+  }
+  [data-try-bars] {
+    grid-area: 1 / 2 / span 6;
+    align-self: start;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+/* Beside long lists it stays in sight, under the head with Save. */
+[data-editors-main] :is(a2ui-basic-row > *, a2ui-basic-row > * > *):has(> [data-try]) {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+}
+/* Google's A2UI parts in the app's look: its library reads these names. */
+[data-editors-main] {
+  --a2ui-color-background: var(--bg-0);
+  --a2ui-color-on-background: var(--fg-1);
+  --a2ui-color-surface: var(--bg-1);
+  --a2ui-color-on-surface: var(--fg-1);
+  --a2ui-color-primary: var(--accent);
+  --a2ui-color-on-primary: var(--accent-ink);
+  --a2ui-color-secondary: var(--bg-2);
+  --a2ui-color-on-secondary: var(--fg-1);
+  --a2ui-color-input: var(--bg-1);
+  --a2ui-color-on-input: var(--fg-1);
+  --a2ui-color-border: var(--control-line);
+  --a2ui-border: 2px solid var(--control-line);
+  --a2ui-border-radius: var(--radius-m);
+  --a2ui-text-caption-color: var(--fg-2);
+  --a2ui-spacing-xs: var(--space-1);
+  --a2ui-spacing-s: var(--space-2);
+  --a2ui-spacing-m: var(--space-3);
+  --a2ui-spacing-l: var(--space-5);
+  --a2ui-font-family-title: var(--font-title);
+  --a2ui-font-size-xs: var(--text-sm);
+  --a2ui-font-size-s: var(--text-sm);
+  --a2ui-font-size-m: var(--text-base);
+  --a2ui-font-size-l: var(--text-lg);
+  --a2ui-label-font-weight: 400;
+  --a2ui-column-gap: var(--space-4);
+  --a2ui-row-gap: var(--space-5);
+  --a2ui-card-padding: var(--space-4);
+  --a2ui-card-margin: 0;
+  --a2ui-card-box-shadow: none;
+  --a2ui-card-border: 2px solid var(--control-line);
+  --a2ui-checkbox-margin: 0;
+  --a2ui-textfield-border-radius: var(--radius-m);
+  --a2ui-textfield-padding: var(--space-2) var(--space-3);
+  --a2ui-tabs-border: 2px solid var(--control-line);
+  --a2ui-tabs-header-color-active: var(--fg-1);
+  --a2ui-tabs-content-padding: var(--space-4) 0 0;
+  --a2ui-choicepicker-chip-background-selected: var(--accent-dim);
+}
+[data-editors-main] a2ui-basic-row {
+  flex-wrap: wrap;
+}
+[data-editor-part] {
+  min-width: 0;
+}
+[data-editors-main] :is(a2ui-basic-row > *, a2ui-basic-row > * > [data-editor-part]) {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+/* A table wants more of the row than a few fields do. */
+[data-editors-main] :is(a2ui-basic-row > *, a2ui-basic-row > * > [data-editor-part]):has(table) {
+  flex-basis: 480px;
+}
+/* A drop table needs a row of its own to keep each thing on one line. */
+[data-editors-main]
+:is(a2ui-basic-row > *, a2ui-basic-row > * > [data-editor-part]):has([data-drop]) {
+  flex-basis: 640px;
+}
+[data-editors-main] :is(.a2ui-tab-button, .a2ui-chip, .a2ui-textfield, .a2ui-checkbox) {
+  font: inherit;
+}
+[data-editors-main] :is(.a2ui-chip-selected, .a2ui-chip-selected:hover) {
+  color: var(--fg-1);
+  border-color: var(--accent);
+}
+[data-editors-main] :is(.a2ui-tab-button, .a2ui-chip, .a2ui-textfield, input):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* How it connects: every thing of the game by its list, and a line to all it uses. */
+[data-editors-list] hr {
+  flex: none;
+  margin: var(--space-2) 0;
+  border: none;
+  border-top: 2px solid var(--control-line);
+}
+[data-connects-look] {
+  display: grid;
+  gap: var(--space-2);
+}
+[data-editors-main] > [data-connects-look]:not([data-editor-part] ul) {
+  padding: 0;
+  color: var(--fg-1);
+  font-size: var(--text-base);
+  list-style: none;
+}
+[data-connects-look] li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+[data-connects-look] li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-connects-look] small {
+  color: var(--fg-2);
+}
+[data-connects-web] {
+  overflow-x: auto;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+}
+[data-connects-web] > div {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: min-content;
+  padding: var(--space-4);
+}
+[data-connects-web] svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+[data-connects-web] path {
+  fill: none;
+  stroke: var(--control-line);
+  stroke-width: 2;
+}
+[data-connects-web] path[data-on] {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+[data-connects-column] {
+  position: relative;
+  flex: 0 1 240px;
+  min-width: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+}
+[data-connects-column] section {
+  display: grid;
+  gap: var(--space-2);
+}
+[data-editors-main] [data-connects-column] h3 {
+  color: var(--fg-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+[data-connects-column] button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* The field's words stand at the end of the name's line, or nowhere, so a press moves nothing. */
+[data-connects-column] button > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+[data-connects-column] button > span > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+[data-connects-column] button > span > small {
+  height: 1lh;
+  margin-block-end: -1lh;
+  color: var(--fg-2);
+}
+[data-connects-column] button:hover {
+  border-color: var(--control-edge);
+}
+[data-connects-dot] {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-xs);
+  background: var(--control-edge);
+}
+[data-connects-column] button[data-wrong] {
+  border-color: var(--warn);
+}
+[data-connects-column] [data-wrong] [data-connects-dot] {
+  background: var(--warn);
+}
+/* With one pressed, the rest step back. */
+[data-picked] [data-connects-column] button:not([data-near], [aria-pressed="true"]) {
+  background: var(--bg-1);
+  color: var(--fg-3);
+}
+[data-picked] [data-connects-column] button:not([data-near], [aria-pressed="true"]) > img {
+  opacity: 0.5;
+}
+[data-connects-column] button[data-near] {
+  border-color: var(--control-edge);
+}
+[data-connects-column] button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+[data-connects-column] button[data-connects-more] {
+  min-height: 32px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+[data-connects-column] button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

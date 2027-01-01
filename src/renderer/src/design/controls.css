@@ -1,0 +1,368 @@
+/*
+ * The parts a person fills in: dropdowns, checkboxes, radios, sliders and
+ * number fields (design skill README, "Controls"). Each rule names the plain
+ * element, so every screen and card has one look without styling its own, and
+ * a screen sets only a control's width. `:where` keeps the rules weaker than
+ * any class. A dropdown stays a real select, so its keys, its form value and
+ * what a screen reader says are the browser's own.
+ */
+:root,
+[data-theme] {
+  --control-height: 40px;
+  --control-line: color-mix(in srgb, var(--fg-1) 22%, var(--bg-0));
+  --control-edge: var(--acrylic-border);
+  --control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 3h2v2H1zM3 5h2v2H3zM5 7h2v2H5zM7 5h2v2H7zM9 3h2v2H9z'/%3E%3C/svg%3E");
+  --control-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6h2v2H1zM3 8h2v2H3zM5 6h2v2H5zM7 4h2v2H7zM9 2h2v2H9z'/%3E%3C/svg%3E");
+}
+
+/* ---------- dropdown ---------- */
+:where(select) {
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 0 14px 0 var(--space-4);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--surface-input);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+:where(select:dir(rtl)) {
+  padding: 0 var(--space-4) 0 14px;
+}
+:where(select:hover:enabled) {
+  border-color: var(--control-edge);
+}
+:where(select:focus-visible) {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+:where(select:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+@supports (appearance: base-select) {
+  :where(select:not([multiple], [size])) {
+    appearance: base-select;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  select:not([multiple], [size])::picker(select) {
+    appearance: base-select;
+    box-sizing: border-box;
+    /* Asked for whole, so a list with no room to the end grows from the start
+       side instead of wrapping its words in what is left. */
+    width: max-content;
+    min-width: anchor-size(self-inline);
+    max-width: min(480px, calc(100vw - 2 * var(--space-4)));
+    max-height: 340px;
+    margin-block: 6px;
+    padding: 6px;
+    border: 2px solid var(--control-edge);
+    border-radius: var(--radius-m);
+    background: var(--bg-2);
+    color: var(--fg-1);
+    box-shadow: var(--shadow-2);
+    overscroll-behavior: contain;
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+      opacity var(--dur-fast),
+      translate var(--dur-fast) var(--ease-out),
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  select:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+  select::picker-icon {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--fg-3);
+    mask: var(--control-chevron);
+    transition: rotate var(--dur-fast) var(--ease-out);
+  }
+  select:open {
+    border-color: var(--control-edge);
+  }
+  select:open::picker-icon {
+    rotate: 180deg; /* physical: it flips up, the same both ways */
+  }
+  :where(select option) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: var(--radius-s);
+    color: var(--fg-2);
+    font-family: inherit;
+    font-size: var(--text-base);
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    outline: none;
+  }
+  select option:is(:hover, :focus-visible):enabled {
+    background: var(--bg-3);
+    color: var(--fg-1);
+    box-shadow: none;
+  }
+  select option:checked {
+    background: var(--accent-dim);
+    color: var(--fg-1);
+  }
+  select option:disabled {
+    color: var(--fg-3);
+    cursor: default;
+  }
+  select option::checkmark {
+    content: "";
+    order: 1;
+    flex: none;
+    margin-inline-start: auto;
+    width: 12px;
+    height: 12px;
+    background: var(--ok);
+    mask: var(--control-tick);
+  }
+  /* A group is a box of its own: its name on a band that stays in sight
+     while the group scrolls, its options under it (core/SelectGroup). */
+  select optgroup {
+    display: block;
+    border: 2px solid var(--control-line);
+    border-radius: var(--radius-s);
+    background: var(--bg-1);
+    overflow: clip;
+    font: inherit;
+  }
+  select optgroup:not(:first-child) {
+    margin-top: var(--space-2);
+  }
+  select optgroup:not(:last-child) {
+    margin-bottom: var(--space-2);
+  }
+  select optgroup + optgroup {
+    margin-top: 0;
+  }
+  select optgroup legend {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 6px 10px;
+    border-bottom: 2px solid var(--control-line);
+    background: var(--bg-3);
+    color: var(--fg-1);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  /* A card's plain group has no legend; the browser writes its name as the
+     group's first line, so the band is painted behind that line. */
+  select optgroup:not(:has(legend)) {
+    background: linear-gradient(var(--bg-3) 34px, var(--control-line) 34px 36px, var(--bg-1) 36px);
+    color: var(--fg-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 36px;
+  }
+  select optgroup option {
+    line-height: 1.4;
+    border-radius: 0;
+    padding-inline-start: 20px;
+  }
+}
+
+/* ---------- checkbox and radio ---------- */
+:where(input:is([type="checkbox"], [type="radio"])) {
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--control-edge);
+  border-radius: var(--radius-s);
+  background: var(--surface-input);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+:where(input[type="radio"]) {
+  border-radius: 50%;
+}
+:where(input:is([type="checkbox"], [type="radio"]):disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+:where(input[type="checkbox"]:is(:checked, :indeterminate)) {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+:where(input[type="checkbox"])::before {
+  content: none;
+}
+:where(input[type="checkbox"]:checked)::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--on-accent);
+  mask: var(--control-tick);
+}
+:where(input[type="checkbox"]:indeterminate)::before {
+  content: "";
+  width: 10px;
+  height: 2px;
+  background: var(--on-accent);
+  mask: none;
+}
+:where(input[type="radio"]:checked) {
+  border-color: var(--accent);
+}
+:where(input[type="radio"]:checked)::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- slider ---------- */
+/* The filled part follows the thumb by a view timeline, so no script writes the value into a style. */
+@property --range-filled {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@keyframes range-filled {
+  from {
+    --range-filled: 0%;
+  }
+  to {
+    --range-filled: 100%;
+  }
+}
+:where(input[type="range"]) {
+  timeline-scope: --range-thumb;
+  animation: range-filled linear both;
+  animation-timeline: --range-thumb;
+  animation-range: contain;
+  animation-direction: reverse;
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: inherit; /* a system paints its own otherwise */
+  vertical-align: middle;
+  cursor: pointer;
+}
+:where(input[type="range"]:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--range-filled),
+    var(--control-line) var(--range-filled)
+  );
+}
+input[type="range"]:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--accent) var(--range-filled),
+    var(--control-line) var(--range-filled)
+  );
+}
+input[type="range"]::-webkit-slider-thumb {
+  view-timeline: --range-thumb inline;
+  appearance: none;
+  width: 16px;
+  height: 24px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--fg-1);
+}
+
+/* ---------- number ---------- */
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* ---------- scrollbar ---------- */
+/* A square-cornered bar with no arrows, on nothing: a scroller that hides its bar still does. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--radius-s);
+  background: var(--control-line) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fg-3);
+}
+
+/* ---------- a view that zooms and drags ---------- */
+.fm-view-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+}

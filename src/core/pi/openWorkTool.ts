@@ -15,7 +15,7 @@ export function createOpenWorkTool(read: (input: OpenWorkInput) => Promise<OpenW
     name: "open_work",
     label: "Open work",
     description:
-      "Read open work: unended captain messages, one per row (words, state, work); open cards (revision, choices, who owes an answer). index lists the same rows short. ask (an ask_id) reads one whole message, its work and pictures; card (a card_id) reads an open or closed card's body and thread; search finds open and closed cards by words. Reading grants no permission, reopens nothing.",
+      "Read open work: unended user messages, one per row (words, state, work); open cards (revision, choices, who owes an answer). index lists the same rows short. ask (an ask_id) reads one whole message, its work and pictures; card (a card_id) reads an open or closed card's body and thread; search finds open and closed cards by words. Reading grants no permission, reopens nothing.",
     parameters: Type.Object({
       ask: Type.Optional(Type.String()),
       card: Type.Optional(Type.String()),
@@ -24,7 +24,7 @@ export function createOpenWorkTool(read: (input: OpenWorkInput) => Promise<OpenW
         Type.String({
           // i18n-exempt: served to the first mate model, not shown to a person
           description:
-            "Words from the captain's ask; lists cards whose title or task's title holds every word, newest first",
+            "Words from the user's ask; lists cards whose title or task's title holds every word, newest first",
         }),
       ),
       next: Type.Optional(Type.String({ description: "The next part an earlier read named" })),

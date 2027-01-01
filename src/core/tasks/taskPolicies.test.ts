@@ -474,7 +474,7 @@ describe("live task policies", () => {
         "firstmate",
       ),
     ).toEqual([
-      "crew speed fast, from d:careful-reviews",
+      "helper speed fast, from d:careful-reviews",
       "reasoning high, from d:careful-reviews",
     ]);
     expect(
@@ -484,7 +484,7 @@ describe("live task policies", () => {
         "firstmate",
       ),
     ).toEqual([
-      "crew speed follows the model default, from d:careful-reviews",
+      "helper speed follows the model default, from d:careful-reviews",
       "reasoning follows Models, from d:careful-reviews",
     ]);
   });

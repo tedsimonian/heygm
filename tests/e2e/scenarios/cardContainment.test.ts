@@ -27,7 +27,7 @@ const REAL = "shots/project-face.woff2";
 function replay() {
   const answerer = cardContainment();
   const messages: Record<string, unknown>[] = [
-    { role: "user", content: `commission a crewmate: ${PROJECT_FONT_PROMPT_MARKER}` },
+    { role: "user", content: `commission a helper: ${PROJECT_FONT_PROMPT_MARKER}` },
   ];
   let last: ScenarioAnswer | undefined;
   return {

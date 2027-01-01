@@ -8,9 +8,9 @@ import { launchApp } from "./launch";
 import {
   expandDock,
   nowFrame,
+  openAdvancedTab,
   openRecordMore,
   pressRow,
-  RECORD_FRAME_SELECTOR,
   recordCard,
   recordFrame,
   recordTab,
@@ -89,27 +89,17 @@ test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info
     await expect(recordTab(page, "activity").locator("[data-task-tab-count]")).toHaveCount(0);
     await expect(recordTab(page, "crewmate").locator("[data-task-tab-count]")).toHaveCount(0);
 
-    // Info: the goal, the captain's words folded closed under it, the row of
-    // facts, then More last, closed until opened.
-    await expect(pane.locator("[data-record-goal]")).toHaveText(GOAL);
-    const fold = pane.locator('[data-record-section="words"]');
+    // Info is the quest list; the goal, with the captain's words folded
+    // closed under it, and the row of facts stand in Advanced information.
+    await expect(pane.locator("[data-job-quest]")).toBeVisible();
+    await expect(pane.locator("[data-record-goal]")).toHaveCount(0);
+    const asked = await openAdvancedTab(page, "asked");
+    await expect(asked.locator("[data-record-goal]")).toHaveText(GOAL);
+    const fold = asked.locator('[data-record-section="words"]');
     await expect(fold).not.toHaveAttribute("open", /.*/);
-    await expect(pane.locator("[data-record-words]")).toBeHidden();
-    const order = await pane.evaluate((card, frame) => {
-      const at = (selector: string) => card.querySelector(selector);
-      const follows = (a: Element | null, b: Element | null) =>
-        Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-      const goal = at("[data-record-goal]");
-      const words = at('[data-record-section="words"]');
-      const strip = at("[data-record-strip]");
-      const body = at(frame);
-      return {
-        wordsAfterGoal: follows(goal, words),
-        stripAfterWords: follows(words, strip),
-        moreAfterStrip: follows(strip, body),
-      };
-    }, RECORD_FRAME_SELECTOR);
-    expect(order).toEqual({ wordsAfterGoal: true, stripAfterWords: true, moreAfterStrip: true });
+    await expect(asked.locator("[data-record-words]")).toBeHidden();
+    const facts = await openAdvancedTab(page, "ai");
+    await expect(facts.locator("[data-record-strip]")).toBeVisible();
     const more = recordFrame(page).locator('[data-record-section="details"]');
     await expect(more).toBeVisible();
     await expect(more).not.toHaveAttribute("open", /.*/);
@@ -121,7 +111,7 @@ test("a task card's tabs run Info, Timeline, Cards, Activity, Crewmate, and Info
     await expect(recordTab(page, "cards")).toHaveAttribute("aria-selected", "true");
     await expect(recordFrame(page).locator("[data-record][data-view='cards']")).toBeAttached();
     await expect(recordFrame(page).locator("[data-record-card]")).toHaveCount(2);
-    await expect(pane.locator("[data-record-goal]")).toHaveCount(0);
+    await expect(pane.locator("[data-job-quest]")).toHaveCount(0);
     await pressKey(recordTab(page, "cards"), "ArrowLeft");
     await pressKey(recordTab(page, "timeline"), "ArrowLeft");
     await pressKey(recordTab(page, "info"), "Enter");

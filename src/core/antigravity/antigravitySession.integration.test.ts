@@ -117,7 +117,7 @@ function setUp(
   const spec = codingSpec({
     binding: { backend: "antigravity", accountId: "antigravity" },
     cwd,
-    instructions: "You are a crewmate on the print shop project.",
+    instructions: "You are a helper on the print shop project.",
     tools: options.tools ?? [noteTool],
     recordDir,
     ...(options.resume ? { resume: options.resume } : {}),
@@ -337,7 +337,7 @@ describe("an Antigravity crewmate under the person's hooks", () => {
     expect(run.log().some((entry) => entry.method === "session/cancel")).toBe(true);
     await session.prompt("Go on.");
     const next = run.prompts()[1]?.join("") ?? "";
-    expect(next).toMatch(/^A hook the captain turned on failed this call's result/);
+    expect(next).toMatch(/^A hook the user turned on failed this call's result/);
     expect(next).toContain("tests must pass before going on");
     expect(next).toMatch(/Go on\.$/);
   });
@@ -492,7 +492,7 @@ describe("an Antigravity crewmate", () => {
     // The instructions arrive at the head of the first prompt only.
     await session.prompt("Carry on.");
     const [first, second] = run.prompts();
-    expect(first?.[0]).toContain("You are a crewmate on the print shop project.");
+    expect(first?.[0]).toContain("You are a helper on the print shop project.");
     // The block reads as the task's instructions, naming no identity of the app's own.
     expect(first?.[0]).toMatch(/^The task's instructions follow\. /);
     expect(first?.[1]).toBe("Run the tests and note the result.");
@@ -909,7 +909,7 @@ describe("an Antigravity crewmate", () => {
     const refused = run.factory.open({ ...run.spec, noRepositorySkills: true });
     await expect(refused).rejects.toBeInstanceOf(PolicyLocked);
     await expect(refused).rejects.toThrow(
-      "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on this computer. Claude models and the other providers' models still run.",
+      "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no helper on this computer. Claude models and the other providers' models still run.",
     );
     expect(run.launches).toEqual([]);
   });
@@ -1073,7 +1073,7 @@ describe("an Antigravity crewmate", () => {
     });
     const [opening, reopened] = run.prompts();
     for (const head of [opening?.[0], reopened?.[0]]) {
-      expect(head).toContain("You are a crewmate on the print shop project.");
+      expect(head).toContain("You are a helper on the print shop project.");
       expect(head).toContain("Run pnpm check before every push.");
       expect(head).toContain(`- print-layout (${join(skill, "SKILL.md")}): Lay out a print sheet.`);
     }
@@ -1117,7 +1117,7 @@ describe("an Antigravity crewmate", () => {
       { tools: bindTools(CREWMATE_TOOLS, delegate) },
     );
     const session = await run.start();
-    await session.prompt("Ask the captain which plan to build.");
+    await session.prompt("Ask the user which plan to build.");
     // The stopped turn's cancel still reaches the program, which logs it;
     // its log is read whole only once it has exited.
     session.dispose();

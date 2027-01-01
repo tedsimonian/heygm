@@ -14,6 +14,7 @@ import { mockModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Reset HeyGM from a computer that controls a first mate started by a
@@ -99,6 +100,7 @@ test("a computer that controls a first mate started by a command resets it, and 
         (globalThis as SecretsJourneyGlobal).secretsJourney.confirmation = true;
       });
       await studio.page.getByRole("button", { name: "Settings" }).click();
+      await openSettingsPlace(studio.page, "general", { item: "reset-heygm" });
       const row = settingRow(studio.page, "reset-heygm");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
       await expect(row.locator("[data-reset-question]")).toContainText(

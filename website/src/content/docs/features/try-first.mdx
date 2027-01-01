@@ -1,0 +1,51 @@
+---
+title: Try it before it's built
+description: See the options, or play with them, before you commit to one.
+---
+import Try from '../../../components/Try.astro';
+import Pick from '../../../components/Pick.astro';
+
+"Do you want pure luck, a pity timer or a shuffled bag?" is a terrible question. This is a better one:
+
+<Try
+	scene="luck"
+	title="Which kind of luck feels right?"
+	alt="Forty chests in two rows. The ones with a lamp light up. The way of making luck changes how they are spread."
+	pick={{ key: 'way', options: ['Pure luck', 'Pity timer', 'Shuffled bag'] }}
+	slide={{ key: 'seed', label: 'Drag to try it as somebody else', from: 1, to: 24, at: 1 }}
+/>
+
+Some choices only make sense once you can see or feel them. For those, HeyGM makes something small to play with before the real work begins.
+
+## Tiny demos, for choices you have to feel
+
+Luck, jumps, combat timing and the price of dying all look fine on paper. HeyGM builds a toy instead: two or three options, a few sliders and one big button. You'll know which one you want long before anyone builds the whole system.
+
+## Pictures, for choices you can see
+
+Should levels be handmade, built from rooms in a new order, or carved out like caves? HeyGM draws a sketch of each. The same goes for style: before a new look lands on forty sprites, you get a picture of one.
+
+## The techniques behind it
+
+You choose what the player gets, and HeyGM picks a sound way to build it. It comes with guides for the systems most games need.
+
+<Pick
+	title="What are you building?"
+	answers={[
+		{ pick: 'Levels', name: 'Levels and worlds', text: 'Handmade, generated, or a mix of both.' },
+		{ pick: 'Saving', name: 'Saving', text: 'Checkpoints, autosaves, cloud saves, and old saves that still open after an update.' },
+		{ pick: 'Luck', name: 'Luck', text: 'Fair drops, seeds and shuffles.' },
+		{ pick: 'Enemies', name: 'Enemies', text: 'How they think, and how they find their way to the player.' },
+		{ pick: 'Data', name: 'Data', text: 'Where items, records and player accounts live.' },
+	]}
+/>
+
+:::tip[Just ask]
+Say "show me" about anything you can't picture. The GM either draws it or makes it playable, whichever tells you more.
+:::
+
+## Next steps
+
+- [Fix a game that isn't fun](../../guides/not-fun/)
+- [Will this game work?](../../learn/will-it-work/)
+- [Tune the result](../editors/) in an editor

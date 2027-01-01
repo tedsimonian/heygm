@@ -6,7 +6,7 @@ import { mergeGate } from "./settleRefusals";
 
 fakeCrewTimersEachTest();
 
-/** The merge-offer ruling: only a heard captain direction for this head adds permission; an ask and every existing merge hold still win. */
+/** The merge-offer ruling: only a heard captain direction for this head adds permission; an ask, an unsure answer and every existing merge hold still win. */
 it("checks both project modes across answer, provenance, exact version, card ask and withdrawal", async () => {
   const h = await approved();
   const task = h.tasks.get(h.taskId)!;
@@ -86,7 +86,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     record,
                     "merge-pr",
                     "app",
-                    asks ? "The captain decides" : undefined,
+                    asks ? "The user decides" : undefined,
                     {
                       head,
                       decision:
@@ -97,7 +97,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     !checking &&
                     !withdrawn &&
                     !asks &&
-                    !(same && answer === "ask:d:d-meter") &&
+                    !(same && (answer === "ask:d:d-meter" || choice === "unsure")) &&
                     (pin === "policy"
                       ? project
                       : pin === "offered" &&

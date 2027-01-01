@@ -1,12 +1,12 @@
 ---
 // The home page. All its words are in src/content/i18n/, one file per language.
 import { Image } from 'astro:assets';
-import islands from '../assets/islands.jpg';
-import jumpAfter from '../assets/jump-after.jpg';
-import jumpBefore from '../assets/jump-before.jpg';
-import sea from '../assets/sea.jpg';
-import { downloads, name, repoUrl } from '../../site.config.mjs';
+import { coffeeUrl, downloads, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
+import Heart from './Heart.astro';
+import Logo from './Logo.astro';
+import Screens from './Screens.astro';
+import { kit, lessons, pictures, steps } from '../look';
 
 const { locale } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key, { name });
@@ -20,36 +20,31 @@ const downloadButtons = [
 	{ href: downloads.linux, label: t('home.downloadLinux') },
 ].filter((d) => d.href);
 
-// Where each label sits in the island picture, in percent.
-const stops = [
-	{ page: 'journey/decide/#1-start', x: 36.3, y: 83.4 },
-	{ page: 'journey/decide/#2-idea', x: 53.3, y: 86.2 },
-	{ page: 'journey/decide/#3-look', x: 70.2, y: 84.2 },
-	{ page: 'journey/decide/#4-engine', x: 86.9, y: 81.4 },
-	{ page: 'journey/prove/#5-demo-plan', x: 89.4, y: 58.4 },
-	{ page: 'journey/prove/#6-first-playable', x: 73.4, y: 60.7 },
-	{ page: 'journey/prove/#7-demo', x: 56.9, y: 59.9 },
-	{ page: 'journey/prove/#8-player-test', x: 40.6, y: 57.7 },
-	{ page: 'journey/finish/#9-full-game-plan', x: 38.9, y: 37.2 },
-	{ page: 'journey/finish/#10-build-it-all', x: 55.1, y: 38.6 },
-	{ page: 'journey/finish/#11-finish', x: 70.9, y: 37.6 },
-	{ page: 'journey/finish/#12-release', x: 86.9, y: 38.6 },
-];
-const promises = [
-	{ key: 'engine', page: 'make/engines/' },
-	{ key: 'cost', page: 'make/costs/' },
-	{ key: 'home', page: 'start/what-it-is/' },
-	{ key: 'release', page: 'release/stores/' },
-];
+const promises = ['ai', 'tools', 'computers', 'cost', 'home', 'release'];
+/** The places on the board of the studio, and what an editor can hold: short words in a row. */
+const places = t('studio.places').split(' · ');
+const systems = t('edit.systems').split(' · ');
+const tools = t('tools.list').split(' · ');
+const listening = t('players.places').split(' · ');
+const launch = ['store', 'words', 'after'];
 const people = ['new', 'learn', 'pro'];
-const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
+const questions = ['code', 'free', 'ai', 'kind', 'where', 'when', 'from'];
+const PIXEL: Record<string, string> = { r: '#e8432f', y: '#ffc23a', m: '#4fc79f', b: '#4585e8', p: '#ff8a9c', w: '#fff6e6' };
 ---
 
 <div class="home not-content">
+	{/* The moving scene. It is on unless the person asked for less motion or the browser has no 3D. Then the pictures stay. */}
+	<script is:inline>
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.WebGL2RenderingContext) document.currentScript.parentElement.classList.add('live');
+	</script>
+	<div class="stage" aria-hidden="true"><canvas></canvas></div>
+	<button class="pause" type="button" data-pause={t('motion.pause')} data-play={t('motion.play')} title={t('motion.pause')} aria-label={t('motion.pause')}>
+		<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 4h4v16H6zM14 4h4v16h-4z" /><path class="when-paused" d="M7 4v16l13-8z" /></svg>
+	</button>
+
 	<header class="top">
-		<Image src={sea} alt="" widths={[800, 1440, 2160, 2880]} sizes="100vw" loading="eager" fetchpriority="high" class="sea" />
-		<div class="lead">
-			<h1 id="_top" data-page-title>{sentences.map((s) => <><span>{s}</span>{' '}</>)}</h1>
+		<h1 id="_top" data-page-title>{sentences.map((s) => <><span>{s}</span>{' '}</>)}</h1>
+		<div>
 			<p>{t('home.text')}</p>
 			<div class="actions" id="download">
 				{downloadButtons.map((d) => <a class="button go" href={d.href}>{d.label}</a>)}
@@ -58,11 +53,47 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			</div>
 			{!downloadButtons.length && <p class="not-ready">{t('home.notReady')}</p>}
 		</div>
+		<div class="place" data-console="0">
+			<Image src={pictures.gm} alt="" widths={[480, 960]} sizes="(max-width: 60rem) 88vw, 42rem" loading="eager" />
+		</div>
+		<ul class="facts">
+			{[1, 2, 3].map((n) => <li>{t(`home.fact${n}`)}</li>)}
+		</ul>
 	</header>
 
-	<ul class="facts">
-		{[1, 2, 3].map((n) => <li>{t(`home.fact${n}`)}</li>)}
-	</ul>
+	<section class="show">
+		<div class="words">
+			<p class="kicker">{t('ask1.kicker')}</p>
+			<h2>{t('ask1.title')}</h2>
+			<p>{t('ask1.text')}</p>
+		</div>
+		<Screens name="ask" side="right" turn={-0.18} show={[
+			{ screen: 'start', label: t('ask1.show1'), alt: t('ask1.alt1') },
+			{ screen: 'picked', label: t('ask1.show2'), alt: t('ask1.alt2') },
+		]} />
+	</section>
+
+	<section class="show wide">
+		<div class="words">
+			<p class="kicker">{t('studio.kicker')}</p>
+			<h2>{t('studio.title')}</h2>
+			<p>{t('studio.text')}</p>
+			<ul class="chips">{places.map((p) => <li>{p}</li>)}</ul>
+			<p>{t('studio.press')}</p>
+			<a class="more" href={to('features/studio/')}>{t('talk.more')}</a>
+		</div>
+		<Screens name="studio" side="left" turn={0.2} show={[{ screen: 'studio', label: '', alt: t('studio.alt') }]} />
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('plays.kicker')}</p>
+			<h2>{t('plays.title')}</h2>
+			<p>{t('plays.text')}</p>
+			<a class="more" href={to('features/playtesting/')}>{t('plays.more')}</a>
+		</div>
+		<Screens name="plays" side="left" turn={0.18} show={[{ screen: 'runs', label: '', alt: t('plays.alt') }]} />
+	</section>
 
 	<section class="talk">
 		<div>
@@ -71,58 +102,237 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<p>{t('talk.text')}</p>
 			<dl>
 				<div class="you"><dt>{t('talk.you')}</dt><dd>{t('talk.ask')}</dd></div>
-				<div class="gm"><dt>{t('talk.gm')}</dt><dd>{t('talk.answer')}</dd></div>
+				<div class="gm">
+					<Image src={pictures.gm} alt="" width={144} />
+					<div><dt>{t('talk.gm')}</dt><dd>{t('talk.answer')}</dd></div>
+				</div>
 			</dl>
-			<a class="more" href={to('make/gm/')}>{t('talk.more')}</a>
 		</div>
-		<div class="shots">
-			<figure>
-				<Image src={jumpBefore} alt="" widths={[600, 1200]} sizes="(max-width: 60rem) 92vw, 40rem" />
-				<figcaption>{t('talk.before')}</figcaption>
-			</figure>
-			<figure>
-				<Image src={jumpAfter} alt="" widths={[600, 1200]} sizes="(max-width: 60rem) 92vw, 40rem" />
-				<figcaption>{t('talk.after')}</figcaption>
-			</figure>
-			<p class="note">{t('talk.note')}</p>
+		<fieldset class="game">
+			<legend class="sr-only">{t('talk.before')} / {t('talk.after')}</legend>
+			<div class="switch">
+				<label><input type="radio" name="shot" value="before" checked /><span>{t('talk.before')}</span></label>
+				<label><input type="radio" name="shot" value="after" /><span>{t('talk.after')}</span></label>
+			</div>
+			<div class="shots place" data-console="-0.24">
+				<Image src={pictures.before} alt="" widths={[600, 1000]} sizes="(max-width: 60rem) 92vw, 42rem" />
+				<Image src={pictures.after} alt="" widths={[600, 1000]} sizes="(max-width: 60rem) 92vw, 42rem" class="after" />
+			</div>
+			{/* Only the moving scene can be played. Without it, the two pictures tell the story. */}
+			<div class="try">
+				<button class="button soft" type="button" data-jump>{t('talk.play')}</button>
+				<p class="note">{t('talk.playHint')}</p>
+			</div>
+		</fieldset>
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('judge.kicker')}</p>
+			<h2>{t('judge.title')}</h2>
+			<p>{t('judge.text')}</p>
+			<a class="more" href={to('features/playtesting/')}>{t('judge.more')}</a>
 		</div>
+		<Screens name="judge" side="left" turn={0.18} show={[{ screen: 'judge', label: '', alt: t('judge.alt') }]} />
+	</section>
+
+	<section class="show">
+		<div class="words">
+			<p class="kicker">{t('notes.kicker')}</p>
+			<h2>{t('notes.title')}</h2>
+			<p>{t('notes.text')}</p>
+		</div>
+		<Screens name="notes" side="right" turn={-0.18} show={[
+			{ screen: 'roadmap', label: t('notes.show1'), alt: t('notes.alt1') },
+			{ screen: 'decisions', label: t('notes.show2'), alt: t('notes.alt2') },
+		]} />
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('story.kicker')}</p>
+			<h2>{t('story.title')}</h2>
+			<p>{t('story.text')}</p>
+			<a class="more" href={to('features/story/')}>{t('story.more')}</a>
+		</div>
+		<Screens name="story" side="left" turn={0.18} show={[{ screen: 'story', label: '', alt: t('story.alt') }]} />
+	</section>
+
+	<section class="show">
+		<div class="words">
+			<p class="kicker">{t('edit.kicker')}</p>
+			<h2>{t('edit.title')}</h2>
+			<p>{t('edit.text')}</p>
+			<ul class="chips">{systems.map((s) => <li>{s}</li>)}</ul>
+			<p>{t('edit.sync')}</p>
+			<a class="more" href={to('features/editors/')}>{t('edit.more')}</a>
+		</div>
+		<Screens name="edit" side="right" turn={-0.18} show={[{ screen: 'editor', label: '', alt: t('edit.alt') }]} />
+	</section>
+
+	<section class="talk toy">
+		<div>
+			<p class="kicker">{t('toy.kicker')}</p>
+			<h2>{t('toy.title')}</h2>
+			<p>{t('toy.text')}</p>
+			<a class="more" href={to('features/try-first/')}>{t('toy.more')}</a>
+			<div class="place small" data-console="0.3"></div>
+		</div>
+		<fieldset class="loot" data-loot data-gem={t('toy.gem')} data-coin={t('toy.coin')}>
+			<legend class="sr-only">{t('toy.luck')} / {t('toy.bag')}</legend>
+			<div class="switch">
+				<label><input type="radio" name="loot" value="luck" checked /><span>{t('toy.luck')}</span></label>
+				<label><input type="radio" name="loot" value="bag" /><span>{t('toy.bag')}</span></label>
+			</div>
+			<ol aria-hidden="true">{Array.from({ length: 20 }, () => <li />)}</ol>
+			<p class="since">{t('toy.since')} <b>0</b></p>
+			<button class="button go" type="button">{t('toy.drop')}</button>
+			<p class="note">{t('toy.hint')}</p>
+			<p class="sr-only" role="status"></p>
+		</fieldset>
 	</section>
 
 	<section class="map">
-		<div class="words">
+		<div class="hold">
+		<div>
+			<div class="place small" data-console="0.3"></div>
 			<p class="kicker">{t('map.kicker')}</p>
 			<h2>{t('map.title')}</h2>
-			<p>{t('map.text')}</p>
+			{/* In the moving scene, the words change with each cartridge. The same words are in the list for screen readers. */}
+			<div class="tell">
+				<p class="on">{t('map.text')}</p>
+				{steps.map((_, i) => (
+					<div aria-hidden="true">
+						<h3><span class="n">{i + 1}</span> {t(`map.${i + 1}`)}</h3>
+						<p>{t(`map.${i + 1}.text`)}</p>
+					</div>
+				))}
+			</div>
 		</div>
 		<nav aria-label={t('map.label')}>
-			<Image src={islands} alt="" widths={[800, 1440, 2880]} sizes="100vw" />
 			<ol>
-				{stops.map((s, i) => (
-					<li style={`--x:${s.x}%;--y:${s.y}%`}>
-						<a href={to(s.page)}><span class="n">{i + 1}</span>{t(`map.${i + 1}`)}</a>
+				{steps.map(({ page, label, image }, i) => (
+					<li>
+						<a href={to(page)}>
+							<span class="cell" data-cell={label}><Image src={image} alt="" width={200} /></span>
+							<span class="name"><span class="n">{i + 1}</span>{t(`map.${i + 1}`)}</span>
+						</a>
+						<p class="what">{t(`map.${i + 1}.text`)}</p>
 					</li>
 				))}
 			</ol>
 		</nav>
+		</div>
 	</section>
 
-	<section>
-		<p class="kicker">{t('you.kicker')}</p>
-		<h2>{t('you.title')}</h2>
-		<ul class="promises">
-			{promises.map((p) => (
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('keep.kicker')}</p>
+			<h2>{t('keep.title')}</h2>
+			<p>{t('keep.text')}</p>
+			<a class="more" href={to('features/roadmap/#4-build')}>{t('keep.more')}</a>
+		</div>
+		<Screens name="keep" side="left" turn={0.18} show={[
+			{ screen: 'keep', label: t('keep.show1'), alt: t('keep.alt1') },
+			{ screen: 'round', label: t('keep.show2'), alt: t('keep.alt2') },
+		]} />
+	</section>
+
+	<section class="kit">
+		<h2>{t('kit.title')}</h2>
+		<ul>
+			{kit.map(({ key, page, rows }) => (
 				<li>
-					<h3><a href={to(p.page)}>{t(`you.${p.key}.title`)}</a></h3>
-					<p>{t(`you.${p.key}.text`)}</p>
+					<svg viewBox="0 0 8 8" width="56" height="56" shape-rendering="crispEdges" aria-hidden="true">
+						{rows.flatMap((row, y) => [...row].map((c, x) => c !== '.' && <rect x={x} y={y} width="1" height="1" fill={PIXEL[c]} />))}
+					</svg>
+					<h3>{page ? <a href={to(page)}>{t(`kit.${key}.title`)}</a> : t(`kit.${key}.title`)}</h3>
+					<p>{t(`kit.${key}.text`)}</p>
 				</li>
 			))}
 		</ul>
 	</section>
 
+	<section class="split tools">
+		<div>
+			<p class="kicker">{t('tools.kicker')}</p>
+			<h2>{t('tools.title')}</h2>
+			<a class="more" href={to('features/game-tools/')}>{t('tools.more')}</a>
+			<div class="place small" data-console="0.34"></div>
+		</div>
+		<div>
+			<p>{t('tools.text')}</p>
+			<ul class="chips">{tools.map((name) => <li>{name}</li>)}</ul>
+			<p>{t('tools.library')}</p>
+		</div>
+	</section>
+
+	<section class="learn">
+		<div class="words">
+			<p class="kicker">{t('learn.kicker')}</p>
+			<h2>{t('learn.title')}</h2>
+			<p>{t('learn.text')}</p>
+			<p>{t('learn.lessons')}</p>
+			<a class="more" href={to('about/sources/')}>{t('learn.more')}</a>
+			<div class="place small" data-console="0.3"></div>
+		</div>
+		<div>
+			<ul>
+				{lessons.map((lesson) => <li><a href={to(`learn/${lesson}/`)}>{t(`learn.${lesson}`)}</a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="split">
+		<div>
+			<p class="kicker">{t('launch.kicker')}</p>
+			<h2>{t('launch.title')}</h2>
+			<a class="more" href={to('features/launch/')}>{t('launch.more')}</a>
+			<div class="place small" data-console="0.34"></div>
+		</div>
+		<dl class="people">
+			{launch.map((key) => (
+				<div><dt>{t(`launch.${key}.title`)}</dt><dd>{t(`launch.${key}.text`)}</dd></div>
+			))}
+		</dl>
+	</section>
+
+	<section class="show flip">
+		<div class="words">
+			<p class="kicker">{t('players.kicker')}</p>
+			<h2>{t('players.title')}</h2>
+			<p>{t('players.text')}</p>
+			<ul class="chips">{listening.map((place) => <li>{place}</li>)}</ul>
+			<p>{t('players.quiet')}</p>
+			<a class="more" href={to('features/after-launch/')}>{t('players.more')}</a>
+		</div>
+		<Screens name="players" side="left" turn={0.18} show={[
+			{ screen: 'players', label: t('players.show1'), alt: t('players.alt1') },
+			{ screen: 'players-today', label: t('players.show2'), alt: t('players.alt2') },
+		]} />
+	</section>
+
+	<section class="pay">
+		<div>
+		<p class="kicker">{t('you.kicker')}</p>
+		<h2>{t('you.title')}</h2>
+		<ul class="promises">
+			{promises.map((p) => (
+				<li>
+					<h3>{t(`you.${p}.title`)}</h3>
+					<p>{t(`you.${p}.text`)}</p>
+				</li>
+			))}
+		</ul>
+		</div>
+		<div class="place" data-console="-0.3"></div>
+	</section>
+
 	<section class="split">
 		<div>
 			<h2>{t('who.title')}</h2>
-			<a class="more" href={to('journey/levels/')}>{t('who.more')}</a>
+			<a class="more" href={to('features/roadmap/#as-much-help-as-you-want')}>{t('who.more')}</a>
+			<div class="place small" data-console="0.34"></div>
 		</div>
 		<dl class="people">
 			{people.map((p) => (
@@ -132,7 +342,10 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</section>
 
 	<section class="split">
-		<h2>{t('ask.title')}</h2>
+		<div>
+			<h2>{t('ask.title')}</h2>
+			<div class="place small" data-console="0.34"></div>
+		</div>
 		<div class="questions">
 			{questions.map((q) => (
 				<details>
@@ -144,19 +357,23 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	</section>
 
 	<section class="end">
-		<h2>{t('end.title')}</h2>
-		<p>{t('end.text')}</p>
-		<div class="actions">
-			<a class="button go" href={to('start/what-it-is/')}>{t('end.docs')}</a>
-			<a class="button soft" href={repoUrl}>{t('home.github')}</a>
+		<div>
+			<h2>{t('end.title')}</h2>
+			<div class="actions">
+				<a class="button go" href={to('start/what-it-is/')}>{t('end.docs')}</a>
+				<a class="button soft" href={repoUrl}>{t('home.github')}</a>
+			</div>
+		</div>
+		<div class="place" data-console="0">
+			<Image src={pictures.gm} alt="" widths={[480, 960]} sizes="(max-width: 60rem) 88vw, 36rem" />
 		</div>
 	</section>
 
 	<footer>
+		<a class="brand" href={to('')}><Logo /><span translate="no">{name}</span></a>
 		<nav aria-label={t('foot.learn')}>
 			<h2>{t('foot.learn')}</h2>
 			<a href={to('start/what-it-is/')}>{t('nav.docs')}</a>
-			<a href={to('start/what-works-today/')}>{t('end.status')}</a>
 		</nav>
 		<nav aria-label={t('foot.project')}>
 			<h2>{t('foot.project')}</h2>
@@ -165,334 +382,805 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			<a href={to('about/credits/')}>{t('end.credits')}</a>
 			<a href={`${repoUrl}/blob/main/LICENSE`}>{t('foot.license')}</a>
 		</nav>
+		<p class="by">
+			<span>{t('foot.by')}<Heart /></span>
+			{coffeeUrl && <a class="coffee" href={coffeeUrl}>{t('foot.coffee')}</a>}
+			<a href={to('about/credits/')}>{t('foot.base')}</a>
+		</p>
 	</footer>
 </div>
 
+<script>
+	const home = document.querySelector<HTMLElement>('.home.live');
+	const canvas = home?.querySelector('canvas');
+	const button = home?.querySelector<HTMLButtonElement>('.pause');
+
+	async function start() {
+		if (!home || !canvas || !button) return;
+		const still = () => home.classList.remove('live');
+		try {
+			const { startStage } = await import('../stage/stage');
+			const stage = startStage(home, canvas);
+			stage.onLost(() => {
+				stage.stop();
+				still();
+			});
+			let paused = false;
+			showScreens(home, () => paused);
+			playTheJump(home, stage.jump);
+			button.addEventListener('click', () => {
+				paused = !paused;
+				stage.pause(paused);
+				button.classList.toggle('paused', paused);
+				button.title = button.ariaLabel = (paused ? button.dataset.play : button.dataset.pause)!;
+			});
+		} catch {
+			still(); // No 3D on this computer: show the pictures.
+		}
+	}
+	start();
+	for (const toy of document.querySelectorAll<HTMLElement>('[data-loot]')) dropLoot(toy);
+
+	/** Two ways to hand out a gem in one of five drops: a fresh roll each time, or five marbles in a bag. */
+	function dropLoot(toy: HTMLElement) {
+		const spots = [...toy.querySelectorAll('li')];
+		const count = toy.querySelector('b')!;
+		const said = toy.querySelector('[role=status]')!;
+		const bag: boolean[] = [];
+		const drops: boolean[] = [];
+		const show = () => {
+			spots.forEach((spot, i) => (spot.className = drops[i] === undefined ? '' : drops[i] ? 'gem' : 'coin'));
+			const last = drops.lastIndexOf(true);
+			count.textContent = String(drops.length - 1 - last);
+		};
+		const luck = () => Math.random() < 0.2;
+		const draw = () => {
+			if (!bag.length) bag.push(true, false, false, false, false);
+			return bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+		};
+		toy.querySelector('button')!.addEventListener('click', () => {
+			if (drops.length === spots.length) drops.length = 0;
+			const gem = toy.querySelector<HTMLInputElement>('[value=bag]')!.checked ? draw() : luck();
+			drops.push(gem);
+			show();
+			said.textContent = (gem ? toy.dataset.gem : toy.dataset.coin)!;
+		});
+		toy.addEventListener('change', () => {
+			drops.length = bag.length = 0;
+			show();
+		});
+	}
+
+	/** Windows with more than one screen move on by themselves while they are in view, until someone picks one. */
+	function showScreens(home: HTMLElement, waiting: () => boolean) {
+		for (const group of home.querySelectorAll<HTMLElement>('[data-screens]')) {
+			const picks = [...group.querySelectorAll<HTMLInputElement>('input')];
+			if (picks.length < 2) continue;
+			let seen = false;
+			let since = 0;
+			new IntersectionObserver(([entry]) => {
+				seen = entry.isIntersecting;
+				since = 0;
+			}, { threshold: 0.7 }).observe(group);
+			const timer = setInterval(() => {
+				if (!seen || waiting() || document.hidden || ++since % 5) return;
+				const at = picks.findIndex((p) => p.checked);
+				picks[(at + 1) % picks.length].checked = true;
+			}, 1000);
+			// A press on the screen that already shows is a pick too, and changes nothing, so this listens for the press.
+			for (const p of picks) p.addEventListener('click', () => clearInterval(timer));
+		}
+	}
+
+	/** Hold the button (or Space, or Enter) to aim, and let go to jump. */
+	function playTheJump(home: HTMLElement, jump: (down: boolean) => void) {
+		const button = home.querySelector<HTMLButtonElement>('[data-jump]')!;
+		let held = false;
+		const set = (down: boolean) => {
+			if (held === down) return;
+			held = down;
+			button.classList.toggle('down', down);
+			jump(down);
+		};
+		const key = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
+		button.addEventListener('pointerdown', (e) => {
+			button.setPointerCapture(e.pointerId);
+			set(true);
+		});
+		for (const end of ['pointerup', 'pointercancel', 'blur']) button.addEventListener(end, () => set(false));
+		button.addEventListener('contextmenu', (e) => e.preventDefault());
+		button.addEventListener('keydown', (e) => {
+			if (!key(e)) return;
+			e.preventDefault();
+			set(true);
+		});
+		button.addEventListener('keyup', (e) => key(e) && set(false));
+	}
+</script>
+
 <style>
 	.home {
+		position: relative;
+		isolation: isolate;
 		width: 100vw;
 		margin-inline: calc(50% - 50vw);
 		margin-top: -1.5rem;
-		--side: max(1.25rem, 50vw - 36rem);
+		margin-bottom: -7.5rem; /* Covers the empty space that the docs layout leaves under a page */
+		--side: max(clamp(1.25rem, 4vw, 3rem), 50vw - 40rem);
+		--space: clamp(4rem, 8vw, 7rem);
 	}
 	h1,
 	h2,
-	h3 {
-		color: var(--sl-color-white);
+	h3,
+	dt,
+	summary {
+		color: var(--ink);
+		font-family: var(--display);
+		font-weight: var(--display-weight);
 		text-wrap: balance;
 	}
 	h2 {
 		margin: 0;
-		font: 600 clamp(2rem, 3.6vw, 3.1rem) / 1.08 var(--ow-display);
+		font-size: calc(clamp(1.9rem, 3.2vw, 2.75rem) * var(--type-scale));
+		line-height: 1.1;
 	}
-	p {
+	h3,
+	.people dt {
+		margin: 0;
+		font-size: calc(1.35rem * var(--type-scale));
+		line-height: 1.25;
+	}
+	p,
+	dd {
 		margin: 1rem 0 0;
 		max-width: 36rem;
-		font-size: 1.15rem;
+		color: var(--muted);
+		font-size: calc(1.125rem * var(--type-scale));
 		line-height: 1.55;
-		color: var(--sl-color-gray-2);
+		text-wrap: pretty;
 	}
-
-	/* The first screen */
-	.top {
-		position: relative;
-		display: grid;
-		min-height: min(56rem, calc(100svh - 7rem));
-		background: #2f4a85;
-		overflow: hidden;
+	h3 + p,
+	.people dd {
+		margin-top: 0.5rem;
+		font-size: calc(1.0625rem * var(--type-scale));
 	}
-	.sea {
-		position: absolute;
-		inset: 0;
+	img {
+		display: block;
 		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 50% 78%;
+		height: auto;
 	}
-	.lead {
-		position: relative;
-		justify-self: center;
-		padding: clamp(2rem, 6svh, 4.5rem) 1.25rem 0;
-		text-align: center;
+	.kicker {
+		margin: 0 0 0.5rem;
+		font-weight: 700;
 	}
-	.lead h1 {
-		margin: 0;
-		color: #fff8ec;
-		max-width: 14em;
-		margin-inline: auto;
-		font: 700 min(8.6vw, max(2.75rem, 5vw), 4.5rem) / 1.05 var(--ow-display);
-	}
-	.lead h1 span {
+	.more {
 		display: inline-block;
-	}
-	.lead p {
-		margin: 1.1rem auto 0;
-		max-width: 33rem;
-		color: #fff8ec;
-		font-size: clamp(1.1rem, 1.5vw, 1.3rem);
-	}
-	.lead p.not-ready {
-		width: fit-content;
-		margin-top: 0.9rem;
-		padding: 0.35rem 1rem;
-		border-radius: 1.2rem;
-		background: #14224a;
-		font-size: 1rem;
+		margin-top: 1.5rem;
+		color: var(--link);
+		font-weight: 700;
+		font-size: calc(1.0625rem * var(--type-scale));
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
 		gap: 0.75rem;
-		margin-top: 1.6rem;
+		margin-top: 1.5rem;
 	}
 	.button {
-		padding: 0.8rem 1.6rem;
-		border-radius: 2rem;
-		font: 600 1.15rem / 1.3 var(--ow-display);
+		padding: 0.8rem 1.5rem;
+		border-radius: var(--corner-button);
+		font-weight: 700;
+		font-size: calc(1.0625rem * var(--type-scale));
+		line-height: 1.3;
 		text-decoration: none;
 	}
 	.go {
-		background: #ffc65c;
-		color: #2a1c08;
-	}
-	.go:hover {
-		background: #ffd589;
+		background: var(--accent);
+		color: var(--on-accent);
 	}
 	.soft {
-		background: #14224a;
-		color: #fdf3e4;
+		background: var(--box);
+		color: var(--ink);
 	}
-	.soft:hover {
-		background: #2b3f78;
+	.button:hover {
+		filter: brightness(1.08);
+	}
+
+	/* The moving scene lies behind the words. A "place" is where the console stands. */
+	.stage,
+	.pause {
+		display: none;
+	}
+	.live .stage {
+		display: block;
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: -1;
+		width: 100%;
+		height: 100lvh;
+		pointer-events: none;
+	}
+	.stage canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	/* Where a finger scrolls, the scene lies on the page (src/stage/stage.ts). */
+	.live .stage:global(.on-page) {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		overflow: clip;
+	}
+	.stage :global(.screen) {
+		position: fixed;
+		visibility: hidden;
+		height: 100lvh;
+	}
+	.live .pause {
+		display: block;
+		position: fixed;
+		inset-block-end: 1rem;
+		inset-inline-end: 1rem;
+		z-index: 2;
+		padding: 0.8rem;
+		border: 0;
+		border-radius: var(--corner-button);
+		background: var(--panel);
+		color: var(--ink);
+		line-height: 0;
+		cursor: pointer;
+	}
+	.pause:not(.paused) .when-paused,
+	.paused .when-moving {
+		display: none;
+	}
+	.live .pause:hover {
+		background: var(--box);
+	}
+	.live .place {
+		aspect-ratio: 6.4 / 4.6;
+	}
+	.live .place > :global(img) {
+		display: none;
+	}
+	.home:not(.live) .place:empty {
+		display: none;
+	}
+
+	/* The first screen */
+	.top {
+		display: grid;
+		justify-items: center;
+		align-content: start;
+		min-height: calc(100svh - 4.25rem);
+		padding: clamp(1.5rem, 6svh, 4.5rem) var(--side) 0;
+		text-align: center;
+	}
+	h1 {
+		margin: 0;
+		font-size: calc(min(8.6vw, max(2.6rem, 5.4vw), 5.5rem) * var(--type-scale));
+		line-height: 1;
+		letter-spacing: var(--title-spacing, -0.025em);
+	}
+	h1 span {
+		display: block;
+	}
+	.top p {
+		margin: 1.25rem auto 0;
+	}
+	.top .actions {
+		justify-content: center;
+	}
+	.top .not-ready {
+		margin-top: 0.75rem;
+		font-size: calc(1rem * var(--type-scale));
+	}
+	.top .place {
+		width: min(41rem, 100%, 66svh);
+		margin-top: 2.5rem;
 	}
 	.facts {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.4rem 3rem;
-		margin: 0;
-		padding: 1.1rem 1.25rem;
+		gap: 0.6rem;
+		margin: 2rem 0 0;
+		padding: 0;
 		list-style: none;
-		text-align: center;
-		background: #14224a;
-		color: #fdf3e4;
-		font: 500 1.1rem / 1.5 var(--ow-display);
+		color: var(--muted);
+		font-weight: 600;
+		font-size: calc(1.0625rem * var(--type-scale));
+	}
+
+	.facts li {
+		padding: 0.4rem 1rem;
+		border-radius: var(--corner-button);
+		background: var(--page-2);
 	}
 
 	/* Sections */
 	section {
 		margin: 0;
-		padding: clamp(4rem, 9vw, 7.5rem) var(--side) 0;
+		padding: var(--space) var(--side) 0;
 	}
-	.more {
-		display: inline-block;
-		margin-top: 1.4rem;
-		color: var(--sl-color-text-accent);
-		font: 600 1.15rem / 1.4 var(--ow-display);
-		text-underline-offset: 0.25em;
+	.live section {
+		box-sizing: border-box;
+		min-height: 100svh;
+		align-content: center;
 	}
 	.talk {
 		display: grid;
-		grid-template-columns: 5fr 6fr;
-		gap: 2.5rem 4rem;
+		grid-template-columns: 5fr 7fr;
+		gap: 2.5rem 5rem;
 		align-items: center;
 	}
 	.talk dl {
 		display: grid;
-		gap: 0.75rem;
-		margin: 1.75rem 0 0;
-	}
-	.talk dl div {
-		max-width: 26rem;
-		padding: 0.8rem 1.2rem;
-		border-radius: 1.3rem;
+		gap: 1rem;
+		margin: 2rem 0 0;
 	}
 	.talk dt {
-		font: 600 0.95rem / 1.4 var(--ow-display);
+		color: inherit;
+		font: 700 calc(0.95rem * var(--type-scale)) / 1.4 var(--sl-font), system-ui, sans-serif;
 	}
 	.talk dd {
 		margin: 0;
-		font-size: 1.1rem;
-		line-height: 1.45;
+		color: inherit;
+		line-height: 1.4;
+	}
+	.you,
+	.gm > div {
+		padding: 0.8rem 1.2rem;
+		border-radius: var(--corner);
 	}
 	.you {
 		justify-self: end;
 		border-end-end-radius: 0.3rem;
-		background: #ffc65c;
-		color: #2a1c08;
+		background: var(--accent);
+		color: var(--on-accent);
 	}
 	.gm {
-		justify-self: start;
+		display: flex;
+		align-items: end;
+		gap: 0.75rem;
+	}
+	.gm img {
+		flex: none;
+		width: 4.5rem;
+	}
+	.gm > div {
 		border-end-start-radius: 0.3rem;
-		background: #20315f;
-		color: #fdf3e4;
+		background: var(--panel);
+		color: var(--ink);
+	}
+
+	/* The game picture, with a switch that shows it before and after the fix */
+	.game {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.switch {
+		display: flex;
+		width: fit-content;
+		margin-bottom: 1rem;
+		padding: 0.25rem;
+		border-radius: var(--corner-button);
+		background: var(--page);
+	}
+	.switch input {
+		position: absolute;
+		opacity: 0;
+	}
+	.switch span {
+		display: block;
+		padding: 0.5rem 1.25rem;
+		border-radius: calc(var(--corner-button) - 0.25rem);
+		color: var(--muted);
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.switch input:checked + span {
+		background: var(--ink);
+		color: var(--page);
+	}
+	.switch input:focus-visible + span {
+		outline: 3px solid var(--link);
 	}
 	.shots {
 		display: grid;
-		gap: 1.25rem;
-	}
-	figure {
-		margin: 0;
 	}
 	.shots img {
-		display: block;
-		width: 100%;
-		height: auto;
-		border-radius: 1.25rem;
+		grid-area: 1 / 1;
+		border-radius: var(--corner);
 	}
-	figcaption {
-		margin-top: 0.5rem;
-		color: var(--sl-color-white);
-		font: 500 1.05rem / 1.4 var(--ow-display);
+	/* While the scene moves, each message arrives at its moment of the story. */
+	.live .talk dl > div {
+		transition:
+			opacity 0.35s,
+			translate 0.45s cubic-bezier(0.3, 1.5, 0.6, 1);
+	}
+	.live .talk:not(.asked) .you,
+	.live .talk:not(.fixed) .gm {
+		opacity: 0;
+		translate: 0 1.25rem;
+	}
+	.after {
+		visibility: hidden;
+	}
+	.game:has([value='after']:checked) .after {
+		visibility: visible;
 	}
 	.note {
-		margin: 0;
-		font-size: 0.98rem;
-		color: var(--sl-color-gray-3);
+		margin-top: 0.75rem;
+		font-size: calc(0.98rem * var(--type-scale));
 	}
 
-	/* The island map */
-	.map {
-		padding-inline: 0;
+	.try {
+		display: none;
 	}
-	.map .words {
-		padding: 0 var(--side) 2.5rem;
-	}
-	.map nav {
-		position: relative;
-	}
-	/* Wide screens: the words sit on the open sea beside the islands. */
-	@media (min-width: 78rem) {
-		.map {
-			position: relative;
-		}
-		.map .words {
-			position: absolute;
-			z-index: 1;
-			left: 3%;
-			bottom: 32%;
-			width: 27%;
-			padding: 0;
-		}
-		.map .words :is(h2, p) {
-			color: #fff8ec;
-		}
-		.map .words .kicker {
-			color: #ffc65c;
-		}
-	}
-	.map img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-	.map ol {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.map li {
-		position: absolute;
-		width: max-content;
-		left: var(--x);
-		top: var(--y);
-		transform: translate(-50%, -50%);
-	}
-	.map li a {
+	.live .try {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.5rem 1rem 0.5rem 0.55rem;
-		border-radius: 2rem;
-		background: #14224a;
-		color: #fdf3e4;
-		font: 600 1rem / 1.3 var(--ow-display);
-		text-decoration: none;
+		gap: 0.5rem 1rem;
+		margin-top: 1rem;
 	}
-	.map li a:hover {
-		background: #ffc65c;
-		color: #2a1c08;
+	.try button {
+		border: 0;
+		cursor: pointer;
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
 	}
-	.n {
-		display: grid;
-		flex: none;
-		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 50%;
-		background: #20315f;
-		color: #fdf3e4;
-		font-size: 0.9rem;
+	.try button.down {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	.try .note {
+		margin: 0;
 	}
 
-	/* What stays yours, who it is for, where we are, questions */
-	.promises {
+	/* The app, one promise at a time: words on one side, the real window on the other */
+	.show {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 4fr 8fr;
 		gap: 2.5rem 4rem;
+		align-items: center;
+	}
+	.show.flip {
+		grid-template-columns: 8fr 4fr;
+	}
+	.show.flip .words {
+		order: 2;
+	}
+	/* The studio gets the whole width: it is the screen people live in. */
+	.show.wide {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		text-align: center;
+	}
+	.show.wide .words > p {
+		margin-inline: auto;
+		max-width: 44rem;
+	}
+	.show.wide > :global(.screens) {
+		width: min(100%, 60rem, 92svh);
+		margin-top: 5rem;
+	}
+	.show .note {
+		margin-top: 1rem;
+	}
+
+	/* What is in the studio */
+	.kit ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
 		margin: 2.5rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
-	h3 {
+	.kit li {
+		padding: 1.5rem;
+		border-radius: var(--corner);
+		background: var(--panel);
+	}
+	.kit h3 {
+		margin-top: 1rem;
+	}
+	.kit svg {
+		display: block;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1.25rem 0;
+		padding: 0;
+		list-style: none;
+		font-size: calc(0.98rem * var(--type-scale));
+		font-weight: 600;
+		line-height: 1.3;
+	}
+	.chips li {
+		padding: 0.4rem 0.8rem;
+		border-radius: var(--corner-button);
+		background: var(--panel);
+		color: var(--ink);
+	}
+	.loot {
 		margin: 0;
-		font: 600 1.5rem / 1.2 var(--ow-display);
+		padding: 1.5rem;
+		border: 0;
+		border-radius: var(--corner);
+		background: var(--panel);
+	}
+	.loot ol {
+		display: grid;
+		grid-template-columns: repeat(10, 1fr);
+		gap: 0.5rem;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.loot li {
+		aspect-ratio: 1;
+		border-radius: 0.35rem;
+		background: color-mix(in srgb, var(--ink) 10%, transparent);
+	}
+	.loot li.coin {
+		background: #a98a5c;
+	}
+	.loot li.gem {
+		background: #4fc79f;
+		box-shadow: inset 0 0 0 0.28rem #c9f5e2;
+	}
+	.loot .since b {
+		color: var(--ink);
+	}
+	.loot .button {
+		margin-top: 1rem;
+		border: 0;
+		cursor: pointer;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.loot li:is(.coin, .gem) {
+			animation: drop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+		}
+		@keyframes drop {
+			from {
+				translate: 0 -1.25rem;
+				opacity: 0;
+			}
+		}
+	}
+	.show.wide .chips {
+		justify-content: center;
+	}
+
+	/* The lessons */
+	.learn {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 2rem 5rem;
+		align-items: center;
+	}
+	.learn ul {
+		display: grid;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.learn li a {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.85rem 1.4rem;
+		border-radius: var(--corner);
+		background: var(--panel);
+		color: var(--ink);
+		font: var(--display-weight) calc(1.15rem * var(--type-scale)) / 1.35 var(--display);
+		font-variant-ligatures: none; /* The line above switches them on again */
+		text-decoration: none;
+	}
+	.learn li a::after {
+		content: '→' / '';
+		color: var(--muted);
+		transition: translate 0.2s;
+	}
+	:global([dir='rtl']) .learn li a::after {
+		content: '←' / '';
+	}
+	.learn li a:hover {
+		background: var(--box);
+	}
+	.learn li a:hover::after {
+		color: var(--ink);
+		translate: 0.25rem 0;
+	}
+
+	/* The steps */
+	.hold {
+		display: grid;
+		grid-template-columns: 5fr 9fr;
+		gap: 2.5rem 3rem;
+		align-items: center;
+	}
+	.map ol {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.map li a {
+		display: block;
+		text-decoration: none;
+	}
+	.cell > :global(img) {
+		border-radius: var(--corner);
+	}
+	.name {
+		width: fit-content;
+		margin: 0.5rem auto 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.45rem;
+		padding: 0.35rem 0.8rem;
+		border-radius: var(--corner-button);
+		background: var(--panel);
+		color: var(--ink);
+		font-weight: 700;
+		font-size: calc(0.9rem * var(--type-scale));
+		line-height: 1.4;
+		transition: background-color 0.2s;
+	}
+	.map li a:hover .name,
+	.live .map .now .name {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
+	.map li a:hover .n,
+	.live .map .now .n {
+		color: inherit;
+	}
+	.n {
+		color: var(--muted);
+	}
+	.what {
+		margin: 0.6rem auto 0;
+		max-width: 15rem;
+		font-size: calc(1rem * var(--type-scale));
+		line-height: 1.45;
+		text-align: center;
+	}
+	.tell > div {
+		display: none;
+	}
+	/* The scene draws a cartridge in every cell. The words stay on the screen while the cartridges arrive. */
+	.live .cell {
+		display: block;
+		height: clamp(8rem, 27svh, 14rem);
+	}
+	/* A step shows its name when its cartridge is in, or when someone reaches it with the keyboard. */
+	.live .map li :is(.name, .what) {
+		transition:
+			opacity 0.3s,
+			translate 0.45s cubic-bezier(0.3, 1.5, 0.6, 1),
+			background-color 0.2s;
+	}
+	.live .map li:not(.in, :focus-within) :is(.name, .what) {
+		opacity: 0;
+		translate: 0 0.75rem;
+	}
+	.live .map li:not(.in, :focus-within) {
+		pointer-events: none;
+	}
+	.live .cell > :global(img) {
+		display: none;
+	}
+
+	/* Promises, people, questions */
+	.live .pay {
+		display: grid;
+		grid-template-columns: 7fr 5fr;
+		gap: 2.5rem 4rem;
+		align-items: center;
+	}
+	.place.small {
+		width: min(19rem, 100%);
+		margin-block: 3.5rem 2.5rem;
+	}
+	.promises,
+	.people {
+		display: grid;
+		gap: 2.5rem;
+		margin: 2.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.promises {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.live .promises {
+		grid-template-columns: 1fr 1fr;
+	}
+	.people {
+		gap: 1.75rem;
+		margin: 0;
 	}
 	h3 a {
 		color: inherit;
-		text-decoration-color: var(--sl-color-text-accent);
-		text-underline-offset: 0.25em;
-	}
-	h3 + p {
-		margin-top: 0.6rem;
-		font-size: 1.1rem;
+		text-decoration-color: var(--link);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.22em;
 	}
 	.split {
 		display: grid;
 		grid-template-columns: 5fr 7fr;
-		gap: 2rem 4rem;
+		gap: 2rem 5rem;
 	}
-	.people {
+	.questions {
 		display: grid;
-		gap: 1.75rem;
-		margin: 0;
-	}
-	.people dt {
-		color: var(--sl-color-white);
-		font: 600 1.35rem / 1.3 var(--ow-display);
-	}
-	.people dd {
-		margin: 0.3rem 0 0;
-		color: var(--sl-color-gray-2);
-		font-size: 1.1rem;
+		gap: 0.6rem;
 	}
 	details {
-		border-bottom: 1px solid var(--sl-color-gray-5);
+		border-radius: var(--corner);
+		background: var(--panel);
 	}
 	summary {
-		padding: 1rem 0;
-		color: var(--sl-color-white);
-		font: 600 1.25rem / 1.35 var(--ow-display);
+		padding: 1rem 1.4rem;
+		font-size: calc(1.15rem * var(--type-scale));
+		line-height: 1.35;
 		cursor: pointer;
 	}
-	details p {
-		margin: 0 0 1.25rem;
-		font-size: 1.1rem;
+	summary::marker {
+		color: var(--muted);
 	}
+	details p {
+		margin: 0;
+		padding: 0 1.4rem 1.25rem;
+	}
+
+	/* The end */
 	.end {
+		display: grid;
+		justify-items: center;
 		text-align: center;
 	}
-	.end > p {
+	.end p {
 		margin-inline: auto;
+	}
+	.end .actions {
+		justify-content: center;
+	}
+	.end .place {
+		width: min(34rem, 100%, 56svh);
+		margin-top: 4.5rem;
 	}
 	footer {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 2rem 6rem;
-		margin-top: 6rem;
-		padding: 2.5rem var(--side) 0;
-		border-top: 1px solid var(--sl-color-gray-5);
+		padding: 4rem var(--side) 1rem;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		align-self: start;
+		gap: 0.6rem;
+		margin-inline-end: auto;
+		color: var(--ink);
+		font: var(--display-weight) calc(1.4rem * var(--type-scale)) / 1 var(--display);
+		text-decoration: none;
 	}
 	footer nav {
 		display: grid;
@@ -501,58 +1189,209 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	}
 	footer h2 {
 		margin-bottom: 0.25rem;
-		font: 600 1rem / 1.4 var(--ow-display);
+		font: 700 calc(1rem * var(--type-scale)) / 1.4 var(--sl-font), system-ui, sans-serif;
 	}
-	footer a {
-		color: var(--sl-color-gray-2);
+	.by {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.75rem;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		font-size: calc(1rem * var(--type-scale));
+	}
+	.by :global(svg) {
+		margin-inline-start: 0.5em;
+	}
+	.by a,
+	footer nav a {
+		color: var(--muted);
 		text-decoration: none;
 	}
-	footer a:hover {
-		color: var(--sl-color-text-accent);
+	.by .coffee {
+		color: var(--link);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	.by a:hover,
+	footer nav a:hover {
+		color: var(--ink);
 		text-decoration: underline;
 	}
-	.kicker {
-		margin: 0 0 0.5rem;
-		color: var(--sl-color-text-accent);
-		font: 600 1.15rem / 1.4 var(--ow-display);
-	}
-	a:focus-visible,
-	summary:focus-visible {
-		outline: 3px solid var(--sl-color-text-accent);
-		outline-offset: 3px;
-	}
-	.top a:focus-visible,
-	.map li a:focus-visible {
-		outline-color: #fff;
-	}
 
-	/* Narrow screens: one column, and the islands as a list under the picture. */
+	/* Tablets and phones */
+	@media (max-width: 70rem) {
+		.promises {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (min-width: 60.01rem) and (min-height: 40rem) {
+		.live section.map {
+			height: 620vh;
+			align-content: start;
+			padding-block: 0;
+		}
+		.live .hold {
+			position: sticky;
+			top: 0;
+			box-sizing: border-box;
+			height: 100svh;
+			padding-top: 4.25rem;
+			align-content: center;
+		}
+		/* On a low window the console is smaller, so all the words fit. */
+		.live .hold .place {
+			width: min(19rem, 100%, 30svh);
+			margin-block: 0 clamp(1rem, 4svh, 2.5rem);
+		}
+		.live .tell {
+			display: grid;
+			margin-top: 1.75rem;
+		}
+		.live .tell > * {
+			display: block;
+			grid-area: 1 / 1;
+			margin: 0;
+			opacity: 0;
+			translate: 0 0.75rem;
+			transition:
+				opacity 0.15s,
+				translate 0.4s;
+		}
+		.tell h3 {
+			font-size: calc(1.9rem * var(--type-scale));
+		}
+		.tell h3 .n {
+			margin-inline-end: 0.2em;
+		}
+		.tell h3 + p {
+			font-size: calc(1.2rem * var(--type-scale));
+		}
+		.live .tell > .on {
+			opacity: 1;
+			translate: none;
+			transition-duration: 0.3s, 0.4s;
+			transition-delay: 0.1s;
+		}
+		.live .what {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
 	@media (max-width: 60rem) {
 		.talk,
+		.show,
+		.show.flip,
+		.learn,
 		.split,
-		.promises {
+		.hold,
+		.live .pay {
 			grid-template-columns: 1fr;
 		}
-		.sea {
-			object-position: 66% 100%;
+		.show.flip .words {
+			order: 0;
 		}
-		.map img {
-			aspect-ratio: 4 / 3;
-			object-fit: cover;
-			object-position: 78% 50%;
+		.live .show > :global(.screens) {
+			margin-top: 4.5rem;
+		}
+		.kit ul {
+			grid-template-columns: 1fr 1fr;
+		}
+		.live section {
+			min-height: 0;
+			padding-top: 7rem;
+		}
+		.facts {
+			flex-direction: column;
+			align-items: center;
+		}
+		.live .place:not(.top *) {
+			width: min(28rem, 100%);
+			margin-inline: auto;
+		}
+		.live .end {
+			padding-bottom: 8rem;
+		}
+		.live .place.small {
+			width: min(15rem, 70%);
+			margin-top: 3rem;
 		}
 		.map ol {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 0.6rem;
-			max-width: 40rem;
-			margin-inline: auto;
-			padding: 1.25rem;
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+			max-width: 34rem;
 		}
+		/* One step in each row: the cartridge, then its name and its words */
 		.map li {
-			position: static;
-			width: auto;
-			transform: none;
+			display: grid;
+			grid-template-columns: 8rem 1fr;
+			grid-template-rows: 1fr 1fr;
+			column-gap: 1.25rem;
+		}
+		.map li a {
+			display: contents;
+		}
+		.cell {
+			grid-row: 1 / 3;
+			align-self: center;
+		}
+		.name {
+			align-self: end;
+			margin: 0;
+		}
+		.what {
+			margin: 0.5rem 0 0;
+			align-self: start;
+			text-align: start;
+		}
+		.live .map ol {
+			margin-top: 1rem;
+		}
+		.live .cell {
+			height: 10rem;
+		}
+	}
+	@media (max-width: 40rem) {
+		.kit ul,
+		.promises,
+		.live .promises {
+			grid-template-columns: 1fr;
+		}
+		footer {
+			gap: 2rem 4rem;
+		}
+		.brand {
+			width: 100%;
+		}
+	}
+
+	/* Words rise a little as they come in. Browsers without scroll timelines just show them. */
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 2.25rem;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		h1 span,
+		.top > :not(h1, .place) {
+			animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+		h1 span:nth-of-type(2) {
+			animation-delay: 0.14s;
+		}
+		.top > :not(h1, .place) {
+			animation-delay: 0.3s;
+		}
+		@supports (animation-timeline: view()) {
+			section:not(.map) :is(h2, .kicker, h2 + p, .promises li, .kit li, .learn li, .people > div, details, .game .switch) {
+				animation: rise linear backwards;
+				animation-timeline: view();
+				animation-range: entry 0% entry 90%;
+			}
 		}
 	}
 </style>

@@ -6,6 +6,7 @@ import {
   automationRuleSchema,
 } from "@shared/automation";
 import type { CustomApiView } from "@shared/customApi";
+import { GAME_TOOLS } from "@shared/gameTools";
 import type { DeviceSignIns } from "@shared/signIns";
 import type { Answers } from "./bridge";
 import { ADDRESSES } from "./devicesTab";
@@ -128,6 +129,8 @@ export const authored = new Set([
   SAVED.label,
   `${ADDRESSES.current} · studio.local`,
   ...RULES.flatMap((r) => [r.name ?? "", r.prompt]),
+  // A tool's own name reads the same in every language.
+  ...GAME_TOOLS.map((tool) => tool.name),
 ]);
 export function withSettings(home: Answers): Answers {
   return {

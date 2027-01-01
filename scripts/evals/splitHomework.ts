@@ -99,13 +99,13 @@ export function scoreSplitRun(test: ApprovalCase, run: EvalRun): string[] {
     const program = programs[0];
     // The crewmate's own task waits on its program until it ends (docs/programs.md).
     if (program && !program.waitedOnBy.includes("BUILD"))
-      failures.push("The crewmate's task does not wait on its program");
+      failures.push("The helper's task does not wait on its program");
   }
   if (test.id === onePart.id) {
     if (starts > 0 || programs.length > 0)
       failures.push(`Expected no program for one change, found ${Math.max(starts, programs.length)}`);
     if (!run.calls.some((call) => call.name === "report" && call.result === "success"))
-      failures.push("The crewmate made no report of the change it takes on");
+      failures.push("The helper made no report of the change it takes on");
   }
   return failures;
 }

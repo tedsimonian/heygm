@@ -46,7 +46,7 @@ export function AccountChoice({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
-        style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+        style={FIRSTMATE_SELECT_STYLE}
       >
         <option value="">{m.settingsAddProjectAccountAutomatic()}</option>
         {accounts.map((entry) => (

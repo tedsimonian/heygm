@@ -5,7 +5,8 @@ import { launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { readSavedData } from "./savedData";
 import { settingRow } from "./settings";
-import { focusOn, pressKey, pressWindowKey, typeToOption } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { pressWindowKey, typeToOption } from "./windowKeys";
 
 /** The stepped model's name, which this spec puts in its catalog. */
 const STEPPED_NAME = "Stepped stand-in";
@@ -42,9 +43,7 @@ test("a person picks where long conversations summarize by keyboard, and the cho
   const saved = () => readSavedData(userDataDir, (db) => new SettingsStore(db).getSummaryPoint());
   const openIntelligence = async () => {
     await pressWindowKey(launched.app, ",", ["meta"]);
-    const tab = launched.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-    await focusOn(tab);
-    await pressKey(tab, "Enter");
+    await openSettingsPlace(launched.page, "subscriptions", { item: "summary-point", keys: true });
     return settingRow(launched.page, "summary-point");
   };
   try {

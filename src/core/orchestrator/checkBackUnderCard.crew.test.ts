@@ -84,9 +84,9 @@ describe("a crewmate's check-back while its decision card waits on the captain",
     });
     const reportedAt = clock.now;
     await bindTool(REPORT_TOOL, spec).run({
-      text: "Waiting on the captain's answer on the Windows check card.",
+      text: "Waiting on the user's answer on the Windows check card.",
       summary: "Waiting on the Windows check card",
-      check_back: { minutes: 120, waiting_for: "the captain's see-it-later ask" },
+      check_back: { minutes: 120, waiting_for: "the user's see-it-later ask" },
     });
     await endTurn();
     const heard = () =>
@@ -129,10 +129,8 @@ describe("a crewmate's check-back while its decision card waits on the captain",
 
     await sweep(reportedAt + minutes(120));
     expect(heard()).toHaveLength(1);
-    expect(heard()[0]).toContain(`${TIME_HAS_COME} (the captain's see-it-later ask).`);
-    expect(heard()[0]).toContain(
-      `The card "${QUESTION.title}" is still up and waits on the captain`,
-    );
+    expect(heard()[0]).toContain(`${TIME_HAS_COME} (the user's see-it-later ask).`);
+    expect(heard()[0]).toContain(`The card "${QUESTION.title}" is still up and waits on the user`);
     expect(heard()[0]).toContain("asks nothing of them");
     // The gate and the card stay the captain's.
     expect(h.tasks.get(taskId)?.gate).toMatchObject({ kind: "captain", ref: card.id });
@@ -170,7 +168,7 @@ describe("a crewmate's check-back while its decision card waits on the captain",
     await supervisor.watch.sweepGates(clock.now);
     await settle();
     expect(heard()).toHaveLength(1);
-    expect(heard()[0]).not.toContain("waits on the captain");
+    expect(heard()[0]).not.toContain("waits on the user");
   });
 
   // The same review, finding refused-steer-retried: a steer with no

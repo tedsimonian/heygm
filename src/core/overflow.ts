@@ -187,7 +187,7 @@ export type MessageFile =
  * Served to a model, so English.
  */
 export const CUT_FILE_FIRSTMATE_HINT =
-  "[First mate: only the part above reached you. If the ask needs the rest, start a crewmate from this message; it gets the whole file. Do not ask for the text again.]";
+  "[GM: only the part above reached you. If the ask needs the rest, start a helper from this message; it gets the whole file. Do not ask for the text again.]";
 
 /**
  * The line under attached non-text or >5 MB files in the first mate's copy
@@ -197,7 +197,7 @@ export const CUT_FILE_FIRSTMATE_HINT =
  */
 // i18n-exempt: served to a model, never shown to a person
 export const ATTACHED_FILE_FIRSTMATE_HINT =
-  "[First mate: you cannot open attached files. If the ask needs this file, start or steer a crewmate from this message; it gets the copy. Do not ask for the file again.]";
+  "[GM: you cannot open attached files. If the ask needs this file, start or steer a helper from this message; it gets the copy. Do not ask for the file again.]";
 
 /**
  * The line under referenced >25 MB files in the first mate's copy only:
@@ -207,14 +207,15 @@ export const ATTACHED_FILE_FIRSTMATE_HINT =
  */
 // i18n-exempt: served to a model, never shown to a person
 export const REFERENCED_FILE_FIRSTMATE_HINT =
-  "[First mate: you cannot open attached files. If the ask needs a file that stays on its computer, start or steer a crewmate from this message; its brief tells it how to copy the file. Do not ask for the file again.]";
+  "[GM: you cannot open attached files. If the ask needs a file that stays on its computer, start or steer a helper from this message; its brief tells it how to copy the file. Do not ask for the file again.]";
 
 /** A first mate's copy of cut or attached files as a crewmate reads it: without the hint lines. */
 export function withoutFirstmateHint(files: string): string {
-  return files
-    .replaceAll(`\n${CUT_FILE_FIRSTMATE_HINT}`, "")
-    .replaceAll(`\n${ATTACHED_FILE_FIRSTMATE_HINT}`, "")
-    .replaceAll(`\n${REFERENCED_FILE_FIRSTMATE_HINT}`, "");
+  // Messages saved before the GM had its name open with "First mate".
+  return files.replace(
+    /\n\[(?:GM|First mate): (?:only the part above reached you|you cannot open attached files)\.[^\]\n]*\]/g,
+    "",
+  );
 }
 
 /**

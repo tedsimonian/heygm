@@ -520,6 +520,63 @@ export function recordFrame(page: Page): FrameLocator {
   return drawnFrame(page, RECORD_FRAME_SELECTOR);
 }
 
+/** Advanced information of the card or job on top; one on its way out keeps its own until it has gone. */
+const ADVANCED_PANEL = '[data-card-layer] [data-stage-entry="shown"] [data-advanced-panel]';
+
+/**
+ * Opens Advanced information beside the shown card or job where it is
+ * closed, as a card's is until pressed and a job's once a narrow window gave its place back to Tasks. The body's More row
+ * and the tabs come with it.
+ */
+export async function openAdvanced(page: Page): Promise<void> {
+  const button = page.locator(
+    '[data-card-layer] [data-stage-entry="shown"] [data-advanced-button]',
+  );
+  if ((await button.getAttribute("aria-expanded")) === "false") await button.click();
+  await expect(page.locator(ADVANCED_PANEL)).toBeVisible();
+}
+
+/** Closes Advanced information, so a narrow window has room for Tasks again. */
+export async function closeAdvanced(page: Page): Promise<void> {
+  await page.locator(`${ADVANCED_PANEL} [data-advanced-close]`).click();
+  await expect(page.locator(ADVANCED_PANEL)).toHaveCount(0);
+}
+
+/**
+ * A tab of Advanced information beside the shown card or job, opened by a
+ * press as a person would: `asked` holds a job's goal, `ai` its facts, `did`
+ * its lines and `risk` its ratings (docs/advanced-information.md).
+ */
+export async function openAdvancedTab(page: Page, id: string): Promise<Locator> {
+  await openAdvanced(page);
+  const tab = page.locator(`${ADVANCED_PANEL} [data-advanced-tab="${id}"]`);
+  if ((await tab.getAttribute("aria-selected")) !== "true") await tab.click();
+  const shown = page.locator(`${ADVANCED_PANEL} [data-advanced-shown="${id}"]`);
+  await expect(shown).toBeVisible();
+  return shown;
+}
+
+/** The card says these headings in the order it was written: first those on the card, then those it keeps back. */
+export async function expectCardHeadings(
+  page: Page,
+  card: FrameLocator,
+  headings: readonly string[],
+): Promise<void> {
+  const rest = await openCardRest(page);
+  await expect
+    .poll(async () => [
+      ...(await card.locator("h3").allTextContents()),
+      ...(await rest.locator("h3").allTextContents()),
+    ])
+    .toEqual([...headings]);
+}
+
+/** The words a card keeps back, in Advanced information's first tab. */
+export async function openCardRest(page: Page): Promise<FrameLocator> {
+  await openAdvancedTab(page, "more");
+  return drawnFrame(page, `${ADVANCED_PANEL} [data-advanced-shown="more"] iframe`);
+}
+
 /**
  * The shown record's body has drawn. The stage keeps a record unseen until
  * its own facts are loaded and this frame has drawn (INF-510); a frame that
@@ -532,6 +589,12 @@ export function recordFrame(page: Page): FrameLocator {
 export async function expectRecordBody(page: Page): Promise<void> {
   const element = frameElement(page, RECORD_FRAME_SELECTOR);
   await expect(element).toBeAttached();
+  // A job's first page with Advanced information closed shows no body: its quest list is the page.
+  const quest = recordCard(page).locator("[data-job-quest]");
+  if ((await quest.count()) > 0 && (await page.locator(ADVANCED_PANEL).count()) === 0) {
+    await expect(quest).toBeVisible();
+    return;
+  }
   await scrollToUndrawnBody(element);
   // The stage places the record twice: unseen at its own height, and, when
   // its hold ends before this frame draws, in the room the card it replaced
@@ -621,6 +684,8 @@ export function recordTab(page: Page, view: RecordView | "crewmate"): Locator {
  */
 export async function showRecordTab(page: Page, view: RecordView): Promise<void> {
   const tab = recordTab(page, view);
+  // A job's first page draws its tabs only beside Advanced information.
+  if (!(await tab.isVisible())) await openAdvanced(page);
   await tab.click();
   await expect(tab).toHaveAttribute("aria-selected", "true");
   await expect(recordFrame(page).locator(`[data-record][data-view="${view}"]`)).toBeAttached();
@@ -642,12 +707,19 @@ export async function openRecord(page: Page, key: string, id: string): Promise<v
  * remaining facts, Knowledge used and live validation.
  */
 export async function openRecordMore(page: Page): Promise<void> {
+  await openAdvanced(page);
+  await expectRecordBody(page);
   const more = recordFrame(page).locator('[data-record-section="details"]');
   // Pressed in the frame itself: Chromium drops native clicks into a hidden
   // window's sandboxed frames.
   if ((await more.getAttribute("open")) === null)
     await more.locator("> summary").evaluate((el) => (el as HTMLElement).click());
   await expect(more).toHaveAttribute("open", "");
+}
+
+/** Opens the job's machine facts in Advanced information: its model, cost, checks and number. */
+export async function openRecordDetails(page: Page): Promise<Locator> {
+  return openAdvancedTab(page, "ai");
 }
 
 /**

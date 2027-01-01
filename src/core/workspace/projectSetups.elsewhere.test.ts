@@ -93,12 +93,12 @@ describe("a proposed folder on another computer", () => {
     expect(body).toContain(FOUND);
     expect(body).toContain("Copied into your projects folder");
     expect(body).toContain(
-      "The folder on Mac mini stays as it is and gets none of the crew's work.",
+      "The folder on Mac mini stays as it is and gets none of your helpers' work.",
     );
     // A catalog sentence, so every window and phone words it in its own language.
     inLanguage("de", () => {
       expect(wordSaidMarks(body)).toContain(
-        "Der Ordner auf Mac mini bleibt, wie er ist, und bekommt nichts von der Arbeit der Crew.",
+        "Der Ordner auf Mac mini bleibt, wie er ist, und bekommt nichts von der Arbeit der Helfer.",
       );
     });
   });
@@ -187,7 +187,7 @@ describe("a proposed folder on another computer", () => {
     const body = cards[0]?.body ?? "";
     expect(body).toContain(`Mac mini: ${FOUND}`);
     expect(body).toContain(
-      "The folder on Mac mini stays as it is and gets none of the crew's work.",
+      "The folder on Mac mini stays as it is and gets none of your helpers' work.",
     );
     const effect = cards[0]?.actions?.[0]?.effect;
     const offer = JSON.parse(effect?.kind === "host" ? (effect.arg ?? "") : "");

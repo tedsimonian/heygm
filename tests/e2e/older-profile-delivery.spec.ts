@@ -287,7 +287,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
             },
             scenario: {
               id: "preview",
-              source: "the captain's ask",
+              source: "the user's ask",
               importance: "required",
               action: "Open the preview",
               expected: "The labels draw",

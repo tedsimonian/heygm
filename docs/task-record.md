@@ -113,7 +113,11 @@ Starting a task again copies its short title with its title into the fresh task.
 The record keeps it in the task row's `short_title` column (`docs/saved-data-compatibility.md`, "A task's short title"), the task export carries it, a task's view carries it as `shortTitle` on `tasks.board` and `tasks.detail` (`src/shared/contract-changes/short-titles.md`), and a by-key task read (`tasks` with `key`, `src/core/tasks/taskQuery.ts`) carries it as `short_title`, null when the task has none and marked as its title is for an unsafe data reader's follow-up (`docs/agents-reach.md`), so the first mate can find the tasks whose labels read a cut title; a list read leaves it off.
 A task with none - one saved before short titles, one whose author wrote none, a program's part titled from its label, and every title the host makes itself, such as a review's or an intake step's - reads its title in a short title's place through one shared helper (`taskShortTitle`): the title whole when it has three words or fewer, else its first three whole words marked with an ellipsis.
 The helper never chooses or cuts a word, so a single word longer than the room stays whole and the surface that draws it decides what fits.
-A review's crew label reads `Review: ` before its builder's short title, while its builder is on the task board, rather than its own title's first three words, which the `Review: ` prefix spends (`docs/crew-orbits.md`, "Crew labels").
+A review's crew label reads `Review: ` before its builder's short title,
+while its builder is on the task board,
+rather than its own title's first three words,
+which the `Review: ` prefix spends (`docs/crew-stage.md`,
+"Crew labels").
 
 ## A task's markers
 
@@ -371,7 +375,12 @@ A review's builder is its parent (the one stored join), and which review a build
 
 ## Live task policies
 
-The captain changes a named open task's Delivery, Merging and Care by talking to the first mate, not through new record controls; the one exception is a merge card's Review carefully, which raises Care to Careful (`docs/delivery-rigor.md`, "Raising care from a merge card").
+The captain changes a named open task's Delivery,
+Merging and Care by talking to the first mate,
+not through new record controls;
+the one exception is a merge card's Review first,
+which raises Care to Careful (`docs/delivery-rigor.md`,
+"Raising care from a merge card").
 `update_task` takes `delivery: direct-pr|local-only|project`, `autonomy: on|off|project`, and `rigor: quick|standard|reviewed|project`.
 Omission preserves a policy; `project` resets it to the current project setting, including a project's permission to merge on its own.
 `autonomy: on` with `direction` and `direction_item` before the task starts records the heard direction and item that set it (`autonomyDirection`), kept until a later Merging edit replaces it (`docs/delivery-rigor.md`, "Merging set at start from a direction").
@@ -831,9 +840,24 @@ A close the captain's word asked reads `Finished on your word` (`closing.onWord`
 
 A started task's record offers Close as done (`recordOffersCloseDone`, `src/shared/recordCloseDone.ts`): the captain's own word, from the record, that the work is done.
 It sits just left of the bar's next slot on started work whose start was accepted and that has no saved answer waiting for Done, and command search lists it as Close the task as done (`task.close-done`).
-It asks once, inline, as Drop task does: Cancel takes focus, the sentence says a working crewmate stops, unmerged work is saved and an open pull request stays open, and a second Close as done closes it.
+It asks once, inline, as Drop task does: Cancel takes focus, the sentence says a working helper stops and changes the game does not have are saved but not added, and a second Close as done closes it.
 The press closes the task through the one close as done (`HostOps.closeDoneFromRecord`, `inf:task:close-done`) as the captain's, from the task card, with the press as their words, so it passes every soft hold and meets only the real limits; with no why named it closes `finished`.
 The record stays shown and reads Done with its facts; a refusal is the bar's inline line and writes nothing.
+
+## Work that is not in the game
+
+Finished work can hold changes nothing joined: a close as `finished` whose working copy has commits off the main branch or edits, no merged pull request, and a deliverable that is not an answer.
+The close saves them, as every close does, and marks the task's delivery `unjoined: "waiting"` (`doneClose.ts`), which `notJoined` (`src/shared/tasks.ts`) reads; a later join wins over the mark.
+Another task's merge in the same repository can bring such work in,
+as the one Add it to the game starts does,
+so every merge asks (`joinedLater.ts`):
+when the saved work would change nothing in the main branch any more,
+or when the merged task was asked about this work and the main branch has its own version of every file it changed,
+the mark goes and the record says which task added it.
+All work lists such a task under Not in your game yet, and its details and its record offer two ways on (`src/renderer/src/app/work/NotJoined.tsx`).
+Add it to the game sends the GM a message about the task, so the join meets the same rules, checks and questions as any other.
+Leave it out (`TaskService.leaveOut`, `inf:task:leave-out`) marks it `left` and deletes nothing.
+Close as done says before the press that such changes are saved and not added.
 
 ## One drop
 
@@ -917,8 +941,8 @@ On the record, a line's count and what it opens to hold its actions and its fold
 
 ## The Info tab
 
-The record's Info tab is shaped like the crew summary a task's circle shows on hover (INF-2261), and the summary itself stays as it was.
-The window draws its overview from the shared task facts (`TaskFactRows`, `TaskFactStrip`, `src/renderer/src/design/core/TaskFacts.tsx`), in this order:
+The record's Info tab is the job's own page: what needs the person, then the quest list beside the newest picture ([Short cards and Advanced information](advanced-information.md), "The quest list").
+The window draws it (`src/renderer/src/cards/RecordCard.tsx`), in this order:
 
 1. The attention sentence, when something is wrong or the task waits: a failure, an interruption, a hold or a wait (`recordAttentionOf`, `src/shared/recordAttention.ts`), with a charted filing's Why and a closed task's one line (`recordClosedLineOf`) beside it (`RecordAttention`, `src/renderer/src/cards/RecordHead.tsx`).
    A task whose start failed leaves the sentence to the bar's Could not start notice, which says why and, for a want of room, that it starts again by itself: neither its wait line nor its Waiting for Start shows there or beside the pill (`recordAttentionWaits`, `taskWaitStatus`), as its board tile hides them.
@@ -932,16 +956,20 @@ The window draws its overview from the shared task facts (`TaskFactRows`, `TaskF
    Past eight parts with some closed, the closed rows fold behind one line counting them.
    A part row has no Start or Show the card: the captain opens the part and acts there.
    Each part row is its own Tab stop, an exception to the one-Tab-stop list rule (`docs/keyboard.md`) that the captain chose for this list.
-4. The goal, whole, with the captain's words folded under it, closed, the fold's name counting them ("Your 2 messages"); the fold also holds why a crew filing was filed and why the first mate built without a plan (`RecordGoal`, `recordWordsFoldName`).
-   The title stays the task's one line in the chrome.
-5. Project, Now, Progress and the Browser line, as the summary draws them.
-   Project names the task's project, and in a project of several repositories the repository it works in beside it ("Harbor Ledger · ledger-api"; `projectFact`, `src/renderer/src/character/crew/projectFact.ts`, and `PhoneRecord.projectFact` on the phone).
-   Tags follows Project once the project has tags or the task carries one: the tags it carries, then Edit tags (`RecordTags`, `docs/task-tags.md`).
-6. One row of facts under a hairline, as the summary's footer row: the model, the task's Difficulty badge (the level its routing asked for), the reasoning, the change with its checks as one cell, the review, Delivery, Priority when the task is not normal (Urgent, High or Low; `taskPriorityWords`), Runs on, a dim mono Use cell and a Run cell beside it ("Live resource use"), then Why this model.
-   A backlog parent that runs no program never runs itself, so its record leaves out Now, Delivery, Runs on and Use, and keeps Spend (`partsDoTheWork`); a queued parent and a program keep every fact.
-7. One closed More row at the end, scrolling with the body: the facts the summary leaves out, with their policy sources, Knowledge used and Live validation; a short dim preview beside its name says what it holds.
+4. The quest list, except on a job whose parts do the work (`partsDoTheWork`).
 
-The words fold, the parts fold and More are remembered per task while its record stays in the stack, as every record section is (`recordOpenSections`): paging away and back keeps them, and closing the record ends its visit, so reopening starts with the words fold and More closed and the parts fold open.
+The goal with the person's own words,
+the project,
+the tags and the pull requests stand in Advanced information under What you asked (`RecordAsked`),
+and the model,
+the difficulty,
+the reasoning,
+the checks,
+the review,
+the priority,
+the spend and why this model stand there under AI and cost (`RecordDetails`).
+The tab strip and the frame's More row, with policy sources, Knowledge used and Live validation, show while Advanced information is open or another tab is shown.
+The parts fold and More are remembered per task while its record stays in the stack, as every record section is (`recordOpenSections`).
 Cards and Activity are the record's own tabs (`docs/task-card-tabs.md`): the record's sandboxed body draws them and More, and the window tells it which view to show (`view` in its state, `[data-record-view]` on each part).
 Files is a record view too, drawn by the window itself (`TaskFilesView`) under the record's top; while it shows, the sandboxed body is told `files`, hides every part and stays mounted at no height.
 
@@ -1258,6 +1286,7 @@ The models are the person's own placements (`ModelSlots.placements`), so a place
 A model that cannot take the task now stays listed, dimmed, with why: its provider is not signed in or serves no account, the person's settings keep it off this task (Use on, approval mode or a reader's limits, on this computer or the one the task runs on), it is not placed, its allowance is used up, it cannot read the pictures in the task's brief, or its context is too small for the task.
 The reasons are typed facts (`preferenceMissKind` in `src/core/routing/routingEngine.ts`, and `kept` from `Router.switchModels` for a served model its settings filter out), worded from the catalog in the reader's language.
 The renderer reads the lists when the menu opens (`inf:task:switch-options`, `TaskMoves.switchOptions`): each level's Auto is the switch's own plan for that level (`TaskMoves.preparedMove`), so the model it names is the one a pick would switch to.
+The last item, "Don't see your model?", opens AI accounts, since the lists hold only what connected accounts serve.
 The choice checked is a waiting switch's ask, else the shape's kept choice: a named model, On demand as a premium ask, another level as `level_ask`; with none, Auto at the level the task runs at.
 
 A pick asks the switch above as the captain: a model by name, Auto as that level, and On demand's Auto as a premium ask.

@@ -226,7 +226,7 @@ function expectRules(world: SettleWorld, story: Story, trace: string) {
     captainMergeCommits(new ChangeStore(world.db).list(), "project")
       .map((merge) => merge.sha)
       .sort(),
-    `rule 1, the captain's merges for project files after ${trace}`,
+    `rule 1, the user's merges for project files after ${trace}`,
   ).toEqual([...story.merged.values()].map((merge) => merge.sha).sort());
 
   const current = story.current;

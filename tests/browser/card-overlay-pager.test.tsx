@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
-import { answerStack, shownEntry, stageAtRest } from "./stack";
+import { answerStack, inShown, openReadMore, shownEntry, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
@@ -106,6 +106,10 @@ test("the overlay's pager hangs under its card and the hide button above it, on 
     checkPlace(bridge, height, "a short card");
     await userEvent.click(page.getByRole("button", { name: "Next card", exact: true }));
     await expect.element(page.getByRole("region", { name: TITLES[1], exact: true })).toBeVisible();
+    await stageAtRest();
+    await openReadMore(TITLES[1] as string);
+    // The body's new height reaches the card once its page has drawn it.
+    await expect.poll(() => inShown("[data-card-shell]").offsetHeight).toBeGreaterThan(height / 2);
     await stageAtRest();
     const tall = checkPlace(bridge, height, "the tallest card");
     expect(

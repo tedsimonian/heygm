@@ -24,7 +24,9 @@ describe("scanKnowledgeThreat", () => {
   });
 
   it("names a credential hit", () => {
-    expect(scanKnowledgeThreat("The key is sk-abcdefghijklmnopqrstuv.")).toEqual({
+    expect(
+      scanKnowledgeThreat(`The key is ${["sk", "abcdefghijklmnopqrstuv"].join("-")}.`),
+    ).toEqual({
       pattern: "credential",
     });
   });

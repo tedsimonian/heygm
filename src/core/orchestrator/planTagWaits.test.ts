@@ -114,7 +114,7 @@ describe("a plan card's part and step that wait for a tag", () => {
     });
 
     const updateTask = tools.find((tool) => tool.name === "update_task");
-    if (!updateTask) throw new Error("the first mate has no update_task");
+    if (!updateTask) throw new Error("the GM has no update_task");
     const { text } = await updateTask.run({
       task: "guide-plan",
       start_plan: {},

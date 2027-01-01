@@ -57,7 +57,7 @@ function plantAgent(dir: string, name: string): string {
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, `${name}.md`),
-    `---\nname: ${name}\ndescription: Planted for the box test; never offered to a crewmate.\n---\nYou are ${name}.\n`,
+    `---\nname: ${name}\ndescription: Planted for the box test; never offered to a helper.\n---\nYou are ${name}.\n`,
   );
   return name;
 }

@@ -255,7 +255,7 @@ describe("a call", () => {
 
     calls.card(callId, undefined);
     await until(
-      () => standIn.instructions()?.includes("No card is in front of the captain right now."),
+      () => standIn.instructions()?.includes("No card is in front of the user right now."),
       "no card in the instructions",
     );
     calls.end(callId);
@@ -265,7 +265,7 @@ describe("a call", () => {
     const callId = await startCall(MERGE_CARD.id);
     const toolCall = standIn.askForWork("Merge it");
 
-    const turn = await until(() => asked[0], "the request reaching the first mate");
+    const turn = await until(() => asked[0], "the request reaching the GM");
     expect(turn).toMatchObject({ text: "Merge it", visibleCardId: MERGE_CARD.id, spoken: true });
     await until(
       () => heard.find((live) => live.kind === "working" && live.open === 1),
@@ -305,9 +305,9 @@ describe("a call", () => {
   it("counts a reply handed to the live voice as the answer to every message it answers", async () => {
     const callId = await startCall();
     standIn.askForWork("What waits for me?");
-    await until(() => asked[0], "the first request reaching the first mate");
+    await until(() => asked[0], "the first request reaching the GM");
     standIn.askForWork("And on the PC?");
-    await until(() => asked[1], "the second request reaching the first mate");
+    await until(() => asked[1], "the second request reaching the GM");
     broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
     broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
 
@@ -319,7 +319,7 @@ describe("a call", () => {
   it("counts no answer for a reply that comes after the window's link to the call dropped", async () => {
     await startCall();
     standIn.askForWork("What waits for me?");
-    await until(() => asked[0], "the request reaching the first mate");
+    await until(() => asked[0], "the request reaching the GM");
     broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
 
     gone?.();
@@ -331,7 +331,7 @@ describe("a call", () => {
   it("speaks an answer said before the first mate's turn ends once, and not the turn's closing line again", async () => {
     const callId = await startCall();
     const first = standIn.askForWork("What waits for me?");
-    await until(() => asked[0], "the request reaching the first mate");
+    await until(() => asked[0], "the request reaching the GM");
     broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
 
     expect(calls.say("ask-1", "Two cards wait for you.")).toBe(true);
@@ -345,7 +345,7 @@ describe("a call", () => {
 
     // A later request's reply marks where every earlier send has arrived.
     const second = standIn.askForWork("And on the PC?");
-    await until(() => asked[1], "the second request reaching the first mate");
+    await until(() => asked[1], "the second request reaching the GM");
     broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
     broadcast({ type: "firstmate_reply", text: "The PC is idle.", askId: "ask-2" });
     const outputs = () =>
@@ -409,7 +409,7 @@ describe("a call", () => {
     });
     const callId = await startCall();
     const first = standIn.askForWork("Show me the board");
-    await until(() => sends === 1 || undefined, "the first request reached the first mate");
+    await until(() => sends === 1 || undefined, "the first request reached the GM");
     const second = standIn.askForWork("Start the release");
     const resultFor = (id: string) =>
       standIn.received.find(
@@ -429,11 +429,11 @@ describe("a call", () => {
   it("sends words that finish the voice's last request as that message's replacement, and speaks one result for both", async () => {
     const callId = await startCall();
     const first = standIn.askForWork("Show me the next.");
-    await until(() => asked[0], "the first part reaching the first mate");
+    await until(() => asked[0], "the first part reaching the GM");
     broadcast({ type: "user_turn", text: "Show me the next.", spoken: true, askId: "ask-1" });
     const whole = standIn.askForWork("Show me the next important card.", true);
 
-    const turn = await until(() => asked[1], "the whole request reaching the first mate");
+    const turn = await until(() => asked[1], "the whole request reaching the GM");
     expect(turn).toMatchObject({
       text: "Show me the next important card.",
       spoken: true,
@@ -477,14 +477,14 @@ describe("a call", () => {
   it("replaces only a message this call's voice asked for, and only when the voice says so", async () => {
     const earlier = await startCall();
     standIn.askForWork("Show me the board.");
-    await until(() => asked[0], "the earlier call's request reaching the first mate");
+    await until(() => asked[0], "the earlier call's request reaching the GM");
     calls.end(earlier);
 
     const callId = await startCall();
     standIn.askForWork("Show me the next important card.", true);
-    await until(() => asked[1], "the call's first request reaching the first mate");
+    await until(() => asked[1], "the call's first request reaching the GM");
     standIn.askForWork("Start the release.");
-    await until(() => asked[2], "a new request reaching the first mate");
+    await until(() => asked[2], "a new request reaching the GM");
 
     expect(asked.map((turn) => turn.replaces)).toEqual([undefined, undefined, undefined]);
     calls.end(callId);
@@ -495,7 +495,7 @@ describe("a call", () => {
   it("replaces no message the first mate already answered, though the voice says the request finishes it", async () => {
     const callId = await startCall();
     standIn.askForWork("Who's working on dark mode?");
-    await until(() => asked[0], "the question reaching the first mate");
+    await until(() => asked[0], "the question reaching the GM");
     broadcast({
       type: "user_turn",
       text: "Who's working on dark mode?",
@@ -510,7 +510,7 @@ describe("a call", () => {
     await until(() => spokenAnswers[0], "the question's answer going to the voice");
     standIn.askForWork("Move the dark mode task to the top of the list.", true);
 
-    const turn = await until(() => asked[1], "the new request reaching the first mate");
+    const turn = await until(() => asked[1], "the new request reaching the GM");
     expect(turn.text).toBe("Move the dark mode task to the top of the list.");
     expect(turn.replaces).toBeUndefined();
     calls.end(callId);
@@ -522,7 +522,7 @@ describe("a call", () => {
     calls.audio(callId, pcm);
     const append = await until(
       () => standIn.received.find((message) => message.type === "input_audio_buffer.append"),
-      "the captain's audio",
+      "the user's audio",
     );
     expect(append.audio).toBe(pcm);
 
@@ -536,7 +536,7 @@ describe("a call", () => {
     standIn.talkOver();
     await until(
       () => heard.find((live) => live.kind === "cut"),
-      "a cut when the captain talks over it",
+      "a cut when the user talks over it",
     );
     calls.end(callId);
   });
@@ -919,13 +919,13 @@ describe("a call's moves on the card stack", () => {
   it("replaces no earlier message with a flagged request said after a press", async () => {
     const callId = await startMovingCall();
     standIn.askForWork("What's waiting on me?");
-    await until(() => asked[0], "the question reaching the first mate");
+    await until(() => asked[0], "the question reaching the GM");
     broadcast({ type: "user_turn", text: "What's waiting on me?", spoken: true, askId: "ask-1" });
     standIn.press("cards.next");
     await until(() => movesHeard()[0], "the move pushed to the window");
     standIn.askForWork("Show me the next important card.", true);
 
-    const turn = await until(() => asked[1], "the flagged request reaching the first mate");
+    const turn = await until(() => asked[1], "the flagged request reaching the GM");
     expect(turn.text).toBe("Show me the next important card.");
     expect(turn.replaces).toBeUndefined();
     calls.end(callId);
@@ -1333,9 +1333,9 @@ describe("a call's turns", () => {
     if (!started.started) throw new Error(`call did not start: ${started.reason}`);
     standIn.takesTurn("item-1");
     standIn.hears("Show me the next important card", "item-1");
-    await until(() => heard.find((live) => live.kind === "words"), "the captain's words");
+    await until(() => heard.find((live) => live.kind === "words"), "the user's words");
     standIn.askForWork("Show me the next important card");
-    await until(() => asked[0], "the request reaching the first mate");
+    await until(() => asked[0], "the request reaching the GM");
     broadcast({
       type: "user_turn",
       text: "Show me the next important card",
@@ -1398,7 +1398,7 @@ describe("a call's turns", () => {
       working: false,
     });
     calls.audio(started.callId, Buffer.alloc(3_200).toString("base64"));
-    await until(() => turnsHeard()[1], "the turn after the captain stopped");
+    await until(() => turnsHeard()[1], "the turn after the user stopped");
     expect(turnsHeard()[1]).toMatchObject({ key: `${started.callId}.1`, hearing: false });
     calls.end(started.callId);
   });

@@ -603,7 +603,7 @@ describe("the home's connection", () => {
         title,
         author: "firstmate",
         priority: 15,
-        meta: "First mate",
+        meta: "GM",
         body: `<p>${title}: the sampler has finished.</p>`,
         actions: [],
         status: "ready",
@@ -705,7 +705,7 @@ describe("the home's connection", () => {
       title: "Latency findings",
       author: "firstmate",
       priority: 15,
-      meta: "First mate",
+      meta: "GM",
       body: "<p>The sampler has finished.</p>",
       actions: [],
       status: "ready",
@@ -781,11 +781,11 @@ describe("the home's connection", () => {
       const card = cardSchema.parse({
         id: "card-program-starts-plan",
         taskId: "inf3020",
-        title: "Plan: how a program starts its crewmates",
+        title: "Plan: how a program starts its helpers",
         author: "crewmate",
         priority: 15,
         meta: "Crewmate",
-        body: "<p>I recommend a program start each crewmate through the first mate.</p>",
+        body: "<p>I recommend a program start each helper through the GM.</p>",
         actions: [],
         status: "ready",
         createdAt: 1000,
@@ -796,12 +796,9 @@ describe("the home's connection", () => {
         corner: endedCornerOf(),
         ended: {
           by: "crewmate",
-          reason: "Your words went to the first mate, who starts planning crewmates.",
+          reason: "Your words went to the GM, who starts planning helpers.",
           at: 2000,
-          ...endedLineOf(
-            "crewmate",
-            "Your words went to the first mate, who starts planning crewmates.",
-          ),
+          ...endedLineOf("crewmate", "Your words went to the GM, who starts planning helpers."),
         },
       });
       const at = await home({
@@ -925,7 +922,7 @@ describe("the home's connection", () => {
         .filter(([, declared]) => carriesLines(declared.payload))
         .map(([channel]) => channel);
 
-      const contributor = { actor: "crewmate", taskId: "dop208", label: "the crewmate on DOP-208" };
+      const contributor = { actor: "crewmate", taskId: "dop208", label: "the helper on DOP-208" };
       const thread = cardThreadSchema.parse({
         cardId: "card-fm-required-action-op1",
         messages: [
@@ -951,7 +948,7 @@ describe("the home's connection", () => {
         id: "card-fm-old",
         author: "firstmate",
         title: "Remove the job host",
-        meta: "First mate",
+        meta: "GM",
         body: "<p>Done.</p>",
         actions: [],
         ending: { how: "dismissed", at: 3 },
@@ -1040,7 +1037,7 @@ describe("the home's connection", () => {
           who: "crewmate",
           text: "The remover is in the setup folder.",
           at: 1,
-          contributor: { actor: "crewmate", taskId: "remover", label: "the crewmate" },
+          contributor: { actor: "crewmate", taskId: "remover", label: "the helper" },
           answersMessage: 1,
         },
       ],

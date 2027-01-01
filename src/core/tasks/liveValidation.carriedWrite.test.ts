@@ -136,7 +136,7 @@ function review(
     code,
     findings: code === "findings" ? [finding] : [],
     coverage: "complete",
-    coverageReason: "Both checks cover the captain's words.",
+    coverageReason: "Both checks cover the user's words.",
     effects: names ? assignment.effects : [],
     omitted: [],
     verdict: "inconclusive",
@@ -311,7 +311,7 @@ function steps(model: Model, allowance: boolean, bound: Bound): Step[] {
     if (write.phase === "requested" && write.bound)
       for (const action of ["create", "hold"])
         all.push({
-          name: `captain ${action} ${write.id}`,
+          name: `user ${action} ${write.id}`,
           real: (state) =>
             decideValidation(state, {
               ...card,
@@ -504,7 +504,7 @@ describe("INF-16179: an exact write's clearance and yes carry across changes tha
               continue;
             }
             const id = step.name.split(" ").at(-1);
-            if (step.name.startsWith("captain create")) {
+            if (step.name.startsWith("user create")) {
               const write = model.writes.find((item) => item.id === id)!;
               if (model.head !== write.at) reached.clickAfterCommit++;
               if (model.other > 0) reached.clickAfterRewording++;

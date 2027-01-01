@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "paid-limit-game-tools",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Small ElevenLabs jobs follow your limit for paid jobs",
+      "body": "A helper's speech, sound effect or music job goes ahead when its listed price fits the limit you set in Settings → Intelligence. Small jobs add up, so a long batch still asks you. A job with no known price, such as one on PixelLab, Tripo or Meshy, asks every time.",
+      "noPicture": "A job under the limit shows no card, and the limit's own setting is unchanged.",
+      "noDocsSite": "docs-site/ is the original project's site, which this fork does not publish.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

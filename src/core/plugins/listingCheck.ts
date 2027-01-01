@@ -7,7 +7,8 @@ import { errorText } from "../personal/errorText";
 import { Runbooks } from "../runbooks/runbooks";
 import { checkInstallTree, type TreeRefusal } from "./installTree";
 import { scanForListing } from "./listingScan";
-import { fetchPluginSource, PluginSourceError } from "./pluginSource";
+import { fetchPluginSource } from "./pluginSource";
+import { PluginSourceError } from "./pluginSourceError";
 
 /**
  * Whether a panel or runbook may be listed for others, judged outside the

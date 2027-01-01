@@ -41,15 +41,20 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 
 ## The project and its rules
 
+- `advanced-information.md`: what a card and a job's page show, the side panel that holds the rest, the risk warning, the quest list and who tells a problem.
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
-- `game-systems.md`: the map of how a game's systems connect, and how the crew finds clashes before a new one is built.
-- `game-map.md`: a game's own checks, which HeyGM runs before a merge card, and the four answers they give.
+- `game-notebook.md`: what was decided about a game, where it is kept, how helpers read and write it, and who hears of a change.
+- `game-judge.md`: the second AI that reads each version of a game against the person's vision, and what a task keeps of its versions.
+- `game-systems.md`: the script that finds where a game's systems clash and what a change reaches.
+- `game-map.md`: how HeyGM checks a game before a merge card, with its own checks or the basic one, and the four answers a check gives.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
+- `voice.md`: how HeyGM sounds everywhere people read it, with a guide each in `voice/` for the product page, the docs site, the app and the README.
 - `vocabulary.md`: the code side of the plain-language words; the rule and table are the design skill's `copy/Vocabulary.prompt.md`.
 - `i18n.md`: the language fact, the message catalog, the shipped languages and translating every new word in the same change.
+- `releases.md`: how a merge becomes a version, notes and installers for Windows, Mac and Linux, the switch that holds the installers, and feature branches.
 - `contract.md`: the published contract `contract.json`, its version rule and the scripted client.
 - `heygm-rename.md`: the names the rename from Firstmate 3000 writes and still reads, and the old-name ledger.
 - `saved-data-compatibility.md`: where state lives for each build, and how saved data stays readable across versions.
@@ -65,12 +70,12 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `routing.md`: how a crewmate's model is chosen.
 - `kind-classifier.md`: the kind classifier behind model levels.
 - `decision-models.md`: the models that make the first mate's decisions.
-- `merge-model-study.md`: the offline merge model comparison, training recipe and results page.
 - `live-voice.md`: a call with the first mate: the live voice models, the bridge to the first mate's turn, the card in front and the call's audio.
 - `task-tags-eval.md`: the tagging question and the eval that scores it.
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.
 - `programs.md`: programs, tasks whose steps a script decides.
 - `runbooks.md`: runbooks, the bundled guidance root, typed crew reach, skill precedence and switches.
+- `story.md`: a game's story: its pages, the person's approvals, what helpers read and the model that writes.
 - `lessons.md`: the teach kind, the lessons guide, learner and progress files and the lesson card.
 - `knowledge.md`: what the captain keeps for later work: personal context and saved references.
 - `personal-resources.md`: the personal instructions and skills switch.
@@ -81,6 +86,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
+- `playtest.md`: game tests on the person's computer, their permission and the engine check.
 - `files.md`: files on another computer, the files command and how a copy travels.
 - `leftover-programs.md`: programs a task leaves running, registered stops and ending them at a task's close.
 - `fseventsd.md`: Mac file change service readings, consent to restart, the opt-in automatic restart and session recovery.
@@ -106,19 +112,23 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## The window
 
 - `renderer.md`: renderer hot paths and the character.
-- `crew-orbits.md`: the crew's orbital formation around the first mate.
+- `crew-stage.md`: the home stage's table, where the crew's cartridges stand, and the crewmate summary.
+- `crew-orbits.md`: the phone apps' scene of circling crew.
 - `composer.md`: the composer's keys, growth, paste and recall.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `first-launch.md`: the first launch.
-- `translucent-window.md`: the translucent window and what stays opaque.
+- `game-editors.md`: the screens for a game's own systems, such as its powers or its skill tree: the parts, the edits and who hears of them.
+- `game-path.md`: the path from an idea to a released game, its questions, the engine step and the files it keeps.
 - `fonts.md`: the font choice and how it reaches every view and frame.
 - `themes.md`: color themes, how six colors become every token with readability floors, and how a theme reaches the window and its frames.
 - `ambient-music.md`: the ambient music, its composer and player.
 - `private-details.md`: the emails, network addresses and keys the window hides on screen, the one list of private details, and the switch.
+- `words.md`: the line under HeyGM's own words, what each means, and the list of all of them.
 - `ui-plugins.md`: the UI plugin system and the app's own panels.
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.
 - `subscriptions-tab.md`: the Subscriptions tab and the honesty rules its rows keep.
+- `settings.md`: the eight Settings pages, where each option stands, and how to add one.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
 - `usage-report.md`: HeyGM's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
@@ -136,6 +146,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `antigravity-client.md`: crewmates, never the first mate, on a Google AI plan through the Antigravity program the person installed: its sign-in, Google's terms, models and allowance.
 - `codex-client.md`: using a saved Codex reset through the Codex CLI the person installed.
 - `web-search.md`: the Web search list, which source a crewmate's search uses, and what each source receives.
+- `game-assets.md`: a game's art and sound: the asset folder, the checks, license rules, the limit for paid jobs and the import into engines.
 - `image-generation.md`: the Image generation list, which crewmate is served `generate_image`, and what one picture sends to OpenAI through a Codex plan or to xAI through a Grok subscription.
 - `account-evaluation.md`: signed-in account evaluations, a developer tool.
 
@@ -159,6 +170,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 
 - `fleet.md`: how projects are set up, configured and removed, and how delivery and autonomy are enforced.
 - `forge.md`: where a project lives, pull requests, saved change stories, batches and verification requests.
+- `contributions.md`: what enforces `CONTRIBUTING.md`, the GitHub settings only the owner can turn on, and where the rules come from.
 - `public-ci.md`: public CI admission and release credential boundaries.
 - `outside-intake.md`:
   the daily intake rounds that answer outside issues and pull requests,
@@ -172,16 +184,16 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## Tests, checks and releases
 
 - `testing.md`: the green gate, what a change runs and where, the swept batch, the size check, the prompt budget, the size check on `AGENTS.md`, and pictures of a change.
-- `test-cohorts.md`: the vitest cohorts and probes.
+- `test-cohorts.md`: the vitest cohorts and probes, with some removed original jobs still named.
 - `e2e-contracts.md`: how a journey reads frames, keys, saved data and words through their owners.
 - `replay-harness.md`: the replay harness and the interaction eval gate.
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.
+- `mac-app.md`: the Mac app without an Apple account, and the switch that turns its installer on.
 - `mac-installation.md`: installing and updating HeyGM on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.
-- `windows-feasibility.md`: observations from the Windows feasibility work.
 - `linux-packages.md`: Linux packages, their recipes and clean-system checks, and the disposable WSL 2 computer a check can request, on GitHub or on a PC of your own.
 - `docs-site.md`: the public docs site, how it is built, checked and published.
 - `google-verification.md`: how Google's data moves through the app, and what it does against a message written to mislead an agent.

@@ -12,7 +12,14 @@ import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { readSavedData } from "./savedData";
 import { type AutomationEventsSeen, automationEvents } from "./scenarios/automationEvents";
 import { settingsSection } from "./settings";
-import { focusOn, pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
+import {
+  focusOn,
+  pickByTyping,
+  pressKey,
+  runFromSearch,
+  typeInto,
+  untilFocused,
+} from "./windowKeys";
 
 /**
  * INF-775 piece 3: an Automation rule fires on an integration's event, and
@@ -65,12 +72,13 @@ test("a rule saved by keys fires once for three items that arrive together", asy
   await untilFocused(create);
   await pressKey(create, "Enter");
   const sheet = tab.locator('[data-automation-sheet="new"]');
+  await pressKey(sheet.locator("[data-automation-more] > summary"), "Enter");
   const name = sheet.locator("#automation-name");
   await focusOn(name);
   await typeInto(name, "Triage new items");
   // A letter picks "When something happens", which starts at the first event listed.
   const when = sheet.locator("#automation-when");
-  await pressKey(when, "w");
+  await pickByTyping(when, "w");
   await expect(when).toHaveValue("event");
   const what = sheet.locator("[data-automation-event]");
   await expect(what).toHaveValue(`stand-in/${STAND_IN_EVENT.name}`);
@@ -183,15 +191,16 @@ test("a watch saved by keys wakes the first mate once when its answer changes", 
   await untilFocused(create);
   await pressKey(create, "Enter");
   const sheet = tab.locator('[data-automation-sheet="new"]');
+  await pressKey(sheet.locator("[data-automation-more] > summary"), "Enter");
   const name = sheet.locator("#automation-name");
   await focusOn(name);
   await typeInto(name, "Count the stand-in");
   const when = sheet.locator("#automation-when");
-  await pressKey(when, "w");
+  await pickByTyping(when, "w");
   await expect(when).toHaveValue("event");
   // A letter picks "Its answer changes in Stand-in" in the second choice.
   const what = sheet.locator("[data-automation-event]");
-  await pressKey(what, "i");
+  await pickByTyping(what, "i");
   await expect(what).toHaveValue("stand-in/answer_changed");
   const read = sheet.locator("#automation-filter-read");
   await focusOn(read);

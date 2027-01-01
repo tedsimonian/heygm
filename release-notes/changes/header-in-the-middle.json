@@ -1,0 +1,22 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "header-in-the-middle",
+      "kind": "improvement",
+      "area": "other",
+      "title": "A tidier top bar",
+      "body": "Studio, Roadmap, Story and Editors now stand in the middle of the window. Find is a magnifying glass and Settings is a gear, which makes more room. Rest the pointer on one to see its name and its key. A new version's button now stands on the left, beside your game.",
+      "picture": {
+        "dark": "header-in-the-middle-dark.webp",
+        "light": "header-in-the-middle-light.webp",
+        "alt": "The top bar with Studio, Roadmap, Story and Editors in the middle, and a magnifying glass and a gear on the right"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

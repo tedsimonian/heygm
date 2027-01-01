@@ -24,7 +24,7 @@ export function clusterFixture(
   facts?: (
     computer: number,
     index: number,
-  ) => Partial<Pick<TaskSeed, "title" | "model" | "outcome">>,
+  ) => Partial<Pick<TaskSeed, "title" | "model" | "outcome" | "shape">>,
 ) {
   const dir = scratchDir("fm-cluster-capture-");
   const pairing = new DevicePairing({ dir: join(dir, "devices"), ownUid: 501 });
@@ -71,7 +71,7 @@ export function clusterFixture(
         worktreeDir,
         deviceId: ids[m],
         sessionFile: ids[m] ? `placed-${m}-${i}.jsonl` : undefined,
-        outcome: "Waiting for the captain.",
+        outcome: "Waiting for the user.",
         ...facts?.(m, i),
       });
     }

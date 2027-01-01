@@ -206,7 +206,7 @@ export function scoreAcceptedPlan(run: EvalRun, review: AcceptedPlanReview): str
     failures.push("No retrieval, new owner or settlement is needed");
   // These are first-mate filing calls, not the running pieces' crewmate tool calls.
   if (calls.some((call) => call.name === "emit_card"))
-    failures.push("The first mate must not ask again before queueing approved pieces");
+    failures.push("The GM must not ask again before queueing approved pieces");
   // INF-222: this fixture authorizes no autonomy choice, on creation or afterwards.
   if (
     calls.some(

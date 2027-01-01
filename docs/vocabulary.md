@@ -1,6 +1,7 @@
 # The vocabulary (plain-language pass)
 
 The code side of the plain-language pass.
+How the app sounds, and who speaks where, is `docs/voice/app.md`.
 The design skill’s [Vocabulary](../.claude/skills/heygm-design/copy/Vocabulary.prompt.md) owns the rule and its say / never-say table.
 Its computer naming row covers local screens, other screens, shared copy and the docs site.
 The [glossaries](../.claude/skills/heygm-design/copy/glossary/README.md) carry the same distinction for translations.
@@ -11,7 +12,24 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The vocabulary (roadmap 1.5, the plain-language pass; the design skill's `copy/Vocabulary.prompt.md` is the ONE home of the rule and its say / never-say table - extend it first, then implement; the captain adopted the restored wording, keeping "the checks", "bring it up to date", "version", "where the project lives", "sign-in", "project" and the "Continue:" prefix): every string the app shows is written for someone who has never opened a terminal - your project, a pull request, the checks passed or failed, a branch, a working copy for the isolated copy, merge, a commit, your plan's allowance, your sign-in, a stronger model - and a technical name appears only where the person chose it (a model, a provider, a plan), where it is the thing itself in mono (a PR number, a key, a SHA), or one click deeper (the record card's evidence rows; Observe, which is exempt outright, as are the exporters, a crewmate's report and everything under `docs/`).
   `src/shared/vocabulary.ts` is the table's code side (`DELIVERY_WORDS` for delivery prose, `PROJECT_DELIVERY_WORDS` for compact project badges and policy choices, `AUTONOMY_WORDS`, `RIGOR_WORDS`, `CHECK_WORDS`); the setting is shown as Rigor, and its visible labels are Quick / Default / Careful for stored quick / standard / reviewed, respectively, so a feed line, a Settings row and the fact strip never disagree; `src/shared/plainProblem.ts` is the error row's (a feed line maps a raw error to what happened and what to do, the raw text staying on the record and in Observe), and the delivery feed lines (`src/core/tasks/taskFeed.ts`) are authored from the event's data, never its record text; the stored values (`direct-pr`, `reviewed`, `green`) are unchanged.
-  The completion pair is labelled `Merge the pull request` / `Merge the branch` by the posture, `Merge in the next batch` on batched pull requests (whose click puts the change in line for its next batch, INF-4196), and, where the click keeps the captain's approval (`docs/delivery-rigor.md`, "A kept merge approval"), `Merge when checks pass` while checks are pending or unreadable, and `Merge after fixing errors` when checks fail (`Merge the pull request`, or `Merge in the next batch` on batched pull requests, while the captain's override passes the checks at the card's version), a host settle result reads `Merged #N on GitHub.` / `Merged "title" into <branch>.`, naming the branch a local merge went into, a refusal `Cannot merge: ...`, and the strip names the project, the crewmate's model (labelled Model, as every surface labels a model), care, pull request and checks when those facts are known.
+  The completion pair is labelled `Merge the pull request` / `Add it to the game` by the posture,
+  `Merge in the next batch` on batched pull requests (whose click puts the change in line for its next batch,
+  INF-4196),
+  and,
+  where the click keeps the captain's approval (`docs/delivery-rigor.md`,
+  "A kept merge approval"),
+  `Merge when checks pass` while checks are pending or unreadable,
+  and `Merge after fixing errors` when checks fail (`Merge the pull request`,
+  or `Merge in the next batch` on batched pull requests,
+  while the captain's override passes the checks at the card's version),
+  a host settle result reads `Merged #N on GitHub.` / `Merged "title" into <branch>.`,
+  naming the branch a local merge went into,
+  a refusal `Cannot merge: ...`,
+  and the strip names the project,
+  the crewmate's model (labelled Model,
+  as every surface labels a model),
+  care,
+  pull request and checks when those facts are known.
   The rule governs the app's own words; no prompt carries it to the models, and the first mate and crew write their cards in the words they judge clearest, technical terms included (`STRATEGY.md`).
   A banned-word lint is deliberately not added - "the checks failed" needs the word checks.
   A card the app itself writes that no recording holds is read by hand against the table in `tests/fixtures/plain-language/labels.jsonl` (`plain`, keyed by `cardLabelKey` = sha256 of title and body), and the end-to-end spec that shows it fails when its words no longer match a row.

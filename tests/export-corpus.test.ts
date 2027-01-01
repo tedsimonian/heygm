@@ -21,6 +21,8 @@ import {
 } from "../scripts/export-corpus.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
+const ANTHROPIC_KEY = ["sk-ant-api03", "LIVEKEY"].join("-");
+
 /**
  * The live corpus is on whichever machine the captain dogfoods on, so the
  * export is proven here against a fixture userData built with the app's OWN
@@ -119,9 +121,9 @@ function fixtureJsonl(): string {
         },
       },
     ]),
-    toolResultEntry("c1", "spawn_crewmate", "Commissioned crewmate 1 on task t-flaky."),
+    toolResultEntry("c1", "spawn_crewmate", "Commissioned helper 1 on task t-flaky."),
     assistantEntry("done", [], "stop"),
-    userEntry(`${CONTEXT}\n\n[user]\nAnything with the key sk-ant-api03-LIVEKEY?`),
+    userEntry(`${CONTEXT}\n\n[user]\nAnything with the key ${ANTHROPIC_KEY}?`),
     assistantEntry("", [
       { id: "c2", name: "emit_card", args: { kind: "note", title: "No", body: "Nothing." } },
     ]),
@@ -229,7 +231,7 @@ function buildFixtureUserData(dir: string): void {
   // 1 - an escalation the captain acted on: corroborated precision.
   supervision.recordSort({
     taskId: "t-flaky",
-    wake: "crewmate reported: CI green, PR open",
+    wake: "helper reported: CI green, PR open",
     verdict: "captain",
     summary: "Landing needs a call.",
     cardId: "card-answered",
@@ -242,7 +244,7 @@ function buildFixtureUserData(dir: string): void {
   // 2 - an escalation the captain dismissed: contradicted.
   supervision.recordSort({
     taskId: "t-flaky",
-    wake: "crewmate reported: branch is behind main",
+    wake: "helper reported: branch is behind main",
     verdict: "captain",
     summary: "Rebase needs a call.",
     cardId: "card-dismissed",
@@ -255,9 +257,9 @@ function buildFixtureUserData(dir: string): void {
   // 3 - a routine verdict the captain later confirmed was a miss (C3).
   supervision.recordSort({
     taskId: "t-flaky",
-    wake: "crewmate reported: rewrote the fixture clock",
+    wake: "helper reported: rewrote the fixture clock",
     verdict: "routine",
-    summary: "Noted, nothing for the captain.",
+    summary: "Noted, nothing for the user.",
     model: "ollama/gemma4:12b",
     promptSha: "prompt-b",
     toolsSha: "tools-a",
@@ -272,7 +274,7 @@ function buildFixtureUserData(dir: string): void {
   // 4 - a plain routine verdict with a provenance stamp.
   supervision.recordSort({
     taskId: "t-flaky",
-    wake: "crewmate reported: ran the test suite",
+    wake: "helper reported: ran the test suite",
     verdict: "routine",
     summary: "Routine progress.",
     model: "ollama/gemma4:12b",
@@ -283,7 +285,7 @@ function buildFixtureUserData(dir: string): void {
   // 5 - a pre-migration-15 shaped row (no stamp) on a task with no row left.
   supervision.recordSort({
     taskId: "t-gone",
-    wake: "crewmate reported with the key sk-ant-api03-LIVEKEY",
+    wake: `helper reported with the key ${ANTHROPIC_KEY}`,
     verdict: "routine",
     summary: "Routine.",
   });

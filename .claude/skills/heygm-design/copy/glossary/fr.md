@@ -3,7 +3,7 @@
 This file is read by anyone in France who uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain and courteous French, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "vous", with "votre/vos" for what belongs to them, and buttons and commands use the infinitive ("Ouvrir", "Afficher la carte suivante") while instructions in sentences use the imperative ("Choisissez", "Appuyez").
-Where grammar forces a gender, the masculine default is used ("capitaine", "le second", "l’auteur", "équipier"), and a feed line about a task agrees with "tâche" in the feminine ("Fusionnée", "Démarrée").
+Where grammar forces a gender, the masculine default is used ("l’auteur", "assistant"), and a feed line about a task agrees with "tâche" in the feminine ("Fusionnée", "Démarrée").
 Quotation marks are « » with a no-break space inside, a no-break space sits before ":" and a narrow no-break space before "?" and ";", the apostrophe is the typographic ’, and a dash between clauses is a spaced en dash " – ".
 A no-break space sits between a number and its unit or the percent sign ("1,6 Go", "40 %", "3 min"), with a decimal comma and French units (Ko, Go); the plural forms are "one", "many" and "other", and "many" repeats the "other" wording because the count always reaches the message as digits ("1 000 000 lignes").
 
@@ -29,17 +29,17 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Always allow (secrets approval button) | Toujours autoriser | Sets the secrets its run names to Always allowed. |
 | Always allowed (a secret's or an integration action's setting) | « Toujours autorisée » | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Apparence | |
-| approval mode (`allowedApprovalModes`) | mode d’approbation | One of the Crew actions modes an organization's policy allows. |
+| approval mode (`allowedApprovalModes`) | mode d’approbation | One of the Helper actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | écran d’approbation | |
 | Approves secret uses (switch) | Approuve l’utilisation des secrets | The computer's Settings → Devices should show the same words. |
 | Ask before merging | Demander avant de fusionner | |
-| Ask first | Demander d’abord | a Crew actions mode |
+| Ask first | Demander d’abord | a Helper actions mode |
 | Asks first | Demande d’abord | |
 | Asks you (the other choice of that setting) | « Vous demande » | |
 | assessment (a repair's) | évaluation |  |
-| audit log / audit event | journal d’audit / événement d’audit | What HeyGM sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
-| Automatic review | Revue automatique | a Crew actions mode |
-| automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
+| audit log / audit event | journal d’audit / événement d’audit | What HeyGM sends an organization's collector about what the helpers did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
+| Automatic review | Revue automatique | a Helper actions mode |
+| automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre GM"). |
 | AWS profile (what an Amazon Bedrock sign-in uses) | profil AWS | |
 | backlog | réserve | A plain word for tasks waiting for your Start. |
 | batch (your approved changes, combined) | lot | Masculine; "groupée" stays the adjective of the pull request and its check. |
@@ -48,13 +48,13 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | bot (a Discord bot) | bot | Masculine, « le bot »; Discord's own French word. |
 | branch | branche | |
 | bring up to date | mettre à jour | "l’aura mise à jour"; never "rebaser" and never "conflit". |
-| builder (the crewmate whose change a review reads) | constructeur | The crewmate whose change a review reads; "le fournisseur du constructeur". |
+| builder (the helper whose change a review reads) | constructeur | The helper whose change a review reads; "le fournisseur du constructeur". |
 | built in place | construit sur place | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | repère de cache | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
-| call (a voice call with the first mate) | appel | Masculine; "raccrocher" to end it; the same word as an integration's call, told apart by context. |
+| call (a voice call with the GM) | appel | Masculine; "raccrocher" to end it; the same word as an integration's call, told apart by context. |
 | call (one request an integration action sends) | appel | Masculine; "{place} a arrêté l’appel". |
-| Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
+| Can run your GM, Runs your GM (a computer's switches) | Peut faire tourner votre GM ; Fait tourner votre GM | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Annuler le déplacement | The record's button while the move waits. |
 | card | carte | Feminine. |
 | Chat (card button) | Discuter | A verb, as buttons are; pages name it as the button shows. |
@@ -72,16 +72,11 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | configuration profile (Mac) | profil de configuration | As the app's Set by your organization rows name it. |
 | connection (to a server) | connexion | The same word as sign-in; the sentence tells them apart, and a label with no sentence around it says "Authentification" for signing in, beside "Connexion en cours" for connecting. Feminine, so its status agrees: "Prête", "Vérifiée"; "En pause" for paused. |
 | connection file | fichier de connexions | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
-| conversation | conversation | Never "session" or "transcription" for a crewmate's notes. |
+| conversation | conversation | Never "session" or "transcription" for a helper's notes. |
 | cost limit | plafond de coût | A project's estimated-dollar cap; "plafond" keeps it apart from the plan's allowance. |
 | could not start (the Tasks count) | démarrage échoué | "2 démarrages échoués": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
 | credits (a provider's, paid past the allowance) | crédits | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | crédits | The same word as a provider's credits; « crédits à l’usage » where the sense matters. |
-| crew | équipage | |
-| Crew actions | Actions de l’équipage | Settings → General's setting |
-| crew section (a runbook's guidance for crewmates) | section de l’équipage | Feminine. |
-| Crew use (a secret's label for Always allowed or Asks you) | Utilisation par l’équipage | |
-| crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | critique (a plan's) | critique |  |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
@@ -115,29 +110,33 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | file (to the backlog) | classer | "Pourquoi elle a été classée"; only for the backlog. |
 | file picker (the computer's own) | sélecteur de fichiers | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | empreinte |  |
-| first-mate guide (a runbook's guidance for the first mate) | guide du second | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | fold (where an iPhone Duo folds) | le pli | |
 | folder picker | sélecteur de dossier | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | police | |
-| frame (a frame inside a web page) | cadre | Masculine; in the administrator guide's section on the crew's browser. |
-| Full access | Accès complet | a Crew actions mode |
+| frame (a frame inside a web page) | cadre | Masculine; in the administrator guide's section on the helpers' browser. |
+| Full access | Accès complet | a Helper actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
-| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; it has no other name. |
+| GM guide (a runbook's guidance for the GM) | guide du GM | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | Group Policy (Windows) | stratégie de groupe | Windows’s own French name. |
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
-| guidance (words held for a crewmate) | instructions |  |
-| harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "HeyGM est son propre environnement d’exécution". |
+| guidance (words held for a helper) | instructions |  |
+| harness (the program the helpers run in, which enforces its rules) | environnement d’exécution | "HeyGM est son propre environnement d’exécution". |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | exécution lourde | As in « la file des exécutions lourdes », the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | exécution lourde | As in « la file des exécutions lourdes », the heavy-run line. |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |
-| held button (a card button held for the captain's click) | bouton qui attend votre clic | A live voice confirms it by voice or leaves it to the click. |
+| held button (a card button held for the person's click) | bouton qui attend votre clic | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | assistant | Each does one kind of work. |
+| Helper actions | Actions des assistants | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | sections des assistants | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | Utilisation par les assistants | |
 | HeyGM | HeyGM | Never translated; "d’HeyGM" with elision. |
 | hold (on a task) | retenue | "elle est retenue", "à la fin de sa retenue"; as in "la retient" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: la demande préalable; the open decisions: les décisions ouvertes; the waits: les attentes; the open parts: les parties ouvertes; the checks: les vérifications; the delivery proof: la preuve de livraison; the saved story: le récit enregistré; the heavy-run line: la file des exécutions lourdes; the cost limit: le plafond de coût; a retired hold: une retenue qui n’existe plus | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's French docs keep it; the setting is « Hooks ». |
 | hours (a computer's, for work the app sends it on its own) | horaires | « les horaires où il prend le travail que l’app lui envoie d’elle-même »; one set of hours is a « plage horaire ». |
-| How to get it (an ask for a secret) | Comment l’obtenir | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | Comment l’obtenir | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | au repos | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | intake round (a docs site guide) | tournée de réception | A scheduled task that reads new issues and pull requests and drafts replies; "tournée" reads as a regular pass, feminine. |
@@ -231,15 +230,15 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | repair (the task repairing a held batch) | réparation | "{key} le répare" for the task at work; the change it makes stays correctif. |
 | repo (never said) | projet | The app's noun for what work belongs to stays projet. |
 | report | rapport | "font leur rapport", "Rapport : …". |
-| report (flag a model's words, the phone's Report) | signaler, signalement | "Signaler cette carte", "Envoyer le signalement". Not a crewmate's report (rapport). |
-| report (of a shared page, to HeyGM) | signaler, signalement | "Signaler cette page"; kept apart from "rapport", a crewmate's report. |
+| report (flag a model's words, the phone's Report) | signaler, signalement | "Signaler cette carte", "Envoyer le signalement". Not a helper's report (rapport). |
+| report (of a shared page, to HeyGM) | signaler, signalement | "Signaler cette page"; kept apart from "rapport", a helper's report. |
 | repository (one of a project's) | dépôt | "Ajouter un dépôt", "2 dépôts". Names one of a project's repositories, or the thing on GitHub. |
 | required action (a step only you can take) | étape requise |  |
 | reset (HeyGM on this computer) | réinitialiser | Settings → General's row that deletes everything the app keeps on this computer; apart from "effacer", which clears tasks only. |
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
 | review | revue | Feminine, so its verdict agrees: "Revue réussie", "bloquée". |
 | Review carefully (a merge card's button) | Revoir minutieusement | |
-| reviewer (the one Automatic review uses) | relecteur | As Settings' Crew actions description says it. |
+| reviewer (the one Automatic review uses) | relecteur | As Settings' Helper actions description says it. |
 | revision (of a knowledge record) | révision | Kept apart from "revue", which is review. |
 | rigor levels: Quick, Default, Careful | Rapide, Par défaut, Minutieux | The rigor label reads "Soin : {care}". |
 | rule set (the host's own) | ensemble de règles | GitHub's French docs. |
@@ -259,8 +258,8 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Settings | Réglages | As macOS French says it; macOS's own "System Settings" is "Réglages Système". |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
-| skill (a runbook's, for crewmates) | compétence | Feminine, as the Runbooks examples already say. |
-| spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the crew "répartit son travail" (paces) according to it. |
+| skill (a runbook's, for helpers) | compétence | Feminine, as the Runbooks examples already say. |
+| spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the helpers pace their work according to it. |
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
 | Stable, Alpha (the update channels) | Stable, Alpha | Quoted in a sentence, as in: sur le canal « Stable ». |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
@@ -279,7 +278,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | tag (a project's name for a kind of task) | étiquette | The catalog's own word ("Étiquettes", "Ajouter une étiquette"), plain French for a label put on a thing; feminine, so "une étiquette renommée"; a task "porte" one and the verb is "étiqueter". |
 | task | tâche | Feminine, so feed lines about a task agree ("Terminée", "Écartée"). |
 | task board / its lanes | tableau des tâches / En attente de vous, Réserve, En attente, En cours, Terminées · 7 j | |
-| tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's check) | appel de test | "un court appel de test". |
 | Text size; Text Size, Control Center (iOS's own names) | Taille du texte; Taille du texte, centre de contrôle | iOS's own French names for the control. |
 | the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours"; their state alone agrees in the feminine plural, a run started by hand under the same label too: "réussies", "échouées", "annulées", "ignorées". |
@@ -288,7 +287,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | the task's lane (where its guidance waits) | file de messages de la tâche |  |
 | Theme: Device / Dark / Light | Thème : Appareil / Sombre / Clair |  |
 | this computer | cet ordinateur | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
-| This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
+| This phone, This iPad (the phone's Settings side) | Ce téléphone; Cet iPad | The side of the phone's Settings for the device's own settings; the other side is GM. |
 | thread (a card's) | fil | |
 | time zone | fuseau horaire | As Settings → Automation names it. |
 | token (a custom API's sign-in token) | jeton | "Commande de jeton"; the same word as billable model tokens. |
@@ -297,7 +296,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | top bar | barre du haut | |
 | turn (one answer a model serves) | tour | « servir ce tour ». |
 | unmerged work | travail non fusionné | What another computer still holds when it is removed: "Son travail non fusionné vient d’abord sur cet ordinateur". |
-| unsafe data reader | lecteur de données non sûres | A crewmate that reads words anyone can write. |
+| unsafe data reader | lecteur de données non sûres | A helper that reads words anyone can write. |
 | Usage (Settings section) | Utilisation | The section's name, as in "Ouvrir Utilisation". |
 | usage record | entrée | One recorded model response in Usage ("entrées avec prix"); "fiche" stays for a task's record and "enregistrement" for a recording. |
 | Use on (an account's setting) | Utiliser pour | Which projects an account may serve; « Tous les projets » or « Projets choisis ». |
@@ -307,7 +306,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | vote (on a shared card's options) | vote, voter | "Le vote est clos". |
 | waiting on others (sub-line under Working) | en attente d'autres personnes | |
 | warm working copy | copie de travail déjà prête |  |
-| watch (on a crewmate's change while its checks run) | suivi, suivre | "Le changement est suivi", "le suivi prend fin". |
+| watch (on a helper's change while its checks run) | suivi, suivre | "Le changement est suivi", "le suivi prend fin". |
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
 | where the project lives | là où le projet est hébergé | |
 | window wash | voile de la fenêtre | The theme color laid over the blurred background. |

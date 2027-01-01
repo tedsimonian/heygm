@@ -68,8 +68,7 @@ describe("who and what starts a publish", () => {
   // publish runs again after a release ("the docs site's checkouts" below
   // holds what it fetches).
   it("follows the release run", () => {
-    const release = loadYamlFile(".github/upstream-workflows/release.yml") as { name: string };
-    expect(publish.on.workflow_run).toEqual({ workflows: [release.name], types: ["completed"] });
+    expect(publish.on.workflow_run).toEqual({ workflows: ["release"], types: ["completed"] });
   });
 
   // The publish follows the files the site's own check reads, so a change the
@@ -101,7 +100,11 @@ describe("who and what starts a publish", () => {
       false,
     ],
     ["anyone else", { ...mainPush, actor: "someone-else" }, false],
-    ["the archived earlier project", { ...mainPush, repository: "tedsimonian/heygm" }, false],
+    [
+      "the archived earlier project",
+      { ...mainPush, repository: "tedsimonian/heygm-archive" },
+      false,
+    ],
     ["a copy of the repository", { ...mainPush, repository: "someone-else/heygm" }, false],
     ["a release run on main that succeeded", releaseEnded("success"), true],
     ["a release run that failed", releaseEnded("failure"), false],

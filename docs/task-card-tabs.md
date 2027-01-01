@@ -9,7 +9,7 @@ The captain chose the direction on the prototype card FI3-1419: one card per tas
 `TaskTabStrip` (`src/renderer/src/cards/TaskTabStrip.tsx`) draws a tablist under the task's title on the record, the Crewmate tab and the browser view.
 Its tabs come from the task's browser fact and its tab facts: how many cards it showed, how many items its Files tab lists, whether its record holds an Activity line, and whether a crewmate has run it (`taskTabsOf`, `taskTabFactsOf`, `hasCrewmateTab`, `src/renderer/src/cards/taskTabs.ts`):
 
-- `Info` is the record's overview, shaped like the crew summary a task's circle shows on hover (`docs/task-record.md`, "The Info tab"), with the Pull requests line on a task with more than one (INF-2490).
+- `Info` is the job's own page, the quest list (`docs/task-record.md`, "The Info tab").
 - `Timeline` is where the task's time went, every lane on one clock (below, "The Timeline tab").
 - `Cards` is the cards the task showed, with how many beside its name in mono (`data-task-tab-count`).
 - `Files` is every file, picture, demo recording and sound clip the task's cards hold (below, "The Files tab"), with how many beside its name in mono.
@@ -18,6 +18,10 @@ Its tabs come from the task's browser fact and its tab facts: how many cards it 
 - `Browser · <page title>` is the browser view; a page with no title reads `Browser`, and a stopped browser's tab reads `Browser` and says it stopped as the view does ("The view" in `docs/task-browser.md`).
   The site is not in the tab, since nearly every page is a localhost port; it stays in the view's own row and foot line.
 - A browser that holds a second page has a second Browser tab, one per page in the order they opened (`browserTabLabel`, `src/shared/taskBrowser.ts`).
+
+The strip shows while Advanced information is open,
+or while a tab other than Info is shown ([Short cards and Advanced information](advanced-information.md)),
+so a job's page starts with its steps alone.
 
 A task with nothing but Info - no card, no Activity line, no crewmate and no browser - draws no strip.
 
@@ -196,7 +200,12 @@ Published timeline events and their data omit this private field, and transcript
 Older events have no original caption, which is unknown rather than reconstructed from their rendered text.
 When the line passes one of the app's holds or tells the crewmate to go on without asking, the crewmate relays it with `needs_firstmate`, and the first mate records it as the captain's override with `from` as `crewmate-tab`, the words read from that steer (`docs/delivery-rigor.md`, "The holds").
 A Pi or Claude crewmate takes it at its next step inside the running turn; an idle one takes it as a new turn.
-A refused line keeps its draft, chips and notes and says why under the prompt, in the words the core or the view gave; a draft also survives the card hiding and showing again, in memory only.
+A refused line keeps its draft,
+chips and notes and says why under the prompt,
+in the words the core or the view gave;
+a draft also survives the card hiding and showing again,
+and the window closing (`docs/composer.md`,
+"Kept across a close").
 
 ⌃C with the prompt focused, or Stop in the status line, is the captain's interrupt of the running turn (`inf:task:interrupt`, `CrewSteer.interruptFromCrewmateTab`), on the path the first mate's `interrupt_crewmate` takes: the task stays active and steerable, the interrupt is an `interrupted` event with `via: "crewmate-tab"`, and the turn's end writes the feed line every interrupt does.
 With no turn running it refuses.

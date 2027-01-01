@@ -17,6 +17,7 @@ import {
   ownColorTheme,
 } from "./scenarios/ownColorTheme";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -26,8 +27,8 @@ import { focusOn, pressKey } from "./windowKeys";
 // blue, and Dark's and Light's own (src/renderer/src/design/tokens/colors.css).
 const DRACULA_ACCENT = "#bd93f9";
 const NIGHT_OWL_ACCENT = "#82aaff";
-const DARK_ACCENT = "#7fdcff";
-const LIGHT_ACCENT = "#0e8fd0";
+const DARK_ACCENT = "#7fd8b5";
+const LIGHT_ACCENT = "#0f6b4c";
 const TITLE = "Chart the harbor";
 // The old green terminal's accent and its sky blue change, each light enough on its near-black
 // background that the app keeps it as asked (src/shared/ownColorThemes.test.ts).
@@ -104,7 +105,7 @@ test("a color theme picked in Settings recolors the window and every open frame 
   const themes = page.getByRole("radiogroup", { name: "Theme", exact: true });
   const openAppearance = async () => {
     await settings.click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "themes");
   };
   const closeSettings = async () => {
     await page.keyboard.press("Escape");
@@ -200,7 +201,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
   const terminal = themes.getByRole("radio", { name: "Old terminal", exact: true });
   const openAppearance = async () => {
     await page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
-    await page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
+    await openSettingsPlace(page, "themes");
   };
   try {
     await showCard(page, TITLE);

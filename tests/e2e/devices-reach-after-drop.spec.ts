@@ -14,10 +14,11 @@ import { COMPUTER } from "../../src/shared/deviceNames";
 import { scratchDir } from "../helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../helpers/sshServer";
 import { standInFirstmate } from "../helpers/standInFirstmate";
-import { selectDevice } from "./deviceFixtures";
+import { addDevice, selectDevice } from "./deviceFixtures";
 import { type HelperRun, startHelper } from "./helperRun";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -33,12 +34,12 @@ const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) +
 
 async function openDevices(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Devices", exact: true }).click();
+  await openSettingsPlace(page, "devices");
   await expect(page.locator("[data-devices]")).toBeVisible();
 }
 
 async function addByAddress(page: Page, address: string): Promise<DeviceView> {
-  await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+  await addDevice(page, "mac", { keys: true });
   await typeInto(
     page
       .locator("[data-device-address-question]")

@@ -12,6 +12,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import type { Card } from "../../src/shared/cards";
+import { isEarlyVersion } from "../../src/shared/semver";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
@@ -52,7 +53,7 @@ const ENTRIES = [
   }),
   entry("past-cards", "feature", "Read a closed card again", {
     highlight: 2,
-    body: "Ask your first mate for an earlier card and it comes forward as it was.",
+    body: "Ask your GM for an earlier card and it comes forward as it was.",
   }),
   entry("task-facts", "improvement", "Task status reads the same everywhere", {
     highlight: 3,
@@ -68,7 +69,8 @@ const BACKFILLED = entry("backfilled-old", "fix", "Quote dry-run fixture check p
 const sha = (n: number) => n.toString(16).padStart(40, "0");
 const manifest = (version: string, ids: string[], source: number): ReleaseManifest => ({
   version,
-  channel: "stable",
+  // A build before its first stable numbers itself as a beta, which its manifest has to say.
+  channel: isEarlyVersion(version) ? "alpha" : "stable",
   sourceCommit: sha(source),
   date: "2026-10-02",
   promotedFrom: null,
@@ -157,6 +159,13 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     profile: "legacy",
     baseline: { version: EARLIER, source: sha(1), recordedAt: Date.now() - 86_400_000 },
     previous: { version: "0.0.0", source: null, recordedAt: Date.now() - 2 * 86_400_000 },
+  });
+  // This person let news take a place among the cards, so the note comes first.
+  settings.setLayout({
+    ...settings.getLayout(),
+    hiddenPanels: { activity: false, now: false, automation: false },
+    newsAsCards: true,
+    keepStudioOpen: true,
   });
   new CardStore(db).upsert({
     id: "card-fm-open-decision",

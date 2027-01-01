@@ -16,7 +16,7 @@
  */
 // i18n-exempt: served to the crewmate's model in its brief, stays English
 export const FLEET_STARTED_CHANGE_WORDS =
-  "The crew started this work itself; the captain did not ask for it. Show the captain a card only for what only they can give - a merge click, a consent, a sign-in - or a note for something you found that they should see. Your report goes to the first mate, and if this task closes without a merge or release, no note reaches the captain.";
+  "The helpers started this work itself; the user did not ask for it. Show the user a card only for what only they can give - a merge click, a consent, a sign-in - or a note for something you found that they should see. Your report goes to the GM, and if this task closes without a merge or release, no note reaches the user.";
 
 /**
  * The same words for an operation the crew started itself (INF-10301): its
@@ -25,7 +25,7 @@ export const FLEET_STARTED_CHANGE_WORDS =
  */
 // i18n-exempt: served to the crewmate's model in its brief, stays English
 export const FLEET_STARTED_OPERATION_WORDS =
-  "The crew started this work itself; the captain did not ask for its effect. Put no outcome note up: report what took effect and its evidence to the first mate. Show the captain a card only for what only they can give - a consent, a sign-in, a choice of what they want - and a note only for a fact they should see.";
+  "The helpers started this work itself; the user did not ask for its effect. Put no outcome note up: report what took effect and its evidence to the GM. Show the user a card only for what only they can give - a consent, a sign-in, a choice of what they want - and a note only for a fact they should see.";
 
 /**
  * The same words for an answer the crew started itself (INF-4574 change 2,
@@ -35,4 +35,4 @@ export const FLEET_STARTED_OPERATION_WORDS =
  */
 // i18n-exempt: served to the crewmate's model in its brief, stays English
 export const FLEET_STARTED_ANSWER_WORDS =
-  "The crew started this work itself; the captain did not ask for its result, so your report is the answer and goes to the first mate. Show the captain a decision card only for what only they can give - a consent, a sign-in, a choice of what they want - and a note only for a fact they should see, naming who owns each thing still open. A next move you recommend goes in your report, not on a card.";
+  "The helpers started this work itself; the user did not ask for its result, so your report is the answer and goes to the GM. Show the user a decision card only for what only they can give - a consent, a sign-in, a choice of what they want - and a note only for a fact they should see, naming who owns each thing still open. A next move you recommend goes in your report, not on a card.";

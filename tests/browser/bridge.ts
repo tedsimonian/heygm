@@ -56,6 +56,19 @@ export type FakeBridge = {
 export function fakeBridge(answers: Answers = {}): FakeBridge {
   const table = new Map<string, unknown>(Object.entries(answers));
   const listeners = new Map<string, Set<Handler>>();
+  /** One file on the computer keeps the look and the language, so both reads give the same one. */
+  const sameLanguage = (preferences: unknown) => {
+    const look = table.get("inf:settings:appearance:get");
+    if (typeof look !== "object" || look === null) return;
+    const said = (preferences as { appearance?: { language?: string } } | undefined)?.appearance;
+    if (!said) return;
+    const { language: _, ...rest } = look as { language?: string };
+    table.set("inf:settings:appearance:get", {
+      ...rest,
+      ...(said.language === undefined ? {} : { language: said.language }),
+    });
+  };
+  sameLanguage(answers["inf:shell:preferences"]);
   const received = new Map<string, unknown[][]>();
   const unanswered: string[] = [];
   const ipc: BridgeIpc = {
@@ -78,6 +91,8 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // Every window tells main whether it holds words not yet sent, and main
       // takes it from any window (docs/view.md, "Following the home's version").
       if (channel === "inf:update:unsent" && !table.has(channel)) return { ok: true };
+      // The window draws its own buttons on every system and asks for its size as it opens.
+      if (channel === "inf:window:state" && !table.has(channel)) return { maximized: false };
       // Every window reads the yes its own computer's work half keeps (docs/managed-policy.md,
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))
@@ -117,6 +132,7 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
         throw new Error(
           `The test pushed ${channel} a payload the contract refuses: ${parsed.error}`,
         );
+      if (channel === "inf:shell:preferences") sameLanguage(payload);
       for (const handler of [...(listeners.get(channel) ?? [])])
         handler(undefined, structuredClone(payload));
     },

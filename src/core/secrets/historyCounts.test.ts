@@ -26,14 +26,14 @@ const KINDS = {
   search: {
     program: "Web search",
     secrets: ["exa-search-key"],
-    reason: "HeyGM searches the web with Exa for a crewmate, as your Web search list allows.",
+    reason: "HeyGM searches the web with Exa for a helper, as your Web search list allows.",
     signIn: true,
   },
   decision: {
     program: "Decisions",
     secrets: ["jev-decision-key"],
     reason:
-      "HeyGM asks Jev a decision question with your key, as you turned it on in Settings → Intelligence.",
+      "HeyGM asks Jev a decision question with your key, as you turned it on in Settings → AI and spending.",
     signIn: true,
   },
   crew: {

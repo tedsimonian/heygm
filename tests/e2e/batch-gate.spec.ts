@@ -14,7 +14,7 @@ import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation
 import { workPostureLabel } from "../../src/shared/workPosture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
-import { emberRing } from "./crew";
+import { crewLooks } from "./crew";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { expandDock, nowRow, nowRowGroup, rowSummary } from "./rails";
@@ -96,7 +96,7 @@ function fixture(): string {
     author: "firstmate" as const,
     title: "The work is paused",
     meta: "firstmate",
-    body: "<p>The crewmate stopped.</p>",
+    body: "<p>The helper stopped.</p>",
     actions: [],
     priority: 0,
     status: "ready" as const,
@@ -167,7 +167,7 @@ test("batch waiting, running and paused stay distinct from own checks in the sta
     await expect(nowRow(page, checks.key).locator("[data-now-word]")).toHaveText(
       ` · ${ROW_WORDS.checks}`,
     );
-    expect((await emberRing(page)).ember).toBe(0);
+    expect(Object.values(await crewLooks(page))).not.toContain("working");
     await test.info().attach("batch and checks public task readings", {
       body: JSON.stringify(board, null, 2),
       contentType: "application/json",

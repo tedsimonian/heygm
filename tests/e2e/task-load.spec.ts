@@ -8,7 +8,7 @@ import { taskResourceWords } from "../../src/shared/resources";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { expandDock, expectRecordBody, pressRow, recordCard, taskKey } from "./rails";
+import { expandDock, expectRecordBody, openRecordDetails, pressRow, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   homeSchedulerOn,
@@ -85,9 +85,9 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await expandDock(page, "now");
     await pressRow(page, key);
     await expectRecordBody(page);
-    const row = recordCard(page).locator("[data-task-load]");
+    const row = (await openRecordDetails(page)).locator("[data-task-load]");
     await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
-    await expect(recordCard(page).locator("[data-task-resource-use]")).toHaveText(
+    await expect((await openRecordDetails(page)).locator("[data-task-resource-use]")).toHaveText(
       m.uiTaskResourceUseUnavailable(),
     );
     await app.app.evaluate(() => {
@@ -113,7 +113,9 @@ test("a declared run waits visibly, starts after readings recover, and releases 
         const share =
           processes?.status === "sampled" &&
           processes.tasks.find((share) => share.taskId === task.id);
-        const use = await recordCard(page).locator("[data-task-resource-use]").textContent();
+        const use = await (await openRecordDetails(page))
+          .locator("[data-task-resource-use]")
+          .textContent();
         return !!share && use === `${home?.label} · ${taskResourceWords(share)}`;
       })
       .toBe(true);
@@ -204,7 +206,7 @@ test("a second declared run waits for disk space while its disk reads under 10 G
     await expandDock(page, "now");
     await pressRow(page, second.key);
     await expectRecordBody(page);
-    const row = recordCard(page).locator("[data-task-load]");
+    const row = (await openRecordDetails(page)).locator("[data-task-load]");
     await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
   } finally {
     // The held run would start only once the first ends, so each run's wrapper group is

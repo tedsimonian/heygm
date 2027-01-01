@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "Bản sao này được cập nhật trực tiếp trên máy tính đó, không phải từ xa.",
   "viewHomeUpdateButton": "Cập nhật {name}",
   "viewHomeUpdateConfirmJobs": "Các công việc chạy nền sẽ dừng khi khởi động lại: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "Hiện không có thủy thủ nào đang chạy công việc ở đó.",
+  "viewHomeUpdateConfirmNoTasks": "Hiện không có trợ thủ nào đang chạy công việc ở đó.",
   "viewHomeUpdateConfirmNoUndo": "Nếu phiên bản mới không khởi chạy được, cần có người ngồi trực tiếp tại {name}. Không thể hoàn tác từ đây.",
   "viewHomeUpdateConfirmTasks": "Công việc đang chạy sẽ hoàn tất trước, rồi tiếp tục sau khi khởi động lại: {tasks}.",
   "viewHomeUpdateConfirmTitle": "Cập nhật {name} lên {version}?",

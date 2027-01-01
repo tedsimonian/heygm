@@ -40,6 +40,7 @@ import { feedLine, startedLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -307,12 +308,9 @@ test.describe("the surface", () => {
   async function openDecisions(page: Page) {
     const settings = page.getByRole("button", { name: "Settings" });
     if (await settings.isVisible().catch(() => false)) await settings.click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "models");
     const models = modelsSection(page);
     await expect(models).toBeVisible({ timeout: 20_000 });
-    const head = models.getByRole("button", { name: /^Models/ });
-    if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
-    await expect(head).toHaveAttribute("aria-expanded", "true");
     return page.locator('[data-slot-group="decisions"]');
   }
 
@@ -391,6 +389,11 @@ test.describe("the surface", () => {
       await focusOn(cancel);
       await pressKey(cancel, "Enter");
       await expect(choice).toHaveCount(0);
+      // The list of AIs is still open under it, and the first Escape closes that alone.
+      const list = page.locator("[data-arrived] [data-connect-chips]");
+      await expect(list).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.locator("[data-connect-chips]")).toHaveCount(0);
     });
     await closeSettings(page);
   });
@@ -936,9 +939,7 @@ test("a chosen model answers decisions in use or not, and a chosen model that is
   };
   const openDecisions = async () => {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
-    const head = modelsSection(page).getByRole("button", { name: /^Models/ });
-    if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
+    await openSettingsPlace(page, "models");
     return page.locator('[data-slot-group="decisions"]');
   };
   try {
@@ -1064,9 +1065,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   const open = async () => {
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
-    const head = modelsSection(page).getByRole("button", { name: /^Models/ });
-    if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
+    await openSettingsPlace(page, "models");
     return page.locator('[data-slot-group="decisions"]');
   };
   const spawn = async (title: string) => {
@@ -1294,10 +1293,7 @@ test("an OpenRouter sign-in turned on with Settings open turns its decision mode
   const { page } = launched;
   try {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
-    const head = modelsSection(page).getByRole("button", { name: /^Models/ });
-    await expect(head).toBeVisible({ timeout: 20_000 });
-    if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
+    await openSettingsPlace(page, "models");
     const group = page.locator('[data-slot-group="decisions"]');
     const openrouter = group.locator('[data-decision-provider="openrouter"]');
 
@@ -1437,9 +1433,7 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
     });
     if (!jev) return;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
-    const head = modelsSection(page).getByRole("button", { name: /^Models/ });
-    if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
+    await openSettingsPlace(page, "models");
     const group = page.locator('[data-slot-group="decisions"]');
     await group.locator(`[data-decision-choice="provider-${OPENCODE_GO_PROVIDER_ID}"]`).click();
     const picker = group.getByRole("group", { name: "OpenCode Go decision models" });

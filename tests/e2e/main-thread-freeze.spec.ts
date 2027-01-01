@@ -234,7 +234,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const provider = app.mockProvider;
     if (!provider) throw new Error("The freeze journey needs its scripted provider");
     for (const piece of ["the history", "the open messages", "the board"]) {
-      step(`in the first mate's turn about ${piece}`);
+      step(`in the GM's turn about ${piece}`);
       const asked = `how is ${piece} going?`;
       const saidAt = Date.now();
       await say(page, `${REACT_PROMPT_MARKER}: ${asked}`);
@@ -260,7 +260,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     // model - ran between the first mate's spawn and the crewmate's first
     // report, which comes after its first turn opened.
     const started = "Measure how the open messages are going";
-    step("while a crewmate started and opened");
+    step("while a helper started and opened");
     await say(page, `${SPAWN_PROMPT_MARKER} ${started}`);
     const startedKey = await taskKey(page, started);
     await expect(startedLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
@@ -272,7 +272,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     if (!app.mockProvider) throw new Error("The freeze burst needs its scripted provider");
     const burst = scriptFreezeBurst(app.mockProvider);
     step(
-      `while ${FREEZE_BURST_TITLES.length} crewmates started together and the window accepted typing`,
+      `while ${FREEZE_BURST_TITLES.length} helpers started together and the window accepted typing`,
     );
     await say(page, FREEZE_BURST_WORDS);
     const draft = "How are the session audits coming along";
@@ -364,7 +364,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     step("while the task board opened");
     await openBoardButton(page).click();
     await expect(boardEntry(page)).toBeVisible();
-    step("while the captain typed");
+    step("while the user typed");
     const input = promptInput(page);
     await input.click();
     await typeInto(input, "How is the history coming along", { delay: 20 });

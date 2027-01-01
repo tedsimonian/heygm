@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-studio-docs",
+      "reason": "Repo rule: the public docs are rewritten with a page for each big feature, guides, one page to choose a store and full credits; nothing in the app changes."
+    }
+  ]
+}

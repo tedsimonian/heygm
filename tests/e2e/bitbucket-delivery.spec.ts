@@ -28,7 +28,7 @@ import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { addedProjects } from "./projects";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines, putInLine, taskKey } from "./rails";
+import { expandDock, noteLines, openAdvancedTab, putInLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
   GITHUB_CHANGE_PROMPT_MARKER,
@@ -134,7 +134,7 @@ async function openedOnBitbucket() {
     const task = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (row) => row.title === title,
     );
-    if (!task) throw new Error("The crewmate's task is missing");
+    if (!task) throw new Error("The helper's task is missing");
     const branch = task.repo?.branch ?? "";
     expect(branch).not.toBe("");
     const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), task.id);
@@ -190,6 +190,7 @@ test("a crewmate opens a pull request on bitbucket.org, its build statuses read 
     expect(bitbucket.requests()).toContain(`POST ${API_PROJECT}/pullrequests`);
     expect(bitbucket.requests()).toContain(`GET ${API_PROJECT}/commit/${sentUp}/statuses`);
     const webUrl = `https://bitbucket.org/${BITBUCKET_STUB_PROJECT}/pull-requests/1`;
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, cardTitle));
     await expect(facts.change.locator(`a[href="${webUrl}"]`)).toHaveText("#1");
     const reading = task.delivery?.checks;
@@ -337,7 +338,7 @@ async function seededMerge(
     author: "crewmate",
     priority: 30,
     title: READY_CARD_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The notes sync on time; the build passed.</p>",
     status: "ready",
     createdAt: Date.now(),

@@ -311,7 +311,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
 
   it("reads crewmate line, alpha sentence and templates directly from docs/outside-intake.md", () => {
     expect(templates.crewmateLine).toBe(
-      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
     expect(templates.alphaSentence).toBe(
       "That is an alpha release; an alpha release is usually promoted to stable within a day.",
@@ -530,7 +530,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
     const exactQuote = [
       templates.crewmateLine,
       "",
-      'Thank you, @contributor-184. This fits STRATEGY.md ("The feeling it aims for is calm: confidence that the work is in hand, yet they remain in control of their vision and important decisions.").',
+      'Thank you, @contributor-184. This fits STRATEGY.md ("It owns the path between what the person imagines and a game that runs.").',
       "",
       "<!-- heygm-triage v1 disposition=accepted -->",
     ].join("\n");

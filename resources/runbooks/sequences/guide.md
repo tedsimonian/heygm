@@ -1,7 +1,9 @@
 # Common workflows
 
+A game job that Game craft calls a small job is one implement or fix step, without a parent, a plan
+or a separate reproduce step; its helper reproduces, builds and proves it in one go.
 An ask that takes one step is that step alone, without a parent; a programs ask goes to
-one crewmate (Programs).
+one helper (Programs).
 Open an ask that takes more than one step as a parent task, left on
 request, and its steps as child tasks: spawn the step that runs now under it, and file the
 next step on request pending approval; approved pieces follow feature/pieces. Each step is one kind (plan, retrieval, research,
@@ -25,8 +27,8 @@ one place the change touches, no rule, state transition, or meaning changes, and
 result is checkable by looking. Declare why in shape.skipped_plan_because.
 Plan first for a symptom without a reproduction, a wording or look that needs choosing,
 trust, what a click or setting means, motion, or several screens. In doubt plan. A plan
-is a crewmate task, never your own card. A step's line from this
-document reaches its crewmate word for word: put it in the step's constraints when you
+is a helper task, never your own card. A step's line from this
+document reaches its helper word for word: put it in the step's constraints when you
 spawn or create it. Declare each task's kind on spawn or create; the classifier sorts only what you leave unsorted.
 
 Bring me only the questions no other source can answer. When the answer is a fact - what

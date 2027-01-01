@@ -16,6 +16,7 @@ import { useShellStore } from "../app/store";
 import { Button } from "../design/core/Button";
 import { Switch } from "../design/core/Switch";
 import { isView } from "../devices/viewWords";
+import { PluginAdd } from "./PluginAdd";
 import { ProjectRunbookGroup } from "./ProjectRunbookRows";
 import {
   PolicyLockedLine,
@@ -88,6 +89,68 @@ export function RunbooksTab() {
       setOpening(null);
     }
   };
+  const removeAsk = (book: RunbookView, name: string) => (
+    <fieldset
+      aria-label={m.settingsRunbooksRemoveNamed({ name })}
+      data-runbook-remove-ask=""
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: ROW_GAP,
+        flexWrap: "wrap",
+        flexBasis: "100%",
+        margin: 0,
+        padding: 0,
+        border: "none",
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        focusRemove.current = book.id;
+        setAsking(null);
+      }}
+    >
+      <span style={{ fontSize: "var(--text-sm)" }}>{m.settingsRunbooksRemoveAsk({ name })}</span>
+      <Button
+        size="sm"
+        variant="danger"
+        data-runbook-remove-confirm=""
+        pending={saved.saving}
+        disabled={saved.saving}
+        onClick={() =>
+          void saved
+            .save(() => window.heygm.settings.removeRunbook(book.id))
+            .finally(() => setAsking(null))
+        }
+      >
+        {m.settingsRunbooksRemoveConfirm()}
+      </Button>
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={saved.saving}
+        onClick={() => {
+          focusRemove.current = book.id;
+          setAsking(null);
+        }}
+      >
+        {m.settingsRunbooksRemoveKeep()}
+      </Button>
+    </fieldset>
+  );
+  const removeButton = (book: RunbookView, name: string) => (
+    <Button
+      size="sm"
+      variant="secondary"
+      data-runbook-remove={book.id}
+      aria-label={m.settingsRunbooksRemoveNamed({ name })}
+      disabled={saved.saving || asking !== null}
+      onClick={() => setAsking(book.id)}
+    >
+      {m.settingsRunbooksRemoveConfirm()}
+    </Button>
+  );
   const row = (book: RunbookView) => {
     const name = runbookName(book);
     // A runbook the organization's policy names shows the state it comes to
@@ -100,13 +163,25 @@ export function RunbooksTab() {
     // An added runbook from a place the organization no longer allows is not
     // served; its row offers only Remove (docs/managed-policy.md, "Install sources").
     const blocked = book.policyBlocked === true;
+    // What the person added from elsewhere they also take away here.
+    const added = book.source === "installed";
     return (
       <SettingRow
         key={book.id}
         id={`runbook-${book.id}`}
         title={name}
         description={runbookDescription(book)}
-        below={browser(book.id)}
+        // The question's words need the row's width, not the end of its line.
+        below={
+          asking === book.id ? (
+            <>
+              {removeAsk(book, name)}
+              {browser(book.id)}
+            </>
+          ) : (
+            browser(book.id)
+          )
+        }
         detail={
           blocked || book.policyOff || replacedBy || book.panels?.length || (policy && locked) ? (
             <>
@@ -154,73 +229,14 @@ export function RunbooksTab() {
         }
         error={book.error}
         control={
-          blocked ? (
-            asking === book.id ? (
-              <fieldset
-                aria-label={m.settingsRunbooksRemoveNamed({ name })}
-                data-runbook-remove-ask=""
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: ROW_GAP,
-                  flexWrap: "wrap",
-                  margin: 0,
-                  padding: 0,
-                  border: "none",
-                }}
-                onKeyDown={(event) => {
-                  if (event.key !== "Escape") return;
-                  event.preventDefault();
-                  event.stopPropagation();
-                  focusRemove.current = book.id;
-                  setAsking(null);
-                }}
-              >
-                <span style={{ fontSize: "var(--text-sm)" }}>
-                  {m.settingsRunbooksRemoveAsk({ name })}
-                </span>
-                <Button
-                  size="sm"
-                  variant="danger"
-                  data-runbook-remove-confirm=""
-                  pending={saved.saving}
-                  disabled={saved.saving}
-                  onClick={() =>
-                    void saved
-                      .save(() => window.heygm.settings.removeRunbook(book.id))
-                      .finally(() => setAsking(null))
-                  }
-                >
-                  {m.settingsRunbooksRemoveConfirm()}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  disabled={saved.saving}
-                  onClick={() => {
-                    focusRemove.current = book.id;
-                    setAsking(null);
-                  }}
-                >
-                  {m.settingsRunbooksRemoveKeep()}
-                </Button>
-              </fieldset>
-            ) : (
-              <div style={{ display: "flex", alignItems: "center", gap: ROW_GAP }}>
-                <PolicyLockedValue>{m.settingsPolicyBlocked()}</PolicyLockedValue>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  data-runbook-remove={book.id}
-                  aria-label={m.settingsRunbooksRemoveNamed({ name })}
-                  disabled={saved.saving || asking !== null}
-                  onClick={() => setAsking(book.id)}
-                >
-                  {m.settingsRunbooksRemoveConfirm()}
-                </Button>
-              </div>
-            )
-          ) : book.error ? null : book.policyOff ? (
+          asking === book.id ? null : blocked ? (
+            <div style={{ display: "flex", alignItems: "center", gap: ROW_GAP }}>
+              <PolicyLockedValue>{m.settingsPolicyBlocked()}</PolicyLockedValue>
+              {removeButton(book, name)}
+            </div>
+          ) : book.error ? (
+            added && removeButton(book, name)
+          ) : book.policyOff ? (
             <PolicyLockedValue>{m.settingsPolicyOff()}</PolicyLockedValue>
           ) : (
             <div style={{ display: "flex", alignItems: "center", gap: ROW_GAP }}>
@@ -248,6 +264,7 @@ export function RunbooksTab() {
                   {expanded(book.id) ? m.settingsRunbooksFilesClose() : m.settingsRunbooksView()}
                 </Button>
               )}
+              {added && removeButton(book, name)}
               {locked || replacedBy ? (
                 <PolicyLockedValue>
                   {book.enabled ? m.settingsPolicyLockedOn() : m.settingsPolicyOff()}
@@ -288,6 +305,7 @@ export function RunbooksTab() {
       >
         <SectionLabel>{m.settingsRunbooksYours()}</SectionLabel>
         <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
+          <PluginAdd />
           {yours.length ? (
             yours.map(row)
           ) : (

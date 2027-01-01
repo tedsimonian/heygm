@@ -146,13 +146,13 @@ export function cardHeldStartRefusal(
   if (card)
     return withReaderDataReminder(
       // i18n-exempt: the first mate's tool answer, served only to a model
-      `${what}: your open card "${card.title}" (${card.id}) still asks the captain about ${handle}, and no words they typed arrived with this turn. Only if the card no longer applies, withdraw it with ${seatTool("close_card")}, saying why. ${hold}`,
+      `${what}: your open card "${card.title}" (${card.id}) still asks the user about ${handle}, and no words they typed arrived with this turn. Only if the card no longer applies, withdraw it with ${seatTool("close_card")}, saying why. ${hold}`,
     );
   const answered = unreadChoiceAbout(record.id, facts.unreadChoices(), facts.tasks);
   if (!answered) return undefined;
   const named = answered.id ? ` (${answered.id})` : "";
   return withReaderDataReminder(
     // i18n-exempt: the first mate's tool answer, served only to a model
-    `${what}: the captain chose on your card "${answered.title}"${named} about ${handle}, and that choice has not reached you yet: it comes in a turn after this one. Read it before you start this task. ${hold}`,
+    `${what}: the user chose on your card "${answered.title}"${named} about ${handle}, and that choice has not reached you yet: it comes in a turn after this one. Read it before you start this task. ${hold}`,
   );
 }

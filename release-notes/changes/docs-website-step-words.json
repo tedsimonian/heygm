@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-step-words",
+      "reason": "Docs website only: clearer words for the 8 steps, and the last step shows earlier; app behavior is unchanged."
+    }
+  ]
+}

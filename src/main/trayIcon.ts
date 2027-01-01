@@ -7,11 +7,11 @@ import trayIconPath from "./assets/trayIcon.png?asset";
 
 /**
  * Closing the window keeps Firstmate working on a desktop with no Dock
- * (design skill readme, "Linux desktop conventions"): the app's icon stays
+ * (design skill readme, "One window on every desktop"): the app's icon stays
  * in the desktop's top bar while Firstmate runs, and pressing it opens the
  * window again. Its menu holds Open HeyGM and Quit HeyGM, worded
  * in the app's language and again when it changes.
- * The mark is the app icon's, rendered by scripts/render-tray-icon.mjs.
+ * The picture is HeyGM's logo, drawn by scripts/render-app-icon.mjs.
  *
  * Build-time only, like ./frames/fontFiles.ts: `?asset` needs
  * electron-vite's plugin, so nothing unit-tested imports this module.

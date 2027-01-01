@@ -53,14 +53,14 @@ export const AHEAD_WORDS = {
   notKept: "The app cannot keep a yes for this task here, so no yes was kept. Nothing ran.",
   // i18n-exempt: words served to the crew, which stay English
   askFirst:
-    "Crew actions is Ask first, so no yes for this task lets this change or send go: make the call when it is needed, and it asks the captain once then. Nothing was kept.",
+    "Helper actions is Ask first, so no yes for this task lets this change or send go: make the call when it is needed, and it asks the user once then. Nothing was kept.",
   // i18n-exempt: words served to the crew, which stay English
-  paid: "This action can cost the captain money, so each call asks on its own: make the call when it is needed, with its likely cost in the reason. Nothing was kept.",
+  paid: "This action can cost the user money, so it takes no yes ahead: make the call when it is needed, with its likely cost in the reason. Nothing was kept.",
 } as const;
 
 // i18n-exempt: words served to the crew, which stay English
 const READER_REFUSAL =
-  "Refused: this task reads words strangers can write, so it cannot ask ahead. Call each action when it is needed; each call waits for the captain on its own. Nothing was kept.";
+  "Refused: this task reads words strangers can write, so it cannot ask ahead. Call each action when it is needed; each call waits for the user on its own. Nothing was kept.";
 
 /**
  * Check every row, answer the covered ones, and keep the rest on the task's
@@ -150,7 +150,7 @@ export async function askAhead(
   // i18n-exempt: words served to the crew, which stay English
   const text =
     asking > 0
-      ? `Nothing ran. The app put ${asking} ${asking === 1 ? "row" : "rows"} on its approval card for this task; rows past eight on that card wait on the next one, which comes up once the captain answers it. Do not emit another card. Each card the captain answers sends one write-answered naming each of its rows allowed or refused, and any waiting call of yours that a new allowance ran. Make only the calls inside a row named allowed, with \`${INTEGRATIONS_COMMAND} call\`; never ask again for a refused row; treat a row no write-answered has named yet as still waiting.`
-      : "Nothing ran and nothing waits for the captain: each row is answered below.";
+      ? `Nothing ran. The app put ${asking} ${asking === 1 ? "row" : "rows"} on its approval card for this task; rows past eight on that card wait on the next one, which comes up once the user answers it. Do not emit another card. Each card the user answers sends one write-answered naming each of its rows allowed or refused, and any waiting call of yours that a new allowance ran. Make only the calls inside a row named allowed, with \`${INTEGRATIONS_COMMAND} call\`; never ask again for a refused row; treat a row no write-answered has named yet as still waiting.`
+      : "Nothing ran and nothing waits for the user: each row is answered below.";
   return { text, data: { note: text, rows: answered } };
 }

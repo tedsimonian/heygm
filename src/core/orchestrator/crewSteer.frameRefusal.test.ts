@@ -154,7 +154,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
     h.crewmate.finishPrompt();
     await tick();
     const afterMark = authorization().guidance?.latest;
-    if (afterMark === undefined) throw new Error("the captain's line carried no mark");
+    if (afterMark === undefined) throw new Error("the user's line carried no mark");
     expect(afterMark).toBeGreaterThan(guidanceMarkOf(big.facts) ?? Number.POSITIVE_INFINITY);
     expect(
       declareMergeGuidance(
@@ -1177,7 +1177,7 @@ describe("a line its computer's link refused as longer than one frame", () => {
     // old mark: that old mark holds nothing, and declaring it ends nothing.
     const overNow = guidanceMarkOf(h.inbox.get(over.id)?.facts) ?? 0;
     expect(overNow).toBeGreaterThan(mark);
-    expect(held()).toContain("waits for its crewmate to declare");
+    expect(held()).toContain("waits for its helper to declare");
     expect(held()).not.toContain(`mark ${overMark})`);
     expect(authorization().guidance?.vacated).toEqual(
       expect.arrayContaining([firstMark, overMark]),

@@ -267,6 +267,8 @@ export async function focusFrameAfterStage(
  */
 export async function stageAtRest(page: Page): Promise<void> {
   await expect(page.locator('[data-card-layer] [data-stage-entry="outgoing"]')).toHaveCount(0);
+  // A card that opens by itself takes no press on its buttons at first.
+  await expect(page.locator("[data-card-layer] [data-card-settling]")).toHaveCount(0);
   await page.waitForFunction(
     () => {
       // An animation on what carries the card layer moves every card with
@@ -394,7 +396,10 @@ export function cardReply(page: Page): {
   return {
     row,
     field: row.getByRole("textbox"),
-    send: page.locator(SHOWN_ENTRY).getByRole("button", { name: CARD_CHAT_LABEL, exact: true }),
+    // It reads Send once there is something to send.
+    send: page
+      .locator(SHOWN_ENTRY)
+      .getByRole("button", { name: new RegExp(`^(${CARD_CHAT_LABEL}|${m.gameSend()})$`) }),
     pictures: row.locator("[data-card-reply-picture]"),
     notice: (kind) => row.locator(`[data-composer-notice="${kind}"]`),
   };
@@ -433,12 +438,16 @@ export type FactsStrip = Readonly<Record<SettleFact, Locator>> & {
 
 /**
  * The host's fact strip in the foot of the card whose body frame this is, found by the fact each item carries (`data-fact`), never by its label's
- * words. Each fact's locator is its value, whose text is the value alone (a
+ * words, or in Advanced information once `openAdvancedTab(page, "ai")` shows
+ * it: a strip that asks nothing first waits there. Each fact's locator is its value, whose text is the value alone (a
  * status dot draws no text).
  */
 export function factsStrip(frame: FrameLocator): FactsStrip {
   const card = frame.owner().locator("xpath=ancestor::section[@data-response-card][1]");
-  const page = card.frameLocator("[data-card-facts] iframe[data-frame-drawn]");
+  const page = frame
+    .owner()
+    .locator("xpath=ancestor::*[@data-stage-entry][1]")
+    .frameLocator("[data-card-facts] iframe[data-frame-drawn]");
   const strip = page.locator("[data-facts]");
   const cell = (fact: SettleFact) => strip.locator(`[data-fact="${fact}"]`);
   const values = Object.fromEntries(
@@ -481,34 +490,21 @@ export function mergeClosesOnRest(frame: FrameLocator): Locator {
 export const authoredFirst = (frame: FrameLocator) =>
   frame.locator("body > :not([data-inf-inset])").first();
 
-/** A merge card's risk chart, as the shown card's chrome draws it. */
-export type RiskChartReader = {
-  /** The chart's box at the card's top right. */
+/** A change's seven ratings, as the Risk tab of Advanced information lists them. */
+export type RiskRatingsReader = {
   readonly chart: Locator;
-  /** A dimension's dot, a keyboard stop carrying its level in `data-risk-level`. */
+  /** A dimension's row, carrying its level in `data-risk-level`. */
   readonly dot: (dimension: RiskDimension) => Locator;
-  /** A dimension's label on the outer ring, `data-lit` while its dot is read. */
-  readonly axis: (dimension: RiskDimension) => Locator;
-  /** A dimension's note beside the chart, there only while its dot is read. */
-  readonly note: (dimension: RiskDimension) => Locator;
-  /** Every note open now: one at most. */
-  readonly notes: Locator;
 };
 
 /**
- * The shown card's risk chart (docs/card-authoring.md "The risk chart"),
- * found by the marks the chrome paints - the dimension each dot, label and
- * note carries - never by their words.
+ * The shown card's ratings (docs/advanced-information.md), found by the
+ * dimension each row carries, never by its words. Its tab is opened first
+ * (`openAdvancedTab(page, "risk")`).
  */
-export function riskChart(page: Page): RiskChartReader {
-  const chart = page.locator(`${SHOWN_ENTRY} [data-risk-chart]`);
-  return {
-    chart,
-    dot: (dimension) => chart.locator(`[data-risk-dot="${dimension}"]`),
-    axis: (dimension) => chart.locator(`[data-risk-axis="${dimension}"]`),
-    note: (dimension) => chart.locator(`[data-risk-note="${dimension}"]`),
-    notes: chart.locator("[data-risk-note]"),
-  };
+export function riskRatings(page: Page): RiskRatingsReader {
+  const chart = page.locator(`${SHOWN_ENTRY} [data-advanced-risks]`);
+  return { chart, dot: (dimension) => chart.locator(`[data-risk-dot="${dimension}"]`) };
 }
 
 /** INF-1879: every card's one leaving control is owned here, not by copied labels. */

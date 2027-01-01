@@ -180,7 +180,7 @@ describe("an organization's hooks at the gate", () => {
     );
     expect(ran()).toEqual(["org-check.sh", "mine.sh"]);
     expect(after.fail?.organization).toBe(true);
-    expect(afterWords(after)).toContain("A hook the captain's organization set");
+    expect(afterWords(after)).toContain("A hook the user's organization set");
     expect(afterWords(after)).toContain("licence header missing");
   });
 

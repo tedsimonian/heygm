@@ -7,14 +7,13 @@ import { providerLabel, slotSchema } from "@shared/modelSlots";
 import { personalReadOf } from "@shared/personalSet";
 import { failureProblem } from "@shared/plainProblem";
 import { isAllowanceProvider, servedProviderOf } from "@shared/quota";
-import { type Reasoning, reasoningSchema } from "@shared/reasoning";
 import { type TaskHold, taskHoldWords } from "@shared/taskHold";
 import { planOf } from "@shared/taskPlan";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { isUnstartedWork, type TaskDetail, type TaskEventView } from "@shared/tasks";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { withoutReaderMarksIn } from "../orchestrator/readerData";
-import { sameFilesOf } from "../orchestrator/reviewCarry";
+import { askedValidation, sameFilesOf } from "../orchestrator/reviewCarry";
 import { askReceipt } from "../storage/askStore";
 import { currentChange, taskPullRequestsOf } from "../storage/changeProjection";
 import type { TaskEvent } from "../storage/taskEventStore";
@@ -26,7 +25,14 @@ import { type ConcernedEventView, condenseActivity } from "./recordActivity";
 import { gateFacts, liveGate, liveGates } from "./taskHolds";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
-import { crewFilingOrigin, graphFor, type LiveFacts, tiersOf, viewOf } from "./taskView";
+import {
+  areaOfRecord,
+  crewFilingOrigin,
+  graphFor,
+  type LiveFacts,
+  tiersOf,
+  viewOf,
+} from "./taskView";
 
 /**
  * One record's detail as the task protocol reads it (`TaskProtocol.detail`,
@@ -138,7 +144,6 @@ export function taskDetailOf(
     repo: record.repoId ? options.repos.get(record.repoId) : undefined,
   });
   const personal = personalReadOf(timeline);
-  const reasoning = reasoningOf(record, timeline);
   const browser = options.browser?.(id);
   const cost = options.cost?.(record);
   // One read of the task's card evidence serves its time, timeline and Cards row (#2092).
@@ -193,7 +198,7 @@ export function taskDetailOf(
     ];
   });
   const proof = liveValidationSummary(
-    record.delivery?.liveValidation,
+    askedValidation(record.delivery),
     record.delivery?.headSha ?? record.delivery?.validationHead,
     Boolean(record.delivery?.prUrl || record.delivery?.changeLabel),
     sameFilesOf(record.delivery),
@@ -248,7 +253,6 @@ export function taskDetailOf(
     modelLabel: record.model ? modelLabel(record.model) : null,
     ...(modelReason ? { modelReason } : {}),
     ...(modelChoice ? { modelChoice } : {}),
-    ...(reasoning ? { reasoning } : {}),
     cards,
     events,
     ...(options.timeline
@@ -259,6 +263,7 @@ export function taskDetailOf(
       cardTitle,
       concerned,
       keyOf,
+      area: areaOfRecord(tasks, record),
       actions: options.actions?.(record) ?? [],
     }),
     said: options.said?.(record) ?? null,
@@ -341,28 +346,6 @@ function cardIdsOf(timeline: readonly TaskEvent[]): string[] {
       ids.add(event.ref);
   }
   return [...ids];
-}
-
-/**
- * The reasoning the crewmate's session opened at (`TaskDetail.reasoning`,
- * FI3-439): what its newest dispatch recorded beside the model, or the
- * newest reopen that carried out a change of effort
- * (`TaskPlacement.setEffortSwitch`), while the record still names that
- * model.
- */
-function reasoningOf(record: TaskRecord, timeline: readonly TaskEvent[]): Reasoning | undefined {
-  const opened = timeline.findLast(
-    (event) =>
-      event.kind === "dispatched" ||
-      (event.kind === "note" && typeof event.data?.effortOpened === "object"),
-  );
-  const fact =
-    opened?.kind === "dispatched"
-      ? opened.data
-      : (opened?.data?.effortOpened as Record<string, unknown> | undefined);
-  if (!fact || !record.model || fact.model !== record.model) return undefined;
-  const reasoning = reasoningSchema.safeParse(fact.reasoning);
-  return reasoning.success ? reasoning.data : undefined;
 }
 
 /**

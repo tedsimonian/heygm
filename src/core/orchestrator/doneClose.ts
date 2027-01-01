@@ -121,7 +121,7 @@ function namedDelivery(
 function carriedOnWay(cardId: string | undefined, carrier: TaskRecord | undefined): string {
   // i18n-exempt: served to the first mate in a refusal; the captain's own close passes this hold
   return [
-    `Work the captain's reply under ${cardId ? `its card ${cardId}` : "its crewmate's card"} asks for, started with ${seatTool("spawn_crewmate")} from_card ${cardId ?? "naming that card"}, carries it on: closing this task with why carried_on and carried_by naming that task passes this hold with no override.`,
+    `Work the user's reply under ${cardId ? `its card ${cardId}` : "its helper's card"} asks for, started with ${seatTool("spawn_crewmate")} from_card ${cardId ?? "naming that card"}, carries it on: closing this task with why carried_on and carried_by naming that task passes this hold with no override.`,
     ...(carrier ? [`${carrier.key || carrier.id} was not started that way.`] : []),
   ].join(" ");
 }
@@ -139,8 +139,8 @@ function ownOpenWords(record: TaskRecord, number: number, upstream: boolean): st
   const carried = "When another task carries its work, close this one with why carried_on.";
   // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
   return upstream
-    ? `its own pull request ${name} to the original project is still open, and that project's maintainers merge it: leave this task open while its crewmate follows their answer. ${carried}`
-    : `its own pull request ${name} is still open. Its merge card merges it: steer its crewmate with ${seatTool("steer_crewmate")} to show it. ${carried}`;
+    ? `its own pull request ${name} to the original project is still open, and that project's maintainers merge it: leave this task open while its helper follows their answer. ${carried}`
+    : `its own pull request ${name} is still open. Its merge card merges it: steer its helper with ${seatTool("steer_crewmate")} to show it. ${carried}`;
 }
 
 /** What the task's working copy holds, which the close saves. */
@@ -200,7 +200,7 @@ export class DoneClose {
     const stepRefusal = refuseStepDone(record);
     if (stepRefusal) return stepRefusal;
     if (assignedToFirstmate(record)) return this.closeFirstmateTask(record, input, refuse);
-    if (record.kind !== "work") return refuse("it is not crew work.");
+    if (record.kind !== "work") return refuse("it is not helper work.");
     const pending = this.locks.holder(record.id);
     if (pending || record.pendingSettle)
       return refuse("another settle of it is already in progress. Wait for its outcome.");
@@ -210,9 +210,7 @@ export class DoneClose {
       input.captainWords?.trim() || (input.fromRecord ? CLOSE_AS_DONE_PRESS : undefined);
     const why = input.why;
     if (!why && !words)
-      return refuse(
-        "name why it is done with why, or pass the captain's words that ask this close.",
-      );
+      return refuse("name why it is done with why, or pass the user's words that ask this close.");
     const carriedBy = input.carriedBy?.trim();
     if (why === "carried_on" && !carriedBy)
       return refuse("carried_on needs carried_by, the task carrying this task's work.");
@@ -243,7 +241,7 @@ export class DoneClose {
     const busy = (current: TaskRecord): DoneCloseResult | undefined =>
       drop.size > 0 && this.crewmateWorking(current)
         ? refuse(
-            "its crewmate is working, and a waiting message is dropped only while it is idle; wait for its report.",
+            "its helper is working, and a waiting message is dropped only while it is idle; wait for its report.",
           )
         : undefined;
     const working = busy(record);
@@ -382,7 +380,7 @@ export class DoneClose {
       cardId !== undefined && asksOnlyPages(record.delivery?.writeAsks, cardId);
     const cards = this.host.cards.snapshot().filter((card) => card.taskId === record.id);
     const asking = cards.find((card) => card.actions.length > 0 && !pagesOnly(card.id));
-    if (asking) return `its card "${asking.title}" still asks the captain.`;
+    if (asking) return `its card "${asking.title}" still asks the user.`;
     if (captainGate && !pagesOnly(decisionRef)) return captainGate;
     if (this.host.deliverableOf(record) !== "answer") return undefined;
     const startedFromItsCard =
@@ -393,14 +391,14 @@ export class DoneClose {
     if (startedFromItsCard) return undefined;
     const note = cards.find((card) => cardEmitter(card.id, record.id) === "crewmate");
     if (note)
-      return `its answer "${note.title}" is still up for the captain to read. ${carriedOnWay(note.id, carrier)}`;
+      return `its answer "${note.title}" is still up for the user to read. ${carriedOnWay(note.id, carrier)}`;
     const read =
       record.shape?.internal_step ||
       record.delivery?.finishedAt !== undefined ||
       this.host.tasks.capture.resultHandoffOf(record.id);
     return read
       ? undefined
-      : `the captain asked for its answer, and it closes on their choice on its card. ${carriedOnWay(undefined, carrier)} Its crewmate's report with finished true passes it too.`;
+      : `the user asked for its answer, and it closes on their choice on its card. ${carriedOnWay(undefined, carrier)} Its helper's report with finished true passes it too.`;
   }
 
   /**
@@ -419,7 +417,7 @@ export class DoneClose {
       }),
       { news: false, actor: "firstmate" },
     );
-    return `Dropped ${dropped.map((message) => `message ${message.id}`).join(", ")} from its crewmate's lane. `;
+    return `Dropped ${dropped.map((message) => `message ${message.id}`).join(", ")} from its helper's lane. `;
   }
 
   /**
@@ -456,7 +454,7 @@ export class DoneClose {
       this.host.hasRunningJobs?.(record.id) ||
       record.delivery?.checkBack
     )
-      return "its crewmate is still working; wait for its report.";
+      return "its helper is still working; wait for its report.";
     // Guidance still queued for the crewmate is work it has not done; work
     // another task carries on leaves that guidance to the carrier. Guidance
     // set aside after its refusals went to the first mate instead and is
@@ -468,9 +466,9 @@ export class DoneClose {
         (message) => !dropping.has(message.id),
       );
       if (waiting.length > 0)
-        return `guidance is still queued for its crewmate; let it finish that first. ${waitingWords(waiting)}`;
+        return `guidance is still queued for its helper; let it finish that first. ${waitingWords(waiting)}`;
     }
-    if (!record.outcome?.trim()) return "its crewmate has not reported yet.";
+    if (!record.outcome?.trim()) return "its helper has not reported yet.";
     return undefined;
   }
 
@@ -725,7 +723,7 @@ export class DoneClose {
     const batch = why === "carried_on" ? undefined : this.unansweredBatch(record);
     if (batch)
       // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
-      return `it is the recorded repair of ${batch}, and the batch record holds no answer of its to that hold. Steer its crewmate to answer it with check_change's batch (a fix, a send-back, or a rerun that passed), or try the batch again with ${seatTool("app_change")}'s project-batch-answer; the hold also ends once its failed checks pass when run again. Closed now, it leaves the batch held with no repair.`;
+      return `it is the recorded repair of ${batch}, and the batch record holds no answer of its to that hold. Steer its helper to answer it with check_change's batch (a fix, a send-back, or a rerun that passed), or try the batch again with ${seatTool("app_change")}'s project-batch-answer; the hold also ends once its failed checks pass when run again. Closed now, it leaves the batch held with no repair.`;
     const unmerged = read.held && holdsUnmergedWork(read.held);
     const elsewhere = read.merged !== undefined || why === "released" || carrier !== undefined;
     if (record.status === "open" && !elsewhere)
@@ -818,14 +816,25 @@ export class DoneClose {
       return { ok: merged.ok, text: `Closed ${handle} as done. ${merged.text}${factLine}` };
     }
     const close = { ...this.reasonOf(record, why, evidence, read), actor };
+    // Changes the close saves and nothing joined wait for the person's word on them.
+    const unjoined =
+      close.reason === "finished" &&
+      !read.merged &&
+      read.work != null &&
+      (read.work.dirty || read.work.unlandedCommits > 0) &&
+      this.host.deliverableOf(record) !== "answer";
     await this.closing.closeTask(
       record.id,
-      { ...close, data: { ...close.data, ...recorded } },
+      {
+        ...close,
+        data: { ...close.data, ...recorded },
+        ...(unjoined ? { delivery: { unjoined: "waiting" as const } } : {}),
+      },
       { recordBeforeStop: true },
     );
     return {
       ok: true,
-      text: `Closed ${handle} as ${close.reason}${words ? " on the captain's word" : ""}.${factLine}`,
+      text: `Closed ${handle} as ${close.reason}${words ? " on the user's word" : ""}.${factLine}`,
     };
   }
 

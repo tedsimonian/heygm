@@ -106,7 +106,10 @@ describe("R2: one answer through github_write and the integrations call", () => 
             // under Ask first or a reviewer's block it asks whatever yes is held.
             const modeKeeps =
               crew.mode === "ask" || ("verdict" in crew && crew.verdict !== "allow");
-            const expected: Outcome = held === "none" || modeKeeps ? "asked" : "sent";
+            // A task that only answers goes on its own Allow for this task alone, never on a yes for any task.
+            const answersOnly = caller === "task-3" && (held === "rule" || held === "place");
+            const expected: Outcome =
+              held === "none" || modeKeeps || answersOnly ? "asked" : "sent";
             if (caller === "task-1" && target === "own") {
               // The shipping task's own write is not kept: github_write sends it at once in every mode.
               // A yes runs the call too where no mode comes before it, and any other call names

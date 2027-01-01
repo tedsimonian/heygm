@@ -11,6 +11,7 @@ import { HEARTBEAT_RULE_ID } from "@shared/heartbeat";
 import type { DecisionRecord } from "@shared/provenance";
 import { cutText } from "@shared/textCut";
 import { seatWords } from "../axi/appToolWords";
+import { playerCardId } from "../game/playerMailCard";
 import type { InboxRow } from "../storage/inboxStore";
 import type {
   CarriedNotes,
@@ -229,6 +230,15 @@ export type RuleChanges = {
   standingStarts?: AutomationStandingStarts;
 };
 
+/**
+ * A rule that ends after one run: a one-time one, a hold's and a put-off
+ * card's. The card a game's player messages come on is shown again each day.
+ */
+const runsOnce = ({ spec, card, task }: Pick<ScheduleRecord, "spec" | "card" | "task">): boolean =>
+  spec.kind === "once" ||
+  task !== undefined ||
+  (card !== undefined && !card.startsWith(playerCardId("")));
+
 /** One event across every rule listening to it, whatever each one filters. */
 function listenerKey(spec: { integration: string; event: string }): string {
   return `${spec.integration}\u0000${spec.event}`;
@@ -342,17 +352,20 @@ export class Scheduler {
         this.listen(record, false, reading, listeners);
         continue;
       }
-      if (record.state !== "enabled" || record.nextFire > now) continue;
+      if (record.state !== "enabled") continue;
+      if (record.nextFire > now) {
+        this.pullBack(record, now);
+        continue;
+      }
       if (record.source && this.options.fileRuleReady?.(record) === false) continue;
       if (record.id === HEARTBEAT_RULE_ID && record.runbook?.key) {
         this.beat(record, now, options.catchUp === true);
         continue;
       }
       const missed = missedOccurrences(record.spec, record.nextFire, now);
-      const next =
-        record.spec.kind === "once" || record.card || record.task
-          ? { nextFire: record.nextFire, state: "completed" as const }
-          : { nextFire: computeNextFire(record.spec, now), state: "enabled" as const };
+      const next = runsOnce(record)
+        ? { nextFire: record.nextFire, state: "completed" as const }
+        : { nextFire: computeNextFire(record.spec, now), state: "enabled" as const };
       const project = record.projectId ? this.options.projectOf?.(record.projectId) : undefined;
       const unsent = this.unsent(record);
       if (unsent && this.fold(record, unsent, missed, next, project)) continue;
@@ -381,6 +394,16 @@ export class Scheduler {
           ),
       );
     }
+  }
+
+  /**
+   * A recurring rule never waits past its next time counted from now: one that does was planned
+   * while this computer's clock was ahead, and would stay silent for as long as it was.
+   */
+  private pullBack(record: ScheduleRecord, now: number): void {
+    if (runsOnce(record)) return;
+    const next = computeNextFire(record.spec, now);
+    if (record.nextFire > next) this.options.store.setNextFire(record.id, next);
   }
 
   /**
@@ -1636,7 +1659,7 @@ export class Scheduler {
     const rescheduled = specKey(rule.spec) !== specKey(record.spec);
     const edited = rescheduled || rule.prompt !== record.prompt || rule.name !== record.name;
     if (edited && record.state !== "draft" && options.captain !== true)
-      throw new Error("A rule that is on takes new text only with the captain's approval.");
+      throw new Error("A rule that is on takes new text only with the user's approval.");
     if (edited) validate(rule.spec, rule.prompt, now);
     const projectId = options.projectId ?? record.projectId;
     const next: ScheduleRecord = {

@@ -37,7 +37,7 @@ context.setTransform = function (this: CanvasRenderingContext2D, ...args: unknow
   if (canvas.hasAttribute("data-crew-layer")) {
     drew.add("crew");
     drawings.crew += 1;
-  } else if (canvas.getAttribute("aria-label")?.startsWith("First mate - ")) {
+  } else if (canvas.getAttribute("aria-label")?.startsWith("GM - ")) {
     drew.add("firstmate");
     drawings.firstmate += 1;
   }
@@ -70,7 +70,7 @@ function pageFrames(count: number): Promise<void> {
 async function bothDraw(when: string): Promise<void> {
   const from = { ...frames };
   await pageFrames(30);
-  expect(frames.firstmate - from.firstmate, `first mate's frames ${when}`).toBeGreaterThan(15);
+  expect(frames.firstmate - from.firstmate, `GM's frames ${when}`).toBeGreaterThan(15);
   expect(frames.crew - from.crew, `crew's frames ${when}`).toBeGreaterThan(15);
 }
 
@@ -85,7 +85,7 @@ async function noFrames(when: string): Promise<void> {
 /** Resolves once the first mate's fade has ended and the frame its end asks for has run. */
 async function fadedIn(): Promise<void> {
   const frame = document.querySelector("[data-character-frame]");
-  if (!frame) throw new Error("The home drew no first mate");
+  if (!frame) throw new Error("The home drew no GM");
   await Promise.all(frame.getAnimations().map((animation) => animation.finished));
   await pageFrames(2);
 }
@@ -139,7 +139,7 @@ function picturesDrawn(when: string): void {
     expect(canvas.height, `backing height ${when}`).toBe(Math.round(canvas.clientHeight * ratio));
   }
   const [firstmate] = figureCanvases();
-  expect(firstmate && inked(firstmate), `the first mate's picture ${when}`).toBe(true);
+  expect(firstmate && inked(firstmate), `the GM's picture ${when}`).toBe(true);
 }
 
 test("the figures draw while they can be seen and run no frames while the page is hidden, nobody is present or a card covers them", async () => {
@@ -200,19 +200,15 @@ test("the figures draw while they can be seen and run no frames while the page i
 
   // Behind the stack the state name still follows the first mate's turn.
   bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
-  await expect
-    .poll(label, { message: "a turn starts behind the stack" })
-    .toBe("First mate - working");
+  await expect.poll(label, { message: "a turn starts behind the stack" }).toBe("GM - working");
   bridge.push("inf:events", [{ type: "firstmate_state", busy: false }]);
-  await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("First mate - idle");
+  await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("GM - idle");
   // An emote plays out on its own clock: its name shows, then idle once its time is up.
   bridge.push("inf:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
-  await expect
-    .poll(label, { message: "an emote starts behind the stack" })
-    .toBe("First mate - celebrate");
+  await expect.poll(label, { message: "an emote starts behind the stack" }).toBe("GM - celebrate");
   await expect
     .poll(label, { message: "the emote ends behind the stack", timeout: 10_000 })
-    .toBe("First mate - idle");
+    .toBe("GM - idle");
   await noFrames("after the turn behind the stack");
 
   // Section: Settings and back with the card still up. The figures mount

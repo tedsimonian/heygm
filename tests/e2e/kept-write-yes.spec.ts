@@ -27,7 +27,7 @@ import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { openRecord, recordFrame, showRecordTab } from "./rails";
+import { openCardRest, openRecord, recordFrame, showRecordTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ELSEWHERE_OUTCOME,
@@ -151,8 +151,8 @@ function arrange(prefix: string, direction?: "heard" | "unheard"): string {
         scope: METERLAB.id,
         text: INTAKE_DIRECTION.text,
         ...(direction === "heard"
-          ? { reason: "The captain said it in their own words.", heard: { from: "turn" } }
-          : { reason: "The first mate saved it on its own judgment." }),
+          ? { reason: "The user said it in their own words.", heard: { from: "turn" } }
+          : { reason: "The GM saved it on its own judgment." }),
       });
     } finally {
       knowledge.close();
@@ -354,8 +354,8 @@ test("under Ask first a side-effect task's reply that names a heard direction as
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 45_000 })
     .toContain(MODE_WORDS.passedNothing(SEND_ON_DIRECTION.allowance, { once: true }));
   expect(github?.requests()).not.toContain(REPLY_CALL);
-  const body = cardBody(page, APPROVAL_TITLE);
-  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  const rest = await openCardRest(page);
+  await expect(rest.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
   await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
 
   await pressKey(
@@ -529,7 +529,7 @@ test("after the captain's click sends one reply, the next reply's approval card'
       () =>
         firstmateHeard(
           // The request body is JSON, so the words' quotes reach it escaped.
-          `The captain's click sent the task's write and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
+          `The user's click sent the task's write and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
         ),
       { timeout: 45_000 },
     )

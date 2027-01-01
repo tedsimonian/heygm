@@ -41,7 +41,7 @@ for (const slow of [false, true]) {
   test(`the git-status crewmate reports git's own answer${slow ? " after its job outlasts the shell and the host asks" : ""}`, async () => {
     const answerer = gitStatus();
     const messages: { role: string; content: unknown }[] = [
-      { role: "user", content: `commission a crewmate: ${GIT_STATUS_PROMPT_MARKER} in ledger` },
+      { role: "user", content: `commission a helper: ${GIT_STATUS_PROMPT_MARKER} in ledger` },
     ];
     // The request carries the crewmate's tools, whose words hold "not found".
     const tools = [

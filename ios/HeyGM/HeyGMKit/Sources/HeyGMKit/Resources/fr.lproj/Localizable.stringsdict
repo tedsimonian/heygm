@@ -878,11 +878,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, action %3$@, selon sa règle dans Réglages → Intégrations.</string>
+      <string>%2$@, action %3$@, selon sa règle dans Réglages → Jeux et outils.</string>
       <key>many</key>
-      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Intégrations.</string>
+      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Jeux et outils.</string>
       <key>other</key>
-      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Intégrations.</string>
+      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Jeux et outils.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -1490,11 +1490,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>réglages · %1$ld valeur</string>
+      <string>vos choix jusqu’ici · %1$ld</string>
       <key>many</key>
-      <string>réglages · %1$ld valeurs</string>
+      <string>vos choix jusqu’ici · %1$ld</string>
       <key>other</key>
-      <string>réglages · %1$ld valeurs</string>
+      <string>vos choix jusqu’ici · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1513,6 +1513,78 @@
       <string>%1$ld lignes</string>
       <key>other</key>
       <string>%1$ld lignes</string>
+    </dict>
+  </dict>
+  <key>connectsLook</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld chose à regarder</string>
+      <key>many</key>
+      <string>%1$ld choses à regarder</string>
+      <key>other</key>
+      <string>%1$ld choses à regarder</string>
+    </dict>
+  </dict>
+  <key>connectsTouches</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Changer %2$@ touche %1$ld autre chose.</string>
+      <key>many</key>
+      <string>Changer %2$@ touche %1$ld autres choses.</string>
+      <key>other</key>
+      <string>Changer %2$@ touche %1$ld autres choses.</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld assistant</string>
+      <key>many</key>
+      <string>%2$@, %1$ld assistants</string>
+      <key>other</key>
+      <string>%2$@, %1$ld assistants</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Afficher %1$ld</string>
+      <key>many</key>
+      <string>Tout afficher (%1$ld)</string>
+      <key>other</key>
+      <string>Tout afficher (%1$ld)</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -1695,6 +1767,78 @@
       <string>%1$ld projets</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modification pas encore dans votre jeu</string>
+      <key>many</key>
+      <string>%1$ld de modifications pas encore dans votre jeu</string>
+      <key>other</key>
+      <string>%1$ld modifications pas encore dans votre jeu</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Enregistrer %1$ld modification</string>
+      <key>many</key>
+      <string>Enregistrer %1$ld de modifications</string>
+      <key>other</key>
+      <string>Enregistrer %1$ld modifications</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modification enregistrée dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.</string>
+      <key>many</key>
+      <string>%1$ld de modifications enregistrées dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.</string>
+      <key>other</key>
+      <string>%1$ld modifications enregistrées dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modification non enregistrée</string>
+      <key>many</key>
+      <string>%1$ld de modifications non enregistrées</string>
+      <key>other</key>
+      <string>%1$ld modifications non enregistrées</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1873,6 +2017,24 @@
       <string>%1$ld chemins de fichier ajoutés comme texte</string>
       <key>other</key>
       <string>%1$ld chemins de fichier ajoutés comme texte</string>
+    </dict>
+  </dict>
+  <key>gameMailPlayers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld joueur</string>
+      <key>many</key>
+      <string>%1$ld de joueurs</string>
+      <key>other</key>
+      <string>%1$ld joueurs</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3099,6 +3261,24 @@
       <string>%1$ld au travail</string>
     </dict>
   </dict>
+  <key>planPaceAsk</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Comment veux-tu construire cette partie ?</string>
+      <key>many</key>
+      <string>Comment veux-tu construire ces %1$ld de parties ?</string>
+      <key>other</key>
+      <string>Comment veux-tu construire ces %1$ld parties ?</string>
+    </dict>
+  </dict>
   <key>projectFilesFaultLongKey</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3416,11 +3596,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Ses fichiers apportent %1$ld panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.</string>
+      <string>Ses fichiers apportent %1$ld panneau, qui arrive désactivé ; activez-le dans Réglages, Apparence et son.</string>
       <key>many</key>
-      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</string>
+      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.</string>
       <key>other</key>
-      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</string>
+      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3434,11 +3614,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Ses fichiers apportent %1$ld procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.</string>
+      <string>Ses fichiers apportent %1$ld procédure, qui arrive désactivée ; activez-la dans Réglages, GM et assistants.</string>
       <key>many</key>
-      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</string>
+      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.</string>
       <key>other</key>
-      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</string>
+      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3632,11 +3812,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld point à corriger ; l’app l’a envoyé à l’équipier.</string>
+      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld point à corriger ; l’app l’a envoyé à l’assistant.</string>
       <key>many</key>
-      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’équipier.</string>
+      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’assistant.</string>
       <key>other</key>
-      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’équipier.</string>
+      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’assistant.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3866,11 +4046,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>fichiers restants supprimés : %1$ld chose laissée par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : %1$ld chose laissée par son assistant, %2$@</string>
       <key>many</key>
-      <string>fichiers restants supprimés : %1$ld choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : %1$ld choses laissées par son assistant, %2$@</string>
       <key>other</key>
-      <string>fichiers restants supprimés : %1$ld choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : %1$ld choses laissées par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3884,11 +4064,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autre chose laissée par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autre chose laissée par son assistant, %2$@</string>
       <key>many</key>
-      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son assistant, %2$@</string>
       <key>other</key>
-      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -4226,11 +4406,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Secrets.</string>
+      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.</string>
       <key>many</key>
-      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Secrets.</string>
+      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.</string>
       <key>other</key>
-      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Secrets.</string>
+      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>
@@ -5036,11 +5216,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par cette connexion.</string>
+      <string>L’ordinateur du GM. Votre GM et vos assistants, sur chaque ordinateur, atteignent %2$@ par cette connexion.</string>
       <key>many</key>
-      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
+      <string>L’ordinateur du GM. Votre GM et vos assistants, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
       <key>other</key>
-      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
+      <string>L’ordinateur du GM. Votre GM et vos assistants, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5630,11 +5810,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ montre %1$ld chiffre, et le pic d’équipage vient toujours en tête. Appuyez dessus sur l’image pour le changer.</string>
+      <string>%2$@ montre %1$ld chiffre, et le pic d’assistants vient toujours en tête. Appuyez dessus sur l’image pour le changer.</string>
       <key>many</key>
-      <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
+      <string>%2$@ montre %1$ld chiffres, et le pic d’assistants vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
       <key>other</key>
-      <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
+      <string>%2$@ montre %1$ld chiffres, et le pic d’assistants vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -5763,6 +5943,24 @@
       <string>%1$ld min</string>
     </dict>
   </dict>
+  <key>settleJudgeBreaks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ligne à regarder</string>
+      <key>many</key>
+      <string>%1$ld lignes à regarder</string>
+      <key>other</key>
+      <string>%1$ld lignes à regarder</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5835,6 +6033,42 @@
       <string>%1$ld votes pour l’instant. Votez pour voir leur répartition.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld vous attend</string>
+      <key>many</key>
+      <string>%1$ld vous attendent</string>
+      <key>other</key>
+      <string>%1$ld vous attendent</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld problème</string>
+      <key>many</key>
+      <string>%1$ld problèmes</string>
+      <key>other</key>
+      <string>%1$ld problèmes</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5887,6 +6121,78 @@
       <string>%1$ld en attente ailleurs</string>
       <key>other</key>
       <string>%1$ld en attente ailleurs</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Aucune contradiction trouvée. %1$ld page approuvée lue.</string>
+      <key>many</key>
+      <string>Aucune contradiction trouvée. %1$ld pages approuvées lues.</string>
+      <key>other</key>
+      <string>Aucune contradiction trouvée. %1$ld pages approuvées lues.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Celle-ci a gagné parce que %1$ld chose convient. La réplique qui en a le plus gagne.</string>
+      <key>many</key>
+      <string>Celle-ci a gagné parce que %1$ld choses conviennent. La réplique qui en a le plus gagne.</string>
+      <key>other</key>
+      <string>Celle-ci a gagné parce que %1$ld choses conviennent. La réplique qui en a le plus gagne.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Seulement %1$ld indice. Facile à manquer.</string>
+      <key>many</key>
+      <string>%1$ld indices dans le jeu</string>
+      <key>other</key>
+      <string>%1$ld indices dans le jeu</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld élément attend votre accord</string>
+      <key>many</key>
+      <string>%1$ld éléments attendent votre accord</string>
+      <key>other</key>
+      <string>%1$ld éléments attendent votre accord</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>
@@ -6170,11 +6476,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>le dossier des preuves et %1$ld autre élément laissé par son équipier, %2$@</string>
+      <string>le dossier des preuves et %1$ld autre élément laissé par son assistant, %2$@</string>
       <key>many</key>
-      <string>le dossier des preuves et %1$ld autres éléments laissés par son équipier, %2$@</string>
+      <string>le dossier des preuves et %1$ld autres éléments laissés par son assistant, %2$@</string>
       <key>other</key>
-      <string>le dossier des preuves et %1$ld autres éléments laissés par son équipier, %2$@</string>
+      <string>le dossier des preuves et %1$ld autres éléments laissés par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6188,11 +6494,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld élément laissé par son équipier, %2$@</string>
+      <string>%1$ld élément laissé par son assistant, %2$@</string>
       <key>many</key>
-      <string>%1$ld éléments laissés par son équipier, %2$@</string>
+      <string>%1$ld éléments laissés par son assistant, %2$@</string>
       <key>other</key>
-      <string>%1$ld éléments laissés par son équipier, %2$@</string>
+      <string>%1$ld éléments laissés par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

@@ -377,7 +377,7 @@ export class AfterMergeSteps {
             {
               goal,
               why: why ?? "",
-              filedBy: "its crewmate's merge card",
+              filedBy: "its helper's merge card",
               originTitle: source.title,
               originKey: keyOrId(source),
               merged: {

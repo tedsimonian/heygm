@@ -4,9 +4,13 @@ import { pbkdf2Sync } from "node:crypto";
 import { once } from "node:events";
 import {
   appendFileSync,
+  closeSync,
+  constants,
   createReadStream,
   existsSync,
+  openSync,
   readFileSync,
+  readSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -162,20 +166,75 @@ function keepFromWatchdog(): { gaps: number[]; hear: () => void } {
   return { gaps, hear };
 }
 
-/** Each heartbeat posted with the stamp of the one before it: the late ones. */
-function watchLateHeartbeats(): { at: bigint; before: bigint }[] {
-  const posted: { at: bigint; before: bigint }[] = [];
+/**
+ * What a recorder started after this and its watchdog tell each other: each
+ * heartbeat posted with the stamp of the one before it, the late ones, and
+ * whether the watchdog has read the call path of the silence going on, which
+ * it notes in the memory the two share.
+ */
+function watchWatchdog(): { late: { at: bigint; before: bigint }[]; pathRead: () => boolean } {
+  const late: { at: bigint; before: bigint }[] = [];
+  let shared: BigInt64Array | undefined;
   const post = Worker.prototype.postMessage;
   vi.spyOn(Worker.prototype, "postMessage").mockImplementation(function (
     this: Worker,
     value: unknown,
     transferList?: Parameters<Worker["postMessage"]>[1],
   ) {
-    const late = lateHeartbeat(value);
-    if (late) posted.push(late);
+    const heartbeat = lateHeartbeat(value);
+    if (heartbeat) late.push(heartbeat);
+    if (value && typeof value === "object" && "record" in value)
+      shared = (value.record as { beatClock: BigInt64Array }).beatClock;
     post.call(this, value, transferList);
   });
-  return posted;
+  // The first slot holds the newest heartbeat's stamp, the last the one whose silence has a path read.
+  const pathRead = () =>
+    shared !== undefined && Atomics.load(shared, 3) === Atomics.load(shared, 0);
+  return { late, pathRead };
+}
+
+let heldWrite: number | undefined;
+afterEach(() => {
+  // A case that ended early frees the thread its write holds.
+  if (heldWrite !== undefined) closeSync(heldWrite);
+  heldWrite = undefined;
+});
+
+/**
+ * Keeps the first write of a record of its own size waiting, as a slow disk
+ * does: the file it goes to is a pipe with less room than the record takes,
+ * read only from `letGo` on. `begun` says whether that write waits now. The
+ * write's thread starts beside the recorder, and until it writes, all the
+ * stalls it hears of share one write: a case that let the pipe go before then
+ * read a record that was still the pipe, which nothing would ever fill again,
+ * and hung until its whole run was stopped.
+ */
+function holdFirstWrite(recordPath: string): { begun: () => boolean; letGo: () => void } {
+  fillRecord(recordPath);
+  const next = `${recordPath}.next`;
+  execFileSync("mkfifo", [next]);
+  const pipe = openSync(next, constants.O_RDONLY | constants.O_NONBLOCK);
+  heldWrite = pipe;
+  let begun = false;
+  return {
+    begun: () => {
+      try {
+        begun ||= readSync(pipe, Buffer.alloc(1)) > 0;
+      } catch (error) {
+        // Open for the write, with nothing in it yet.
+        if ((error as NodeJS.ErrnoException).code !== "EAGAIN") throw error;
+      }
+      return begun;
+    },
+    letGo: () => {
+      createReadStream(next)
+        .once("open", () => {
+          closeSync(pipe);
+          heldWrite = undefined;
+        })
+        .resume();
+    },
+  };
 }
 
 /**
@@ -278,13 +337,13 @@ async function buildRecorder(dir: string): Promise<void> {
 }
 
 /** A hold after the recorder rested, named so its line can be told from others. */
-function holdAfterRest(ms: number): void {
-  walkEveryRow(ms);
+function holdAfterRest(ms: number, seen = () => true): void {
+  walkEveryRow(ms, seen);
 }
 
-/** Busy work that holds the main thread, as the plan's test spins did. */
-function spinMainThread(ms: number): void {
-  walkEveryRow(ms);
+/** Busy work that holds the main thread, as the plan's test spins did, and on until `seen`. */
+function spinMainThread(ms: number, seen?: () => boolean): void {
+  walkEveryRow(ms, seen);
 }
 
 function firstHeartbeatGapMs([start, end]: unknown[]): number {
@@ -325,17 +384,27 @@ function fillRecord(recordPath: string): void {
   writeFileSync(recordPath, `${lines.map((line) => JSON.stringify(line)).join("\n")}\n`);
 }
 
-/** Busy work on the main thread, the way a long synchronous database walk is. */
-function walkEveryRow(ms: number): number {
+/** The most a hold goes on for a thread that never does what it waits for: the case then fails on what is missing. */
+const OTHER_THREAD_MS = 5_000;
+
+/**
+ * Busy work on the main thread, the way a long synchronous database walk is.
+ * It goes on past `ms` until `seen`: a busy computer can leave another of the
+ * recorder's threads without a turn for longer than any length a case picks,
+ * so a case that needs one to have acted while the main thread was held asks
+ * for that.
+ */
+function walkEveryRow(ms: number, seen = () => true): number {
   // Use PassSteps' clock so whole wall-clock milliseconds cannot shorten the hold it measures.
   const until = performance.now() + ms;
   let sum = 0;
   while (performance.now() < until) sum += Math.sqrt(sum + 1);
+  while (!seen() && performance.now() < until + OTHER_THREAD_MS) sum += Math.sqrt(sum + 1);
   return sum;
 }
 
-function renderOpenMessages(ms: number): number {
-  return walkEveryRow(ms);
+function renderOpenMessages(ms: number, seen = () => true): number {
+  return walkEveryRow(ms, seen);
 }
 
 /** How deep `renderNested` nests, far past the stack limit a case sets for its own errors. */
@@ -805,14 +874,12 @@ describe("the freeze recorder", () => {
   it.runIf(process.platform !== "win32")(
     "asks for the call path before the record's rewrite, so a rewrite outlasting the stall still names it",
     async () => {
-      const dir = scratchDir("heygm-freeze-slow-rewrite-");
-      const recordPath = join(dir, "freezes.jsonl");
-      execFileSync("mkfifo", [`${recordPath}.next`]);
+      const recordPath = join(scratchDir("heygm-freeze-slow-rewrite-"), "freezes.jsonl");
+      const { begun, letGo } = holdFirstWrite(recordPath);
+      const { pathRead } = watchWatchdog();
       const seen = await recordStall(recordPath, () => {
-        setTimeout(() => {
-          createReadStream(`${recordPath}.next`).resume();
-        }, FREEZE_THRESHOLD_MS);
-        renderOpenMessages(FREEZE_THRESHOLD_MS * 4);
+        setTimeout(letGo, FREEZE_THRESHOLD_MS);
+        renderOpenMessages(FREEZE_THRESHOLD_MS * 4, () => begun() && pathRead());
       });
 
       const names = seen.frames.map((frame) => frame.name);
@@ -831,15 +898,16 @@ describe("the freeze recorder", () => {
     "names a stall that comes and goes while the record's write waits on the disk",
     async () => {
       const recordPath = join(scratchDir("heygm-freeze-held-write-"), "freezes.jsonl");
-      execFileSync("mkfifo", [`${recordPath}.next`]);
+      const { begun, letGo } = holdFirstWrite(recordPath);
       const beats = watchBeats();
+      const { pathRead } = watchWatchdog();
       const lines = startRecording(recordPath);
-      renderOpenMessages(FREEZE_THRESHOLD_MS * 4);
+      renderOpenMessages(FREEZE_THRESHOLD_MS * 4, () => begun() && pathRead());
       await beats.next();
-      holdAfterRest(FREEZE_THRESHOLD_MS * 4);
+      holdAfterRest(FREEZE_THRESHOLD_MS * 4, pathRead);
       await beats.next();
       expect(lines).toEqual([]);
-      createReadStream(`${recordPath}.next`).resume();
+      letGo();
 
       // By name: a busy runner can stall the main thread itself between the two.
       const of = (name: string) =>
@@ -1073,39 +1141,51 @@ describe("the freeze recorder", () => {
   // four test spins must still be timed as the recorder timed them when it
   // posted every beat. A prototype that slept between looks read its own
   // sleep as a pause and recorded none of them. Each spin starts right after
-  // a heartbeat, so the 40 ms one stays under the line.
+  // a heartbeat, so the 40 ms one stays under the line. The others go on
+  // until the watchdog has read where they are: on a busy computer it once
+  // got no turn in the ten milliseconds the 60 ms spin leaves it. That it
+  // looks the moment a silence reaches the line is checked on a clock no
+  // computer can hold up (nativeSample.test.ts, "a stall's call path").
   it("times spins of 150, 80, 60 and 40 ms by the heartbeats around them, at rest between", async () => {
-    const posted = watchLateHeartbeats();
+    const { late, pathRead } = watchWatchdog();
     const beats = watchBeats();
     const recordPath = join(scratchDir("heygm-freeze-spins-"), "freezes.jsonl");
     const lines = startRecording(recordPath);
+    const spins: { ms: number; from: bigint; to: bigint }[] = [];
     for (const ms of [150, 80, 60, 40]) {
       await rest(400);
       await beats.next();
-      spinMainThread(ms);
+      const from = process.hrtime.bigint();
+      spinMainThread(ms, ms > FREEZE_THRESHOLD_MS ? pathRead : undefined);
+      spins.push({ ms, from, to: process.hrtime.bigint() });
     }
     const gaps = await vi.waitFor(() => {
-      const late = posted
-        .map(({ at, before }) => Number(at - before) / 1_000_000)
-        .filter((gap) => gap >= FREEZE_THRESHOLD_MS);
-      expect(lines).toHaveLength(late.length);
-      return late;
+      const past = late
+        .map(({ at, before }) => ({ at, before, ms: Number(at - before) / 1_000_000 }))
+        .filter((gap) => gap.ms >= FREEZE_THRESHOLD_MS);
+      expect(lines).toHaveLength(past.length);
+      return past;
     });
 
     // Every gap at or past the line, and only those, is a stall of its length.
-    lines.forEach((line, at) => {
-      expect(Math.abs(line.wallMs - (gaps[at] ?? Number.NaN))).toBeLessThanOrEqual(2);
+    // By when each began: a line that waits for its call path is written after a later one that has none.
+    const stalls = lines.toSorted((a, b) => a.at.localeCompare(b.at));
+    stalls.forEach((line, at) => {
+      expect(Math.abs(line.wallMs - (gaps[at]?.ms ?? Number.NaN))).toBeLessThanOrEqual(2);
     });
-    const spun = lines.filter((line) =>
-      line.frames.some((frame) => frame.name === "spinMainThread"),
-    );
-    expect(spun).toHaveLength(3);
-    spun.forEach((line, at) => {
-      expect(line.wallMs).toBeGreaterThanOrEqual([150, 80, 60][at] ?? Number.NaN);
+    // The spins past the line are each the stall of the gap around them, named.
+    const spun = spins.flatMap(({ ms, from, to }) => {
+      const line = stalls[gaps.findIndex(({ at, before }) => before <= from && to <= at)];
+      return line ? [{ ms, line }] : [];
+    });
+    expect(spun.map(({ ms }) => ms).slice(0, 3)).toEqual([150, 80, 60]);
+    for (const { ms, line } of spun.slice(0, 3)) {
+      expect(line.frames.map((frame) => frame.name)).toContain("spinMainThread");
+      expect(line.wallMs).toBeGreaterThanOrEqual(ms);
       expect(line.cpuMs).toBeGreaterThan(0);
       // The record rounds each to the millisecond on its own.
       expect(line.cpuMs).toBeLessThanOrEqual(line.wallMs + 1);
-    });
+    }
   });
 
   // INF-15537's quiet-heartbeat part: the speed probe and the collections a

@@ -32,15 +32,15 @@ export function allowsRefusal(input: DeclaredCardInput): void {
   const action = input.actions.find((entry) => entry.id === allows.action);
   if (!action || action.effect)
     throw new Error(
-      `Card refused: allows names "${allows.action}", which is not an ordinary action of this card. Name the action whose click is the captain's yes, one with no effect.`,
+      `Card refused: allows names "${allows.action}", which is not an ordinary action of this card. Name the action whose click is the user's yes, one with no effect.`,
     );
   if (input.validationDecision?.action === allows.action)
     throw new Error(
-      "Card refused: allows and validation_request name the same action. The app keeps that approval itself, a check's as the captain's yes; mark a different yes, or leave allows out.",
+      "Card refused: allows and validation_request name the same action. The app keeps that approval itself, a check's as the user's yes; mark a different yes, or leave allows out.",
     );
   if (!allows.covers.trim())
     throw new Error(
-      "Card refused: allows needs covers, saying what the captain's yes allows, as the card asks it.",
+      "Card refused: allows needs covers, saying what the user's yes allows, as the card asks it.",
     );
 }
 
@@ -59,11 +59,11 @@ export function allowedStop(
   const call = stoppedCall(timeline(), key);
   if (call === "too-long")
     throw new Error(
-      `Card refused: allows.gate names ${key}, a stopped call whose input is longer than the ${servedNumber(GATE_CALL_MAX)} characters a card can show, so no card can show the captain the exact call their yes would run. Do the same work in shorter calls instead.`,
+      `Card refused: allows.gate names ${key}, a stopped call whose input is longer than the ${servedNumber(GATE_CALL_MAX)} characters a card can show, so no card can show the user the exact call their yes would run. Do the same work in shorter calls instead.`,
     );
   if (!call)
     throw new Error(
-      `Card refused: allows.gate names ${key}, but the action gate has not stopped that call on this task in a way the captain's yes can lift. Name the key from a stopped call's words, after it was stopped again if it ran on an earlier yes; an administrator's refusal and a hard deny take no yes.`,
+      `Card refused: allows.gate names ${key}, but the action gate has not stopped that call on this task in a way the user's yes can lift. Name the key from a stopped call's words, after it was stopped again if it ran on an earlier yes; an administrator's refusal and a hard deny take no yes.`,
     );
   return call;
 }
@@ -136,7 +136,7 @@ export function standingRefusal(
       : ask.via !== "project" || ask.own !== true || !record?.repoId
         ? "standing rides only a write on your task's own repository; a project direction cannot cover another place."
         : record.shape?.unsafe_data_reader === true
-          ? "an unsafe data reader's writes always wait for the captain's tick; leave standing out."
+          ? "an unsafe data reader's writes always wait for the user's tick; leave standing out."
           : input.actions.some((action) => action.id === STANDING_YES_ACTION_ID)
             ? `${STANDING_YES_ACTION_ID} is the host's own button's id; give your actions other ids.`
             : input.actions.length > 2
@@ -153,7 +153,7 @@ export function standingRefusal(
 export function coversRefusal(covers: string): string | undefined {
   // i18n-exempt: refusals served to the crewmate, never shown to a person
   if (!covers.trim())
-    return "standing needs covers, the project direction's words in the captain's voice.";
+    return "standing needs covers, the project direction's words in the user's voice.";
   try {
     if (clean(covers, "covers", MAX.explanation, true) !== covers)
       // i18n-exempt: a refusal served to the crewmate, never shown to a person

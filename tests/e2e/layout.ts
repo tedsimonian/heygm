@@ -166,7 +166,9 @@ export async function settled<T>(page: Page, read: () => Promise<T>): Promise<T>
  * while its controls already work, so a box read inside it before then is
  * scaled on screen though its layout never changed. Unlike `settled`, it
  * waits on the motion itself rather than on two reads agreeing. A motion
- * that never ends is not waited for.
+ * that never ends is not waited for, nor one that follows a scroll or view
+ * timeline, such as a slider's filled part (design/controls.css): it moves
+ * with its thumb and never finishes by itself.
  *
  * An opened details reveals its content with a transition on its
  * `::details-content` (design/reveals.css) that slides every box inside it
@@ -184,6 +186,7 @@ export async function atRest(target: Locator): Promise<void> {
           const effect = motion.effect;
           return (
             effect instanceof KeyframeEffect &&
+            motion.timeline instanceof DocumentTimeline &&
             effect.target?.contains(element) === true &&
             effect.getComputedTiming().endTime !== Number.POSITIVE_INFINITY
           );

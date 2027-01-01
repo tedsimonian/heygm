@@ -20,10 +20,10 @@ import { openSize, openWindow } from "./window";
  */
 
 const MESSAGES = [
-  { you: "Why was last night's backup slow?", reply: "I started a crewmate on the backup." },
+  { you: "Why was last night's backup slow?", reply: "I started a helper on the backup." },
   {
     you: "Check the build machine's free disk too",
-    reply: "A crewmate is measuring the build machine's disk.",
+    reply: "A helper is measuring the build machine's disk.",
   },
   { you: "Which of those finishes first?", reply: "The disk check, in about two minutes." },
   { you: "Tell me when the backup report is ready", reply: "I will put it up as a card." },

@@ -416,7 +416,7 @@ export class AnswerDeliveryCheck {
         const ask = this.host.tasks.capture.getAsk(notice.askId);
         if (ask?.takenBackAt !== undefined) {
           // i18n-exempt: a closing reason kept on the notice's record, never shown to a person
-          withdraw(noticeCardId(ask.id), "the captain took the message back");
+          withdraw(noticeCardId(ask.id), "the user took the message back");
           continue;
         }
         if (!ask?.followed || ask.delivery !== "unresolved") continue;

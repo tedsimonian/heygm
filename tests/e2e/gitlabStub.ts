@@ -54,7 +54,7 @@ import { join } from "node:path";
  * the saved text as GitLab does; and a merge request's notes with their
  * author's member access, where a contributor's story is kept.
  */
-export const GITLAB_STUB_KEY = "glpat-hermetic-sign-in-key";
+export const GITLAB_STUB_KEY = ["glpat", "hermetic-sign-in-key"].join("-");
 export const GITLAB_STUB_LOGIN = "octo";
 /** The code a device sign-in shows, as GitLab writes it. */
 export const GITLAB_STUB_USER_CODE = "WDJBMJHT";

@@ -54,7 +54,7 @@ describe("plainProblem", () => {
       ["No API key found for openai", "the provider did not accept your sign-in - sign in again"],
       [
         "No signed-in model can serve this turn",
-        "the provider did not accept your sign-in - sign in again",
+        "no signed-in AI can answer - sign in to one first",
       ],
       [
         "Response incomplete: max_time_limit",
@@ -87,7 +87,7 @@ describe("plainProblem", () => {
     const signIn = "the project's host did not accept the sign-in on this computer";
     const missing = "the project could not be found where it lives";
     const conflicts =
-      "it conflicts with newer work in the project - its crewmate needs to bring it up to date";
+      "it conflicts with newer work in the project - its helper needs to bring it up to date";
     const unreachable = "could not reach the project's host - try again";
     const cases: Array<[string, string]> = [
       [
@@ -125,11 +125,11 @@ describe("plainProblem", () => {
       // The app's own sign-in and the REST forge's words (git integration PR 1.2).
       [
         "Not signed in to GitHub (github.com)",
-        "the app is not signed in where the project lives - sign in under Settings, Projects, or keep the project on this computer",
+        "the app is not signed in where the project lives - sign in under Settings → Games and tools, or keep the project on this computer",
       ],
       [
         "GitHub answered 401 to PUT /repos/o/r/pulls/7/merge: Bad credentials",
-        "the project's host did not accept the sign-in on this computer - sign in again under Settings, Projects",
+        "the project's host did not accept the sign-in on this computer - sign in again under Settings → Games and tools",
       ],
       [
         "GitHub answered 403 to POST /repos/o/r/pulls: Resource not accessible by integration",
@@ -198,6 +198,15 @@ describe("plainProblem", () => {
         "could not bring it up to date - the work and your project changed the same place",
       ],
       [
+        'Local merge conflict with main in ["README.md"]. Bring the task branch up to date.',
+        "could not bring it up to date - the work and your project changed the same place",
+      ],
+      [
+        // Git's own words stay behind the line, whatever another rule would read in them.
+        "Git did not merge fm/task-1 into main: hook: line 1: godot: command not found",
+        "Git on this computer refused the merge - the task's Activity tab has its reason",
+      ],
+      [
         "main is checked out at /work/video-script; switch that folder to another branch first.",
         "the branch it merges into is open in another folder - switch that folder to another branch first",
       ],
@@ -221,7 +230,7 @@ describe("plainProblem", () => {
     const story = softHoldWords("story", "firstmate");
     const cases: Array<[string, string]> = [
       [
-        `the crewmate is waiting on the captain: merge the change. ${decisions}`,
+        `the helper is waiting on the user: merge the change. ${decisions}`,
         m.settleHoldCrewmateWaiting(),
       ],
       [
@@ -240,7 +249,7 @@ describe("plainProblem", () => {
   it("names every other refusal of the last look, by its opening or by its hold's kind", () => {
     const decisions = softHoldWords("decisions", "firstmate");
     const cases: Array<[string, string]> = [
-      [`the task is parked on the captain. ${decisions}`, m.settleHoldDecision()],
+      [`the task is parked on the user. ${decisions}`, m.settleHoldDecision()],
       [`the task is waiting for your plan's allowance. ${decisions}`, m.settleHoldAllowance()],
       [`the task is waiting for its scheduled continuation. ${decisions}`, m.settleHoldScheduled()],
       ["the task closed", m.settleHoldClosed()],
@@ -360,7 +369,7 @@ describe("a crewmate's refused request", () => {
       "400 status code (no body)",
       claudeRefusal("req_011CVabc"),
     ]) {
-      expect(crewProblem(words)).toBe("the provider refused the crewmate's request");
+      expect(crewProblem(words)).toBe("the provider refused the helper's request");
       expect(isProviderRefusal(words)).toBe(true);
     }
     expect(isProviderRefusal("upstream 529 overloaded")).toBe(false);
@@ -404,7 +413,7 @@ describe("a crewmate's refused request", () => {
       '{"error":{"code":404,"message":"models/gemini-9-pro is not found for API version v1beta, or is not supported for generateContent.","status":"NOT_FOUND"}}',
       "You do not have access to the model with the specified model ID.",
     ]) {
-      expect(crewProblem(words)).toBe("the provider refused the crewmate's request");
+      expect(crewProblem(words)).toBe("the provider refused the helper's request");
       expect(isProviderRefusal(words)).toBe(true);
     }
     // Statuses with a way back of their own keep it.

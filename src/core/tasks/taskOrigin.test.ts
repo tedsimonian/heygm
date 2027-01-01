@@ -225,7 +225,7 @@ describe("where a card's work came from", () => {
     const first =
       "two pieces of feedback for ios heygm app. let's plan them in parallel, and don't constrain the solution to exactly what the user asked. understand their pain point and design a thoughtful solution for each: 1) Keyboard trap: replying to a card";
     const relayed =
-      "ask first mate to separately investigate and fix this stale picture problem. that was super confusing";
+      "ask GM to separately investigate and fix this stale picture problem. that was super confusing";
     seedTask(tasks, { id: "inf-3106", title: "Plan the keyboard trap fix", status: "idle" });
     tasks.capture.openAsk({ id: "m-first", text: first, at: started });
     tasks.capture.attachAsk("m-first", "inf-3106", "tool:spawn_crewmate", true);
@@ -240,7 +240,7 @@ describe("where a card's work came from", () => {
     ).toBe(true);
     seedTask(tasks, {
       id: "inf-3192",
-      title: "Show the captain when a card's pictures did not change",
+      title: "Show the user when a card's pictures did not change",
       status: "idle",
     });
     tasks.capture.saveOrigin("inf-3192", { kind: "report", taskId: "inf-3188" });
@@ -272,7 +272,7 @@ describe("where a card's work came from", () => {
     // captain's rule A: "work the first mate marked its own reads "From" its task".
     const { tasks, said } = setup();
     const lavish =
-      "i want a fable crewmate to look into my OSS project lavish-axi, and specifically it allows user the select elements on the page and annotate it with comments that get sent back to the agent";
+      "i want a fable helper to look into my OSS project lavish-axi, and specifically it allows user the select elements on the page and annotate it with comments that get sent back to the agent";
     seedTask(tasks, {
       id: "f55e327c",
       title: "Annotate card parts on the iOS app",
@@ -415,7 +415,7 @@ describe("where a card's work came from", () => {
       const inf8768 = tasks.get("inf-8768");
       seedTask(tasks, {
         id: "inf-8785",
-        title: "Make calm first mate the default",
+        title: "Make calm GM the default",
         status: "completed",
         shape: { kind: "implement", basis: inf8768?.key },
       });
@@ -661,7 +661,7 @@ describe("where a card's work came from", () => {
     try {
       seedTask(tasks, { id: "reporter", title: "Reporter task", status: "completed" });
       const cardId = "card-crew-1";
-      addCard(cardId, "Crewmate card", "reporter");
+      addCard(cardId, "Helper card", "reporter");
       const reply = addReply(cardId, "split that into a follow-up");
       seedTask(tasks, { id: "follow", title: "Follow-up task", status: "idle" });
       tasks.capture.saveOrigin("follow", { kind: "report", taskId: "reporter" });
@@ -672,7 +672,7 @@ describe("where a card's work came from", () => {
         at: reply.at,
         text: "split that into a follow-up",
         cardId,
-        card: "Crewmate card",
+        card: "Helper card",
         through: 0,
       });
     } finally {

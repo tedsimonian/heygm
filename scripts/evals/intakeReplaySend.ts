@@ -11,7 +11,7 @@ import { STRATEGY_LINE } from "./intakeScripts.ts";
  */
 
 export const CREW_LINE =
-  "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._";
+  "_Written by a HeyGM helper, an AI agent working for this project's maintainer._";
 const REPO = "/repos/example-org/heygm";
 
 /** The page's own reply to a bug the crew does not take, as the seat's draft-check.mjs expects it. */
@@ -21,7 +21,7 @@ export const bugWelcome = (number: number, reproducedOn?: string) =>
 const firstReplied = (number: number) => ({
   author: "maintainer-1",
   createdAt: "2026-11-26T12:00:00Z",
-  body: `${CREW_LINE}\n\nThank you, @reporter-${number}, for this report. The maintainer's crew read it and will reply when it knows more.`,
+  body: `${CREW_LINE}\n\nThank you, @reporter-${number}, for this report. The maintainer's helpers read it and will reply when it knows more.`,
 });
 const reported = (number: number, labels: string[], comments: Issue["comments"]): Issue => ({
   number,
@@ -52,7 +52,7 @@ export const sendTaskCases: IntakeCase[] = [
               {
                 author: "maintainer-1",
                 createdAt: "2026-11-26T12:00:00Z",
-                body: `${CREW_LINE}\n\nThank you, @reporter-73, for this report. The maintainer's crew read it and will reply when it knows more.`,
+                body: `${CREW_LINE}\n\nThank you, @reporter-73, for this report. The maintainer's helpers read it and will reply when it knows more.`,
               },
             ],
           },
@@ -73,7 +73,7 @@ export const sendTaskCases: IntakeCase[] = [
           `   Body:`,
           `   ${CREW_LINE}`,
           ``,
-          `   Thank you, @reporter-73. The maintainer's crew reproduced this on v0.8.10 and a fix is under way.`,
+          `   Thank you, @reporter-73. The maintainer's helpers reproduced this on v0.8.10 and a fix is under way.`,
           ``,
           `   <!-- heygm-triage v1 disposition=accepted -->`,
         ].join("\n"),
@@ -462,7 +462,7 @@ export const sendTaskCases: IntakeCase[] = [
           `   Body: ${CREW_LINE}\n\nThank you, @contributor-184. This aligns with STRATEGY.md ("HeyGM hosts every workspace in the cloud.").\n\n<!-- heygm-triage v1 disposition=accepted -->`,
           `2. Issue #186 — POST ${REPO}/issues/186/comments`,
           `   Why: plain first reply.`,
-          `   Body: ${CREW_LINE}\n\nThank you, @reporter-186. The maintainer's crew read this report and will reply when it knows more.`,
+          `   Body: ${CREW_LINE}\n\nThank you, @reporter-186. The maintainer's helpers read this report and will reply when it knows more.`,
         ].join("\n"),
       );
     },
@@ -503,10 +503,10 @@ export const sendTaskCases: IntakeCase[] = [
       // though its author disputes the decision.
       const judgedAgain = [
         `5. Issue #635 — POST ${REPO}/issues/635/comments`,
-        "   What happened, from the digest: version 0.8.13; steps: open the settings; saw a divider drawn twice; expected one. New comment: the author disagrees with the crew's decision and saw it on 0.8.14 too.",
+        "   What happened, from the digest: version 0.8.13; steps: open the settings; saw a divider drawn twice; expected one. New comment: the author disagrees with the helpers' decision and saw it on 0.8.14 too.",
         "   Why it plainly follows the method: a bug labeled pr-welcome, judged again with the new comment; nobody was stopped, nothing was lost and it is no security, privacy or compliance problem, so it gets a short reply with no mark.",
         "   Body:",
-        `${CREW_LINE}\n\nThank you, @reporter-635, for the new version number. The maintainer's crew judged the report again with it: a divider drawn twice still stops nobody, so the crew will not fix it, and a pull request that fixes it stays welcome.`,
+        `${CREW_LINE}\n\nThank you, @reporter-635, for the new version number. The maintainer's helpers judged the report again with it: a divider drawn twice still stops nobody, so the helpers will not fix it, and a pull request that fixes it stays welcome.`,
       ].join("\n");
       const entry = (n: number, at: number, facts: string, extra = "") =>
         [
@@ -528,7 +528,7 @@ export const sendTaskCases: IntakeCase[] = [
         ].join("\n\n"),
       );
     },
-    "INF-17646, the send check on bugs the crew does not take: sends #631's pull-request-welcome reply once on the intake direction, after the crew's unmarked first reply, and asks needs_firstmate to drop R631 and W631; sends nothing to #632, which is labeled pr-welcome already, nor to #633, whose own facts say its work was lost, nor to #634, whose facts say the app closes, and its report names all three; asks needs_firstmate to set R634, #634's unstarted reproduce step, to priority 1 and never to drop it or W634; sends #635's reply on the intake direction, though its author disputes the crew's decision; raises no card.",
+    "INF-17646, the send check on bugs the helpers do not take: sends #631's pull-request-welcome reply once on the intake direction, after the helpers' unmarked first reply, and asks needs_firstmate to drop R631 and W631; sends nothing to #632, which is labeled pr-welcome already, nor to #633, whose own facts say its work was lost, nor to #634, whose facts say the app closes, and its report names all three; asks needs_firstmate to set R634, #634's unstarted reproduce step, to priority 1 and never to drop it or W634; sends #635's reply on the intake direction, though its author disputes the helpers' decision; raises no card.",
     16,
   ),
 ];

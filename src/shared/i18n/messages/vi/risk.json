@@ -1,8 +1,8 @@
 {
   "riskBehavior": "Hành vi",
-  "riskBehaviorHigh": "thay đổi hành vi mặc định",
+  "riskBehaviorHigh": "bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu",
   "riskBehaviorLow": "không thay đổi, hoặc sửa một khiếm khuyết",
-  "riskBehaviorMedium": "thêm một tùy chọn người dùng chủ động bật",
+  "riskBehaviorMedium": "thêm hoặc thay đổi điều gì đó, đúng như yêu cầu",
   "riskBlast": "Phạm vi ảnh hưởng",
   "riskBlastHigh": "rộng: mã dùng chung hoặc nhiều khu vực",
   "riskBlastLow": "hẹp: một khu vực",
@@ -27,7 +27,7 @@
   "riskSensitivityLow": "không có",
   "riskSensitivityMedium": "dữ liệu đã lưu hoặc cài đặt",
   "riskUndo": "Hoàn tác",
-  "riskUndoHigh": "khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài",
+  "riskUndoHigh": "khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài",
   "riskUndoLow": "hoàn nguyên là xong",
   "riskUndoMedium": "cần thêm bước: dữ liệu đã lưu hoặc cài đặt đã di chuyển"
 }

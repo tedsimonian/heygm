@@ -8,7 +8,7 @@ import { sinceLastUser } from "../providerRequest";
  * mate stopped INF-7453's crewmate to free a stuck check. The crewmates'
  * own moves are `ownBatch`'s.
  */
-export const OWN_BATCH_STOP_MARKER = "stop the crewmate of task";
+export const OWN_BATCH_STOP_MARKER = "stop the helper of task";
 
 /** The first mate's why for the stop, written in the approved merge card's thread. */
 const OWN_BATCH_STOP_WHY =

@@ -45,7 +45,7 @@ it("reads a direction's risk radar reading when it is added and again when its w
     id: "meter-low",
     scope: repo.id,
     text: words,
-    reason: "The captain said so.",
+    reason: "The user said so.",
     heard: { from: "turn" },
   });
   await tick();
@@ -57,7 +57,7 @@ it("reads a direction's risk radar reading when it is added and again when its w
     op: "revise",
     id: "meter-low",
     text: reworded,
-    reason: "The captain widened it.",
+    reason: "The user widened it.",
     heard: { from: "turn" },
   });
   await tick();

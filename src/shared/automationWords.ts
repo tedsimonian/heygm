@@ -172,8 +172,11 @@ export function automationWhenWords(spec: AutomationSpec, when?: string): string
 }
 
 /** A rule's list title: its name, else the start of its prompt. */
+/** A file added to a job stands in its words as its quoted place; a title says the file's name alone. */
+const FILE_PLACE = /"(?:[A-Za-z]:[\\/]|[\\/])[^"\n]*?([^"\\/\n]+)"/g;
+
 export function automationRuleTitle(rule: Pick<AutomationRule, "name" | "prompt">): string {
-  return rule.name || cutText(rule.prompt, 48);
+  return rule.name || cutText(rule.prompt.replace(FILE_PLACE, "$1"), 48);
 }
 
 /** What a rule's row says at its end: the next run, or why there is none. */

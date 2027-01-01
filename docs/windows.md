@@ -4,7 +4,6 @@ HeyGM on Windows is one unsigned installer for x64 PCs, built and checked by `.g
 Every alpha and every stable publishes it, unsigned: an alpha as an early build for testers, a stable as an experimental download ("Published on every release" below); nothing signs it yet.
 The installed app updates itself in one click from the installer its channel's release carries, checked against the published SHA-256 (`docs/alpha.md`, "Updates on Windows"); a channel whose release carries no Windows installer offers no update.
 Windows on Arm and signing are later pieces of the Windows plan.
-The earlier hosted investigation and what it observed are `docs/windows-feasibility.md`.
 
 ## What is built
 
@@ -18,7 +17,10 @@ so the build's afterPack step copies `msvcp140.dll`,
 and fails the build when no Visual Studio with the C++ build tools is there.
 Native modules are not rebuilt, as on Linux: better-sqlite3 carries a Node-API build for Windows x64 that Electron loads as it is.
 The load supervisor (`scripts/load-supervisor.c`) is a POSIX program, so a Windows build skips it and the installer ships no `load-bin`.
-The installer and the program carry the committed `packaging/build/icon.ico`, rendered from the same picture as the Mac and Linux icons (`scripts/render-app-ico.mjs`); electron-builder ships it unchanged, so the build runs no icon tool of its own.
+The installer and the program carry the committed `packaging/build/icon.ico`,
+the logo drawn at each size (`scripts/render-app-icon.mjs`);
+electron-builder ships it unchanged,
+so the build runs no icon tool of its own.
 The task commands (`resources/axi-bin/`) are POSIX shell scripts that talk to the app over loopback with curl, so they run in Git Bash unchanged; each crew task command also ships an identical `.cmd` launcher beside it (found by name through `PATHEXT` from PowerShell and Command Prompt) that runs the script in the app's Git Bash through `heygm-crew-shell`, while `heygm-axi` gets none (`docs/axi-commands.md`, "The launcher").
 
 ## The installer
@@ -41,11 +43,19 @@ It looks in Git for Windows' Program Files folders, then in its install for one 
 The app uses the first one it finds: its children find that `git` on their search path (`src/core/hostEnv.ts`), and Pi runs commands in its Git Bash (`src/core/pi/windowsBash.ts`).
 Nothing changes the PC's own search path or Git settings.
 
-With no suitable Git, the app asks once in a system dialog whether to install Git for Windows (`src/main/windowsGitSetup.ts`), with Install Git for Windows and Quit.
-On the person's yes it downloads the pinned release, `GIT_FOR_WINDOWS` in `src/core/windowsGit.ts`, from Git for Windows' own GitHub releases.
+With no suitable Git, one small window in the app's look asks whether to install it (`src/main/gitSetupWindow.ts`), with **Install Git** and **Close HeyGM**.
+On the person's yes it downloads the pinned release, `GIT_FOR_WINDOWS` in `src/core/windowsGit.ts`, from Git for Windows' own GitHub releases, and the window's bar of blocks fills with the bytes read.
 Before running it, the app checks the download's SHA-256 against the pinned one and reads its Authenticode signature through Windows PowerShell: the signature must be valid and name Git for Windows' publisher.
-It runs the installer for this person alone (`/CURRENTUSER`), silently but with its own progress window, then checks that the installed git answers the pinned version.
-A failed step says what failed, installs nothing further, and offers to try again or quit.
+It runs the installer for this person alone (`/CURRENTUSER`) with no window of its own (`/VERYSILENT`),
+while the bar's second half follows the time an install usually takes,
+then checks that the installed git answers the pinned version.
+At the end the window says Git is ready and gives its place to the app's window.
+A failed step says in one line what to do, installs nothing further, and offers **Try again** or **Close HeyGM**; the reason itself goes to the log.
+Closing the window at any step ends the app.
+The window opens before the app does and runs no script of its own:
+each button is a form's submit that the main process reads (`gitActionOf`,
+`src/main/gitSetupPage.ts`),
+and its words are in the catalog.
 A run of the app with no window (`docs/run.md`) has nobody to ask, so it ends with the reason, and a run from source keeps Pi's own lookup.
 Moving to a newer Git for Windows changes the version, file, address, SHA-256 and size together, each read from the release's own page.
 
@@ -158,6 +168,15 @@ A Windows PC that runs a home's work keeps a copy of the first mate's record, as
 Windows refuses to rename or remove a folder that holds an open file, so the copy closes every file it read before it puts a newer full copy in place (`docs/devices.md`, "On the computer that keeps it").
 The first mate moves to a Windows PC, or away from a Windows home, as between Macs (`docs/devices.md`, "Moving the first mate"); on the PC it starts through the person's own Task Scheduler, as its work does (`docs/helper.md`, "In the background").
 A Windows PC that keeps a copy offers Take over while the home is out of reach, confirmed with Windows Hello, or with the person's Windows password where Hello is off (`docs/devices.md`, "Taking over").
+
+## The first setup
+
+`.github/workflows/windows-setup.yml` plays the first start on GitHub's own throwaway Windows PC,
+with its Git removed and no Claude Code,
+on a pull request that touches the setup screens or what they run.
+Nothing in it is pretended: the packaged app's own buttons download and run Git for Windows' and Claude Code's real installers (`tests/windows/first-setup-windows.spec.ts`).
+It reads the bar as it fills, starts the app a second time, then starts it with no way to the network, and keeps a picture of each step in the `windows-first-setup` artifact.
+It signs in to nothing, so a real answer from an AI is tried by hand on a PC with a subscription.
 
 ## The checks
 

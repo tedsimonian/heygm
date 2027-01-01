@@ -9,8 +9,7 @@ import type {
   QuotaSnapshotView,
   RoutingSettings,
 } from "@shared/quota";
-import type React from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { CustomApiAccountsSection } from "../accounts/CustomApiConnections";
 import {
   addWithAccountUseQuestion,
@@ -32,19 +31,18 @@ import { type AccountActions, AccountGroup, LABEL_STYLE } from "./AccountGroup";
 import { openReaderSheet, useReaderSheet } from "./AllowanceReaderSheet";
 import { HOME_GROUP } from "./accountArrival";
 import { clockOf, computerTabWhy, groupRowView, rowView } from "./accountRows";
-import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
+import { LiveVoiceGroup } from "./LiveVoiceGroup";
 import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
+import { SettingsPlaceContext } from "./pages/pageParts";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
-import { SummaryPointRow } from "./SummaryPointRow";
-import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
+import { ROW_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
-import { UsageConnectionRow } from "./UsageConnectionRow";
 import { useSettingSave } from "./useSettingSave";
 import { WebSearchSection } from "./WebSearchSection";
 import "./subscriptions.css";
@@ -78,52 +76,6 @@ export { rowView };
  */
 
 export { LABEL_STYLE };
-
-/**
- * Intelligence tab board below the account list: Firstmate's own model (and
- * its account, beside it in the same row), then the
- * models disclosure, then the Web search list, then the Image generation
- * list when a Codex plan here or on a computer that runs work may make pictures.
- */
-export function IntelligenceBoard({
-  firstmateModel,
-  models,
-  webSearch,
-  imageGeneration,
-  additionalSettings,
-}: {
-  firstmateModel: React.ReactNode;
-  models: React.ReactNode;
-  webSearch?: React.ReactNode;
-  imageGeneration?: React.ReactNode;
-  additionalSettings?: React.ReactNode;
-}) {
-  return (
-    <div
-      data-intelligence-board
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: ROW_GAP,
-        marginTop: SECTION_GAP,
-      }}
-    >
-      <div data-intelligence-block="firstmate-model">{firstmateModel}</div>
-      {models ? <div data-intelligence-block="models">{models}</div> : null}
-      {webSearch ? <div data-intelligence-block="web-search">{webSearch}</div> : null}
-      {/* The list draws its own block, hidden while no Codex plan may make pictures. */}
-      {imageGeneration}
-      {additionalSettings ? (
-        <div
-          data-intelligence-block="additional-settings"
-          style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}
-        >
-          {additionalSettings}
-        </div>
-      ) : null}
-    </div>
-  );
-}
 
 export type FirstmateAccountChoice = { id: string; label: string; unavailable?: string };
 
@@ -255,8 +207,15 @@ function imageAccountsKey(
   return `${webSearchAccountsKey(accounts)};${plans.join(",")}`;
 }
 
-export function SubscriptionsTab() {
+/**
+ * What a page of AI and spending takes from here (`settings/pages/`). They
+ * share one read of the accounts and models, since each speaks of the others.
+ */
+export type SubscriptionsPart = "accounts" | "firstmate" | "models" | "voice" | "search" | "paid";
+
+export function SubscriptionsTab({ part }: { part: SubscriptionsPart }) {
   const place = useFirstMatePlace();
+  const { open: openPage } = useContext(SettingsPlaceContext);
   const [providers, setProviders] = useState<ProviderView[]>([]);
   // The list is the saved state an account's edit returns to when refused.
   const accountsSave = useSettingSave(() => window.heygm.accounts.list());
@@ -266,18 +225,6 @@ export function SubscriptionsTab() {
   const snapshotPushes = useRef(0);
   const slotSave = useSettingSave(() => window.heygm.models.slots());
   const decisionSave = useSettingSave(() => window.heygm.models.decisions());
-  const personalSave = useSettingSave(() => window.heygm.settings.getPersonalResources());
-  // The organization's policy turns the switch off, read-only (docs/managed-policy.md).
-  const policy = useManagedPolicy();
-  const personalOff = policy?.effective.disablePersonalResources === true;
-  // The channel reads the switch off under the policy, so its saved value is
-  // read again at every policy that arrives, never only when personalOff
-  // changes: a policy that lifts as the tab opens may never be drawn here.
-  const refreshPersonal = personalSave.refresh;
-  useEffect(() => {
-    void policy;
-    void refreshPersonal();
-  }, [policy, refreshPersonal]);
   // A sign-in made with Settings open, here or from a locked row's Connect,
   // names its decision models at once rather than at the next poll.
   const decisionsAccountsKey = liveVoiceAccountsKey(accounts);
@@ -301,8 +248,6 @@ export function SubscriptionsTab() {
   const [notices, setNotices] = useState<Record<string, AuthNotice>>({});
   // A new account to rename at once, unless its sign-in named it.
   const [inviteRename, setInviteRename] = useState<string | null>(null);
-  const [modelsOpen, setModelsOpen] = useState(true);
-  const [modelsFocus, setModelsFocus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
   // that expired, beside the step it belongs to - the row signing in again,
@@ -355,7 +300,6 @@ export function SubscriptionsTab() {
       })
       .catch(() => {});
     void routingSave.refresh();
-    void personalSave.refresh();
     // Status dots poll while the tab is open.
     const interval = setInterval(refresh, 10_000);
     const offSnapshot = window.heygm.quota.onSnapshot((incoming) => {
@@ -378,7 +322,7 @@ export function SubscriptionsTab() {
       offNotice();
       offModels();
     };
-  }, [refresh, routingSave.refresh, slotSave.refresh, personalSave.refresh, accountsSave.refresh]);
+  }, [refresh, routingSave.refresh, slotSave.refresh, accountsSave.refresh]);
 
   const saveRouting = (next: RoutingSettings) => {
     void routingSave.save(() => window.heygm.settings.setRouting(next));
@@ -747,6 +691,99 @@ export function SubscriptionsTab() {
   const hasModels = (providerId: string) =>
     slots?.models.some((model) => model.provider === providerId) ?? false;
 
+  const failed = (
+    <>
+      <SettingError error={slotSave.error} surface="model-slots" />
+      {error && (
+        <div
+          role="alert"
+          data-settings-error="subscriptions"
+          style={{ marginTop: 12, fontSize: "var(--text-sm)", color: "var(--danger)" }}
+        >
+          {error}
+        </div>
+      )}
+    </>
+  );
+  if (part === "firstmate")
+    return (
+      <FirstmateModelRow
+        {...(seatProvider && firstmateChoices.length > 0
+          ? {
+              account: {
+                providerName: providerName(seatProvider),
+                error: accountSave.error,
+                select: (
+                  <FirstmateAccountSelect
+                    choices={firstmateChoices}
+                    chosen={flagshipAccountId}
+                    saving={accountSave.saving}
+                    onChoose={chooseFirstmateAccount}
+                  />
+                ),
+              },
+            }
+          : {})}
+      />
+    );
+  if (part === "search") return <WebSearchSection accountsKey={webSearchAccountsKey(accounts)} />;
+  if (part === "paid")
+    return <ImageGenerationSection accountsKey={imageAccountsKey(accounts, snapshot)} />;
+  if (part === "voice")
+    return (
+      <LiveVoiceGroup
+        accountsKey={liveVoiceAccountsKey(accounts)}
+        decisionsGeminiKept={
+          decisions?.natives.some((native) => native.id === "gemini" && native.keyStored) ?? false
+        }
+      />
+    );
+  if (part === "models")
+    return (
+      <div data-intelligence-block="models">
+        {answered(slotSave) && answered(routingSave) ? (
+          <ModelsSection
+            accountsKey={liveVoiceAccountsKey(accounts)}
+            decisionsError={decisionSave.error}
+            saving={slotSave.saving || decisionSave.saving || routingSave.saving}
+            slots={slots}
+            routing={routing}
+            decisions={decisions}
+            onSaveRouting={saveRouting}
+            routingError={routingSave.error}
+            onSetSlotMembership={(key, slot, on) =>
+              slotSave.save(() => window.heygm.models.setSlotMembership(key, slot, on))
+            }
+            onSetSpeed={(key, speed) =>
+              slotSave.save(() => window.heygm.models.setSpeed(key, speed))
+            }
+            onSetReasoning={(key, slot, level) =>
+              slotSave.save(() =>
+                level === "persistent"
+                  ? window.heygm.models.setPersistentReasoning(key, slot)
+                  : window.heygm.models.setReasoning(key, slot, level),
+              )
+            }
+            onResetSlots={() => {
+              void slotSave.save(() => window.heygm.models.resetSlots());
+            }}
+            onSetDecisions={(next) =>
+              decisionSave.save(() => window.heygm.models.setDecisions(next))
+            }
+            onSetDecisionKey={(id, key) =>
+              decisionSave.save(() => window.heygm.models.setDecisionKey(id, key))
+            }
+            onRemoveDecisionKey={(id) => {
+              void decisionSave.save(() => window.heygm.models.removeDecisionKey(id));
+            }}
+            onSetDecisionUse={(request) => {
+              void decisionSave.save(() => window.heygm.models.setDecisionUse(request));
+            }}
+          />
+        ) : null}
+        {failed}
+      </div>
+    );
   return (
     <AccountSpendContext.Provider value={snapshot?.spend}>
       <div data-subscriptions>
@@ -754,12 +791,11 @@ export function SubscriptionsTab() {
           style={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
+            justifyContent: "flex-end",
             gap: "var(--space-4)",
             marginBottom: ROW_GAP,
           }}
         >
-          <div style={LABEL_STYLE}>{m.settingsSubscriptionsHeading()}</div>
           {snapshot && snapshot.providers.length > 0 && (
             <div
               style={{
@@ -812,10 +848,7 @@ export function SubscriptionsTab() {
                     hasModels: hasModels(account.providerId),
                     refreshing,
                     onRetry: refreshQuota,
-                    onShowModels: () => {
-                      setModelsOpen(true);
-                      setModelsFocus(account.id);
-                    },
+                    onShowModels: () => openPage("models"),
                     onResetSlots: () => {
                       void slotSave.save(() => window.heygm.models.resetSlots(account.providerId));
                     },
@@ -836,122 +869,49 @@ export function SubscriptionsTab() {
             ),
           }}
         />
-        <IntelligenceBoard
-          firstmateModel={
-            <FirstmateModelRow
-              {...(seatProvider && firstmateChoices.length > 0
-                ? {
-                    account: {
-                      providerName: providerName(seatProvider),
-                      error: accountSave.error,
-                      select: (
-                        <FirstmateAccountSelect
-                          choices={firstmateChoices}
-                          chosen={flagshipAccountId}
-                          saving={accountSave.saving}
-                          onChoose={chooseFirstmateAccount}
-                        />
-                      ),
-                    },
-                  }
-                : {})}
-            />
-          }
-          models={
-            // The slots and pins say whether the Live voice list sits inside the Models board
-            // or alone, so the block waits for both: a list drawn alone and then again inside
-            // the board loses the focus Call puts on it, which falls to the page.
-            answered(slotSave) && answered(routingSave) ? (
-              <ModelsSection
-                accountsKey={liveVoiceAccountsKey(accounts)}
-                decisionsError={decisionSave.error}
-                saving={slotSave.saving || decisionSave.saving || routingSave.saving}
-                slots={slots}
-                routing={routing}
-                decisions={decisions}
-                open={modelsOpen}
-                onToggle={() => setModelsOpen((open) => !open)}
-                focusAccountId={modelsFocus}
-                onFocused={() => setModelsFocus(null)}
-                onSaveRouting={saveRouting}
-                routingError={routingSave.error}
-                onSetSlotMembership={(key, slot, on) =>
-                  slotSave.save(() => window.heygm.models.setSlotMembership(key, slot, on))
-                }
-                onSetSpeed={(key, speed) =>
-                  slotSave.save(() => window.heygm.models.setSpeed(key, speed))
-                }
-                onSetReasoning={(key, slot, level) =>
-                  slotSave.save(() =>
-                    level === "persistent"
-                      ? window.heygm.models.setPersistentReasoning(key, slot)
-                      : window.heygm.models.setReasoning(key, slot, level),
-                  )
-                }
-                onResetSlots={() => {
-                  void slotSave.save(() => window.heygm.models.resetSlots());
-                }}
-                onSetDecisions={(next) =>
-                  decisionSave.save(() => window.heygm.models.setDecisions(next))
-                }
-                onSetDecisionKey={(id, key) =>
-                  decisionSave.save(() => window.heygm.models.setDecisionKey(id, key))
-                }
-                onRemoveDecisionKey={(id) => {
-                  void decisionSave.save(() => window.heygm.models.removeDecisionKey(id));
-                }}
-                onSetDecisionUse={(request) => {
-                  void decisionSave.save(() => window.heygm.models.setDecisionUse(request));
-                }}
-              />
-            ) : null
-          }
-          webSearch={<WebSearchSection accountsKey={webSearchAccountsKey(accounts)} />}
-          imageGeneration={
-            <ImageGenerationSection accountsKey={imageAccountsKey(accounts, snapshot)} />
-          }
-          additionalSettings={
-            <>
-              <CostLimitRow />
-              <UsageConnectionRow />
-              <SummaryPointRow />
-              <SettingRow
-                id="personal-resources"
-                error={personalSave.error}
-                title={PERSONAL_RESOURCES_WORDS.title}
-                description={PERSONAL_RESOURCES_WORDS.description}
-                detail={<PolicyLockedLine policy={policy} policyKey="disablePersonalResources" />}
-                control={
-                  personalOff ? (
-                    <PolicyLockedValue>{m.settingsPolicyOff()}</PolicyLockedValue>
-                  ) : (
-                    <Switch
-                      aria-label={PERSONAL_RESOURCES_WORDS.title}
-                      checked={personalSave.value ?? false}
-                      disabled={personalSave.value === null || personalSave.saving}
-                      onChange={(enabled) =>
-                        void personalSave.save(() =>
-                          window.heygm.settings.setPersonalResources(enabled),
-                        )
-                      }
-                    />
-                  )
-                }
-              />
-            </>
-          }
-        />
-        <SettingError error={slotSave.error} surface="model-slots" />
-        {error && (
-          <div
-            role="alert"
-            data-settings-error="subscriptions"
-            style={{ marginTop: 12, fontSize: "var(--text-sm)", color: "var(--danger)" }}
-          >
-            {error}
-          </div>
-        )}
+        {failed}
       </div>
     </AccountSpendContext.Provider>
+  );
+}
+
+/**
+ * Whether new helpers use this computer's own instructions and skills
+ * (docs/personal-resources.md), off and read-only under a policy that says so.
+ */
+export function PersonalResourcesRow() {
+  const personalSave = useSettingSave(() => window.heygm.settings.getPersonalResources());
+  const policy = useManagedPolicy();
+  const personalOff = policy?.effective.disablePersonalResources === true;
+  // The channel reads the switch off under the policy, so its saved value is
+  // read again at every policy that arrives, never only when personalOff
+  // changes: a policy that lifts as the page opens may never be drawn here.
+  const refreshPersonal = personalSave.refresh;
+  useEffect(() => {
+    void policy;
+    void refreshPersonal();
+  }, [policy, refreshPersonal]);
+  return (
+    <SettingRow
+      id="personal-resources"
+      error={personalSave.error}
+      title={PERSONAL_RESOURCES_WORDS.title}
+      description={PERSONAL_RESOURCES_WORDS.description}
+      detail={<PolicyLockedLine policy={policy} policyKey="disablePersonalResources" />}
+      control={
+        personalOff ? (
+          <PolicyLockedValue>{m.settingsPolicyOff()}</PolicyLockedValue>
+        ) : (
+          <Switch
+            aria-label={PERSONAL_RESOURCES_WORDS.title}
+            checked={personalSave.value ?? false}
+            disabled={personalSave.value === null || personalSave.saving}
+            onChange={(enabled) =>
+              void personalSave.save(() => window.heygm.settings.setPersonalResources(enabled))
+            }
+          />
+        )
+      }
+    />
   );
 }

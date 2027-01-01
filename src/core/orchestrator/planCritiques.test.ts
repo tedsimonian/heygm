@@ -91,7 +91,7 @@ const VERDICT: PlanCritiqueVerdict = {
       sentence: "The ask names only the dash, not a docs page.",
       instead: "Ask whether the page is wanted.",
       way: "ask-captain",
-      evidence: "The captain's words.",
+      evidence: "The user's words.",
     },
   ],
   blocked_reason: "",
@@ -405,7 +405,7 @@ describe("Critique on a ready plan card", () => {
     await h.supervisor.steer.steerCrewmate(h.taskId, "Report where the plan stands.", "firstmate");
     await tick();
     await h.specs[0]?.onReport?.("The plan is up.", undefined, {
-      wait: { reason: "The plan card waits on the captain.", cardId },
+      wait: { reason: "The plan card waits on the user.", cardId },
     });
     await endTurn(h.planner, h.taskId, "The plan is up.");
     await tick();
@@ -452,7 +452,7 @@ describe("Critique on a ready plan card", () => {
     await briefed(h.critic);
     const brief = h.critic.promptCalls[0] ?? "";
     expect(brief).toContain(
-      "The captain's words the plan was made for, verbatim:\nplan reading the meter on its first paint\n\nThe plan's goal: plan reading the meter on its first paint\n\nThe captain's words the first mate started this critique with, verbatim:\nCritique the meter plan; I worry the poll misses the first paint.\n",
+      "The user's words the plan was made for, verbatim:\nplan reading the meter on its first paint\n\nThe plan's goal: plan reading the meter on its first paint\n\nThe user's words the GM started this critique with, verbatim:\nCritique the meter plan; I worry the poll misses the first paint.\n",
     );
     expect(brief).not.toContain("sent with the Critique press");
     // The press's words are what the planner's notice quotes, so a start without a press leaves none.
@@ -468,7 +468,7 @@ describe("Critique on a ready plan card", () => {
       shape: { review_of: h.taskId },
     });
     await briefed(h.critic);
-    expect(h.critic.promptCalls[0]).not.toContain("the first mate started this critique with");
+    expect(h.critic.promptCalls[0]).not.toContain("the GM started this critique with");
   });
 
   it("draws its line and hides Critique without the card reading as revised", async () => {
@@ -692,7 +692,7 @@ describe("Critique on a ready plan card", () => {
   it("serves the constraints and delivery note a review_of spawn passed to its critic, and keeps them on its record", async () => {
     const h = await planned();
     const ask = "Weigh whether part two still holds once the poll starts at once.";
-    const note = "The captain wants the findings named by part.";
+    const note = "The user wants the findings named by part.";
     await h.supervisor.intake.commission({
       title: "Critique the plan",
       intent: {

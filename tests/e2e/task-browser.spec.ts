@@ -69,7 +69,7 @@ const SIGN_UP_PAGE = `<!doctype html>
     <script>
       const app = typeof window.heygm !== "undefined" || typeof process !== "undefined";
       document.getElementById("reach").textContent = app ? "This page reaches the app" : "This page cannot reach the app";
-      // The same server under another name is another origin the crewmate never opened.
+      // The same server under another name is another origin the helper never opened.
       void fetch("http://localhost:" + location.port + "/api").catch(() => undefined);
       const saved = localStorage.getItem("name");
       document.getElementById("state").textContent = saved ? "Signed up as " + saved : "Not signed up yet";

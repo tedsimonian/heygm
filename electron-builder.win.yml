@@ -28,8 +28,8 @@ win:
   # The app asks Windows for no administrator rights, ever: it installs and
   # runs as the person who opened the installer.
   requestedExecutionLevel: asInvoker
-  # The installer's and the program's icon, rendered from the 1024px picture
-  # with PNG data at each size Windows asks for (scripts/render-app-ico.mjs).
+  # The installer's and the program's icon, the logo as PNG data at each
+  # size Windows asks for (scripts/render-app-icon.mjs).
   # electron-builder ships an .ico unchanged; given the png, it converts it
   # with a downloaded icon tool on the build machine.
   icon: packaging/build/icon.ico

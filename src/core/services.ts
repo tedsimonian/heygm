@@ -39,6 +39,9 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { GameEditors } from "./game/gameEditors";
+import { startHomeGames } from "./game/homeGames";
+import { startHomePlayerMail } from "./game/homePlayerMail";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -85,6 +88,7 @@ import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
+import { Playtests } from "./playtest/playtests";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -122,6 +126,7 @@ import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startReadsAhead } from "./storage/startReads";
+import { startHomeStory } from "./story/homeStory";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
 import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
@@ -614,7 +619,11 @@ async function buildServices(
     });
   taskFacts.cost = usage.taskCostOf;
   const homeName = (): string => devices.names.own() ?? sourceComputer;
-  const { notifier, someoneHere } = startHomeNotifier({
+  const {
+    notifier,
+    someoneHere,
+    notice: setupNotice,
+  } = startHomeNotifier({
     host,
     settings,
     devices,
@@ -637,8 +646,17 @@ async function buildServices(
   };
   const source = () => readSelfSource(sourceLocation);
   const selfSourceDir = runbookSource;
+  const playtests = new Playtests({
+    file: paths.playtestFile,
+    pages: host.playtestPages,
+    desktop: host.gameDesktop,
+    changed: (view) => emit("inf:playtest:changed", view),
+  });
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
+    playtests,
+    isGame: (repoId) => gameNotebook.lookAt(repoId),
+    judge: () => games.judgeAsker,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -691,6 +709,7 @@ async function buildServices(
     keysReady,
     gateway: githubGateway,
     tasks,
+    paidJobLimit: () => settings.getPaidJobLimit(),
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,
@@ -738,21 +757,62 @@ async function buildServices(
   });
   const { personal, panelMounts } = homePersonal;
   startTimings.mark("personal-workspace");
-  const { decisions, moveDecisionKeys, programQuestions, classifier } = startHomeQuestions({
-    mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+  const { decisions, moveDecisionKeys, programQuestions, classifier, questionModels } =
+    startHomeQuestions({
+      mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+      paths,
+      standIns,
+      settings,
+      secrets: integrationKeys,
+      vault,
+      auth,
+      routing: homeRouting,
+      quota,
+      sessionFactories,
+      noteCutOff,
+      recordUsage,
+      broadcastEvent,
+    });
+  const story = startHomeStory({
+    db,
     paths,
-    standIns,
     settings,
-    secrets: integrationKeys,
+    repos,
+    tasks,
     vault,
-    auth,
-    routing: homeRouting,
-    quota,
-    sessionFactories,
-    noteCutOff,
+    baseRuntime: auth.modelRuntime,
+    models: questionModels,
+    nameOf: (model) => slots.labelOf(model) ?? model.id,
+    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
-    broadcastEvent,
+    emit,
+    now: ticker.now,
   });
+  const games = startHomeGames({
+    host,
+    paths,
+    db,
+    tasks,
+    repos,
+    emit,
+    now: ticker.now,
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    judges: () => playtests.judges(),
+    crew: () => supervisor,
+    note: (line) => broadcastEvent({ type: "firstmate_note", ...line }),
+    questions: {
+      paths,
+      settings,
+      vault,
+      baseRuntime: auth.modelRuntime,
+      models: questionModels,
+      selectAccount: homeRouting.accounts.selectForSpawn.bind(homeRouting.accounts),
+      recordUsage,
+    },
+  });
+  const { gameNotebook, gamePlay, gameDiaries, gamePaths, gameTurns } = games;
+  workspace.bindBeforeLanding((repoDir) => gamePaths.keepBeforeLanding(repoDir));
+  void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
     paths,
@@ -920,6 +980,10 @@ async function buildServices(
     ...taskReads,
     cardStore,
     knowledge,
+    story,
+    gameNotebook,
+    keepBuilding: games.keepBuilding,
+    gamePlanApproved: (id) => void gamePaths.planApproved(id).catch(() => {}),
     inbox,
     router,
     auth,
@@ -1046,21 +1110,22 @@ async function buildServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  const { pluginInstaller, listings, removePanel, removeRunbook } = await startHomePlugins({
-    pluginRecords,
-    runbooks,
-    projectRunbooks,
-    projectPanels,
-    paths,
-    personalStore,
-    supervisor,
-    broadcastEvent,
-    personal,
-    preferences,
-    tasks,
-    ticker,
-    listingsUrl: standIns.listingsUrl,
-  });
+  const { pluginInstaller, listings, removePanel, removeRunbook, addPlugin } =
+    await startHomePlugins({
+      pluginRecords,
+      runbooks,
+      projectRunbooks,
+      projectPanels,
+      paths,
+      personalStore,
+      supervisor,
+      broadcastEvent,
+      personal,
+      preferences,
+      tasks,
+      ticker,
+      listingsUrl: standIns.listingsUrl,
+    });
   startTimings.mark("crew-plugins");
   const { projectContributions, projectSetups, projectChanges, teamQueueLeft } = startHomeProjects({
     repos,
@@ -1151,6 +1216,19 @@ async function buildServices(
   supervisor.hostOps.setDeclineOffer((arg) => {
     offerAnswers.recordFromArg(arg);
   });
+  const playerMail = startHomePlayerMail({
+    paths,
+    gamePaths,
+    integrations,
+    supervisor,
+    gameTurns,
+    scheduler: () => automationScheduler,
+    repos,
+    ...(standIns.steamUrl ? { steam: standIns.steamUrl } : {}),
+    emit,
+    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+    now: ticker.now,
+  });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
     db,
     decisions,
@@ -1168,6 +1246,7 @@ async function buildServices(
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
+    gathersPlayers: (cardId) => playerMail.ran(cardId),
   });
   automationScheduler = scheduler;
   // Restored cards drew their project-files lines before the rules had names.
@@ -1223,6 +1302,7 @@ async function buildServices(
     tasks,
     batches,
     knowledge,
+    story,
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,
@@ -1492,6 +1572,7 @@ async function buildServices(
   reconcileFirstRun = () => firstLaunch.reconcile();
   onCardsChanged = () => {
     firstLaunch.cardsChanged();
+    games.keepBuilding.soon();
     // A revision of the card in front reaches a call's voice with its new version.
     calls.cardsChanged();
   };
@@ -1558,7 +1639,11 @@ async function buildServices(
     ticker,
     step,
     jobs,
-    stopGameChecks: () => changeDelivery.games.dispose(),
+    stopGameChecks: () => {
+      changeDelivery.games.dispose();
+      changeDelivery.judge.dispose();
+      gameDiaries.dispose();
+    },
     shellGroups,
     providerViews,
     computerPort,
@@ -1618,6 +1703,7 @@ async function buildServices(
     personal,
     removePanel,
     removeRunbook,
+    addPlugin,
     listings,
     panelMounts,
     get browsers() {
@@ -1629,6 +1715,14 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
+    gameEditors: new GameEditors({ repos, notebook: gameNotebook, steer: supervisor.steer }),
+    gamePaths,
+    gamePlay,
+    gameDiaries,
+    freshChoices: games.freshChoices,
+    playerMail,
+    gameMemories: games.gameMemories,
+    gameNotebook,
     projectSetups,
     projectContributions,
     projectChanges,
@@ -1662,6 +1756,7 @@ async function buildServices(
     liveVoice,
     calls,
     images,
+    playtests,
     forgeChanges: forges.changes,
     homeForges: forges,
     forgeAccountToAdd: forges.accountToAdd,
@@ -1676,6 +1771,7 @@ async function buildServices(
     },
     checkModels: checkAccount,
     ...settingsAndRunbooks,
+    setupNotice,
     preferences,
     sharing,
     reports: new OutputReports(sharing, {
@@ -1687,6 +1783,7 @@ async function buildServices(
     cardLinkInput,
     activity,
     knowledge,
+    story,
     updateChecker,
     adminSteps: new HomeAdminSteps({
       host,
