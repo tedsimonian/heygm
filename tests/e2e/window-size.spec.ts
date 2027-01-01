@@ -802,6 +802,9 @@ function seedFullRightRail(userDataDir: string): void {
   db.close();
 }
 
+/** One look at `layoutChanges` lasts sixty frames, which a computer with no graphics card draws slowly. */
+const SIXTY_FRAMES = { timeout: 30_000 };
+
 /**
  * How often, over a second of frames, the right rail's lift or a panel's
  * fold changed or the main message's box moved. Two layout rules undoing
@@ -904,7 +907,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
     const tasks = page.locator('[data-side-panel="now"]');
     const input = promptInput(page);
     // Polled: a resize may fold and lift once on its way, a loop never stops.
-    const expectStill = () => expect.poll(() => layoutChanges(page)).toBe(0);
+    const expectStill = () => expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     const expectFoldedAndStill = async () => {
       await expectStill();
       await expect(tasks).toHaveAttribute("data-side-panel-folded", "");
@@ -1008,12 +1011,12 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
       if (name === "slash")
         await expect(page.locator('[data-voice-input-hint="command"]')).toBeVisible();
       await expect.poll(dockHeight).toBeGreaterThan(empty);
-      await expect.poll(() => layoutChanges(page)).toBe(0);
+      await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
       await expect(page.locator("[data-prompt-dock]")).toHaveCount(1);
       await capture(launched, `growing-message-${name}.png`);
       await promptInput(page).fill("");
       await expect(body).toBeVisible();
-      await expect.poll(() => layoutChanges(page)).toBe(0);
+      await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     }
   } finally {
     await launched.close();
@@ -1072,7 +1075,7 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
       "data-side-panel-folded",
       "",
     );
-    await expect.poll(() => layoutChanges(page)).toBe(0);
+    await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     await expect(rail).not.toHaveAttribute("data-rail-lifted", "");
     await expect(rail.locator("[data-rail-more]")).toHaveCount(0);
     for (const id of ["now", "right1", "right7"])
@@ -1121,7 +1124,7 @@ test("a rail with no room for headers above the main message keeps them, without
     const rail = page.locator('[data-rail="right"]');
     const ids = ["now", "right1", "right2", "right3", "right4"];
     const expectEveryHeader = async () => {
-      await expect.poll(() => layoutChanges(page)).toBe(0);
+      await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
       await expect(rail.locator("[data-rail-more]")).toHaveCount(0);
       const dock = await page.locator("[data-prompt-dock]").boundingBox();
       if (!dock) throw new Error("no main message");
@@ -1179,7 +1182,7 @@ test("a header-only rail stacks its top headers clear of the main message", asyn
     });
     const rail = page.locator('[data-rail="left"]');
     await expect(rail).toHaveAttribute("data-rail-headers-only", "");
-    await expect.poll(() => layoutChanges(page)).toBe(0);
+    await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     const dock = await page.locator("[data-prompt-dock]").boundingBox();
     if (!dock) throw new Error("no main message");
     for (let i = 1; i <= 5; i += 1) {
@@ -1222,7 +1225,7 @@ test("a rail keeps its body open when the other rail's headers partly gather int
     });
     await expect(page.locator('[data-rail="left"] [data-rail-more]')).toBeVisible();
     await expect(page.locator('[data-rail="right"]')).toHaveAttribute("data-rail-lifted", "");
-    await expect.poll(() => layoutChanges(page)).toBe(0);
+    await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     // The panel's own words, in its frame: the body also holds a frame's refusal.
     const frame = panelBody(page, "right1");
     await expect(frame.getByText("right1")).toBeVisible();
@@ -1260,7 +1263,7 @@ test("a rail counts the other rail's lone More row under the main message", asyn
     await expect(page.locator('[data-rail="left"] [data-rail-more]')).toBeVisible();
     await expect(rail).toHaveAttribute("data-rail-headers-only", "");
     await expect(rail.locator("[data-rail-more]")).toHaveCount(0);
-    await expect.poll(() => layoutChanges(page)).toBe(0);
+    await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     for (let i = 1; i <= 5; i += 1) {
       await expect(page.locator(`[data-side-panel="right${i}"] > header`)).toBeVisible();
     }
@@ -1297,7 +1300,7 @@ test("headers only beside the main message leave the other rail's body open", as
     // The 560 px message starts 5 px past the left rail: in its air, not on it.
     await resizeWindow(app, page, { width: 1170, height: 650 });
     await expect(page.locator('[data-rail="right"]')).toHaveAttribute("data-rail-lifted", "");
-    await expect.poll(() => layoutChanges(page)).toBe(0);
+    await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     // The panel's own words, in its frame: the body also holds a frame's refusal.
     const frame = panelBody(page, "right1");
     await expect(frame.getByText("right1")).toBeVisible();
@@ -1348,7 +1351,7 @@ test("a header-only rail keeps the create-panel invitation at its top, in reach"
     );
     const rail = page.locator('[data-rail="left"]');
     await expect(rail).toHaveAttribute("data-rail-headers-only", "");
-    await expect.poll(() => layoutChanges(page)).toBe(0);
+    await expect.poll(() => layoutChanges(page), SIXTY_FRAMES).toBe(0);
     await capture(launched, "invitation.png");
     // A trial click fails on a control drawn under the message.
     await page.locator("[data-create-panel-slot-ask]").click({ trial: true });
