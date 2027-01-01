@@ -468,7 +468,7 @@
   "settingsDecisionUseKindReads": "每項新任務都會用適合這項工作的模型執行，簡單的任務因此更省方案額度。它會讀取任務的標題、目標和你的原話，以及所屬專案和相關工作。",
   "settingsDecisionUseMergeDoes": "依你的指引檢查合併",
   "settingsDecisionUseMergeName": "依照你的指示合併",
-  "settingsDecisionUseMergeReads": "請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果及你的原話與長期指示比對。不會傳送差異內容。",
+  "settingsDecisionUseMergeReads": "請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果、執行合併的帳號及你的原話與長期指示比對。不會傳送差異內容。",
   "settingsDecisionUseReplyChecksDoes": "提議記住你喜歡的做法",
   "settingsDecisionUseReplyChecksName": "提議長期指引",
   "settingsDecisionUseReplyChecksReads": "當你告訴 GM 你希望事情怎麼做時，它會提議把這一點保留為專案的長期指引，這樣你就不必再說一遍。它會讀取你的新回覆、回覆前後的對話以及你回覆的卡片。",

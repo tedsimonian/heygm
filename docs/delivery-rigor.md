@@ -306,16 +306,20 @@ A change in a project that merges on its own is never refused, since it needs no
 The spawn's `direction` may also stand behind its `rigor_ask`, `delivery_ask` and `runs_on_ask`, as `update_task`'s does behind its edits, so a direction's care, such as Careful for a repair of the app's own code, is set in the same call; the batch-held wake and the refusal of an `autonomy_ask` no direction covers name `leave_merging_to_project` for a repair no direction lets merge on its own.
 The task's policy keeps the direction's id, revision and item (`autonomyDirection`, `src/shared/taskPolicies.ts`), its history names them, and its crewmate is told to declare `asks_first`, citing the direction, when the finished change falls under an exception the direction names.
 At the merge offer the app still asks the merge question,
-and the card waits for the captain's click,
+and the card waits for the person's click,
 its reason on it,
 when the cited direction changed or was retired between the task's start and the merge card,
-its kept reading is missing or unsure,
+its own words were not read as permitting merges,
+another direction forbids the merge (`banHolding`),
+its kept risk reading is missing or unsure,
 its risk rule is not met by the declared ratings as `mergeChoice` compares them,
 or the answer is anything but that this direction covers the change (`startHold`,
 `src/core/decisions/mergeQuestion.ts`).
 So unsure, none, another direction's ask, an abstention or a failed call asks: the app always asks when nothing the person said before clearly permits the merge.
 When it merges, the app's approval is the task's own, never a direction approval asked again.
-The hold is read once, when the merge card goes up: a revision or retirement of the cited direction after that, or a receipt that failed to record, does not end the approval, and the task's setting merges it (the captain's answer to the careful review: "Keep merging; correct the words that promise a wait").
+The cited direction is read once, when the merge card goes up: a revision or retirement of it after that does not end the approval, and the task's setting merges it.
+A receipt that failed to record does not end it either, as long as the cited direction's words were read as permitting merges.
+A direction that forbids the merge, recorded or first read after that, does end it, and the card waits for the person's click (`MergeDirections.settingHeld`).
 The merging and merged lines name the direction and item; the captain's own words for one task stand over it, and a batch repair of the app's own code still runs at Careful.
 “Asks first” cancels unsent merges and kept approvals even when the displayed value already says Asks first, while a later explicit self-merging request remains possible.
 A delivery edit also invalidates approval for the previous destination, but changing delivery or care alone grants no merge permission.
@@ -334,7 +338,10 @@ The merge question reads the risk radar the crewmate declared on the offered car
 Beside it, the app asks the decision model which reading each direction's words name, such as low on every dimension to merge or high on Undo to ask, once for each direction's words, and keeps the answer (`MergeReadings`); code compares that reading with the declared levels and serves the result to the merge question beside the direction (`radarMet`, `mergeChoice`, `docs/decision-models.md`, "merge").
 A direction that lets some changes merge at a level, such as a sweep fix that merges unless any dimension is high, reads as that merge level even when it asks otherwise.
 A direction whose ask reading the declared levels meet makes the offer ask, also for a change outside any other condition its words set, since asking is the safe side of a misread.
-A merge under a direction stands only when its reading is none or met, and otherwise the answer is unsure; a reading that got no answer makes the answer unsure and the offer asks again, so the comparison can only make the answer safer.
+A merge under a direction stands only when that direction's own words were read as permitting merges and its risk reading is none or met,
+and otherwise the answer is unsure;
+a reading that got no answer makes the answer unsure and the offer asks again,
+so the comparison can only make the answer safer.
 A direction cannot pass asks-first, pending checks, review, proof or other holds.
 When a direction is added, revised or retired, or another fact the merge question read changes, while an approval the app took under a direction waits, the app asks the merge question again at the same version with the card's words it answered, rather than ending the approval (`MergeDirections.recheck`, `KeptMerge.runFront`).
 The approval stands on an answer naming a current direction heard from the captain, now recorded against the new answer; any other answer, a timeout or a failed call ends it as invalidated, in words naming each direction added, changed or no longer applying, each other fact that changed, and the new answer ("Ends" below).

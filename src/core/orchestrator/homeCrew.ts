@@ -355,6 +355,12 @@ export function startHomeCrew({
       ...(host.recordProcess ? { rowsAhead: (input) => recordReader.mergeQuestion(input) } : {}),
       wordsAhead: (record) => crewRecords.crewTranscripts.readAhead(record.id),
       directions: (repo) => knowledge.directions.applying(repo),
+      mergingLogin: (project) => {
+        const key =
+          project.host?.name &&
+          forgeSignIns.keyServing({ host: project.host.name, account: project.forgeAccount });
+        return key ? (forgeSignIns.signInOn(key)?.login ?? undefined) : undefined;
+      },
       onUnreadable: (direction) =>
         broadcastEvent({
           type: "firstmate_note",
@@ -367,6 +373,7 @@ export function startHomeCrew({
         knowledge.held()
           ? knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false })
           : [],
+      onUsesChanged: (listener) => settings.onDecisionsChanged(listener),
     },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),

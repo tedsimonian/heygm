@@ -4379,6 +4379,8 @@ mergeButtonWhenChecksPass
 mergeContinues		
 mergeDirectionAsk		
 mergeDirectionAtVersion	answer,head	
+mergeDirectionBanUnclear	id	
+mergeDirectionHolds	id	
 mergeDirectionInvalidated		
 mergeDirectionNone		
 mergeDirectionPermit	id	
@@ -4403,6 +4405,7 @@ mergeReadingAskNotAllLow
 mergeReadingNoHigh		
 mergeReadingNone		
 mergeReadingUnclear	id,words	
+mergeRecheckAccount		
 mergeRecheckAsk	changes,id	
 mergeRecheckDirectionAdded	id	
 mergeRecheckDirectionChanged	id	
@@ -4444,11 +4447,18 @@ mergeSetByFirstMate
 mergeSetInProject		
 mergeStartHoldChanged	id	
 mergeStartHoldRisk	id	
+mergeStartHoldUnpermitted	id	
 mergeStartHoldUnread	id	
 mergeStartSet	id	
 mergeStartSetItem	id,item	
 mergeUnsureAsks		
 mergeWaitsForReview		
+mergeWordsAsks		
+mergeWordsBansAll		
+mergeWordsBansSome		
+mergeWordsNothing		
+mergeWordsPermits		
+mergeWordsPermitsBansSome		
 mergedAt	at	
 mergedChangeNewerOn	change,place	
 mergedChangeOn	change,place	

@@ -4385,6 +4385,8 @@ public enum PhoneMessages {
     public static func `mergeContinues`() -> String { PhoneWords.format("mergeContinues", []) }
     public static func `mergeDirectionAsk`() -> String { PhoneWords.format("mergeDirectionAsk", []) }
     public static func `mergeDirectionAtVersion`(`answer`: String, `head`: String) -> String { PhoneWords.format("mergeDirectionAtVersion", [`answer`, `head`]) }
+    public static func `mergeDirectionBanUnclear`(`id`: String) -> String { PhoneWords.format("mergeDirectionBanUnclear", [`id`]) }
+    public static func `mergeDirectionHolds`(`id`: String) -> String { PhoneWords.format("mergeDirectionHolds", [`id`]) }
     public static func `mergeDirectionInvalidated`() -> String { PhoneWords.format("mergeDirectionInvalidated", []) }
     public static func `mergeDirectionNone`() -> String { PhoneWords.format("mergeDirectionNone", []) }
     public static func `mergeDirectionPermit`(`id`: String) -> String { PhoneWords.format("mergeDirectionPermit", [`id`]) }
@@ -4409,6 +4411,7 @@ public enum PhoneMessages {
     public static func `mergeReadingNoHigh`() -> String { PhoneWords.format("mergeReadingNoHigh", []) }
     public static func `mergeReadingNone`() -> String { PhoneWords.format("mergeReadingNone", []) }
     public static func `mergeReadingUnclear`(`id`: String, `words`: String) -> String { PhoneWords.format("mergeReadingUnclear", [`id`, `words`]) }
+    public static func `mergeRecheckAccount`() -> String { PhoneWords.format("mergeRecheckAccount", []) }
     public static func `mergeRecheckAsk`(`changes`: String, `id`: String) -> String { PhoneWords.format("mergeRecheckAsk", [`changes`, `id`]) }
     public static func `mergeRecheckDirectionAdded`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionAdded", [`id`]) }
     public static func `mergeRecheckDirectionChanged`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionChanged", [`id`]) }
@@ -4450,11 +4453,18 @@ public enum PhoneMessages {
     public static func `mergeSetInProject`() -> String { PhoneWords.format("mergeSetInProject", []) }
     public static func `mergeStartHoldChanged`(`id`: String) -> String { PhoneWords.format("mergeStartHoldChanged", [`id`]) }
     public static func `mergeStartHoldRisk`(`id`: String) -> String { PhoneWords.format("mergeStartHoldRisk", [`id`]) }
+    public static func `mergeStartHoldUnpermitted`(`id`: String) -> String { PhoneWords.format("mergeStartHoldUnpermitted", [`id`]) }
     public static func `mergeStartHoldUnread`(`id`: String) -> String { PhoneWords.format("mergeStartHoldUnread", [`id`]) }
     public static func `mergeStartSet`(`id`: String) -> String { PhoneWords.format("mergeStartSet", [`id`]) }
     public static func `mergeStartSetItem`(`id`: String, `item`: String) -> String { PhoneWords.format("mergeStartSetItem", [`id`, `item`]) }
     public static func `mergeUnsureAsks`() -> String { PhoneWords.format("mergeUnsureAsks", []) }
     public static func `mergeWaitsForReview`() -> String { PhoneWords.format("mergeWaitsForReview", []) }
+    public static func `mergeWordsAsks`() -> String { PhoneWords.format("mergeWordsAsks", []) }
+    public static func `mergeWordsBansAll`() -> String { PhoneWords.format("mergeWordsBansAll", []) }
+    public static func `mergeWordsBansSome`() -> String { PhoneWords.format("mergeWordsBansSome", []) }
+    public static func `mergeWordsNothing`() -> String { PhoneWords.format("mergeWordsNothing", []) }
+    public static func `mergeWordsPermits`() -> String { PhoneWords.format("mergeWordsPermits", []) }
+    public static func `mergeWordsPermitsBansSome`() -> String { PhoneWords.format("mergeWordsPermitsBansSome", []) }
     public static func `mergedAt`(`at`: String) -> String { PhoneWords.format("mergedAt", [`at`]) }
     public static func `mergedChangeNewerOn`(`change`: String, `place`: String) -> String { PhoneWords.format("mergedChangeNewerOn", [`change`, `place`]) }
     public static func `mergedChangeOn`(`change`: String, `place`: String) -> String { PhoneWords.format("mergedChangeOn", [`change`, `place`]) }
@@ -16583,6 +16593,8 @@ extension PhoneWords {
         "mergeContinues": [],
         "mergeDirectionAsk": [],
         "mergeDirectionAtVersion": ["answer", "head"],
+        "mergeDirectionBanUnclear": ["id"],
+        "mergeDirectionHolds": ["id"],
         "mergeDirectionInvalidated": [],
         "mergeDirectionNone": [],
         "mergeDirectionPermit": ["id"],
@@ -16607,6 +16619,7 @@ extension PhoneWords {
         "mergeReadingNoHigh": [],
         "mergeReadingNone": [],
         "mergeReadingUnclear": ["id", "words"],
+        "mergeRecheckAccount": [],
         "mergeRecheckAsk": ["changes", "id"],
         "mergeRecheckDirectionAdded": ["id"],
         "mergeRecheckDirectionChanged": ["id"],
@@ -16648,11 +16661,18 @@ extension PhoneWords {
         "mergeSetInProject": [],
         "mergeStartHoldChanged": ["id"],
         "mergeStartHoldRisk": ["id"],
+        "mergeStartHoldUnpermitted": ["id"],
         "mergeStartHoldUnread": ["id"],
         "mergeStartSet": ["id"],
         "mergeStartSetItem": ["id", "item"],
         "mergeUnsureAsks": [],
         "mergeWaitsForReview": [],
+        "mergeWordsAsks": [],
+        "mergeWordsBansAll": [],
+        "mergeWordsBansSome": [],
+        "mergeWordsNothing": [],
+        "mergeWordsPermits": [],
+        "mergeWordsPermitsBansSome": [],
         "mergedAt": ["at"],
         "mergedChangeNewerOn": ["change", "place"],
         "mergedChangeOn": ["change", "place"],
