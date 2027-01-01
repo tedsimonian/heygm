@@ -39,7 +39,7 @@ export function count(site: Site) {
 			const url = new URL(link.href);
 			const from = place(link);
 			if (from === 'search') search.now();
-			send('link clicked', { name: linkName(url, { page, step: !!link.closest('.map') }, site), place: from, to: url.origin + url.pathname + url.hash });
+			send('link clicked', { name: link.closest('[data-languages]') ? 'Change language' : linkName(url, { page, step: !!link.closest('.map') }, site), place: from, to: url.origin + url.pathname + url.hash });
 			return;
 		}
 		const demo = demoOf(event.target);
