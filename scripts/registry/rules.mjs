@@ -5,14 +5,14 @@
  * do not.
  */
 
-import { REGISTRY_BRANCH } from "../intake-labels.mjs";
+import { REGISTRY_BRANCH } from "./labels.mjs";
 import { PICTURES_CAP, pictureRefusal, pictureType } from "./pictures.mjs";
 
 export { REGISTRY_BRANCH };
 export const INDEX_PATH = "index.json";
 export const AGREEMENT_STATUS = "Contributor License Agreement";
 export const NEEDS_MAINTAINER = "needs maintainer";
-/** "At most 3 an author and 60 in all a day": each review spends the intake plan's allowance. */
+/** "At most 3 an author and 60 in all a day": each review spends the reviewer's allowance. */
 export const REVIEWS_PER_AUTHOR = 3;
 export const REVIEWS_PER_DAY = 60;
 /** "In doubt, refuse": a version whose review cannot run this often, a plan limit aside, stays unlisted. */

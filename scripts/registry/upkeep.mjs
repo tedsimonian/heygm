@@ -9,8 +9,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { LISTING_REPORT } from "../intake-labels.mjs";
-import { dayOf } from "../intake/shadow/day.mjs";
+import { LISTING_REPORT } from "./labels.mjs";
+import { dayOf } from "./day.mjs";
 import { fileAt, gitHub } from "./github.mjs";
 import {
   AGREEMENT_STATUS,

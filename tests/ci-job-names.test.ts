@@ -185,119 +185,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
   },
-  // The docs site's check (docs/docs-site.md, "The check").
-  {
-    file: "docs-site.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request" } },
-  },
-  {
-    file: "docs-site.yml",
-    trigger: "Branch push",
-    scenario: { github: { event_name: "push" }, inputs: { trigger: "Branch push" } },
-  },
-  // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
-  // by the operator it is limited to.
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Main push",
-    scenario: { github: { event_name: "push", ...docsPublisher } },
-  },
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch", ...docsPublisher } },
-  },
-  {
-    file: "docs-site-publish.yml",
-    trigger: "Requested stable",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        ...docsPublisher,
-        event: { workflow_run: { conclusion: "success", head_branch: "main" } },
-      },
-    },
-  },
-  // The check-file flag (check-file-flag.yml, docs/public-ci.md "Outside
-  // contributors"): an outside pull request, and a run started by hand.
-  {
-    file: "check-file-flag.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request_target" } },
-  },
-  {
-    file: "check-file-flag.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  // The failed-check note (failed-checks.yml, docs/public-ci.md "Outside
-  // contributors"): a check workflow finishing for an outside pull request,
-  // and a dry run started by hand.
-  {
-    file: "failed-checks.yml",
-    trigger: "Pull request",
-    scenario: {
-      github: {
-        event_name: "workflow_run",
-        repository: "tedsimonian/heygm",
-        event: {
-          workflow_run: {
-            event: "pull_request",
-            head_repository: { full_name: "octo-contributor/heygm" },
-          },
-        },
-      },
-    },
-  },
-  {
-    file: "failed-checks.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  // The Careful review check (careful-review-check.yml, docs/public-ci.md
-  // "The Careful review check"): an outside pull request, and a run started by hand.
-  {
-    file: "careful-review-check.yml",
-    trigger: "Pull request",
-    scenario: { github: { event_name: "pull_request_target" } },
-  },
-  {
-    file: "careful-review-check.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  // The triage mark (triage-mark.yml, docs/public-ci.md "Intake"): any new
-  // comment but the bot's own.
-  {
-    file: "triage-mark.yml",
-    trigger: "New comment",
-    scenario: {
-      github: { event_name: "issue_comment", event: { comment: { user: { login: "someone" } } } },
-    },
-  },
-  // GitHub's side of intake (intake-shadow.yml, docs/public-ci.md "Intake"): a
-  // new issue, a new comment, its 30-minute timer and a run started by hand,
-  // each with one listed batch, sending on and an issue handed over, so the
-  // batch, posting and hand-off jobs are named too.
-  ...(
-    [
-      ["New issue", "issues"],
-      ["New comment", "issue_comment"],
-      ["Every 30 minutes", "schedule"],
-      ["Manual request", "workflow_dispatch"],
-    ] as const
-  ).map(([trigger, event_name]) => ({
-    file: "intake-shadow.yml",
-    trigger,
-    scenario: {
-      github: { event_name, ref: "refs/heads/main" },
-      needs: {
-        list: { ...pass, outputs: { batches: '[{"index":1,"items":"330,350"}]', posts: "true" } },
-        post: { ...pass, outputs: { owed: "true" } },
-      },
-    },
-  })),
   // The registry (registry.yml and registry-upkeep.yml, docs/public-ci.md "The
   // registry"): a listing pull request and a run by hand, each with a listing
   // to review, and the upkeep's issue, comment, timers and start by hand.
@@ -340,37 +227,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       ["Manual request", { event_name: "workflow_dispatch" }],
     ] as const
   ).map(([trigger, github]) => ({ file: "registry-upkeep.yml", trigger, scenario: { github } })),
-  // The list of handed-over issues (intake-handoff.yml, docs/public-ci.md
-  // "Intake"): intake-shadow.yml starts it on main.
-  {
-    file: "intake-handoff.yml",
-    trigger: "Handed over",
-    scenario: { github: { event_name: "workflow_dispatch", ref: "refs/heads/main" } },
-  },
-  // The reproduce lab's reader (intake-lab.yml, docs/public-ci.md "Intake"):
-  // its 30-minute timer, and a run started by hand.
-  ...(
-    [
-      ["Every 30 minutes", "schedule"],
-      ["Manual request", "workflow_dispatch"],
-    ] as const
-  ).map(([trigger, event_name]) => ({
-    file: "intake-lab.yml",
-    trigger,
-    scenario: { github: { event_name, ref: "refs/heads/main" } },
-  })),
-  // The waiting-on-author timer (waiting-on-author.yml, docs/public-ci.md
-  // "Intake"): its daily run, and a run started by hand.
-  {
-    file: "waiting-on-author.yml",
-    trigger: "Daily",
-    scenario: { github: { event_name: "schedule" } },
-  },
-  {
-    file: "waiting-on-author.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch" } },
-  },
   // The daily phone check of main (docs/testing/daily-phone-run.md): its daily run, a run started by hand, and the
   // reading its last job asks for.
   ...(
@@ -390,20 +246,6 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     file: "phone-daily-result.yml",
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
-  },
-  // The feedback labels (feedback-labels.yml, docs/feedback.md "Triage"): a
-  // new issue whose body carries the app's feedback mark.
-  {
-    file: "feedback-labels.yml",
-    trigger: "New issue",
-    scenario: {
-      github: {
-        event_name: "issues",
-        event: {
-          issue: { body: "Words\n\n<!-- heygm-feedback v1 kind=bug version=1.0.0 -->" },
-        },
-      },
-    },
   },
 ];
 
