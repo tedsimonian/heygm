@@ -1,8 +1,8 @@
-import { userInfo } from "node:os";
 import { newReference } from "../../src/core/secrets/settings";
 import { secretName } from "../../src/shared/secretNames";
 import { SECRET_APPROVAL_CARD_WORDS, secretsNamed } from "../../src/shared/secrets";
 import { programName } from "../helpers/programName";
+import { thisUser } from "./thisUser";
 
 /**
  * A link for a Mac used from this Mac itself, as the stand-in phone pairs: it
@@ -11,7 +11,7 @@ import { programName } from "../helpers/programName";
 export const PAIRED_FROM_HERE = {
   kind: "mac",
   window: true,
-  user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+  user: thisUser(),
 } as const;
 export const LABEL = "Staging deployment";
 export const REFERENCE = "staging-deploy";

@@ -1,6 +1,7 @@
 // Testing branch only: prints what each failed test of the sample said, since
 // its files cannot be fetched from where they are read.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 const plain = (s) => String(s).replace(/\u001b\[[0-9;]*m/g, "");
 const result = JSON.parse(readFileSync("nightly/result.json", "utf8"));
 const walk = (suite, seen) => {
@@ -9,6 +10,26 @@ const walk = (suite, seen) => {
     for (const test of spec.tests)
       if (test.status === "unexpected") seen.push([spec, test.results.at(-1)]);
 };
+// What each app that started during the failed test wrote, newest last.
+const RUNS = "test-results/runs";
+const launches = (existsSync(RUNS) ? readdirSync(RUNS) : []).flatMap((run) => {
+  const dir = join(RUNS, run, "launches");
+  return existsSync(dir) ? readdirSync(dir).map((name) => join(dir, name)) : [];
+});
+function appWords(last) {
+  const from = Date.parse(last.startTime);
+  for (const dir of launches) {
+    const began = statSync(join(dir, "launch.json")).mtimeMs;
+    if (began < from || began > from + last.duration) continue;
+    for (const name of ["main.stdout.log", "main.stderr.log"]) {
+      const text = plain(readFileSync(join(dir, name), "utf8"))
+        .split("\n")
+        .filter((line) => line.trim() && !/Debugger|DevTools listening|ERROR:.*gpu|punycode/.test(line))
+        .join("\n");
+      if (text) console.log(`  [${name}]\n${text.slice(-1500)}`);
+    }
+  }
+}
 const failed = [];
 for (const suite of result.suites) walk(suite, failed);
 for (const [spec, last] of failed) {
@@ -25,4 +46,5 @@ for (const [spec, last] of failed) {
         : "";
     console.log(`  [${one.name.slice(0, 80)}]\n${plain(text).slice(-1200)}`);
   }
+  appWords(last);
 }

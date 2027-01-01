@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import { type DictationKey, dictationKeyCap } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
+import { keyCapFaces } from "@shared/keyCaps";
 import { THIS_DESKTOP } from "./desktop";
 
 /**
@@ -10,9 +11,10 @@ import { THIS_DESKTOP } from "./desktop";
  */
 export const DICTATION_KEY: DictationKey = THIS_DESKTOP.dictationKey;
 
-/** A dictation key's cap on this computer's keys: `⌥` on a Mac, `Ctrl` on Linux. */
+/** A dictation key's cap on this computer's keys: `⌥` on a Mac, `Ctrl` on Linux and Windows. */
 export function dictationCap(key: DictationKey = DICTATION_KEY): string {
-  return dictationKeyCap(key, THIS_DESKTOP.keys);
+  const label = dictationKeyCap(key, THIS_DESKTOP.keys);
+  return keyCapFaces(label, process.platform === "win32")[0]?.[0]?.text || label;
 }
 
 /** A hint that names the dictation key by its cap, as the input words it (`inputPlaceholder`). */

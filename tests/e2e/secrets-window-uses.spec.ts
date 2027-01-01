@@ -1,6 +1,5 @@
 import { generateKeyPairSync } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { expect, type Page, test } from "@playwright/test";
@@ -30,6 +29,7 @@ import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
+import { thisUser } from "./thisUser";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -64,7 +64,7 @@ const PHONE = { device: "3D1F9B42-7A6C-4E85-B0D3-5C2E8F1A9B64", label: "Planning
 const PAIRED_FROM_HERE = {
   kind: "mac",
   window: true,
-  user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+  user: thisUser(),
 } as const;
 const AIR = "MacBook Air";
 const PRO = "MacBook Pro";

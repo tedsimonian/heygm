@@ -32,6 +32,7 @@ import { scratchDir, socketScratchDir } from "../helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE, type SshServer, startSshServer } from "../helpers/sshServer";
 import { builtAppDir } from "./launch";
 import {
+  ANOTHER_USER,
   appVersion,
   connections,
   endRunWork,
@@ -141,7 +142,7 @@ async function sshHome(options: {
     onProblem: () => {},
     interfaces: () => ({}),
     port,
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   // What a computer that names its system gets: this app's own, as the app's own wiring answers.

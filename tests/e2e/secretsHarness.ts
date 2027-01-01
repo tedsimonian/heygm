@@ -1,6 +1,7 @@
 import { symlinkSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { Core } from "../../src/core";
 import type { CustodySlot } from "../../src/core/secrets/custody";
@@ -164,7 +165,8 @@ export async function secretsEntry(
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };
   const entry = join(dir, "entry.mjs");
-  const appEntry = resolve(root, "out/main/app.js");
+  // An address, not a path: Node takes no drive letter in an import.
+  const appEntry = pathToFileURL(resolve(root, "out/main/app.js")).href;
   symlinkSync(resolve(root, "node_modules"), join(dir, "node_modules"));
   await build({
     stdin: {

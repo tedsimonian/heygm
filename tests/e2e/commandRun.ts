@@ -80,7 +80,7 @@ export function run(
   });
   const exited = new Promise<number | null>((resolve) => child.once("exit", resolve));
   /** The command's own lines, apart from the notes the app's parts leave on its output. */
-  const lines = () => out.split("\n").filter((line) => line && !line.startsWith("["));
+  const lines = () => out.split(/\r?\n/).filter((line) => line && !line.startsWith("["));
   return {
     child,
     lines,

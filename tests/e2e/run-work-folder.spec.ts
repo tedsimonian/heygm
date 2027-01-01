@@ -20,6 +20,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
 import { openAddProject } from "./projects";
 import {
+  ANOTHER_USER,
   endRunWork,
   homes,
   ME,
@@ -94,7 +95,7 @@ test("a folder on a computer that runs work is copied into the home's projects f
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({

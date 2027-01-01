@@ -25,6 +25,7 @@ import {
 import { builtAppDir } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import {
+  ANOTHER_USER,
   endRunWork,
   homes,
   ME,
@@ -65,7 +66,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({
@@ -196,7 +197,7 @@ test("a closed task with unreadable work history stays present and brings its wo
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({
@@ -291,7 +292,7 @@ test("a task in a project works in a working copy the app that runs work cloned,
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({
@@ -394,7 +395,7 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
     dir: join(userData, "devices"),
     onProblem: () => {},
     onJoined: (_device, tools) => found.push(tools),
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({
@@ -471,7 +472,7 @@ test("placed Claude strips ambient AWS settings and refuses managed Bedrock (INF
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({

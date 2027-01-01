@@ -280,7 +280,7 @@ test("dropping a PDF and starting a crewmate delivers the copy into its hand-ove
     providerMessages(briefBody).find((message) => message.role === "user")?.text ?? "";
 
   const match =
-    /Attached file brief-report\.pdf \([^)]+\): (\/[^\n]+) \(copy in your hand-over folder\)\./.exec(
+    /Attached file brief-report\.pdf \([^)]+\): ((?:\/|[A-Z]:\\)[^\n]+) \(copy in your hand-over folder\)\./.exec(
       briefText,
     );
   expect(match?.[1]).toBeTruthy();

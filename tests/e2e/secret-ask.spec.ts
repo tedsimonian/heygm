@@ -1,5 +1,4 @@
 import { execFile } from "node:child_process";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { claimLink } from "@core/devices/dial";
@@ -15,6 +14,7 @@ import { heroShot, regionShot } from "./pictures";
 import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { shownCard } from "./stack";
+import { thisUser } from "./thisUser";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const TASK = { id: "secret-ask-proof-task", title: "Wire up the checkout" };
@@ -194,7 +194,7 @@ test("another Mac's window keeps the first mate's ask over the connection", asyn
       const grant = await claimLink(link, {
         kind: "mac",
         window: true,
-        user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+        user: thisUser(),
         name: `Studio Mac ${views.length + 1}`,
       });
       const view = await connectClient(grant, { changes });

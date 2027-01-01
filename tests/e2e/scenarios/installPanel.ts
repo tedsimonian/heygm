@@ -1,4 +1,5 @@
 import type { Scenario } from "../mockProvider";
+import { pathAtStart } from "../servedPath";
 
 /**
  * Install by talking (one plugin vehicle, Phase A): "add the panel from
@@ -12,8 +13,7 @@ export const installPanel: Scenario =
   ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
     if (!isFirstmate || !wantsStream) return undefined;
     if (hasToolResults || !latestUserTail.includes(ADD_PANEL_PROMPT_MARKER)) return undefined;
-    const after = latestUserTail.split(ADD_PANEL_PROMPT_MARKER)[1] ?? "";
-    const spec = after.split(/["\\\n]/)[0]?.trim() ?? "";
+    const spec = pathAtStart(latestUserTail.split(ADD_PANEL_PROMPT_MARKER)[1] ?? "");
     return {
       calls: [
         {

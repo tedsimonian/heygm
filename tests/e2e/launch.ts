@@ -703,7 +703,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       // in software; without this its drawing process first starts Mesa's
       // software GL (llvmpipe, its compiler and a shader cache in the fresh
       // home) only to find GL unusable (docs/testing.md, "Drawing in software").
-      ...(process.platform === "linux" ? ["--disable-gpu"] : []),
+      // A hosted Windows runner has none either.
+      ...(process.platform === "linux" || (process.platform === "win32" && process.env.CI)
+        ? ["--disable-gpu"]
+        : []),
+      // Windows tells Chromium when another window covers this one, and a
+      // covered window stops drawing: tests side by side cover each other.
+      ...(process.platform === "win32" ? ["--disable-features=CalculateNativeWinOcclusion"] : []),
       // In a virtual Mac the app draws in software (tests/e2e/virtualMac.ts).
       ...virtualMacSwitches(),
       ...(options.args ?? []),

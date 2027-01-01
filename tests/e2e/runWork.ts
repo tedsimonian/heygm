@@ -39,6 +39,15 @@ import { writeWorkServiceManager } from "./workFixtures";
  */
 
 export const ME = { name: userInfo().username, uid: process.getuid?.() ?? 0 };
+
+/**
+ * A home that runs as another user of this computer: that user's number on
+ * Mac and Linux and its security identifier on Windows, which has no numbers.
+ */
+export const ANOTHER_USER = {
+  ownUid: ME.uid + 1,
+  ownSid: () => "S-1-5-21-1000000001-1000000002-1000000003-1001",
+};
 export const THIS_MAC = { thisMac: true, host: "127.0.0.1" };
 
 /**
@@ -169,6 +178,8 @@ export async function home(
     interfaces: network,
     port,
     ownUid,
+    // Unread for this user's own home, which Windows then refuses as its own.
+    ownSid: () => (ownUid === ME.uid ? null : ANOTHER_USER.ownSid()),
   });
   pairings.push(pairing);
   const listen = () => {

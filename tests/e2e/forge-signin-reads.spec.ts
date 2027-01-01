@@ -73,6 +73,7 @@ import { forgeSigninReads } from "./scenarios/forgeSigninReads";
 import { githubChange } from "./scenarios/githubChange";
 import { mergeWriteGuard } from "./scenarios/mergeWriteGuard";
 import { unsafeDataReader } from "./scenarios/unsafeDataReader";
+import { pathFromServed, servedPathEnding } from "./servedPath";
 import { showCard, shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
@@ -518,9 +519,11 @@ for (const runtime of READER_RUNTIMES) {
     const started = await brief();
     if (evidence) writeFileSync(join(evidence, `${shot}-followup-request.json`), started);
     // Its card's body is saved whole in a file the brief names, marked there.
-    const cardFile = started.match(/- (\/[^"\\]+\/source-cards\/[^"\\]+\.html)/)?.[1];
+    const cardFile = new RegExp(
+      `- ${servedPathEnding(String.raw`source-cards(?:\/|\\\\)[^"\\]+\.html`)}`,
+    ).exec(started)?.[1];
     if (!cardFile) throw new Error("The started follow-up's brief names no card file");
-    const savedCard = readFileSync(cardFile, "utf8");
+    const savedCard = readFileSync(pathFromServed(cardFile), "utf8");
     if (evidence) writeFileSync(join(evidence, `${shot}-followup-card.html`), savedCard);
     expect(savedCard).toMatch(readerMarked(UNSAFE_DATA_READER_CARD_WORDS.body));
     for (const words of [
