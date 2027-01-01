@@ -10,6 +10,7 @@ import {
   NOTE_DONE_ACTION_ID,
   noteDoneOf,
 } from "@shared/cardLeave";
+import { noteTexts } from "@shared/cardNotes";
 import type { CardPlace, CardPlaces } from "@shared/cardPlace";
 import type { CardRevisionLinks } from "@shared/cards";
 import {
@@ -69,6 +70,7 @@ import {
 } from "./cardThreads";
 import { costCardId } from "./costLimits";
 import { ENDED_STAYS, EndedCards } from "./endedCards";
+import { noteGameWords } from "./gameWords";
 import { HostCardStack } from "./hostCardStack";
 import { withHostAnswerer } from "./hostCards";
 import { PutOffs } from "./putOffs";
@@ -1195,6 +1197,11 @@ export class CardService {
     });
     if ((who === "captain" && !facts.owesNoAnswer) || answered)
       this.releases.applyHold(cardId, held);
+    if (who === "captain" && !facts.owesNoAnswer && card)
+      noteGameWords(this.host.tasks, card, [
+        facts.captainText ?? text,
+        ...noteTexts(facts.notes ?? []),
+      ]);
     if (answered && !contributed && card && (who === "crewmate" || who === "firstmate"))
       this.stage.hold(card, { answering: true });
     // Another writer's answer reaches the stage when that writer's turn ends.

@@ -3751,7 +3751,20 @@
     <string name="gameRoughTitle">Phần cốt lõi của trò chơi có vui không?</string>
     <string name="gameRoughWhy">Cốt lõi là điều người chơi làm đi làm lại, và là điều khiến trò chơi của bạn đặc biệt. Hãy chỉ làm phần đó trước.</string>
     <string name="gameRound">Vòng %1$s</string>
+    <string name="gameRoundCheckTask">Thêm một lượt kiểm tra: %1$s</string>
+    <string name="gameRoundCost">cho mỗi phần đã xong</string>
+    <string name="gameRoundCostDown">cho mỗi phần đã xong, trước đó là %1$s</string>
+    <string name="gameRoundCostUp">cho mỗi phần đã xong, trước đó là %1$s</string>
+    <string name="gameRoundDone">Vòng %1$s đã xong</string>
+    <string name="gameRoundFirst">đạt ngay lần đầu</string>
+    <string name="gameRoundFixAdd">Thêm lượt kiểm tra</string>
+    <plurals name="gameRoundFixJudge">
+        <item quantity="other">Giám khảo thấy %1$s phần trái với dòng này trong tầm nhìn của bạn. Tôi có thể thêm một lượt kiểm tra để lần sau tự tìm ra.</item>
+    </plurals>
+    <string name="gameRoundFixPerson">Bạn đã gửi trả lại một phần và viết điều này. Tôi có thể thêm một lượt kiểm tra để lần sau tự tìm ra.</string>
+    <string name="gameRoundFixTitle">Một điều cần sửa</string>
     <string name="gameRoundGo">Đồng ý, làm phần tiếp theo</string>
+    <string name="gameRoundJudge">bị giám khảo gửi trả lại</string>
     <string name="gameRoundStart">Bắt đầu vòng %1$s</string>
     <string name="gameRounds">Từng vòng một</string>
     <string name="gameSafeAsk">Chuẩn bị những việc này cùng GM</string>
@@ -10955,6 +10968,16 @@
     <string name="settingsUsageReportsConnectionTo">Mức sử dụng của các trợ thủ cũng được báo cáo tới %1$s, theo kết nối báo cáo của bạn trong Cài đặt → AI và chi tiêu.</string>
     <string name="settingsUsageReportsTo">Mức sử dụng của các trợ thủ cũng được báo cáo tới %1$s, theo cài đặt Claude Code trên máy tính của GM: công việc Claude chạy ở đó và công việc của mọi mô hình khác. Công việc Claude trên các máy tính khác tuân theo cài đặt riêng của chúng.</string>
     <string name="settingsUsageReread">%1$s%% số token này là AI đọc lại cùng một cuộc trò chuyện. Mỗi token như vậy rẻ hơn, nhưng cuộc trò chuyện dài sẽ cộng dồn.</string>
+    <string name="settingsUsageRounds">Công việc diễn ra tốt đến đâu</string>
+    <string name="settingsUsageRoundsCheck">Bị kiểm tra của HeyGM gửi trả lại</string>
+    <string name="settingsUsageRoundsCost">Chi phí một phần</string>
+    <string name="settingsUsageRoundsFirst">Đạt ngay lần đầu</string>
+    <string name="settingsUsageRoundsJudge">Bị giám khảo gửi trả lại</string>
+    <string name="settingsUsageRoundsLead">Từng vòng làm game, mới nhất ở trên. Một phần là việc đã xong và đã vào game của bạn.</string>
+    <string name="settingsUsageRoundsNoPrice">không có giá</string>
+    <string name="settingsUsageRoundsParts">Phần đã xong</string>
+    <string name="settingsUsageRoundsRound">Vòng</string>
+    <string name="settingsUsageRoundsYou">Bị bạn gửi trả lại</string>
     <string name="settingsUsageScopeAll">Tất cả công việc</string>
     <string name="settingsUsageScopeFirstmate">GM</string>
     <string name="settingsUsageScopeOther">Công việc khác</string>

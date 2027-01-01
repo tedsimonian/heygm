@@ -219,6 +219,17 @@
   padding-inline-start: 0;
 }
 
+/* A narrow window scrolls the rounds, never the page. */
+.fm-usage-rounds {
+  overflow-x: auto;
+}
+.fm-usage-rounds caption {
+  padding: var(--space-3) 0 0;
+  color: var(--fg-1);
+  font-weight: 600;
+  text-align: start;
+}
+
 .fm-usage-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

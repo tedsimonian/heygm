@@ -1811,6 +1811,22 @@
       <string>%1$ld Spieler</string>
     </dict>
   </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Der Juror fand diese Zeile deiner Vision in %1$ld Teil verletzt. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.</string>
+      <key>other</key>
+      <string>Der Juror fand diese Zeile deiner Vision in %1$ld Teilen verletzt. Ich kann eine Prüfung hinzufügen, die es beim nächsten Mal von selbst findet.</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

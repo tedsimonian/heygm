@@ -53,7 +53,18 @@ The user's own words for the `game-check` hold also keep a break from going back
 The task's delivery record keeps both, saved with the change evidence:
 
 - `gameJudgement` (`src/shared/factory/gameJudgement.ts`): the newest judgement, bound to its commit, with the model that gave it.
-- `gameVersions` (`src/shared/factory/gameVersions.ts`): every version the task offered, oldest first, with its check's answer, the judge's, and who sent it back, `check` or `judge`.
+- `gameVersions` (`src/shared/factory/gameVersions.ts`):
+  every version the task offered,
+  oldest first,
+  with its check's answer,
+  the judge's,
+  the lines the judge found broken,
+  and who sent it back:
+  `check`,
+  `judge` or `person`.
+  What the person writes under a version's merge card is kept with it (`noteGameWords`,
+  `src/core/orchestrator/gameWords.ts`) and counts as sent back once another version follows,
+  so a question does not.
   `countVersions` says how many were offered, whether the first went straight on, and how many each sent back; `checkFailedTwice` says whether the two newest both failed their check.
   Being told to add a game map sends nothing back, so it is not counted.
 
