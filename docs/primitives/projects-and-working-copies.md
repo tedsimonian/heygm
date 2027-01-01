@@ -103,17 +103,47 @@ Task-owned native remotes bind prepared task branches independently of the share
 The host's `git worktree` commands and task-remote configuration writes run one at a time per canonical common Git directory,
 so concurrent starts and pool maintenance never read another command's unfinished administrative files.
 Linked checkouts and aliases share that queue; unrelated repositories and ordinary Git commands do not wait on it, and a failed command releases it without a retry.
-A fetch the app makes starts none of Git's automatic cleanup,
-because the fetch's time limit would stop it partway and leave a lock file that fails every later one (`git` in `src/core/workspace/git.ts`).
-The app runs that cleanup itself after each fetch that ends well:
-one at a time per canonical common Git directory,
-with no time limit,
-and with nothing waiting on it (`GitCleanups` in `src/core/workspace/gitCleanup.ts`).
-It runs in two passes:
-the tasks that can prune a folder under `.git/worktrees` (`gc`,
-`worktree-prune`) run inside the worktree queue,
+A fetch the app makes starts none of Git's automatic cleanup, because the fetch's time limit would stop it partway and leave a lock file that fails every later one (`git` in `src/core/workspace/git.ts`).
+The app runs that cleanup itself after each fetch that ends well: one at a time per canonical common Git directory, with no time limit, and with nothing waiting on it (`GitCleanups` in `src/core/workspace/gitCleanup.ts`).
+It runs in two passes (`cleanUp` in `src/core/workspace/gitCleanup.ts`):
+the prune of folders under `.git/worktrees` runs inside the worktree queue,
 since a prune takes a copy `git worktree add` has not yet locked for a dead one,
-and every other task runs outside it (`WITHOUT_WORKTREE_PRUNING` in `src/core/workspace/gitCleanup.ts`).
+and nothing else runs there,
+since every start and close of the project's tasks waits in that queue.
+Git's `gc` does both, so it runs in neither: where the project's settings ask for it, its other jobs run outside the queue by name, under the limit `gc.auto` sets.
+A git before 2.52 cannot name them all, so it gets the commands its `gc --auto` would have run, when that would have been due.
+Either way `gc.packRefs` and `gc.writeCommitGraph` still turn their jobs off.
+The app packs the project's objects itself, outside the queue, and this cleanup starts no git command that deletes one (`src/core/workspace/gitPacking.ts`).
+Git's `repack -d`,
+`prune-packed` and the `git maintenance` jobs that run them delete a copy on the word of any pack they can read,
+and the first pack of a full `git repack` can be read before it is there to stay:
+it goes with that repack when it fails or is stopped.
+No lock says so, so beside a person's `git gc`, a helper's or git's own automatic one they deleted the only copies of commits.
+So a copy goes only once a pack the app wrote, under a lasting name and on disk, was read back and holds it, and git's `.keep` marks that pack until the copies are gone.
+Its name is one no pack had before,
+since a repack that listed a pack of that name before passes over its objects for the `.keep` and still deletes it.
+The app's own commits and merges still have git start its automatic cleanup (`git maintenance run --auto`),
+and that one does delete by any pack it can read:
+beside a full repack someone typed, which then stops, it can still delete the only copy of an object.
+Loose objects are packed over `gc.auto`,
+named by a branch or not,
+and packs merged over `gc.autoPackLimit`,
+all but those marked `.keep`,
+git's own packs of old unnamed objects and those `gc.bigPackThreshold` keeps `gc` from;
+`extensions.preciousObjects` leaves everything as it is.
+The packing waits for a later fetch while git's `gc.pid` or `maintenance.lock` or a repack's unfinished pack shows that another cleans up there,
+since git's own cleanup fails when a loose file it has listed goes.
+The app drops no object that nothing names: git's own cleanup still does by age, where the project's settings or a person start one.
+Before it removes a pack it removes the one index over all packs (`multi-pack-index`) that a person or git may have written, and writes none:
+git before 2.56 takes an object for lost where that index names a pack that is gone,
+and `git multi-pack-index expire` then deletes the pack that still holds it.
+A `gc.pid` counts as left behind by git's own test:
+at once where it names a process of this computer that is gone, and otherwise when it is twelve hours old.
+So what a stopped packing left goes at the next one that is due (`clearStoppedPacking`).
+Its git runs on after the app quit, so that git too writes its unfinished files in the folder of the app's own that goes then.
+The naming of kept work after a launch waits on `gc.pid` and `maintenance.lock` too, for up to twelve hours, but not on the `gc.pid` the app's own packing writes, which deletes no object.
+The files a stopped git left half-written among the objects go once they are older than `gc.pruneExpire`, since a stopped fetch can leave a whole pack.
+A step that holds the queue for five seconds or more is logged with what it was and how long it took (`withWorktreeFiles` in `src/core/workspace/git.ts`).
 After a cleanup that fails, the next one there waits at least an hour, then twice as long after each further failure in a row, up to a day; a restart of the app forgets the wait.
 A cleanup that fails first removes each lock on a ref or its history that a stopped git left,
 an empty file at least an hour old at `HEAD.lock` or under `refs/` or `logs/`,
@@ -222,6 +252,11 @@ and one that is there is never moved ([the task record](../task-record.md),
 - [`../src/core/workspace/workspaceService.test.ts`](../../src/core/workspace/workspaceService.test.ts) and [`../src/core/workspace/worktreePool.test.ts`](../../src/core/workspace/worktreePool.test.ts):
   dispatch base,
   kept refs and retirement.
+- [`../src/core/workspace/gitCleanupBeside.bounded.test.ts`](../../src/core/workspace/gitCleanupBeside.bounded.test.ts):
+  no work lost where another git cleanup,
+  or a second HeyGM,
+  starts at any step of the app's,
+  nor where the app's own ends at any step.
 - [`../src/core/workspace/savedWorkRefs.bounded.test.ts`](../../src/core/workspace/savedWorkRefs.bounded.test.ts): a missing kept ref made again, and one that is there left alone.
 - [`../src/core/orchestrator/settleService.test.ts`](../../src/core/orchestrator/settleService.test.ts): the `autonomy-off` refusal.
 - The Biome fence on `src/core/forge/providers/` in `biome.json`.

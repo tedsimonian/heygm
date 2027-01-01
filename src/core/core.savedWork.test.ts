@@ -18,7 +18,7 @@ import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { openDatabase } from "./storage/db";
 import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
-import { git } from "./workspace/git";
+import { cleanupsSettled, git } from "./workspace/git";
 import { seedProject } from "./workspace/seedProject";
 import { awayCopyRefFor, keptRefFor, OLDER_KEPT_REF_PREFIX } from "./workspace/workspaceService";
 
@@ -216,6 +216,8 @@ it("names a moved project's old saves before any cleanup its launch would start"
   for (const [name, value] of [
     ["remote.origin.url", origin],
     ["remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*"],
+    // A person can turn the cleanup off for every project (`git config --global`).
+    ["maintenance.auto", "true"],
     ["fetch.unpackLimit", "1"],
     ["gc.autoPackLimit", "1"],
     // Git 2.54's default one drops old history on a schedule of its own.
@@ -252,6 +254,8 @@ it("names a moved project's old saves before any cleanup its launch would start"
   db.exec("DROP INDEX task_events_saved_work");
   db.close();
 
+  // A cleanup of this setup's own gits is none of the launch's.
+  await cleanupsSettled();
   const trace = join(root, "trace.json");
   vi.stubEnv("GIT_TRACE2_EVENT", trace);
   core = await startCore(fakeHost(userDataDir).host);
@@ -274,8 +278,8 @@ it("names a moved project's old saves before any cleanup its launch would start"
     },
     { timeout: 20_000, interval: 250 },
   );
-  // One pack is the cleanup's repack done, not the cleanup: it keeps its lock
-  // through the prune after, and the test's own gc refuses to start beside it
+  // One pack is the cleanup's packing done, not the cleanup: it keeps its lock
+  // a moment longer, and the test's own gc refuses to start beside it
   // (INF-14733). Nothing from here adds a pack, so a cleanup that starts later
   // finds nothing to do and takes no lock the gc needs.
   await vi.waitFor(async () => expect(await cleaningUp(shop)).toEqual([]), {

@@ -11,12 +11,7 @@ import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv } from "../hos
 import { hostPlatform } from "../platform";
 import { atUtilityQos } from "../utilityQos";
 import { fetchFailureKind } from "./fetchFailure";
-import {
-  GitCleanups,
-  ONLY_WORKTREE_PRUNING,
-  packLeftLooseObjects,
-  WITHOUT_WORKTREE_PRUNING,
-} from "./gitCleanup";
+import { cleanUp, GitCleanups } from "./gitCleanup";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
 import { gitStarts } from "./gitStarts";
@@ -91,7 +86,12 @@ export async function git(
   } = {},
 ): Promise<string> {
   if (args[0] === "worktree")
-    return withWorktreeFiles(repoDir, () => runGit(repoDir, args, options), options);
+    return withWorktreeFiles(
+      repoDir,
+      `worktree-${args[1]}`,
+      () => runGit(repoDir, args, options),
+      options,
+    );
   if (commandOf(args) !== "fetch") return runGit(repoDir, args, options);
   const fetch = () => runGit(repoDir, args, { ...options, noCleanup: true });
   const said = await fetch().catch(async (caught: unknown) => {
@@ -108,7 +108,12 @@ export async function git(
     );
     return fetch();
   });
-  if (!args.includes("--no-auto-maintenance")) void cleanAfterFetch(repoDir);
+  if (!args.includes("--no-auto-maintenance")) {
+    const cleanup = cleanAfterFetch(repoDir);
+    cleaning.add(cleanup);
+    const settle = () => cleaning.delete(cleanup);
+    cleanup.then(settle, settle);
+  }
   return said;
 }
 
@@ -120,38 +125,11 @@ function commandOf(args: readonly string[]): string | undefined {
 }
 
 const cleanups = new GitCleanups({
-  clean: async (gitFolder) => {
-    const wanted = await runGit(
-      gitFolder,
-      ["config", "--type=bool", "--default=true", "--get", "maintenance.auto"],
-      {},
-    );
-    // Git reads this setting only where a command of its own starts the cleanup.
-    if (wanted === "false") return;
-    // Before git 2.47 the cleanup puts itself in the background unless told not to, and says nothing of how it ended.
-    const maintain = async (only: readonly string[]) => {
-      const run = () =>
-        runGit(
-          gitFolder,
-          [...only, "-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"],
-          { ownGroup: true },
-        );
-      try {
-        await run();
-      } catch (caught) {
-        // Read only once a cleanup failed: a project with many branches has a file for each.
-        const removed = await removeLeftOverLocks(gitFolder);
-        if (removed.length === 0) throw caught;
-        console.warn(
-          `[workspace] cleaning up ${gitFolder}: removed ${removed.join(", ")}, left by a stopped git; trying again`,
-        );
-        await run();
-      }
-    };
-    await maintain(WITHOUT_WORKTREE_PRUNING);
-    await withWorktreeFiles(gitFolder, () => maintain(ONLY_WORKTREE_PRUNING));
-    await packLeftLooseObjects(gitFolder, (args) => runGit(gitFolder, args, { ownGroup: true }));
-  },
+  clean: (gitFolder) =>
+    cleanUp(gitFolder, {
+      run: (args, options) => runGit(gitFolder, args, { ...options, ownGroup: true }),
+      queued: (prune) => withWorktreeFiles(gitFolder, "cleanup-worktree-prune", prune),
+    }),
   onFailure: (gitFolder, caught, waitMs) =>
     console.warn(
       `[workspace] cleaning up ${gitFolder}: ${gitFailure(caught)}; not again for ${waitMs / 3_600_000} h`,
@@ -164,6 +142,19 @@ const cleanups = new GitCleanups({
  * release it answers is called.
  */
 export const holdCleanups = (): (() => void) => cleanups.hold();
+
+/** The cleanups fetches asked for that have not ended, for `cleanupsSettled`. */
+const cleaning = new Set<Promise<void>>();
+
+/**
+ * Resolves once every cleanup a fetch asked for has ended. Whoever removes a
+ * project's folder, such as a test's scratch folder, waits here first: a
+ * cleanup still running there fails and warns after the folder is gone, and
+ * under vitest a warning after the test file ended fails the whole run.
+ */
+export async function cleanupsSettled(): Promise<void> {
+  while (cleaning.size > 0) await Promise.allSettled([...cleaning]);
+}
 
 /** Asks for the cleanup a fetch in `repoDir` would have started, and never fails the fetch. */
 async function cleanAfterFetch(repoDir: string): Promise<void> {
@@ -184,20 +175,40 @@ async function gitFolderOf(
   );
 }
 
+const LONG_HOLD_MS = 5_000;
+
 /**
  * Canonical-common-directory queue for worktree operations, task remote
  * writes and task branch marks: git locks `.git/config` for each write and
  * fails a second writer at once instead of waiting. Never call it from inside
  * a queued `run`, which would wait on itself.
+ *
+ * The queue has no time limit and every start and close of the project's
+ * tasks waits in it, so a `run` that holds it for `LONG_HOLD_MS` or more is
+ * logged by `what`, the only record of what the others waited for.
  */
 export async function withWorktreeFiles<T>(
   repoDir: string,
+  what: string,
   run: () => Promise<T>,
   options: NonNullable<Parameters<typeof git>[2]> = {},
 ): Promise<T> {
   const common = await gitFolderOf(repoDir, options);
   const previous = worktreeCommands.get(common) ?? Promise.resolve();
-  const command = previous.catch(() => {}).then(run);
+  const command = previous
+    .catch(() => {})
+    .then(async () => {
+      const startedAt = performance.now();
+      try {
+        return await run();
+      } finally {
+        const heldMs = performance.now() - startedAt;
+        if (heldMs >= LONG_HOLD_MS)
+          console.warn(
+            `[workspace] ${what} held the worktree queue of ${common} for ${Math.round(heldMs / 1000)} s`,
+          );
+      }
+    });
   worktreeCommands.set(common, command);
   try {
     return await command;
@@ -242,7 +253,7 @@ export function inheritWorktreeRemotes(
   remote?: { origin: string; pushOrigin?: string },
   assignedBranch?: string,
 ): Promise<void> {
-  return withWorktreeFiles(repo, async () => {
+  return withWorktreeFiles(repo, "bind-task-remote", async () => {
     const branch = assignedBranch ?? (await git(dir, ["branch", "--show-current"]));
     if (!branch) throw new Error("The task working copy has no branch to bind.");
     const name = taskRemoteName(branch);
@@ -279,7 +290,7 @@ export function inheritWorktreeRemotes(
 
 /** Release only this app task's remote and tracking refs when its tree is retired. */
 export function releaseTaskRemote(repo: string, branch: string): Promise<void> {
-  return withWorktreeFiles(repo, async () => {
+  return withWorktreeFiles(repo, "release-task-remote", async () => {
     const name = taskRemoteName(branch);
     if (!(await configValues(repo, [], `remote.${name}.url`)).length) return;
     if (
@@ -292,7 +303,7 @@ export function releaseTaskRemote(repo: string, branch: string): Promise<void> {
 
 /** Save a temporary folder push override and its original values in native private Git config. */
 export function setManagedOriginPush(repo: string, push: string): Promise<void> {
-  return withWorktreeFiles(repo, async () => {
+  return withWorktreeFiles(repo, "set-origin-push", async () => {
     const file = await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", "config"]);
     await editGitConfig(
       file,
@@ -317,7 +328,7 @@ export function setManagedOriginPush(repo: string, push: string): Promise<void> 
 }
 
 export function clearManagedOriginPush(repo: string): Promise<void> {
-  return withWorktreeFiles(repo, async () => {
+  return withWorktreeFiles(repo, "clear-origin-push", async () => {
     const file = await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", "config"]);
     await editGitConfig(file, async (lock) => {
       const scope = ["--file", lock];
@@ -378,7 +389,7 @@ export function placeMovedPushes(
       `\tcontributionPushPrevious = ${gitConfigValue(JSON.stringify(managed.previous))}`,
     );
   if (!lines.length) return Promise.resolve();
-  return withWorktreeFiles(repo, async () => {
+  return withWorktreeFiles(repo, "place-moved-pushes", async () => {
     const file = await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", "config"]);
     await editGitConfig(file, (lock) => appendFile(lock, `\n${lines.join("\n")}\n`), true);
   });
