@@ -326,6 +326,7 @@ A crewmate turn can be what takes the app down, such as one that runs the comput
 ## A report a failed turn kept
 
 A crewmate's report counts as its turn's result only when the turn ends clean, but the record keeps its words from the moment the report tool is called (`TaskTurns.holdReport`, a `note` with `data.heldReport` and no feed line).
+Both copies, the kept one and the counted one (`TaskTurns.recordReport`), hold the report's text and summary redacted, as a card reply's are; the crewmate's saved session keeps them as written.
 So a turn the provider fails after the call, or a quit or a crash cuts, no longer loses the report.
 Nothing routes on the kept copy: it wakes nobody, closes nothing and is not the record's outcome.
 `TaskTurns.keptReport` reads it back until a later report counts.

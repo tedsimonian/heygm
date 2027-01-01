@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { checkFailedTwice, countVersions, type GameVersion, withVersion } from "./gameVersions";
+import {
+  checkFailedTwice,
+  countVersions,
+  type GameVersion,
+  withPersonsWords,
+  withVersion,
+} from "./gameVersions";
 
 const offered = (...versions: Parameters<typeof withVersion>[1][]): GameVersion[] =>
   versions.reduce<GameVersion[]>((all, version) => withVersion(all, version), []);
@@ -18,7 +24,7 @@ describe("the versions a task offered", () => {
     expect(countVersions(all)).toEqual({
       offered: 2,
       passedFirst: false,
-      sentBack: { check: 1, judge: 1 },
+      sentBack: { check: 1, judge: 1, person: 0 },
     });
   });
 
@@ -41,11 +47,22 @@ describe("the versions a task offered", () => {
     expect(checkFailedTwice(offered(failed("a"), passed("b"), failed("c")))).toBe(false);
   });
 
+  it("counts the person's words as sending a version back only once another follows", () => {
+    expect(withPersonsWords([], "Slower")).toBeUndefined();
+    const asked = withPersonsWords(offered({ head: "a", at: 1, check: "passed" }), "Slower") ?? [];
+    expect(asked).toEqual([
+      { head: "a", at: 1, check: "passed", words: "Slower", sentBack: ["person"] },
+    ]);
+    expect(countVersions(asked)).toMatchObject({ passedFirst: true, sentBack: { person: 0 } });
+    const mended = withVersion(asked, { head: "b", at: 2, check: "passed" });
+    expect(countVersions(mended)).toMatchObject({ passedFirst: false, sentBack: { person: 1 } });
+  });
+
   it("knows nothing of a task that offered none", () => {
     expect(countVersions(undefined)).toEqual({
       offered: 0,
       passedFirst: undefined,
-      sentBack: { check: 0, judge: 0 },
+      sentBack: { check: 0, judge: 0, person: 0 },
     });
     expect(countVersions(offered({ head: "a", at: 1, check: "passed" })).passedFirst).toBe(true);
   });

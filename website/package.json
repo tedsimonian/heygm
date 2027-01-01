@@ -10,6 +10,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
     "@fontsource-variable/onest": "^6.0.0",
+    "@fontsource/handjet": "^6.0.2",
     "@fontsource/pixelify-sans": "^6.0.0",
     "astro": "^7.5.3",
     "sharp": "^0.35.6",

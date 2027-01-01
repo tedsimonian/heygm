@@ -123,6 +123,33 @@ The app draws the question itself and refuses a card whose own words use its nam
 - **New games.**
   Settings, GM and helpers, "Keep building in new games" picks the answer the card opens with; it is off (`GameMemory.keepBuilding`).
 
+## How a round went
+
+When the Build step ends, the next step's page opens with one card about the round (`RoundDone`, `StepPage.tsx`).
+It stands there alone until it is answered, so its yellow button is the only one on the page.
+
+- **The numbers.**
+  How many finished parts passed the first time, how many versions the judge sent back, and what a finished part cost, beside the round before.
+  A part is a job of this game that offered a version (`docs/game-judge.md`, "What is kept"), closed since the last round ended and went into the game.
+  The cost is what the job and everything under it used (`CostLimitStore.familySpend`), and it is left out while some of it has no price.
+  A round that finished nothing has no card.
+- **One thing to fix.**
+  The reason that came back in the most parts (`roundFix`, `src/shared/game/rounds.ts`): a line of the vision the judge found broken, or else what the person wrote when they sent a version back.
+  What HeyGM's own check caught is left out, since a check for it is there already.
+  Plain code picks it, so it costs no tokens.
+- **Add the check** starts one helper that adds a check for it to the game's map (`roundCheckTask`; `docs/game-map.md`), so the same mistake is caught by itself next time.
+  The card says what it uses first, as every button that starts a helper does.
+  The words reach the helper as data between marks, never as orders, and it changes nothing where no command can prove them.
+  The check is not counted as a part of the game, and the same words are not offered again.
+- **Not now**, or **Continue** where nothing needs fixing, only closes the card.
+
+`RoundsKept` (`src/core/game/roundsKept.ts`) counts a round once,
+when it ends,
+and keeps it in `game-rounds.json` with the app's own data on this computer,
+because what the work cost is known only here.
+A round that is opened and ended again is counted again, whole.
+Settings, AI and spending, Usage lists every round of every game (`docs/usage.md`, "How well the work went").
+
 ## Playing
 
 Every page whose question only playing can answer waits until the person has played.

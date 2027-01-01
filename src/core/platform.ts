@@ -22,8 +22,9 @@ export function hostPlatformProfile() {
  * The kind of link the app makes to a folder (docs/windows.md, "The
  * installer"). On Windows it is a junction, which a standard account may
  * make: a folder symlink there needs Developer Mode or an administrator.
- * Node reads either back as a symbolic link, and removing one leaves the
- * folder it leads to in place.
+ * Node reads either back as a symbolic link. Delete one, or a folder that
+ * may hold one, with `removeTreeSync` (./removeWhole.ts): Electron's `rmSync`
+ * goes through a junction and empties the folder it leads to.
  */
 export function folderLinkType(): "junction" | "dir" {
   return hostPlatformProfile().windows ? "junction" : "dir";

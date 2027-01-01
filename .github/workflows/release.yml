@@ -4,8 +4,8 @@ name: Release
 # version and a GitHub page with its notes.
 #
 # Installers are OFF until the owner sets the repository variable
-# MAKE_INSTALLERS to "on". While they are off nothing is built, the page says
-# there is no download yet, and neither installed copies nor the product page
+# MAKE_INSTALLERS to "on". While they are off nothing is built, the page has
+# the notes alone, and neither installed copies nor the product page
 # hear about the release. Once on, a release also carries an installer for
 # Windows, Mac and Linux and the update files installed copies read.
 #

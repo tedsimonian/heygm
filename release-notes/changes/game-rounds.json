@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "game-rounds",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "See how well each round of building went",
+      "body": "When a round of building ends, a card on the Roadmap shows how many parts passed the first time, what the judge sent back and what a finished part cost, beside the round before. It also names one thing to fix. Press Add the check, and a helper adds a check that catches the same mistake by itself next time. The numbers of every round are in Settings, AI and spending, under All the numbers.",
+      "picture": {
+        "dark": "game-rounds-dark.webp",
+        "light": "game-rounds-light.webp",
+        "alt": "A card that says Round 1 is done, with three numbers, a line of the person's vision to fix, and the buttons Add the check and Not now"
+      },
+      "noDocsSite": "The docs site's page about rounds gets its real picture in a change of its own.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

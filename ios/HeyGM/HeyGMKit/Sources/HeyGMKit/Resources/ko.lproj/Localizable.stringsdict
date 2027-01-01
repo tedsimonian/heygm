@@ -1585,6 +1585,20 @@
       <string>플레이어 %1$ld명</string>
     </dict>
   </dict>
+  <key>gameRoundFixJudge</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>부분 %1$ld개에서 비전의 이 줄에 어긋나는 점이 나왔어요. 다음엔 저절로 찾아내도록 검사를 추가할 수 있어요.</string>
+    </dict>
+  </dict>
   <key>integrationsGoogleNotOnYet</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

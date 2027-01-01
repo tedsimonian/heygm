@@ -17,6 +17,7 @@ import {
   takesPlace,
 } from "./ownAnswers";
 import { playerNoteViewSchema, playersChangeSchema } from "./players";
+import { roundCardSchema } from "./rounds";
 import {
   changeStoreSteps,
   nextRelease,
@@ -151,6 +152,8 @@ export const gameViewSchema = z.object({
   players: z.array(playerNoteViewSchema).nullable().optional(),
   /** Whether the plan's parts follow each other, and why they wait now; an older home sends none. */
   keepBuilding: keepBuildingViewSchema.optional(),
+  /** How the last round went, until the person answers its card (docs/game-path.md, "How a round went"). */
+  roundDone: roundCardSchema.optional(),
 });
 export type GameView = z.infer<typeof gameViewSchema>;
 
@@ -445,6 +448,14 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
 
 export const stateOf = (journey: Pick<Journey, "steps">, step: PathStepId): StepState =>
   journey.steps[step]?.state ?? "not-started";
+
+/** When the person came to a step: the last time another one was finished, or its own new round began. */
+export function stepStart(step: PathStepId, { steps }: Pick<Journey, "steps">): number {
+  const ends = Object.entries(steps).flatMap(([id, record]) =>
+    record?.at && (id !== step || record.state === "active") ? [Date.parse(record.at)] : [],
+  );
+  return Math.max(0, ...ends);
+}
 
 // Checks
 

@@ -9,7 +9,7 @@ on:
   workflow_call:
     inputs:
       version:
-        description: The version the app carries, such as 0.2.0-beta.1; empty keeps package.json's
+        description: The version the app carries, such as 0.3.0; empty keeps package.json's
         type: string
         default: ''
       ref:

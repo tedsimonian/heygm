@@ -1,8 +1,8 @@
 import type { BasicOutcome, GameCheckResult } from "./gameCheck";
 import type { JudgeOutcome } from "./gameJudgement";
 
-/** Who sent a version back to its helper before the person saw it. */
-export type SentBackBy = "check" | "judge";
+/** Who sent a version back to its helper: HeyGM's check, the judge, or the person who made the game. */
+export type SentBackBy = "check" | "judge" | "person";
 
 /**
  * One version of a game a helper offered, and how it fared
@@ -16,6 +16,10 @@ export type GameVersion = {
   check?: GameCheckResult;
   basic?: BasicOutcome;
   judge?: JudgeOutcome;
+  /** The person's vision lines the judge found broken, with what shows it. */
+  broke?: { line: string; shows?: string }[];
+  /** What the person wrote about it on its merge card; the newest words are kept. */
+  words?: string;
   /** Each at most once, in the order it happened; absent when it went straight on. */
   sentBack?: SentBackBy[];
 };
@@ -42,6 +46,26 @@ export function withVersion(
   );
 }
 
+/**
+ * The versions once the person wrote about the newest one on its merge card.
+ * Whether that sent it back shows later: only then does another version follow.
+ */
+export function withPersonsWords(
+  versions: readonly GameVersion[],
+  words: string,
+): GameVersion[] | undefined {
+  const newest = versions.at(-1);
+  if (!newest) return undefined;
+  const { head, at } = newest;
+  return withVersion(versions, { head, at, words, sentBack: "person" });
+}
+
+/** Who sent each version back. The person's words were a question when no other version followed. */
+export function sentBackBy(versions: readonly GameVersion[], at: number): SentBackBy[] {
+  const last = at === versions.length - 1;
+  return (versions[at]?.sentBack ?? []).filter((who) => who !== "person" || !last);
+}
+
 /** Whether HeyGM's check sent the two newest versions back, one after the other. */
 export function checkFailedTwice(versions: readonly GameVersion[] | undefined): boolean {
   const newest = (versions ?? []).slice(-2);
@@ -60,10 +84,11 @@ export type GameVersionCount = {
 /** What the quality numbers read from one task. */
 export function countVersions(versions: readonly GameVersion[] | undefined): GameVersionCount {
   const all = versions ?? [];
-  const by = (who: SentBackBy) => all.filter(({ sentBack }) => sentBack?.includes(who)).length;
+  const back = all.map((_, at) => sentBackBy(all, at));
+  const by = (who: SentBackBy) => back.filter((whos) => whos.includes(who)).length;
   return {
     offered: all.length,
-    passedFirst: all[0] ? !all[0].sentBack?.length : undefined,
-    sentBack: { check: by("check"), judge: by("judge") },
+    passedFirst: back[0] ? back[0].length === 0 : undefined,
+    sentBack: { check: by("check"), judge: by("judge"), person: by("person") },
   };
 }

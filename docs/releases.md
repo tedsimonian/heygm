@@ -13,7 +13,7 @@ The Mac build is a workflow of its own (`docs/mac-app.md`) that the release call
 | | Installers off | Installers on |
 | --- | --- | --- |
 | Version, changelog and release page | Yes | Yes |
-| The page says | "No download yet", then what is new | What to download, then what is new |
+| The page says | What is new | What to download, then what is new |
 | Windows, Mac and Linux files | None | All of them, or no release |
 | Installed copies are offered the version | No | Yes |
 | The product page builds again | No | Yes |
@@ -43,7 +43,7 @@ Two merges close together may share one release.
 | --- | --- | --- |
 | `patch` | A fix, or work people do not notice | 0.2.1 |
 | `minor` | Something new | 0.3.0 |
-| `major` | Something people already have stops working | 1.0.0 |
+| `major` | Something people already have stops working | 0.3.0, and 2.0.0 after 1.0.0 |
 
 ```json
 {
@@ -54,15 +54,17 @@ Two merges close together may share one release.
 ```
 
 `node scripts/release-notes.ts change --base origin/main` checks the file, and so does every pull request.
-The biggest change since the last official version decides the number.
+The biggest change since the last version decides the number.
 
 ## Beta
 
-While `release-notes/pre.json` exists, every version is a beta: 0.2.0-beta.1, 0.2.0-beta.2 and so on.
-A bigger change starts a bigger version's betas from 1.
-Deleting that file in a pull request makes the next release the official 0.2.0.
+Everything below 1.0 is a beta, and the number says so by itself: 0.2.0, 0.2.1, 0.3.0, with nothing after it.
+A version below 1.0 never becomes 1.0.0 by itself, not even with a `major` change.
+Only the owner decides when 1.0.0 comes, and that pull request changes `raised` in `scripts/release-version.ts`, which holds the rule.
 
-Code and older pages call this channel `alpha`; people read "Beta".
+The tags from `v0.2.0-beta.1` to `v0.2.0-beta.22` stay as they are, and 0.2.0 follows them.
+GitHub shows each release as a normal one, not as a pre-release.
+In the app both update channels, Stable and Beta, carry these versions, and a version below 1.0 is never called stable.
 
 ## Large features
 
@@ -104,7 +106,7 @@ Any pull request may bring them to `main` by merging the newest version's tag in
 Do these in order.
 No installer is public before step 4.
 
-1. Build two betas for Windows and Linux without publishing them, install the first and press Update to get the second.
+1. Build two versions for Windows and Linux without publishing them, install the first and press Update to get the second.
    `scripts/windows-update-source.ts` and the `update` job in `.github/upstream-workflows/windows.yml` do this for Windows.
 2. On a Mac, open the installer and check that both icons and their names sit inside the picture's label and screen.
    Start HeyGM, then install a newer build over it and check that games and settings stay.

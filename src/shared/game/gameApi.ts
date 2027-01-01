@@ -15,6 +15,7 @@ import type {
   PathStepId,
 } from "./path";
 import type { PlaceAnswer, PlayerMailSetup, PlayerMailView } from "./playerPlaces";
+import type { GameRounds } from "./rounds";
 
 /** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md) and its editors. */
 export type GameApi = {
@@ -34,6 +35,10 @@ export type GameApi = {
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
   /** Hands one of the players' notes to a plain model to fix. */
   fixNote: (repoId: string, noteId: string) => Promise<GameView>;
+  /** How every round of every game went, for Usage (docs/game-path.md, "How a round went"). */
+  rounds: () => Promise<GameRounds[]>;
+  /** Answers the card about a round; `addCheck` hands its one thing to fix to a helper. */
+  answerRound: (repoId: string, round: number, addCheck: boolean) => Promise<GameView>;
   /** What the app gathers from players, and where (docs/game-path.md, "Player messages"). */
   mail: (repoId: string) => Promise<PlayerMailView>;
   /** Saves the places and how often; null stops gathering. */

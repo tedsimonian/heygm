@@ -218,7 +218,13 @@ A run from source on the person's own data records nothing, since its package.js
   Backfilled history is never listed, though its entries still count in each release's membership.
   Alphas order by `compareSemver`, never as strings.
 - **How it reads** (`briefing.ts`).
-  An ordinary first mate note with no actions, rendered like any card: the title names the version ("What’s new in stable 0.1.27"), then the range from the version last opened, one line on what it covers, at most three highlights by `highlight` rank, then every change behind one "All N changes" disclosure.
+  An ordinary first mate note with no actions,
+  rendered like any card:
+  the title names the version ("What’s new in 0.3.0"),
+  then the range from the version last opened,
+  one line on what it covers,
+  at most three highlights by `highlight` rank,
+  then every change behind one "All N changes" disclosure.
   A stable's ranks are the captain's three picks, and an alpha's those of every review it carries.
   Each highlight is numbered with its kind and area ("01 / Added · Cards"); the first spans the card with its hero picture under its words, the next two sit side by side with theirs above, and one without a picture reads as text.
   The full list groups by area in the `NOTE_AREAS` order, skipping empty ones, features first inside each, then improvements, fixes, removals and maintenance, each tagged with its kind; an entry with no area is under Other changes, and the range line, not the list, names the versions.
